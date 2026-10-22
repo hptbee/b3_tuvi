@@ -1,0 +1,271 @@
+// Internal domain candidate profile (not wired). Spec: docs/engineering/semantic-engine/K_DOMAIN_CANDIDATES.md
+//
+// Holds NEW internal candidate claims (profiles/b3-domain-candidates.v1.json), separate from the 14 shipped claims.
+// Each entry is evaluated through the existing Semantic Engine V1 condition evaluator (factsForChart +
+// evaluateSemanticCondition): there is no second interpretation engine. Result per entry: MATCH, EXCLUDED, NO_MATCH,
+// UNRESOLVED (fail-closed) or DISABLED. A result is a candidate-matching fact for engineering evidence only; it is
+// not an interpretation, a source approval or a release.
+//
+// Nothing here is imported by the pipeline, eligibility, publicAnalysis, routes, app.js or server.js. The gate is off
+// unless the caller passes an own enumerable data property `enabled: true`. No module state is written; inputs are
+// never mutated. Output holds entry ids, candidate ids, palace ids, results and reason codes only: no locator,
+// wording, birth input or chart payload.
+import { types } from 'node:util';
+import committedProfile from './profiles/b3-domain-candidates.v1.json' with { type: 'json' };
+import { getStarById } from '../../engine/starCatalog.js';
+import { getPalaceById } from '../../engine/palaceCatalog.js';
+import { LIMITS, validateInternalCondition } from '../conditional/contract.js';
+import { evaluateSemanticCondition, factsForChart } from './condition.js';
+import { isPlainRecord, ownData, snapshotData } from './plainSnapshot.js';
+
+export const CANDIDATE_GATE = 'internal-domain-candidates/v1';
+export const CANDIDATE_STATUS = 'PROVISIONAL_INTERNAL_CANDIDATE';
+export const CANDIDATE_PROFILE_ID = 'b3-domain-candidates';
+export const CANDIDATE_PROFILE_VERSION = 'v1';
+export const RESULTS = Object.freeze(['MATCH', 'EXCLUDED', 'NO_MATCH', 'UNRESOLVED', 'DISABLED']);
+export const UNRESOLVED_BEHAVIOUR = 'FAIL_CLOSED';
+
+const PROFILE_KEYS = ['profileId', 'version', 'status', 'authority', 'researchRef', 'retiredEntryIds', 'entries'];
+const ENTRY_KEYS = ['entryId', 'candidateId', 'palace', 'locators', 'sourceEdition', 'sourceProfile', 'confidence', 'decisionCondition', 'sensitivity', 'condition', 'exclusion', 'intensifier',
+    'unresolvedBehaviour', 'erratumRefs', 'cohortDelta', 'rollback', 'enabled'];
+const LOCATOR_KEYS = ['file', 'entry', 'line', 'lfLineSha256', 'lineChars', 'role'];
+const DELTA_KEYS = ['positives', 'exclusionHits', 'unresolved', 'net', 'overlapWithEligible', 'gain', 'intensifierHits'];
+const SENSITIVITY_LEVELS = ['LOW', 'MEDIUM', 'HIGH'];
+const SENSITIVITY_CODE = /^[A-Z][A-Z0-9_]{2,47}$/;
+const ENTRY_ID = /^B3-DC-v1-\d{3}$/;
+const CANDIDATE_ID = /^DE-P\d-\d{2}$/;
+const ERRATUM_ID = /^E-\d{1,2}$/;
+const CONFIDENCE = /^(?:LOW|LOW-MEDIUM|MEDIUM|MEDIUM-HIGH|HIGH)$/;
+const LOCATOR_FILE = /^docs\/knowledge\/[A-Za-z0-9._\/-]+$/;
+const DECISION_CONDITIONS = ['CONDITIONAL_ON_BOARD_RATIFICATION'];
+const HEX64 = /^[0-9a-f]{64}$/;
+const AUTHORITY_MARKER = 'PROVISIONAL INTERNAL';
+const MAX_ENTRIES = 64;
+const MAX_LOCATORS = 32;
+const MAX_TEXT = 1024;
+const MATCH = 'MATCH';
+const NO_MATCH = 'NO_MATCH';
+
+const plain = isPlainRecord;
+const isStr = (v) => typeof v === 'string' && v.trim().length > 0 && v.length <= MAX_TEXT;
+const isCount = (v) => Number.isInteger(v) && v >= 0;
+const exactKeys = (v, keys) => plain(v) && Object.keys(v).length === keys.length && keys.every((k) => Object.hasOwn(v, k));
+const sortedUnique = (items) => [...new Set(items)].sort();
+
+function deepFreeze(value) {
+    if (value && typeof value === 'object') { Object.values(value).forEach(deepFreeze); Object.freeze(value); }
+    return value;
+}
+
+/** Own enumerable data property; getters are never invoked. Proxies are refused. */
+function ownValue(obj, key) {
+    const d = ownData(obj, key);
+    return d.data && Object.prototype.propertyIsEnumerable.call(obj, key) ? d.value : undefined;
+}
+
+/** Bounded plain-data copy through the shared snapshot (rejects accessors, Proxies, symbols, holes, cycles, prototype keys). Throws. */
+function snapshot(value) {
+    const r = snapshotData(value, { nodes: 8192, depth: 24, string: 4096 });
+    if (!r.ok) throw new Error('invalid');
+    return r.value;
+}
+
+/**
+ * Condition grammar: and/or/not over the Semantic Engine leaves and host_stars. Logic nodes and bounds are checked
+ * here; every other leaf is validated by the engine's own contract (known function palace, catalog star ids).
+ * `unresolved` placeholders are allowed (they evaluate UNRESOLVED, i.e. fail closed); unknown operators are not.
+ */
+function treeProblems(root) {
+    const problems = [];
+    let nodes = 0;
+    const visit = (n, at, depth) => {
+        if (++nodes > LIMITS.nodes || depth > LIMITS.depth) { problems.push(`${at}: TREE_LIMIT`); return; }
+        if (!plain(n) || typeof n.op !== 'string') { problems.push(`${at}: MALFORMED_NODE`); return; }
+        if (n.op === 'and' || n.op === 'or') {
+            if (!exactKeys(n, ['op', 'items']) || !Array.isArray(n.items) || n.items.length < 1 || n.items.length > LIMITS.children) { problems.push(`${at}: MALFORMED_NODE`); return; }
+            n.items.forEach((item, i) => visit(item, `${at}.items[${i}]`, depth + 1));
+            return;
+        }
+        if (n.op === 'not') {
+            if (!exactKeys(n, ['op', 'item'])) { problems.push(`${at}: MALFORMED_NODE`); return; }
+            visit(n.item, `${at}.item`, depth + 1);
+            return;
+        }
+        if (n.op === 'host_stars') {
+            const ok = exactKeys(n, ['op', 'target', 'stars', 'mode']) && getPalaceById(n.target)?.kind === 'function' && ['includes', 'exact'].includes(n.mode)
+                && Array.isArray(n.stars) && n.stars.length <= 14 && (n.mode === 'exact' || n.stars.length >= 1) && new Set(n.stars).size === n.stars.length
+                && n.stars.every((id) => typeof id === 'string' && getStarById(id)?.category === 'chinh_tinh');
+            if (!ok) problems.push(`${at}: INVALID_LEAF`);
+            return;
+        }
+        const checked = validateInternalCondition({
+            schemaVersion: 'b3.internal-condition/1', conditionId: 'candidate-leaf',
+            profile: { sourceId: 'semantic-condition', editionId: 'v1', schoolId: null }, evidenceRefs: [], expression: n
+        });
+        if (!checked.ok) problems.push(`${at}: INVALID_LEAF`);
+        else if (checked.unsupported.some((u) => !u.startsWith('UNRESOLVED_'))) problems.push(`${at}: UNKNOWN_OPERATOR`);
+    };
+    visit(root, '$', 1);
+    return problems;
+}
+
+function locatorProblems(l, at) {
+    if (!exactKeys(l, LOCATOR_KEYS)) return [`${at}: keys must be exactly ${LOCATOR_KEYS.join(',')}`];
+    const out = [];
+    if (!isStr(l.file) || !LOCATOR_FILE.test(l.file) || l.file.split('/').some((s) => s === '.' || s === '..' || s === '')) out.push(`${at}: file must be a relative path under docs/knowledge/ without . or .. segments`);
+    if (l.entry !== null && !isStr(l.entry)) out.push(`${at}: entry must be a string or null`);
+    if (!Number.isInteger(l.line) || l.line < 1) out.push(`${at}: line must be a positive integer`);
+    if (typeof l.lfLineSha256 !== 'string' || !HEX64.test(l.lfLineSha256)) out.push(`${at}: lfLineSha256 must be 64 lowercase hex`);
+    if (!Number.isInteger(l.lineChars) || l.lineChars < 1) out.push(`${at}: lineChars must be a positive integer`);
+    if (!isStr(l.role)) out.push(`${at}: role required`);
+    return out;
+}
+
+function entryProblems(e, i, seen, retired) {
+    const at = `entries[${i}]`;
+    if (!exactKeys(e, ENTRY_KEYS)) return [`${at}: keys must be exactly ${ENTRY_KEYS.join(',')}`];
+    const out = [];
+    if (typeof e.entryId !== 'string' || !ENTRY_ID.test(e.entryId)) out.push(`${at}: entryId must be B3-DC-v1-nnn`);
+    else if (seen.has(e.entryId)) out.push(`${at}: duplicate entryId`);
+    else if (retired.has(e.entryId)) out.push(`${at}: entryId is retired and can never be reused`);
+    else seen.add(e.entryId);
+    if (typeof e.candidateId !== 'string' || !CANDIDATE_ID.test(e.candidateId)) out.push(`${at}: candidateId must be DE-Pn-nn`);
+    if (typeof e.palace !== 'string' || getPalaceById(e.palace)?.kind !== 'function') out.push(`${at}: palace must be a function palace id`);
+    if (!Array.isArray(e.locators) || e.locators.length < 1 || e.locators.length > MAX_LOCATORS) out.push(`${at}: locators must be 1..${MAX_LOCATORS}`);
+    else e.locators.forEach((l, k) => out.push(...locatorProblems(l, `${at}.locators[${k}]`)));
+    if (!exactKeys(e.sourceEdition, ['sourceId', 'editionId']) || !isStr(e.sourceEdition.sourceId) || !isStr(e.sourceEdition.editionId)) out.push(`${at}: sourceEdition must be {sourceId, editionId}`);
+    if (!isStr(e.sourceProfile)) out.push(`${at}: sourceProfile required`);
+    if (typeof e.confidence !== 'string' || !CONFIDENCE.test(e.confidence)) out.push(`${at}: confidence must be LOW, LOW-MEDIUM, MEDIUM, MEDIUM-HIGH or HIGH`);
+    if (!DECISION_CONDITIONS.includes(e.decisionCondition)) out.push(`${at}: decisionCondition must be ${DECISION_CONDITIONS.join('|')}`);
+    const s = e.sensitivity;
+    if (!exactKeys(s, ['level', 'codes']) || !SENSITIVITY_LEVELS.includes(s.level) || !Array.isArray(s.codes) || s.codes.length < 1 || s.codes.length > 8
+        || !s.codes.every((c) => typeof c === 'string' && SENSITIVITY_CODE.test(c)) || new Set(s.codes).size !== s.codes.length) {
+        out.push(`${at}: sensitivity must be {level: LOW|MEDIUM|HIGH, codes: 1..8 unique UPPER_CASE codes}`);
+    }
+    out.push(...treeProblems(e.condition).map((p) => `${at}.condition${p.slice(1)}`));
+    if (e.exclusion !== null) out.push(...treeProblems(e.exclusion).map((p) => `${at}.exclusion${p.slice(1)}`));
+    if (e.intensifier !== null) out.push(...treeProblems(e.intensifier).map((p) => `${at}.intensifier${p.slice(1)}`));
+    if (e.unresolvedBehaviour !== UNRESOLVED_BEHAVIOUR) out.push(`${at}: unresolvedBehaviour must be ${UNRESOLVED_BEHAVIOUR}`);
+    if (!Array.isArray(e.erratumRefs) || e.erratumRefs.length > 8 || !e.erratumRefs.every((r) => typeof r === 'string' && ERRATUM_ID.test(r)) || new Set(e.erratumRefs).size !== e.erratumRefs.length) {
+        out.push(`${at}: erratumRefs must be a list of E-n ids`);
+    }
+    const d = e.cohortDelta;
+    if (!exactKeys(d, DELTA_KEYS) || !DELTA_KEYS.every((k) => isCount(d[k]))) out.push(`${at}: cohortDelta needs non-negative integers ${DELTA_KEYS.join(',')}`);
+    else {
+        if (d.net !== d.positives - d.exclusionHits - d.unresolved) out.push(`${at}: cohortDelta.net must equal positives - exclusionHits - unresolved`);
+        if (d.intensifierHits > d.positives || (e.intensifier === null && d.intensifierHits !== 0)) out.push(`${at}: cohortDelta.intensifierHits must be 0 without an intensifier and at most positives`);
+        if (d.overlapWithEligible + d.gain !== d.net) out.push(`${at}: cohortDelta.overlapWithEligible + gain must equal net`);
+    }
+    if (!isStr(e.rollback)) out.push(`${at}: rollback required`);
+    if (typeof e.enabled !== 'boolean') out.push(`${at}: enabled must be a boolean`);
+    return out;
+}
+
+/**
+ * Structural validation of a candidate profile. Returns { ok, errors, profile } where profile is a deep-frozen
+ * plain-data copy (null when invalid). Any problem anywhere invalidates the whole profile.
+ */
+export function validateCandidateProfile(raw) {
+    let p;
+    try { p = snapshot(raw); } catch { return { ok: false, errors: ['profile must be bounded plain data (no accessors, Proxies, holes, symbols or cycles)'], profile: null }; }
+    if (!exactKeys(p, PROFILE_KEYS)) return { ok: false, errors: [`profile keys must be exactly ${PROFILE_KEYS.join(',')}`], profile: null };
+    const errors = [];
+    if (p.profileId !== CANDIDATE_PROFILE_ID) errors.push(`profileId must be ${CANDIDATE_PROFILE_ID}`);
+    if (p.version !== CANDIDATE_PROFILE_VERSION) errors.push(`version must be ${CANDIDATE_PROFILE_VERSION}`);
+    if (p.status !== CANDIDATE_STATUS) errors.push(`status must be ${CANDIDATE_STATUS} (a candidate profile is never approved)`);
+    if (!isStr(p.authority) || !p.authority.includes(AUTHORITY_MARKER) || !/not\b[^.]*\bapproval/i.test(p.authority) || !/publication or release grant/i.test(p.authority)) {
+        errors.push(`authority must state ${AUTHORITY_MARKER}, that it is not an approval and that it is not a publication or release grant`);
+    }
+    if (!isStr(p.researchRef)) errors.push('researchRef required');
+    const retired = new Set();
+    if (!Array.isArray(p.retiredEntryIds) || p.retiredEntryIds.length > MAX_ENTRIES || !p.retiredEntryIds.every((id) => typeof id === 'string' && ENTRY_ID.test(id)) || new Set(p.retiredEntryIds).size !== p.retiredEntryIds.length) {
+        errors.push('retiredEntryIds must be a unique list of B3-DC-v1-nnn ids');
+    } else p.retiredEntryIds.forEach((id) => retired.add(id));
+    if (!Array.isArray(p.entries) || p.entries.length > MAX_ENTRIES) errors.push(`entries must be an array of 0..${MAX_ENTRIES}`);
+    else {
+        const seen = new Set();
+        p.entries.forEach((e, i) => errors.push(...entryProblems(e, i, seen, retired)));
+    }
+    return errors.length ? { ok: false, errors, profile: null } : { ok: true, errors: [], profile: deepFreeze(p) };
+}
+
+/** Validates a committed profile and requires every entry to default to enabled false. Throws otherwise. */
+export function assertCommittedProfile(raw) {
+    const v = validateCandidateProfile(raw);
+    if (!v.ok) throw new Error(`invalid committed candidate profile: ${v.errors.join('; ')}`);
+    if (v.profile.entries.some((e) => e.enabled !== false)) throw new Error('invalid committed candidate profile: every entry must default to enabled false');
+    return v.profile;
+}
+
+/** The committed profile, validated once and frozen. Throws at import if invalid or if any entry is enabled. */
+export const DEFAULT_CANDIDATE_PROFILE = assertCommittedProfile(committedProfile);
+
+/** Plain copy of `profile` in which exactly the listed entries are enabled (per-entry toggle). */
+export function withEnabledEntries(profile, entryIds) {
+    const ids = new Set(entryIds);
+    const copy = snapshot(profile);
+    for (const e of copy.entries) e.enabled = ids.has(e.entryId);
+    return copy;
+}
+
+const UNREADABLE = Symbol('unreadable');
+
+function evaluateEntry(entry, factsOf) {
+    const record = (result, reasons) => ({ entryId: entry.entryId, candidateId: entry.candidateId, palace: entry.palace, result, reasons: sortedUnique(reasons) });
+    if (entry.enabled !== true) return record('DISABLED', ['ENTRY_DISABLED']);
+    const facts = factsOf();
+    if (facts === UNREADABLE) return record('UNRESOLVED', ['CHART_UNREADABLE', 'FAIL_CLOSED']);
+    const c = evaluateSemanticCondition(entry.condition, facts);
+    if (c.status === NO_MATCH) return record('NO_MATCH', ['CONDITION_NOT_MET']);
+    if (c.status !== MATCH) return record('UNRESOLVED', ['CONDITION_UNRESOLVED', ...c.reasons.map((r) => `CONDITION_${r}`), 'FAIL_CLOSED']);
+    const matched = (reasons) => {
+        // The optional intensifier is evaluated only on a MATCH; it adds a reason code and never changes the result.
+        const hit = entry.intensifier !== null && evaluateSemanticCondition(entry.intensifier, facts).status === MATCH;
+        return record('MATCH', hit ? [...reasons, 'INTENSIFIER_PRESENT'] : reasons);
+    };
+    if (entry.exclusion === null) return matched(['CONDITION_MET']);
+    const x = evaluateSemanticCondition(entry.exclusion, facts);
+    if (x.status === MATCH) return record('EXCLUDED', ['CONDITION_MET', 'EXCLUSION_MET']);
+    if (x.status === NO_MATCH) return matched(['CONDITION_MET', 'EXCLUSION_NOT_MET']);
+    return record('UNRESOLVED', ['CONDITION_MET', 'EXCLUSION_UNRESOLVED', ...x.reasons.map((r) => `EXCLUSION_${r}`), 'FAIL_CLOSED']);
+}
+
+/**
+ * Evaluate the candidate profile on one normalized chart.
+ *
+ * @param {object} normalizedChart  normalizeChart() output, as the pipeline receives it
+ * @param {{ enabled?: boolean, profile?: object }} options
+ *        enabled must be an own enumerable data property exactly `true`; otherwise nothing is read or evaluated.
+ *        profile defaults to the committed profile; a supplied profile is validated and any problem fails closed
+ *        (ok false, no entries).
+ * @returns deep-frozen { enabled: false, gate } | { enabled: true, gate, profileId, version, status, authority, ok, errors,
+ *          entries: [{ entryId, candidateId, palace, result, reasons }] }
+ */
+export function evaluateDomainCandidates(normalizedChart, options = {}) {
+    if (ownValue(options, 'enabled') !== true) return Object.freeze({ enabled: false, gate: CANDIDATE_GATE });
+    let profile = DEFAULT_CANDIDATE_PROFILE;
+    const errors = [];
+    const d = Object.getOwnPropertyDescriptor(options, 'profile');
+    if (d) {
+        if (!Object.hasOwn(d, 'value')) errors.push('profile must be a data property');
+        else {
+            const v = validateCandidateProfile(d.value);
+            if (v.ok) profile = v.profile; else errors.push(...v.errors);
+        }
+    }
+    const out = {
+        enabled: true, gate: CANDIDATE_GATE, profileId: CANDIDATE_PROFILE_ID, version: CANDIDATE_PROFILE_VERSION, status: CANDIDATE_STATUS,
+        authority: profile.authority, ok: errors.length === 0, errors, entries: [] };
+    if (out.ok) {
+        let facts;
+        // A Proxy or a throwing getter in the chart must not escape: every enabled entry becomes UNRESOLVED.
+        const factsOf = () => {
+            if (facts === undefined) {
+                try { if (types.isProxy(normalizedChart)) throw new Error('proxy'); facts = factsForChart(normalizedChart); } catch { facts = UNREADABLE; }
+            }
+            return facts;
+        };
+        out.entries = profile.entries.map((e) => evaluateEntry(e, factsOf));
+    }
+    return deepFreeze(out);
+}

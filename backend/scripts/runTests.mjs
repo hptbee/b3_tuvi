@@ -32,6 +32,7 @@ export const unitTests = [
     'test/independentEligibility.test.mjs',
     'test/independentFormation.test.mjs',
     'test/calendarUtc7Oracle.test.mjs',
+    'test/lunisolarOracle.test.mjs',
     'test/semanticRegressionV2.test.mjs',
     'test/contradictionRegressionV2.test.mjs',
     'test/conditionalBoundariesV2.test.mjs',
@@ -68,7 +69,12 @@ export const unitTests = [
     'test/semanticHardeningV2.test.mjs',
     'test/provisionalProfile.test.mjs',
     'test/provisionalProfileAudit.test.mjs',
+    'test/candidateProfile.test.mjs',
+    'test/domainCandidateAgreement.test.mjs',
     'test/temporalStructure.test.mjs',
+    'test/timeContextV2.test.mjs',
+    'test/temporalEvidence.test.mjs',
+    'test/domainCandidateOracle.test.mjs',
     'test/shadowEvaluation.test.mjs',
     'test/shadowRelations.test.mjs',
     'test/shadowDifferential.test.mjs',
@@ -155,7 +161,8 @@ export const integrationTests = [
     'test/publicApiContract.test.mjs',
     'test/pcAcceptance.test.mjs',
     'test/logPrivacy.integration.test.mjs',
-    'test/backendHardening.test.mjs'
+    'test/backendHardening.test.mjs',
+    'test/domainCandidateSynthetic.test.mjs'
 ];
 
 const checks = [

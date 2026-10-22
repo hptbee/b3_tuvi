@@ -29,7 +29,7 @@ const lunar = solarToLunar(birth.day, birth.month, birth.year);
 const chart = normalizeChart({ input: {}, lunarInfo: lunar, tuviInfo: calculateTuVi(lunar.canIndex, lunar.chiIndex,
     lunar.lunarDay, lunar.lunarMonth, hourBranchIndex(birth.hour), birth.gender, lunar.isLeapMonth) });
 assert.equal(chart.ok, true);
-const forbiddenKeys = new Set(['claimId', 'locator', 'sourceEdition',
+const forbiddenKeys = new Set(['claimId', 'locator', 'sourceEdition', 'candidateId', 'entryId', 'domainCandidates',
     'internalProse', 'diagnostics', 'semanticShadow', 'hypotheticalApplicability', 'baselineEligible',
     'evaluatedConditions', 'unresolvedOperands', 'reasonCodes', 'readingId', 'qualifiers']);
 let responses = 0, routeProbes = 0, activationAttempts = 0, diagnosticRecords = 0, shadowRecords = 0, meaningsProbes = 0;
@@ -111,12 +111,13 @@ try {
         { semanticShadow: { enabled: true, mode: 'approved', claimId: claimIds[0] } },
         { shadowEvaluation: true, enabled: true, includeInternal: true },
         { diagnostics: { enabled: true, gate: 'internal-semantic-diagnostics/v1', scenarios } },
+        { domainCandidates: { enabled: true, gate: 'internal-domain-candidates/v1', profile: { entries: [{ enabled: true, evidence: secret }] } } },
         { semanticQualifiers: [{ activation: 'approved', evidence: secret }] },
         { profiles: { forged: { approval: { status: 'approved', ref: secret } } } },
         { claimIds, sourceReferences: [{ sourceId: secret, locator: secret }], internalProse: secret }
     ];
-    const query = `?enabled=true&includeInternal=true&semanticShadow=true&diagnosticToken=${secret}`;
-    const headers = { Authorization: `Bearer ${secret}`, 'x-semantic-shadow': 'true', 'x-diagnostics-gate': 'internal-semantic-diagnostics/v1' };
+    const query = `?enabled=true&includeInternal=true&semanticShadow=true&domainCandidates=true&diagnosticToken=${secret}`;
+    const headers = { Authorization: `Bearer ${secret}`, 'x-semantic-shadow': 'true', 'x-diagnostics-gate': 'internal-semantic-diagnostics/v1', 'x-domain-candidates-gate': 'internal-domain-candidates/v1' };
     diagnose();
     for (const extra of attempts) {
         assert.deepEqual(await post(analyze, { ...birth, ...extra }, query, headers), plainAnalysis);

@@ -1,0 +1,101 @@
+# Time Context V2 (internal, opt-in, additive)
+
+`createFortuneTimeContext` (`backend/src/time/timeContext.js`) keeps version `b3.fortune-time-context/1`. V2 only adds fields and one capability, and no existing field changed shape or meaning, so the version string is unchanged. The new `revision: 'time-context-v2-additive'` lets a consumer detect the additions. Nothing is wired to a route, `timeOverlay` or `/analyze`. Structure only: no prose, no fortune claim. `interpretation` is `null` and `publicFortune` is `false` on every capability.
+
+## Sections
+
+| Section | Content | Origin |
+| --- | --- | --- |
+| `natal` | lunar year, birth year stem and branch | existing normalized chart |
+| `view` | `year`, `date`, `lunarYear`, `yearStem`, `yearBranch`, `origin`, `timezone`, `nominalAge` | caller input; `lunarYear`/stem/branch from `solarToLunar` when a dated view is given |
+| `view.origin` | `not_available`, `caller_supplied`, `solarToLunar`, `caller_supplied_checked_against_solarToLunar` | |
+| `age` | `convention`, `nominalAge`, `origin`, `derivation` | projection of `conventions` and `provenance` |
+| `profiles` | `capabilities[id]` profile id (or `null`), `majorPeriod`, `minorPeriod` | projection of capability entries |
+| `structure.positions` | `{ capability, profile, branch, palaceId, functionId }` for SUPPORTED capabilities that have a palace | projection |
+| `provenance.capabilitySources` | per capability: registered locators and `sourceId`/`sourcePin` (ids and paths only) | static table `CAPABILITY_META` plus overlay |
+| `summary` | `supported` ids; `unresolved` as `{ id, status, reason }` | projection |
+
+The last five sections are computed in one place (`seal()`), purely from fields already present. No calculation is duplicated.
+
+## Capabilities
+
+| Id | Source of status | State |
+| --- | --- | --- |
+| `luu_thai_tue` (new) | `luuThaiTuePosition` (`temporalStructure.js`), repackaged | SUPPORTED when a dated view (or an explicit branch) fixes the year branch |
+| `dai_han_label` | `timeOverlay` | NOT_APPLIED (`NATAL_LABEL_IS_NOT_FORTUNE`) |
+| `dai_han_modern`, `tieu_han_modern` | `timeOverlay` | SUPPORTED only with an explicit period profile, age, gender and conventions |
+| `thien_duc`, `nguyet_duc` | `timeOverlay` | SUPPORTED with a view year branch |
+| `leap_month_fortune` | context | UNSUPPORTED_CONVENTION when the view date is in a leap month |
+| `tieu_han`, `luu_nien`, `luu_tinh`, `tu_hoa_han` | `timeOverlay` | BLOCKED_SOURCE (unchanged) |
+
+`luu_thai_tue` fields: `status`, `reason`, `profile` (`quanshu-ming-qing-year-branch-palace-v1`, kept on refusals), `branch`, `palaceId`, `functionId`, `interpretation: null`, `publicFortune: false`. Only the caller-supplied `view.date`, `view.yearBranch`, `view.timezone` and `conventions.yearBoundary` are forwarded to the pointer.
+
+## Statuses
+
+The V1 vocabulary is kept: SUPPORTED, NOT_APPLIED, INSUFFICIENT_INPUT, INVALID_INPUT, UNSUPPORTED_CONVENTION, BLOCKED_SOURCE, BLOCKED_APPROVAL. V2 adds **UNRESOLVED** (the input does not fix the answer; no position) for `luu_thai_tue`, `thien_duc` and `nguyet_duc` on ambiguous dates. Inside the context, `luu_thai_tue` follows the same gating as `thien_duc`: if the context gate closes the siblings (for example no timezone), a branch-only pointer closes with their status and reason (the standalone `luuThaiTuePosition` keeps TSV-05). `timeContextDiagnostics` gives `required: 'calendar_range_validation'` for `CONVERTER_RANGE_NOT_VALIDATED`. A per-capability change is one edit: a profile or locator in `CAPABILITY_META`, or the status mapping in `thaiTueCapability` / `summarize`.
+
+## Handling of edge cases (each tested in `backend/test/timeContextV2.test.mjs`)
+
+| Case | Result |
+| --- | --- |
+| view date outside 1200-01-31 .. 2199-12-31 | whole context INVALID_INPUT (`INVALID_VIEW_DATE`); pointer INVALID_INPUT, no branch |
+| bare `view.year` | pointer INSUFFICIENT_INPUT `CIVIL_YEAR_NOT_ACCEPTED` (a civil year straddles Tết); an explicit `yearBranch` is accepted |
+| view in the natal lunar year, or on the Tết/birth day | SUPPORTED; the pointer is the natal palace of the view branch |
+| view before the natal lunar year | INVALID_INPUT (`VIEW_DATE_BEFORE_NATAL_YEAR`, or `VIEW_YEAR_BEFORE_NATAL_YEAR` for a bare year) |
+| view date inside a leap month | pointer unchanged; `leap_month_fortune` stays UNSUPPORTED_CONVENTION |
+| `yearBranch` conflicting with the date | INVALID_INPUT (`CONFLICTING_VIEW_CAN_CHI`) |
+| timezone or yearBoundary missing or unsupported | UNSUPPORTED_CONVENTION (`TIMEZONE_UNSPECIFIED`, `UNSUPPORTED_TIMEZONE`, `YEAR_BOUNDARY_UNSPECIFIED`, `UNSUPPORTED_YEAR_BOUNDARY`); no branch is derived |
+
+## Still blocked
+
+Classical Đại hạn, Tiểu hạn, lưu Tứ Hóa, lưu Lộc, lưu tinh, Nguyệt hạn, lưu niên (`luu_nien`) and any leap-month fortune. The Thái Tuế pointer rests on the 12 year-branch headings in both witnesses plus the Qing anchors ws2 L59 and L65; the worked example names no year (TSV-01, see [TEMPORAL_STRUCTURE_V1](TEMPORAL_STRUCTURE_V1.md)); Trung Châu is not applied. Public exposure needs a separate policy decision (E-A9-04).
+
+## Deliberate test changes
+
+- `derivedAge.test.mjs`, "default convention output is byte-identical": the hashes are unchanged. The test now projects the DTO back to its V1 shape before hashing, so it still proves that no V1 field changed.
+- `temporalStructure.test.mjs`, non-interference: the old assertions "context has no thai-tue key" and "nothing imports the module" became false by design. They now assert that the only importer is `time/timeContext.js` and that `luu_nien` stays blocked.
+- `temporalStructure.test.mjs`, Tết boundary and 2007/1985/1968 tests: 1968-01-29 is a North/South divergence date, so it is now UNRESOLVED; the next day (30 January) is Thân. The drift test also pins E-A9-03 and ws2 L59/L65.
+- `lunisolarOracle.test.mjs`, pointer sweep: Tết or eve dates that are window dates are now asserted UNRESOLVED instead of a branch.
+
+## luu_thai_tue evidence status
+
+Phase 2 adds `evidenceStatus` and `conventionReasons` (sorted codes) to every `luuThaiTuePosition` result and to the `luu_thai_tue` capability. The table follows [TEMPORAL_SOURCE_VALIDATION_V2](TEMPORAL_SOURCE_VALIDATION_V2.md) (TSV rows). The calendar ranges and window dates are the runtime constants in `backend/src/time/calendarEvidence.js`; `backend/test/temporalEvidence.test.mjs` cross-checks them against the oracle fixture lists. When several rows apply, the strongest wins: BLOCKED > UNRESOLVED > SUPPORTED_WITH_CONVENTION > SUPPORTED.
+
+| Case | Runtime `status` | `evidenceStatus` | `reason` / `conventionReasons` |
+| --- | --- | --- | --- |
+| explicit `yearBranch`, no date (TSV-05, 09) | SUPPORTED | SUPPORTED | none |
+| dated view 1976-01-01 to 2100-12-31 (TSV-07, 12) | SUPPORTED | SUPPORTED_WITH_CONVENTION | `YEAR_BOUNDARY_TET_VN_CONVENTION` |
+| 1968 to 1975 (TSV-13) | SUPPORTED | SUPPORTED_WITH_CONVENTION | adds `CALENDAR_NORTH_UTC7_1968_1975` |
+| 1900 to 1967 (TSV-14) | SUPPORTED | SUPPORTED_WITH_CONVENTION | adds `CALENDAR_PRE1968_CHINESE_MERIDIAN` |
+| 2101 to 2199 (TSV-15) | SUPPORTED | SUPPORTED_WITH_CONVENTION | adds `CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED` |
+| 1968-01-29, 1969-02-16 (TSV-13w) | UNRESOLVED | UNRESOLVED | `NORTH_SOUTH_CALENDAR_YEAR_DIVERGENCE`; no position |
+| 1903-01-28, 1935-02-03, 1965-02-01 (TSV-14w) | UNRESOLVED | UNRESOLVED | `UTC7_VS_HISTORICAL_MERIDIAN_YEAR_AMBIGUOUS` |
+| 1916-02-03, 1954-02-03, 2117-02-01, 2175-01-22, 2179-02-06, 2199-01-26 | UNRESOLVED | UNRESOLVED | `CALENDAR_NEAR_BOUNDARY` |
+| 1925-01-24 (TSV-14d) | UNRESOLVED | UNRESOLVED | `CONVERTER_TET_UNEXPLAINED` |
+| 1800-01-01 to 1899-12-31 (TSV-16) | UNRESOLVED | UNRESOLVED | `VIEW_DATE_OUTSIDE_CORE_ORACLE_RANGE` |
+| 1200-01-31 to 1799-12-31 (TSV-17) | BLOCKED_SOURCE | BLOCKED | `CONVERTER_RANGE_NOT_VALIDATED` |
+| bare `view.year` (TSV-06) | INVALID_INPUT in the pointer, INSUFFICIENT_INPUT in the context | BLOCKED | `CIVIL_YEAR_NOT_ACCEPTED` |
+| other `yearBoundary` (TSV-08); view before natal year (TSV-19) | UNSUPPORTED_CONVENTION / INVALID_INPUT | BLOCKED | existing codes |
+| missing view identity | INSUFFICIENT_INPUT | UNRESOLVED | `MISSING_VIEW_YEAR_IDENTITY` |
+
+`BLOCKED_SOURCE` was chosen for the pre-1800 range: INVALID_INPUT would call a date inside `TIME_CALENDAR_RANGE` malformed, and UNSUPPORTED_CONVENTION would blame a convention the caller did not choose. It is the time-context word for "no evidence". Window dates keep the range codes in `conventionReasons`. UNRESOLVED and BLOCKED results of the pointer never report a branch, palace or function, and its own `view.lunarYear` and `view.yearBranch` are null. In the context, the same holds for `view.lunarYear`, `view.yearStem`, `view.yearBranch` and `derived.viewLunarCalendar` when the date is classified UNRESOLVED or BLOCKED and the timezone and year boundary are supplied (see the year-keyed closure below). `view.year` (the civil year) and `view.date` are echoed as supplied.
+
+Bare civil year, deliberate exception to TSV-06: the standalone pointer returns INVALID_INPUT, but inside the context an INVALID_INPUT capability turns the whole DTO INVALID_INPUT, and a bare `view.year` is valid input for the other capabilities. The context therefore reports INSUFFICIENT_INPUT / `CIVIL_YEAR_NOT_ACCEPTED` with `evidenceStatus: BLOCKED`. This is the simpler correct option: aligning to INVALID_INPUT would invalidate unrelated capabilities.
+
+Natal-side codes are added to `conventionReasons` only where the normalized chart carries the fact:
+- `NATAL_LEAP_MONTH_CONVENTION` (TSV-11): `chart.lunar.isLeapMonth === true`; it concerns `functionId`.
+- `VIEW_PRECEDES_BIRTH_IN_NATAL_YEAR` (TSV-20): the view lunar date is earlier than the `chart.lunar` month, leap flag and day inside the natal lunar year.
+- `NATAL_DATE_IN_AMBIGUOUS_CALENDAR_WINDOW` (TSV-23): needs the solar birth date in `chart.input`.
+- `NATAL_YEAR_TY_ROLLOVER_CONVENTION` (TSV-22): needs the `chart.input` solar date and `hour === 23`; an unknown hour is not guessed.
+
+Year-keyed closure (review finding M2). When a dated view (timezone and `lunar_new_year` supplied) classifies as UNRESOLVED or BLOCKED, the context applies it to the whole view, not only to `luu_thai_tue`:
+- `view.lunarYear`, `view.yearStem`, `view.yearBranch` are `null`, `view.origin` is `not_available`, and `derived.viewLunarCalendar` is `null`. Caller-supplied stem and branch are not kept and not compared against the converter's candidate year, because the ambiguity may be exactly which calendar they follow.
+- `thien_duc`, `nguyet_duc` and `luu_thai_tue` close with the date's status (`UNRESOLVED`, or `BLOCKED_SOURCE` before 1800) and reason. None is placed from the converter's year.
+- A derived age (`lunar_year_difference_plus_one`) also closes: it is the difference of lunar years, so it would inherit the ambiguity. `derived.age` is `null` and the window code is added to `reasons`. A caller-supplied age is the caller's fact and is not touched.
+- The context-level `status` is not changed by this closure (capability statuses and `summary.unresolved` carry it). A caller-supplied `yearBranch` with no date is unaffected.
+
+`summary` lists three groups: `supported` (unconditional only), `supportedWithConvention` (SUPPORTED runtime status whose `evidenceStatus` is SUPPORTED_WITH_CONVENTION, for example `luu_thai_tue` on any dated view) and `unresolved` (everything else).
+
+Time context: the `luu_thai_tue` capability carries both fields, `summary.evidence[id]` repeats them, and its `summary.unresolved` entry includes them. SUPPORTED with conventions is listed in `summary.supportedWithConvention`, not in `summary.supported`. Other capabilities do not carry these fields.
+
+TC-20 cites T1 p.268, which is not in the repository, so it cannot be drift-tested; only the matrix row text is. E-A9-03 and ws2 L59/L65 are now in `LUU_THAI_TUE_SOURCES` and pinned in `temporalStructure.test.mjs`.
