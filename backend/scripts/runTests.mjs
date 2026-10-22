@@ -108,6 +108,7 @@ export const unitTests = [
     'test/modernMajorBinding.test.mjs',
     'test/modernMajor.test.mjs',
     'test/classicalMajor.test.mjs',
+    'test/classicalDaiHanGolden.test.mjs',
     'test/modernMajorStemBinding.test.mjs',
     'test/modernMajorStem.test.mjs',
     'test/modernMajorMutagenBinding.test.mjs',
