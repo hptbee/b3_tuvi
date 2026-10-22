@@ -2,8 +2,9 @@
 // Source: docs/engineering/TEMPORAL_SOURCE_VALIDATION_V2.md rows TSV-12 .. TSV-17 (independent astronomical oracle).
 // V3 evidence (docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md, CONVERTER_AUDIT_V3.md): codes and windows unchanged.
 // 1925-01-24: the published Hong Kong Observatory table gives Tết 1925-01-24, against the converter's 01-25; the Vietnamese
-// date is still unlocated, so the window stays. Meridians: UTC+7 from 1968 and UTC+8 for 1929-1967 are pinned by the data
-// and supported by published sources (the China side); before 1929 the fit is weak. The South zone-7 question (1955-07 to
+// date is still unlocated, so the window stays. Meridians: UTC+7 from 1968 is strongly pinned by the data; UTC+8 for
+// 1929-1967 fits moderately, the Beijing-to-UTC+8 switch is only bracketed (1920-11..1933-07), and the China-side change
+// years are supported by published sources; before 1929 the fit is weak. The South zone-7 question (1955-07 to
 // 1959-12) changes no Tết, so it adds no year window.
 // Runtime constants only; the test cross-checks WINDOW_DATES against the oracle fixture lists. It never imports test files.
 // It does not convert dates and never changes the calendar: it only says how far the converter's year identity is trusted.

@@ -19,17 +19,47 @@
 // 4. Months 11 and 12 belong to the lunar year that ends at the next month 1; month 1 day 1 is Tet.
 // 5. Year branch: (lunarYear - 4) mod 12 over Ti, Suu, ... (sexagenary arithmetic, not a table).
 //
-// Precision and NEAR_BOUNDARY margins (justified in docs/engineering/TEMPORAL_SOURCE_VALIDATION_V2.md section 6):
-// NEW_MOON_MARGIN_MIN = 10: Meeus ch. 49 error (well under 1 min) + Delta T fit error 1900-2025 (under
-//   10 s) + Delta T extrapolation to 2100 (a few minutes at most); the measured maximum deviation from the
-//   24 published AstroPixels instants is checked in the test (must stay at or under 2 min).
-// TERM_MARGIN_MIN = 30: twice the 0.01 degree (about 15 min) accuracy of the ch. 25 low-accuracy sun.
+// Precision and NEAR_BOUNDARY margins. Version 2 used a flat 10 min (new moons) and 30 min (principal terms),
+// justified a priori in docs/engineering/TEMPORAL_SOURCE_VALIDATION_V2.md section 6. Version 3 measures the error
+// against an independent published ephemeris (JPL DE441 via Horizons; fixtures/publishedNewMoons.mjs, test
+// publishedNewMoons.test.mjs) and derives the margins in docs/engineering/calendar/ORACLE_V3.md section 3:
+// - New moons, ch. 49 vs DE441 in dynamical time: max 0.20 min over 367 new moons 1801-2199. Bound used: 0.5 min.
+// - Delta T, Espenak & Meeus 2006 vs the Horizons (observed) values 1801-2025: max 4.9 s. Bound used: 8 s
+//   (adds 3 sigma of the observed Delta T, at most 3 s after 1800).
+// - Delta T after 2025 is a prediction: Huber (2000) standard error (NASA GSFC, calibration year 2005), 3 sigma.
+// - newMoonMarginMinutes(year) = max(1, 0.5 + 8 s) = 1 min up to 2025; after 2025 max(10, 0.5 + (8 s + 3 sigma)),
+//   which stays at 10 min up to 2199 (3 sigma is 7.1 min in 2199). The flat 10 min is kept where Delta T is predicted.
+// - Principal terms, ch. 25 vs DE441: max 10.3 min over 141 terms (bias: the oracle is early by up to 10 min).
+//   2 x 10.3 + 3 sigma Delta T (7.1 min in 2199) = 27.7 min, under the 30 min kept (TERM_MARGIN_MIN).
 // An event closer than its margin to a local midnight is "near"; a year whose Tet or leap month changes
 // when any single near event is moved to the other side of midnight is NEAR_BOUNDARY and is never asserted.
 
-export const ORACLE_ID = 'independent-lunisolar-meeus/1';
+export const ORACLE_ID = 'independent-lunisolar-meeus/2';
+/** Version 2 flat new-moon margin; also the floor where Delta T is predicted (after LAST_OBSERVED_DELTA_T_YEAR). */
 export const NEW_MOON_MARGIN_MIN = 10;
 export const TERM_MARGIN_MIN = 30;
+export const LAST_OBSERVED_DELTA_T_YEAR = 2025;
+/** Bound on |Meeus ch. 49 - DE441| (dynamical time), minutes. Measured maximum 0.20 (publishedNewMoons.test.mjs). */
+export const NEW_MOON_EPHEMERIS_BOUND_MIN = 0.5;
+/** Bound on the oracle's Delta T error where Delta T is observed (1800-2025), seconds. Measured maximum 4.9 s. */
+export const OBSERVED_DELTA_T_BOUND_S = 8;
+export const OBSERVED_NEW_MOON_MARGIN_FLOOR_MIN = 1;
+/** Huber (2000) standard error of a predicted Delta T, seconds (NASA GSFC "Uncertainty in Delta T"; N from 2005). */
+export function predictedDeltaTSigmaSeconds(year) {
+    const n = year - 2005;
+    if (n <= 0) return 0;
+    return 365.25 * n * Math.sqrt((n * 0.058 / 3) * (1 + n / 2500)) / 1000;
+}
+/** NEAR_BOUNDARY margin (minutes) for a new moon in the given Gregorian year (version 3). */
+export function newMoonMarginMinutes(year) {
+    if (year <= LAST_OBSERVED_DELTA_T_YEAR) return Math.max(OBSERVED_NEW_MOON_MARGIN_FLOOR_MIN, NEW_MOON_EPHEMERIS_BOUND_MIN + OBSERVED_DELTA_T_BOUND_S / 60);
+    return Math.max(NEW_MOON_MARGIN_MIN, NEW_MOON_EPHEMERIS_BOUND_MIN + (OBSERVED_DELTA_T_BOUND_S + 3 * predictedDeltaTSigmaSeconds(year)) / 60);
+}
+/** Margin sets: 'v3' (default, measured) and 'v2' (flat 10 / 30 min, kept to re-derive the version 2 lists). */
+export const MARGINS = Object.freeze({
+    v2: Object.freeze({ newMoon: () => NEW_MOON_MARGIN_MIN, term: () => TERM_MARGIN_MIN }),
+    v3: Object.freeze({ newMoon: newMoonMarginMinutes, term: () => TERM_MARGIN_MIN })
+});
 export const VN_OFFSET_HOURS = 7;
 export const BRANCHES = ['Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
 export const yearBranch = lunarYear => BRANCHES[(((lunarYear - 4) % 12) + 12) % 12];
@@ -241,9 +271,12 @@ function assemble(events, offset, override = null) {
  * alternatives, causes, months: [{ start, month, leap, nearStart }] }. `nearStart` marks a month whose new moon is
  * within NEW_MOON_MARGIN_MIN of local midnight (its start day is not asserted).
  */
-export function buildCalendar(firstYear, lastYear, { offset = VN_OFFSET_HOURS, events = computeEvents(firstYear, lastYear) } = {}) {
+export function buildCalendar(firstYear, lastYear, { offset = VN_OFFSET_HOURS, events = computeEvents(firstYear, lastYear), margins = 'v3' } = {}) {
     const nominal = assemble(events, offset);
-    const isNear = ev => minutesFromMidnight(ev.ut, offset) < (ev.kind === 'new_moon' ? NEW_MOON_MARGIN_MIN : TERM_MARGIN_MIN);
+    const M = MARGINS[margins];
+    if (!M) throw new RangeError(`unknown margin set ${margins}`);
+    const marginOf = ev => (ev.kind === 'new_moon' ? M.newMoon : M.term)(Math.floor(decimalYearOfJd(ev.ut)));
+    const isNear = ev => minutesFromMidnight(ev.ut, offset) < marginOf(ev);
     const near = [...events.newMoons, ...events.terms].filter(isNear);
     const variants = near.map(ev => {
         const local = ev.ut + 0.5 + hoursAt(offset, ev.ut) / 24, d = Math.floor(local);
@@ -266,7 +299,7 @@ export function buildCalendar(firstYear, lastYear, { offset = VN_OFFSET_HOURS, e
             alternatives: { tet: [...tetAlt].map(t => (t === null ? null : isoOf(t))), leapMonth: [...leapAlt] }, causes,
             months: n.months.map(m => ({ start: m.start, month: m.month, leap: m.leap, nearStart: isNear(m.ev), newMoonUt: jdToIsoMinute(m.ev.ut) })) });
     }
-    return { oracle: ORACLE_ID, offset: typeof offset === 'function' ? 'model' : offset, years, nearEventCount: near.length };
+    return { oracle: ORACLE_ID, margins, offset: typeof offset === 'function' ? 'model' : offset, years, nearEventCount: near.length };
 }
 
 export function jdToIsoMinute(jdUt) {
@@ -283,6 +316,10 @@ const PRE_1900_DAY = 'PRE_1900_HISTORICAL_CALENDAR: the converter starts this mo
     + 'astronomical rule although the oracle new moon is 15:30-16:02 UT, 14-30 min before Beijing local midnight and outside '
     + 'the 10 min margin. Consistent with the converter reproducing a Qing-era published calendar computed with a pre-modern '
     + 'ephemeris or time scale (hypothesis; no historical calendar table is in the repository). Month level only: Tet agrees.';
+const PRE_1900_DAY_V3 = 'PRE_1900_HISTORICAL_CALENDAR: the converter starts this month one civil day later than the '
+    + 'astronomical rule; the new moon is 3-10 min before Beijing local midnight. Exposed by the version 3 margin (1 min up to '
+    + '2025); the JPL DE441 instant (publishedNewMoons.mjs) puts it 3.2-10.0 min before Beijing midnight as well, so the '
+    + 'astronomical day is settled and the difference is the converter\'s. Same hypothesis as the 14-30 min rows.';
 const PRE_1900_LEAP = 'PRE_1900_HISTORICAL_CALENDAR: the converter places the leap month one month away from the first '
     + 'month without a principal term computed with modern solar longitudes. Same hypothesis as the month-start rows '
     + '(historical Qing-era computation); not resolvable from repository sources. Tet of the year agrees.';
@@ -294,7 +331,8 @@ export const DIVERGENCES = Object.freeze([
     { kind: 'tet', date: '1925-01-24', oracle: '1925-01-24', converter: '1925-01-25',
         reason: 'CONVERTER_TET_UNEXPLAINED: oracle new moon 1925-01-24 14:45 UT is 21:45 at UTC+7, 22:31 Beijing local time and 22:45 at UTC+8, '
             + '75-135 min before local midnight at every candidate meridian, far outside the margin. The converter puts Tet on 1925-01-25 '
-            + '(1925-01-24 = Giap Ti 30/12). No meridian explains it; cause unknown (table data or a historical calendar irregularity).' },
+            + '(1925-01-24 = Giap Ti 30/12). No meridian explains it; cause unknown (table data or a historical calendar irregularity). '
+            + 'Version 3: the JPL DE441 instant (14:45 UT, observed Delta T) and the AstroPixels table (14:45 GMT) give the same day.' },
     { kind: 'month_start', date: '1925-01-24', oracle: '1', converter: '30/12', reason: 'Same event as the 1925 Tet divergence (month 1 of At Suu); counted once in the Tet totals.' },
     { kind: 'leap', date: '1803', oracle: 2, converter: 1, reason: PRE_1900_LEAP },
     { kind: 'leap', date: '1805', oracle: 7, converter: 8, nearBoundary: true,
@@ -303,12 +341,52 @@ export const DIVERGENCES = Object.freeze([
     { kind: 'leap', date: '1811', oracle: 3, converter: 2, reason: PRE_1900_LEAP },
     ...[['1801-03-14', '15:30'], ['1803-02-22', 'leap'], ['1803-03-23', 'leap'], ['1804-05-09', '15:58'], ['1810-01-05', '15:42'],
         ['1811-03-24', 'leap'], ['1811-04-23', 'leap'], ['1817-10-10', '16:02'], ['1820-12-05', '16:02'], ['1849-09-16', '16:02'],
-        ['1856-11-27', '16:02'], ['1880-11-02', '15:55']]
+        ['1856-11-27', '16:02'], ['1880-11-02', '15:55'],
+        // Version 3 (margin 1 min up to 2025): 1808 is no longer NEAR_BOUNDARY, so its month starts are asserted; and six
+        // month starts with the new moon 3-10 min before Beijing midnight are no longer skipped.
+        ['1808-06-24', 'leap'], ['1808-07-23', 'leap'], ['1813-04-30', 'v3 16:11'], ['1823-05-10', 'v3 16:09'],
+        ['1842-11-02', 'v3 16:08'], ['1861-11-02', 'v3 16:04'], ['1869-05-11', 'v3 16:07'], ['1887-03-24', 'v3 16:10']]
         .map(([date, note]) => ({ kind: 'month_start', date, reason: note === 'leap'
-            ? `Month numbering follows the leap-month divergence of ${date.slice(0, 4)}. ${PRE_1900_LEAP}` : `New moon ${note} UT. ${PRE_1900_DAY}` }))
+            ? `Month numbering follows the leap-month divergence of ${date.slice(0, 4)}. ${PRE_1900_LEAP}`
+            : note.startsWith('v3 ') ? `New moon ${note.slice(3)} UT. ${PRE_1900_DAY_V3}` : `New moon ${note} UT. ${PRE_1900_DAY}` }))
 ].map(Object.freeze));
 
-/** Years whose Tet or leap month changes when one event within its margin is moved across local midnight (H-MER). */
+/**
+ * Version 3 NEAR_BOUNDARY list (measured margins: newMoonMarginMinutes, TERM_MARGIN_MIN). Years whose Tet or leap month
+ * changes when one event within its margin is moved across local midnight (H-MER). Compared with version 2 below,
+ * 1808, 1893, 1896, 1916 and 1954 left the list: their causes are 1.8-9.1 min from midnight, beyond the 1 min margin,
+ * and the DE441 instants confirm the oracle's side (ORACLE_V3.md section 4). Every other year is unchanged.
+ */
+export const NEAR_BOUNDARY_YEARS_V3 = Object.freeze([
+    { lunarYear: 1805, tet: '1805-01-31', leapMonth: 7, nearTet: false, nearLeap: true, alternatives: { tet: [], leapMonth: [6] },
+        causes: ['zhongqi 150 1805-08-23T15:58Z (16.8 min)'], converterTet: '1805-01-31', converterLeap: 8 },
+    { lunarYear: 1822, tet: '1822-01-23', leapMonth: 3, nearTet: false, nearLeap: true, alternatives: { tet: [], leapMonth: [2] },
+        causes: ['new_moon 1822-04-21T16:15Z (0.8 min)'], converterTet: '1822-01-23', converterLeap: 3 },
+    { lunarYear: 1889, tet: '1889-01-31', leapMonth: null, nearTet: false, nearLeap: true, alternatives: { tet: [], leapMonth: [12] },
+        causes: ['zhongqi 330 1890-02-18T16:01Z (13.7 min)'], converterTet: '1889-01-31', converterLeap: null },
+    { lunarYear: 1890, tet: '1890-01-21', leapMonth: 2, nearTet: true, nearLeap: true, alternatives: { tet: ['1890-02-19'], leapMonth: [null] },
+        causes: ['zhongqi 330 1890-02-18T16:01Z (13.7 min)'], converterTet: '1890-01-21', converterLeap: 2 },
+    { lunarYear: 1917, tet: '1917-01-23', leapMonth: 3, nearTet: false, nearLeap: true, alternatives: { tet: [], leapMonth: [2] },
+        causes: ['zhongqi 30 1917-04-20T16:11Z (3.8 min)'], converterTet: '1917-01-23', converterLeap: 2 },
+    { lunarYear: 1922, tet: '1922-01-28', leapMonth: 6, nearTet: false, nearLeap: true, alternatives: { tet: [], leapMonth: [5] },
+        causes: ['zhongqi 120 1922-07-23T16:12Z (2.2 min)'], converterTet: '1922-01-28', converterLeap: 5 },
+    { lunarYear: 2117, tet: '2117-02-02', leapMonth: null, nearTet: true, nearLeap: false, alternatives: { tet: ['2117-02-01'], leapMonth: [] },
+        causes: ['new_moon 2117-02-01T17:10Z (9.6 min)'], converterTet: '2117-02-02', converterLeap: null },
+    { lunarYear: 2175, tet: '2175-01-22', leapMonth: 3, nearTet: true, nearLeap: false, alternatives: { tet: ['2175-01-23'], leapMonth: [] },
+        causes: ['new_moon 2175-01-22T17:00Z (0.4 min)'], converterTet: '2175-01-22', converterLeap: 3 },
+    { lunarYear: 2179, tet: '2179-02-07', leapMonth: null, nearTet: true, nearLeap: false, alternatives: { tet: ['2179-02-06'], leapMonth: [] },
+        causes: ['new_moon 2179-02-06T17:05Z (4.6 min)'], converterTet: '2179-02-07', converterLeap: null },
+    { lunarYear: 2183, tet: '2183-01-24', leapMonth: 4, nearTet: false, nearLeap: true, alternatives: { tet: [], leapMonth: [3] },
+        causes: ['new_moon 2183-05-21T17:06Z (6.3 min)'], converterTet: '2183-01-24', converterLeap: 4 },
+    { lunarYear: 2199, tet: '2199-01-26', leapMonth: 6, nearTet: true, nearLeap: false, alternatives: { tet: ['2199-01-27'], leapMonth: [] },
+        causes: ['new_moon 2199-01-26T16:58Z (2.1 min)'], converterTet: '2199-01-26', converterLeap: 6 }
+].map(Object.freeze));
+
+/**
+ * Version 2 NEAR_BOUNDARY list (flat 10 / 30 min margins, MARGINS.v2). Kept unchanged because the runtime window
+ * constant (backend/src/time/calendarEvidence.js WINDOW_DATES) is cross-checked against it by temporalEvidence.test.mjs.
+ * Superseded by NEAR_BOUNDARY_YEARS_V3; the migration (dropping the 1916-02-03 and 1954-02-03 windows) is the Lead's.
+ */
 export const NEAR_BOUNDARY_YEARS = Object.freeze([
     { lunarYear: 1805, tet: '1805-01-31', leapMonth: 7, nearTet: false, nearLeap: true, alternatives: { tet: [], leapMonth: [6] },
         causes: ['zhongqi 150 1805-08-23T15:58Z (16.8 min)'], converterTet: '1805-01-31', converterLeap: 8 },

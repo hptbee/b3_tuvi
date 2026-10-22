@@ -18,7 +18,7 @@ function isRealSolarDate(day, month, year) {
 
 /**
  * A converter result the chart engine can use: integer lunar day 1-30, month 1-12, year > 0.
- * The converter's tables are damaged before 1800 (CONVERTER_AUDIT_V3 CA-9/CA-10): about 6,000 civil days come back
+ * The converter's tables are damaged before 1800 (CONVERTER_AUDIT_V3 CA-11/CA-12): about 6,000 civil days come back
  * with a missing day, a month 13-15 or a day 31-59. Those are refused like an out-of-range date; every in-range
  * well-formed result passes unchanged, so no valid chart changes.
  */
