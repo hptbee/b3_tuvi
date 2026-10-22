@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { REQUIRED_JOBS } from './ci-gate.mjs';
+
+// Structural guards for ci.yml without a YAML dependency: the file is regular enough to read by top-level keys.
+const text = readFileSync(new URL('../workflows/ci.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+const jobsBlock = text.slice(text.indexOf('\njobs:\n'));
+const jobNames = [...jobsBlock.matchAll(/^  ([a-z][a-z0-9-]*):\n/gm)].map(m => m[1]);
+const jobBody = name => {
+    const start = jobsBlock.indexOf(`\n  ${name}:\n`);
+    const next = jobNames.map(n => jobsBlock.indexOf(`\n  ${n}:\n`, start + 1)).filter(i => i > start).sort((a, b) => a - b)[0];
+    return jobsBlock.slice(start, next ?? undefined);
+};
+
+test('triggers: PRs, main pushes and manual dispatch only (no duplicate branch push)', () => {
+    const on = text.slice(text.indexOf('\non:\n'), text.indexOf('\npermissions:'));
+    assert.match(on, /push:\n    branches: \[main\]/);
+    assert.match(on, /\n  pull_request:\n/);
+    assert.match(on, /\n  workflow_dispatch:\n/);
+    assert.doesNotMatch(on, /pull_request_target/);
+});
+
+test('permissions stay read-only and no secrets are referenced', () => {
+    assert.match(text, /\npermissions:\n  contents: read\n/);
+    assert.doesNotMatch(text, /secrets\./);
+    assert.doesNotMatch(text, /pull_request_target/);
+});
+
+test('concurrency cancels superseded PR runs only, grouped per PR', () => {
+    const block = text.slice(text.indexOf('\nconcurrency:\n'), text.indexOf('\njobs:'));
+    assert.match(block, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
+    assert.match(block, /format\('pr-\{0\}', github\.event\.pull_request\.number\)/);
+    assert.match(block, /github\.sha/);      // push/main runs are keyed by commit, never cancelled
+    assert.match(block, /github\.run_id/);   // every manual dispatch is its own group
+});
+
+test('ci-gate always runs and needs every other job', () => {
+    const gate = jobBody('ci-gate');
+    assert.match(gate, /if: always\(\)/);
+    const needs = gate.match(/needs: \[([^\]]+)\]/)[1].split(',').map(s => s.trim());
+    assert.deepEqual(needs.sort(), jobNames.filter(n => n !== 'ci-gate').sort());
+    assert.deepEqual(Object.keys(REQUIRED_JOBS).sort(), needs.sort(), 'gate script and workflow list the same jobs');
+});
+
+test('unconditional jobs have no if: research, docs, e2e, scope', () => {
+    for (const name of ['scope', 'docs', 'research', 'e2e']) assert.doesNotMatch(jobBody(name), /\n    if:/, name);
+});
+
+test('conditional jobs are gated on scope outputs that the gate also knows', () => {
+    for (const name of ['backend', 'frontend', 'images']) {
+        assert.match(jobBody(name), new RegExp(`if: needs\.scope\.outputs\.${name} == 'true'`), name);
+        assert.match(jobBody(name), /needs: scope/, name);
+        assert.equal(REQUIRED_JOBS[name], name);
+    }
+});
+
+test('scope job runs the routing tests before selecting and passes through its outputs', () => {
+    const scope = jobBody('scope');
+    assert.match(scope, /ci-scope\.test\.mjs/);
+    assert.match(scope, /ci-gate\.test\.mjs/);
+    assert.match(scope, /ci-workflow\.test\.mjs/);
+    for (const out of ['docs_os', 'backend', 'backend_os', 'frontend', 'images']) assert.match(scope, new RegExp(`\n      ${out}: `), out);
+});
+
+test('research keeps full history and its mandatory steps; browser E2E keeps its existing routing', () => {
+    const research = jobBody('research');
+    assert.match(research, /fetch-depth: 0/);
+    assert.match(research, /validate-research\.mjs/);
+    assert.match(research, /freeze-research\.mjs --check/);
+    const e2e = jobBody('e2e');
+    assert.match(e2e, /browser-test-scope\.test\.mjs/);
+    assert.match(e2e, /playwright install --with-deps chromium/);
+    assert.match(e2e, /steps\.browser_scope\.outputs\.run_browser == 'true'/);
+});
+
+test('image security and log-privacy gates are intact', () => {
+    const images = jobBody('images');
+    for (const needle of ['Image contracts', 'runs as root', 'Container logs contain no sentinel birth inputs', 'SMOKE_REQUIRE_LOGS']) {
+        assert.ok(images.includes(needle), needle);
+    }
+});
