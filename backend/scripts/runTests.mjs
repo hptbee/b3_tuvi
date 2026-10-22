@@ -39,6 +39,7 @@ export const unitTests = [
     'test/calendarProfilesSegments.test.mjs',
     'test/calendarProfilesVariants.test.mjs',
     'test/b3Calendar.test.mjs',
+    'test/b3CalendarOracle.test.mjs',
     'test/calendarTableDecode.test.mjs',
     'test/semanticRegressionV2.test.mjs',
     'test/contradictionRegressionV2.test.mjs',
