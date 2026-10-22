@@ -55,6 +55,67 @@ for (const target of [
 
 const chartUrl = '/la-so?day=15&month=6&year=1990&hour=8&gender=1';
 
+test('a date-only shared link requires confirmation of missing birth details', async ({ page }) => {
+  const requests = [];
+  page.on('request', request => { if (request.url().endsWith('/api/charts/generate')) requests.push(request.postDataJSON()); });
+  await page.goto('/la-so?day=15&month=6&year=1990');
+  await expect(page.getByRole('alert')).toContainText(/giờ sinh|giới tính/);
+  await expect(page.locator('.palace-box')).toHaveCount(0);
+  expect(requests).toEqual([]);
+  await page.getByRole('combobox', { name: 'Giờ sinh', exact: true }).selectOption('23');
+  await page.getByRole('combobox', { name: 'Giới tính', exact: true }).selectOption('-1');
+  await page.getByRole('button', { name: 'Lập Lá Số', exact: true }).click();
+  await expect(page.locator('.palace-box')).toHaveCount(12);
+  expect(requests.at(-1)).toEqual({ name: '', day: 15, month: 6, year: 1990, hour: 23, gender: -1 });
+});
+
+test('an explicit lunar link is not silently interpreted as a Gregorian date', async ({ page }) => {
+  const requests = [];
+  page.on('request', request => { if (request.url().endsWith('/api/charts/generate')) requests.push(request.postDataJSON()); });
+  await page.goto(`${chartUrl}&calendar=lunar&isLeapMonth=true`);
+  await expect(page.getByRole('alert')).toContainText(/âm lịch|chưa hỗ trợ/);
+  expect(requests).toEqual([]);
+  await expect(page.locator('.palace-box')).toHaveCount(0);
+  // A user must explicitly confirm a Gregorian date; the UI performs no conversion.
+  await page.getByPlaceholder('Ngày dương').fill('16');
+  await page.getByRole('button', { name: 'Lập Lá Số', exact: true }).click();
+  await expect(page.locator('.palace-box')).toHaveCount(12);
+  expect(requests.at(-1)).toEqual({ name: '', day: 16, month: 6, year: 1990, hour: 8, gender: 1 });
+  expect(new URL(page.url()).searchParams.has('calendar')).toBe(false);
+  expect(new URL(page.url()).searchParams.has('isLeapMonth')).toBe(false);
+});
+
+test('calendar date parts and late birth hour survive browser timezone and a failed request', async ({ browser }) => {
+  for (const timezoneId of ['Pacific/Honolulu', 'Pacific/Kiritimati']) {
+    const context = await browser.newContext({ baseURL: 'http://127.0.0.1:5173', timezoneId });
+    try {
+      const page = await context.newPage();
+      const requests = [];
+      let recover = false;
+      await page.route('**/api/charts/generate', route => {
+        requests.push(route.request().postDataJSON());
+        return recover ? route.continue() : route.fulfill({ status: 503, contentType: 'text/html', body: '<html>PRIVATE failure</html>' });
+      });
+      await page.goto('/la-so');
+      await page.getByPlaceholder('Ngày dương').fill('29');
+      await page.getByPlaceholder('Tháng dương').fill('2');
+      await page.getByPlaceholder('Năm dương').fill('2000');
+      await page.getByRole('combobox', { name: 'Giờ sinh', exact: true }).selectOption('23');
+      await page.getByRole('combobox', { name: 'Giới tính', exact: true }).selectOption('-1');
+      await page.getByRole('button', { name: 'Lập Lá Số', exact: true }).click();
+      await expect(page.getByRole('alert')).toContainText('Chưa tải được thông tin');
+      await expect(page.getByPlaceholder('Ngày dương')).toHaveValue('29');
+      await expect(page.getByRole('combobox', { name: 'Giờ sinh', exact: true })).toHaveValue('23');
+      await expect(page.locator('body')).not.toContainText('PRIVATE');
+      recover = true;
+      await page.getByRole('button', { name: 'Thử lại', exact: true }).click();
+      await expect(page.locator('.palace-box')).toHaveCount(12);
+      for (const request of requests) expect(request).toEqual({ name: '', day: 29, month: 2, year: 2000, hour: 23, gender: -1 });
+      await expect(page.locator('.center-info')).toContainText('29/2/2000');
+    } finally { await context.close(); }
+  }
+});
+
 test('invalid calendar date is explained and the corrected form succeeds', async ({ page }) => {
   await page.goto('/la-so?day=31&month=2&year=1990&hour=8&gender=1');
   await expect(page.getByRole('alert')).toContainText('Ngày sinh không tồn tại trong tháng đã chọn');

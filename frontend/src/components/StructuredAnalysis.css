@@ -26,6 +26,11 @@
 
 .evidence-time-tools { margin-top: var(--space-6); padding-top: var(--space-5); border-top: var(--border); }
 .evidence-tools-intro { max-width: var(--reading-max); color: var(--muted); }
+.view-year-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); margin-bottom: var(--space-2); }
+.view-year-controls label { margin: var(--space-3) 0 0; }
+.view-year-controls button { min-height: var(--target-min); max-width: 100%; }
+.view-year-controls :is(button, select):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.view-year-context { padding: var(--space-2) var(--space-3); border-left: 3px solid var(--accent); background: var(--accent-soft); overflow-wrap: anywhere; }
 
 /* Explicit-age placement tools (Tiểu hạn / Đại hạn profiles) */
 .modern-minor-panel { margin-top: var(--space-5); padding: var(--space-5); border: var(--border); border-radius: var(--radius-md); background: var(--surface-sunken); }

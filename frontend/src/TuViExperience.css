@@ -20,23 +20,34 @@
 /* Birth-input form specifics */
 .tuvi-birth-form .birth-validation { padding: var(--space-3) var(--space-4); border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent); border-left-width: 4px; border-radius: var(--radius-sm); background: var(--danger-soft); color: #6f2117; font-size: var(--text-small); line-height: 1.55; }
 .tuvi-birth-form [aria-invalid="true"] { border-color: var(--danger); }
+.birth-calendar-mode { padding: var(--space-3); border: var(--border); border-radius: var(--radius-sm); background: var(--surface-sunken); font-size: var(--text-meta); overflow-wrap: anywhere; }
+.birth-calendar-mode h3 { font-size: var(--text-meta); margin: 0 0 var(--space-2); }
+.birth-calendar-mode summary { min-height: var(--target-min); display: flex; align-items: center; cursor: pointer; color: var(--accent-strong); font-weight: 600; }
+.birth-calendar-mode details p { margin-bottom: var(--space-2); }
+.birth-defaults-note { margin-top: var(--space-3); padding: var(--space-3); border-left: 3px solid var(--accent); font-size: var(--text-meta); color: var(--ink-soft); }
+.birth-form-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.birth-form-actions .primary-button { flex: 1 1 12rem; }
+.birth-form-actions .secondary-button { min-height: var(--target-min); flex: 1 1 9rem; }
+.tuvi-birth-form .tuviform :is(input, select) { min-width: 0; max-width: 100%; }
+.birth-calendar-mode summary:focus-visible, .birth-validation:focus-visible, .error-message:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 /* Ready-chart birth summary (details/summary) */
 .birth-edit { border: var(--border); border-radius: var(--radius-md); background: var(--surface); }
-.birth-edit summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-4); min-height: 64px; padding: var(--space-3) var(--space-5); cursor: pointer; list-style: none; }
-.birth-edit summary::-webkit-details-marker { display: none; }
-.birth-edit summary > span:first-child { font-size: var(--text-micro); font-weight: 600; letter-spacing: var(--tracking-kicker); text-transform: uppercase; color: var(--accent); }
-.birth-edit summary strong { font-size: var(--text-body); font-weight: 600; font-variant-numeric: tabular-nums; }
+.birth-edit > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-4); min-height: 64px; padding: var(--space-3) var(--space-5); cursor: pointer; list-style: none; }
+.birth-edit > summary::-webkit-details-marker { display: none; }
+.birth-edit > summary > span:first-child { font-size: var(--text-micro); font-weight: 600; letter-spacing: var(--tracking-kicker); text-transform: uppercase; color: var(--accent); }
+.birth-edit > summary strong { font-size: var(--text-body); font-weight: 600; font-variant-numeric: tabular-nums; }
 .birth-edit-action { font-size: var(--text-meta); font-weight: 600; color: var(--accent-strong); text-decoration: underline; text-underline-offset: .3em; }
 .birth-edit-action::after { content: ' ▾'; text-decoration: none; display: inline-block; margin-left: .25em; transition: transform .15s ease; }
 .birth-edit[open] .birth-edit-action::after { transform: rotate(180deg); }
-.birth-edit[open] summary { border-bottom: var(--border); }
+.birth-edit[open] > summary { border-bottom: var(--border); }
 .birth-edit .form-container { border: 0; border-radius: 0 0 var(--radius-md) var(--radius-md); box-shadow: none; }
 @media (min-width: 900px) {
   .birth-edit .tuviform { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: var(--space-4) var(--space-5); }
   .birth-edit .tuviform > .birth-validation, .birth-edit .field-hint, .birth-edit .privacy-note { grid-column: 1 / -1; }
   .birth-edit .field-hint { margin-top: 0; }
-  .birth-edit .tuviform .primary-button { grid-column: 3; }
+  .birth-edit .birth-form-actions { grid-column: 1 / -1; justify-content: flex-end; }
+  .birth-edit .birth-form-actions button { flex: 0 1 auto; width: auto; }
   .birth-edit .privacy-note { text-align: right; }
 }
 
@@ -66,10 +77,11 @@
   .chart-scroll { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--space-2); scroll-padding-inline: var(--space-2); }
 }
 @media (max-width: 600px) {
+  .tuvi-birth-form .form-pair { grid-template-columns: minmax(0, 1fr); }
   .results-heading { flex-direction: column; align-items: flex-start; }
   .tuvi-flow-nav { margin-bottom: var(--space-4); }
   .tuvi-flow-nav a { flex: 1; justify-content: center; }
-  .birth-edit summary { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding: var(--space-3) var(--space-4); }
+  .birth-edit > summary { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding: var(--space-3) var(--space-4); }
   .chart-actions .secondary-button { flex: 1; }
 }
 

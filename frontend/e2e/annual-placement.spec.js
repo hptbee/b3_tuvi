@@ -24,7 +24,14 @@ test('maps accepted annual stars on the calculated chart and resets the year', a
   await expect(placements).toContainText(/Thiên Đức: chi Mão — cung/);
   await expect(placements).toContainText(/Nguyệt Đức: chi Ngọ — cung/);
   await expect(placements).not.toContainText('Thiên Đức: chi Dậu');
-  await year.selectOption('');
+  await expect(page.locator('.view-year-context')).toContainText('Đã đối chiếu theo chi năm xem: Ngọ');
+  await expect(page.locator('#view-year-help')).toContainText('không phải một năm dương lịch cụ thể');
+  const clear = page.getByRole('button', { name: 'Xóa chi năm xem', exact: true });
+  await clear.focus();
+  await page.keyboard.press('Enter');
+  await expect(year).toBeFocused();
+  await expect(year).toHaveValue('');
+  await expect(clear).toBeDisabled();
   await expect(placements).toContainText('Chọn chi năm xem');
   await expect(placements).not.toContainText('Nguyệt Đức: chi Ngọ');
 });
