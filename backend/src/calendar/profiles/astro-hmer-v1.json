@@ -9,7 +9,7 @@
   },
   "timeConvention": {
     "code": "H_MER",
-    "description": "Hypothesis H-MER of the oracle: 1800-01-01..1928-12-31 beijing_lmt; 1929-01-01..1967-12-31 utc_plus_8; 1968-01-01..2199-12-31 utc_plus_7. Change years 1929 (China UTC+8) and 1968 (North Vietnam UTC+7) are AI_RECALL: consistent with the converter data, not located in a repository source."
+    "description": "Oracle model H-MER: 1800-01-01..1928-12-31 beijing_lmt; 1929-01-01..1967-12-31 utc_plus_8; 1968-01-01..2199-12-31 utc_plus_7. Change years 1929 (China UTC+8) and 1968 (North Vietnam UTC+7) were AI_RECALL in V2; VN_HISTORICAL_CALENDAR_V3.md section 2 now locates them as SUPPORTED for China (1929) and for North Vietnam (1968). Vietnam following 1929 is PLAUSIBLE_UNLOCATED."
   },
   "provenance": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "kind": "AI_RECALL",
-      "ref": "Change years 1929 (China UTC+8) and 1968 (North Vietnam UTC+7) are AI_RECALL: consistent with the converter data, not located in a repository source."
+      "ref": "Hypothesis label kept from V2; the change years are located in V3, see VN_HISTORICAL_CALENDAR_V3.md section 2."
     }
   ],
   "evidenceStatus": [
@@ -26,13 +26,13 @@
       "from": "1900-01-01",
       "to": "1928-12-31",
       "status": "SUPPORTED_WITH_CONVENTION",
-      "note": "Beijing local mean time (7.7611 h east); hypothesis, AI_RECALL change year."
+      "note": "Beijing local mean time (7.7611 h east). Before 1914 China used apparent time: not modelled."
     },
     {
       "from": "1929-01-01",
       "to": "1967-12-31",
       "status": "SUPPORTED_WITH_CONVENTION",
-      "note": "UTC+8; hypothesis, AI_RECALL change years."
+      "note": "UTC+8; SUPPORTED for China, PLAUSIBLE_UNLOCATED for Vietnam (V3 section 2)."
     },
     {
       "from": "1968-01-01",
@@ -77,6 +77,10 @@
     "newMoonMarginMin": 10,
     "termMarginMin": 30,
     "nearEventCount": 138,
+    "rowRange": {
+      "from": "1900-01-01",
+      "to": "2100-12-31"
+    },
     "rowFormat": [
       "jdOfDay1",
       "lunarYear",

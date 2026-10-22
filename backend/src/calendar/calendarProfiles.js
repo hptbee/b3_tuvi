@@ -8,6 +8,7 @@
 // - Dates outside a profile's range, or near a month boundary the oracle does not assert, never yield a value.
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
+import { isUsableLunarDate } from '../engine/chartInput.js';
 import { solarToLunar } from '../engine/lunar.js';
 import { classifyViewDate } from '../time/calendarEvidence.js';
 
@@ -18,7 +19,9 @@ export const PROFILE_STATUS = Object.freeze({
     BLOCKED: 'BLOCKED',
     INVALID_INPUT: 'INVALID_INPUT'
 });
-export const PROVENANCE_KINDS = Object.freeze(['PUBLISHED_REFERENCE', 'PUBLISHED_ASTRONOMY', 'COMPUTED_ASTRONOMY', 'ENGINE_CONVENTION', 'AI_RECALL']);
+// PUBLISHED_SECONDARY (a paper, article or news report) is the sixth kind, added with the segmented profiles because
+// VN_HISTORICAL_CALENDAR_V3.md grades most Vietnamese evidence at that level.
+export const PROVENANCE_KINDS = Object.freeze(['PUBLISHED_REFERENCE', 'PUBLISHED_SECONDARY', 'PUBLISHED_ASTRONOMY', 'COMPUTED_ASTRONOMY', 'ENGINE_CONVENTION', 'AI_RECALL']);
 export const LEGACY_PROFILE_ID = 'legacy-hnd-tables-v1';
 export const TABLE_SCHEMA = 'calendar-profile-table/v1';
 
@@ -43,6 +46,11 @@ export function civilToJdn(year, month, day) {
 }
 const isoOf = (y, m, d) => `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 const jdOfIso = (iso) => { const [y, m, d] = iso.split('-').map(Number); return civilToJdn(y, m, d); };
+function isoNextDay(iso) {
+    let [y, m, d] = iso.split('-').map(Number);
+    if (++d > daysInMonth(y, m)) { d = 1; if (++m > 12) { m = 1; y++; } }
+    return isoOf(y, m, d);
+}
 
 function validateDate(input) {
     if (input === null || typeof input !== 'object' || Array.isArray(input)) return 'INPUT_NOT_AN_OBJECT';
@@ -77,7 +85,7 @@ const LEGACY_RECORD = deepFreeze({
         { from: '1800-01-01', to: '1899-12-31', status: 'UNRESOLVED', note: 'Outside the independent oracle core range (calendarEvidence VIEW_DATE_OUTSIDE_CORE_ORACLE_RANGE).' },
         { from: '1900-01-01', to: '2199-12-31', status: 'SUPPORTED_WITH_CONVENTION', note: 'Per calendarEvidence.classifyViewDate; window dates are UNRESOLVED.' }
     ],
-    unsupportedHandling: { outsideRange: 'BLOCKED', nearBoundary: 'status mirrors calendarEvidence; the engine value is still reported', invalidInput: 'INVALID_INPUT' },
+    unsupportedHandling: { outsideRange: 'BLOCKED', nearBoundary: 'status mirrors calendarEvidence; UNRESOLVED and BLOCKED dates carry lunar null (the engine value is not reported)', invalidInput: 'INVALID_INPUT' },
     dataSha256: null
 });
 
@@ -96,7 +104,26 @@ function validateTableFile(file, name) {
         if (!Array.isArray(row) || row.length !== 5 || !row.every(Number.isInteger) || row[0] <= previous) fail('rows not sorted integer tuples');
         previous = row[0];
     }
-    if (file.rows[0][0] > jdOfIso(file.range.from) || file.rows.at(-1)[0] <= jdOfIso(file.range.to)) fail('rows do not cover the range');
+    if (!file.segments) {
+        if (file.rows[0][0] > jdOfIso(file.range.from) || file.rows.at(-1)[0] <= jdOfIso(file.range.to)) fail('rows do not cover the range');
+        return;
+    }
+    // Segmented profile: contiguous segments covering the range, each with one source; rows must cover the TABLE segments.
+    if (!Array.isArray(file.segments) || !file.segments.length) fail('bad segments');
+    let expectFrom = file.range.from, tableFrom = null, tableTo = null;
+    for (const s of file.segments) {
+        if (s.from !== expectFrom || s.to < s.from) fail(`segment ${s.segmentId} is not contiguous`);
+        expectFrom = isoNextDay(s.to);
+        if (!['TABLE', 'CONVERTER', 'NONE'].includes(s.source)) fail(`segment ${s.segmentId} source`);
+        if (!Object.hasOwn(PROFILE_STATUS, s.status) || s.status === 'INVALID_INPUT') fail(`segment ${s.segmentId} status`);
+        if (!s.evidence?.level || !s.evidence?.doc || !Array.isArray(s.provenance) || !s.provenance.every((p) => PROVENANCE_KINDS.includes(p.kind) && typeof p.ref === 'string')) fail(`segment ${s.segmentId} evidence`);
+        if (!Array.isArray(s.windows) || !s.windows.every((w) => w.from >= s.from && w.to <= s.to && w.from <= w.to && w.status === 'UNRESOLVED' && typeof w.reason === 'string')) fail(`segment ${s.segmentId} windows`);
+        if (s.source === 'TABLE') { tableFrom ??= s.from; tableTo = s.to; }
+    }
+    if (isoNextDay(file.range.to) !== expectFrom) fail('segments do not end at the range end');
+    const out = file.unsupportedHandling?.outsideRange;
+    if (!(typeof out === 'string' || (out && typeof out === 'object'))) fail('outsideRange handling');
+    if (tableFrom && (file.rows[0][0] > jdOfIso(tableFrom) || file.rows.at(-1)[0] <= jdOfIso(tableTo))) fail('rows do not cover the TABLE segments');
 }
 
 function loadRegistry() {
@@ -148,40 +175,82 @@ export function lookupRaw(profileId, jd) {
 
 const result = (status, reason, profileId, lunar) => deepFreeze({ status, reason, profileId, lunar });
 
+/** Where a date falls outside `record.range`: the handling is a status string, or { before, after }. */
+function outsideStatus(record, iso) {
+    const h = record.unsupportedHandling?.outsideRange;
+    const side = iso < record.range.from ? 'before' : 'after';
+    const status = typeof h === 'string' ? h : h?.[side];
+    return status === 'UNRESOLVED' ? PROFILE_STATUS.UNRESOLVED : PROFILE_STATUS.BLOCKED;
+}
+
+/**
+ * Internal resolution shared by the public conversion and the impact report.
+ * Returns { status, reason, lunarFull | null, segmentId | null }. `lunarFull` is converter-shaped (canIndex / chiIndex)
+ * and is non-null only when the status carries a value (SUPPORTED, SUPPORTED_WITH_CONVENTION).
+ * Reasons: DATE_OUTSIDE_PROFILE_RANGE, the segment's window reasons, MONTH_START_NEAR_LOCAL_MIDNIGHT,
+ * MONTH_NUMBERING_DEPENDS_ON_NEAR_EVENT, or the segment's own reason (e.g. PLAUSIBLE_UNLOCATED).
+ */
+export function resolveDate(profileId, date) {
+    const record = typeof profileId === 'string' ? REGISTRY.records.get(profileId) : undefined;
+    if (!record) return { status: PROFILE_STATUS.INVALID_INPUT, reason: 'UNKNOWN_PROFILE', lunarFull: null, segmentId: null, valid: false };
+    const bad = validateDate(date);
+    if (bad) return { status: PROFILE_STATUS.INVALID_INPUT, reason: bad, lunarFull: null, segmentId: null, valid: false };
+    const iso = isoOf(date.year, date.month, date.day);
+    const withheld = (status, reason, segmentId = null) => ({ status, reason, lunarFull: null, segmentId, valid: true });
+    if (iso < record.range.from || iso > record.range.to) return withheld(outsideStatus(record, iso), 'DATE_OUTSIDE_PROFILE_RANGE');
+
+    if (record.kind === 'DELEGATE') {
+        const evidence = classifyViewDate(date);
+        const status = PROFILE_STATUS[evidence.evidence];
+        if (status === PROFILE_STATUS.UNRESOLVED || status === PROFILE_STATUS.BLOCKED) return withheld(status, evidence.reason);
+        const l = solarToLunar(date.day, date.month, date.year);
+        if (!isUsableLunarDate(l)) return withheld(PROFILE_STATUS.BLOCKED, 'CONVERTER_OUTPUT_MALFORMED');
+        return { status, reason: evidence.reason ?? 'ENGINE_CONVENTION', lunarFull: l, segmentId: null, valid: true };
+    }
+
+    const jd = civilToJdn(date.year, date.month, date.day);
+    let segment = null;
+    if (record.segments) {
+        segment = record.segments.find((s) => iso >= s.from && iso <= s.to);
+        if (!segment) return withheld(PROFILE_STATUS.BLOCKED, 'NO_SEGMENT');
+        const window = segment.windows.find((w) => iso >= w.from && iso <= w.to);
+        if (window) return withheld(PROFILE_STATUS.UNRESOLVED, window.reason, segment.segmentId);
+        if (segment.source === 'NONE') return withheld(PROFILE_STATUS[segment.status], segment.reason ?? 'SEGMENT_HAS_NO_DATA', segment.segmentId);
+        if (segment.source === 'CONVERTER') {
+            const l = solarToLunar(date.day, date.month, date.year);
+            if (!isUsableLunarDate(l)) return withheld(PROFILE_STATUS.BLOCKED, 'CONVERTER_OUTPUT_MALFORMED', segment.segmentId);
+            return { status: PROFILE_STATUS[segment.status], reason: segment.reason ?? null, lunarFull: l, segmentId: segment.segmentId, valid: true };
+        }
+    }
+    const hit = lookupRaw(profileId, jd);
+    const sid = segment?.segmentId ?? null;
+    if (!hit) return withheld(PROFILE_STATUS.BLOCKED, 'DATE_OUTSIDE_PROFILE_TABLE', sid);
+    if (hit.near === NEAR_START) return withheld(PROFILE_STATUS.UNRESOLVED, 'MONTH_START_NEAR_LOCAL_MIDNIGHT', sid);
+    if (hit.near === NEAR_NUMBERING) return withheld(PROFILE_STATUS.UNRESOLVED, 'MONTH_NUMBERING_DEPENDS_ON_NEAR_EVENT', sid);
+    return { status: segment ? PROFILE_STATUS[segment.status] : PROFILE_STATUS.SUPPORTED_WITH_CONVENTION, reason: segment?.reason ?? null, lunarFull: hit.lunar, segmentId: sid, valid: true };
+}
+
+/**
+ * The table's own value for a date regardless of the near guard, windows and segment source, or null when the profile
+ * has no table row for it. Diagnostic only (impact report: "would the withheld date have differed?").
+ */
+export function tableAlternative(profileId, date) {
+    return lookupRaw(profileId, civilToJdn(date.year, date.month, date.day))?.lunar ?? null;
+}
+
 /**
  * Convert a civil (Gregorian) date under a named profile.
- * Never throws for bad input and never returns a value outside the profile's range or on an unasserted boundary.
+ * Never throws for bad input and never returns a value outside the profile's range, inside an UNRESOLVED window, or on an
+ * unasserted boundary.
  * @param {string} profileId
  * @param {{day: number, month: number, year: number}} date
  */
 export function convertWithProfile(profileId, date) {
-    const record = typeof profileId === 'string' ? REGISTRY.records.get(profileId) : undefined;
-    if (!record) return result(PROFILE_STATUS.INVALID_INPUT, 'UNKNOWN_PROFILE', typeof profileId === 'string' ? profileId : null, null);
-    const bad = validateDate(date);
-    if (bad) return result(PROFILE_STATUS.INVALID_INPUT, bad, profileId, null);
-    const iso = isoOf(date.year, date.month, date.day);
-    if (iso < record.range.from || iso > record.range.to) return result(PROFILE_STATUS.BLOCKED, 'DATE_OUTSIDE_PROFILE_RANGE', profileId, null);
-
-    if (record.kind === 'DELEGATE') {
-        const evidence = classifyViewDate(date);
-        const l = solarToLunar(date.day, date.month, date.year);
-        if (!l.lunarYear) return result(PROFILE_STATUS.BLOCKED, 'CONVERTER_RETURNED_NO_LUNAR_YEAR', profileId, null);
-        return result(PROFILE_STATUS[evidence.evidence], evidence.reason ?? 'ENGINE_CONVENTION', profileId, publicLunar(l));
-    }
-
-    const hit = lookupRaw(profileId, civilToJdn(date.year, date.month, date.day));
-    if (!hit) return result(PROFILE_STATUS.BLOCKED, 'DATE_OUTSIDE_PROFILE_TABLE', profileId, null);
-    if (hit.near === NEAR_START) return result(PROFILE_STATUS.UNRESOLVED, 'MONTH_START_NEAR_LOCAL_MIDNIGHT', profileId, null);
-    if (hit.near === NEAR_NUMBERING) return result(PROFILE_STATUS.UNRESOLVED, 'MONTH_NUMBERING_DEPENDS_ON_NEAR_EVENT', profileId, null);
-    return result(PROFILE_STATUS.SUPPORTED_WITH_CONVENTION, null, profileId, publicLunar(hit.lunar));
+    const r = resolveDate(profileId, date);
+    return result(r.status, r.reason, typeof profileId === 'string' ? profileId : null, r.lunarFull ? publicLunar(r.lunarFull) : null);
 }
 
-/** Raw converter-shaped lunar object (with canIndex / chiIndex) for the chart engine; null unless the date is asserted. */
+/** Converter-shaped lunar object (with canIndex / chiIndex) for the chart engine; null unless the date is asserted. */
 export function lunarInfoWithProfile(profileId, date) {
-    const record = REGISTRY.records.get(profileId);
-    if (!record) return null;
-    const res = convertWithProfile(profileId, date);
-    if (!res.lunar) return null;
-    return record.kind === 'DELEGATE' ? solarToLunar(date.day, date.month, date.year)
-        : lookupRaw(profileId, civilToJdn(date.year, date.month, date.day)).lunar;
+    return resolveDate(profileId, date).lunarFull;
 }

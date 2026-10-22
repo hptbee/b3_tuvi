@@ -19,17 +19,18 @@ import { REPORT_PATH, ROOT, calendarLevel, chartLevel } from '../scripts/calenda
 
 const BACKEND = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TABLE_IDS = listProfileIds().filter((id) => id !== LEGACY_PROFILE_ID);
+const COMPARISON_IDS = TABLE_IDS.filter((id) => id.startsWith('astro-')); // unsegmented, 1900-2100
 const day = (iso) => { const [year, month, d] = iso.split('-').map(Number); return { year, month, day: d }; };
 const dateOfJd = (jd) => O.dayNumberToDate(jd);
 
-test('registry lists the legacy profile and the three comparison table profiles', () => {
-    assert.deepEqual(listProfileIds(), [LEGACY_PROFILE_ID, 'astro-hmer-v1', 'astro-utc7-v1', 'astro-utc8-v1']);
+test('registry lists the legacy profile, the three comparison table profiles and the two Vietnamese segmented profiles', () => {
+    assert.deepEqual(listProfileIds(), [LEGACY_PROFILE_ID, 'astro-hmer-v1', 'astro-utc7-v1', 'astro-utc8-v1', 'vn-historical-experimental-v1', 'vn-reference-v1']);
     assert.deepEqual(PROFILE_DEFINITIONS.map((d) => d.profileId).sort(), TABLE_IDS);
     for (const id of listProfileIds()) {
         const p = getProfile(id);
         assert.equal(p.profileId, id);
         assert.ok(p.label && p.version >= 1 && p.range.from < p.range.to && p.provenance.length && p.evidenceStatus.length);
-        assert.ok(p.provenance.every((x) => ['PUBLISHED_REFERENCE', 'PUBLISHED_ASTRONOMY', 'COMPUTED_ASTRONOMY', 'ENGINE_CONVENTION', 'AI_RECALL'].includes(x.kind)));
+        assert.ok(p.provenance.every((x) => ['PUBLISHED_REFERENCE', 'PUBLISHED_SECONDARY', 'PUBLISHED_ASTRONOMY', 'COMPUTED_ASTRONOMY', 'ENGINE_CONVENTION', 'AI_RECALL'].includes(x.kind)));
     }
     assert.equal(getProfile('astro-hmer-v1').provenance.some((x) => x.kind === 'AI_RECALL'), true, 'H-MER change years are labelled AI_RECALL');
     assert.equal(getProfile('astro-utc7-v1').provenance.some((x) => x.kind === 'AI_RECALL'), false);
@@ -44,26 +45,30 @@ test('civilToJdn agrees with the oracle day number', () => {
 });
 
 test('legacy profile is identical to solarToLunar on a dense sample and blocks outside 1800-2199', () => {
-    let n = 0;
+    let n = 0, unresolved = 0;
     for (let jd = O.dayNumber(1800, 1, 1); jd <= O.dayNumber(2199, 12, 31); jd += (n % 3) + 5, n++) {
         const d = dateOfJd(jd), l = solarToLunar(d.day, d.month, d.year), r = convertWithProfile(LEGACY_PROFILE_ID, d);
         assert.notEqual(r.status, PROFILE_STATUS.BLOCKED);
+        if (r.status === 'UNRESOLVED') { assert.equal(r.lunar, null, 'an UNRESOLVED legacy date carries no value'); unresolved++; continue; }
         assert.deepEqual(r.lunar, { lunarYear: l.lunarYear, lunarMonth: l.lunarMonth, lunarDay: l.lunarDay, isLeapMonth: l.isLeapMonth, canName: l.canName, chiName: l.chiName });
     }
     for (let jd = O.dayNumber(2023, 1, 1); jd <= O.dayNumber(2024, 12, 31); jd++) {
         const d = dateOfJd(jd), l = solarToLunar(d.day, d.month, d.year), r = convertWithProfile(LEGACY_PROFILE_ID, d);
         assert.deepEqual([r.lunar.lunarYear, r.lunar.lunarMonth, r.lunar.lunarDay, r.lunar.isLeapMonth], [l.lunarYear, l.lunarMonth, l.lunarDay, l.isLeapMonth]);
     }
+    assert.ok(unresolved > 1000, 'the 1800-1899 range is UNRESOLVED and withheld');
     assert.equal(convertWithProfile(LEGACY_PROFILE_ID, { day: 31, month: 12, year: 1799 }).status, 'BLOCKED');
     assert.equal(convertWithProfile(LEGACY_PROFILE_ID, { day: 1, month: 1, year: 2200 }).lunar, null);
     // Evidence status mirrors calendarEvidence.
-    assert.equal(convertWithProfile(LEGACY_PROFILE_ID, day('1850-06-01')).status, 'UNRESOLVED');
-    assert.equal(convertWithProfile(LEGACY_PROFILE_ID, day('1925-01-24')).reason, 'CONVERTER_TET_UNEXPLAINED');
+    const w = convertWithProfile(LEGACY_PROFILE_ID, day('1850-06-01'));
+    assert.deepEqual([w.status, w.lunar], ['UNRESOLVED', null]);
+    const t = convertWithProfile(LEGACY_PROFILE_ID, day('1925-01-24'));
+    assert.deepEqual([t.status, t.reason, t.lunar], ['UNRESOLVED', 'CONVERTER_TET_UNEXPLAINED', null]);
     assert.equal(convertWithProfile(LEGACY_PROFILE_ID, day('2024-02-10')).status, 'SUPPORTED_WITH_CONVENTION');
 });
 
 test('table structure: sorted rows, 29/30 day months, coherent numbering, lookups match the tables own month starts', () => {
-    for (const id of TABLE_IDS) {
+    for (const id of COMPARISON_IDS) {
         const rows = getProfileRows(id), rec = getProfile(id);
         assert.ok(rows.length > 2400);
         assert.ok(rows[0][0] <= civilToJdn(1900, 1, 1) && rows.at(-1)[0] > civilToJdn(2100, 12, 31));
@@ -117,7 +122,7 @@ test('Tet dates of the astro profiles match the oracle that generated them (cons
 });
 
 test('near-boundary and out-of-range dates are withheld, never a confident value', () => {
-    for (const id of TABLE_IDS) {
+    for (const id of COMPARISON_IDS) {
         const rows = getProfileRows(id);
         let startRows = 0, numberingRows = 0;
         for (let i = 1; i < rows.length - 1; i++) {
@@ -191,7 +196,7 @@ test('isolation: nothing outside backend/src/calendar and the scripts/tests impo
     for (const name of ['engine', 'interpretation', 'routes', 'time']) assert.ok(statSync(join(BACKEND, 'src', name)).isDirectory());
     const own = readFileSync(join(BACKEND, 'src', 'calendar', 'calendarProfiles.js'), 'utf8');
     const imports = [...own.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1]);
-    assert.deepEqual(imports.sort(), ['../engine/lunar.js', '../time/calendarEvidence.js', 'node:crypto', 'node:fs']);
+    assert.deepEqual(imports.sort(), ['../engine/chartInput.js', '../engine/lunar.js', '../time/calendarEvidence.js', 'node:crypto', 'node:fs']);
     assert.doesNotMatch(own, /independentLunisolar/);
 });
 
@@ -201,14 +206,15 @@ test('profile tables are reproducible from the oracle (buildCalendarProfiles --c
 
 test('impact report: calendar level reproduces the committed report; chart level is internally consistent', () => {
     const report = JSON.parse(readFileSync(join(ROOT, REPORT_PATH), 'utf8'));
-    assert.equal(report.schema, 'calendar-impact-report/v1');
+    assert.equal(report.schema, 'calendar-impact-report/v2');
     assert.deepEqual(Object.keys(report.profiles).sort(), TABLE_IDS);
     for (const id of TABLE_IDS) {
         const committed = report.profiles[id], { calendarLevel: cal, differing } = calendarLevel(id);
+        assert.equal(cal.legacyUnusableDays, 0);
         assert.equal(committed.dataSha256, getProfile(id).dataSha256);
         assert.deepEqual(committed.calendarLevel, cal, `${id} calendar level is stale; run node scripts/calendarImpactReport.mjs --write`);
-        assert.equal(cal.assertedDays + cal.unresolvedDays, cal.sweepDays);
-        assert.equal(cal.sweepDays, 73414);
+        assert.equal(cal.assertedDays + cal.unresolvedDays + cal.blockedDays, cal.sweepDays);
+        assert.equal(cal.sweepDays, civilToJdn(...Object.values(day(getProfile(id).range.to))) - civilToJdn(...Object.values(day(getProfile(id).range.from))) + 1);
         assert.equal(differing.length, cal.differingDays);
         assert.equal(committed.chartLevel.differingDates, cal.differingDays);
         assert.equal(committed.chartLevel.chartPairs, cal.differingDays * 24);

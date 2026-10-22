@@ -1,14 +1,17 @@
 #!/usr/bin/env node
-// Calendar impact report (Calendar V3). Observed-only comparison of each table calendar profile against the default
+// Calendar impact report (Calendar V3). Observed-only comparison of each calendar profile against the default
 // converter (legacy-hnd-tables-v1 = solarToLunar). Every number comes from running both sides; nothing is estimated.
 //
-// Two separate sections per profile:
-//   calendarLevel  daily sweep 1900-01-01..2100-12-31: lunar-date, year, leap and month-start differences.
+// Sections per profile:
+//   calendarLevel  daily sweep over the profile's own range (1900-2100 for the astro-* comparison profiles): lunar-date, year,
+//                  leap and month-start differences, split into asserted and withheld (UNRESOLVED / BLOCKED) days.
 //   chartLevel     for every civil date whose lunar date differs (and is asserted by the profile), the chart is cast
 //                  under both lunar dates for 12 hour branches x 2 genders with the unchanged engine, and the
 //                  differences are counted (Menh/Than, star placements by star id, Tu Hoa, Cuc, claim eligibility).
+//   publishedReference  agreement with the hand-transcribed published fixtures (backend/test/fixtures/publishedCalendarReferences.mjs),
+//                  per independence level and calendar; same-lineage rows are kept apart.
 // Only aggregate counts and calendar-fact date spans are stored; no per-chart birth rows.
-// A profile's UNRESOLVED dates (near-boundary, not asserted) are counted apart and never enter the difference counts.
+// A profile's withheld dates are counted apart and never enter the difference counts.
 //
 // Modes
 //   (default)  print a summary; writes nothing
@@ -17,26 +20,30 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { civilToJdn, getProfile, getProfileRows, listProfileIds, lookupRaw, LEGACY_PROFILE_ID } from '../src/calendar/calendarProfiles.js';
+import { LEGACY_PROFILE_ID, civilToJdn, convertWithProfile, getProfile, getProfileRows, listProfileIds, resolveDate, tableAlternative } from '../src/calendar/calendarProfiles.js';
+import { isUsableLunarDate } from '../src/engine/chartInput.js';
 import { solarToLunar } from '../src/engine/lunar.js';
 import { hourBranchIndex } from '../src/engine/hourBranch.js';
 import { calculateTuVi } from '../src/engine/tuviRules.mjs';
 import { normalizeChart } from '../src/engine/normalizeChart.js';
 import { interpretChart } from '../src/interpretation/pipeline.js';
+import * as PUB from '../test/fixtures/publishedCalendarReferences.mjs';
 
-export const REPORT_SCHEMA = 'calendar-impact-report/v1';
+export const REPORT_SCHEMA = 'calendar-impact-report/v2';
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const REPORT_PATH = 'docs/engineering/calendar/calendar-impact-report.json';
-export const SWEEP = Object.freeze({ from: '1900-01-01', to: '2100-12-31' });
 export const HOURS = Object.freeze([0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22]); // one per hour branch
 export const GENDERS = Object.freeze([-1, 1]);
 const ERAS = Object.freeze([
-    ['1900-1928', '1900-01-01', '1928-12-31'], ['1929-1967', '1929-01-01', '1967-12-31'],
-    ['1968-1975', '1968-01-01', '1975-12-31'], ['1976-2100', '1976-01-01', '2100-12-31']
+    ['1800-1899', '1800-01-01', '1899-12-31'], ['1900-1913', '1900-01-01', '1913-12-31'], ['1914-1928', '1914-01-01', '1928-12-31'],
+    ['1929-1967', '1929-01-01', '1967-12-31'], ['1968-1975', '1968-01-01', '1975-12-31'], ['1976-2100', '1976-01-01', '2100-12-31'],
+    ['2101-2199', '2101-01-01', '2199-12-31']
 ]);
 
 const iso = ({ year, month, day }) => `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 const sortKeys = (obj) => Object.fromEntries(Object.entries(obj).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+const bump = (obj, key) => { obj[key] = (obj[key] || 0) + 1; };
+const dateOfIso = (text) => { const [year, month, day] = text.split('-').map(Number); return { year, month, day }; };
 
 function* civilDays(from, to) {
     const [fy, fm, fd] = from.split('-').map(Number), [ty, tm, td] = to.split('-').map(Number);
@@ -62,41 +69,49 @@ const spansOf = (dates) => { // dates: [{iso, jd}] ascending; contiguous civil d
 const sameLunar = (a, b) => a.lunarYear === b.lunarYear && a.lunarMonth === b.lunarMonth && a.lunarDay === b.lunarDay && a.isLeapMonth === b.isLeapMonth;
 const eraOf = (isoDate) => ERAS.find(([, from, to]) => isoDate >= from && isoDate <= to)[0];
 
-/** Daily sweep of one table profile against legacy. Returns { calendarLevel, differing: [{day, month, year, legacy, profile}] }. */
+/**
+ * Daily sweep of one profile against legacy over the profile's own range.
+ * Returns { calendarLevel, differing: [{day, month, year, legacy, profile}] }.
+ * Asserted = the profile returns a value. Withheld = UNRESOLVED or BLOCKED (lunar null); a withheld day "would differ" when the
+ * profile's table holds a value that differs from the converter (a CONVERTER-sourced segment never differs by construction).
+ */
 export function calendarLevel(profileId) {
+    const range = getProfile(profileId).range;
     const legacyStarts = new Set(), profileStarts = new Set();
     const legacyTet = new Map(), profileTet = new Map(), legacyLeap = new Map(), profileLeap = new Map();
-    const differing = [], differingDates = [], unresolvedDates = [], unresolvedDiffering = [];
-    const c = { sweepDays: 0, assertedDays: 0, unresolvedDays: 0, unresolvedDaysThatWouldDiffer: 0, differingDays: 0, lunarYearChanged: 0,
-        lunarMonthChanged: 0, lunarDayChanged: 0, leapFlagChanged: 0, monthStartDaysDiffer: 0 };
-    const byEra = Object.fromEntries(ERAS.map(([name]) => [name, { assertedDays: 0, unresolvedDays: 0, differingDays: 0, lunarYearChanged: 0 }]));
-    for (const date of civilDays(SWEEP.from, SWEEP.to)) {
-        const when = iso(date), era = byEra[eraOf(when)];
+    const differing = [], differingDates = [], unresolvedDates = [], blockedDates = [];
+    const c = { sweepDays: 0, assertedDays: 0, unresolvedDays: 0, blockedDays: 0, unresolvedDaysThatWouldDiffer: 0, differingDays: 0, lunarYearChanged: 0,
+        lunarMonthChanged: 0, lunarDayChanged: 0, leapFlagChanged: 0, monthStartDaysDiffer: 0, legacyUnusableDays: 0 };
+    const byEra = {}, unresolvedByReason = {}, blockedByReason = {}, assertedBySegment = {};
+    for (const date of civilDays(range.from, range.to)) {
+        const when = iso(date), eraName = eraOf(when);
+        const era = byEra[eraName] ||= { assertedDays: 0, unresolvedDays: 0, blockedDays: 0, differingDays: 0, lunarYearChanged: 0 };
         const l = solarToLunar(date.day, date.month, date.year);
-        if (!l.lunarYear) throw new Error(`legacy converter returned no lunar year for ${when}`);
-        const hit = lookupRaw(profileId, date.jd);
-        if (!hit) throw new Error(`profile ${profileId} has no row for ${when}`);
         c.sweepDays++;
-        const differs = !sameLunar(l, hit.lunar);
-        if (hit.near) {
-            c.unresolvedDays++; era.unresolvedDays++; unresolvedDates.push({ iso: when, jd: date.jd });
-            if (differs) { c.unresolvedDaysThatWouldDiffer++; unresolvedDiffering.push({ iso: when, jd: date.jd }); }
+        if (!isUsableLunarDate(l)) { c.legacyUnusableDays++; continue; }
+        const r = resolveDate(profileId, date);
+        if (!r.lunarFull) {
+            if (r.status === 'BLOCKED') { c.blockedDays++; era.blockedDays++; blockedDates.push({ iso: when, jd: date.jd }); bump(blockedByReason, r.reason); continue; }
+            c.unresolvedDays++; era.unresolvedDays++; unresolvedDates.push({ iso: when, jd: date.jd }); bump(unresolvedByReason, r.reason);
+            const alt = tableAlternative(profileId, date);
+            if (alt && !sameLunar(l, alt)) c.unresolvedDaysThatWouldDiffer++;
             continue;
         }
-        c.assertedDays++; era.assertedDays++;
+        const p = r.lunarFull;
+        c.assertedDays++; era.assertedDays++; bump(assertedBySegment, r.segmentId ?? 'all');
         if (l.lunarDay === 1) legacyStarts.add(date.jd);
-        if (hit.lunar.lunarDay === 1) profileStarts.add(date.jd);
+        if (p.lunarDay === 1) profileStarts.add(date.jd);
         if (l.lunarDay === 1 && l.lunarMonth === 1 && !l.isLeapMonth) legacyTet.set(l.lunarYear, when);
-        if (hit.lunar.lunarDay === 1 && hit.lunar.lunarMonth === 1 && !hit.lunar.isLeapMonth) profileTet.set(hit.lunar.lunarYear, when);
+        if (p.lunarDay === 1 && p.lunarMonth === 1 && !p.isLeapMonth) profileTet.set(p.lunarYear, when);
         if (l.isLeapMonth) legacyLeap.set(l.lunarYear, l.lunarMonth);
-        if (hit.lunar.isLeapMonth) profileLeap.set(hit.lunar.lunarYear, hit.lunar.lunarMonth);
-        if (!differs) continue;
+        if (p.isLeapMonth) profileLeap.set(p.lunarYear, p.lunarMonth);
+        if (sameLunar(l, p)) continue;
         c.differingDays++; era.differingDays++;
-        if (l.lunarYear !== hit.lunar.lunarYear) { c.lunarYearChanged++; era.lunarYearChanged++; }
-        if (l.lunarMonth !== hit.lunar.lunarMonth) c.lunarMonthChanged++;
-        if (l.lunarDay !== hit.lunar.lunarDay) c.lunarDayChanged++;
-        if (l.isLeapMonth !== hit.lunar.isLeapMonth) c.leapFlagChanged++;
-        differing.push({ day: date.day, month: date.month, year: date.year, legacy: l, profile: hit.lunar });
+        if (l.lunarYear !== p.lunarYear) { c.lunarYearChanged++; era.lunarYearChanged++; }
+        if (l.lunarMonth !== p.lunarMonth) c.lunarMonthChanged++;
+        if (l.lunarDay !== p.lunarDay) c.lunarDayChanged++;
+        if (l.isLeapMonth !== p.isLeapMonth) c.leapFlagChanged++;
+        differing.push({ day: date.day, month: date.month, year: date.year, legacy: l, profile: p });
         differingDates.push({ iso: when, jd: date.jd });
     }
     const startDiff = [...new Set([...legacyStarts, ...profileStarts])].filter((jd) => legacyStarts.has(jd) !== profileStarts.has(jd));
@@ -107,14 +122,63 @@ export function calendarLevel(profileId) {
     const leapYears = [...new Set([...legacyLeap.keys(), ...profileLeap.keys()])].sort((a, b) => a - b);
     const leapDiffer = leapYears.filter((y) => legacyLeap.get(y) !== profileLeap.get(y))
         .map((y) => ({ lunarYear: y, legacyLeapMonth: legacyLeap.get(y) ?? null, profileLeapMonth: profileLeap.get(y) ?? null }));
+    const diffSpans = spansOf(differingDates), unresolvedSpans = spansOf(unresolvedDates), blockedSpans = spansOf(blockedDates);
     return {
         calendarLevel: {
-            ...c, byEra, tetDateDiffers: { years: tetDiffer.length, rows: tetDiffer },
+            range, ...c, byEra, assertedBySegment: sortKeys(assertedBySegment), unresolvedByReason: sortKeys(unresolvedByReason), blockedByReason: sortKeys(blockedByReason),
+            tetDateDiffers: { years: tetDiffer.length, rows: tetDiffer },
             leapMonthPlacementDiffers: { years: leapDiffer.length, rows: leapDiffer },
-            differingSpans: { count: spansOf(differingDates).length, spans: spansOf(differingDates) },
-            unresolvedSpans: { count: spansOf(unresolvedDates).length, spans: spansOf(unresolvedDates) }
+            differingSpans: { count: diffSpans.length, spans: diffSpans },
+            unresolvedSpans: { count: unresolvedSpans.length, spans: unresolvedSpans },
+            blockedSpans: { count: blockedSpans.length, spans: blockedSpans }
         },
         differing
+    };
+}
+
+// ---- published references ---------------------------------------------------------------------------------------
+const PINNED = new Map(PUB.PINNED_DISAGREEMENTS.map((p) => [p.id, p.class]));
+const DAY_MS = 86400000;
+const isoPlus = (text, days) => new Date(Date.parse(text) + days * DAY_MS).toISOString().slice(0, 10);
+
+/** Every published reference as { id, level, calendar, kind, solar, lunar }. Relative Tet statements are resolved from the HKO rows (arithmetic only). */
+export function publishedReferences() {
+    const hko = PUB.hkoMonthStartRows();
+    const refs = [
+        ...hko.map((r) => ({ id: r.id, level: r.level, calendar: r.calendar, kind: 'hko_month_start', solar: r.solar, lunar: r.lunar })),
+        ...PUB.DATE_STATEMENTS.map((s) => ({ id: s.id, level: s.level, calendar: s.calendar, kind: 'date_statement', solar: s.solar, lunar: s.lunar }))
+    ];
+    for (const s of PUB.RELATIVE_TET_STATEMENTS) {
+        const i = hko.findIndex((r) => r.lunar.year === s.lunarYear && r.lunar.month === 1 && !r.lunar.leap && r.solar.startsWith(`${s.lunarYear}-`));
+        if (i < 1) throw new Error(`HKO Tet ${s.lunarYear} not transcribed`);
+        const solar = s.relation === 'ONE_DAY_BEFORE_CHINESE' ? isoPlus(hko[i].solar, -1) : hko[i - 1].solar;
+        refs.push({ id: `NHANDAN-REL:${s.lunarYear}`, level: s.level, calendar: 'VIETNAMESE', kind: 'relative_tet', solar, lunar: { year: s.lunarYear, month: 1, day: 1, leap: false } });
+    }
+    return refs;
+}
+
+/** Agreement of one profile with every published reference. Outcomes: agree, disagree, withheld, outsideRange, blocked. */
+export function publishedReferenceCheck(profileId, refs = publishedReferences()) {
+    const byLevelAndCalendar = {}, disagreePinned = {}, withheldPinned = {};
+    const disagreements = [], vietnameseDisagreements = [], unexplained = [];
+    for (const ref of refs) {
+        const res = convertWithProfile(profileId, dateOfIso(ref.solar));
+        let outcome;
+        if (res.lunar) outcome = res.lunar.lunarYear === ref.lunar.year && res.lunar.lunarMonth === ref.lunar.month && res.lunar.lunarDay === ref.lunar.day && res.lunar.isLeapMonth === ref.lunar.leap ? 'agree' : 'disagree';
+        else if (res.reason === 'DATE_OUTSIDE_PROFILE_RANGE') outcome = 'outsideRange';
+        else outcome = res.status === 'BLOCKED' ? 'blocked' : 'withheld';
+        const row = byLevelAndCalendar[`${ref.level}/${ref.calendar}`] ||= { total: 0, agree: 0, disagree: 0, withheld: 0, outsideRange: 0, blocked: 0 };
+        row.total++; row[outcome]++;
+        const pinned = PINNED.get(ref.id) ?? 'NOT_PINNED';
+        if (outcome === 'disagree') { bump(disagreePinned, pinned); disagreements.push(ref.id); if (ref.calendar === 'VIETNAMESE') vietnameseDisagreements.push(ref.id); }
+        if (outcome === 'withheld' || outcome === 'outsideRange') bump(withheldPinned, pinned);
+        if (pinned === 'UNEXPLAINED_PRE_1968') unexplained.push({ id: ref.id, outcome });
+    }
+    return {
+        references: refs.length, byLevelAndCalendar: sortKeys(byLevelAndCalendar),
+        disagreementsByLegacyPinnedClass: sortKeys(disagreePinned), withheldByLegacyPinnedClass: sortKeys(withheldPinned),
+        unexplainedPre1968: unexplained, vietnameseStatementDisagreements: vietnameseDisagreements,
+        disagreementIds: disagreements
     };
 }
 
@@ -179,18 +243,23 @@ export function chartLevel(differing) {
 }
 
 export function computeReport() {
+    const refs = publishedReferences();
     const report = {
         schema: REPORT_SCHEMA,
         classification: 'internal engineering comparison of calendar profiles against the default converter; observed by running both sides; not a correctness verdict',
-        baseline: { profileId: LEGACY_PROFILE_ID, converter: 'solarToLunar (unchanged)' },
-        sweep: { ...SWEEP, hourBranchesPerDate: HOURS.length, genders: GENDERS.length },
+        baseline: { profileId: LEGACY_PROFILE_ID, converter: 'solarToLunar (unchanged)', publishedReference: publishedReferenceCheck(LEGACY_PROFILE_ID, refs) },
+        sweep: { note: 'each profile is swept over its own range; hourBranchesPerDate x genders per differing date at chart level', hourBranchesPerDate: HOURS.length, genders: GENDERS.length },
         definitions: {
-            differingDays: 'asserted civil days (profile not near a boundary) whose lunar year, month, day or leap flag differs from solarToLunar',
+            differingDays: 'asserted civil days (the profile returns a value) whose lunar year, month, day or leap flag differs from solarToLunar',
+            unresolvedDays: 'days the profile withholds (UNRESOLVED, lunar null): near-boundary months and the profile windows; unresolvedByReason names the cause',
+            unresolvedDaysThatWouldDiffer: 'withheld days where the profile table holds a value that differs from the converter (a CONVERTER-sourced segment cannot differ)',
+            blockedDays: 'days inside the profile range that return BLOCKED',
             monthStartDaysDiffer: 'civil days that are lunar day 1 under exactly one of the two calendars (asserted days only)',
             tuHoaChanged: 'pairs where the set of Tu Hoa associations (hoa star <- source star @ palace) differs; it moves with star placement as well as the year stem',
             tuHoaChangedWithYearStemChange: 'the Tu Hoa differences attributable to a year-stem change (canIndex differs); the stem alone selects the four source stars',
             chartPairs: 'differing dates x 12 hour branches x 2 genders; each pair is cast under the legacy and the profile lunar date with the unchanged engine',
-            claimEligibility: 'existing pipeline eligibility flag per claim (read-only); gained = not eligible under legacy, eligible under the profile'
+            claimEligibility: 'existing pipeline eligibility flag per claim (read-only); gained = not eligible under legacy, eligible under the profile',
+            publishedReference: 'agree / disagree / withheld (UNRESOLVED) / outsideRange / blocked per independence level and calendar; HKO rows are the CHINESE calendar, so disagreements after 1968 are expected (see disagreementsByLegacyPinnedClass); SAME_LINEAGE rows are never independent support'
         },
         profiles: {}
     };
@@ -205,7 +274,8 @@ export function computeReport() {
         report.profiles[id] = {
             version: record.version, dataSha256: record.dataSha256, rowCount: getProfileRows(id).length,
             provenanceKinds: [...new Set(record.provenance.map((p) => p.kind))].sort(), timeConvention: record.timeConvention.code,
-            calendarLevel: cal, chartLevel: chart
+            segments: record.segments ? record.segments.map((s) => ({ segmentId: s.segmentId, from: s.from, to: s.to, source: s.source, status: s.status, reason: s.reason, evidenceLevel: s.evidence.level, windows: s.windows.length })) : null,
+            calendarLevel: cal, chartLevel: chart, publishedReference: publishedReferenceCheck(id, refs)
         };
     }
     return { report, timing };
@@ -224,7 +294,7 @@ function main(argv) {
     }
     for (const [id, p] of Object.entries(report.profiles)) {
         const c = p.calendarLevel, k = p.chartLevel;
-        console.log(`${id}: differing days ${c.differingDays} (year ${c.lunarYearChanged}), unresolved ${c.unresolvedDays}; chart pairs ${k.chartPairs}, menh ${k.menhChanged}, than ${k.thanChanged}, cuc ${k.cucChanged}  [${timing[id].calendarMs}+${timing[id].chartMs} ms]`);
+        console.log(`${id}: asserted ${c.assertedDays}, differing ${c.differingDays} (year ${c.lunarYearChanged}), unresolved ${c.unresolvedDays}, blocked ${c.blockedDays}; chart pairs ${k.chartPairs}, menh ${k.menhChanged}, than ${k.thanChanged}, cuc ${k.cucChanged}  [${timing[id].calendarMs}+${timing[id].chartMs} ms]`);
     }
     console.log(mode === 'check' ? 'calendar impact report is up to date' : mode === 'write' ? `wrote ${REPORT_PATH}` : 'nothing written (use --write)');
 }

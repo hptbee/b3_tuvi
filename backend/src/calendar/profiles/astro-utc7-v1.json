@@ -41,6 +41,10 @@
     "newMoonMarginMin": 10,
     "termMarginMin": 30,
     "nearEventCount": 131,
+    "rowRange": {
+      "from": "1900-01-01",
+      "to": "2100-12-31"
+    },
     "rowFormat": [
       "jdOfDay1",
       "lunarYear",
