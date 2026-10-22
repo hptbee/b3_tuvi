@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "b3-domain-candidate-specs/v1",
-  "revision": 4,
+  "revision": 5,
   "status": "PROVISIONAL_AI_EVALUATION",
   "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant",
   "evaluator": {
@@ -67,14 +67,14 @@
       "DE-P2-09"
     ],
     "prepareUnion": {
-      "net": 35,
-      "gain": 20,
-      "taiBachGain": 20,
+      "net": 33,
+      "gain": 18,
+      "taiBachGain": 18,
       "dienTrachGain": 0
     },
     "hypotheticalCoverageIfAllPreparedEnabled": {
       "before": 647,
-      "after": 667
+      "after": 665
     },
     "packetRecountAgreement": "revision 1 reproduced every packet count and the 107 SAFE union exactly (Semantic Engine evaluator and production conditionEval agree on 1152/1152 charts per candidate); revision 2 figures differ by design (CO-1)"
   },
@@ -588,7 +588,8 @@
         "overlapWithEligible": 4,
         "gain": 0
       },
-      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant",
+      "boardVerdict": "PROVISIONAL_SUPPORTED_WITH_LIMITATIONS"
     },
     {
       "candidateId": "DE-P2-02",
@@ -1044,7 +1045,8 @@
         "overlapWithEligible": 0,
         "gain": 5
       },
-      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant",
+      "boardVerdict": "PROVISIONAL_SUPPORTED_WITH_LIMITATIONS"
     },
     {
       "candidateId": "DE-P2-03",
@@ -1483,7 +1485,8 @@
         "overlapWithEligible": 0,
         "gain": 10
       },
-      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant",
+      "boardVerdict": "PROVISIONAL_SUPPORTED_WITH_LIMITATIONS"
     },
     {
       "candidateId": "DE-P2-04",
@@ -1693,30 +1696,26 @@
                 "operand": "formation"
               }
             ]
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_kiep"
+              }
+            ]
           }
         ]
       },
       "exclusionKind": "EXCLUSION (direction OPPOSITE); CO-1 only (own tails are same-direction)",
-      "intensifier": {
-        "kind": "OPTIONAL_INTENSIFIER",
-        "direction": "SAME",
-        "condition": {
-          "op": "or",
-          "items": [
-            {
-              "op": "star_present",
-              "target": "tai_bach",
-              "starId": "dia_khong"
-            },
-            {
-              "op": "star_present",
-              "target": "tai_bach",
-              "starId": "dia_kiep"
-            }
-          ]
-        },
-        "note": "entry-end Không/Kiếp clause; never changes applicability, never surfaced"
-      },
+      "intensifier": null,
       "coHostScope": "The pair Phá Quân + Vũ Khúc (only at Tỵ/Hợi; the branch leaf mirrors the text). Inside the Vũ Khúc entry the pair sub-clause (L638) governs, not that entry's opening. CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. Trigger keyed to the undefined auspicious-star set: UNRESOLVED (placeholder operand formation) where the clause runs against the verdict. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept). It is an evaluation-level fail-closed device, not a board ruling: each record needs per-claim ratification, and CO-1 itself is an item for the board. Where two independent readings differ (this evaluation and Worker E), the runtime withholds wherever either withholds.",
       "palaceScope": "host palace only (v1-016)",
       "unresolvedBehaviour": "Fail closed. Condition leaves are structural, so a valid chart never makes the condition UNRESOLVED. The exclusion contains `unresolved` placeholder leaves (operand brightness or tu_hoa) for co-host clauses keyed to a blocked operand: when such a clause's determinate part is met and no determinate exclusion fires, the exclusion is UNRESOLVED (reason UNSUPPORTED_OPERAND) and the candidate must be withheld as UNRESOLVED, never treated as applying or as NO_MATCH. A determinate exclusion MATCH wins (Kleene or). A facts failure snapshot gives UNRESOLVED (INSUFFICIENT_FACTS), also withheld.",
@@ -1759,14 +1758,15 @@
       },
       "cohort": {
         "positives": 16,
-        "exclusionHits": 10,
+        "exclusionHits": 12,
         "unresolved": 1,
-        "net": 5,
+        "net": 3,
         "overlapWithEligible": 0,
-        "gain": 5,
-        "intensifierHits": 6
+        "gain": 3
       },
-      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant",
+      "boardVerdict": "PROVISIONAL_SUPPORTED_WITH_LIMITATIONS",
+      "boardDecision": "AI board V3 (docs/engineering/quality/adjudication-board/candidates-v3/DECISIONS.md): Dia Khong and Dia Kiep move from the optional intensifier to the host exclusion (fail-closed; J2:652 harsher outcome must not sit under a favourable-shaped match). Revision 5 of this record; the runtime profile entry B3-DC-v1-004 is kept in sync with it."
     },
     {
       "candidateId": "DE-P2-05",
@@ -2221,7 +2221,8 @@
         "overlapWithEligible": 7,
         "gain": 0
       },
-      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant",
+      "boardVerdict": "CONTESTED"
     },
     {
       "candidateId": "DE-P2-06",
@@ -2572,7 +2573,8 @@
         "overlapWithEligible": 6,
         "gain": 0
       },
-      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant",
+      "boardVerdict": "PROVISIONAL_SUPPORTED_WITH_LIMITATIONS"
     },
     {
       "candidateId": "DE-P2-09",
@@ -2815,5 +2817,6 @@
       },
       "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
     }
-  ]
+  ],
+  "revisionNote": "Revision 5: DE-P2-04 follows the AI board V3 decision (Khong/Kiep as host exclusion, intensifier removed); every prepared record carries boardVerdict. The specs and the runtime profile (b3-domain-candidates.v1.json) stay in sync; domainCandidateReport.mjs --check and candidateProfile.test.mjs pin the cohort figures."
 }
