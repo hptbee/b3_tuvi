@@ -1,0 +1,49 @@
+// Evidence classification of a civil viewing date for the lunar-year pointer.
+// Source: docs/engineering/TEMPORAL_SOURCE_VALIDATION_V2.md rows TSV-12 .. TSV-17 (independent astronomical oracle).
+// Runtime constants only; the test cross-checks WINDOW_DATES against the oracle fixture lists. It never imports test files.
+// It does not convert dates and never changes the calendar: it only says how far the converter's year identity is trusted.
+
+export const YEAR_BOUNDARY_CONVENTION = 'YEAR_BOUNDARY_TET_VN_CONVENTION';
+
+// Days on which two candidate calendars give different lunar years (or the converter is unexplained / near a boundary).
+// Exactly these civil dates; every other date in the same range has one lunar year under every candidate calendar.
+export const WINDOW_DATES = Object.freeze({
+    '1903-01-28': 'UTC7_VS_HISTORICAL_MERIDIAN_YEAR_AMBIGUOUS',
+    '1935-02-03': 'UTC7_VS_HISTORICAL_MERIDIAN_YEAR_AMBIGUOUS',
+    '1965-02-01': 'UTC7_VS_HISTORICAL_MERIDIAN_YEAR_AMBIGUOUS',
+    '1916-02-03': 'CALENDAR_NEAR_BOUNDARY',
+    '1954-02-03': 'CALENDAR_NEAR_BOUNDARY',
+    '1925-01-24': 'CONVERTER_TET_UNEXPLAINED',
+    '1968-01-29': 'NORTH_SOUTH_CALENDAR_YEAR_DIVERGENCE',
+    '1969-02-16': 'NORTH_SOUTH_CALENDAR_YEAR_DIVERGENCE',
+    '2117-02-01': 'CALENDAR_NEAR_BOUNDARY',
+    '2175-01-22': 'CALENDAR_NEAR_BOUNDARY',
+    '2179-02-06': 'CALENDAR_NEAR_BOUNDARY',
+    '2199-01-26': 'CALENDAR_NEAR_BOUNDARY'
+});
+
+// [first ISO date, range convention]; evaluated in descending order of start date.
+const RANGES = Object.freeze([
+    ['2101-01-01', 'CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED'],
+    ['1976-01-01', null],
+    ['1968-01-01', 'CALENDAR_NORTH_UTC7_1968_1975'],
+    ['1900-01-01', 'CALENDAR_PRE1968_CHINESE_MERIDIAN']
+]);
+
+export const isoDate = ({ year, month, day }) => `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+/**
+ * Classify a civil date inside the supported input range.
+ * Returns { evidence: 'SUPPORTED_WITH_CONVENTION' | 'UNRESOLVED' | 'BLOCKED', reason, conventionReasons } (sorted codes).
+ * Strongest status wins (BLOCKED > UNRESOLVED > SUPPORTED_WITH_CONVENTION).
+ */
+export function classifyViewDate(date) {
+    const iso = isoDate(date);
+    if (iso < '1800-01-01') return { evidence: 'BLOCKED', reason: 'CONVERTER_RANGE_NOT_VALIDATED', conventionReasons: [YEAR_BOUNDARY_CONVENTION] };
+    if (iso < '1900-01-01') return { evidence: 'UNRESOLVED', reason: 'VIEW_DATE_OUTSIDE_CORE_ORACLE_RANGE', conventionReasons: [YEAR_BOUNDARY_CONVENTION] };
+    const range = RANGES.find(([from]) => iso >= from)[1];
+    const conventionReasons = [YEAR_BOUNDARY_CONVENTION, ...(range ? [range] : [])].sort();
+    const window = WINDOW_DATES[iso];
+    if (window) return { evidence: 'UNRESOLVED', reason: window, conventionReasons };
+    return { evidence: 'SUPPORTED_WITH_CONVENTION', reason: null, conventionReasons };
+}
