@@ -4,5 +4,518 @@
   "status": "PROVISIONAL_INTERNAL_CANDIDATE",
   "authority": "PROVISIONAL INTERNAL candidate claims for engineering evaluation only. Not human, classical-expert, Source Review or owner approval, and not a publication or release grant. Never merged into eligibility, the pipeline, public output or any route.",
   "researchRef": "docs/knowledge/research/domain-expansion-v1",
-  "entries": []
+  "entries": [
+    {
+      "entryId": "B3-DC-v1-001",
+      "candidateId": "DE-P2-01",
+      "palace": "tai_bach",
+      "locators": [
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "path": "juan2/財帛宮/廉貞",
+          "line": 641,
+          "lfLineSha256": "b0706fd7624ae0c7aadb9846f40a4fa672c28365edb0ff4c3e28624c0109314d",
+          "lineChars": 36,
+          "role": "primary"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "path": "juan2/財帛宮/廉貞",
+          "line": 642,
+          "lfLineSha256": "e1ac21c7679b3dd3aa8d28e912c349a9c2a95909cc42572daff1197c0135630d",
+          "lineChars": 28,
+          "role": "tail"
+        }
+      ],
+      "sourceEdition": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "confidence": "LOW-MEDIUM",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "liem_trinh"
+          },
+          {
+            "op": "branch",
+            "target": "tai_bach",
+            "branchIds": [
+              3,
+              9
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dai_hao"
+          },
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "tieu_hao"
+          },
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dia_kiep"
+          },
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "thien_khong"
+          }
+        ]
+      },
+      "unresolvedBehaviour": "FAIL_CLOSED",
+      "erratumRefs": [
+        "E-3"
+      ],
+      "cohortDelta": {
+        "positives": 22,
+        "exclusionHits": 12,
+        "unresolved": 0,
+        "net": 10,
+        "overlapWithEligible": 10,
+        "gain": 0
+      },
+      "rollback": "Set enabled to false or delete entry B3-DC-v1-001; no other entry, claim or module depends on it.",
+      "enabled": false
+    },
+    {
+      "entryId": "B3-DC-v1-002",
+      "candidateId": "DE-P2-02",
+      "palace": "tai_bach",
+      "locators": [
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "path": "juan2/財帛宮/破軍",
+          "line": 651,
+          "lfLineSha256": "1c4bb93a1b3715ecdadba2b1d7a15ce99d64f044eda2479fa8770d39ba0dd917",
+          "lineChars": 31,
+          "role": "primary"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "path": "juan2/財帛宮/破軍",
+          "line": 652,
+          "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+          "lineChars": 40,
+          "role": "tail"
+        }
+      ],
+      "sourceEdition": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "confidence": "MEDIUM",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "pha_quan"
+          },
+          {
+            "op": "branch",
+            "target": "tai_bach",
+            "branchIds": [
+              1,
+              7
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dia_kiep"
+          }
+        ]
+      },
+      "unresolvedBehaviour": "FAIL_CLOSED",
+      "erratumRefs": [
+        "E-3"
+      ],
+      "cohortDelta": {
+        "positives": 12,
+        "exclusionHits": 0,
+        "unresolved": 0,
+        "net": 12,
+        "overlapWithEligible": 0,
+        "gain": 12
+      },
+      "rollback": "Set enabled to false or delete entry B3-DC-v1-002; no other entry, claim or module depends on it.",
+      "enabled": false
+    },
+    {
+      "entryId": "B3-DC-v1-003",
+      "candidateId": "DE-P2-03",
+      "palace": "tai_bach",
+      "locators": [
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "path": "juan2/財帛宮/破軍",
+          "line": 651,
+          "lfLineSha256": "1c4bb93a1b3715ecdadba2b1d7a15ce99d64f044eda2479fa8770d39ba0dd917",
+          "lineChars": 31,
+          "role": "primary"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "path": "juan2/財帛宮/破軍",
+          "line": 652,
+          "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+          "lineChars": 40,
+          "role": "tail"
+        }
+      ],
+      "sourceEdition": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "confidence": "MEDIUM",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "pha_quan"
+          },
+          {
+            "op": "branch",
+            "target": "tai_bach",
+            "branchIds": [
+              5,
+              11
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dia_kiep"
+          }
+        ]
+      },
+      "unresolvedBehaviour": "FAIL_CLOSED",
+      "erratumRefs": [
+        "E-3"
+      ],
+      "cohortDelta": {
+        "positives": 28,
+        "exclusionHits": 0,
+        "unresolved": 0,
+        "net": 28,
+        "overlapWithEligible": 0,
+        "gain": 28
+      },
+      "rollback": "Set enabled to false or delete entry B3-DC-v1-003; no other entry, claim or module depends on it.",
+      "enabled": false
+    },
+    {
+      "entryId": "B3-DC-v1-004",
+      "candidateId": "DE-P2-04",
+      "palace": "tai_bach",
+      "locators": [
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "path": "juan2/財帛宮/破軍",
+          "line": 652,
+          "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+          "lineChars": 40,
+          "role": "primary"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "path": "juan2/財帛宮/破軍",
+          "line": 638,
+          "lfLineSha256": "49d8a6b76c7c0a6dbf56257e31b7bd921220582571189c7d640523bccd31f83f",
+          "lineChars": 47,
+          "role": "reciprocal"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "path": "juan2/財帛宮/破軍",
+          "line": 639,
+          "lfLineSha256": "110f9f07d524d367851458419eb9ffc63dcb39e6e9e96456445696e8b8d042ac",
+          "lineChars": 33,
+          "role": "reciprocal"
+        }
+      ],
+      "sourceEdition": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "confidence": "MEDIUM",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "tai_bach",
+            "starIds": [
+              "pha_quan",
+              "vu_khuc"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "tai_bach",
+            "branchIds": [
+              6,
+              12
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "unresolvedBehaviour": "FAIL_CLOSED",
+      "erratumRefs": [
+        "E-1"
+      ],
+      "cohortDelta": {
+        "positives": 16,
+        "exclusionHits": 0,
+        "unresolved": 0,
+        "net": 16,
+        "overlapWithEligible": 0,
+        "gain": 16
+      },
+      "rollback": "Set enabled to false or delete entry B3-DC-v1-004; no other entry, claim or module depends on it.",
+      "enabled": false
+    },
+    {
+      "entryId": "B3-DC-v1-005",
+      "candidateId": "DE-P2-06",
+      "palace": "dien_trach",
+      "locators": [
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "path": "juan2/田宅宮/太陽",
+          "line": 768,
+          "lfLineSha256": "3c13ea1896d6b25ab880a771b3bde014c3fdf392d2ac6c04f2c1ab24b1addf65",
+          "lineChars": 55,
+          "role": "primary"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "path": "juan2/田宅宮/太陽",
+          "line": 776,
+          "lfLineSha256": "832e2f565c9b868b7b1768e70b4954e1cb9b6b3b93e3dc8a82a2c440100ef52f",
+          "lineChars": 40,
+          "role": "reciprocal"
+        }
+      ],
+      "sourceEdition": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "confidence": "LOW",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "dien_trach",
+            "starIds": [
+              "thai_duong",
+              "cu_mon"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "dien_trach",
+            "branchIds": [
+              3
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "da_la"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "dia_kiep"
+          }
+        ]
+      },
+      "unresolvedBehaviour": "FAIL_CLOSED",
+      "erratumRefs": [
+        "E-1"
+      ],
+      "cohortDelta": {
+        "positives": 12,
+        "exclusionHits": 8,
+        "unresolved": 0,
+        "net": 4,
+        "overlapWithEligible": 4,
+        "gain": 0
+      },
+      "rollback": "Set enabled to false or delete entry B3-DC-v1-005; no other entry, claim or module depends on it.",
+      "enabled": false
+    },
+    {
+      "entryId": "B3-DC-v1-006",
+      "candidateId": "DE-P2-07",
+      "palace": "dien_trach",
+      "locators": [
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "path": "juan2/田宅宮/太陽",
+          "line": 768,
+          "lfLineSha256": "3c13ea1896d6b25ab880a771b3bde014c3fdf392d2ac6c04f2c1ab24b1addf65",
+          "lineChars": 55,
+          "role": "primary"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "path": "juan2/田宅宮/太陽",
+          "line": 776,
+          "lfLineSha256": "832e2f565c9b868b7b1768e70b4954e1cb9b6b3b93e3dc8a82a2c440100ef52f",
+          "lineChars": 40,
+          "role": "reciprocal"
+        }
+      ],
+      "sourceEdition": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "confidence": "MEDIUM",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "dien_trach",
+            "starIds": [
+              "thai_duong",
+              "cu_mon"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "dien_trach",
+            "branchIds": [
+              9
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "da_la"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "dia_kiep"
+          }
+        ]
+      },
+      "unresolvedBehaviour": "FAIL_CLOSED",
+      "erratumRefs": [
+        "E-1"
+      ],
+      "cohortDelta": {
+        "positives": 6,
+        "exclusionHits": 0,
+        "unresolved": 0,
+        "net": 6,
+        "overlapWithEligible": 6,
+        "gain": 0
+      },
+      "rollback": "Set enabled to false or delete entry B3-DC-v1-006; no other entry, claim or module depends on it.",
+      "enabled": false
+    }
+  ]
 }

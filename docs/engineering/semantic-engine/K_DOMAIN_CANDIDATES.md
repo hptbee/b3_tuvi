@@ -10,7 +10,7 @@ Inputs: [A condition](A_CONDITION.md) (the only evaluator used: no second interp
 
 | File | Role |
 | --- | --- |
-| `backend/src/knowledge/semantics/profiles/b3-domain-candidates.v1.json` | the profile; committed with `entries: []` (phase 1) |
+| `backend/src/knowledge/semantics/profiles/b3-domain-candidates.v1.json` | the profile; six entries (phase 2), all `enabled: false` |
 | `backend/src/knowledge/semantics/candidateProfile.js` | `evaluateDomainCandidates`, `validateCandidateProfile`, `withEnabledEntries`, `DEFAULT_CANDIDATE_PROFILE`, `CANDIDATE_GATE` |
 | `backend/scripts/domainCandidateReport.mjs` | cohort report (`--write` / `--check`) |
 | `docs/engineering/semantic-engine/domain-candidates-report.json` | committed report |
@@ -23,7 +23,7 @@ Nothing reachable from `backend/server.js`, `app.js`, the pipeline, eligibility 
 ```json
 { "profileId": "b3-domain-candidates", "version": "v1", "status": "PROVISIONAL_INTERNAL_CANDIDATE",
   "authority": "... PROVISIONAL INTERNAL ...", "researchRef": "docs/knowledge/research/domain-expansion-v1",
-  "entries": [ { "entryId", "candidateId", "palace", "locators", "sourceEdition", "sourceProfile", "condition", "exclusion",
+  "entries": [ { "entryId", "candidateId", "palace", "locators", "sourceEdition", "sourceProfile", "confidence", "condition", "exclusion",
                  "unresolvedBehaviour", "erratumRefs", "cohortDelta", "rollback", "enabled" } ] }
 ```
 
@@ -32,11 +32,13 @@ Nothing reachable from `backend/server.js`, `app.js`, the pipeline, eligibility 
 | `entryId` | `B3-DC-v1-nnn`, unique |
 | `candidateId` | research id, `DE-Pn-nn` |
 | `palace` | a function palace id known to the palace catalog (not the Thân overlay) |
-| `locators` | 1..8 of `{file, path, line, lfLineSha256, lineChars, role}`. `lfLineSha256` is the SHA-256 of line `line` of the file after CRLF to LF, without the newline; `lineChars` its length in code points. The test (not the runtime) re-checks both against the file. |
-| `sourceEdition`, `sourceProfile` | non-empty strings |
+| `locators` | 1..8 of `{file, path, line, lfLineSha256, lineChars, role}`: `file` the repository path, `path` the section path inside it. `lfLineSha256` is the SHA-256 of the UTF-8 text of line `line` (CRLF read as LF) plus one LF; `lineChars` its length in code points. The test (not the runtime) re-checks both against the file. |
+| `sourceEdition` | exactly `{sourceId, editionId}` |
+| `sourceProfile` | non-empty string |
+| `confidence` | `LOW` .. `HIGH` label from the evaluation spec (internal note, never wording) |
 | `condition` | required tree; `exclusion` a tree or `null` |
-| `unresolvedBehaviour` | exactly `FAIL_CLOSED` |
-| `erratumRefs` | list of `E-n` ids (research errata) |
+| `unresolvedBehaviour` | exactly `FAIL_CLOSED` (the spec's prose is summarised by this enum) |
+| `erratumRefs` | list of `E-n` ids (research errata); the spec's explanatory text is not copied |
 | `cohortDelta` | `{positives, exclusionHits, unresolved, net, overlapWithEligible, gain}`, non-negative integers with `net = positives - exclusionHits` and `overlapWithEligible + gain = net`; `domainCandidateReport.mjs --check` compares it with the computed values |
 | `rollback` | non-empty note: flip `enabled` or delete the entry; no other entry or module depends on it |
 | `enabled` | boolean; **must be `false` in the committed file** (import throws otherwise) |
@@ -71,4 +73,5 @@ evaluateDomainCandidates(normalizedChart, { enabled: true, profile? })
 
 - A result is a structural matching fact. It is not an interpretation, a source approval or a release, and is not shown to users.
 - The research labels (SAFE_TO_PREPARE) are not source approval; an entry exists only after its predicate is bounded and source-supported (plan decision 2).
-- Phase 1 ships the container with no entries; real entries are added from the candidate evaluation specs, each with its locators, erratum references and cohort delta.
+- Entries come from [candidate-specs.json](domain-candidates/candidate-specs.json) (decision PREPARE_PROVISIONAL): DE-P2-01, 02, 03, 04, 06, 07 as `B3-DC-v1-001..006`. DE-P2-05 and DE-P2-09 are ABSTAIN with blockers and are not entries.
+- Cohort figures (positives / exclusion hits / unresolved / net / overlap / gain): 01 22/12/0/10/10/0, 02 12/0/0/12/0/12, 03 28/0/0/28/0/28, 04 16/0/0/16/0/16, 06 12/8/0/4/4/0, 07 6/0/0/6/6/0. Union gain 56 (hypothetical coverage 647 to 703); default stays 647 charts / 770 hits. Reproduced exactly by the report and pinned in the test.

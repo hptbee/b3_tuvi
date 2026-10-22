@@ -25,13 +25,14 @@ export const RESULTS = Object.freeze(['MATCH', 'EXCLUDED', 'NO_MATCH', 'UNRESOLV
 export const UNRESOLVED_BEHAVIOUR = 'FAIL_CLOSED';
 
 const PROFILE_KEYS = ['profileId', 'version', 'status', 'authority', 'researchRef', 'entries'];
-const ENTRY_KEYS = ['entryId', 'candidateId', 'palace', 'locators', 'sourceEdition', 'sourceProfile', 'condition', 'exclusion',
+const ENTRY_KEYS = ['entryId', 'candidateId', 'palace', 'locators', 'sourceEdition', 'sourceProfile', 'confidence', 'condition', 'exclusion',
     'unresolvedBehaviour', 'erratumRefs', 'cohortDelta', 'rollback', 'enabled'];
 const LOCATOR_KEYS = ['file', 'path', 'line', 'lfLineSha256', 'lineChars', 'role'];
 const DELTA_KEYS = ['positives', 'exclusionHits', 'unresolved', 'net', 'overlapWithEligible', 'gain'];
 const ENTRY_ID = /^B3-DC-v1-\d{3}$/;
 const CANDIDATE_ID = /^DE-P\d-\d{2}$/;
 const ERRATUM_ID = /^E-\d{1,2}$/;
+const CONFIDENCE = /^(?:LOW|LOW-MEDIUM|MEDIUM|MEDIUM-HIGH|HIGH)$/;
 const HEX64 = /^[0-9a-f]{64}$/;
 const AUTHORITY_MARKER = 'PROVISIONAL INTERNAL';
 const MAX_ENTRIES = 64;
@@ -147,8 +148,9 @@ function entryProblems(e, i, seen) {
     if (typeof e.palace !== 'string' || getPalaceById(e.palace)?.kind !== 'function') out.push(`${at}: palace must be a function palace id`);
     if (!Array.isArray(e.locators) || e.locators.length < 1 || e.locators.length > MAX_LOCATORS) out.push(`${at}: locators must be 1..${MAX_LOCATORS}`);
     else e.locators.forEach((l, k) => out.push(...locatorProblems(l, `${at}.locators[${k}]`)));
-    if (!isStr(e.sourceEdition)) out.push(`${at}: sourceEdition required`);
+    if (!exactKeys(e.sourceEdition, ['sourceId', 'editionId']) || !isStr(e.sourceEdition.sourceId) || !isStr(e.sourceEdition.editionId)) out.push(`${at}: sourceEdition must be {sourceId, editionId}`);
     if (!isStr(e.sourceProfile)) out.push(`${at}: sourceProfile required`);
+    if (typeof e.confidence !== 'string' || !CONFIDENCE.test(e.confidence)) out.push(`${at}: confidence must be LOW, LOW-MEDIUM, MEDIUM, MEDIUM-HIGH or HIGH`);
     out.push(...treeProblems(e.condition).map((p) => `${at}.condition${p.slice(1)}`));
     if (e.exclusion !== null) out.push(...treeProblems(e.exclusion).map((p) => `${at}.exclusion${p.slice(1)}`));
     if (e.unresolvedBehaviour !== UNRESOLVED_BEHAVIOUR) out.push(`${at}: unresolvedBehaviour must be ${UNRESOLVED_BEHAVIOUR}`);
