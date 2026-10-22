@@ -12,7 +12,7 @@ export const REQUIRED_JOBS = {
     scope: true,
     docs: true,
     research: true,
-    e2e: true,
+    e2e: 'e2e',
     backend: 'backend',
     frontend: 'frontend',
     images: 'images',

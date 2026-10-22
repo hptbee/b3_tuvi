@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 
 // Browser integration/configuration changes opt in; component/domain edits use lower levels.
 export function requiresBrowser(paths, manual = false) {
-    return manual || paths.some(file => /^frontend\/(?:e2e\/|playwright\.config\.(?:[cm]?js|ts)$|package(?:-lock)?\.json$)/.test(file));
+    return manual || paths.some(file => /^frontend\/(?:e2e\/|playwright\.config\.(?:[cm]?js|ts)$|package(?:-lock)?\.json$)|^\.github\/(?:workflows\/ci\.yml|scripts\/browser-test-scope(?:\.test)?\.mjs)$/.test(file));
 }
 
 export function comparison(eventName, event, git) {
