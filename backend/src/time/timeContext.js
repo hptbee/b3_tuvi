@@ -182,8 +182,17 @@ function thaiTueCapability(chart, view, conventions) {
         evidenceStatus: r.evidenceStatus, conventionReasons: [...r.conventionReasons] };
 }
 
+const NATAL_UNCERTAIN_REASON = 'NATAL_CALENDAR_BOUNDARY_UNCERTAIN';
+/** Natal calendar certainty under the B3 convention, from the chart's own solar date: COMPUTED, BOUNDARY_UNCERTAIN or NOT_CHECKED (no usable date). */
+function natalCertainty(chart) {
+    const i = chart.input;
+    if (!object(i) || ![i.day, i.month, i.year].every(Number.isInteger)) return 'NOT_CHECKED';
+    const c = convertB3({ day: i.day, month: i.month, year: i.year });
+    return c.ok ? c.calendar.certainty : 'NOT_CHECKED';
+}
+
 /** Opt-in classical Đại hạn: runs only for majorPeriod.profile === quanshu-classical-major-v1; never falls back to or from the modern profile. */
-function classicalCapability(chart, opts, selected, ageGate) {
+function classicalCapability(chart, opts, selected, ageGate, natalCert) {
     const id = 'dai_han_classical';
     if (!selected) return closed('NOT_APPLIED', 'NO_EXPLICIT_CLASSICAL_PROFILE', null, id);
     const requested = { profile: CLASSICAL_MAJOR_PROFILE, nominalAge: opts.majorPeriod.nominalAge };
@@ -191,9 +200,10 @@ function classicalCapability(chart, opts, selected, ageGate) {
         evidenceStatus: status === 'SUPPORTED' ? 'SUPPORTED_WITH_CONVENTION' : status === 'NOT_APPLIED' ? 'BLOCKED' : 'UNRESOLVED', ...extra });
     if (ageGate) return withEvidence('UNSUPPORTED_CONVENTION', ageGate, null);
     if (opts.gender === undefined) return withEvidence('INSUFFICIENT_INPUT', 'MISSING_GENDER', null);
+    if (natalCert === 'BOUNDARY_UNCERTAIN') return withEvidence('UNRESOLVED', NATAL_UNCERTAIN_REASON, null);
     const r = classicalMajorCapability(chart, { gender: opts.gender, majorPeriod: opts.majorPeriod });
     if (r.status === 'SUPPORTED_WITH_CONVENTION') return withEvidence('SUPPORTED', null, r.status, { branch: r.branch, palaceId: r.palaceId, functionId: r.functionId,
-        sourceId: 'classical-dai-han-spec', sourcePin: '1.0.0', conventionReasons: ['START_AGE_CLASSICAL_IMPLIED'] });
+        sourceId: 'classical-dai-han-spec', sourcePin: '1.0.0', conventionReasons: ['START_AGE_CLASSICAL_IMPLIED', 'START_AGE_FROM_UNVERIFIED_AI_READ', ...(natalCert === 'NOT_CHECKED' ? ['NATAL_CALENDAR_CERTAINTY_NOT_CHECKED'] : [])].sort() });
     if (r.reason === 'LEAP_MONTH_NATAL_CONVENTION_CONFLICT') return withEvidence('UNSUPPORTED_CONVENTION', r.reason, r.status);
     if (r.status === 'NOT_APPLIED') return withEvidence('NOT_APPLIED', r.reason, r.status);
     if (r.reason === 'classical_profile_not_approved') return withEvidence('BLOCKED_APPROVAL', r.reason, r.status);
@@ -294,7 +304,13 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
         else if (!opts[field]) dto.capabilities[id] = closed('NOT_APPLIED', 'NO_EXPLICIT_PERIOD', overlay.capabilities[id].status);
         else if (ageGate || opts.gender === undefined) dto.capabilities[id] = { ...closed(ageGate ? 'UNSUPPORTED_CONVENTION' : 'INSUFFICIENT_INPUT', ageGate ?? 'MISSING_GENDER', overlay.capabilities[id].status), profile: opts[field].profile, nominalAge: opts[field].nominalAge };
     }
-    dto.capabilities.dai_han_classical = classicalCapability(chart, opts, classical, ageGate);
+    const natalCert = natalCertainty(chart);
+    dto.capabilities.dai_han_classical = classicalCapability(chart, opts, classical, ageGate, natalCert);
+    // The natal Mệnh, Cục and year stem depend on the natal lunar date: an uncertain natal date cannot support a period.
+    if (natalCert === 'BOUNDARY_UNCERTAIN' && dto.capabilities.dai_han_modern.status === 'SUPPORTED') {
+        const m = dto.capabilities.dai_han_modern;
+        dto.capabilities.dai_han_modern = { ...closed('UNRESOLVED', NATAL_UNCERTAIN_REASON, m.nativeStatus), profile: m.profile, nominalAge: m.nominalAge };
+    }
     if (dateWindow) {
         // Every capability keyed to the view year closes with the date's own status and reason; none is computed from the converter's year.
         for (const id of ['thien_duc', 'nguyet_duc']) dto.capabilities[id] = closed(dateWindow.evidence === 'BLOCKED' ? 'BLOCKED_SOURCE' : 'UNRESOLVED', dateWindow.reason, overlay.capabilities[id].status, id);
