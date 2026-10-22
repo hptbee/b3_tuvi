@@ -119,6 +119,11 @@ Windows backend failed after 171 s because `semanticHardening` asserts a wall-cl
 runner exceeded. Fix: `serialTests` in `runTests.mjs` (semanticHardening, backendHardening, perfSmoke) run alone after the concurrent
 phase, and `runTestsPool.test.mjs` fails if another test file adds a wall-clock budget without being listed.
 
+Second run, all green (measured, run 39827078565): `backend (windows)` 540 s (was 890-903), `backend (ubuntu)` 380 s (was 639-644),
+`e2e` 140 s, `frontend` 78 s, `research` 82 s, `images` 58 s, `ci-gate` pass. The complete run is now bounded by Windows backend at about 9 minutes
+(was about 15), still above the 5 minute target for backend-affecting PRs; frontend/docs/research PRs without backend scope finish in about 1.5 minutes
+plus E2E (about 2.5 minutes) when browser scope is selected.
+
 Expected (estimate until measured on GitHub): complete run critical path (Windows backend) about 890 s -> roughly 400-450 s, ubuntu backend
 about 640 s -> roughly 300 s; E2E job about 560 s worst case -> about 150 s; frontend-only PR without browser scope is unchanged at about 1.5 minutes.
 The 5 minute target is plausible for PRs that do not touch backend, and not guaranteed for backend-affecting PRs on Windows.
