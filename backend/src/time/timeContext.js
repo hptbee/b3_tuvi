@@ -35,9 +35,11 @@ function freeze(value) {
     return value;
 }
 const closed = (status, reason, nativeStatus = null, id = null) => ({ status, nativeStatus, reason, profile: CAPABILITY_META[id]?.profile ?? null,
-    sourceId: null, sourcePin: null, nominalAge: null, branch: null, palaceId: null, functionId: null, heavenlyStem: null, mutagens: [], interpretation: null, publicFortune: false });
+    sourceId: null, sourcePin: null, nominalAge: null, branch: null, palaceId: null, functionId: null, heavenlyStem: null, mutagens: [], interpretation: null, publicFortune: false,
+    ...(id === 'luu_thai_tue' ? { evidenceStatus: status === 'SUPPORTED' ? 'SUPPORTED' : ['INSUFFICIENT_INPUT', 'UNRESOLVED'].includes(status) ? 'UNRESOLVED' : 'BLOCKED', conventionReasons: [] } : {}) });
 const closedAll = (status, reason) => Object.fromEntries(CAPABILITIES.map(id => [id, closed(status, reason, null, id)]));
 // Derived, read-only sections: pure projections of fields already computed (no new calculation).
+const evidenceOf = c => ({ evidenceStatus: c.evidenceStatus, conventionReasons: [...c.conventionReasons] });
 function seal(dto) {
     const caps = CAPABILITIES.map(id => [id, dto.capabilities[id]]);
     dto.age = { convention: dto.conventions.ageConvention, nominalAge: dto.view.nominalAge, origin: dto.provenance.ageOrigin, derivation: dto.provenance.ageDerivation };
@@ -47,7 +49,8 @@ function seal(dto) {
     dto.provenance.capabilitySources = Object.fromEntries(caps.map(([id, c]) => [id,
         [...(CAPABILITY_META[id]?.sources ?? []), ...[c.sourceId, c.sourcePin].filter(v => typeof v === 'string')]]));
     dto.summary = { supported: caps.filter(([, c]) => c.status === 'SUPPORTED').map(([id]) => id),
-        unresolved: caps.filter(([, c]) => c.status !== 'SUPPORTED').map(([id, c]) => ({ id, status: c.status, reason: c.reason })) };
+        unresolved: caps.filter(([, c]) => c.status !== 'SUPPORTED').map(([id, c]) => ({ id, status: c.status, reason: c.reason, ...(c.evidenceStatus === undefined ? {} : evidenceOf(c)) })),
+        evidence: Object.fromEntries(caps.filter(([, c]) => c.evidenceStatus !== undefined).map(([id, c]) => [id, evidenceOf(c)])) };
     return dto;
 }
 function finish(dto) { seal(dto); contexts.add(dto); return freeze(dto); }
@@ -151,12 +154,13 @@ function summarize(cap) {
 function thaiTueCapability(chart, view, conventions) {
     const id = 'luu_thai_tue';
     // A bare civil year cannot fix the branch (it straddles Tet); say so instead of the generic missing-identity reason.
-    if (view.year !== undefined && !view.date && !view.yearBranch) return closed('INSUFFICIENT_INPUT', 'CIVIL_YEAR_NOT_ACCEPTED', 'INSUFFICIENT_INPUT', id);
+    if (view.year !== undefined && !view.date && !view.yearBranch) return { ...closed('INSUFFICIENT_INPUT', 'CIVIL_YEAR_NOT_ACCEPTED', 'INSUFFICIENT_INPUT', id), evidenceStatus: 'BLOCKED' }; // TSV-06
     const pointerView = {};
     for (const k of ['date', 'yearBranch', 'timezone']) if (present(view, k)) pointerView[k] = view[k];
     const pointerConventions = typeof conventions.yearBoundary === 'string' ? { yearBoundary: conventions.yearBoundary } : {};
     const r = luuThaiTuePosition(chart, { view: pointerView, conventions: pointerConventions });
-    return { ...closed(r.status, r.reason, r.status, id), profile: r.profile, branch: r.branch, palaceId: r.palaceId, functionId: r.functionId };
+    return { ...closed(r.status, r.reason, r.status, id), profile: r.profile, branch: r.branch, palaceId: r.palaceId, functionId: r.functionId,
+        evidenceStatus: r.evidenceStatus, conventionReasons: [...r.conventionReasons] };
 }
 
 /** Opt-in internal adapter. Existing timeOverlay and public routes never call this automatically. */
@@ -257,7 +261,7 @@ export function timeContextDiagnostics(dto) {
         capabilities: Object.fromEntries(CAPABILITIES.map(id => {
             const cap = dto.capabilities[id];
             const required = ({ BLOCKED_SOURCE: 'source_scoped_formula_evidence', BLOCKED_APPROVAL: 'valid_existing_source_approval_binding',
-                UNSUPPORTED_CONVENTION: 'explicit_supported_convention', INSUFFICIENT_INPUT: 'explicit_required_inputs', INVALID_INPUT: 'consistent_valid_inputs' })[cap.status] ?? null;
+                UNSUPPORTED_CONVENTION: 'explicit_supported_convention', INSUFFICIENT_INPUT: 'explicit_required_inputs', UNRESOLVED: 'owner_calendar_decision_or_unambiguous_view_date', INVALID_INPUT: 'consistent_valid_inputs' })[cap.status] ?? null;
             return [id, { status: cap.status, reason: cap.reason, required }];
         })),
         calendarDerivation: dto.derived.viewLunarCalendar ? 'solarToLunar' : 'not_applied',
