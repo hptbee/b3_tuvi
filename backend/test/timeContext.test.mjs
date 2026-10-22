@@ -46,16 +46,17 @@ for (const [day, month, year, lunarYear, yearStem, yearBranch, isLeapMonth] of c
     const options = contextOptions(); options.view = { date: { day, month, year }, timezone: 'Asia/Ho_Chi_Minh' };
     const dto = createFortuneTimeContext(chart, options);
     assert.equal(dto.status, 'SUPPORTED'); assert.equal(dto.view.year, year);
-    assert.deepEqual(dto.derived.viewLunarCalendar, { lunarYear, yearStem, yearBranch, isLeapMonth, origin: 'solarToLunar' });
+    assert.deepEqual(dto.derived.viewLunarCalendar, { lunarYear, yearStem, yearBranch, isLeapMonth, origin: 'b3_convention' });
     assert.equal(dto.view.nominalAge, null); assert.equal(dto.derived.age, null);
-    assert.equal(timeContextDiagnostics(dto).calendarDerivation, 'solarToLunar');
+    assert.equal(timeContextDiagnostics(dto).calendarDerivation, 'b3_convention');
     assert.ok(dto.provenance.derivedFields.includes('view.yearBranch'));
     assert.equal(dto.capabilities.leap_month_fortune.status, isLeapMonth ? 'UNSUPPORTED_CONVENTION' : 'NOT_APPLIED');
     assert.equal(dto.capabilities.leap_month_fortune.interpretation, null);
 });
 
 test('supported minimum/maximum dates and natal lunar-year rollover', () => {
-    for (const [day, month, year] of [[31, 1, 1200], [31, 12, 2199]]) {
+    // Calendar V4 (OD-CAL-01): the supported view range is 1960-01-01..2199-12-31 (was 1200-01-31..2199-12-31).
+    for (const [day, month, year] of [[1, 1, 1960], [31, 12, 2199]]) {
         const options = contextOptions(); options.view = { date: { day, month, year }, timezone: 'Asia/Ho_Chi_Minh' };
         assert.equal(createFortuneTimeContext(chartForDate(31, 1, 1200), options).status, 'SUPPORTED');
     }
@@ -73,6 +74,7 @@ const badOptions = [
     { view: { yearStem: 'Giáp', yearBranch: 'Sửu' } }, { view: { timezone: 7 } }, { conventions: { ageConvention: true } },
     { view: { date: '2024-02-10T00:00:00Z' } }, { view: { date: { day: 29, month: 2, year: 2023 } } },
     { view: { date: { day: 30, month: 1, year: 1200 } } }, { view: { date: { day: 1, month: 1, year: 2200 } } },
+    { view: { date: { day: 31, month: 1, year: 1200 } } }, { view: { date: { day: 31, month: 12, year: 1959 } } }, { view: { year: 1959 } }, { view: { year: 1200 } },
     { view: { year: 2024, date: { day: 1, month: 1, year: 2023 } } }, { gender: '1' },
     { majorPeriod: { profile: 'unknown', nominalAge: 12 } }, { minorPeriod: { profile: 'unknown', nominalAge: 12 } },
     { view: { nominalAge: 10 }, majorPeriod: { profile: MODERN_MAJOR_PROFILE, nominalAge: 11 } },

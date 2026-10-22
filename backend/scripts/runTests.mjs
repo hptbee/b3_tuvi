@@ -40,6 +40,8 @@ export const unitTests = [
     'test/calendarProfiles.test.mjs',
     'test/calendarProfilesSegments.test.mjs',
     'test/calendarProfilesVariants.test.mjs',
+    'test/b3Calendar.test.mjs',
+    'test/b3CalendarOracle.test.mjs',
     'test/calendarTableDecode.test.mjs',
     'test/semanticRegressionV2.test.mjs',
     'test/contradictionRegressionV2.test.mjs',
@@ -81,6 +83,7 @@ export const unitTests = [
     'test/domainCandidateAgreement.test.mjs',
     'test/temporalStructure.test.mjs',
     'test/timeContextV2.test.mjs',
+    'test/timeContextClassical.test.mjs',
     'test/temporalEvidence.test.mjs',
     'test/thaiTueSources.test.mjs',
     'test/domainCandidateOracle.test.mjs',
@@ -107,6 +110,8 @@ export const unitTests = [
     'test/timeEngine.test.mjs',
     'test/modernMajorBinding.test.mjs',
     'test/modernMajor.test.mjs',
+    'test/classicalMajor.test.mjs',
+    'test/classicalDaiHanGolden.test.mjs',
     'test/modernMajorStemBinding.test.mjs',
     'test/modernMajorStem.test.mjs',
     'test/modernMajorMutagenBinding.test.mjs',
@@ -182,7 +187,8 @@ export const integrationTests = [
     'test/logPrivacy.integration.test.mjs',
     'test/backendHardening.test.mjs',
     'test/domainCandidateSynthetic.test.mjs',
-    'test/lunarOutputGuard.test.mjs'
+    'test/lunarOutputGuard.test.mjs',
+    'test/b3CalendarRoutes.integration.test.mjs'
 ];
 
 const checks = [

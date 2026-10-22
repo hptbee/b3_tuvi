@@ -15,7 +15,7 @@ const COHORT = Object.freeze({
     male1990: { day: 15, month: 6, year: 1990, hour: 8, gender: 1 },
     female1985LateHour: { day: 3, month: 11, year: 1985, hour: 23, gender: -1 },
     leapMonth2023: { day: 5, month: 4, year: 2023, hour: 0, gender: 1 },
-    minBoundary: { day: 31, month: 1, year: 1200, hour: 12, gender: -1 },
+    minBoundary: { day: 1, month: 1, year: 1960, hour: 12, gender: -1 }, // Calendar V4 range start (OD-CAL-01)
     maxBoundary: { day: 31, month: 12, year: 2199, hour: 23, gender: 1 }
 });
 const BIRTH = COHORT.male1990;
@@ -108,8 +108,18 @@ function assertNoStoreJson(response, label) {
 
 // ---------------------------------------------------------------- /api/charts/generate
 
+// Calendar V4: additive block, three fields. No research locator, no profile or oracle metadata.
+function assertCalendarBlock(calendar, label) {
+    sameKeys(calendar, ['convention', 'certainty', 'reason'], label);
+    assert.equal(calendar.convention, 'b3-vietnamese-utc7/v1');
+    assert(['COMPUTED', 'BOUNDARY_UNCERTAIN'].includes(calendar.certainty), label);
+    if (calendar.certainty === 'COMPUTED') assert.equal(calendar.reason, null, label);
+    else assert(['NEW_MOON_NEAR_LOCAL_MIDNIGHT', 'PRINCIPAL_TERM_NEAR_LOCAL_MIDNIGHT'].includes(calendar.reason), label);
+}
+
 function assertChartShape(body, input, label) {
-    sameKeys(body, ['lunarInfo', 'tuviInfo', 'normalizedChart'], `${label}: root`);
+    sameKeys(body, ['lunarInfo', 'calendar', 'tuviInfo', 'normalizedChart'], `${label}: root`);
+    assertCalendarBlock(body.calendar, `${label}: calendar`);
     sameKeys(body.lunarInfo, ['lunarDay', 'lunarMonth', 'lunarYear', 'isLeapMonth', 'canName', 'chiName', 'canIndex', 'chiIndex'], `${label}: lunarInfo`);
     const l = body.lunarInfo;
     assert(isInt(l.lunarDay) && l.lunarDay >= 1 && l.lunarDay <= 30);
@@ -217,15 +227,18 @@ test('POST /api/charts/generate: stateless, deterministic, accepts numeric strin
     assert(!b.text.includes('forged'));
 });
 
+const RANGE_MESSAGE = 'Ngày sinh dương lịch phải từ 01/01/1960 đến 31/12/2199';
+
 test('POST /api/charts/generate: input bounds and error envelope', async () => {
     const bad = [
         [{ ...BIRTH, hour: 24 }, 'Giờ phải là số nguyên từ 0 đến 23'],
         [{ ...BIRTH, hour: -1 }, 'Giờ phải là số nguyên từ 0 đến 23'],
         [{ ...BIRTH, gender: 0 }, 'Giới tính phải là 1 (nam) hoặc -1 (nữ)'],
-        [{ ...BIRTH, year: 1199 }, 'Năm phải từ 1200 đến 2199'],
-        [{ ...BIRTH, year: 2200 }, 'Năm phải từ 1200 đến 2199'],
+        [{ ...BIRTH, year: 1199 }, RANGE_MESSAGE],
+        [{ ...BIRTH, year: 2200 }, RANGE_MESSAGE],
+        [{ ...BIRTH, year: 1959, month: 12, day: 31 }, RANGE_MESSAGE],
         [{ ...BIRTH, day: 31, month: 2 }, 'Ngày dương lịch không tồn tại'],
-        [{ ...BIRTH, year: 1200, month: 1, day: 30 }, 'Ngày dương lịch phải từ 31/01/1200 đến 31/12/2199'],
+        [{ ...BIRTH, year: 1200, month: 1, day: 30 }, RANGE_MESSAGE],
         [{ ...BIRTH, name: 'x'.repeat(101) }, 'Họ tên tối đa 100 ký tự'],
         [{ ...BIRTH, name: 5 }, 'Họ tên phải là chuỗi'],
         [{ ...BIRTH, day: 1.5 }, 'Ngày dương lịch không tồn tại']
@@ -234,7 +247,13 @@ test('POST /api/charts/generate: input bounds and error envelope', async () => {
         const response = await post('/api/charts/generate', body);
         assert.equal(response.status, 400, message);
         assertNoStoreJson(response, message);
-        sameKeys(response.json, ['error', 'details'], message);
+        if (message === RANGE_MESSAGE) {
+            // Calendar V4: a range failure is machine-coded and its error text states the supported range.
+            sameKeys(response.json, ['error', 'details', 'code'], message);
+            assert.equal(response.json.code, 'DATE_OUT_OF_SUPPORTED_RANGE');
+            assert.equal(response.json.error, RANGE_MESSAGE);
+            assert.deepEqual(response.json.details, [RANGE_MESSAGE]);
+        } else sameKeys(response.json, ['error', 'details'], message);
         assert(typeof response.json.error === 'string' && response.json.error.length > 0);
         assert(Array.isArray(response.json.details) && response.json.details.length >= 1);
         assert(response.json.details.every((d) => typeof d === 'string'));
@@ -316,7 +335,8 @@ function assertBlockedStub(capability, id) {
 }
 
 function assertAnalysisShape(body, label) {
-    sameKeys(body, ['ok', 'usage', 'schoolId', 'chartSource', 'palaceFunctions', 'palaceCount', 'statements', 'time', 'wholeChart'], `${label}: root`);
+    sameKeys(body, ['ok', 'usage', 'schoolId', 'chartSource', 'calendar', 'palaceFunctions', 'palaceCount', 'statements', 'time', 'wholeChart'], `${label}: root`);
+    assertCalendarBlock(body.calendar, `${label}: calendar`);
     assert.equal(body.ok, true);
     assert.equal(body.usage, 'structured_analysis');
     assert.equal(body.schoolId, 'vn-tam-hop-default');

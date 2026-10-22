@@ -98,10 +98,12 @@ test('5. lunar conversion range and timezone: 31 Jan 1200 .. 31 Dec 2199, civil 
     const first = solarToLunar(31, 1, 1200); assert.deepEqual([first.lunarYear, first.lunarMonth, first.lunarDay], [1200, 1, 14]);
     const last = solarToLunar(31, 12, 2199); assert.deepEqual([last.lunarYear, last.lunarMonth, last.lunarDay], [2199, 11, 14]);
     assert.deepEqual(empty(solarToLunar(1, 1, 2200)), [0, 0, 0, false]);
-    // The route's input gate rejects years outside 1200..2199 and impossible dates.
+    // The converter's own range is unchanged above. The route's input gate (Calendar V4) rejects birth years outside 1960..2199
+    // (the converter would answer 1200..1959) and impossible dates.
     const v = (year) => validateChartInput({ day: 15, month: 6, year, hour: 5, gender: 1 });
     assert.equal(v(1199).ok, false); assert.equal(v(2200).ok, false);
-    assert.equal(v(1200).ok, true); assert.equal(v(2199).ok, true);
+    assert.equal(v(1200).ok, false); assert.equal(v(1959).ok, false);
+    assert.equal(v(1960).ok, true); assert.equal(v(2199).ok, true);
     assert.equal(validateChartInput({ day: 30, month: 2, year: 2000, hour: 5, gender: 1 }).ok, false);
     // solarToLunar takes (day, month, year) only: no timezone parameter; the time context only requires the Vietnam label.
     assert.equal(solarToLunar.length, 3);

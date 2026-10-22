@@ -1,0 +1,516 @@
+{
+  "schema": "calendar-v4-compatibility/v1",
+  "convention": "b3-vietnamese-utc7/v1",
+  "overridesSha256": "97e992c6f39bc3e710392a502e84f275ef88115d0077c272d93c9be8d50dd3f5",
+  "classification": "observed differences between solarToLunar and the B3 default convention; internal engineering report, not a correctness claim about either",
+  "levels": {
+    "calendar": {
+      "overriddenSpans": [
+        {
+          "from": "1961-05-14",
+          "to": "1961-06-12",
+          "days": 30,
+          "basis": "DECIDED"
+        },
+        {
+          "from": "1964-10-05",
+          "to": "1964-11-03",
+          "days": 30,
+          "basis": "DECIDED"
+        },
+        {
+          "from": "1965-02-01",
+          "to": "1965-03-02",
+          "days": 30,
+          "basis": "DECIDED"
+        },
+        {
+          "from": "1967-12-01",
+          "to": "1967-12-30",
+          "days": 30,
+          "basis": "DECIDED"
+        },
+        {
+          "from": "2054-05-07",
+          "to": "2054-05-07",
+          "days": 1,
+          "basis": "NOMINAL_UNDER_UNCERTAINTY"
+        },
+        {
+          "from": "2054-05-08",
+          "to": "2054-06-05",
+          "days": 29,
+          "basis": "NOMINAL_UNDER_UNCERTAINTY"
+        }
+      ],
+      "overriddenDecidedDays": 120,
+      "overriddenNominalUnderUncertaintyDays": 30,
+      "overriddenDays": 120,
+      "overriddenDays1960to2100": 150,
+      "overriddenDays2101to2199": 0,
+      "uncertainSpanCount": 37,
+      "uncertainDays": 1139,
+      "uncertainDays1960to2100": 540,
+      "uncertainDays2101to2199": 599,
+      "uncertainDaysByReason": {
+        "NEW_MOON_NEAR_LOCAL_MIDNIGHT": 1139
+      },
+      "uncertainSpans": [
+        {
+          "from": "1967-07-07",
+          "to": "1967-08-05",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2031-04-21",
+          "to": "2031-05-20",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2051-03-12",
+          "to": "2051-04-10",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2054-05-07",
+          "to": "2054-06-05",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2062-12-30",
+          "to": "2063-01-28",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2070-12-02",
+          "to": "2070-12-31",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2072-12-09",
+          "to": "2073-01-07",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2073-08-03",
+          "to": "2073-09-01",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2073-12-28",
+          "to": "2074-01-26",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2077-11-15",
+          "to": "2077-12-14",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2078-11-04",
+          "to": "2078-12-03",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2079-08-26",
+          "to": "2079-09-24",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2084-03-06",
+          "to": "2084-04-04",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2084-08-01",
+          "to": "2084-08-30",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2085-10-18",
+          "to": "2085-11-16",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2086-04-13",
+          "to": "2086-05-12",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2090-09-23",
+          "to": "2090-10-22",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2099-09-14",
+          "to": "2099-10-13",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2110-10-13",
+          "to": "2110-11-11",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2114-04-05",
+          "to": "2114-05-04",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2117-02-01",
+          "to": "2117-03-02",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2125-01-04",
+          "to": "2125-02-02",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2130-05-07",
+          "to": "2130-06-05",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2131-12-19",
+          "to": "2132-01-17",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2134-07-21",
+          "to": "2134-08-19",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2138-04-09",
+          "to": "2138-05-08",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2141-06-04",
+          "to": "2141-07-03",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2149-08-03",
+          "to": "2149-09-01",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2150-05-26",
+          "to": "2150-06-24",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2153-10-17",
+          "to": "2153-11-15",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2159-05-17",
+          "to": "2159-06-15",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2171-03-06",
+          "to": "2171-04-04",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2175-01-22",
+          "to": "2175-02-20",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2179-02-06",
+          "to": "2179-03-07",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2183-04-22",
+          "to": "2183-06-19",
+          "days": 59,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2188-04-26",
+          "to": "2188-05-25",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        {
+          "from": "2199-01-26",
+          "to": "2199-02-24",
+          "days": 30,
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        }
+      ],
+      "totalDaysInRange": 87659
+    },
+    "chart": {
+      "basis": "DECIDED",
+      "castingCases": "each overridden civil date x 12 hour branches x 2 genders",
+      "total": {
+        "cases": 2880,
+        "casesWithAnyChartChange": 2880,
+        "menh": 96,
+        "than": 96,
+        "cuc": 56,
+        "starPlacement": 2880,
+        "yearStem": 24,
+        "yearBranch": 24,
+        "tuHoa": 2646,
+        "starsMoved": 60174,
+        "casesWithEligibilityChange": 2186
+      },
+      "bySpan": [
+        {
+          "from": "1961-05-14",
+          "to": "1961-06-12",
+          "cases": 720,
+          "casesWithAnyChartChange": 720,
+          "menh": 24,
+          "than": 24,
+          "cuc": 12,
+          "starPlacement": 720,
+          "yearStem": 0,
+          "yearBranch": 0,
+          "tuHoa": 662,
+          "starsMoved": 13760,
+          "casesWithEligibilityChange": 543
+        },
+        {
+          "from": "1964-10-05",
+          "to": "1964-11-03",
+          "cases": 720,
+          "casesWithAnyChartChange": 720,
+          "menh": 24,
+          "than": 24,
+          "cuc": 12,
+          "starPlacement": 720,
+          "yearStem": 0,
+          "yearBranch": 0,
+          "tuHoa": 662,
+          "starsMoved": 15084,
+          "casesWithEligibilityChange": 552
+        },
+        {
+          "from": "1965-02-01",
+          "to": "1965-03-02",
+          "cases": 720,
+          "casesWithAnyChartChange": 720,
+          "menh": 24,
+          "than": 24,
+          "cuc": 20,
+          "starPlacement": 720,
+          "yearStem": 24,
+          "yearBranch": 24,
+          "tuHoa": 664,
+          "starsMoved": 16318,
+          "casesWithEligibilityChange": 557
+        },
+        {
+          "from": "1967-12-01",
+          "to": "1967-12-30",
+          "cases": 720,
+          "casesWithAnyChartChange": 720,
+          "menh": 24,
+          "than": 24,
+          "cuc": 12,
+          "starPlacement": 720,
+          "yearStem": 0,
+          "yearBranch": 0,
+          "tuHoa": 658,
+          "starsMoved": 15012,
+          "casesWithEligibilityChange": 534
+        }
+      ],
+      "nominalUnderUncertainty": {
+        "castingCases": "each nominal-under-uncertainty civil date x 12 hour branches x 2 genders (value flagged BOUNDARY_UNCERTAIN)",
+        "total": {
+          "cases": 720,
+          "casesWithAnyChartChange": 720,
+          "menh": 24,
+          "than": 24,
+          "cuc": 12,
+          "starPlacement": 720,
+          "yearStem": 0,
+          "yearBranch": 0,
+          "tuHoa": 662,
+          "starsMoved": 15084,
+          "casesWithEligibilityChange": 558
+        },
+        "bySpan": [
+          {
+            "from": "2054-05-07",
+            "to": "2054-05-07",
+            "cases": 24,
+            "casesWithAnyChartChange": 24,
+            "menh": 24,
+            "than": 24,
+            "cuc": 12,
+            "starPlacement": 24,
+            "yearStem": 0,
+            "yearBranch": 0,
+            "tuHoa": 22,
+            "starsMoved": 780,
+            "casesWithEligibilityChange": 18
+          },
+          {
+            "from": "2054-05-08",
+            "to": "2054-06-05",
+            "cases": 696,
+            "casesWithAnyChartChange": 696,
+            "menh": 0,
+            "than": 0,
+            "cuc": 0,
+            "starPlacement": 696,
+            "yearStem": 0,
+            "yearBranch": 0,
+            "tuHoa": 640,
+            "starsMoved": 14304,
+            "casesWithEligibilityChange": 540
+          }
+        ]
+      }
+    },
+    "interpretation": {
+      "claimEligibilityOnOverriddenCases": {
+        "claimCount": 14,
+        "perClaim": {
+          "interp-tu-phu-dong-cung-giap-menh": {
+            "eligibleLegacy": 10,
+            "eligibleB3": 10,
+            "gained": 10,
+            "lost": 10
+          },
+          "interp-quanshu-tai-bach-tu-vi-four-adverse-host": {
+            "eligibleLegacy": 83,
+            "eligibleB3": 85,
+            "gained": 79,
+            "lost": 77
+          },
+          "interp-quanshu-phuc-duc-dong-luong-host": {
+            "eligibleLegacy": 38,
+            "eligibleB3": 38,
+            "gained": 34,
+            "lost": 34
+          },
+          "interp-quanshu-quan-loc-co-cu-dau-host": {
+            "eligibleLegacy": 16,
+            "eligibleB3": 16,
+            "gained": 14,
+            "lost": 14
+          },
+          "interp-quanshu-phuc-co-cu-host": {
+            "eligibleLegacy": 42,
+            "eligibleB3": 40,
+            "gained": 36,
+            "lost": 38
+          },
+          "interp-quanshu-tai-tuvi-pha-quan-host": {
+            "eligibleLegacy": 40,
+            "eligibleB3": 42,
+            "gained": 40,
+            "lost": 38
+          },
+          "interp-quanshu-quan-co-cu-mao-host": {
+            "eligibleLegacy": 28,
+            "eligibleB3": 28,
+            "gained": 28,
+            "lost": 28
+          },
+          "interp-quanshu-thien-di-thien-luong-host": {
+            "eligibleLegacy": 242,
+            "eligibleB3": 242,
+            "gained": 220,
+            "lost": 220
+          },
+          "interp-quanshu-no-boc-thien-luong-host": {
+            "eligibleLegacy": 242,
+            "eligibleB3": 238,
+            "gained": 220,
+            "lost": 224
+          },
+          "interp-quanshu-thien-di-cu-mon-host": {
+            "eligibleLegacy": 240,
+            "eligibleB3": 240,
+            "gained": 222,
+            "lost": 222
+          },
+          "interp-quanshu-dien-trach-thien-co-host": {
+            "eligibleLegacy": 238,
+            "eligibleB3": 238,
+            "gained": 222,
+            "lost": 222
+          },
+          "interp-quanshu-huynh-de-tu-vi-host": {
+            "eligibleLegacy": 234,
+            "eligibleB3": 234,
+            "gained": 216,
+            "lost": 216
+          },
+          "interp-quanshu-phu-the-thien-luong-host": {
+            "eligibleLegacy": 242,
+            "eligibleB3": 242,
+            "gained": 222,
+            "lost": 222
+          },
+          "interp-quanshu-phu-the-thien-tuong-host": {
+            "eligibleLegacy": 244,
+            "eligibleB3": 246,
+            "gained": 226,
+            "lost": 224
+          }
+        }
+      },
+      "applicabilityCohort": {
+        "cohortId": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+        "charts": 1152,
+        "inputsWhoseLunarDateChangesUnderB3": 0,
+        "inputsOnUncertainDates": 0,
+        "chartsWithAnyClaimBefore": 647,
+        "chartsWithAnyClaimAfter": 647,
+        "chartsWithoutAnyClaim": 505,
+        "claimHits": 770,
+        "applicabilityPercent": 56.1632,
+        "reportDigestSha256": "faafce099457055be88eb063b6b3456f3fd0a792dc34a0fa58a5b47dc91ebbf8",
+        "note": "The old 647/770 value stays recorded as the pre-V4 reference; it is unchanged because no cohort input falls on an overridden or uncertain date."
+      }
+    }
+  }
+}

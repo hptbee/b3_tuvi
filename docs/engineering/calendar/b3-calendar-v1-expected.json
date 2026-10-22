@@ -1,0 +1,1904 @@
+{
+  "schema": "b3-calendar-expected/v1",
+  "convention": "b3-vietnamese-utc7/v1",
+  "supportedRange": {
+    "from": "1960-01-01",
+    "to": "2199-12-31"
+  },
+  "derivation": {
+    "by": "Worker A (Calendar V4 sprint), independent of backend/src/calendar and of the adapter build; scratch script not committed",
+    "doc": "docs/engineering/calendar/B3_CALENDAR_CONVENTION_V1.md section 6",
+    "oracle": "independent-lunisolar-meeus/2",
+    "publishedInstants": "JPL Horizons DE441 (backend/test/fixtures/publishedNewMoons.mjs, accessed 2026-10-22): 185 new moons and 70 principal terms substituted for the oracle instant",
+    "legacy": "solarToLunar (backend/src/engine/lunar.js) called as a black box",
+    "margins": {
+      "newMoonMinutes": {
+        "upTo2025": 1,
+        "from2026": 10
+      },
+      "principalTermMinutes": 30,
+      "de441ObservedUncertaintyMinutes": 0.15,
+      "de441DecidesAfter2025": false
+    },
+    "uncertainDayRule": "a civil day is BOUNDARY_UNCERTAIN when its lunar (year, month, leap, day) differs between the nominal calendar and the calendar rebuilt with one undecided event moved to the other side of UTC+7 midnight",
+    "checks": {
+      "singleEventVsPairs": "110 pairs of undecided events within 400 days moved together: 0 additional days",
+      "legacyOnUncertainDays": "equals the nominal value or the moved-event value on every uncertain day",
+      "ownAssemblyVsOracleBuildCalendar": "Tet and leap month identical for lunar years 1960-2199"
+    }
+  },
+  "summary": {
+    "differingDays": 120,
+    "differingSpans": 4,
+    "differingDays1960to2100": 120,
+    "differingDays2101to2199": 0,
+    "uncertainDays": 1139,
+    "uncertainSpans": 37,
+    "uncertainDays1960to2100": 540,
+    "uncertainDays2101to2199": 599,
+    "uncertainDaysWhereLegacyDiffersFromNominal": 60,
+    "uncertainDaysByReason": {
+      "NEW_MOON_NEAR_LOCAL_MIDNIGHT": 1139
+    },
+    "uncertainDaysByBasis": {
+      "ORACLE_ONLY": 900,
+      "DE441_UNDECIDED": 239
+    },
+    "uncertainDaysByDecade": {
+      "1960s": 30,
+      "2030s": 30,
+      "2050s": 60,
+      "2060s": 30,
+      "2070s": 210,
+      "2080s": 120,
+      "2090s": 60,
+      "2110s": 90,
+      "2120s": 30,
+      "2130s": 120,
+      "2140s": 60,
+      "2150s": 90,
+      "2170s": 90,
+      "2180s": 89,
+      "2190s": 30
+    },
+    "undecidedEventsInRange": 153,
+    "undecidedEventsWithEffect": 37
+  },
+  "differingSpans": [
+    {
+      "from": "1961-05-14",
+      "to": "1961-06-12",
+      "days": 30,
+      "certainty": "COMPUTED",
+      "fieldsDiffer": [
+        "month+day",
+        "day"
+      ],
+      "legacy": {
+        "first": {
+          "lunarYear": 1961,
+          "lunarMonth": 3,
+          "isLeapMonth": false,
+          "lunarDay": 30
+        },
+        "last": {
+          "lunarYear": 1961,
+          "lunarMonth": 4,
+          "isLeapMonth": false,
+          "lunarDay": 29
+        }
+      },
+      "b3": {
+        "first": {
+          "lunarYear": 1961,
+          "lunarMonth": 4,
+          "isLeapMonth": false,
+          "lunarDay": 1
+        },
+        "last": {
+          "lunarYear": 1961,
+          "lunarMonth": 4,
+          "isLeapMonth": false,
+          "lunarDay": 30
+        }
+      },
+      "cause": {
+        "kind": "new_moon",
+        "ut": "1961-05-14T16:54Z",
+        "utc7Local": "1961-05-14 23:54",
+        "minutesFromUtc7Midnight": -5.9,
+        "instantSource": "ORACLE",
+        "legacyMonthStart": "1961-05-15",
+        "b3MonthStart": "1961-05-14"
+      }
+    },
+    {
+      "from": "1964-10-05",
+      "to": "1964-11-03",
+      "days": 30,
+      "certainty": "COMPUTED",
+      "fieldsDiffer": [
+        "month+day",
+        "day"
+      ],
+      "legacy": {
+        "first": {
+          "lunarYear": 1964,
+          "lunarMonth": 8,
+          "isLeapMonth": false,
+          "lunarDay": 30
+        },
+        "last": {
+          "lunarYear": 1964,
+          "lunarMonth": 9,
+          "isLeapMonth": false,
+          "lunarDay": 29
+        }
+      },
+      "b3": {
+        "first": {
+          "lunarYear": 1964,
+          "lunarMonth": 9,
+          "isLeapMonth": false,
+          "lunarDay": 1
+        },
+        "last": {
+          "lunarYear": 1964,
+          "lunarMonth": 9,
+          "isLeapMonth": false,
+          "lunarDay": 30
+        }
+      },
+      "cause": {
+        "kind": "new_moon",
+        "ut": "1964-10-05T16:20Z",
+        "utc7Local": "1964-10-05 23:20",
+        "minutesFromUtc7Midnight": -40.5,
+        "instantSource": "ORACLE",
+        "legacyMonthStart": "1964-10-06",
+        "b3MonthStart": "1964-10-05"
+      }
+    },
+    {
+      "from": "1965-02-01",
+      "to": "1965-03-02",
+      "days": 30,
+      "certainty": "COMPUTED",
+      "fieldsDiffer": [
+        "year+month+day",
+        "day"
+      ],
+      "legacy": {
+        "first": {
+          "lunarYear": 1964,
+          "lunarMonth": 12,
+          "isLeapMonth": false,
+          "lunarDay": 30
+        },
+        "last": {
+          "lunarYear": 1965,
+          "lunarMonth": 1,
+          "isLeapMonth": false,
+          "lunarDay": 29
+        }
+      },
+      "b3": {
+        "first": {
+          "lunarYear": 1965,
+          "lunarMonth": 1,
+          "isLeapMonth": false,
+          "lunarDay": 1
+        },
+        "last": {
+          "lunarYear": 1965,
+          "lunarMonth": 1,
+          "isLeapMonth": false,
+          "lunarDay": 30
+        }
+      },
+      "cause": {
+        "kind": "new_moon",
+        "ut": "1965-02-01T16:36Z",
+        "utc7Local": "1965-02-01 23:36",
+        "minutesFromUtc7Midnight": -24.5,
+        "instantSource": "DE441_PUBLISHED",
+        "legacyMonthStart": "1965-02-02",
+        "b3MonthStart": "1965-02-01"
+      }
+    },
+    {
+      "from": "1967-12-01",
+      "to": "1967-12-30",
+      "days": 30,
+      "certainty": "COMPUTED",
+      "fieldsDiffer": [
+        "month+day",
+        "day"
+      ],
+      "legacy": {
+        "first": {
+          "lunarYear": 1967,
+          "lunarMonth": 10,
+          "isLeapMonth": false,
+          "lunarDay": 30
+        },
+        "last": {
+          "lunarYear": 1967,
+          "lunarMonth": 11,
+          "isLeapMonth": false,
+          "lunarDay": 29
+        }
+      },
+      "b3": {
+        "first": {
+          "lunarYear": 1967,
+          "lunarMonth": 11,
+          "isLeapMonth": false,
+          "lunarDay": 1
+        },
+        "last": {
+          "lunarYear": 1967,
+          "lunarMonth": 11,
+          "isLeapMonth": false,
+          "lunarDay": 30
+        }
+      },
+      "cause": {
+        "kind": "new_moon",
+        "ut": "1967-12-01T16:10Z",
+        "utc7Local": "1967-12-01 23:10",
+        "minutesFromUtc7Midnight": -50.4,
+        "instantSource": "ORACLE",
+        "legacyMonthStart": "1967-12-02",
+        "b3MonthStart": "1967-12-01"
+      }
+    }
+  ],
+  "uncertainSpans": [
+    {
+      "from": "1967-07-07",
+      "to": "1967-08-05",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": false,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "1967-07-07T17:00Z",
+        "utc7Local": "1967-07-08 00:00",
+        "minutesFromUtc7Midnight": -0.04,
+        "marginMinutes": 1,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "1967-07-07",
+        "alternativeLocalDay": "1967-07-08"
+      }
+    },
+    {
+      "from": "2031-04-21",
+      "to": "2031-05-20",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "leap",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2031-04-21T16:57Z",
+        "utc7Local": "2031-04-21 23:57",
+        "minutesFromUtc7Midnight": -2.97,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2031-04-21",
+        "alternativeLocalDay": "2031-04-22"
+      }
+    },
+    {
+      "from": "2051-03-12",
+      "to": "2051-04-10",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2051-03-12T16:52Z",
+        "utc7Local": "2051-03-12 23:52",
+        "minutesFromUtc7Midnight": -7.83,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2051-03-12",
+        "alternativeLocalDay": "2051-03-13"
+      }
+    },
+    {
+      "from": "2054-05-07",
+      "to": "2054-06-05",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "UTC7_NOMINAL_DE441",
+      "legacyEqualsNominal": false,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2054-05-07T17:00Z",
+        "utc7Local": "2054-05-08 00:00",
+        "minutesFromUtc7Midnight": 0.47,
+        "marginMinutes": 10,
+        "basis": "DE441_UNDECIDED",
+        "nominalLocalDay": "2054-05-08",
+        "alternativeLocalDay": "2054-05-07"
+      },
+      "revision": "2026-10-23 Lead ruling M1: undecided spans return the best astronomical estimate (DE441 nominal), flagged"
+    },
+    {
+      "from": "2062-12-30",
+      "to": "2063-01-28",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2062-12-30T16:57Z",
+        "utc7Local": "2062-12-30 23:57",
+        "minutesFromUtc7Midnight": -3.31,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2062-12-30",
+        "alternativeLocalDay": "2062-12-31"
+      }
+    },
+    {
+      "from": "2070-12-02",
+      "to": "2070-12-31",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2070-12-02T16:53Z",
+        "utc7Local": "2070-12-02 23:53",
+        "minutesFromUtc7Midnight": -6.53,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2070-12-02",
+        "alternativeLocalDay": "2070-12-03"
+      }
+    },
+    {
+      "from": "2072-12-09",
+      "to": "2073-01-07",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2072-12-09T16:59Z",
+        "utc7Local": "2072-12-09 23:59",
+        "minutesFromUtc7Midnight": -1.2,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2072-12-09",
+        "alternativeLocalDay": "2072-12-10"
+      }
+    },
+    {
+      "from": "2073-08-03",
+      "to": "2073-09-01",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2073-08-03T17:04Z",
+        "utc7Local": "2073-08-04 00:04",
+        "minutesFromUtc7Midnight": 3.79,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2073-08-04",
+        "alternativeLocalDay": "2073-08-03"
+      }
+    },
+    {
+      "from": "2073-12-28",
+      "to": "2074-01-26",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2073-12-28T16:55Z",
+        "utc7Local": "2073-12-28 23:55",
+        "minutesFromUtc7Midnight": -4.9,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2073-12-28",
+        "alternativeLocalDay": "2073-12-29"
+      }
+    },
+    {
+      "from": "2077-11-15",
+      "to": "2077-12-14",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2077-11-15T17:00Z",
+        "utc7Local": "2077-11-16 00:00",
+        "minutesFromUtc7Midnight": -0.17,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2077-11-15",
+        "alternativeLocalDay": "2077-11-16"
+      }
+    },
+    {
+      "from": "2078-11-04",
+      "to": "2078-12-03",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2078-11-04T16:56Z",
+        "utc7Local": "2078-11-04 23:56",
+        "minutesFromUtc7Midnight": -3.97,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2078-11-04",
+        "alternativeLocalDay": "2078-11-05"
+      }
+    },
+    {
+      "from": "2079-08-26",
+      "to": "2079-09-24",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2079-08-26T17:02Z",
+        "utc7Local": "2079-08-27 00:02",
+        "minutesFromUtc7Midnight": 2.35,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2079-08-27",
+        "alternativeLocalDay": "2079-08-26"
+      }
+    },
+    {
+      "from": "2084-03-06",
+      "to": "2084-04-04",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2084-03-06T17:04Z",
+        "utc7Local": "2084-03-07 00:04",
+        "minutesFromUtc7Midnight": 3.57,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2084-03-07",
+        "alternativeLocalDay": "2084-03-06"
+      }
+    },
+    {
+      "from": "2084-08-01",
+      "to": "2084-08-30",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2084-08-01T17:04Z",
+        "utc7Local": "2084-08-02 00:04",
+        "minutesFromUtc7Midnight": 3.93,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2084-08-02",
+        "alternativeLocalDay": "2084-08-01"
+      }
+    },
+    {
+      "from": "2085-10-18",
+      "to": "2085-11-16",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2085-10-18T17:00Z",
+        "utc7Local": "2085-10-19 00:00",
+        "minutesFromUtc7Midnight": -0.46,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2085-10-18",
+        "alternativeLocalDay": "2085-10-19"
+      }
+    },
+    {
+      "from": "2086-04-13",
+      "to": "2086-05-12",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2086-04-13T16:53Z",
+        "utc7Local": "2086-04-13 23:53",
+        "minutesFromUtc7Midnight": -7.11,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2086-04-13",
+        "alternativeLocalDay": "2086-04-14"
+      }
+    },
+    {
+      "from": "2090-09-23",
+      "to": "2090-10-22",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "leap",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2090-09-23T17:03Z",
+        "utc7Local": "2090-09-24 00:03",
+        "minutesFromUtc7Midnight": 2.71,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2090-09-24",
+        "alternativeLocalDay": "2090-09-23"
+      }
+    },
+    {
+      "from": "2099-09-14",
+      "to": "2099-10-13",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2099-09-14T16:50Z",
+        "utc7Local": "2099-09-14 23:50",
+        "minutesFromUtc7Midnight": -9.62,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2099-09-14",
+        "alternativeLocalDay": "2099-09-15"
+      }
+    },
+    {
+      "from": "2110-10-13",
+      "to": "2110-11-11",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2110-10-13T17:09Z",
+        "utc7Local": "2110-10-14 00:09",
+        "minutesFromUtc7Midnight": 8.8,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2110-10-14",
+        "alternativeLocalDay": "2110-10-13"
+      }
+    },
+    {
+      "from": "2114-04-05",
+      "to": "2114-05-04",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2114-04-05T17:04Z",
+        "utc7Local": "2114-04-06 00:04",
+        "minutesFromUtc7Midnight": 3.87,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2114-04-06",
+        "alternativeLocalDay": "2114-04-05"
+      }
+    },
+    {
+      "from": "2117-02-01",
+      "to": "2117-03-02",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "year",
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [
+        "2117-02-01"
+      ],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2117-02-01T17:10Z",
+        "utc7Local": "2117-02-02 00:10",
+        "minutesFromUtc7Midnight": 9.54,
+        "marginMinutes": 10,
+        "basis": "DE441_UNDECIDED",
+        "nominalLocalDay": "2117-02-02",
+        "alternativeLocalDay": "2117-02-01"
+      }
+    },
+    {
+      "from": "2125-01-04",
+      "to": "2125-02-02",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2125-01-04T16:57Z",
+        "utc7Local": "2125-01-04 23:57",
+        "minutesFromUtc7Midnight": -2.89,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2125-01-04",
+        "alternativeLocalDay": "2125-01-05"
+      }
+    },
+    {
+      "from": "2130-05-07",
+      "to": "2130-06-05",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2130-05-07T16:58Z",
+        "utc7Local": "2130-05-07 23:58",
+        "minutesFromUtc7Midnight": -1.91,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2130-05-07",
+        "alternativeLocalDay": "2130-05-08"
+      }
+    },
+    {
+      "from": "2131-12-19",
+      "to": "2132-01-17",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2131-12-19T16:56Z",
+        "utc7Local": "2131-12-19 23:56",
+        "minutesFromUtc7Midnight": -3.87,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2131-12-19",
+        "alternativeLocalDay": "2131-12-20"
+      }
+    },
+    {
+      "from": "2134-07-21",
+      "to": "2134-08-19",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "leap",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2134-07-21T16:53Z",
+        "utc7Local": "2134-07-21 23:53",
+        "minutesFromUtc7Midnight": -6.75,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2134-07-21",
+        "alternativeLocalDay": "2134-07-22"
+      }
+    },
+    {
+      "from": "2138-04-09",
+      "to": "2138-05-08",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2138-04-09T17:04Z",
+        "utc7Local": "2138-04-10 00:04",
+        "minutesFromUtc7Midnight": 3.5,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2138-04-10",
+        "alternativeLocalDay": "2138-04-09"
+      }
+    },
+    {
+      "from": "2141-06-04",
+      "to": "2141-07-03",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2141-06-04T16:52Z",
+        "utc7Local": "2141-06-04 23:52",
+        "minutesFromUtc7Midnight": -7.79,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2141-06-04",
+        "alternativeLocalDay": "2141-06-05"
+      }
+    },
+    {
+      "from": "2149-08-03",
+      "to": "2149-09-01",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2149-08-03T17:03Z",
+        "utc7Local": "2149-08-04 00:03",
+        "minutesFromUtc7Midnight": 3.27,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2149-08-04",
+        "alternativeLocalDay": "2149-08-03"
+      }
+    },
+    {
+      "from": "2150-05-26",
+      "to": "2150-06-24",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2150-05-26T16:59Z",
+        "utc7Local": "2150-05-26 23:59",
+        "minutesFromUtc7Midnight": -0.6,
+        "marginMinutes": 10,
+        "basis": "DE441_UNDECIDED",
+        "nominalLocalDay": "2150-05-26",
+        "alternativeLocalDay": "2150-05-27"
+      }
+    },
+    {
+      "from": "2153-10-17",
+      "to": "2153-11-15",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2153-10-17T17:01Z",
+        "utc7Local": "2153-10-18 00:01",
+        "minutesFromUtc7Midnight": 1.25,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2153-10-18",
+        "alternativeLocalDay": "2153-10-17"
+      }
+    },
+    {
+      "from": "2159-05-17",
+      "to": "2159-06-15",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2159-05-17T16:58Z",
+        "utc7Local": "2159-05-17 23:58",
+        "minutesFromUtc7Midnight": -1.84,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2159-05-17",
+        "alternativeLocalDay": "2159-05-18"
+      }
+    },
+    {
+      "from": "2171-03-06",
+      "to": "2171-04-04",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2171-03-06T16:51Z",
+        "utc7Local": "2171-03-06 23:51",
+        "minutesFromUtc7Midnight": -9.13,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2171-03-06",
+        "alternativeLocalDay": "2171-03-07"
+      }
+    },
+    {
+      "from": "2175-01-22",
+      "to": "2175-02-20",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "year",
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [
+        "2175-01-22"
+      ],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2175-01-22T17:00Z",
+        "utc7Local": "2175-01-23 00:00",
+        "minutesFromUtc7Midnight": -0.4,
+        "marginMinutes": 10,
+        "basis": "DE441_UNDECIDED",
+        "nominalLocalDay": "2175-01-22",
+        "alternativeLocalDay": "2175-01-23"
+      }
+    },
+    {
+      "from": "2179-02-06",
+      "to": "2179-03-07",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "year",
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [
+        "2179-02-06"
+      ],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2179-02-06T17:05Z",
+        "utc7Local": "2179-02-07 00:05",
+        "minutesFromUtc7Midnight": 4.56,
+        "marginMinutes": 10,
+        "basis": "DE441_UNDECIDED",
+        "nominalLocalDay": "2179-02-07",
+        "alternativeLocalDay": "2179-02-06"
+      }
+    },
+    {
+      "from": "2183-04-22",
+      "to": "2183-06-19",
+      "days": 59,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "leap",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2183-05-21T17:06Z",
+        "utc7Local": "2183-05-22 00:06",
+        "minutesFromUtc7Midnight": 6.28,
+        "marginMinutes": 10,
+        "basis": "DE441_UNDECIDED",
+        "nominalLocalDay": "2183-05-22",
+        "alternativeLocalDay": "2183-05-21"
+      }
+    },
+    {
+      "from": "2188-04-26",
+      "to": "2188-05-25",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2188-04-26T17:02Z",
+        "utc7Local": "2188-04-27 00:02",
+        "minutesFromUtc7Midnight": 1.87,
+        "marginMinutes": 10,
+        "basis": "ORACLE_ONLY",
+        "nominalLocalDay": "2188-04-27",
+        "alternativeLocalDay": "2188-04-26"
+      }
+    },
+    {
+      "from": "2199-01-26",
+      "to": "2199-02-24",
+      "days": 30,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "b3Value": "LEGACY",
+      "legacyEqualsNominal": true,
+      "fieldsThatCanChange": [
+        "year",
+        "month",
+        "day"
+      ],
+      "lunarYearChangesOn": [
+        "2199-01-26"
+      ],
+      "event": {
+        "kind": "new_moon",
+        "deg": null,
+        "ut": "2199-01-26T16:58Z",
+        "utc7Local": "2199-01-26 23:58",
+        "minutesFromUtc7Midnight": -2.12,
+        "marginMinutes": 10,
+        "basis": "DE441_UNDECIDED",
+        "nominalLocalDay": "2199-01-26",
+        "alternativeLocalDay": "2199-01-27"
+      }
+    }
+  ],
+  "undecidedEventsWithoutEffect": [
+    [
+      "term_240",
+      "1970-11-22T17:21Z",
+      21.24,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_300",
+      "1971-01-20T17:13Z",
+      12.91,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_60",
+      "1971-05-21T17:17Z",
+      16.57,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_180",
+      "1971-09-23T16:40Z",
+      -20.34,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_240",
+      "1974-11-22T16:36Z",
+      -24.34,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_30",
+      "1975-04-20T17:08Z",
+      7.97,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_120",
+      "1976-07-22T17:16Z",
+      15.7,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_30",
+      "1979-04-20T16:30Z",
+      -29.74,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_120",
+      "1980-07-22T16:36Z",
+      -23.67,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_270",
+      "1980-12-21T16:58Z",
+      -1.79,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_0",
+      "1981-03-20T16:59Z",
+      -0.95,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_90",
+      "1982-06-21T17:21Z",
+      20.58,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_150",
+      "1983-08-23T17:03Z",
+      2.8,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_330",
+      "1985-02-18T17:09Z",
+      8.56,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_210",
+      "1986-10-23T17:08Z",
+      8.33,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_180",
+      "2000-09-22T17:18Z",
+      17.89,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_60",
+      "2004-05-20T16:56Z",
+      -4.34,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_240",
+      "2007-11-22T16:46Z",
+      -13.77,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_300",
+      "2008-01-20T16:47Z",
+      -13.06,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_30",
+      "2008-04-19T16:53Z",
+      -6.99,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_120",
+      "2009-07-22T16:35Z",
+      -24.96,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_0",
+      "2010-03-20T17:28Z",
+      28.27,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_90",
+      "2011-06-21T17:16Z",
+      16.48,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_150",
+      "2012-08-22T17:05Z",
+      5.06,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_270",
+      "2013-12-21T17:04Z",
+      4.18,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_0",
+      "2014-03-20T16:47Z",
+      -12.54,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_90",
+      "2015-06-21T16:35Z",
+      -25.36,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_270",
+      "2017-12-21T16:31Z",
+      -29.25,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_330",
+      "2018-02-18T17:17Z",
+      17.17,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_210",
+      "2019-10-23T17:07Z",
+      7.47,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_330",
+      "2022-02-18T16:35Z",
+      -24.52,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_60",
+      "2033-05-20T17:06Z",
+      5.88,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_180",
+      "2033-09-22T16:50Z",
+      -10,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_120",
+      "2038-07-22T16:58Z",
+      -2.3,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_240",
+      "2040-11-21T17:02Z",
+      1.9,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_300",
+      "2041-01-19T17:11Z",
+      10.99,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_30",
+      "2041-04-19T16:45Z",
+      -14.75,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_90",
+      "2044-06-20T16:43Z",
+      -16.51,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_150",
+      "2045-08-22T16:35Z",
+      -25.41,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_270",
+      "2046-12-21T17:16Z",
+      16.48,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_0",
+      "2047-03-20T16:42Z",
+      -18.1,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_270",
+      "2050-12-21T16:36Z",
+      -23.67,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_330",
+      "2051-02-18T17:17Z",
+      17.35,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_210",
+      "2052-10-22T16:54Z",
+      -5.54,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_330",
+      "2055-02-18T16:47Z",
+      -12.97,
+      "DE441_UNDECIDED"
+    ],
+    [
+      "term_60",
+      "2062-05-20T17:25Z",
+      24.99,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_180",
+      "2062-09-22T17:16Z",
+      16.1,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_60",
+      "2066-05-20T16:31Z",
+      -29.2,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_120",
+      "2067-07-22T16:52Z",
+      -7.74,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_30",
+      "2070-04-19T17:05Z",
+      5.49,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_90",
+      "2073-06-20T16:59Z",
+      -0.99,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_240",
+      "2073-11-21T17:07Z",
+      7.17,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_300",
+      "2074-01-19T17:25Z",
+      25.34,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_150",
+      "2074-08-22T16:59Z",
+      -0.56,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_300",
+      "2078-01-19T16:44Z",
+      -15.95,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_0",
+      "2080-03-19T16:47Z",
+      -13.24,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_270",
+      "2083-12-21T16:48Z",
+      -11.75,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_330",
+      "2084-02-18T17:24Z",
+      23.71,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_210",
+      "2085-10-22T16:41Z",
+      -18.9,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_330",
+      "2088-02-18T16:43Z",
+      -17.31,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_60",
+      "2095-05-20T17:01Z",
+      1.48,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_180",
+      "2095-09-22T17:02Z",
+      2.45,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_120",
+      "2096-07-21T17:14Z",
+      13.72,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_90",
+      "2102-06-21T16:58Z",
+      -2.02,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_30",
+      "2103-04-20T16:44Z",
+      -15.73,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_150",
+      "2103-08-23T17:00Z",
+      0.32,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_240",
+      "2106-11-22T17:04Z",
+      3.7,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_0",
+      "2109-03-20T17:27Z",
+      26.83,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_300",
+      "2111-01-20T16:57Z",
+      -2.66,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_0",
+      "2113-03-20T16:49Z",
+      -11.18,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_270",
+      "2116-12-21T17:10Z",
+      9.79,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_210",
+      "2118-10-23T16:39Z",
+      -20.94,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_330",
+      "2121-02-18T16:50Z",
+      -10.34,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_60",
+      "2124-05-20T17:05Z",
+      4.92,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_180",
+      "2124-09-22T17:15Z",
+      14.53,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_120",
+      "2125-07-22T17:11Z",
+      11.45,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_180",
+      "2128-09-22T16:37Z",
+      -23.24,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_120",
+      "2129-07-22T16:32Z",
+      -28.1,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_90",
+      "2131-06-21T17:20Z",
+      20.21,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_30",
+      "2132-04-19T17:26Z",
+      26.32,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_150",
+      "2132-08-22T17:28Z",
+      28.08,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_30",
+      "2136-04-19T16:35Z",
+      -25.36,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_150",
+      "2136-08-22T16:34Z",
+      -26.46,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_240",
+      "2139-11-22T17:07Z",
+      6.93,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_0",
+      "2142-03-20T17:16Z",
+      16.12,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_300",
+      "2144-01-20T17:03Z",
+      2.57,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_0",
+      "2146-03-20T16:39Z",
+      -20.88,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_210",
+      "2147-10-23T17:21Z",
+      21.17,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_270",
+      "2149-12-21T17:27Z",
+      26.54,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_210",
+      "2151-10-23T16:39Z",
+      -20.82,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_270",
+      "2153-12-21T16:41Z",
+      -19,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_330",
+      "2154-02-18T17:07Z",
+      6.51,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_120",
+      "2154-07-22T17:26Z",
+      25.69,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_60",
+      "2157-05-20T16:36Z",
+      -24.07,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_180",
+      "2157-09-22T16:53Z",
+      -7.12,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_90",
+      "2160-06-20T17:15Z",
+      15.22,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_150",
+      "2161-08-22T17:28Z",
+      28.44,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_90",
+      "2164-06-20T16:33Z",
+      -26.53,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_30",
+      "2165-04-19T17:04Z",
+      3.52,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_150",
+      "2165-08-22T16:49Z",
+      -10.95,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_240",
+      "2172-11-21T17:20Z",
+      20.12,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_0",
+      "2175-03-20T17:17Z",
+      17.1,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_300",
+      "2177-01-19T17:15Z",
+      15.15,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_210",
+      "2180-10-22T17:04Z",
+      4.15,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_300",
+      "2181-01-19T16:34Z",
+      -25.6,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_60",
+      "2186-05-20T17:04Z",
+      3.53,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_180",
+      "2186-09-22T17:28Z",
+      28.29,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_270",
+      "2186-12-21T16:57Z",
+      -2.91,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_330",
+      "2187-02-18T17:19Z",
+      18.82,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_120",
+      "2187-07-22T16:50Z",
+      -9.68,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_180",
+      "2190-09-22T16:40Z",
+      -20.39,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_330",
+      "2191-02-18T16:33Z",
+      -27.11,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_90",
+      "2193-06-20T16:41Z",
+      -18.84,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_30",
+      "2194-04-19T17:27Z",
+      26.92,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_150",
+      "2194-08-22T16:56Z",
+      -4.45,
+      "ORACLE_ONLY"
+    ],
+    [
+      "term_30",
+      "2198-04-19T16:38Z",
+      -21.55,
+      "ORACLE_ONLY"
+    ]
+  ],
+  "revisions": [
+    {
+      "date": "2026-10-23",
+      "by": "Lead",
+      "note": "M1 ruling: on undecided spans the convention returns the DE441 nominal value. Only 2054-05-07..06-05 changes value (b3Value UTC7_NOMINAL_DE441); 1967-07-07..08-05 DE441 nominal (+3.6 s, month starts 07-08) equals legacy. Uncertain set unchanged (37 spans, 1,139 days)."
+    }
+  ]
+}

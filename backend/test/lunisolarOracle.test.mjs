@@ -15,8 +15,8 @@ import * as O from './fixtures/independentLunisolar.mjs';
 const FIRST = 1800, LAST = 2199, CORE_FIRST = 1900, CORE_LAST = 2100;
 const events = O.computeEvents(FIRST, LAST);
 // Version 3 margins (measured against DE441; ORACLE_V3.md section 3) drive every assertion below. The version 2 model
-// (flat 10 / 30 min) is kept only to re-derive the version 2 NEAR_BOUNDARY list that the runtime window constant
-// (calendarEvidence.js, cross-checked by temporalEvidence.test.mjs) still follows until the Lead migrates it.
+// (flat 10 / 30 min) is kept only to re-derive the version 2 NEAR_BOUNDARY list (historical; the runtime window constant was
+// removed in Calendar V4, the pointer now follows the B3 convention, see temporalEvidence.test.mjs).
 const model = O.buildCalendar(FIRST, LAST, { events, offset: O.historicalMeridianHours });
 const modelV2 = O.buildCalendar(FIRST, LAST, { events, offset: O.historicalMeridianHours, margins: 'v2' });
 const yearOf = new Map(model.years.map(y => [y.lunarYear, y]));
@@ -180,20 +180,18 @@ test('the converter Tết and the Lập Xuân year differ on a pinned number of 
     assert.equal(differ, O.LAP_XUAN_DIFFERING_DAYS_1900_2100);
 });
 
-test('luuThaiTuePosition around every Tết 1901-2100: new branch on Tết, previous branch the day before, palace branch = view branch', () => {
+// Calendar V4: the pointer follows the B3 convention (UTC+7) over 1960..2199, so this sweep uses the UTC+7 oracle model (the
+// H-MER `model` above still serves the converter comparisons). Dates whose lunar year is boundary-uncertain are UNRESOLVED.
+const modelUtc7 = O.buildCalendar(1960, LAST, { events });
+test('luuThaiTuePosition around every Tết 1960-2199 (B3 UTC+7 convention): new branch on Tết, previous branch the day before, palace branch = view branch', () => {
     const natal = chartForDate(15, 6, 1890);
     const branchOfPalace = new Map(natal.palaces.map(p => [p.id, p.branchName]));
     const view = dn => { const d = O.dayNumberToDate(dn); return luuThaiTuePosition(natal, { view: { date: d, timezone: 'Asia/Ho_Chi_Minh' }, conventions: { yearBoundary: 'lunar_new_year' } }); };
-    const excluded = new Set(O.DIVERGENCES.filter(d => d.kind === 'tet').map(d => Number(d.date.slice(0, 4))));
     let checked = 0;
-    for (const y of model.years) {
-        if (y.lunarYear < 1901 || y.lunarYear > CORE_LAST || y.nearBoundary.tet || excluded.has(y.lunarYear)) continue;
+    for (const y of modelUtc7.years) {
+        if (y.lunarYear < 1960 || y.nearBoundary.tet) continue;
         const on = view(y.tet), before = view(y.tet - 1);
-        // Meridian / North-South window dates (TSV-13w, 14w) are UNRESOLVED by design since Time Context V2 phase 2.
-        if (on.status === 'UNRESOLVED' || before.status === 'UNRESOLVED') {
-            assert.ok([on, before].some(r => r.status === 'UNRESOLVED' && r.branch === null), `window ${y.tetIso}`);
-            continue;
-        }
+        if (on.status === 'UNRESOLVED' || before.status === 'UNRESOLVED') { assert.fail(`unexpected UNRESOLVED around the decided Tet ${y.tetIso}`); }
         assert.equal(on.status, 'SUPPORTED');
         assert.equal(on.branch, y.branch, `Tết ${y.tetIso}`);
         assert.equal(before.branch, O.yearBranch(y.lunarYear - 1), `eve of ${y.tetIso}`);
@@ -202,12 +200,20 @@ test('luuThaiTuePosition around every Tết 1901-2100: new branch on Tết, prev
         checked++;
     }
     // Leap months cannot move the pointer: a leap month and the ordinary month of the same number give one branch.
-    for (const y of model.years) {
-        if (y.lunarYear < CORE_FIRST || y.lunarYear > CORE_LAST || y.leapMonth === null || y.nearBoundary.leap) continue;
+    let leapPairs = 0;
+    for (const y of modelUtc7.years) {
+        if (y.lunarYear < 1960 || y.leapMonth === null || y.nearBoundary.leap || y.nearBoundary.tet) continue;
         const pair = y.months.filter(m => m.month === y.leapMonth);
         assert.equal(pair.length, 2);
         assert.deepEqual(pair.map(m => view(m.start).branch), [y.branch, y.branch]);
+        leapPairs++;
     }
+    // L7: the sweep must not silently check nothing. 240 lunar years 1960..2199 less the 4 whose Tết is near midnight
+    // (2117, 2175, 2179, 2199, the year-uncertain dates) = 236 checked; 86 of the leap years have no near event.
+    assert.deepEqual(modelUtc7.years.filter(y => y.nearBoundary.tet).map(y => y.lunarYear), [2117, 2175, 2179, 2199]);
+    assert.equal(modelUtc7.years.length, 240);
+    assert.equal(checked, 236);
+    assert.equal(leapPairs, 86);
     counts.pointerTetChecks = checked;
 });
 

@@ -73,6 +73,8 @@ Consumers should branch on **HTTP status first**, then on `code` where one exist
 | `gender` | integer | `1` male, `-1` female. No other value. |
 | `name` | optional string, `null` or `""` | trimmed length at most 100 |
 
+**Calendar V4 (section 11):** the date bound narrows to 1960-01-01..2199-12-31, with `code: "DATE_OUT_OF_SUPPORTED_RANGE"`. The response gains a `calendar` block, and the calendar convention becomes `b3-vietnamese-utc7/v1`.
+
 Floats, booleans, arrays and objects are not integers. A non-object body (array, string, `null`) is E3 with `details: ["Thiếu dữ liệu lập lá số"]`.
 
 Validation messages (E3 `details`, Vietnamese, may contain several): `Ngày dương lịch không tồn tại`; `Năm phải từ 1200 đến 2199`; `Ngày dương lịch phải từ 31/01/1200 đến 31/12/2199`; `Giờ phải là số nguyên từ 0 đến 23`; `Giới tính phải là 1 (nam) hoặc -1 (nữ)`; `Họ tên phải là chuỗi`; `Họ tên tối đa 100 ký tự`.
@@ -196,3 +198,90 @@ Formation names and profiles are **source-scoped conventions** (`sourceProfile` 
 ## 10. Test coverage map
 
 `backend/test/publicApiContract.test.mjs` (23 tests, 5 cohort inputs including leap month, 23:00 and both date bounds): chart shape and bounds; analysis exact shape, withheld constants and absence of claim ids/locators/approval/experimental metadata (deep key scan plus every claim id from the claim catalog); time-option shapes, ages and typed errors; seven answers; catalog and match DTOs and leniency; meanings 403 across methods and `test-direct` 404; headers, CORS, preflight, request id; privacy (no name echo or logging); 429 envelope and spoof resistance; error-envelope inventory (E1..E5, no request data, no HTML); numerology envelope smoke; hardening headers and terminal JSON 404; `time.research` enum-only block; a value scan for repository locators. Values are never pinned.
+
+## 11. Calendar V4 (versioned contract)
+
+**Status:** contract for the sprint "Calendar V4 + Classical Đại hạn V1". It is implemented on the PR branch (#164). When that PR merges, this section **supersedes** the date bounds and the calendar-convention row in sections 1, 4 and 5; until then, those sections describe `main`.
+
+The basis is:
+- the owner decisions OD-CAL-01 to OD-CAL-04 ([OD_CALENDAR_V4_DECISION_RECORD](../planning/OD_CALENDAR_V4_DECISION_RECORD.md));
+- the convention specification [B3_CALENDAR_CONVENTION_V1](calendar/B3_CALENDAR_CONVENTION_V1.md);
+- the expected-date list [b3-calendar-v1-expected.json](calendar/b3-calendar-v1-expected.json).
+
+### 11.1 Supported range and convention
+
+| Item | Contract |
+| --- | --- |
+| Supported birth dates | **1960-01-01 to 2199-12-31** inclusive: a Gregorian civil date in Vietnam time (`Asia/Ho_Chi_Minh`, UTC+7). The range is whole years, so a date is out of range exactly when `year` is outside 1960..2199. |
+| Convention label | `b3-vietnamese-utc7/v1`. This is the modern Vietnamese lunisolar calendar computed at UTC+7 over the whole range. It is a B3 product convention, not a statement that every region of Vietnam used UTC+7 in every year. |
+| Routes | `POST /api/charts/generate` and `POST /api/interpretations/analyze` (both use the shared birth-input validation). `/ask` reuses the analyze validation (section 11.3). |
+| Birth hour | Not part of the conversion. A 23:00 birth keeps the entered civil date (late Tí rule, unchanged). The calendar block refers to the entered civil date. |
+
+### 11.2 Error: date outside the supported range
+
+```
+400 { "error": "Ngày sinh dương lịch phải từ 01/01/1960 đến 31/12/2199", "code": "DATE_OUT_OF_SUPPORTED_RANGE", "details": [ "Ngày sinh dương lịch phải từ 01/01/1960 đến 31/12/2199" ] }
+```
+
+- **When.** `code` is present **if and only if** day, month and year are safe integers, the month is 1–12, the day exists in that month under the proleptic Gregorian leap rule (years 0 and negative included), and the date lies outside 1960-01-01..2199-12-31. Examples: 1959-12-31, 2200-01-01, year 0, year 99999. Anything else is a plain validation error with no `code`: 30 February, non-integers, values beyond 2^53, 1e308. It applies on `/charts/generate` and `/analyze`; `/ask` returns the same code in its E5 failure.
+- **Envelope.** This is the E3 envelope with an additive `code`, in line with proposal P3 of the frontend handoff. `error` and `details` keep their E3 meaning.
+  - `details` stays a `string[]` of advisory display text, which the current chart page joins.
+  - It may also contain messages for other invalid fields in the same request.
+  - Wording is not contractual. Branch on status and `code`.
+- **Not this code.**
+  - A non-existent date inside 1960..2199 (for example 31/02/1990), a non-integer field, or any other validation failure stays plain E3 **without** `code`, unchanged.
+  - Dates are never echoed.
+- **Supersedes.** The old bound 1200-01-31..2199-12-31 and its messages (`Năm phải từ 1200 đến 2199`, `Ngày dương lịch phải từ 31/01/1200 đến 31/12/2199`) are replaced. This is an owner-approved narrowing (OD-CAL-01; compatibility rule 5).
+
+### 11.3 Success: the `calendar` block
+
+Both success responses gain one root key:
+
+```
+"calendar": { "convention": "b3-vietnamese-utc7/v1", "certainty": "COMPUTED" | "BOUNDARY_UNCERTAIN", "reason": null | "NEW_MOON_NEAR_LOCAL_MIDNIGHT" | "PRINCIPAL_TERM_NEAR_LOCAL_MIDNIGHT" }
+```
+
+| Field | Contract |
+| --- | --- |
+| `convention` | Always `b3-vietnamese-utc7/v1` in this version. A different value is a new convention version. |
+| `certainty` | `COMPUTED`: the lunar date follows from the convention with every deciding astronomical event outside its error margin. `BOUNDARY_UNCERTAIN`: a new moon or principal term that decides this date lies inside the B3 safety margin around UTC+7 midnight (1 min up to 2025; 10 min after, because ΔT is extrapolated). The returned value is the best astronomical estimate. In the uncertain case the date can shift by a day, and in some spans the leap month or the lunar year changes too (e.g. 2183; Tết 2117/2175/2179/2199). For events close to the margin edge this is a conservative flag, not a likelihood. The chart is still produced under the convention. |
+| `reason` | `null` when `COMPUTED`. Otherwise one of the two codes, describing the computation only, not history or interpretation. `PRINCIPAL_TERM_NEAR_LOCAL_MIDNIGHT` applies to no date in V1 but is a valid enum value. |
+| Exact key set | Exactly these three keys. |
+
+Where the block appears:
+- **`/charts/generate`.** The chart root goes from exactly three keys (section 4) to exactly four: `lunarInfo`, `tuviInfo`, `normalizedChart`, `calendar`. `lunarInfo`, `normalizedChart.lunar` and everything derived from the lunar date (`tuviInfo`, palaces, stars) follow the convention.
+- **`/analyze`.** The root gains the same `calendar` key next to the keys of section 5.
+- **`/ask`.** It has no `calendar` block, because its success DTO has no clean slot. An out-of-range date gives the E5 failure `{ ok: false, error: 'analysis_failed', prose: null, code: 'DATE_OUT_OF_SUPPORTED_RANGE' }`, so every public chart entry point refuses the range with the same code.
+
+Every pinned-key change here lands together with `publicApiContract.test.mjs` (compatibility rule 1). No research locator, margin, ephemeris name or internal note appears in public output.
+
+**Dates flagged `BOUNDARY_UNCERTAIN`.** There are 1,139 civil dates in 37 month-long spans:
+- one span in 1967 (1967-07-07..08-05);
+- 17 spans in 2031–2099;
+- 19 spans in 2110–2199.
+
+The full list is in the expected JSON. On these dates the lunar value is the best astronomical estimate (DE441 nominal). It equals the previous converter's value on every flagged date except 2054-05-07..06-05. Only on 4 of them can the lunar year itself differ: 2117-02-01, 2175-01-22, 2179-02-06 and 2199-01-26.
+
+### 11.4 Dates whose lunar value changed against the previous converter
+
+The previous converter (`solarToLunar`) followed UTC+8 before 1968. Under the convention, **4 decided spans (120 civil dates)** change, all before 1968. One further span changes as a flagged best estimate: 2054-05-07..06-05 (30 dates, `BOUNDARY_UNCERTAIN`). There are none in 2101–2199.
+
+| Civil dates | Previous lunar value (first → last day) | Calendar V4 value (first → last day) |
+| --- | --- | --- |
+| 1961-05-14 to 1961-06-12 | 30/3 → 29/4 Tân Sửu | 1/4 → 30/4 Tân Sửu |
+| 1964-10-05 to 1964-11-03 | 30/8 → 29/9 Giáp Thìn | 1/9 → 30/9 Giáp Thìn |
+| 1965-02-01 to 1965-03-02 | 30/12 Giáp Thìn → 29/1 Ất Tị | 1/1 → 30/1 Ất Tị (Tết 1965 is 1965-02-01; the lunar year changes on 1965-02-01) |
+| 1967-12-01 to 1967-12-30 | 30/10 → 29/11 Đinh Mùi | 1/11 → 30/11 Đinh Mùi |
+| 2054-05-07 to 2054-06-05 | 1/4 → 30/4 Giáp Tuất | 30/3 → 29/4 Giáp Tuất (best estimate, flagged `BOUNDARY_UNCERTAIN`: the new moon is 28 s after UTC+7 midnight under predicted ΔT) |
+
+On each of these dates the lunar day shifts by one, and the month (and on 1965-02-01 the year) can change. Charts for these dates can therefore change their Mệnh, Thân, Cục and star placements. The 120 dates before 1968 are `COMPUTED`; the 30 dates in 2054 are `BOUNDARY_UNCERTAIN`.
+
+### 11.5 Backward-compatibility impact
+
+| Change | Who is affected |
+| --- | --- |
+| Dates 1200-01-31..1959-12-31 are now refused with 400 `DATE_OUT_OF_SUPPORTED_RANGE` (previously 200) | Any client that sent pre-1960 dates. The frontend birth form still accepts 1200..2199 (gap G12) and must align (frontend handoff §7). |
+| 120 dates (section 11.4) return different lunar dates and charts | Stored or cached charts for those dates. The API stores nothing. |
+| 1,139 dates carry `certainty: "BOUNDARY_UNCERTAIN"` | Display only. Values equal the previous converter's except 2054-05-07..06-05 (best estimate). **The public `time` overlay (modern Đại hạn/Tiểu hạn placements in `/analyze`) is not gated by this flag:** on a flagged birth date the overlay still places periods from the convention's value, and the `calendar` block is the signal. Gating the overlay would be a separate, versioned contract change. |
+| Root key `calendar` on `/charts/generate` and `/analyze` | Consumers that assert exact root keys. The current frontend validators ignore unknown root keys (`validAnalysisBody` reads `statements` and `time.capabilities` only; the chart page reads `lunarInfo`/`tuviInfo`). |
+| Numerology (`/api/numerology/*`) | Not affected. It keeps its own range. |

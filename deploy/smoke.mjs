@@ -22,15 +22,15 @@ import { readFileSync } from 'node:fs';
 const SENTINEL = Object.freeze({
     // Letters and spaces only: the numerology name validator rejects digits and punctuation.
     name: 'Smoke Sentinel Qzxw',
-    day: 29, month: 3, year: 1937, hour: 14, gender: -1
+    day: 29, month: 3, year: 1963, hour: 14, gender: -1 // inside the Calendar V4 birth range (1960..2199)
 });
 // Any of these in a log line means birth input reached the logs.
 const LEAK_PATTERNS = [
     /smoke(?:\W|%20|\+){0,3}sentinel/i,
     /qzxw/i,
-    /year\D{0,6}1937/i,
-    /1937-0?3-29/,
-    /29[/.-]0?3[/.-]1937/,
+    /year\D{0,6}1963/i,
+    /1963-0?3-29/,
+    /29[/.-]0?3[/.-]1963/,
     /day\D{0,6}29\D{1,12}month\D{0,6}3\b/i
 ];
 

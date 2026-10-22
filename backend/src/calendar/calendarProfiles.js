@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { isUsableLunarDate } from '../engine/chartInput.js';
 import { solarToLunar } from '../engine/lunar.js';
-import { classifyViewDate } from '../time/calendarEvidence.js';
+import { classifyLegacyConverterDate } from './legacyConverterEvidence.js';
 
 export const PROFILE_STATUS = Object.freeze({
     SUPPORTED: 'SUPPORTED',
@@ -140,7 +140,8 @@ function loadRegistry() {
     const records = new Map([[LEGACY_PROFILE_ID, LEGACY_RECORD]]);
     const tables = new Map();
     const dir = new URL('./profiles/', import.meta.url);
-    for (const name of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+    // `*.overrides.json` is the B3 default calendar's override table (b3Calendar.js), not a month-start table profile.
+    for (const name of readdirSync(dir).filter((n) => n.endsWith('.json') && !n.endsWith('.overrides.json')).sort()) {
         const file = JSON.parse(readFileSync(new URL(name, dir), 'utf8'));
         validateTableFile(file, name);
         const { rows, ...record } = file;
@@ -208,7 +209,7 @@ export function resolveDate(profileId, date) {
     if (iso < record.range.from || iso > record.range.to) return withheld(outsideStatus(record, iso), 'DATE_OUTSIDE_PROFILE_RANGE', null, 'OUTSIDE_RANGE');
 
     if (record.kind === 'DELEGATE') {
-        const evidence = classifyViewDate(date);
+        const evidence = classifyLegacyConverterDate(date);
         const status = PROFILE_STATUS[evidence.evidence];
         if (status === PROFILE_STATUS.UNRESOLVED || status === PROFILE_STATUS.BLOCKED) return withheld(status, evidence.reason);
         const l = solarToLunar(date.day, date.month, date.year);

@@ -292,24 +292,40 @@ test('FIX E-08 L1: out-of-range solarToLunar has no lunar date and no Can Chi (w
     assert.equal(solarToLunar(31, 12, 2199).lunarYear, 2199);
 });
 
-test('FIX E-08 L2: validateChartInput rejects 1-30 Jan 1200 and accepts exactly the converter range', () => {
+test('FIX E-08 L2 (Calendar V4): validateChartInput accepts exactly 1960-01-01..2199-12-31 and refuses 1200..1959 with the range code', () => {
     const v = (day, month, year) => validateChartInput({ day, month, year, hour: 5, gender: 1 });
-    for (let day = 1; day <= 30; day++) {
-        const r = v(day, 1, 1200);
-        assert.equal(r.ok, false, `${day}/1/1200`);
-        assert.deepEqual(r.errors, ['Ngày dương lịch phải từ 31/01/1200 đến 31/12/2199']);
+    const RANGE = 'Ngày sinh dương lịch phải từ 01/01/1960 đến 31/12/2199';
+    // The pre-V4 converter-edge dates (1-30 Jan 1200, 1199) are now simply outside the supported range.
+    for (const [day, month, year] of [[1, 1, 1200], [30, 1, 1200], [31, 1, 1200], [1, 2, 1200], [1, 1, 1199], [31, 12, 1959], [1, 1, 2200]]) {
+        const r = v(day, month, year);
+        assert.equal(r.ok, false, `${day}/${month}/${year}`);
+        assert.deepEqual(r.errors, [RANGE]);
+        assert.equal(r.code, 'DATE_OUT_OF_SUPPORTED_RANGE');
     }
-    assert.equal(v(31, 1, 1200).ok, true);
-    assert.equal(v(1, 2, 1200).ok, true);
-    assert.equal(v(1, 1, 1201).ok, true);
+    assert.equal(v(1, 1, 1960).ok, true);
+    assert.equal(v(1, 1, 1961).ok, true);
     assert.equal(v(31, 12, 2199).ok, true);
-    assert.deepEqual(v(1, 1, 1199).errors, ['Năm phải từ 1200 đến 2199']);
-    // Gate and converter agree on every day of 1200 and of 2199.
-    for (const year of [1200, 2199]) {
+    // Gate and converter agree on every day of 1960 and of 2199; every day of 1959 has a converter value but the gate refuses it.
+    for (const year of [1960, 2199]) {
         const d = new Date(Date.UTC(year, 0, 1));
         for (; d.getUTCFullYear() === year; d.setUTCDate(d.getUTCDate() + 1)) {
             const [dd, mm] = [d.getUTCDate(), d.getUTCMonth() + 1];
             assert.equal(v(dd, mm, year).ok, solarToLunar(dd, mm, year).lunarYear > 0, `${dd}/${mm}/${year}`);
         }
     }
+    {
+        const d = new Date(Date.UTC(1959, 0, 1));
+        for (; d.getUTCFullYear() === 1959; d.setUTCDate(d.getUTCDate() + 1)) {
+            const [dd, mm] = [d.getUTCDate(), d.getUTCMonth() + 1];
+            assert.ok(solarToLunar(dd, mm, 1959).lunarYear > 0);
+            assert.equal(v(dd, mm, 1959).ok, false, `${dd}/${mm}/1959`);
+        }
+    }
+    // A non-existent date is still reported as such (no range code); a real out-of-range date with other faults keeps the code.
+    assert.deepEqual(v(30, 2, 1959).errors, ['Ngày dương lịch không tồn tại']);
+    assert.equal(v(30, 2, 1959).code, undefined);
+    // The Phase 1 `legacyConverterRange` option (pre-V4 range 31 Jan 1200.. for time-context view dates) is gone: view dates now use
+    // this same gate, and an unknown second argument changes nothing.
+    assert.equal(validateChartInput({ day: 31, month: 1, year: 1200, hour: 5, gender: 1 }, { legacyConverterRange: true }).ok, false);
+    assert.equal(validateChartInput.length, 1);
 });

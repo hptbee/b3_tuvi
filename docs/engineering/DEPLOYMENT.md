@@ -46,6 +46,10 @@ Determined by tracing every module load and `fs` read while exercising all mount
 
 All other research packets (`knowledge-first-batch-*`, `knowledge-wave-*`, citation and reproducibility packets, and so on) and `scripts/` are used only by the projection builder and research CI. No mounted route loads them. They are excluded, which keeps about 33 MB of the 45 MB `docs/knowledge` tree out of the image.
 
+**Calendar V4 and classical Đại hạn (PR #164).**
+- **Override table, included.** The default calendar convention reads its override table `backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json`, which ships with `backend/src`. The chart routes need it, and the table's sha is checked at load.
+- **Classical Đại hạn evidence, not included.** The internal classical Đại hạn binding reads `docs/engineering/time/classical-dai-han-spec.json` and research packets that are not copied into the image (`knowledge-wave-2`, `juan3-palace`, `source-reproducibility-v3`). In a container that capability therefore always reports blocked. This is acceptable while it is not mounted on any route; copy those files before it is ever exposed.
+
 **Fail-closed caveat.** A missing evidence file makes a capability report `blocked` (for example `modern_profile_not_approved`) instead of failing. The image could therefore drift quietly. `deploy/smoke.mjs` asserts that the modern decadal mutagen profile gives `mutagenPlacement: supported` and the modern minor profile gives `palaceMapping: mapped`. Removing `research/fortune` from a local copy of the image layout makes both checks fail, as intended. If a future binding reads a new path, add it to `deploy/backend.Dockerfile` and to the `.dockerignore` allow rules.
 
 `backend/package.json` declares `"tuvi-project-root": "file:.."`. No runtime module imports it, but `npm ci` resolves the link, so the root `package.json` is copied to `/app/package.json`. The root package has only a devDependency, which `--omit=dev` skips.

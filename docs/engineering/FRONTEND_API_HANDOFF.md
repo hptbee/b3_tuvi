@@ -46,7 +46,7 @@ Severity: **A** = can mislead a user or leak intent, **B** = robustness/consiste
 | G9 | C | `normalizedChart` can be `null` in the contract (normalization failure) but no consumer checks it; harmless today because none reads it. | `chartRoutes.js` |
 | G10 | C | `/api/health` reports `database: "disconnected"` when SQLite is not initialised (the chart and analysis routes do not need it) and shares the throttled budget. | `app.js` |
 | G11 | C | A weak `ETag` accompanies `no-store`; harmless, but proxies may treat the pair inconsistently. | headers |
-| G12 | C | Dates before 1200-01-31 or after 2199-12-31 are rejected; the client `validateBirthInput` must stay aligned (not re-verified here; frontend read-only). | `chartInput.js` |
+| G12 | C | Dates before 1200-01-31 or after 2199-12-31 are rejected; the client `validateBirthInput` must stay aligned (not re-verified here; frontend read-only). Calendar V4 narrows the range to 1960-01-01..2199-12-31 (§7). | `chartInput.js` |
 | G13 | B | **Blocked, not exposed (sprint Domain Expansion and Time Analysis V2, Worker F).** The lưu niên Thái Tuế palace pointer (`luuThaiTuePosition`, profile `quanshu-ming-qing-year-branch-palace-v1`) is not in `/analyze`. The caller-supplied branch path is source-backed (TEMPORAL_SOURCE_VALIDATION_V2 TSV-05, TSV-09, TSV-01 SUPPORTED), and a public analogue exists (`thien_duc`, `nguyet_duc`). What is missing is authority: ruling E-A9-04 states that activation or exposure of the positional viewing-year pointer is REQUIRES_POLICY_CHANGE (TEMPORAL_STRUCTURE_V1 section 4 repeats it), and the anchor choice for lưu niên stays an owner decision (three incompatible anchors; TEMPORAL_STRUCTURE_V1 section on monthly layer). TSV-01 also rests on 12 year headings plus one worked example, not a stated general sentence. Dated views are excluded in any case (TSV-07 and TSV-13 to TSV-15 carry calendar conventions and windows). **Who decides:** the project owner (policy change under E-A9-04), with the domain reviewer for the anchor. **What Codex should do now:** nothing; do not look for `luu_thai_tue` or `luu_nien` data. `capabilities.luu_nien` stays `{status:"blocked"}` and `research.luu_nien` stays `BLOCKED_SOURCE`. If the owner approves later, the planned shape is an additive `time.capabilities.luu_thai_tue` driven only by `viewYearBranch`, projecting `id, status, profile, branch, palaceId, functionId, interpretation: null`; it is a palace position, never a fortune. | `backend/test/publicApiContract.test.mjs` (guard test), E-A9-04 |
 
 ## 4. Proposals (smallest safe API change each; none applied)
@@ -76,3 +76,37 @@ Recommended order for Codex: P3-UI and P2-UI first (frontend only, no coordinati
 ## 6. E2E status
 
 Four Playwright specs failed identically on `main` at `760c76b` and on this branch: `meaning-dialog.spec.js:13` and `:40`, `chart.spec.js:38`, `modern-minor-placement.spec.js:69`. They asserted older Vietnamese error strings that the UI had replaced with locally owned messages (`publicApiFailure.js`). #155 (Codex, merged as `ce214d8`) updated those specs. This branch merged with `ce214d8`, run in an isolated clone on separate ports, passes 60/60. The API behaviour those specs exercise (403 `INTERPRETATION_WITHHELD`, error envelopes) is unchanged and covered by `publicApiContract.test.mjs`.
+
+## 7. Calendar V4 (versioned contract)
+
+Normative text: [PUBLIC_API_CONTRACT_V1](PUBLIC_API_CONTRACT_V1.md) §11. Convention specification: [B3_CALENDAR_CONVENTION_V1](calendar/B3_CALENDAR_CONVENTION_V1.md). Owner decisions: [OD_CALENDAR_V4_DECISION_RECORD](../planning/OD_CALENDAR_V4_DECISION_RECORD.md). The backend implements it; Codex owns every UI change. This section gives facts and suggestions, not frontend code.
+
+### 7.1 What changes for the UI
+
+| Topic | Contract | UI consequence |
+| --- | --- | --- |
+| Supported range | **1960-01-01 to 2199-12-31**, a Gregorian civil date in Vietnam time (UTC+7). The range is whole years. | `birthInput.js` (`BIRTH_RANGE_TEXT`, the 1200 year bound, the 31/01/1200 rule) and the `BirthForm.jsx` year `min` still say 1200..2199. Aligning them to 1960..2199 closes G12 for Calendar V4. Numerology keeps its own 1200..2199 range and is not affected. |
+| Convention label | `b3-vietnamese-utc7/v1` | It can be shown as a caption; it should not be translated into a historical claim. |
+| Out-of-range error | `400 { error, code: "DATE_OUT_OF_SUPPORTED_RANGE", details: string[] }` on `/charts/generate` and `/analyze`. `code` is present if and only if the input is a well-formed proleptic Gregorian date (safe-integer fields, the day exists) outside 1960-01-01..2199-12-31. Other validation errors stay plain E3 without `code`. | Branch on status 400 plus `code`. `details` stays a string array, so the chart page's current `details.join` keeps working. `/ask` returns E5 `{ ok: false, error: 'analysis_failed', prose: null, code: 'DATE_OUT_OF_SUPPORTED_RANGE' }` for the same dates. |
+| Success block | Additive root key `calendar: { convention, certainty: "COMPUTED" \| "BOUNDARY_UNCERTAIN", reason: null \| "NEW_MOON_NEAR_LOCAL_MIDNIGHT" \| "PRINCIPAL_TERM_NEAR_LOCAL_MIDNIGHT" }` on `/charts/generate` and `/analyze`. | Optional to display. The current validators ignore unknown root keys, so nothing breaks if it is not read. |
+| Changed dates | 4 spans, 120 dates, lunar values differ from the previous converter: 1961-05-14..06-12, 1964-10-05..11-03, 1965-02-01..03-02 (Tết 1965 is now 1965-02-01) and 1967-12-01..12-30. In addition, 2054-05-07..06-05 (30 dates) now returns the best astronomical estimate and is flagged `BOUNDARY_UNCERTAIN`. Nothing else changed. | A chart for these dates differs from one produced before Calendar V4. Any saved export or screenshot from before is stale. |
+| Flagged dates | 1,139 dates (37 month-long spans: one in 1967, the rest in 2031–2199) carry `BOUNDARY_UNCERTAIN`. Their values equal the previous converter's except 2054-05-07..06-05 (best estimate). The public time overlay is not gated by the flag; show the notice alongside any time placement. | Candidate for a small notice (7.2). |
+
+### 7.2 Public-safe display suggestion (for Codex to adapt)
+
+These are suggestions for wording and placement, not requirements. Keep them neutral:
+- no mention of ephemerides, margins, research files, regions or "the old converter";
+- no suggestion that the chart is wrong or that the user should pick a different date.
+
+- **Always (optional).** Show a quiet caption near the lunar date, for example: "Âm lịch theo quy ước lịch Việt Nam hiện hành (múi giờ UTC+7)." Do not print the raw label `b3-vietnamese-utc7/v1` as primary text. If shown at all, it belongs in a detail or tooltip.
+- **When `certainty === "BOUNDARY_UNCERTAIN"`.** Show a non-alarming notice next to the lunar date, for example: "Ngày sinh này rơi đúng lúc trăng mới (sóc) gần nửa đêm, nên ngày âm lịch có thể lệch một ngày tùy cách tính thiên văn. Lá số được lập theo quy ước của hệ thống." Use the same notice for both `reason` values. Do not show the reason code itself.
+- **When `code === "DATE_OUT_OF_SUPPORTED_RANGE"`.** Show a field-level message on the year or date, for example: "Hệ thống hiện hỗ trợ ngày sinh dương lịch từ 01/01/1960 đến 31/12/2199." Avoid wording that implies the date is invalid in itself.
+- **Do not** compute or display an alternative lunar date client-side, and do not infer certainty from the date. The flag comes only from the API.
+
+### 7.3 Order of work for Codex
+
+1. Align the client range (`birthInput.js`, `BirthForm.jsx`) to 1960..2199 once the backend change ships. Until then the API still accepts 1200..2199.
+2. Handle `DATE_OUT_OF_SUPPORTED_RANGE` (E3 plus `code`) in the chart page and in `StructuredAnalysis`.
+3. Optionally render the `calendar` block per 7.2.
+
+E2E specs that assert the old 1200 bound or its messages need updating with step 1.

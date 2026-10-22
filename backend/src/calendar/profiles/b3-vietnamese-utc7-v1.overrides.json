@@ -1,0 +1,93 @@
+{
+  "schema": "b3-calendar-overrides/v1",
+  "convention": "b3-vietnamese-utc7/v1",
+  "range": {
+    "from": "1960-01-01",
+    "to": "2199-12-31"
+  },
+  "rule": "Legacy solarToLunar, except: civil dates in `overrides` take the UTC+7 lunar date. basis DECIDED: decided by the oracle plus published DE441 instants. basis NOMINAL_UNDER_UNCERTAINTY: the date lies in an `uncertain` span and takes the best astronomical estimate, the nominal date of the full JPL DE441 event fixture. Civil dates in `uncertain` are flagged BOUNDARY_UNCERTAIN whatever their value; where no override covers them the value is legacy because the nominal date equals it.",
+  "generation": {
+    "oracleId": "independent-lunisolar-meeus/2",
+    "marginSet": "v3",
+    "offsetHours": 7,
+    "firstLunarYear": 1958,
+    "lastLunarYear": 2201,
+    "newMoonMarginMinutes": {
+      "upTo2025": 1,
+      "after2025": 10
+    },
+    "termMarginMinutes": 30,
+    "uncertainRule": "civil dates whose lunar date changes when one undecided near event (ORACLE_NEAR or UNDECIDED) is moved across UTC+7 midnight",
+    "reasonPrecedence": [
+      "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "PRINCIPAL_TERM_NEAR_LOCAL_MIDNIGHT"
+    ],
+    "publishedInstants": "backend/test/fixtures/publishedNewMoons.mjs (JPL Horizons DE441) substituted by classifiedEvents of buildCalendarProfiles.mjs",
+    "overrideLunarStartFormat": "[lunarYear, lunarMonth, isLeap(0|1), lunarDay] of `from`; the day advances by one per civil day",
+    "counts": {
+      "days": 87659,
+      "overrideDays": 150,
+      "overrideDaysDecided": 120,
+      "overrideDaysNominal": 30,
+      "uncertainDays": 1139,
+      "uncertainDaysDifferingFromUtc7Nominal": 60,
+      "uncertainDaysNominalDiffersFromLegacy": 30,
+      "uncertainNewMoonDays": 1139,
+      "uncertainTermDays": 0
+    }
+  },
+  "dataSha256": "97e992c6f39bc3e710392a502e84f275ef88115d0077c272d93c9be8d50dd3f5",
+  "overrides": [
+    {"from":"1961-05-14","to":"1961-06-12","basis":"DECIDED","lunarStart":[1961,4,0,1]},
+    {"from":"1964-10-05","to":"1964-11-03","basis":"DECIDED","lunarStart":[1964,9,0,1]},
+    {"from":"1965-02-01","to":"1965-03-02","basis":"DECIDED","lunarStart":[1965,1,0,1]},
+    {"from":"1967-12-01","to":"1967-12-30","basis":"DECIDED","lunarStart":[1967,11,0,1]},
+    {"from":"2054-05-07","to":"2054-05-07","basis":"NOMINAL_UNDER_UNCERTAINTY","lunarStart":[2054,3,0,30]},
+    {"from":"2054-05-08","to":"2054-06-05","basis":"NOMINAL_UNDER_UNCERTAINTY","lunarStart":[2054,4,0,1]}
+  ],
+  "uncertain": [
+    {"from":"1967-07-07","to":"1967-08-05","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2031-04-21","to":"2031-05-20","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2051-03-12","to":"2051-04-10","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2054-05-07","to":"2054-06-05","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2062-12-30","to":"2063-01-28","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2070-12-02","to":"2070-12-31","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2072-12-09","to":"2073-01-07","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2073-08-03","to":"2073-09-01","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2073-12-28","to":"2074-01-26","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2077-11-15","to":"2077-12-14","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2078-11-04","to":"2078-12-03","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2079-08-26","to":"2079-09-24","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2084-03-06","to":"2084-04-04","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2084-08-01","to":"2084-08-30","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2085-10-18","to":"2085-11-16","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2086-04-13","to":"2086-05-12","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2090-09-23","to":"2090-10-22","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2099-09-14","to":"2099-10-13","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2110-10-13","to":"2110-11-11","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2114-04-05","to":"2114-05-04","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2117-02-01","to":"2117-03-02","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2125-01-04","to":"2125-02-02","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2130-05-07","to":"2130-06-05","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2131-12-19","to":"2132-01-17","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2134-07-21","to":"2134-08-19","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2138-04-09","to":"2138-05-08","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2141-06-04","to":"2141-07-03","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2149-08-03","to":"2149-09-01","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2150-05-26","to":"2150-06-24","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2153-10-17","to":"2153-11-15","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2159-05-17","to":"2159-06-15","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2171-03-06","to":"2171-04-04","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2175-01-22","to":"2175-02-20","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2179-02-06","to":"2179-03-07","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2183-04-22","to":"2183-06-19","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2188-04-26","to":"2188-05-25","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
+    {"from":"2199-01-26","to":"2199-02-24","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"}
+  ],
+  "lunarYearUncertain": [
+    "2117-02-01",
+    "2175-01-22",
+    "2179-02-06",
+    "2199-01-26"
+  ]
+}

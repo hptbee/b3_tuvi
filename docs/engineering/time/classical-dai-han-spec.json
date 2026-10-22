@@ -1,0 +1,405 @@
+{
+  "id": "classical-dai-han-spec",
+  "version": "1.0.0",
+  "profileId": "quanshu_w1_literal",
+  "profileLabel": "紫微斗數全書, Ming print W1, literal 安大限訣 reading with the start age implied by the W1 example charts",
+  "documentStatus": "RESEARCH_SPEC_NOT_APPROVED",
+  "author": "Worker D (classical Đại hạn source research), model claude-opus-5-5",
+  "date": "2026-10-22",
+  "companion": "docs/engineering/time/CLASSICAL_DAI_HAN_V1.md",
+  "conventions": {
+    "lineSha256": "SHA-256 of the line's UTF-8 bytes without its line terminator; CRLF is normalised to LF before splitting. For repository files the line number is the 1-based file line. For Wikisource the line number is the 1-based line of the raw wikitext of the pinned revision (action=raw&oldid=…). Image locators carry line=null and lineSha256=null and give frame, page side and column instead.",
+    "hashCheck": "WS2 line 175 hashed in the browser (64e9f2b9…aff91) equals the repository copy ws2-1963110.txt line 80, hashed with Node; both use this convention.",
+    "quote": "At most 4 consecutive Han characters, or a paraphrase.",
+    "branchIndex": "0 = Tý (子) … 11 = Hợi (亥). Forward (順) = increasing index. B3 runtime uses 1 = Tý; subtract 1.",
+    "palaceNames": "Palaces are named counter-clockwise from Mệnh (安十二宮 rule: counted 逆轉 for both sexes), so Huynh Đệ = Mệnh − 1 and Phụ Mẫu = Mệnh + 1 in branch index."
+  },
+  "statusVocabulary": {
+    "DIRECT_CLASSICAL": "A pre-modern text states the rule in words.",
+    "CLASSICAL_IMPLIED": "No rule sentence, but pre-modern text (verses, worked examples, consistent usage) fixes the rule by arithmetic.",
+    "EDITORIAL_CONVENTION": "A convention of an edition, of B3 or of engineering, not a domain rule.",
+    "MODERN_PRACTICE_ONLY": "Found only in modern software or modern books.",
+    "UNRESOLVED": "Sources disagree or are silent; no in-profile answer."
+  },
+  "implementableRule": "implementable = true only if status is DIRECT_CLASSICAL or CLASSICAL_IMPLIED and no variant has resolution UNRESOLVED_IN_PROFILE. Variants with resolution OTHER_PROFILE or ANOMALY do not block this profile.",
+  "sources": [
+    {
+      "id": "W1",
+      "title": "紫微斗數全書, Ming print (新鍥…全書), National Archives of Japan 內閣文庫 子060-0001",
+      "kind": "photographed historical print",
+      "viewer": ["https://www.digital.archives.go.jp/img/4468520 (冊1)", "https://www.digital.archives.go.jp/img/4469314 (冊2)"],
+      "iiifPattern": {
+        "volume1": "https://www.digital.archives.go.jp/content/item/da12/C1028121{178300+100n}/iiif/M2019050811103249305_{nnnn}.jp2/…",
+        "volume2": "https://www.digital.archives.go.jp/content/item/da12/C1028121{191200+100n}/iiif/M2019050811103949308_{nnnn}.jp2/…"
+      },
+      "accessed": "2026-10-22",
+      "reading": "Single-pass AI visual reading by this worker from IIIF images viewed in a browser; nothing downloaded or stored; not human-verified.",
+      "independence": "Independent of every Wikisource/iztro transcription. The repository holds earlier AI transcriptions of some W1 frames (w1_juan3_K.txt etc.); the frames 冊1 73, 84-86 verse text and all 冊2 卷六 example charts used here are new readings not present in the repository."
+    },
+    {
+      "id": "WS1",
+      "title": "紫微斗數全書/卷一 (Wikisource, Qing 3-volume recension)",
+      "url": "https://zh.wikisource.org/w/index.php?title=紫微斗數全書/卷一&action=raw&oldid=7913704",
+      "revision": 7913704,
+      "sha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "revisionTimestamp": "2026-08-07T05:47:26Z",
+      "isCurrentRevisionOnAccess": true,
+      "accessed": "2026-10-22",
+      "independence": "Same revision the repository pins (qing-excerpts README); not independent of WS excerpts, but the lines cited here are not in the repository."
+    },
+    {
+      "id": "WS2",
+      "title": "紫微斗數全書/卷二 (Wikisource)",
+      "url": "https://zh.wikisource.org/w/index.php?title=紫微斗數全書/卷二&action=raw&oldid=1963110",
+      "revision": 1963110,
+      "sha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+      "revisionTimestamp": "2020-09-04T14:06:27Z",
+      "isCurrentRevisionOnAccess": true,
+      "accessed": "2026-10-22",
+      "independence": "Same revision as repository ws2-1963110.txt and ziwei-quanshu-juan2-limits.txt. Lines 10-12, 18-29, 102, 181-183, 282-420 and 1237-1287 are not in the repository."
+    },
+    {
+      "id": "WS3",
+      "title": "紫微斗數全書/卷三 (Wikisource)",
+      "url": "https://zh.wikisource.org/w/index.php?title=紫微斗數全書/卷三&action=raw&oldid=2268626",
+      "revision": 2268626,
+      "sha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+      "accessed": "2026-10-22",
+      "independence": "Cited through the repository copy IZ3 only."
+    },
+    {
+      "id": "IZ3",
+      "title": "紫微斗數全書 卷三, iztro.com transcription (Qing family)",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "independence": "Repository copy; hosted by the iztro project, so not independent of modern iztro."
+    },
+    {
+      "id": "DZ",
+      "title": "紫微斗數 (萬曆 續道藏 DZ1485, attributed 陳摶), Wikisource",
+      "url": "https://zh.wikisource.org/w/index.php?title=紫微斗數&action=raw&oldid=11135824",
+      "revision": 11135824,
+      "sha1": "39f9407b166d40e8235ae471f4c362dfbe022d5f",
+      "parentRevision": 8061095,
+      "parentSha1": "32e94bed5c21baf6b8299778ae7b64c2b6d5b155",
+      "revisionTimestamp": "2026-10-19T19:11:52Z",
+      "accessed": "2026-10-22",
+      "note": "Every DZ line cited here is byte-identical in parent revision 8061095 (5 lines earlier there: 248, 250, 252, 254, 256, 258, 1468).",
+      "independence": "A different work with a different star roster (CLASSICAL_FORMATION_SOURCE_MAP DZ row). Independent of the 全書 and of the repository; no repository copy of these lines. Evidence for a sister tradition, not for the 全書 profile."
+    },
+    {
+      "id": "T1",
+      "title": "Modern Vietnamese book (Tân Biên profile in the repository)",
+      "locatorVia": "docs/knowledge/research/knowledge-wave-3/temporal/TEMPORAL_MATRIX.md rows TC-04, TC-05",
+      "independence": "Modern; cited only as modern practice."
+    },
+    {
+      "id": "IZTRO",
+      "title": "iztro (modern software), pinned packet",
+      "path": "docs/knowledge/research/fortune/modern-decadal/",
+      "independence": "Modern software; implemented in B3 as dai_han_modern."
+    }
+  ],
+  "components": [
+    {
+      "id": "natal_menh",
+      "rule": "Mệnh branch from the lunar birth month (正月 at 寅, counted forward) and birth hour (子 at the month palace, counted backward). Taken from the B3 natal chart.",
+      "status": "DIRECT_CLASSICAL",
+      "locators": [
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 7, "lineSha256": "e28d84b7bc607e73185d46f787c85a83ad7917c792b5a6ddb6b8d811dc2cc85f", "quote": "安命 (paraphrase: month forward from 寅, hour backward)" },
+        { "source": "W1", "path": "W1 冊1 frame 73 L (IIIF M2019050811103249305_0073)", "line": null, "lineSha256": null, "quote": "安身命例" }
+      ],
+      "variants": [],
+      "implementable": true,
+      "note": "Leap-month births: see component natal_leap_month."
+    },
+    {
+      "id": "natal_cuc",
+      "rule": "Cục from the 納音 element of the Mệnh palace stem-branch; the Mệnh stem comes from the birth-year stem by the 寅-start rule (甲己 丙寅, 乙庚 戊寅, 丙辛 庚寅, 丁壬 壬寅, 戊癸 甲寅). Element to number: 水 2, 木 3, 金 4, 土 5, 火 6.",
+      "status": "DIRECT_CLASSICAL",
+      "locators": [
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 11, "lineSha256": "25509d6dec59dcdfef8a6cd0ad2b43a244fad39d9cef8b9b353783dd6ac82257", "quote": "worked example: 甲 year, Mệnh 寅 → 丙寅 → 火局" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 20, "lineSha256": "db301df54fc5c4fbfed9a18af0a7ad4c0e55a12ff8ed73b9ccdcbe5a986c99cb", "quote": "甲己…丙寅 (寅-start stems)" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 297, "lineSha256": "3e7b58deeda64808003086e93ef1893ff1647b94cf213f19790ab21f2ff76b5d", "quote": "水二局" },
+        { "source": "W1", "path": "W1 冊1 frame 73 L", "line": null, "lineSha256": null, "quote": "爐中火 (same 甲/寅 example)" }
+      ],
+      "variants": [],
+      "implementable": true,
+      "note": "B3 natal computeCucId supplies the Cục; this research did not re-audit that function."
+    },
+    {
+      "id": "year_polarity",
+      "rule": "陽 year = birth-year stem 甲 丙 戊 庚 壬 (equivalently branch 子 寅 辰 午 申 戌); 陰 year = 乙 丁 己 辛 癸 (丑 卯 巳 未 酉 亥). In the sexagenary cycle stem parity always equals branch parity, so stem-based and branch-based definitions give the same result for any valid year.",
+      "status": "CLASSICAL_IMPLIED",
+      "locators": [
+        { "source": "W1", "path": "W1 冊2 frames 100-118 (卷六 example charts)", "line": null, "lineSha256": null, "quote": "陽男/陰男/陽女 labels; 9 of 9 match standard stem polarity (甲丙壬 陽; 乙己辛癸 陰)" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 102, "lineSha256": "cde7d7a766556927bb1a13280259bd4ec15d7b80e1f4955fd8ce100b6e2e424c", "quote": "陽男陰女 used, not defined" },
+        { "source": "DZ", "path": "wikisource:紫微斗數@11135824", "line": 263, "lineSha256": "1c5af48e67ea549c64770185ca0ee862228e5f4fa315658aa9033c5fa00ce3d4", "quote": "inverted table (甲… 屬陰)" }
+      ],
+      "variants": [
+        { "id": "DZ_INVERTED_STEMS", "description": "DZ lists 甲 丙 戊 庚 壬 as 陰 and 乙 丁 己 辛 癸 as 陽 (same line misprints 壬 as 王).", "resolution": "OTHER_PROFILE", "why": "Different work; contradicted by all 9 W1 example labels." },
+        { "id": "BRANCH_VS_STEM", "description": "iztro uses year-branch yin/yang, B3 natal uses year stem.", "resolution": "EQUIVALENT", "why": "Parity identity of the sexagenary cycle." }
+      ],
+      "implementable": true
+    },
+    {
+      "id": "sex",
+      "rule": "男 / 女 from the natal input.",
+      "status": "DIRECT_CLASSICAL",
+      "locators": [
+        { "source": "W1", "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt", "line": 78, "lineSha256": "ee64d6b0706726af4a3a64aedddc4879fe76e4ac36939a1f170f1da687a02727", "quote": "陽男陰女" }
+      ],
+      "variants": [],
+      "implementable": true
+    },
+    {
+      "id": "direction",
+      "rule": "陽男 and 陰女 move forward (順, increasing branch index); 陰男 and 陽女 move backward (逆).",
+      "status": "DIRECT_CLASSICAL",
+      "locators": [
+        { "source": "WS2", "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt", "line": 80, "lineSha256": "64e9f2b9bade39adcacaae3022bb23e7b919c97f3d10258dcabbd5e2276aff91", "quote": "起順行 / 起逆行 (= WS2 line 175)" },
+        { "source": "J2", "path": "docs/knowledge/research/fortune/ziwei-quanshu-juan2-limits.txt", "line": 7, "lineSha256": "aaab85b8d6a32cfbe71c0e2f8a9b30e979a7e627c4e2295d493fb0cce416ee00", "quote": "順行 / 逆行" },
+        { "source": "W1", "path": "W1 冊2 frames 100 R/L, 102 R/L, 103 R/L, 105 R, 118 L", "line": null, "lineSha256": null, "quote": "8 of 9 example charts fit (paraphrase)" }
+      ],
+      "variants": [
+        { "id": "W1_NO_DIRECTION_WORDS", "description": "The Ming 安大限訣 box has no 順/逆 words; direction follows from the start palace being 命前 or 命後 and from the example charts.", "resolution": "RESOLVED", "why": "Qing text states it; Ming examples agree." },
+        { "id": "W1_EXAMPLE_ANOMALY_XIANG", "description": "W1 冊2 frame 101 R (項濟川, 陰男, 火六局, Mệnh 酉): 大限 marked at 寅 at nominal age 61. The literal rule gives 卯; the modern rule gives 辰; only 'forward from Mệnh, start 6' gives 寅.", "resolution": "ANOMALY", "why": "Single example against the rule text and 8 agreeing examples; recorded for human review." }
+      ],
+      "implementable": true
+    },
+    {
+      "id": "anchor_palace",
+      "rule": "First Đại hạn palace: forward cases start one palace forward of Mệnh (Phụ Mẫu, Mệnh + 1); backward cases start one palace backward of Mệnh (Huynh Đệ, Mệnh − 1). Mệnh itself is the 12th period.",
+      "status": "DIRECT_CLASSICAL",
+      "locators": [
+        { "source": "W1", "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt", "line": 78, "lineSha256": "ee64d6b0706726af4a3a64aedddc4879fe76e4ac36939a1f170f1da687a02727", "quote": "命前一宮 / 父母宮" },
+        { "source": "W1", "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt", "line": 79, "lineSha256": "5fa5d7c082bf7e7bf52c8044e4026723f493cedc3ed44d80046be1bc2b97ce3d", "quote": "命後一宮 / 兄弟宮" },
+        { "source": "W1", "path": "W1 冊1 frame 80 R cols 8-10 (IIIF M2019050811103249305_0080)", "line": null, "lineSha256": null, "quote": "安大限訣 (boxed; re-viewed 2026-10-22)" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 175, "lineSha256": "64e9f2b9bade39adcacaae3022bb23e7b919c97f3d10258dcabbd5e2276aff91", "quote": "是父母宮 / 是兄弟宮" },
+        { "source": "W1", "path": "W1 冊2 卷六 example charts (see witnessCharts)", "line": null, "lineSha256": null, "quote": "8 of 9 charts mark the 大限 where the adjacent-palace anchor puts it" }
+      ],
+      "variants": [
+        { "id": "MENH_ANCHOR_MODERN", "description": "First period at Mệnh (iztro, B3 natal daiHan label, B3 dai_han_modern, T1 method 1).", "resolution": "OTHER_PROFILE", "why": "Excluded for this profile by the 全書 gloss and by 8 W1 examples (each gives a different palace under a Mệnh anchor)." },
+        { "id": "MENH_ANCHOR_DZ", "description": "DZ 起大限例: 陽男陰女 from 命宮 forward, ten years a palace; 陰男陽女 'from 申宮' backward (申 is probably a corruption).", "resolution": "OTHER_PROFILE", "why": "Different work and star system." },
+        { "id": "ADJACENT_ANCHOR_T1_METHOD2", "description": "T1 method 2 (modern) also starts at the adjacent palace with the Cục age.", "resolution": "AGREES", "why": "Modern restatement of the 全書 rule." },
+        { "id": "W1_EXAMPLE_ANOMALY_XIANG", "description": "See direction.", "resolution": "ANOMALY", "why": "One of nine examples." }
+      ],
+      "implementable": true
+    },
+    {
+      "id": "period_step",
+      "rule": "Each period lasts ten nominal years and the next period moves one palace in the period direction; 12 periods cover the ring once.",
+      "status": "CLASSICAL_IMPLIED",
+      "locators": [
+        { "source": "IZ3", "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt", "line": 125, "lineSha256": "d491d8b06447cf8dd23d5f579c93b16e97cd078c83bc0f021f8f0aaa4e57e420", "quote": "大限十年" },
+        { "source": "IZ3", "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt", "line": 146, "lineSha256": "9592f5948cb9823b632bbbd442e5ac74eadec884d6a206430fec7a172c27010a", "quote": "上五年" },
+        { "source": "IZ3", "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt", "line": 147, "lineSha256": "123c6fd68dc626e7260e87f1869a311d14ce530cc8b14dc9a624b9df46f82fbb", "quote": "下五年" },
+        { "source": "W1", "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt", "line": 116, "lineSha256": "1903986b30dadfc6d7bebd63611a19fd3df39da72aaf47a783098c5335aff5b1", "quote": "大限十年" },
+        { "source": "W1", "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt", "line": 152, "lineSha256": "996ea64004fe1e40b4dc27af58bb8e66767092be1353b41e8060210a76d0854e", "quote": "上五年" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 1237, "lineSha256": "f0b7051cf92e25334996763cfecf35d01058a279b73c7424a8d0bdb29526b227", "quote": "大限十年" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 1287, "lineSha256": "869ff1cb7f04372b425966d22e2145ef17c53d0bac641cb2e41fc77f2af1783f", "quote": "十年悔吝" },
+        { "source": "DZ", "path": "wikisource:紫微斗數@11135824", "line": 255, "lineSha256": "5c4c69e8dfa439a7303180b1f901c1a2a70d187c06229a6122fe1fad40dac7fd", "quote": "十年 … 一宮 (other work, direct)" },
+        { "source": "W1", "path": "W1 冊2 frame 103 R and 103 L", "line": null, "lineSha256": null, "quote": "entry ages 43 (木三) and 75 (土五) = Cục + 10k" }
+      ],
+      "variants": [],
+      "implementable": true
+    },
+    {
+      "id": "start_age",
+      "rule": "The first period begins at nominal age (虛歲) equal to the Cục number: 水二 2, 木三 3, 金四 4, 土五 5, 火六 6. Period k (0-based) covers nominal ages Cục + 10k to Cục + 10k + 9.",
+      "status": "CLASSICAL_IMPLIED",
+      "locators": [
+        { "source": "W1", "path": "W1 冊2 frame 103 R (IIIF C102812201500 / M2019050811103949308_0103), commentary cols 5-7", "line": null, "lineSha256": null, "quote": "四十三歲 (大限 entry; 木三局, 陽男, Mệnh 辰, palace 酉)" },
+        { "source": "W1", "path": "W1 冊2 frame 103 L, commentary cols 5-7", "line": null, "lineSha256": null, "quote": "七十五歲 (大限 entry; 土五局, 陽男, Mệnh 子, palace 申)" },
+        { "source": "W1", "path": "W1 冊2 frames 100 R, 100 L, 102 R, 102 L, 105 R, 118 L", "line": null, "lineSha256": null, "quote": "大限 marker at the death age; each fits Cục start (paraphrase)" },
+        { "source": "W1", "path": "W1 冊1 frames 84 L, 85 R, 85 L, 86 L, 86 R (紫微 placement verses)", "line": null, "lineSha256": null, "role": "CORROBORATING_ONLY", "quote": "二歲行 / 三歲遊 / 四歲花 / 五歲 / 六歲奇" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 282, "lineSha256": "e1eca1d6e2f6e70ca40be491f36b5b85505e7d9f8948b6c3c85e164adf41df29", "role": "CORROBORATING_ONLY", "quote": "二岁行" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 311, "lineSha256": "79454c8ce6179280c10ab695bc3ee0e2f4fbd1d51087906dae123484396b27a9", "role": "CORROBORATING_ONLY", "quote": "三岁起" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 341, "lineSha256": "af6b84d52a979d82dd889f6dceb3f0aa9b3d56a95eb160b8244d6cc9dbeb56d1", "role": "CORROBORATING_ONLY", "quote": "四岁花" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 371, "lineSha256": "e876cdb0970e3e92e09c40720de111290e31fa8a96c8ef6732290c0b927e193e", "role": "CORROBORATING_ONLY", "quote": "五龙 (no 岁 in Qing)" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 403, "lineSha256": "4b3e8860eafbcadfeba205a5b027e94c825a597906170886361e13defa04ee02", "role": "CORROBORATING_ONLY", "quote": "六岁奇" }
+      ],
+      "locatorRoleNote": "Edited by Worker E (L6, independent domain review): the 歲 numbers in the W1/WS2 紫微-placement verses (二歲行 ... 六歲奇) belong to the 紫微 placement verses, not to 大限. Those locators are CORROBORATING_ONLY; the W1 冊2 卷六 example charts (frames 103 R, 103 L, 100 R/L, 102 R/L, 105 R, 118 L) carry the start-age evidence.",
+      "noRuleSentence": "No 全書 witness (W1 卷之三 安大限訣 box; WS1, WS2, IZ3/WS3, J2) contains a sentence of the form 'N局 N歲起大限'. The start age rests on worked examples and on the 歲 wording of the placement verses.",
+      "variants": [
+        { "id": "QING_EARTH_VERSE", "description": "WS2 earth verse reads 五龍 where W1 reads 五歲; WS2 wood verse reads 起 where W1 reads 遊.", "resolution": "RESOLVED", "why": "Textual variants of verses that are not rule sentences; the examples carry the weight." },
+        { "id": "CHILD_LIMIT_OVERLAP", "description": "安童限訣 (1 命 2 財 3 疾厄 4 妻 5 福 6 官祿 … 十五命宮) assigns child years separately; whether 大限 also governs ages Cục to 14 is not stated.", "resolution": "OUT_OF_PLACEMENT_SCOPE", "why": "Affects which limit is read for a child, not where the 大限 is; see pre_start_and_child_limit." }
+      ],
+      "implementable": true
+    },
+    {
+      "id": "age_convention",
+      "rule": "Ages are nominal ages (虛歲 / tuổi mụ): 1 in the lunar birth year, +1 at each lunar new year. The placement function takes nominal age as input; deriving it from a date is a separate capability.",
+      "status": "CLASSICAL_IMPLIED",
+      "locators": [
+        { "source": "W1", "path": "W1 冊2 frames 100-118 (卷六 charts)", "line": null, "lineSha256": null, "quote": "death age = year difference + 1 in 8 of 9 charts" },
+        { "source": "W1", "path": "W1 冊2 frames 103 R, 103 L, 102 L, 118 L", "line": null, "lineSha256": null, "quote": "小限 marked where 'age 1 at the start palace' puts it" },
+        { "source": "W1", "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt", "line": 87, "lineSha256": "0956ee660ce13ae672fe68a74ede1eb2b6f62393e728d1599523c3a71460e271", "quote": "一命二財 (child years counted from 1)" }
+      ],
+      "variants": [
+        { "id": "FAN_DAN_DEATH_YEAR", "description": "W1 冊2 frame 103 L prints death year 甲子 with age 77; from a 丙午 birth 甲子 is 19 or 79. The 大限 75 and 小限 77 in the same chart are mutually consistent.", "resolution": "ANOMALY", "why": "Printed year or age error; does not affect the convention." },
+        { "id": "IZTRO_AGE_DIVIDE", "description": "iztro can increment age at the birthday instead of the lunar new year.", "resolution": "OTHER_PROFILE", "why": "Modern option; this profile takes nominal age as input." }
+      ],
+      "implementable": true
+    },
+    {
+      "id": "natal_leap_month",
+      "rule": "A birth in a leap month places Mệnh/Thân as if born in the following month, for every day of the leap month. The Cục follows from that Mệnh.",
+      "status": "DIRECT_CLASSICAL",
+      "locators": [
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 10, "lineSha256": "8c5bb24dd3063ce79ae26bd6a8e4d225ff897499f6e824ba068d7a0fb980c368", "quote": "閏月 → 二月內 (leap 正月 uses 2nd month)" },
+        { "source": "W1", "path": "W1 冊1 frame 73 L cols 5-6", "line": null, "lineSha256": null, "quote": "凡有閏月" },
+        { "source": "B3", "path": "backend/src/engine/tuviRules.mjs", "line": 24, "lineSha256": "384779e31fe71a8f9508f938fe64052827fd9f34084cd2a03d3d547a862dcd83", "quote": "B3: day < 15 keeps the leap month's number" }
+      ],
+      "variants": [
+        { "id": "DAY15_SPLIT", "description": "B3 natal (resolveAnSaoMonth) and iztro fixLeap: days 1-14 of a leap month use the same month number, days 15+ the next month.", "resolution": "OTHER_PROFILE", "why": "Modern convention; differs from the 全書 for leap-month days 1-14." }
+      ],
+      "implementable": true,
+      "implementationNote": "Gate: refuse (reason natal_leap_convention_conflict) when the natal birth is in a leap month with lunar day < 15, unless the caller supplies a Mệnh/Cục recomputed by the 全書 rule. For leap days ≥ 15 and non-leap births B3 natal and the 全書 agree."
+    },
+    {
+      "id": "pre_start_and_child_limit",
+      "rule": "Ages 1 to Cục − 1 have no 大限 (the limits have 'not yet been walked' at birth). Children are read by 童限; its handover to adult limits (十五命宮) is not explained.",
+      "status": "UNRESOLVED",
+      "locators": [
+        { "source": "IZ3", "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt", "line": 102, "lineSha256": "87e0437943efc7c48ce85546d3312e8f5e5b5fdaec46a01a285b015d17775633", "quote": "二限未行" },
+        { "source": "W1", "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt", "line": 79, "lineSha256": "1b9bb2ecdb158c9aaceee3e3c5c31fdb0d5e8248998222b306cf85e52498e28d", "quote": "二限未行" },
+        { "source": "W1", "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt", "line": 88, "lineSha256": "25bd2a7a8664632573e20176576cc666d93475c3f98efae9191096c2325f5b76", "quote": "十五命宮" },
+        { "source": "WS1", "path": "wikisource:紫微斗數全書/卷一@7913704", "line": 195, "lineSha256": "0277473162388913df76391fcef914ce706a2d4cc93aba2f041e791ae0353178", "quote": "詳推童限" }
+      ],
+      "variants": [
+        { "id": "T1_HANDOVER_13", "description": "T1 (modern) says the child limit hands over at 13 (U-12).", "resolution": "UNRESOLVED_IN_PROFILE", "why": "No 全書 statement." }
+      ],
+      "implementable": false,
+      "notInMinimumSet": true,
+      "implementationNote": "Placement gate only: nominal age < Cục returns before_first_period with no palace. No 童限 output."
+    },
+    {
+      "id": "decade_stem_and_mutagen",
+      "rule": "Stem of a 大限 palace (五虎遁 from the year stem) and decade Tứ Hóa.",
+      "status": "MODERN_PRACTICE_ONLY",
+      "locators": [
+        { "source": "IZTRO", "path": "docs/knowledge/research/fortune/modern-decadal/source-span.txt", "line": 4, "lineSha256": "5172adfe032122a4eae50efab3341f62141ce617c97cf00e943d8aed235aa649", "quote": "大限由命 … 宫起 (modern comment; Mệnh anchor)" }
+      ],
+      "variants": [],
+      "implementable": false,
+      "notInMinimumSet": true,
+      "note": "U-02 in TEMPORAL_MATRIX. Not part of classical placement."
+    }
+  ],
+  "minimumPlacementSet": {
+    "inputs": ["menhBranch (natal)", "cucNumber (natal)", "birthYearStem or birthYearBranch (natal)", "sex", "nominalAge (虛歲, caller-supplied)", "natal leap flag and lunar day (for the gate)"],
+    "components": ["natal_menh", "natal_cuc", "year_polarity", "sex", "direction", "anchor_palace", "period_step", "start_age", "age_convention", "natal_leap_month"],
+    "allImplementable": true,
+    "qualification": "Fully implementable for this profile. Evidence grade: rule text is attested in the Ming print (AI read) and the Qing transcription; the start age and age convention rest on W1 卷六 example charts read once by AI and not human-verified. The verificationRequired list should be closed before the capability leaves internal opt-in.",
+    "verificationRequired": [
+      "Human reading of W1 冊2 frame 103 R commentary (大限 entry at 43) and 103 L commentary (大限 entry at 75).",
+      "Human reading of the 大限 markers in W1 冊2 frames 100 R, 100 L, 102 R, 102 L, 105 R, 118 L.",
+      "Human decision on the 項濟川 anomaly (W1 冊2 frame 101 R)."
+    ]
+  },
+  "algorithm": {
+    "polarity": "yang = birthYearStemIndex % 2 === 0 (甲 = 0) ⇔ (birthYearBranchIndex % 2 === 0, 子 = 0)",
+    "direction": "d = (yang === (sex === 'male')) ? +1 : -1",
+    "periodIndex": "k = floor((nominalAge − cucNumber) / 10)",
+    "palace": "branch = mod(menhBranch + d · (k + 1), 12)",
+    "range": "[cucNumber + 10k, cucNumber + 10k + 9]",
+    "gates": [
+      { "when": "nominalAge < cucNumber", "result": "before_first_period, no palace" },
+      { "when": "k > 11 (nominalAge ≥ cucNumber + 120)", "result": "after_last_period, no palace" },
+      { "when": "natal leap month and lunar day < 15", "result": "refuse: natal_leap_convention_conflict" },
+      { "when": "nominalAge not an integer ≥ 1", "result": "invalid input" }
+    ],
+    "relationToModern": "Classical palace for period k equals the modern (Mệnh-anchored) palace for period k + 1: mod(menh + d·(k+1), 12) versus mod(menh + d·k, 12). Age ranges per index are identical."
+  },
+  "witnessCharts": {
+    "source": "W1 冊2, 卷六 example-chart section (目錄 W1 冊1 frame 4 L names it 古今…命圖). AI visual reading, 2026-10-22. Branches recovered from the standard 4×4 ring (top row 巳午未申 left to right) and checked against 祿存/擎羊/天空 placements.",
+    "rows": [
+      { "frame": "103 R", "title": "石崇", "polarity": "陽男", "cuc": 3, "menh": "辰", "age": 43, "printedPalace": "酉", "literalRule": "酉 (entry age 43)", "modernRule": "申", "fit": "LITERAL" },
+      { "frame": "103 L", "title": "范丹", "polarity": "陽男", "cuc": 5, "menh": "子", "age": 75, "printedPalace": "申", "literalRule": "申 (entry age 75)", "modernRule": "未", "fit": "LITERAL" },
+      { "frame": "100 R", "title": "司馬遷", "polarity": "陽男", "cuc": 2, "menh": "未", "age": 26, "printedPalace": "戌", "literalRule": "戌", "modernRule": "酉", "fit": "LITERAL" },
+      { "frame": "100 L", "title": "title unclear", "polarity": "陽男", "cuc": 6, "menh": "酉", "age": 53, "printedPalace": "寅", "literalRule": "寅", "modernRule": "丑", "fit": "LITERAL" },
+      { "frame": "102 R", "title": "張溫", "polarity": "陰男", "cuc": 5, "menh": "辰", "age": 31, "printedPalace": "丑", "literalRule": "丑", "modernRule": "寅", "fit": "LITERAL" },
+      { "frame": "102 L", "title": "杭寬", "polarity": "陰男", "cuc": 2, "menh": "酉", "age": 51, "printedPalace": "辰", "literalRule": "辰", "modernRule": "巳", "fit": "LITERAL" },
+      { "frame": "105 R", "title": "和尚", "polarity": "陰男", "cuc": 4, "menh": "酉", "age": 43, "printedPalace": "巳", "literalRule": "巳", "modernRule": "午", "fit": "LITERAL" },
+      { "frame": "118 L", "title": "呂太后", "polarity": "陽女", "cuc": 6, "menh": "寅", "age": 68, "printedPalace": "未", "literalRule": "未", "modernRule": "申", "fit": "LITERAL" },
+      { "frame": "101 R", "title": "項濟川", "polarity": "陰男", "cuc": 6, "menh": "酉", "age": 61, "printedPalace": "寅", "literalRule": "卯", "modernRule": "辰", "fit": "ANOMALY (fits forward-from-Mệnh, start 6)" }
+    ],
+    "summary": "8 of 9 fit the literal rule with start age = Cục; 0 of 9 fit the modern Mệnh-anchored rule. All 9 are consistent with start age = Cục under some anchor. The palace and age fields were checked against each chart's own birth data (Mệnh from month and hour, Cục from 納音), which agree with the printed 命垣 and 局 in all 9.",
+    "scope": "Historical example charts are source witnesses only. They are not golden-test fixtures; the golden tests use the symbolic workedExamples below."
+  },
+  "workedExamples": [
+    {
+      "id": "CDH-EX1",
+      "chart": { "menh": "Thìn (辰, 4)", "yearStem": "Giáp (甲, yang)", "cuc": "Mộc 3 (Mệnh stem-branch 戊辰, 大林木)", "sex": "male" },
+      "derivation": "yang male → forward; anchor = Thìn + 1 = Tỵ",
+      "periods": ["Tỵ 3-12", "Ngọ 13-22", "Mùi 23-32", "Thân 33-42", "Dậu 43-52", "Tuất 53-62", "Hợi 63-72", "Tý 73-82", "Sửu 83-92", "Dần 93-102", "Mão 103-112", "Thìn 113-122"],
+      "queries": [
+        { "nominalAge": 2, "expect": "before_first_period" },
+        { "nominalAge": 3, "expect": { "branch": "Tỵ", "k": 0, "range": [3, 12] } },
+        { "nominalAge": 43, "expect": { "branch": "Dậu", "k": 4, "range": [43, 52] }, "modern": "Thân" },
+        { "nominalAge": 122, "expect": { "branch": "Thìn", "k": 11, "range": [113, 122] } },
+        { "nominalAge": 123, "expect": "after_last_period" }
+      ]
+    },
+    {
+      "id": "CDH-EX2",
+      "chart": { "menh": "Dậu (酉, 9)", "yearStem": "Ất (乙, yin)", "cuc": "Thủy 2 (乙酉, 泉中水)", "sex": "male" },
+      "derivation": "yin male → backward; anchor = Dậu − 1 = Thân",
+      "periods": ["Thân 2-11", "Mùi 12-21", "Ngọ 22-31", "Tỵ 32-41", "Thìn 42-51", "Mão 52-61", "Dần 62-71", "Sửu 72-81", "Tý 82-91", "Hợi 92-101", "Tuất 102-111", "Dậu 112-121"],
+      "queries": [
+        { "nominalAge": 1, "expect": "before_first_period" },
+        { "nominalAge": 2, "expect": { "branch": "Thân", "k": 0, "range": [2, 11] } },
+        { "nominalAge": 51, "expect": { "branch": "Thìn", "k": 4, "range": [42, 51] }, "modern": "Tỵ" },
+        { "nominalAge": 52, "expect": { "branch": "Mão", "k": 5, "range": [52, 61] }, "modern": "Thìn" }
+      ]
+    },
+    {
+      "id": "CDH-EX3",
+      "chart": { "menh": "Dần (寅, 2)", "yearStem": "Giáp (甲, yang)", "cuc": "Hỏa 6 (丙寅, 爐中火)", "sex": "female" },
+      "derivation": "yang female → backward; anchor = Dần − 1 = Sửu",
+      "periods": ["Sửu 6-15", "Tý 16-25", "Hợi 26-35", "Tuất 36-45", "Dậu 46-55", "Thân 56-65", "Mùi 66-75", "Ngọ 76-85", "Tỵ 86-95", "Thìn 96-105", "Mão 106-115", "Dần 116-125"],
+      "queries": [
+        { "nominalAge": 5, "expect": "before_first_period" },
+        { "nominalAge": 6, "expect": { "branch": "Sửu", "k": 0, "range": [6, 15] } },
+        { "nominalAge": 68, "expect": { "branch": "Mùi", "k": 6, "range": [66, 75] }, "modern": "Thân" },
+        { "nominalAge": 125, "expect": { "branch": "Dần", "k": 11, "range": [116, 125] } }
+      ]
+    },
+    {
+      "id": "CDH-EX4",
+      "chart": { "menh": "Mão (卯, 3)", "yearStem": "Đinh (丁, yin)", "cuc": "Kim 4 (癸卯, 金箔金)", "sex": "female" },
+      "derivation": "yin female → forward; anchor = Mão + 1 = Thìn",
+      "periods": ["Thìn 4-13", "Tỵ 14-23", "Ngọ 24-33", "Mùi 34-43", "Thân 44-53", "Dậu 54-63", "Tuất 64-73", "Hợi 74-83", "Tý 84-93", "Sửu 94-103", "Dần 104-113", "Mão 114-123"],
+      "queries": [
+        { "nominalAge": 3, "expect": "before_first_period" },
+        { "nominalAge": 13, "expect": { "branch": "Thìn", "k": 0, "range": [4, 13] } },
+        { "nominalAge": 14, "expect": { "branch": "Tỵ", "k": 1, "range": [14, 23] } },
+        { "nominalAge": 60, "expect": { "branch": "Dậu", "k": 5, "range": [54, 63] }, "modern": "Thân" }
+      ]
+    },
+    {
+      "id": "CDH-EX5",
+      "chart": { "menh": "Hợi (亥, 11)", "yearStem": "Canh (庚, yang)", "cuc": "Thổ 5 (丁亥, 屋上土)", "sex": "male" },
+      "derivation": "yang male → forward; anchor = Hợi + 1 = Tý (wraps)",
+      "periods": ["Tý 5-14", "Sửu 15-24", "Dần 25-34", "Mão 35-44", "Thìn 45-54", "Tỵ 55-64", "Ngọ 65-74", "Mùi 75-84", "Thân 85-94", "Dậu 95-104", "Tuất 105-114", "Hợi 115-124"],
+      "queries": [
+        { "nominalAge": 75, "expect": { "branch": "Mùi", "k": 7, "range": [75, 84] }, "modern": "Ngọ" },
+        { "nominalAge": 124, "expect": { "branch": "Hợi", "k": 11, "range": [115, 124] } },
+        { "nominalAge": 125, "expect": "after_last_period" }
+      ],
+      "leapVariant": "Same chart born in a leap month on lunar day 1-14: refuse (natal_leap_convention_conflict). On lunar day 15-30 of a leap month: compute as above."
+    }
+  ],
+  "priorClaimRetest": {
+    "claim": "NO_START_AGE_IN_QUANSHU (TSV-24; TEMPORAL_MATRIX U-04)",
+    "result": "REFINED",
+    "precise": "True as 'no rule sentence': no 全書 witness states the 大限 start age in words. False as 'no classical source': the W1 卷六 example charts give 大限 entry ages equal to Cục + 10k, and all nine charts checked are consistent with start age = Cục; the five W1 紫微 placement verses attach N歲 to each Cục number. Proposed reason code: NO_START_AGE_RULE_SENTENCE_START_AGE_FROM_W1_EXAMPLES."
+  },
+  "differencesFromModern": [
+    "Anchor: classical first period at Phụ Mẫu (forward) or Huynh Đệ (backward); modern first period at Mệnh.",
+    "Consequence: for every nominal age ≥ Cục the classical palace is one step further along the direction of travel than the modern palace; Mệnh is the classical 12th period (Cục + 110 to Cục + 119).",
+    "Start age, ten-year step, direction and polarity are the same in both rules.",
+    "Modern iztro also assigns a decade stem and decade Tứ Hóa; no classical source does (MODERN_PRACTICE_ONLY).",
+    "Leap-month natal convention: 全書 next month for all days; B3/iztro split at day 15."
+  ]
+}

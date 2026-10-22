@@ -242,12 +242,13 @@ test('isolation: nothing outside backend/src/calendar and the scripts/tests impo
     const sources = [...walk(join(BACKEND, 'src')), join(BACKEND, 'server.js')].filter((f) => /\.(js|mjs)$/.test(f));
     const outside = sources.filter((f) => relative(join(BACKEND, 'src', 'calendar'), f).startsWith('..'));
     assert.ok(outside.length > 50);
-    const offenders = outside.filter((f) => /calendarProfiles|calendar\/profiles|\.\.?\/calendar\//.test(readFileSync(f, 'utf8')));
+    // Calendar V4: the default pipeline may import the B3 convention adapter (b3Calendar.js, b3Range.js) but never the profile registry.
+    const offenders = outside.filter((f) => /calendarProfiles|calendar\/profiles|\.\.?\/calendar\/(?!b3Calendar\.js|b3Range\.js)/.test(readFileSync(f, 'utf8')));
     assert.deepEqual(offenders.map((f) => relative(BACKEND, f)), []);
     for (const name of ['engine', 'interpretation', 'routes', 'time']) assert.ok(statSync(join(BACKEND, 'src', name)).isDirectory());
     const own = readFileSync(join(BACKEND, 'src', 'calendar', 'calendarProfiles.js'), 'utf8');
     const imports = [...own.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1]);
-    assert.deepEqual(imports.sort(), ['../engine/chartInput.js', '../engine/lunar.js', '../time/calendarEvidence.js', 'node:crypto', 'node:fs']);
+    assert.deepEqual(imports.sort(), ['../engine/chartInput.js', '../engine/lunar.js', './legacyConverterEvidence.js', 'node:crypto', 'node:fs']);
     assert.doesNotMatch(own, /independentLunisolar/);
 });
 

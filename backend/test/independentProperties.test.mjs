@@ -34,7 +34,9 @@ test('seed 0xb3c0ffee: 1600 charts spanning 1800–2199; cardinality, purity, de
     for (let year = 1800; year <= 2199; year++) for (let n = 0; n < 4; n++) {
         const input = freeze({ year, month: 1 + next(12), day: 1 + next(28), hour: next(24), gender: next(2) ? 1 : -1 });
         const detail = `seed=0xb3c0ffee ${JSON.stringify(input)}`;
-        assert.equal(validateChartInput(input).ok, true, detail);
+        // Calendar V4: the public birth gate starts at 1960-01-01. The engine invariants below still run on every sampled year.
+        assert.equal(validateChartInput(input).ok, year >= 1960, detail);
+        if (year < 1960) assert.equal(validateChartInput(input).code, 'DATE_OUT_OF_SUPPORTED_RANGE', detail);
         const l = freeze(solarToLunar(input.day, input.month, input.year));
         const hour = hourBranchIndex(input.hour);
         stems.add(l.canIndex); hours.add(hour); months.add(l.lunarMonth);
