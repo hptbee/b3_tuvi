@@ -14,7 +14,11 @@ import * as O from './fixtures/independentLunisolar.mjs';
 
 const FIRST = 1800, LAST = 2199, CORE_FIRST = 1900, CORE_LAST = 2100;
 const events = O.computeEvents(FIRST, LAST);
+// Version 3 margins (measured against DE441; ORACLE_V3.md section 3) drive every assertion below. The version 2 model
+// (flat 10 / 30 min) is kept only to re-derive the version 2 NEAR_BOUNDARY list that the runtime window constant
+// (calendarEvidence.js, cross-checked by temporalEvidence.test.mjs) still follows until the Lead migrates it.
 const model = O.buildCalendar(FIRST, LAST, { events, offset: O.historicalMeridianHours });
+const modelV2 = O.buildCalendar(FIRST, LAST, { events, offset: O.historicalMeridianHours, margins: 'v2' });
 const yearOf = new Map(model.years.map(y => [y.lunarYear, y]));
 const isNearYear = y => y.nearBoundary.tet || y.nearBoundary.leap;
 const lunarAt = dn => { const d = O.dayNumberToDate(dn); return solarToLunar(d.day, d.month, d.year); };
@@ -60,26 +64,35 @@ test('oracle reproduces the published Vietnamese Tết and leap-month tables; UT
     assert.deepEqual([tet8(1968), tet8(1985), tet8(2007)], ['1968-01-30', '1985-02-20', '2007-02-18']);
 });
 
+const nearList = m => m.years.filter(isNearYear).map(y => ({ lunarYear: y.lunarYear, tet: y.tetIso, leapMonth: y.leapMonth,
+    nearTet: y.nearBoundary.tet, nearLeap: y.nearBoundary.leap, alternatives: y.alternatives,
+    causes: y.causes.map(c => `${c.kind}${c.deg === null ? '' : ` ${c.deg}`} ${c.utIso} (${c.minutesFromLocalMidnight} min)`),
+    converterTet: O.isoOf(converter.get(y.lunarYear).tet), converterLeap: [...converter.get(y.lunarYear).leap][0] ?? null }));
+
 test('NEAR_BOUNDARY years are listed explicitly and pinned (never silently skipped)', () => {
     // Pinned with the converter's value for transparency; exact agreement is not asserted for the near property.
-    const computed = model.years.filter(isNearYear).map(y => ({ lunarYear: y.lunarYear, tet: y.tetIso, leapMonth: y.leapMonth,
-        nearTet: y.nearBoundary.tet, nearLeap: y.nearBoundary.leap, alternatives: y.alternatives,
-        causes: y.causes.map(c => `${c.kind}${c.deg === null ? '' : ` ${c.deg}`} ${c.utIso} (${c.minutesFromLocalMidnight} min)`),
-        converterTet: O.isoOf(converter.get(y.lunarYear).tet), converterLeap: [...converter.get(y.lunarYear).leap][0] ?? null }));
-    assert.deepEqual(computed, O.NEAR_BOUNDARY_YEARS);
+    const computed = nearList(model);
+    assert.deepEqual(computed, O.NEAR_BOUNDARY_YEARS_V3);
     counts.nearBoundaryYears = computed.length;
     counts.nearBoundaryCore = computed.filter(y => y.lunarYear >= CORE_FIRST && y.lunarYear <= CORE_LAST).length;
+    // Version 2 list (flat 10 / 30 min), still the basis of the runtime window constant.
+    assert.deepEqual(nearList(modelV2), O.NEAR_BOUNDARY_YEARS);
+    // Every version 3 near year is a version 2 near year (the margins only shrank up to 2025 and are equal after).
+    const v2 = new Set(O.NEAR_BOUNDARY_YEARS.map(y => y.lunarYear));
+    assert.ok(O.NEAR_BOUNDARY_YEARS_V3.every(y => v2.has(y.lunarYear)));
 });
 
 test('NEAR_BOUNDARY years: the converter value lies within the oracle candidates, otherwise it is a pinned divergence', () => {
-    const outside = [];
-    for (const y of model.years.filter(isNearYear)) {
-        const c = converter.get(y.lunarYear), leap = [...c.leap][0] ?? null;
-        if (y.nearBoundary.tet && ![y.tetIso, ...y.alternatives.tet].includes(O.isoOf(c.tet))) outside.push(`tet:${y.tetIso}`);
-        if (y.nearBoundary.leap && ![y.leapMonth, ...y.alternatives.leapMonth].includes(leap)) outside.push(`leap:${y.lunarYear}`);
-    }
     const pinned = O.DIVERGENCES.filter(d => d.nearBoundary).map(d => `${d.kind}:${d.date}`).sort();
-    assert.deepEqual(outside.sort(), pinned);
+    for (const m of [model, modelV2]) {
+        const outside = [];
+        for (const y of m.years.filter(isNearYear)) {
+            const c = converter.get(y.lunarYear), leap = [...c.leap][0] ?? null;
+            if (y.nearBoundary.tet && ![y.tetIso, ...y.alternatives.tet].includes(O.isoOf(c.tet))) outside.push(`tet:${y.tetIso}`);
+            if (y.nearBoundary.leap && ![y.leapMonth, ...y.alternatives.leapMonth].includes(leap)) outside.push(`leap:${y.lunarYear}`);
+        }
+        assert.deepEqual(outside.sort(), pinned, m.margins);
+    }
 });
 
 test('every lunar year: solarToLunar(Tết) is 1/1, the day before is not month 1, the branch changes exactly at Tết', () => {
