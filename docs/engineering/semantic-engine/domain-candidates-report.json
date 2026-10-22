@@ -3,7 +3,7 @@
   "gate": "internal-domain-candidates/v1",
   "status": "PROVISIONAL_INTERNAL_CANDIDATE",
   "authority": "PROVISIONAL INTERNAL candidate claims for engineering evaluation only. Not human, classical-expert, Source Review or owner approval, and not a publication or release grant. Never merged into eligibility, the pipeline, public output or any route.",
-  "note": "Internal engineering evidence. Counts are on the fixed engineering cohort, not prevalence. Every entry is evaluated as if enabled; committed entries stay enabled false. positives = MATCH + EXCLUDED; net = MATCH; gain = MATCH on charts with no default-eligible claim. defaultTotals are the unchanged runtime. Not a source approval, expert verification, owner decision or release. No birth input, chart payload, wording or locator is stored.",
+  "note": "Internal engineering evidence. Counts are on the fixed engineering cohort, not prevalence. Every entry is evaluated as if enabled; committed entries stay enabled false. positives = condition met (MATCH + EXCLUDED + UNRESOLVED by exclusion); net = MATCH = positives - exclusionHits - unresolved; intensifierHits = positives where the optional intensifier matches and intensifierOnNet its MATCH subset (reason code INTENSIFIER_PRESENT only; it never changes the result); union = charts with at least one MATCH; gain = MATCH on charts with no default-eligible claim. defaultTotals are the unchanged runtime. Not a source approval, expert verification, owner decision or release. No birth input, chart payload, wording or locator is stored.",
   "profile": {
     "profileId": "b3-domain-candidates",
     "version": "v1",
@@ -20,6 +20,11 @@
     "chartsWithAnyClaim": 647,
     "claimHits": 770
   },
+  "union": {
+    "net": 36,
+    "gain": 21,
+    "hypotheticalCoverage": 668
+  },
   "entries": [
     {
       "entryId": "B3-DC-v1-001",
@@ -29,11 +34,13 @@
       "cohortDelta": {
         "positives": 22,
         "exclusionHits": 12,
-        "unresolved": 0,
-        "net": 10,
-        "overlapWithEligible": 10,
-        "gain": 0
-      }
+        "unresolved": 6,
+        "net": 4,
+        "overlapWithEligible": 4,
+        "gain": 0,
+        "intensifierHits": 0
+      },
+      "intensifierOnNet": 0
     },
     {
       "entryId": "B3-DC-v1-002",
@@ -42,12 +49,14 @@
       "enabled": false,
       "cohortDelta": {
         "positives": 12,
-        "exclusionHits": 0,
-        "unresolved": 0,
-        "net": 12,
+        "exclusionHits": 1,
+        "unresolved": 6,
+        "net": 5,
         "overlapWithEligible": 0,
-        "gain": 12
-      }
+        "gain": 5,
+        "intensifierHits": 0
+      },
+      "intensifierOnNet": 0
     },
     {
       "entryId": "B3-DC-v1-003",
@@ -56,12 +65,14 @@
       "enabled": false,
       "cohortDelta": {
         "positives": 28,
-        "exclusionHits": 0,
-        "unresolved": 0,
-        "net": 28,
+        "exclusionHits": 6,
+        "unresolved": 12,
+        "net": 10,
         "overlapWithEligible": 0,
-        "gain": 28
-      }
+        "gain": 10,
+        "intensifierHits": 0
+      },
+      "intensifierOnNet": 0
     },
     {
       "entryId": "B3-DC-v1-004",
@@ -70,26 +81,14 @@
       "enabled": false,
       "cohortDelta": {
         "positives": 16,
-        "exclusionHits": 0,
+        "exclusionHits": 10,
         "unresolved": 0,
-        "net": 16,
+        "net": 6,
         "overlapWithEligible": 0,
-        "gain": 16
-      }
-    },
-    {
-      "entryId": "B3-DC-v1-005",
-      "candidateId": "DE-P2-06",
-      "palace": "dien_trach",
-      "enabled": false,
-      "cohortDelta": {
-        "positives": 12,
-        "exclusionHits": 8,
-        "unresolved": 0,
-        "net": 4,
-        "overlapWithEligible": 4,
-        "gain": 0
-      }
+        "gain": 6,
+        "intensifierHits": 6
+      },
+      "intensifierOnNet": 2
     },
     {
       "entryId": "B3-DC-v1-006",
@@ -102,8 +101,26 @@
         "unresolved": 0,
         "net": 6,
         "overlapWithEligible": 6,
-        "gain": 0
-      }
+        "gain": 0,
+        "intensifierHits": 0
+      },
+      "intensifierOnNet": 0
+    },
+    {
+      "entryId": "B3-DC-v1-007",
+      "candidateId": "DE-P2-05",
+      "palace": "tai_bach",
+      "enabled": false,
+      "cohortDelta": {
+        "positives": 50,
+        "exclusionHits": 34,
+        "unresolved": 9,
+        "net": 7,
+        "overlapWithEligible": 7,
+        "gain": 0,
+        "intensifierHits": 0
+      },
+      "intensifierOnNet": 0
     }
   ],
   "crossChecks": {

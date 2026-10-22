@@ -4,7 +4,7 @@
 // Runs evaluateDomainCandidates (backend/src/knowledge/semantics/candidateProfile.js, not wired) over the fixed
 // 1152-chart engineering cohort of interpretationApplicability.mjs with EVERY entry evaluated as if enabled, and writes
 //   docs/engineering/semantic-engine/domain-candidates-report.json
-// Per entry: positives (MATCH + EXCLUDED), exclusionHits (EXCLUDED), unresolved, net (MATCH), overlapWithEligible (MATCH
+// Per entry: positives (condition met: MATCH + EXCLUDED + UNRESOLVED-by-exclusion), exclusionHits (EXCLUDED), unresolved, net (MATCH = positives - exclusionHits - unresolved), overlapWithEligible (MATCH
 // charts that already have a default-eligible claim) and gain (MATCH charts with none). Also the default totals of the
 // unchanged runtime (must stay 647 charts / 770 hits, applicability output sha256 f6ba17c8...) to show default
 // eligibility is untouched. No birth field, chart payload, wording or locator is stored.
@@ -25,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 import {
     CANDIDATE_GATE, CANDIDATE_STATUS, DEFAULT_CANDIDATE_PROFILE, evaluateDomainCandidates, withEnabledEntries
 } from '../src/knowledge/semantics/candidateProfile.js';
+import { evaluateSemanticCondition, factsForChart } from '../src/knowledge/semantics/condition.js';
 import { fixedCoverageInputs, interpretationApplicabilityReport } from './interpretationApplicability.mjs';
 import { castChart } from './semanticDiagnosticsReport.mjs';
 
@@ -37,7 +38,7 @@ const EXPECTED_SHA_PREFIX = 'f6ba17c8';
 
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 const readJson = (root, rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
-const DELTA_KEYS = ['positives', 'exclusionHits', 'unresolved', 'net', 'overlapWithEligible', 'gain'];
+const DELTA_KEYS = ['positives', 'exclusionHits', 'unresolved', 'net', 'overlapWithEligible', 'gain', 'intensifierHits'];
 
 /** One deterministic pass over the cohort; returns { report, problems } as plain data. */
 export function computeCandidateReport({ root = ROOT, inputs = fixedCoverageInputs(), profile = DEFAULT_CANDIDATE_PROFILE } = {}) {
@@ -45,22 +46,32 @@ export function computeCandidateReport({ root = ROOT, inputs = fixedCoverageInpu
     const applicability = interpretationApplicabilityReport();
     const shadow = readJson(root, SHADOW_PATH);
     const asEnabled = withEnabledEntries(profile, profile.entries.map((e) => e.entryId));
-    const rows = profile.entries.map(() => ({ positives: 0, exclusionHits: 0, unresolved: 0, net: 0, overlapWithEligible: 0, gain: 0 }));
+    const rows = profile.entries.map(() => ({ positives: 0, exclusionHits: 0, unresolved: 0, net: 0, overlapWithEligible: 0, gain: 0, intensifierHits: 0 }));
+    const union = { net: 0, gain: 0 };
+    const extra = profile.entries.map(() => ({ intensifierOnNet: 0 }));
 
     if (rows.length) {
         inputs.forEach((input, c) => {
             const eligible = applicability.chartMatches[c].eligibleClaimIds.length > 0;
             if (JSON.stringify(applicability.chartMatches[c].input) !== JSON.stringify(input)) throw new Error('cohort order changed');
-            const res = evaluateDomainCandidates(castChart(input), { enabled: true, profile: asEnabled });
+            const chart = castChart(input);
+            const facts = factsForChart(chart);
+            const res = evaluateDomainCandidates(chart, { enabled: true, profile: asEnabled });
             if (!res.ok || res.entries.length !== rows.length) throw new Error(`candidate evaluation failed: ${res.errors.join('; ')}`);
+            let anyMatch = false;
             res.entries.forEach((r, k) => {
                 const row = rows[k];
                 if (r.entryId !== profile.entries[k].entryId) throw new Error('entry order changed');
-                if (r.result === 'MATCH' || r.result === 'EXCLUDED') row.positives++;
+                if (r.reasons.includes('CONDITION_MET')) row.positives++;
+                // intensifierHits: positives (condition met) where the optional intensifier tree matches; intensifierOnNet: the MATCH subset (reason code).
+                if (r.reasons.includes('CONDITION_MET') && asEnabled.entries[k].intensifier !== null && evaluateSemanticCondition(asEnabled.entries[k].intensifier, facts).status === 'MATCH') row.intensifierHits++;
+                if (r.result === 'MATCH' && r.reasons.includes('INTENSIFIER_PRESENT')) extra[k].intensifierOnNet++;
+                if (r.result === 'MATCH') anyMatch = true;
                 if (r.result === 'EXCLUDED') row.exclusionHits++;
                 if (r.result === 'UNRESOLVED') row.unresolved++;
                 if (r.result === 'MATCH') { row.net++; if (eligible) row.overlapWithEligible++; else row.gain++; }
             });
+            if (anyMatch) { union.net++; if (!eligible) union.gain++; }
         });
     }
 
@@ -89,11 +100,12 @@ export function computeCandidateReport({ root = ROOT, inputs = fixedCoverageInpu
         gate: CANDIDATE_GATE,
         status: CANDIDATE_STATUS,
         authority: profile.authority,
-        note: 'Internal engineering evidence. Counts are on the fixed engineering cohort, not prevalence. Every entry is evaluated as if enabled; committed entries stay enabled false. positives = MATCH + EXCLUDED; net = MATCH; gain = MATCH on charts with no default-eligible claim. defaultTotals are the unchanged runtime. Not a source approval, expert verification, owner decision or release. No birth input, chart payload, wording or locator is stored.',
+        note: 'Internal engineering evidence. Counts are on the fixed engineering cohort, not prevalence. Every entry is evaluated as if enabled; committed entries stay enabled false. positives = condition met (MATCH + EXCLUDED + UNRESOLVED by exclusion); net = MATCH = positives - exclusionHits - unresolved; intensifierHits = positives where the optional intensifier matches and intensifierOnNet its MATCH subset (reason code INTENSIFIER_PRESENT only; it never changes the result); union = charts with at least one MATCH; gain = MATCH on charts with no default-eligible claim. defaultTotals are the unchanged runtime. Not a source approval, expert verification, owner decision or release. No birth input, chart payload, wording or locator is stored.',
         profile: { profileId: profile.profileId, version: profile.version, status: profile.status, researchRef: profile.researchRef },
         cohort,
         defaultTotals: defaults,
-        entries: profile.entries.map((e, k) => ({ entryId: e.entryId, candidateId: e.candidateId, palace: e.palace, enabled: e.enabled, cohortDelta: rows[k] })),
+        union: { ...union, hypotheticalCoverage: defaults.chartsWithAnyClaim + union.gain },
+        entries: profile.entries.map((e, k) => ({ entryId: e.entryId, candidateId: e.candidateId, palace: e.palace, enabled: e.enabled, cohortDelta: rows[k], intensifierOnNet: extra[k].intensifierOnNet })),
         crossChecks: { problems: problems.length, status: problems.length ? 'FAIL' : 'PASS' }
     };
     return { report, problems };
@@ -103,7 +115,7 @@ export const render = (doc) => `${JSON.stringify(doc, null, 2)}\n`;
 
 function summary(report) {
     const lines = report.entries.map((e) => `${e.entryId} ${e.candidateId} ${e.palace}: ${DELTA_KEYS.map((k) => `${k} ${e.cohortDelta[k]}`).join(', ')}`);
-    lines.push(`entries: ${report.entries.length}`);
+    lines.push(`entries: ${report.entries.length}; union net ${report.union.net}, gain ${report.union.gain}, hypothetical coverage ${report.union.hypotheticalCoverage}`);
     lines.push(`default: charts with any claim ${report.defaultTotals.chartsWithAnyClaim}, claim hits ${report.defaultTotals.claimHits}`);
     lines.push(`cohort inputSha256 ${report.cohort.inputSha256}; applicability output sha256 ${report.cohort.applicabilityOutputSha256}`);
     return lines.join('\n');
