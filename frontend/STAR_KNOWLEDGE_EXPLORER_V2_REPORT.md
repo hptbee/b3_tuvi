@@ -189,3 +189,12 @@ upgraded to verified behavior. No backend/domain approval or public interpretati
 release is implied by coverage or test results. The old worktree is confirmed clean.
 One Draft PR targets main. Hosted CI is checked separately: repository policy skips
 Draft validation until ready_for_review, so skipped jobs are NOT RUN, not PASS.
+
+## Delivery
+
+Draft PR [#168](https://github.com/hptbee/b3_tuvi/pull/168) targets main.
+Implementation commit: `fd21a8c221c839af20c004259b1a486b4a739e12`.
+The final documentation commit records delivery. Hosted
+[CI run 713](https://github.com/hptbee/b3_tuvi/actions/runs/39825318252) for the
+implementation commit completed SKIPPED under the Draft policy; no hosted PASS is
+claimed. The working tree is clean after push. No merge or deployment performed.
