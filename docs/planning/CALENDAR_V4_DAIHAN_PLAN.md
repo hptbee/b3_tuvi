@@ -62,6 +62,11 @@ The V3 research profiles stay as internal reference (OD-CAL-03). Add `b3-vietnam
 2. The algorithm (E) is an internal, versioned capability `dai_han_classical` in the time context, reusing `modernMajor` structure where the rule is the same. It is opt-in and fail-closed. Each rule component carries a source status; a component without direct source support is not implemented, and the whole capability stays inactive if the start age or direction is unresolved.
 3. The golden tests (F) are derived by hand from the source text, never from E's code.
 
+### 2.6 Rulings during review (Lead, 2026-10-23)
+
+- **Undecided spans (review M1).** The convention returns the best astronomical estimate (the DE441 nominal value) and flags it BOUNDARY_UNCERTAIN. It does not keep legacy by default. This replaces the §2.1 rule "never override with an equally uncertain value". Effect: 2054-05-07..06-05 follows DE441 (month starts 05-08). In 1967-07, DE441's nominal value equals legacy.
+- **Source gate for Đại hạn (review M3).** "Direct source support" in §2.5 covers DIRECT_CLASSICAL and CLASSICAL_IMPLIED, for the internal opt-in capability only. The start age rests on a single unverified AI reading of two Ming example charts, so it carries `START_AGE_FROM_UNVERIFIED_AI_READ`. A human check of those frames is required before any exposure.
+
 ## 3. Ownership
 
 | Agent | Model / effort | Owns |

@@ -10,7 +10,7 @@ export const CLASSICAL_MAJOR_PROFILE = 'quanshu-classical-major-v1';
 export const CLASSICAL_MAJOR_SPEC_PROFILE_ID = 'quanshu_w1_literal';
 export const CLASSICAL_MAJOR_SPEC_PATH = 'docs/engineering/time/classical-dai-han-spec.json';
 // SHA-256 of the spec text after CRLF -> LF normalisation.
-export const CLASSICAL_MAJOR_SPEC_SHA256 = '0acd53c485045eda9bbfce0e837356e4d90a670e1d31ce6c98affccc3fb5d9c5';
+export const CLASSICAL_MAJOR_SPEC_SHA256 = '444cf417fd5f4da644018b3e51da02c00322c30b2cc2656509d131b235c01062';
 
 function freeze(value) {
     if (value && typeof value === 'object') { Object.values(value).forEach(freeze); Object.freeze(value); }
