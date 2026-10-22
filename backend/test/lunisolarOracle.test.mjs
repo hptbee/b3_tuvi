@@ -200,12 +200,20 @@ test('luuThaiTuePosition around every Tết 1960-2199 (B3 UTC+7 convention): new
         checked++;
     }
     // Leap months cannot move the pointer: a leap month and the ordinary month of the same number give one branch.
+    let leapPairs = 0;
     for (const y of modelUtc7.years) {
         if (y.lunarYear < 1960 || y.leapMonth === null || y.nearBoundary.leap || y.nearBoundary.tet) continue;
         const pair = y.months.filter(m => m.month === y.leapMonth);
         assert.equal(pair.length, 2);
         assert.deepEqual(pair.map(m => view(m.start).branch), [y.branch, y.branch]);
+        leapPairs++;
     }
+    // L7: the sweep must not silently check nothing. 240 lunar years 1960..2199 less the 4 whose Tết is near midnight
+    // (2117, 2175, 2179, 2199, the year-uncertain dates) = 236 checked; 86 of the leap years have no near event.
+    assert.deepEqual(modelUtc7.years.filter(y => y.nearBoundary.tet).map(y => y.lunarYear), [2117, 2175, 2179, 2199]);
+    assert.equal(modelUtc7.years.length, 240);
+    assert.equal(checked, 236);
+    assert.equal(leapPairs, 86);
     counts.pointerTetChecks = checked;
 });
 
