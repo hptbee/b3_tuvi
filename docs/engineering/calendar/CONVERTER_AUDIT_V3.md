@@ -8,6 +8,7 @@ Evidence limits:
 - This is an AI audit. Nothing here is human or expert verified.
 - Astronomy is `COMPUTED_ASTRONOMY` from the independent oracle fixture (`backend/test/fixtures/independentLunisolar.mjs`): Meeus ch. 49 new moons, ch. 25 low-accuracy Sun, Espenak & Meeus (2006) Delta T. Before 1795 that Delta T is extended with the Espenak & Meeus polynomials for 1000-1795; it is not validated there.
 - Every statement in §2 to §8 is about what the code and the data do. Names of historical calendars, reforms and dates are **AI recall**, are given only in §9, and are leads for Worker A (`VN_HISTORICAL_CALENDAR_V3.md`), not findings.
+- There is one exception, revision 2 after review G: §6.4 compares the tables with a published reconstruction of the official Qing calendar (ytliu0), read on 2026-10-22. Its statements about the Qing method are cited from that source. Its counts were reproduced here from a scratch transcription, which is not committed, so `--audit` cannot regenerate them.
 
 Reproduce (from the repository root):
 
@@ -34,11 +35,11 @@ Reproduce (from the repository root):
 | CA-4 | **UTC+7 from 1968** is sharply pinned. The change lies between 1967-12-02 (a UTC+8 day; UTC+7 excluded by 50 min) and 1968-01-29 (a UTC+7 day; UTC+8 excluded by 29 min). In 1968-2199, 2,870 month starts fit an offset window of [6:58.8, 7:00.2) after removing one start within 1 min of midnight (§5.4). | Strong |
 | CA-5 | **UTC+8 in 1929-1967** fits all 482 month starts. Beijing local mean time (LMT) fails 4 of them, by 11, 4, 2 and 5 min. Feasible window [7:56.9, 8:04.7). | Moderate |
 | CA-6 | **Beijing LMT in 1900-1928** fits every month start except 1925. Feasible window [7:39.3, 7:53.5). UTC+8 is excluded only by 4 new moons 2-7 min after UTC+8 midnight, all inside the oracle's 10-min margin. The leap months of 1917 and 1922 nominally favour UTC+8, but their principal terms are 2-4 min from Beijing midnight with a ±15 min solar model, so they settle nothing. **The Beijing-to-UTC+8 switch is bracketed by 1920-11-10 and 1933-07-23.** The data accept 1929 but do not pin it. | Weak to moderate |
-| CA-7 | **1813-1899 is not Beijing LMT.** No fixed meridian reproduces every month start (empty window: it needs ≥ 8:04.8 and < 7:40.2). The best fixed offset is UTC+7:58 to +8:01, with 6 misses; Beijing LMT has 13 and UTC+7 has 42. The data behave like UTC+8 with new-moon scatter of about ±20 min. H-MER's "Beijing before 1929" is refuted for 1813-1899 and holds only for 1900-1928 (§5). | Strong (count), cause open |
+| CA-7 | **1813-1899 is not Beijing LMT.** No fixed meridian reproduces every month start (empty window: it needs ≥ 8:04.8 and < 7:40.2). The best fixed offset is UTC+7:58 to +8:01, with 6 misses; Beijing LMT has 13 and UTC+7 has 42. The data behave like UTC+8 with new-moon scatter of about ±20 min. H-MER's "Beijing before 1929" with modern new moons is refuted for 1813-1899 and holds only for 1900-1928 (§5). **Cause found (§6.4):** the published reconstruction of the official Qing calendar (ytliu0) matches the converter on 1,235 of 1,237 month starts in 1813-1912. ytliu0 says that calendar was computed with the 1742 method in Beijing apparent solar time. So the table follows the official Qing calendar, not a modern computation. | Strong (count); cause evidenced by a published reconstruction |
 | CA-8 | **1800-1812 uses a different leap rule.** Given the table's own month starts, mean principal terms reproduce the leap month of 1800, 1803, 1805, 1808 and 1811 (5/5 with a +2 to +5 h phase, 4/5 at zero phase). True terms reproduce 0/5. From 1813 the table follows true terms: 32/32 in 1813-1899. The switch lies between the 1811 and 1813 leap decisions. This explains all 8 leap-related rows of the 16 unexplained 1800-1899 rows (§6). | Strong |
-| CA-9 | The other 8 of the 16 rows are month starts one day late. 3 (1801, 1804, 1810) belong to the pre-1813 regime, whose new-moon scatter is about ±30 min. 5 (1817, 1820, 1849, 1856, 1880) belong to the 1813-1899 regime, which behaves like UTC+8: 4 are reproduced exactly at UTC+8, and 1880 misses by 5 min. Apparent solar time, a 23:00 day start, mean new moons and Vietnamese meridians are each rejected quantitatively (§6.3). | Strong on rejections; residual cause open |
+| CA-9 | The other 8 of the 16 rows are month starts one day late. 3 (1801, 1804, 1810) belong to the pre-1813 regime, whose new-moon scatter is about ±30 min. 5 (1817, 1820, 1849, 1856, 1880) belong to the 1813-1899 regime, which behaves like UTC+8: 4 are reproduced exactly at UTC+8, and 1880 misses by 5 min. **All 5 are exactly the official Qing calendar's month starts** in ytliu0's reconstruction (§6.4), so their cause is the Qing 1742 method in Beijing apparent time, not a meridian. The 3 pre-1813 rows are not Qing: the Qing calendar has the earlier, astronomical day. Combining modern new moons with apparent time, a 23:00 day start, mean new moons or Vietnamese meridians is each rejected quantitatively (§6.3). | Strong; cause evidenced for the 5 post-1813 rows |
 | CA-10 | **Before 1800 there is no Julian-date error in the data.** Offsets are counted from Julian 1 January before 1582-10-15, exactly as `jdn()` reads them: 3,619/3,712 month starts in 1281-1581 fall on a Beijing new-moon day, against 0/3,712 if counted from Gregorian 1 January. C-4 is an input-side issue only (§7.4). | Exact |
-| CA-11 | **C-3 mechanism.** 54 codes (TK13-TK18 only, entries 10, 20, ..., 90 of each table) have lost their last hex digit, the leap nibble. Restoring a digit makes all 54 years continuous: 33 with digit 0, 21 with a leap month whose length equals the encoded leap-length bit, 21/21. The leap month number of those 21 years is lost. The one other break is the 1726/1727 pair: 29 days overlap, then a 29-day gap (§7.1, §7.3). | Exact (structure) |
+| CA-11 | **C-3 mechanism.** 54 codes (TK13-TK18 only, 0-based indices 9, 19, ..., 89 of each table, i.e. the 10th, 20th, ..., 90th entries) have lost their last hex digit, the leap nibble. Restoring a digit makes all 54 years continuous: 33 with digit 0, 21 with a leap month whose length equals the encoded leap-length bit, 21/21. The leap month number of those 21 years is lost. The one other break is the 1726/1727 pair: 29 days overlap, then a 29-day gap (§7.1, §7.3). | Exact (structure) |
 | CA-12 | **New defect.** 14 damaged codes carry a leap nibble of 13-15. The converter then walks months 13-15 with an undefined length, and **every one of 5,562 civil days** in those lunar years returns `lunarDay: NaN` (JSON `null`) with month 13-15 and `isLeapMonth: true`. Another 438 days return a lunar day above 30. The input gate accepts these dates (§7.2). | Exact |
 | CA-13 | **Calculation regimes before 1813.** Mean-term leap months hold throughout 1200-1812: 185/205 at zero phase against 48/229 for true terms. In 1200-1280 the data follow a 進朔-type rule: a new moon after about 18:00 Beijing time starts the month the next day (239 of 250 cases). The rule stops exactly at lunar year 1281. From 1281 to 1812 the new-moon scatter is about 33-46 min (§7.5). | Strong |
 
@@ -194,7 +195,7 @@ Change points, data only:
 - **UTC+7 from 1968: confirmed**, sharply (CA-4).
 - **UTC+8 1929-1967: confirmed** at the month-start level (CA-5).
 - **Beijing LMT 1900-1928: weakly supported** (CA-6). The change year 1929 is not pinned by the data.
-- **Beijing LMT 1800-1899: refuted** as an exact rule (CA-7, CA-8). 1813-1899 behaves like UTC+8 with about ±20 min scatter. 1800-1812 uses mean-term leap months and has larger scatter.
+- **Beijing LMT 1800-1899: refuted** as an exact rule with modern new moons (CA-7, CA-8). 1813-1899 behaves like UTC+8 with about ±20 min scatter, because the table follows the official Qing calendar (Beijing apparent time, 1742 method; §6.4). 1800-1812 follows neither: it uses mean-term leap months and has larger scatter.
 
 ## 6. 1800-1899: the 16 unexplained rows
 
@@ -255,18 +256,44 @@ Hypotheses tested on the month starts:
 | Beijing LMT, modern new moons | misses | 1813-1899: 13. Rows reproduced: 0/8. **Rejected.** |
 | UTC+8 (120° E), modern new moons | misses | 1813-1899: 6 (2 beyond the oracle margin). Rows: 4/8. **Partial**: it then breaks 1842-01-11 (15 min) and 1896-02-13 (13 min), which Beijing reproduces. |
 | Any fixed offset | feasible window | 1813-1899 window is empty (§5.2). **Rejected.** |
-| Beijing apparent solar time (equation of time, Meeus ch. 28) | misses | 1813-1899: 11 at Beijing, against 13 in mean time. An apparent-time fit needs an effective +7:58 (3 misses), which is not Beijing. **Rejected** as the Beijing convention. |
+| Beijing apparent solar time (equation of time, Meeus ch. 28) | misses | 1813-1899: 11 at Beijing, against 13 in mean time. An apparent-time fit needs an effective +7:58 (3 misses), which is not Beijing. **Rejected only in combination with modern new moons.** With the Qing 1742 ephemeris, the Beijing apparent-time convention reproduces the rows (§6.4). |
 | Day starts at 23:00 (Tý hour) | new moons 23:00-23:50 Beijing in 1813-1899 | 29 of 34 are put on the same day. **Rejected.** |
 | Mean new moons (Meeus 49.1 without periodic terms) | month starts on the new-moon day | 1813-1899: 790/1,076 against 1,063/1,076 for true new moons. **Rejected.** |
 | Vietnamese meridians (Hà Nội 105°51′, Huế 107°35′) | misses | 1813-1899: 41 and 39 against a best of 6. **Rejected.** |
 | Mean principal terms | month starts do not depend on terms | **Not applicable** to these 8 rows. |
 
-Conclusion: the late rows are not caused by the leap or term rule. In the 1813-1899 regime the effective day boundary is about UTC+8 midnight. Individual months scatter by about ±20 min around it, 8 min mean absolute by the miss-rate estimate. That is the signature of new-moon times from an ephemeris that differs from the modern one. It is a hypothesis, not tested against any historical ephemeris. The pre-1813 rows sit in a regime with about ±30 min scatter (§7.5).
+Conclusion: the late rows are not caused by the leap or term rule. In the 1813-1899 regime the effective day boundary is about UTC+8 midnight. Individual months scatter by about ±20 min around it, 8 min mean absolute by the miss-rate estimate. That is the signature of new-moon times from an ephemeris that differs from the modern one. §6.4 confirms it against a published reconstruction of the official Qing calendar. The pre-1813 rows sit in a regime with about ±30 min scatter (§7.5), and that regime is not the Qing calendar.
+
+### 6.4 Check against the official Qing calendar (ytliu0 reconstruction)
+
+Source: Y. T. Liu, *Chinese Calendar*, https://ytliu0.github.io/ChineseCalendar/. Calendar data are in `index_c.js`, with one row per year: month 1-12 start as day of the Gregorian year, leap month start, leap month number, and year length. The method is described on `computation.html`. Accessed 2026-10-22, read only through the fetch tool. Nothing was downloaded, and no third-party data are committed. Evidence class: a published reconstruction of the issued calendar. It is not an issued almanac itself.
+
+- **What ytliu0 says** (`computation.html`):
+  - Before 1914 the calendar "was calculated based on a method developed in 1742", with times in Beijing's apparent solar time.
+  - From 1914 to 1928 it used Beijing mean solar time (UT+7:46).
+  - After 1928 it used 120° E.
+  - Its list of 1914-1928 conjunction discrepancies (N1914 month 10, N1916 month 1, N1920 month 10) names exactly the three CA-6 months that exclude UTC+8: 1914-11-17, 1916-02-03 and 1920-11-10.
+- **Comparison method.** The rows for 1795-1937 were transcribed through the fetch tool into a scratch file. They are self-consistent: every year length equals the gap to the next year's first month. Each row was then compared with the decoded tables, month start by month start (number and leap flag).
+
+| Lunar years | Month starts equal (start, number, leap) | Differences |
+| --- | --- | --- |
+| 1795-1812 | 201/223 | Leap month in 1795 (Qing 2, converter none), 1797 (6/7), 1800 (4/3), 1803 (2/1), 1805 (6/8), 1808 (5/6) and 1811 (3/2). Month starts 1801-03-14, 1804-05-09 and 1810-01-05: Qing uses the earlier, astronomical day. Also 1795-01-21, 1795-05-18, 1796-06-05 and 1798-10-09 |
+| **1813-1912** | **1,235/1,237** | 1890-08-16 (Qing month 7; converter starts it 1890-08-15) and 1906-04-24 (Qing month 4; converter 1906-04-23, the modern Beijing-time day) |
+| 1913-1928 | 197/198 | 1925-01-24 (Qing/Republican Tết; converter 1925-01-25, §4) |
+| 1929-1937 | 99/99 | none |
+
+What this shows:
+- **1813-1912 follows the official Qing calendar.** It does so including all five late rows: 1817-10-11, 1820-12-06, 1849-09-17, 1856-11-28 and 1880-11-03. It also matches every Beijing-excluding month listed in §5.4 for 1813-1899. The "UTC+8-like" fit of CA-7 is how the 1742 method in apparent time looks when measured against modern new moons, not a 120° E meridian.
+- **Two exceptions:**
+  - 1890-08-15. The reviewer (G) reports that here the converter follows the 1862 Perpetual Calendar (萬年書) rather than the issued Shixian calendar. That attribution was not checked here: ytliu0's pages as read do not mention it.
+  - 1906-04-23. The converter matches modern astronomy at Beijing LMT (new moon 23:53), not the Qing calendar.
+- **1795-1812 is not the Qing calendar.** The Qing leap months were already true-term based, e.g. 1800 Qing 4 against converter 3. The converter's leap months there are the mean-term values (§6.2), and its three late month starts are not Qing either.
+- **1925.** The Chinese calendar of the time had Tết on 1925-01-24, which agrees with astronomy. The converter's 1925-01-25 is therefore not the Chinese calendar either (§4).
 
 ## 7. Before 1800
 
 ### 7.1 Damaged codes (`--audit damaged`)
-- **What is damaged:** 54 hex literals have 5 digits instead of 6. They are entries 9, 19, ..., 89 of each of TK13-TK18, i.e. years ending in 9 except 1299, 1399, ..., 1799. That fits a loss of one character at each of the 9 interior line breaks of a 10-per-line layout; the last entry of each table is intact. TK19-TK22 have no short literal.
+- **What is damaged:** 54 hex literals have 5 digits instead of 6. They are the entries at 0-based indices 9, 19, ..., 89 (the 10th, 20th, ..., 90th entries) of each of TK13-TK18, i.e. years ending in 9 except 1299, 1399, ..., 1799. That fits a loss of one character at each of the 9 interior line breaks of a 10-per-line layout; the last entry of each table is intact. TK19-TK22 have no short literal.
 - **Repair test R1:** append one hex digit, the leap nibble. All 54 years become continuous.
   - 33 years with digit 0.
   - 21 years where the remaining gap to the next Tết equals the encoded leap-month length (29 or 30), i.e. a leap month whose number is lost. The match is 21/21.
@@ -369,28 +396,30 @@ Leap months 1200-1812, given the table's month starts: mean terms 185/205 at zer
 | H5 | H-MER: UTC+7 from 1968 | Confirmed (0/2,870 outside one near event; switch between 1967-12-02 and 1968-01-29) |
 | H6 | 1800-1812 leap months follow mean principal terms | Supported (5/5; true terms 0/5) |
 | H7 | 1813-1899 month starts are a fixed meridian with modern new moons | Rejected (empty window); best is UTC+8 with 6 misses |
-| H8 | Beijing apparent solar time | Rejected (11 misses against 13 in mean time) |
+| H8 | Beijing apparent solar time **combined with modern new moons** | Rejected (11 misses against 13 in mean time). This does not reject the Beijing apparent-time convention itself: with the Qing 1742 ephemeris it reproduces 1,235/1,237 month starts in 1813-1912 (H15). |
 | H9 | A day boundary at 23:00 | Rejected (29 of 34 counter-cases) |
 | H10 | Mean new moons | Rejected (73% against 99% of month starts) |
 | H11 | Hà Nội or Huế meridian before 1968 | Rejected (1813-1899: 41 and 39 misses; 1929-1967: 16 and 15 against 0) |
 | H12 | Pre-1582 offsets counted from Gregorian 1 January (a Julian-date bug) | Rejected (0/3,712 against 3,619/3,712) |
 | H13 | C-3: a trailing 0 was dropped | Partial (33/54); refined to R1, "the last hex digit (leap nibble) was lost": 54/54 continuous |
 | H14 | 1200-1280 month starts use a "new moon after about 18:00 → next day" rule | Supported (239/250 after 18:00 start the next day; 1281-1367: 237/244 the same day; switch at lunar year 1281) |
+| H15 | 1813-1912 follows the official Qing calendar (1742 method, Beijing apparent time) | Supported by ytliu0's reconstruction: 1,235/1,237 month starts, including all 5 late rows; exceptions 1890-08-15 and 1906-04-23 (§6.4) |
 
 ## 9. Historical leads (AI recall, not findings; for Worker A)
 
-These are recalled associations that would explain the regimes above. None was checked against a source in the repository.
+These are recalled associations that would explain the regimes above. None was checked against a source in the repository. The only external check is the Qing comparison of §6.4.
 - The 1281 switch coincides with the recalled adoption year of the Yuan 授時曆 in China. Song-era calendars are recalled to have used a 進朔 rule.
-- Mean-term leap months up to 1812 fit a calendar of the 大統曆 family. China is recalled to have switched to true terms (定氣, 時憲曆) in 1645, which the table does **not** follow before 1813. Vietnam is recalled to have adopted a 時憲-based calendar (Hiệp Kỷ) around 1813, which the 1811/1813 switch would fit.
+- Mean-term leap months up to 1812 fit a calendar of the 大統曆 family. China switched to true terms (定氣, 時憲曆) in 1645. The table does **not** follow the Qing calendar before 1813, as ytliu0's data confirm in §6.4 (e.g. 1800 Qing leap 4, converter 3), and does follow it in 1813-1912. Vietnam is recalled to have adopted a 時憲-based calendar (Hiệp Kỷ) around 1813, which the switch would fit. That Vietnamese adoption remains AI recall.
 - 1929 (China to 120° E) and 1968 (North Vietnam to UTC+7) are the change years H-MER recalls. The data pin 1968 sharply and bracket the other change between 1920-11 and 1933-07.
-- Whether the table's 1925-01-25 reproduces a published Vietnamese or Chinese almanac of that year is open.
+- The Chinese calendar of 1925 (ytliu0) had Tết on 1925-01-24. Whether the table's 1925-01-25 reproduces a published Vietnamese almanac of that year is open.
 
 ## 10. For the Lead
 
 - New test to register: `backend/test/calendarTableDecode.test.mjs`. Add it to `backend/scripts/runTests.mjs` (unit) and to `docs/engineering/TEST_FIXTURES.md`; suggested class: Property/invariant test. Until then, `fixtureClasses.test.mjs` flags it. It has 7 tests, takes about 0.5 s, is deterministic, imports `solarToLunar` and the decoder, and uses no astronomy.
 - Suggested evidence follow-ups (the Lead owns `calendarEvidence.js`):
   - CA-12: dates in the 14 NaN years produce `lunarDay: NaN` today. A guard, or BLOCKED on those 5,562 days, is worth an owner decision.
-  - CA-6/CA-7: the code `CALENDAR_PRE1968_CHINESE_MERIDIAN` is accurate for 1900-1967. For 1800-1899 the converter is not a Beijing-LMT computation, and 1800-1812 also uses a different leap rule.
+  - CA-6/CA-7: the code `CALENDAR_PRE1968_CHINESE_MERIDIAN` is accurate for 1900-1967. 1813-1912 is the official Qing calendar (1742 method, Beijing apparent time; 1,235/1,237 month starts), apart from 1890-08-15 and 1906-04-23. 1800-1812 is not Qing: it uses mean-term leap months.
+  - Damaged-code finding IDs: CA-11 (lost leap nibble, 54 codes, plus 1726/1727) and CA-12 (5,562 NaN days). CA-9 is the late month starts, CA-10 the Julian offset base.
   - CA-11: for a calendar profile, the 33 "continuous" R1 repairs are exact structure. The 21 "leap lost" years need a leap month number from another source.
 - No file under `backend/src`, frontend or `docs/knowledge/research` was changed. The oracle fixture and its test were not changed.
 
