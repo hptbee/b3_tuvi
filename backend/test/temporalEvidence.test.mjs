@@ -203,3 +203,39 @@ test('window dates close every year-keyed capability and null the year fields; a
     assert.deepEqual([bo.view.yearBranch, bo.capabilities.thien_duc.status, bo.capabilities.luu_thai_tue.status], ['Thân', 'SUPPORTED', 'SUPPORTED']);
     assert.deepEqual(bo.summary.supportedWithConvention, []);
 });
+
+test('one policy per DTO: a branch-only pointer closes with its siblings when the context gate (timezone) closes them', () => {
+    const plain = { ageConvention: 'caller_supplied_nominal_age', yearBoundary: 'lunar_new_year', leapMonth: 'not_applied' };
+    const noTz = createFortuneTimeContext(natalOld, { view: { yearBranch: 'Thìn' }, conventions: plain });
+    const sib = noTz.capabilities.thien_duc;
+    assert.equal(sib.status, 'INSUFFICIENT_INPUT'); assert.equal(noTz.capabilities.nguyet_duc.status, 'INSUFFICIENT_INPUT');
+    const p = noTz.capabilities.luu_thai_tue;
+    assert.deepEqual([p.status, p.reason, p.branch, p.palaceId, p.evidenceStatus], [sib.status, sib.reason, null, null, 'UNRESOLVED']);
+    assert.equal(noTz.structure.positions.some(x => x.capability === 'luu_thai_tue'), false);
+    // The standalone pointer keeps TSV-05.
+    assert.equal(luuThaiTuePosition(natalOld, { view: { yearBranch: 'Thìn' } }).status, 'SUPPORTED');
+});
+
+test('TSV-20 ordering with leap months: ordinary month m precedes leap month m (2023 leap month 2: 22 Mar to 19 Apr)', () => {
+    // Ordinary month 2 runs 20 Feb to 21 Mar 2023 (30 days); leap month 2 starts 22 Mar 2023, so 5 Apr is leap day 15.
+    const fires = (natal, iso) => luuThaiTuePosition(natal, dated(iso)).conventionReasons.includes('VIEW_PRECEDES_BIRTH_IN_NATAL_YEAR');
+    const leapBorn = chartForDate(5, 4, 2023);
+    assert.equal(leapBorn.lunar.isLeapMonth, true);
+    assert.equal(fires(leapBorn, '2023-03-21'), true);  // last day of ordinary month 2 is before the leap-month birth
+    assert.equal(fires(leapBorn, '2023-04-01'), true);  // leap day 11 < 15
+    assert.equal(fires(leapBorn, '2023-04-10'), false); // leap day 20 > 15
+    assert.equal(fires(leapBorn, '2023-05-01'), false); // month 3
+    const ordinaryBorn = chartForDate(21, 3, 2023);
+    assert.equal(ordinaryBorn.lunar.isLeapMonth, false);
+    assert.equal(fires(ordinaryBorn, '2023-04-05'), false); // leap month 2 is after ordinary month 2
+    assert.equal(fires(ordinaryBorn, '2023-03-01'), true);  // ordinary day 10 < 30
+});
+
+test('TSV-22 rollover flag: only clock hour 23 on the eve of Tet; hour 0 and others do not', () => {
+    const eve = chartForDate(9, 2, 2024); // Tet 2024 is 10 Feb
+    const flag = h => luuThaiTuePosition({ ...eve, input: { ...eve.input, day: 9, month: 2, year: 2024, hour: h } }, dated('2025-06-01')).conventionReasons.includes('NATAL_YEAR_TY_ROLLOVER_CONVENTION');
+    assert.deepEqual([flag(23), flag(0), flag(1), flag(12), flag(22), flag(null)], [true, false, false, false, false, false]);
+    // Not on the eve: hour 23 on an ordinary day adds nothing.
+    const plainDay = chartForDate(8, 2, 2024);
+    assert.equal(luuThaiTuePosition({ ...plainDay, input: { ...plainDay.input, day: 8, month: 2, year: 2024, hour: 23 } }, dated('2025-06-01')).conventionReasons.includes('NATAL_YEAR_TY_ROLLOVER_CONVENTION'), false);
+});

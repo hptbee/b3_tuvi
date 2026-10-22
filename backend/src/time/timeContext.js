@@ -21,6 +21,7 @@ export const TIME_CALENDAR_RANGE = Object.freeze({ min: '1200-01-31', max: '2199
 const CAPABILITIES = ['dai_han_label', 'dai_han_modern', 'tieu_han', 'tieu_han_modern', 'luu_nien', 'luu_tinh', 'tu_hoa_han', 'leap_month_fortune', 'thien_duc', 'nguyet_duc', 'luu_thai_tue'];
 // Static per-capability identity. A profile or locator change is a one-line edit here.
 const CAPABILITY_META = Object.freeze({ luu_thai_tue: { profile: LUU_THAI_TUE_PROFILE, sources: LUU_THAI_TUE_SOURCES } });
+const V1_CAPABILITIES = CAPABILITIES.filter(id => id !== 'luu_thai_tue');
 const contexts = new WeakSet();
 const inputErrors = new WeakMap();
 function rejectInput(code) {
@@ -158,7 +159,10 @@ function summarize(cap) {
 function thaiTueCapability(chart, view, conventions) {
     const id = 'luu_thai_tue';
     // A bare civil year cannot fix the branch (it straddles Tet); say so instead of the generic missing-identity reason.
-    if (view.year !== undefined && !view.date && !view.yearBranch) return { ...closed('INSUFFICIENT_INPUT', 'CIVIL_YEAR_NOT_ACCEPTED', 'INSUFFICIENT_INPUT', id), evidenceStatus: 'BLOCKED' }; // TSV-06
+    if (view.year !== undefined && !view.date && !view.yearBranch) return { ...closed('INSUFFICIENT_INPUT', 'CIVIL_YEAR_NOT_ACCEPTED', 'INSUFFICIENT_INPUT', id), evidenceStatus: 'BLOCKED' };
+    // TSV-06 exception (documented, deliberate): the standalone pointer keeps INVALID_INPUT, but inside the context an
+    // INVALID_INPUT capability makes the whole DTO INVALID_INPUT, and a bare view.year is valid input for the sibling
+    // capabilities. So the context reports INSUFFICIENT_INPUT (no year identity) with evidenceStatus BLOCKED (TSV-06).
     const pointerView = {};
     for (const k of ['date', 'yearBranch', 'timezone']) if (present(view, k)) pointerView[k] = view[k];
     const pointerConventions = typeof conventions.yearBoundary === 'string' ? { yearBoundary: conventions.yearBoundary } : {};
@@ -252,7 +256,7 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
         ...(timezoneOK && dto.view.yearBranch ? { viewYearBranch: dto.view.yearBranch } : {}) };
     for (const field of ['majorPeriod', 'minorPeriod']) if (opts[field] && !ageGate && opts.gender !== undefined) nativeOptions[field] = opts[field];
     const overlay = timeOverlay(chart, nativeOptions);
-    for (const id of CAPABILITIES) if (overlay.capabilities[id]) dto.capabilities[id] = summarize(overlay.capabilities[id]);
+    for (const id of V1_CAPABILITIES) dto.capabilities[id] = summarize(overlay.capabilities[id]);
     dto.capabilities.dai_han_label = closed('NOT_APPLIED', 'NATAL_LABEL_IS_NOT_FORTUNE', overlay.capabilities.dai_han_label.status);
     for (const [field, id] of [['majorPeriod', 'dai_han_modern'], ['minorPeriod', 'tieu_han_modern']]) {
         if (!opts[field]) dto.capabilities[id] = closed('NOT_APPLIED', 'NO_EXPLICIT_PERIOD', overlay.capabilities[id].status);
@@ -262,7 +266,12 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
         // Every capability keyed to the view year closes with the date's own status and reason; none is computed from the converter's year.
         for (const id of ['thien_duc', 'nguyet_duc']) dto.capabilities[id] = closed(dateWindow.evidence === 'BLOCKED' ? 'BLOCKED_SOURCE' : 'UNRESOLVED', dateWindow.reason, overlay.capabilities[id].status, id);
     }
-    dto.capabilities.luu_thai_tue = thaiTueCapability(chart, view, conventions);
+    // One policy per DTO: when the sibling year-keyed capabilities are closed by the context gating (for example no
+    // timezone), a branch-only pointer must not stay SUPPORTED. It takes the sibling's status and reason. The standalone
+    // luuThaiTuePosition keeps TSV-05 (a caller-supplied branch needs no calendar).
+    const thaiTue = thaiTueCapability(chart, view, conventions), sibling = dto.capabilities.thien_duc;
+    dto.capabilities.luu_thai_tue = thaiTue.status === 'SUPPORTED' && sibling.status !== 'SUPPORTED'
+        ? closed(sibling.status, sibling.reason, thaiTue.nativeStatus, 'luu_thai_tue') : thaiTue;
     if (dto.derived.viewLunarCalendar?.isLeapMonth) dto.capabilities.leap_month_fortune = closed('UNSUPPORTED_CONVENTION', 'NO_APPROVED_LEAP_MONTH_FORTUNE');
     dto.reasons = unique([...conventionReasons, ...(derivedAgeReason ? [derivedAgeReason] : []), ...(dto.view.year === null ? ['MISSING_VIEW_YEAR'] : []),
         ...(opts.gender === undefined && (opts.majorPeriod || opts.minorPeriod) ? ['MISSING_GENDER'] : [])]);
@@ -278,7 +287,7 @@ export function timeContextDiagnostics(dto) {
         derivedFields: [...dto.provenance.derivedFields], profiles: { ...dto.conventions.profiles },
         capabilities: Object.fromEntries(CAPABILITIES.map(id => {
             const cap = dto.capabilities[id];
-            const required = ({ BLOCKED_SOURCE: 'source_scoped_formula_evidence', BLOCKED_APPROVAL: 'valid_existing_source_approval_binding',
+            const required = cap.reason === 'CONVERTER_RANGE_NOT_VALIDATED' ? 'calendar_range_validation' : ({ BLOCKED_SOURCE: 'source_scoped_formula_evidence', BLOCKED_APPROVAL: 'valid_existing_source_approval_binding',
                 UNSUPPORTED_CONVENTION: 'explicit_supported_convention', INSUFFICIENT_INPUT: 'explicit_required_inputs', UNRESOLVED: 'owner_calendar_decision_or_unambiguous_view_date', INVALID_INPUT: 'consistent_valid_inputs' })[cap.status] ?? null;
             return [id, { status: cap.status, reason: cap.reason, required }];
         })),
