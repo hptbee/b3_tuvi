@@ -1,0 +1,27 @@
+.chart-star-explorer { margin: var(--space-3) 0; border: var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font-size: var(--text-small); }
+.chart-star-explorer > summary { display: flex; align-items: center; min-height: var(--target-min); padding: var(--space-2) var(--space-3); color: var(--accent-strong); font-weight: 600; cursor: pointer; }
+.star-explorer-body { padding: 0 var(--space-3) var(--space-3); }
+.star-explorer-body > p { margin-bottom: var(--space-3); color: var(--ink-soft); }
+.star-explorer-controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2); }
+.star-explorer-controls label { display: grid; flex: 1 1 12rem; min-width: 0; gap: var(--space-1); font-size: var(--text-meta); font-weight: 600; }
+.star-explorer-controls input, .star-explorer-controls select { width: 100%; min-width: 0; max-width: 100%; min-height: var(--target-min); padding: var(--space-2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--ink); background: var(--surface); font: inherit; }
+.star-explorer-controls button, .star-explorer-more, .palace-details .explorer-action { min-height: var(--target-min); max-width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--accent-strong); background: var(--surface); font: inherit; font-weight: 600; cursor: pointer; overflow-wrap: anywhere; }
+.star-explorer-controls button:disabled { opacity: .6; cursor: default; }
+.star-explorer-count { margin-top: var(--space-3); font-size: var(--text-meta); }
+.star-explorer-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--space-2); padding: 0; list-style: none; }
+.star-explorer-results button { display: flex; flex-direction: column; align-items: start; gap: var(--space-1); width: 100%; min-height: var(--target-min); padding: var(--space-3); border: var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); text-align: left; font: inherit; overflow-wrap: anywhere; cursor: pointer; }
+.star-explorer-results button[aria-current='true'] { border-color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
+.star-explorer-results button[aria-current='true'] strong::before { content: 'Đang chọn · '; }
+.star-explorer-facts { font-size: var(--text-meta); color: var(--muted); }
+.star-explorer-more { margin-top: var(--space-3); }
+.chart-star-explorer :is(button, input, select, summary):focus-visible, .palace-details .explorer-action:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.palace-details .detail-relation-links { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.palace-details .detail-relation-links button { text-align: left; }
+.palace-details .detail-star-name.explorer-action { width: fit-content; text-align: left; }
+.palace-details .detail-formation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-2) 0; }
+.palace-details .detail-formation-actions button { font-size: var(--text-meta); }
+@media (max-width: 600px) {
+  .star-explorer-controls label, .star-explorer-controls > button { flex-basis: 100%; width: 100%; }
+  .palace-details .detail-relation-links button, .palace-details .detail-formation-actions button { width: 100%; }
+}
+@media print { .chart-star-explorer { display: none !important; } }
