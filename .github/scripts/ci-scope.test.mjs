@@ -16,6 +16,11 @@ test('frontend-only PR: frontend job only, no Windows, no images, no backend', (
     assert.equal(s.backend_os, '["ubuntu-latest"]');
 });
 
+test('frontend contract imported by backend tests also runs backend on both OSes', () => {
+    const s = scoped(['frontend/src/components/structuredAnalysisContract.js']);
+    assert.ok(s.frontend && s.backend && s.backend_windows && !s.images);
+});
+
 test('frontend package/build config also builds the images', () => {
     assert.deepEqual(selected(scoped(['frontend/package.json'])), ['frontend', 'images'].sort());
     assert.deepEqual(selected(scoped(['frontend/vite.config.js'])), ['frontend', 'images'].sort());

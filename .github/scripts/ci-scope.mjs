@@ -9,7 +9,8 @@ import { pathToFileURL } from 'node:url';
 // positively recognised as not affecting that job. `research` and `docs` (ubuntu) are never skipped.
 //
 // Evidence that drives the rules (see docs/engineering/CI_OPTIMIZATION.md):
-// - frontend tests import backend/src/** directly, so backend source changes also run the frontend job;
+// - frontend tests import backend/src/** directly, so backend source changes also run the frontend job; the reverse
+//   holds for frontend/src/components/structuredAnalysisContract*.js, which backend tests import;
 // - backend tests read docs/knowledge, docs/engineering, docs/archive, docs/planning and docs/tuvi, so
 //   those trees count as backend-coupled, not as inert documentation;
 // - deploy/backend.Dockerfile copies backend/src, backend/server.js, backend/package*.json and the runtime
@@ -43,6 +44,10 @@ export function classifyPath(file) {
         return { category, jobs: withBackend('frontend', 'images') };
     }
     if (/^backend\//.test(path)) return { category: 'backend', jobs: withBackend() }; // test/, scripts/, data/ ...
+    // Reverse coupling: four backend tests import this frontend contract file, so it also runs the backend job.
+    if (/^frontend\/src\/components\/structuredAnalysisContract[^/]*$/.test(path)) {
+        return { category: 'frontend', jobs: withBackend('frontend') };
+    }
     if (/^frontend\/(?:package(?:-lock)?\.json|vite\.config\.[cm]?js|index\.html|public\/|Dockerfile)/.test(path)) {
         return { category: 'frontend', jobs: new Set(['frontend', 'images']) };
     }

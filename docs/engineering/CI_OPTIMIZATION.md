@@ -35,6 +35,7 @@ validators can never skip them.
 | --- | --- | --- | --- | --- |
 | `frontend/src`, tests, e2e | | yes | | |
 | `frontend/package*.json`, vite config, `index.html`, `public/` | | yes | yes | |
+| `frontend/src/components/structuredAnalysisContract*.js` (imported by four backend tests) | yes | yes | | yes |
 | `backend/src`, `server.js`, `package*.json` (shared contract: frontend tests import `backend/src`) | yes | yes | yes | yes |
 | `backend/test`, `backend/scripts`, `backend/data` | yes | | | yes |
 | `docs/knowledge/**`, `scripts/research/**` | yes | | runtime subset only | yes |
