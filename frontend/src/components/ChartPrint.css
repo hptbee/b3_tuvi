@@ -1,0 +1,48 @@
+/* Static print appendix stays out of screen navigation and the accessibility tree. */
+.chart-print-summary, .tuvi-chart .print-density-note { display: none; }
+
+@media print {
+  .tuvi-chart .grid-container, .tuvi-chart .grid-container.chart-focused {
+    grid-template-rows: repeat(4, 53mm);
+  }
+  .tuvi-chart .palace-box { overflow: visible; }
+  .tuvi-chart .print-dense-palace .minor-stars-container,
+  .tuvi-chart .print-stars-in-appendix .major-stars-container { display: none; }
+  .tuvi-chart .print-density-note {
+    display: block;
+    margin: 1mm 0;
+    font-size: 8pt;
+    line-height: 1.3;
+    font-style: italic;
+    color: #222;
+  }
+  .tuvi-chart .palace-box,
+  .tuvi-chart .palace-box:is(.is-selected, .is-focused, .is-time-focused, .is-formation, [class*='rel-']) {
+    outline: none;
+    box-shadow: none;
+    background: #fff;
+  }
+  .tuvi-chart :is(.major-star, .minor-star):is(.is-selected, .in-formation) { background: transparent; box-shadow: none; }
+  .tuvi-chart :is(.selected-label, .relation-label, .formation-label, .overlay-label, .time-focus-label) { display: none; }
+  .tuvi-chart .natal-anchor-label { font-size: 6.5pt; padding-inline: .8mm; }
+  .tuvi-chart .star-brightness { white-space: nowrap; }
+  .tuvi-chart .tu-hoa-badge { font-size: 6.5pt; }
+  .chart-print-summary {
+    display: block;
+    break-before: page;
+    color: #111;
+    background: #fff;
+    font-size: 10pt;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .chart-print-summary h2 { margin: 0 0 3mm; font-size: 15pt; break-after: avoid; }
+  .chart-print-summary h3 { margin: 0 0 1mm; font-size: 11pt; break-after: avoid; }
+  .chart-print-summary h4 { margin: 1.5mm 0 0; font-size: 10pt; break-after: avoid; }
+  .chart-print-summary p { margin: 0 0 3mm; }
+  .chart-print-summary ul { margin: 0 0 2mm; padding-left: 5mm; }
+  .chart-print-summary li { break-inside: avoid; }
+  .print-palace-detail, .print-formation-detail { margin-top: 4mm; padding-top: 3mm; border-top: .5pt solid #777; }
+  .print-palace-facts { font-weight: 600; }
+  .print-formations { margin-top: 6mm; }
+}

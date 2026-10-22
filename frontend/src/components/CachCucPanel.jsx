@@ -91,7 +91,7 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
 
     const key = requestKey;
     const controller = new AbortController();
-    onFormationsRef.current?.([]);
+    onFormationsRef.current?.([], 'loading');
     fetch(`${API_BASE}/api/combinations/match`, {
       method: 'POST',
       signal: controller.signal,
@@ -113,14 +113,14 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
         if (controller.signal.aborted) return;
         setResult({ key, formations, error: '' });
         setExpanded(null);
-        onFormationsRef.current?.(formations);
+        onFormationsRef.current?.(formations, 'ready');
       })
       .catch(failure => {
         if (controller.signal.aborted) return;
         // Only messages constructed above may leave the request boundary.
         const message = failure instanceof FormationRequestError ? failure.publicMessage : publicApiFailure({ status: failure instanceof TypeError ? 0 : 500 }, null).message;
         setResult({ key, formations: [], error: message });
-        onFormationsRef.current?.([]);
+        onFormationsRef.current?.([], 'error');
       });
     return () => controller.abort();
   }, [chartData, requestKey]);

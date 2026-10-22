@@ -19,6 +19,28 @@ const data = {
 const palace = (box = data, normalizedChart = null) => mapChart({ tuviInfo: { boxes: { 1: box }, menh: 1 }, normalizedChart }).palaces[1];
 const keyOf = (item, name) => item.stars.find(star => star.displayName === name).key;
 
+it('marks dense print cells without removing any screen star controls', () => {
+  const names = Array.from({ length: 18 }, (_, index) => `Phụ tinh ${index}`);
+  const { container } = render(<PalaceBox palace={palace({ ...data, goodStars: names })} position={1} />);
+  expect(container.querySelector('.palace-box')).toHaveClass('print-dense-palace');
+  expect(container.querySelector('.print-density-note')).toHaveTextContent('Danh sách sao đầy đủ ở phần chi tiết');
+  names.forEach(name => expect(screen.getByRole('button', { name })).toBeInTheDocument());
+  expect(screen.getByRole('button', { name: 'Tử Vi' })).toBeInTheDocument();
+});
+
+it('also moves unusually long major-star lists to the complete print appendix', () => {
+  const names = Array.from({ length: 6 }, (_, index) => `Chính tinh ${index} (M)`);
+  const { container } = render(<PalaceBox palace={palace({ ...data, majorStars: names })} position={1} />);
+  expect(container.querySelector('.palace-box')).toHaveClass('print-dense-palace', 'print-stars-in-appendix');
+  names.forEach(name => expect(screen.getByRole('button', { name })).toBeInTheDocument());
+});
+
+it('keeps ordinary print cells intact without a density notice', () => {
+  const { container } = render(<PalaceBox palace={palace()} position={1} />);
+  expect(container.querySelector('.palace-box')).not.toHaveClass('print-dense-palace');
+  expect(container.querySelector('.print-density-note')).toBeNull();
+});
+
 it('exposes palace and star controls to the keyboard', async () => {
   const onPalaceClick = vi.fn();
   const onStarClick = vi.fn();

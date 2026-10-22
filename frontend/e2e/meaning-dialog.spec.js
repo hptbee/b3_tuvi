@@ -1,10 +1,66 @@
 import { test, expect } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 
 // Browser-only risks: native <dialog> focus containment, Escape, backdrop close and
 // mobile fit. Palace details are structural; public meanings stay withheld (403).
 const chartUrl = '/la-so?day=15&month=6&year=1990&hour=8&gender=1';
+const require = createRequire(import.meta.url);
+
+test('continuous reading supports native keyboard navigation without a second dialog at mobile widths', async ({ page }) => {
+  const meaningRequests = [];
+  page.on('request', request => { if (request.url().includes('/api/meanings')) meaningRequests.push(request.url()); });
+  for (const width of [320, 375, 390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(chartUrl);
+    const enter = page.getByRole('button', { name: 'Đọc liên tục', exact: true });
+    await enter.focus();
+    await page.keyboard.press('Enter');
+    const reading = page.getByRole('region', { name: 'Đọc cấu trúc lá số', exact: true });
+    await expect(reading).toBeVisible();
+    const heading = reading.getByRole('heading').first();
+    await expect(heading).toBeFocused();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.locator('.tuvi-chart')).toHaveCount(1);
+    await expect(page.locator('.palace-details')).toHaveCount(1);
+    const choice = page.getByRole('combobox', { name: 'Cung đang xem', exact: true });
+    const initial = await choice.inputValue();
+    await page.getByRole('button', { name: 'Cung tiếp theo', exact: true }).focus();
+    await page.keyboard.press('Enter');
+    await expect(choice).not.toHaveValue(initial);
+    await expect(heading).toBeFocused();
+    await page.getByRole('button', { name: 'Cung trước', exact: true }).click();
+    await expect(choice).toHaveValue(initial);
+    await page.locator('.chart-star-explorer > summary').focus();
+    await page.keyboard.press('Enter');
+    await page.getByRole('searchbox', { name: 'Tìm tên sao', exact: true }).fill('tu vi');
+    await page.getByRole('button', { name: /^Xem sao Tử Vi tại cung/ }).first().click();
+    await expect(reading.locator('.detail-star[aria-current="true"]')).toHaveCount(1);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    const selected = await choice.inputValue();
+    await page.getByRole('button', { name: 'Đọc từng cung', exact: true }).click();
+    await expect(reading).toHaveCount(0);
+    await expect(choice).toHaveValue(selected);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await enter.click();
+    for (const control of await page.locator('.chart-mode-switch button, .chart-palace-nav button, .chart-palace-nav select').all()) {
+      const bounds = await control.boundingBox();
+      if (bounds) expect(bounds.height).toBeGreaterThanOrEqual(44);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    // Paint-dependent contrast runs in Chromium, alongside jsdom semantic axe coverage.
+    await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+    const contrast = await reading.evaluate(async node => (await window.axe.run(node, { runOnly: ['color-contrast'] })).violations);
+    expect(contrast).toEqual([]);
+    const artifactDir = path.resolve('..', '.b3', 'autodev', 'frontend-v6');
+    await mkdir(artifactDir, { recursive: true });
+    await reading.screenshot({ path: path.join(artifactDir, `continuous-reading-${width}.png`) });
+    await page.locator('.chart-mode-switch').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: path.join(artifactDir, `reading-overview-${width}.png`) });
+  }
+  expect(meaningRequests).toEqual([]);
+});
 
 test('palace details trap keyboard focus, never request meanings and restore their trigger', async ({ page }) => {
   const meaningRequests = [];

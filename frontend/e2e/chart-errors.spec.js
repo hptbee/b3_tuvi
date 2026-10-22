@@ -85,9 +85,9 @@ test('an explicit lunar link is not silently interpreted as a Gregorian date', a
   expect(new URL(page.url()).searchParams.has('isLeapMonth')).toBe(false);
 });
 
-test('calendar date parts and late birth hour survive browser timezone and a failed request', async ({ browser }) => {
+test('calendar date parts and late birth hour survive browser timezone and a failed request', async ({ browser, baseURL }) => {
   for (const timezoneId of ['Pacific/Honolulu', 'Pacific/Kiritimati']) {
-    const context = await browser.newContext({ baseURL: 'http://127.0.0.1:5173', timezoneId });
+    const context = await browser.newContext({ baseURL, timezoneId });
     try {
       const page = await context.newPage();
       const requests = [];

@@ -4,10 +4,13 @@ import PalaceDetails from './PalaceDetails';
 import CenterInfo from './CenterInfo';
 import ChartOverview from './ChartOverview';
 import StarExplorer from './StarExplorer';
+import ChartPrintSummary from './ChartPrintSummary';
 import { chartInteractionReducer, INITIAL_INTERACTION } from '../tuvi/chartInteraction';
 import { formationMatchesSelection } from '../tuvi/formationModel';
 import { POSITIONS, mapChart, palaceTitle } from '../tuvi/chartModel';
 import './Chart.css';
+import './ChartReading.css';
+import './ChartPrint.css';
 
 // Traditional grid order: Tị Ngọ Mùi Thân / Thìn · Dậu / Mão · Tuất / Dần Sửu Tí Hợi.
 const GRID = [6, 7, 8, 9, 5, 'center', 10, 4, 11, 3, 2, 1, 12];
@@ -27,11 +30,13 @@ function relationRoles(relations) {
  * Natal chart grid plus structural palace details. `analysis` (mapAnalysis) and
  * `formations` are optional; the chart stays usable from the chart response alone.
  */
-function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, analysis = null, analysisStatus = 'idle', formations = [], formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, navigation = null }) {
+function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, analysis = null, analysisStatus = 'idle', formations = [], formationsStatus = 'ready', formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, navigation = null }) {
     const chart = useMemo(() => mapChart({ tuviInfo, normalizedChart }), [tuviInfo, normalizedChart]);
     const [mode, setMode] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 600px)').matches ? 'focused' : 'traditional');
     const [interaction, dispatch] = useReducer(chartInteractionReducer, INITIAL_INTERACTION);
     const dialog = useRef(null);
+    const readingHeading = useRef(null);
+    const pendingReadingFocus = useRef(false);
     const trigger = useRef(null);
     const triggerPalace = useRef(null);
     const pendingHeadingFocus = useRef(false);
@@ -40,9 +45,9 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
     const headingId = useId();
     const owned = interaction.chart === chart ? interaction : INITIAL_INTERACTION;
     const current = owned.palaceId ? owned : null;
-    const isOpen = owned.open && Boolean(current);
-    const selectionRuntime = useRef({ isOpen, palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus });
-    useEffect(() => { selectionRuntime.current = { isOpen, palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus }; }, [isOpen, current?.palaceId, onSelectionChange, onClearTimeFocus]);
+    const isOpen = mode !== 'reading' && owned.open && Boolean(current);
+    const selectionRuntime = useRef({ isOpen, reading: mode === 'reading', palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus });
+    useEffect(() => { selectionRuntime.current = { isOpen, reading: mode === 'reading', palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus }; }, [isOpen, mode, current?.palaceId, onSelectionChange, onClearTimeFocus]);
     useEffect(() => {
         if (isOpen && dialog.current && !dialog.current.open) dialog.current.showModal();
         if (isOpen && pendingHeadingFocus.current) {
@@ -66,7 +71,8 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
             trigger.current = document.activeElement;
             triggerPalace.current = trigger.current?.closest?.('.palace-box')?.dataset.position;
         } else if (palaceId !== runtime.palaceId) pendingHeadingFocus.current = true;
-        dispatch({ type: 'select', chart, palaceId, starKey });
+        if (runtime.reading && palaceId !== runtime.palaceId) pendingReadingFocus.current = true;
+        dispatch({ type: 'select', chart, palaceId, starKey, open: !runtime.reading });
         runtime.onSelectionChange?.({ palaceId, star });
         runtime.onClearTimeFocus?.();
     }, [chart]);
@@ -105,19 +111,25 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
     }, [timePalace, timeFocus, chart]);
     useEffect(() => {
         // Focus only after the reducer has made this palace visible on phones.
-        if (!timePalace || isOpen || owned.focusedPosition !== timePalace) return;
+        if (!timePalace || isOpen || mode === 'reading' || owned.focusedPosition !== timePalace) return;
         const target = chartElement.current?.querySelector(`[data-position="${timePalace}"] .cung-name-group`);
         target?.focus({ preventScroll: true });
         target?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
-    }, [timePalace, timeFocus, owned.focusedPosition, isOpen]);
+    }, [timePalace, timeFocus, owned.focusedPosition, isOpen, mode]);
+    useEffect(() => {
+        if (mode === 'reading' && pendingReadingFocus.current) {
+            pendingReadingFocus.current = false;
+            readingHeading.current?.focus();
+        }
+    }, [mode, current?.palaceId]);
 
-    if (!chart) return null;
+    if (!chart || !Object.keys(chart.palaces).length) return <p role="status">Chưa có dữ liệu cung để đọc hoặc in lá số.</p>;
     const { palaces } = chart;
     const available = NAV_ORDER.filter(position => palaces[position]);
     const focusPosition = available.includes(owned.focusedPosition) ? owned.focusedPosition : timePalace ?? (available.includes(chart.menhId) ? chart.menhId : null) ?? available.find(position => palaces[position].isMenh) ?? available[0];
-    const focusPalace = position => { onClearTimeFocus?.(); dispatch({ type: 'focus', chart, palaceId: position }); };
+    const focusPalace = position => { if (mode === 'reading') { select(position); return; } onClearTimeFocus?.(); dispatch({ type: 'focus', chart, palaceId: position }); };
     const movePalace = offset => {
-        const index = available.indexOf(focusPosition);
+        const index = available.indexOf(mode === 'reading' ? current?.palaceId ?? focusPosition : focusPosition);
         focusPalace(available[(index + offset + available.length) % available.length]);
     };
     const closeInfo = () => {
@@ -131,6 +143,15 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
         else chartElement.current?.querySelector('.palace-box.is-focused .cung-name-group')?.focus();
     };
     const selectedPalace = current && palaces[current.palaceId];
+    const readingPosition = current?.palaceId ?? focusPosition;
+    const enterReading = () => {
+        pendingReadingFocus.current = true;
+        if (!current) {
+            dispatch({ type: 'select', chart, palaceId: focusPosition, open: false });
+            onSelectionChange?.({ palaceId: focusPosition, star: null });
+        } else dispatch({ type: 'close', chart });
+        setMode('reading');
+    };
 
     return (
         <div className={`tuvi-chart chart-mode-${mode}`} ref={chartElement}>
@@ -138,15 +159,17 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
                 <div className="chart-mode-switch" role="group" aria-label="Chế độ xem">
                     <button type="button" aria-pressed={mode === 'traditional'} onClick={() => setMode('traditional')}>Toàn bộ 12 cung</button>
                     <button type="button" aria-pressed={mode === 'focused'} onClick={() => setMode('focused')}>Đọc từng cung</button>
+                    <button type="button" aria-pressed={mode === 'reading'} onClick={enterReading}>Đọc liên tục</button>
                 </div>
-                {mode === 'focused' && <div className="chart-palace-nav">
+                {mode !== 'traditional' && <div className="chart-palace-nav">
                     <button type="button" aria-label="Cung trước" onClick={() => movePalace(-1)}>←</button>
-                    <label>Cung đang xem<select value={focusPosition} onChange={event => focusPalace(Number(event.target.value))}>
+                    <label>Cung đang xem<select value={mode === 'reading' ? readingPosition : focusPosition} onChange={event => focusPalace(Number(event.target.value))}>
                         {available.map(position => <option key={position} value={position}>{palaces[position].cungName} · {palaces[position].canChi}</option>)}
                     </select></label>
                     <button type="button" aria-label="Cung tiếp theo" onClick={() => movePalace(1)}>→</button>
                 </div>}
             </div>
+            {available.length < 12 && <p className="chart-partial-notice" role="status">Dữ liệu lá số chưa đủ 12 cung. Chỉ hiển thị và in những cung đã được cung cấp.</p>}
             <StarExplorer chart={chart} selectedPalaceId={current?.palaceId} selectedStarKey={current?.starKey} onSelect={select} />
             {timePalace && <div className="chart-time-focus" role="status">
                 <p>Đang đánh dấu thời gian: <strong>{timeFocus.label}</strong> — {timeFocus.detail}, cung {palaceTitle(palaces[timePalace])}.</p>
@@ -161,7 +184,7 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
                 {selectedPalace && !isOpen && <p>Đang chọn cung <strong>{palaceTitle(selectedPalace)}</strong>{analysis?.relations?.[current.palaceId] ? ' — tam hợp, xung chiếu và giáp được đánh dấu trên lá số.' : '.'}
                     {' '}<button type="button" className="text-button" onClick={() => { const id = current.palaceId; dispatch({ type: 'clear_selection', chart }); onSelectionChange?.(null); const target = chartElement.current?.querySelector(`[data-position="${id}"] .cung-name-group`);
                         // In single-palace reading the selected palace may be hidden; fall back to the visible one.
-                        (target?.getClientRects().length ? target : chartElement.current?.querySelector('.palace-box.is-focused .cung-name-group') || target)?.focus(); }}>Bỏ chọn cung</button></p>}
+                        (mode === 'reading' ? readingHeading.current : target?.getClientRects().length ? target : chartElement.current?.querySelector('.palace-box.is-focused .cung-name-group') || target)?.focus(); }}>Bỏ chọn cung</button></p>}
                 {formation && <p>Đang đánh dấu cách cục <strong>{formation.name}</strong> trên lá số.{' '}
                     {onClearFormation && <button type="button" className="text-button" onClick={() => { onClearFormation(); document.getElementById('cach-cuc-heading')?.focus(); }}>Bỏ đánh dấu</button>}</p>}
             </div>}
@@ -191,13 +214,20 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
                         <button type="button" onClick={() => select(available[(available.indexOf(current.palaceId) + 1) % available.length])}>Cung tiếp theo trong chi tiết</button>
                     </div>
                     <p className="chart-reference-note">Thông tin cấu trúc từ lá số do máy chủ tính. Không phải luận giải cá nhân hay dự đoán.</p>
-                    <PalaceDetails chart={chart} palaceId={current.palaceId} starKey={current.starKey} analysis={analysis} analysisStatus={analysisStatus} formations={formations}
+                    <PalaceDetails chart={chart} palaceId={current.palaceId} starKey={current.starKey} analysis={analysis} analysisStatus={analysisStatus} formations={formations} formationsStatus={formationsStatus}
                         onNavigate={select} onSelectStar={selectStar} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />
                 </dialog>
             )}
 
-            {mode === 'focused' && <ChartOverview palaces={palaces} focusPosition={focusPosition} onFocus={focusPalace}
+            {mode !== 'traditional' && <ChartOverview palaces={palaces} focusPosition={mode === 'reading' ? readingPosition : focusPosition} onFocus={focusPalace}
                 overlaysByPalace={overlaysByPalace} formationPalaces={formationPalaces} roles={roles} anchorName={selectedPalace ? palaceTitle(selectedPalace) : ''} />}
+            {mode === 'reading' && <section className="chart-reading-panel" aria-label="Đọc cấu trúc lá số">
+                <h2 ref={readingHeading} tabIndex={-1}>Cung {palaceTitle(palaces[readingPosition])}</h2>
+                <p className="chart-reference-note">Đọc thông tin cấu trúc của cung đang chọn. Không phải luận giải cá nhân hay dự đoán.</p>
+                <PalaceDetails chart={chart} palaceId={readingPosition} starKey={current?.starKey}
+                    analysis={analysis} analysisStatus={analysisStatus} formations={formations} formationsStatus={formationsStatus} showTimeState
+                    onNavigate={select} onSelectStar={selectStar} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />
+            </section>}
             <div className={`grid-container${mode === 'focused' ? ' chart-focused' : ''}`}>
                 {GRID.map(position => position === 'center'
                     ? <div key="center" className="center-wrapper"><CenterInfo lunarInfo={lunarInfo} tuviInfo={tuviInfo} userInfo={userInfo} chart={chart} /></div>
@@ -212,6 +242,7 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
                         formationStars={formationStarsByPalace[position] || null}
                         tuHoaBySource={tuHoaByPalace[position] || null} />)}
             </div>
+            <ChartPrintSummary chart={chart} formations={formations} formationsStatus={formationsStatus} />
         </div>
     );
 }
