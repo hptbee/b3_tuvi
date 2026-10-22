@@ -9,6 +9,7 @@ import { solarToLunar } from '../src/engine/lunar.js';
 import {
     B3_CALENDAR_CONVENTION, B3_OVERRIDES_SHA256, B3_SUPPORTED_RANGE, b3OverrideSpans, b3UncertainSpans, convertB3, publicCalendarBlock, validateOverridesFile
 } from '../src/calendar/b3Calendar.js';
+import { assembleWith, jdnOf, lunarIn } from './fixtures/b3Utc7References.mjs';
 import { build as buildOverrides } from '../scripts/buildB3Calendar.mjs';
 
 const EXPECTED = JSON.parse(readFileSync(new URL('../../docs/engineering/calendar/b3-calendar-v1-expected.json', import.meta.url), 'utf8'));
@@ -63,14 +64,20 @@ test('override spans: first and last day, the day before and the day after', () 
     }
 });
 
-test('uncertain spans: legacy value kept, BOUNDARY_UNCERTAIN with the reason, neighbours COMPUTED', () => {
+// Best astronomical estimate for an undecided day: the nominal date of the full JPL DE441 event fixture (Worker C,
+// test/fixtures/de441Utc7Events.mjs through b3Utc7References.mjs), independent of the adapter and its build.
+const de441Months = assembleWith();
+const nominalOf = (iso) => { const l = lunarIn(de441Months, jdnOf(iso)); return { lunarYear: l.year, lunarMonth: l.month, isLeapMonth: l.leap, lunarDay: l.day }; };
+const fields = (l) => ({ lunarYear: l.lunarYear, lunarMonth: l.lunarMonth, isLeapMonth: l.isLeapMonth, lunarDay: l.lunarDay });
+
+test('uncertain spans: value = best DE441 estimate (legacy where equal), BOUNDARY_UNCERTAIN with the reason, neighbours COMPUTED', () => {
     assert.equal(EXPECTED.uncertainSpans.length, 37);
     for (const span of EXPECTED.uncertainSpans) {
         for (const iso of [span.from, addDays(span.from, 1), span.to]) {
             const r = convertB3(parts(iso));
             assert.equal(r.calendar.certainty, 'BOUNDARY_UNCERTAIN', iso);
             assert.equal(r.calendar.reason, span.reason, iso);
-            assert.deepEqual(r.lunar, { ...legacyOf(iso) }, `${iso}: legacy value kept`);
+            assert.deepEqual(fields(r.lunar), nominalOf(iso), `${iso}: best astronomical estimate`);
         }
     }
     // A sample, spelled out: the new moon of 1967-07-07 17:00Z is 00:00 UTC+7 on 07-08 (within a minute of midnight).
@@ -94,7 +101,9 @@ test('daily scan of 1960-01-01..2199-12-31: legacy identity everywhere except th
         assert.equal(r.ok, true, iso);
         if (uncertain.has(iso)) {
             assert.equal(r.calendar.certainty, 'BOUNDARY_UNCERTAIN', iso); assert.equal(r.calendar.reason, uncertain.get(iso), iso);
-            assert.deepEqual(r.lunar, { ...legacyOf(iso) }, iso);
+            assert.deepEqual(fields(r.lunar), nominalOf(iso), iso);
+            if (iso >= '2054-05-07' && iso <= '2054-06-05') assert.notDeepEqual(tuple(r.lunar), tuple(legacyOf(iso)), `${iso}: the 2054 month follows DE441, not legacy`);
+            if (iso >= '1967-07-07' && iso <= '1967-08-05') assert.deepEqual({ ...r.lunar }, { ...legacyOf(iso) }, `${iso}: DE441's nominal start is the legacy day`);
         } else if (overridden.has(iso)) {
             assert.equal(r.calendar.certainty, 'COMPUTED', iso);
             assert.deepEqual(tuple(r.lunar), overridden.get(iso), iso);
@@ -145,7 +154,10 @@ test('the committed override table is integrity-checked and reproducible', () =>
     assert.equal(file.dataSha256, B3_OVERRIDES_SHA256);
     assert.match(B3_OVERRIDES_SHA256, /^[0-9a-f]{64}$/);
     assert.deepEqual(buildOverrides({ check: true }), [], 'buildB3Calendar --check');
-    assert.equal(file.generation.counts.overrideDays, 120); assert.equal(file.generation.counts.uncertainDays, 1139);
+    assert.equal(file.generation.counts.overrideDaysDecided, 120); assert.equal(file.generation.counts.overrideDaysNominal, 30);
+    assert.equal(file.generation.counts.uncertainDays, 1139);
+    assert.deepEqual(file.overrides.filter((o) => o.basis === 'NOMINAL_UNDER_UNCERTAINTY').map((o) => [o.from, o.to]), [['2054-05-07', '2054-05-07'], ['2054-05-08', '2054-06-05']]);
+    assert.equal(file.overrides.filter((o) => o.basis === 'DECIDED').length, 4);
     // Tampering fails closed.
     const clone = () => structuredClone(file);
     const tamper = [
@@ -159,7 +171,11 @@ test('the committed override table is integrity-checked and reproducible', () =>
     const rehash = (f) => { const { dataSha256, ...rest } = f; return { ...rest, dataSha256: createHash('sha256').update(JSON.stringify(rest)).digest('hex') }; };
     const overlap = clone(); overlap.uncertain.push({ from: '1961-05-20', to: '1961-05-21', reason: 'NEW_MOON_NEAR_LOCAL_MIDNIGHT' });
     overlap.uncertain.sort((x, y) => (x.from < y.from ? -1 : 1));
-    assert.throws(() => validateOverridesFile(rehash(overlap)), /overlaps an uncertain span/);
+    assert.throws(() => validateOverridesFile(rehash(overlap)), /decided override .* overlaps an uncertain span/);
+    const stray = clone(); stray.overrides.push({ from: '2100-01-01', to: '2100-01-02', basis: 'NOMINAL_UNDER_UNCERTAINTY', lunarStart: [2099, 12, 0, 1] });
+    assert.throws(() => validateOverridesFile(rehash(stray)), /not inside one uncertain span/);
+    const noBasis = clone(); delete noBasis.overrides[0].basis;
+    assert.throws(() => validateOverridesFile(rehash(noBasis)), /basis/);
     const badReason = clone(); badReason.uncertain[0].reason = 'WHATEVER';
     assert.throws(() => validateOverridesFile(rehash(badReason)), /reason/);
     const outOfRange = clone(); outOfRange.overrides[0].from = '1959-12-31';
