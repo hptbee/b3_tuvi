@@ -1,8 +1,16 @@
 name: ci
 
+# One validation per commit: pull requests targeting `main` validate through `pull_request` (fork PRs included, read-only
+# token). Draft PRs are not validated: every job is skipped until `ready_for_review` (or a new commit once ready).
+# `main` validates through `push`, and `workflow_dispatch` is a manual COMPLETE run. A feature-branch push is
+# deliberately not a trigger: its pull_request run covers the same commit. A branch without an open PR is not
+# validated until a PR is opened (or CI is dispatched manually).
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
     inputs:
       browser_e2e:
@@ -14,12 +22,45 @@ on:
 permissions:
   contents: read
 
+# A new commit on a PR cancels that PR's superseded run (group = PR number, so other PRs are untouched).
+# main and manual runs are never cancelled: each gets its own group, so every main commit is validated.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('{0}-{1}', github.event_name, github.sha) }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || '' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  # Classifies the change (see .github/scripts/ci-scope.mjs and docs/engineering/CI_OPTIMIZATION.md).
+  # push and workflow_dispatch are always complete; pull_request is path-aware and fails safe to complete.
+  scope:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.scope.outputs.mode }}
+      docs_os: ${{ steps.scope.outputs.docs_os }}
+      backend: ${{ steps.scope.outputs.backend }}
+      backend_os: ${{ steps.scope.outputs.backend_os }}
+      frontend: ${{ steps.scope.outputs.frontend }}
+      images: ${{ steps.scope.outputs.images }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Routing regression tests
+        run: node --test .github/scripts/ci-scope.test.mjs .github/scripts/ci-gate.test.mjs .github/scripts/ci-workflow.test.mjs
+      - name: Select validation scope
+        id: scope
+        run: node .github/scripts/ci-scope.mjs
+
   docs:
+    needs: scope
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: ${{ fromJSON(needs.scope.outputs.docs_os) }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -34,7 +75,9 @@ jobs:
   # and no browser. Historical checkpoint validators are not run against the current tree (they are
   # checkpoint-bound); their frozen artifacts are protected by hash here instead. See scripts/research/README.md.
   research:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,12 +94,16 @@ jobs:
       - name: Every in-scope research file is frozen
         run: node scripts/research/freeze-research.mjs --check
 
+  # Windows is a matrix leg of backend/docs: kept for every change that can affect backend behaviour (CRLF-sensitive
+  # regressions), skipped only for frontend-only and inert-documentation pull requests. Always complete on main.
   backend:
-    needs: docs
+    needs: scope
+    if: needs.scope.outputs.backend == 'true'
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: ${{ fromJSON(needs.scope.outputs.backend_os) }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -75,6 +122,9 @@ jobs:
       - run: node scripts/calendarImpactReport.mjs --check
 
   frontend:
+    needs: scope
+    if: needs.scope.outputs.frontend == 'true'
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -96,6 +146,8 @@ jobs:
   # logs for the smoke test's sentinel birth inputs. It pushes nothing and deploys nothing.
   # See docs/engineering/DEPLOYMENT.md.
   images:
+    needs: scope
+    if: needs.scope.outputs.images == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -206,7 +258,9 @@ jobs:
         run: $COMPOSE down -v --remove-orphans || true
 
   e2e:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -235,3 +289,22 @@ jobs:
       - if: steps.browser_scope.outputs.run_browser == 'true'
         run: npm run test:e2e
         working-directory: frontend
+
+  # The single status to require in branch protection / a ruleset. It always runs, even when jobs fail, are
+  # cancelled or are intentionally skipped, and passes only when every job the scope selected succeeded.
+  ci-gate:
+    needs: [scope, docs, research, backend, frontend, images, e2e]
+    if: always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Evaluate required jobs
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: node .github/scripts/ci-gate.mjs
