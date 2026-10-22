@@ -1,0 +1,1333 @@
+{
+  "schemaVersion": 1,
+  "id": "b3-domain-candidate-specs/v1",
+  "status": "PROVISIONAL_AI_EVALUATION",
+  "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant",
+  "evaluator": {
+    "role": "Worker A, DT2 candidate evaluation",
+    "model": "claude-opus-5-5 (self-reported)",
+    "date": "2026-10-22",
+    "branch": "claude/dt2-candidate-eval",
+    "base": "0b2c259"
+  },
+  "sourcePacket": "docs/knowledge/research/domain-expansion-v1/ (CANDIDATES.json, README.md, ERRATA.md; frozen, read only)",
+  "sourceEdition": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "registered": true
+  },
+  "sourceProfile": "quanshu-iztro-2f00e2ab",
+  "sourceFile": {
+    "key": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  "locatorHashConvention": "sha256 of the UTF-8 line text plus one LF; lineChars counts code points",
+  "conditionVocabulary": "Semantic Engine V1 (backend/src/knowledge/semantics/condition.js): and/or/not plus the Sprint 3B structural leaves with catalog starId/starIds and branchIds 1..12 (1 = Tý ... 12 = Hợi); no brightness, tu_hoa or marker operand",
+  "cohort": {
+    "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+    "inputSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630",
+    "charts": 1152,
+    "eligibleCharts": 647,
+    "claimHits": 770,
+    "definitions": {
+      "positives": "condition MATCH",
+      "exclusionHits": "positives whose exclusion is MATCH",
+      "unresolved": "condition or exclusion UNRESOLVED",
+      "net": "positives minus exclusion hits minus unresolved",
+      "overlapWithEligible": "net charts that already have an eligible claim",
+      "gain": "net charts with no eligible claim today"
+    },
+    "hourArtefact": "cohort hours Tý/Mão/Ngọ/Dậu place Địa Không/Địa Kiếp only at Hợi, Dần, Thân, Tỵ and Văn Khúc only at Thìn, Mùi, Tuất, Sửu; several exclusion witnesses need other hours"
+  },
+  "summary": {
+    "prepare": [
+      "DE-P2-01",
+      "DE-P2-02",
+      "DE-P2-03",
+      "DE-P2-04",
+      "DE-P2-06",
+      "DE-P2-07"
+    ],
+    "abstain": [
+      "DE-P2-05",
+      "DE-P2-09"
+    ],
+    "prepareUnion": {
+      "net": 76,
+      "gain": 56,
+      "taiBachGain": 56,
+      "dienTrachGain": 0
+    },
+    "hypotheticalCoverageIfAllPreparedEnabled": {
+      "before": 647,
+      "after": 703
+    },
+    "packetRecountAgreement": "positives, exclusion hits and gains of the packet trees reproduced exactly (Semantic Engine evaluator and production conditionEval agree on 1152/1152 charts per candidate); packet SAFE union 107 reproduced"
+  },
+  "candidates": [
+    {
+      "candidateId": "DE-P2-01",
+      "decision": "PREPARE_PROVISIONAL",
+      "confidence": "LOW-MEDIUM",
+      "blocker": null,
+      "palace": "tai_bach",
+      "section": "juan2/財帛宮/廉貞",
+      "outcomeDomain": "finance",
+      "outcomeValence": "favourable (modest)",
+      "locators": [
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 641,
+          "lfLineSha256": "b0706fd7624ae0c7aadb9846f40a4fa672c28365edb0ff4c3e28624c0109314d",
+          "lineChars": 36,
+          "role": "primary",
+          "note": "branch-keyed opening Dần/Thân; the following hãm clause is the contrast for the other seats"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 642,
+          "lfLineSha256": "e1ac21c7679b3dd3aa8d28e912c349a9c2a95909cc42572daff1197c0135630d",
+          "lineChars": 28,
+          "role": "tail",
+          "note": "entry-end clause: Hao, Kiếp and the literal two-character Thiên Không term; opposite direction (losses through official matters)"
+        }
+      ],
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "liem_trinh"
+          },
+          {
+            "op": "branch",
+            "target": "tai_bach",
+            "branchIds": [
+              3,
+              9
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dai_hao"
+          },
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "tieu_hao"
+          },
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dia_kiep"
+          },
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "thien_khong"
+          }
+        ]
+      },
+      "exclusionKind": "EXCLUSION (direction OPPOSITE)",
+      "intensifier": null,
+      "coHostScope": "Liêm Trinh is the only main star at Dần/Thân (structural); every minor co-host stays in scope except the exclusion set",
+      "palaceScope": "host palace only (B3-ADJ-v1-016: host is a sufficient gate; opposite and tam phuong not evaluated; wideZoneNotEvaluated disclosure applies to the exclusion)",
+      "unresolvedBehaviour": "No brightness, tu_hoa or marker operand is used; every leaf is a Sprint 3B structural leaf, so a valid normalized chart never yields UNRESOLVED. A facts failure snapshot yields UNRESOLVED (INSUFFICIENT_FACTS) and must be treated as not applicable (fail closed), never as NO_MATCH. The L641 hãm clause names Liêm Trinh's hãm seats (brightness-keyed) and is read as the contrast to the branch-keyed opening; it is not evaluated (B3-ADJ-v1-018). W2 grades Dần and Thân as non-hãm (context only, profile not approved).",
+      "erratumRefs": [
+        "E-3 (lower-bound note; no effect on this record)"
+      ],
+      "rulingConsistency": [
+        "B3-ADJ-v1-001/-016 rejected Thiên Không for the bare không of the Không Kiếp pair and for bare gia tails; here the text writes the two-character Thiên Không term literally, so including thien_khong follows the text and is not a departure.",
+        "dia_khong is added fail-closed because editions differ on whether that term denotes the hour-placed Địa Không (departure from literal reading, chosen to under-fire). Cohort effect: thien_khong adds 0 hits beyond the rest; dia_khong adds 2.",
+        "Hao is taken as both dai_hao and tieu_hao (engine places them in the Bác Sĩ ring; the classical Hao may be the year-ring star); fail-closed union.",
+        "Alternative reading measured, not adopted: the single kiếp as Kiếp Sát (kiep_sat): 16 exclusion hits instead of 12, gain 0 either way.",
+        "Tail attachment (whole entry vs the Thiên Tướng co-host sub-clause only) is ambiguous; applying it to the whole entry is the fail-closed choice."
+      ],
+      "conflictsWithClaims": {
+        "samePalaceClaims": [
+          "#2 interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+          "#6 interp-quanshu-tai-tuvi-pha-quan-host"
+        ],
+        "coFiring": 0,
+        "note": "structurally disjoint: Tử Vi never shares Tài Bạch with Liêm Trinh at Dần/Thân"
+      },
+      "crossEntryContext": {
+        "reciprocalEntries": "none (no other main star co-hosts at Dần/Thân)",
+        "thirdPartyMinorTailsOnNet": 0,
+        "favourableMinorOpeningsOnNet": 6
+      },
+      "sensitivity": {
+        "opening": "finance, modest favourable; internal structural note only",
+        "tail": "legal-adjacent finance loss; used only as an exclusion, never surfaced",
+        "level": "MEDIUM"
+      },
+      "witnessDescriptions": {
+        "positive": [
+          "Liêm Trinh alone in Tài Bạch at Dần; none of Đại Hao, Tiểu Hao, Địa Kiếp, Địa Không, Thiên Không in Tài Bạch",
+          "same at Thân"
+        ],
+        "negative": [
+          "Liêm Trinh alone in Tài Bạch at Thân with Địa Kiếp in Tài Bạch (exclusion)",
+          "same with only Thiên Không in Tài Bạch (exclusion via the literal term)",
+          "same with only Tiểu Hao in Tài Bạch (exclusion)",
+          "Liêm Trinh with Tham Lang in Tài Bạch at Tỵ/Hợi (branch fails)",
+          "Liêm Trinh alone at Dần in Quan Lộc, Tài Bạch holding other stars (palace fails)"
+        ]
+      },
+      "cohort": {
+        "positives": 22,
+        "exclusionHits": 12,
+        "unresolved": 0,
+        "net": 10,
+        "overlapWithEligible": 10,
+        "gain": 0
+      },
+      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "candidateId": "DE-P2-02",
+      "decision": "PREPARE_PROVISIONAL",
+      "confidence": "MEDIUM",
+      "blocker": null,
+      "palace": "tai_bach",
+      "section": "juan2/財帛宮/破軍",
+      "outcomeDomain": "finance",
+      "outcomeValence": "favourable",
+      "locators": [
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 651,
+          "lfLineSha256": "1c4bb93a1b3715ecdadba2b1d7a15ce99d64f044eda2479fa8770d39ba0dd917",
+          "lineChars": 31,
+          "role": "primary",
+          "note": "branch-keyed opening Tý/Ngọ"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 652,
+          "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+          "lineChars": 40,
+          "role": "tail",
+          "note": "entry-end Không/Kiếp clause, opposite direction (extreme poverty)"
+        }
+      ],
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "pha_quan"
+          },
+          {
+            "op": "branch",
+            "target": "tai_bach",
+            "branchIds": [
+              1,
+              7
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dia_kiep"
+          }
+        ]
+      },
+      "exclusionKind": "EXCLUSION (direction OPPOSITE)",
+      "intensifier": null,
+      "coHostScope": "Phá Quân is the only main star at Tý/Ngọ (structural); every minor co-host stays in scope except Địa Không/Địa Kiếp",
+      "palaceScope": "host palace only (B3-ADJ-v1-016: host is a sufficient gate; opposite and tam phuong not evaluated; wideZoneNotEvaluated disclosure applies to the exclusion)",
+      "unresolvedBehaviour": "No brightness, tu_hoa or marker operand is used; every leaf is a Sprint 3B structural leaf, so a valid normalized chart never yields UNRESOLVED. A facts failure snapshot yields UNRESOLVED (INSUFFICIENT_FACTS) and must be treated as not applicable (fail closed), never as NO_MATCH. The L651 hãm clause (Phá Quân hãm seats) is the contrast to the branch-keyed openings and is not evaluated; W2 grades Tý/Ngọ as miếu (context only). A Kình Dương co-host at Tý/Ngọ would meet that star's own brightness-keyed hãm clause (L657); that clause is not evaluated and is context only (0 cohort charts).",
+      "erratumRefs": [
+        "E-3 (lower-bound note; no effect)"
+      ],
+      "rulingConsistency": [
+        "Kong-kiếp = dia_khong + dia_kiep (B3-ADJ-v1-001); Thiên Không excluded (v1-016).",
+        "Host zone per v1-016.",
+        "Tail attachment (whole entry vs the Liêm Trinh co-host sub-clause) is ambiguous; whole entry is the fail-closed choice (packet agrees)."
+      ],
+      "conflictsWithClaims": {
+        "samePalaceClaims": [
+          "#2",
+          "#6"
+        ],
+        "coFiring": 0,
+        "note": "structurally disjoint: Tử Vi never shares a palace with Phá Quân at Tý/Ngọ"
+      },
+      "crossEntryContext": {
+        "reciprocalEntries": "none (solo main star; no entry names Phá Quân at these seats)",
+        "thirdPartyMinorTailsOnNet": 0,
+        "lucTonMixedTailOnNet": 1
+      },
+      "sensitivity": {
+        "opening": "deterministic favourable wealth image; internal only; any later wording must be attributed and non-deterministic (v1-012 pattern)",
+        "tail": "extreme-poverty outcome; exclusion only, never surfaced",
+        "level": "MEDIUM"
+      },
+      "witnessDescriptions": {
+        "positive": [
+          "Phá Quân alone in Tài Bạch at Tý, no Địa Không/Địa Kiếp in Tài Bạch",
+          "same at Ngọ"
+        ],
+        "negative": [
+          "Phá Quân alone in Tài Bạch at Ngọ with Địa Kiếp in Tài Bạch (exclusion; needs birth hour Mùi, outside the cohort hours)",
+          "Phá Quân alone in Tài Bạch at Tý with Địa Không in Tài Bạch (exclusion; needs birth hour Hợi)",
+          "Phá Quân alone in Tài Bạch at Thìn (branch fails for this record)",
+          "Phá Quân alone at Tý in Quan Lộc (palace fails)"
+        ]
+      },
+      "cohort": {
+        "positives": 12,
+        "exclusionHits": 0,
+        "unresolved": 0,
+        "net": 12,
+        "overlapWithEligible": 0,
+        "gain": 12
+      },
+      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "candidateId": "DE-P2-03",
+      "decision": "PREPARE_PROVISIONAL",
+      "confidence": "MEDIUM",
+      "blocker": null,
+      "palace": "tai_bach",
+      "section": "juan2/財帛宮/破軍",
+      "outcomeDomain": "finance",
+      "outcomeValence": "favourable",
+      "locators": [
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 651,
+          "lfLineSha256": "1c4bb93a1b3715ecdadba2b1d7a15ce99d64f044eda2479fa8770d39ba0dd917",
+          "lineChars": 31,
+          "role": "primary",
+          "note": "branch-keyed clause Thìn/Tuất, which the text itself labels its vượng seats"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 652,
+          "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+          "lineChars": 40,
+          "role": "tail",
+          "note": "entry-end Không/Kiếp clause, opposite direction"
+        }
+      ],
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "pha_quan"
+          },
+          {
+            "op": "branch",
+            "target": "tai_bach",
+            "branchIds": [
+              5,
+              11
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dia_kiep"
+          }
+        ]
+      },
+      "exclusionKind": "EXCLUSION (direction OPPOSITE)",
+      "intensifier": null,
+      "coHostScope": "Phá Quân is the only main star at Thìn/Tuất (structural); every minor co-host stays in scope except Địa Không/Địa Kiếp",
+      "palaceScope": "host palace only (B3-ADJ-v1-016: host is a sufficient gate; opposite and tam phuong not evaluated; wideZoneNotEvaluated disclosure applies to the exclusion)",
+      "unresolvedBehaviour": "No brightness, tu_hoa or marker operand is used; every leaf is a Sprint 3B structural leaf, so a valid normalized chart never yields UNRESOLVED. A facts failure snapshot yields UNRESOLVED (INSUFFICIENT_FACTS) and must be treated as not applicable (fail closed), never as NO_MATCH. The vượng label is the text's own naming of Thìn/Tuất; no brightness table is consulted (W2 also grades them vượng, context only).",
+      "erratumRefs": [
+        "E-3 (lower-bound note; no effect)"
+      ],
+      "rulingConsistency": [
+        "As DE-P2-02.",
+        "Third-party minor-star entry tails (Văn Khúc L654, Tả Phù/Hữu Bật L655 with an adverse star or Hao) are met on 6 net charts; they are context only, the same scope the audits of the 14 claims used (minor co-host tails not triggered by the host star were not examined). Open item for review."
+      ],
+      "conflictsWithClaims": {
+        "samePalaceClaims": [
+          "#2",
+          "#6"
+        ],
+        "coFiring": 0,
+        "note": "structurally disjoint: Tử Vi at Thìn/Tuất sits with Thiên Tướng, never with Phá Quân"
+      },
+      "crossEntryContext": {
+        "reciprocalEntries": "none",
+        "thirdPartyMinorTailsOnNet": 6
+      },
+      "sensitivity": {
+        "opening": "favourable wealth image; internal only",
+        "tail": "extreme-poverty outcome; exclusion only",
+        "level": "MEDIUM"
+      },
+      "witnessDescriptions": {
+        "positive": [
+          "Phá Quân alone in Tài Bạch at Thìn, no Địa Không/Địa Kiếp in Tài Bạch",
+          "same at Tuất"
+        ],
+        "negative": [
+          "Phá Quân alone in Tài Bạch at Thìn with Địa Kiếp in Tài Bạch (exclusion; needs birth hour Tỵ, outside the cohort hours)",
+          "Phá Quân alone in Tài Bạch at Tuất with Địa Không in Tài Bạch (exclusion; needs birth hour Sửu)",
+          "Phá Quân with Tử Vi in Tài Bạch at Sửu (branch fails; claim #6 territory)"
+        ]
+      },
+      "cohort": {
+        "positives": 28,
+        "exclusionHits": 0,
+        "unresolved": 0,
+        "net": 28,
+        "overlapWithEligible": 0,
+        "gain": 28
+      },
+      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "candidateId": "DE-P2-04",
+      "decision": "PREPARE_PROVISIONAL",
+      "confidence": "MEDIUM",
+      "blocker": null,
+      "palace": "tai_bach",
+      "section": "juan2/財帛宮/破軍",
+      "outcomeDomain": "finance",
+      "outcomeValence": "unfavourable (money comes and goes)",
+      "locators": [
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 652,
+          "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+          "lineChars": 40,
+          "role": "primary",
+          "note": "Vũ Khúc co-host sub-clause at Tỵ/Hợi of the Phá Quân entry"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 638,
+          "lfLineSha256": "49d8a6b76c7c0a6dbf56257e31b7bd921220582571189c7d640523bccd31f83f",
+          "lineChars": 47,
+          "role": "reciprocal",
+          "note": "Vũ Khúc entry gives the Phá Quân pair the same come-and-go verdict, adding a later gain"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 639,
+          "lfLineSha256": "110f9f07d524d367851458419eb9ffc63dcb39e6e9e96456445696e8b8d042ac",
+          "lineChars": 33,
+          "role": "reciprocal",
+          "note": "Vũ Khúc entry tail with four adverse stars: does not accumulate (same direction)"
+        }
+      ],
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "tai_bach",
+            "starIds": [
+              "pha_quan",
+              "vu_khuc"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "tai_bach",
+            "branchIds": [
+              6,
+              12
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "exclusionKind": null,
+      "intensifier": {
+        "kind": "OPTIONAL_INTENSIFIER",
+        "direction": "SAME",
+        "condition": {
+          "op": "or",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tai_bach",
+              "starId": "dia_khong"
+            },
+            {
+              "op": "star_present",
+              "target": "tai_bach",
+              "starId": "dia_kiep"
+            }
+          ]
+        },
+        "note": "entry-end Không/Kiếp clause (extreme poverty) intensifies the same direction; never changes applicability and is never surfaced"
+      },
+      "coHostScope": "the pair Phá Quân + Vũ Khúc (only possible at Tỵ/Hợi; the branch leaf mirrors the text and is structurally implied); every minor co-host stays in scope",
+      "palaceScope": "host palace only (v1-016)",
+      "unresolvedBehaviour": "No brightness, tu_hoa or marker operand is used; every leaf is a Sprint 3B structural leaf, so a valid normalized chart never yields UNRESOLVED. A facts failure snapshot yields UNRESOLVED (INSUFFICIENT_FACTS) and must be treated as not applicable (fail closed), never as NO_MATCH. The intensifier is reported through conditionStatus only.",
+      "erratumRefs": [
+        "E-1 tail-direction check applied: the tail is same-direction here (opening unfavourable), so no exclusion"
+      ],
+      "rulingConsistency": [
+        "Same-direction tail kept as an unevaluated intensifier, as for claim #10.",
+        "Kong-kiếp = dia_khong + dia_kiep (v1-001)."
+      ],
+      "conflictsWithClaims": {
+        "samePalaceClaims": [
+          "#2",
+          "#6"
+        ],
+        "coFiring": 0,
+        "note": "structurally disjoint (Tử Vi never co-hosts the Vũ-Phá pair)"
+      },
+      "crossEntryContext": {
+        "reciprocalEntries": "L638 agrees; L639 tail same direction",
+        "favourableMinorOpeningsOnNet": 4,
+        "thirdPartyMinorTailsOnNet": 4,
+        "intensifierHits": 6
+      },
+      "sensitivity": {
+        "opening": "unfavourable finance image; internal only",
+        "tail": "extreme-poverty intensifier on 6/16 positives; must never be surfaced; any later wording needs a non-deterministic frame",
+        "level": "HIGH"
+      },
+      "witnessDescriptions": {
+        "positive": [
+          "Phá Quân with Vũ Khúc in Tài Bạch at Hợi, no Địa Không/Địa Kiếp",
+          "same at Tỵ with Địa Kiếp in Tài Bạch (still positive; intensifier MATCH)"
+        ],
+        "negative": [
+          "Phá Quân alone in Tài Bạch at Tý (pair fails)",
+          "Vũ Khúc with Tham Lang in Tài Bạch (pair fails)",
+          "Phá Quân with Vũ Khúc at Hợi in Phu Thê, Tài Bạch without the pair (palace fails)"
+        ]
+      },
+      "cohort": {
+        "positives": 16,
+        "exclusionHits": 0,
+        "unresolved": 0,
+        "net": 16,
+        "overlapWithEligible": 0,
+        "gain": 16
+      },
+      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "candidateId": "DE-P2-05",
+      "decision": "ABSTAIN",
+      "blocker": "Cross-entry precedence is unresolved. The host star, Kình Dương, is itself the named adverse operand in determinate tails of co-host entries of the same section: Tử Vi L634 (not prosperous; this is claim #2, which B3-ADJ-v1-002 keeps in force whatever the co-host), Vũ Khúc L639, Cự Môn L647, Thiên Tướng L648, Văn Khúc L654, Tả Phù/Hữu Bật L655 (unfavourable), and Thiên Cơ L636, Thiên Phủ L643, Thiên Lương L650 (mixed). These tails are met on 32/50 positives, and 2 positives co-fire with claim #2 in the opposite direction. The source states no precedence between a minor-star opening and these tails, and B3-ADJ-v1-017 requires a per-claim ruling. Unblock: a board or Source Review precedence ruling; the fail-closed exclusion is pre-specified in unlockSpec.",
+      "confidence": "n/a",
+      "palace": "tai_bach",
+      "section": "juan2/財帛宮/擎羊",
+      "outcomeDomain": "finance",
+      "outcomeValence": "favourable (modest)",
+      "locators": [
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 657,
+          "lfLineSha256": "54529a0fee175cc8b7ab4ad51b8fbe0ae8585336c14ad28e9cca3e5e71f552c6",
+          "lineChars": 33,
+          "role": "primary",
+          "note": "branch-keyed opening for the four tomb seats; the hãm clause is the contrast (W2 hãm seats are exactly Tý/Ngọ/Mão/Dậu)"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 634,
+          "lfLineSha256": "8c0948bf26e93a163c73e63b80fdbf20ab95e5edd062add06d24e4c83bca3d57",
+          "lineChars": 33,
+          "role": "reciprocal-conflict",
+          "note": "Tử Vi entry: six-adverse formula, not prosperous (claim #2 clause)"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 636,
+          "lfLineSha256": "dd1d5994e02e6dd83fa9ed03f7e2c1bd449b109fa920554981f0c8988a3f25d0",
+          "lineChars": 50,
+          "role": "reciprocal-conflict",
+          "note": "Thiên Cơ entry end: gains and losses (mixed)"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 639,
+          "lfLineSha256": "110f9f07d524d367851458419eb9ffc63dcb39e6e9e96456445696e8b8d042ac",
+          "lineChars": 33,
+          "role": "reciprocal-conflict",
+          "note": "Vũ Khúc entry: does not accumulate"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 640,
+          "lfLineSha256": "fb449441ce4a890307d58fd6a47b86e886046ca25605022e5f6c7799144aeaaa",
+          "lineChars": 38,
+          "role": "reciprocal-agree",
+          "note": "Thiên Đồng entry: with the four sha, still earns (same direction)"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 643,
+          "lfLineSha256": "d05a508bc984118f1145d5dde92e09bb5df167390909eab7048882bd38654585",
+          "lineChars": 35,
+          "role": "reciprocal-conflict",
+          "note": "Thiên Phủ entry: ups and downs (mixed)"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 647,
+          "lfLineSha256": "d8cc2ff3cc16ecc872bc1c3e470472e0a971a6e7c96d45242a6df4ef0db8c687",
+          "lineChars": 49,
+          "role": "reciprocal-conflict",
+          "note": "Cự Môn entry: many losses"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 648,
+          "lfLineSha256": "5eee3a6b2c3f7622d2123250eafeb4ef465df84a4d41be85189596f54dd65ac0",
+          "lineChars": 48,
+          "role": "reciprocal-conflict",
+          "note": "Thiên Tướng entry: ups and downs, no accumulation"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 650,
+          "lfLineSha256": "fc739eefd74e460bac02123313eaa0a2ef3595a6eed8772e1a970117e200124a",
+          "lineChars": 36,
+          "role": "reciprocal-conflict",
+          "note": "Thiên Lương entry: barely gets by (mixed)"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 654,
+          "lfLineSha256": "ed00962de837d7fce8e10678094c92ac4a0f9129382db6b702c40f96446a74f2",
+          "lineChars": 34,
+          "role": "reciprocal-conflict",
+          "note": "Văn Khúc entry: comes and goes, unsuccessful"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 655,
+          "lfLineSha256": "a1eabd9931d74f3d8a479ce0adbec314a9907574ef17044cc390fd5ad6ce5fea",
+          "lineChars": 36,
+          "role": "reciprocal-conflict",
+          "note": "Tả Phù/Hữu Bật entry: ups and downs, no accumulation"
+        }
+      ],
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "branch",
+            "target": "tai_bach",
+            "branchIds": [
+              2,
+              5,
+              8,
+              11
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "exclusionKind": null,
+      "intensifier": null,
+      "unlockSpec": {
+        "exclusion": {
+          "op": "or",
+          "items": [
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "starId": "tu_vi"
+                },
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "starId": "thien_co"
+                },
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "starId": "vu_khuc"
+                },
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "starId": "thien_phu"
+                },
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "starId": "cu_mon"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "starId": "thien_tuong"
+                },
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "starId": "thien_luong"
+                },
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "starId": "van_khuc"
+                },
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "starId": "ta_phu"
+                },
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "starId": "huu_bat"
+                }
+              ]
+            }
+          ]
+        },
+        "rationale": "fail-closed: withhold whenever a co-host entry of this section names Kình Dương in a tail that is not same-direction; extends the v1-002 stance from claim #2 to the other entries",
+        "cohort": {
+          "positives": 50,
+          "exclusionHits": 32,
+          "unresolved": 0,
+          "net": 18,
+          "overlapWithEligible": 12,
+          "gain": 6
+        },
+        "exclusionHitsMainStarsOnly": 12
+      },
+      "coHostScope": "unresolved (see blocker)",
+      "palaceScope": "host palace only (v1-016)",
+      "unresolvedBehaviour": "No brightness, tu_hoa or marker operand is used; every leaf is a Sprint 3B structural leaf, so a valid normalized chart never yields UNRESOLVED. A facts failure snapshot yields UNRESOLVED (INSUFFICIENT_FACTS) and must be treated as not applicable (fail closed), never as NO_MATCH. The L657 hãm clause is brightness-keyed and read as the contrast (W2: Kình Dương miếu at the four tomb seats).",
+      "erratumRefs": [
+        "E-1 tail-direction check extended to reciprocal entries",
+        "E-3"
+      ],
+      "rulingConsistency": [
+        "B3-ADJ-v1-002: every co-host stays in scope of the Tử Vi adverse clause, so a Kình Dương opening co-firing with claim #2 would contradict that ruling.",
+        "B3-ADJ-v1-017: no global co-host precedence rule; this evaluation does not invent one.",
+        "Departure from the packet: packet classed it SAFE_TO_PREPARE with no exclusion; it did not check reciprocal tails that name the host star."
+      ],
+      "conflictsWithClaims": {
+        "samePalaceClaims": [
+          "#2",
+          "#6"
+        ],
+        "coFiring": 2,
+        "coFiringClaims": {
+          "#2 interp-quanshu-tai-bach-tu-vi-four-adverse-host": 2
+        },
+        "direction": "opposite"
+      },
+      "crossEntryContext": {
+        "reciprocalTailHitsOnPositives": 32,
+        "reciprocalTailHitsMainStarsOnly": 12
+      },
+      "sensitivity": {
+        "opening": "modest favourable finance",
+        "tail": "the hãm clause carries an occupational image; never surfaced",
+        "level": "MEDIUM"
+      },
+      "witnessDescriptions": {
+        "positive": [
+          "Kình Dương in Tài Bạch at Mùi with no main star and no Văn Khúc/Tả Phù/Hữu Bật (unlockSpec positive)",
+          "Kình Dương in Tài Bạch at Thìn with Thiên Đồng alone (same-direction reciprocal)"
+        ],
+        "negative": [
+          "Kình Dương with Tử Vi and Thiên Tướng in Tài Bạch at Thìn (claim #2 fires; unlockSpec exclusion)",
+          "Kình Dương with Cự Môn in Tài Bạch at Thìn (unlockSpec exclusion)",
+          "Kình Dương in Tài Bạch at Ngọ (branch fails)"
+        ]
+      },
+      "cohort": {
+        "positives": 50,
+        "exclusionHits": 0,
+        "unresolved": 0,
+        "net": 50,
+        "overlapWithEligible": 30,
+        "gain": 20,
+        "note": "packet reading without exclusion; not adopted"
+      },
+      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "candidateId": "DE-P2-06",
+      "decision": "PREPARE_PROVISIONAL",
+      "confidence": "LOW",
+      "blocker": null,
+      "palace": "dien_trach",
+      "section": "juan2/田宅宮/太陽",
+      "outcomeDomain": "property",
+      "outcomeValence": "favourable",
+      "locators": [
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 768,
+          "lfLineSha256": "3c13ea1896d6b25ab880a771b3bde014c3fdf392d2ac6c04f2c1ab24b1addf65",
+          "lineChars": 55,
+          "role": "primary",
+          "note": "Cự Môn co-host clause at Dần; entry-end hãm clause with the six adverse stars (brightness-keyed, opposite)"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 776,
+          "lfLineSha256": "832e2f565c9b868b7b1768e70b4954e1cb9b6b3b93e3dc8a82a2c440100ef52f",
+          "lineChars": 40,
+          "role": "reciprocal",
+          "note": "Cự Môn entry: the Thái Dương pair is none first, property later (not branch-keyed; partial conflict, c10 item); entry-end six-adverse clause, no property, NOT brightness-keyed"
+        }
+      ],
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "dien_trach",
+            "starIds": [
+              "thai_duong",
+              "cu_mon"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "dien_trach",
+            "branchIds": [
+              3
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "da_la"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "dia_kiep"
+          }
+        ]
+      },
+      "exclusionKind": "EXCLUSION (direction OPPOSITE)",
+      "intensifier": null,
+      "coHostScope": "the pair Thái Dương + Cự Môn; every minor co-host stays in scope except the six",
+      "palaceScope": "host palace only (B3-ADJ-v1-016: host is a sufficient gate; opposite and tam phuong not evaluated; wideZoneNotEvaluated disclosure applies to the exclusion)",
+      "unresolvedBehaviour": "No brightness, tu_hoa or marker operand is used; every leaf is a Sprint 3B structural leaf, so a valid normalized chart never yields UNRESOLVED. A facts failure snapshot yields UNRESOLVED (INSUFFICIENT_FACTS) and must be treated as not applicable (fail closed), never as NO_MATCH. The literal L768 tail is and(hãm, six); the hãm part would be UNRESOLVED. The exclusion is determinate on the six alone because L776 states the same six-adverse outcome for the pair without a brightness key; the fail-closed reading of E-1 and the L776 reading coincide. W2 grades Thái Dương vượng at Dần (context only).",
+      "erratumRefs": [
+        "E-1 (same exclusion shape as DE-P2-07)"
+      ],
+      "rulingConsistency": [
+        "Six sát in host withhold the opening, as B3-ADJ-v1-004..006; Thiên Không not included (v1-001, v1-016).",
+        "The L776 partial conflict is recorded as a c10 item, as for #9 (late-acquisition reciprocal) and #10/#11; it is harmonisable by specificity (branch-keyed L768 vs unkeyed L776)."
+      ],
+      "conflictsWithClaims": {
+        "samePalaceClaims": [
+          "#11 interp-quanshu-dien-trach-thien-co-host"
+        ],
+        "coFiring": 0,
+        "note": "structurally disjoint (Thiên Cơ never shares a palace with the Nhật-Cự pair)"
+      },
+      "crossEntryContext": {
+        "reciprocalPartialConflictOnNet": 4,
+        "note": "L776 applies to every net positive"
+      },
+      "sensitivity": {
+        "opening": "favourable property image; internal only",
+        "tail": "no-property-at-all outcome; exclusion only",
+        "level": "MEDIUM"
+      },
+      "witnessDescriptions": {
+        "positive": [
+          "Thái Dương with Cự Môn in Điền Trạch at Dần, none of the six adverse stars in Điền Trạch"
+        ],
+        "negative": [
+          "same with Hỏa Tinh in Điền Trạch (exclusion)",
+          "same with Địa Kiếp in Điền Trạch (exclusion)",
+          "Thái Dương with Cự Môn in Điền Trạch at Thân (branch fails; DE-P2-07)",
+          "Thái Dương with Cự Môn at Dần in Phúc Đức (palace fails)"
+        ]
+      },
+      "cohort": {
+        "positives": 12,
+        "exclusionHits": 8,
+        "unresolved": 0,
+        "net": 4,
+        "overlapWithEligible": 4,
+        "gain": 0
+      },
+      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "candidateId": "DE-P2-07",
+      "decision": "PREPARE_PROVISIONAL",
+      "confidence": "MEDIUM",
+      "blocker": null,
+      "palace": "dien_trach",
+      "section": "juan2/田宅宮/太陽",
+      "outcomeDomain": "property",
+      "outcomeValence": "mixed (leaves the ancestral estate, not without property)",
+      "locators": [
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 768,
+          "lfLineSha256": "3c13ea1896d6b25ab880a771b3bde014c3fdf392d2ac6c04f2c1ab24b1addf65",
+          "lineChars": 55,
+          "role": "primary",
+          "note": "Cự Môn co-host clause at Thân; entry-end clause opposite per E-1"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 776,
+          "lfLineSha256": "832e2f565c9b868b7b1768e70b4954e1cb9b6b3b93e3dc8a82a2c440100ef52f",
+          "lineChars": 40,
+          "role": "reciprocal",
+          "note": "Cự Môn entry: none first, property later (broadly agrees); entry-end six-adverse clause, not brightness-keyed"
+        }
+      ],
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "dien_trach",
+            "starIds": [
+              "thai_duong",
+              "cu_mon"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "dien_trach",
+            "branchIds": [
+              9
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "da_la"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "dia_kiep"
+          }
+        ]
+      },
+      "exclusionKind": "EXCLUSION (direction OPPOSITE)",
+      "intensifier": null,
+      "coHostScope": "the pair Thái Dương + Cự Môn; every minor co-host stays in scope except the six",
+      "palaceScope": "host palace only (B3-ADJ-v1-016: host is a sufficient gate; opposite and tam phuong not evaluated; wideZoneNotEvaluated disclosure applies to the exclusion)",
+      "unresolvedBehaviour": "No brightness, tu_hoa or marker operand is used; every leaf is a Sprint 3B structural leaf, so a valid normalized chart never yields UNRESOLVED. A facts failure snapshot yields UNRESOLVED (INSUFFICIENT_FACTS) and must be treated as not applicable (fail closed), never as NO_MATCH. As DE-P2-06: the six-star exclusion is determinate (L776); the L768 hãm key is not evaluated. W2 grades Thái Dương đắc địa at Thân (context only).",
+      "erratumRefs": [
+        "E-1 (binding: tail is opposite-direction; exclude on the six, fail-closed)"
+      ],
+      "rulingConsistency": [
+        "As DE-P2-06.",
+        "Family-adjacent term (ancestral estate) already appears in claim #11; property domain, not harm to relatives."
+      ],
+      "conflictsWithClaims": {
+        "samePalaceClaims": [
+          "#11"
+        ],
+        "coFiring": 0,
+        "note": "structurally disjoint"
+      },
+      "crossEntryContext": {
+        "reciprocalEntries": "L776 broadly agrees"
+      },
+      "sensitivity": {
+        "opening": "property and ancestral-estate image; internal only",
+        "tail": "no-property-at-all outcome; exclusion only",
+        "level": "MEDIUM"
+      },
+      "witnessDescriptions": {
+        "positive": [
+          "Thái Dương with Cự Môn in Điền Trạch at Thân, none of the six adverse stars in Điền Trạch"
+        ],
+        "negative": [
+          "same with Đà La in Điền Trạch (exclusion; 0 such charts in the cohort, needs a witness outside it)",
+          "same with Linh Tinh in Điền Trạch (exclusion)",
+          "Thái Dương with Cự Môn in Điền Trạch at Dần (branch fails)"
+        ]
+      },
+      "cohort": {
+        "positives": 6,
+        "exclusionHits": 0,
+        "unresolved": 0,
+        "net": 6,
+        "overlapWithEligible": 6,
+        "gain": 0
+      },
+      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "candidateId": "DE-P2-09",
+      "decision": "ABSTAIN",
+      "blocker": "E-2 is not settled and this evaluation does not settle it. The flank reading (Kình/Đà always flank Lộc Tồn, so the tail would void the opening on 90/90) is weakened by the sources: the natal Lộc Tồn entry L436 omits Kình/Đà from its feared set, B3-ADJ-v1-010 does not count Kình-Đà flanks as sát, and J3/W1 restate the opening with no tail. But L436 names a xung chiếu zone (opposite palace) for the four remaining stars, which is text naming a wider zone: the reversal condition of B3-ADJ-v1-016. The zone (host only vs host plus opposite) therefore needs the board or Source Review c3/c6 ruling named in E-2. Two ready specs are given in unlockSpecs.",
+      "confidence": "n/a",
+      "palace": "dien_trach",
+      "section": "juan2/田宅宮/祿存",
+      "outcomeDomain": "property",
+      "outcomeValence": "favourable",
+      "locators": [
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 783,
+          "lfLineSha256": "1b522a2642c4ffc30f955e4f737d4cc5ff539938ec9984529081cfb3a3fc14aa",
+          "lineChars": 29,
+          "role": "primary",
+          "note": "palace-section opening; entry-end six-adverse clause, opposite (fewer fields)"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 436,
+          "lfLineSha256": "ea1e60e0f3bb1b47acb9301d0acae363834403944d84d108f68f527f46a09106",
+          "lineChars": 132,
+          "role": "witness",
+          "note": "natal Lộc Tồn entry: names Điền Trạch as a blessing; its feared set lists only Không, Kiếp, Hỏa, Linh, with a xung chiếu zone"
+        },
+        {
+          "file": "J3",
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "line": 563,
+          "lfLineSha256": "3389caceaaa6a2d3a4d395ef5960640f4a9e65b657640897d07259f5e223c7c8",
+          "lineChars": 10,
+          "role": "witness",
+          "note": "cross-edition, unregistered: Lộc Tồn guarding wealth/property palaces"
+        },
+        {
+          "file": "W1H",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "line": 63,
+          "lfLineSha256": "1680f5cb7caa3515cd7892f4ab0f897380b24c3da09547c284eb25965bca7df4",
+          "lineChars": 12,
+          "role": "witness",
+          "note": "Ming W1 AI transcription"
+        },
+        {
+          "file": "W1E",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 181,
+          "lfLineSha256": "abcfcd4977335a9e636b52fa2442142639d7efb268045c63d647662c9f02008d",
+          "lineChars": 26,
+          "role": "witness",
+          "note": "Ming W1 AI transcription"
+        },
+        {
+          "file": "W1G",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "line": 222,
+          "lfLineSha256": "6641c7afe3977b76fdc2b96b27dba64b19adff3d126dcc5d891a06a90e6fa91f",
+          "lineChars": 25,
+          "role": "witness",
+          "note": "Ming W1 AI transcription"
+        }
+      ],
+      "condition": {
+        "op": "star_present",
+        "target": "dien_trach",
+        "starId": "loc_ton"
+      },
+      "exclusion": null,
+      "exclusionKind": null,
+      "intensifier": null,
+      "unlockSpecs": {
+        "hostOnly": {
+          "exclusion": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          "note": "packet reading; Kình/Đà leaves never fire",
+          "cohort": {
+            "positives": 90,
+            "exclusionHits": 35,
+            "unresolved": 0,
+            "net": 55,
+            "overlapWithEligible": 18,
+            "gain": 37
+          }
+        },
+        "hostPlusOpposite": {
+          "exclusion": {
+            "op": "or",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "dien_trach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "dien_trach",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "dien_trach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "dien_trach",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              },
+              {
+                "op": "opposite",
+                "target": "dien_trach",
+                "starIds": [
+                  "hoa_tinh"
+                ]
+              },
+              {
+                "op": "opposite",
+                "target": "dien_trach",
+                "starIds": [
+                  "linh_tinh"
+                ]
+              },
+              {
+                "op": "opposite",
+                "target": "dien_trach",
+                "starIds": [
+                  "dia_khong"
+                ]
+              },
+              {
+                "op": "opposite",
+                "target": "dien_trach",
+                "starIds": [
+                  "dia_kiep"
+                ]
+              }
+            ]
+          },
+          "note": "L436 zone; may also be implemented as host EXCLUSION plus an opposite-palace SOURCE_AMBIGUITY (UNRESOLVED, fail-closed): same applicability, 21 charts UNRESOLVED instead of EXCLUDED",
+          "cohort": {
+            "positives": 90,
+            "exclusionHits": 56,
+            "unresolved": 0,
+            "net": 34,
+            "overlapWithEligible": 14,
+            "gain": 20
+          }
+        },
+        "flank": {
+          "note": "flank_split(dien_trach, [kinh_duong, da_la]) holds on 90/90; candidate void",
+          "cohort": {
+            "positives": 90,
+            "exclusionHits": 90,
+            "unresolved": 0,
+            "net": 0,
+            "overlapWithEligible": 0,
+            "gain": 0
+          }
+        }
+      },
+      "coHostScope": "any co-host",
+      "palaceScope": "unresolved (see blocker)",
+      "unresolvedBehaviour": "No brightness, tu_hoa or marker operand is used; every leaf is a Sprint 3B structural leaf, so a valid normalized chart never yields UNRESOLVED. A facts failure snapshot yields UNRESOLVED (INSUFFICIENT_FACTS) and must be treated as not applicable (fail closed), never as NO_MATCH. L436 also has a brightness-keyed reduction (same direction, weaker); not evaluated.",
+      "erratumRefs": [
+        "E-2 (binding: must be decided before preparation)"
+      ],
+      "rulingConsistency": [
+        "B3-ADJ-v1-010 (flanks are not sát for #1) leans against the flank reading.",
+        "B3-ADJ-v1-016 (host sufficient; host plus opposite UNRESOLVED; reversal on text naming a wider zone) is engaged by L436."
+      ],
+      "conflictsWithClaims": {
+        "samePalaceClaims": [
+          "#11"
+        ],
+        "coFiringHostOnly": 6,
+        "coFiringHostPlusOpposite": null,
+        "direction": "same or compatible (self-acquired vs new acquisitions)"
+      },
+      "sensitivity": {
+        "opening": "favourable property image",
+        "tail": "fewer fields; exclusion only",
+        "level": "LOW"
+      },
+      "witnessDescriptions": {
+        "positive": [
+          "Lộc Tồn in Điền Trạch with none of Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp in Điền Trạch or in its opposite palace (positive under both unlock specs)"
+        ],
+        "negative": [
+          "Lộc Tồn in Điền Trạch with Hỏa Tinh in Điền Trạch (excluded under both)",
+          "Lộc Tồn in Điền Trạch, Địa Kiếp in the opposite palace only (excluded only under hostPlusOpposite)"
+        ]
+      },
+      "cohort": {
+        "positives": 90,
+        "exclusionHits": null,
+        "unresolved": null,
+        "net": null,
+        "overlapWithEligible": null,
+        "gain": null,
+        "note": "reading-dependent; see unlockSpecs"
+      },
+      "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
+    }
+  ]
+}
