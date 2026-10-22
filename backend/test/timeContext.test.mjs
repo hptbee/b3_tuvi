@@ -46,9 +46,9 @@ for (const [day, month, year, lunarYear, yearStem, yearBranch, isLeapMonth] of c
     const options = contextOptions(); options.view = { date: { day, month, year }, timezone: 'Asia/Ho_Chi_Minh' };
     const dto = createFortuneTimeContext(chart, options);
     assert.equal(dto.status, 'SUPPORTED'); assert.equal(dto.view.year, year);
-    assert.deepEqual(dto.derived.viewLunarCalendar, { lunarYear, yearStem, yearBranch, isLeapMonth, origin: 'solarToLunar' });
+    assert.deepEqual(dto.derived.viewLunarCalendar, { lunarYear, yearStem, yearBranch, isLeapMonth, origin: 'b3_convention' });
     assert.equal(dto.view.nominalAge, null); assert.equal(dto.derived.age, null);
-    assert.equal(timeContextDiagnostics(dto).calendarDerivation, 'solarToLunar');
+    assert.equal(timeContextDiagnostics(dto).calendarDerivation, 'b3_convention');
     assert.ok(dto.provenance.derivedFields.includes('view.yearBranch'));
     assert.equal(dto.capabilities.leap_month_fortune.status, isLeapMonth ? 'UNSUPPORTED_CONVENTION' : 'NOT_APPLIED');
     assert.equal(dto.capabilities.leap_month_fortune.interpretation, null);
