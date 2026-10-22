@@ -313,17 +313,21 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
     const natalCert = natalCertainty(chart);
     dto.capabilities.dai_han_classical = classicalCapability(chart, opts, classical, ageGate, natalCert);
     // The natal Mệnh, Cục and year stem depend on the natal lunar date: an uncertain natal date cannot support a period.
-    // A natal date whose chart lunar date conflicts with the B3 conversion closes the natal-dependent capabilities as UNRESOLVED (not INVALID_INPUT):
-    // an INVALID_INPUT capability invalidates the whole context, and an unrequested capability must not take it down. The requested
-    // classical profile is the exception (it returns INVALID_INPUT, below).
-    const natalClosure = natalCert === 'BOUNDARY_UNCERTAIN' ? NATAL_UNCERTAIN_REASON : natalCert === 'CONFLICTING' ? NATAL_CONFLICT_REASON : null;
-    if (natalClosure && dto.capabilities.dai_han_modern.status === 'SUPPORTED') {
-        const m = dto.capabilities.dai_han_modern;
-        dto.capabilities.dai_han_modern = { ...closed('UNRESOLVED', natalClosure, m.nativeStatus), profile: m.profile, nominalAge: m.nominalAge };
-    }
     if (dateWindow) {
         // Every capability keyed to the view year closes with the date's own status and reason; none is computed from the converter's year.
         for (const id of ['thien_duc', 'nguyet_duc']) dto.capabilities[id] = closed(dateWindow.evidence === 'BLOCKED' ? 'BLOCKED_SOURCE' : 'UNRESOLVED', dateWindow.reason, overlay.capabilities[id].status, id);
+    }
+    // Natal-layout closure. A chart whose lunar date conflicts with the B3 conversion of its birth date (CONFLICTING) closes every capability that
+    // yields a palace from the natal layout; a boundary-uncertain natal date closes the period capabilities (Mệnh, Cục and year stem can change).
+    // Closure is UNRESOLVED, never INVALID_INPUT (which would invalidate the whole context), and only for results that would be SUPPORTED.
+    // The requested classical profile is the exception (INVALID_INPUT on CONFLICTING, handled in classicalCapability).
+    const closeFor = natalCert === 'CONFLICTING' ? ['dai_han_modern', 'tieu_han_modern', 'thien_duc', 'nguyet_duc']
+        : natalCert === 'BOUNDARY_UNCERTAIN' ? ['dai_han_modern', 'tieu_han_modern'] : [];
+    for (const id of closeFor) {
+        const c = dto.capabilities[id];
+        if (c.status !== 'SUPPORTED') continue;
+        dto.capabilities[id] = { ...closed('UNRESOLVED', natalCert === 'CONFLICTING' ? NATAL_CONFLICT_REASON : NATAL_UNCERTAIN_REASON, c.nativeStatus, id),
+            profile: c.profile, nominalAge: c.nominalAge };
     }
     // One policy per DTO: when the sibling year-keyed capabilities are closed by the context gating (for example no
     // timezone), a branch-only pointer must not stay SUPPORTED. It takes the sibling's status and reason. The standalone
