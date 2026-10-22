@@ -105,7 +105,7 @@ test('Tết boundary: view on Tết day takes the new branch, the day before kee
             // documentation only, OD-CAL-04), so every Tết in the table, 1968 included, takes the new branch.
             assert.equal(onTet.status, 'SUPPORTED');
             assert.deepEqual([onTet.view.lunarYear, onTet.view.yearBranch, onTet.view.origin, onTet.branch, onTet.palaceId, onTet.functionId],
-                [c.year, c.chiName, 'solarToLunar', c.chiName, palaceIdOf(c.chiName), n.fn[c.chiName]], `${key} ${c.year} Tết`);
+                [c.year, c.chiName, 'b3_convention', c.chiName, palaceIdOf(c.chiName), n.fn[c.chiName]], `${key} ${c.year} Tết`);
             const eve = luuThaiTuePosition(n.chart, dated(prev.getUTCDate(), prev.getUTCMonth() + 1, prev.getUTCFullYear()));
             if (c.year - 1 < n.year) {
                 // The day before natal Tết is the previous lunar year: no flowing year yet.

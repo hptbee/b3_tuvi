@@ -55,7 +55,7 @@ test('explicit sections: natal, view, age, profiles, structure, provenance, summ
     assert.deepEqual([dto.natal.lunarYear, dto.natal.birthYearStem, dto.natal.birthYearBranch, dto.natal.origin], [1990, 'Canh', 'Ngọ', 'existing_normalized_chart']);
     // view section
     assert.deepEqual(dto.view.date, { day: 10, month: 2, year: 2024 });
-    assert.deepEqual([dto.view.lunarYear, dto.view.yearStem, dto.view.yearBranch, dto.view.origin, dto.view.timezone], [2024, 'Giáp', 'Thìn', 'solarToLunar', TZ]);
+    assert.deepEqual([dto.view.lunarYear, dto.view.yearStem, dto.view.yearBranch, dto.view.origin, dto.view.timezone], [2024, 'Giáp', 'Thìn', 'b3_convention', TZ]);
     // age convention section
     assert.deepEqual(dto.age, { convention: 'caller_supplied_nominal_age', nominalAge: 35, origin: 'view.nominalAge', derivation: 'not_applied' });
     // profiles per capability
@@ -155,7 +155,7 @@ test('conflicting yearBranch and date is refused without a value', () => {
     assertClosedPointer(dto, 'INVALID_INPUT', 'CONFLICTING_VIEW_CAN_CHI');
     // A matching branch is accepted and its origin says it was checked, not derived alone.
     const ok = createFortuneTimeContext(natal90, dated(10, 2, 2024, { yearBranch: 'Thìn' }));
-    assertPointer(ok, natal90, 'Thìn', 2024); assert.equal(ok.view.origin, 'caller_supplied_checked_against_solarToLunar');
+    assertPointer(ok, natal90, 'Thìn', 2024); assert.equal(ok.view.origin, 'caller_supplied_checked_against_b3_convention');
 });
 
 test('timezone and yearBoundary not supplied or unsupported: explicit status, no pointer value', () => {

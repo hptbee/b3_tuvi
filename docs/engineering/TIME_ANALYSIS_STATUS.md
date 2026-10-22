@@ -175,3 +175,9 @@ Evidence was re-read for each candidate; details and locators are in [TEMPORAL_S
 Counts after update: COMPLETED 3, PARTIAL 3, NOT_IMPLEMENTED 1, BLOCKED_BY_EVIDENCE 4, BLOCKED_BY_OWNER_DECISION 3 (14 rows).
 
 Verification: the cohort applicability sha256 `f6ba17c8…` is unchanged, and a 258-request `/analyze` sample hash is identical before and after. The change only adds files. `backend/test/temporalStructure.test.mjs` passes 10/10. It is registered in `backend/scripts/runTests.mjs` and classified in `docs/engineering/TEST_FIXTURES.md`.
+
+## 9. Update: classical Đại hạn V1 (branch `claude/cv4-daihan-engine`)
+
+| # | Capability | Status now | Change |
+| --- | --- | --- | --- |
+| 3a | Đại hạn, classical (Toàn Thư literal) | PARTIAL (placement only, internal opt-in, SUPPORTED_WITH_CONVENTION) | Profile `quanshu-classical-major-v1`, `backend/src/time/classicalMajor.js`, binding `knowledge/classicalMajorBinding.js`, spec [CLASSICAL_DAI_HAN_V1](time/CLASSICAL_DAI_HAN_V1.md). Palace = Mệnh + d·(k+1); start age = Cục (CLASSICAL_IMPLIED from W1 example charts, one AI read, not human-verified). No decade stem or Tứ Hóa (MODERN_PRACTICE_ONLY), no childhood limit (UNRESOLVED). Leap-month natal day < 15 refused. Wired as time-context capability `dai_han_classical`; no route, overlay or `/analyze` field. `publicFortune: false`, `interpretation: null`. |

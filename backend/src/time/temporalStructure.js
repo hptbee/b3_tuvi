@@ -117,7 +117,7 @@ export function luuThaiTuePosition(normalizedChart, rawOptions = {}) {
         const lunar = conversion.ok ? conversion.lunar : null;
         if (!lunar || DIA_CHI[lunar.chiIndex] !== lunar.chiName) return result('INVALID_INPUT', 'VIEW_DATE_OUTSIDE_CALENDAR');
         if (hasBranch && view.yearBranch !== lunar.chiName) return result('INVALID_INPUT', 'CONFLICTING_VIEW_BRANCH');
-        lunarYear = lunar.lunarYear; yearBranch = lunar.chiName; origin = 'solarToLunar'; viewLunar = lunar;
+        lunarYear = lunar.lunarYear; yearBranch = lunar.chiName; origin = 'b3_convention'; viewLunar = lunar;
     }
     const viewFacts = { view: { lunarYear, yearBranch, origin } };
 
