@@ -32,6 +32,7 @@ export const unitTests = [
     'test/independentEligibility.test.mjs',
     'test/independentFormation.test.mjs',
     'test/calendarUtc7Oracle.test.mjs',
+    'test/publishedCalendarReferences.test.mjs',
     'test/lunisolarOracle.test.mjs',
     'test/calendarProfiles.test.mjs',
     'test/semanticRegressionV2.test.mjs',
