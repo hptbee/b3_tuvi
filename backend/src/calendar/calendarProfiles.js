@@ -8,6 +8,7 @@
 // - Dates outside a profile's range, or near a month boundary the oracle does not assert, never yield a value.
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
+import { isUsableLunarDate } from '../engine/chartInput.js';
 import { solarToLunar } from '../engine/lunar.js';
 import { classifyViewDate } from '../time/calendarEvidence.js';
 
@@ -203,7 +204,7 @@ export function resolveDate(profileId, date) {
         const status = PROFILE_STATUS[evidence.evidence];
         if (status === PROFILE_STATUS.UNRESOLVED || status === PROFILE_STATUS.BLOCKED) return withheld(status, evidence.reason);
         const l = solarToLunar(date.day, date.month, date.year);
-        if (!l.lunarYear) return withheld(PROFILE_STATUS.BLOCKED, 'CONVERTER_RETURNED_NO_LUNAR_YEAR');
+        if (!isUsableLunarDate(l)) return withheld(PROFILE_STATUS.BLOCKED, 'CONVERTER_OUTPUT_MALFORMED');
         return { status, reason: evidence.reason ?? 'ENGINE_CONVENTION', lunarFull: l, segmentId: null, valid: true };
     }
 
@@ -217,7 +218,7 @@ export function resolveDate(profileId, date) {
         if (segment.source === 'NONE') return withheld(PROFILE_STATUS[segment.status], segment.reason ?? 'SEGMENT_HAS_NO_DATA', segment.segmentId);
         if (segment.source === 'CONVERTER') {
             const l = solarToLunar(date.day, date.month, date.year);
-            if (!l.lunarYear) return withheld(PROFILE_STATUS.BLOCKED, 'CONVERTER_RETURNED_NO_LUNAR_YEAR', segment.segmentId);
+            if (!isUsableLunarDate(l)) return withheld(PROFILE_STATUS.BLOCKED, 'CONVERTER_OUTPUT_MALFORMED', segment.segmentId);
             return { status: PROFILE_STATUS[segment.status], reason: segment.reason ?? null, lunarFull: l, segmentId: segment.segmentId, valid: true };
         }
     }

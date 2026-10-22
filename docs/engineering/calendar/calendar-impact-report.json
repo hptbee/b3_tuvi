@@ -1,23 +1,98 @@
 {
-  "schema": "calendar-impact-report/v1",
+  "schema": "calendar-impact-report/v2",
   "classification": "internal engineering comparison of calendar profiles against the default converter; observed by running both sides; not a correctness verdict",
   "baseline": {
     "profileId": "legacy-hnd-tables-v1",
-    "converter": "solarToLunar (unchanged)"
+    "converter": "solarToLunar (unchanged)",
+    "publishedReference": {
+      "references": 293,
+      "byLevelAndCalendar": {
+        "PUBLISHED_REFERENCE/CHINESE": {
+          "total": 271,
+          "agree": 254,
+          "disagree": 14,
+          "withheld": 3,
+          "outsideRange": 0,
+          "blocked": 0
+        },
+        "PUBLISHED_SECONDARY/CHINESE": {
+          "total": 2,
+          "agree": 1,
+          "disagree": 0,
+          "withheld": 1,
+          "outsideRange": 0,
+          "blocked": 0
+        },
+        "PUBLISHED_SECONDARY/VIETNAMESE": {
+          "total": 15,
+          "agree": 13,
+          "disagree": 0,
+          "withheld": 2,
+          "outsideRange": 0,
+          "blocked": 0
+        },
+        "SAME_LINEAGE_AS_CONVERTER/VIETNAMESE": {
+          "total": 5,
+          "agree": 5,
+          "disagree": 0,
+          "withheld": 0,
+          "outsideRange": 0,
+          "blocked": 0
+        }
+      },
+      "disagreementsByLegacyPinnedClass": {
+        "EXPECTED_MERIDIAN_DIFFERENCE": 13,
+        "UNEXPLAINED_PRE_1968": 1
+      },
+      "withheldByLegacyPinnedClass": {
+        "NOT_PINNED": 5,
+        "UNEXPLAINED_PRE_1968": 1
+      },
+      "unexplainedPre1968": [
+        {
+          "id": "HKO:1906-04-24",
+          "outcome": "disagree"
+        },
+        {
+          "id": "HKO:1925-01-24",
+          "outcome": "withheld"
+        }
+      ],
+      "vietnameseStatementDisagreements": [],
+      "disagreementIds": [
+        "HKO:1906-04-24",
+        "HKO:1968-01-30",
+        "HKO:1969-02-17",
+        "HKO:1974-12-14",
+        "HKO:1975-04-12",
+        "HKO:1984-05-31",
+        "HKO:1984-11-23",
+        "HKO:1984-12-22",
+        "HKO:1985-01-21",
+        "HKO:1985-02-20",
+        "HKO:1985-03-21",
+        "HKO:2007-02-18",
+        "HKO:2030-02-03",
+        "HKO:2053-02-19"
+      ]
+    }
   },
   "sweep": {
-    "from": "1900-01-01",
-    "to": "2100-12-31",
+    "note": "each profile is swept over its own range; hourBranchesPerDate x genders per differing date at chart level",
     "hourBranchesPerDate": 12,
     "genders": 2
   },
   "definitions": {
-    "differingDays": "asserted civil days (profile not near a boundary) whose lunar year, month, day or leap flag differs from solarToLunar",
+    "differingDays": "asserted civil days (the profile returns a value) whose lunar year, month, day or leap flag differs from solarToLunar",
+    "unresolvedDays": "days the profile withholds (UNRESOLVED, lunar null): near-boundary months and the profile windows; unresolvedByReason names the cause",
+    "unresolvedDaysThatWouldDiffer": "withheld days where the profile table holds a value that differs from the converter (a CONVERTER-sourced segment cannot differ)",
+    "blockedDays": "days inside the profile range that return BLOCKED",
     "monthStartDaysDiffer": "civil days that are lunar day 1 under exactly one of the two calendars (asserted days only)",
     "tuHoaChanged": "pairs where the set of Tu Hoa associations (hoa star <- source star @ palace) differs; it moves with star placement as well as the year stem",
     "tuHoaChangedWithYearStemChange": "the Tu Hoa differences attributable to a year-stem change (canIndex differs); the stem alone selects the four source stars",
     "chartPairs": "differing dates x 12 hour branches x 2 genders; each pair is cast under the legacy and the profile lunar date with the unchanged engine",
-    "claimEligibility": "existing pipeline eligibility flag per claim (read-only); gained = not eligible under legacy, eligible under the profile"
+    "claimEligibility": "existing pipeline eligibility flag per claim (read-only); gained = not eligible under legacy, eligible under the profile",
+    "publishedReference": "agree / disagree / withheld (UNRESOLVED) / outsideRange / blocked per independence level and calendar; HKO rows are the CHINESE calendar, so disagreements after 1968 are expected (see disagreementsByLegacyPinnedClass); SAME_LINEAGE rows are never independent support"
   },
   "profiles": {
     "astro-hmer-v1": {
@@ -29,10 +104,16 @@
         "COMPUTED_ASTRONOMY"
       ],
       "timeConvention": "H_MER",
+      "segments": null,
       "calendarLevel": {
+        "range": {
+          "from": "1900-01-01",
+          "to": "2100-12-31"
+        },
         "sweepDays": 73414,
         "assertedDays": 71664,
         "unresolvedDays": 1750,
+        "blockedDays": 0,
         "unresolvedDaysThatWouldDiffer": 148,
         "differingDays": 30,
         "lunarYearChanged": 1,
@@ -40,32 +121,52 @@
         "lunarDayChanged": 30,
         "leapFlagChanged": 0,
         "monthStartDaysDiffer": 2,
+        "legacyUnusableDays": 0,
         "byEra": {
-          "1900-1928": {
-            "assertedDays": 9821,
-            "unresolvedDays": 771,
+          "1900-1913": {
+            "assertedDays": 5052,
+            "unresolvedDays": 61,
+            "blockedDays": 0,
+            "differingDays": 0,
+            "lunarYearChanged": 0
+          },
+          "1914-1928": {
+            "assertedDays": 4769,
+            "unresolvedDays": 710,
+            "blockedDays": 0,
             "differingDays": 30,
             "lunarYearChanged": 1
           },
           "1929-1967": {
             "assertedDays": 14031,
             "unresolvedDays": 213,
+            "blockedDays": 0,
             "differingDays": 0,
             "lunarYearChanged": 0
           },
           "1968-1975": {
             "assertedDays": 2922,
             "unresolvedDays": 0,
+            "blockedDays": 0,
             "differingDays": 0,
             "lunarYearChanged": 0
           },
           "1976-2100": {
             "assertedDays": 44890,
             "unresolvedDays": 766,
+            "blockedDays": 0,
             "differingDays": 0,
             "lunarYearChanged": 0
           }
         },
+        "assertedBySegment": {
+          "all": 71664
+        },
+        "unresolvedByReason": {
+          "MONTH_NUMBERING_DEPENDS_ON_NEAR_EVENT": 679,
+          "MONTH_START_NEAR_LOCAL_MIDNIGHT": 1071
+        },
+        "blockedByReason": {},
         "tetDateDiffers": {
           "years": 1,
           "rows": [
@@ -129,6 +230,10 @@
             "2090-09-23..2090-10-22",
             "2099-09-13..2099-10-13"
           ]
+        },
+        "blockedSpans": {
+          "count": 0,
+          "spans": []
         }
       },
       "chartLevel": {
@@ -339,6 +444,76 @@
             }
           }
         }
+      },
+      "publishedReference": {
+        "references": 293,
+        "byLevelAndCalendar": {
+          "PUBLISHED_REFERENCE/CHINESE": {
+            "total": 271,
+            "agree": 234,
+            "disagree": 13,
+            "withheld": 24,
+            "outsideRange": 0,
+            "blocked": 0
+          },
+          "PUBLISHED_SECONDARY/CHINESE": {
+            "total": 2,
+            "agree": 1,
+            "disagree": 0,
+            "withheld": 1,
+            "outsideRange": 0,
+            "blocked": 0
+          },
+          "PUBLISHED_SECONDARY/VIETNAMESE": {
+            "total": 15,
+            "agree": 15,
+            "disagree": 0,
+            "withheld": 0,
+            "outsideRange": 0,
+            "blocked": 0
+          },
+          "SAME_LINEAGE_AS_CONVERTER/VIETNAMESE": {
+            "total": 5,
+            "agree": 5,
+            "disagree": 0,
+            "withheld": 0,
+            "outsideRange": 0,
+            "blocked": 0
+          }
+        },
+        "disagreementsByLegacyPinnedClass": {
+          "EXPECTED_MERIDIAN_DIFFERENCE": 13
+        },
+        "withheldByLegacyPinnedClass": {
+          "NOT_PINNED": 24,
+          "UNEXPLAINED_PRE_1968": 1
+        },
+        "unexplainedPre1968": [
+          {
+            "id": "HKO:1906-04-24",
+            "outcome": "withheld"
+          },
+          {
+            "id": "HKO:1925-01-24",
+            "outcome": "agree"
+          }
+        ],
+        "vietnameseStatementDisagreements": [],
+        "disagreementIds": [
+          "HKO:1968-01-30",
+          "HKO:1969-02-17",
+          "HKO:1974-12-14",
+          "HKO:1975-04-12",
+          "HKO:1984-05-31",
+          "HKO:1984-11-23",
+          "HKO:1984-12-22",
+          "HKO:1985-01-21",
+          "HKO:1985-02-20",
+          "HKO:1985-03-21",
+          "HKO:2007-02-18",
+          "HKO:2030-02-03",
+          "HKO:2053-02-19"
+        ]
       }
     },
     "astro-utc7-v1": {
@@ -349,10 +524,16 @@
         "COMPUTED_ASTRONOMY"
       ],
       "timeConvention": "UTC_PLUS_7",
+      "segments": null,
       "calendarLevel": {
+        "range": {
+          "from": "1900-01-01",
+          "to": "2100-12-31"
+        },
         "sweepDays": 73414,
         "assertedDays": 72229,
         "unresolvedDays": 1185,
+        "blockedDays": 0,
         "unresolvedDaysThatWouldDiffer": 179,
         "differingDays": 748,
         "lunarYearChanged": 4,
@@ -360,32 +541,52 @@
         "lunarDayChanged": 630,
         "leapFlagChanged": 120,
         "monthStartDaysDiffer": 42,
+        "legacyUnusableDays": 0,
         "byEra": {
-          "1900-1928": {
-            "assertedDays": 10503,
+          "1900-1913": {
+            "assertedDays": 5024,
             "unresolvedDays": 89,
-            "differingDays": 298,
-            "lunarYearChanged": 2
+            "blockedDays": 0,
+            "differingDays": 120,
+            "lunarYearChanged": 1
+          },
+          "1914-1928": {
+            "assertedDays": 5479,
+            "unresolvedDays": 0,
+            "blockedDays": 0,
+            "differingDays": 178,
+            "lunarYearChanged": 1
           },
           "1929-1967": {
             "assertedDays": 13914,
             "unresolvedDays": 330,
+            "blockedDays": 0,
             "differingDays": 450,
             "lunarYearChanged": 2
           },
           "1968-1975": {
             "assertedDays": 2922,
             "unresolvedDays": 0,
+            "blockedDays": 0,
             "differingDays": 0,
             "lunarYearChanged": 0
           },
           "1976-2100": {
             "assertedDays": 44890,
             "unresolvedDays": 766,
+            "blockedDays": 0,
             "differingDays": 0,
             "lunarYearChanged": 0
           }
         },
+        "assertedBySegment": {
+          "all": 72229
+        },
+        "unresolvedByReason": {
+          "MONTH_NUMBERING_DEPENDS_ON_NEAR_EVENT": 236,
+          "MONTH_START_NEAR_LOCAL_MIDNIGHT": 949
+        },
+        "blockedByReason": {},
         "tetDateDiffers": {
           "years": 4,
           "rows": [
@@ -491,6 +692,10 @@
             "2090-09-23..2090-10-22",
             "2099-09-13..2099-10-13"
           ]
+        },
+        "blockedSpans": {
+          "count": 0,
+          "spans": []
         }
       },
       "chartLevel": {
@@ -704,6 +909,86 @@
             }
           }
         }
+      },
+      "publishedReference": {
+        "references": 293,
+        "byLevelAndCalendar": {
+          "PUBLISHED_REFERENCE/CHINESE": {
+            "total": 271,
+            "agree": 248,
+            "disagree": 22,
+            "withheld": 1,
+            "outsideRange": 0,
+            "blocked": 0
+          },
+          "PUBLISHED_SECONDARY/CHINESE": {
+            "total": 2,
+            "agree": 2,
+            "disagree": 0,
+            "withheld": 0,
+            "outsideRange": 0,
+            "blocked": 0
+          },
+          "PUBLISHED_SECONDARY/VIETNAMESE": {
+            "total": 15,
+            "agree": 15,
+            "disagree": 0,
+            "withheld": 0,
+            "outsideRange": 0,
+            "blocked": 0
+          },
+          "SAME_LINEAGE_AS_CONVERTER/VIETNAMESE": {
+            "total": 5,
+            "agree": 5,
+            "disagree": 0,
+            "withheld": 0,
+            "outsideRange": 0,
+            "blocked": 0
+          }
+        },
+        "disagreementsByLegacyPinnedClass": {
+          "EXPECTED_MERIDIAN_DIFFERENCE": 13,
+          "NOT_PINNED": 8,
+          "UNEXPLAINED_PRE_1968": 1
+        },
+        "withheldByLegacyPinnedClass": {
+          "NOT_PINNED": 1
+        },
+        "unexplainedPre1968": [
+          {
+            "id": "HKO:1906-04-24",
+            "outcome": "disagree"
+          },
+          {
+            "id": "HKO:1925-01-24",
+            "outcome": "agree"
+          }
+        ],
+        "vietnameseStatementDisagreements": [],
+        "disagreementIds": [
+          "HKO:1903-01-29",
+          "HKO:1906-04-24",
+          "HKO:1916-04-03",
+          "HKO:1917-03-23",
+          "HKO:1917-04-21",
+          "HKO:1922-06-25",
+          "HKO:1922-07-24",
+          "HKO:1935-02-04",
+          "HKO:1965-02-02",
+          "HKO:1968-01-30",
+          "HKO:1969-02-17",
+          "HKO:1974-12-14",
+          "HKO:1975-04-12",
+          "HKO:1984-05-31",
+          "HKO:1984-11-23",
+          "HKO:1984-12-22",
+          "HKO:1985-01-21",
+          "HKO:1985-02-20",
+          "HKO:1985-03-21",
+          "HKO:2007-02-18",
+          "HKO:2030-02-03",
+          "HKO:2053-02-19"
+        ]
       }
     },
     "astro-utc8-v1": {
@@ -714,10 +999,16 @@
         "COMPUTED_ASTRONOMY"
       ],
       "timeConvention": "UTC_PLUS_8",
+      "segments": null,
       "calendarLevel": {
+        "range": {
+          "from": "1900-01-01",
+          "to": "2100-12-31"
+        },
         "sweepDays": 73414,
         "assertedDays": 71022,
         "unresolvedDays": 2392,
+        "blockedDays": 0,
         "unresolvedDaysThatWouldDiffer": 595,
         "differingDays": 1502,
         "lunarYearChanged": 7,
@@ -725,32 +1016,52 @@
         "lunarDayChanged": 1502,
         "leapFlagChanged": 2,
         "monthStartDaysDiffer": 102,
+        "legacyUnusableDays": 0,
         "byEra": {
-          "1900-1928": {
-            "assertedDays": 9792,
-            "unresolvedDays": 800,
+          "1900-1913": {
+            "assertedDays": 5083,
+            "unresolvedDays": 30,
+            "blockedDays": 0,
+            "differingDays": 0,
+            "lunarYearChanged": 0
+          },
+          "1914-1928": {
+            "assertedDays": 4709,
+            "unresolvedDays": 770,
+            "blockedDays": 0,
             "differingDays": 31,
             "lunarYearChanged": 2
           },
           "1929-1967": {
             "assertedDays": 14031,
             "unresolvedDays": 213,
+            "blockedDays": 0,
             "differingDays": 0,
             "lunarYearChanged": 0
           },
           "1968-1975": {
             "assertedDays": 2922,
             "unresolvedDays": 0,
+            "blockedDays": 0,
             "differingDays": 120,
             "lunarYearChanged": 2
           },
           "1976-2100": {
             "assertedDays": 44277,
             "unresolvedDays": 1379,
+            "blockedDays": 0,
             "differingDays": 1351,
             "lunarYearChanged": 3
           }
         },
+        "assertedBySegment": {
+          "all": 71022
+        },
+        "unresolvedByReason": {
+          "MONTH_NUMBERING_DEPENDS_ON_NEAR_EVENT": 1476,
+          "MONTH_START_NEAR_LOCAL_MIDNIGHT": 916
+        },
+        "blockedByReason": {},
         "tetDateDiffers": {
           "years": 5,
           "rows": [
@@ -884,6 +1195,10 @@
             "2097-08-06..2097-09-05",
             "2098-08-25..2098-09-24"
           ]
+        },
+        "blockedSpans": {
+          "count": 0,
+          "spans": []
         }
       },
       "chartLevel": {
@@ -1097,6 +1412,751 @@
             }
           }
         }
+      },
+      "publishedReference": {
+        "references": 293,
+        "byLevelAndCalendar": {
+          "PUBLISHED_REFERENCE/CHINESE": {
+            "total": 271,
+            "agree": 230,
+            "disagree": 1,
+            "withheld": 40,
+            "outsideRange": 0,
+            "blocked": 0
+          },
+          "PUBLISHED_SECONDARY/CHINESE": {
+            "total": 2,
+            "agree": 0,
+            "disagree": 1,
+            "withheld": 1,
+            "outsideRange": 0,
+            "blocked": 0
+          },
+          "PUBLISHED_SECONDARY/VIETNAMESE": {
+            "total": 15,
+            "agree": 6,
+            "disagree": 7,
+            "withheld": 2,
+            "outsideRange": 0,
+            "blocked": 0
+          },
+          "SAME_LINEAGE_AS_CONVERTER/VIETNAMESE": {
+            "total": 5,
+            "agree": 0,
+            "disagree": 3,
+            "withheld": 2,
+            "outsideRange": 0,
+            "blocked": 0
+          }
+        },
+        "disagreementsByLegacyPinnedClass": {
+          "NOT_PINNED": 12
+        },
+        "withheldByLegacyPinnedClass": {
+          "EXPECTED_MERIDIAN_DIFFERENCE": 6,
+          "NOT_PINNED": 38,
+          "UNEXPLAINED_PRE_1968": 1
+        },
+        "unexplainedPre1968": [
+          {
+            "id": "HKO:1906-04-24",
+            "outcome": "withheld"
+          },
+          {
+            "id": "HKO:1925-01-24",
+            "outcome": "agree"
+          }
+        ],
+        "vietnameseStatementDisagreements": [
+          "NHANDAN:2007-02-17",
+          "SGGP:2007-02-17",
+          "HND:2007-02-17",
+          "HND:2030-02-02",
+          "HND:2053-02-18",
+          "NHANDAN-REL:1968",
+          "NHANDAN-REL:1969",
+          "NHANDAN-REL:2007",
+          "NHANDAN-REL:2030",
+          "NHANDAN-REL:2053"
+        ],
+        "disagreementIds": [
+          "HKO:1916-02-03",
+          "YTLIU:1916-02-03",
+          "NHANDAN:2007-02-17",
+          "SGGP:2007-02-17",
+          "HND:2007-02-17",
+          "HND:2030-02-02",
+          "HND:2053-02-18",
+          "NHANDAN-REL:1968",
+          "NHANDAN-REL:1969",
+          "NHANDAN-REL:2007",
+          "NHANDAN-REL:2030",
+          "NHANDAN-REL:2053"
+        ]
+      }
+    },
+    "vn-historical-experimental-v1": {
+      "version": 1,
+      "dataSha256": "a22bd9171aad0e9a3a12a400e66ab5142ec15100eff6ccb9a1f95348a2c3cc5a",
+      "rowCount": 3539,
+      "provenanceKinds": [
+        "COMPUTED_ASTRONOMY",
+        "ENGINE_CONVENTION",
+        "PUBLISHED_SECONDARY"
+      ],
+      "timeConvention": "VN_HISTORICAL_SEGMENTED",
+      "segments": [
+        {
+          "segmentId": "VH-1",
+          "from": "1800-01-01",
+          "to": "1813-01-31",
+          "source": "CONVERTER",
+          "status": "SUPPORTED_WITH_CONVENTION",
+          "reason": "PLAUSIBLE_UNLOCATED",
+          "evidenceLevel": "PLAUSIBLE_UNLOCATED",
+          "windows": 6
+        },
+        {
+          "segmentId": "VH-2",
+          "from": "1813-02-01",
+          "to": "1913-12-31",
+          "source": "CONVERTER",
+          "status": "SUPPORTED_WITH_CONVENTION",
+          "reason": "PLAUSIBLE_UNLOCATED",
+          "evidenceLevel": "PLAUSIBLE_UNLOCATED",
+          "windows": 25
+        },
+        {
+          "segmentId": "VH-3/VR-1",
+          "from": "1914-01-01",
+          "to": "1928-12-31",
+          "source": "TABLE",
+          "status": "SUPPORTED_WITH_CONVENTION",
+          "reason": "PLAUSIBLE_UNLOCATED",
+          "evidenceLevel": "PLAUSIBLE_UNLOCATED",
+          "windows": 1
+        },
+        {
+          "segmentId": "VH-3/VR-2a",
+          "from": "1929-01-01",
+          "to": "1945-12-31",
+          "source": "TABLE",
+          "status": "SUPPORTED_WITH_CONVENTION",
+          "reason": "PLAUSIBLE_UNLOCATED",
+          "evidenceLevel": "PLAUSIBLE_UNLOCATED",
+          "windows": 0
+        },
+        {
+          "segmentId": "VH-3/VR-2b",
+          "from": "1946-01-01",
+          "to": "1967-12-31",
+          "source": "TABLE",
+          "status": "SUPPORTED",
+          "reason": null,
+          "evidenceLevel": "SUPPORTED",
+          "windows": 3
+        },
+        {
+          "segmentId": "VH-3/VR-3",
+          "from": "1968-01-01",
+          "to": "1975-12-31",
+          "source": "TABLE",
+          "status": "SUPPORTED",
+          "reason": null,
+          "evidenceLevel": "SUPPORTED",
+          "windows": 4
+        },
+        {
+          "segmentId": "VH-3/VR-4",
+          "from": "1976-01-01",
+          "to": "2100-12-31",
+          "source": "TABLE",
+          "status": "SUPPORTED",
+          "reason": null,
+          "evidenceLevel": "SUPPORTED",
+          "windows": 0
+        },
+        {
+          "segmentId": "VH-4",
+          "from": "2101-01-01",
+          "to": "2199-12-31",
+          "source": "TABLE",
+          "status": "SUPPORTED_WITH_CONVENTION",
+          "reason": "COMPUTED_ASTRONOMY_DELTA_T_EXTRAPOLATED",
+          "evidenceLevel": "COMPUTED_ASTRONOMY",
+          "windows": 0
+        }
+      ],
+      "calendarLevel": {
+        "range": {
+          "from": "1800-01-01",
+          "to": "2199-12-31"
+        },
+        "sweepDays": 146097,
+        "assertedDays": 140717,
+        "unresolvedDays": 5380,
+        "blockedDays": 0,
+        "unresolvedDaysThatWouldDiffer": 178,
+        "differingDays": 0,
+        "lunarYearChanged": 0,
+        "lunarMonthChanged": 0,
+        "lunarDayChanged": 0,
+        "leapFlagChanged": 0,
+        "monthStartDaysDiffer": 0,
+        "legacyUnusableDays": 0,
+        "byEra": {
+          "1800-1899": {
+            "assertedDays": 34035,
+            "unresolvedDays": 2489,
+            "blockedDays": 0,
+            "differingDays": 0,
+            "lunarYearChanged": 0
+          },
+          "1900-1913": {
+            "assertedDays": 5052,
+            "unresolvedDays": 61,
+            "blockedDays": 0,
+            "differingDays": 0,
+            "lunarYearChanged": 0
+          },
+          "1914-1928": {
+            "assertedDays": 4739,
+            "unresolvedDays": 740,
+            "blockedDays": 0,
+            "differingDays": 0,
+            "lunarYearChanged": 0
+          },
+          "1929-1967": {
+            "assertedDays": 13941,
+            "unresolvedDays": 303,
+            "blockedDays": 0,
+            "differingDays": 0,
+            "lunarYearChanged": 0
+          },
+          "1968-1975": {
+            "assertedDays": 2802,
+            "unresolvedDays": 120,
+            "blockedDays": 0,
+            "differingDays": 0,
+            "lunarYearChanged": 0
+          },
+          "1976-2100": {
+            "assertedDays": 44890,
+            "unresolvedDays": 766,
+            "blockedDays": 0,
+            "differingDays": 0,
+            "lunarYearChanged": 0
+          },
+          "2101-2199": {
+            "assertedDays": 35258,
+            "unresolvedDays": 901,
+            "blockedDays": 0,
+            "differingDays": 0,
+            "lunarYearChanged": 0
+          }
+        },
+        "assertedBySegment": {
+          "VH-1": 3663,
+          "VH-2": 35424,
+          "VH-3/VR-1": 4739,
+          "VH-3/VR-2a": 6148,
+          "VH-3/VR-2b": 7793,
+          "VH-3/VR-3": 2802,
+          "VH-3/VR-4": 44890,
+          "VH-4": 35258
+        },
+        "unresolvedByReason": {
+          "CONVERTER_VS_HKO_1925_CONFLICT": 30,
+          "HKO_1906_MONTH_4_CONFLICT": 30,
+          "MONTH_NUMBERING_DEPENDS_ON_NEAR_EVENT": 1122,
+          "MONTH_START_NEAR_LOCAL_MIDNIGHT": 1468,
+          "NORTH_SOUTH_CALENDAR_DIFFERS": 120,
+          "ORACLE_NEAR_BOUNDARY_MONTH": 1640,
+          "QING_LATER_DAY_MONTH_START": 150,
+          "SOUTH_LUNAR_ZONE_1955_1959_UNRESOLVED": 90,
+          "TAY_SON_PERIOD_CALENDAR_UNKNOWN": 730
+        },
+        "blockedByReason": {},
+        "tetDateDiffers": {
+          "years": 0,
+          "rows": []
+        },
+        "leapMonthPlacementDiffers": {
+          "years": 0,
+          "rows": []
+        },
+        "differingSpans": {
+          "count": 0,
+          "spans": []
+        },
+        "unresolvedSpans": {
+          "count": 95,
+          "spans": [
+            "1800-01-01..1801-12-31",
+            "1802-10-26..1802-11-24",
+            "1804-08-04..1804-09-03",
+            "1805-05-28..1806-02-17",
+            "1806-06-16..1806-07-15",
+            "1808-01-28..1808-02-25",
+            "1813-04-29..1813-05-29",
+            "1814-05-19..1814-06-17",
+            "1817-10-10..1817-11-08",
+            "1820-12-05..1821-01-03",
+            "1822-02-22..1823-02-10",
+            "1823-05-09..1823-06-08",
+            "1838-05-23..1838-06-21",
+            "1842-01-11..1842-02-09",
+            "1842-11-01..1842-12-01",
+            "1843-04-29..1843-05-28",
+            "1848-12-25..1849-01-23",
+            "1849-09-16..1849-10-15",
+            "1856-11-27..1856-12-26",
+            "1861-11-01..1861-12-01",
+            "1869-05-10..1869-06-09",
+            "1880-11-02..1880-12-01",
+            "1881-11-21..1881-12-20",
+            "1887-03-23..1887-04-22",
+            "1888-03-12..1888-04-10",
+            "1889-12-22..1891-02-08",
+            "1893-02-17..1893-03-17",
+            "1896-02-13..1896-03-13",
+            "1906-04-22..1906-05-22",
+            "1910-12-31..1911-01-29",
+            "1916-02-03..1916-03-03",
+            "1916-04-02..1916-05-01",
+            "1917-02-22..1918-02-10",
+            "1920-11-09..1920-12-09",
+            "1922-05-27..1923-02-15",
+            "1925-01-24..1925-02-22",
+            "1933-07-22..1933-08-20",
+            "1942-09-09..1942-10-09",
+            "1950-06-14..1950-07-14",
+            "1953-08-09..1953-09-07",
+            "1954-02-03..1954-03-04",
+            "1955-02-21..1955-03-23",
+            "1956-11-02..1956-12-01",
+            "1957-03-01..1957-03-30",
+            "1957-11-21..1957-12-20",
+            "1967-12-01..1967-12-30",
+            "1968-01-29..1968-02-27",
+            "1969-02-16..1969-03-17",
+            "1974-12-13..1975-01-11",
+            "1975-04-11..1975-05-10",
+            "1976-03-30..1976-04-28",
+            "1994-05-10..1994-06-08",
+            "1995-09-23..1995-10-23",
+            "1996-12-09..1997-01-08",
+            "1997-09-30..1997-10-30",
+            "1997-12-28..1998-01-27",
+            "1998-09-20..1998-10-19",
+            "2008-11-26..2008-12-26",
+            "2031-04-20..2031-05-20",
+            "2051-03-11..2051-04-10",
+            "2054-05-07..2054-06-05",
+            "2062-12-29..2063-01-28",
+            "2070-12-01..2070-12-31",
+            "2072-12-08..2073-01-07",
+            "2073-08-03..2073-09-01",
+            "2073-12-27..2074-01-26",
+            "2077-11-14..2077-12-14",
+            "2078-11-03..2078-12-03",
+            "2079-08-26..2079-09-24",
+            "2084-03-06..2084-04-04",
+            "2084-08-01..2084-08-30",
+            "2085-10-17..2085-11-16",
+            "2086-04-12..2086-05-12",
+            "2090-09-23..2090-10-22",
+            "2099-09-13..2099-10-13",
+            "2110-10-13..2110-11-11",
+            "2114-04-05..2114-05-04",
+            "2117-02-02..2117-03-02",
+            "2125-01-03..2125-02-02",
+            "2130-05-06..2130-06-05",
+            "2131-12-18..2132-01-17",
+            "2134-07-20..2134-08-19",
+            "2138-04-09..2138-05-08",
+            "2141-06-03..2141-07-03",
+            "2149-08-03..2149-09-01",
+            "2150-05-25..2150-06-24",
+            "2153-10-17..2153-11-15",
+            "2159-05-16..2159-06-15",
+            "2171-03-05..2171-04-04",
+            "2175-01-22..2175-02-20",
+            "2179-02-07..2179-03-07",
+            "2183-03-24..2184-02-11",
+            "2188-04-26..2188-05-25",
+            "2199-01-26..2199-02-24",
+            "2199-03-26..2199-04-24"
+          ]
+        },
+        "blockedSpans": {
+          "count": 0,
+          "spans": []
+        }
+      },
+      "chartLevel": {
+        "differingDates": 0,
+        "chartPairs": 0,
+        "lunarYearChangedPairs": 0,
+        "menhChanged": 0,
+        "thanChanged": 0,
+        "cucChanged": 0,
+        "yearStemChanged": 0,
+        "tuHoaChanged": 0,
+        "tuHoaChangedWithYearStemChange": 0,
+        "tuHoaChangedWithoutYearStemChange": 0,
+        "anyStarPlacementChanged": 0,
+        "distinctChartsCast": 0,
+        "starPlacementChangedPairsByStarId": {},
+        "claimEligibility": {
+          "chartPairsWithAnyEligibilityChange": 0,
+          "perClaim": {}
+        }
+      },
+      "publishedReference": {
+        "references": 293,
+        "byLevelAndCalendar": {
+          "PUBLISHED_REFERENCE/CHINESE": {
+            "total": 271,
+            "agree": 233,
+            "disagree": 9,
+            "withheld": 29,
+            "outsideRange": 0,
+            "blocked": 0
+          },
+          "PUBLISHED_SECONDARY/CHINESE": {
+            "total": 2,
+            "agree": 1,
+            "disagree": 0,
+            "withheld": 1,
+            "outsideRange": 0,
+            "blocked": 0
+          },
+          "PUBLISHED_SECONDARY/VIETNAMESE": {
+            "total": 15,
+            "agree": 13,
+            "disagree": 0,
+            "withheld": 2,
+            "outsideRange": 0,
+            "blocked": 0
+          },
+          "SAME_LINEAGE_AS_CONVERTER/VIETNAMESE": {
+            "total": 5,
+            "agree": 5,
+            "disagree": 0,
+            "withheld": 0,
+            "outsideRange": 0,
+            "blocked": 0
+          }
+        },
+        "disagreementsByLegacyPinnedClass": {
+          "EXPECTED_MERIDIAN_DIFFERENCE": 9
+        },
+        "withheldByLegacyPinnedClass": {
+          "EXPECTED_MERIDIAN_DIFFERENCE": 4,
+          "NOT_PINNED": 26,
+          "UNEXPLAINED_PRE_1968": 2
+        },
+        "unexplainedPre1968": [
+          {
+            "id": "HKO:1906-04-24",
+            "outcome": "withheld"
+          },
+          {
+            "id": "HKO:1925-01-24",
+            "outcome": "withheld"
+          }
+        ],
+        "vietnameseStatementDisagreements": [],
+        "disagreementIds": [
+          "HKO:1984-05-31",
+          "HKO:1984-11-23",
+          "HKO:1984-12-22",
+          "HKO:1985-01-21",
+          "HKO:1985-02-20",
+          "HKO:1985-03-21",
+          "HKO:2007-02-18",
+          "HKO:2030-02-03",
+          "HKO:2053-02-19"
+        ]
+      }
+    },
+    "vn-reference-v1": {
+      "version": 1,
+      "dataSha256": "fea9234f2dbfcdd0a2792b619a18cab8ceef103c59f927f6a58db9cbbe444a47",
+      "rowCount": 2315,
+      "provenanceKinds": [
+        "COMPUTED_ASTRONOMY",
+        "PUBLISHED_REFERENCE",
+        "PUBLISHED_SECONDARY"
+      ],
+      "timeConvention": "VN_REFERENCE_SEGMENTED",
+      "segments": [
+        {
+          "segmentId": "VR-1",
+          "from": "1914-01-01",
+          "to": "1928-12-31",
+          "source": "TABLE",
+          "status": "SUPPORTED_WITH_CONVENTION",
+          "reason": "PLAUSIBLE_UNLOCATED",
+          "evidenceLevel": "PLAUSIBLE_UNLOCATED",
+          "windows": 1
+        },
+        {
+          "segmentId": "VR-2a",
+          "from": "1929-01-01",
+          "to": "1945-12-31",
+          "source": "TABLE",
+          "status": "SUPPORTED_WITH_CONVENTION",
+          "reason": "PLAUSIBLE_UNLOCATED",
+          "evidenceLevel": "PLAUSIBLE_UNLOCATED",
+          "windows": 0
+        },
+        {
+          "segmentId": "VR-2b",
+          "from": "1946-01-01",
+          "to": "1967-12-31",
+          "source": "TABLE",
+          "status": "SUPPORTED",
+          "reason": null,
+          "evidenceLevel": "SUPPORTED",
+          "windows": 3
+        },
+        {
+          "segmentId": "VR-3",
+          "from": "1968-01-01",
+          "to": "1975-12-31",
+          "source": "TABLE",
+          "status": "SUPPORTED",
+          "reason": null,
+          "evidenceLevel": "SUPPORTED",
+          "windows": 4
+        },
+        {
+          "segmentId": "VR-4",
+          "from": "1976-01-01",
+          "to": "2100-12-31",
+          "source": "TABLE",
+          "status": "SUPPORTED",
+          "reason": null,
+          "evidenceLevel": "SUPPORTED",
+          "windows": 0
+        }
+      ],
+      "calendarLevel": {
+        "range": {
+          "from": "1914-01-01",
+          "to": "2100-12-31"
+        },
+        "sweepDays": 68301,
+        "assertedDays": 66372,
+        "unresolvedDays": 1929,
+        "blockedDays": 0,
+        "unresolvedDaysThatWouldDiffer": 178,
+        "differingDays": 0,
+        "lunarYearChanged": 0,
+        "lunarMonthChanged": 0,
+        "lunarDayChanged": 0,
+        "leapFlagChanged": 0,
+        "monthStartDaysDiffer": 0,
+        "legacyUnusableDays": 0,
+        "byEra": {
+          "1914-1928": {
+            "assertedDays": 4739,
+            "unresolvedDays": 740,
+            "blockedDays": 0,
+            "differingDays": 0,
+            "lunarYearChanged": 0
+          },
+          "1929-1967": {
+            "assertedDays": 13941,
+            "unresolvedDays": 303,
+            "blockedDays": 0,
+            "differingDays": 0,
+            "lunarYearChanged": 0
+          },
+          "1968-1975": {
+            "assertedDays": 2802,
+            "unresolvedDays": 120,
+            "blockedDays": 0,
+            "differingDays": 0,
+            "lunarYearChanged": 0
+          },
+          "1976-2100": {
+            "assertedDays": 44890,
+            "unresolvedDays": 766,
+            "blockedDays": 0,
+            "differingDays": 0,
+            "lunarYearChanged": 0
+          }
+        },
+        "assertedBySegment": {
+          "VR-1": 4739,
+          "VR-2a": 6148,
+          "VR-2b": 7793,
+          "VR-3": 2802,
+          "VR-4": 44890
+        },
+        "unresolvedByReason": {
+          "CONVERTER_VS_HKO_1925_CONFLICT": 30,
+          "MONTH_NUMBERING_DEPENDS_ON_NEAR_EVENT": 679,
+          "MONTH_START_NEAR_LOCAL_MIDNIGHT": 1010,
+          "NORTH_SOUTH_CALENDAR_DIFFERS": 120,
+          "SOUTH_LUNAR_ZONE_1955_1959_UNRESOLVED": 90
+        },
+        "blockedByReason": {},
+        "tetDateDiffers": {
+          "years": 0,
+          "rows": []
+        },
+        "leapMonthPlacementDiffers": {
+          "years": 0,
+          "rows": []
+        },
+        "differingSpans": {
+          "count": 0,
+          "spans": []
+        },
+        "unresolvedSpans": {
+          "count": 45,
+          "spans": [
+            "1916-02-03..1916-03-03",
+            "1916-04-02..1916-05-01",
+            "1917-02-22..1918-02-10",
+            "1920-11-09..1920-12-09",
+            "1922-05-27..1923-02-15",
+            "1925-01-24..1925-02-22",
+            "1933-07-22..1933-08-20",
+            "1942-09-09..1942-10-09",
+            "1950-06-14..1950-07-14",
+            "1953-08-09..1953-09-07",
+            "1954-02-03..1954-03-04",
+            "1955-02-21..1955-03-23",
+            "1956-11-02..1956-12-01",
+            "1957-03-01..1957-03-30",
+            "1957-11-21..1957-12-20",
+            "1967-12-01..1967-12-30",
+            "1968-01-29..1968-02-27",
+            "1969-02-16..1969-03-17",
+            "1974-12-13..1975-01-11",
+            "1975-04-11..1975-05-10",
+            "1976-03-30..1976-04-28",
+            "1994-05-10..1994-06-08",
+            "1995-09-23..1995-10-23",
+            "1996-12-09..1997-01-08",
+            "1997-09-30..1997-10-30",
+            "1997-12-28..1998-01-27",
+            "1998-09-20..1998-10-19",
+            "2008-11-26..2008-12-26",
+            "2031-04-20..2031-05-20",
+            "2051-03-11..2051-04-10",
+            "2054-05-07..2054-06-05",
+            "2062-12-29..2063-01-28",
+            "2070-12-01..2070-12-31",
+            "2072-12-08..2073-01-07",
+            "2073-08-03..2073-09-01",
+            "2073-12-27..2074-01-26",
+            "2077-11-14..2077-12-14",
+            "2078-11-03..2078-12-03",
+            "2079-08-26..2079-09-24",
+            "2084-03-06..2084-04-04",
+            "2084-08-01..2084-08-30",
+            "2085-10-17..2085-11-16",
+            "2086-04-12..2086-05-12",
+            "2090-09-23..2090-10-22",
+            "2099-09-13..2099-10-13"
+          ]
+        },
+        "blockedSpans": {
+          "count": 0,
+          "spans": []
+        }
+      },
+      "chartLevel": {
+        "differingDates": 0,
+        "chartPairs": 0,
+        "lunarYearChangedPairs": 0,
+        "menhChanged": 0,
+        "thanChanged": 0,
+        "cucChanged": 0,
+        "yearStemChanged": 0,
+        "tuHoaChanged": 0,
+        "tuHoaChangedWithYearStemChange": 0,
+        "tuHoaChangedWithoutYearStemChange": 0,
+        "anyStarPlacementChanged": 0,
+        "distinctChartsCast": 0,
+        "starPlacementChangedPairsByStarId": {},
+        "claimEligibility": {
+          "chartPairsWithAnyEligibilityChange": 0,
+          "perClaim": {}
+        }
+      },
+      "publishedReference": {
+        "references": 293,
+        "byLevelAndCalendar": {
+          "PUBLISHED_REFERENCE/CHINESE": {
+            "total": 271,
+            "agree": 198,
+            "disagree": 9,
+            "withheld": 28,
+            "outsideRange": 36,
+            "blocked": 0
+          },
+          "PUBLISHED_SECONDARY/CHINESE": {
+            "total": 2,
+            "agree": 1,
+            "disagree": 0,
+            "withheld": 1,
+            "outsideRange": 0,
+            "blocked": 0
+          },
+          "PUBLISHED_SECONDARY/VIETNAMESE": {
+            "total": 15,
+            "agree": 13,
+            "disagree": 0,
+            "withheld": 2,
+            "outsideRange": 0,
+            "blocked": 0
+          },
+          "SAME_LINEAGE_AS_CONVERTER/VIETNAMESE": {
+            "total": 5,
+            "agree": 5,
+            "disagree": 0,
+            "withheld": 0,
+            "outsideRange": 0,
+            "blocked": 0
+          }
+        },
+        "disagreementsByLegacyPinnedClass": {
+          "EXPECTED_MERIDIAN_DIFFERENCE": 9
+        },
+        "withheldByLegacyPinnedClass": {
+          "EXPECTED_MERIDIAN_DIFFERENCE": 4,
+          "NOT_PINNED": 61,
+          "UNEXPLAINED_PRE_1968": 2
+        },
+        "unexplainedPre1968": [
+          {
+            "id": "HKO:1906-04-24",
+            "outcome": "outsideRange"
+          },
+          {
+            "id": "HKO:1925-01-24",
+            "outcome": "withheld"
+          }
+        ],
+        "vietnameseStatementDisagreements": [],
+        "disagreementIds": [
+          "HKO:1984-05-31",
+          "HKO:1984-11-23",
+          "HKO:1984-12-22",
+          "HKO:1985-01-21",
+          "HKO:1985-02-20",
+          "HKO:1985-03-21",
+          "HKO:2007-02-18",
+          "HKO:2030-02-03",
+          "HKO:2053-02-19"
+        ]
       }
     }
   }

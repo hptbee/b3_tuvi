@@ -64,7 +64,12 @@
       "meridian": "none: converter tables (Ho Ngoc Duc reconstruction of Van Toan / Dai Thong); no fixed meridian reproduces them",
       "evidence": {
         "level": "PLAUSIBLE_UNLOCATED",
-        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.2 VH-1 (section 4(a))"
+        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.2 VH-1 (section 4(a))",
+        "audit": {
+          "ref": "docs/engineering/calendar/CONVERTER_AUDIT_V3.md CA-8, CA-9, CA-13",
+          "strength": "STRONG",
+          "note": "Mean principal terms place the leap months (5/5 at a +2 to +5 h phase); new-moon scatter about +-30 min; no fixed meridian."
+        }
       },
       "provenance": [
         {
@@ -125,7 +130,12 @@
       "meridian": "none: converter tables (Qing Thoi Hien calendar, approximated by Beijing local mean time)",
       "evidence": {
         "level": "PLAUSIBLE_UNLOCATED",
-        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.2 VH-2 (section 4(b))"
+        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.2 VH-2 (section 4(b))",
+        "audit": {
+          "ref": "docs/engineering/calendar/CONVERTER_AUDIT_V3.md CA-7, CA-9, section 5.5",
+          "strength": "STRONG_COUNT_CAUSE_OPEN",
+          "note": "1813-1899 is NOT Beijing LMT: no fixed meridian fits (empty window); the data behave like UTC+8 with about +-20 min of new-moon scatter. 1900-1913 is the weakly supported Beijing-LMT period (CA-6)."
+        }
       },
       "provenance": [
         {
@@ -139,18 +149,6 @@
       ],
       "windows": [
         {
-          "from": "1813-04-29",
-          "to": "1813-05-29",
-          "status": "UNRESOLVED",
-          "reason": "ORACLE_NEAR_BOUNDARY_MONTH"
-        },
-        {
-          "from": "1814-05-19",
-          "to": "1814-06-17",
-          "status": "UNRESOLVED",
-          "reason": "ORACLE_NEAR_BOUNDARY_MONTH"
-        },
-        {
           "from": "1817-10-10",
           "to": "1817-11-08",
           "status": "UNRESOLVED",
@@ -161,6 +159,42 @@
           "to": "1821-01-03",
           "status": "UNRESOLVED",
           "reason": "QING_LATER_DAY_MONTH_START"
+        },
+        {
+          "from": "1849-09-16",
+          "to": "1849-10-15",
+          "status": "UNRESOLVED",
+          "reason": "QING_LATER_DAY_MONTH_START"
+        },
+        {
+          "from": "1856-11-27",
+          "to": "1856-12-26",
+          "status": "UNRESOLVED",
+          "reason": "QING_LATER_DAY_MONTH_START"
+        },
+        {
+          "from": "1880-11-02",
+          "to": "1880-12-01",
+          "status": "UNRESOLVED",
+          "reason": "QING_LATER_DAY_MONTH_START"
+        },
+        {
+          "from": "1906-04-23",
+          "to": "1906-05-22",
+          "status": "UNRESOLVED",
+          "reason": "HKO_1906_MONTH_4_CONFLICT"
+        },
+        {
+          "from": "1813-04-29",
+          "to": "1813-05-29",
+          "status": "UNRESOLVED",
+          "reason": "ORACLE_NEAR_BOUNDARY_MONTH"
+        },
+        {
+          "from": "1814-05-19",
+          "to": "1814-06-17",
+          "status": "UNRESOLVED",
+          "reason": "ORACLE_NEAR_BOUNDARY_MONTH"
         },
         {
           "from": "1822-02-22",
@@ -205,18 +239,6 @@
           "reason": "ORACLE_NEAR_BOUNDARY_MONTH"
         },
         {
-          "from": "1849-09-16",
-          "to": "1849-10-15",
-          "status": "UNRESOLVED",
-          "reason": "QING_LATER_DAY_MONTH_START"
-        },
-        {
-          "from": "1856-11-27",
-          "to": "1856-12-26",
-          "status": "UNRESOLVED",
-          "reason": "QING_LATER_DAY_MONTH_START"
-        },
-        {
           "from": "1861-11-01",
           "to": "1861-12-01",
           "status": "UNRESOLVED",
@@ -227,12 +249,6 @@
           "to": "1869-06-09",
           "status": "UNRESOLVED",
           "reason": "ORACLE_NEAR_BOUNDARY_MONTH"
-        },
-        {
-          "from": "1880-11-02",
-          "to": "1880-12-01",
-          "status": "UNRESOLVED",
-          "reason": "QING_LATER_DAY_MONTH_START"
         },
         {
           "from": "1881-11-21",
@@ -277,12 +293,6 @@
           "reason": "ORACLE_NEAR_BOUNDARY_MONTH"
         },
         {
-          "from": "1906-04-23",
-          "to": "1906-05-22",
-          "status": "UNRESOLVED",
-          "reason": "HKO_1906_MONTH_4_CONFLICT"
-        },
-        {
           "from": "1910-12-31",
           "to": "1911-01-29",
           "status": "UNRESOLVED",
@@ -300,7 +310,12 @@
       "meridian": "Beijing local mean time, 116 25 E = UT+7:45:40",
       "evidence": {
         "level": "PLAUSIBLE_UNLOCATED",
-        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-1 (sections 1, 2)"
+        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-1 (sections 1, 2)",
+        "audit": {
+          "ref": "docs/engineering/calendar/CONVERTER_AUDIT_V3.md CA-6, section 5.5",
+          "strength": "WEAK_TO_MODERATE",
+          "note": "Beijing LMT fits every 1900-1928 month start except 1925; UTC+8 is excluded only by new moons inside the 10 min margin. The Beijing-to-UTC+8 switch is bracketed only between 1920-11-10 and 1933-07-23, so the 1929 change year is not pinned by the data."
+        }
       },
       "provenance": [
         {
@@ -335,7 +350,12 @@
       "meridian": "UTC+8 (120 E)",
       "evidence": {
         "level": "PLAUSIBLE_UNLOCATED",
-        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-2a (section 2: Vietnam following China's 1929 change is not located)"
+        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-2a (section 2: Vietnam following China's 1929 change is not located)",
+        "audit": {
+          "ref": "docs/engineering/calendar/CONVERTER_AUDIT_V3.md CA-5, CA-6",
+          "strength": "MODERATE",
+          "note": "UTC+8 fits all 482 month starts of 1929-1967; the switch from Beijing LMT lies somewhere in 1920-11-10..1933-07-23."
+        }
       },
       "provenance": [
         {
@@ -359,7 +379,12 @@
       "meridian": "UTC+8 (120 E)",
       "evidence": {
         "level": "SUPPORTED",
-        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-2b (sections 2 and 3)"
+        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-2b (sections 2 and 3)",
+        "audit": {
+          "ref": "docs/engineering/calendar/CONVERTER_AUDIT_V3.md CA-5",
+          "strength": "MODERATE",
+          "note": "UTC+8 fits all 482 month starts of 1929-1967 (Beijing LMT fails 4)."
+        }
       },
       "provenance": [
         {
@@ -406,7 +431,12 @@
       "meridian": "UTC+7 (North Vietnam, Decision 121/CP)",
       "evidence": {
         "level": "SUPPORTED",
-        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-3 (section 3; the South, UTC+8, differs in the four windows)"
+        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-3 (section 3; the South, UTC+8, differs in the four windows)",
+        "audit": {
+          "ref": "docs/engineering/calendar/CONVERTER_AUDIT_V3.md CA-4",
+          "strength": "STRONG",
+          "note": "UTC+7 from 1968 is sharply pinned: the change lies between 1967-12-02 and 1968-01-29."
+        }
       },
       "provenance": [
         {
@@ -455,7 +485,12 @@
       "meridian": "UTC+7 (105 E)",
       "evidence": {
         "level": "SUPPORTED",
-        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-4 (Nhan Dan 2006, SGGP 2006, government holiday notices 2024-2026)"
+        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-4 (Nhan Dan 2006, SGGP 2006, government holiday notices 2024-2026)",
+        "audit": {
+          "ref": "docs/engineering/calendar/CONVERTER_AUDIT_V3.md CA-4",
+          "strength": "STRONG",
+          "note": "2,870 month starts in 1968-2199 fit a UTC+7 window of [6:58.8, 7:00.2)."
+        }
       },
       "provenance": [
         {

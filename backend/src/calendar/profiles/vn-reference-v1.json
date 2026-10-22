@@ -55,7 +55,12 @@
       "meridian": "Beijing local mean time, 116 25 E = UT+7:45:40",
       "evidence": {
         "level": "PLAUSIBLE_UNLOCATED",
-        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-1 (sections 1, 2)"
+        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-1 (sections 1, 2)",
+        "audit": {
+          "ref": "docs/engineering/calendar/CONVERTER_AUDIT_V3.md CA-6, section 5.5",
+          "strength": "WEAK_TO_MODERATE",
+          "note": "Beijing LMT fits every 1900-1928 month start except 1925; UTC+8 is excluded only by new moons inside the 10 min margin. The Beijing-to-UTC+8 switch is bracketed only between 1920-11-10 and 1933-07-23, so the 1929 change year is not pinned by the data."
+        }
       },
       "provenance": [
         {
@@ -90,7 +95,12 @@
       "meridian": "UTC+8 (120 E)",
       "evidence": {
         "level": "PLAUSIBLE_UNLOCATED",
-        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-2a (section 2: Vietnam following China's 1929 change is not located)"
+        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-2a (section 2: Vietnam following China's 1929 change is not located)",
+        "audit": {
+          "ref": "docs/engineering/calendar/CONVERTER_AUDIT_V3.md CA-5, CA-6",
+          "strength": "MODERATE",
+          "note": "UTC+8 fits all 482 month starts of 1929-1967; the switch from Beijing LMT lies somewhere in 1920-11-10..1933-07-23."
+        }
       },
       "provenance": [
         {
@@ -114,7 +124,12 @@
       "meridian": "UTC+8 (120 E)",
       "evidence": {
         "level": "SUPPORTED",
-        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-2b (sections 2 and 3)"
+        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-2b (sections 2 and 3)",
+        "audit": {
+          "ref": "docs/engineering/calendar/CONVERTER_AUDIT_V3.md CA-5",
+          "strength": "MODERATE",
+          "note": "UTC+8 fits all 482 month starts of 1929-1967 (Beijing LMT fails 4)."
+        }
       },
       "provenance": [
         {
@@ -161,7 +176,12 @@
       "meridian": "UTC+7 (North Vietnam, Decision 121/CP)",
       "evidence": {
         "level": "SUPPORTED",
-        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-3 (section 3; the South, UTC+8, differs in the four windows)"
+        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-3 (section 3; the South, UTC+8, differs in the four windows)",
+        "audit": {
+          "ref": "docs/engineering/calendar/CONVERTER_AUDIT_V3.md CA-4",
+          "strength": "STRONG",
+          "note": "UTC+7 from 1968 is sharply pinned: the change lies between 1967-12-02 and 1968-01-29."
+        }
       },
       "provenance": [
         {
@@ -210,7 +230,12 @@
       "meridian": "UTC+7 (105 E)",
       "evidence": {
         "level": "SUPPORTED",
-        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-4 (Nhan Dan 2006, SGGP 2006, government holiday notices 2024-2026)"
+        "doc": "docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md section 7.1 VR-4 (Nhan Dan 2006, SGGP 2006, government holiday notices 2024-2026)",
+        "audit": {
+          "ref": "docs/engineering/calendar/CONVERTER_AUDIT_V3.md CA-4",
+          "strength": "STRONG",
+          "note": "2,870 month starts in 1968-2199 fit a UTC+7 window of [6:58.8, 7:00.2)."
+        }
       },
       "provenance": [
         {

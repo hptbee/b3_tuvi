@@ -148,11 +148,21 @@ const ORACLE_PROV = { kind: 'COMPUTED_ASTRONOMY', ref: ORACLE_REF };
 const HKO_PROV = { kind: 'PUBLISHED_REFERENCE', ref: `${DOC} sections 2 and 8: Hong Kong Observatory month starts (Chinese calendar); 124 of 125 rows in 1914-1967 agree, the exception is 1925-01-24` };
 const YTLIU_PROV = { kind: 'PUBLISHED_SECONDARY', ref: `${DOC} section 2: ytliu0 rules and computation pages (Beijing mean time 1914-1928, 120 E from 1929)` };
 
+const AUDIT_DOC = 'docs/engineering/calendar/CONVERTER_AUDIT_V3.md';
+/** What the converter's own data pins, per segment (CONVERTER_AUDIT_V3.md; strength words are the audit's). */
+const AUDIT = {
+    'VR-1': { ref: `${AUDIT_DOC} CA-6, section 5.5`, strength: 'WEAK_TO_MODERATE', note: 'Beijing LMT fits every 1900-1928 month start except 1925; UTC+8 is excluded only by new moons inside the 10 min margin. The Beijing-to-UTC+8 switch is bracketed only between 1920-11-10 and 1933-07-23, so the 1929 change year is not pinned by the data.' },
+    'VR-2a': { ref: `${AUDIT_DOC} CA-5, CA-6`, strength: 'MODERATE', note: 'UTC+8 fits all 482 month starts of 1929-1967; the switch from Beijing LMT lies somewhere in 1920-11-10..1933-07-23.' },
+    'VR-2b': { ref: `${AUDIT_DOC} CA-5`, strength: 'MODERATE', note: 'UTC+8 fits all 482 month starts of 1929-1967 (Beijing LMT fails 4).' },
+    'VR-3': { ref: `${AUDIT_DOC} CA-4`, strength: 'STRONG', note: 'UTC+7 from 1968 is sharply pinned: the change lies between 1967-12-02 and 1968-01-29.' },
+    'VR-4': { ref: `${AUDIT_DOC} CA-4`, strength: 'STRONG', note: '2,870 month starts in 1968-2199 fit a UTC+7 window of [6:58.8, 7:00.2).' }
+};
+
 /** Segments shared by vn-reference (VR-n) and the 1914-2100 part of vn-historical-experimental (VH-3/VR-n). */
 function referenceSegments(prefix, ctx) {
     const mk = (id, from, to, status, reason, meridian, level, docRef, provenance, windows) => ({
         segmentId: `${prefix}${id}`, from, to, source: 'TABLE', status, reason, meridian,
-        evidence: { level, doc: docRef }, provenance, windows
+        evidence: { level, doc: docRef, audit: AUDIT[id] }, provenance, windows
     });
     const regional = ctx.northSouthSpans;
     return [
@@ -244,12 +254,12 @@ export const PROFILE_DEFINITIONS = Object.freeze([
         segments: (ctx) => {
             const s1 = { segmentId: 'VH-1', from: '1800-01-01', to: '1813-01-31', source: 'CONVERTER', status: 'SUPPORTED_WITH_CONVENTION', reason: 'PLAUSIBLE_UNLOCATED',
                 meridian: 'none: converter tables (Ho Ngoc Duc reconstruction of Van Toan / Dai Thong); no fixed meridian reproduces them',
-                evidence: { level: 'PLAUSIBLE_UNLOCATED', doc: `${DOC} section 7.2 VH-1 (section 4(a))` },
+                evidence: { level: 'PLAUSIBLE_UNLOCATED', doc: `${DOC} section 7.2 VH-1 (section 4(a))`, audit: { ref: `${AUDIT_DOC} CA-8, CA-9, CA-13`, strength: 'STRONG', note: 'Mean principal terms place the leap months (5/5 at a +2 to +5 h phase); new-moon scatter about +-30 min; no fixed meridian.' } },
                 provenance: [{ kind: 'ENGINE_CONVENTION', ref: 'solarToLunar (converter tables, delegated, not copied)' }, { kind: 'PUBLISHED_SECONDARY', ref: `${DOC} section 4: Archives VN 2024 (Van Toan to 1812), Ho Ngoc Duc histcal (same lineage)` }],
                 windows: [{ from: '1800-01-01', to: '1801-12-31', status: 'UNRESOLVED', reason: 'TAY_SON_PERIOD_CALENDAR_UNKNOWN' }, ...toWindows(ctx.nearHistoricalSpans, 'ORACLE_NEAR_BOUNDARY_MONTH', '1800-01-01', '1813-01-31')] };
             const s2 = { segmentId: 'VH-2', from: '1813-02-01', to: '1913-12-31', source: 'CONVERTER', status: 'SUPPORTED_WITH_CONVENTION', reason: 'PLAUSIBLE_UNLOCATED',
                 meridian: 'none: converter tables (Qing Thoi Hien calendar, approximated by Beijing local mean time)',
-                evidence: { level: 'PLAUSIBLE_UNLOCATED', doc: `${DOC} section 7.2 VH-2 (section 4(b))` },
+                evidence: { level: 'PLAUSIBLE_UNLOCATED', doc: `${DOC} section 7.2 VH-2 (section 4(b))`, audit: { ref: `${AUDIT_DOC} CA-7, CA-9, section 5.5`, strength: 'STRONG_COUNT_CAUSE_OPEN', note: '1813-1899 is NOT Beijing LMT: no fixed meridian fits (empty window); the data behave like UTC+8 with about +-20 min of new-moon scatter. 1900-1913 is the weakly supported Beijing-LMT period (CA-6).' } },
                 provenance: [{ kind: 'ENGINE_CONVENTION', ref: 'solarToLunar (converter tables, delegated, not copied)' }, { kind: 'PUBLISHED_SECONDARY', ref: `${DOC} section 4: Archives VN 2024, Tran Tien Binh, Maitre BEFEO 1909 (Hiep Ky = Qing method)` }],
                 windows: [
                     { from: '1906-04-23', to: '1906-05-22', status: 'UNRESOLVED', reason: 'HKO_1906_MONTH_4_CONFLICT' },
@@ -264,7 +274,9 @@ export const PROFILE_DEFINITIONS = Object.freeze([
     }
 ]);
 
-const sortWindows = (segments) => segments.map((s) => ({ ...s, windows: [...s.windows].sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0)) }));
+// Specific windows come first so the most informative reason is reported; the generic oracle near-boundary months come last.
+const rank = (w) => (w.reason === 'ORACLE_NEAR_BOUNDARY_MONTH' ? 1 : 0);
+const sortWindows = (segments) => segments.map((s) => ({ ...s, windows: [...s.windows].sort((a, b) => rank(a) - rank(b) || (a.from < b.from ? -1 : a.from > b.from ? 1 : 0)) }));
 
 /** Window inputs shared by the segmented profiles, all derived from the oracle or the converter (never typed). */
 function segmentContext() {
