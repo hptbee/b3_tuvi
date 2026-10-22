@@ -79,9 +79,23 @@ describe('birth input and result flow', () => {
   it('keeps loading/error/retry recoverable without retaining a previous chart', async () => {
     fetch.mockResolvedValueOnce({ ok: false, json: async () => ({ error: 'Service unavailable' }) });
     start('/la-so?day=1&month=1&year=1990');
-    expect(await screen.findByRole('alert')).toHaveTextContent('Service unavailable');
+    // Server error text is never echoed; the page shows local wording.
+    expect(await screen.findByRole('alert')).toHaveTextContent('Chưa tải được thông tin. Vui lòng thử lại.');
+    expect(document.body.textContent).not.toContain('Service unavailable');
     await userEvent.click(screen.getByRole('button', { name: 'Thử lại' }));
     await screen.findByTestId('rendered-chart');
     expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ['bounded Vietnamese validation details', { ok: false, status: 400, json: async () => ({ error: 'Bad', details: ['Năm phải từ 1200 đến 2199'] }) }, 'Năm phải từ 1200 đến 2199.', 'Bad'],
+    ['a rate limit', { ok: false, status: 429, headers: { get: () => '30' }, json: async () => ({ error: 'Too many' }) }, 'Vui lòng chờ 30 giây', 'Too many'],
+    ['a non-JSON gateway page', { ok: false, status: 502, json: async () => { throw new SyntaxError('Unexpected token <'); } }, 'Chưa tải được thông tin', 'Unexpected token'],
+    ['an English server error', { ok: false, status: 500, json: async () => ({ error: 'Internal Server Error', details: 'x' }) }, 'Chưa tải được thông tin', 'Internal Server Error']
+  ])('explains %s in Vietnamese without raw server text', async (_, response, shown, hidden) => {
+    fetch.mockResolvedValueOnce(response);
+    start('/la-so?day=1&month=1&year=1990');
+    expect(await screen.findByRole('alert')).toHaveTextContent(shown);
+    expect(document.body.textContent).not.toContain(hidden);
   });
 });

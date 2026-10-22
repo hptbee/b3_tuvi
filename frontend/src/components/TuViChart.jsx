@@ -1,13 +1,15 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import PalaceBox from './PalaceBox';
 import PalaceDetails from './PalaceDetails';
 import CenterInfo from './CenterInfo';
-import { mapChart, palaceTitle } from '../tuvi/chartModel';
+import ChartOverview from './ChartOverview';
+import { POSITIONS, mapChart, palaceTitle } from '../tuvi/chartModel';
 import './Chart.css';
 
 // Traditional grid order: Tị Ngọ Mùi Thân / Thìn · Dậu / Mão · Tuất / Dần Sửu Tí Hợi.
 const GRID = [6, 7, 8, 9, 5, 'center', 10, 4, 11, 3, 2, 1, 12];
 const NAV_ORDER = [6, 7, 8, 9, 5, 10, 4, 11, 3, 2, 1, 12];
+const NO_OVERLAYS = [];
 
 function relationRoles(relations) {
     if (!relations) return {};
@@ -43,6 +45,29 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
         return () => { document.body.style.overflow = previous; };
     }, [isOpen]);
 
+    const select = useCallback((palaceId, starKey = null) => {
+        trigger.current = document.activeElement;
+        setSelection({ chart, palaceId, starKey });
+        setOpen(true);
+    }, [chart]);
+    // Per-palace display hints are memoized so memo(PalaceBox) skips palaces whose
+    // display did not change (e.g. selecting one palace without relations).
+    const tuHoaByPalace = useMemo(() => Object.fromEntries(POSITIONS.filter(position => chart?.palaces[position]).map(position => [position,
+        Object.fromEntries(chart.palaces[position].stars.filter(star => star.tuHoa?.samePalace)
+            .map(star => [star.tuHoa.sourceStarId || star.tuHoa.sourceName, star.tuHoaShort]))])), [chart]);
+    const overlaysByPalace = useMemo(() => {
+        const map = {};
+        (analysis?.overlays || []).forEach(overlay => { (map[overlay.palaceId] ||= []).push(overlay); });
+        return map;
+    }, [analysis]);
+    const formationPalaces = useMemo(() => new Set(formation?.palaceIds || []), [formation]);
+    const formationStarsByPalace = useMemo(() => Object.fromEntries([...formationPalaces].map(position => [position,
+        // Match by id, or by name for older responses without normalized star ids.
+        new Set((formation.placements || []).filter(row => row.palaces?.includes(position)).flatMap(row => [row.starId, row.star]).filter(Boolean))])),
+    [formation, formationPalaces]);
+    const relations = current ? analysis?.relations?.[current.palaceId] : null;
+    const roles = useMemo(() => relationRoles(relations), [relations]);
+
     if (!chart) return null;
     const { palaces } = chart;
     const available = NAV_ORDER.filter(position => palaces[position]);
@@ -51,25 +76,11 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
         const index = available.indexOf(focusPosition);
         setFocusedPosition(available[(index + offset + available.length) % available.length]);
     };
-    const select = (palaceId, starKey = null) => {
-        trigger.current = document.activeElement;
-        setSelection({ chart, palaceId, starKey });
-        setOpen(true);
-    };
     const closeInfo = () => {
         dialog.current?.close();
         setOpen(false);
         if (trigger.current?.isConnected) trigger.current.focus();
     };
-    const roles = relationRoles(current && analysis?.relations?.[current.palaceId]);
-    const formationPalaces = new Set(formation?.palaceIds || []);
-    const formationStars = position => {
-        if (!formationPalaces.has(position)) return null;
-        // Match by id, or by name for older responses without normalized star ids.
-        return new Set((formation.placements || []).filter(row => row.palaces?.includes(position)).flatMap(row => [row.starId, row.star]).filter(Boolean));
-    };
-    const tuHoaBySource = position => Object.fromEntries(palaces[position].stars
-        .filter(star => star.tuHoa?.samePalace).map(star => [star.tuHoa.sourceStarId || star.tuHoa.sourceName, star.tuHoaShort]));
     const selectedPalace = current && palaces[current.palaceId];
 
     return (
@@ -91,7 +102,9 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
             <details className="chart-legend"><summary>Ký hiệu trên lá số</summary><p>Chính tinh được in đậm; các sao phụ nằm ở hai cột bên dưới. Ký hiệu độ sáng giữ nguyên theo dữ liệu: M — Miếu, V — Vượng, Đ — Đắc, B — Bình, H — Hãm. Không có ký hiệu không đồng nghĩa với một mức độ sáng cụ thể.</p><p>Tuần và Triệt được ghi trong từng cung có dữ liệu tương ứng. Số bên cạnh tên cung là nhãn Đại hạn nguyên cục, không phải luận vận hạn đã duyệt. Nhãn nhỏ Lộc, Quyền, Khoa, Kỵ đặt cạnh sao gốc của Tứ Hóa trong cùng cung. Khi chọn một cung, các cung Tam hợp (viền liền), Xung chiếu (viền gạch) và Giáp (viền chấm) được ghi nhãn. ĐH, TH, T.Đức, N.Đức là vị trí theo công cụ đối chiếu thời gian bạn đã chọn. Màu sắc chỉ giúp phân biệt sao.</p></details>
             {(selectedPalace || formation) && <div className="chart-highlight-status" role="status">
                 {selectedPalace && !isOpen && <p>Đang chọn cung <strong>{palaceTitle(selectedPalace)}</strong>{analysis?.relations?.[current.palaceId] ? ' — tam hợp, xung chiếu và giáp được đánh dấu trên lá số.' : '.'}
-                    {' '}<button type="button" className="text-button" onClick={() => { const id = current.palaceId; setSelection(null); document.querySelector(`.tuvi-chart [data-position="${id}"] .cung-name-group`)?.focus(); }}>Bỏ chọn cung</button></p>}
+                    {' '}<button type="button" className="text-button" onClick={() => { const id = current.palaceId; setSelection(null); const target = document.querySelector(`.tuvi-chart [data-position="${id}"] .cung-name-group`);
+                        // In single-palace reading the selected palace may be hidden; fall back to the visible one.
+                        (target?.getClientRects().length ? target : document.querySelector('.tuvi-chart .palace-box.is-focused .cung-name-group') || target)?.focus(); }}>Bỏ chọn cung</button></p>}
                 {formation && <p>Đang đánh dấu cách cục <strong>{formation.name}</strong> trên lá số.{' '}
                     {onClearFormation && <button type="button" className="text-button" onClick={() => { onClearFormation(); document.getElementById('cach-cuc-heading')?.focus(); }}>Bỏ đánh dấu</button>}</p>}
             </div>}
@@ -118,6 +131,8 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
                 </dialog>
             )}
 
+            {mode === 'focused' && <ChartOverview palaces={palaces} focusPosition={focusPosition} onFocus={setFocusedPosition}
+                overlaysByPalace={overlaysByPalace} formationPalaces={formationPalaces} roles={roles} anchorName={selectedPalace ? palaceTitle(selectedPalace) : ''} />}
             <div className={`grid-container${mode === 'focused' ? ' chart-focused' : ''}`}>
                 {GRID.map(position => position === 'center'
                     ? <div key="center" className="center-wrapper"><CenterInfo lunarInfo={lunarInfo} tuviInfo={tuviInfo} userInfo={userInfo} chart={chart} /></div>
@@ -126,10 +141,10 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
                         focused={position === focusPosition}
                         selected={current?.palaceId === position}
                         selectedStar={current?.palaceId === position ? current.starKey : null}
-                        overlays={(analysis?.overlays || []).filter(overlay => overlay.palaceId === position)}
+                        overlays={overlaysByPalace[position] || NO_OVERLAYS}
                         relation={roles[position] || null}
-                        formationStars={formationStars(position)}
-                        tuHoaBySource={palaces[position] ? tuHoaBySource(position) : null} />)}
+                        formationStars={formationStarsByPalace[position] || null}
+                        tuHoaBySource={tuHoaByPalace[position] || null} />)}
             </div>
         </div>
     );
