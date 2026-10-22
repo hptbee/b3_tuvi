@@ -95,6 +95,232 @@ export function boxAtBranch(boxes, branchIndex) {
 
 const SIX_ADVERSE = ['Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh', 'Địa Không', 'Địa Kiếp'];
 const KHONG_KIEP = ['Địa Không', 'Địa Kiếp'];
+const FOUR_SAT = ['Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh'];
+const SIX_AND_HAO = [...SIX_ADVERSE, 'Đại Hao', 'Tiểu Hao'];
+export const MAIN_STARS = ['Tử Vi', 'Thiên Cơ', 'Thái Dương', 'Vũ Khúc', 'Thiên Đồng', 'Liêm Trinh', 'Thiên Phủ',
+    'Thái Âm', 'Tham Lang', 'Cự Môn', 'Thiên Tướng', 'Thiên Lương', 'Thất Sát', 'Phá Quân'];
+const TOMB = ['Thìn', 'Tuất', 'Sửu', 'Mùi'];
+
+// ---------------------------------------------------------------------------------------------
+// CO-1 (fail-closed co-host rule; rule statement only: EVALUATION.md §2). The clause tables below
+// are this oracle's own reading of the J2 Tài Bạch section (L634–L661) and of the Điền Trạch
+// entries that can co-host DE-P2-07 at Thân (L776, L780–L787). L662/L788 (Đẩu Quân) are
+// time-dependent and out of scope, as in the packet. Thất Sát and Hữu Bật (Điền Trạch) have no entry.
+//
+// Verdict classes (this oracle's own coding of each clause outcome):
+//   F favourable (gains, rich, prosper; a manner of earning such as with toil is still F)
+//   D delayed (poor or hard first, good later; late prosperity)
+//   M unstable (success and failure, comes and goes, advances and retreats, sudden gain and loss)
+//   N unfavourable (not prosperous, not gathering, poverty, scraping by, loss)
+//   K keeps or has the ancestral estate (Điền Trạch only)
+// Clause fields:
+//   kind   opening (applies only when no pair sub-clause of the entry governs) | pair (governs its
+//          own pair; `with` must all co-host) | tail (entry-wide)
+//   any    trigger star set (any member in the host palace)
+//   branches  opening keyed to these branches; contrast = the weak-seat clause that follows a
+//          branch-keyed opening: it can only apply at the other seats, and whether it does needs a
+//          brightness grade, so it is UNRESOLVED there
+//   bright brightness-keyed trigger (UNRESOLVED when its star set is present; labels never read)
+//   hoaMember  Kỵ is a member of the trigger set; Hóa labels are never read, so without a
+//          determinate member present the clause is UNRESOLVED (never read as false)
+//   hoaKeyed   the whole trigger needs a Tứ Hóa state (UNRESOLVED when its star set is present)
+//   solo   scoped to a solo host: not met when a main star co-hosts
+//   auspicious / nonChart  trigger uses the undefined auspicious set or a non-chart condition: not evaluated
+// ---------------------------------------------------------------------------------------------
+const TB = 'tai_bach', DT = 'dien_trach';
+export const CO1_ENTRIES = {
+    [TB]: {
+        'Tử Vi': [
+            { line: 634, kind: 'opening', verdict: 'F' },
+            { line: 634, kind: 'tail', any: SIX_ADVERSE, verdict: 'N' },
+            { line: 634, kind: 'pair', with: ['Phá Quân'], verdict: 'D' },
+            { line: 634, kind: 'pair', with: ['Thiên Tướng'], verdict: 'F' },
+            { line: 635, kind: 'pair', with: ['Thiên Phủ'], verdict: 'F' },
+            { line: 635, kind: 'tail', any: ['Tả Phù', 'Hữu Bật'], verdict: 'F' },
+            { line: 635, kind: 'pair', with: ['Thất Sát'], auspicious: true, verdict: 'F' }],
+        'Thiên Cơ': [
+            { line: 636, kind: 'opening', verdict: 'F' },
+            { line: 636, kind: 'pair', with: ['Cự Môn'], verdict: 'F' },
+            { line: 636, kind: 'pair', with: ['Thiên Lương'], verdict: 'F' },
+            { line: 636, kind: 'pair', with: ['Thái Âm'], bright: true, verdict: 'M' },
+            { line: 636, kind: 'tail', any: SIX_ADVERSE, verdict: 'M' }],
+        'Thái Dương': [
+            { line: 637, kind: 'opening', bright: true, verdict: 'F' },
+            { line: 637, kind: 'opening', bright: true, verdict: 'N' },
+            { line: 637, kind: 'pair', with: ['Thái Âm'], auspicious: true, verdict: 'F' },
+            { line: 637, kind: 'pair', with: ['Lộc Tồn'], verdict: 'F' },
+            { line: 637, kind: 'pair', with: ['Cự Môn'], verdict: 'M' }],
+        'Vũ Khúc': [
+            { line: 638, kind: 'opening', verdict: 'F' },
+            { line: 638, kind: 'opening', hoaKeyed: true, verdict: 'F' },
+            { line: 638, kind: 'opening', auspicious: true, verdict: 'F' },
+            { line: 638, kind: 'pair', with: ['Phá Quân'], verdict: 'M', note: 'restates the DE-P2-04 verdict and adds a delayed tail' },
+            { line: 638, kind: 'pair', with: ['Thiên Tướng'], verdict: 'F' },
+            { line: 638, kind: 'opening', auspicious: true, verdict: 'F', note: 'meeting the noble (two chars): undefined set' },
+            { line: 639, kind: 'pair', with: ['Thất Sát'], verdict: 'F' },
+            { line: 639, kind: 'pair', with: ['Tham Lang'], verdict: 'D' },
+            { line: 639, kind: 'tail', any: FOUR_SAT, verdict: 'N', note: 'the following fear of Không Vong is not modelled (zone undefined)' }],
+        'Thiên Đồng': [
+            { line: 640, kind: 'opening', verdict: 'D' },
+            { line: 640, kind: 'pair', with: ['Cự Môn'], verdict: 'M' },
+            { line: 640, kind: 'pair', with: ['Thiên Lương'], verdict: 'F' },
+            { line: 640, kind: 'tail', any: SIX_ADVERSE, verdict: 'F' }],
+        'Liêm Trinh': [
+            { line: 641, kind: 'opening', branches: ['Dần', 'Thân'], verdict: 'F' },
+            { line: 641, kind: 'opening', contrast: ['Dần', 'Thân'], bright: true, verdict: 'D' },
+            { line: 641, kind: 'pair', with: ['Tham Lang'], verdict: 'M' },
+            { line: 641, kind: 'pair', with: ['Tham Lang'], any: ['Kình Dương', 'Hỏa Tinh'], verdict: 'F' },
+            { line: 642, kind: 'pair', with: ['Thất Sát'], verdict: 'F' },
+            { line: 642, kind: 'pair', with: ['Thiên Tướng'], verdict: 'F' },
+            { line: 642, kind: 'tail', any: ['Đại Hao', 'Tiểu Hao', 'Địa Kiếp', 'Địa Không'], verdict: 'N' }],
+        'Thiên Phủ': [
+            { line: 643, kind: 'opening', verdict: 'F' },
+            { line: 643, kind: 'tail', any: SIX_ADVERSE, verdict: 'M' },
+            { line: 643, kind: 'pair', with: ['Tử Vi'], verdict: 'F' },
+            { line: 643, kind: 'pair', with: ['Liêm Trinh'], hoaKeyed: true, verdict: 'F' },
+            { line: 643, kind: 'pair', with: ['Vũ Khúc'], hoaKeyed: true, verdict: 'F' }],
+        'Thái Âm': [
+            { line: 644, kind: 'opening', bright: true, verdict: 'F' },
+            { line: 644, kind: 'opening', bright: true, verdict: 'M' },
+            { line: 644, kind: 'pair', with: ['Thái Dương'], verdict: 'D' },
+            { line: 644, kind: 'pair', with: ['Thiên Cơ'], verdict: 'F' },
+            { line: 644, kind: 'pair', with: ['Thiên Đồng'], verdict: 'F' },
+            { line: 644, kind: 'pair', with: ['Lộc Tồn'], any: ['Tả Phù', 'Hữu Bật'], verdict: 'F' }],
+        'Tham Lang': [
+            { line: 645, kind: 'opening', bright: true, verdict: 'F' },
+            { line: 645, kind: 'opening', bright: true, verdict: 'N' },
+            { line: 645, kind: 'pair', with: ['Tử Vi'], verdict: 'F' },
+            { line: 645, kind: 'tail', any: ['Hỏa Tinh'], verdict: 'D', note: 'success and failure first, sudden rise later' }],
+        'Cự Môn': [
+            { line: 646, kind: 'opening', verdict: 'F' },
+            { line: 646, kind: 'opening', nonChart: true, verdict: 'M', note: 'keyed to a temperament, not a chart fact' },
+            { line: 647, kind: 'pair', with: ['Thái Dương'], bright: true, verdict: 'F' },
+            { line: 647, kind: 'pair', with: ['Thiên Cơ'], verdict: 'F' },
+            { line: 647, kind: 'pair', with: ['Thiên Đồng'], verdict: 'F' },
+            { line: 647, kind: 'tail', nonChart: true, verdict: 'F' },
+            { line: 647, kind: 'tail', any: SIX_ADVERSE, verdict: 'N' }],
+        'Thiên Tướng': [
+            { line: 648, kind: 'opening', verdict: 'F' },
+            { line: 648, kind: 'pair', with: ['Tử Vi'], verdict: 'F' },
+            { line: 648, kind: 'pair', with: ['Vũ Khúc'], any: FOUR_SAT, verdict: 'F' },
+            { line: 648, kind: 'pair', with: ['Liêm Trinh'], verdict: 'F' },
+            { line: 648, kind: 'tail', any: SIX_AND_HAO, hoaMember: true, verdict: 'M' }],
+        'Thiên Lương': [
+            { line: 649, kind: 'opening', verdict: 'F' },
+            { line: 649, kind: 'opening', bright: true, verdict: 'F' },
+            { line: 649, kind: 'opening', bright: true, verdict: 'N' },
+            { line: 649, kind: 'pair', with: ['Thiên Đồng'], verdict: 'F' },
+            { line: 650, kind: 'pair', with: ['Thiên Cơ'], verdict: 'N' },
+            { line: 650, kind: 'tail', any: SIX_ADVERSE, verdict: 'D' }],
+        'Phá Quân': [
+            { line: 651, kind: 'opening', branches: ['Tý', 'Ngọ', 'Thìn', 'Tuất'], verdict: 'F' },
+            { line: 651, kind: 'opening', contrast: ['Tý', 'Ngọ', 'Thìn', 'Tuất'], bright: true, verdict: 'N' },
+            { line: 652, kind: 'pair', with: ['Vũ Khúc'], verdict: 'M' },
+            { line: 652, kind: 'pair', with: ['Tử Vi'], verdict: 'D' },
+            { line: 652, kind: 'pair', with: ['Liêm Trinh'], verdict: 'D' },
+            { line: 652, kind: 'tail', any: KHONG_KIEP, verdict: 'N' }],
+        'Văn Xương': [
+            { line: 653, kind: 'opening', verdict: 'F' },
+            { line: 653, kind: 'opening', auspicious: true, verdict: 'F' },
+            { line: 653, kind: 'pair', with: ['Cự Môn'], verdict: 'F' },
+            { line: 653, kind: 'tail', bright: true, any: ['Đà La', 'Hỏa Tinh', 'Linh Tinh', 'Địa Không'], verdict: 'N',
+                note: 'weak seat plus Đà/Hỏa/Linh/Không; the char before them is not a star name and is not read as Kình' }],
+        'Văn Khúc': [
+            { line: 654, kind: 'opening', bright: true, verdict: 'F' },
+            { line: 654, kind: 'opening', auspicious: true, verdict: 'F' },
+            { line: 654, kind: 'tail', any: SIX_ADVERSE, hoaMember: true, verdict: 'M', note: 'the char pair after the six is read, fail-closed, as naming Kỵ' }],
+        'Tả Phù': [
+            { line: 655, kind: 'opening', verdict: 'F' },
+            { line: 655, kind: 'opening', auspicious: true, verdict: 'F' },
+            { line: 655, kind: 'tail', any: SIX_AND_HAO, hoaMember: true, verdict: 'M' }],
+        'Lộc Tồn': [
+            { line: 656, kind: 'opening', verdict: 'F' },
+            { line: 656, kind: 'opening', auspicious: true, verdict: 'F' },
+            { line: 656, kind: 'tail', any: SIX_AND_HAO, hoaMember: true, verdict: 'D' }],
+        'Kình Dương': [
+            { line: 657, kind: 'opening', branches: TOMB, verdict: 'F' },
+            { line: 657, kind: 'opening', contrast: TOMB, bright: true, verdict: 'N' }],
+        'Đà La': [
+            { line: 658, kind: 'opening', verdict: 'F' },
+            { line: 658, kind: 'opening', bright: true, verdict: 'N' },
+            { line: 658, kind: 'tail', any: KHONG_KIEP, verdict: 'M' }],
+        'Hỏa Tinh': [
+            { line: 659, kind: 'opening', solo: true, verdict: 'M' },
+            { line: 659, kind: 'opening', bright: true, verdict: 'N', note: 'read unscoped by the solo clause (fail-closed)' },
+            { line: 659, kind: 'opening', auspicious: true, verdict: 'F' }],
+        'Linh Tinh': [
+            { line: 660, kind: 'opening', solo: true, bright: true, verdict: 'F' },
+            { line: 660, kind: 'opening', bright: true, verdict: 'N', note: 'read unscoped by the solo clause (fail-closed)' }],
+        'Thiên Khôi': [{ line: 661, kind: 'opening', verdict: 'F' }]
+    },
+    [DT]: {
+        'Cự Môn': [
+            { line: 776, kind: 'opening', bright: true, verdict: 'F' },
+            { line: 776, kind: 'opening', bright: true, verdict: 'N' },
+            { line: 776, kind: 'pair', with: ['Thái Dương'], verdict: 'D' },
+            { line: 776, kind: 'tail', any: SIX_ADVERSE, verdict: 'N' }],
+        'Văn Xương': [
+            { line: 780, kind: 'opening', auspicious: true, verdict: 'F' },
+            { line: 780, kind: 'tail', any: SIX_ADVERSE, verdict: 'N' }],
+        'Văn Khúc': [
+            { line: 781, kind: 'opening', bright: true, verdict: 'K' },
+            { line: 781, kind: 'opening', auspicious: true, verdict: 'F' },
+            { line: 781, kind: 'tail', any: SIX_ADVERSE, verdict: 'M' }],
+        'Tả Phù': [
+            { line: 782, kind: 'opening', verdict: 'K' },
+            { line: 782, kind: 'tail', any: SIX_ADVERSE, verdict: 'N' },
+            { line: 782, kind: 'opening', auspicious: true, verdict: 'F' }],
+        'Lộc Tồn': [
+            { line: 783, kind: 'opening', verdict: 'F' },
+            { line: 783, kind: 'opening', auspicious: true, verdict: 'K' },
+            { line: 783, kind: 'tail', any: SIX_ADVERSE, verdict: 'N' }],
+        'Kình Dương': [{ line: 784, kind: 'opening', verdict: 'N' }],
+        'Đà La': [{ line: 785, kind: 'opening', verdict: 'N' }, { line: 785, kind: 'tail', any: KHONG_KIEP, verdict: 'N' }],
+        'Hỏa Tinh': [{ line: 786, kind: 'opening', solo: true, verdict: 'N' }, { line: 786, kind: 'tail', any: KHONG_KIEP, verdict: 'N' }],
+        'Linh Tinh': [{ line: 787, kind: 'opening', verdict: 'N' }, { line: 787, kind: 'tail', any: KHONG_KIEP, verdict: 'N' }]
+    }
+};
+// Tả Phù and Hữu Bật share one Tài Bạch entry (L655); Thiên Khôi and Thiên Việt share L661.
+CO1_ENTRIES[TB]['Hữu Bật'] = CO1_ENTRIES[TB]['Tả Phù'];
+CO1_ENTRIES[TB]['Thiên Việt'] = CO1_ENTRIES[TB]['Thiên Khôi'];
+
+const CO1_NOTE = 'own tail (as the E-1/B3-ADJ-v1-016 reading) plus CO-1 over this oracle\'s co-host clause table CO1_ENTRIES; UNRESOLVED for brightness- or Hóa-keyed triggers';
+
+// Which verdict classes run against each prepared candidate's own verdict.
+const AGAINST = { F: ['D', 'M', 'N'], M: ['F'], DT07: ['N', 'K'] };
+
+// Pure: CO-1 reasons for one host palace. `own` is the star whose entry the candidate clause sits in.
+export function co1Reasons(host, palace, own, verdictClass) {
+    const against = AGAINST[verdictClass];
+    const branch = BRANCHES[host.branchIndex];
+    const reasons = { exclusion: [], unresolved: [] };
+    const entries = CO1_ENTRIES[palace];
+    for (const star of [...host.stars].sort()) {
+        if (star === own || !entries[star]) continue;
+        const clauses = entries[star];
+        const governing = clauses.some(c => c.kind === 'pair' && c.with.every(s => host.stars.has(s)));
+        const mainCoHost = [...host.stars].some(s => s !== star && MAIN_STARS.includes(s));
+        for (const c of clauses) {
+            if (c.auspicious || c.nonChart || !against.includes(c.verdict)) continue;
+            if (c.kind === 'pair' && !c.with.every(s => host.stars.has(s))) continue;
+            if (c.kind === 'opening' && governing) continue;
+            if (c.solo && mainCoHost) continue;
+            if (c.branches && !c.branches.includes(branch)) continue;
+            if (c.contrast && c.contrast.includes(branch)) continue;
+            let determinate = !c.bright && !c.hoaKeyed && !c.contrast;
+            if (c.any) {
+                // Tứ Hóa is a blocked operand: like a brightness label, a Hóa label in the box is never
+                // read. A trigger with a Kỵ member is therefore unresolved whenever its entry star
+                // co-hosts and no determinate member fires.
+                const hit = c.any.some(s => host.stars.has(s));
+                if (!hit && !c.hoaMember) continue;
+                if (!hit) determinate = false;
+            }
+            reasons[determinate ? 'exclusion' : 'unresolved'].push(`co1_${determinate ? 'exclusion' : 'unresolved'}:J2:${c.line}:${star}:${c.verdict}`);
+        }
+    }
+    return reasons;
+}
 
 export const LOCATORS = {
     'DE-P2-01': [{ file: 'J2', line: 641, role: 'primary' }, { file: 'J2', line: 642, role: 'tail' }],
@@ -119,33 +345,43 @@ export const CANDIDATES = {
             packet_with_thien_khong: { host: ['Đại Hao', 'Tiểu Hao', 'Địa Kiếp', 'Địa Không', 'Thiên Không'],
                 note: 'packet exclusion as prepared in CANDIDATES.json (Hao read as Đại and Tiểu Hao; the two-char name read as both Địa Không and Thiên Không)' },
             without_thien_khong: { host: ['Đại Hao', 'Tiểu Hao', 'Địa Kiếp', 'Địa Không'],
-                note: 'Thiên Không dropped, following the zone record B3-ADJ-v1-016 that rejects Thiên Không for Không tails; the two-char name read as Địa Không only' }
+                note: 'Thiên Không dropped, following the zone record B3-ADJ-v1-016 that rejects Thiên Không for Không tails; the two-char name read as Địa Không only' },
+            co1_fail_closed: { host: ['Đại Hao', 'Tiểu Hao', 'Địa Kiếp', 'Địa Không'], co1: true, note: CO1_NOTE }
         },
+        co1: { ownEntry: 'Liêm Trinh', verdictClass: 'F' },
         packetReading: 'packet_with_thien_khong'
     },
     'DE-P2-02': {
         palace: 'tai_bach', hostStars: ['Phá Quân'], branches: ['Tý', 'Ngọ'],
         source: 'J2:651 Phá Quân entry keys Tý/Ngọ; J2:652 entry end adds Không/Kiếp with an opposite-direction outcome',
-        readings: { packet_host_exclusion: { host: KHONG_KIEP, note: 'entry-end Không/Kiếp clause as a host-palace exclusion' } },
+        readings: { packet_host_exclusion: { host: KHONG_KIEP, note: 'entry-end Không/Kiếp clause as a host-palace exclusion' },
+            co1_fail_closed: { host: KHONG_KIEP, co1: true, note: CO1_NOTE } },
+        co1: { ownEntry: 'Phá Quân', verdictClass: 'F' },
         packetReading: 'packet_host_exclusion'
     },
     'DE-P2-03': {
         palace: 'tai_bach', hostStars: ['Phá Quân'], branches: ['Thìn', 'Tuất'],
         source: 'J2:651 Phá Quân entry keys Thìn/Tuất (the text names them its own strong seats; no brightness table is read); J2:652 entry end as for DE-P2-02',
-        readings: { packet_host_exclusion: { host: KHONG_KIEP, note: 'entry-end Không/Kiếp clause as a host-palace exclusion' } },
+        readings: { packet_host_exclusion: { host: KHONG_KIEP, note: 'entry-end Không/Kiếp clause as a host-palace exclusion' },
+            co1_fail_closed: { host: KHONG_KIEP, co1: true, note: CO1_NOTE } },
+        co1: { ownEntry: 'Phá Quân', verdictClass: 'F' },
         packetReading: 'packet_host_exclusion'
     },
     'DE-P2-04': {
         palace: 'tai_bach', hostStars: ['Phá Quân', 'Vũ Khúc'], branches: ['Tỵ', 'Hợi'],
         source: 'J2:652 Vũ Khúc co-host clause of the Phá Quân entry keys Tỵ/Hợi; the Không/Kiếp entry end is recorded by the packet as same-direction (no exclusion), counted as tailHits only',
-        readings: { packet_no_exclusion: { host: [], note: 'no exclusion; the source branch key Tỵ/Hợi is applied literally (the packet tree has none)' } },
+        readings: { packet_no_exclusion: { host: [], note: 'no exclusion; the source branch key Tỵ/Hợi is applied literally (the packet tree has none)' },
+            co1_fail_closed: { host: [], co1: true, note: CO1_NOTE } },
+        co1: { ownEntry: 'Phá Quân', verdictClass: 'M' },
         tail: KHONG_KIEP,
         packetReading: 'packet_no_exclusion'
     },
     'DE-P2-05': {
         palace: 'tai_bach', hostStars: ['Kình Dương'], branches: ['Thìn', 'Tuất', 'Sửu', 'Mùi'],
         source: 'J2:657 Kình Dương entry keys the four tomb branches; the following clause covers the other branches only',
-        readings: { packet_no_exclusion: { host: [], note: 'no exclusion' } },
+        readings: { packet_no_exclusion: { host: [], note: 'no exclusion' },
+            co1_fail_closed: { host: [], co1: true, note: CO1_NOTE } },
+        co1: { ownEntry: 'Kình Dương', verdictClass: 'F' },
         packetReading: 'packet_no_exclusion'
     },
     'DE-P2-06': {
@@ -159,8 +395,10 @@ export const CANDIDATES = {
         source: 'J2:768 same entry, Cự Môn co-host clause at Thân; ERRATA E-1 makes the entry end opposite-direction, so the six-star exclusion applies fail-closed',
         readings: {
             packet_original_no_exclusion: { host: [], note: 'packet as first recorded (tail labelled same-direction); superseded by E-1, kept for comparison' },
-            errata_e1_six_adverse_fail_closed: { host: SIX_ADVERSE, note: 'ERRATA E-1 (binding): six adverse stars in the host palace, brightness ignored (fail-closed)' }
+            errata_e1_six_adverse_fail_closed: { host: SIX_ADVERSE, note: 'ERRATA E-1 (binding): six adverse stars in the host palace, brightness ignored (fail-closed)' },
+            co1_fail_closed: { host: SIX_ADVERSE, co1: true, note: CO1_NOTE }
         },
+        co1: { ownEntry: 'Thái Dương', verdictClass: 'DT07' },
         packetReading: 'packet_original_no_exclusion'
     },
     'DE-P2-09': {
@@ -179,7 +417,10 @@ export const CANDIDATE_IDS = Object.keys(CANDIDATES);
 // Readings that form the "host" and "flank" union of the packet / errata headline.
 export const UNION_SELECTIONS = {
     host: { 'DE-P2-01': 'packet_with_thien_khong', 'DE-P2-07': 'errata_e1_six_adverse_fail_closed', 'DE-P2-09': 'host_e2' },
-    flank: { 'DE-P2-01': 'packet_with_thien_khong', 'DE-P2-07': 'errata_e1_six_adverse_fail_closed', 'DE-P2-09': 'flank_e2' }
+    flank: { 'DE-P2-01': 'packet_with_thien_khong', 'DE-P2-07': 'errata_e1_six_adverse_fail_closed', 'DE-P2-09': 'flank_e2' },
+    // Revision 2 (CO-1): the six prepared candidates under CO-1; DE-P2-06 and DE-P2-09 abstain (null = left out).
+    co1: { 'DE-P2-01': 'co1_fail_closed', 'DE-P2-02': 'co1_fail_closed', 'DE-P2-03': 'co1_fail_closed', 'DE-P2-04': 'co1_fail_closed',
+        'DE-P2-05': 'co1_fail_closed', 'DE-P2-06': null, 'DE-P2-07': 'co1_fail_closed', 'DE-P2-09': null }
 };
 
 // Pure: evaluate one candidate under one reading on raw boxes.
@@ -203,7 +444,15 @@ export function evaluateCandidate(boxes, candidateId, readingId) {
         if ((before.stars.has(a) && after.stars.has(b)) || (before.stars.has(b) && after.stars.has(a)))
             reasons.push(`flank_split:${a}|${b}`);
     }
-    const out = { ...base, outcome: reasons.length ? 'EXCLUDED' : 'POSITIVE', reasons };
+    let outcome = reasons.length ? 'EXCLUDED' : 'POSITIVE';
+    if (reading.co1) {
+        // Precedence: a determinate exclusion (own tail or CO-1) wins; otherwise any unresolved
+        // brightness- or Hóa-keyed trigger withholds the chart as UNRESOLVED.
+        const co = co1Reasons(host, spec.palace, spec.co1.ownEntry, spec.co1.verdictClass);
+        reasons.push(...co.exclusion, ...co.unresolved);
+        outcome = reasons.some(r => !r.startsWith('co1_unresolved:')) ? 'EXCLUDED' : co.unresolved.length ? 'UNRESOLVED' : 'POSITIVE';
+    }
+    const out = { ...base, outcome, reasons };
     if (spec.tail) out.tailHit = spec.tail.some(star => host.stars.has(star));
     return out;
 }
@@ -262,6 +511,7 @@ export function lineSha256(fileKey, line) {
 function countReading(c, candidateId, readingId) {
     const counts = { positives: 0, exclusionHits: 0, net: 0, overlapWithEligible: 0, gain: 0, rawGain: 0 };
     if (CANDIDATES[candidateId].tail) counts.tailHits = 0;
+    if (CANDIDATES[candidateId].readings[readingId].co1) counts.unresolved = 0;
     const gainSet = [];
     c.charts.forEach((boxes, i) => {
         const r = evaluateCandidate(boxes, candidateId, readingId);
@@ -270,6 +520,7 @@ function countReading(c, candidateId, readingId) {
         if (!c.eligible[i]) counts.rawGain++;
         if (r.tailHit) counts.tailHits++;
         if (r.outcome === 'EXCLUDED') { counts.exclusionHits++; return; }
+        if (r.outcome === 'UNRESOLVED') { counts.unresolved++; return; }
         counts.net++;
         if (c.eligible[i]) counts.overlapWithEligible++;
         else { counts.gain++; gainSet.push(i); }
@@ -300,6 +551,8 @@ function witnessRow(c, i, candidateId, category) {
         row.flankStars = { before: ['Kình Dương', 'Đà La'].filter(s => before.stars.has(s)), after: ['Kình Dương', 'Đà La'].filter(s => after.stars.has(s)) };
     }
     if (spec.tail) row.tailHit = evaluateCandidate(c.charts[i], candidateId, readingIds(candidateId)[0]).tailHit;
+    if (spec.readings.co1_fail_closed)
+        row.co1Reasons = evaluateCandidate(c.charts[i], candidateId, 'co1_fail_closed').reasons.filter(x => x.startsWith('co1_'));
     return row;
 }
 
@@ -311,7 +564,10 @@ function witnessesFor(c, candidateId, per = 2) {
     const res = c.charts.map(boxes => Object.fromEntries(ids.map(r => [r, evaluateCandidate(boxes, candidateId, r)])));
     const primary = primaryReading(candidateId);
     const positive = i => res[i][primary].outcome === 'POSITIVE';
-    const split = i => new Set(ids.map(r => res[i][r].outcome)).size > 1;
+    const baseIds = ids.filter(r => !spec.readings[r].co1);
+    const split = i => new Set(baseIds.map(r => res[i][r].outcome)).size > 1;
+    const co1 = spec.readings.co1_fail_closed ? i => res[i].co1_fail_closed : null;
+    const co1Only = (i, kind) => Boolean(co1) && baseIds.every(r => res[i][r].outcome === 'POSITIVE') && co1(i).outcome === kind;
     const categories = {
         positive_gain: i => positive(i) && !c.eligible[i],
         positive_overlap: i => positive(i) && c.eligible[i],
@@ -322,8 +578,13 @@ function witnessesFor(c, candidateId, per = 2) {
         near_miss_host_exclusion: i => ids.some(r => res[i][r].reasons.some(x => x.startsWith('host_exclusion:'))),
         // DE-P2-09: positive under the host reading, excluded only by the Kình/Đà flank under E-2.
         near_miss_flank_only: i => ids.some(r => res[i][r].reasons.length > 0 && res[i][r].reasons.every(x => x.startsWith('flank_split:'))),
-        reading_split_other: i => split(i) && !ids.some(r => res[i][r].reasons.some(x => x.startsWith('flank_split:'))),
-        positive_with_same_direction_tail: i => Boolean(spec.tail) && positive(i) && res[i][primary].tailHit
+        reading_split_other: i => split(i) && !baseIds.some(r => res[i][r].reasons.some(x => x.startsWith('flank_split:'))),
+        positive_with_same_direction_tail: i => Boolean(spec.tail) && positive(i) && res[i][primary].tailHit,
+        // Revision 2: CO-1 witnesses (near misses are positive under every earlier reading; CO-1 decides).
+        positive_co1_gain: i => Boolean(co1) && co1(i).outcome === 'POSITIVE' && !c.eligible[i],
+        positive_co1_overlap: i => Boolean(co1) && co1(i).outcome === 'POSITIVE' && c.eligible[i],
+        near_miss_co1_exclusion: i => co1Only(i, 'EXCLUDED'),
+        near_miss_co1_unresolved: i => co1Only(i, 'UNRESOLVED')
     };
     // A birth moment (year, month, hour) is used once per candidate, so the two sexes of one
     // moment are not picked as two witnesses of the same chart geometry.
@@ -356,28 +617,51 @@ export function deriveReport(c = cohort()) {
                 note: reading.note, ...counts };
         }
     }
-    const pick = selection => Object.fromEntries(CANDIDATE_IDS.map(id => [id, selection[id] || CANDIDATES[id].packetReading]));
+    const pick = selection => Object.fromEntries(CANDIDATE_IDS.map(id => [id, selection[id] === null ? null : selection[id] || CANDIDATES[id].packetReading]));
     const unionFor = selection => {
         const chosen = pick(selection);
-        const sets = CANDIDATE_IDS.map(id => gainSets[id][chosen[id]]);
-        const byPalace = p => unionOf(CANDIDATE_IDS.filter(id => CANDIDATES[id].palace === p).map(id => gainSets[id][chosen[id]]));
+        const used = CANDIDATE_IDS.filter(id => chosen[id] !== null);
+        const sets = used.map(id => gainSets[id][chosen[id]]);
+        const byPalace = p => unionOf(used.filter(id => CANDIDATES[id].palace === p).map(id => gainSets[id][chosen[id]]));
         const tb = byPalace('tai_bach'), dt = byPalace('dien_trach');
         const all = unionOf(sets);
         return { readings: chosen, gain: all.length, taiBach: tb.length, dienTrach: dt.length,
             shared: tb.filter(i => dt.includes(i)).length, coverageAfter: c.meta.baselineEligibleCharts + all.length };
     };
-    const unions = { host: unionFor(UNION_SELECTIONS.host), flank: unionFor(UNION_SELECTIONS.flank) };
-    // Every combination of the multi-reading candidates, to show which choices move the union.
-    const multi = CANDIDATE_IDS.filter(id => readingIds(id).length > 1);
+    const unions = { host: unionFor(UNION_SELECTIONS.host), flank: unionFor(UNION_SELECTIONS.flank), co1: unionFor(UNION_SELECTIONS.co1) };
+    // Every combination of the multi-reading candidates over the pre-CO-1 readings, to show which choices move the union.
+    const baseReadings = id => readingIds(id).filter(r => !CANDIDATES[id].readings[r].co1);
+    const multi = CANDIDATE_IDS.filter(id => baseReadings(id).length > 1);
     const combos = [];
     const walk = (k, sel) => {
         if (k === multi.length) { const u = unionFor(sel); combos.push({ readings: Object.fromEntries(multi.map(id => [id, sel[id]])), gain: u.gain }); return; }
-        for (const r of readingIds(multi[k])) walk(k + 1, { ...sel, [multi[k]]: r });
+        for (const r of baseReadings(multi[k])) walk(k + 1, { ...sel, [multi[k]]: r });
     };
     walk(0, {});
     unions.allCombinations = combos;
     const witnesses = Object.fromEntries(CANDIDATE_IDS.map(id => [id, witnessesFor(c, id)]));
-    return { cohort: c.meta, locators, candidates, unions, packetComparison: comparePacket(candidates, unions, locators, c.meta), witnesses };
+    return { cohort: c.meta, locators, candidates, unions, co1: co1Summary(c),
+        packetComparison: comparePacket(candidates, unions, locators, c.meta), witnesses };
+}
+
+// Revision 2: the clause table (with pinned line hashes) and, per prepared candidate, how often each
+// CO-1 clause fired on the cohort among the candidate's condition-positive charts.
+function co1Summary(c) {
+    const lines = [...new Set(Object.values(CO1_ENTRIES).flatMap(e => Object.values(e).flat().map(x => x.line)))].sort((a, b) => a - b);
+    const perCandidate = {};
+    for (const id of CANDIDATE_IDS.filter(x => CANDIDATES[x].readings.co1_fail_closed)) {
+        const fired = {};
+        for (const boxes of c.charts) {
+            const r = evaluateCandidate(boxes, id, 'co1_fail_closed');
+            for (const reason of r.reasons.filter(x => x.startsWith('co1_'))) fired[reason] = (fired[reason] || 0) + 1;
+        }
+        perCandidate[id] = { ownEntry: CANDIDATES[id].co1.ownEntry, verdictClass: CANDIDATES[id].co1.verdictClass,
+            against: AGAINST[CANDIDATES[id].co1.verdictClass],
+            firedOnCohort: Object.fromEntries(Object.entries(fired).sort(([a], [b]) => a.localeCompare(b))) };
+    }
+    return { rule: 'EVALUATION.md §2 CO-1 statement only; clause table CO1_ENTRIES is this oracle\'s own reading',
+        clauseLines: lines.map(line => ({ file: 'J2', line, ...lineSha256('J2', line) })),
+        entries: CO1_ENTRIES, perCandidate };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -446,9 +730,17 @@ export function readGolden(path = GOLDEN_PATH) {
 const findingKey = row => [row.ref, row.candidateId || '', row.readingId || '', row.union || '', row.metric].join('|');
 
 // Hand-built synthetic boxes: the oracle must reproduce the hand-derived expectation.
+// A case either lists `boxes`, or (revision 2 shorthand) gives `host: {branch, stars}` for a single
+// host-palace box; `scope: "co1"` cases state the expectation for the CO-1 reading only.
+export function syntheticBoxes(k) {
+    if (k.boxes) return k.boxes;
+    return [{ cungName: PALACE_LABELS[CANDIDATES[k.candidateId].palace], chiName: k.host.branch, majorStars: k.host.stars, goodStars: [], badStars: [] }];
+}
+
 export function checkSyntheticCases(cases) {
     const problems = [];
-    for (const k of cases) {
+    for (const raw of cases) {
+        const k = { ...raw, boxes: syntheticBoxes(raw) };
         if (k.expectError) {
             let threw = false;
             try { evaluateCandidate(k.boxes, k.candidateId, k.readingId || readingIds(k.candidateId)[0]); } catch { threw = true; }
@@ -460,7 +752,9 @@ export function checkSyntheticCases(cases) {
             try { got = evaluateCandidate(k.boxes, k.candidateId, readingId).outcome; } catch (e) { got = `ERROR ${e.message}`; }
             if (got !== expected) problems.push(`${k.caseId} ${readingId}: expected ${expected}, oracle ${got}`);
         }
-        if (Object.keys(k.expected).sort().join() !== readingIds(k.candidateId).sort().join())
+        if (k.scope === 'co1') {
+            if (Object.keys(k.expected).join() !== 'co1_fail_closed') problems.push(`${k.caseId}: a co1-scope case names the CO-1 reading only`);
+        } else if (Object.keys(k.expected).sort().join() !== readingIds(k.candidateId).filter(r => !CANDIDATES[k.candidateId].readings[r].co1).sort().join())
             problems.push(`${k.caseId}: expectations must name every reading of ${k.candidateId}`);
     }
     return problems;
