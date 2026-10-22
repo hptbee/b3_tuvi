@@ -223,7 +223,7 @@ The basis is:
 400 { "error": "Dữ liệu lập lá số không hợp lệ", "code": "DATE_OUT_OF_SUPPORTED_RANGE", "details": [ "Ngày dương lịch phải từ 01/01/1960 đến 31/12/2199", ... ] }
 ```
 
-- **When.** `code` is present **if and only if** `year`, after the usual integer parsing, is an integer outside 1960..2199. It applies on `/charts/generate` and `/analyze`.
+- **When.** `code` is present **if and only if** the input is a real Gregorian date outside 1960-01-01..2199-12-31 (for example 1959-12-31 or 2200-01-01). A date that does not exist, such as 30 February, keeps the plain validation error with no `code`. It applies on `/charts/generate` and `/analyze`; `/ask` returns the same code in its E5 failure.
 - **Envelope.** This is the E3 envelope with an additive `code`, in line with proposal P3 of the frontend handoff. `error` and `details` keep their E3 meaning.
   - `details` stays a `string[]` of advisory display text, which the current chart page joins.
   - It may also contain messages for other invalid fields in the same request.
