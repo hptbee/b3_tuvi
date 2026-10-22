@@ -238,9 +238,9 @@ jobs:
           echo "captured $(wc -l < compose.log) log lines"
           grep -q 'POST /api/charts/generate' compose.log || { echo "::error::backend route log line not captured"; exit 1; }
           grep -q ' GET /\* 200 ' compose.log || { echo "::error::nginx access log line not captured"; exit 1; }
-          # Sentinels sent by deploy/smoke.mjs (name "Smoke Sentinel Qzxw", birth 29/03/1937).
+          # Sentinels sent by deploy/smoke.mjs (name "Smoke Sentinel Qzxw", birth 29/03/1963).
           # Same set as LEAK_PATTERNS in deploy/smoke.mjs.
-          pat='smoke[^a-z]{0,3}sentinel|qzxw|year[^0-9]{0,6}1937|1937-0?3-29|29[/.-]0?3[/.-]1937|day[^0-9]{0,6}29[^0-9]{1,12}month[^0-9]{0,6}3([^0-9]|$)'
+          pat='smoke[^a-z]{0,3}sentinel|qzxw|year[^0-9]{0,6}1963|1963-0?3-29|29[/.-]0?3[/.-]1963|day[^0-9]{0,6}29[^0-9]{1,12}month[^0-9]{0,6}3([^0-9]|$)'
           if grep -Eiq "$pat" compose.log; then
             echo "::error::sentinel birth input found in container logs (line numbers below; content withheld)"
             grep -Ein "$pat" compose.log | cut -d: -f1 | head
