@@ -251,7 +251,7 @@ Both success responses gain one root key:
 Where the block appears:
 - **`/charts/generate`.** The chart root goes from exactly three keys (section 4) to exactly four: `lunarInfo`, `tuviInfo`, `normalizedChart`, `calendar`. `lunarInfo`, `normalizedChart.lunar` and everything derived from the lunar date (`tuviInfo`, palaces, stars) follow the convention.
 - **`/analyze`.** The root gains the same `calendar` key next to the keys of section 5.
-- **`/ask`.** It has no `calendar` block. An out-of-range date there gives the existing E5 `analysis_failed` with no `code`.
+- **`/ask`.** It has no `calendar` block, because its success DTO has no clean slot. An out-of-range date gives the E5 failure `{ ok: false, error: 'analysis_failed', prose: null, code: 'DATE_OUT_OF_SUPPORTED_RANGE' }`, so every public chart entry point refuses the range with the same code.
 
 Every pinned-key change here lands together with `publicApiContract.test.mjs` (compatibility rule 1). No research locator, margin, ephemeris name or internal note appears in public output.
 
