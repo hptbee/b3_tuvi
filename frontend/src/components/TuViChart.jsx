@@ -50,11 +50,14 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
     useEffect(() => { selectionRuntime.current = { isOpen, reading: mode === 'reading', palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus }; }, [isOpen, mode, current?.palaceId, onSelectionChange, onClearTimeFocus]);
     useEffect(() => {
         if (isOpen && dialog.current && !dialog.current.open) dialog.current.showModal();
-        if (isOpen && pendingHeadingFocus.current) {
+        if (isOpen && owned.knowledgeOpen) {
+            pendingHeadingFocus.current = false;
+            dialog.current?.querySelector('.star-meaning-panel h3')?.focus();
+        } else if (isOpen && pendingHeadingFocus.current) {
             pendingHeadingFocus.current = false;
             dialog.current?.querySelector('h2')?.focus();
         }
-    }, [isOpen, current?.palaceId]);
+    }, [isOpen, current?.palaceId, current?.starKey, owned.knowledgeOpen]);
     useEffect(() => {
         if (!isOpen) return undefined;
         const previous = document.body.style.overflow;
@@ -62,7 +65,7 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
         return () => { document.body.style.overflow = previous; };
     }, [isOpen]);
 
-    const select = useCallback((palaceId, starKey = null) => {
+    const select = useCallback((palaceId, starKey = null, knowledge = false) => {
         const runtime = selectionRuntime.current;
         const palace = chart?.palaces[palaceId];
         const star = starKey == null ? null : palace?.stars.find(item => item.key === starKey);
@@ -72,10 +75,12 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
             triggerPalace.current = trigger.current?.closest?.('.palace-box')?.dataset.position;
         } else if (palaceId !== runtime.palaceId) pendingHeadingFocus.current = true;
         if (runtime.reading && palaceId !== runtime.palaceId) pendingReadingFocus.current = true;
-        dispatch({ type: 'select', chart, palaceId, starKey, open: !runtime.reading });
+        dispatch({ type: 'select', chart, palaceId, starKey, open: !runtime.reading, knowledge });
         runtime.onSelectionChange?.({ palaceId, star });
-        runtime.onClearTimeFocus?.();
+        if (!knowledge) runtime.onClearTimeFocus?.();
     }, [chart]);
+    const openKnowledge = useCallback((palaceId, starKey) => select(palaceId, starKey, true), [select]);
+    const onKnowledgeOpenChange = useCallback(open => dispatch({ type: 'knowledge_visibility', chart, open }), [chart]);
     const selectStar = useCallback((palaceId, starKey) => {
         if (starKey !== null) { select(palaceId, starKey); return; }
         // Removing a star filter must not navigate or clear an independent time focus.
@@ -119,9 +124,9 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
     useEffect(() => {
         if (mode === 'reading' && pendingReadingFocus.current) {
             pendingReadingFocus.current = false;
-            readingHeading.current?.focus();
+            (owned.knowledgeOpen ? chartElement.current?.querySelector('.star-meaning-panel h3') : readingHeading.current)?.focus();
         }
-    }, [mode, current?.palaceId]);
+    }, [mode, current?.palaceId, owned.knowledgeOpen]);
 
     if (!chart || !Object.keys(chart.palaces).length) return <p role="status">Chưa có dữ liệu cung để đọc hoặc in lá số.</p>;
     const { palaces } = chart;
@@ -170,7 +175,7 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
                 </div>}
             </div>
             {available.length < 12 && <p className="chart-partial-notice" role="status">Dữ liệu lá số chưa đủ 12 cung. Chỉ hiển thị và in những cung đã được cung cấp.</p>}
-            <StarExplorer chart={chart} selectedPalaceId={current?.palaceId} selectedStarKey={current?.starKey} onSelect={select} />
+            <StarExplorer chart={chart} selectedPalaceId={current?.palaceId} selectedStarKey={current?.starKey} onSelect={select} onOpenKnowledge={openKnowledge} />
             {timePalace && <div className="chart-time-focus" role="status">
                 <p>Đang đánh dấu thời gian: <strong>{timeFocus.label}</strong> — {timeFocus.detail}, cung {palaceTitle(palaces[timePalace])}.</p>
                 {onClearTimeFocus && <button type="button" onClick={() => {
@@ -215,7 +220,7 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
                     </div>
                     <p className="chart-reference-note">Thông tin cấu trúc từ lá số do máy chủ tính. Không phải luận giải cá nhân hay dự đoán.</p>
                     <PalaceDetails chart={chart} palaceId={current.palaceId} starKey={current.starKey} analysis={analysis} analysisStatus={analysisStatus} formations={formations} formationsStatus={formationsStatus}
-                        onNavigate={select} onSelectStar={selectStar} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />
+                        onNavigate={select} onSelectStar={selectStar} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} knowledgeOpen={owned.knowledgeOpen} onKnowledgeOpenChange={onKnowledgeOpenChange} />
                 </dialog>
             )}
 
@@ -226,7 +231,7 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
                 <p className="chart-reference-note">Đọc thông tin cấu trúc của cung đang chọn. Không phải luận giải cá nhân hay dự đoán.</p>
                 <PalaceDetails chart={chart} palaceId={readingPosition} starKey={current?.starKey}
                     analysis={analysis} analysisStatus={analysisStatus} formations={formations} formationsStatus={formationsStatus} showTimeState
-                    onNavigate={select} onSelectStar={selectStar} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />
+                    onNavigate={select} onSelectStar={selectStar} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} knowledgeOpen={owned.knowledgeOpen} onKnowledgeOpenChange={onKnowledgeOpenChange} />
             </section>}
             <div className={`grid-container${mode === 'focused' ? ' chart-focused' : ''}`}>
                 {GRID.map(position => position === 'center'

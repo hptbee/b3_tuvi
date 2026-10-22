@@ -2,13 +2,16 @@ import { useRef, useState } from 'react';
 import StarMeaningPanel from './StarMeaningPanel';
 import useStarKnowledge from '../tuvi/useStarKnowledge';
 
-// Local presentation state only; chart selection remains in its existing reducer.
-export default function StarMeaningDisclosure({ star, palace, chart, formations, client }) {
+// The chart owns visibility in its existing reducer. Standalone consumers may
+// use local disclosure state; neither path owns a second star selection.
+export default function StarMeaningDisclosure({ star, palace, chart, formations, client, open: controlledOpen, onOpenChange }) {
   const [target, setTarget] = useState(null);
   const action = useRef(null);
-  const open = target === star;
+  const controlled = typeof controlledOpen === 'boolean' && typeof onOpenChange === 'function';
+  const open = controlled ? controlledOpen : target === star;
+  const changeOpen = value => controlled ? onOpenChange(value) : setTarget(value ? star : null);
   const { knowledge, retry } = useStarKnowledge(star, open, client);
-  const close = () => { setTarget(null); action.current?.focus(); };
+  const close = () => { changeOpen(false); action.current?.focus(); };
   return <div className="star-meaning-disclosure" onKeyDown={event => {
     if (open && event.key === 'Escape') {
       event.preventDefault();
@@ -17,7 +20,7 @@ export default function StarMeaningDisclosure({ star, palace, chart, formations,
     }
   }}>
     <button type="button" className="explorer-action" ref={action} aria-expanded={open}
-      onClick={() => setTarget(open ? null : star)}>Xem ý nghĩa sao {star.name}</button>
+      onClick={() => changeOpen(!open)}>Xem ý nghĩa sao {star.name}</button>
     {open && <StarMeaningPanel star={star} palace={palace} chart={chart} formations={formations}
       knowledge={knowledge} onRetry={retry} onClose={close} />}
   </div>;

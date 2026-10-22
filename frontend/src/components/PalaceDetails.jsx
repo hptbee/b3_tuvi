@@ -47,7 +47,7 @@ function StarRow({ star, selected, hoa, onSelect }) {
  * formation responses. Interpretation stays withheld (public meanings return 403).
  */
 export default function PalaceDetails({ chart, palaceId, starKey, analysis, analysisStatus, formations, formationsStatus = 'ready', showTimeState = false,
-    onNavigate, onSelectStar, onHighlightFormation, highlightedFormationId = null }) {
+    onNavigate, onSelectStar, onHighlightFormation, highlightedFormationId = null, knowledgeOpen, onKnowledgeOpenChange }) {
     const palace = chart.palaces[palaceId];
     if (!palace) return null;
     const relations = analysis?.relations?.[palaceId];
@@ -70,7 +70,7 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
             {tags.length > 0 && <ul className="palace-detail-tags" aria-label="Đánh dấu cấu trúc">{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>}
 
             {selectedStar && <StarMeaningDisclosure star={selectedStar} palace={palace} chart={chart}
-                formations={formationsStatus === 'ready' ? formations : []} />}
+                formations={formationsStatus === 'ready' ? formations : []} open={knowledgeOpen} onOpenChange={onKnowledgeOpenChange} />}
 
             <section aria-labelledby="palace-detail-stars">
                 <h3 id="palace-detail-stars">Sao trong cung</h3>
