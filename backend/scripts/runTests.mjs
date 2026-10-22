@@ -132,7 +132,8 @@ export const unitTests = [
     'test/sprint9Closure.test.mjs',
     'test/conditionEval.test.mjs',
     'test/qualityEdges.test.mjs',
-    'test/perfSmoke.test.mjs'
+    'test/perfSmoke.test.mjs',
+    'test/starLibrary.test.mjs'
 ];
 
 export const integrationTests = [
