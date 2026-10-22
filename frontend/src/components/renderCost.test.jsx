@@ -125,3 +125,16 @@ it('keeps browsing local and changes only the selected palace for direct directo
   await user.click(screen.getByRole('button', { name: 'Đóng ý nghĩa sao' }));
   expect(palaceRenders.count - after).toBe(0);
 });
+
+
+it('updates calendar presentation without re-rendering palaces or replacing their chart nodes', () => {
+  const computed = { convention: 'b3-vietnamese-utc7/v1', certainty: 'COMPUTED', reason: null };
+  const view = render(<TuViChart tuviInfo={chartData.tuviInfo} lunarInfo={chartData.lunarInfo} userInfo={userInfo} calendar={computed} />);
+  const palace = view.container.querySelector('.palace-box');
+  const before = palaceRenders.count;
+  view.rerender(<TuViChart tuviInfo={chartData.tuviInfo} lunarInfo={chartData.lunarInfo} userInfo={userInfo}
+    calendar={{ ...computed, certainty: 'BOUNDARY_UNCERTAIN', reason: 'NEW_MOON_NEAR_LOCAL_MIDNIGHT' }} />);
+  expect(palaceRenders.count - before).toBe(0);
+  expect(view.container.querySelector('.palace-box')).toBe(palace);
+  expect(view.container.querySelector('.center-info .calendar-notice')).toHaveAttribute('data-calendar-status', 'uncertain');
+});

@@ -35,3 +35,19 @@ it('keeps network, input, rate limit and temporary failures distinct', () => {
   expect(new Set(messages).size).toBe(4);
   expect(messages.join(' ')).not.toContain('[object Object]');
 });
+
+it('maps only the exact Calendar V4 400 code with locally owned wording', () => {
+  const body = { code: 'DATE_OUT_OF_SUPPORTED_RANGE', error: 'PRIVATE', details: ['PRIVATE'] };
+  expect(publicApiFailure({ status: 400 }, body)).toEqual({
+    kind: 'error', message: 'Ngày sinh nằm ngoài phạm vi hỗ trợ. Phạm vi ngày dương lịch: 01/01/1960 – 31/12/2199.'
+  });
+  expect(publicApiFailure({ status: 400 }, { ok: false, error: 'analysis_failed', prose: null, code: body.code })).toEqual({ kind: 'error', message: 'Ngày sinh nằm ngoài phạm vi hỗ trợ. Phạm vi ngày dương lịch: 01/01/1960 – 31/12/2199.' });
+  for (const code of ['date_out_of_supported_range', 'DATE_OUT_OF_SUPPORTED_RANGE ', { code: body.code }, null]) {
+    expect(publicApiFailure({ status: 400 }, { ...body, code })).toEqual({ kind: 'error', message: STATE_TEXT.invalidInput });
+  }
+  for (const status of [0, 200, 403, 404, 429, 500]) {
+    const result = publicApiFailure({ status }, body);
+    expect(result.message).not.toContain('1960');
+    expect(result.message).not.toContain('PRIVATE');
+  }
+});

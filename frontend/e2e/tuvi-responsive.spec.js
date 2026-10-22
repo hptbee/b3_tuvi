@@ -197,3 +197,43 @@ test('A4 continuous-reading print retains dense stars and excludes draft and int
   await page.pdf({ path: path.join(artifactDir, 'dense-private-safe-a4.pdf'), format: 'A4', preferCSSPageSize: true, printBackground: true });
   await page.locator('.chart-print-summary').screenshot({ path: path.join(artifactDir, 'print-inventory.png') });
 });
+
+
+test('Calendar V4 uncertainty stays committed in reading and A4 print without private or draft metadata', async ({ page }) => {
+  await page.route('**/api/charts/generate', async route => {
+    const response = await route.fetch();
+    expect(response.ok()).toBe(true);
+    const body = await response.json();
+    expect(body.calendar).toEqual({ convention: 'b3-vietnamese-utc7/v1', certainty: 'BOUNDARY_UNCERTAIN', reason: 'NEW_MOON_NEAR_LOCAL_MIDNIGHT' });
+    body.calendar.ephemerisLocator = 'CALENDAR_PRIVATE_LOCATOR';
+    body.calendar.internalNote = 'CALENDAR_PRIVATE_INTERNAL';
+    await route.fulfill({ response, json: body });
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/la-so?day=7&month=7&year=1967&hour=23&gender=1&name=CalendarCommitted');
+  await expect(page.locator('.calendar-notice[data-calendar-status="uncertain"]')).toHaveCount(3);
+  const notice = page.locator('.chart-view > .calendar-notice');
+  await expect(notice).toContainText('Ngày âm lịch này nằm gần thời điểm chuyển tháng.');
+  await page.getByRole('button', { name: 'Đọc liên tục', exact: true }).click();
+  await expect(notice).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Đọc cấu trúc lá số', exact: true })).toBeVisible();
+  await page.getByText('Chỉnh sửa thông tin', { exact: true }).click();
+  await page.getByRole('textbox', { name: /Họ và tên/ }).fill('CALENDAR_UNSENT_DRAFT');
+  await page.getByRole('spinbutton', { name: 'Năm', exact: true }).fill('1990');
+  await expect(page.locator('.birth-calendar-summary .calendar-notice')).toHaveAttribute('data-calendar-status', 'uncertain');
+  const artifactDir = path.resolve('..', '.b3', 'autodev', 'frontend-calendar-v4');
+  await mkdir(artifactDir, { recursive: true });
+  await notice.screenshot({ path: path.join(artifactDir, 'uncertainty-reading-390.png') });
+  await page.emulateMedia({ media: 'print' });
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('.palace-box:visible')).toHaveCount(12);
+  await expect(notice).toBeVisible();
+  await expect(page.locator('.center-info')).toContainText('CalendarCommitted');
+  await expect(page.locator('.center-info')).toContainText('7/7/1967');
+  await expect(page.locator('.center-info .calendar-notice')).toHaveAttribute('data-calendar-status', 'uncertain');
+  await expect(page.locator('.birth-calendar-summary')).toBeHidden();
+  for (const secret of ['CALENDAR_UNSENT_DRAFT', 'CALENDAR_PRIVATE_LOCATOR', 'CALENDAR_PRIVATE_INTERNAL']) {
+    expect(await page.locator('body').evaluate((node, value) => node.innerText.includes(value), secret)).toBe(false);
+  }
+  await page.pdf({ path: path.join(artifactDir, 'uncertain-calendar-a4.pdf'), format: 'A4', preferCSSPageSize: true, printBackground: true });
+});

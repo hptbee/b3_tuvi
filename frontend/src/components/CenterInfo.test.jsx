@@ -15,8 +15,8 @@ it('separates solar and lunar dates and preserves chart metadata in semantic row
   expect(screen.getByText('Âm lịch').nextElementSibling).toHaveTextContent('4/1/2000');
   expect(screen.getByText('23:00 · Tí')).toBeVisible();
   expect(container.querySelectorAll('dl dt')).toHaveLength(10);
-  expect(screen.getByText('Múi giờ').nextElementSibling).toHaveTextContent('Việt Nam · UTC+7');
-  expect(screen.getByText(/Ngày sinh nhập theo dương lịch; âm lịch do máy chủ chuyển đổi/)).toBeVisible();
+  expect(screen.getByText('Giờ nhập').nextElementSibling).toHaveTextContent('Việt Nam · UTC+7');
+  expect(screen.getByText('Chưa xác nhận quy ước lịch')).toBeVisible();
   for (const value of Object.values(props.tuviInfo).filter(value => typeof value === 'string')) expect(screen.getByText(value)).toBeVisible();
 });
 
@@ -59,4 +59,18 @@ it.each([1200, 2199])('does not invent a historical certainty status for year %s
   const { container } = render(<CenterInfo {...props} userInfo={{ ...props.userInfo, year }} />);
   expect(screen.getByText('Dương lịch').nextElementSibling).toHaveTextContent(`8/2/${year}`);
   expect(container).not.toHaveTextContent(/đã xác thực|đã kiểm chứng|bất định lịch sử|historical|certainty/i);
+});
+
+const calendar = { convention: 'b3-vietnamese-utc7/v1', certainty: 'COMPUTED', reason: null };
+it('labels the supplied product convention separately from the entered clock timezone', () => {
+  render(<CenterInfo {...props} calendar={calendar} />);
+  expect(screen.getByRole('note', { name: 'Quy ước lịch' })).toHaveTextContent('Lịch Việt Nam UTC+7 · quy ước ứng dụng');
+  expect(screen.getByText('Giờ nhập').nextElementSibling).toHaveTextContent('Việt Nam · UTC+7');
+  expect(screen.getByText('23:00 · Tí')).toBeVisible();
+  expect(screen.getByText('Âm lịch').nextElementSibling).toHaveTextContent('4/1/2000');
+});
+it('keeps compact boundary uncertainty visible without printing raw metadata', () => {
+  const { container } = render(<CenterInfo {...props} calendar={{ ...calendar, certainty: 'BOUNDARY_UNCERTAIN', reason: 'NEW_MOON_NEAR_LOCAL_MIDNIGHT', sourcePin: 'PRIVATE_POISON' }} />);
+  expect(screen.getByRole('note')).toHaveTextContent('Gần ranh giới lịch; kết quả âm lịch có độ bất định.');
+  expect(container).not.toHaveTextContent(/PRIVATE_POISON|NEW_MOON|BOUNDARY_UNCERTAIN/);
 });

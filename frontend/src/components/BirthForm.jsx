@@ -18,7 +18,7 @@ export default function BirthForm({ input, onChange, onSubmit, onReset, loading,
       <h3 id="birth-calendar-heading">Lịch nhập: Dương lịch</h3>
       <p>{BIRTH_RANGE_TEXT}</p>
       <details><summary>Tôi chỉ biết ngày âm lịch hoặc tháng nhuận?</summary><p>Hiện chỉ nhận ngày dương lịch. Chưa hỗ trợ nhập ngày âm lịch hay chọn tháng nhuận; không tự đổi các số bạn nhập sang một lịch khác. Hãy xác nhận ngày dương lịch trước khi lập lá số. Ngày âm lịch trên kết quả do máy chủ chuyển đổi.</p></details>
-      <p className="field-hint">Phạm vi nhận dữ liệu không phải xác nhận độ chính xác lịch sử cho từng ngày. Kết quả hiện chưa kèm mức độ chắc chắn của lịch.</p>
+      <p className="field-hint">Lịch âm trên kết quả theo quy ước sản phẩm B3 tại UTC+7 cho toàn bộ phạm vi hỗ trợ. Mức độ chắc chắn do máy chủ cung cấp khi có; quy ước này không xác nhận múi giờ lịch sử của từng địa phương.</p>
     </div>
     {legacyDefaults && <p className="birth-defaults-note">Liên kết chưa ghi đủ giờ sinh hoặc giới tính. Đang hiển thị lựa chọn mặc định trong biểu mẫu; hãy kiểm tra và chỉnh lại trước khi sử dụng lá số.</p>}
     <form onSubmit={onSubmit} className="tuviform" noValidate>
@@ -27,7 +27,7 @@ export default function BirthForm({ input, onChange, onSubmit, onReset, loading,
         <input ref={firstField} autoComplete="name" maxLength={100} placeholder="Họ Tên" value={input.name} aria-invalid={fieldError('name') || undefined} aria-describedby={validationError ? 'birth-validation' : undefined} onChange={e => change('name', e.target.value)} />
       </label>
       <fieldset className="date-fields"><legend>Ngày sinh dương lịch</legend>
-        {[['day', 'Ngày', 'Ngày dương', 1, 31], ['month', 'Tháng', 'Tháng dương', 1, 12], ['year', 'Năm', 'Năm dương', 1200, 2199]].map(([key, label, placeholder, min, max]) =>
+        {[['day', 'Ngày', 'Ngày dương', 1, 31], ['month', 'Tháng', 'Tháng dương', 1, 12], ['year', 'Năm', 'Năm dương', 1960, 2199]].map(([key, label, placeholder, min, max]) =>
           <label key={key}>{label}<input type="number" inputMode="numeric" aria-describedby={describedBy('birth-date-hint')} aria-invalid={fieldError(key) || undefined} min={min} max={max} required placeholder={placeholder} value={input[key]} onChange={e => change(key, e.target.value === '' ? '' : Number(e.target.value))} /></label>)}
       </fieldset>
       <div className="form-pair"><label>Giờ sinh

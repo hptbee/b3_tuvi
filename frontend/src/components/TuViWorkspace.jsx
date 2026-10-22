@@ -1,3 +1,4 @@
+import CalendarNotice from './CalendarNotice';
 import React, { memo, useCallback, useMemo, useState } from 'react';
 import TuViChart from './TuViChart';
 import ChartScroll from './ChartScroll';
@@ -43,8 +44,9 @@ function TuViWorkspace({ chartData, userInfo }) {
   return <>
     <div className="chart-view">
       <ChartActions chartData={chartData} />
+      <CalendarNotice calendar={chartData.calendar} />
       <ChartScroll skipTargetId="cach-cuc-heading">
-        <TuViChart lunarInfo={chartData.lunarInfo} tuviInfo={chartData.tuviInfo} normalizedChart={chartData.normalizedChart} userInfo={userInfo}
+        <TuViChart lunarInfo={chartData.lunarInfo} tuviInfo={chartData.tuviInfo} normalizedChart={chartData.normalizedChart} userInfo={userInfo} calendar={chartData.calendar}
           analysis={analysis} analysisStatus={current.status} formations={formations} formationsStatus={formationsStatus} formation={formation} onClearFormation={() => onHighlight(null)}
           timeFocus={timeFocus} onClearTimeFocus={() => onTimeFocus(null)} onSelectionChange={onSelectionChange}
           onHighlightFormation={onHighlight} navigation={navigation?.chart === chartData ? navigation : null} />

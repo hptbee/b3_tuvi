@@ -1,19 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_BIRTH_INPUT, EMPTY_BIRTH_INPUT, readBirthInput, hasBirthQuery, birthQueryIssue, validateBirthInput, birthQuery } from './birthInput';
+import { DEFAULT_BIRTH_INPUT, EMPTY_BIRTH_INPUT, readBirthInput, hasBirthQuery, birthQueryIssue, validateBirthInput, birthQuery, BIRTH_RANGE_ERROR } from './birthInput';
 
-const complete = 'day=31&month=1&year=1200&hour=23&gender=-1';
+const complete = 'day=31&month=1&year=1960&hour=23&gender=-1';
 
 describe('public Gregorian input boundary (synthetic contract fixtures)', () => {
   it.each([
-    [31, 1, 1200], [29, 2, 1200], [29, 2, 2000], [31, 12, 2199]
+    [1, 1, 1960], [29, 2, 1960], [29, 2, 2000], [31, 12, 2199]
   ])('accepts supported date parts %s/%s/%s', (day, month, year) => {
     expect(validateBirthInput({ ...DEFAULT_BIRTH_INPUT, day, month, year })).toBeNull();
   });
   it.each([
-    [30, 1, 1200, 'day'], [1, 1, 1200, 'day'], [29, 2, 1900, 'day'], [31, 4, 2000, 'day'],
+    [31, 12, 1959, 'year'], [1, 1, 1200, 'year'], [29, 2, 2100, 'day'], [31, 4, 2000, 'day'],
     [31, 12, 1199, 'year'], [1, 1, 2200, 'year'], [1, 13, 2000, 'month'], [0, 1, 2000, 'day']
   ])('rejects unsupported/impossible date %s/%s/%s without normalization', (day, month, year, field) => {
     expect(validateBirthInput({ ...DEFAULT_BIRTH_INPUT, day, month, year })?.field).toBe(field);
+  });
+  it.each([1959, 2200])('owns the range message for year %s', year => {
+    expect(validateBirthInput({ ...DEFAULT_BIRTH_INPUT, year })).toEqual({ field: 'year', message: BIRTH_RANGE_ERROR });
+  });
+  it.each([NaN, Infinity, 1960.5, '1960'])('rejects non-integer year %j without coercion', year => {
+    expect(validateBirthInput({ ...DEFAULT_BIRTH_INPUT, year })?.field).toBe('year');
   });
   it.each(['day', 'month', 'year', 'hour', 'gender'])('identifies missing %s before coercion', field => {
     expect(validateBirthInput({ ...DEFAULT_BIRTH_INPUT, [field]: '' })).toMatchObject({ field, message: expect.stringMatching(/Vui lòng/) });
@@ -38,10 +44,10 @@ describe('public Gregorian input boundary (synthetic contract fixtures)', () => 
     expect(hasBirthQuery(new URLSearchParams())).toBe(false);
   });
   it('serializes only six numeric contract fields with no calendar or timezone conversion', () => {
-    const input = { name: 'An', day: 31, month: 1, year: 1200, hour: 23, gender: -1, calendar: 'lunar', isLeapMonth: true };
+    const input = { name: 'An', day: 31, month: 1, year: 1960, hour: 23, gender: -1, calendar: 'lunar', isLeapMonth: true };
     const query = birthQuery(input);
-    expect(query.toString()).toBe('name=An&day=31&month=1&year=1200&hour=23&gender=-1');
-    expect(readBirthInput(query)).toEqual({ name: 'An', day: 31, month: 1, year: 1200, hour: 23, gender: -1 });
+    expect(query.toString()).toBe('name=An&day=31&month=1&year=1960&hour=23&gender=-1');
+    expect(readBirthInput(query)).toEqual({ name: 'An', day: 31, month: 1, year: 1960, hour: 23, gender: -1 });
     expect(birthQueryIssue(query)).toBeNull();
     expect(EMPTY_BIRTH_INPUT).toEqual({ name: '', day: '', month: '', year: '', hour: '', gender: '' });
   });

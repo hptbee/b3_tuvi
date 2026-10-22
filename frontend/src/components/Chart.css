@@ -160,7 +160,6 @@
 .tuvi-chart .chart-balance { margin-top: var(--space-3); font-size: var(--text-meta); font-weight: 600; color: var(--accent-strong); }
 .tuvi-chart .chart-balance p + p { margin-top: 2px; }
 .tuvi-chart .chart-source-note { margin-top: var(--space-3); font-size: var(--text-micro); color: var(--chart-muted); }
-.tuvi-chart .chart-calendar-note { margin-top: var(--space-2); font-size: var(--text-micro); line-height: 1.5; color: var(--chart-muted); overflow-wrap: anywhere; }
 
 /* ---------- Focused (one palace) mode ---------- */
 .tuvi-chart .grid-container.chart-focused { display: flex; flex-direction: column; min-width: 0; padding: 0; background: var(--chart-paper); box-shadow: var(--shadow-md); }
