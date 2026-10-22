@@ -71,6 +71,14 @@
           "note": "Mean principal terms place the leap months (5/5 at a +2 to +5 h phase); new-moon scatter about +-30 min; no fixed meridian."
         }
       },
+      "nearMargin": {
+        "segmentId": "VH-1",
+        "from": "1800-01-01",
+        "to": "1813-01-31",
+        "newMoonMinutes": 30,
+        "termMinutes": 30,
+        "basis": "CONVERTER_AUDIT_V3.md CA-9, CA-13 (new-moon scatter about +-30 min)"
+      },
       "provenance": [
         {
           "kind": "ENGINE_CONVENTION",
@@ -144,6 +152,83 @@
           "status": "UNRESOLVED",
           "reason": "CONVERTER_DIVERGES_FROM_ASTRONOMY",
           "basis": "ORACLE_CONTRADICTS_CONVERTER"
+        },
+        {
+          "from": "1800-05-23",
+          "to": "1800-06-21",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1801-01-14",
+          "to": "1801-02-12",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1802-10-26",
+          "to": "1802-11-24",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1804-05-09",
+          "to": "1804-06-07",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1804-08-05",
+          "to": "1804-09-03",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1805-05-28",
+          "to": "1805-06-26",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1805-07-26",
+          "to": "1805-09-22",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1806-06-16",
+          "to": "1806-07-15",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1808-01-27",
+          "to": "1808-02-25",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1808-10-19",
+          "to": "1808-11-17",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1810-09-28",
+          "to": "1810-10-27",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
         }
       ]
     },
@@ -163,6 +248,14 @@
           "strength": "STRONG_COUNT_CAUSE_OPEN",
           "note": "1813-1899 is NOT Beijing LMT: no fixed meridian fits (empty window); the data behave like UTC+8 with about +-20 min of new-moon scatter. 1900-1913 is the weakly supported Beijing-LMT period (CA-6)."
         }
+      },
+      "nearMargin": {
+        "segmentId": "VH-2",
+        "from": "1813-02-01",
+        "to": "1913-12-31",
+        "newMoonMinutes": 20,
+        "termMinutes": 30,
+        "basis": "CONVERTER_AUDIT_V3.md CA-7, CA-9 (new-moon scatter about +-20 min)"
       },
       "provenance": [
         {
@@ -267,11 +360,291 @@
           "basis": "ORACLE_CONTRADICTS_CONVERTER"
         },
         {
+          "from": "1813-04-30",
+          "to": "1813-05-29",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1814-05-19",
+          "to": "1814-06-17",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1817-10-10",
+          "to": "1817-11-08",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1820-12-05",
+          "to": "1821-01-03",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1822-03-23",
+          "to": "1822-05-20",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1823-05-10",
+          "to": "1823-06-08",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1825-03-19",
+          "to": "1825-04-17",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1829-01-05",
+          "to": "1829-02-03",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1831-04-12",
+          "to": "1831-05-11",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1838-05-23",
+          "to": "1838-06-21",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1841-10-14",
+          "to": "1841-11-12",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
           "from": "1842-01-11",
           "to": "1842-02-09",
           "status": "UNRESOLVED",
           "reason": "ORACLE_NEAR_BOUNDARY_MONTH",
           "basis": "ORACLE_NEAR"
+        },
+        {
+          "from": "1842-01-11",
+          "to": "1842-02-09",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1842-11-02",
+          "to": "1842-12-01",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1843-04-29",
+          "to": "1843-05-28",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1844-04-17",
+          "to": "1844-05-16",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1845-07-04",
+          "to": "1845-08-02",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1848-12-25",
+          "to": "1849-01-23",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1849-09-16",
+          "to": "1849-10-15",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1856-11-27",
+          "to": "1856-12-26",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1857-08-19",
+          "to": "1857-09-17",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1857-11-16",
+          "to": "1857-12-15",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1861-11-02",
+          "to": "1861-12-01",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1863-01-19",
+          "to": "1863-02-17",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1865-10-19",
+          "to": "1865-11-17",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1869-05-11",
+          "to": "1869-06-09",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1874-07-13",
+          "to": "1874-08-11",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1880-11-02",
+          "to": "1880-12-01",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1881-11-21",
+          "to": "1881-12-20",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1887-03-24",
+          "to": "1887-04-22",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1888-03-12",
+          "to": "1888-04-10",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1888-06-09",
+          "to": "1888-07-08",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1890-01-21",
+          "to": "1890-04-18",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1890-08-15",
+          "to": "1890-09-13",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1891-06-06",
+          "to": "1891-07-05",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1893-02-16",
+          "to": "1893-03-17",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1896-02-13",
+          "to": "1896-03-13",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1897-07-29",
+          "to": "1897-08-27",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1906-04-23",
+          "to": "1906-05-22",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1908-06-28",
+          "to": "1908-07-27",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
+        },
+        {
+          "from": "1910-12-31",
+          "to": "1911-01-29",
+          "status": "UNRESOLVED",
+          "reason": "HISTORICAL_SCATTER_BOUNDARY_MONTH",
+          "basis": "HISTORICAL_SCATTER_MARGIN"
         }
       ]
     },
@@ -548,8 +921,8 @@
       "source": "backend/test/fixtures/publishedNewMoons.mjs (JPL Horizons DE441, PUBLISHED_ASTRONOMY): new moons and principal terms replace the oracle instants where they exist",
       "nearEvents": 247,
       "publishedInstantsUsed": 497,
-      "decided": 9,
-      "undecided": 6,
+      "decided": 7,
+      "undecided": 8,
       "oracleNear": 232
     },
     "rowRange": {
@@ -568,7 +941,7 @@
     "windowsDerivedFrom": "corrected oracle rows (UTC+7 vs UTC+8 for the South and North/South windows; H-MER near rows and differences from the default converter for the converter segments); fixed windows (1925, 1906, Tay Son) are stated in VN_HISTORICAL_CALENDAR_V3.md",
     "meridianSeamChecks": []
   },
-  "dataSha256": "11a816bc957f8d297240cf6ad354a82cbc57951bfb26049c3eff37ff26e03f5e",
+  "dataSha256": "67c62ca48935e430bed21d9c9a02e31063f97d08ba0b8795568b03d57964e75a",
   "rowCount": 3539,
   "rows": [
     [2420129,1913,12,0,0,0],
@@ -3082,8 +3455,8 @@
     [2494192,2116,9,0,0,0],
     [2494222,2116,10,0,0,0],
     [2494251,2116,11,0,0,0],
-    [2494281,2116,12,0,0,0],
-    [2494311,2117,1,0,0,0],
+    [2494281,2116,12,0,2,1],
+    [2494311,2117,1,0,3,1],
     [2494340,2117,2,0,0,0],
     [2494370,2117,3,0,0,0],
     [2494400,2117,4,0,0,0],

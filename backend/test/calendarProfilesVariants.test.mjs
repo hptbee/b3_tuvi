@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { getProfile, convertWithProfile } from '../src/calendar/calendarProfiles.js';
 import * as O from './fixtures/independentLunisolar.mjs';
-import { classifiedEvents, minutesFromLocalMidnight } from '../scripts/buildCalendarProfiles.mjs';
+import { HISTORICAL_SCATTER, classifiedEvents, minutesFromLocalMidnight } from '../scripts/buildCalendarProfiles.mjs';
 
 const MERIDIANS = {
     utc7: { offset: () => 7, ids: ['astro-utc7-v1'] },
@@ -68,18 +68,56 @@ for (const [name, { offset, ids }] of Object.entries(MERIDIANS)) {
     });
 }
 
+test('converter segments before 1914: an event inside the segment documented scatter margin withholds every day it can change, even when DE441 and the converter agree', () => {
+    const offset = O.historicalMeridianHours, id = 'vn-historical-experimental-v1';
+    const { events } = classifiedEvents(O.computeEvents(1798, 1916), offset);
+    const marginOf = (ev) => {
+        const iso = O.isoOf(Math.floor(ev.ut + 0.5)), s = HISTORICAL_SCATTER.find((x) => iso >= x.from && iso <= x.to);
+        return s ? (ev.kind === 'new_moon' ? s.newMoonMinutes : s.termMinutes) : 0;
+    };
+    const targets = [...events.newMoons, ...events.terms].filter((ev) => minutesFromLocalMidnight(ev.ut, offset) < marginOf(ev));
+    assert.ok(targets.length > 80, `${targets.length} scatter-near events`);
+    let checked = 0, decidedButWithheld = 0;
+    for (const ev of targets) {
+        const y = Math.floor(2000 + (ev.ut - 2451545) / YEAR_DAYS);
+        const within = (e) => Math.abs(e.ut - ev.ut) < 4 * YEAR_DAYS;
+        const nominal = { newMoons: events.newMoons.filter(within), terms: events.terms.filter(within) };
+        const variant = { newMoons: nominal.newMoons.map((e) => (e === ev ? flipped(e, offset) : e)), terms: nominal.terms.map((e) => (e === ev ? flipped(e, offset) : e)) };
+        const a = monthList(O.buildCalendar(y - 1, y + 1, { offset, events: nominal })), b = monthList(O.buildCalendar(y - 1, y + 1, { offset, events: variant }));
+        const centre = Math.floor(ev.ut + 0.5);
+        for (let jd = centre - 200; jd <= centre + 200; jd++) {
+            const iso = O.isoOf(jd);
+            if (tupleAt(a, jd) === null || tupleAt(a, jd) === tupleAt(b, jd) || iso < '1800-01-01' || iso > '1913-12-31') continue;
+            const r = convertWithProfile(id, O.dayNumberToDate(jd));
+            assert.equal(r.lunar, null, `${iso} asserted although the ${ev.kind} at ${O.jdToIsoMinute(ev.ut)} is inside the scatter margin`);
+            checked++;
+            if (minutesFromLocalMidnight(ev.ut, offset) > 1) decidedButWithheld++; // beyond the 1 min modern margin, withheld only by the scatter margin
+        }
+    }
+    assert.ok(checked > 500 && decidedButWithheld > 100, `${checked} checked, ${decidedButWithheld} only by the scatter margin`);
+    // The segment records the margin it used.
+    const seg = (sid) => getProfile(id).segments.find((s) => s.segmentId === sid);
+    assert.deepEqual([seg('VH-1').nearMargin.newMoonMinutes, seg('VH-1').nearMargin.termMinutes, seg('VH-2').nearMargin.newMoonMinutes, seg('VH-2').nearMargin.termMinutes], [30, 30, 20, 30]);
+    assert.match(seg('VH-1').nearMargin.basis, /CONVERTER_AUDIT_V3/);
+    // The review's examples: DE441 and the converter agree on these Tet days, yet they stay UNRESOLVED.
+    for (const iso of ['1893-02-16', '1893-02-17', '1808-01-27', '1808-01-28']) {
+        const [year, month, day] = iso.split('-').map(Number), r = convertWithProfile(id, { year, month, day });
+        assert.deepEqual([r.status, r.lunar], ['UNRESOLVED', null], iso);
+    }
+});
+
 test('the dates named by the review (H1): still-undecided ones are withheld, DE441-decided ones are asserted with the decided value', () => {
     const w = (id, iso) => { const [year, month, day] = iso.split('-').map(Number); return convertWithProfile(id, { year, month, day }); };
-    // Undecided under the V3 margins: the day before Tet (and the alternative Tet day) must not carry a value.
+    // Undecided under the V3 margins (including 2117: after 2025 the oracle's 10 min floor applies to published instants too).
     for (const [id, iso] of [['astro-utc8-v1', '2030-02-02'], ['astro-utc8-v1', '2030-02-03'], ['vn-historical-experimental-v1', '2179-02-06'],
-        ['vn-historical-experimental-v1', '2179-02-07'], ['vn-historical-experimental-v1', '2175-01-22'], ['vn-historical-experimental-v1', '2175-01-23']]) {
+        ['vn-historical-experimental-v1', '2179-02-07'], ['vn-historical-experimental-v1', '2175-01-22'], ['vn-historical-experimental-v1', '2175-01-23'],
+        ['vn-historical-experimental-v1', '2117-02-01'], ['vn-historical-experimental-v1', '2117-02-02']]) {
         const r = w(id, iso);
         assert.equal(r.status, 'UNRESOLVED', `${id} ${iso}`);
         assert.equal(r.lunar, null);
     }
-    // Decided by a published DE441 instant (BOUNDARY_DECISIONS): the day before Tet is 30/12 of the old year, no window.
-    for (const [id, iso, year] of [['vn-historical-experimental-v1', '2117-02-01', 2116], ['vn-historical-experimental-v1', '1893-02-16', 1892],
-        ['vn-historical-experimental-v1', '1808-01-27', 1807], ['astro-utc8-v1', '1916-02-03', 1915]]) {
+    // Decided by an observed-Delta T DE441 instant (1900-2025): the day before Tet is 30/12 of the old year, no window.
+    for (const [id, iso, year] of [['astro-utc8-v1', '1916-02-03', 1915], ['vn-reference-v1', '1954-02-02', 1953]]) {
         const r = w(id, iso);
         assert.ok(r.lunar, `${id} ${iso}: ${r.status} ${r.reason}`);
         assert.deepEqual([r.lunar.lunarYear, r.lunar.lunarMonth], [year, 12], `${id} ${iso}`);

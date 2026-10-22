@@ -97,8 +97,12 @@ export function classifiedEvents(events, offset) {
         const out = p ? { ...ev, ut: p.ut } : ev;
         const dist = minutesFromLocalMidnight(out.ut, offset);
         let state = 'FAR';
-        if (dist < marginOfEvent(out)) state = !p ? 'ORACLE_NEAR' : dist > p.uncertaintyMin ? 'DECIDED' : 'UNDECIDED';
-        info.set(out, { state, published: Boolean(p), dist, decidedByPublished: Boolean(p) && dist > p.uncertaintyMin });
+        // Where Delta T is predicted (after LAST_OBSERVED_DELTA_T_YEAR) the oracle keeps a floor margin (10 min / 30 min) above the
+        // 3-sigma uncertainty of the published instant; a published instant inside that margin is therefore never decided (fail closed).
+        const predicted = yearOfUt(out.ut) > PUBN.LAST_OBSERVED_DELTA_T_YEAR;
+        const threshold = p ? (predicted ? Math.max(p.uncertaintyMin, marginOfEvent(out)) : p.uncertaintyMin) : Infinity;
+        if (dist < marginOfEvent(out)) state = !p ? 'ORACLE_NEAR' : dist > threshold ? 'DECIDED' : 'UNDECIDED';
+        info.set(out, { state, published: Boolean(p), dist, decidedByPublished: Boolean(p) && dist > threshold });
         return out;
     };
     return { events: { newMoons: events.newMoons.map(sub), terms: events.terms.map(sub) }, info };
@@ -232,19 +236,59 @@ function converterWindows(rows, facts, from, to) {
     for (let jd = jdOfIso(from); jd <= jdOfIso(to); jd++) {
         const st = rowStateAt(rows, jd), d = dayNumberToDate(jd);
         let key = null;
-        if (st.near) key = st.basis === 1 ? 'DE441_UNDECIDED_BOUNDARY_MONTH|DE441_UNDECIDED' : 'ORACLE_NEAR_BOUNDARY_MONTH|ORACLE_NEAR';
-        else {
-            const l = solarToLunar(d.day, d.month, d.year);
-            if (`${l.lunarYear}|${l.lunarMonth}|${l.isLeapMonth ? 1 : 0}|${l.lunarDay}` !== st.lunar) {
-                key = facts.get(st.row[0])?.startDecided ? 'CONVERTER_DIVERGES_FROM_ASTRONOMY|DE441_DECIDED_CONTRADICTS_CONVERTER' : 'CONVERTER_DIVERGES_FROM_ASTRONOMY|ORACLE_CONTRADICTS_CONVERTER';
-            }
-        }
+        const l = solarToLunar(d.day, d.month, d.year);
+        if (!st.near && `${l.lunarYear}|${l.lunarMonth}|${l.isLeapMonth ? 1 : 0}|${l.lunarDay}` !== st.lunar) {
+            key = facts.get(st.row[0])?.startDecided ? 'CONVERTER_DIVERGES_FROM_ASTRONOMY|DE441_DECIDED_CONTRADICTS_CONVERTER' : 'CONVERTER_DIVERGES_FROM_ASTRONOMY|ORACLE_CONTRADICTS_CONVERTER';
+        } else if (st.near) key = st.basis === 1 ? 'DE441_UNDECIDED_BOUNDARY_MONTH|DE441_UNDECIDED' : 'ORACLE_NEAR_BOUNDARY_MONTH|ORACLE_NEAR';
         if (!key) continue;
         if (!buckets.has(key)) buckets.set(key, []);
         const spans = buckets.get(key), p = spans.at(-1);
         if (p && p.to === jd - 1) p.to = jd; else spans.push({ from: jd, to: jd });
     }
     return [...buckets.entries()].flatMap(([key, spans]) => { const [reason, basis] = key.split('|'); return toWindows(spans, reason, basis, from, to); });
+}
+
+// ---- historical scatter ------------------------------------------------------------------------------------------
+// The converter segments before 1914 reproduce Qing / Nguyen calendar computations whose new-moon times scatter against modern
+// astronomy (CONVERTER_AUDIT_V3.md CA-9, CA-13: about +-30 min before 1813; CA-7: about +-20 min in 1813-1899). The 1-minute modern
+// margin says nothing about what those calendars decided, so each CONVERTER segment carries its own documented scatter margin for
+// new moons (and keeps the solar-term margin at 30 min). An event inside that margin withholds every day whose lunar date changes
+// when the event is moved to the other side of local midnight, whether or not DE441 and the converter agree.
+export const HISTORICAL_SCATTER = Object.freeze([
+    Object.freeze({ segmentId: 'VH-1', from: '1800-01-01', to: '1813-01-31', newMoonMinutes: 30, termMinutes: 30, basis: 'CONVERTER_AUDIT_V3.md CA-9, CA-13 (new-moon scatter about +-30 min)' }),
+    Object.freeze({ segmentId: 'VH-2', from: '1813-02-01', to: '1913-12-31', newMoonMinutes: 20, termMinutes: 30, basis: 'CONVERTER_AUDIT_V3.md CA-7, CA-9 (new-moon scatter about +-20 min)' })
+]);
+const scatterOf = (ut) => HISTORICAL_SCATTER.find((s) => { const d = isoOf(Math.floor(ut + 0.5)); return d >= s.from && d <= s.to; }) ?? HISTORICAL_SCATTER.at(-1);
+const scatterMargin = (ev) => { const s = scatterOf(ev.ut); return ev.kind === 'new_moon' ? s.newMoonMinutes : s.termMinutes; };
+const YEAR_DAYS = 365.25;
+
+/** Civil-day spans whose lunar date changes when one scatter-near event of the H-MER calendar is moved across local midnight. */
+function scatterSpans(from, to) {
+    const offset = historicalMeridianHours;
+    const { events } = classifiedEvents(computeEvents(HIST_FIRST_LUNAR_YEAR, 1916), offset);
+    const monthList = (cal) => cal.years.flatMap((y) => y.months.map((m) => [m.start, y.lunarYear, m.month, m.leap ? 1 : 0])).sort((a, b) => a[0] - b[0]);
+    const tupleAt = (months, jd) => { let lo = 0, hi = months.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (months[mid][0] <= jd) lo = mid + 1; else hi = mid; } const m = months[lo - 1]; return m ? `${m[1]}|${m[2]}|${m[3]}|${jd - m[0] + 1}` : null; };
+    const lo = jdOfIso(from), hi = jdOfIso(to), jds = new Set();
+    for (const ev of [...events.newMoons, ...events.terms]) {
+        const centre = Math.floor(ev.ut + 0.5);
+        if (centre < lo - 60 || centre > hi + 60) continue;
+        const dist = minutesFromLocalMidnight(ev.ut, offset);
+        if (dist >= scatterMargin(ev)) continue;
+        const local = ev.ut + 0.5 + hoursAt(offset, ev.ut) / 24, frac = local - Math.floor(local);
+        const moved = { ...ev, ut: ev.ut + (frac < 0.5 ? -1 : 1) * (2 * dist + 0.2) / 1440 };
+        const within = (e) => Math.abs(e.ut - ev.ut) < 4 * YEAR_DAYS;
+        const nominal = { newMoons: events.newMoons.filter(within), terms: events.terms.filter(within) };
+        const variant = { newMoons: nominal.newMoons.map((e) => (e === ev ? moved : e)), terms: nominal.terms.map((e) => (e === ev ? moved : e)) };
+        const y = yearOfUt(ev.ut);
+        const a = monthList(buildCalendar(y - 1, y + 1, { offset, events: nominal, margins: MARGIN_SET })), b = monthList(buildCalendar(y - 1, y + 1, { offset, events: variant, margins: MARGIN_SET }));
+        for (let jd = centre - 200; jd <= centre + 200; jd++) {
+            const ta = tupleAt(a, jd), tb = tupleAt(b, jd);
+            if (ta !== null && tb !== null && ta !== tb && jd >= lo && jd <= hi) jds.add(jd);
+        }
+    }
+    const spans = [];
+    for (const jd of [...jds].sort((x, y) => x - y)) { const p = spans.at(-1); if (p && p.to === jd - 1) p.to = jd; else spans.push({ from: jd, to: jd }); }
+    return spans;
 }
 
 // ---- segments ---------------------------------------------------------------------------------------------------
@@ -359,15 +403,18 @@ export const PROFILE_DEFINITIONS = Object.freeze([
             const s1 = { segmentId: 'VH-1', from: '1800-01-01', to: '1813-01-31', source: 'CONVERTER', status: 'SUPPORTED_WITH_CONVENTION', reason: 'PLAUSIBLE_UNLOCATED',
                 meridian: 'none: converter tables (Ho Ngoc Duc reconstruction of Van Toan / Dai Thong); no fixed meridian reproduces them',
                 evidence: { level: 'PLAUSIBLE_UNLOCATED', doc: `${DOC} section 7.2 VH-1 (section 4(a))`, audit: { ref: `${AUDIT_DOC} CA-8, CA-9, CA-13`, strength: 'STRONG', note: 'Mean principal terms place the leap months (5/5 at a +2 to +5 h phase); new-moon scatter about +-30 min; no fixed meridian.' } },
+                nearMargin: HISTORICAL_SCATTER[0],
                 provenance: [{ kind: 'ENGINE_CONVENTION', ref: 'solarToLunar (converter tables, delegated, not copied)' }, { kind: 'PUBLISHED_SECONDARY', ref: `${DOC} section 4: Archives VN 2024 (Van Toan to 1812), Ho Ngoc Duc histcal (same lineage)` }],
-                windows: [{ from: '1800-01-01', to: '1801-12-31', status: 'UNRESOLVED', reason: 'TAY_SON_PERIOD_CALENDAR_UNKNOWN', basis: 'TAY_SON_PERIOD_UNKNOWN' }, ...ctx.converterWindowsVH1] };
+                windows: [{ from: '1800-01-01', to: '1801-12-31', status: 'UNRESOLVED', reason: 'TAY_SON_PERIOD_CALENDAR_UNKNOWN', basis: 'TAY_SON_PERIOD_UNKNOWN' }, ...ctx.converterWindowsVH1, ...toWindows(ctx.scatter, 'HISTORICAL_SCATTER_BOUNDARY_MONTH', 'HISTORICAL_SCATTER_MARGIN', '1800-01-01', '1813-01-31')] };
             const s2 = { segmentId: 'VH-2', from: '1813-02-01', to: '1913-12-31', source: 'CONVERTER', status: 'SUPPORTED_WITH_CONVENTION', reason: 'PLAUSIBLE_UNLOCATED',
                 meridian: 'none: converter tables (Qing Thoi Hien calendar, approximated by Beijing local mean time)',
                 evidence: { level: 'PLAUSIBLE_UNLOCATED', doc: `${DOC} section 7.2 VH-2 (section 4(b))`, audit: { ref: `${AUDIT_DOC} CA-7, CA-9, section 5.5`, strength: 'STRONG_COUNT_CAUSE_OPEN', note: '1813-1899 is NOT Beijing LMT: no fixed meridian fits (empty window); the data behave like UTC+8 with about +-20 min of new-moon scatter. 1900-1913 is the weakly supported Beijing-LMT period (CA-6).' } },
+                nearMargin: HISTORICAL_SCATTER[1],
                 provenance: [{ kind: 'ENGINE_CONVENTION', ref: 'solarToLunar (converter tables, delegated, not copied)' }, { kind: 'PUBLISHED_SECONDARY', ref: `${DOC} section 4: Archives VN 2024, Tran Tien Binh, Maitre BEFEO 1909 (Hiep Ky = Qing method)` }],
                 windows: [
                     { from: '1906-04-23', to: '1906-05-22', status: 'UNRESOLVED', reason: 'HKO_1906_MONTH_4_CONFLICT', basis: 'PUBLISHED_REFERENCE_CONFLICT' },
-                    ...ctx.converterWindowsVH2
+                    ...ctx.converterWindowsVH2,
+                    ...toWindows(ctx.scatter, 'HISTORICAL_SCATTER_BOUNDARY_MONTH', 'HISTORICAL_SCATTER_MARGIN', '1813-02-01', '1913-12-31')
                 ].sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0)) };
             const s5 = { segmentId: 'VH-4', from: '2101-01-01', to: '2199-12-31', source: 'TABLE', status: 'SUPPORTED_WITH_CONVENTION', reason: 'COMPUTED_ASTRONOMY_DELTA_T_EXTRAPOLATED',
                 meridian: 'UTC+7 (105 E)', evidence: { level: 'COMPUTED_ASTRONOMY', doc: `${DOC} section 7.2 VH-4 (V2 TSV-15)` },
@@ -394,7 +441,7 @@ function segmentContext() {
     const computed = northSouthSpans.map((s) => `${isoOfJd(s.from)}..${isoOfJd(s.to)}`);
     if (JSON.stringify(stated) !== JSON.stringify(computed)) throw new Error(`North/South windows differ from VN_HISTORICAL_CALENDAR_V3.md section 3: ${computed.join(', ')}`);
     const hrows = hmerRows, facts = hmer.facts;
-    return { southSpans, northSouthSpans, converterWindowsVH1: converterWindows(hrows, facts, '1800-01-01', '1813-01-31'), converterWindowsVH2: converterWindows(hrows, facts, '1813-02-01', '1913-12-31') };
+    return { southSpans, northSouthSpans, scatter: scatterSpans('1800-01-01', '1913-12-31'), converterWindowsVH1: converterWindows(hrows, facts, '1800-01-01', '1813-01-31'), converterWindowsVH2: converterWindows(hrows, facts, '1813-02-01', '1913-12-31') };
 }
 
 /** New moons within three days of a meridian change whose local civil day depends on which meridian is used (VR-2a check). */

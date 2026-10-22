@@ -194,7 +194,7 @@ test('the committed impact report holds the published-reference section for ever
 
 test('oracle V3 decisions: settled cases are no longer windows, undecided and contradicting ones stay (basis recorded)', () => {
     // Settled by published DE441 instants and agreeing with the converter: asserted, no window (1916, 1954, 1917 and 1922 leap months).
-    for (const iso of ['1916-02-03', '1916-02-04', '1954-02-03', '1954-02-04', '1917-03-22', '1917-03-23', '1922-06-24', '1922-06-25', '2117-02-01', '2117-02-02']) {
+    for (const iso of ['1916-02-03', '1916-02-04', '1954-02-03', '1954-02-04', '1917-03-22', '1917-03-23', '1922-06-24', '1922-06-25']) {
         const r = at(HIST, iso);
         assert.ok(r.lunar, `${iso}: ${r.status} ${r.reason}`);
     }

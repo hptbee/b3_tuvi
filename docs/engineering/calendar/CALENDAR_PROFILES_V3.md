@@ -47,7 +47,7 @@ Other exports: `resolveDate` (status, reason, converter-shaped lunar and segment
 
 ### Near-boundary guard
 
-The guard uses the oracle V3 margins (`MARGINS.v3`: new moon 1 minute up to 2025, 10 minutes after; solar term 30 minutes) and the published JPL DE441 instants of `publishedNewMoons.mjs`. Where a published instant exists, it replaces the oracle's own instant when the table is built (this corrects, for example, the 1917 and 1922 leap months), and an event inside its margin is **decided** when the published instant lies farther from local midnight than its uncertainty (0.15 min up to 2025; 8 s plus 3 sigma of the predicted Delta T after). Decided events are not near. What remains near is either **oracle-only** (no published instant) or **DE441-undecided** (2054-05-07, 2175, 2179, 2183 and 2199 at UTC+7).
+The guard uses the oracle V3 margins (`MARGINS.v3`: new moon 1 minute up to 2025, 10 minutes after; solar term 30 minutes) and the published JPL DE441 instants of `publishedNewMoons.mjs`. Where a published instant exists, it replaces the oracle's own instant when the table is built (this corrects, for example, the 1917 and 1922 leap months), and an event inside its margin is **decided** when the published instant lies farther from local midnight than its uncertainty (0.15 min up to 2025). **After 2025 no published instant decides an event inside its margin**: the oracle's floor (10 min for new moons, 30 min for terms) applies to the published instant too, because a threshold of 8 s plus 3 sigma of the predicted Delta T (about 3 min in 2117) would be tighter than the oracle's own floor, and the published and oracle instants differ by only 0.05 min there. Decided events are not near. What remains near is either **oracle-only** (no published instant) or **DE441-undecided** (2054-05-07, 2117-02-01, 2175, 2179, 2183 and 2199 at UTC+7).
 
 `near` in a row is a bit set: 1 START (day 1 of the month is not asserted, so every lunar day number of the month is withheld) and 2 NUMBERING (the month number or year depends on an undecided event: a near Tết or leap month). A row can carry both bits. **The day before a START month is always withheld**, because it may be day 1 of the new month (review finding H1: an earlier build let a NUMBERING flag overwrite the START flag and leaked that day). `basis` is 0 for an oracle-only cause and 1 when every cause has a published but undecided instant; it only selects the reason code (`MONTH_START_NEAR_LOCAL_MIDNIGHT` / `MONTH_START_DE441_UNDECIDED`, `MONTH_NUMBERING_DEPENDS_ON_NEAR_EVENT` / `MONTH_NUMBERING_DE441_UNDECIDED`). Near codes above 3 are rejected at load and fail closed (all bits) in the lookup. The guard is per month, not per day.
 
@@ -117,12 +117,17 @@ Every window records its `basis`, and the report counts withheld days by basis:
 | `ORACLE_CONTRADICTS_CONVERTER` | the corrected oracle value differs from the converter and no published instant decides it (e.g. the 1803, 1808 and 1811 leap renumbering, the 1805 leap month 7 vs 8) |
 | `DE441_UNDECIDED` | a published instant lies within its uncertainty of local midnight (2054-05-07, 2175, 2179, 2183, 2199 at UTC+7) |
 | `ORACLE_NEAR` | the oracle's event is inside its margin and has no published instant |
+| `HISTORICAL_SCATTER_MARGIN` | converter segments before 1914 only: an event lies inside the documented scatter of the Qing / Nguyễn calendar computations, whether or not DE441 and the converter agree |
 | `PUBLISHED_REFERENCE_CONFLICT` | HKO and the converter disagree (1906-04-24, 1925-01-24) |
 | `REGIONAL_CALENDAR_DIFFERENCE` | North (UTC+7) and South (UTC+8) differ (1968-1975) |
 | `SOUTH_ZONE_UNRESOLVED` | South 1955-1959: zone 7 or 8 for the lunar calendar is unresolved |
 | `TAY_SON_PERIOD_UNKNOWN` | the calendar of the Tây Sơn period is not modelled |
 
-Cases settled by DE441 **and** agreeing with the converter are no longer windows: the 1916-02-03 and 1954-02-03 Tết, 2117, and the 1917 and 1922 leap months (the oracle's nominal value there was wrong; the published instant corrects the table to the converter's value). The 1805 leap month (DE441: 7, converter: 8) stays a window.
+Cases settled by DE441 **and** agreeing with the converter are no longer windows: the 1916-02-03 and 1954-02-03 Tết and the 1917 and 1922 leap months (all observed Delta T, 1900-2025) (the oracle's nominal value there was wrong; the published instant corrects the table to the converter's value). The 1805 leap month (DE441: 7, converter: 8) stays a window.
+
+### Historical scatter margin for converter segments
+
+VH-1 and VH-2 reproduce Qing and Nguyễn calendar computations, not modern astronomy. Against DE441 their new-moon times scatter by about ±30 min before 1813 (CONVERTER_AUDIT_V3 CA-9, CA-13) and about ±20 min in 1813–1899 (CA-7), and no fixed meridian fits. The 1-minute modern margin says nothing about what those calendars decided, so each CONVERTER segment records its own `nearMargin` (VH-1: new moon 30 min, term 30 min; VH-2: new moon 20 min, term 30 min; `HISTORICAL_SCATTER` in the build script). For every new moon or term inside that margin the build moves the event across local midnight and withholds every civil day whose lunar date changes (`HISTORICAL_SCATTER_BOUNDARY_MONTH`, basis `HISTORICAL_SCATTER_MARGIN`), even where DE441 and the converter agree (for example the Tết days 1808-01-27/28 and 1893-02-16/17). The modern margins and the DE441 decisions still govern the TABLE segments (1914 onwards).
 
 ### Near margin as one build parameter
 
