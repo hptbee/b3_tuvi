@@ -28,14 +28,14 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
     if (!palace) return <div className={`palace-box empty pos-${position}`} />;
 
     const { id, cungName, canChi, branchName, stars, trangSinh, daiHan, thang, isTuan, isTriet, isMenh, isThan } = palace;
-    // Formation membership arrives from the parent as a Set of star ids/names in this palace.
+    // Formation membership is a Set of matched chart-instance keys in this palace.
     const inFormation = Boolean(formationStars);
     const starButton = star => {
         const hoa = tuHoaBySource?.[star.starId] || tuHoaBySource?.[star.name];
         const classes = [
             star.list === 'major' ? 'major-star' : 'minor-star', 'clickable',
             star.tuHoaShort ? 'tu-hoa-star' : '',
-            formationStars?.has(star.starId) || formationStars?.has(star.name) ? 'in-formation' : '',
+            formationStars?.has(star.key) ? 'in-formation' : '',
             selectedStar === star.key ? 'is-selected' : ''
         ].filter(Boolean).join(' ');
         return (
@@ -54,7 +54,14 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
     };
     const byList = list => stars.filter(star => star.list === list);
     const majors = byList('major');
+    // Presentation estimate for a 45mm A4 cell, not a domain classification.
+    // Long labels consume extra lines; complete star text remains in the print appendix.
+    const printLines = list => list.reduce((sum, star) => sum + Math.max(1, Math.ceil(star.displayName.length / 20)), 0);
+    const majorLines = printLines(majors);
+    const auxiliaryLines = Math.max(printLines(byList('good')), printLines([...byList('bad'), ...byList('minor')]));
+    const denseForPrint = majorLines > 4 || auxiliaryLines > 7 || majorLines * 1.4 + auxiliaryLines > 9.5 || stars.length > 16;
     const boxClass = ['palace-box', `pos-${position}`, isTuan && 'has-tuan', isTriet && 'has-triet', isMenh && 'is-menh', isThan && 'is-than',
+        denseForPrint && 'print-dense-palace', majorLines > 4 && 'print-stars-in-appendix',
         selected && 'is-selected', focused && 'is-focused', timeFocused && 'is-time-focused', inFormation && 'is-formation', relation && RELATION_CLASS[relation]].filter(Boolean).join(' ');
 
     return (
@@ -72,7 +79,9 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
                 </button>
             </div>
 
-            {(isTuan || isTriet || overlays.length > 0 || inFormation || relation || selected || timeFocused) && <div className="palace-boundary-labels">
+            {(isMenh || isThan || isTuan || isTriet || overlays.length > 0 || inFormation || relation || selected || timeFocused) && <div className="palace-boundary-labels">
+                {isMenh && <span className="natal-anchor-label">Mệnh</span>}
+                {isThan && <span className="natal-anchor-label">Thân cư</span>}
                 {timeFocused && <span className="palace-label time-focus-label">Thời gian đang xem</span>}
                 {selected && <span className="selected-label">Đang chọn</span>}
                 {isTuan && <span className="tuan-label">Tuần</span>}
@@ -92,6 +101,7 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
                 <div className="good-stars">{byList('good').map(starButton)}</div>
                 <div className="bad-stars">{[...byList('bad'), ...byList('minor')].map(starButton)}</div>
             </div>
+            {denseForPrint && <p className="print-density-note">Danh sách sao đầy đủ ở phần chi tiết</p>}
 
             <div className="box-footer">
                 <span className="chi-bottom">{branchName}</span>

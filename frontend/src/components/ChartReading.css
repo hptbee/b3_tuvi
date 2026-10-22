@@ -1,0 +1,20 @@
+.chart-reading-panel {
+  max-width: 60rem;
+  margin: 1rem auto;
+  padding: 1rem;
+  border: 1px solid #9a8570;
+  border-radius: .5rem;
+  background: #fffaf2;
+  color: #352519;
+  overflow-wrap: anywhere;
+}
+.chart-reading-panel h2 { margin-bottom: .75rem; }
+.chart-reading-panel h2:focus { outline: 3px solid #805226; outline-offset: 4px; }
+.chart-mode-reading .chart-palace-nav { flex-wrap: wrap; }
+.chart-mode-reading .chart-palace-nav select { max-width: 100%; min-height: 44px; }
+@media screen {
+  .chart-mode-reading > .grid-container { display: none; }
+}
+@media print {
+  .chart-reading-panel { display: none !important; }
+}

@@ -63,6 +63,32 @@ it('feeds analysis relations and matched formations into the palace details', as
   expect(dialog.textContent).not.toMatch(/Formation identity|claim|thien_at_cung_menh/);
 });
 
+it('joins selected-star formations, independent filters and anchor navigation through the same chart selection', async () => {
+  const user = userEvent.setup();
+  const { container } = render(<TuViWorkspace chartData={chartData} userInfo={userInfo} />);
+  await screen.findByRole('button', { name: 'Xem trên lá số: Thiên Ất Củng Mệnh' });
+  await user.click(container.querySelector('[data-position="2"] .minor-star'));
+  const dialog = screen.getByRole('dialog');
+  expect(within(dialog).getByText('Đang lọc theo sao Thiên Khôi tại cung này.')).toBeVisible();
+  await user.click(within(dialog).getByRole('button', { name: 'Đánh dấu cách cục Thiên Ất Củng Mệnh' }));
+  await user.click(within(dialog).getByRole('button', { name: 'Đóng thông tin' }));
+  const context = screen.getByRole('button', { name: 'Chỉ hiện cách cục liên quan' });
+  await user.click(context);
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Lọc theo nhóm' }), 'hung_bai_cach');
+  expect(screen.getByText(/Không có cách cục phù hợp bộ lọc/)).toBeVisible();
+  await user.click(screen.getByRole('button', { name: 'Xóa bộ lọc', exact: true }));
+  expect(context).toHaveAttribute('aria-pressed', 'true');
+  expect(container.querySelectorAll('.palace-box.is-formation')).toHaveLength(2);
+  await user.click(screen.getByRole('button', { name: 'Bỏ lọc theo lựa chọn' }));
+  expect(context).toHaveAttribute('aria-pressed', 'false');
+  const anchor = screen.getByRole('button', { name: /^Đến cung đối chiếu:/ });
+  await user.click(anchor);
+  expect(screen.getByRole('dialog', { name: 'Cung MỆNH' })).toBeVisible();
+  expect(container.querySelector('[data-position="2"]')).toHaveClass('is-selected', 'is-formation');
+  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
+  expect(anchor).toHaveFocus();
+});
+
 it('joins only an applied server placement to the chart, clears stale draft focus and returns keyboard focus', async () => {
   vi.stubGlobal('fetch', vi.fn(async (url, init) => {
     if (url.endsWith('/api/combinations/match')) return json({ combinations: [combination] });

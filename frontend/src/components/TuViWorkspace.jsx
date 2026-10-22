@@ -15,9 +15,14 @@ function TuViWorkspace({ chartData, userInfo }) {
   const [formationState, setFormationState] = useState({ birth: null, list: [] });
   const [highlight, setHighlight] = useState({ chart: null, id: null });
   const [timeSelection, setTimeSelection] = useState(null);
+  // Read-only projection for the formation panel; the chart reducer owns selection.
+  const [selectionContext, setSelectionContext] = useState(null);
+  const [navigation, setNavigation] = useState(null);
   const onAnalysis = useCallback((status, body) => setAnalysisState({ birth, status, body }), [birth]);
-  const onFormations = useCallback(list => setFormationState({ birth, list }), [birth]);
-  const formations = formationState.birth === birth ? formationState.list : [];
+  const onFormations = useCallback((list, status = 'ready') => setFormationState({ birth, chart: chartData, list, status }), [birth, chartData]);
+  const formationsCurrent = formationState.birth === birth && formationState.chart === chartData;
+  const formations = formationsCurrent ? formationState.list : [];
+  const formationsStatus = formationsCurrent ? formationState.status : 'loading';
   const onHighlight = useCallback(id => setHighlight({ chart: chartData, id }), [chartData]);
   const current = analysisState.birth === birth ? analysisState : { status: 'loading', body: null };
   const analysis = useMemo(() => mapAnalysis(current.body), [current.body]);
@@ -26,17 +31,27 @@ function TuViWorkspace({ chartData, userInfo }) {
     ? analysis.overlays.find(item => item.id === timeSelection.id) || null : null;
   const highlightedId = highlight.chart === chartData ? highlight.id : null;
   const formation = formations.find(item => item.id === highlightedId) || null;
+  const onSelectionChange = useCallback(selection => setSelectionContext(previous => {
+    if (previous?.chart === chartData && previous.selection?.palaceId === selection?.palaceId && previous.selection?.star?.key === selection?.star?.key) return previous;
+    return { chart: chartData, selection };
+  }), [chartData]);
+  const onNavigateAnchor = useCallback((palaceId, formationId) => {
+    if (formationId) onHighlight(formationId);
+    setNavigation(previous => ({ chart: chartData, palaceId, sequence: (previous?.sequence || 0) + 1 }));
+  }, [chartData, onHighlight]);
 
   return <>
     <div className="chart-view">
       <ChartActions chartData={chartData} />
       <ChartScroll skipTargetId="cach-cuc-heading">
         <TuViChart lunarInfo={chartData.lunarInfo} tuviInfo={chartData.tuviInfo} normalizedChart={chartData.normalizedChart} userInfo={userInfo}
-          analysis={analysis} analysisStatus={current.status} formations={formations} formation={formation} onClearFormation={() => onHighlight(null)}
-          timeFocus={timeFocus} onClearTimeFocus={() => onTimeFocus(null)} />
+          analysis={analysis} analysisStatus={current.status} formations={formations} formationsStatus={formationsStatus} formation={formation} onClearFormation={() => onHighlight(null)}
+          timeFocus={timeFocus} onClearTimeFocus={() => onTimeFocus(null)} onSelectionChange={onSelectionChange}
+          onHighlightFormation={onHighlight} navigation={navigation?.chart === chartData ? navigation : null} />
       </ChartScroll>
     </div>
-    <CachCucPanel chartData={chartData} userInfo={userInfo} onFormations={onFormations} highlightedId={highlightedId} onHighlight={onHighlight} />
+    <CachCucPanel chartData={chartData} userInfo={userInfo} onFormations={onFormations} highlightedId={highlightedId} onHighlight={onHighlight}
+      selection={selectionContext?.chart === chartData ? selectionContext.selection : null} onNavigateAnchor={onNavigateAnchor} />
     <StructuredAnalysis userInfo={userInfo} onAnalysis={onAnalysis} onTimeFocus={onTimeFocus} />
   </>;
 }

@@ -1,4 +1,4 @@
-import { GRADE_LABELS, certaintyLabel, gradeLabel, mapFormations, palacePhrase, palaceText } from './formationModel';
+import { GRADE_LABELS, certaintyLabel, formationMatchesSelection, gradeLabel, mapFormations, palacePhrase, palaceText } from './formationModel';
 
 const live = {
   name: 'Thiên Ất Củng Mệnh', type: 'cat_cach', catalogId: 'thien_at_cung_menh', sourceProfile: 'modern-108s',
@@ -11,6 +11,33 @@ const live = {
   placements: [{ star: 'Thiên Khôi', starId: 'thien_khoi', palaces: [2] }, { star: 'Thiên Việt', starId: 'thien_viet', palaces: [8] }],
   evidence: { ruleId: 'r1', palaceId: 2, stars: [] },
 };
+
+it('finds formations by palace including their anchor, but matches selected stars only at their actual participating palace', () => {
+  const [formation] = mapFormations({ combinations: [{ ...live, evidence: { palaceId: 1 } }] });
+  expect(formationMatchesSelection(formation, { palaceId: 1 })).toBe(true);
+  expect(formationMatchesSelection(formation, { palaceId: 1, star: { starId: 'thien_khoi', name: 'Thiên Khôi' } })).toBe(false);
+  expect(formationMatchesSelection(formation, { palaceId: 2, star: { starId: 'thien_khoi', name: 'Thiên Khôi' } })).toBe(true);
+  expect(formationMatchesSelection(formation, { palaceId: 8, star: { starId: 'thien_khoi', name: 'Thiên Khôi' } })).toBe(false);
+});
+
+it('uses exact IDs when both are known and exact names only for legacy missing IDs', () => {
+  const [formation] = mapFormations({ combinations: [live] });
+  expect(formationMatchesSelection(formation, { palaceId: 2, star: { starId: 'other', name: 'Thiên Khôi' } })).toBe(false);
+  expect(formationMatchesSelection(formation, { palaceId: 2, star: { name: 'Thiên Khôi' } })).toBe(true);
+  expect(formationMatchesSelection(formation, { palaceId: 2, star: { name: 'Thien Khoi' } })).toBe(false);
+  const legacy = { ...formation, placements: [{ star: 'Thiên Khôi', starId: null, palaces: [2] }] };
+  expect(formationMatchesSelection(legacy, { palaceId: 2, star: { starId: 'thien_khoi', name: 'Thiên Khôi' } })).toBe(true);
+});
+
+it.each([null, {}, { palaceId: 0 }, { palaceId: 13 }, { palaceId: '2' }])('fails closed for missing/invalid selection %j', selection => {
+  expect(formationMatchesSelection(mapFormations({ combinations: [live] })[0], selection)).toBe(false);
+});
+
+it('handles incomplete formation metadata without claiming a star match', () => {
+  expect(formationMatchesSelection(null, { palaceId: 2 })).toBe(false);
+  expect(formationMatchesSelection({ palaceIds: [2] }, { palaceId: 2, star: {} })).toBe(false);
+  expect(formationMatchesSelection({ placements: [null, { star: 'Thiên Khôi' }] }, { palaceId: 2, star: { name: 'Thiên Khôi' } })).toBe(false);
+});
 
 it('maps a live-shaped item into a view model without backend prose', () => {
   const [formation] = mapFormations({ count: 1, combinations: [live] });
