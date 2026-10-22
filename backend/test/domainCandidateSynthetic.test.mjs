@@ -85,6 +85,7 @@ for (const entry of entries) {
 assert.deepEqual(unsafe, [], 'profile matches where the independent oracle withholds');
 // Cases where only the evaluation's reading withholds (the union side the oracle does not encode). Pinned so that
 // dropping or adding a union-only leaf fails here too; update with the evaluation revision that changes them.
-const STRICTER = { 'DE-P2-01': 12, 'DE-P2-02': 0, 'DE-P2-03': 2, 'DE-P2-04': 20, 'DE-P2-07': 10, 'DE-P2-05': 92 };
+// DE-P2-04 20 -> 54 with board V3 (Không/Kiếp moved from intensifier to exclusion; the oracle reads them as a same-direction tail).
+const STRICTER = { 'DE-P2-01': 12, 'DE-P2-02': 0, 'DE-P2-03': 2, 'DE-P2-04': 54, 'DE-P2-07': 10, 'DE-P2-05': 92 };
 assert.deepEqual(Object.fromEntries(Object.entries(totals).map(([id, t]) => [id, t.stricter])), STRICTER, 'union-only withholding changed');
 console.log(`domainCandidateSynthetic passed (no unsafe MATCH): ${JSON.stringify(totals)}`);

@@ -21,9 +21,9 @@
     "claimHits": 770
   },
   "union": {
-    "net": 35,
-    "gain": 20,
-    "hypotheticalCoverage": 667
+    "net": 33,
+    "gain": 18,
+    "hypotheticalCoverage": 665
   },
   "entries": [
     {
@@ -81,14 +81,14 @@
       "enabled": false,
       "cohortDelta": {
         "positives": 16,
-        "exclusionHits": 10,
+        "exclusionHits": 12,
         "unresolved": 1,
-        "net": 5,
+        "net": 3,
         "overlapWithEligible": 0,
-        "gain": 5,
-        "intensifierHits": 6
+        "gain": 3,
+        "intensifierHits": 0
       },
-      "intensifierOnNet": 2
+      "intensifierOnNet": 0
     },
     {
       "entryId": "B3-DC-v1-006",

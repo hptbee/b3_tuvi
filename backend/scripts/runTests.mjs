@@ -35,6 +35,8 @@ export const unitTests = [
     'test/publishedCalendarReferences.test.mjs',
     'test/lunisolarOracle.test.mjs',
     'test/calendarProfiles.test.mjs',
+    'test/calendarTableDecode.test.mjs',
+    'test/lunarOutputGuard.test.mjs',
     'test/semanticRegressionV2.test.mjs',
     'test/contradictionRegressionV2.test.mjs',
     'test/conditionalBoundariesV2.test.mjs',

@@ -1,7 +1,7 @@
 import express from 'express';
 import { solarToLunar } from '../engine/lunar.js';
 import { calculateTuVi } from '../engine/tuviRules.mjs';
-import { validateChartInput } from '../engine/chartInput.js';
+import { isUsableLunarDate, validateChartInput } from '../engine/chartInput.js';
 import { normalizeChart } from '../engine/normalizeChart.js';
 import { hourBranchIndex } from '../engine/hourBranch.js';
 import { logSafeError } from '../http/safeErrorLog.js';
@@ -22,7 +22,7 @@ router.post('/generate', async (req, res) => {
         const { name, day, month, year, hour, gender } = parsed.value;
 
         const ld = solarToLunar(day, month, year);
-        if (!ld.lunarDay || !ld.lunarMonth || !ld.lunarYear) {
+        if (!isUsableLunarDate(ld)) {
             return res.status(400).json({ error: 'Không đổi được ngày dương sang âm lịch' });
         }
 
