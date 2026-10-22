@@ -298,8 +298,8 @@
       "source": "backend/test/fixtures/publishedNewMoons.mjs (JPL Horizons DE441, PUBLISHED_ASTRONOMY): new moons and principal terms replace the oracle instants where they exist",
       "nearEvents": 247,
       "publishedInstantsUsed": 497,
-      "decided": 9,
-      "undecided": 6,
+      "decided": 7,
+      "undecided": 8,
       "oracleNear": 232
     },
     "rowRange": {
@@ -318,7 +318,7 @@
     "windowsDerivedFrom": "corrected oracle rows (UTC+7 vs UTC+8 for the South and North/South windows; H-MER near rows and differences from the default converter for the converter segments); fixed windows (1925, 1906, Tay Son) are stated in VN_HISTORICAL_CALENDAR_V3.md",
     "meridianSeamChecks": []
   },
-  "dataSha256": "56dbad83674444ae3eded7e14557fa999d9fb0630ee937466c9d7dfb9f6571e3",
+  "dataSha256": "5a2c090b777b225a259182e76bb32afed6192e1c2343762e4ba9008730b838bc",
   "rowCount": 2315,
   "rows": [
     [2420129,1913,12,0,0,0],

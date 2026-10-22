@@ -50,8 +50,8 @@
       "source": "backend/test/fixtures/publishedNewMoons.mjs (JPL Horizons DE441, PUBLISHED_ASTRONOMY): new moons and principal terms replace the oracle instants where they exist",
       "nearEvents": 118,
       "publishedInstantsUsed": 265,
-      "decided": 1,
-      "undecided": 1,
+      "decided": 0,
+      "undecided": 2,
       "oracleNear": 116
     },
     "rowRange": {
@@ -68,7 +68,7 @@
     ],
     "jdConvention": "integer Julian Day Number (noon based) of the civil day, Gregorian calendar"
   },
-  "dataSha256": "b4c034114a8d7937ef694addd842d4a1f1255e14d0baa7e890938ffc9e8a0a91",
+  "dataSha256": "2a7172de717aed23434e03dbb0864fabfd2152f5787f3640822fe486cf6fdba6",
   "rowCount": 2488,
   "rows": [
     [2415021,1899,12,0,0,0],
