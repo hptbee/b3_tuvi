@@ -14,7 +14,9 @@ it('separates solar and lunar dates and preserves chart metadata in semantic row
   expect(screen.getByText('Dương lịch').nextElementSibling).toHaveTextContent('8/2/2000');
   expect(screen.getByText('Âm lịch').nextElementSibling).toHaveTextContent('4/1/2000');
   expect(screen.getByText('23:00 · Tí')).toBeVisible();
-  expect(container.querySelectorAll('dl dt')).toHaveLength(9);
+  expect(container.querySelectorAll('dl dt')).toHaveLength(10);
+  expect(screen.getByText('Múi giờ').nextElementSibling).toHaveTextContent('Việt Nam · UTC+7');
+  expect(screen.getByText(/Ngày sinh nhập theo dương lịch; âm lịch do máy chủ chuyển đổi/)).toBeVisible();
   for (const value of Object.values(props.tuviInfo).filter(value => typeof value === 'string')) expect(screen.getByText(value)).toBeVisible();
 });
 
@@ -24,7 +26,37 @@ it('retains leap month and separate placement-month information without substitu
   expect(screen.getByText('Tháng an sao').nextElementSibling).toHaveTextContent('5');
 });
 
+it.each([undefined, null, 'true', 'false'])('does not assume an ordinary lunar month when the leap-month flag is %j', isLeapMonth => {
+  render(<CenterInfo {...props} lunarInfo={{ ...props.lunarInfo, isLeapMonth }} />);
+  expect(screen.getByText('Âm lịch').nextElementSibling).toHaveTextContent('Chưa có dữ liệu');
+  expect(screen.getByText('Dương lịch').nextElementSibling).toHaveTextContent('8/2/2000');
+  expect(screen.queryByText('4/1/2000')).not.toBeInTheDocument();
+});
+
 it('does not show a center panel when chart inputs have not arrived', () => {
   const { container } = render(<CenterInfo lunarInfo={null} tuviInfo={props.tuviInfo} />);
   expect(container).toBeEmptyDOMElement();
+});
+
+it('keeps incomplete public metadata neutral rather than printing missing values or deriving dates', () => {
+  const { container } = render(<CenterInfo lunarInfo={{ lunarYear: 2000, canName: 'Canh' }} tuviInfo={{ cucInfo: {}, chuThan: null, anSaoMonth: 99 }} userInfo={{ name: {}, day: 8, month: 2 }} chart={{}} />);
+  for (const label of ['Dương lịch', 'Âm lịch', 'Năm âm lịch', 'Giờ sinh', 'Âm dương', 'Bản mệnh', 'Cục', 'Chủ Mệnh', 'Chủ Thân']) {
+    expect(screen.getByText(label).nextElementSibling).toHaveTextContent('Chưa có dữ liệu');
+  }
+  expect(screen.queryByText('Tháng an sao')).not.toBeInTheDocument();
+  expect(screen.queryByText('Cung Mệnh')).not.toBeInTheDocument();
+  expect(container).not.toHaveTextContent(/undefined|NaN|\[object Object\]/);
+});
+
+it.each([0, 23])('preserves the supplied clock hour %s without advancing the calendar date', hour => {
+  render(<CenterInfo {...props} userInfo={{ ...props.userInfo, day: 31, month: 12, year: 1999, hour }} />);
+  expect(screen.getByText('Dương lịch').nextElementSibling).toHaveTextContent('31/12/1999');
+  expect(screen.getByText('Giờ sinh').nextElementSibling).toHaveTextContent(`${String(hour).padStart(2, '0')}:00 · Tí`);
+  expect(screen.getByText('Âm lịch').nextElementSibling).toHaveTextContent('4/1/2000');
+});
+
+it.each([1200, 2199])('does not invent a historical certainty status for year %s', year => {
+  const { container } = render(<CenterInfo {...props} userInfo={{ ...props.userInfo, year }} />);
+  expect(screen.getByText('Dương lịch').nextElementSibling).toHaveTextContent(`8/2/${year}`);
+  expect(container).not.toHaveTextContent(/đã xác thực|đã kiểm chứng|bất định lịch sử|historical|certainty/i);
 });
