@@ -113,6 +113,7 @@ export default function StructuredAnalysis({ userInfo, onAnalysis, onTimeFocus }
   // Supplied age belongs to one birth input, including when navigating back.
   if (minorBirthKey !== key) {
     setMinorBirthKey(key);
+    setViewYearBranch('');
     setMinorDraftState(null);
     setMinorCommittedState(null);
     setMinorError('');
@@ -136,6 +137,7 @@ export default function StructuredAnalysis({ userInfo, onAnalysis, onTimeFocus }
   const sequence = useRef(0);
   const activeKey = useRef('');
   const heading = useRef(null);
+  const viewYearControl = useRef(null);
   const retryButton = useRef(null);
   const focusAfterRetry = useRef(null);
   const mounted = useRef(true);
@@ -341,13 +343,22 @@ export default function StructuredAnalysis({ userInfo, onAnalysis, onTimeFocus }
         <div className="evidence-time-tools">
           <h3>Công cụ đối chiếu vị trí theo thời gian</h3>
           <p className="evidence-tools-intro">Tùy chọn nâng cao. Chỉ hiển thị vị trí sao hoặc cung theo hồ sơ đã chọn; không cung cấp lời luận vận hạn.</p>
+        <div className="view-year-controls">
         <label className="evidence-note">
           Chi năm xem
-          <select aria-label="Chi năm xem" value={viewYearBranch} onChange={(event) => setViewYearBranch(event.target.value)}>
+          <select ref={viewYearControl} aria-label="Chi năm xem" aria-describedby="view-year-help" value={viewYearBranch} onChange={(event) => setViewYearBranch(event.target.value)}>
             <option value="">Chưa chọn</option>
             {YEAR_BRANCHES.map((branch) => <option key={branch} value={branch}>{branch}</option>)}
           </select>
         </label>
+        <button type="button" className="secondary-button" disabled={!viewYearBranch} onClick={() => {
+          onTimeFocusRef.current?.(null);
+          setViewYearBranch('');
+          viewYearControl.current?.focus();
+        }}>Xóa chi năm xem</button>
+        </div>
+        <p id="view-year-help" className="evidence-selection-hint">Chọn chi để áp dụng ngay. Đây là chi năm do bạn chọn, không phải một năm dương lịch cụ thể; tuổi mụ vẫn nhập riêng.</p>
+        {viewYearBranch && <p className="view-year-context" role="status">{loading ? 'Đang đối chiếu' : current.status === 'ready' ? 'Đã đối chiếu' : 'Chưa có kết quả đối chiếu'} theo chi năm xem: <strong>{viewYearBranch}</strong>.</p>}
         {current.status === 'ready' && (
           <section aria-labelledby="annual-placement-heading" className="evidence-note">
             <h3 id="annual-placement-heading">Vị trí sao theo chi năm xem</h3>

@@ -1,4 +1,40 @@
 import { test, expect } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+
+test('Gregorian guidance, clearing and validation remain keyboard accessible on phone and tablet', async ({ page }) => {
+  for (const width of [320, 375, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/la-so');
+    const form = page.locator('.tuvi-birth-form');
+    await expect(form.getByRole('heading', { name: 'Lịch nhập: Dương lịch', exact: true })).toBeVisible();
+    const summary = form.locator('summary').filter({ hasText: 'Tôi chỉ biết ngày âm lịch hoặc tháng nhuận?' });
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await expect(form.getByText(/Chưa hỗ trợ nhập ngày âm lịch hay chọn tháng nhuận/)).toBeVisible();
+    expect(await form.getByRole('checkbox').count()).toBe(0);
+    const clear = form.getByRole('button', { name: 'Xóa bản nhập', exact: true });
+    await clear.focus();
+    await page.keyboard.press('Enter');
+    await expect(form.getByRole('textbox', { name: /Họ và tên/ })).toBeFocused();
+    await expect(form.getByPlaceholder('Ngày dương')).toHaveValue('');
+    await expect(form.getByRole('combobox', { name: 'Giờ sinh', exact: true })).toHaveValue('');
+    await form.getByRole('button', { name: 'Lập Lá Số', exact: true }).focus();
+    await page.keyboard.press('Enter');
+    await expect(form.getByRole('alert')).toBeFocused();
+    await expect(form.getByPlaceholder('Ngày dương')).toHaveAttribute('aria-invalid', 'true');
+    for (const control of await form.locator('input, select, button, summary').all()) {
+      const bounds = await control.boundingBox();
+      expect(bounds.height).toBeGreaterThanOrEqual(44);
+      expect(bounds.x).toBeGreaterThanOrEqual(0);
+      expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    const artifactDir = path.resolve('..', '.b3', 'autodev', 'frontend-v4');
+    await mkdir(artifactDir, { recursive: true });
+    await form.screenshot({ path: path.join(artifactDir, `birth-form-${width}.png`) });
+  }
+});
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   test(`landing CTA opens the chart workflow at ${viewport.width}px`, async ({ page }) => {
@@ -24,6 +60,15 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     }
     await expect(page.locator('.center-info')).toBeVisible();
     await expect(page.locator('.center-info')).toContainText('8:00 · Thìn');
+    await expect(page.locator('.birth-edit')).not.toHaveAttribute('open', '');
+    await page.locator('.birth-edit > summary').click();
+    const calendarHelp = page.locator('.birth-edit .birth-calendar-mode summary');
+    await expect(calendarHelp).toBeVisible();
+    expect(await calendarHelp.evaluate(node => getComputedStyle(node).display)).toBe('flex');
+    const helpBounds = await calendarHelp.boundingBox();
+    expect(helpBounds.height).toBeGreaterThanOrEqual(44);
+    expect(helpBounds.x + helpBounds.width).toBeLessThanOrEqual(viewport.width);
+    await page.locator('.birth-edit > summary').click();
     await expect(page.locator('.birth-edit')).not.toHaveAttribute('open', '');
   });
 }

@@ -151,6 +151,27 @@ describe('StructuredAnalysis', () => {
     expect(await screen.findByText('Thiên Đức: chi Dậu — chưa xác định cung.')).toBeVisible();
     expect(screen.getByText('Nguyệt Đức: chi Tí — chưa xác định cung.')).toBeVisible();
     expect(screen.queryByText(/dự đoán/i)).toBeNull();
+    expect(screen.getByText(/Đã đối chiếu theo chi năm xem:/)).toHaveTextContent('Tí');
+    expect(screen.getByText(/không phải một năm dương lịch cụ thể/)).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Xóa chi năm xem', exact: true }));
+    await waitFor(() => expect(JSON.parse(fetchMock.mock.calls.at(-1)[1].body).viewYearBranch).toBe(''));
+    expect(screen.getByLabelText('Chi năm xem', { exact: true })).toHaveValue('');
+    expect(screen.getByLabelText('Chi năm xem', { exact: true })).toHaveFocus();
+    expect(screen.queryByText(/Đã đối chiếu theo chi năm xem:/)).not.toBeInTheDocument();
+  });
+
+  it('clears a viewing branch when the birth context changes without inventing a viewing year', async () => {
+    const fetchMock = vi.fn(async () => ({ ok: true, json: async () => analysisBody() }));
+    vi.stubGlobal('fetch', fetchMock);
+    const user = userEvent.setup();
+    const view = render(<StructuredAnalysis userInfo={birth} />);
+    await screen.findByRole('button', { name: /Mệnh:/ });
+    await user.selectOptions(screen.getByLabelText('Chi năm xem', { exact: true }), 'Ngọ');
+    await waitFor(() => expect(JSON.parse(fetchMock.mock.calls.at(-1)[1].body).viewYearBranch).toBe('Ngọ'));
+    view.rerender(<StructuredAnalysis userInfo={{ ...birth, hour: 10 }} />);
+    expect(screen.getByLabelText('Chi năm xem', { exact: true })).toHaveValue('');
+    await waitFor(() => expect(JSON.parse(fetchMock.mock.calls.at(-1)[1].body)).toMatchObject({ hour: 10, viewYearBranch: '' }));
+    expect(JSON.parse(fetchMock.mock.calls.at(-1)[1].body)).not.toHaveProperty('viewYear');
   });
 
   it('retries the committed input and selected branch, then focuses the evidence heading', async () => {
