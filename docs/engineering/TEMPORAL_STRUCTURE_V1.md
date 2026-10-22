@@ -21,7 +21,7 @@ Code: `backend/src/time/temporalStructure.js`, `luuThaiTuePosition(normalizedCha
 ### 2.1 Rule and sources
 In a year whose earthly branch is X, 太歲 stands in the natal palace whose branch is X.
 
-Evidential basis: the rule rests on **one worked example** (Mệnh at Tí, Thái Tuế reaches Tí) plus **the 12 year-branch headings** listed below. TEMPORAL_MATRIX TC-18 itself marks the rule as "shown by example". No witness states it as a general placement sentence.
+Evidential basis (revised by [TEMPORAL_SOURCE_VALIDATION_V2](TEMPORAL_SOURCE_VALIDATION_V2.md), TSV-01): the rule rests on **the 12 year-branch headings in both witnesses** (Ming and Qing) plus the **Qing anchors** ws2 L59 (Đẩu Quân starts at the 流年太歲 palace) and ws2 L65 (Thiên Đức and Nguyệt Đức count to the 流年太歲 as the year branch). The worked example (IZ3 L149, W1-I L156) names no year and fixes nothing by itself. TEMPORAL_MATRIX TC-18 marks the rule as "shown by example", and no witness states it as one placement sentence. TC-20 cites T1 p.268, which is not in the repository, so only the matrix row text can be drift-tested.
 - Qing family (IZ3): `docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt` L149 (the worked example) and L176 onward: 12 headings of the form "year X, Thái Tuế together with Tiểu hạn at palace X", with the palace branch always equal to the year branch.
 - Ming print (W1, AI transcription): `docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt` L155-156 (the same worked example) and `w1_juan5b_J.txt` L39 onward: the same 12 headings, all 12 branches present, palace branch always equal to the year branch.
 - Registered rows: `docs/knowledge/research/knowledge-wave-3/temporal/TEMPORAL_MATRIX.md` TC-18 (thai_tue_palace, Ming + Qing), TC-19 (太歲 and 小限 are separate pointers that can coincide), TC-20 (T1 p.268 §4.1 agrees).
@@ -30,10 +30,11 @@ Evidential basis: the rule rests on **one worked example** (Mệnh at Tí, Thái
 
 ### 2.2 Contract
 - Input: `view.date` (`{ day, month, year }`) with `view.timezone = 'Asia/Ho_Chi_Minh'` and `conventions.yearBoundary = 'lunar_new_year'`, or an explicit `view.yearBranch`. When both are given they must agree. A bare civil `view.year` is refused with `CIVIL_YEAR_NOT_ACCEPTED`, because a civil year straddles Tết (A9-06, E-A9-04). A dated view before the natal lunar year is refused (`VIEW_DATE_BEFORE_NATAL_YEAR`), as in `createFortuneTimeContext`.
-- Output (frozen): `{ version, id, status, reason, profile, sources, view: { lunarYear, yearBranch, origin }, branch, palaceId, functionId, boundaries, publicFortune: false, interpretation: null, interpretationStatus: 'blocked', publicRelease: 'withheld' }`. Only ids, branch names and enums appear. There is no `functionLabel` and no text.
+- Evidence fields (phase 2): every result also carries `evidenceStatus` (SUPPORTED, SUPPORTED_WITH_CONVENTION, UNRESOLVED, BLOCKED) and `conventionReasons` (sorted codes). Dated views are SUPPORTED_WITH_CONVENTION (`YEAR_BOUNDARY_TET_VN_CONVENTION` plus a range code); the exact window dates and the 1800-1899 and pre-1800 ranges return `UNRESOLVED` or `BLOCKED_SOURCE` with no position. Full table: [TIME_CONTEXT_V2](TIME_CONTEXT_V2.md#luu_thai_tue-evidence-status).
+- Output (frozen): `{ version, id, status, reason, evidenceStatus, conventionReasons, profile, sources, view: { lunarYear, yearBranch, origin }, branch, palaceId, functionId, boundaries, publicFortune: false, interpretation: null, interpretationStatus: 'blocked', publicRelease: 'withheld' }`. Only ids, branch names and enums appear. There is no `functionLabel` and no text.
 - `boundaries` records what is not applied: `flowYearMenhRotation: 'not_applied'` (TC-18 does not state a lưu-niên Mệnh rotation), `schoolVariant: 'trung_chau_not_applied'` (Trung Châu is reported to differ, `sources.json:143`, secondary and unverified), `leapMonth: 'not_relevant_to_year_pointer'`.
-- Status vocabulary, as in the time context: SUPPORTED, INVALID_INPUT, INSUFFICIENT_INPUT, UNSUPPORTED_CONVENTION. Malformed natal layouts, accessor traps and conflicts are refused, never guessed.
-- Wiring: none. No route, `timeOverlay`, `/analyze`, `createFortuneTimeContext` or any other `backend/src` file imports the module, and a test checks this. `luu_nien` stays `blocked` with `no_approved_formula`, so default outputs are unchanged.
+- Status vocabulary, as in the time context: SUPPORTED, INVALID_INPUT, INSUFFICIENT_INPUT, UNSUPPORTED_CONVENTION, plus UNRESOLVED (the date does not fix the year) and BLOCKED_SOURCE (converter range not validated). Malformed natal layouts, accessor traps and conflicts are refused, never guessed.
+- Wiring: the only importer is the internal opt-in `createFortuneTimeContext`, which exposes it as capability `luu_thai_tue` (see [TIME_CONTEXT_V2](TIME_CONTEXT_V2.md)); it delegates here and repackages the result. No route, `timeOverlay` or `/analyze` imports the module (a test checks the importer list). `luu_nien` stays `blocked` with `no_approved_formula`, so default outputs are unchanged.
 
 ### 2.3 Independent oracle
 The earlier objection was "positional, low value, tautological oracle". That still holds for the last step: branch to `palaceId` is the engine id convention. The parts that can fail are the year identity and the natal function, and both are checked here against values not produced by the engine.
@@ -74,6 +75,6 @@ Tang Môn is placed "two positions in front of" (前二位) the flowing-year Th�
 
 ## 4. Owner follow-ups
 - Done: the test is registered in `backend/scripts/runTests.mjs` and classified in `docs/engineering/TEST_FIXTURES.md`.
-- Any exposure, UI, wiring into `createFortuneTimeContext` or interpretation requires a policy change (E-A9-04, REQUIRES_POLICY_CHANGE).
+- Any public exposure, UI or interpretation requires a policy change (E-A9-04, REQUIRES_POLICY_CHANGE).
 
 Model: claude-opus-5-5.

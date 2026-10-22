@@ -145,6 +145,8 @@ Star in a statement: `starId`, `displayName` (with brightness suffix), `list`, `
 
 These are branch/palace placements under the pinned `iztro-modern-software` source (`sourceId`, `sourcePin`); they are **not** full astrolabe computations and carry no fortune meaning.
 
+**Not exposed:** the internal lưu niên Thái Tuế pointer (`luu_thai_tue`) is deliberately absent from `time.capabilities` and from `research`. Exposure is a policy change (E-A9-04) that needs the owner; see FRONTEND_API_HANDOFF.md G13. `luu_nien` stays `blocked` / `BLOCKED_SOURCE`. A guard test pins the absence. The contract is unchanged (no version bump).
+
 `research` keeps **status enums only**: `dai_han tieu_han luu_nien luu_tinh tu_hoa_han luu_loc tang_mon thien_duc nguyet_duc` (uppercase tokens such as `BLOCKED_SOURCE`, `BRANCH_PLACEMENT_ONLY`), `blockReason`, `annualStarReasons`, `missingParameters`. The repository excerpt paths (`reviewedExcerpt`, `annualStarExcerpt`) are removed from the public projection because file paths are internal source locators; no public string may contain a repository path (pinned by a value scan in the test). It is diagnostic, not a UI contract.
 
 **`wholeChart`**: `{score: null, topics[8]}`, topic ids in order `ban_than cong_viec tai_chinh gia_dinh hon_nhan quan_he tai_san suc_khoe`; topic keys `topicId`, `statementIds[]` (ids that exist in `statements`), `availabilityStatus: "insufficient_evidence"`, `limitations[]`, `prose: null`.
