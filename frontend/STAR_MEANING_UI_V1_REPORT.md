@@ -207,3 +207,13 @@ modified. One Draft PR targets main; no merge or deployment is authorized here.
 Hosted CI policy now skips every job on Draft PRs until ready_for_review (PR #166).
 Local checks above are completed evidence; skipped or absent hosted checks are
 NOT RUN, not a CI PASS. Delivery URL and commit are supplied with the PR.
+
+## Delivery
+
+Draft PR [#167](https://github.com/hptbee/b3_tuvi/pull/167) targets main.
+Implementation commit: `93f76319d6acbc18dd11f9c038135036e6bd7b95`.
+The final documentation-only commit records these delivery facts.
+Hosted [CI run 708](https://github.com/hptbee/b3_tuvi/actions/runs/39821084397)
+for the implementation commit completed **SKIPPED**, as expected for a Draft PR;
+this is not a hosted CI PASS. The worktree is frontend-only and no merge or
+deployment was performed.
