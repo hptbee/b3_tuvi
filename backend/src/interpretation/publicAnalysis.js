@@ -22,7 +22,11 @@ export function publicAnalysis(analysis) {
         chartSource: analysis.chartSource, palaceFunctions: analysis.palaceFunctions,
         palaceCount: analysis.palaceCount, statements, time: publicTime(analysis.time)
     };
-    return { ...result, wholeChart: synthesize(result) };
+    // Calendar V4: additive, three allowlisted fields. Absent when the analysis carries no calendar block (never invented).
+    const calendar = analysis.calendar && typeof analysis.calendar === 'object'
+        ? { calendar: { convention: analysis.calendar.convention, certainty: analysis.calendar.certainty, reason: analysis.calendar.reason ?? null } }
+        : {};
+    return { ...result, ...calendar, wholeChart: synthesize(result) };
 }
 
 // Repository file paths are internal source locators (PUBLIC_API_SECURITY.md): the public time block keeps

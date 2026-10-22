@@ -1,7 +1,7 @@
 import express from 'express';
-import { solarToLunar } from '../engine/lunar.js';
+import { convertB3, publicCalendarBlock } from '../calendar/b3Calendar.js';
 import { calculateTuVi } from '../engine/tuviRules.mjs';
-import { isUsableLunarDate, validateChartInput } from '../engine/chartInput.js';
+import { invalidChartInputBody, validateChartInput } from '../engine/chartInput.js';
 import { normalizeChart } from '../engine/normalizeChart.js';
 import { hourBranchIndex } from '../engine/hourBranch.js';
 import { logSafeError } from '../http/safeErrorLog.js';
@@ -15,16 +15,20 @@ const router = express.Router();
 router.post('/generate', async (req, res) => {
     const parsed = validateChartInput(req.body);
     if (!parsed.ok) {
-        return res.status(400).json({ error: 'Dữ liệu lập lá số không hợp lệ', details: parsed.errors });
+        return res.status(400).json(invalidChartInputBody(parsed));
     }
 
     try {
         const { name, day, month, year, hour, gender } = parsed.value;
 
-        const ld = solarToLunar(day, month, year);
-        if (!isUsableLunarDate(ld)) {
+        const conversion = convertB3({ day, month, year });
+        if (!conversion.ok) {
+            if (conversion.code === 'DATE_OUT_OF_SUPPORTED_RANGE') {
+                return res.status(400).json(invalidChartInputBody({ code: conversion.code, errors: [] }));
+            }
             return res.status(400).json({ error: 'Không đổi được ngày dương sang âm lịch' });
         }
+        const ld = conversion.lunar;
 
         const canhGio = hourBranchIndex(hour);
 
@@ -45,6 +49,7 @@ router.post('/generate', async (req, res) => {
         });
         const chartData = {
             lunarInfo: ld,
+            calendar: publicCalendarBlock(conversion),
             tuviInfo: tvInfo,
             normalizedChart: normalized.ok ? normalized : null
         };

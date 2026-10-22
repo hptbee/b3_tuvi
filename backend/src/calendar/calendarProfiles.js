@@ -140,7 +140,8 @@ function loadRegistry() {
     const records = new Map([[LEGACY_PROFILE_ID, LEGACY_RECORD]]);
     const tables = new Map();
     const dir = new URL('./profiles/', import.meta.url);
-    for (const name of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+    // `*.overrides.json` is the B3 default calendar's override table (b3Calendar.js), not a month-start table profile.
+    for (const name of readdirSync(dir).filter((n) => n.endsWith('.json') && !n.endsWith('.overrides.json')).sort()) {
         const file = JSON.parse(readFileSync(new URL(name, dir), 'utf8'));
         validateTableFile(file, name);
         const { rows, ...record } = file;

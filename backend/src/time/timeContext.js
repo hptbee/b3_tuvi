@@ -104,7 +104,7 @@ function parseOptions(raw) {
     if (present(view, 'date')) {
         const d = view.date;
         if (!keys(d, ['day', 'month', 'year']) || Object.keys(d).length !== 3 || ![d.day, d.month, d.year].every(Number.isInteger) ||
-            !validateChartInput({ ...d, hour: 0, gender: 1 }).ok || d.year === 1200 && d.month === 1 && d.day < 31) rejectInput('INVALID_VIEW_DATE');
+            !validateChartInput({ ...d, hour: 0, gender: 1 }, { legacyConverterRange: true }).ok || d.year === 1200 && d.month === 1 && d.day < 31) rejectInput('INVALID_VIEW_DATE');
         if (present(view, 'year') && view.year !== d.year) rejectInput('CONFLICTING_VIEW_YEAR');
     }
     const ages = [view.nominalAge, opts.majorPeriod?.nominalAge, opts.minorPeriod?.nominalAge].filter(v => v !== undefined);
