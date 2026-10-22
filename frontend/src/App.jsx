@@ -3,14 +3,11 @@ import { Routes, Route, Link, NavLink, useLocation, useNavigate, useSearchParams
 import './App.css';
 import './Landing.css';
 import './TuViExperience.css';
-import TuViChart from './components/TuViChart';
-import ChartScroll from './components/ChartScroll';
-import CachCucPanel from './components/CachCucPanel';
-import StructuredAnalysis from './components/StructuredAnalysis';
-import ChartActions from './components/ChartActions';
+import TuViWorkspace from './components/TuViWorkspace';
 import { LuanGiai, KienThuc, TaiLieu, LienHe } from './pages/Pages';
 import { API_BASE } from './apiBase';
 import NumerologyPage from './numerology/NumerologyPage';
+import { STATE_TEXT, rateLimitText } from './tuvi/vocabulary';
 
 const DEFAULT_INPUT = { name: '', day: 1, month: 1, year: 1990, hour: 1, gender: 1 };
 const BRANCHES = ['Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
@@ -33,6 +30,19 @@ function validateBirthInput(input) {
   if (![1, -1].includes(input.gender)) return 'Chọn giới tính để lập lá số.';
   if (input.name.length > 100) return 'Họ tên không được dài quá 100 ký tự.';
   return '';
+}
+// Only the server's bounded Vietnamese input-validation details are shown; any other
+// failure uses local wording so raw server or parser text never reaches the page.
+function chartFailureMessage(response, body) {
+  const details = response.status === 400 && Array.isArray(body?.details)
+    ? body.details.filter(item => typeof item === 'string' && item.length > 0 && item.length <= 200).slice(0, 5) : [];
+  if (details.length) return `${details.join('. ')}.`;
+  if (response.status === 429) {
+    const raw = response.headers?.get?.('Retry-After');
+    const seconds = typeof raw === 'string' && /^\d{1,4}$/.test(raw) && Number(raw) <= 3600 ? Number(raw) : 0;
+    return rateLimitText(seconds);
+  }
+  return STATE_TEXT.temporaryError;
 }
 function BirthForm({ input, onChange, onSubmit, loading, validationError }) {
   const errorRef = useRef(null);
@@ -146,8 +156,8 @@ function App() {
     const controller = new AbortController();
     fetch(`${API_BASE}/api/charts/generate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(birth), signal: controller.signal })
       .then(async response => {
-        const body = await response.json();
-        if (!response.ok) throw new Error(body.details?.join('. ') || body.error || 'Không lập được lá số.');
+        const body = await response.json().catch(() => null);
+        if (!response.ok || !body) throw new Error(chartFailureMessage(response, body));
         if (sequence.current !== id) return;
         setRequest({ key: requestKey, status: 'ready', error: '', result: { chart: body, input: birth, query } });
       }).catch(err => {
@@ -192,7 +202,7 @@ function App() {
     <div className="app-workspace">
       <main id="main-content" className="app-main"><Routes>
         <Route path="/" element={<Landing form={form} />} />
-        <Route path="/la-so" element={<><section className="results-heading"><div><div className="section-kicker">KHÔNG GIAN TỬ VI</div><h1>Lá số của bạn</h1><p>Chạm vào tên sao hoặc cung để tìm hiểu ý nghĩa.</p></div><Link className="text-link" to="/">← Về trang bắt đầu</Link></section><nav className="tuvi-flow-nav" aria-label="Điều hướng lá số"><a href="#birth-details">Thông tin sinh</a><a href="#chart-results">Kết quả lá số</a></nav><div className={`results-layout tuvi-results-layout${current ? ' has-chart' : ''}`}><div className="input-column" id="birth-details">{current ? <details className="birth-edit" key={current.query}><summary><span>Thông tin sinh</span><strong>{current.input.day}/{current.input.month}/{current.input.year} · {String(current.input.hour).padStart(2, '0')}:00 · {current.input.gender === 1 ? 'Nam' : 'Nữ'}</strong><span className="birth-edit-action">Chỉnh sửa thông tin</span></summary>{form}</details> : form}</div><section id="chart-results" className="result-column" aria-label="Kết quả lá số" aria-busy={status === 'loading'}>{current && <h2 className="tuvi-result-title" tabIndex={-1} ref={resultHeading}>Lá số đã sẵn sàng</h2>}{status === 'loading' && <div className="result-message" role="status"><span className="loading-orbit"><YinIcon /></span><h2>Đang lập lá số của bạn</h2><p>Chờ một chút, các cung và sao đang được sắp xếp.</p></div>}{status === 'error' && <div className="result-message error-message" role="alert"><h2>Chưa thể lập lá số</h2><p>{error}</p><button className="primary-button" onClick={() => setRetry(value => value + 1)}>Thử lại</button></div>}{!hasQuery && <div className="result-message"><h2>Bắt đầu với thông tin sinh</h2><p>Điền biểu mẫu và chọn “Lập Lá Số” để xem kết quả.</p></div>}{current && <><div className="chart-view"><ChartActions chartData={current.chart} /><ChartScroll skipTargetId="cach-cuc-heading"><TuViChart lunarInfo={current.chart.lunarInfo} tuviInfo={current.chart.tuviInfo} userInfo={current.input} /></ChartScroll></div><CachCucPanel chartData={current.chart} userInfo={current.input} /><StructuredAnalysis userInfo={current.input} /></>}</section></div></>} />
+        <Route path="/la-so" element={<><section className="results-heading"><div><div className="section-kicker">KHÔNG GIAN TỬ VI</div><h1>Lá số của bạn</h1><p>Chạm vào tên sao hoặc cung để xem thông tin cấu trúc.</p></div><Link className="text-link" to="/">← Về trang bắt đầu</Link></section><nav className="tuvi-flow-nav" aria-label="Điều hướng lá số"><a href="#birth-details">Thông tin sinh</a><a href="#chart-results">Kết quả lá số</a></nav><div className={`results-layout tuvi-results-layout${current ? ' has-chart' : ''}`}><div className="input-column" id="birth-details">{current ? <details className="birth-edit" key={current.query}><summary><span>Thông tin sinh</span><strong>{current.input.day}/{current.input.month}/{current.input.year} · {String(current.input.hour).padStart(2, '0')}:00 · {current.input.gender === 1 ? 'Nam' : 'Nữ'}</strong><span className="birth-edit-action">Chỉnh sửa thông tin</span></summary>{form}</details> : form}</div><section id="chart-results" className="result-column" aria-label="Kết quả lá số" aria-busy={status === 'loading'}>{current && <h2 className="tuvi-result-title" tabIndex={-1} ref={resultHeading}>Lá số đã sẵn sàng</h2>}{status === 'loading' && <div className="result-message" role="status"><span className="loading-orbit"><YinIcon /></span><h2>Đang lập lá số của bạn</h2><p>Chờ một chút, các cung và sao đang được sắp xếp.</p></div>}{status === 'error' && <div className="result-message error-message" role="alert"><h2>Chưa thể lập lá số</h2><p>{error}</p><button className="primary-button" onClick={() => setRetry(value => value + 1)}>Thử lại</button></div>}{!hasQuery && <div className="result-message"><h2>Bắt đầu với thông tin sinh</h2><p>Điền biểu mẫu và chọn “Lập Lá Số” để xem kết quả.</p></div>}{current && <TuViWorkspace chartData={current.chart} userInfo={current.input} />}</section></div></>} />
         <Route path="/than-so-hoc" element={<NumerologyPage />} /><Route path="/luan-giai" element={<LuanGiai />} /><Route path="/kien-thuc" element={<KienThuc />} /><Route path="/tai-lieu" element={<TaiLieu />} /><Route path="/lien-he" element={<LienHe />} /><Route path="*" element={<div className="result-message"><h1>Trang chưa có nội dung</h1><Link className="text-link" to="/">Về trang bắt đầu →</Link></div>} />
       </Routes></main><footer className="app-footer"><span>© {new Date().getFullYear()} Chiêm nghiệm</span><p>Nội dung mang tính tham khảo, không thay thế quyết định của bạn.</p><Link className="text-link" to="/lien-he">Góp ý cho dự án</Link></footer>
     </div>

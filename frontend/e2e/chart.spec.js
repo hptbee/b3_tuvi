@@ -9,7 +9,7 @@ test('generates a chart, evidence, and export controls', async ({ page }) => {
   await page.getByRole('button', { name: 'Lập Lá Số' }).click();
   await expect(page.getByRole('heading', { name: 'Lá số Tử Vi' })).toBeVisible();
   await expect(page.locator('.palace-box').filter({ hasText: 'MỆNH' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Trạng thái chứng cứ' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Cấu trúc theo từng cung' })).toBeVisible();
   await expect(page.getByRole('button', { name: /Mệnh:/ })).toBeVisible();
   await page.getByRole('button', { name: /Mệnh:/ }).click();
   await expect(page.getByText(/Công thức chưa được duyệt nguồn/)).toBeVisible();
@@ -39,10 +39,12 @@ test('shows a safe message when analysis fails', async ({ page }) => {
   await page.route('**/api/interpretations/analyze', (route) => route.fulfill({
     status: 500,
     contentType: 'application/json',
-    body: JSON.stringify({ error: 'Lỗi phân tích lá số' })
+    body: JSON.stringify({ error: 'PRIVATE-SERVER-ERROR' })
   }));
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
-  await expect(page.getByRole('alert')).toContainText('Lỗi phân tích lá số');
+  // The UI shows its own message and never echoes server error text.
+  await expect(page.getByRole('alert')).toContainText('Chưa tải được thông tin');
+  await expect(page.locator('body')).not.toContainText('PRIVATE-SERVER-ERROR');
   await expect(page.getByRole('heading', { name: 'Lá số Tử Vi' })).toBeVisible();
 });
 
@@ -107,7 +109,8 @@ test('mobile navigation separates the disciplines without page overflow', async 
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
   await expect(page.getByRole('button', { name: 'Đọc từng cung', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.palace-box.is-focused')).toBeVisible();
-  await expect(page.locator('.center-info')).not.toBeVisible();
+  // Single-palace reading keeps the chart summary, placed below the focused palace.
+  expect(await page.evaluate(() => document.querySelector('.center-info').getBoundingClientRect().top >= document.querySelector('.palace-box.is-focused').getBoundingClientRect().bottom)).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('button', { name: 'Toàn bộ 12 cung', exact: true }).click();
   await expect(page.locator('.center-info')).toBeVisible();

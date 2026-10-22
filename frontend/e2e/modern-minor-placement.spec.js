@@ -79,7 +79,7 @@ test('invalid draft age preserves the natal analysis and fits mobile controls', 
   });
   await page.getByRole('button', { name: 'Áp dụng tuổi mụ', exact: true }).click();
   await expect(panel.getByRole('alert')).toContainText('số nguyên từ 1 đến 120');
-  await expect(page.getByRole('button', { name: /Mệnh: Chưa đủ chứng cứ/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Mệnh: lời luận chưa được phát hành' })).toBeVisible();
   expect(invalidRequests).toBe(0);
   for (const control of await panel.locator('input, select, button').all()) {
     const bounds = await control.boundingBox();

@@ -31,7 +31,7 @@ test('focused and traditional charts fit realistic phone/tablet/desktop layouts'
     // Real layout decides whether the traditional board scrolls; only then is its frame a tab stop.
     const frame = page.locator('.chart-scroll');
     if (width <= 375) await expect(frame).toHaveAttribute('tabindex', '0');
-    if (width >= 1440) await expect(frame).not.toHaveAttribute('tabindex');
+    if (width >= 768) await expect(frame).not.toHaveAttribute('tabindex'); // the board fits from tablet width up
   }
 });
 

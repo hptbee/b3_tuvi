@@ -2,6 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { API_BASE } from '../apiBase';
 import './StructuredAnalysis.css';
 import { publicApiFailure, WITHHELD_MESSAGE } from '../utils/publicApiFailure';
+import { BRIGHTNESS_LABELS } from '../tuvi/chartModel.js';
+import {
+  STATE_TEXT, UNKNOWN_VALUE_TEXT, MATCH_STATUS_TEXT, FORMATION_CONDITION_TEXT, BREAKING_CONDITION_TEXT,
+  enumText, palacePickText
+} from '../tuvi/vocabulary.js';
 import {
   PALACE_LABELS, YEAR_BRANCHES, MINOR_PROFILE, MINOR_PIN,
   MAJOR_PROFILE, MAJOR_STEM_PROFILE, MAJOR_MUTAGEN_PROFILE, MAJOR_PROFILES,
@@ -25,62 +30,76 @@ const CYCLE_LABELS = {
   nguyet_duc: 'Nguyệt Đức'
 };
 
-const INVALID_ANALYSIS_MESSAGE = 'Phản hồi trạng thái chứng cứ không hợp lệ. Vui lòng thử lại.';
-const UNREADABLE_ANALYSIS_MESSAGE = 'Phản hồi trạng thái chứng cứ không hợp lệ';
-
-function labelFrom(map, id, fallback) {
-  if (typeof id !== 'string' || id.length === 0) return fallback;
-  return Object.hasOwn(map, id) ? map[id] : id;
-}
+const INVALID_ANALYSIS_MESSAGE = 'Dữ liệu cấu trúc cung nhận được không hợp lệ. Vui lòng thử lại.';
+const UNREADABLE_ANALYSIS_MESSAGE = 'Dữ liệu cấu trúc cung nhận được không đọc được. Vui lòng thử lại.';
+const NETWORK_ERROR_MESSAGE = 'Không kết nối được máy chủ để tải cấu trúc cung. Vui lòng thử lại.';
+const WITHHELD_ANALYSIS_MESSAGE = 'Phần cấu trúc theo từng cung hiện chưa được cung cấp công khai. Lá số của bạn vẫn hiển thị đầy đủ.';
+const UNSUPPORTED_REASON = 'chưa áp dụng vì chưa có công thức được duyệt';
 
 function palaceLabel(statement) {
   if (statement?.thanOverlay) return 'Thân (lớp phủ, không phải cung thứ 13)';
-  return labelFrom(PALACE_LABELS, statement?.functionId, statement?.functionId || 'Cung');
+  const id = statement?.functionId;
+  return typeof id === 'string' && Object.hasOwn(PALACE_LABELS, id) ? PALACE_LABELS[id] : 'Cung chưa xác định';
 }
 
 function birthKey(userInfo) {
   return [userInfo?.year, userInfo?.month, userInfo?.day, userInfo?.hour, userInfo?.gender].join('-');
 }
 
-function relationText(relations) {
-  if (!relations) return 'Chưa có quan hệ cung.';
-  const join = (ids) => (Array.isArray(ids) && ids.length ? ids.join(', ') : 'không có');
-  return `Tam hợp: ${join(relations.tamHop)}. Xung chiếu: ${relations.xungChieu ?? 'không có'}.`;
+function brightnessText(value) {
+  if (value === undefined || value === null || value === '') return STATE_TEXT.missing.toLocaleLowerCase('vi');
+  return Object.hasOwn(BRIGHTNESS_LABELS, value) ? `${BRIGHTNESS_LABELS[value]} (${value})` : UNKNOWN_VALUE_TEXT.toLocaleLowerCase('vi');
 }
 
-function Detail({ statement }) {
+// Relation targets are palace positions; name them from the physical palaces in this response.
+function positionText(position, statements) {
+  if (!Number.isInteger(position) || position < 1 || position > 12) return 'vị trí chưa xác định';
+  const matches = statements.filter((item) => !item.thanOverlay && String(item.palaceId) === String(position)
+    && typeof item.functionId === 'string' && Object.hasOwn(PALACE_LABELS, item.functionId));
+  return matches.length === 1 ? PALACE_LABELS[matches[0].functionId] : `vị trí ${position}`;
+}
+
+function relationText(relations, statements) {
+  if (!relations) return 'Chưa có dữ liệu quan hệ cung.';
+  const tamHop = Array.isArray(relations.tamHop) && relations.tamHop.length
+    ? relations.tamHop.map((position) => positionText(position, statements)).join(', ') : 'không có';
+  const xung = relations.xungChieu === undefined || relations.xungChieu === null ? 'không có' : positionText(relations.xungChieu, statements);
+  return `Tam hợp: ${tamHop}. Xung chiếu: ${xung}.`;
+}
+
+function Detail({ statement, statements }) {
   return (
     <div className="evidence-detail">
       <h3>{palaceLabel(statement)}</h3>
-      <p>Interpretation withheld</p>
-      <p>Nhận diện vị trí sao và khớp rule là việc của engine. Công thức chưa được duyệt nguồn thì không phải luận giải.</p>
+      <p>{STATE_TEXT.structural}. {STATE_TEXT.interpretationWithheld}.</p>
+      <p>Vị trí sao và việc khớp công thức do hệ thống tính tự động. Công thức chưa được duyệt nguồn thì không phải luận giải.</p>
       <h4>Sao trong cung</h4>
       {(statement.stars || []).length === 0 && <p>Không có sao trong dữ liệu cung này.</p>}
       <ul>
         {(statement.stars || []).map((star) => (
           <li key={star.starId || star.displayName}>
-            {star.displayName || star.starId} — độ sáng {star.brightness || 'chưa ghi'}
+            {star.displayName || star.starId} — độ sáng {brightnessText(star.brightness)}
           </li>
         ))}
       </ul>
       <h4>Quan hệ</h4>
-      <p>{relationText(statement.relations)}</p>
+      <p>{relationText(statement.relations, statements)}</p>
       <details className="evidence-technical">
       <summary>Chi tiết kỹ thuật và nguồn đối chiếu</summary>
-      <h4>Khớp rule lúc chạy</h4>
-      <p>Trạng thái runtime: {statement.runtimeMatchStatus || 'không có'}. Thành cách theo nguồn: {statement.formationConditions || 'unknown'}. Phá cách: {statement.breakingConditions || 'not_implemented'}.</p>
+      <h4>Đối chiếu công thức tự động</h4>
+      <p>Kết quả đối chiếu: {enumText(MATCH_STATUS_TEXT, statement.runtimeMatchStatus)}. Điều kiện thành cách theo nguồn: {enumText(FORMATION_CONDITION_TEXT, statement.formationConditions)}. Điều kiện phá cách: {enumText(BREAKING_CONDITION_TEXT, statement.breakingConditions)}.</p>
       <ul>
         {(statement.formulaEvaluations || []).map((item, index) => (
-          <li key={index}>{item.name} — structural match only, not an interpretation.</li>
+          <li key={index}>{item.name} — chỉ là khớp cấu trúc, không phải lời luận.</li>
         ))}
       </ul>
-      <p>Internal claims and source associations are not part of this public response. Empty public lists do not establish that no internal claim applies.</p>
+      <p>Phản hồi công khai này không kèm các nhận định nội bộ hay liên kết nguồn. Danh sách trống không có nghĩa là không có nhận định nội bộ nào áp dụng.</p>
       </details>
     </div>
   );
 }
 
-export default function StructuredAnalysis({ userInfo }) {
+export default function StructuredAnalysis({ userInfo, onAnalysis }) {
   const key = birthKey(userInfo);
   const [viewYearBranch, setViewYearBranch] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -173,7 +192,7 @@ export default function StructuredAnalysis({ userInfo }) {
           setState({ key: nextRequestKey, status: 'error', body: null, error: UNREADABLE_ANALYSIS_MESSAGE });
           return;
         }
-        setState({ key: nextRequestKey, status: 'error', body: null, error: 'Không kết nối được máy chủ phân tích' });
+        setState({ key: nextRequestKey, status: 'error', body: null, error: NETWORK_ERROR_MESSAGE });
       });
     return () => controller.abort();
   }, [key, userInfo, viewYearBranch, minorKey, minorOption, majorKey, majorOption, attempt]);
@@ -195,6 +214,13 @@ export default function StructuredAnalysis({ userInfo }) {
   const blocked = Object.entries(current.body?.time?.capabilities || {}).filter(([, value]) => (
     value && (value.status === 'blocked' || value.status === 'not_applied')
   )).filter(([id]) => !ANNUAL_STARS.includes(id) && id !== 'tieu_han_modern' && id !== 'dai_han_modern');
+
+  // Shares only the validated public body with the chart (relations, overlays).
+  const reportBody = current.status === 'ready' ? current.body : null;
+  const reportStatus = loading ? 'loading' : current.status;
+  const onAnalysisRef = useRef(onAnalysis);
+  useEffect(() => { onAnalysisRef.current = onAnalysis; }, [onAnalysis]);
+  useEffect(() => { onAnalysisRef.current?.(reportStatus, reportBody); }, [reportStatus, reportBody]);
 
   const retry = () => {
     const nextAttempt = attempt + 1;
@@ -249,42 +275,43 @@ export default function StructuredAnalysis({ userInfo }) {
   return (
     <section className="panel evidence-panel" aria-labelledby="evidence-heading">
       <div className="panel-header evidence-header">
-        <h2 id="evidence-heading" ref={heading} tabIndex={-1}>Trạng thái chứng cứ</h2>
-        <p>Không phải luận giải đã duyệt. Không có lời luận và không có điểm cuộc đời.</p>
+        <h2 id="evidence-heading" ref={heading} tabIndex={-1}>Cấu trúc theo từng cung</h2>
+        <p>Chỉ gồm dữ liệu cấu trúc của lá số: sao, độ sáng và quan hệ giữa các cung. Không phải luận giải đã duyệt, không có lời luận và không chấm điểm cuộc đời.</p>
         <p>Chọn một cung để xem sao và quan hệ trên lá số. Công cụ đối chiếu vị trí nằm ở phần chi tiết.</p>
       </div>
       <div className="evidence-body">
         <p className="evidence-note">{WITHHELD_MESSAGE}</p>
-        {current.status === 'withheld' && <p role="status">Public analysis is currently unavailable. Your chart remains available.</p>}
-        {loading && <p role="status">Đang đọc trạng thái chứng cứ...</p>}
+        {current.status === 'withheld' && <p role="status">{WITHHELD_ANALYSIS_MESSAGE}</p>}
+        {loading && <p role="status">Đang tải cấu trúc cung…</p>}
         {current.status === 'error' && (
           <>
             <p role="alert">{current.error}</p>
-            <button type="button" className="secondary-button" ref={retryButton} onClick={retry}>Thử lại chứng cứ</button>
+            <button type="button" className="secondary-button" ref={retryButton} onClick={retry}>Tải lại cấu trúc cung</button>
           </>
         )}
-        {current.status === 'ready' && statements.length === 0 && <p>Phản hồi không có cung.</p>}
+        {current.status === 'ready' && statements.length === 0 && <p>{STATE_TEXT.missing} về các cung trong lần tải này.</p>}
         {current.status === 'ready' && statements.length > 0 && (
           <>
             <h3>Khám phá theo cung</h3>
-            {!selected && <p className="evidence-selection-hint">Chọn một cung bên dưới để mở thông tin tương ứng.</p>}
-            <div className="evidence-picks" role="group" aria-label="Chọn cung để xem chứng cứ">
+            <p className="evidence-selection-hint">{selected ? '' : 'Chọn một cung bên dưới để mở thông tin tương ứng. '}Mỗi cung đều có dữ liệu cấu trúc; {STATE_TEXT.interpretationWithheld.toLowerCase()}.</p>
+            <div className="evidence-picks" role="group" aria-label="Chọn cung để xem cấu trúc">
               {statements.map((statement) => (
                 <button
                   key={statement.statementId}
                   type="button"
                   className={statement.statementId === selectedId ? 'evidence-pick is-selected' : 'evidence-pick'}
                   aria-pressed={statement.statementId === selectedId}
+                  aria-label={palacePickText(palaceLabel(statement))}
                   onClick={() => setSelectedId(statement.statementId)}
                 >
-                  {palaceLabel(statement)}: Interpretation withheld
+                  {palaceLabel(statement)}
                 </button>
               ))}
             </div>
-            {selected && <Detail statement={selected} />}
+            {selected && <Detail statement={selected} statements={statements} />}
             {blocked.length > 0 && (
               <p className="evidence-note">
-                {blocked.map(([id]) => CYCLE_LABELS[id] || id).join(', ')}: chưa áp dụng vì chưa có công thức được duyệt. Số đại hạn trên lá số là nhãn nguyên cục, không phải phép tính vận hạn đã duyệt.
+                {STATE_TEXT.unsupported}: {[...new Set(blocked.map(([id]) => (Object.hasOwn(CYCLE_LABELS, id) ? CYCLE_LABELS[id] : 'cách tính khác')))].join(', ')} — {UNSUPPORTED_REASON}. Số đại hạn trên lá số là nhãn nguyên cục, không phải phép tính vận hạn đã duyệt.
               </p>
             )}
           </>

@@ -1,0 +1,40 @@
+import React, { memo, useCallback, useMemo, useState } from 'react';
+import TuViChart from './TuViChart';
+import ChartScroll from './ChartScroll';
+import CachCucPanel from './CachCucPanel';
+import StructuredAnalysis from './StructuredAnalysis';
+import ChartActions from './ChartActions';
+import { mapAnalysis } from '../tuvi/chartModel';
+
+// Owns cross-panel state so the chart can show formation and time-position data
+// that the side panels fetch. Each panel stays independently usable.
+function TuViWorkspace({ chartData, userInfo }) {
+  // Analysis depends on the birth input only; the panels re-report when it changes.
+  const birth = [userInfo?.year, userInfo?.month, userInfo?.day, userInfo?.hour, userInfo?.gender].join('-');
+  const [analysisState, setAnalysisState] = useState({ birth: null, status: 'loading', body: null });
+  const [formationState, setFormationState] = useState({ birth: null, list: [] });
+  const [highlight, setHighlight] = useState({ chart: null, id: null });
+  const onAnalysis = useCallback((status, body) => setAnalysisState({ birth, status, body }), [birth]);
+  const onFormations = useCallback(list => setFormationState({ birth, list }), [birth]);
+  const formations = formationState.birth === birth ? formationState.list : [];
+  const onHighlight = useCallback(id => setHighlight({ chart: chartData, id }), [chartData]);
+  const current = analysisState.birth === birth ? analysisState : { status: 'loading', body: null };
+  const analysis = useMemo(() => mapAnalysis(current.body), [current.body]);
+  const highlightedId = highlight.chart === chartData ? highlight.id : null;
+  const formation = formations.find(item => item.id === highlightedId) || null;
+
+  return <>
+    <div className="chart-view">
+      <ChartActions chartData={chartData} />
+      <ChartScroll skipTargetId="cach-cuc-heading">
+        <TuViChart lunarInfo={chartData.lunarInfo} tuviInfo={chartData.tuviInfo} normalizedChart={chartData.normalizedChart} userInfo={userInfo}
+          analysis={analysis} analysisStatus={current.status} formations={formations} formation={formation} onClearFormation={() => onHighlight(null)} />
+      </ChartScroll>
+    </div>
+    <CachCucPanel chartData={chartData} userInfo={userInfo} onFormations={onFormations} highlightedId={highlightedId} onHighlight={onHighlight} />
+    <StructuredAnalysis userInfo={userInfo} onAnalysis={onAnalysis} />
+  </>;
+}
+
+// Memoized: the birth form's draft state lives in App and changes on every keystroke.
+export default memo(TuViWorkspace);

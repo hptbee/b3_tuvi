@@ -17,7 +17,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     if (viewport.width <= 600) {
       await expect(page.getByRole('button', { name: 'Đọc từng cung', exact: true })).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('.palace-box.is-focused')).toBeVisible();
-      await expect(page.locator('.center-info')).not.toBeVisible();
+      // Single-palace reading keeps the chart summary, placed below the focused palace.
+      expect(await page.evaluate(() => document.querySelector('.center-info').getBoundingClientRect().top >= document.querySelector('.palace-box.is-focused').getBoundingClientRect().bottom)).toBe(true);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await page.getByRole('button', { name: 'Toàn bộ 12 cung', exact: true }).click();
     }

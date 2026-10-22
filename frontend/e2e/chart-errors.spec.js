@@ -25,7 +25,8 @@ test('a failed chart request can be retried without changing birth details', asy
     }
   });
   await page.goto(chartUrl);
-  await expect(page.getByRole('alert')).toContainText('Máy chủ tạm thời chưa sẵn sàng');
+  await expect(page.getByRole('alert')).toContainText('Chưa tải được thông tin');
+  await expect(page.locator('body')).not.toContainText('Máy chủ tạm thời chưa sẵn sàng');
   recovering = true;
   await page.getByRole('button', { name: 'Thử lại', exact: true }).click();
   await expect(page.locator('.center-info')).toContainText('8:00 · Thìn');
