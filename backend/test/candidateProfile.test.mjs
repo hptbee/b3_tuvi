@@ -33,7 +33,7 @@ const DELTA = { positives: 0, exclusionHits: 0, unresolved: 0, net: 0, overlapWi
 function entry(n, over = {}) {
     return {
         entryId: `B3-DC-v1-${String(n).padStart(3, '0')}`, candidateId: 'DE-P2-01', palace: 'tai_bach', locators: [clone(LOC)],
-        sourceEdition: { sourceId: 'synthetic-source', editionId: 'synthetic-edition' }, sourceProfile: 'synthetic-profile', confidence: 'MEDIUM', sensitivity: { level: 'MEDIUM', codes: ['FINANCE_OUTCOME'] }, intensifier: null,
+        sourceEdition: { sourceId: 'synthetic-source', editionId: 'synthetic-edition' }, sourceProfile: 'synthetic-profile', confidence: 'MEDIUM', decisionCondition: 'CONDITIONAL_ON_BOARD_RATIFICATION', sensitivity: { level: 'MEDIUM', codes: ['FINANCE_OUTCOME'] }, intensifier: null,
         condition: star('star_present', 'tai_bach', 'tu_vi'), exclusion: star('star_present', 'tai_bach', 'kinh_duong'),
         unresolvedBehaviour: 'FAIL_CLOSED', erratumRefs: [], cohortDelta: clone(DELTA), rollback: 'Set enabled to false or delete the entry; nothing else depends on it.',
         enabled: true, ...over
@@ -352,7 +352,7 @@ const IDS = { 'B3-DC-v1-001': 'DE-P2-01', 'B3-DC-v1-002': 'DE-P2-02', 'B3-DC-v1-
 // positives, exclusionHits, unresolved, net, overlapWithEligible, gain, intensifierHits (candidate-specs.json revision 2 cohort figures)
 const FIGURES = {
     'DE-P2-01': [22, 12, 6, 4, 4, 0, 0], 'DE-P2-02': [12, 1, 6, 5, 0, 5, 0], 'DE-P2-03': [28, 6, 12, 10, 0, 10, 0],
-    'DE-P2-04': [16, 10, 0, 6, 0, 6, 6], 'DE-P2-05': [50, 34, 9, 7, 7, 0, 0], 'DE-P2-07': [6, 0, 0, 6, 6, 0, 0]
+    'DE-P2-04': [16, 10, 1, 5, 0, 5, 6], 'DE-P2-05': [50, 34, 9, 7, 7, 0, 0], 'DE-P2-07': [6, 0, 0, 6, 6, 0, 0]
 };
 
 test('committed entries: prepared set of revision 2, stable ids, DE-P2-06 retired, all disabled, no wording or prose', () => {
@@ -391,7 +391,7 @@ test('committed report: per-entry figures, intensifier, union and coverage', () 
     assert.equal(report.entries.length, 6);
     for (const e of report.entries) assert.deepEqual(keys.map((k) => e.cohortDelta[k]), FIGURES[e.candidateId], e.candidateId);
     assert.deepEqual(report.entries.map((e) => e.intensifierOnNet), [0, 0, 0, 2, 0, 0], 'MATCH subset that carries the intensifier reason');
-    assert.deepEqual(report.union, { net: 36, gain: 21, hypotheticalCoverage: 668 });
+    assert.deepEqual(report.union, { net: 35, gain: 20, hypotheticalCoverage: 667 });
     assert.deepEqual(report.defaultTotals, { chartsWithAnyClaim: 647, claimHits: 770 });
 });
 
@@ -618,4 +618,16 @@ test('report script: a fresh computation equals the committed report (so --check
     const committed = JSON.parse(readFileSync(path.join(ROOT, 'docs', 'engineering', 'semantic-engine', 'domain-candidates-report.json'), 'utf8'));
     assert.deepEqual(report, committed);
     assert.equal(renderReport(report).replace(/\r\n?/g, '\n'), readFileSync(path.join(ROOT, 'docs', 'engineering', 'semantic-engine', 'domain-candidates-report.json'), 'utf8').replace(/\r\n?/g, '\n'));
+});
+
+test('formation placeholder is accepted and evaluates UNRESOLVED; decisionCondition is a strict code', () => {
+    const formation = { op: 'unresolved', operand: 'formation' };
+    const p = profileOf([entry(1, { exclusion: { op: 'or', items: [formation, star('star_present', 'tai_bach', 'kinh_duong')] } })]);
+    assert.equal(validateCandidateProfile(p).ok, true);
+    assert.equal(resultOf(run(FOUND.match, p)), 'UNRESOLVED');
+    assert.equal(resultOf(run(FOUND.excluded, profileOf([entry(1, { exclusion: { op: 'or', items: [formation, star('star_present', 'tai_bach', 'tu_vi')] } })]))), 'EXCLUDED', 'a determinate MATCH wins over the placeholder');
+    assert.ok(COMMITTED.every((e) => e.decisionCondition === 'CONDITIONAL_ON_BOARD_RATIFICATION'));
+    for (const decisionCondition of ['approved', '', null, 'conditional on per-claim board ratification']) {
+        assert.equal(validateCandidateProfile(profileOf([entry(1, { decisionCondition })])).ok, false, String(decisionCondition));
+    }
 });

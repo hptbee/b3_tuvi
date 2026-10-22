@@ -23,7 +23,7 @@ Nothing reachable from `backend/server.js`, `app.js`, the pipeline, eligibility 
 ```json
 { "profileId": "b3-domain-candidates", "version": "v1", "status": "PROVISIONAL_INTERNAL_CANDIDATE",
   "authority": "... PROVISIONAL INTERNAL ...", "researchRef": "docs/knowledge/research/domain-expansion-v1", "retiredEntryIds": ["B3-DC-v1-005"],
-  "entries": [ { "entryId", "candidateId", "palace", "locators", "sourceEdition", "sourceProfile", "confidence", "sensitivity", "condition", "exclusion", "intensifier",
+  "entries": [ { "entryId", "candidateId", "palace", "locators", "sourceEdition", "sourceProfile", "confidence", "decisionCondition", "sensitivity", "condition", "exclusion", "intensifier",
                  "unresolvedBehaviour", "erratumRefs", "cohortDelta", "rollback", "enabled" } ] }
 ```
 
@@ -37,6 +37,7 @@ Nothing reachable from `backend/server.js`, `app.js`, the pipeline, eligibility 
 | `sourceProfile` | non-empty string |
 | `sensitivity` | `{level: LOW|MEDIUM|HIGH, codes}`, 1..8 unique UPPER_CASE codes from the spec (no prose) |
 | `intensifier` | optional tree (`null` when absent), see below |
+| `decisionCondition` | code `CONDITIONAL_ON_BOARD_RATIFICATION` (the spec's prose condition: the entry stands only if the board ratifies the record and CO-1) |
 | `confidence` | `LOW` .. `HIGH` label from the evaluation spec (internal note, never wording) |
 | `condition` | required tree; `exclusion` a tree or `null` |
 | `unresolvedBehaviour` | exactly `FAIL_CLOSED` (the spec's prose is summarised by this enum) |
@@ -79,5 +80,5 @@ evaluateDomainCandidates(normalizedChart, { enabled: true, profile? })
 
 - A result is a structural matching fact. It is not an interpretation, a source approval or a release, and is not shown to users.
 - The research labels (SAFE_TO_PREPARE) are not source approval; an entry exists only after its predicate is bounded and source-supported (plan decision 2).
-- Entries come from [candidate-specs.json](domain-candidates/candidate-specs.json) revision 3 (decision PREPARE_PROVISIONAL): DE-P2-01, 02, 03, 04, 07, 05 as `B3-DC-v1-001, 002, 003, 004, 006, 007`. DE-P2-06 and DE-P2-09 are ABSTAIN and are not entries; 005 is retired.
-- Cohort figures (positives / exclusion hits / unresolved / net / overlap / gain): 01 22/12/6/4/4/0, 02 12/1/6/5/0/5, 03 28/6/12/10/0/10, 04 16/10/0/6/0/6 (intensifier on 6 positives, 2 of them net MATCHes), 05 50/34/9/7/7/0, 07 6/0/0/6/6/0. Union (charts with at least one MATCH): net 36, gain 21, hypothetical coverage 647 to 668; default stays 647 charts / 770 hits. Reproduced exactly by the report and pinned in the test.
+- Entries come from [candidate-specs.json](domain-candidates/candidate-specs.json) revision 4 (decision PREPARE_PROVISIONAL): DE-P2-01, 02, 03, 04, 07, 05 as `B3-DC-v1-001, 002, 003, 004, 006, 007`. DE-P2-06 and DE-P2-09 are ABSTAIN and are not entries; 005 is retired.
+- Cohort figures (positives / exclusion hits / unresolved / net / overlap / gain): 01 22/12/6/4/4/0, 02 12/1/6/5/0/5, 03 28/6/12/10/0/10, 04 16/10/1/5/0/5 (intensifier on 6 positives, 2 of them net MATCHes), 05 50/34/9/7/7/0, 07 6/0/0/6/6/0. Union (charts with at least one MATCH): net 35, gain 20, hypothetical coverage 647 to 667; default stays 647 charts / 770 hits. Reproduced exactly by the report and pinned in the test.

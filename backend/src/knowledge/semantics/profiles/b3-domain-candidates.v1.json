@@ -95,6 +95,14 @@
         },
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/擎羊",
+          "line": 657,
+          "lfLineSha256": "54529a0fee175cc8b7ab4ad51b8fbe0ae8585336c14ad28e9cca3e5e71f552c6",
+          "lineChars": 33,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
           "entry": "juan2/財帛宮/陀羅",
           "line": 658,
           "lfLineSha256": "4b3f08abad1c5795ad4ac3ec8b1e384a5d0c0ddced340acc59e8264dbcd87f31",
@@ -124,6 +132,7 @@
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
       "confidence": "LOW",
+      "decisionCondition": "CONDITIONAL_ON_BOARD_RATIFICATION",
       "sensitivity": {
         "level": "MEDIUM",
         "codes": [
@@ -409,6 +418,11 @@
                   {
                     "op": "star_present",
                     "target": "tai_bach",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
                     "starId": "da_la"
                   },
                   {
@@ -540,6 +554,7 @@
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
       "confidence": "LOW",
+      "decisionCondition": "CONDITIONAL_ON_BOARD_RATIFICATION",
       "sensitivity": {
         "level": "MEDIUM",
         "codes": [
@@ -939,6 +954,7 @@
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
       "confidence": "LOW",
+      "decisionCondition": "CONDITIONAL_ON_BOARD_RATIFICATION",
       "sensitivity": {
         "level": "MEDIUM",
         "codes": [
@@ -1316,7 +1332,15 @@
           "line": 658,
           "lfLineSha256": "4b3f08abad1c5795ad4ac3ec8b1e384a5d0c0ddced340acc59e8264dbcd87f31",
           "lineChars": 24,
-          "role": "co-host-compatible"
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/火星",
+          "line": 659,
+          "lfLineSha256": "a38fcf4b581bc1a2f1ed9c1505a2c95a355743f94b15b45d0d25555d7ce68666",
+          "lineChars": 22,
+          "role": "co-host-conflict"
         },
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -1333,6 +1357,7 @@
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
       "confidence": "LOW",
+      "decisionCondition": "CONDITIONAL_ON_BOARD_RATIFICATION",
       "sensitivity": {
         "level": "HIGH",
         "codes": [
@@ -1403,13 +1428,37 @@
             "op": "and",
             "items": [
               {
-                "op": "star_present",
-                "target": "tai_bach",
-                "starId": "van_khuc"
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  }
+                ]
               },
               {
                 "op": "unresolved",
                 "operand": "brightness"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
               }
             ]
           }
@@ -1437,10 +1486,10 @@
       "cohortDelta": {
         "positives": 16,
         "exclusionHits": 10,
-        "unresolved": 0,
-        "net": 6,
+        "unresolved": 1,
+        "net": 5,
         "overlapWithEligible": 0,
-        "gain": 6,
+        "gain": 5,
         "intensifierHits": 6
       },
       "rollback": "Set enabled to false or delete entry B3-DC-v1-004; no other entry, claim or module depends on it.",
@@ -1497,7 +1546,7 @@
           "line": 783,
           "lfLineSha256": "1b522a2642c4ffc30f955e4f737d4cc5ff539938ec9984529081cfb3a3fc14aa",
           "lineChars": 29,
-          "role": "co-host-compatible"
+          "role": "co-host-conflict"
         }
       ],
       "sourceEdition": {
@@ -1506,6 +1555,7 @@
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
       "confidence": "LOW-MEDIUM",
+      "decisionCondition": "CONDITIONAL_ON_BOARD_RATIFICATION",
       "sensitivity": {
         "level": "MEDIUM",
         "codes": [
@@ -1588,6 +1638,20 @@
               {
                 "op": "unresolved",
                 "operand": "brightness"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "loc_ton"
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
               }
             ]
           }
@@ -1721,6 +1785,14 @@
         },
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/廉貞",
+          "line": 642,
+          "lfLineSha256": "e1ac21c7679b3dd3aa8d28e912c349a9c2a95909cc42572daff1197c0135630d",
+          "lineChars": 28,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
           "entry": "juan2/財帛宮/文昌",
           "line": 653,
           "lfLineSha256": "39ec6c519813378a76c8bcd137f3f605e6cce0b19b3e470e197a676c36ff28d2",
@@ -1766,6 +1838,7 @@
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
       "confidence": "LOW",
+      "decisionCondition": "CONDITIONAL_ON_BOARD_RATIFICATION",
       "sensitivity": {
         "level": "MEDIUM",
         "codes": [
@@ -1881,6 +1954,46 @@
                     "op": "star_present",
                     "target": "tai_bach",
                     "starId": "dia_kiep"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "liem_trinh"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dai_hao"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "tieu_hao"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_kiep"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "thien_khong"
                   }
                 ]
               }

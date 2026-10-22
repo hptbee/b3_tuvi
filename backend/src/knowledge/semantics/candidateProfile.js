@@ -26,7 +26,7 @@ export const RESULTS = Object.freeze(['MATCH', 'EXCLUDED', 'NO_MATCH', 'UNRESOLV
 export const UNRESOLVED_BEHAVIOUR = 'FAIL_CLOSED';
 
 const PROFILE_KEYS = ['profileId', 'version', 'status', 'authority', 'researchRef', 'retiredEntryIds', 'entries'];
-const ENTRY_KEYS = ['entryId', 'candidateId', 'palace', 'locators', 'sourceEdition', 'sourceProfile', 'confidence', 'sensitivity', 'condition', 'exclusion', 'intensifier',
+const ENTRY_KEYS = ['entryId', 'candidateId', 'palace', 'locators', 'sourceEdition', 'sourceProfile', 'confidence', 'decisionCondition', 'sensitivity', 'condition', 'exclusion', 'intensifier',
     'unresolvedBehaviour', 'erratumRefs', 'cohortDelta', 'rollback', 'enabled'];
 const LOCATOR_KEYS = ['file', 'entry', 'line', 'lfLineSha256', 'lineChars', 'role'];
 const DELTA_KEYS = ['positives', 'exclusionHits', 'unresolved', 'net', 'overlapWithEligible', 'gain', 'intensifierHits'];
@@ -37,6 +37,7 @@ const CANDIDATE_ID = /^DE-P\d-\d{2}$/;
 const ERRATUM_ID = /^E-\d{1,2}$/;
 const CONFIDENCE = /^(?:LOW|LOW-MEDIUM|MEDIUM|MEDIUM-HIGH|HIGH)$/;
 const LOCATOR_FILE = /^docs\/knowledge\/[A-Za-z0-9._\/-]+$/;
+const DECISION_CONDITIONS = ['CONDITIONAL_ON_BOARD_RATIFICATION'];
 const HEX64 = /^[0-9a-f]{64}$/;
 const AUTHORITY_MARKER = 'PROVISIONAL INTERNAL';
 const MAX_ENTRIES = 64;
@@ -135,6 +136,7 @@ function entryProblems(e, i, seen, retired) {
     if (!exactKeys(e.sourceEdition, ['sourceId', 'editionId']) || !isStr(e.sourceEdition.sourceId) || !isStr(e.sourceEdition.editionId)) out.push(`${at}: sourceEdition must be {sourceId, editionId}`);
     if (!isStr(e.sourceProfile)) out.push(`${at}: sourceProfile required`);
     if (typeof e.confidence !== 'string' || !CONFIDENCE.test(e.confidence)) out.push(`${at}: confidence must be LOW, LOW-MEDIUM, MEDIUM, MEDIUM-HIGH or HIGH`);
+    if (!DECISION_CONDITIONS.includes(e.decisionCondition)) out.push(`${at}: decisionCondition must be ${DECISION_CONDITIONS.join('|')}`);
     const s = e.sensitivity;
     if (!exactKeys(s, ['level', 'codes']) || !SENSITIVITY_LEVELS.includes(s.level) || !Array.isArray(s.codes) || s.codes.length < 1 || s.codes.length > 8
         || !s.codes.every((c) => typeof c === 'string' && SENSITIVITY_CODE.test(c)) || new Set(s.codes).size !== s.codes.length) {
