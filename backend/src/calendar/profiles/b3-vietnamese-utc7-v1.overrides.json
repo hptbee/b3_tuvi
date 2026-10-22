@@ -33,7 +33,7 @@
       "uncertainTermDays": 0
     }
   },
-  "dataSha256": "2038e5a0c3ff7919ac54549f3837b1dfe80e07f03524bfd3414fdde01177e141",
+  "dataSha256": "96394ba4b3de3aa612552dcfbc6c4c854a4f2b366cb1da99eddd75ea004e5e6f",
   "overrides": [
     {"from":"1961-05-14","to":"1961-06-12","lunarStart":[1961,4,0,1]},
     {"from":"1964-10-05","to":"1964-11-03","lunarStart":[1964,9,0,1]},
@@ -78,5 +78,11 @@
     {"from":"2183-04-22","to":"2183-06-19","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
     {"from":"2188-04-26","to":"2188-05-25","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},
     {"from":"2199-01-26","to":"2199-02-24","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"}
+  ],
+  "lunarYearUncertain": [
+    "2117-02-01",
+    "2175-01-22",
+    "2179-02-06",
+    "2199-01-26"
   ]
 }

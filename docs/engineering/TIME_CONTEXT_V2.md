@@ -38,7 +38,7 @@ The V1 vocabulary is kept: SUPPORTED, NOT_APPLIED, INSUFFICIENT_INPUT, INVALID_I
 
 | Case | Result |
 | --- | --- |
-| view date outside 1200-01-31 .. 2199-12-31 | whole context INVALID_INPUT (`INVALID_VIEW_DATE`); pointer INVALID_INPUT, no branch |
+| view date outside 1960-01-01 .. 2199-12-31 (Calendar V4, OD-CAL-01; was 1200-01-31 .. 2199-12-31) | whole context INVALID_INPUT (`INVALID_VIEW_DATE`); pointer INVALID_INPUT, no branch |
 | bare `view.year` | pointer INSUFFICIENT_INPUT `CIVIL_YEAR_NOT_ACCEPTED` (a civil year straddles Tết); an explicit `yearBranch` is accepted |
 | view in the natal lunar year, or on the Tết/birth day | SUPPORTED; the pointer is the natal palace of the view branch |
 | view before the natal lunar year | INVALID_INPUT (`VIEW_DATE_BEFORE_NATAL_YEAR`, or `VIEW_YEAR_BEFORE_NATAL_YEAR` for a bare year) |
@@ -59,26 +59,22 @@ Classical Đại hạn, Tiểu hạn, lưu Tứ Hóa, lưu Lộc, lưu tinh, Ngu
 
 ## luu_thai_tue evidence status
 
-Phase 2 adds `evidenceStatus` and `conventionReasons` (sorted codes) to every `luuThaiTuePosition` result and to the `luu_thai_tue` capability. The table follows [TEMPORAL_SOURCE_VALIDATION_V2](TEMPORAL_SOURCE_VALIDATION_V2.md) (TSV rows). The calendar ranges and window dates are the runtime constants in `backend/src/time/calendarEvidence.js`; `backend/test/temporalEvidence.test.mjs` cross-checks them against the oracle fixture lists. When several rows apply, the strongest wins: BLOCKED > UNRESOLVED > SUPPORTED_WITH_CONVENTION > SUPPORTED.
+Phase 2 adds `evidenceStatus` and `conventionReasons` (sorted codes) to every `luuThaiTuePosition` result and to the `luu_thai_tue` capability. The table follows [TEMPORAL_SOURCE_VALIDATION_V2](TEMPORAL_SOURCE_VALIDATION_V2.md) (TSV rows). Calendar V4 (OD-CAL-01/02/04): the rows below replace the per-range codes and hand-listed windows. The classification is `classifyViewDate` in `backend/src/time/calendarEvidence.js`; the year-uncertain set is generated from the oracle into the B3 calendar override table (`backend/scripts/buildB3Calendar.mjs`) and `backend/test/temporalEvidence.test.mjs` cross-checks it against Worker A's independent list. When several rows apply, the strongest wins: BLOCKED > UNRESOLVED > SUPPORTED_WITH_CONVENTION > SUPPORTED.
 
 | Case | Runtime `status` | `evidenceStatus` | `reason` / `conventionReasons` |
 | --- | --- | --- | --- |
 | explicit `yearBranch`, no date (TSV-05, 09) | SUPPORTED | SUPPORTED | none |
-| dated view 1976-01-01 to 2100-12-31 (TSV-07, 12) | SUPPORTED | SUPPORTED_WITH_CONVENTION | `YEAR_BOUNDARY_TET_VN_CONVENTION` |
-| 1968 to 1975 (TSV-13) | SUPPORTED | SUPPORTED_WITH_CONVENTION | adds `CALENDAR_NORTH_UTC7_1968_1975` |
-| 1900 to 1967 (TSV-14) | SUPPORTED | SUPPORTED_WITH_CONVENTION | adds `CALENDAR_PRE1968_CHINESE_MERIDIAN` |
-| 2101 to 2199 (TSV-15) | SUPPORTED | SUPPORTED_WITH_CONVENTION | adds `CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED` |
-| 1968-01-29, 1969-02-16 (TSV-13w) | UNRESOLVED | UNRESOLVED | `NORTH_SOUTH_CALENDAR_YEAR_DIVERGENCE`; no position |
-| 1903-01-28, 1935-02-03, 1965-02-01 (TSV-14w) | UNRESOLVED | UNRESOLVED | `UTC7_VS_HISTORICAL_MERIDIAN_YEAR_AMBIGUOUS` |
-| 2117-02-01, 2175-01-22, 2179-02-06, 2199-01-26 | UNRESOLVED | UNRESOLVED | `CALENDAR_NEAR_BOUNDARY` (1916-02-03 and 1954-02-03 were removed in V3: published JPL DE441 instants and the HKO table decide them in the converter's favour; [ORACLE_V3](calendar/ORACLE_V3.md)) |
-| 1925-01-24 (TSV-14d) | UNRESOLVED | UNRESOLVED | `CONVERTER_TET_UNEXPLAINED` |
-| 1800-01-01 to 1899-12-31 (TSV-16) | UNRESOLVED | UNRESOLVED | `VIEW_DATE_OUTSIDE_CORE_ORACLE_RANGE` |
-| 1200-01-31 to 1799-12-31 (TSV-17) | BLOCKED_SOURCE | BLOCKED | `CONVERTER_RANGE_NOT_VALIDATED` |
+| dated view 1960-01-01 to 2199-12-31 (Calendar V4) | SUPPORTED | SUPPORTED_WITH_CONVENTION | `B3_VIETNAMESE_UTC7_V1` and `YEAR_BOUNDARY_TET_VN_CONVENTION` |
+| 2117-02-01, 2175-01-22, 2179-02-06, 2199-01-26 (lunar YEAR boundary-uncertain, derived from the adapter's `lunarYearUncertain` set, cross-checked against `calendar/b3-calendar-v1-expected.json`) | UNRESOLVED | UNRESOLVED | `CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN`; no position |
+| other uncertain days (day or month only; 1,135 of the 1,139 `BOUNDARY_UNCERTAIN` days) | SUPPORTED | SUPPORTED_WITH_CONVENTION | the lunar year is not in doubt |
+| view date outside 1960-01-01 .. 2199-12-31 | INVALID_INPUT (`INVALID_VIEW_DATE`) | BLOCKED | the whole context is refused; `classifyViewDate` itself reports `OUTSIDE_PRODUCT_RANGE` |
 | bare `view.year` (TSV-06) | INVALID_INPUT in the pointer, INSUFFICIENT_INPUT in the context | BLOCKED | `CIVIL_YEAR_NOT_ACCEPTED` |
 | other `yearBoundary` (TSV-08); view before natal year (TSV-19) | UNSUPPORTED_CONVENTION / INVALID_INPUT | BLOCKED | existing codes |
 | missing view identity | INSUFFICIENT_INPUT | UNRESOLVED | `MISSING_VIEW_YEAR_IDENTITY` |
 
-`BLOCKED_SOURCE` was chosen for the pre-1800 range: INVALID_INPUT would call a date inside `TIME_CALENDAR_RANGE` malformed, and UNSUPPORTED_CONVENTION would blame a convention the caller did not choose. It is the time-context word for "no evidence". Window dates keep the range codes in `conventionReasons`. UNRESOLVED and BLOCKED results of the pointer never report a branch, palace or function, and its own `view.lunarYear` and `view.yearBranch` are null. In the context, the same holds for `view.lunarYear`, `view.yearStem`, `view.yearBranch` and `derived.viewLunarCalendar` when the date is classified UNRESOLVED or BLOCKED and the timezone and year boundary are supplied (see the year-keyed closure below). `view.year` (the civil year) and `view.date` are echoed as supplied.
+**Historical notes, no longer runtime rules (OD-CAL-04).** Before Calendar V4 the pointer carried: range codes `CALENDAR_PRE1968_CHINESE_MERIDIAN` (1900-1967) and `CALENDAR_NORTH_UTC7_1968_1975` (1968-1975), `CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED` (2101-2199); windows `UTC7_VS_HISTORICAL_MERIDIAN_YEAR_AMBIGUOUS` (1903-01-28, 1935-02-03, 1965-02-01), `NORTH_SOUTH_CALENDAR_YEAR_DIVERGENCE` (1968-01-29, 1969-02-16), `CONVERTER_TET_UNEXPLAINED` (1925-01-24) and `CALENDAR_NEAR_BOUNDARY` (the four 2117-2199 dates); and the ranges 1800-1899 (`VIEW_DATE_OUTSIDE_CORE_ORACLE_RANGE`) and pre-1800 (`BLOCKED_SOURCE`, `CONVERTER_RANGE_NOT_VALIDATED`). A historical disagreement with a regional calendar does not by itself invalidate a consistently computed UTC+7 result, so these are documentation now; the evidence stays in [VN_HISTORICAL_CALENDAR_V3](calendar/VN_HISTORICAL_CALENDAR_V3.md), and the old classifier is kept only for the opt-in research profile (`backend/src/calendar/legacyConverterEvidence.js`). Under the convention, 1965-02-01 is Tết (Ất Tị) and 1968-01-29 is Tết (Mậu Thân).
+
+*Pre-V4 note on* `BLOCKED_SOURCE` *for the pre-1800 range:* INVALID_INPUT would call a date inside `TIME_CALENDAR_RANGE` malformed, and UNSUPPORTED_CONVENTION would blame a convention the caller did not choose. It is the time-context word for "no evidence". Window dates keep the range codes in `conventionReasons`. UNRESOLVED and BLOCKED results of the pointer never report a branch, palace or function, and its own `view.lunarYear` and `view.yearBranch` are null. In the context, the same holds for `view.lunarYear`, `view.yearStem`, `view.yearBranch` and `derived.viewLunarCalendar` when the date is classified UNRESOLVED or BLOCKED and the timezone and year boundary are supplied (see the year-keyed closure below). `view.year` (the civil year) and `view.date` are echoed as supplied.
 
 Bare civil year, deliberate exception to TSV-06: the standalone pointer returns INVALID_INPUT, but inside the context an INVALID_INPUT capability turns the whole DTO INVALID_INPUT, and a bare `view.year` is valid input for the other capabilities. The context therefore reports INSUFFICIENT_INPUT / `CIVIL_YEAR_NOT_ACCEPTED` with `evidenceStatus: BLOCKED`. This is the simpler correct option: aligning to INVALID_INPUT would invalidate unrelated capabilities.
 

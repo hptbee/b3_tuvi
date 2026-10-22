@@ -7,7 +7,6 @@ export const SUPPORTED_RANGE_MESSAGE = `Ngày sinh dương lịch phải từ ${
 // Numeric yyyymmdd keys, not ISO strings: an extreme year ("1e+308") must compare as a number.
 const keyOfIso = (iso) => Number(iso.slice(0, 4)) * 10000 + Number(iso.slice(5, 7)) * 100 + Number(iso.slice(8, 10));
 const dateKey = (y, m, d) => y * 10000 + m * 100 + d;
-const LEGACY_CONVERTER_RANGE = Object.freeze({ from: keyOfIso('1200-01-31'), to: keyOfIso('2199-12-31') });
 const B3_RANGE_KEYS = Object.freeze({ from: keyOfIso(B3_SUPPORTED_RANGE.from), to: keyOfIso(B3_SUPPORTED_RANGE.to) });
 
 function readInt(value) {
@@ -37,7 +36,7 @@ export function isUsableLunarDate(lunar) {
  * Kiểm tra payload lập lá số trước khi đổi lịch và ghi SQLite.
  * hour là giờ đồng hồ 0–23. gender: 1 nam, -1 nữ.
  */
-export function validateChartInput(body, options = {}) {
+export function validateChartInput(body) {
     const errors = [];
     if (!body || typeof body !== 'object' || Array.isArray(body)) {
         return { ok: false, errors: ['Thiếu dữ liệu lập lá số'] };
@@ -52,11 +51,6 @@ export function validateChartInput(body, options = {}) {
     let code;
     if (day === null || month === null || year === null || !isRealSolarDate(day, month, year)) {
         errors.push('Ngày dương lịch không tồn tại');
-    } else if (options.legacyConverterRange === true) {
-        // Phase 1 only: timeContext / temporalStructure view dates keep the pre-V4 converter range (1200-01-31..2199-12-31) until
-        // they are switched to convertB3. Not a birth-date gate.
-        const key = dateKey(year, month, day);
-        if (key < LEGACY_CONVERTER_RANGE.from || key > LEGACY_CONVERTER_RANGE.to) errors.push(`Ngày dương lịch phải từ 31/01/1200 đến 31/12/2199`);
     } else {
         const key = dateKey(year, month, day);
         if (key < B3_RANGE_KEYS.from || key > B3_RANGE_KEYS.to) {

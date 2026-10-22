@@ -59,6 +59,12 @@ export function validateOverridesFile(file) {
         if (!Array.isArray(t) || t.length !== 4 || !t.every(Number.isInteger) || t[1] < 1 || t[1] > 12 || (t[2] !== 0 && t[2] !== 1) || t[3] < 1 || t[3] + dayCount(s.to) - dayCount(s.from) > 30 || t[0] < 1) fail(`override ${s.from} lunarStart`);
     });
     spans(file.uncertain, 'uncertain', (s) => { if (!B3_UNCERTAIN_REASONS.includes(s.reason)) fail(`uncertain ${s.from} reason`); });
+    // Lunar-year-uncertain dates: sorted, unique, each inside an uncertain span.
+    if (!Array.isArray(file.lunarYearUncertain)) fail('lunarYearUncertain is not a list');
+    file.lunarYearUncertain.forEach((d, i) => {
+        if (typeof d !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(d) || (i > 0 && d <= file.lunarYearUncertain[i - 1])) fail(`lunarYearUncertain ${d} malformed or unsorted`);
+        if (!file.uncertain.some((s) => s.from <= d && d <= s.to)) fail(`lunarYearUncertain ${d} is outside every uncertain span`);
+    });
     // A date is never both overridden and uncertain.
     const u = file.uncertain;
     for (const o of file.overrides) if (u.some((s) => s.from <= o.to && o.from <= s.to)) fail(`override ${o.from} overlaps an uncertain span`);
@@ -67,8 +73,17 @@ export function validateOverridesFile(file) {
 
 const TABLE = (() => {
     const file = validateOverridesFile(JSON.parse(readFileSync(new URL('./profiles/b3-vietnamese-utc7-v1.overrides.json', import.meta.url), 'utf8')));
-    return deepFreeze({ overrides: file.overrides, uncertain: file.uncertain, sha256: file.dataSha256 });
+    return deepFreeze({ overrides: file.overrides, uncertain: file.uncertain, yearUncertain: file.lunarYearUncertain, sha256: file.dataSha256 });
 })();
+const YEAR_UNCERTAIN = new Set(TABLE.yearUncertain);
+
+/** True when the lunar YEAR of this civil date (not only its day or month) is boundary-uncertain under the B3 convention. */
+export function isB3LunarYearUncertain(date) {
+    const c = convertB3(date);
+    return c.ok && YEAR_UNCERTAIN.has(isoOf(date.year, date.month, date.day));
+}
+/** Frozen sorted ISO dates whose lunar year is boundary-uncertain. For reports and tests. */
+export const b3LunarYearUncertainDates = () => TABLE.yearUncertain;
 
 /** sha256 of the committed override table (the table's own dataSha256). For reports and tests. */
 export const B3_OVERRIDES_SHA256 = TABLE.sha256;
