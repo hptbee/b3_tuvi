@@ -1,0 +1,91 @@
+import { useEffect, useId, useRef } from 'react';
+import { CATEGORY_LABELS, palaceTitle } from '../tuvi/chartModel';
+import { formationMatchesSelection } from '../tuvi/formationModel';
+import './StarMeaningPanel.css';
+
+const STATUS_TEXT = Object.freeze({
+  loading: 'Đang tải thông tin sao…',
+  withheld: 'Nội dung luận giải chưa được phát hành.',
+  not_found: 'Chưa có thông tin cho sao này.',
+  unsupported: 'Thư viện ý nghĩa tổng quan chưa hỗ trợ sao này.',
+  error: 'Không thể tải thông tin sao. Vui lòng thử lại.',
+  network_failure: 'Chưa kết nối được máy chủ. Vui lòng kiểm tra kết nối rồi thử lại.'
+});
+
+// The API adapter is the publication boundary. This final presentation guard
+// rejects empty/malformed records and a record belonging to a different star.
+function readableRecord(record, star) {
+  return record && record.publiclyReleased === true && record.scope === 'general'
+    && typeof record.starId === 'string' && record.starId.length > 0
+    && (star.starId ? record.starId === star.starId : record.displayName === star.name)
+    && Array.isArray(record.paragraphs) && record.paragraphs.length > 0 && record.paragraphs.length <= 30
+    && record.paragraphs.every(paragraph => typeof paragraph === 'string' && paragraph.trim().length > 0 && paragraph.length <= 10000);
+}
+
+/** Public structural context plus a normalized, explicitly released knowledge result. */
+export default function StarMeaningPanel({ star, palace, formations = [], knowledge, onRetry, onClose }) {
+  const id = useId();
+  const heading = useRef(null);
+  useEffect(() => { heading.current?.focus(); }, [star?.key, palace?.id]);
+  if (!star || !palace) return null;
+
+  const available = knowledge?.status === 'available' && readableRecord(knowledge.record, star);
+  const status = available ? 'available' : knowledge?.status === 'available' ? 'error'
+    : Object.hasOwn(STATUS_TEXT, knowledge?.status ?? '') ? knowledge.status : 'withheld';
+  const retryable = status === 'error' || status === 'network_failure';
+  const related = formations.filter(formation => formationMatchesSelection(formation, { palaceId: palace.id, star }));
+  const classification = CATEGORY_LABELS[star.category] || (star.list === 'major' ? 'Chính tinh' : 'Chưa có phân loại');
+  const carriedHoa = (palace.stars || []).filter(item => item.tuHoa?.samePalace && (star.starId && item.tuHoa.sourceStarId
+    ? star.starId === item.tuHoa.sourceStarId : star.name === item.tuHoa.sourceName)).map(item => item.name);
+  const hoaFacts = [
+    star.tuHoa?.sourceName ? `Gắn với ${star.tuHoa.sourceName}${star.tuHoa.samePalace ? ' (cùng cung)' : ''}` : null,
+    carriedHoa.length ? `Mang ${carriedHoa.join(', ')} (cùng cung)` : null
+  ].filter(Boolean).join(' · ');
+
+  return <section className="star-meaning-panel" aria-labelledby={`${id}-heading`} data-status={status}>
+    <header className="star-meaning-header">
+      <h3 id={`${id}-heading`} ref={heading} tabIndex={-1}>Ý nghĩa sao {star.name}</h3>
+      <button type="button" onClick={onClose}>Đóng ý nghĩa sao</button>
+    </header>
+    <p className="star-meaning-context">Sao {star.name} tại cung <strong>{palaceTitle(palace)}</strong>{palace.branchName ? ` (${palace.branchName})` : ''}.</p>
+
+    <section aria-labelledby={`${id}-properties`}>
+      <h4 id={`${id}-properties`}>Thuộc tính cấu trúc</h4>
+      <dl className="star-meaning-facts">
+        <div><dt>Phân loại</dt><dd>{classification}</dd></div>
+        <div><dt>Ngũ hành</dt><dd>{star.element || 'Chưa có dữ liệu'}</dd></div>
+        <div><dt>Độ sáng trên lá số</dt><dd>{star.brightnessLabel ? `${star.brightnessLabel} (${star.brightness})` : 'Chưa có dữ liệu'}</dd></div>
+        <div><dt>Liên kết Tứ Hóa</dt><dd>{hoaFacts || 'Chưa có dữ liệu liên kết'}</dd></div>
+      </dl>
+      <p className="star-meaning-note">Thuộc tính giữ nguyên theo dữ liệu lá số; không dùng để suy ra lời luận cá nhân.</p>
+    </section>
+
+    <section aria-labelledby={`${id}-general`} aria-busy={status === 'loading'}>
+      <h4 id={`${id}-general`}>Ý nghĩa tổng quan</h4>
+      {available ? <div className="star-meaning-prose">
+        <p className="star-meaning-note">Kiến thức chung về sao theo truyền thống, không phải nhận định về người có lá số này.</p>
+        {knowledge.record.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+      </div> : <p role={retryable ? 'alert' : 'status'}>{STATUS_TEXT[status]}</p>}
+      {retryable && onRetry && <button type="button" onClick={() => {
+        // The retry button disappears during loading. Keep focus on a stable
+        // point in this panel instead of allowing it to fall back to the body.
+        heading.current?.focus();
+        onRetry();
+      }}>Thử lại thông tin sao</button>}
+    </section>
+
+    <section aria-labelledby={`${id}-chart`}>
+      <h4 id={`${id}-chart`}>Trong lá số hiện tại</h4>
+      <p>Vị trí: cung {palaceTitle(palace)}{palace.branchName ? ` · ${palace.branchName}` : ''}.</p>
+      {(palace.isMenh || palace.isThan) && <p>{[palace.isMenh && 'Cung Mệnh', palace.isThan && 'Thân cư tại đây'].filter(Boolean).join(' · ')}.</p>}
+      {related.length > 0 && <><p>Cách cục cấu trúc có sao này tại cung đang xem:</p>
+        <ul>{related.map(formation => <li key={formation.id}>{formation.name}</li>)}</ul>
+        <p className="star-meaning-note">Khớp cấu trúc không phải kết luận về cuộc đời.</p></>}
+    </section>
+
+    <section aria-labelledby={`${id}-personal`}>
+      <h4 id={`${id}-personal`}>Luận giải cá nhân</h4>
+      <p>Luận giải cá nhân chưa được cung cấp trong phiên bản này. Ý nghĩa tổng quan không phải dự đoán hay đánh giá dành riêng cho bạn.</p>
+    </section>
+  </section>;
+}

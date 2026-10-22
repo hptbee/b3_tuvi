@@ -2,6 +2,7 @@ import React from 'react';
 import { CATEGORY_LABELS, listLabel, palaceTitle } from '../tuvi/chartModel';
 import { STATE_TEXT } from '../tuvi/vocabulary';
 import { formationMatchesSelection } from '../tuvi/formationModel';
+import StarMeaningDisclosure from './StarMeaningDisclosure';
 import './Explorer.css';
 
 const LISTS = ['major', 'good', 'bad', 'minor'];
@@ -67,6 +68,9 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                 <div><dt>Tháng</dt><dd>{palace.thang ?? '—'}</dd></div>
             </dl>
             {tags.length > 0 && <ul className="palace-detail-tags" aria-label="Đánh dấu cấu trúc">{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>}
+
+            {selectedStar && <StarMeaningDisclosure star={selectedStar} palace={palace} chart={chart}
+                formations={formationsStatus === 'ready' ? formations : []} />}
 
             <section aria-labelledby="palace-detail-stars">
                 <h3 id="palace-detail-stars">Sao trong cung</h3>
