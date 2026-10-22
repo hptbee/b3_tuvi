@@ -7628,5 +7628,6 @@
   "apiContractNotes": [
     "Leap refusal reason: the spec writes natal_leap_convention_conflict; the API code is LEAP_MONTH_NATAL_CONVENTION_CONFLICT (same rule).",
     "nominalAge input domain is 1..125: rule-level after_last_period at ages above 125 is reported as INVALID_INPUT; after_last_period is still tested for Cục 2..5 (ages 122..125)."
-  ]
+  ],
+  "independenceNote": "Independence: derived by Worker F from the rule specification (Worker D) without reading the engine; the derivation strings were produced with a scratch script restating the spec formula, then checked against each chart's own palace functions. These cases test conformance of the code to the spec, not of the spec to the sources; category c encodes Worker D's single AI reading of the Ming charts."
 }

@@ -244,7 +244,7 @@ Both success responses gain one root key:
 | Field | Contract |
 | --- | --- |
 | `convention` | Always `b3-vietnamese-utc7/v1` in this version. A different value is a new convention version. |
-| `certainty` | `COMPUTED`: the lunar date follows from the convention with every deciding astronomical event outside its error margin. `BOUNDARY_UNCERTAIN`: a new moon or principal term lies so close to UTC+7 midnight that the lunar date could be one day different. The chart is still produced under the convention. |
+| `certainty` | `COMPUTED`: the lunar date follows from the convention with every deciding astronomical event outside its error margin. `BOUNDARY_UNCERTAIN`: a new moon or principal term that decides this date lies inside the B3 safety margin around UTC+7 midnight (1 min up to 2025; 10 min after, because ΔT is extrapolated). The returned value is the best astronomical estimate. In the uncertain case the date can shift by a day, and in some spans the leap month or the lunar year changes too (e.g. 2183; Tết 2117/2175/2179/2199). For events close to the margin edge this is a conservative flag, not a likelihood. The chart is still produced under the convention. |
 | `reason` | `null` when `COMPUTED`. Otherwise one of the two codes, describing the computation only, not history or interpretation. `PRINCIPAL_TERM_NEAR_LOCAL_MIDNIGHT` applies to no date in V1 but is a valid enum value. |
 | Exact key set | Exactly these three keys. |
 
