@@ -307,3 +307,46 @@ it('uses one selection for previous, next and explicit palace choice inside deta
   expect(screen.getByRole('dialog').querySelector('[aria-current="true"]')).toBeNull();
   expect(onSelectionChange.mock.calls.map(([selection]) => selection.palaceId)).toEqual([1, 1, 1, 12, 2, 3]);
 });
+
+it('keeps star, formation and independent time context when entering and leaving continuous reading', async () => {
+  const user = userEvent.setup();
+  const props = { tuviInfo: chart(), formation: { id: 'fixture', name: 'Cách thử', palaceIds: [1] } };
+  const view = render(<TuViChart {...props} />);
+  await user.click(screen.getByRole('button', { name: 'Tử Vi', exact: true }));
+  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
+  view.rerender(<TuViChart {...props} timeFocus={{ id: 'dai_han_modern', palaceId: 7, label: 'Đại hạn', detail: 'tuổi mụ 24' }} />);
+  await user.click(screen.getByRole('button', { name: 'Đọc liên tục' }));
+  const reading = screen.getByRole('region', { name: 'Đọc cấu trúc lá số' });
+  expect(within(reading).getByRole('heading', { level: 2 })).toHaveFocus();
+  expect(reading.querySelector('[aria-current="true"]')).not.toBeNull();
+  expect(view.container.querySelector('[data-position="1"]')).toHaveClass('is-selected', 'is-formation');
+  expect(view.container.querySelector('[data-position="7"]')).toHaveClass('is-time-focused');
+  await user.click(screen.getByRole('button', { name: 'Toàn bộ 12 cung' }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(view.container.querySelector('[data-position="1"] .is-selected')).not.toBeNull();
+});
+
+it('navigates continuous reading with one detail instance and distinguishes unavailable optional data', async () => {
+  const user = userEvent.setup();
+  const view = show({ analysisStatus: 'error', formationsStatus: 'error' });
+  await user.click(screen.getByRole('button', { name: 'Đọc liên tục' }));
+  await user.click(screen.getByRole('button', { name: 'Cung tiếp theo', exact: true }));
+  const reading = screen.getByRole('region', { name: 'Đọc cấu trúc lá số' });
+  expect(within(reading).getByRole('heading', { level: 2, name: 'Cung Cung 12' })).toHaveFocus();
+  expect(within(reading).getByText(/Thông tin cách cục tạm chưa có sẵn/)).toBeVisible();
+  expect(within(reading).getByText('Vị trí thời gian tạm chưa có sẵn.')).toBeVisible();
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Cung đang xem' }), '2');
+  expect(within(reading).getByRole('heading', { level: 2, name: 'Cung TÀI BẠCH' })).toHaveFocus();
+  expect(view.container.querySelectorAll('#palace-detail-stars')).toHaveLength(1);
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});
+
+it('explains empty and partial chart responses without inventing missing palaces', async () => {
+  const view = render(<TuViChart tuviInfo={{ boxes: {} }} />);
+  expect(screen.getByRole('status')).toHaveTextContent('Chưa có dữ liệu cung');
+  view.rerender(<TuViChart tuviInfo={{ menh: 1, boxes: { 1: chart().boxes[1] } }} />);
+  expect(screen.getByText(/Dữ liệu lá số chưa đủ 12 cung/)).toBeVisible();
+  await userEvent.setup().click(screen.getByRole('button', { name: 'Đọc liên tục' }));
+  expect(screen.getByRole('region', { name: 'Đọc cấu trúc lá số' })).toBeVisible();
+  expect(screen.getByRole('combobox', { name: 'Cung đang xem' }).options).toHaveLength(1);
+});

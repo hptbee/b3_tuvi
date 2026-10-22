@@ -236,6 +236,7 @@ it('reports [] while loading and the mapped list once ready', async () => {
   await screen.findByRole('button', { name: 'Cách thử', exact: true });
   expect(onFormations).toHaveBeenCalledTimes(2);
   expect(onFormations.mock.calls[0][0]).toEqual([]);
+  expect(onFormations.mock.calls.map(([, status]) => status)).toEqual(['loading', 'ready']);
   const [formation] = onFormations.mock.calls[1][0];
   expect(formation).toMatchObject({ id: 'research_cach_thu', name: 'Cách thử', anchorPalaceId: 1, palaceIds: [1, 3, 9] });
   expect(formation).not.toHaveProperty('summary');
@@ -247,6 +248,7 @@ it('reports [] after a failed match', async () => {
   render(<CachCucPanel chartData={chart} userInfo={birth} onFormations={onFormations} />);
   await screen.findByRole('alert');
   expect(onFormations.mock.calls.map(([list]) => list)).toEqual([[], []]);
+  expect(onFormations.mock.calls.map(([, status]) => status)).toEqual(['loading', 'error']);
 });
 
 it('toggles chart highlighting through the parent with aria-pressed', async () => {

@@ -19,8 +19,10 @@ function TuViWorkspace({ chartData, userInfo }) {
   const [selectionContext, setSelectionContext] = useState(null);
   const [navigation, setNavigation] = useState(null);
   const onAnalysis = useCallback((status, body) => setAnalysisState({ birth, status, body }), [birth]);
-  const onFormations = useCallback(list => setFormationState({ birth, list }), [birth]);
-  const formations = formationState.birth === birth ? formationState.list : [];
+  const onFormations = useCallback((list, status = 'ready') => setFormationState({ birth, chart: chartData, list, status }), [birth, chartData]);
+  const formationsCurrent = formationState.birth === birth && formationState.chart === chartData;
+  const formations = formationsCurrent ? formationState.list : [];
+  const formationsStatus = formationsCurrent ? formationState.status : 'loading';
   const onHighlight = useCallback(id => setHighlight({ chart: chartData, id }), [chartData]);
   const current = analysisState.birth === birth ? analysisState : { status: 'loading', body: null };
   const analysis = useMemo(() => mapAnalysis(current.body), [current.body]);
@@ -43,7 +45,7 @@ function TuViWorkspace({ chartData, userInfo }) {
       <ChartActions chartData={chartData} />
       <ChartScroll skipTargetId="cach-cuc-heading">
         <TuViChart lunarInfo={chartData.lunarInfo} tuviInfo={chartData.tuviInfo} normalizedChart={chartData.normalizedChart} userInfo={userInfo}
-          analysis={analysis} analysisStatus={current.status} formations={formations} formation={formation} onClearFormation={() => onHighlight(null)}
+          analysis={analysis} analysisStatus={current.status} formations={formations} formationsStatus={formationsStatus} formation={formation} onClearFormation={() => onHighlight(null)}
           timeFocus={timeFocus} onClearTimeFocus={() => onTimeFocus(null)} onSelectionChange={onSelectionChange}
           onHighlightFormation={onHighlight} navigation={navigation?.chart === chartData ? navigation : null} />
       </ChartScroll>

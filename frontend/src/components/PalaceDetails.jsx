@@ -45,7 +45,7 @@ function StarRow({ star, selected, hoa, onSelect }) {
  * Structural palace details: everything shown comes from the chart, analysis and
  * formation responses. Interpretation stays withheld (public meanings return 403).
  */
-export default function PalaceDetails({ chart, palaceId, starKey, analysis, analysisStatus, formations,
+export default function PalaceDetails({ chart, palaceId, starKey, analysis, analysisStatus, formations, formationsStatus = 'ready', showTimeState = false,
     onNavigate, onSelectStar, onHighlightFormation, highlightedFormationId = null }) {
     const palace = chart.palaces[palaceId];
     if (!palace) return null;
@@ -112,12 +112,13 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                             aria-label={`Đi đến cung đối chiếu của ${formation.name}`} onClick={() => onNavigate(formation.anchorPalaceId)}>Đến cung đối chiếu: {palaceTitle(chart.palaces[formation.anchorPalaceId])}</button>}
                     </div>}
                 </li>)}</ul>
-                    : <p className="detail-muted">{selectedStar ? 'Không có cách cục đã khớp liên quan đến sao này tại cung đang xem.' : 'Không có cách cục đã khớp liên quan đến cung này.'}</p>}
+                    : <p className="detail-muted">{formationsStatus === 'loading' ? 'Đang tải cách cục…' : formationsStatus !== 'ready' ? 'Thông tin cách cục tạm chưa có sẵn. Dùng nút tải lại ở phần cách cục bên dưới lá số.' : selectedStar ? 'Không có cách cục đã khớp liên quan đến sao này tại cung đang xem.' : 'Không có cách cục đã khớp liên quan đến cung này.'}</p>}
                 <p className="detail-muted">Chỉ là đối chiếu cấu trúc sao, không phải lời luận.</p>
             </section>
 
-            {overlays.length > 0 && <section aria-labelledby="palace-detail-time">
+            {(overlays.length > 0 || showTimeState) && <section aria-labelledby="palace-detail-time">
                 <h3 id="palace-detail-time">Vị trí theo thời gian</h3>
+                {!overlays.length && <p className="detail-muted">{analysisStatus === 'loading' ? 'Đang tải vị trí thời gian…' : analysisStatus === 'error' ? 'Vị trí thời gian tạm chưa có sẵn.' : 'Chưa có vị trí thời gian được cung cấp tại cung này.'}</p>}
                 <ul>{overlays.map(overlay => <li key={overlay.id}>{overlay.label}: {overlay.detail} — {overlay.profile}.</li>)}</ul>
                 <p className="detail-muted">Chỉ là vị trí trên lá số, không có luận vận hạn.</p>
             </section>}

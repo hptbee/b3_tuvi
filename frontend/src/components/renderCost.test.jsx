@@ -62,6 +62,27 @@ it('keeps star-search edits local to the finder without re-rendering any palace'
   expect(screen.getAllByRole('button', { name: /^Xem sao Thiên Khôi tại cung/ })).toHaveLength(12);
 });
 
+it('reuses one chart and bounded palace renders across continuous reading entry and exit', async () => {
+  const user = userEvent.setup();
+  const { container } = render(<TuViChart tuviInfo={chartData.tuviInfo} lunarInfo={chartData.lunarInfo} userInfo={userInfo} />);
+  const chart = container.querySelector('.tuvi-chart');
+  const firstPalace = container.querySelector('.palace-box');
+  const beforeEntry = palaceRenders.count;
+  await user.click(screen.getByRole('button', { name: 'Đọc liên tục', exact: true }));
+  // Entry selects the existing Mệnh; it must not remount all twelve palaces.
+  expect(palaceRenders.count - beforeEntry).toBeLessThanOrEqual(1);
+  expect(screen.getByRole('region', { name: 'Đọc cấu trúc lá số' })).toBeInTheDocument();
+  expect(container.querySelectorAll('.palace-details')).toHaveLength(1);
+  const beforeExit = palaceRenders.count;
+  await user.click(screen.getByRole('button', { name: 'Toàn bộ 12 cung', exact: true }));
+  expect(palaceRenders.count - beforeExit).toBe(0);
+  expect(container.querySelector('.tuvi-chart')).toBe(chart);
+  expect(container.querySelector('.palace-box')).toBe(firstPalace);
+  expect(container.querySelectorAll('.tuvi-chart')).toHaveLength(1);
+  expect(container.querySelectorAll('.palace-box')).toHaveLength(12);
+  expect(container.querySelectorAll('.palace-details')).toHaveLength(0);
+});
+
 it('propagates formation changes only to the participating palaces', () => {
   const props = { tuviInfo: chartData.tuviInfo, lunarInfo: chartData.lunarInfo, userInfo };
   const view = render(<TuViChart {...props} />);

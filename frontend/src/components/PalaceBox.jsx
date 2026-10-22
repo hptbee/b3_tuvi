@@ -54,7 +54,14 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
     };
     const byList = list => stars.filter(star => star.list === list);
     const majors = byList('major');
+    // Presentation estimate for a 45mm A4 cell, not a domain classification.
+    // Long labels consume extra lines; complete star text remains in the print appendix.
+    const printLines = list => list.reduce((sum, star) => sum + Math.max(1, Math.ceil(star.displayName.length / 20)), 0);
+    const majorLines = printLines(majors);
+    const auxiliaryLines = Math.max(printLines(byList('good')), printLines([...byList('bad'), ...byList('minor')]));
+    const denseForPrint = majorLines > 4 || auxiliaryLines > 7 || majorLines * 1.4 + auxiliaryLines > 9.5 || stars.length > 16;
     const boxClass = ['palace-box', `pos-${position}`, isTuan && 'has-tuan', isTriet && 'has-triet', isMenh && 'is-menh', isThan && 'is-than',
+        denseForPrint && 'print-dense-palace', majorLines > 4 && 'print-stars-in-appendix',
         selected && 'is-selected', focused && 'is-focused', timeFocused && 'is-time-focused', inFormation && 'is-formation', relation && RELATION_CLASS[relation]].filter(Boolean).join(' ');
 
     return (
@@ -94,6 +101,7 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
                 <div className="good-stars">{byList('good').map(starButton)}</div>
                 <div className="bad-stars">{[...byList('bad'), ...byList('minor')].map(starButton)}</div>
             </div>
+            {denseForPrint && <p className="print-density-note">Danh sách sao đầy đủ ở phần chi tiết</p>}
 
             <div className="box-footer">
                 <span className="chi-bottom">{branchName}</span>
