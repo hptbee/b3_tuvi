@@ -71,6 +71,7 @@ export const unitTests = [
     'test/provisionalProfileAudit.test.mjs',
     'test/temporalStructure.test.mjs',
     'test/timeContextV2.test.mjs',
+    'test/temporalEvidence.test.mjs',
     'test/domainCandidateOracle.test.mjs',
     'test/shadowEvaluation.test.mjs',
     'test/shadowRelations.test.mjs',
