@@ -54,3 +54,38 @@ Classical Đại hạn, Tiểu hạn, lưu Tứ Hóa, lưu Lộc, lưu tinh, Ngu
 
 - `derivedAge.test.mjs`, "default convention output is byte-identical": the hashes are unchanged. The test now projects the DTO back to its V1 shape before hashing, so it still proves that no V1 field changed.
 - `temporalStructure.test.mjs`, non-interference: the old assertions "context has no thai-tue key" and "nothing imports the module" became false by design. They now assert that the only importer is `time/timeContext.js` and that `luu_nien` stays blocked.
+- `temporalStructure.test.mjs`, Tết boundary and 2007/1985/1968 tests: 1968-01-29 is a North/South divergence date, so it is now UNRESOLVED; the next day (30 January) is Thân. The drift test also pins E-A9-03 and ws2 L59/L65.
+- `lunisolarOracle.test.mjs`, pointer sweep: Tết or eve dates that are window dates are now asserted UNRESOLVED instead of a branch.
+
+## luu_thai_tue evidence status
+
+Phase 2 adds `evidenceStatus` and `conventionReasons` (sorted codes) to every `luuThaiTuePosition` result and to the `luu_thai_tue` capability. The table follows [TEMPORAL_SOURCE_VALIDATION_V2](TEMPORAL_SOURCE_VALIDATION_V2.md) (TSV rows). The calendar ranges and window dates are the runtime constants in `backend/src/time/calendarEvidence.js`; `backend/test/temporalEvidence.test.mjs` cross-checks them against the oracle fixture lists. When several rows apply, the strongest wins: BLOCKED > UNRESOLVED > SUPPORTED_WITH_CONVENTION > SUPPORTED.
+
+| Case | Runtime `status` | `evidenceStatus` | `reason` / `conventionReasons` |
+| --- | --- | --- | --- |
+| explicit `yearBranch`, no date (TSV-05, 09) | SUPPORTED | SUPPORTED | none |
+| dated view 1976-01-01 to 2100-12-31 (TSV-07, 12) | SUPPORTED | SUPPORTED_WITH_CONVENTION | `YEAR_BOUNDARY_TET_VN_CONVENTION` |
+| 1968 to 1975 (TSV-13) | SUPPORTED | SUPPORTED_WITH_CONVENTION | adds `CALENDAR_NORTH_UTC7_1968_1975` |
+| 1900 to 1967 (TSV-14) | SUPPORTED | SUPPORTED_WITH_CONVENTION | adds `CALENDAR_PRE1968_CHINESE_MERIDIAN` |
+| 2101 to 2199 (TSV-15) | SUPPORTED | SUPPORTED_WITH_CONVENTION | adds `CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED` |
+| 1968-01-29, 1969-02-16 (TSV-13w) | UNRESOLVED | UNRESOLVED | `NORTH_SOUTH_CALENDAR_YEAR_DIVERGENCE`; no position |
+| 1903-01-28, 1935-02-03, 1965-02-01 (TSV-14w) | UNRESOLVED | UNRESOLVED | `UTC7_VS_HISTORICAL_MERIDIAN_YEAR_AMBIGUOUS` |
+| 1916-02-03, 1954-02-03, 2117-02-01, 2175-01-22, 2179-02-06, 2199-01-26 | UNRESOLVED | UNRESOLVED | `CALENDAR_NEAR_BOUNDARY` |
+| 1925-01-24 (TSV-14d) | UNRESOLVED | UNRESOLVED | `CONVERTER_TET_UNEXPLAINED` |
+| 1800-01-01 to 1899-12-31 (TSV-16) | UNRESOLVED | UNRESOLVED | `VIEW_DATE_OUTSIDE_CORE_ORACLE_RANGE` |
+| 1200-01-31 to 1799-12-31 (TSV-17) | BLOCKED_SOURCE | BLOCKED | `CONVERTER_RANGE_NOT_VALIDATED` |
+| bare `view.year` (TSV-06) | INVALID_INPUT in the pointer, INSUFFICIENT_INPUT in the context | BLOCKED | `CIVIL_YEAR_NOT_ACCEPTED` |
+| other `yearBoundary` (TSV-08); view before natal year (TSV-19) | UNSUPPORTED_CONVENTION / INVALID_INPUT | BLOCKED | existing codes |
+| missing view identity | INSUFFICIENT_INPUT | UNRESOLVED | `MISSING_VIEW_YEAR_IDENTITY` |
+
+`BLOCKED_SOURCE` was chosen for the pre-1800 range: INVALID_INPUT would call a date inside `TIME_CALENDAR_RANGE` malformed, and UNSUPPORTED_CONVENTION would blame a convention the caller did not choose. It is the time-context word for "no evidence". Window dates keep the range codes in `conventionReasons`. UNRESOLVED and BLOCKED results never report a branch, palace, function or view lunar year.
+
+Natal-side codes are added to `conventionReasons` only where the normalized chart carries the fact:
+- `NATAL_LEAP_MONTH_CONVENTION` (TSV-11): `chart.lunar.isLeapMonth === true`; it concerns `functionId`.
+- `VIEW_PRECEDES_BIRTH_IN_NATAL_YEAR` (TSV-20): the view lunar date is earlier than the `chart.lunar` month, leap flag and day inside the natal lunar year.
+- `NATAL_DATE_IN_AMBIGUOUS_CALENDAR_WINDOW` (TSV-23): needs the solar birth date in `chart.input`.
+- `NATAL_YEAR_TY_ROLLOVER_CONVENTION` (TSV-22): needs the `chart.input` solar date and `hour === 23`; an unknown hour is not guessed.
+
+Time context: the `luu_thai_tue` capability carries both fields, `summary.evidence[id]` repeats them, and its `summary.unresolved` entry includes them. SUPPORTED with conventions stays in `summary.supported`. Other capabilities do not carry these fields.
+
+TC-20 cites T1 p.268, which is not in the repository, so it cannot be drift-tested; only the matrix row text is. E-A9-03 and ws2 L59/L65 are now in `LUU_THAI_TUE_SOURCES` and pinned in `temporalStructure.test.mjs`.

@@ -48,7 +48,16 @@ const NATAL = {
 const tet = JSON.parse(readFileSync(new URL('../src/data/placementReference.json', import.meta.url), 'utf8')).tetDates.cases;
 
 test('registered source rows and witness lines the rule rests on are present (drift guard)', () => {
-    assert.deepEqual(LUU_THAI_TUE_SOURCES.map(s => s.split('#')[1]), ['TC-18', 'TC-19', 'TC-20', 'E-A9-04', 'E-A5-02']);
+    assert.deepEqual(LUU_THAI_TUE_SOURCES.map(s => s.split('#')[1]), ['TC-18', 'TC-19', 'TC-20', 'E-A9-04', 'E-A5-02', 'E-A9-03', 'L59', 'L65']);
+    // Qing ws2 anchors (TSV-04): the flow-year Thai Tue is named as a palace (L59) and as the year branch in a count (L65).
+    // Files use simplified characters; strings are pieces of at most 4 characters. TC-20 cites T1 p.268, which is not in the
+    // repository, so only its matrix row text can be drift-tested (above).
+    const ws2 = lines('docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt');
+    const flowTaiSui = ['流年', '太岁'].join('');
+    assert.ok(ws2[58].includes(flowTaiSui + '宫起') && ws2[58].includes('斗君'));
+    assert.ok(ws2[64].includes(flowTaiSui + '上是也') && ws2[64].includes('天德') && ws2[64].includes('月德'));
+    assert.ok(lines('docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/ESCALATION_RULINGS.json').join('').includes('E-A9-03'));
+    for (const s of LUU_THAI_TUE_SOURCES) assert.ok(readFileSync(join(ROOT, s.split('#')[0]), 'utf8').length > 0, s);
     const matrix = lines('docs/knowledge/research/knowledge-wave-3/temporal/TEMPORAL_MATRIX.md');
     assert.ok(matrix.some(l => l.startsWith('| TC-18 |') && l.includes('thai_tue_palace') && l.includes('palace of the current year branch')));
     assert.ok(matrix.some(l => l.startsWith('| TC-19 |') && l.includes('thai_tue_vs_tieu_han')));
@@ -92,9 +101,14 @@ test('Tết boundary: view on Tết day takes the new branch, the day before kee
                 assert.deepEqual([onTet.status, onTet.reason, onTet.branch], ['INVALID_INPUT', 'VIEW_DATE_BEFORE_NATAL_YEAR', null], `${key} ${c.year}`);
                 continue;
             }
-            assert.equal(onTet.status, 'SUPPORTED');
-            assert.deepEqual([onTet.view.lunarYear, onTet.view.yearBranch, onTet.view.origin, onTet.branch, onTet.palaceId, onTet.functionId],
-                [c.year, c.chiName, 'solarToLunar', c.chiName, palaceIdOf(c.chiName), n.fn[c.chiName]], `${key} ${c.year} Tết`);
+            if (c.year === 1968) {
+                // 1968-01-29 is a North/South calendar divergence date (TSV-13w): the date does not fix the year.
+                assert.deepEqual([onTet.status, onTet.reason, onTet.branch, onTet.palaceId, onTet.functionId], ['UNRESOLVED', 'NORTH_SOUTH_CALENDAR_YEAR_DIVERGENCE', null, null, null], key);
+            } else {
+                assert.equal(onTet.status, 'SUPPORTED');
+                assert.deepEqual([onTet.view.lunarYear, onTet.view.yearBranch, onTet.view.origin, onTet.branch, onTet.palaceId, onTet.functionId],
+                    [c.year, c.chiName, 'solarToLunar', c.chiName, palaceIdOf(c.chiName), n.fn[c.chiName]], `${key} ${c.year} Tết`);
+            }
             const eve = luuThaiTuePosition(n.chart, dated(prev.getUTCDate(), prev.getUTCMonth() + 1, prev.getUTCFullYear()));
             if (c.year - 1 < n.year) {
                 // The day before natal Tết is the previous lunar year: no flowing year yet.
@@ -116,7 +130,9 @@ test('Vietnam-specific Tết dates (2007, 1985) are honoured, not the Chinese on
     assert.equal(luuThaiTuePosition(n.chart, dated(19, 2, 1985)).branch, 'Sửu');
     assert.equal(luuThaiTuePosition(n.chart, dated(20, 1, 1985)).branch, 'Tí');
     // 1968: Tết Mậu Thân on 29 Jan in the Vietnamese table (China 30 Jan); natal A is born on it.
-    assert.equal(luuThaiTuePosition(n.chart, dated(29, 1, 1968)).branch, 'Thân');
+    // Since TSV-13w the Tết day itself is UNRESOLVED (South UTC+8 calendar puts Tết on 30 Jan); the next day is Thân.
+    assert.equal(luuThaiTuePosition(n.chart, dated(29, 1, 1968)).status, 'UNRESOLVED');
+    assert.equal(luuThaiTuePosition(n.chart, dated(30, 1, 1968)).branch, 'Thân');
     assert.equal(luuThaiTuePosition(n.chart, dated(28, 1, 1968)).reason, 'VIEW_DATE_BEFORE_NATAL_YEAR');
 });
 
@@ -185,7 +201,7 @@ test('refusals: civil year, missing identity, conventions, bad dates, malformed 
 
 test('output is a closed, frozen, structural DTO: ids, branches and enums only', () => {
     const r = luuThaiTuePosition(NATAL.B.chart, dated(10, 2, 2024));
-    assert.deepEqual(Object.keys(r).sort(), ['boundaries', 'branch', 'functionId', 'id', 'interpretation', 'interpretationStatus', 'palaceId',
+    assert.deepEqual(Object.keys(r).sort(), ['boundaries', 'branch', 'conventionReasons', 'evidenceStatus', 'functionId', 'id', 'interpretation', 'interpretationStatus', 'palaceId',
         'profile', 'publicFortune', 'publicRelease', 'reason', 'sources', 'status', 'version', 'view'].sort());
     assert.deepEqual([r.version, r.id, r.profile], [TEMPORAL_STRUCTURE_VERSION, LUU_THAI_TUE_CAPABILITY_ID, LUU_THAI_TUE_PROFILE]);
     assert.deepEqual([r.publicFortune, r.interpretation, r.interpretationStatus, r.publicRelease], [false, null, 'blocked', 'withheld']);

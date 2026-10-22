@@ -176,6 +176,11 @@ test('luuThaiTuePosition around every Tết 1901-2100: new branch on Tết, prev
     for (const y of model.years) {
         if (y.lunarYear < 1901 || y.lunarYear > CORE_LAST || y.nearBoundary.tet || excluded.has(y.lunarYear)) continue;
         const on = view(y.tet), before = view(y.tet - 1);
+        // Meridian / North-South window dates (TSV-13w, 14w) are UNRESOLVED by design since Time Context V2 phase 2.
+        if (on.status === 'UNRESOLVED' || before.status === 'UNRESOLVED') {
+            assert.ok([on, before].some(r => r.status === 'UNRESOLVED' && r.branch === null), `window ${y.tetIso}`);
+            continue;
+        }
         assert.equal(on.status, 'SUPPORTED');
         assert.equal(on.branch, y.branch, `Tết ${y.tetIso}`);
         assert.equal(before.branch, O.yearBranch(y.lunarYear - 1), `eve of ${y.tetIso}`);

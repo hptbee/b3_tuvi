@@ -117,8 +117,13 @@ test('view in the natal lunar year, before it, and birth on Tet day', () => {
     const sameYear = createFortuneTimeContext(natalTet68, dated(1, 6, 1968));
     assert.equal(sameYear.status, 'SUPPORTED'); assertPointer(sameYear, natalTet68, 'Thân', 1968);
     // On the birth/Tet day itself the year is already 1968.
-    const tetDay = createFortuneTimeContext(natalTet68, dated(29, 1, 1968));
-    assert.equal(tetDay.status, 'SUPPORTED'); assertPointer(tetDay, natalTet68, 'Thân', 1968);
+    // 1968-01-29 is a North/South divergence date (TSV-13w), so natal A's own Tet day is UNRESOLVED; natal B (Tet 1985-01-21) is clean.
+    assertClosedPointer(createFortuneTimeContext(natalTet68, dated(29, 1, 1968)), 'UNRESOLVED', 'NORTH_SOUTH_CALENDAR_YEAR_DIVERGENCE');
+    const natalTet85 = chartForDate(21, 1, 1985);
+    assert.equal(natalTet85.lunar.lunarYear, 1985);
+    const tetDay = createFortuneTimeContext(natalTet85, dated(21, 1, 1985));
+    assert.equal(tetDay.status, 'SUPPORTED'); assertPointer(tetDay, natalTet85, 'Sửu', 1985);
+    assertClosedPointer(createFortuneTimeContext(natalTet85, dated(20, 1, 1985)), 'INVALID_INPUT', 'VIEW_DATE_BEFORE_NATAL_YEAR');
     // The day before Tet is still lunar 1967: before the natal lunar year, refused.
     const before = createFortuneTimeContext(natalTet68, dated(28, 1, 1968));
     assert.equal(before.status, 'INVALID_INPUT');
