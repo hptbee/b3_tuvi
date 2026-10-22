@@ -48,13 +48,13 @@
 
 ## 3a. Domain progress (2026-10-21; no single completion percentage)
 
-**Latest sprint report:** [Domain expansion & time analysis V2](progress/2026-10-22_DOMAIN_TIME_V2.md) (Draft PR #159: 6 disabled internal candidate entries under the fail-closed CO-1 rule, Time Context V2 with Thái Tuế evidence statuses, independent Meeus calendar oracle; nothing public). Previous: [Backend & domain sprint](progress/2026-10-21_BACKEND_DOMAIN_SPRINT.md) (merged in #156), [Autonomous adjudication](progress/2026-10-21_AUTONOMOUS_ADJUDICATION.md), [Shadow integration](progress/2026-10-22_SHADOW_INTEGRATION.md), [Semantic Engine V1](progress/2026-10-22_SEMANTIC_ENGINE_V1.md) (the last two misdated; done 2026-10-21).
+**Latest sprint report:** [Calendar correctness & evidence-based domain V3](progress/2026-10-22_CALENDAR_V3.md) (Draft PR #162: published calendar references, converter audit, opt-in calendar profiles with an observed impact report, a guard for 438 malformed pre-1800 dates, board V3 verdicts; default calculation unchanged). Previous: [Domain expansion & time analysis V2](progress/2026-10-22_DOMAIN_TIME_V2.md) (merged in #159), [Backend & domain sprint](progress/2026-10-21_BACKEND_DOMAIN_SPRINT.md) (merged in #156).
 
 Each domain is assessed separately on evidence. Draft PRs are not on `main` until merged.
 
 | Domain | Status | Evidence and open items |
 | --- | --- | --- |
-| Chart calculation | Engineering sound for 1800–2199 | Audit: 23 of 33 areas MATCH their rule, with independent rule-derived tests. L1/L2 are fixed with byte-identical in-range output (#128). **Open (owner):** the pre-1800 lunar tables are corrupt, and pre-1582 dates are read as Julian by the converter but Gregorian by the input gate. The supported range is OD-CHART sub-decision 3. |
+| Chart calculation | Engineering sound for 1800–2199 | Audit: 23 of 33 areas MATCH their rule, with independent rule-derived tests. L1/L2 are fixed with byte-identical in-range output (#128). **Open (owner):** the pre-1800 lunar tables are corrupt, and pre-1582 dates are read as Julian by the converter but Gregorian by the input gate. The supported range is OD-CHART sub-decision 3. **V3 (Draft PR #162):** the converter matches the official Qing calendar 1813–1912 (1,234/1,236 month starts); the 1925 Tết (01-25) contradicts HKO, ytliu0 and DE441 (01-24), and the Vietnamese date is unlocated; 438 malformed pre-1800 dates are now refused. |
 | Formation matching | Structural matching in place; one grade open | 63 formulas, including combo_15 labelled A1 (#117). E-11 still needs R-B3. |
 | Internal interpretation | 14 claims, 647/1152 cohort charts (56.16%), unchanged; an internal semantic engine v1 is in Draft PR #148, gated and inactive | Four structural operators were added to the conditional contract (#129); eligibility is unchanged. The quality audit (#133) finds over-match on 11/14 claims, 0 declared contradictions, and claim #1 certainty wording. |
 | Candidates beyond the 14 claims | Draft PR #159: 6 internal entries, all disabled; hypothetical +20 charts in Tài Bạch | Conditional on board ratification of each record and of CO-1; DE-P2-06 and DE-P2-09 ABSTAIN. |
