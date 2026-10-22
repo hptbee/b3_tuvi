@@ -73,6 +73,9 @@ jobs:
       # Internal calendar profiles: tables and the full impact report (calendar + chart level) re-derived (~1 min).
       - run: node scripts/buildCalendarProfiles.mjs --check
       - run: node scripts/calendarImpactReport.mjs --check
+      # Calendar V4 default convention: override table and compatibility report re-derived.
+      - run: node scripts/buildB3Calendar.mjs --check
+      - run: node scripts/calendarV4Compatibility.mjs --check
 
   frontend:
     runs-on: ubuntu-latest
