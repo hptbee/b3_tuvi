@@ -51,3 +51,27 @@ it('re-renders only the palaces whose display changes when one palace is selecte
   // Without relations only the selected palace changes.
   expect(delta).toBe(1);
 });
+
+it('keeps star-search edits local to the finder without re-rendering any palace', async () => {
+  const user = userEvent.setup();
+  render(<TuViChart tuviInfo={chartData.tuviInfo} lunarInfo={chartData.lunarInfo} userInfo={userInfo} />);
+  const initial = palaceRenders.count;
+  await user.click(screen.getByText('Tìm sao trên lá số', { selector: 'summary' }));
+  await user.type(await screen.findByRole('searchbox', { name: 'Tìm tên sao' }), 'thien khoi');
+  expect(palaceRenders.count - initial).toBe(0);
+  expect(screen.getAllByRole('button', { name: /^Xem sao Thiên Khôi tại cung/ })).toHaveLength(12);
+});
+
+it('propagates formation changes only to the participating palaces', () => {
+  const props = { tuviInfo: chartData.tuviInfo, lunarInfo: chartData.lunarInfo, userInfo };
+  const view = render(<TuViChart {...props} />);
+  const initial = palaceRenders.count;
+  const formation = { id: 'synthetic', name: 'Tổ hợp thử', palaceIds: [2, 8], placements: [{ star: 'Thiên Khôi', palaces: [2, 8] }] };
+  view.rerender(<TuViChart {...props} formation={formation} />);
+  expect(palaceRenders.count - initial).toBe(2);
+  const highlighted = palaceRenders.count;
+  view.rerender(<TuViChart {...props} formation={formation} />);
+  expect(palaceRenders.count - highlighted).toBe(0);
+  view.rerender(<TuViChart {...props} formation={null} />);
+  expect(palaceRenders.count - highlighted).toBe(2);
+});

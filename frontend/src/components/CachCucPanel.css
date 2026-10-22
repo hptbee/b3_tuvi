@@ -49,6 +49,13 @@
 .cach-cuc-filter button, .cach-cuc-highlight-status button { min-height: var(--target-min); padding: var(--space-2) var(--space-3); border: var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--accent-strong); font: inherit; cursor: pointer; }
 .cach-cuc-highlight-status { margin: var(--space-4) var(--space-6) 0; padding: var(--space-3); border: 1px solid var(--seal); border-radius: var(--radius-sm); color: var(--ink-soft); font-size: var(--text-meta); overflow-wrap: anywhere; }
 .cach-cuc-highlight-status button { margin-top: var(--space-2); }
+.cach-cuc-selection-context { margin: var(--space-4) var(--space-6) 0; padding: var(--space-3); border: var(--border); border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--ink-soft); font-size: var(--text-meta); overflow-wrap: anywhere; }
+.cach-cuc-selection-context button, .cach-cuc-anchor { min-height: var(--target-min); max-width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--accent-strong); font: inherit; cursor: pointer; }
+.cach-cuc-selection-context button { margin: var(--space-2) var(--space-2) var(--space-2) 0; }
+.cach-cuc-selection-context button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.cach-cuc-selection-context button:disabled { opacity: .55; cursor: default; }
+.cach-cuc-anchor { margin-top: var(--space-2); font-size: var(--text-meta); text-align: left; }
+.cach-cuc-selection-context button:focus-visible, .cach-cuc-anchor:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 @media (max-width: 600px) {
   .cach-cuc-boundary, .cach-cuc-summary-bar, .cach-cuc-filter { margin-left: var(--space-4); margin-right: var(--space-4); }
@@ -56,5 +63,6 @@
   .cach-cuc-retry { margin: 0 var(--space-4); }
   .summary-total { margin-left: 0; width: 100%; }
   .cach-cuc-highlight-status { margin-inline: var(--space-4); }
+  .cach-cuc-selection-context { margin-inline: var(--space-4); }
   .cach-cuc-filter label, .cach-cuc-filter select { flex-basis: 100%; width: 100%; }
 }

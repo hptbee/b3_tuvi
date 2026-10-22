@@ -28,14 +28,14 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
     if (!palace) return <div className={`palace-box empty pos-${position}`} />;
 
     const { id, cungName, canChi, branchName, stars, trangSinh, daiHan, thang, isTuan, isTriet, isMenh, isThan } = palace;
-    // Formation membership arrives from the parent as a Set of star ids/names in this palace.
+    // Formation membership is a Set of matched chart-instance keys in this palace.
     const inFormation = Boolean(formationStars);
     const starButton = star => {
         const hoa = tuHoaBySource?.[star.starId] || tuHoaBySource?.[star.name];
         const classes = [
             star.list === 'major' ? 'major-star' : 'minor-star', 'clickable',
             star.tuHoaShort ? 'tu-hoa-star' : '',
-            formationStars?.has(star.starId) || formationStars?.has(star.name) ? 'in-formation' : '',
+            formationStars?.has(star.key) ? 'in-formation' : '',
             selectedStar === star.key ? 'is-selected' : ''
         ].filter(Boolean).join(' ');
         return (
@@ -72,7 +72,9 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
                 </button>
             </div>
 
-            {(isTuan || isTriet || overlays.length > 0 || inFormation || relation || selected || timeFocused) && <div className="palace-boundary-labels">
+            {(isMenh || isThan || isTuan || isTriet || overlays.length > 0 || inFormation || relation || selected || timeFocused) && <div className="palace-boundary-labels">
+                {isMenh && <span className="natal-anchor-label">Mệnh</span>}
+                {isThan && <span className="natal-anchor-label">Thân cư</span>}
                 {timeFocused && <span className="palace-label time-focus-label">Thời gian đang xem</span>}
                 {selected && <span className="selected-label">Đang chọn</span>}
                 {isTuan && <span className="tuan-label">Tuần</span>}
