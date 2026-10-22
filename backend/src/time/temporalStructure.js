@@ -1,6 +1,7 @@
 // Internal, opt-in temporal STRUCTURE only: the lưu niên Thái Tuế palace (流年 太歲 palace) pointer under the
 // 紫微斗數全書 (Ming print + Qing transcription family) reading. Positions only; never prose, never a
-// fortune claim. Not called by any route, by timeOverlay, by /analyze or by createFortuneTimeContext.
+// fortune claim. Not called by any route, by timeOverlay or by /analyze. The only caller is the internal opt-in
+// createFortuneTimeContext (capability luu_thai_tue), which delegates here and repackages the result.
 //
 // Rule (registered rows TEMPORAL_MATRIX TC-18/TC-19, T1 agreement TC-20; ruling E-A9-04 item 2, E-A5-02):
 // in a year whose branch is X, 太歲 stands in the natal palace whose earthly branch is X

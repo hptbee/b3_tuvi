@@ -198,17 +198,20 @@ test('output is a closed, frozen, structural DTO: ids, branches and enums only',
     assert.deepEqual([leap.view.lunarYear, leap.branch], [2023, 'Mão']);
 });
 
-test('non-interference: default overlay and time context are unchanged, nothing imports the module', () => {
+test('non-interference: default overlay is unchanged, only the internal time context imports the module', () => {
     const chart = NATAL.A.chart;
     const overlay = timeOverlay(chart, { viewYearBranch: 'Thìn' });
     assert.deepEqual(overlay.capabilities.luu_nien, { id: 'luu_nien', status: 'blocked', reason: 'no_approved_formula', interpretation: null });
     assert.equal(JSON.stringify(overlay).includes('thai_tue'), false);
     const ctx = createFortuneTimeContext(chart, { view: { date: { day: 10, month: 2, year: 2024 }, timezone: TZ },
         conventions: { ageConvention: 'caller_supplied_nominal_age', yearBoundary: 'lunar_new_year', leapMonth: 'not_applied' } });
+    // Time Context V2 wires the pointer in as capability luu_thai_tue (own key); luu_nien stays blocked and the
+    // pointer's own capability id is not used as a context key.
     assert.equal(Object.hasOwn(ctx.capabilities, LUU_THAI_TUE_CAPABILITY_ID), false);
+    assert.equal(ctx.capabilities.luu_thai_tue.status, 'SUPPORTED');
     assert.equal(ctx.capabilities.luu_nien.status, 'BLOCKED_SOURCE');
     const src = fileURLToPath(new URL('../src/', import.meta.url));
     const walk = dir => readdirSync(dir).flatMap(f => { const p = join(dir, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
     const importers = walk(src).filter(p => /\.(m?js)$/.test(p) && !p.endsWith('temporalStructure.js') && readFileSync(p, 'utf8').includes('temporalStructure'));
-    assert.deepEqual(importers, []);
+    assert.deepEqual(importers.map(p => p.replace(/\\/g, '/').split('/src/')[1]), ['time/timeContext.js']);
 });
