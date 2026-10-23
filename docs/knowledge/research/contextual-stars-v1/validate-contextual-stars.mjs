@@ -9,9 +9,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const PACKET_DIR = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(PACKET_DIR, '../../../..');
-export const REQUIRED_FILES = ['README.md', 'COVERAGE_MATRIX.json', 'QUALIFIERS.json', 'MATRIX.md', 'validate-contextual-stars.mjs'];
+export const REQUIRED_FILES = ['README.md', 'COVERAGE_MATRIX.json', 'QUALIFIERS.json', 'MATRIX.md', 'PILOT_SPECS.json', 'PILOT.md', 'validate-contextual-stars.mjs'];
 export const STATUSES = ['SOURCE_SUPPORTED', 'CONDITIONAL_SUPPORT', 'SOURCE_CONFLICT', 'INSUFFICIENT_EVIDENCE', 'NOT_APPLICABLE'];
 export const POLICY_BLOCKED_PALACES = ['tu_tuc', 'tat_ach', 'phu_mau'];
+export const PILOT_STARS = ['tu_vi', 'thien_phu'];
+const PILOT_ID = /^CSI-v1-(tu_vi|thien_phu)-([a-z_]+)-\d{2}$/;
+const PILOT_CLASSES = ['PILOT_READY', 'EXCLUDED'];
+const EDITORIAL_FILE = 'inputs/editorial-vi.json';
+const EDITORIAL_TEXT_KEYS = ['paragraphs', 'conditionNote', 'cautionNote', 'conflictNote'];
+const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f<>]/;
 const FORBIDDEN = [
     /"(approved|verified|humanVerified|expertApproved|sourceVerified|rightsCleared|releaseAuthorized|publicRelease|enabled)"\s*:\s*true/,
     /"(SOURCE_VERIFIED|EXPERT_APPROVED|RELEASE_AUTHORIZED|HUMAN_VERIFIED|RELEASED|owner_released|human_reviewed)"/
@@ -20,6 +26,7 @@ const HAN_RUN = /[㐀-鿿豈-﫿]{5,}/g;
 const HAN_ALLOWED = ['紫微斗數全書'];
 const SHA = /^[a-f0-9]{64}$/;
 
+const isPolicyBlocked = (palace) => POLICY_BLOCKED_PALACES.includes(palace);
 const sha256 = (text) => crypto.createHash('sha256').update(text, 'utf8').digest('hex');
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
@@ -47,7 +54,7 @@ function checkFiles(dir) {
     return p;
 }
 
-// Source key -> LF lines, after checking the file digest the packet recorded.
+// Source key -> LF lines, after checking the file digest the packet recorded (fileSha256 or fileLfSha256).
 function loadSources(sourceFiles, root, p, label) {
     const lines = new Map();
     if (!isObject(sourceFiles)) { p.push(`${label}: sourceFiles missing`); return lines; }
@@ -55,7 +62,7 @@ function loadSources(sourceFiles, root, p, label) {
         const file = path.join(root, entry?.path ?? '');
         if (!entry?.path || !fs.existsSync(file)) { p.push(`${label}: source ${key} not found`); continue; }
         const text = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-        if (entry.fileSha256 !== sha256(text)) p.push(`${label}: source ${key} fileSha256 mismatch`);
+        if ((entry.fileSha256 ?? entry.fileLfSha256) !== sha256(text)) p.push(`${label}: source ${key} fileSha256 mismatch`);
         lines.set(key, text.replace(/\n$/, '').split('\n'));
     }
     return lines;
@@ -126,6 +133,67 @@ function checkQualifiers(q, p) {
     for (const k of ['brightness', 'tuHoa', 'birthStem', 'coHost', 'malefic', 'tamHopOpposite', 'engineStatus']) if (!(k in q)) p.push(`qualifiers: missing ${k}`);
 }
 
+function checkPilot(specs, root, p) {
+    if (specs.schema !== 'b3.contextual-pilot-specs/1') p.push(`pilot: schema ${specs.schema}`);
+    const sources = loadSources(specs.sources, root, p, 'pilot');
+    if (checkLocators(specs, sources, p, 'pilot') === 0) p.push('pilot: no locators');
+    const groups = new Map((specs.groups ?? []).map((g) => [g.id, g]));
+    if (groups.size !== (specs.groups ?? []).length) p.push('pilot: duplicate group id');
+    const ids = new Set(); const ready = new Set(); const fileLines = new Map();
+    for (const c of specs.candidates ?? []) {
+        const m = PILOT_ID.exec(c.id ?? '');
+        if (ids.has(c.id)) p.push(`pilot: duplicate candidate ${c.id}`);
+        ids.add(c.id);
+        if (!m || m[1] !== c.starId || m[2] !== c.palaceRole) { p.push(`pilot: bad candidate id ${c.id}`); continue; }
+        if (isPolicyBlocked(c.palaceRole)) p.push(`pilot: ${c.id} is in a policy-blocked palace`);
+        if (!PILOT_CLASSES.includes(c.classification)) p.push(`pilot: ${c.id} classification ${c.classification}`);
+        if (c.enabled !== false) p.push(`pilot: ${c.id} not disabled`);
+        if (c.mutualExclusionGroup != null && !groups.has(c.mutualExclusionGroup)) p.push(`pilot: ${c.id} unknown group ${c.mutualExclusionGroup}`);
+        if (c.classification === 'EXCLUDED') {
+            if (!c.exclusionReason?.code || !c.exclusionReason?.detail) p.push(`pilot: ${c.id} excluded without a reason`);
+            if (c.entryDraft) p.push(`pilot: ${c.id} excluded but carries an entry draft`);
+            continue;
+        }
+        ready.add(c.id);
+        const d = c.entryDraft;
+        if (!isObject(d) || d.entryId !== c.id || d.enabled !== false || d.starId !== c.starId || d.palaceRole !== c.palaceRole) { p.push(`pilot: ${c.id} entry draft identity or enabled flag`); continue; }
+        if (!(d.locators ?? []).length) p.push(`pilot: ${c.id} entry draft has no locators`);
+        // Engine-form locators hash the single line plus one LF (K_DOMAIN_CANDIDATES §2).
+        for (const l of d.locators ?? []) {
+            if (!fileLines.has(l.file)) {
+                const f = path.join(root, l.file ?? '');
+                fileLines.set(l.file, fs.existsSync(f) ? fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n') : null);
+            }
+            const lines = fileLines.get(l.file); const line = lines?.[l.line - 1];
+            if (line === undefined || sha256(`${line}\n`) !== l.lfLineSha256 || [...line].length !== l.lineChars) p.push(`pilot: ${c.id} entry draft locator ${l.file}:${l.line} mismatch`);
+        }
+    }
+    for (const g of groups.values()) for (const id of g.members ?? []) if (!ids.has(id)) p.push(`pilot: group ${g.id} names unknown candidate ${id}`);
+    if (specs.counts?.candidates !== ids.size || specs.counts?.pilotReady !== ready.size || specs.counts?.excluded !== ids.size - ready.size) p.push('pilot: counts disagree with candidates');
+    return ready;
+}
+
+function checkEditorial(ed, ready, p) {
+    if (ed.schema !== 'b3.contextual-editorial-vi/1') p.push(`editorial: schema ${ed.schema}`);
+    if (ed.method !== 'clean_room_from_structured_facts') p.push(`editorial: method ${ed.method}`);
+    if (ed.secondReview !== 'pending') p.push('editorial: secondReview must stay pending');
+    const keys = Object.keys(ed.entries ?? {});
+    for (const id of keys) if (!ready.has(id)) p.push(`editorial: entry ${id} is not a PILOT_READY candidate`);
+    for (const id of ready) if (!keys.includes(id)) p.push(`editorial: no entry for ${id}`);
+    for (const [id, e] of Object.entries(ed.entries ?? {})) {
+        const paragraphs = e?.paragraphs;
+        if (!Array.isArray(paragraphs) || paragraphs.length < 1 || paragraphs.length > 3) p.push(`editorial: ${id} paragraphs`);
+        for (const k of EDITORIAL_TEXT_KEYS) {
+            const values = k === 'paragraphs' ? (Array.isArray(paragraphs) ? paragraphs : []) : (e?.[k] === undefined ? [] : [e[k]]);
+            for (const v of values) {
+                if (typeof v !== 'string' || !v.trim()) p.push(`editorial: ${id}.${k} empty or not text`);
+                else if (CONTROL.test(v) || v.normalize('NFC') !== v) p.push(`editorial: ${id}.${k} has markup, control characters or non-NFC text`);
+            }
+        }
+        if (typeof e?.conditionNote !== 'string') p.push(`editorial: ${id} has no conditionNote`);
+    }
+}
+
 export function checkPacket(dir = PACKET_DIR, { root = REPO_ROOT } = {}) {
     const p = checkFiles(dir);
     const m = readJson(dir, 'COVERAGE_MATRIX.json', p), q = readJson(dir, 'QUALIFIERS.json', p);
@@ -136,6 +204,12 @@ export function checkPacket(dir = PACKET_DIR, { root = REPO_ROOT } = {}) {
     checkQualifiers(q, p);
     if (checkLocators(m, sources, p, 'matrix') === 0) p.push('matrix: no locators');
     if (checkLocators(q, sources, p, 'qualifiers') === 0) p.push('qualifiers: no locators');
+    const specs = readJson(dir, 'PILOT_SPECS.json', p);
+    if (!specs) { p.push('PILOT_SPECS.json missing or unreadable'); return p; }
+    const ready = checkPilot(specs, root, p);
+    const ed = readJson(dir, EDITORIAL_FILE, p);
+    if (ed) checkEditorial(ed, ready, p);
+    else if (fs.existsSync(path.join(dir, 'EDITORIAL.md'))) p.push(`${EDITORIAL_FILE} missing`);
     return p;
 }
 
