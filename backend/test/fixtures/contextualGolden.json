@@ -55,14 +55,23 @@
       "class": "SPEC_ENCODING_ISSUE",
       "locator": "PILOT_SPECS.json candidates CSI-v1-tu_vi-phu_the-04 (exclusion item and(van_khuc, or(...hoa_ky))), CSI-v1-tu_vi-no_boc-03 and CSI-v1-tu_vi-no_boc-05 (exclusion item and(or(ta_phu, huu_bat, loc_ton), or(dai_hao, tieu_hao, ...hoa_ky))); J2:593, J2:729, J2:730, J2:731",
       "detail": "The 忌 branch (L593 文曲...忌星有克; L729-L731 耗忌) is encoded with hoa_ky on Văn Xương and Văn Khúc only, although the co-host Thiên Tướng carries Hóa Kỵ for Canh in the Ming table (MING_W1_AI). Sibling entries add their co-host carrier: tu_vi-tai_bach-02/-03 (thien_tuong), thien_phu-no_boc-03/-04 (vu_khuc), thien_phu-phu_the-03 (liem_trinh), tu_vi-tai_bach-09 (tham_lang). On a Canh chart with Văn Khúc (phu_the-04) or Tả/Hữu/Lộc Tồn (no_boc-03/-05) the encoding gives MATCH where the source reading gives UNRESOLVED (TU_HOA_SCHOOL_VARIANT).",
-      "caseIds": ["H-PT04-CANH-VK", "H-NO03-CANH-TA"]
+      "caseIds": ["H-PT04-CANH-VK", "H-NO03-CANH-TA"],
+      "status": "RESOLVED in spec fix 02fcdc7 (Thiên Tướng Kỵ added to the three entries); the cases now expect UNRESOLVED (TU_HOA_SCHOOL_VARIANT), matching the source reading."
     },
     {
       "id": "F-2",
       "class": "SPEC_ENCODING_ISSUE",
       "locator": "PILOT_SPECS.json groups MX-05 (members thien_phu-menh-08 and -11), also MX-02 (tu_vi-menh-08, -23) and MX-03 (tu_vi-menh-09, -25); J2:242, J2:224, J2:133, J2:316, J2:134, J2:372",
       "detail": "Each REPORT_BOTH_WITH_CONFLICT group also holds members that agree with each other (two branch tables grading the same pair wealth-and-office). The engine reports MUTUAL_EXCLUSION for any two MATCH members of a group, so at Tuất with Giáp/Canh (thien_phu-menh-03 not applicable) MX-05 reports a conflict between -08 and -11, which the source does not contradict. The conflict is reported, nothing is dropped; the agreement would belong in an AGREEMENT group.",
-      "caseIds": ["C-MX05-TUAT"]
+      "caseIds": ["C-MX05-TUAT"],
+      "status": "RESOLVED in spec fix 02fcdc7: MX-01 = [-05, -21]; MX-02 = [-18, -23] with -08 in AG-21; MX-03 and MX-05 dissolved into AG-19 / AG-20 with disputes against -11 / -03. Agreeing members no longer conflict; the oppositions surface as explained OPPOSITE_VALENCE conflicts (re-derived in C-MX01-*, C-MX02, C-MX05-*, S-09-*, R-TP-LIEM-CONFLICT)."
+    },
+    {
+      "id": "F-6",
+      "class": "SPEC_ENCODING_ISSUE",
+      "locator": "PILOT_SPECS.json CSI-v1-tu_vi-menh-08 dispute SOURCE_CONFLICT against CSI-v1-tu_vi-menh-18 (MIXED); L_CONTEXTUAL_RESOLVER.md §5 OPPOSITE_VALENCE (FAVOURABLE against UNFAVOURABLE only)",
+      "detail": "Informational, no failing case. A MIXED candidate never forms an OPPOSITE_VALENCE conflict, so an opposition with a MIXED entry is reported only through a shared MX group. -08 declares a source conflict with -18 but is no longer in MX-02, so no conflict record names -08. The opposition still surfaces because -08 cannot match without -23 (identical tree minus the stem list), and MX-02 [-18, -23] fires whenever -08 and -18 both match. If -23 were ever narrowed, the -08/-18 opposition would go silent.",
+      "caseIds": ["C-MX02"]
     },
     {
       "id": "F-3",
@@ -662,33 +671,36 @@
       "id": "C-MX01-AT", "category": "CONTRADICTION", "purpose": "MX-01: Tử Vi + Tham Lang at Mão, Ất: three grades match, one conflict",
       "chart": { "base": { "palace": "menh", "branchId": 4, "stem": "Ất" }, "layout": { "menh": ["tu_vi", "tham_lang"] } },
       "expected": { "CSI-v1-tu_vi-menh-05": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-19": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-21": { "result": "MATCH" } },
-      "conflicts": [ { "context": "menh|tu_vi", "kind": "MUTUAL_EXCLUSION", "group": "MX-01", "candidateIds": ["CSI-v1-tu_vi-menh-05", "CSI-v1-tu_vi-menh-19", "CSI-v1-tu_vi-menh-21"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
+      "conflicts": [
+        { "context": "menh|tu_vi", "kind": "MUTUAL_EXCLUSION", "group": "MX-01", "candidateIds": ["CSI-v1-tu_vi-menh-05", "CSI-v1-tu_vi-menh-21"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" },
+        { "context": "menh|tu_vi", "kind": "OPPOSITE_VALENCE", "group": null, "candidateIds": ["CSI-v1-tu_vi-menh-19", "CSI-v1-tu_vi-menh-21"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" }
+      ],
       "sourceLines": ["J2:130", "J2:138", "J2:274"],
-      "derivation": "L130 卯酉宮貪狼同度，乙辛甲庚生人貴不耐久 (-05, MIXED), L138 若逢貪狼在卯酉，為臣失義 (-19, UNFAVOURABLE, no stem) and L274 乙辛己生人...財官格 (-21, FAVOURABLE) all hold for Ất with no malefic. All three are MX-01 (no precedence): one MUTUAL_EXCLUSION conflict, all three kept. -19 against -21 is opposite valence but in the same group, so no second conflict."
+      "derivation": "L130 卯酉宮貪狼同度，乙辛甲庚生人貴不耐久 (-05, MIXED), L138 若逢貪狼在卯酉，為臣失義 (-19, UNFAVOURABLE, no stem) and L274 乙辛己生人...財官格 (-21, FAVOURABLE) all hold for Ất with no malefic. Since 02fcdc7, MX-01 is [-05, -21]: the two branch tables disagree on durability (貴不耐久 against 財官格), one MUTUAL_EXCLUSION conflict. -19 left the group; against -21 it is FAVOURABLE vs UNFAVOURABLE outside a shared group: OPPOSITE_VALENCE, explained because -21 declares a SOURCE_CONFLICT against -19. -05 (MIXED) and -19 do not oppose (both mark the pairing as falling short: not lasting, failing in duty). Every real opposition (-05/-21, -19/-21) is reported; I agree with the regrouping."
     },
     {
       "id": "C-MX01-GIAP", "category": "CONTRADICTION", "purpose": "MX-01 with Giáp: only two members match",
       "chart": { "base": { "palace": "menh", "branchId": 10, "stem": "Giáp" }, "layout": { "menh": ["tu_vi", "tham_lang"] } },
       "expected": { "CSI-v1-tu_vi-menh-05": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-19": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-21": { "result": "NO_MATCH" } },
-      "conflicts": [ { "context": "menh|tu_vi", "kind": "MUTUAL_EXCLUSION", "group": "MX-01", "candidateIds": ["CSI-v1-tu_vi-menh-05", "CSI-v1-tu_vi-menh-19"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
+      "conflicts": [],
       "sourceLines": ["J2:130", "J2:138", "J2:274"],
-      "derivation": "At Dậu with Giáp: L130 lists Giáp (-05 MATCH), L138 has no stem (-19 MATCH), L274 lists 乙辛己 only (-21 NO_MATCH). Conflict names -05 and -19."
+      "derivation": "At Dậu with Giáp: L130 lists Giáp (-05 MATCH, MIXED), L138 has no stem (-19 MATCH, UNFAVOURABLE), L274 lists 乙辛己 only (-21 NO_MATCH). Since 02fcdc7, -19 is not in MX-01, so MX-01 holds one MATCH; -05 is MIXED, so no opposite-valence pair. No conflict (was a MUTUAL_EXCLUSION [-05,-19]). Re-derived: L130 grants 貴 but qualifies it 不耐久; L138 is a conduct image of the same pairing in office (為臣失義). Neither denies the other: an official who fails in duty is consistent with standing that does not last. They agree on the shortfall; I agree no conflict is owed here."
     },
     {
       "id": "C-MX02", "category": "CONTRADICTION", "purpose": "MX-02: Tử Vi + Thiên Tướng at Thìn facing Phá Quân, Ất",
       "chart": { "base": { "palace": "menh", "branchId": 5, "stem": "Ất" }, "layout": { "menh": ["tu_vi", "thien_tuong"], "thien_di": ["pha_quan"] } },
       "expected": { "CSI-v1-tu_vi-menh-08": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-18": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-23": { "result": "MATCH" } },
-      "conflicts": [ { "context": "menh|tu_vi", "kind": "MUTUAL_EXCLUSION", "group": "MX-02", "candidateIds": ["CSI-v1-tu_vi-menh-08", "CSI-v1-tu_vi-menh-18", "CSI-v1-tu_vi-menh-23"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
+      "conflicts": [ { "context": "menh|tu_vi", "kind": "MUTUAL_EXCLUSION", "group": "MX-02", "candidateIds": ["CSI-v1-tu_vi-menh-18", "CSI-v1-tu_vi-menh-23"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
       "sourceLines": ["J2:133", "J2:138", "J2:316"],
-      "derivation": "L133 辰戌...天相同度，乙己甲庚癸 (Ất listed), L316 (no stem) and L138 紫微辰戌遇破軍，富而不貴 (Phá Quân opposite at Tuất) all hold. One MX-02 conflict with all three; no opposite valence (-18 is MIXED)."
+      "derivation": "L133 辰戌...天相同度，乙己甲庚癸 (Ất listed, -08), L316 (no stem, -23) and L138 紫微辰戌遇破軍，富而不貴 (Phá Quân opposite at Tuất, -18, MIXED; its new counter-verse exclusion finds no malefic) all hold. Since 02fcdc7, MX-02 is [-18, -23] and -08 sits with -23 in AG-21 (both wealth-and-office: they agree, F-2 resolved): one MUTUAL_EXCLUSION conflict [-18, -23]. -08 against -18 is not a conflict record (MIXED never forms OPPOSITE_VALENCE), but -08 cannot match without -23 (same tree plus a stem list), so the office-vs-rich-not-noble opposition always surfaces through -23 (F-6)."
     },
     {
       "id": "X-TV-MENH18-KD", "category": "EXCLUSION", "purpose": "Pinned: the rich-not-noble verse with Kình Dương in Mệnh (tu_vi-menh-18 carries no exclusion today)",
       "chart": { "base": { "palace": "menh", "branchId": 5, "stem": "Ất" }, "layout": { "menh": ["tu_vi", "thien_tuong", "kinh_duong"], "thien_di": ["pha_quan"] } },
-      "expected": { "CSI-v1-tu_vi-menh-18": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-16": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-08": { "result": "EXCLUDED" }, "CSI-v1-tu_vi-menh-23": { "result": "EXCLUDED" } },
+      "expected": { "CSI-v1-tu_vi-menh-18": { "result": "EXCLUDED", "fired": ["$.items[0]"] }, "CSI-v1-tu_vi-menh-16": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-08": { "result": "EXCLUDED" }, "CSI-v1-tu_vi-menh-23": { "result": "EXCLUDED" } },
       "conflicts": [],
-      "sourceLines": ["J2:138", "J2:137", "J2:133", "J2:316"],
-      "derivation": "L138 紫微辰戌遇破軍，富而不貴有虛名 states no malefic clause and the current entry has exclusion null, so with Kình Dương in Mệnh -18 still MATCHes. L137 羊陀火鈴來相會只好空門: -16 MATCHes. The branch-table grades -08 (L133, Ất listed) and -23 (L316) carry the Tử Vi counter-verse exclusion: EXCLUDED. MX-02 then has one MATCH (-18) and MX-04 one (-16); -16 is UNFAVOURABLE and -18 MIXED, so no conflict. Pinned on purpose: if -18 gains the four-sát host exclusion its MIXED sibling -05 carries, its expected result here becomes EXCLUDED as a deliberate update."
+      "sourceLines": ["J2:138", "J2:137", "J2:139", "J2:127", "J2:133", "J2:316"],
+      "derivation": "Deliberate update for spec fix 02fcdc7: -18 (L138 富而不貴, MIXED) now carries the Tử Vi Mệnh counter-conditions (EX-4: L137 羊陀火鈴來相會只好空門, L139, L127), as its MIXED sibling -05 does. Kình Dương in Mệnh fires item 0: EXCLUDED (was MATCH while the entry had no exclusion). I agree: L137's verdict (only a monastic path) runs against the 'rich' half of L138, so the favourable side must be withheld. -16 MATCHes; -08 (L133, Ất listed) and -23 (L316) are EXCLUDED by the same counter-verse. No two members of any group match and -16 (UNFAVOURABLE) faces no matched FAVOURABLE candidate: no conflict."
     },
     {
       "id": "C-MX04", "category": "CONTRADICTION", "purpose": "MX-04 and an opposite-valence pair: Tử Vi + Tham Lang + Hỏa Tinh at Mão, Giáp",
@@ -716,17 +728,20 @@
       "id": "C-MX05-THIN", "category": "CONTRADICTION", "purpose": "MX-05: Thiên Phủ + Liêm Trinh at Thìn, Giáp: not-noble prose against two tables",
       "chart": { "base": { "palace": "menh", "branchId": 5, "stem": "Giáp" }, "layout": { "menh": ["thien_phu", "liem_trinh"] } },
       "expected": { "CSI-v1-thien_phu-menh-03": { "result": "MATCH" }, "CSI-v1-thien_phu-menh-08": { "result": "MATCH" }, "CSI-v1-thien_phu-menh-11": { "result": "MATCH" } },
-      "conflicts": [ { "context": "menh|thien_phu", "kind": "MUTUAL_EXCLUSION", "group": "MX-05", "candidateIds": ["CSI-v1-thien_phu-menh-03", "CSI-v1-thien_phu-menh-08", "CSI-v1-thien_phu-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
+      "conflicts": [
+        { "context": "menh|thien_phu", "kind": "OPPOSITE_VALENCE", "group": null, "candidateIds": ["CSI-v1-thien_phu-menh-03", "CSI-v1-thien_phu-menh-08"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" },
+        { "context": "menh|thien_phu", "kind": "OPPOSITE_VALENCE", "group": null, "candidateIds": ["CSI-v1-thien_phu-menh-03", "CSI-v1-thien_phu-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" }
+      ],
       "sourceLines": ["J2:237", "J2:242", "J2:224"],
-      "derivation": "L237 如亥卯未辰酉宮安命者，甲庚生人不貴 (Thìn, Giáp: -03 UNFAVOURABLE), L242 辰戌宮入廟，與廉貞同度，甲庚壬 (-08) and L224 辰戌宮利益，與天府同度，甲庚 (-11) all hold with no malefic. One MX-05 conflict; the opposite-valence pairs share the group, so no second conflict."
+      "derivation": "L237 如亥卯未辰酉宮安命者，甲庚生人不貴 (Thìn, Giáp: -03 UNFAVOURABLE), L242 辰戌宮入廟，與廉貞同度，甲庚壬 (-08) and L224 辰戌宮利益，與天府同度，甲庚 (-11) all hold with no malefic. Since 02fcdc7, MX-05 is dissolved: -08 and -11 agree (AG-20) and each declares a SOURCE_CONFLICT against -03. So the prose opposes each table separately: two OPPOSITE_VALENCE conflicts, both explained, REPORT_BOTH_WITH_CONFLICT (no precedence); -08 with -11 is not a conflict. The real opposition (not noble against wealth-and-office) still surfaces, now against each table; I agree."
     },
     {
       "id": "C-MX05-TUAT", "category": "CONTRADICTION", "purpose": "MX-05 at Tuất: only the agreeing tables match, a conflict is still reported",
       "chart": { "base": { "palace": "menh", "branchId": 11, "stem": "Giáp" }, "layout": { "menh": ["thien_phu", "liem_trinh"] } },
       "expected": { "CSI-v1-thien_phu-menh-03": { "result": "NO_MATCH" }, "CSI-v1-thien_phu-menh-08": { "result": "MATCH" }, "CSI-v1-thien_phu-menh-11": { "result": "MATCH", "sourceReading": "MATCH", "finding": "F-2" } },
-      "conflicts": [ { "context": "menh|thien_phu", "kind": "MUTUAL_EXCLUSION", "group": "MX-05", "candidateIds": ["CSI-v1-thien_phu-menh-08", "CSI-v1-thien_phu-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
+      "conflicts": [],
       "sourceLines": ["J2:237", "J2:242", "J2:224"],
-      "derivation": "Tuất is not in L237's 亥卯未辰酉: -03 NO_MATCH. L242 and L224 both grade the pair wealth-and-office for Giáp: MATCH and MATCH. By the engine rule (two MATCH members of one group) MX-05 reports a MUTUAL_EXCLUSION conflict; by the source these two agree (F-2)."
+      "derivation": "Tuất is not in L237's 亥卯未辰酉: -03 NO_MATCH. L242 and L224 both grade the pair wealth-and-office for Giáp: MATCH and MATCH. They agree; since 02fcdc7 they are AG-20, not an MX group, so no conflict is reported (was a MUTUAL_EXCLUSION, F-2 resolved). Nothing that opposes them matches here."
     },
     {
       "id": "C-MX10", "category": "CONTRADICTION", "purpose": "MX-10: Tử Vi + Phá Quân in Nô Bộc at Sửu (timing)",
@@ -936,18 +951,18 @@
     {
       "id": "H-PT04-CANH-VK", "category": "TU_HOA", "purpose": "Canh, Tử Vi + Thiên Tướng + Văn Khúc in Phu Thê (finding F-1)",
       "chart": { "base": { "palace": "phu_the", "branchId": 5, "stem": "Canh" }, "layout": { "phu_the": ["tu_vi", "thien_tuong", "van_khuc"] } },
-      "expected": { "CSI-v1-tu_vi-phu_the-04": { "result": "MATCH", "sourceReading": "UNRESOLVED", "finding": "F-1" } },
+      "expected": { "CSI-v1-tu_vi-phu_the-04": { "result": "UNRESOLVED", "codes": ["TU_HOA_SCHOOL_VARIANT"], "traceLeaves": [ { "op": "tu_hoa", "status": "UNRESOLVED", "code": "TU_HOA_SCHOOL_VARIANT" } ], "sourceReading": "UNRESOLVED", "finding": "F-1" } },
       "conflicts": [],
       "sourceLines": ["J2:588", "J2:593"],
-      "derivation": "Spec encoding: the Văn Khúc item asks for Kỵ on Văn Xương or Văn Khúc only; Canh gives neither in any table: NO_MATCH, so MATCH. Source reading: L593 文曲...忌星有克 names any Kỵ star with Văn Khúc; Thiên Tướng carries Canh Kỵ in the Ming table and sits in the palace, so the Kỵ is a school variant and the candidate should be UNRESOLVED (TU_HOA_SCHOOL_VARIANT)."
+      "derivation": "L593 文曲...加羊陀火鈴空劫忌星有克 names any Kỵ star with Văn Khúc. Since spec fix 02fcdc7 the Văn Khúc item lists Thiên Tướng Kỵ beside Xương/Khúc Kỵ (F-1 resolved). Canh: Xương and Khúc Kỵ are NO_MATCH in every table; Thiên Tướng sits in Phu Thê and carries Canh Kỵ only in MING_W1_AI (Thiên Đồng elsewhere), so that leaf is TU_HOA_SCHOOL_VARIANT and the item is UNRESOLVED. No determinate item fires (no sát, Văn Xương parked, no Lộc/Tả/Hữu): the exclusion and the candidate are UNRESOLVED. The encoding now agrees with the source reading (was MATCH)."
     },
     {
       "id": "H-NO03-CANH-TA", "category": "TU_HOA", "purpose": "Canh, Tử Vi + Thiên Tướng + Tả Phù in Nô Bộc (finding F-1)",
       "chart": { "base": { "palace": "no_boc", "branchId": 11, "stem": "Canh" }, "layout": { "no_boc": ["tu_vi", "thien_tuong", "ta_phu"] } },
-      "expected": { "CSI-v1-tu_vi-no_boc-03": { "result": "MATCH", "sourceReading": "UNRESOLVED", "finding": "F-1" }, "CSI-v1-tu_vi-no_boc-05": { "result": "MATCH", "sourceReading": "UNRESOLVED", "finding": "F-1" } },
+      "expected": { "CSI-v1-tu_vi-no_boc-03": { "result": "UNRESOLVED", "codes": ["TU_HOA_SCHOOL_VARIANT"], "sourceReading": "UNRESOLVED", "finding": "F-1" }, "CSI-v1-tu_vi-no_boc-05": { "result": "UNRESOLVED", "codes": ["TU_HOA_SCHOOL_VARIANT"], "sourceReading": "UNRESOLVED", "finding": "F-1" } },
       "conflicts": [],
       "sourceLines": ["J2:713", "J2:723", "J2:729"],
-      "derivation": "Spec encoding: Tả Phù present, but the 耗忌 item has no Hao and Kỵ only on Văn Xương/Văn Khúc (none for Canh): NO_MATCH, so MATCH. Source reading: L729 左輔...加羊陀火鈴空劫耗忌背主難招 with Thiên Tướng as a Ming Canh Kỵ carrier in the palace: UNRESOLVED (TU_HOA_SCHOOL_VARIANT)."
+      "derivation": "L729 左輔...加羊陀火鈴空劫耗忌背主難招: Tả Phù with a Hao or a Kỵ star runs against both entries. Since 02fcdc7 the 耗忌 item lists Thiên Tướng Kỵ (F-1 resolved). Canh: no Hao, Xương/Khúc Kỵ NO_MATCH in every table, Thiên Tướng (in Nô Bộc) Kỵ only in MING_W1_AI: TU_HOA_SCHOOL_VARIANT, so the item is UNRESOLVED. The Văn Khúc brightness item is NO_MATCH (Văn Khúc parked), no sát: both candidates UNRESOLVED (were MATCH)."
     },
     {
       "id": "H-PROBE-NHAM", "category": "TU_HOA", "purpose": "Nhâm with Thiên Phủ in Mệnh: Khoa school variant (probe entry)",
@@ -985,49 +1000,49 @@
     { "id": "S-09-GIAP", "category": "BIRTH_STEM", "purpose": "Stem sweep, Tử Vi + Phá Quân at Sửu: Giáp",
       "chart": { "base": { "palace": "menh", "branchId": 2, "stem": "Giáp" }, "layout": { "menh": ["tu_vi", "pha_quan"] } },
       "expected": { "CSI-v1-tu_vi-menh-09": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-25": { "result": "NO_MATCH" }, "CSI-v1-tu_vi-menh-11": { "result": "MATCH" } },
-      "conflicts": [ { "context": "menh|tu_vi", "kind": "MUTUAL_EXCLUSION", "group": "MX-03", "candidateIds": ["CSI-v1-tu_vi-menh-09", "CSI-v1-tu_vi-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
+      "conflicts": [ { "context": "menh|tu_vi", "kind": "OPPOSITE_VALENCE", "group": null, "candidateIds": ["CSI-v1-tu_vi-menh-09", "CSI-v1-tu_vi-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
       "sourceLines": ["J2:134", "J2:372", "J2:127"],
-      "derivation": "L134 丑未宮入廟與破軍同度，乙己甲庚丁壬生人財官格 (-09); L372 丑未宮旺地與紫微同度，丙戊乙生人 (-25); L127 與破軍同為胥吏 (-11, no stem, no exclusion, always MATCH here). Giáp is in -09's list only. MX-03 conflict with the two matches."
+      "derivation": "L134 丑未宮入廟與破軍同度，乙己甲庚丁壬生人財官格 (-09); L372 丑未宮旺地與紫微同度，丙戊乙生人 (-25); L127 與破軍同為胥吏 (-11, no stem, no exclusion, always MATCH here). Giáp is in -09's list only. Since 02fcdc7 MX-03 is dissolved: -09 and -25 agree (AG-19, both wealth-and-office) and each declares a SOURCE_CONFLICT against -11. So for each stem the prose -11 (UNFAVOURABLE) opposes every matching table separately: OPPOSITE_VALENCE [-09,-11] where L134 lists the stem, [-11,-25] where L372 does, both explained; -09 with -25 is never a conflict. Tân and Quý: only -11, no conflict. I agree: the real opposition still surfaces for every stem that grades the pair."
     },
     { "id": "S-09-AT", "category": "BIRTH_STEM", "purpose": "Stem sweep: Ất (listed by both tables)",
       "chart": { "base": { "palace": "menh", "branchId": 2, "stem": "Ất" }, "layout": { "menh": ["tu_vi", "pha_quan"] } },
       "expected": { "CSI-v1-tu_vi-menh-09": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-25": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-11": { "result": "MATCH" } },
-      "conflicts": [ { "context": "menh|tu_vi", "kind": "MUTUAL_EXCLUSION", "group": "MX-03", "candidateIds": ["CSI-v1-tu_vi-menh-09", "CSI-v1-tu_vi-menh-11", "CSI-v1-tu_vi-menh-25"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
+      "conflicts": [ { "context": "menh|tu_vi", "kind": "OPPOSITE_VALENCE", "group": null, "candidateIds": ["CSI-v1-tu_vi-menh-09", "CSI-v1-tu_vi-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" }, { "context": "menh|tu_vi", "kind": "OPPOSITE_VALENCE", "group": null, "candidateIds": ["CSI-v1-tu_vi-menh-11", "CSI-v1-tu_vi-menh-25"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
       "sourceLines": ["J2:134", "J2:372", "J2:127"],
-      "derivation": "Ất is in both L134 and L372: -09, -25 and -11 all MATCH; one MX-03 conflict naming the three."
+      "derivation": "Ất is in both L134 and L372: -09, -25 and -11 all MATCH. The two tables agree (AG-19); the prose -11 opposes each: two explained OPPOSITE_VALENCE conflicts, [-09,-11] and [-11,-25] (was one MX-03 conflict naming the three)."
     },
     { "id": "S-09-BINH", "category": "BIRTH_STEM", "purpose": "Stem sweep: Bính",
       "chart": { "base": { "palace": "menh", "branchId": 2, "stem": "Bính" }, "layout": { "menh": ["tu_vi", "pha_quan"] } },
       "expected": { "CSI-v1-tu_vi-menh-09": { "result": "NO_MATCH" }, "CSI-v1-tu_vi-menh-25": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-11": { "result": "MATCH" } },
-      "conflicts": [ { "context": "menh|tu_vi", "kind": "MUTUAL_EXCLUSION", "group": "MX-03", "candidateIds": ["CSI-v1-tu_vi-menh-11", "CSI-v1-tu_vi-menh-25"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
+      "conflicts": [ { "context": "menh|tu_vi", "kind": "OPPOSITE_VALENCE", "group": null, "candidateIds": ["CSI-v1-tu_vi-menh-11", "CSI-v1-tu_vi-menh-25"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
       "sourceLines": ["J2:134", "J2:372"],
       "derivation": "Bính: L372 lists it, L134 does not."
     },
     { "id": "S-09-DINH", "category": "BIRTH_STEM", "purpose": "Stem sweep: Đinh",
       "chart": { "base": { "palace": "menh", "branchId": 2, "stem": "Đinh" }, "layout": { "menh": ["tu_vi", "pha_quan"] } },
       "expected": { "CSI-v1-tu_vi-menh-09": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-25": { "result": "NO_MATCH" }, "CSI-v1-tu_vi-menh-11": { "result": "MATCH" } },
-      "conflicts": [ { "context": "menh|tu_vi", "kind": "MUTUAL_EXCLUSION", "group": "MX-03", "candidateIds": ["CSI-v1-tu_vi-menh-09", "CSI-v1-tu_vi-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
+      "conflicts": [ { "context": "menh|tu_vi", "kind": "OPPOSITE_VALENCE", "group": null, "candidateIds": ["CSI-v1-tu_vi-menh-09", "CSI-v1-tu_vi-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
       "sourceLines": ["J2:134", "J2:372"],
       "derivation": "Đinh: L134 lists it, L372 does not."
     },
     { "id": "S-09-MAU", "category": "BIRTH_STEM", "purpose": "Stem sweep: Mậu",
       "chart": { "base": { "palace": "menh", "branchId": 2, "stem": "Mậu" }, "layout": { "menh": ["tu_vi", "pha_quan"] } },
       "expected": { "CSI-v1-tu_vi-menh-09": { "result": "NO_MATCH" }, "CSI-v1-tu_vi-menh-25": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-11": { "result": "MATCH" } },
-      "conflicts": [ { "context": "menh|tu_vi", "kind": "MUTUAL_EXCLUSION", "group": "MX-03", "candidateIds": ["CSI-v1-tu_vi-menh-11", "CSI-v1-tu_vi-menh-25"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
+      "conflicts": [ { "context": "menh|tu_vi", "kind": "OPPOSITE_VALENCE", "group": null, "candidateIds": ["CSI-v1-tu_vi-menh-11", "CSI-v1-tu_vi-menh-25"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
       "sourceLines": ["J2:134", "J2:372"],
       "derivation": "Mậu: L372 lists it, L134 does not."
     },
     { "id": "S-09-KY", "category": "BIRTH_STEM", "purpose": "Stem sweep: Kỷ",
       "chart": { "base": { "palace": "menh", "branchId": 2, "stem": "Kỷ" }, "layout": { "menh": ["tu_vi", "pha_quan"] } },
       "expected": { "CSI-v1-tu_vi-menh-09": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-25": { "result": "NO_MATCH" }, "CSI-v1-tu_vi-menh-11": { "result": "MATCH" } },
-      "conflicts": [ { "context": "menh|tu_vi", "kind": "MUTUAL_EXCLUSION", "group": "MX-03", "candidateIds": ["CSI-v1-tu_vi-menh-09", "CSI-v1-tu_vi-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
+      "conflicts": [ { "context": "menh|tu_vi", "kind": "OPPOSITE_VALENCE", "group": null, "candidateIds": ["CSI-v1-tu_vi-menh-09", "CSI-v1-tu_vi-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
       "sourceLines": ["J2:134", "J2:372"],
       "derivation": "Kỷ: L134 lists it, L372 does not."
     },
     { "id": "S-09-CANH", "category": "BIRTH_STEM", "purpose": "Stem sweep: Canh",
       "chart": { "base": { "palace": "menh", "branchId": 2, "stem": "Canh" }, "layout": { "menh": ["tu_vi", "pha_quan"] } },
       "expected": { "CSI-v1-tu_vi-menh-09": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-25": { "result": "NO_MATCH" }, "CSI-v1-tu_vi-menh-11": { "result": "MATCH" } },
-      "conflicts": [ { "context": "menh|tu_vi", "kind": "MUTUAL_EXCLUSION", "group": "MX-03", "candidateIds": ["CSI-v1-tu_vi-menh-09", "CSI-v1-tu_vi-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
+      "conflicts": [ { "context": "menh|tu_vi", "kind": "OPPOSITE_VALENCE", "group": null, "candidateIds": ["CSI-v1-tu_vi-menh-09", "CSI-v1-tu_vi-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
       "sourceLines": ["J2:134", "J2:372"],
       "derivation": "Canh: L134 lists it, L372 does not."
     },
@@ -1041,7 +1056,7 @@
     { "id": "S-09-NHAM", "category": "BIRTH_STEM", "purpose": "Stem sweep: Nhâm",
       "chart": { "base": { "palace": "menh", "branchId": 2, "stem": "Nhâm" }, "layout": { "menh": ["tu_vi", "pha_quan"] } },
       "expected": { "CSI-v1-tu_vi-menh-09": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-25": { "result": "NO_MATCH" }, "CSI-v1-tu_vi-menh-11": { "result": "MATCH" } },
-      "conflicts": [ { "context": "menh|tu_vi", "kind": "MUTUAL_EXCLUSION", "group": "MX-03", "candidateIds": ["CSI-v1-tu_vi-menh-09", "CSI-v1-tu_vi-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
+      "conflicts": [ { "context": "menh|tu_vi", "kind": "OPPOSITE_VALENCE", "group": null, "candidateIds": ["CSI-v1-tu_vi-menh-09", "CSI-v1-tu_vi-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
       "sourceLines": ["J2:134", "J2:372"],
       "derivation": "Nhâm: L134 lists it, L372 does not."
     },
@@ -1211,9 +1226,12 @@
         "verify": { "menh": ["thien_phu", "liem_trinh"], "thien_di": ["dia_khong"], "tai_bach": ["dia_kiep"] },
         "verifyAbsent": { "menh": ["kinh_duong", "da_la", "hoa_tinh", "linh_tinh", "dia_khong", "dia_kiep"], "tai_bach": ["kinh_duong", "da_la", "hoa_tinh", "linh_tinh"], "quan_loc": ["kinh_duong", "da_la", "hoa_tinh", "linh_tinh"], "thien_di": ["kinh_duong", "da_la", "hoa_tinh", "linh_tinh"] } },
       "expected": { "CSI-v1-thien_phu-menh-03": { "result": "MATCH" }, "CSI-v1-thien_phu-menh-08": { "result": "MATCH" }, "CSI-v1-thien_phu-menh-11": { "result": "MATCH" } },
-      "conflicts": [ { "context": "menh|thien_phu", "kind": "MUTUAL_EXCLUSION", "group": "MX-05", "candidateIds": ["CSI-v1-thien_phu-menh-03", "CSI-v1-thien_phu-menh-08", "CSI-v1-thien_phu-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" } ],
+      "conflicts": [
+        { "context": "menh|thien_phu", "kind": "OPPOSITE_VALENCE", "group": null, "candidateIds": ["CSI-v1-thien_phu-menh-03", "CSI-v1-thien_phu-menh-08"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" },
+        { "context": "menh|thien_phu", "kind": "OPPOSITE_VALENCE", "group": null, "candidateIds": ["CSI-v1-thien_phu-menh-03", "CSI-v1-thien_phu-menh-11"], "explained": true, "mode": "REPORT_BOTH_WITH_CONFLICT" }
+      ],
       "sourceLines": ["J2:237", "J2:242", "J2:224", "J2:246"],
-      "derivation": "No four-sát star in the tam hợp or opposite; Không is opposite and Kiếp in a trine, but L246 reads Không/Kiếp only 同垣 (in Mệnh), where neither is. All three grades MATCH: one MX-05 conflict, all reported."
+      "derivation": "No four-sát star in the tam hợp or opposite; Không is opposite and Kiếp in a trine, but L246 reads Không/Kiếp only 同垣 (in Mệnh), where neither is. All three grades MATCH. With MX-05 dissolved (02fcdc7), the not-noble prose -03 opposes each agreeing table: two explained OPPOSITE_VALENCE conflicts, all three candidates reported."
     },
     {
       "id": "R-TP-DIEN-01", "category": "REAL_CHART", "purpose": "Real chart 1984-03-05 02h male: Thiên Phủ alone in Điền Trạch at Tị with Tả Phù, Văn Khúc, Tiểu Hao",
