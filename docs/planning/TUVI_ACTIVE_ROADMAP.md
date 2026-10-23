@@ -48,7 +48,7 @@
 
 ## 3a. Domain progress (2026-10-21; no single completion percentage)
 
-**Latest sprint report:** [Calendar V4 + classical Đại hạn V1](progress/2026-10-23_CALENDAR_V4_DAIHAN.md) (PR #164: owner decisions OD-CAL-01..05; 1960–2199 range; default convention `b3-vietnamese-utc7/v1`; 4 decided changed spans before 1968 plus one flagged 2054 span; internal opt-in classical Đại hạn). Previous: [Calendar V3](progress/2026-10-22_CALENDAR_V3.md) (merged in #162), [Domain expansion & time V2](progress/2026-10-22_DOMAIN_TIME_V2.md) (merged in #159).
+**Latest sprint report:** [Star Knowledge V2](progress/2026-10-23_STAR_KNOWLEDGE_V2.md) (PR #173: successor packet `star-library-v2`, per-star human release gates bound to content digests, `GET /api/stars`; every star withheld). Previous: [Calendar V4 + classical Đại hạn V1](progress/2026-10-23_CALENDAR_V4_DAIHAN.md) (PR #164: owner decisions OD-CAL-01..05; 1960–2199 range; default convention `b3-vietnamese-utc7/v1`; 4 decided changed spans before 1968 plus one flagged 2054 span; internal opt-in classical Đại hạn). Previous: [Calendar V3](progress/2026-10-22_CALENDAR_V3.md) (merged in #162), [Domain expansion & time V2](progress/2026-10-22_DOMAIN_TIME_V2.md) (merged in #159).
 
 Each domain is assessed separately on evidence. Draft PRs are not on `main` until merged.
 
