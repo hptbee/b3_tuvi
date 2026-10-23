@@ -1,6 +1,6 @@
 # L: contextual star resolver (internal, not wired)
 
-**Gate:** `internal-contextual-resolver/v1`. **Profile:** `b3-contextual-stars` `v1`, status `PROVISIONAL_INTERNAL_CONTEXTUAL`. **Branch:** `claude/csi-engine` from `claude/contextual-star-v1` @`6f9e4eb` (plan: [CONTEXTUAL_STAR_V1_PLAN §2](../../planning/CONTEXTUAL_STAR_V1_PLAN.md)). AI engineering work (Worker C, model `claude-opus-5-5`).
+**Gate:** `internal-contextual-resolver/v1`. **Profile:** `b3-contextual-stars` `v1`, status `PROVISIONAL_INTERNAL_CONTEXTUAL`. **Branches:** engine `claude/csi-engine` from `claude/contextual-star-v1` @`6f9e4eb`; pilot load `claude/csi-profile` from `claude/contextual-star-v1` @`ecf2ad7` (plan: [CONTEXTUAL_STAR_V1_PLAN §2](../../planning/CONTEXTUAL_STAR_V1_PLAN.md)). AI engineering work (Worker C, model `claude-opus-5-5`).
 
 **Authority.** This is engineering infrastructure. It is not a Source Review score, a human or classical-expert verification, an owner decision, or a publication or release grant. Every contextual entry is disabled in the committed file, and every candidate the resolver reports is `WITHHELD`. Nothing here changes star placement, the calendar, `interpretation-claims.json`, `eligibility.js`, `pipeline.js`, `publicAnalysis.js`, routes, `app.js`, `RECORD_GRANTS`, the release ledgers or the frontend. There is no route, and nothing calls an LLM.
 
@@ -18,12 +18,14 @@ Inputs:
 | `backend/src/knowledge/semantics/contextualProfile.js` | The `b3-contextual-stars/v1` kind on the shared core: validation, `withEnabledContextualEntries`, `evaluateContextualEntry`. It is the only contextual module that imports the domain profile module. |
 | `backend/src/knowledge/semantics/contextualLeaves.js` | The `birth_stem`, `tu_hoa` and `brightness` resolver leaves, the school-table validator and `chartContextOf`. |
 | `backend/src/knowledge/semantics/contextualResolver.js` | `resolveContextualInterpretation`, `CONTEXTUAL_SOURCES` |
-| `backend/src/knowledge/semantics/contextualQuality.js` | `lintContextualProfile`, the deterministic quality linter |
-| `backend/src/knowledge/semantics/profiles/b3-contextual-stars.v1.json` | The profile. It holds no entry until the pilot specs arrive; every future entry must be `enabled: false`. |
+| `backend/src/knowledge/semantics/contextualQuality.js` | `lintContextualProfile`, the deterministic quality linter, and `researchQualifierCatalog`, the mapping of the research `QUALIFIERS.json` onto the linter's catalog rows |
+| `backend/src/knowledge/semantics/profiles/b3-contextual-stars.v1.json` | The profile: 99 pilot entries (Tử Vi and Thiên Phủ), all `enabled: false`. Generated; never edited by hand. |
 | `backend/src/knowledge/semantics/profiles/tu-hoa-school-tables.v1.json` | The four research Tứ Hóa tables, with provenance |
+| `backend/scripts/buildContextualProfile.mjs` | The profile generator (`--write` / `--check`), from `PILOT_SPECS.json` (§3.2) |
 | `backend/scripts/contextualReport.mjs` | The cohort report (`--write` / `--check`) |
+| `backend/scripts/contextualPreview.mjs` | The internal developer preview CLI (§8.1) |
 | `docs/engineering/semantic-engine/contextual-report.json` | The committed report |
-| `backend/test/contextualLeaves.test.mjs`, `contextualResolver.test.mjs`, `contextualQuality.test.mjs` | Tests, including the isolation guard |
+| `backend/test/contextualLeaves.test.mjs`, `contextualResolver.test.mjs`, `contextualQuality.test.mjs` | Tests, including the isolation guard and the real-profile tests |
 
 ## 2. Generalisation (no second engine)
 
@@ -32,7 +34,7 @@ Inputs:
 - `snapshot`: a bounded plain-data copy.
 - `treeProblems(root, leaves?)`: the K grammar, plus an optional map of resolver-leaf validators. The domain kind passes none, so its grammar is byte-for-byte the K grammar.
 - `locatorProblems` and `sensitivityProblems`.
-- `validateProfileWith(kind, raw)`: whole-profile, fail-closed validation. It covers the identity, status and authority checks, the retired ids, the 64-entry bound and the deep freeze.
+- `validateProfileWith(kind, raw)`: whole-profile, fail-closed validation. It covers the identity, status and authority checks, the retired ids, the entry and data-node bounds and the deep freeze. A kind may name its own `bounds`; without them the domain bounds apply (`DEFAULT_BOUNDS`: 64 entries, 8,192 data nodes). See §3.1.
 - `evaluateCandidateEntry(entry, factsOf, evaluate?)`: the K §3 semantics, `DISABLED` / `NO_MATCH` / `UNRESOLVED` / `MATCH` / `EXCLUDED`. It returns the engine result of each part, so a caller can trace it.
 - `chartFactsReader`: lazy and fail-closed. A Proxy or a throwing getter gives `CHART_UNREADABLE`.
 
@@ -47,7 +49,12 @@ Evidence that nothing changed:
 
 ## 3. Profile `b3-contextual-stars/v1`
 
-Profile keys are exactly `profileId`, `version`, `status`, `authority`, `researchRef`, `schoolTablesRef` (= `tu-hoa-school-tables/v1`), `retiredEntryIds` and `entries`. The authority text must state PROVISIONAL INTERNAL, that it is not an approval, and that it is not a publication or release grant.
+Profile keys are exactly `profileId`, `version`, `status`, `authority`, `researchRef`, `schoolTablesRef` (= `tu-hoa-school-tables/v1`), `generatedFrom`, `verdictProvenance`, `retiredEntryIds` and `entries`. The authority text must state PROVISIONAL INTERNAL, that it is not an approval, and that it is not a publication or release grant.
+
+| Profile field | Rule |
+| --- | --- |
+| `generatedFrom` | `{specs, specsLfSha256, generator}`: the specs file under `docs/knowledge`, its LF sha256, and the generator under `backend/scripts`. It pins the profile to the exact specs it was built from. |
+| `verdictProvenance` | `{boardVerdict: "AI_PROPOSAL", confidence: "AI_PROPOSAL", proposedBy, boardRuling: null, note}`. The note must say it is not a board ruling. Every entry's `boardVerdict` and `confidence` are Worker B's AI proposals; no board, owner, Source Review or expert has ruled. Any other value is invalid, so a ruling can only be recorded through a deliberate schema change. |
 
 | Entry field | Rule |
 | --- | --- |
@@ -71,7 +78,40 @@ Profile keys are exactly `profileId`, `version`, `status`, `authority`, `researc
 - `tu_hoa` is `ENCODED` if and only if a `tu_hoa` leaf is present. A `tu_hoa` placeholder requires `BLOCKED` or `DISPUTED`.
 - `birth_stem` is `ENCODED` if and only if a `birth_stem` leaf is present.
 - `coHost` `ENCODED` needs a `host_stars` or `same_palace` leaf on the palace.
-- `malefic` `ENCODED` needs an exclusion.
+- `malefic` `ENCODED` needs an exclusion, or a condition that names a malefic star positively. The second form covers an unfavourable reading whose clause *is* the malefic case, such as Thiên Phủ with Địa Kiếp (J2:246).
+
+### 3.1 Bounds (contextual kind only)
+
+| Bound | Domain kind (unchanged) | Contextual kind |
+| --- | --- | --- |
+| Entries per profile | 64 | 160 |
+| Snapshot data nodes per profile | 8,192 | 24,576 |
+| Per tree (contract `LIMITS`) | 64 nodes, depth 8, 8 children | the same, unchanged |
+
+The pilot holds 99 entries and 16,083 data nodes; the largest entry has 376. The new bounds allow 62% more entries and 53% more nodes than the pilot uses.
+
+**Why raise the bounds rather than split.** The bounds exist so that untrusted input cannot make validation unbounded. The committed contextual profile is not that kind of input:
+- It is generated from the specs, which are pinned by `generatedFrom.specsLfSha256`.
+- `buildContextualProfile.mjs --check` and the real-profile test require the committed file to equal the generator output byte for byte, and the report records the file's LF sha256.
+- It is imported once at module load and frozen.
+
+The resolver's `profiles.contextual` option is an internal engineering hook, with no route or caller outside tests. It is still validated whole under the same finite bound, so work stays linear in a fixed maximum.
+
+Splitting per star would need a registry of sha-pinned files. It would also cut the cross-entry checks (disputes `against` another entry, mutual-exclusion groups and the linter's contradiction pass), which today run over one profile. Neither split is needed while all pilot entries fit one bounded file. The per-tree bound is the one that limits evaluation cost per chart, and it is unchanged.
+
+### 3.2 Generation from the pilot specs
+
+`node backend/scripts/buildContextualProfile.mjs [--write | --check]` reads `docs/knowledge/research/contextual-stars-v1/PILOT_SPECS.json`, which is read only.
+- Each `PILOT_READY` candidate's `entryDraft` becomes exactly one entry, in spec order. An EXCLUDED candidate never becomes an entry.
+- `enabled` stays `false`.
+- `editorialRef` is set to the candidate id. That id is the key of Worker E's `inputs/editorial-vi.json` (`b3.contextual-editorial-vi/1`).
+- The only other change is a listed qualifier fix (`QUALIFIER_FIXES`). A fix is allowed only where the same spec candidate states the evidence, and the trees are never changed. There are three fixes: `malefic` becomes `ENCODED` on `thien_phu-menh-12`, `thien_phu-menh-13` and `tu_vi-menh-16`. On these entries the condition is the malefic case: the spec's `qualifierNotes.malefic` says "CONDITION", and the evidence is the cited J2 lines.
+
+The generator refuses to write when any of these fail:
+- the specs drift (for example a draft whose trees differ from the candidate's, or a fix that no longer applies);
+- profile validation;
+- the linter reports a BLOCKER;
+- a `MISSING_QUALIFIER` warning has no classification, or a classification no longer matches a warning.
 
 ## 4. Resolver leaves (`ctx.resolvers`; condition.js core unchanged)
 
@@ -181,7 +221,7 @@ Each `candidates[]` record holds:
 - `NO_EDITORIAL_REF`;
 - `EDITORIAL_UNAVAILABLE`.
 
-Claims and domain candidates never carry a preview. Until the clean-room editorial file exists, the caller supplies `editorial`.
+Claims and domain candidates never carry a preview. The resolver never reads a file: the caller supplies `editorial`. The developer CLI (§8.1) builds it from the clean-room file `inputs/editorial-vi.json`.
 
 **Invariants.**
 - UNRESOLVED is never MATCH, and the same chart and options always give byte-identical JSON.
@@ -203,12 +243,38 @@ Claims and domain candidates never carry a preview. Until the clean-room editori
 | `CERTAINTY_MARKER` | BLOCKER | `chắc chắn`, `chắc hẳn`, `nhất định`, `sẽ`, `ắt`, `ắt hẳn`, `ắt là`, `tất nhiên`, `dĩ nhiên`, `đảm bảo`, `luôn luôn`, `không tránh khỏi`, `không thể tránh`, `100%` |
 | `EDITORIAL_TEXT_MISSING` | INFO | An `editorialRef` with no supplied text |
 
-The catalog input is an internal row shape, `{starId, palaceRole, qualifier, status: SOURCE_STATED | NOT_STATED}`. The research `QUALIFIERS.json` (Worker A) is mapped onto it when it lands.
+The catalog input is an internal row shape, `{starId, palaceRole, qualifier, status: SOURCE_STATED | NOT_STATED}`.
+
+**Research catalog.** `researchQualifierCatalog(QUALIFIERS.json)` maps Worker A's catalog onto these rows. It is strict: it checks the schema, needs a catalog star, a function palace and a source line on every row, and fails closed. It also returns the clause-level provenance.
+
+| Linter qualifier | Research list |
+| --- | --- |
+| `tu_hoa` | `tuHoa.sourceClauses` |
+| `brightness` | `brightness.palaceSectionClauses` |
+| `birth_stem` | `birthStem.clauses` |
+| `malefic` | `malefic.conditions` |
+
+Three lists are not mapped:
+- `coHost.pairs` is a structural pair inventory, not a statement that a reading needs a co-host. A pair-scoped clause is encoded by `host_stars` or `same_palace`.
+- `tamHopOpposite` has no linter qualifier.
+- `brightness.menhBranchGrades` states the grade together with the branch, so the branch leaf carries it.
+
+Policy-blocked rows are left out.
+
+**Real profile.** The real profile with the real catalog, the cohort conflicts and Worker E's editorial paragraphs (`inputs/editorial-vi.json`) gives 0 BLOCKERs, no text finding and 14 `MISSING_QUALIFIER` warnings. The entry notes (`conditionNote`, `cautionNote`, `conflictNote`) are linted separately for outcome terms and certainty markers only, since they are templated by design, and give 0 findings. A text BLOCKER in either pass fails the report's cross-checks. B's drafts gave 17 warnings: 3 were fixed (§3.2) and 14 are classified in `QUALIFIER_NOTES` of the generator. The catalog is cell level (star x palace), but an entry is clause level:
+
+| Category | Count | Meaning |
+| --- | --- | --- |
+| `OTHER_CLAUSE` | 8 | `birth_stem`. The cell's stems are on the branch-table lines (J2:128 to J2:134; J2:237 to J2:242). The entry's own clause (J2:127, 137, 138, 246, 274, 316) names no stem. |
+| `SAME_LINE_OTHER_CLAUSE` | 1 | `thien_phu-menh-12` `birth_stem`. J2:237 attaches stems to its branch-grade sentences, not to its four-sát clause. |
+| `NOT_FAVOURABLE` | 4 | `malefic` on an unfavourable entry (`thien_phu-menh-03`, `tu_vi-menh-02`, `-11` and `-19`). A malefic counter-condition withholds only a favourable reading (spec rule EX-5). |
+| `OPEN_SPEC_QUESTION` | 1 | `tu_vi-menh-18` `malefic`. It is MIXED with no exclusion, while the other MIXED entries carry the counter-conditions. This is reported as a spec defect, and the trees are not changed. |
 
 ## 7. Isolation
 
 - No contextual module, profile or table is reachable from `server.js`, `app.js`, `pipeline.js`, `eligibility.js`, `publicAnalysis.js` or any file under `src/routes` (import-graph walk).
-- No other file under `backend/src` or `backend/scripts` names them, apart from `contextualReport.mjs` and `runTests.mjs` (text scan).
+- No other file under `backend/src` or `backend/scripts` names them, apart from `contextualReport.mjs`, `buildContextualProfile.mjs`, `contextualPreview.mjs` and `runTests.mjs` (text scan).
+- These three scripts use no fetch, http, net, child process, server (`listen`, `createServer`, express), `process.env` or model SDK. The preview's imports are pinned, and it writes no file.
 - The imports of the four modules are pinned, and none uses fetch, http, net, `process.env` or a file write.
 - `app.js` has no contextual route.
 - The resolver *reads* the pipeline. The pipeline never reads the resolver.
@@ -222,13 +288,49 @@ The cross-checks below fail `--check`:
 - Each claim's MATCH / NO_MATCH / UNRESOLVED equals the applicability report's positive / negative / unresolved. The claim MATCH counts sum to 770.
 - Each domain candidate's MATCH / EXCLUDED / UNRESOLVED equals its committed `cohortDelta`.
 - Every committed entry is disabled, and every candidate is WITHHELD on every chart.
+- The committed profile equals the generator output. The linter reports no BLOCKER (profile or editorial text) and no unclassified `MISSING_QUALIFIER`.
+- When the editorial file is present, it has text for every entry and no id outside the profile.
 
-Today the report holds 20 candidates: the 14 claims and the 6 domain candidates, with no contextual entry yet. 665 charts have any MATCH, which is 647 plus the domain gain of 18. There are 0 conflicts and 0 duplicates.
+The report holds 119 candidates: the 99 contextual entries, the 14 claims and the 6 domain candidates. 853 charts have any MATCH (it was 665 before the pilot: 647 claim charts plus the domain gain of 18). The default totals are unchanged at 647 / 770.
+
+**`pilot` section** (schema `contextual-report/v2`). It is kept apart from the claim and domain figures, and its knowledge coverage is not code coverage.
+
+| Block | Content | Today |
+| --- | --- | --- |
+| `profile` | Identity, entry count, enabled count, the LF sha256 of the committed file, `generatedFrom`, verdict provenance, data nodes and bounds | 99 entries, 0 enabled, `AI_PROPOSAL`, no board ruling |
+| `knowledgeCoverage.grid` | Cells of the 14 x 12 grid with at least one PILOT_READY entry, by `COVERAGE_MATRIX` status | 16 / 168: 9 SOURCE_SUPPORTED, 3 CONDITIONAL_SUPPORT, 4 SOURCE_CONFLICT |
+| `knowledgeCoverage.starPalace` | Per pilot star x palace: matrix status, base status, policy block, ready and excluded candidates | 24 rows |
+| `knowledgeCoverage.pilotNonBlocked` | Share of the pilot stars' non-blocked SOURCE_SUPPORTED and CONDITIONAL_SUPPORT cells that are covered | 12 / 13 by status (only `thien_phu:huynh_de` is uncovered, as all its candidates are kin-sensitivity exclusions); 16 / 18 by base status |
+| `cohort` | Contextual-only figures over 1,152 charts as if enabled: per-entry MATCH, NO_MATCH, EXCLUDED and UNRESOLVED with reasons; totals; UNRESOLVED share; charts with any contextual MATCH; top matches; entries without a cohort match; conflicts per group and per opposite-valence pair; duplicates | See below |
+| `lint` | Counts by detector and severity, profile and text blockers, the editorial's coverage (present, entries with text, missing, extra ids), the notes pass, repetition pairs, catalog rows, qualifier fixes, and the `MISSING_QUALIFIER` classification | `MISSING_QUALIFIER` 14; 0 blockers; editorial 99 / 99, AI-authored with second review pending |
+
+Cohort figures today (114,048 entry x chart evaluations):
+- **Totals:** MATCH 789, NO_MATCH 112,368, EXCLUDED 658, UNRESOLVED 233.
+- **UNRESOLVED share:** 0.2%. Counted per entry and chart, the requirement codes are BRIGHTNESS_UNAPPROVED 203, FORMATION_PLACEHOLDER 155 and TU_HOA_SCHOOL_VARIANT 2. One result can carry several codes.
+- **Charts with a contextual MATCH:** 517.
+- **Top matches:** `thien_phu-menh-12` (61), `thien_phu-thien_di-01` (38), `thien_phu-dien_trach-01` (29).
+- **Conflicts:** 54 conflict instances, 52 mutual-exclusion and 2 opposite-valence, all explained. MX-01 does not fire on this cohort (the tests cover it on another chart). The two source-tail groups never fire.
+- **Duplicates:** 0.
+- **No cohort match:** 13 entries never match on the 1,152 charts. They do match on Worker B's larger search grid, and they are listed for Worker D.
+
+### 8.1 Developer preview CLI (internal)
+
+```
+node backend/scripts/contextualPreview.mjs --solar YYYY-MM-DD --hour <1..12> --gender m|f [--preview]
+```
+
+- `--hour` is the engine's hour-branch index (1 = Tí ... 12 = Hợi).
+- The chart is cast through the cohort path (`castChart`). The resolver runs with `enabled: true` and `asIfEnabled: true`, and the JSON result goes to stdout.
+- With `--preview`, the CLI loads `docs/knowledge/research/contextual-stars-v1/inputs/editorial-vi.json` if it is present. The file has schema `b3.contextual-editorial-vi/1`, with paragraphs joined by a blank line. The CLI passes it as `editorial`. Without the file, MATCH entries show `EDITORIAL_UNAVAILABLE`.
+- The preview exists only for engineering. No runtime module imports it, and it opens no port, makes no network request and writes no file. Every candidate stays WITHHELD.
 
 ## 9. Limits and open items
 
-- **No real contextual entry yet.** The pilot specs (Worker B, `docs/knowledge/research/contextual-stars-v1/PILOT_SPECS.json`) become entries in the committed profile, all disabled. Their report rows then appear, and the report is rewritten.
+- **The pilot is loaded, but nothing is enabled or approved.** The 99 entries are disabled. `boardVerdict` and `confidence` are AI proposals with no board ruling (§3), and the editorial is AI-authored with its second review pending.
 - Brightness never resolves until a profile is approved. A Tứ Hóa variant cell abstains until an owner chooses a table.
+- **No pilot clause keys on the Nhâm Khoa variant.** The variant (Thiên Phủ vs Tả Phù, DSP-01) is a context-only qualifier (`tu_hoa` DISPUTED, no leaf). A Nhâm-stem Thiên Phủ entry such as `thien_phu-menh-08` is therefore determinate at Nhâm. The real Tứ Hóa abstention in the pilot is the Canh Kỵ cell, on the Thiên Tướng 忌 exclusions of `tu_vi-tai_bach-02` and `-03`. The tests show that a leaf keyed on Thiên Phủ Khoa would abstain at Nhâm.
+- **Declared disputes are metadata.** Worker B declared 79 SOURCE_CONFLICT disputes between opposite-valence entries. In 49 of them the favourable side's exclusion removes, on host presence, every star the unfavourable side requires, so the pair can never co-match. The resolver reports conflicts only between candidates that actually MATCH on a chart: one such pair on the cohort, explained. A dispute only marks such a conflict as `explained`; it creates none.
+- **13 entries never match on the 1,152-chart cohort.** Each matches on Worker B's 13,824-chart search grid or its extended search (`witnesses.gridHint`).
 - The T1 Tân Quyền reading, a probable typo, makes the Tân Quyền cell abstain. Removing it would be a research decision, not an engine change.
 - Claims and domain candidates carry no valence or scope, so they never produce conflicts or duplicates.
 - The provisional editorial profile ([J](J_PROVISIONAL_PROFILE.md)) is not yet a source.

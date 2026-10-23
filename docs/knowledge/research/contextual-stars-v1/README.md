@@ -11,6 +11,8 @@ Research packet for Contextual Star Interpretation V1 ([plan](../../../planning/
 | `COVERAGE_MATRIX.json` | 14 × 12 cells, `b3.contextual-coverage/1` (Worker A). The shape is in its `about` array. |
 | `QUALIFIERS.json` | Qualifier catalog, kept separate from the matrix, `b3.contextual-qualifiers/1` (Worker A) |
 | `MATRIX.md` | Readable matrix, counts, method and limits |
+| `PILOT_SPECS.json`, `PILOT.md` | Pilot specs for Tử Vi and Thiên Phủ, `b3.contextual-pilot-specs/1` (Worker B): 147 atomic candidates, 99 `PILOT_READY` with disabled engine entry drafts and 48 `EXCLUDED` with reasons; mutual-exclusion and agreement groups; disputes |
+| `inputs/editorial-vi.json`, `EDITORIAL.md` | Clean-room Vietnamese text for the `PILOT_READY` candidates, `b3.contextual-editorial-vi/1` (Worker E), AI draft, `secondReview: pending` |
 | `validate-contextual-stars.mjs`, `.test.mjs` | Read-only integrity checks and their tests |
 
 ## Status vocabulary
@@ -32,7 +34,7 @@ Two further rules apply:
 
 A locator is `{source, startLine, endLine, lfSha256}`: the sha256 of the UTF-8 source lines, joined by LF with no trailing newline, one-based and inclusive (the star-library-v2 convention). A clause-level item uses `{source, line, clauseIndex, lfSha256}`.
 
-The validator recomputes every locator and every `lineHashes` entry. It also checks:
+The validator recomputes every locator and every `lineHashes` entry, plus the engine-form entry-draft locators (single line plus LF). It also checks:
 - each source file digest;
 - that 168 unique cells exist;
 - the policy-blocked palaces;
@@ -40,7 +42,9 @@ The validator recomputes every locator and every `lineHashes` entry. It also che
 - that hard disputes and conflict statuses agree;
 - the status counts;
 - that there are no granting values;
-- that no Han run exceeds 4 characters.
+- that no Han run exceeds 4 characters;
+- pilot candidate ids, classes, disabled drafts, exclusion reasons and group references;
+- that the editorial covers exactly the `PILOT_READY` ids, contains no markup and stays pending review.
 
 ## Sources and limits
 
