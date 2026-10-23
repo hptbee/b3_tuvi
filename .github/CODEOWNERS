@@ -1,0 +1,28 @@
+# Code owners (GitHub). A pull request touching these paths needs the owner's review ONLY when the repository
+# owner enables a branch ruleset on main with "Require review from Code Owners" and the required status check
+# "ci-gate". That is a repository setting the owner changes; this file alone enforces nothing.
+# See docs/tuvi/STAR_KNOWLEDGE_V2.md (section 5, "Who can approve").
+
+# Star Knowledge V2 release governance: reviewer list, review ledger, gate evaluator, runtime and its artifact,
+# the build script and the append-only check.
+/docs/knowledge/releases/                          @hptbee
+/backend/src/knowledge/stars/                      @hptbee
+/backend/scripts/buildStarRelease.mjs              @hptbee
+/scripts/release/                                  @hptbee
+/backend/src/routes/starRoutes.js                  @hptbee
+
+# The star research packet and the frozen-research manifest that pins it.
+/docs/knowledge/research/star-library-v2/          @hptbee
+/scripts/research/frozen-research-manifest.json    @hptbee
+
+# Code the release controls depend on: the base-anchoring used by the append-only ledger check, the app mount and
+# test seam, test registration, and the image build that keeps governance files out of the runtime.
+/scripts/research/                                 @hptbee
+/backend/src/app.js                                @hptbee
+/backend/scripts/runTests.mjs                      @hptbee
+/deploy/                                           @hptbee
+/.dockerignore                                     @hptbee
+
+# CI, workflows and this file.
+/.github/                                          @hptbee
+/.github/CODEOWNERS                                @hptbee

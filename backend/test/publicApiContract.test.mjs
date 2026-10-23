@@ -845,6 +845,42 @@ test('analysis time: the lưu niên Thái Tuế pointer stays internal (E-A9-04 
     }
 });
 
+// ---------------------------------------------------------------- /api/stars (section 12; full matrix in starRoutes.integration.test.mjs)
+
+test('GET /api/stars and /api/stars/:starId: per-star envelopes, STAR_NOT_FOUND, no private metadata', async () => {
+    const index = await get('/api/stars');
+    assert.equal(index.status, 200);
+    assertNoStoreJson(index, 'stars index');
+    sameKeys(index.json, ['schema', 'stars'], 'stars index');
+    assert.equal(index.json.schema, 'b3.public-star-index/1');
+    assert.equal(index.json.stars.length, 14);
+    for (const entry of index.json.stars) {
+        const released = entry.publication.state === 'released';
+        sameKeys(entry, ['schema', 'starId', 'displayName', 'scope', 'publication', ...(released ? ['content', 'contentVersion'] : [])], `star ${entry.starId}`);
+        assert.equal(entry.schema, 'b3.public-star-knowledge/1');
+        assert.equal(entry.scope, 'general');
+        assert(['withheld', 'released'].includes(entry.publication.state));
+        sameKeys(entry.publication, ['state', 'audience'], 'publication');
+        assert.equal(entry.publication.audience, 'public');
+        if (released) {
+            sameKeys(entry.content, ['paragraphs', 'facts'], 'content');
+            assert.equal(entry.contentVersion, 'star-library-v2');
+        }
+        const one = await get(`/api/stars/${entry.starId}`);
+        assert.equal(one.status, 200);
+        assertNoStoreJson(one, entry.starId);
+        assert.deepEqual(one.json, entry);
+    }
+    assertNoPrivateMetadata(index.json, 'stars index');
+    for (const route of ['/api/stars/loc_ton', '/api/stars/TU_VI', `/api/stars/${'x'.repeat(200)}`, '/api/stars/tu_vi/extra']) {
+        const missing = await get(route);
+        assert.equal(missing.status, 404, route);
+        assertNoStoreJson(missing, route);
+        assertCoded(missing.json, 'STAR_NOT_FOUND', route);
+    }
+    assertCoded((await post('/api/stars/tu_vi', {})).json, 'NOT_FOUND', 'POST /api/stars/:starId');
+});
+
 // ---------------------------------------------------------------- numerology (own contract; shape smoke only)
 
 test('Numerology routes keep their own envelope and share no-store', async () => {

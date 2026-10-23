@@ -15,7 +15,7 @@
 
 | Item | Value |
 | --- | --- |
-| `main` | `0d83d0ddc310f25f1c05bd4f56f6e68bcdc8be83`, reconciled 2026-10-23; includes Calendar V4 #164, frontend Calendar V4 #171 and frontend Star Knowledge transport #172. |
+| `main` | `d4c9184` (includes Star Knowledge V2 #173), reconciled 2026-10-23; includes Calendar V4 #164, frontend Calendar V4 #171 and frontend Star Knowledge transport #172. |
 | Hosted CI on `main` | The earlier #498/#499 failure was a historical snapshot, not the current CI verdict. This documentation rebaseline does not certify hosted CI; use the run for the exact commit. Draft PRs skip CI until ready. |
 | Backend tests | Every `backend/test` file is registered in `backend/scripts/runTests.mjs`; `npm run test:ci` enforces a coverage floor |
 | Evidence | Merge commits and file history on `main`; current code; `.github/workflows/ci.yml` |
@@ -49,6 +49,8 @@
 ## 3a. Verified implementation and release boundaries (2026-10-23)
 
 These labels describe merged code at the baseline above. They are not domain-completion percentages. Historical sprint reports keep their original branch context.
+**Latest sprint report:** [Star Knowledge V2](progress/2026-10-23_STAR_KNOWLEDGE_V2.md) (PR #173: successor packet `star-library-v2`, per-star human release gates bound to content digests, `GET /api/stars`; every star withheld). Previous: [Calendar V4 + classical Đại hạn V1](progress/2026-10-23_CALENDAR_V4_DAIHAN.md) (PR #164: owner decisions OD-CAL-01..05; 1960–2199 range; default convention `b3-vietnamese-utc7/v1`; 4 decided changed spans before 1968 plus one flagged 2054 span; internal opt-in classical Đại hạn). Previous: [Calendar V3](progress/2026-10-22_CALENDAR_V3.md) (merged in #162), [Domain expansion & time V2](progress/2026-10-22_DOMAIN_TIME_V2.md) (merged in #159).
+
 
 | Concern | Verified status | Evidence / boundary |
 | --- | --- | --- |
@@ -56,7 +58,7 @@ These labels describe merged code at the baseline above. They are not domain-com
 | Chart explorer and reading | IMPLEMENTED | `frontend/src/components/TuViChart.jsx`: explorer, focused and continuous reading views, Star Explorer and Star Meaning UI. These views do not authorize interpretation text. |
 | Internal interpretation and semantic evaluation | INTERNAL_ONLY | 14 source-bound claims; the semantic engine exists in `backend/src/knowledge/semantics/` and runs only on internal opt-in. Default/public behavior remains gated. The fixed-cohort coverage below is a dated measurement, not a new release approval. |
 | Star Knowledge Library V1 | INTERNAL_ONLY; NOT_RELEASED publicly | `backend/src/knowledge/stars/`, `backend/test/starLibrary.test.mjs`: 14 main-star records, all withheld. |
-| Public Star Knowledge API | NOT_RELEASED | `backend/src/app.js` mounts no Star Knowledge route. #172 added frontend transport integration only; `frontend/src/tuvi/starKnowledge.js` defaults to withheld without an explicit endpoint. Claude's V2/API branch is IN_PROGRESS and excluded from this merged baseline. |
+| Public Star Knowledge API | IMPLEMENTED; content NOT_RELEASED | #173 mounts `GET /api/stars` and `GET /api/stars/:starId` in `backend/src/app.js`. All 14 known stars return withheld envelopes; human, rights and owner gates remain closed. #172 supplied the frontend transport contract. |
 | Classical Đại hạn V1 | INTERNAL_ONLY | `backend/src/time/classicalMajor.js`, internal opt-in profile `quanshu-classical-major-v1`; start age derives from an unverified AI read and needs human checking. No public fortune or prose. [Report](progress/2026-10-23_CALENDAR_V4_DAIHAN.md). |
 | Research/source approval | NOT_RELEASED | Source Review and rights gates remain independent of implementation. Research progress and pending work belong to the [research roadmap](ROADMAP_KNOWLEDGE_RESEARCH.md). |
 | AI narration | NOT_RELEASED | `backend/src/ai/narrator.js` returns `text: null`; implementation readiness does not authorize narration. |

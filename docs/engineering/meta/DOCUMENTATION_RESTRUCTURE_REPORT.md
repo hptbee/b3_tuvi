@@ -1,3 +1,5 @@
+> Conflict reconciliation: merged `origin/main` at `d4c9184` (#173). The original baseline/results below remain a dated record. Star Knowledge V2 now mounts public index/detail routes; all 14 stars remain withheld. Current roadmap/architecture/guides were reconciled without editing the incoming research or runtime files. The refreshed inventory includes upstream additions: 2,733 artifacts, 988 Markdown, 48 archived, 2,286 protected artifacts. Link checker (956 files), checker regression tests, Star Library test and diff checks passed after resolution; full suites were not repeated for this documentation conflict fix.
+
 # Documentation architecture refactor (2026-10-23)
 
 ## Scope and baseline

@@ -21,6 +21,6 @@ Optional legacy seed: `npm run db:seed`. Combination matching reads JSON and nee
 
 ## Route boundaries
 
-`POST /api/charts/generate` calculates without storing input. `/api/combinations` serves structural matching with interpretation withheld. `/api/interpretations/analyze` and `/ask` project public structural data; internal claim/source/prose fields do not leave the server. All `/api/meanings/*` routes return 403 `INTERPRETATION_WITHHELD`. There is no mounted Star Knowledge route at the documentation rebaseline.
+`POST /api/charts/generate` calculates without storing input. `/api/combinations` serves structural matching with interpretation withheld. `/api/interpretations/analyze` and `/ask` project public structural data; internal claim/source/prose fields do not leave the server. All `/api/meanings/*` routes return 403 `INTERPRETATION_WITHHELD`. Merged #173 mounts `GET /api/stars` and `GET /api/stars/:starId`; all 14 known stars return withheld envelopes.
 
 `src/app.js` owns route mounting and middleware; `src/engine/` owns placements, `src/calendar/` product calendar conversion, `src/knowledge/` research/runtime gates, `src/time/` placement profiles and internal time context. Do not expose internal diagnostic runners for test convenience.
