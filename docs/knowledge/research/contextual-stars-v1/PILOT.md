@@ -4,6 +4,13 @@
 
 **Produced by:** Worker B (contextual domain modeling, pilot), model `claude-opus-5-5`, 2026-10-23, branch `claude/csi-pilot` from `origin/claude/contextual-star-v1` @ `b154fcf` (plan [CONTEXTUAL_STAR_V1_PLAN §2](../../../planning/CONTEXTUAL_STAR_V1_PLAN.md), engine `2727be6`, matrix `688293e`).
 
+**Revision 2** (branch `claude/csi-pilot-fix` from `79ed716`) applies the Worker C, D and E review fixes:
+
+- **Scope summaries.** Rewrote the summaries of thien_phu-no_boc-05 and thien_phu-phuc_duc-06 to match their trees. The trees are unchanged, and the L797 attachment is recorded as DSP-36.
+- **tu_vi-menh-18.** This MIXED entry now carries the Tử Vi EX-4/EX-2 counter-conditions.
+- **Thiên Tướng Kỵ carrier (F-1).** Added Thiên Tướng as a Kỵ carrier (Ming, Canh) to tu_vi-phu_the-04, tu_vi-no_boc-03 and tu_vi-no_boc-05.
+- **Groups (F-2).** Only opposing members now share an MX group. MX-03 and MX-05 are dissolved into agreement groups AG-19 and AG-20, with declared disputes. MX-01 and MX-02 now hold only their opposing pairs.
+
 **Data:** [PILOT_SPECS.json](PILOT_SPECS.json) (`b3.contextual-pilot-specs/1`; its `shape` key documents every field). Consumers:
 
 - Worker C builds the runtime profile from each PILOT_READY candidate's `entryDraft`, which is already in the exact `b3-contextual-stars/v1` entry shape.
@@ -31,11 +38,11 @@
 - `birth_stem`: 23 candidates, 21 of them ready. Only the Mệnh branch tables carry stem grades.
 - `tu_hoa`: 2 conditions (權祿 on Vũ Khúc or Liêm Trinh in Tài Bạch) and 31 exclusions (忌 tails, on every Kỵ carrier that can sit in the host).
 - `brightness`: 42 candidates, one leaf wherever the source names a grade.
-- The `formation` placeholder: 44 candidates, for undefined sets, unestablished meeting zones and Tuần/Triệt.
+- The `formation` placeholder: 45 candidates, for undefined sets, unestablished meeting zones and Tuần/Triệt.
 
-**Groups:** 16 mutual-exclusion groups (precedence: 11 REPORT_BOTH_WITH_CONFLICT, 2 SOURCE_TAIL_EXCLUSION, 3 CO1_WITHHOLD) and 16 agreement groups. The pilot records 33 disputes.
+**Groups:** 14 mutual-exclusion groups (precedence: 9 REPORT_BOTH_WITH_CONFLICT, 2 SOURCE_TAIL_EXCLUSION, 3 CO1_WITHHOLD) and 19 agreement groups. The pilot records 34 disputes.
 
-**Engine check.** All 99 drafts pass `validateContextualProfile`. Under `lintContextualProfile`, with a qualifier catalog mapped from Worker A's QUALIFIERS.json (23 rows), they produce **no BLOCKER**, only 17 `MISSING_QUALIFIER` warnings. The excluded drafts validate too. Witness hints come from the engine's own `evaluateContextualEntry` and leaves over a 13,824-chart grid.
+**Engine check.** All 99 drafts pass `validateContextualProfile`. Under `lintContextualProfile`, with a qualifier catalog mapped from Worker A's QUALIFIERS.json (23 rows), they produce **no BLOCKER**, only 16 `MISSING_QUALIFIER` warnings. The excluded drafts validate too. Witness hints come from the engine's own `evaluateContextualEntry` and leaves over a 13,824-chart grid.
 
 ## 2. Method
 
@@ -66,7 +73,7 @@
    The EXCLUDED reasons are in `classificationPolicy`.
 6. **Verification.**
    - The trees are kept within the engine limits (64 nodes, depth 8, 8 children). CO-1 fragments with the same trigger shape are merged, and subsumed fragments are dropped. One meeting clause was coarsened from EXCLUDE to UNRESOLVED; it is noted in its audit.
-   - Drafts are validated and linted per star × palace batch. Opposite-valence pairs that can co-match and share no group receive a `SOURCE_CONFLICT` dispute on the favourable side (79 auto-declared).
+   - Drafts are validated and linted per star × palace batch. Opposite-valence pairs that can co-match and share no group receive a `SOURCE_CONFLICT` dispute on the favourable side (85 declared, one of them by hand for a MIXED/FAVOURABLE pair the resolver does not pair by valence).
 
 ## 3. Candidates
 
@@ -81,12 +88,12 @@
 | tu_vi-menh-03 | 129 | Tử Vi | any | F | READY |  | Tử Vi in Mệnh at Ngọ (stated as its temple seat) for Giáp, Đinh or Kỷ birth stems is graded a… |
 | tu_vi-menh-04 | 129 | Tử Vi | any | U | EXCL SENSITIVITY_HEALTH |  | Tử Vi in Mệnh at Ngọ for Bính or Mậu stems: ups and downs together with illness. Not prepared |
 | tu_vi-menh-05 | 130 | Tử Vi | Tham Lang | M | READY | MX-01 | Tử Vi with Tham Lang in Mệnh at Mão/Dậu for Ất, Tân, Giáp or Canh stems: noble, but not lasting… |
-| tu_vi-menh-06 | 131 | Tử Vi | Thiên Phủ | F | READY | AG-01 | Tử Vi with Thiên Phủ in Mệnh at Dần/Thân (stated as a strong seat) for Giáp, Canh, Đinh or Kỷ… |
-| tu_vi-menh-07 | 132 | Tử Vi | Thất Sát | F | READY | AG-02 | Tử Vi with Thất Sát in Mệnh at Tị/Hợi for Ất or Mậu stems is graded a wealth-and-office pattern |
-| tu_vi-menh-08 | 133 | Tử Vi | Thiên Tướng | F | READY | MX-02 | Tử Vi with Thiên Tướng in Mệnh at Thìn/Tuất for Ất, Kỷ, Giáp, Canh or Quý stems is graded a… |
-| tu_vi-menh-09 | 134 | Tử Vi | Phá Quân | F | READY | MX-03 | Tử Vi with Phá Quân in Mệnh at Sửu/Mùi (stated as its temple seat) for Ất, Kỷ, Giáp, Canh, Đinh or… |
+| tu_vi-menh-06 | 131 | Tử Vi | Thiên Phủ | F | READY |  | Tử Vi with Thiên Phủ in Mệnh at Dần/Thân (stated as a strong seat) for Giáp, Canh, Đinh or Kỷ… |
+| tu_vi-menh-07 | 132 | Tử Vi | Thất Sát | F | READY |  | Tử Vi with Thất Sát in Mệnh at Tị/Hợi for Ất or Mậu stems is graded a wealth-and-office pattern |
+| tu_vi-menh-08 | 133 | Tử Vi | Thiên Tướng | F | READY |  | Tử Vi with Thiên Tướng in Mệnh at Thìn/Tuất for Ất, Kỷ, Giáp, Canh or Quý stems is graded a… |
+| tu_vi-menh-09 | 134 | Tử Vi | Phá Quân | F | READY |  | Tử Vi with Phá Quân in Mệnh at Sửu/Mùi (stated as its temple seat) for Ất, Kỷ, Giáp, Canh, Đinh or… |
 | tu_vi-menh-10 | 127 | Tử Vi | any | F | READY |  | Tử Vi sharing Mệnh with Lộc Tồn is called remarkable (奇特). A general favourable mark, no rank or… |
-| tu_vi-menh-11 | 127 | Tử Vi | Phá Quân | U | READY | MX-03 | Tử Vi with Phá Quân in Mệnh makes a petty clerk (胥吏), i.e. a low administrative standing.… |
+| tu_vi-menh-11 | 127 | Tử Vi | Phá Quân | U | READY |  | Tử Vi with Phá Quân in Mệnh makes a petty clerk (胥吏), i.e. a low administrative standing.… |
 | tu_vi-menh-12 | 127 | Tử Vi | any | U | EXCL BLOCKED_OPERAND_BRIGHTNESS |  | Tử Vi not in its temple and without Tả Phù or Hữu Bật is an isolated sovereign (孤君), also a quiet… |
 | tu_vi-menh-13 | 127 | Tử Vi | any | F | EXCL INSUFFICIENT_FORMATION |  | a multi-star meeting in the trines gives great wealth and rank. A formation; not prepared |
 | tu_vi-menh-14 | 127 | Tử Vi | any | F | EXCL INSUFFICIENT_UNDEFINED_SET |  | with Kình/Đà/Hỏa/Linh clashing or combining, many auspicious stars still bring wealth; auspicious… |
@@ -94,13 +101,13 @@
 | tu_vi-menh-16 | 137 | Tử Vi | any | U | READY | MX-04 | Tử Vi in Mệnh met by Kình/Đà/Hỏa/Linh suits only a monastic devotion (空門). A historical image of a… |
 | tu_vi-menh-17 | 137 | Tử Vi | any | U | EXCL SENSITIVITY_DEATH |  | meeting two sát shortens life. Used only as a counter-condition (EXM-TV) |
 | tu_vi-menh-18 | 138 | Tử Vi | any | M | READY | MX-02 | Tử Vi in Mệnh at Thìn/Tuất facing Phá Quân is rich but not noble, with an empty name (富而不貴).… |
-| tu_vi-menh-19 | 138 | Tử Vi | Tham Lang | U | READY | MX-01 | Tử Vi meeting Tham Lang at Mão/Dậu: as an official, fails in duty (為臣失義). A traditional moral… |
+| tu_vi-menh-19 | 138 | Tử Vi | Tham Lang | U | READY |  | Tử Vi meeting Tham Lang at Mão/Dậu: as an official, fails in duty (為臣失義). A traditional moral… |
 | tu_vi-menh-20 | 139 | Tử Vi | Thất Sát | U | EXCL SENSITIVITY_HARM |  | Tử Vi with Thất Sát met by the four sát: not noble, deceit, isolation and injury.… |
 | tu_vi-menh-21 | 274 | Tham Lang | Tham Lang | F | READY | MX-01 | Tham Lang with Tử Vi in Mệnh at Mão/Dậu for Ất, Tân or Kỷ stems is graded a wealth-and-office… |
 | tu_vi-menh-22 | 274 | Tham Lang | Tham Lang | F | READY | MX-04 | Tham Lang with Tử Vi at Mão/Dậu seeing Hỏa Tinh is noble (見火星貴). Runs against the Tử Vi… |
 | tu_vi-menh-23 | 316 | Thiên Tướng | Thiên Tướng | F | READY | MX-02 | Thiên Tướng with Tử Vi in Mệnh at Thìn/Tuất is graded a wealth-and-office pattern, with no stem… |
-| tu_vi-menh-24 | 355 | Thất Sát | Thất Sát | F | READY | AG-02 | Thất Sát with Tử Vi in Mệnh at Tị/Hợi for Bính, Mậu or Nhâm stems is graded a wealth-and-office… |
-| tu_vi-menh-25 | 372 | Phá Quân | Phá Quân | F | READY | MX-03 | Phá Quân with Tử Vi in Mệnh at Sửu/Mùi for Bính, Mậu or Ất stems is graded a wealth-and-office… |
+| tu_vi-menh-24 | 355 | Thất Sát | Thất Sát | F | READY |  | Thất Sát with Tử Vi in Mệnh at Tị/Hợi for Bính, Mậu or Nhâm stems is graded a wealth-and-office… |
+| tu_vi-menh-25 | 372 | Phá Quân | Phá Quân | F | READY |  | Phá Quân with Tử Vi in Mệnh at Sửu/Mùi for Bính, Mậu or Ất stems is graded a wealth-and-office… |
 | tu_vi-menh-26 | 406 | Văn Khúc | any | F | EXCL NO_REACHABLE_MATCH_FOUND |  | Văn Khúc in Mệnh at Tị/Dậu/Sửu (stated as its temple seats) meeting Tử Vi in the same palace, Tân… |
 
 **Thiên Phủ · Mệnh**
@@ -109,15 +116,15 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | thien_phu-menh-01 | 237 | Thiên Phủ | any | F | READY |  | Thiên Phủ in Mệnh at Dần, Ngọ, Tuất, Hợi, Mão or Mùi for Kỷ-year births is graded noble (貴格) |
 | thien_phu-menh-02 | 237 | Thiên Phủ | any | F | READY |  | Thiên Phủ in Mệnh at Tị, Dậu or Sửu for Ất, Bính, Mậu or Tân stems is graded a civil-and-military… |
-| thien_phu-menh-03 | 237 | Thiên Phủ | any | U | READY | MX-05 | Thiên Phủ in Mệnh at Hợi, Mão, Mùi, Thìn or Dậu for Giáp or Canh stems is not noble: a big start… |
-| thien_phu-menh-04 | 238 | Thiên Phủ | Vũ Khúc | F | READY | AG-03 | Thiên Phủ with Vũ Khúc in Mệnh at Tí/Ngọ for Đinh, Kỷ or Quý stems: fortunate, a wealth-and-office… |
+| thien_phu-menh-03 | 237 | Thiên Phủ | any | U | READY |  | Thiên Phủ in Mệnh at Hợi, Mão, Mùi, Thìn or Dậu for Giáp or Canh stems is not noble: a big start… |
+| thien_phu-menh-04 | 238 | Thiên Phủ | Vũ Khúc | F | READY |  | Thiên Phủ with Vũ Khúc in Mệnh at Tí/Ngọ for Đinh, Kỷ or Quý stems: fortunate, a wealth-and-office… |
 | thien_phu-menh-05 | 239 | Thiên Phủ | any | F | READY |  | Thiên Phủ in Mệnh at Mão (temple) or Dậu (strong) for Ất, Bính or Tân stems is graded a… |
-| thien_phu-menh-06 | 240 | Thiên Phủ | Tử Vi | F | READY | AG-01 | Thiên Phủ with Tử Vi in Mệnh at Dần (temple) or Thân for Đinh or Kỷ stems is graded a… |
+| thien_phu-menh-06 | 240 | Thiên Phủ | Tử Vi | F | READY |  | Thiên Phủ with Tử Vi in Mệnh at Dần (temple) or Thân for Đinh or Kỷ stems is graded a… |
 | thien_phu-menh-07 | 241 | Thiên Phủ | any | F | READY |  | Thiên Phủ in Mệnh at Tị/Hợi for Ất, Bính, Mậu or Tân stems is graded a wealth-and-office pattern |
-| thien_phu-menh-08 | 242 | Thiên Phủ | Liêm Trinh | F | READY | MX-05 | Thiên Phủ with Liêm Trinh in Mệnh at Thìn/Tuất for Giáp, Canh or Nhâm stems is graded a… |
+| thien_phu-menh-08 | 242 | Thiên Phủ | Liêm Trinh | F | READY |  | Thiên Phủ with Liêm Trinh in Mệnh at Thìn/Tuất for Giáp, Canh or Nhâm stems is graded a… |
 | thien_phu-menh-09 | 243 | Thiên Phủ | any | F | EXCL INSUFFICIENT_UNDEFINED_SET |  | Thiên Phủ in Mệnh at Sửu/Mùi with auspicious stars added is a wealth-and-office pattern. Undefined… |
-| thien_phu-menh-10 | 184 | Vũ Khúc | Vũ Khúc | F | READY | AG-03 | Vũ Khúc with Thiên Phủ in Mệnh at Tí/Ngọ (strong seat) for Đinh, Kỷ or Canh stems is graded a… |
-| thien_phu-menh-11 | 224 | Liêm Trinh | Liêm Trinh | F | READY | MX-05 | Liêm Trinh with Thiên Phủ in Mệnh at Thìn/Tuất for Giáp or Canh stems is graded a… |
+| thien_phu-menh-10 | 184 | Vũ Khúc | Vũ Khúc | F | READY |  | Vũ Khúc with Thiên Phủ in Mệnh at Tí/Ngọ (strong seat) for Đinh, Kỷ or Canh stems is graded a… |
+| thien_phu-menh-11 | 224 | Liêm Trinh | Liêm Trinh | F | READY |  | Liêm Trinh with Thiên Phủ in Mệnh at Thìn/Tuất for Giáp or Canh stems is graded a… |
 | thien_phu-menh-12 | 246, 237 | Thiên Phủ | any | U | READY |  | Thiên Phủ in Mệnh with Kình/Đà/Hỏa/Linh meeting in the three directions: crafty, much toil (奸詐,… |
 | thien_phu-menh-13 | 246 | Thiên Phủ | any | U | READY |  | Thiên Phủ with Địa Không or Địa Kiếp in Mệnh is not good; only a monastic life brings blessings.… |
 | thien_phu-menh-14 | 237 | Thiên Phủ | any | F | EXCL BLOCKED_OPERAND_BRIGHTNESS |  | liking Tử Vi, Xương, Khúc, Tả, Hữu, Lộc Tồn, Khôi, Việt and Quyền/Lộc, in temple or strong it… |
@@ -175,10 +182,10 @@
 | Id | Line | Entry | Pair | V | Class | Group | Short reading |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | tu_vi-tai_bach-01 | 634 | Tử Vi | alone | F | READY | MX-06 | Tử Vi alone in Tài Bạch: granaries full, abundance (豐足倉箱). Applies only when none of the six sát… |
-| tu_vi-tai_bach-02 | 634 | Tử Vi | Thiên Tướng | F | READY | AG-04 | Tử Vi with Thiên Tướng in Tài Bạch: money accumulates (蓄積) |
-| tu_vi-tai_bach-03 | 648 | Thiên Tướng | Thiên Tướng | F | READY | AG-04 | Thiên Tướng with Tử Vi in Tài Bạch: wealth flows in suddenly (橫進) |
-| tu_vi-tai_bach-04 | 635 | Tử Vi | Thiên Phủ | F | READY | AG-05 | Tử Vi with Thiên Phủ in Tài Bạch: wealthy and conserving for life |
-| tu_vi-tai_bach-05 | 635 | Tử Vi | Thiên Phủ | F | READY | AG-05 | Tử Vi with Thiên Phủ in Tài Bạch, Tả Phù or Hữu Bật added: an official in charge of wealth (財富之官) |
+| tu_vi-tai_bach-02 | 634 | Tử Vi | Thiên Tướng | F | READY |  | Tử Vi with Thiên Tướng in Tài Bạch: money accumulates (蓄積) |
+| tu_vi-tai_bach-03 | 648 | Thiên Tướng | Thiên Tướng | F | READY |  | Thiên Tướng with Tử Vi in Tài Bạch: wealth flows in suddenly (橫進) |
+| tu_vi-tai_bach-04 | 635 | Tử Vi | Thiên Phủ | F | READY |  | Tử Vi with Thiên Phủ in Tài Bạch: wealthy and conserving for life |
+| tu_vi-tai_bach-05 | 635 | Tử Vi | Thiên Phủ | F | READY |  | Tử Vi with Thiên Phủ in Tài Bạch, Tả Phù or Hữu Bật added: an official in charge of wealth (財富之官) |
 | tu_vi-tai_bach-06 | 635 | Tử Vi | Thất Sát | F | EXCL INSUFFICIENT_UNDEFINED_SET |  | Tử Vi with Thất Sát and auspicious stars: sudden wealth |
 | tu_vi-tai_bach-07 | 634 | Tử Vi | Phá Quân | F | EXCL DUPLICATE_OF_CLAIM |  | Tử Vi with Phá Quân in Tài Bạch: hard first, easy later |
 | tu_vi-tai_bach-08 | 652 | Phá Quân | Phá Quân | F | READY |  | Phá Quân with Tử Vi in Tài Bạch: money goes first and comes later (先去後生). Same delayed shape as… |
@@ -191,7 +198,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | thien_phu-tai_bach-01 | 643 | Thiên Phủ | alone | F | READY | MX-07 | Thiên Phủ alone in Tài Bạch: well provided for (富足) |
 | thien_phu-tai_bach-02 | 643 | Thiên Phủ | any | U | READY | MX-07 | Thiên Phủ in Tài Bạch with any of the six sát: success and failure alternate (有成敗) |
-| thien_phu-tai_bach-03 | 643 | Thiên Phủ | Tử Vi | F | READY | AG-05 | Thiên Phủ with Tử Vi in Tài Bạch: great accumulation (巨積) |
+| thien_phu-tai_bach-03 | 643 | Thiên Phủ | Tử Vi | F | READY |  | Thiên Phủ with Tử Vi in Tài Bạch: great accumulation (巨積) |
 | thien_phu-tai_bach-04 | 643 | Thiên Phủ | Liêm Trinh | F | EXCL BLOCKED_OPERAND_BRIGHTNESS |  | Thiên Phủ with Liêm Trinh in Tài Bạch, Quyền/Lộc added: a wealthy, lavish household head. Only Hóa… |
 | thien_phu-tai_bach-05 | 643 | Thiên Phủ | Vũ Khúc | F | READY |  | Thiên Phủ with Vũ Khúc in Tài Bạch, Quyền/Lộc added: a wealthy, lavish household head. Hóa Quyền… |
 
@@ -200,11 +207,11 @@
 | Id | Line | Entry | Pair | V | Class | Group | Short reading |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | tu_vi-thien_di-01 | 688 | Tử Vi | alone | F | READY |  | Tử Vi alone in Thiên Di with Tả Phù or Hữu Bật: away from home, noble patrons support and fortune… |
-| tu_vi-thien_di-02 | 688 | Tử Vi | Thiên Phủ | F | READY | AG-06 | Tử Vi with Thiên Phủ in Thiên Di: comings and goings go smoothly (出入通達) |
-| tu_vi-thien_di-03 | 688 | Tử Vi | Thiên Tướng | F | READY | AG-07 | Tử Vi with Thiên Tướng in Thiên Di: makes money away from home |
+| tu_vi-thien_di-02 | 688 | Tử Vi | Thiên Phủ | F | READY |  | Tử Vi with Thiên Phủ in Thiên Di: comings and goings go smoothly (出入通達) |
+| tu_vi-thien_di-03 | 688 | Tử Vi | Thiên Tướng | F | READY |  | Tử Vi with Thiên Tướng in Thiên Di: makes money away from home |
 | tu_vi-thien_di-04 | 688 | Tử Vi | Phá Quân | M | EXCL SOURCE_CONFLICT_ON_EVERY_POSITIVE | MX-08 | Tử Vi with Phá Quân in Thiên Di: favoured by nobles, short of support from lesser people |
 | tu_vi-thien_di-05 | 700 | Thất Sát | Thất Sát | F | READY |  | Thất Sát with Tử Vi in Thiên Di: away from home, most aims are realised (多遂誌) |
-| tu_vi-thien_di-06 | 698 | Thiên Tướng | Thiên Tướng | F | READY | AG-07 | Thiên Tướng with Tử Vi in Thiên Di: auspicious and favourable (吉利) |
+| tu_vi-thien_di-06 | 698 | Thiên Tướng | Thiên Tướng | F | READY |  | Thiên Tướng with Tử Vi in Thiên Di: auspicious and favourable (吉利) |
 | tu_vi-thien_di-07 | 688 | Tử Vi | any | U | READY |  | Tử Vi in Thiên Di with any of the six sát: unsettled away from home (在外不安…) |
 
 **Thiên Phủ · Thiên Di**
@@ -212,7 +219,7 @@
 | Id | Line | Entry | Pair | V | Class | Group | Short reading |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | thien_phu-thien_di-01 | 694 | Thiên Phủ | alone | F | READY |  | Thiên Phủ alone in Thiên Di: away from home, meets noble patrons who support it. The entry has no… |
-| thien_phu-thien_di-02 | 694 | Thiên Phủ | Tử Vi | F | READY | AG-06 | Thiên Phủ with Tử Vi in Thiên Di: fortune rises (發福) |
+| thien_phu-thien_di-02 | 694 | Thiên Phủ | Tử Vi | F | READY |  | Thiên Phủ with Tử Vi in Thiên Di: fortune rises (發福) |
 | thien_phu-thien_di-03 | 694 | Thiên Phủ | Liêm Trinh | F | READY |  | Thiên Phủ with Liêm Trinh in Thiên Di: takes wealth amid bustle and becomes a great merchant (作巨商) |
 | thien_phu-thien_di-04 | 694 | Thiên Phủ | Vũ Khúc | F | EXCL SOURCE_CONFLICT_ON_EVERY_POSITIVE | MX-09 | Thiên Phủ with Vũ Khúc in Thiên Di: takes wealth amid bustle and becomes a great merchant |
 
@@ -222,9 +229,9 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | tu_vi-no_boc-01 | 713 | Tử Vi | alone | F | READY |  | Tử Vi alone in Nô Bộc: servants in rows and capable; they make the master prosper and generate… |
 | tu_vi-no_boc-02 | 713 | Tử Vi | Phá Quân | F | READY | MX-10 | Tử Vi with Phá Quân in Nô Bộc: hard at first, later attracts servants. Conflicts with the Phá Quân… |
-| tu_vi-no_boc-03 | 713 | Tử Vi | Thiên Tướng | F | READY | AG-08 | Tử Vi with Thiên Tướng in Nô Bộc: capable servants (得力) |
+| tu_vi-no_boc-03 | 713 | Tử Vi | Thiên Tướng | F | READY |  | Tử Vi with Thiên Tướng in Nô Bộc: capable servants (得力) |
 | tu_vi-no_boc-04 | 726 | Phá Quân | Phá Quân | F | READY | MX-10 | Phá Quân with Tử Vi in Nô Bộc: capable servants. Conflicts with the Tử Vi entry (hard first, later) |
-| tu_vi-no_boc-05 | 723 | Thiên Tướng | Thiên Tướng | F | READY | AG-08 | Thiên Tướng with Tử Vi in Nô Bộc: many servants |
+| tu_vi-no_boc-05 | 723 | Thiên Tướng | Thiên Tướng | F | READY |  | Thiên Tướng with Tử Vi in Nô Bộc: many servants |
 | tu_vi-no_boc-06 | 721 | Tham Lang | Tham Lang | F | EXCL INSUFFICIENT_TEXT |  | Tham Lang with Tử Vi in Nô Bộc (text unclear: probably has servants) |
 | tu_vi-no_boc-07 | 713 | Tử Vi | any | U | READY |  | Tử Vi in Nô Bộc with Kình/Đà/Hỏa/Linh: servants lack strength (欠力) |
 | tu_vi-no_boc-08 | 713 | Tử Vi | any | U | READY |  | Tử Vi in Nô Bộc with Địa Không or Địa Kiếp: resentment, servants run away |
@@ -235,8 +242,8 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | thien_phu-no_boc-01 | 719 | Thiên Phủ | alone | F | READY |  | Thiên Phủ alone in Nô Bộc: capable servants; one call, a hundred answers (一呼百諾) |
 | thien_phu-no_boc-02 | 719 | Thiên Phủ | Tử Vi | F | READY |  | Thiên Phủ with Tử Vi in Nô Bộc: servants help the master's house |
-| thien_phu-no_boc-03 | 719 | Thiên Phủ | Vũ Khúc | F | READY | AG-09 | Thiên Phủ with Vũ Khúc in Nô Bộc: has servants |
-| thien_phu-no_boc-04 | 716 | Vũ Khúc | Vũ Khúc | F | READY | AG-09 | Vũ Khúc with Thiên Phủ in Nô Bộc: many servants |
+| thien_phu-no_boc-03 | 719 | Thiên Phủ | Vũ Khúc | F | READY |  | Thiên Phủ with Vũ Khúc in Nô Bộc: has servants |
+| thien_phu-no_boc-04 | 716 | Vũ Khúc | Vũ Khúc | F | READY |  | Vũ Khúc with Thiên Phủ in Nô Bộc: many servants |
 | thien_phu-no_boc-05 | 719 | Thiên Phủ | any | U | READY |  | Thiên Phủ in Nô Bộc with any of the six sát: servants often turn on the master and run away |
 
 **Tử Vi · Quan Lộc**
@@ -245,9 +252,9 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | tu_vi-quan_loc-01 | 738 | Tử Vi | any | F | EXCL BLOCKED_OPERAND_BRIGHTNESS |  | Tử Vi in temple or strong in Quan Lộc meeting Tả, Hữu, Xương, Khúc, Khôi, Việt: rank up to marquis… |
 | tu_vi-quan_loc-02 | 738 | Tử Vi | any | U | READY |  | Tử Vi in Quan Lộc with Kình/Đà/Hỏa/Linh: ordinary (平常) |
-| tu_vi-quan_loc-03 | 738 | Tử Vi | Thiên Phủ | F | READY | AG-10 | Tử Vi with Thiên Phủ in Quan Lộc: power and rank, fame and gain both complete |
-| tu_vi-quan_loc-04 | 738 | Tử Vi | Thiên Tướng | F | READY | AG-11 | Tử Vi with Thiên Tướng in Quan Lộc: power and rank at home and abroad, upright (清正) |
-| tu_vi-quan_loc-05 | 750 | Thiên Tướng | Thiên Tướng | F | READY | AG-11 | Thiên Tướng with Tử Vi in Quan Lộc: power and rank (權貴) |
+| tu_vi-quan_loc-03 | 738 | Tử Vi | Thiên Phủ | F | READY |  | Tử Vi with Thiên Phủ in Quan Lộc: power and rank, fame and gain both complete |
+| tu_vi-quan_loc-04 | 738 | Tử Vi | Thiên Tướng | F | READY |  | Tử Vi with Thiên Tướng in Quan Lộc: power and rank at home and abroad, upright (清正) |
+| tu_vi-quan_loc-05 | 750 | Thiên Tướng | Thiên Tướng | F | READY |  | Thiên Tướng with Tử Vi in Quan Lộc: power and rank (權貴) |
 | tu_vi-quan_loc-06 | 738 | Tử Vi | Phá Quân | M | READY | MX-15 | Tử Vi with Phá Quân in Quan Lộc: finds a footing amid bustle (鬧中安身) |
 | tu_vi-quan_loc-07 | 754 | Phá Quân | Phá Quân | F | READY | MX-15 | Phá Quân with Tử Vi in Quan Lộc: name and reputation spread (名振揚) |
 | tu_vi-quan_loc-08 | 747 | Tham Lang | Tham Lang | F | READY |  | Tham Lang with Tử Vi in Quan Lộc: civil or military office, considerable power |
@@ -257,9 +264,9 @@
 | Id | Line | Entry | Pair | V | Class | Group | Short reading |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | thien_phu-quan_loc-01 | 745 | Thiên Phủ | any | F | EXCL BLOCKED_OPERAND_BRIGHTNESS |  | Thiên Phủ in temple in Quan Lộc: good for civil and military paths; without the sát and Không/Hao,… |
-| thien_phu-quan_loc-02 | 745 | Thiên Phủ | Tử Vi | F | READY | AG-10 | Thiên Phủ with Tử Vi in Quan Lộc: civil and military renown |
-| thien_phu-quan_loc-03 | 745 | Thiên Phủ | Liêm Trinh | F | READY | AG-13 | Thiên Phủ with Liêm Trinh in Quan Lộc: power and rank (權貴) |
-| thien_phu-quan_loc-04 | 744 | Liêm Trinh | Liêm Trinh | F | READY | AG-13 | Liêm Trinh with Thiên Phủ (or Thiên Tướng) in Quan Lộc: robed in brocade, wealthy and honoured |
+| thien_phu-quan_loc-02 | 745 | Thiên Phủ | Tử Vi | F | READY |  | Thiên Phủ with Tử Vi in Quan Lộc: civil and military renown |
+| thien_phu-quan_loc-03 | 745 | Thiên Phủ | Liêm Trinh | F | READY |  | Thiên Phủ with Liêm Trinh in Quan Lộc: power and rank (權貴) |
+| thien_phu-quan_loc-04 | 744 | Liêm Trinh | Liêm Trinh | F | READY |  | Liêm Trinh with Thiên Phủ (or Thiên Tướng) in Quan Lộc: robed in brocade, wealthy and honoured |
 | thien_phu-quan_loc-05 | 745 | Thiên Phủ | Vũ Khúc | F | EXCL BLOCKED_OPERAND_BRIGHTNESS |  | Thiên Phủ with Vũ Khúc in Quan Lộc: power and rank |
 
 **Tử Vi · Điền Trạch**
@@ -279,22 +286,22 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | thien_phu-dien_trach-01 | 773 | Thiên Phủ | alone | F | READY |  | Thiên Phủ alone in Điền Trạch: fields flourish; keeps the ancestral estate and acquires more,… |
 | thien_phu-dien_trach-02 | 773 | Thiên Phủ | Tử Vi | F | READY |  | Thiên Phủ with Tử Vi in Điền Trạch: great wealth (大富) |
-| thien_phu-dien_trach-03 | 773 | Thiên Phủ | Liêm Trinh | F | READY | AG-15 | Thiên Phủ with Liêm Trinh in Điền Trạch: keeps the ancestral estate, which flourishes (守祖業) |
-| thien_phu-dien_trach-04 | 772 | Liêm Trinh | Liêm Trinh | F | READY | AG-15 | Liêm Trinh with Thiên Phủ in Điền Trạch: keeps a ready-made family estate |
-| thien_phu-dien_trach-05 | 773 | Thiên Phủ | Vũ Khúc | F | READY | AG-16 | Thiên Phủ with Vũ Khúc in Điền Trạch: keeps the ancestral estate, which flourishes (守祖業) |
-| thien_phu-dien_trach-06 | 770 | Vũ Khúc | Vũ Khúc | F | READY | AG-16 | Vũ Khúc with Thiên Phủ in Điền Trạch: keeps a ready-made family estate |
+| thien_phu-dien_trach-03 | 773 | Thiên Phủ | Liêm Trinh | F | READY |  | Thiên Phủ with Liêm Trinh in Điền Trạch: keeps the ancestral estate, which flourishes (守祖業) |
+| thien_phu-dien_trach-04 | 772 | Liêm Trinh | Liêm Trinh | F | READY |  | Liêm Trinh with Thiên Phủ in Điền Trạch: keeps a ready-made family estate |
+| thien_phu-dien_trach-05 | 773 | Thiên Phủ | Vũ Khúc | F | READY |  | Thiên Phủ with Vũ Khúc in Điền Trạch: keeps the ancestral estate, which flourishes (守祖業) |
+| thien_phu-dien_trach-06 | 770 | Vũ Khúc | Vũ Khúc | F | READY |  | Vũ Khúc with Thiên Phủ in Điền Trạch: keeps a ready-made family estate |
 
 **Tử Vi · Phúc Đức**
 
 | Id | Line | Entry | Pair | V | Class | Group | Short reading |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | tu_vi-phuc_duc-01 | 790 | Tử Vi | alone | F | READY |  | Tử Vi alone in Phúc Đức: rich in blessings, enjoys ease and comfort. Hỏa Tinh is excluded through… |
-| tu_vi-phuc_duc-02 | 790 | Tử Vi | Thiên Phủ | F | READY | AG-17 | Tử Vi with Thiên Phủ in Phúc Đức: auspicious for life (終身獲吉) |
-| tu_vi-phuc_duc-03 | 790 | Tử Vi | Thiên Tướng | F | READY | AG-18 | Tử Vi with Thiên Tướng in Phúc Đức: auspicious for life |
+| tu_vi-phuc_duc-02 | 790 | Tử Vi | Thiên Phủ | F | READY |  | Tử Vi with Thiên Phủ in Phúc Đức: auspicious for life (終身獲吉) |
+| tu_vi-phuc_duc-03 | 790 | Tử Vi | Thiên Tướng | F | READY |  | Tử Vi with Thiên Tướng in Phúc Đức: auspicious for life |
 | tu_vi-phuc_duc-04 | 790 | Tử Vi | Phá Quân | U | READY | MX-12 | Tử Vi with Phá Quân in Phúc Đức: mind and body toil, no ease. Conflicts with the Phá Quân entry… |
 | tu_vi-phuc_duc-05 | 805 | Phá Quân | Phá Quân | F | READY | MX-12 | Phá Quân with Tử Vi in Phúc Đức: at ease and content (安樂). Conflicts with the Tử Vi entry (toil) |
 | tu_vi-phuc_duc-06 | 790 | Tử Vi | Thiên Cơ | F | EXCL STRUCTURALLY_UNSATISFIABLE |  | Tử Vi with Thiên Cơ in Phúc Đức: enjoys blessings for life |
-| tu_vi-phuc_duc-07 | 802 | Thiên Tướng | Thiên Tướng | F | READY | AG-18 | Thiên Tướng with Tử Vi in Phúc Đức: happy (快樂) |
+| tu_vi-phuc_duc-07 | 802 | Thiên Tướng | Thiên Tướng | F | READY |  | Thiên Tướng with Tử Vi in Phúc Đức: happy (快樂) |
 | tu_vi-phuc_duc-08 | 800 | Tham Lang | Tham Lang | F | EXCL SOURCE_CONFLICT_ON_EVERY_POSITIVE | MX-13 | Tham Lang with Tử Vi in Phúc Đức: happy in the late years |
 | tu_vi-phuc_duc-09 | 804 | Thất Sát | Thất Sát | F | EXCL SOURCE_CONFLICT_ON_EVERY_POSITIVE | MX-13 | Thất Sát with Tử Vi in Phúc Đức: toil first, ease later; contentment only in the last years |
 
@@ -303,7 +310,7 @@
 | Id | Line | Entry | Pair | V | Class | Group | Short reading |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | thien_phu-phuc_duc-01 | 798 | Thiên Phủ | alone | F | READY |  | Thiên Phủ alone in Phúc Đức: calm, enjoys blessings |
-| thien_phu-phuc_duc-02 | 798 | Thiên Phủ | Tử Vi | F | READY | AG-17 | Thiên Phủ with Tử Vi in Phúc Đức: happy |
+| thien_phu-phuc_duc-02 | 798 | Thiên Phủ | Tử Vi | F | READY |  | Thiên Phủ with Tử Vi in Phúc Đức: happy |
 | thien_phu-phuc_duc-03 | 798 | Thiên Phủ | Liêm Trinh | M | READY | MX-14 | Thiên Phủ with Liêm Trinh in Phúc Đức: body at ease, mind busy. Conflicts with the Liêm Trinh… |
 | thien_phu-phuc_duc-04 | 797 | Liêm Trinh | Liêm Trinh | F | READY | MX-14 | Liêm Trinh with Thiên Phủ in Phúc Đức: comfortable, without worries (安樂無憂) |
 | thien_phu-phuc_duc-05 | 798 | Thiên Phủ | Vũ Khúc | F | EXCL BLOCKED_OPERAND_BRIGHTNESS |  | Thiên Phủ with Vũ Khúc in Phúc Đức: harder in early years, at ease and blessed from middle age on |
@@ -330,26 +337,25 @@
 
 No source precedence was invented. The four precedence modes:
 
-- **REPORT_BOTH_WITH_CONFLICT:** two explicit pair clauses disagree; the resolver reports both with the conflict. Entries carry `mutualExclusionGroup` and the boardVerdict proposal `CONTESTED`.
+- **REPORT_BOTH_WITH_CONFLICT:** two explicit clauses disagree; the resolver reports both with the conflict. An MX group holds only members that oppose each other. Where several agreeing lines oppose one line, the agreeing lines share an AG group and each declares a `SOURCE_CONFLICT` dispute against the opposing entry. The resolver then reports an explained OPPOSITE_VALENCE conflict, also REPORT_BOTH_WITH_CONFLICT, and never a conflict between agreeing tables. Entries carry `mutualExclusionGroup` and the boardVerdict proposal `CONTESTED`.
 - **SOURCE_TAIL_EXCLUSION:** the source writes the tail as the exception of the same entry, so the opening candidate excludes the tail trigger and the two are disjoint.
 - **CO1_WITHHOLD:** a co-host's generic clause runs against a pair clause on every positive; the candidate is EXCLUDED.
 - **FAIL_CLOSED_EXCLUSION:** where a favourable branch-table line meets a counter-verse (MX-04, AG-02/CSI-D-003), the favourable line is withheld on the trigger. This is not a ruling that the verse prevails; the verse candidate (when prepared) is still reported.
 
 Worker A's hard disputes for Tử Vi map as follows:
 
-- Tử Phá: CSI-D-001 is MX-03, CSI-D-057 is MX-11, CSI-D-063 is MX-12. CSI-D-022 (Huynh Đệ) and CSI-D-070 (Phụ Mẫu) are excluded.
+- Tử Phá: CSI-D-001 is AG-19 (L134 and L372 agree) with declared disputes against the L127 clerk line; CSI-D-057 is MX-11 and CSI-D-063 is MX-12. CSI-D-022 (Huynh Đệ) and CSI-D-070 (Phụ Mẫu) are excluded.
 - Tử Sát: CSI-D-003 is AG-02 plus a fail-closed exclusion.
-- CSI-D-002 is MX-02.
+- CSI-D-002 is MX-02, which holds the L138 verse and L316. L133 agrees with L316 (AG-21) and declares its dispute against L138.
+- CSI-D-004 is MX-01 (L130 against L274). The L138 minister verse declares its opposition to L274 through a dispute.
 
-The one hard Thiên Phủ dispute, CSI-D-011, is MX-05.
+The one hard Thiên Phủ dispute, CSI-D-011, is AG-20 (L242 and L224 agree) with declared disputes against the L237 prose. A conflict is therefore reported at Thìn with Giáp/Canh, never at Tuất.
 
 | Group | Kind | Precedence | Members | Matrix | Axis |
 | --- | --- | --- | --- | --- | --- |
-| MX-01 | mutual exclusion | REPORT_BOTH_WITH_CONFLICT | tu_vi-menh-05, tu_vi-menh-19, tu_vi-menh-21 | CSI-D-004 | durability and character |
-| MX-02 | mutual exclusion | REPORT_BOTH_WITH_CONFLICT | tu_vi-menh-08, tu_vi-menh-18, tu_vi-menh-23 | CSI-D-002 | office versus rich-not-noble |
-| MX-03 | mutual exclusion | REPORT_BOTH_WITH_CONFLICT | tu_vi-menh-09, tu_vi-menh-11, tu_vi-menh-25 | CSI-D-001 | status level |
+| MX-01 | mutual exclusion | REPORT_BOTH_WITH_CONFLICT | tu_vi-menh-05, tu_vi-menh-21 | CSI-D-004 | durability and character |
+| MX-02 | mutual exclusion | REPORT_BOTH_WITH_CONFLICT | tu_vi-menh-18, tu_vi-menh-23 | CSI-D-002 | office versus rich-not-noble |
 | MX-04 | mutual exclusion | REPORT_BOTH_WITH_CONFLICT | tu_vi-menh-16, tu_vi-menh-22 | – | Hỏa Tinh with Tham Lang |
-| MX-05 | mutual exclusion | REPORT_BOTH_WITH_CONFLICT | thien_phu-menh-03, thien_phu-menh-08, thien_phu-menh-11 | CSI-D-011 | noble versus not noble |
 | MX-06 | mutual exclusion | SOURCE_TAIL_EXCLUSION | tu_vi-tai_bach-01, tu_vi-tai_bach-10, claim tai-bach-tu-vi-four-adverse-host | – | abundance versus not prosperous |
 | MX-07 | mutual exclusion | SOURCE_TAIL_EXCLUSION | thien_phu-tai_bach-01, thien_phu-tai_bach-02 | – | well provided versus success and failure |
 | MX-08 | mutual exclusion | CO1_WITHHOLD | tu_vi-thien_di-04 | – | noble favour versus unrest abroad |
@@ -359,6 +365,9 @@ The one hard Thiên Phủ dispute, CSI-D-011, is MX-05.
 | MX-12 | mutual exclusion | REPORT_BOTH_WITH_CONFLICT | tu_vi-phuc_duc-04, tu_vi-phuc_duc-05 | CSI-D-063 | ease |
 | MX-13 | mutual exclusion | CO1_WITHHOLD | tu_vi-phuc_duc-08, tu_vi-phuc_duc-09 | – | timing |
 | MX-14 | mutual exclusion | REPORT_BOTH_WITH_CONFLICT | thien_phu-phuc_duc-03, thien_phu-phuc_duc-04 | CSI-D-066 | worry |
+| AG-19 | agreement | – | tu_vi-menh-09, tu_vi-menh-25 | CSI-D-001 | stem lists |
+| AG-20 | agreement | – | thien_phu-menh-08, thien_phu-menh-11 | CSI-D-011 | stem lists |
+| AG-21 | agreement | – | tu_vi-menh-08, tu_vi-menh-23 | – | stem lists |
 | AG-01 | agreement | – | tu_vi-menh-06, thien_phu-menh-06 | CSI-D-005 | stem lists |
 | AG-02 | agreement | – | tu_vi-menh-07, tu_vi-menh-24 | CSI-D-003 | stem lists |
 | AG-03 | agreement | – | thien_phu-menh-04, thien_phu-menh-10 | CSI-D-020 | stem lists |
@@ -396,7 +405,7 @@ The one hard Thiên Phủ dispute, CSI-D-011, is MX-05.
 
 - **Tử Vi** is never in a disagreeing cell: Khoa at Ất and Quyền at Nhâm are determinate.
 - **Thiên Phủ** carries a transformation only in the 全書 Nhâm Khoa cell (DSP-01), so its Mệnh and Tài Bạch entries declare `tu_hoa: DISPUTED` and a `SCHOOL_VARIANT` dispute.
-- **Thiên Tướng Kỵ at Canh** (Ming) makes the Tử Tướng Tài Bạch exclusions UNRESOLVED for Canh-year charts (DSP-02).
+- **Thiên Tướng Kỵ at Canh** (Ming) makes the Tử Tướng exclusions with a 忌 trigger UNRESOLVED for Canh-year charts (DSP-02). This covers Tài Bạch (-02, -03), Phu Thê (-04) and Nô Bộc (-03, -05).
 - **權祿 at L643** may read 祿 as Hóa Lộc or as Lộc Tồn; the Vũ Phủ condition takes the intersection (DSP-35).
 
 The `leafTestVectors` in `schoolProfiles` give Worker C and Worker D fixed expectations.
@@ -435,6 +444,7 @@ The `leafTestVectors` in `schoolProfiles` give Worker C and Worker D fixed expec
 | DSP-32 | CONFLICT_UNDEFINED_SET | L127 "with the four sát, many auspicious stars still give wealth" against the L137 counter-verse. | L127 mitigation EXCLUDED (undefined set); L137 used as exclusion. | tu_vi-menh-14 |
 | DSP-33 | ATTACHMENT | L713 final tail 加空劫招… after the Thiên Tướng sub-clause: entry-level or Thiên Tướng pair only. | Entry-level, following B3-ADJ-v1-004 to -006 (end-of-entry tails applied to the whole entry). | tu_vi-no_boc-08 |
 | DSP-35 | READING | L643 權祿 after Liêm Trinh/Vũ Khúc in Tài Bạch: 祿 as Hóa Lộc or as Lộc Tồn (Worker A, QUALIFIERS.json tuHoa.sourceClauses). | Intersection: Hóa Quyền on Vũ Khúc (Canh) satisfies 權 under both readings; Hóa Lộc on Vũ Khúc (Kỷ) counts only with Lộc Tồn also present. For Liêm Trinh (Giáp Hóa Lộc)… | thien_phu-tai_bach-05 |
+| DSP-36 | ATTACHMENT | L797 再加羊陀… (toil for life, content in the last years) in the Liêm Trinh Phúc Đức entry: attached to the Phá Quân pair sub-clause it follows, or to… | Pair-level: the Liêm Trinh with Thiên Phủ sub-clause (安樂無憂) stands, so it withholds the Thiên Phủ tail candidate whenever Liêm Trinh co-hosts (the wider exclusion,… | thien_phu-phuc_duc-06 |
 | DSP-34 | READING | L745 空 in 無羊陀火…: Địa Không or Thiên Không. | Địa Không; Thiên Không excluded as in B3-ADJ-v1-001 and -016. | tu_vi-quan_loc-03, thien_phu-quan_loc-02 |
 
 ## 8. Notes for the engine (Worker C)

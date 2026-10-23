@@ -486,8 +486,8 @@ function handChart({ menh, stem, stars }) {
 /** Cohort-path charts on which two members of each REPORT_BOTH_WITH_CONFLICT group match (found by an engineering search; the test checks the conflict, not the search). */
 const REPORT_BOTH_CHARTS = {
     'MX-01': { year: 1985, month: 7, day: 1, hour: 6, gender: 1 }, 'MX-02': { year: 1984, month: 8, day: 22, hour: 20, gender: 1 },
-    'MX-03': { year: 1985, month: 6, day: 22, hour: 10, gender: 1 }, 'MX-04': { year: 1991, month: 9, day: 8, hour: 0, gender: -1 },
-    'MX-05': { year: 1984, month: 12, day: 8, hour: 4, gender: -1 }, 'MX-10': { year: 1984, month: 1, day: 15, hour: 22, gender: -1 },
+    'MX-04': { year: 1991, month: 9, day: 8, hour: 0, gender: -1 },
+    'MX-10': { year: 1984, month: 1, day: 15, hour: 22, gender: -1 },
     'MX-11': { year: 1984, month: 1, day: 8, hour: 18, gender: -1 }, 'MX-12': { year: 1985, month: 2, day: 1, hour: 6, gender: -1 },
     'MX-14': { year: 1984, month: 3, day: 1, hour: 12, gender: -1 }, 'MX-15': { year: 1984, month: 1, day: 15, hour: 20, gender: 1 },
     'MX-16': { year: 1984, month: 2, day: 8, hour: 2, gender: -1 }
