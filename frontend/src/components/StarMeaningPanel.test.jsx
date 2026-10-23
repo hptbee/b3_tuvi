@@ -14,7 +14,7 @@ it('shows mapped identity, structural facts and honest withheld content while fo
   expect(screen.getByText('Chính tinh')).toBeVisible();
   expect(screen.getByText('Thổ')).toBeVisible();
   expect(screen.getByText('Miếu (M)')).toBeVisible();
-  expect(screen.getByRole('status')).toHaveTextContent('Nội dung luận giải chưa được phát hành.');
+  expect(screen.getByRole('status')).toHaveTextContent('Nội dung ý nghĩa sao này chưa được phát hành.');
   expect(screen.getByText(/Luận giải cá nhân chưa được cung cấp/)).toBeVisible();
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
@@ -23,7 +23,7 @@ it.each([
   ['loading', 'Đang tải thông tin sao…'],
   ['not_found', 'Chưa có thông tin cho sao này.'],
   ['unsupported', 'Thư viện ý nghĩa tổng quan chưa hỗ trợ sao này.'],
-  ['error', 'Không thể tải thông tin sao. Vui lòng thử lại.'],
+  ['invalid_response', 'Thông tin sao hiện chưa khả dụng.'],
   ['network_failure', 'Chưa kết nối được máy chủ. Vui lòng kiểm tra kết nối rồi thử lại.']
 ])('distinguishes %s without hiding structural context or leaked content', (status, text) => {
   show({ knowledge: { status, record: { ...record, paragraphs: ['SECRET_UNRELEASED'] } } });
@@ -50,7 +50,7 @@ it.each([
   { ...record, scope: 'personalized' }
 ])('fails closed on an invalid available record %#', invalid => {
   show({ knowledge: { status: 'available', record: invalid } });
-  expect(screen.getByRole('alert')).toHaveTextContent('Không thể tải thông tin sao.');
+  expect(screen.getByRole('status')).toHaveTextContent('Thông tin sao hiện chưa khả dụng.');
   expect(document.body).not.toHaveTextContent(record.paragraphs[0]);
 });
 
@@ -105,4 +105,55 @@ it('shows mapped same-palace Tứ Hóa carried by a source star and rejects conf
   expect(screen.getByText('Mang Hóa Khoa (cùng cung)')).toBeVisible();
   expect(document.body).not.toHaveTextContent('Hóa Lộc');
   expect(document.body).not.toHaveTextContent('Hóa Quyền');
+});
+
+
+it.each([
+  ['withheld', false], ['not_found', false], ['unsupported', false], ['invalid_response', false],
+  ['error', false], ['server_error', true], ['rate_limited', true], ['network_failure', true]
+])('offers meaningful retry for %s: %s', (status, retryable) => {
+  show({ knowledge: { status }, onRetry: vi.fn() });
+  expect(Boolean(screen.queryByRole('button', { name: 'Thử lại thông tin sao' }))).toBe(retryable);
+});
+
+it('renders authorized structured facts and disputes without duplicating chart element or showing private metadata', () => {
+  show({ knowledge: { status: 'available', record: { ...record, facts: [
+    { key: 'element', label: 'Ngũ hành', value: 'Thổ', disputed: false },
+    { key: 'dipper', label: 'Nam/Bắc đẩu', value: 'Bắc đẩu', disputed: true, locator: 'PRIVATE_SOURCE' },
+    { key: 'transformation', label: 'Hóa khí', value: 'Mẫu kiểm thử', disputed: false }
+  ] } } });
+  expect(screen.getAllByText('Thổ')).toHaveLength(1);
+  expect(screen.getByText('Bắc đẩu')).toBeVisible();
+  expect(screen.getByText('Có cách giải thích khác nhau giữa các nguồn')).toBeVisible();
+  expect(document.body).not.toHaveTextContent('PRIVATE_SOURCE');
+});
+
+it('does not render malformed or withheld structured knowledge even when descriptive fields are present', () => {
+  const view = show({ knowledge: { status: 'withheld', record: { ...record, facts: [
+    { key: 'dipper', label: 'Nam/Bắc đẩu', value: 'PRIVATE_FACT', disputed: true }
+  ] } } });
+  expect(document.body).not.toHaveTextContent('PRIVATE_FACT');
+  view.rerender(<StarMeaningPanel star={star} palace={palace} knowledge={{ status: 'available', record: {
+    ...record, facts: [{ key: 'source', label: 'PRIVATE_LABEL', value: 'PRIVATE_FACT', disputed: true }]
+  } }} />);
+  expect(screen.getByRole('status')).toHaveTextContent('Thông tin sao hiện chưa khả dụng.');
+  expect(document.body.textContent).not.toMatch(/PRIVATE_FACT|PRIVATE_LABEL|Đoạn thử nghiệm giao diện/);
+});
+
+
+it('preserves an element dispute notice when its duplicate value is suppressed', () => {
+  show({ knowledge: { status: 'available', record: { ...record, facts: [
+    { key: 'element', label: 'Ngũ hành', value: 'Thổ', disputed: true }
+  ] } } });
+  expect(screen.getAllByText('Thổ')).toHaveLength(1);
+  expect(screen.getByText('Ngũ hành: Có cách giải thích khác nhau giữa các nguồn')).toBeVisible();
+});
+
+
+it.each([{ toString: null }, ['dipper']])('rejects malformed normalized fact keys without coercion: %j', key => {
+  show({ knowledge: { status: 'available', record: { ...record, facts: [
+    { key, label: 'Nam/Bắc đẩu', value: 'PRIVATE_FACT', disputed: false }
+  ] } } });
+  expect(screen.getByRole('status')).toHaveTextContent('Thông tin sao hiện chưa khả dụng.');
+  expect(document.body).not.toHaveTextContent('PRIVATE_FACT');
 });

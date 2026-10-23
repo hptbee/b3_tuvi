@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach } from 'vitest';
 import TuViWorkspace from './TuViWorkspace';
@@ -6,6 +6,14 @@ import TuViChart from './TuViChart';
 
 // Render-count regression checks (counted PalaceBox renders, not timings).
 const palaceRenders = vi.hoisted(() => ({ count: 0 }));
+const knowledgeTransport = vi.hoisted(() => ({ fetcher: null }));
+vi.mock('../tuvi/starKnowledge', async importOriginal => {
+  const original = await importOriginal();
+  return { ...original, createStarKnowledgeClient: () => knowledgeTransport.fetcher
+    ? original.createStarKnowledgeClient({ fetcher: knowledgeTransport.fetcher,
+      endpointForStar: id => `/synthetic-contract/${id}` })
+    : original.createStarKnowledgeClient() };
+});
 vi.mock('./PalaceBox', async importOriginal => {
   const { default: Original } = await importOriginal();
   const { memo } = await import('react');
@@ -24,6 +32,7 @@ const userInfo = { name: '', day: 15, month: 6, year: 1990, hour: 9, gender: 1 }
 
 beforeEach(() => {
   palaceRenders.count = 0;
+  knowledgeTransport.fetcher = null;
   vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
   Object.defineProperties(HTMLDialogElement.prototype, {
     showModal: { configurable: true, value() { this.setAttribute('open', ''); } },
@@ -103,7 +112,7 @@ it('opens and closes star knowledge without re-rendering any of the twelve palac
   await user.click(container.querySelector('[data-position="2"] .major-star'));
   const before = palaceRenders.count;
   await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true }));
-  expect(await screen.findByText('Nội dung luận giải chưa được phát hành.')).toBeVisible();
+  expect(await screen.findByText('Nội dung ý nghĩa sao này chưa được phát hành.')).toBeVisible();
   await user.click(screen.getByRole('button', { name: 'Đóng ý nghĩa sao' }));
   expect(palaceRenders.count - before).toBe(0);
   expect(container.querySelectorAll('.tuvi-chart')).toHaveLength(1);
@@ -124,4 +133,45 @@ it('keeps browsing local and changes only the selected palace for direct directo
   const after = palaceRenders.count;
   await user.click(screen.getByRole('button', { name: 'Đóng ý nghĩa sao' }));
   expect(palaceRenders.count - after).toBe(0);
+});
+
+
+it('updates calendar presentation without re-rendering palaces or replacing their chart nodes', () => {
+  const computed = { convention: 'b3-vietnamese-utc7/v1', certainty: 'COMPUTED', reason: null };
+  const view = render(<TuViChart tuviInfo={chartData.tuviInfo} lunarInfo={chartData.lunarInfo} userInfo={userInfo} calendar={computed} />);
+  const palace = view.container.querySelector('.palace-box');
+  const before = palaceRenders.count;
+  view.rerender(<TuViChart tuviInfo={chartData.tuviInfo} lunarInfo={chartData.lunarInfo} userInfo={userInfo}
+    calendar={{ ...computed, certainty: 'BOUNDARY_UNCERTAIN', reason: 'NEW_MOON_NEAR_LOCAL_MIDNIGHT' }} />);
+  expect(palaceRenders.count - before).toBe(0);
+  expect(view.container.querySelector('.palace-box')).toBe(palace);
+  expect(view.container.querySelector('.center-info .calendar-notice')).toHaveAttribute('data-calendar-status', 'uncertain');
+});
+
+
+it('loads released knowledge inside the detail boundary without rerendering any palace', async () => {
+  const user = userEvent.setup();
+  let finish;
+  knowledgeTransport.fetcher = vi.fn(() => new Promise(resolve => { finish = resolve; }));
+  const { container } = render(<TuViChart tuviInfo={chartData.tuviInfo} />);
+  const chart = container.querySelector('.tuvi-chart');
+  const palaceNodes = [...container.querySelectorAll('.palace-box')];
+  await user.click(container.querySelector('[data-position="2"] .major-star'));
+  const before = palaceRenders.count;
+  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true }));
+  expect(await screen.findByText('Đang tải thông tin sao…')).toBeVisible();
+  expect(palaceRenders.count - before).toBe(0);
+  // Synthetic engineering fixture, never a real interpretation or release grant.
+  await act(async () => finish(new Response(JSON.stringify({
+    schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi',
+    scope: 'general', publication: { state: 'released', audience: 'public' },
+    content: { paragraphs: ['Đoạn kiểm thử ranh giới kết xuất.'] }
+  }))));
+  expect(await screen.findByText('Đoạn kiểm thử ranh giới kết xuất.')).toBeVisible();
+  expect(palaceRenders.count - before).toBe(0);
+  await user.click(screen.getByRole('button', { name: 'Đóng ý nghĩa sao' }));
+  expect(palaceRenders.count - before).toBe(0);
+  expect(container.querySelector('.tuvi-chart')).toBe(chart);
+  expect([...container.querySelectorAll('.palace-box')]).toEqual(palaceNodes);
+  console.info('[render-cost] knowledge open / async success / close: 0 palace renders');
 });

@@ -58,10 +58,10 @@ describe('proposed public contract', () => {
     ['too many paragraphs', { content: { paragraphs: Array(25).fill('test') } }],
     ['bad version', { contentVersion: {} }], ['long version', { contentVersion: 'x'.repeat(81) }]
   ])('fails closed: %s', (_, patch) => {
-    expect(normalizeStarKnowledge({ ...released(), ...patch }, 'tu_vi')).toEqual({ status: 'error' });
+    expect(normalizeStarKnowledge({ ...released(), ...patch }, 'tu_vi')).toEqual({ status: 'invalid_response' });
   });
   it.each([null, [], 'text', false])('rejects malformed envelope %j', body => {
-    expect(normalizeStarKnowledge(body, 'tu_vi')).toEqual({ status: 'error' });
+    expect(normalizeStarKnowledge(body, 'tu_vi')).toEqual({ status: 'invalid_response' });
   });
   it('permits optional version absence but never unsupported identities', () => {
     const body = released(); delete body.contentVersion;
@@ -86,33 +86,33 @@ describe('disabled-by-default transport and future injected integration', () => 
       method: 'GET', credentials: 'omit', cache: 'no-store', redirect: 'error', headers: { Accept: 'application/json' } }));
     api.clear(); await api.load('tu_vi'); expect(fetcher).toHaveBeenCalledTimes(2);
   });
-  it.each([[403, 'withheld'], [404, 'not_found'], [500, 'error']])('maps HTTP %s without reading or caching body', async (status, expected) => {
+  it.each([[403, 'withheld'], [404, 'not_found'], [500, 'server_error']])('maps HTTP %s without reading or caching body', async (status, expected) => {
     const text = vi.fn(async () => JSON.stringify(released()));
     const fetcher = vi.fn(async () => ({ ok: false, status, text })); const api = client(fetcher);
     expect(await api.load('tu_vi')).toEqual({ status: expected });
     await api.load('tu_vi'); expect(fetcher).toHaveBeenCalledTimes(2); expect(text).not.toHaveBeenCalled();
   });
   it('does not cache an unreleased 200 response', async () => {
-    const fetcher = vi.fn(async () => response({ ...released(), publication: { state: 'withheld' } }));
+    const fetcher = vi.fn(async () => response({ ...released(), publication: { state: 'withheld', audience: 'public' } }));
     const api = client(fetcher); expect(await api.load('tu_vi')).toEqual({ status: 'withheld' });
     await api.load('tu_vi'); expect(fetcher).toHaveBeenCalledTimes(2);
   });
   it('fails closed if endpoint configuration throws', async () => {
     const fetcher = vi.fn();
     const api = createStarKnowledgeClient({ fetcher, endpointForStar: () => { throw new Error('PRIVATE'); } });
-    expect(await api.load('tu_vi')).toEqual({ status: 'error' });
+    expect(await api.load('tu_vi')).toEqual({ status: 'invalid_response' });
     expect(fetcher).not.toHaveBeenCalled();
   });
   it.each(['/api/meanings/star/TửVi', '/API/MEANINGS/v2/star/tu_vi', '/api/%6deanings/star/tu_vi',
     'javascript:alert(1)', '/fixture-public-star/tu_vi?birth=PRIVATE', 'https://user:pass@example.org/star', '/bad%zz'])('rejects unsafe endpoint %s', async endpoint => {
     const fetcher = vi.fn(); const api = createStarKnowledgeClient({ fetcher, endpointForStar: () => endpoint });
-    expect(await api.load('tu_vi')).toEqual({ status: 'error' }); expect(fetcher).not.toHaveBeenCalled();
+    expect(await api.load('tu_vi')).toEqual({ status: 'invalid_response' }); expect(fetcher).not.toHaveBeenCalled();
   });
   it('distinguishes network failure, malformed JSON and oversized responses', async () => {
     expect(await client(async () => { throw new TypeError('PRIVATE'); }).load('tu_vi')).toEqual({ status: 'network_failure' });
-    expect(await client(async () => ({ ok: true, status: 200, text: async () => 'PRIVATE' })).load('tu_vi')).toEqual({ status: 'error' });
-    expect(await client(async () => ({ ok: true, status: 200, text: async () => 'x'.repeat(65537) })).load('tu_vi')).toEqual({ status: 'error' });
-    expect(await client(async () => ({ ok: true, status: 200, headers: { get: () => '65537' } })).load('tu_vi')).toEqual({ status: 'error' });
+    expect(await client(async () => ({ ok: true, status: 200, text: async () => 'PRIVATE' })).load('tu_vi')).toEqual({ status: 'invalid_response' });
+    expect(await client(async () => ({ ok: true, status: 200, text: async () => 'x'.repeat(65537) })).load('tu_vi')).toEqual({ status: 'invalid_response' });
+    expect(await client(async () => ({ ok: true, status: 200, headers: { get: () => '65537' } })).load('tu_vi')).toEqual({ status: 'invalid_response' });
   });
   it('honors cancellation before and during the request without caching a late success', async () => {
     const controller = new AbortController(); controller.abort();
@@ -129,7 +129,7 @@ describe('disabled-by-default transport and future injected integration', () => 
     vi.useFakeTimers();
     const api = client((_, { signal }) => new Promise((resolve, reject) => signal.addEventListener('abort', () => reject(new DOMException('', 'AbortError')))));
     const pending = api.load('tu_vi'); await vi.advanceTimersByTimeAsync(8000);
-    expect(await pending).toEqual({ status: 'error' });
+    expect(await pending).toEqual({ status: 'network_failure' });
   });
   it('reads streamed JSON with a byte bound and cancels oversized streams', async () => {
     const bytes = new TextEncoder().encode(JSON.stringify(released()));
@@ -137,6 +137,6 @@ describe('disabled-by-default transport and future injected integration', () => 
     const api = client(async () => ({ ok: true, status: 200, body: { getReader: () => reader } }));
     expect((await api.load('tu_vi')).status).toBe('available'); expect(reader.releaseLock).toHaveBeenCalled();
     reader.read.mockResolvedValueOnce({ done: false, value: new Uint8Array(65537) });
-    api.clear(); expect(await api.load('tu_vi')).toEqual({ status: 'error' }); expect(reader.cancel).toHaveBeenCalled();
+    api.clear(); expect(await api.load('tu_vi')).toEqual({ status: 'invalid_response' }); expect(reader.cancel).toHaveBeenCalled();
   });
 });

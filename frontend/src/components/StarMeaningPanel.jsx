@@ -5,12 +5,16 @@ import './StarMeaningPanel.css';
 
 const STATUS_TEXT = Object.freeze({
   loading: 'Đang tải thông tin sao…',
-  withheld: 'Nội dung luận giải chưa được phát hành.',
+  withheld: 'Nội dung ý nghĩa sao này chưa được phát hành.',
   not_found: 'Chưa có thông tin cho sao này.',
   unsupported: 'Thư viện ý nghĩa tổng quan chưa hỗ trợ sao này.',
-  error: 'Không thể tải thông tin sao. Vui lòng thử lại.',
+  invalid_response: 'Thông tin sao hiện chưa khả dụng.',
+  server_error: 'Máy chủ chưa thể tải thông tin sao. Vui lòng thử lại sau.',
+  rate_limited: 'Bạn đang tải thông tin quá nhanh. Vui lòng đợi một lát rồi thử lại.',
   network_failure: 'Chưa kết nối được máy chủ. Vui lòng kiểm tra kết nối rồi thử lại.'
 });
+
+const FACT_LABELS = Object.freeze({ element: 'Ngũ hành', dipper: 'Nam/Bắc đẩu', transformation: 'Hóa khí', governs: 'Cung chủ' });
 
 // The API adapter is the publication boundary. This final presentation guard
 // rejects empty/malformed records and a record belonging to a different star.
@@ -19,7 +23,12 @@ function readableRecord(record, star) {
     && typeof record.starId === 'string' && record.starId.length > 0
     && (star.starId ? record.starId === star.starId : record.displayName === star.name)
     && Array.isArray(record.paragraphs) && record.paragraphs.length > 0 && record.paragraphs.length <= 30
-    && record.paragraphs.every(paragraph => typeof paragraph === 'string' && paragraph.trim().length > 0 && paragraph.length <= 10000);
+    && record.paragraphs.every(paragraph => typeof paragraph === 'string' && paragraph.trim().length > 0 && paragraph.length <= 10000)
+    && (record.facts === undefined || (Array.isArray(record.facts) && record.facts.length <= 4
+      && record.facts.every(fact => fact && typeof fact.key === 'string' && Object.hasOwn(FACT_LABELS, fact.key)
+        && fact.label === FACT_LABELS[fact.key] && typeof fact.value === 'string'
+        && fact.value.trim().length > 0 && fact.value.length <= 1000
+        && typeof fact.disputed === 'boolean')));
 }
 
 /** Public structural context plus a normalized, explicitly released knowledge result. */
@@ -30,9 +39,11 @@ export default function StarMeaningPanel({ star, palace, formations = [], knowle
   if (!star || !palace) return null;
 
   const available = knowledge?.status === 'available' && readableRecord(knowledge.record, star);
-  const status = available ? 'available' : knowledge?.status === 'available' ? 'error'
-    : Object.hasOwn(STATUS_TEXT, knowledge?.status ?? '') ? knowledge.status : 'withheld';
-  const retryable = status === 'error' || status === 'network_failure';
+  const status = available ? 'available' : knowledge?.status === 'available' ? 'invalid_response'
+    : Object.hasOwn(STATUS_TEXT, knowledge?.status ?? '') ? knowledge.status
+      : knowledge?.status === undefined ? 'withheld' : 'invalid_response';
+  const retryable = ['network_failure', 'server_error', 'rate_limited'].includes(status);
+  const facts = available ? (knowledge.record.facts || []).filter(fact => fact.key !== 'element' || !star.element) : [];
   const related = formations.filter(formation => formationMatchesSelection(formation, { palaceId: palace.id, star }));
   const classification = CATEGORY_LABELS[star.category] || (star.list === 'major' ? 'Chính tinh' : 'Chưa có phân loại');
   const carriedHoa = (palace.stars || []).filter(item => item.tuHoa?.samePalace && (star.starId && item.tuHoa.sourceStarId
@@ -65,6 +76,13 @@ export default function StarMeaningPanel({ star, palace, formations = [], knowle
       {available ? <div className="star-meaning-prose">
         <p className="star-meaning-note">Kiến thức chung về sao theo truyền thống, không phải nhận định về người có lá số này.</p>
         {knowledge.record.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+        {available && star.element && knowledge.record.facts?.some(fact => fact.key === 'element' && fact.disputed) &&
+          <p className="star-meaning-note">Ngũ hành: Có cách giải thích khác nhau giữa các nguồn</p>}
+        {facts.length > 0 && <dl className="star-meaning-facts" aria-label="Thuộc tính kiến thức tổng quan">
+          {facts.map(fact => <div key={fact.key}><dt>{fact.label}</dt><dd>{fact.value}
+            {fact.disputed && <p className="star-meaning-note">Có cách giải thích khác nhau giữa các nguồn</p>}
+          </dd></div>)}
+        </dl>}
       </div> : <p role={retryable ? 'alert' : 'status'}>{STATUS_TEXT[status]}</p>}
       {retryable && onRetry && <button type="button" onClick={() => {
         // The retry button disappears during loading. Keep focus on a stable
