@@ -39,12 +39,6 @@ const VERDICT_NOTE = 'boardVerdict and confidence are copied from the pilot spec
  * may be corrected; the trees are never changed. Each fix names the J2 lines whose locators become the evidence.
  */
 export const QUALIFIER_FIXES = Object.freeze({
-    'CSI-v1-thien_phu-menh-12': Object.freeze({ qualifier: 'malefic', from: 'NOT_STATED', status: 'ENCODED', evidenceLines: [246, 237],
-        why: 'The condition is the malefic case (tam_hop leaves on Kình Dương, Đà La, Hỏa Tinh, Linh Tinh); spec qualifierNotes.malefic = "CONDITION (the candidate is the malefic branch)"; QUALIFIERS malefic J2:246 clause 0 and J2:237 clause 11. The draft said NOT_STATED, unlike its siblings.' }),
-    'CSI-v1-thien_phu-menh-13': Object.freeze({ qualifier: 'malefic', from: 'NOT_APPLICABLE', status: 'ENCODED', evidenceLines: [246],
-        why: 'The condition is the malefic case (Địa Không or Địa Kiếp in Mệnh); spec qualifierNotes.malefic = "CONDITION (the candidate is the malefic branch)"; QUALIFIERS malefic J2:246 clause 2.' }),
-    'CSI-v1-tu_vi-menh-16': Object.freeze({ qualifier: 'malefic', from: 'NOT_APPLICABLE', status: 'ENCODED', evidenceLines: [137],
-        why: 'The condition is the malefic case (Kình Dương, Đà La, Hỏa Tinh or Linh Tinh in Mệnh); spec qualifierNotes.malefic = "CONDITION (the candidate is the malefic branch)"; QUALIFIERS malefic J2:137 clause 2.' })
 });
 
 /**
@@ -61,15 +55,9 @@ export const QUALIFIER_NOTES = Object.freeze({
     'CSI-v1-thien_phu-menh-03|malefic': note('NOT_FAVOURABLE', 'Unfavourable (有始無終). The four sát of J2:237 clause 11 are candidate thien_phu-menh-12; J2:246 and J2:249 are verses of other readings.'),
     'CSI-v1-tu_vi-menh-02|malefic': note('NOT_FAVOURABLE', 'Unfavourable (不耐久, J2:128). The cell names malefics only at J2:127 clauses 7 and 14, J2:137, J2:139 and J2:142.'),
     'CSI-v1-tu_vi-menh-11|malefic': note('NOT_FAVOURABLE', 'Unfavourable (胥吏, J2:127). J2:127 clauses 7 and 14 name the malefics; they are applied as counter-conditions to the favourable Tử Vi Mệnh entries (EX-4).'),
-    'CSI-v1-tu_vi-menh-19|malefic': note('NOT_FAVOURABLE', 'Unfavourable (為臣失義, J2:138). J2:138 names no malefic.'),
-    'CSI-v1-thien_phu-menh-12|birth_stem': note('SAME_LINE_OTHER_CLAUSE', 'J2:237 attaches stems to its branch-grade sentences (candidates thien_phu-menh-01 to -03); the four-sát clause (J2:237 clause 11, J2:246) names no stem.'),
-    'CSI-v1-thien_phu-menh-13|birth_stem': note('OTHER_CLAUSE', 'J2:246 (Địa Không / Địa Kiếp verse) names no stem; the stems are on J2:237 and the branch lines J2:238 to J2:242.'),
     'CSI-v1-tu_vi-menh-10|birth_stem': note('OTHER_CLAUSE', 'J2:127 (Lộc Tồn clause) names no stem; the stems are on the branch lines J2:128 to J2:134.'),
     'CSI-v1-tu_vi-menh-11|birth_stem': note('OTHER_CLAUSE', 'J2:127 (胥吏 clause) names no stem; the stems are on the branch lines J2:128 to J2:134 (the Sửu/Mùi grade is candidate tu_vi-menh-09, AG-19).'),
-    'CSI-v1-tu_vi-menh-16|birth_stem': note('OTHER_CLAUSE', 'J2:137 (four-sát verse) names no stem; the stems are on the branch lines J2:128 to J2:134.'),
     'CSI-v1-tu_vi-menh-18|birth_stem': note('OTHER_CLAUSE', 'J2:138 (verse) names no stem; the stems are on the branch lines J2:128 to J2:134.'),
-    'CSI-v1-tu_vi-menh-19|birth_stem': note('OTHER_CLAUSE', 'J2:138 (verse) names no stem; the stems are on the branch lines J2:128 to J2:134.'),
-    'CSI-v1-tu_vi-menh-22|birth_stem': note('OTHER_CLAUSE', 'The Hỏa Tinh clause of the Tham Lang line J2:274 names no stem; its stem sentence (Ất, Tân, Kỷ) is candidate tu_vi-menh-21. The Tử Vi stems are on J2:128 to J2:134.'),
     'CSI-v1-tu_vi-menh-23|birth_stem': note('OTHER_CLAUSE', 'The Thiên Tướng line J2:316 names no stem; the Tử Vi stems are on the branch lines J2:128 to J2:134.')
 });
 
