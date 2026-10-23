@@ -5,7 +5,7 @@ import TuViChart from './TuViChart';
 import StarMeaningDisclosure from './StarMeaningDisclosure';
 import { createStarKnowledgeClient } from '../tuvi/starKnowledge';
 
-// Synthetic chart and proposed-contract content; not a domain or publication oracle.
+// Synthetic chart and public-contract content; not a domain or publication oracle.
 const boxes = Object.fromEntries(Array.from({ length: 12 }, (_, index) => [index + 1, {
   cungName: index === 0 ? 'MỆNH' : `CUNG ${index + 1}`, chiName: `Chi ${index + 1}`,
   majorStars: index === 0 ? ['Tử Vi (M)'] : [], goodStars: [], badStars: []
@@ -26,7 +26,10 @@ beforeEach(() => {
     showModal: { configurable: true, value() { this.setAttribute('open', ''); this.querySelector('button')?.focus(); } },
     close: { configurable: true, value() { this.removeAttribute('open'); } }
   });
-  vi.stubGlobal('fetch', vi.fn(() => { throw new Error('No production knowledge request is allowed'); }));
+  vi.stubGlobal('fetch', vi.fn(async url => {
+    if (!url.endsWith('/api/stars/tu_vi')) throw new Error(`Unexpected endpoint ${url}`);
+    return response({ schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi', scope: 'general', publication: { state: 'withheld', audience: 'public' } });
+  }));
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
@@ -49,7 +52,8 @@ it('opens from a chart star while preserving selected star, formation and indepe
   expect(action).toHaveFocus();
   expect(screen.getByRole('dialog')).toBeVisible();
   expect(view.container.querySelector('[data-position="7"]')).toHaveClass('is-time-focused');
-  expect(fetch).not.toHaveBeenCalled();
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(fetch.mock.calls[0][0]).toMatch(/\/api\/stars\/tu_vi$/);
 });
 
 it('uses existing search and consumes Escape locally before closing palace details', async () => {
@@ -82,7 +86,8 @@ it('opens inline in continuous reading without a second dialog and closes stale 
   await user.selectOptions(screen.getByRole('combobox', { name: 'Cung đang xem' }), '2');
   expect(screen.queryByRole('region', { name: 'Ý nghĩa sao Tử Vi' })).toBeNull();
   expect(view.container.querySelector('.chart-mode-reading')).not.toBeNull();
-  expect(fetch).not.toHaveBeenCalled();
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(fetch.mock.calls[0][0]).toMatch(/\/api\/stars\/tu_vi$/);
 });
 
 it('renders only validated released paragraphs and reuses their view-local cache after closing', async () => {
@@ -165,7 +170,8 @@ it('opens knowledge directly from the chart-scoped directory without clearing fo
   expect(source).toHaveFocus();
   expect(view.container.querySelector('[data-position="7"]')).toHaveClass('is-time-focused');
   expect(onClearTimeFocus).not.toHaveBeenCalled();
-  expect(fetch).not.toHaveBeenCalled();
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(fetch.mock.calls[0][0]).toMatch(/\/api\/stars\/tu_vi$/);
 });
 
 it('uses the same direct knowledge action inline and discards it when changing charts', async () => {

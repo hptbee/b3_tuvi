@@ -22,3 +22,5 @@ Run `npm run lint`, `npm run test:ci` and `npm run build` for the frontend CI sc
 ## Historical reports
 
 Completed frontend [V4](../docs/archive/sprints/frontend/FRONTEND_V4_REPORT.md), [V5](../docs/archive/sprints/frontend/FRONTEND_V5_REPORT.md), [V6](../docs/archive/sprints/frontend/FRONTEND_V6_REPORT.md) and [Calendar V4](../docs/archive/sprints/frontend/FRONTEND_CALENDAR_V4_REPORT.md) reports are archived with original evidence. [Star Meaning](STAR_MEANING_UI_V1_REPORT.md), [Star Explorer](STAR_KNOWLEDGE_EXPLORER_V2_REPORT.md) and [API integration](STAR_KNOWLEDGE_API_INTEGRATION_V1_REPORT.md) remain at stable paths for handoff consumers; their dated results are historical.
+
+[Star Knowledge V3 HTTP integration report](../docs/archive/sprints/frontend/STAR_KNOWLEDGE_V3_REPORT.md) records the real endpoint wiring, isolated HTTP/browser checks and independent review. Publication remains server-controlled.
