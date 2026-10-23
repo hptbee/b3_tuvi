@@ -66,16 +66,13 @@ it('supports the maximum paragraph count without collapsing adjacent paragraphs 
   expect(general.querySelectorAll('.star-meaning-prose > p')).toHaveLength(25); // disclaimer + 24 content paragraphs
 });
 
-it('rejects a paragraph beyond the bound before any text reaches the panel, while keeping retry keyboard-operable', async () => {
+it('rejects oversized prose before rendering and does not offer an ineffective retry', async () => {
   const knowledge = await load([`${paragraph(0)}x`]);
-  expect(knowledge).toEqual({ status: 'error' });
+  expect(knowledge).toEqual({ status: 'invalid_response' });
   const onRetry = vi.fn();
   render(<StarMeaningPanel star={star} palace={palace} knowledge={knowledge} onRetry={onRetry} />);
   expect(document.body).not.toHaveTextContent('Đoạn mẫu kiểm thử 1.');
-  expect(screen.getByRole('alert')).toHaveTextContent(/Không thể tải/);
-  const retry = screen.getByRole('button', { name: 'Thử lại thông tin sao' });
-  retry.focus();
-  await userEvent.setup().keyboard('{Enter}');
-  expect(onRetry).toHaveBeenCalledOnce();
-  expect(screen.getByRole('heading', { name: 'Ý nghĩa sao Tử Vi' })).toHaveFocus();
+  expect(screen.getByRole('status')).toHaveTextContent('Thông tin sao hiện chưa khả dụng.');
+  expect(screen.queryByRole('button', { name: 'Thử lại thông tin sao' })).not.toBeInTheDocument();
+  expect(onRetry).not.toHaveBeenCalled();
 });

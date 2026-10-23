@@ -24,11 +24,11 @@ describe('PROPOSED contract transport → normalization → public panel', () =>
   it.each([
     ['released general', {}, 'available', null],
     ['withheld carrying poisoned prose', { publication: { state: 'withheld', audience: 'public' }, content: { paragraphs: [privateMarker] } }, 'withheld', /chưa được phát hành/],
-    ['unsupported carrying poisoned prose', { publication: { state: 'unsupported' }, content: { paragraphs: [privateMarker] } }, 'unsupported', /chưa hỗ trợ sao này/],
-    ['missing carrying poisoned prose', { publication: { state: 'not_found' }, content: { paragraphs: [privateMarker] } }, 'not_found', /Chưa có thông tin/],
-    ['legacy approval spoof', { publication: { approved: true }, approved: true }, 'error', /Không thể tải/],
-    ['wrong identity', { starId: 'thien_co', displayName: 'Thiên Cơ' }, 'error', /Không thể tải/],
-    ['personalized masquerading as general', { scope: 'personalized' }, 'error', /Không thể tải/]
+    ['unsupported carrying poisoned prose', { publication: { state: 'unsupported', audience: 'public' }, content: { paragraphs: [privateMarker] } }, 'unsupported', /chưa hỗ trợ sao này/],
+    ['missing carrying poisoned prose', { publication: { state: 'not_found', audience: 'public' }, content: { paragraphs: [privateMarker] } }, 'not_found', /Chưa có thông tin/],
+    ['legacy approval spoof', { publication: { approved: true }, approved: true }, 'invalid_response', /Thông tin sao hiện chưa khả dụng/],
+    ['wrong identity', { starId: 'thien_co', displayName: 'Thiên Cơ' }, 'invalid_response', /Thông tin sao hiện chưa khả dụng/],
+    ['personalized masquerading as general', { scope: 'personalized' }, 'invalid_response', /Thông tin sao hiện chưa khả dụng/]
   ])('%s keeps structural facts but only exposes explicitly released general paragraphs', async (_, patch, expected, message) => {
     const fetcher = vi.fn(async () => response(envelope(patch)));
     const client = createStarKnowledgeClient({ fetcher, endpointForStar: id => `/synthetic-proposed-contract/${id}` });
@@ -45,7 +45,7 @@ describe('PROPOSED contract transport → normalization → public panel', () =>
       paragraphs.forEach(text => expect(within(general).getByText(text)).toBeVisible());
       expect(general).toHaveTextContent(/không phải nhận định về người có lá số này/);
     } else {
-      expect(within(general).getByRole(expected === 'error' ? 'alert' : 'status')).toHaveTextContent(message);
+      expect(within(general).getByRole('status')).toHaveTextContent(message);
       paragraphs.forEach(text => expect(document.body).not.toHaveTextContent(text));
       expect(knowledge).not.toHaveProperty('record');
     }

@@ -9,22 +9,31 @@ export default function useStarKnowledge(star, enabled, suppliedClient) {
   const identity = mapPublicStarIdentity(star);
   const starId = identity?.starId;
   const [attempt, setAttempt] = useState(0);
+  const [context, setContext] = useState(() => ({ client, starId, enabled, attempt }));
   const [result, setResult] = useState(null);
+  // A new selection/opening/client is a new request even when a previous visit
+  // used the same star ID. Reset during render so old text cannot flash before
+  // effect cleanup. Only the client may reuse a validated released cache entry.
+  if (context.client !== client || context.starId !== starId
+    || context.enabled !== enabled || context.attempt !== attempt) {
+    setContext({ client, starId, enabled, attempt });
+  }
   useEffect(() => {
-    if (!enabled || !starId) return undefined;
+    if (!context.enabled || !context.starId) return undefined;
     const controller = new AbortController();
     Promise.resolve().then(() => {
-      if (!controller.signal.aborted) return client.load(starId, { signal: controller.signal });
+      if (!controller.signal.aborted) return context.client.load(context.starId, { signal: controller.signal });
       return null;
     })
       .then(knowledge => {
-        if (!controller.signal.aborted) setResult({ starId, attempt, knowledge });
+        if (!controller.signal.aborted) setResult({ context, knowledge });
       }).catch(() => {
-        if (!controller.signal.aborted) setResult({ starId, attempt, knowledge: { status: 'network_failure' } });
+        if (!controller.signal.aborted) setResult({ context, knowledge: { status: 'network_failure' } });
       });
     return () => controller.abort();
-  }, [client, starId, enabled, attempt]);
+  }, [context]);
   const knowledge = !starId ? { status: 'unsupported' }
-    : result?.starId === starId && result.attempt === attempt ? result.knowledge : { status: 'loading' };
+    : enabled && result?.context === context && context.client === client
+      && context.starId === starId && context.enabled === enabled && context.attempt === attempt ? result.knowledge : { status: 'loading' };
   return { knowledge, retry: () => setAttempt(value => value + 1) };
 }

@@ -40,7 +40,7 @@ it('opens from a chart star while preserving selected star, formation and indepe
   const action = screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true });
   await user.click(action);
   const panel = screen.getByRole('region', { name: 'Ý nghĩa sao Tử Vi' });
-  expect(await within(panel).findByText('Nội dung luận giải chưa được phát hành.')).toBeVisible();
+  expect(await within(panel).findByText('Nội dung ý nghĩa sao này chưa được phát hành.')).toBeVisible();
   expect(panel.querySelector('h3')).toHaveFocus();
   expect(view.container.querySelector('.palace-box.is-selected')).toBe(selection);
   expect(selection).toHaveClass('is-formation');
@@ -111,7 +111,7 @@ it('keeps structural data visible through network failure, retry and forbidden p
   const retry = await screen.findByRole('button', { name: /Thử lại/ });
   expect(screen.getByText(/Miếu/)).toBeVisible();
   await user.click(retry);
-  expect(await screen.findByText('Nội dung luận giải chưa được phát hành.')).toBeVisible();
+  expect(await screen.findByText('Nội dung ý nghĩa sao này chưa được phát hành.')).toBeVisible();
   expect(document.body.textContent).not.toMatch(/PRIVATE_NETWORK|PRIVATE_UNRELEASED/);
 });
 
@@ -155,7 +155,7 @@ it('opens knowledge directly from the chart-scoped directory without clearing fo
   await user.click(source);
   const panel = screen.getByRole('region', { name: 'Ý nghĩa sao Tử Vi' });
   expect(panel.querySelector('h3')).toHaveFocus();
-  expect(await within(panel).findByText('Nội dung luận giải chưa được phát hành.')).toBeVisible();
+  expect(await within(panel).findByText('Nội dung ý nghĩa sao này chưa được phát hành.')).toBeVisible();
   expect(view.container.querySelector('[data-position="1"]')).toHaveClass('is-selected', 'is-formation');
   expect(view.container.querySelector('[data-position="7"]')).toHaveClass('is-time-focused');
   expect(onClearTimeFocus).not.toHaveBeenCalled();
