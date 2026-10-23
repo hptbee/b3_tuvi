@@ -322,6 +322,9 @@ test('isolation: unreachable from server.js and app.js; no production module ref
         for (const f of reachableFiles(file)) assert.ok(!MARK.test(f), `${f} is reachable from ${name}`);
     }
     const allowed = new Set([path.join(BACKEND, 'src', 'knowledge', 'semantics', 'candidateProfile.js'), path.join(BACKEND, 'scripts', 'domainCandidateReport.mjs'),
+        // The contextual star profile runs on the shared core (CANDIDATE_CORE) and lists the domain profile as a resolver
+        // source. It is itself unreachable from every runtime entry (guard in contextualResolver.test.mjs).
+        path.join(BACKEND, 'src', 'knowledge', 'semantics', 'contextualProfile.js'),
         // The test runner registers test files by name; it is not runtime code.
         path.join(BACKEND, 'scripts', 'runTests.mjs')]);
     for (const f of [...scan(path.join(BACKEND, 'src')), ...scan(path.join(BACKEND, 'scripts')), path.join(BACKEND, 'server.js')].filter((x) => /\.(m?js)$/.test(x))) {
