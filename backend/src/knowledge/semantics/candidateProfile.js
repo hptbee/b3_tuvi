@@ -10,6 +10,10 @@
 // unless the caller passes an own enumerable data property `enabled: true`. No module state is written; inputs are
 // never mutated. Output holds entry ids, candidate ids, palace ids, results and reason codes only: no locator,
 // wording, birth input or chart payload.
+//
+// The validation and evaluation machinery is exported as CANDIDATE_CORE so that a second internal profile kind
+// (the contextual star profile, spec L_CONTEXTUAL_RESOLVER.md) runs on the same strict, fail-closed code instead of a copy. This
+// profile's own behaviour, output and report are unchanged by that generalisation.
 import { types } from 'node:util';
 import committedProfile from './profiles/b3-domain-candidates.v1.json' with { type: 'json' };
 import { getStarById } from '../../engine/starCatalog.js';
@@ -77,13 +81,23 @@ function snapshot(value) {
  * Condition grammar: and/or/not over the Semantic Engine leaves and host_stars. Logic nodes and bounds are checked
  * here; every other leaf is validated by the engine's own contract (known function palace, catalog star ids).
  * `unresolved` placeholders are allowed (they evaluate UNRESOLVED, i.e. fail closed); unknown operators are not.
+ *
+ * `leaves` (shared core, see CANDIDATE_CORE): an optional Map op -> validator(node) => boolean for resolver leaves
+ * that a profile kind registers through ctx.resolvers (condition.js core unchanged). The domain profile passes none,
+ * so its grammar is exactly the one above. A registered op is accepted only when its validator returns true.
  */
-function treeProblems(root) {
+function treeProblems(root, leaves = null) {
     const problems = [];
     let nodes = 0;
     const visit = (n, at, depth) => {
         if (++nodes > LIMITS.nodes || depth > LIMITS.depth) { problems.push(`${at}: TREE_LIMIT`); return; }
         if (!plain(n) || typeof n.op !== 'string') { problems.push(`${at}: MALFORMED_NODE`); return; }
+        if (leaves !== null && leaves.has(n.op)) {
+            let ok = false;
+            try { ok = leaves.get(n.op)(n) === true; } catch { ok = false; }
+            if (!ok) problems.push(`${at}: INVALID_LEAF`);
+            return;
+        }
         if (n.op === 'and' || n.op === 'or') {
             if (!exactKeys(n, ['op', 'items']) || !Array.isArray(n.items) || n.items.length < 1 || n.items.length > LIMITS.children) { problems.push(`${at}: MALFORMED_NODE`); return; }
             n.items.forEach((item, i) => visit(item, `${at}.items[${i}]`, depth + 1));
@@ -124,6 +138,14 @@ function locatorProblems(l, at) {
     return out;
 }
 
+function sensitivityProblems(s, at) {
+    if (!exactKeys(s, ['level', 'codes']) || !SENSITIVITY_LEVELS.includes(s.level) || !Array.isArray(s.codes) || s.codes.length < 1 || s.codes.length > 8
+        || !s.codes.every((c) => typeof c === 'string' && SENSITIVITY_CODE.test(c)) || new Set(s.codes).size !== s.codes.length) {
+        return [`${at}: sensitivity must be {level: LOW|MEDIUM|HIGH, codes: 1..8 unique UPPER_CASE codes}`];
+    }
+    return [];
+}
+
 function entryProblems(e, i, seen, retired) {
     const at = `entries[${i}]`;
     if (!exactKeys(e, ENTRY_KEYS)) return [`${at}: keys must be exactly ${ENTRY_KEYS.join(',')}`];
@@ -142,11 +164,7 @@ function entryProblems(e, i, seen, retired) {
     if (!BOARD_VERDICTS.includes(e.boardVerdict)) out.push(`${at}: boardVerdict must be one of ${BOARD_VERDICTS.join('|')}`);
     else if (NEVER_ENABLED_VERDICTS.includes(e.boardVerdict) && e.enabled !== false) out.push(`${at}: an entry with boardVerdict ${e.boardVerdict} can never be enabled`);
     if (!DECISION_CONDITIONS.includes(e.decisionCondition)) out.push(`${at}: decisionCondition must be ${DECISION_CONDITIONS.join('|')}`);
-    const s = e.sensitivity;
-    if (!exactKeys(s, ['level', 'codes']) || !SENSITIVITY_LEVELS.includes(s.level) || !Array.isArray(s.codes) || s.codes.length < 1 || s.codes.length > 8
-        || !s.codes.every((c) => typeof c === 'string' && SENSITIVITY_CODE.test(c)) || new Set(s.codes).size !== s.codes.length) {
-        out.push(`${at}: sensitivity must be {level: LOW|MEDIUM|HIGH, codes: 1..8 unique UPPER_CASE codes}`);
-    }
+    out.push(...sensitivityProblems(e.sensitivity, at));
     out.push(...treeProblems(e.condition).map((p) => `${at}.condition${p.slice(1)}`));
     if (e.exclusion !== null) out.push(...treeProblems(e.exclusion).map((p) => `${at}.exclusion${p.slice(1)}`));
     if (e.intensifier !== null) out.push(...treeProblems(e.intensifier).map((p) => `${at}.intensifier${p.slice(1)}`));
@@ -171,28 +189,44 @@ function entryProblems(e, i, seen, retired) {
  * plain-data copy (null when invalid). Any problem anywhere invalidates the whole profile.
  */
 export function validateCandidateProfile(raw) {
+    return validateProfileWith(DOMAIN_KIND, raw);
+}
+
+/**
+ * Shared core: whole-profile, fail-closed validation of one profile kind. A kind names its profile keys, identity,
+ * status, entry-id pattern and an entry validator `entryProblems(entry, index, seen, retired, profile)`; everything
+ * else (bounded snapshot, authority wording, retired ids, entry bound, deep freeze) is common. Extra profile keys
+ * beyond the common seven are checked by the kind's optional `profileProblems(profile)`.
+ */
+function validateProfileWith(kind, raw) {
     let p;
     try { p = snapshot(raw); } catch { return { ok: false, errors: ['profile must be bounded plain data (no accessors, Proxies, holes, symbols or cycles)'], profile: null }; }
-    if (!exactKeys(p, PROFILE_KEYS)) return { ok: false, errors: [`profile keys must be exactly ${PROFILE_KEYS.join(',')}`], profile: null };
+    if (!exactKeys(p, kind.profileKeys)) return { ok: false, errors: [`profile keys must be exactly ${kind.profileKeys.join(',')}`], profile: null };
     const errors = [];
-    if (p.profileId !== CANDIDATE_PROFILE_ID) errors.push(`profileId must be ${CANDIDATE_PROFILE_ID}`);
-    if (p.version !== CANDIDATE_PROFILE_VERSION) errors.push(`version must be ${CANDIDATE_PROFILE_VERSION}`);
-    if (p.status !== CANDIDATE_STATUS) errors.push(`status must be ${CANDIDATE_STATUS} (a candidate profile is never approved)`);
+    if (p.profileId !== kind.profileId) errors.push(`profileId must be ${kind.profileId}`);
+    if (p.version !== kind.version) errors.push(`version must be ${kind.version}`);
+    if (p.status !== kind.status) errors.push(`status must be ${kind.status} (a ${kind.noun} profile is never approved)`);
     if (!isStr(p.authority) || !p.authority.includes(AUTHORITY_MARKER) || !/not\b[^.]*\bapproval/i.test(p.authority) || !/publication or release grant/i.test(p.authority)) {
         errors.push(`authority must state ${AUTHORITY_MARKER}, that it is not an approval and that it is not a publication or release grant`);
     }
     if (!isStr(p.researchRef)) errors.push('researchRef required');
+    if (kind.profileProblems) errors.push(...kind.profileProblems(p));
     const retired = new Set();
-    if (!Array.isArray(p.retiredEntryIds) || p.retiredEntryIds.length > MAX_ENTRIES || !p.retiredEntryIds.every((id) => typeof id === 'string' && ENTRY_ID.test(id)) || new Set(p.retiredEntryIds).size !== p.retiredEntryIds.length) {
-        errors.push('retiredEntryIds must be a unique list of B3-DC-v1-nnn ids');
+    if (!Array.isArray(p.retiredEntryIds) || p.retiredEntryIds.length > MAX_ENTRIES || !p.retiredEntryIds.every((id) => typeof id === 'string' && kind.entryId.test(id)) || new Set(p.retiredEntryIds).size !== p.retiredEntryIds.length) {
+        errors.push(`retiredEntryIds must be a unique list of ${kind.entryIdLabel} ids`);
     } else p.retiredEntryIds.forEach((id) => retired.add(id));
     if (!Array.isArray(p.entries) || p.entries.length > MAX_ENTRIES) errors.push(`entries must be an array of 0..${MAX_ENTRIES}`);
     else {
         const seen = new Set();
-        p.entries.forEach((e, i) => errors.push(...entryProblems(e, i, seen, retired)));
+        p.entries.forEach((e, i) => errors.push(...kind.entryProblems(e, i, seen, retired, p)));
     }
     return errors.length ? { ok: false, errors, profile: null } : { ok: true, errors: [], profile: deepFreeze(p) };
 }
+
+const DOMAIN_KIND = Object.freeze({
+    profileKeys: PROFILE_KEYS, profileId: CANDIDATE_PROFILE_ID, version: CANDIDATE_PROFILE_VERSION, status: CANDIDATE_STATUS, noun: 'candidate',
+    entryId: ENTRY_ID, entryIdLabel: 'B3-DC-v1-nnn', entryProblems
+});
 
 /** Validates a committed profile and requires every entry to default to enabled false. Throws otherwise. */
 export function assertCommittedProfile(raw) {
@@ -216,25 +250,66 @@ export function withEnabledEntries(profile, entryIds) {
 
 const UNREADABLE = Symbol('unreadable');
 
-function evaluateEntry(entry, factsOf) {
-    const record = (result, reasons) => ({ entryId: entry.entryId, candidateId: entry.candidateId, palace: entry.palace, result, reasons: sortedUnique(reasons) });
-    if (entry.enabled !== true) return record('DISABLED', ['ENTRY_DISABLED']);
+const defaultEvaluate = (tree, facts) => evaluateSemanticCondition(tree, facts);
+
+/**
+ * Shared core: the fail-closed entry semantics (K §3) for any profile kind. `evaluate(tree, facts, part)` defaults to
+ * the plain Semantic Engine call; a kind that registers resolver leaves passes a wrapper that supplies ctx.resolvers.
+ * `entry.intensifier` is optional (a kind without that field never evaluates one). Returns
+ * { result, reasons (sorted, unique), parts: { condition, exclusion, intensifier } } where each part is the engine
+ * result object (or null when that part was not evaluated). Never throws for a valid entry.
+ */
+function evaluateCandidateEntry(entry, factsOf, evaluate = defaultEvaluate) {
+    const parts = { condition: null, exclusion: null, intensifier: null };
+    const done = (result, reasons) => ({ result, reasons: sortedUnique(reasons), parts });
+    if (entry.enabled !== true) return done('DISABLED', ['ENTRY_DISABLED']);
     const facts = factsOf();
-    if (facts === UNREADABLE) return record('UNRESOLVED', ['CHART_UNREADABLE', 'FAIL_CLOSED']);
-    const c = evaluateSemanticCondition(entry.condition, facts);
-    if (c.status === NO_MATCH) return record('NO_MATCH', ['CONDITION_NOT_MET']);
-    if (c.status !== MATCH) return record('UNRESOLVED', ['CONDITION_UNRESOLVED', ...c.reasons.map((r) => `CONDITION_${r}`), 'FAIL_CLOSED']);
+    if (facts === UNREADABLE) return done('UNRESOLVED', ['CHART_UNREADABLE', 'FAIL_CLOSED']);
+    const c = parts.condition = evaluate(entry.condition, facts, 'condition');
+    if (c.status === NO_MATCH) return done('NO_MATCH', ['CONDITION_NOT_MET']);
+    if (c.status !== MATCH) return done('UNRESOLVED', ['CONDITION_UNRESOLVED', ...c.reasons.map((r) => `CONDITION_${r}`), 'FAIL_CLOSED']);
+    const intensifier = Object.hasOwn(entry, 'intensifier') ? entry.intensifier : null;
     const matched = (reasons) => {
         // The optional intensifier is evaluated only on a MATCH; it adds a reason code and never changes the result.
-        const hit = entry.intensifier !== null && evaluateSemanticCondition(entry.intensifier, facts).status === MATCH;
-        return record('MATCH', hit ? [...reasons, 'INTENSIFIER_PRESENT'] : reasons);
+        const hit = intensifier !== null && (parts.intensifier = evaluate(intensifier, facts, 'intensifier')).status === MATCH;
+        return done('MATCH', hit ? [...reasons, 'INTENSIFIER_PRESENT'] : reasons);
     };
     if (entry.exclusion === null) return matched(['CONDITION_MET']);
-    const x = evaluateSemanticCondition(entry.exclusion, facts);
-    if (x.status === MATCH) return record('EXCLUDED', ['CONDITION_MET', 'EXCLUSION_MET']);
+    const x = parts.exclusion = evaluate(entry.exclusion, facts, 'exclusion');
+    if (x.status === MATCH) return done('EXCLUDED', ['CONDITION_MET', 'EXCLUSION_MET']);
     if (x.status === NO_MATCH) return matched(['CONDITION_MET', 'EXCLUSION_NOT_MET']);
-    return record('UNRESOLVED', ['CONDITION_MET', 'EXCLUSION_UNRESOLVED', ...x.reasons.map((r) => `EXCLUSION_${r}`), 'FAIL_CLOSED']);
+    return done('UNRESOLVED', ['CONDITION_MET', 'EXCLUSION_UNRESOLVED', ...x.reasons.map((r) => `EXCLUSION_${r}`), 'FAIL_CLOSED']);
 }
+
+function evaluateEntry(entry, factsOf) {
+    const { result, reasons } = evaluateCandidateEntry(entry, factsOf);
+    return { entryId: entry.entryId, candidateId: entry.candidateId, palace: entry.palace, result, reasons };
+}
+
+/**
+ * Lazy, fail-closed facts reader for one chart: factsForChart once; a Proxy or a throwing getter yields UNREADABLE
+ * (every enabled entry then becomes UNRESOLVED / CHART_UNREADABLE).
+ */
+function chartFactsReader(normalizedChart) {
+    let facts;
+    return () => {
+        if (facts === undefined) {
+            try { if (types.isProxy(normalizedChart)) throw new Error('proxy'); facts = factsForChart(normalizedChart); } catch { facts = UNREADABLE; }
+        }
+        return facts;
+    };
+}
+
+/**
+ * Shared, fail-closed candidate-profile machinery for other internal profile kinds (the contextual star profile,
+ * docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md). Generalised from this module rather than duplicated:
+ * the domain profile itself runs on exactly these functions. Frozen; holds functions and constants only.
+ */
+export const CANDIDATE_CORE = Object.freeze({
+    snapshot, deepFreeze, ownValue, exactKeys, isStr, sortedUnique,
+    treeProblems, locatorProblems, sensitivityProblems, validateProfileWith, evaluateCandidateEntry, chartFactsReader,
+    UNREADABLE, MAX_ENTRIES, MAX_LOCATORS, CONFIDENCE, AUTHORITY_MARKER, UNRESOLVED_BEHAVIOUR, BOARD_VERDICTS, NEVER_ENABLED_VERDICTS
+});
 
 /**
  * Evaluate the candidate profile on one normalized chart.
@@ -263,14 +338,8 @@ export function evaluateDomainCandidates(normalizedChart, options = {}) {
         enabled: true, gate: CANDIDATE_GATE, profileId: CANDIDATE_PROFILE_ID, version: CANDIDATE_PROFILE_VERSION, status: CANDIDATE_STATUS,
         authority: profile.authority, ok: errors.length === 0, errors, entries: [] };
     if (out.ok) {
-        let facts;
         // A Proxy or a throwing getter in the chart must not escape: every enabled entry becomes UNRESOLVED.
-        const factsOf = () => {
-            if (facts === undefined) {
-                try { if (types.isProxy(normalizedChart)) throw new Error('proxy'); facts = factsForChart(normalizedChart); } catch { facts = UNREADABLE; }
-            }
-            return facts;
-        };
+        const factsOf = chartFactsReader(normalizedChart);
         out.entries = profile.entries.map((e) => evaluateEntry(e, factsOf));
     }
     return deepFreeze(out);

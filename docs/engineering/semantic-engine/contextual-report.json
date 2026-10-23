@@ -1,0 +1,392 @@
+{
+  "schema": "contextual-report/v1",
+  "gate": "internal-contextual-resolver/v1",
+  "resolverVersion": "contextual-resolver/v1",
+  "note": "Internal engineering evidence on the fixed engineering cohort, not prevalence. Every profile entry is evaluated as if enabled; committed entries stay disabled and every candidate is WITHHELD. NO_MATCH excludes EXCLUDED (counted separately). Claims are read from the unchanged pipeline. Not a source approval, expert verification, owner decision or release. No birth input, chart payload, wording or locator is stored.",
+  "sources": {
+    "contextual": {
+      "profileId": "b3-contextual-stars",
+      "version": "v1",
+      "entries": 0
+    },
+    "claims": {
+      "count": 14
+    },
+    "domain": {
+      "profileId": "b3-domain-candidates",
+      "version": "v1",
+      "entries": 6
+    }
+  },
+  "cohort": {
+    "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+    "charts": 1152,
+    "inputSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630",
+    "applicabilityOutputSha256": "f6ba17c85af1dae369ca8beed70ed9e770e685e0cc33eefd786e2af026052ccb"
+  },
+  "defaultTotals": {
+    "chartsWithAnyClaim": 647,
+    "claimHits": 770
+  },
+  "chartsWithAnyMatch": 665,
+  "candidates": [
+    {
+      "id": "interp-quanshu-dien-trach-thien-co-host",
+      "source": "CLAIM",
+      "palace": "dien_trach",
+      "starIds": [
+        "thien_co"
+      ],
+      "committedEnabled": true,
+      "counts": {
+        "MATCH": 92,
+        "NO_MATCH": 1060,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "interp-quanshu-huynh-de-tu-vi-host",
+      "source": "CLAIM",
+      "palace": "huynh_de",
+      "starIds": [
+        "tu_vi"
+      ],
+      "committedEnabled": true,
+      "counts": {
+        "MATCH": 88,
+        "NO_MATCH": 1064,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "interp-quanshu-no-boc-thien-luong-host",
+      "source": "CLAIM",
+      "palace": "no_boc",
+      "starIds": [
+        "thien_luong"
+      ],
+      "committedEnabled": true,
+      "counts": {
+        "MATCH": 92,
+        "NO_MATCH": 1060,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "interp-quanshu-phu-the-thien-luong-host",
+      "source": "CLAIM",
+      "palace": "phu_the",
+      "starIds": [
+        "thien_luong"
+      ],
+      "committedEnabled": true,
+      "counts": {
+        "MATCH": 96,
+        "NO_MATCH": 1056,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "interp-quanshu-phu-the-thien-tuong-host",
+      "source": "CLAIM",
+      "palace": "phu_the",
+      "starIds": [
+        "thien_tuong"
+      ],
+      "committedEnabled": true,
+      "counts": {
+        "MATCH": 114,
+        "NO_MATCH": 1038,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "interp-quanshu-phuc-co-cu-host",
+      "source": "CLAIM",
+      "palace": "phuc_duc",
+      "starIds": [
+        "cu_mon",
+        "thien_co"
+      ],
+      "committedEnabled": true,
+      "counts": {
+        "MATCH": 18,
+        "NO_MATCH": 1134,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "interp-quanshu-phuc-duc-dong-luong-host",
+      "source": "CLAIM",
+      "palace": "phuc_duc",
+      "starIds": [
+        "thien_dong",
+        "thien_luong"
+      ],
+      "committedEnabled": true,
+      "counts": {
+        "MATCH": 20,
+        "NO_MATCH": 1132,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "interp-quanshu-quan-co-cu-mao-host",
+      "source": "CLAIM",
+      "palace": "quan_loc",
+      "starIds": [
+        "cu_mon",
+        "thien_co"
+      ],
+      "committedEnabled": true,
+      "counts": {
+        "MATCH": 18,
+        "NO_MATCH": 1134,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "interp-quanshu-quan-loc-co-cu-dau-host",
+      "source": "CLAIM",
+      "palace": "quan_loc",
+      "starIds": [
+        "cu_mon",
+        "thien_co"
+      ],
+      "committedEnabled": true,
+      "counts": {
+        "MATCH": 4,
+        "NO_MATCH": 1148,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "source": "CLAIM",
+      "palace": "tai_bach",
+      "starIds": [
+        "tu_vi"
+      ],
+      "committedEnabled": true,
+      "counts": {
+        "MATCH": 22,
+        "NO_MATCH": 1130,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "interp-quanshu-tai-tuvi-pha-quan-host",
+      "source": "CLAIM",
+      "palace": "tai_bach",
+      "starIds": [
+        "pha_quan",
+        "tu_vi"
+      ],
+      "committedEnabled": true,
+      "counts": {
+        "MATCH": 10,
+        "NO_MATCH": 1142,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "interp-quanshu-thien-di-cu-mon-host",
+      "source": "CLAIM",
+      "palace": "thien_di",
+      "starIds": [
+        "cu_mon"
+      ],
+      "committedEnabled": true,
+      "counts": {
+        "MATCH": 98,
+        "NO_MATCH": 1054,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "interp-quanshu-thien-di-thien-luong-host",
+      "source": "CLAIM",
+      "palace": "thien_di",
+      "starIds": [
+        "thien_luong"
+      ],
+      "committedEnabled": true,
+      "counts": {
+        "MATCH": 96,
+        "NO_MATCH": 1056,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "interp-tu-phu-dong-cung-giap-menh",
+      "source": "CLAIM",
+      "palace": "menh",
+      "starIds": [
+        "thien_phu",
+        "tu_vi"
+      ],
+      "committedEnabled": true,
+      "counts": {
+        "MATCH": 2,
+        "NO_MATCH": 1150,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "B3-DC-v1-001",
+      "source": "DOMAIN_CANDIDATE",
+      "palace": "tai_bach",
+      "starIds": [
+        "liem_trinh"
+      ],
+      "committedEnabled": false,
+      "counts": {
+        "MATCH": 4,
+        "NO_MATCH": 1130,
+        "EXCLUDED": 12,
+        "UNRESOLVED": 6
+      },
+      "unresolvedRequirements": {
+        "BRIGHTNESS_PLACEHOLDER": 6,
+        "TU_HOA_PLACEHOLDER": 6
+      }
+    },
+    {
+      "id": "B3-DC-v1-002",
+      "source": "DOMAIN_CANDIDATE",
+      "palace": "tai_bach",
+      "starIds": [
+        "pha_quan"
+      ],
+      "committedEnabled": false,
+      "counts": {
+        "MATCH": 5,
+        "NO_MATCH": 1140,
+        "EXCLUDED": 1,
+        "UNRESOLVED": 6
+      },
+      "unresolvedRequirements": {
+        "BRIGHTNESS_PLACEHOLDER": 6,
+        "TU_HOA_PLACEHOLDER": 6
+      }
+    },
+    {
+      "id": "B3-DC-v1-003",
+      "source": "DOMAIN_CANDIDATE",
+      "palace": "tai_bach",
+      "starIds": [
+        "pha_quan"
+      ],
+      "committedEnabled": false,
+      "counts": {
+        "MATCH": 10,
+        "NO_MATCH": 1124,
+        "EXCLUDED": 6,
+        "UNRESOLVED": 12
+      },
+      "unresolvedRequirements": {
+        "BRIGHTNESS_PLACEHOLDER": 12,
+        "TU_HOA_PLACEHOLDER": 12
+      }
+    },
+    {
+      "id": "B3-DC-v1-004",
+      "source": "DOMAIN_CANDIDATE",
+      "palace": "tai_bach",
+      "starIds": [
+        "pha_quan",
+        "vu_khuc"
+      ],
+      "committedEnabled": false,
+      "counts": {
+        "MATCH": 3,
+        "NO_MATCH": 1136,
+        "EXCLUDED": 12,
+        "UNRESOLVED": 1
+      },
+      "unresolvedRequirements": {
+        "BRIGHTNESS_PLACEHOLDER": 1,
+        "FORMATION_PLACEHOLDER": 1
+      }
+    },
+    {
+      "id": "B3-DC-v1-006",
+      "source": "DOMAIN_CANDIDATE",
+      "palace": "dien_trach",
+      "starIds": [
+        "cu_mon",
+        "thai_duong"
+      ],
+      "committedEnabled": false,
+      "counts": {
+        "MATCH": 6,
+        "NO_MATCH": 1146,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
+      "id": "B3-DC-v1-007",
+      "source": "DOMAIN_CANDIDATE",
+      "palace": "tai_bach",
+      "starIds": [
+        "kinh_duong"
+      ],
+      "committedEnabled": false,
+      "counts": {
+        "MATCH": 7,
+        "NO_MATCH": 1102,
+        "EXCLUDED": 34,
+        "UNRESOLVED": 9
+      },
+      "unresolvedRequirements": {
+        "BRIGHTNESS_PLACEHOLDER": 9
+      }
+    }
+  ],
+  "conflicts": {
+    "total": 0,
+    "byKind": {},
+    "byMode": {},
+    "unexplained": 0,
+    "chartsWithConflict": 0
+  },
+  "duplicates": {
+    "total": 0,
+    "byScope": {},
+    "chartsWithDuplicate": 0
+  },
+  "crossChecks": {
+    "problems": 0,
+    "status": "PASS"
+  }
+}
