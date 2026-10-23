@@ -99,6 +99,12 @@ jobs:
         run: node scripts/research/validate-research.mjs
       - name: Every in-scope research file is frozen
         run: node scripts/research/freeze-research.mjs --check
+      # Star Knowledge V2 release governance, base-anchored like the research checks: the review ledger is
+      # append-only and reviewer entries are add-only (no npm install needed).
+      - name: Star release ledger append-only check (tests, then current state)
+        run: |
+          node --test scripts/release/check-star-ledger.test.mjs
+          node scripts/release/check-star-ledger.mjs
 
   # Windows is a matrix leg of backend/docs: kept for every change that can affect backend behaviour (CRLF-sensitive
   # regressions), skipped only for frontend-only and inert-documentation pull requests. Always complete on main.
@@ -212,6 +218,10 @@ jobs:
             test -f /app/docs/knowledge/sources.json
             test -d /app/docs/knowledge/research/fortune/modern-decadal
             if [ -e /app/docs/knowledge/research/knowledge-wave-2 ]; then echo "non-runtime research packet in image"; exit 1; fi
+            test -f /app/backend/src/knowledge/stars/star-release.v2.json
+            for p in /app/docs/knowledge/releases /app/docs/knowledge/research/star-library-v2 /app/docs/knowledge/research/star-library-v1; do
+              if [ -e "$p" ]; then echo "star governance or packet in image: $p"; exit 1; fi
+            done
             if touch /app/backend/probe 2>/dev/null; then echo "app code is writable by the runtime user"; exit 1; fi
             du -sh /app/backend/node_modules /app/docs/knowledge'
           docker run --rm --entrypoint sh "$fe" -c '

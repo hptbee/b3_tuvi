@@ -26,7 +26,7 @@ const committedReviewerIds = JSON.parse(committed.reviewers).reviewers.map((r) =
 const ROLE_HOLDER = { research_evidence: 'fixture-research', vietnamese_editorial: 'fixture-editor', rights_clearance: 'fixture-rights', owner_publication: 'fixture-owner' };
 const FIXTURE_REVIEWER_IDS = Object.values(ROLE_HOLDER);
 const fixtureReviewers = serialize({ schema: 'b3.authorized-reviewers/1', policy: 'TEST FIXTURE ONLY', reviewers: Object.entries(ROLE_HOLDER).map(([gate, reviewerId]) => ({
-    reviewerId, displayName: `Fixture ${gate}`, roles: [gate === 'owner_publication' ? 'product_owner' : gate], kind: 'human', addedBy: 'fixture-owner', addedAt: '2026-01-01T00:00:00Z'
+    reviewerId, displayName: `Fixture ${gate}`, roles: [gate === 'owner_publication' ? 'product_owner' : gate], githubLogin: reviewerId, kind: 'human', addedBy: 'hptbee', addedAt: '2026-01-01T00:00:00Z'
 })) });
 function fixtureRuntime(starIds) {
     const ledger = syncLedger(committed.packet, null);
@@ -135,6 +135,8 @@ test('GET /api/stars/:starId: 200 withheld for each of the 14 ids, identity from
         assert(response.bytes < 1024, `${starId}: bounded body`);
         assertNoLeak(response.json, starId, { withheld: allWithheld });
         assert.deepEqual(normalizeStarKnowledge(response.json, starId), { status: 'withheld' });
+        // T04: a single trailing slash is the same resource.
+        assert.equal((await call(`/api/stars/${starId}/`)).text, response.text, `/`);
         const head = await call(`/api/stars/${starId}`, { method: 'HEAD' });
         assert.equal(head.status, 200);
         assert.equal(head.text, '');

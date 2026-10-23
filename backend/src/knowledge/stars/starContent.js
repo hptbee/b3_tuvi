@@ -49,8 +49,13 @@ const asList = (value) => (value === undefined || value === null ? [] : Array.is
  */
 export function disputedMarkers(record) {
     const list = (value) => (Array.isArray(value) ? value : []);
-    return new Set((record?.disputedReadings || []).flatMap((item) => [...list(item?.affects), ...list(item?.editorialAffects)]));
+    return new Set((record?.disputedReadings || [])
+        .filter((item) => !NON_FLAGGING_NOTE_KINDS.includes(item?.editorialKind))
+        .flatMap((item) => [...list(item?.affects), ...list(item?.editorialAffects)]));
 }
+// Editorial note kinds that describe a textual variant or a conditional exception rather than a disagreement about
+// the fact; a dispute the editor classed this way flags nothing (`editorialKind` on the dispute).
+export const NON_FLAGGING_NOTE_KINDS = Object.freeze(['textual_variant', 'conditional_exception']);
 
 /**
  * Deterministic public content of one V2 record: paragraphs = summaryVi, explainerVi (zero or more), limitationsVi;
@@ -87,6 +92,9 @@ export const isSafeText = (value, max) => typeof value === 'string' && value.tri
 const sameKeys = (value, keys) => value && typeof value === 'object' && !Array.isArray(value)
     && Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key));
 
+// A regex test only on an actual string (RegExp.test would coerce arrays and numbers).
+const isToken = (value, pattern) => typeof value === 'string' && pattern.test(value);
+
 /** Shape and adapter-limit problems of a publicContent block (empty array = acceptable). */
 export function publicContentProblems(content) {
     const p = [];
@@ -103,11 +111,11 @@ export function publicContentProblems(content) {
     if (!sameKeys(facts, ['element', 'dipper', 'transformation', 'governs', 'themes'])) return [...p, 'facts must have exactly element, dipper, transformation, governs, themes'];
     const flag = (fact) => typeof fact?.disputed === 'boolean';
     if (!sameKeys(facts.element, ['valuesVi', 'disputed']) || !Array.isArray(facts.element.valuesVi) || !facts.element.valuesVi.every((v) => isSafeText(v, 20)) || !flag(facts.element)) p.push('facts.element invalid');
-    if (!sameKeys(facts.dipper, ['value', 'disputed']) || !/^[a-z_]{1,40}$/.test(facts.dipper.value ?? '') || !flag(facts.dipper)) p.push('facts.dipper invalid');
+    if (!sameKeys(facts.dipper, ['value', 'disputed']) || !isToken(facts.dipper.value, /^[a-z_]{1,40}$/) || !flag(facts.dipper)) p.push('facts.dipper invalid');
     if (!sameKeys(facts.transformation, ['termVi', 'disputed']) || !(facts.transformation.termVi === null || isSafeText(facts.transformation.termVi, 80)) || !flag(facts.transformation)) p.push('facts.transformation invalid');
     if (!sameKeys(facts.governs, ['palaceIds', 'otherVi', 'disputed']) || !Array.isArray(facts.governs.palaceIds)
-        || !facts.governs.palaceIds.every((id) => /^[a-z_]{1,20}$/.test(id)) || !(facts.governs.otherVi === null || isSafeText(facts.governs.otherVi, 400)) || !flag(facts.governs)) p.push('facts.governs invalid');
+        || !facts.governs.palaceIds.every((id) => isToken(id, /^[a-z_]{1,20}$/)) || !(facts.governs.otherVi === null || isSafeText(facts.governs.otherVi, 400)) || !flag(facts.governs)) p.push('facts.governs invalid');
     if (!Array.isArray(facts.themes) || facts.themes.length > 12 || !facts.themes.every((t) => sameKeys(t, ['key', 'labelVi', 'polarity', 'disputed'])
-        && /^[a-z][a-z0-9_]{2,40}$/.test(t.key) && isSafeText(t.labelVi, 200) && ['neutral', 'favourable', 'cautionary'].includes(t.polarity) && flag(t))) p.push('facts.themes invalid');
+        && isToken(t.key, /^[a-z][a-z0-9_]{2,40}$/) && isSafeText(t.labelVi, 200) && ['neutral', 'favourable', 'cautionary'].includes(t.polarity) && flag(t))) p.push('facts.themes invalid');
     return p;
 }

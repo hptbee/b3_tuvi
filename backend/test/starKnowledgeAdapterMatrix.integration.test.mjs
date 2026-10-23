@@ -19,7 +19,7 @@ const recordOf = (starId) => packet.records.find((r) => r.starId === starId);
 // ---- in-memory fixtures
 const ROLE_HOLDER = { research_evidence: 'fixture-research', vietnamese_editorial: 'fixture-editor', rights_clearance: 'fixture-rights', owner_publication: 'fixture-owner' };
 const fixtureReviewers = serialize({ schema: 'b3.authorized-reviewers/1', policy: 'TEST FIXTURE ONLY', reviewers: Object.entries(ROLE_HOLDER).map(([gate, reviewerId]) => ({
-    reviewerId, displayName: `Fixture ${gate}`, roles: [gate === 'owner_publication' ? 'product_owner' : gate], kind: 'human', addedBy: 'fixture-owner', addedAt: '2026-01-01T00:00:00Z'
+    reviewerId, displayName: `Fixture ${gate}`, roles: [gate === 'owner_publication' ? 'product_owner' : gate], githubLogin: reviewerId, kind: 'human', addedBy: 'hptbee', addedAt: '2026-01-01T00:00:00Z'
 })) });
 const approval = (gate, digest) => ({ decision: 'approved', reviewerId: ROLE_HOLDER[gate], reviewedAt: '2026-06-01T00:00:00Z', reviewedDigest: digest, note: 'test fixture' });
 /** Builds an artifact through the REAL gate evaluator. `gatesFor(starId)` returns the gates to approve for a star. */

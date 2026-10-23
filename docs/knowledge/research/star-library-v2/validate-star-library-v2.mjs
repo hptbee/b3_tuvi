@@ -8,12 +8,12 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { evaluateRecordRelease } from '../../../../backend/src/knowledge/projection/releasePolicy.js';
 import {
-    STAR_IDS, STAR_LIBRARY_V2_SCHEMA, STAR_LIBRARY_V2_ID, buildPublicContent, canonicalJson, contentDigestOf, publicContentProblems, sha256Hex
+    NON_FLAGGING_NOTE_KINDS, STAR_IDS, STAR_LIBRARY_V2_SCHEMA, STAR_LIBRARY_V2_ID, buildPublicContent, canonicalJson, contentDigestOf, publicContentProblems, sha256Hex
 } from '../../../../backend/src/knowledge/stars/starContent.js';
 import {
     ATTRIBUTES, CONFIDENCE, DIPPERS, DISPUTE_STATES, EDITORIAL_METHOD, ELEMENTS, EXCLUDED_KINDS, EXPECTED_STATUS, PALACES, PARSES, POLARITY, rangeSha256
 } from '../star-library-v1/validate-star-library.mjs';
-import { LIBRARY_FILE, PACKET_DIR, REPO_ROOT, assembleLibrary, lfText, serializeLibrary, sourceRevisionOf } from './assemble-star-library.mjs';
+import { LIBRARY_FILE, PACKET_DIR, REPO_ROOT, V1_EDITORIAL_VERSION, assembleLibrary, lfText, serializeLibrary, sourceRevisionOf } from './assemble-star-library.mjs';
 
 export { PACKET_DIR, REPO_ROOT };
 export const REQUIRED_FILES = ['README.md', LIBRARY_FILE, 'assemble-star-library.mjs', 'validate-star-library-v2.mjs'];
@@ -160,6 +160,18 @@ export function checkRecord(r, ctx) {
         checkLocators(`${at}.dispute`, d?.evidence, ctx, p);
     }
     if (!Array.isArray(r?.disputedReadings)) p.push(`${at}: disputedReadings must be an array`);
+    for (const d of Array.isArray(r?.disputedReadings) ? r.disputedReadings : []) {
+        if (d?.editorialKind !== undefined && !NON_FLAGGING_NOTE_KINDS.includes(d.editorialKind)) p.push(`${at}: unknown editorialKind ${d.editorialKind}`);
+    }
+    // M1: once the editorial revision is applied, every served theme label and otherVi comes from it, none carried
+    // over from V1 unrevised.
+    if (r?.editorialVersion !== V1_EDITORIAL_VERSION) {
+        const labels = isObject(e.themeLabelsVi) ? e.themeLabelsVi : null;
+        if (!labels || JSON.stringify(Object.keys(labels).sort()) !== JSON.stringify(themes.map((t) => t?.key).sort())) p.push(`${at}: the editorial revision must label every theme (themeLabelsVi)`);
+        else for (const t of themes) if (t.labelVi !== labels[t.key]) p.push(`${at}.${t.key}: served label is not the editorial label`);
+        if (!Object.hasOwn(e, 'otherVi')) p.push(`${at}: the editorial revision must give otherVi (a string, or null)`);
+        else if ((a.governs?.otherVi ?? null) !== e.otherVi) p.push(`${at}: served otherVi is not the editorial otherVi`);
+    }
     // Withdrawn disputes, source notes and the transformation note keep their locators checkable; they flag nothing.
     for (const d of Array.isArray(r?.withdrawnDisputes) ? r.withdrawnDisputes : []) checkLocators(`${at}.withdrawnDispute`, d?.evidence, ctx, p);
     for (const d of Array.isArray(r?.sourceNotes) ? r.sourceNotes : []) checkLocators(`${at}.sourceNote`, d?.evidence, ctx, p);

@@ -24,7 +24,7 @@ const artifactText = fs.readFileSync(path.join(root, PATHS.artifact), 'utf8').re
 const AT = '2026-06-01T00:00:00Z';
 const ROLE_HOLDER = { research_evidence: 'fixture-research', vietnamese_editorial: 'fixture-editor', rights_clearance: 'fixture-rights', owner_publication: 'fixture-owner' };
 const fixtureReviewers = serialize({ schema: 'b3.authorized-reviewers/1', policy: 'TEST FIXTURE ONLY', reviewers: Object.entries(ROLE_HOLDER).map(([gate, reviewerId]) => ({
-    reviewerId, displayName: `Fixture ${gate}`, roles: [gate === 'owner_publication' ? 'product_owner' : gate], kind: 'human', addedBy: 'fixture-owner', addedAt: '2026-01-01T00:00:00Z'
+    reviewerId, displayName: `Fixture ${gate}`, roles: [gate === 'owner_publication' ? 'product_owner' : gate], githubLogin: reviewerId, kind: 'human', addedBy: 'hptbee', addedAt: '2026-01-01T00:00:00Z'
 })) });
 function fixtureArtifact(starIds = STAR_IDS) {
     const ledger = syncLedger(committed.packet, null);
@@ -145,4 +145,30 @@ test('import boundary: only the star route imports the runtime; the runtime read
         assert.doesNotMatch(text, /from '\.\/starLibrary\.js'|legacy-stars|meaningLookup|meaningV2|readFileSync\([^)]*docs/, file);
     }
     assert.doesNotMatch(fs.readFileSync(path.join(src, 'knowledge/stars/starReleaseV2.js'), 'utf8'), /docs\/knowledge|review-ledger|authorized-reviewers|STAR_LIBRARY\.json/);
+});
+
+test('mutants R09 R10 C02 C03 C04: deep freeze, runtime libraryId, control characters, total length, dipper token', async () => {
+    const { publicContentProblems } = await import('../src/knowledge/stars/starContent.js');
+    // R09: every nested level of a served envelope is frozen.
+    const entry = released.entry('thien_phu');
+    for (const value of [entry, entry.publication, entry.content, entry.content.paragraphs, entry.content.facts, entry.content.facts.governs,
+        entry.content.facts.governs.palaceIds, entry.content.facts.themes, entry.content.facts.themes[0]]) assert(Object.isFrozen(value));
+    assert.throws(() => { entry.content.paragraphs[0] = 'x'; }, TypeError);
+    assert.throws(() => { entry.content.facts.themes[0].disputed = true; }, TypeError);
+    assert(Object.isFrozen(released.index().stars));
+    // R10: an artifact for another library is not trusted.
+    assert.deepEqual(createStarReleaseRuntime({ ...clone(fixtureArtifact(['tu_vi'])), libraryId: 'star-library-v1' }).releasedStarIds(), []);
+    const content = clone(packet.records[0].publicContent);
+    const problems = (edit) => { const c = clone(content); edit(c); return publicContentProblems(c).join('\n'); };
+    // C02: control characters other than tab/LF/CR are rejected; tab, LF and CR are allowed.
+    assert.match(problems((c) => { c.paragraphs[0] = 'Đoạn\u0007chuông'; }), /paragraph 0/);
+    assert.match(problems((c) => { c.paragraphs[0] = 'Đoạn\u007fxoá'; }), /paragraph 0/);
+    assert.equal(problems((c) => { c.paragraphs[0] = 'Dòng một\nDòng hai\tcột\r'; }), '');
+    // C03: the 24000-character total (6 x 4000 passes, 7 x 3500 fails).
+    assert.equal(problems((c) => { c.paragraphs = Array.from({ length: 6 }, () => 'x'.repeat(4000)); }), '');
+    assert.match(problems((c) => { c.paragraphs = Array.from({ length: 7 }, () => 'x'.repeat(3500)); }), /exceed 24000/);
+    // C04 and LOW-6: the dipper token must be a lower-case snake_case string, never a coerced array or number.
+    for (const value of ['Nam Dau', '', 'nam-dau', ['nam_dau'], 7, null]) assert.match(problems((c) => { c.facts.dipper.value = value; }), /facts\.dipper invalid/, String(value));
+    assert.match(problems((c) => { c.facts.governs.palaceIds = [['menh']]; }), /facts\.governs invalid/);
+    assert.match(problems((c) => { c.facts.themes[0].key = ['abc_key']; }), /facts\.themes invalid/);
 });

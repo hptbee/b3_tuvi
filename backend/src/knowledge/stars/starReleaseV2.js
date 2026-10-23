@@ -72,5 +72,7 @@ export function loadStarReleaseArtifact(url = ARTIFACT_URL) {
 }
 
 const loaded = loadStarReleaseArtifact();
-if (loaded === null) console.error('Star release artifact unavailable: every star is withheld');
 export const defaultStarRelease = createStarReleaseRuntime(loaded);
+// Constant boot-time lines (no artifact content): an operator sees why every star is withheld.
+if (loaded === null) console.error('Star release artifact unavailable: every star is withheld');
+else if (!defaultStarRelease.artifactValid) console.error('Star release artifact invalid (schema, library or version): every star is withheld');

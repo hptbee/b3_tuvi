@@ -154,3 +154,16 @@ test('the rights overlap check fails closed when the legacy seed is missing', ()
     fs.copyFileSync(path.join(REPO_ROOT, 'docs/knowledge/research/star-library-v1/STAR_LIBRARY.json'), path.join(root, 'docs/knowledge/research/star-library-v1/STAR_LIBRARY.json'));
     assert.match(checkEdited(() => {}, { root }), /legacy seed missing/);
 }));
+
+test('content review M1/M3: editorial labels and otherVi are required and served; note kinds are known', () => {
+    const lib = library();
+    const r = lib.records.findIndex((x) => x.editorialVersion !== 'star-library-v1.editorial');
+    assert(r >= 0, 'the editorial revision is applied');
+    const key = lib.records[r].themes[0].key;
+    assert.match(checkEdited((l) => { delete l.records[r].editorial.themeLabelsVi[key]; }), /must label every theme/);
+    assert.match(checkEdited((l) => { l.records[r].editorial.themeLabelsVi[key] = 'Nhãn khác'; }), /served label is not the editorial label/);
+    assert.match(checkEdited((l) => { delete l.records[r].editorial.otherVi; }), /must give otherVi/);
+    assert.match(checkEdited((l) => { l.records[r].editorial.otherVi = 'Khác'; }), /served otherVi is not the editorial otherVi/);
+    const d = lib.records.findIndex((x) => x.disputedReadings.length > 0);
+    assert.match(checkEdited((l) => { l.records[d].disputedReadings[0].editorialKind = 'opinion'; }), /unknown editorialKind/);
+});

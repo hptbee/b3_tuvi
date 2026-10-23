@@ -8,7 +8,7 @@ import { STAR_IDS, buildPublicContent, contentDigestOf, sha256Hex } from '../src
 import {
     GATES, GATE_ROLES, REASONS, evaluateGate, evaluateStarRelease, isIsoTimestamp, parseStrictJson
 } from '../src/knowledge/stars/starReleaseGates.js';
-import { deriveStarRelease, ledgerDrift, readInputs, serialize, syncLedger } from '../scripts/buildStarRelease.mjs';
+import { deriveStarRelease, futureTimestamps, ledgerDrift, readInputs, serialize, syncLedger } from '../scripts/buildStarRelease.mjs';
 
 const committed = readInputs();
 const AT = '2026-06-01T00:00:00Z';
@@ -19,7 +19,8 @@ const FIXTURE_REVIEWERS = [
     { reviewerId: 'fixture-rights', displayName: 'Fixture rights reviewer', roles: ['rights_clearance'], kind: 'human', addedBy: 'fixture-owner', addedAt: ADDED },
     { reviewerId: 'fixture-owner', displayName: 'Fixture product owner', roles: ['product_owner'], kind: 'human', addedBy: 'fixture-owner', addedAt: ADDED },
     { reviewerId: 'fixture-bot', displayName: 'Fixture AI agent', roles: ['research_evidence', 'vietnamese_editorial', 'rights_clearance', 'product_owner'], kind: 'ai_agent', addedBy: 'fixture-owner', addedAt: ADDED }
-];
+// Each fixture reviewer has a GitHub login and was added by the bootstrap owner.
+].map((r) => ({ ...r, githubLogin: r.reviewerId, addedBy: 'hptbee' }));
 const ROLE_HOLDER = { research_evidence: 'fixture-research', vietnamese_editorial: 'fixture-editor', rights_clearance: 'fixture-rights', owner_publication: 'fixture-owner' };
 const reviewersText = (list = FIXTURE_REVIEWERS) => serialize({ schema: 'b3.authorized-reviewers/1', policy: 'TEST FIXTURE ONLY', reviewers: list });
 const recordOf = (packet, starId) => JSON.parse(packet).records.find((r) => r.starId === starId);
@@ -78,7 +79,7 @@ test('each gate is required: a missing gate withholds with its reason', () => {
 test('every decision condition: latest decision, reviewer, role, kind, digest, timestamp, keys, order', () => {
     const digest = recordOf(committed.packet, 'tu_vi').contentDigest;
     const reviewers = new Map(FIXTURE_REVIEWERS.map((r) => [r.reviewerId, r]));
-    const gate = (decisions, name = 'research_evidence') => evaluateGate(name, decisions, digest, reviewers);
+    const gate = (decisions, name = 'research_evidence', options) => { const { passed, reason } = evaluateGate(name, decisions, digest, reviewers, options); return { passed, reason }; };
     const ok = approval('research_evidence', digest);
     assert.deepEqual(gate([ok]), { passed: true, reason: null });
     const cases = [
@@ -212,4 +213,119 @@ test('strict JSON and timestamp helpers', () => {
     assert.equal(isIsoTimestamp('2026-06-01T00:00:00Z'), true);
     assert.equal(isIsoTimestamp('2026-06-01T00:00:00.123Z'), true);
     for (const bad of ['2026-06-01', '2026-13-01T00:00:00Z', '2026-02-29T00:00:00Z', '2026-06-01T24:00:00Z', ' 2026-06-01T00:00:00Z', 20260601]) assert.equal(isIsoTimestamp(bad), false, String(bad));
+});
+
+// ---- Security review E (HIGH-1, LOW-5) and surviving mutants (G17 G19 G21 G23 G24 G27 B03)
+
+test('HIGH-1: one person holding every role cannot release; two distinct humans can', () => {
+    const solo = [{ reviewerId: 'solo', displayName: 'Solo', githubLogin: 'solo', roles: ['research_evidence', 'vietnamese_editorial', 'rights_clearance', 'product_owner'], kind: 'human', addedBy: 'hptbee', addedAt: ADDED }];
+    const soloLedger = ledgerText(committed.packet, ({ entry, digestOf }) => { for (const gate of GATES) entry('tu_vi').gates[gate].push(approval(gate, digestOf('tu_vi'), { reviewerId: 'solo' })); });
+    const result = resultFor(evaluate({ ledger: soloLedger, reviewers: reviewersText(solo) }), 'tu_vi');
+    assert.equal(result.eligible, false);
+    assert.deepEqual(result.reasons, [REASONS.SEPARATION_OF_DUTIES]);
+    // Same person under two reviewer ids (same GitHub login, any case) is still one person.
+    const twins = [{ ...solo[0], roles: ['research_evidence', 'vietnamese_editorial', 'rights_clearance'] }, { ...solo[0], reviewerId: 'solo-owner', githubLogin: 'SOLO', roles: ['product_owner'] }];
+    assert.equal(resultFor(evaluate({ ledger: soloLedger, reviewers: reviewersText(twins) }), 'tu_vi').reasons.includes(REASONS.REVIEWERS_DUPLICATE), true);
+    const pair = [{ ...solo[0], roles: ['research_evidence', 'vietnamese_editorial', 'rights_clearance'] }, { ...solo[0], reviewerId: 'owner2', githubLogin: 'owner2', roles: ['product_owner'] }];
+    const pairLedger = ledgerText(committed.packet, ({ entry, digestOf }) => {
+        for (const gate of GATES) entry('tu_vi').gates[gate].push(approval(gate, digestOf('tu_vi'), { reviewerId: gate === 'owner_publication' ? 'owner2' : 'solo' }));
+    });
+    assert.deepEqual(evaluate({ ledger: pairLedger, reviewers: reviewersText(pair) }).eligibleStarIds, ['tu_vi']);
+});
+
+test('HIGH-1: githubLogin is required and unique; addedBy must be the bootstrap owner or an authorized product owner', () => {
+    const ledger = ledgerText(committed.packet, approveAll(['tu_vi']));
+    const base = FIXTURE_REVIEWERS.filter((r) => r.reviewerId !== 'fixture-bot');
+    const run = (list) => resultFor(evaluate({ ledger, reviewers: reviewersText(list) }), 'tu_vi');
+    assert.equal(run(base).eligible, true);
+    const { githubLogin, ...noLogin } = base[0];
+    assert(run([noLogin, ...base.slice(1)]).reasons.includes(REASONS.REVIEWERS_MALFORMED));
+    assert(run([{ ...base[0], githubLogin: 'bad login' }, ...base.slice(1)]).reasons.includes(REASONS.REVIEWERS_MALFORMED));
+    const set = (id, extra) => base.map((r) => (r.reviewerId === id ? { ...r, ...extra } : r));
+    assert(run(set('fixture-research', { addedBy: 'stranger' })).reasons.includes(`research_evidence:${REASONS.REVIEWER_NOT_ADDED_BY_OWNER}`));
+    assert(run(set('fixture-research', { addedBy: 'fixture-research' })).reasons.includes(`research_evidence:${REASONS.REVIEWER_NOT_ADDED_BY_OWNER}`), 'self-addition');
+    assert(run(set('fixture-research', { addedBy: 'fixture-editor' })).reasons.includes(`research_evidence:${REASONS.REVIEWER_NOT_ADDED_BY_OWNER}`), 'added by a non-owner');
+    assert.equal(run(set('fixture-research', { addedBy: 'fixture-owner', addedAt: '2026-02-01T00:00:00Z' })).eligible, true, 'added by an authorized product owner');
+    assert(run(set('fixture-research', { addedBy: 'fixture-owner', addedAt: '2025-12-01T00:00:00Z' })).reasons.includes(`research_evidence:${REASONS.REVIEWER_NOT_ADDED_BY_OWNER}`), 'added before the owner was');
+    // An owner whose own entry is not authorized cannot authorize others (and cannot publish).
+    const rogue = set('fixture-owner', { addedBy: 'stranger' }).map((r) => (r.reviewerId === 'fixture-research' ? { ...r, addedBy: 'fixture-owner', addedAt: '2026-02-01T00:00:00Z' } : r));
+    const reasons = run(rogue).reasons;
+    assert(reasons.includes(`owner_publication:${REASONS.REVIEWER_NOT_ADDED_BY_OWNER}`) && reasons.includes(`research_evidence:${REASONS.REVIEWER_NOT_ADDED_BY_OWNER}`));
+});
+
+test('LOW-5: timestamps later than the build time are rejected; a timestamp tie is invalid', () => {
+    const ledger = ledgerText(committed.packet, approveAll(['tu_vi']));
+    const at = Date.parse(AT);
+    assert.equal(resultFor(evaluateStarRelease({ ...committed, ledger, reviewers: reviewersText(), now: at }), 'tu_vi').eligible, true, 'a decision at the build instant is fine');
+    assert(resultFor(evaluateStarRelease({ ...committed, ledger, reviewers: reviewersText(), now: at - 1 }), 'tu_vi').reasons.includes(`research_evidence:${REASONS.TIMESTAMP_IN_FUTURE}`));
+    const late = FIXTURE_REVIEWERS.map((r) => (r.reviewerId === 'fixture-editor' ? { ...r, addedAt: '2027-01-01T00:00:00Z' } : r));
+    assert(resultFor(evaluateStarRelease({ ...committed, ledger, reviewers: reviewersText(late), now: Date.parse('2026-12-31T00:00:00Z') }), 'tu_vi').reasons.includes(`vietnamese_editorial:${REASONS.TIMESTAMP_IN_FUTURE}`));
+    assert.deepEqual(futureTimestamps({ ledger, reviewers: reviewersText(late) }, Date.parse('2026-12-31T00:00:00Z')).map((p) => p.split(':')[0]), ['reviewer fixture-editor']);
+    assert.equal(futureTimestamps({ ledger, reviewers: reviewersText() }, at - 1).length, 4);
+    const digest = recordOf(committed.packet, 'tu_vi').contentDigest;
+    const reviewers = new Map(FIXTURE_REVIEWERS.map((r) => [r.reviewerId, r]));
+    const tie = [approval('research_evidence', digest, { decision: 'rejected' }), approval('research_evidence', digest)];
+    assert.equal(evaluateGate('research_evidence', tie, digest, reviewers).reason, REASONS.DECISION_ORDER_INVALID, 'an approval cannot tie a rejection');
+});
+
+test('mutants: record self-digest, entry binding, libraryId, note bound, duplicate packet star, staleness', () => {
+    // G17: a fake digest that the ledger and every approval agree on still fails the record self-digest.
+    const fake = 'e'.repeat(64);
+    const lib = JSON.parse(committed.packet); lib.records[0].contentDigest = fake;
+    const fakePacket = serialize(lib);
+    const fakeLedger = (() => { const l = syncLedger(fakePacket, null); for (const gate of GATES) l.entries[0].gates[gate].push(approval(gate, fake)); return serialize(l); })();
+    assert.deepEqual(resultFor(evaluate({ packet: fakePacket, ledger: fakeLedger }), 'tu_vi').reasons.slice(0, 1), [REASONS.CONTENT_DIGEST_INVALID]);
+    const approved = ledgerText(committed.packet, approveAll(['tu_vi']));
+    const edit = (fn) => { const l = JSON.parse(approved); fn(l); return serialize(l); };
+    // G19: entry recordId bound to its starId.
+    assert(evaluate({ ledger: edit((l) => { l.entries[0].recordId = 'star-library-v2.thien_co'; }) }).fileReasons.includes(REASONS.LEDGER_MALFORMED));
+    // G21: ledger libraryId.
+    assert(evaluate({ ledger: edit((l) => { l.libraryId = 'star-library-v1'; }) }).fileReasons.includes(REASONS.LEDGER_MALFORMED));
+    // G23: note length bound (2000 passes, 2001 fails).
+    const digest = recordOf(committed.packet, 'tu_vi').contentDigest;
+    const reviewers = new Map(FIXTURE_REVIEWERS.map((r) => [r.reviewerId, r]));
+    assert.equal(evaluateGate('research_evidence', [approval('research_evidence', digest, { note: 'n'.repeat(2000) })], digest, reviewers).passed, true);
+    assert.equal(evaluateGate('research_evidence', [approval('research_evidence', digest, { note: 'n'.repeat(2001) })], digest, reviewers).reason, REASONS.DECISION_MALFORMED);
+    // G24: duplicate starId in the packet.
+    const dup = JSON.parse(committed.packet); dup.records.push(dup.records[0]);
+    assert(evaluate({ packet: serialize(dup), ledger: approved }).fileReasons.includes(REASONS.PACKET_MALFORMED));
+    // G27: sourceRevision and editorialVersion staleness, each on its own.
+    assert(resultFor(evaluate({ ledger: edit((l) => { l.entries[0].sourceRevision = 'f'.repeat(64); }) }), 'tu_vi').reasons.includes(REASONS.LEDGER_ENTRY_STALE));
+    assert(resultFor(evaluate({ ledger: edit((l) => { l.entries[0].editorialVersion = 'other-version'; }) }), 'tu_vi').reasons.includes(REASONS.LEDGER_ENTRY_STALE));
+});
+
+test('MEDIUM-3 / B03: --sync-ledger refuses bad ledgers and never drops; --check detects drift and duplicates', async () => {
+    const approved = ledgerText(committed.packet, approveAll(['tu_vi']));
+    const edit = (fn) => { const l = JSON.parse(approved); fn(l); return serialize(l); };
+    assert.throws(() => syncLedger(committed.packet, edit((l) => { l.entries.push(l.entries[0]); })), /duplicate ledger entry for tu_vi/);
+    assert.throws(() => syncLedger(committed.packet, edit((l) => { l.entries[0].starId = 'loc_ton'; })), /fails validation/);
+    assert.throws(() => syncLedger(committed.packet, edit((l) => { l.entries[0].extra = 1; })), /fails validation/);
+    assert.throws(() => syncLedger(committed.packet, '{"schema":"b3.star-release-ledger/1","schema":"x"}'), /fails validation/);
+    const missingOne = edit((l) => { l.entries = l.entries.filter((e) => e.starId !== 'cu_mon'); });
+    assert.equal(syncLedger(committed.packet, missingOne).entries.length, 14, 'a missing entry is added, nothing dropped');
+    assert.match(ledgerDrift(committed.packet, edit((l) => { l.entries.push(l.entries[0]); })).join('\n'), /duplicate entry for tu_vi/);
+    assert.match(ledgerDrift(committed.packet, edit((l) => { l.entries[2].contentDigest = 'f'.repeat(64); })).join('\n'), /out of sync/);
+    // The CLI --check itself, on a temporary copy of the repository files.
+    const { spawnSync } = await import('node:child_process');
+    const fs = await import('node:fs'); const os = await import('node:os'); const path = await import('node:path');
+    const { PATHS, REPO_ROOT } = await import('../scripts/buildStarRelease.mjs');
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'star-release-check-'));
+    try {
+        for (const rel of Object.values(PATHS)) { fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true }); fs.copyFileSync(path.join(REPO_ROOT, rel), path.join(tmp, rel)); }
+        const script = path.join(REPO_ROOT, 'backend/scripts/buildStarRelease.mjs');
+        const check = () => spawnSync(process.execPath, [script, '--check'], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
+        assert.equal(check().status, 0, check().stderr);
+        const ledgerFile = path.join(tmp, PATHS.ledger);
+        const drifted = JSON.parse(fs.readFileSync(ledgerFile, 'utf8')); drifted.entries[1].contentDigest = 'f'.repeat(64);
+        fs.writeFileSync(ledgerFile, serialize(drifted));
+        const failed = check();
+        assert.equal(failed.status, 1);
+        assert.match(failed.stderr, /out of sync with the packet/);
+        drifted.entries[1] = JSON.parse(committed.ledger).entries[1]; drifted.entries.push(drifted.entries[0]);
+        fs.writeFileSync(ledgerFile, serialize(drifted));
+        assert.match(check().stderr, /duplicate entry for tu_vi/);
+        const refused = spawnSync(process.execPath, [script, '--sync-ledger'], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
+        assert.equal(refused.status, 1);
+        assert.match(refused.stderr, /--sync-ledger refused: duplicate ledger entry/);
+    } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
