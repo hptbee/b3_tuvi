@@ -2,19 +2,21 @@
  "schema": "b3.star-library-v2-source-evidence/1",
  "about": [
   "Worker A input for the star-library-v2 assembly: source re-verification of the 14 V1 general entries. Research data only; it grants nothing and changes no V1 file.",
-  "Shape: sourceFiles (committed witnesses, V1 convention plus family and independence), externalWitnesses (read online, not committed, no line hashes), v1LocatorAudit, confidencePolicy, independenceLevels, globalFindings, stars[14] in V1 record order.",
+  "Shape: sourceFiles (committed witnesses, V1 convention plus family and independence), externalWitnesses (read online, not committed, no line hashes), v1LocatorAudit, confidencePolicy (including w1HumanImageChecks), confidencePolicy, independenceLevels, globalFindings, stars[14] in V1 record order.",
   "stars[].attributes.<key>: value, parse, confidence, v1Confidence, confidenceChange (null or from/to/reason), evidence (complete verified list = every V1 locator plus added ones), addedVsV1 (source:start-end strings), witnessAgreement (per witness reading), optional externalWitnesses, note. Thất Sát transformation is null, with transformationNote beside it.",
   "value mirrors the V1 attribute fields: element -> list of elements (V1 values), dipper -> dipper id, transformation -> {term, termVi}, governs -> {palaceIds}. V1 alternatives, otherVi and legacy fields are unchanged unless a correction says otherwise.",
   "stars[].themes[]: one entry per V1 theme key with check (supported, supported_with_note, partially_supported), confidence, v1Confidence, confidenceChange, evidence (complete), addedVsV1, note.",
   "stars[].corrections[]: id, target, kind, v1, correction, reason. stars[].disputes[]: one entry per V1 dispute that changes, plus new ones; change is amended, unchanged_with_note, new or withdrawn_as_source_dispute. V1 disputes not listed are confirmed unchanged.",
-  "stars[].excludedScopesAdded[] uses the V1 excludedScopes shape. stars[].gaps[] are strings that add to the V1 gaps.",
+  "stars[].excludedScopesAdded[] uses the V1 excludedScopes shape. stars[].gaps[] are strings that add to the V1 gaps. Open reading questions sit as openQuestion objects inside externalWitnesses entries and are also listed in gaps.",
   "Locators are {source, startLine, endLine, lfSha256}; source is a key of sourceFiles. Han text in this file is limited to runs of at most 4 characters; full lines are reached through locators."
  ],
  "producedBy": {
   "role": "Worker A, domain and source verification",
   "model": "claude-opus-5-5",
   "date": "2026-10-23",
-  "baseCommit": "5f6d41a"
+  "baseCommit": "5f6d41a",
+  "revision": 2,
+  "revisionNote": "Revision 2 applies content-review findings H1, L1 and M6 and records open questions OQ-A-01 and OQ-A-02."
  },
  "inputPacket": {
   "path": "docs/knowledge/research/star-library-v1/STAR_LIBRARY.json",
@@ -160,7 +162,8 @@
    "fileLfSha256": "65a8d81c26981399ea83b2b181697c6079e737b28e121dd9724739f28080567e",
    "family": "MING_NAJ",
    "independence": "different_edition_ai_only",
-   "inV1": false
+   "inV1": false,
+   "independenceCaveat": "Provisional: rests on the human image checks listed in confidencePolicy.w1HumanImageChecks."
   },
   "W1_I": {
    "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
@@ -228,7 +231,7 @@
  "independenceLevels": {
   "same_transcription_family": "W2 and IZQA: two pages of one modern iztro transcription of the Qing 全書 text. Agreement between them is not corroboration.",
   "same_text_different_copy": "Wikisource WS1/WS2: a separate digital copy of the same Qing text (repo classification DIFFERENT_COPY_FAMILY). It shares W2 errors such as 降星 and 善住雨令 星, so it is not independent.",
-  "different_edition_ai_only": "W1: the Ming print NAJ 子060-0001, read from images by an AI transcriber and not human-verified. Independent of the iztro and Wikisource transmissions (it lacks their shared errors), but the same work, so agreement shows the reading is the work's own text, not that separate authors agree. Not print-authenticated, so it cannot lift confidence above MEDIUM.",
+  "different_edition_ai_only": "W1: the Ming print NAJ 子060-0001, read from images by an AI transcriber and not human-verified. Provisionally independent of the iztro and Wikisource transmissions (it lacks their shared readings, but those differences could be AI normalisation; see confidencePolicy.w1HumanImageChecks), and the same work, so agreement shows the reading is the work's own text, not that separate authors agree. Not print-authenticated, so it cannot lift confidence above MEDIUM.",
   "different_work_not_applicable": "Another work whose star system does not cover the attribute.",
   "separate_profile_not_committed": "A modern authored profile with no committed text."
  },
@@ -236,6 +239,92 @@
   "ceiling": "MEDIUM. No witness is human-verified against a print; W1 is AI-only.",
   "perAttribute": "Rated per attribute, not per record. MEDIUM when the parse is unambiguous and the recorded value is contained in every source alternative; LOW when the parse is ambiguous or a source alternative contradicts the recorded value. The legacy engine element is not a source alternative.",
   "themes": "V1 theme ratings kept unless the theme restates a table term that W1 now confirms (Thiên Cơ benevolent_star; Thiên Lương shelter_protection, longevity).",
+  "w1HumanImageChecks": {
+   "why": "Content review finding M6. The three W1 readings that separate it from the Qing copies (廉貞 for 廉真, 將星 for 降星, 佐帝 for 住雨) all move toward the expected form, which an AI transcriber could also produce by normalising. W1-K L118 is the opposite case: W1 reads 金鄉 where W2 has the expected 木鄉, which argues against blanket normalisation but is itself unchecked. Until a human reads these cells on the NAJ images, W1 independence is provisional, and every conclusion below that rests on W1 alone is provisional too.",
+   "checks": [
+    {
+     "w1": {
+      "source": "W1_K",
+      "startLine": 118,
+      "endLine": 118,
+      "lfSha256": "2ec8f8d90f28234500ec83fbbfe0b1e20b90b64c40205a24d1ff16f665f0c1ab"
+     },
+     "qing": {
+      "source": "W2",
+      "startLine": 64,
+      "endLine": 64,
+      "lfSha256": "d60d0565be5b626f33f9d9bb71a98ac0bd52ed9f1302a47710d26629478e75db"
+     },
+     "question": "土入 金鄉 (W1) or 木鄉 (W2)"
+    },
+    {
+     "w1": {
+      "source": "W1_K",
+      "startLine": 125,
+      "endLine": 125,
+      "lfSha256": "1c59d636740f096ba69a01e2e0e30e8719d1750db156e4a60dd27d88eb679b91"
+     },
+     "qing": {
+      "source": "W2",
+      "startLine": 71,
+      "endLine": 71,
+      "lfSha256": "a334a470f0bd977131553a54509d8cc0330bf26ae291941146c1c332e5b75fb1"
+     },
+     "question": "廉貞 (W1) or 廉真 (W2, WS2)"
+    },
+    {
+     "w1": {
+      "source": "W1_K",
+      "startLine": 133,
+      "endLine": 133,
+      "lfSha256": "d4947e2ae0c238339d1f521f04e93cccd4ebb1e153b5e78063d2ff71dd7a8a53"
+     },
+     "qing": {
+      "source": "W2",
+      "startLine": 77,
+      "endLine": 77,
+      "lfSha256": "33b16ce67805f8bd2064e0b248624031cc4ba633227986153408490d374a574c"
+     },
+     "question": "the blotted hóa khí glyph of 天相: 印 or another character"
+    },
+    {
+     "w1": {
+      "source": "W1_K",
+      "startLine": 135,
+      "endLine": 135,
+      "lfSha256": "666bfa28a2c1b70d63ee3cec91fc55682f4dd92de508fedba583450fbe3cf5fe"
+     },
+     "qing": {
+      "source": "W2",
+      "startLine": 79,
+      "endLine": 79,
+      "lfSha256": "af9bdb0c4f7b9d166bc8304e589bf117ee4b4158d2c14cb5a09ae8d72f7ba33d"
+     },
+     "question": "將星 (W1) or 降星 (W2, WS2)"
+    },
+    {
+     "w1": {
+      "source": "W1_K",
+      "startLine": 141,
+      "endLine": 141,
+      "lfSha256": "230ee9f00dd2912029c3e036a30fcb2ce3a62efa950ea0cfc2803bc3636b8b72"
+     },
+     "qing": {
+      "source": "W2",
+      "startLine": 83,
+      "endLine": 83,
+      "lfSha256": "6676e7e5002629bd1ccd7c1fb11ee605e33128bc850dd7371dae0f17b06f3bb2"
+     },
+     "question": "佐帝 (W1) or 住雨 (W2, WS2)"
+    }
+   ],
+   "dependentConclusions": [
+    "SKV2-A-11 (cite W1-K L141 for the 令星 title reading)",
+    "SKV2-A-18 (將星 favoured; the W2 block and IZQA 上將 still support it without W1)",
+    "the lineage argument that W1 is an independent transmission",
+    "confidence raises whose only new support is W1: Thái Dương and Thái Âm dipper; Thiên Cơ benevolent_star; Thiên Lương shelter_protection and longevity"
+   ]
+  },
   "v1Difference": "V1 lowered every attribute of a star when any one was disputed (Thiên Đồng, Liêm Trinh, Thiên Phủ, Thái Âm, Tham Lang, Thất Sát). This file rates each attribute on its own evidence."
  },
  "v1LocatorAudit": {
@@ -255,7 +344,7 @@
  },
  "globalFindings": [
   "The Ming W1 卷三 table (W1-K L120-136) agrees with the W2 table on element, dipper, hóa khí and governed palace for all 14 stars, except Thất Sát (將星 for 降星). Its 天相 hóa khí glyph is uncertain.",
-  "WS2 reproduces the W2 table exactly, including three readings absent from the Ming print. W2 and WS2 descend from one Qing text; only W1 is an independent transmission.",
+  "WS2 reproduces the W2 table exactly, including three readings absent from the Ming print. W2 and WS2 descend from one Qing text; W1 is the only candidate independent transmission, provisionally, pending the human image checks.",
   "IZQA first sentences for 11 stars equal the WS1 Q&A sentences; IZQA and WS1 are one Q&A text.",
   "No genuinely independent, print-authenticated witness exists in the repository, so no attribute is above MEDIUM.",
   "The Qing Q&A gives Thiên Lương a governed palace (Phụ Mẫu) that neither table edition records; V1 missed it because no Q&A excerpt for Thiên Lương is committed."
@@ -1096,7 +1185,7 @@
    ],
    "disputes": [
     {
-     "v1Topic": "Scope of 入廟 in L147",
+     "v1Topic": "Scope of 入廟 in L147 (入廟身長…，性急心慈，機謀多變)",
      "change": "unchanged_with_note",
      "state": "UNRESOLVED_CONFLICT",
      "affects": [],
@@ -3119,16 +3208,33 @@
        "startLine": 129,
        "endLine": 129,
        "lfSha256": "78e44c3bff52ba128d4dd312b4caaa55010930cd3b737fa8eb3bf6582f6a4e98"
+      },
+      {
+       "source": "QA_thien_phu",
+       "startLine": 5,
+       "endLine": 5,
+       "lfSha256": "21f23546738e57ddb3b805c15224f95c8411f8f2a63b61f5bec45fd588603434"
       }
      ],
      "addedVsV1": [
-      "W1_K:129-129"
+      "W1_K:129-129",
+      "QA_thien_phu:5-5"
      ],
      "v1LocatorsChecked": "all V1 locators re-read; hashes recomputed and equal",
      "witnessAgreement": [
       {
+       "witness": "W2 table L73",
+       "reads": "財帛田宅 主",
+       "agrees": true
+      },
+      {
        "witness": "W1-K L129",
        "reads": "財帛田宅 主",
+       "agrees": true
+      },
+      {
+       "witness": "IZQA L5 (希夷 commentary)",
+       "reads": "財帛、田宅 (with 衣祿, not a palace)",
        "agrees": true
       },
       {
@@ -3137,12 +3243,12 @@
        "agrees": false
       },
       {
-       "witness": "IZQA L3",
+       "witness": "IZQA L3 (main answer)",
        "reads": "財帛 only",
        "agrees": false
       }
      ],
-     "note": "Dispute kept; the two-palace reading is the table reading of both editions."
+     "note": "Dispute kept. Two palaces = the table in both editions plus the IZQA commentary layer (L5). Tài Bạch only = the per-star block (L237) plus the main Q&A answer (L3)."
     }
    },
    "themes": [
@@ -3297,6 +3403,14 @@
      "reason": "Per-attribute rating; neither attribute is disputed."
     },
     {
+     "id": "SKV2-A-20",
+     "target": "thien_phu.attributes.governs.witnessAgreement and the two-palace alternative",
+     "kind": "locator_omission",
+     "v1": "two-palace alternative attributed to table L73 and IZQA L5 in the dispute only",
+     "correction": "Add QA_thien_phu L5 to the governs evidence and to the two-palace alternative; the Tài Bạch-only side is the block L237 and the main answer L3.",
+     "reason": "Content review finding H1: the first version of this file omitted the commentary-layer witness from witnessAgreement."
+    },
+    {
      "id": "SKV2-A-11",
      "target": "thien_phu.attributes.transformation.alternatives[1].evidence (W2 L83, anchor 雨令星)",
      "kind": "textual_variant",
@@ -3312,6 +3426,10 @@
      "state": "MULTIPLE_VALID_PROFILES",
      "affects": [
       "governs"
+     ],
+     "alternatives": [
+      "財帛 and 田宅: W2 table L73, Ming W1-K L129, IZQA commentary layer L5",
+      "財帛 only: W2 per-star block L237, IZQA main answer L3"
      ],
      "evidence": [
       {
@@ -3345,7 +3463,7 @@
        "lfSha256": "78e44c3bff52ba128d4dd312b4caaa55010930cd3b737fa8eb3bf6582f6a4e98"
       }
      ],
-     "note": "Ming table also gives both palaces."
+     "note": "Ming table also gives both palaces. Evidence per alternative: two palaces = W2:73, W1_K:129, QA_thien_phu:5; Tài Bạch only = W2:237, QA_thien_phu:3."
     },
     {
      "v1Topic": "Transformation 化令星 parse",
@@ -5297,6 +5415,22 @@
        ],
        "agrees": true,
        "note": "Qing Q&A layer with no committed IZQA excerpt; same Qing family; read externally."
+      },
+      {
+       "witness": "WS1",
+       "section": "Q&A section 諸星問答, entry 12 (天梁), 答曰 and 希夷",
+       "anchors": [
+        "為蔭",
+        "為福壽",
+        "為蔭為壽"
+       ],
+       "agrees": null,
+       "note": "Lead only (OQ-A-02): the Q&A writes the hóa khí as 蔭 followed by a second term (福壽 in the answer, 壽 in the 希夷 layer). Possibly an unrecorded hóa khí alternative, or an explanation of 蔭. Not committed, so not added as a sourced value.",
+       "openQuestion": {
+        "id": "OQ-A-02",
+        "status": "lead_only",
+        "question": "Is the pairing of 蔭 with 福壽 or 壽 an unrecorded hóa khí alternative, or a gloss on 蔭? Both table editions give 化蔭 alone."
+       }
       }
      ]
     },
@@ -5355,7 +5489,15 @@
         "父母宮主"
        ],
        "agrees": false,
-       "note": "New alternative: governs phu_mau. The 答曰 phrase is unpunctuated in the source and could also be segmented differently; the 歌曰 verse states it plainly."
+       "note": "Candidate alternative phu_mau, with an open question (OQ-A-01): palace governance or a kinship role. See openQuestion.",
+       "openQuestion": {
+        "id": "OQ-A-01",
+        "status": "open",
+        "question": "Does 父母之主 mean governance of the Phụ Mẫu palace (\"chủ cung Phụ Mẫu\") or a kinship role (\"chủ về cha mẹ\"), parallel to Thái Âm as 母星 and Thái Dương as 父星?",
+        "forPalace": "The 歌曰 verse writes 父母宮主 with 宮; the table pattern X主 elsewhere names palaces (兄弟主, 福德主).",
+        "forKinship": "Thái Dương and Thái Âm carry parallel kinship titles (父星, 母星) in the same Q&A text; 父母 without 宮 can name the parents themselves.",
+        "segmentationCaveat": "The answer sentence is unpunctuated in the source; the run continues with 命 and can be cut after 主 or after 命, which changes what 父母 attaches to. Reported from an AI-assisted online read; needs a committed excerpt and a human reader."
+       }
       }
      ]
     }
@@ -5585,7 +5727,7 @@
      ],
      "alternatives": [
       "no palace; governs longevity (W2 table and block; Ming table)",
-      "master of Phụ Mẫu (Qing Q&A layer, WS1 entry 12, external)"
+      "Phụ Mẫu, either as governed palace or as a kinship role (Qing Q&A layer, WS1 entry 12, external; open question OQ-A-01)"
      ],
      "evidence": [
       {
@@ -5627,6 +5769,8 @@
    ],
    "gaps": [
     "No committed IZQA excerpt for Thiên Lương. The Qing Q&A entry exists (WS1 rev 7913704, entry 12) and was read externally.",
+    "Open question OQ-A-01 (attributes.governs.externalWitnesses): whether the Q&A 父母之主 is palace governance or a kinship role; unpunctuated, segmentation uncertain.",
+    "Lead OQ-A-02 (attributes.transformation.externalWitnesses): the Q&A pairs 蔭 with 福壽 or 壽; possible unrecorded hóa khí alternative, not added as a sourced value.",
     "Temperament themes other than shelter and longevity rest on W2 L332 only in committed files."
    ]
   },
@@ -6313,9 +6457,13 @@
       ]
      },
      "parse": "unambiguous",
-     "confidence": "MEDIUM",
+     "confidence": "LOW",
      "v1Confidence": "MEDIUM",
-     "confidenceChange": null,
+     "confidenceChange": {
+      "from": "MEDIUM",
+      "to": "LOW",
+      "reason": "Policy consistency: the V1 alternative on block L367 (妻子 as wife only) excludes tu_tuc."
+     },
      "evidence": [
       {
        "source": "W2",
@@ -6334,11 +6482,18 @@
        "startLine": 136,
        "endLine": 136,
        "lfSha256": "53446f36ea7590118c6487cda88f9da3d966d6106e223e3b43236d5a80c9254a"
+      },
+      {
+       "source": "W2",
+       "startLine": 367,
+       "endLine": 367,
+       "lfSha256": "f65e1c0bbd81c6911de1a41d0d093e3bf62de1cbfe7ab72097cadfc546dd8a07"
       }
      ],
      "addedVsV1": [
       "QA_pha_quan:3-3",
-      "W1_K:136-136"
+      "W1_K:136-136",
+      "W2:367-367"
      ],
      "v1LocatorsChecked": "all V1 locators re-read; hashes recomputed and equal",
      "witnessAgreement": [
@@ -6358,13 +6513,13 @@
        "agrees": true
       },
       {
-       "witness": "W2 block",
-       "reads": "妻子 奴仆",
-       "agrees": true,
-       "note": "V1 alternative on 妻子 kept"
+       "witness": "W2 block L367",
+       "reads": "主妻子 奴仆",
+       "agrees": false,
+       "note": "妻子 can be read as wife and children (three palaces) or as wife only (two palaces); the two-palace reading does not contain tu_tuc"
       }
      ],
-     "note": "Unambiguous parse; W2 table, W2 block, the IZQA layer and the Ming W1 table agree. MEDIUM is the ceiling: W1 is an AI-only reading, not a human-checked print collation."
+     "note": "Set to LOW under the per-attribute policy: one source alternative (block L367 read as wife only) does not contain the recorded value. Three witnesses list the three palaces explicitly, and classical 妻子 usually means wife and children, so the three-palace value stays recorded. Chosen instead of a dispute record so that a parse question in one compound does not become a public \"disputed\" flag."
     }
    },
    "themes": [
@@ -6486,7 +6641,16 @@
      "note": "Re-read against every cited line: supported as labelled; no locator change."
     }
    ],
-   "corrections": [],
+   "corrections": [
+    {
+     "id": "SKV2-A-21",
+     "target": "pha_quan.attributes.governs.confidence",
+     "kind": "confidence",
+     "v1": "MEDIUM",
+     "correction": "LOW",
+     "reason": "Content review finding L1. V1 records a two-palace parse of block L367 as an alternative; under this file's policy an alternative that does not contain the recorded value makes the attribute LOW. LOW was chosen rather than a dispute record."
+    }
+   ],
    "disputes": [],
    "excludedScopesAdded": [],
    "gaps": [
