@@ -24,6 +24,10 @@ const RUNTIME_KNOWLEDGE = [
     /^docs\/knowledge\/[^/]+\.json$/,
     /^docs\/knowledge\/(?:decisions|interpretation-decisions|passages|reviews)\//,
     /^docs\/knowledge\/research\/(?:fortune|juan2-palace)\//,
+    // Star Knowledge V2: the packet and the release governance files feed backend/src/knowledge/stars/star-release.v2.json
+    // (buildStarRelease.mjs --check in the backend job). The image ships only that artifact, never these files.
+    /^docs\/knowledge\/research\/star-library-v2\//,
+    /^docs\/knowledge\/releases\//,
 ];
 const BACKEND_COUPLED_DOCS = /^docs\/(?:engineering|archive|planning|tuvi)\//;
 

@@ -1,0 +1,5 @@
+{
+  "schema": "b3.authorized-reviewers/1",
+  "policy": "Human reviewers only. The product owner adds or removes an entry through a reviewed pull request; an AI agent never adds, edits or removes an entry. Each entry has exactly reviewerId, displayName, roles (research_evidence, vietnamese_editorial, rights_clearance, product_owner), kind (human), addedBy and addedAt (ISO-8601 UTC). See docs/tuvi/STAR_KNOWLEDGE_V2.md.",
+  "reviewers": []
+}
