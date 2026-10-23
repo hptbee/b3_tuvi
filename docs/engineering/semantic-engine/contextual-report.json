@@ -2081,9 +2081,14 @@
         "cellsWithReadyEntry": 16,
         "byStatus": {
           "CONDITIONAL_SUPPORT": {
-            "cells": 76,
-            "withReadyEntry": 3,
+            "cells": 78,
+            "withReadyEntry": 4,
             "policyBlocked": 28
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "cells": 1,
+            "withReadyEntry": 0,
+            "policyBlocked": 0
           },
           "SOURCE_CONFLICT": {
             "cells": 43,
@@ -2091,8 +2096,8 @@
             "policyBlocked": 14
           },
           "SOURCE_SUPPORTED": {
-            "cells": 49,
-            "withReadyEntry": 9,
+            "cells": 46,
+            "withReadyEntry": 8,
             "policyBlocked": 0
           }
         }
@@ -2216,8 +2221,8 @@
         },
         {
           "cellId": "thien_phu:phu_the",
-          "status": "SOURCE_SUPPORTED",
-          "baseStatus": "SOURCE_SUPPORTED",
+          "status": "CONDITIONAL_SUPPORT",
+          "baseStatus": "CONDITIONAL_SUPPORT",
           "policyBlocked": false,
           "ready": 1,
           "excluded": 3

@@ -6,7 +6,18 @@
   "Locators follow COVERAGE_MATRIX.json: {source, startLine, endLine, lfSha256}, UTF-8 lines joined by LF, no trailing newline. Clause-level items give source + line + clauseIndex + lfSha256 of the line. Han runs are at most 4 characters.",
   "Vietnamese stem and branch names are used for operands. Star ids follow the repository (tu_vi ...)."
  ],
- "producedBy": {"role":"Worker A, classical source research","selfReportedModelId":"claude-opus-5-5","branch":"claude/csi-matrix","baseCommit":"6f9e4eb","date":"2026-10-23","downloads":"none","network":"none"},
+ "producedBy": {
+  "role": "Worker A, classical source research",
+  "selfReportedModelId": "claude-opus-5-5",
+  "branch": "claude/csi-matrix-fix",
+  "baseCommit": "8697794",
+  "firstRevisionCommit": "688293e",
+  "date": "2026-10-23",
+  "downloads": "none",
+  "network": "none"
+ },
+ "revision": 2,
+ "revisionNotes": ["r2: registeredTableNote and schoolVariantsDocNote updated for the five registered tu_hoa tables and the new TU_VI_SCHOOL_VARIANTS.md section; counts unchanged except where the matrix slices changed."],
  "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive",
  "sourceFiles": {
   "J2": {
@@ -2832,8 +2843,8 @@
    }
   ],
   "variantByStar": {"thien_dong":["Canh Khoa","Canh Kỵ"],"thai_am":["Canh Khoa"],"thien_tuong":["Canh Kỵ"],"thai_duong":["Tân Quyền"],"thien_luong":["Tân Quyền"],"thien_phu":["Nhâm Khoa"]},
-  "registeredTableNote": "Against the two tables the plan names for the leaf (runtime = iztro default, and the Qing 全書 verse WS2), only Nhâm Khoa disagrees (Tả Phù vs Thiên Phủ). The Ming W1 verse adds Canh Khoa/Kỵ (Thiên Đồng/Thiên Tướng vs Thái Âm/Thiên Đồng); Tân Biên adds Tân Quyền (Thiên Lương vs Thái Dương). Which tables are registered is Worker C's decision; this list gives every attested disagreement.",
-  "schoolVariantsDocNote": "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md lists no Tứ Hóa stem variant: it records the project table (tuHoaMap.json) as the settled P0 rule and puts Tứ Hóa phái out of scope. The stem disagreements above come from the research table, not from that document. Gap: the document should list them if the leaf is to report TU_HOA_SCHOOL_VARIANT.",
+  "registeredTableNote": "The tu_hoa leaf registers five tables (backend/src/knowledge/semantics/profiles/tu-hoa-school-tables.v1.json, L_CONTEXTUAL_RESOLVER.md): RUNTIME_ENGINE (tuHoaMap.json), MING_W1_AI, QING_WS2, T1_TANBIEN and IZTRO_DOC. All four attested disagreements therefore return UNRESOLVED (TU_HOA_SCHOOL_VARIANT): Canh Khoa (Ming Thiên Đồng; others Thái Âm), Canh Kỵ (Ming Thiên Tướng; others Thiên Đồng), Tân Quyền (Tân Biên Thiên Lương; others Thái Dương; probable Tân Biên text-layer typo, page image unchecked, HW-09 pending) and Nhâm Khoa (Ming and Qing Thiên Phủ; Tân Biên, iztro and runtime Tả Phù). The Ming readings are AI transcriptions (HW-01).",
+  "schoolVariantsDocNote": "Revision 2: docs/tuvi/TU_VI_SCHOOL_VARIANTS.md now has a \"Tứ Hóa stem disagreements\" section listing the four cells (closes the gap reported in revision 1). The runtime chart is unchanged.",
   "sourceClauses": [
    {
     "starId": "thien_co",
@@ -5508,7 +5519,7 @@
     "structurallyPossible": true,
     "namedInEntryOf": ["tu_vi","pha_quan"],
     "judgement": "hard_contradiction",
-    "disputeIds": ["CSI-D-001","CSI-D-002"],
+    "disputeIds": ["CSI-D-001"],
     "policyBlocked": false
    },
    {
@@ -5537,7 +5548,7 @@
     "structuralBranches": ["Tỵ","Hợi"],
     "structurallyPossible": true,
     "namedInEntryOf": ["tu_vi","that_sat"],
-    "judgement": "hard_contradiction",
+    "judgement": "soft_divergence",
     "disputeIds": ["CSI-D-003"],
     "policyBlocked": false
    },
@@ -5547,8 +5558,8 @@
     "structuralBranches": ["Thìn","Tuất"],
     "structurallyPossible": true,
     "namedInEntryOf": ["tu_vi","thien_tuong"],
-    "judgement": "compatible_on_reading",
-    "disputeIds": [],
+    "judgement": "hard_contradiction",
+    "disputeIds": ["CSI-D-002"],
     "policyBlocked": false
    },
    {
@@ -11525,7 +11536,7 @@
   "brightness": {"menhBranchGrades":159,"menhBranchCellsWithoutGrade":8,"hardWitnessConflicts":3,"labelDifferences":72,"palaceSectionClauses":128,"palaceSectionClausesNotBlocked":92,"idleOverlayStars":8,"idleTensions":9},
   "tuHoa": {"sourceClauses":39,"sourceClausesMenh":30,"sourceClausesPalace":9,"hoaKyEssayExceptions":7,"variantStems":3,"variantPositions":4,"mainStarsWithVariantRow":6},
   "birthStem": {"clauses":126,"branchLineClauses":88,"introOrVerseClauses":38,"byValence":{"positive":92,"mixed":7,"negative":21,"neutral":5,"unstated":1},"birthBranchOrDirection":6},
-  "coHost": {"pairs":263,"byJudgement":{"hard_contradiction":23,"soft_divergence":20,"compatible_on_reading":108,"one_sided":103,"parse_dependent":3,"structurally_impossible":6}},
+  "coHost": {"pairs":263,"byJudgement":{"hard_contradiction":23,"soft_divergence":21,"compatible_on_reading":107,"one_sided":103,"parse_dependent":3,"structurally_impossible":6}},
   "malefic": {"conditions":263,"byDirection":{"adverse_or_limiting":220,"absence_required_or_mitigated":33,"favourable_with_malefic":10},"notPolicyBlocked":199},
   "tamHopOpposite": {"clauses":79,"formations":6}
  }
