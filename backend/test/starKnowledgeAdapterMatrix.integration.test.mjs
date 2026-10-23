@@ -1,0 +1,276 @@
+// Star Knowledge V2 verification matrix: the REAL app on an ephemeral port, driven by the ACTUAL merged frontend
+// client (createStarKnowledgeClient with a real fetch) and by normalizeStarKnowledge directly. Released stars exist
+// only as IN-MEMORY fixtures through createApp({ starRelease }); nothing is written to disk and no approval is
+// committed. Complements starRoutes.integration.test.mjs (contract, headers, 404 matrix) without repeating it.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { createApp } from '../src/app.js';
+import { STAR_IDS } from '../src/knowledge/stars/starContent.js';
+import { GATES } from '../src/knowledge/stars/starReleaseGates.js';
+import { createStarReleaseRuntime } from '../src/knowledge/stars/starReleaseV2.js';
+import { deriveStarRelease, readInputs, serialize, syncLedger } from '../scripts/buildStarRelease.mjs';
+import { createStarKnowledgeClient, normalizeStarKnowledge } from '../../frontend/src/tuvi/starKnowledge.js';
+
+const committed = readInputs();
+const packet = JSON.parse(committed.packet);
+const recordOf = (starId) => packet.records.find((r) => r.starId === starId);
+
+// ---- in-memory fixtures
+const ROLE_HOLDER = { research_evidence: 'fixture-research', vietnamese_editorial: 'fixture-editor', rights_clearance: 'fixture-rights', owner_publication: 'fixture-owner' };
+const fixtureReviewers = serialize({ schema: 'b3.authorized-reviewers/1', policy: 'TEST FIXTURE ONLY', reviewers: Object.entries(ROLE_HOLDER).map(([gate, reviewerId]) => ({
+    reviewerId, displayName: `Fixture ${gate}`, roles: [gate === 'owner_publication' ? 'product_owner' : gate], kind: 'human', addedBy: 'fixture-owner', addedAt: '2026-01-01T00:00:00Z'
+})) });
+const approval = (gate, digest) => ({ decision: 'approved', reviewerId: ROLE_HOLDER[gate], reviewedAt: '2026-06-01T00:00:00Z', reviewedDigest: digest, note: 'test fixture' });
+/** Builds an artifact through the REAL gate evaluator. `gatesFor(starId)` returns the gates to approve for a star. */
+function derive(gatesFor, { digestFor = (entry) => entry.contentDigest } = {}) {
+    const ledger = syncLedger(committed.packet, null);
+    for (const entry of ledger.entries) for (const gate of gatesFor(entry.starId)) entry.gates[gate].push(approval(gate, digestFor(entry)));
+    return deriveStarRelease({ packet: committed.packet, ledger: serialize(ledger), reviewers: fixtureReviewers });
+}
+const releasedArtifact = (ids) => derive((id) => (ids.includes(id) ? GATES : [])).artifact;
+
+// ---- servers
+const listen = (app) => new Promise((resolve) => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });
+const close = (s) => new Promise((resolve) => s.close(resolve));
+const limit = { publicRateLimit: { limit: 100000, windowMs: 60000 } };
+const originOf = (s) => `http://127.0.0.1:${s.address().port}`;
+const open = [];
+/** No argument: the default app (committed artifact). Otherwise an isolated runtime built from the given artifact. */
+async function appOrigin(...args) {
+    const s = await listen(args.length === 0 ? createApp(limit) : createApp({ ...limit, starRelease: createStarReleaseRuntime(args[0]) }));
+    open.push(s);
+    return originOf(s);
+}
+test.after(async () => { for (const s of open) await close(s); });
+
+const clientFor = (origin, fetcher = fetch) => createStarKnowledgeClient({ fetcher, endpointForStar: (id) => `${origin}/api/stars/${id}` });
+const sentencesOf = (paragraph) => paragraph.split(/(?<=[.!?])\s+/u).map((s) => s.trim()).filter((s) => s.length >= 20);
+/** Draft sentences of every record except the released ones (and except sentences those also contain: shared boilerplate). */
+const draftSentences = (releasedIds = []) => {
+    const shared = new Set(packet.records.filter((r) => releasedIds.includes(r.starId)).flatMap((r) => r.publicContent.paragraphs.flatMap(sentencesOf)));
+    return packet.records.filter((r) => !releasedIds.includes(r.starId)).flatMap((r) => r.publicContent.paragraphs.flatMap(sentencesOf)).filter((s) => !shared.has(s));
+};
+const LEAK_KEYS = /locator|reviewer|ledger|gates|decision|reviewedDigest|contentDigest|sourceRevision|recordId|editorialVersion|derivedFrom|publicContent/i;
+function assertNoLeak(raw, label, releasedIds = []) {
+    for (const sentence of draftSentences(releasedIds)) assert(!raw.includes(sentence), `${label}: draft sentence leaked: ${sentence.slice(0, 40)}`);
+    for (const record of packet.records) if (!releasedIds.includes(record.starId)) {
+        assert(!raw.includes(record.contentDigest) && !raw.includes(record.sourceRevision), `${label}: digest`);
+        // Shared boilerplate (for example a common closing limitation) may legitimately appear in a released star.
+        const servedText = packet.records.filter((r) => releasedIds.includes(r.starId)).flatMap((r) => r.publicContent.paragraphs).join('\n');
+        for (const p of record.publicContent.paragraphs) if (p.length > 40 && !servedText.includes(p.slice(0, 40))) assert(!raw.includes(p.slice(0, 40)), `${label}: paragraph prefix`);
+    }
+    assert(!LEAK_KEYS.test(raw), `${label}: governance/locator key in raw bytes`);
+    assert(!/\bdocs\/|\.json\b|fixture-(research|editor|rights|owner)/.test(raw), `${label}: path or reviewer id`);
+}
+const rawFetch = async (url) => { const r = await fetch(url); return { status: r.status, raw: Buffer.from(await r.arrayBuffer()).toString('utf8') }; };
+
+// ---- 1. all 14 ids withheld through the client
+test('1. the actual client returns withheld for each of the 14 star ids (committed artifact)', async () => {
+    const client = clientFor(await appOrigin());
+    for (const starId of STAR_IDS) assert.deepEqual(await client.load(starId), { status: 'withheld' }, starId);
+});
+
+// ---- 2. per-star independent release
+test('2. one released star (tu_vi) is available with fixture paragraphs; the other 13 stay withheld', async () => {
+    const client = clientFor(await appOrigin(releasedArtifact(['tu_vi'])));
+    const result = await client.load('tu_vi');
+    assert.equal(result.status, 'available');
+    assert.deepEqual([...result.record.paragraphs], recordOf('tu_vi').publicContent.paragraphs);
+    assert.equal(result.record.contentVersion, 'star-library-v2');
+    assert.equal(result.record.publiclyReleased, true);
+    for (const starId of STAR_IDS.filter((id) => id !== 'tu_vi')) assert.deepEqual(await client.load(starId), { status: 'withheld' }, starId);
+    const other = clientFor(await appOrigin(releasedArtifact(['thien_phu'])));
+    assert.deepEqual(await other.load('tu_vi'), { status: 'withheld' });
+    assert.equal((await other.load('thien_phu')).status, 'available');
+});
+
+// ---- 3. identity
+test('3. wrong identity is an error; unknown id is unsupported with no fetch; server 404 is not_found', async () => {
+    const origin = await appOrigin(releasedArtifact(['tu_vi']));
+    const good = await (await fetch(`${origin}/api/stars/tu_vi`)).json();
+    for (const [label, mutate] of [
+        ['wrong starId', (p) => ({ ...p, starId: 'thien_co' })],
+        ['wrong displayName', (p) => ({ ...p, displayName: 'Thiên Cơ' })],
+        ['missing displayName', (p) => ({ ...p, displayName: undefined })],
+        ['wrong schema', (p) => ({ ...p, schema: 'b3.public-star-knowledge/2' })]
+    ]) assert.deepEqual(normalizeStarKnowledge(mutate(good), 'tu_vi'), { status: 'error' }, label);
+    const withheld = await (await fetch(`${origin}/api/stars/thien_co`)).json();
+    assert.deepEqual(normalizeStarKnowledge({ ...withheld, starId: 'tu_vi' }, 'tu_vi'), { status: 'error' });
+    assert.deepEqual(normalizeStarKnowledge(withheld, 'thien_co'), { status: 'withheld' });
+
+    let calls = 0;
+    const spy = async (...args) => { calls += 1; return fetch(...args); };
+    const client = clientFor(origin, spy);
+    for (const id of ['loc_ton', '__proto__', 'constructor', 'TU_VI', '', null, undefined, 42]) assert.deepEqual(await client.load(id), { status: 'unsupported' }, String(id));
+    assert.equal(calls, 0, 'unknown ids never reach the network');
+    assert.deepEqual(normalizeStarKnowledge(good, 'loc_ton'), { status: 'unsupported' });
+
+    assert.deepEqual(await createStarKnowledgeClient({ fetcher: fetch, endpointForStar: () => `${origin}/api/stars/not_a_star` }).load('tu_vi'), { status: 'not_found' });
+    // A real served envelope for tu_vi, requested as thien_co: identity mismatch is an error.
+    assert.deepEqual(await createStarKnowledgeClient({ fetcher: fetch, endpointForStar: () => `${origin}/api/stars/tu_vi` }).load('thien_co'), { status: 'error' });
+});
+
+// ---- 4. missing authorization
+test('4. 3 of 4 gates, or a stale digest, built through the real evaluator, come out withheld', async () => {
+    for (const missing of GATES) {
+        const { artifact, evaluation } = derive((id) => (id === 'tu_vi' ? GATES.filter((g) => g !== missing) : []));
+        assert.deepEqual(evaluation.eligibleStarIds, [], `missing ${missing}`);
+        assert.deepEqual(artifact.stars.find((s) => s.starId === 'tu_vi'), { starId: 'tu_vi', publication: 'withheld' }, missing);
+        assert(!JSON.stringify(artifact).includes(recordOf('tu_vi').publicContent.paragraphs[0].slice(0, 30)), `${missing}: no text in artifact`);
+    }
+    const stale = derive((id) => (id === 'tu_vi' ? GATES : []), { digestFor: () => '0'.repeat(64) });
+    assert.deepEqual(stale.evaluation.eligibleStarIds, []);
+    assert(stale.evaluation.records.find((r) => r.starId === 'tu_vi').reasons.every((r) => r.endsWith(':DIGEST_MISMATCH')), 'every gate reports DIGEST_MISMATCH');
+    const ledger = syncLedger(committed.packet, null);
+    const entry = ledger.entries.find((e) => e.starId === 'tu_vi');
+    for (const gate of GATES) entry.gates[gate].push(approval(gate, gate === 'rights_clearance' ? 'f'.repeat(64) : entry.contentDigest));
+    const oneStale = deriveStarRelease({ packet: committed.packet, ledger: serialize(ledger), reviewers: fixtureReviewers });
+    assert.deepEqual(oneStale.evaluation.eligibleStarIds, []);
+    for (const artifact of [derive((id) => (id === 'tu_vi' ? GATES.slice(0, 3) : [])).artifact, stale.artifact, oneStale.artifact]) {
+        const origin = await appOrigin(artifact);
+        assert.deepEqual(await clientFor(origin).load('tu_vi'), { status: 'withheld' });
+        assertNoLeak((await rawFetch(`${origin}/api/stars/tu_vi`)).raw, 'unauthorized tu_vi');
+    }
+});
+
+// ---- 5. scope
+test('5. a payload whose scope is not general is an error', async () => {
+    const origin = await appOrigin(releasedArtifact(['tu_vi']));
+    const good = await (await fetch(`${origin}/api/stars/tu_vi`)).json();
+    for (const scope of ['personal', 'chart', 'General', '', null, undefined, 1, ['general']]) assert.deepEqual(normalizeStarKnowledge({ ...good, scope }, 'tu_vi'), { status: 'error' }, String(scope));
+    const withheld = await (await fetch(`${origin}/api/stars/thien_co`)).json();
+    assert.deepEqual(normalizeStarKnowledge({ ...withheld, scope: 'personal' }, 'thien_co'), { status: 'error' });
+});
+
+// ---- 6. disputed attributes
+test('6. content.facts.*.disputed matches the packet; facts never change paragraphs', async () => {
+    const ids = ['thien_phu', 'thien_luong', 'that_sat', 'tu_vi'];
+    const origin = await appOrigin(releasedArtifact(ids));
+    for (const starId of ids) {
+        const served = (await (await fetch(`${origin}/api/stars/${starId}`)).json()).content.facts;
+        const expected = recordOf(starId).publicContent.facts;
+        assert.equal(served.element.disputed, expected.element.disputed, `${starId} element`);
+        assert.equal(served.dipper.disputed, expected.dipper.disputed, `${starId} dipper`);
+        assert.equal(served.transformation.disputed, expected.transformation.disputed, `${starId} transformation`);
+        assert.equal(served.governs.disputed, expected.governs.disputed, `${starId} governs`);
+        assert.deepEqual(served.themes.map((t) => [t.key, t.disputed]), expected.themes.map((t) => [t.key, t.disputed]), `${starId} themes`);
+        assert.deepEqual(served, expected, `${starId} facts equal the packet`);
+    }
+    assert.equal((await (await fetch(`${origin}/api/stars/thien_luong`)).json()).content.facts.governs.disputed, true);
+    const body = await (await fetch(`${origin}/api/stars/thien_phu`)).json();
+    const baseline = normalizeStarKnowledge(body, 'thien_phu');
+    assert.equal(baseline.status, 'available');
+    const flip = (facts) => JSON.parse(JSON.stringify(facts, (k, v) => (k === 'disputed' ? !v : v)));
+    for (const facts of [undefined, null, {}, flip(body.content.facts), 'garbage']) {
+        const variant = normalizeStarKnowledge({ ...body, content: { ...body.content, facts } }, 'thien_phu');
+        assert.deepEqual([...variant.record.paragraphs], [...baseline.record.paragraphs]);
+        assert(!('facts' in variant.record), 'facts are not exposed by the adapter');
+    }
+});
+
+// ---- 7. malformed payloads
+test('7. non-JSON, oversized, "<" paragraphs and too many paragraphs are errors', async () => {
+    const origin = await appOrigin(releasedArtifact(['tu_vi']));
+    const good = await (await fetch(`${origin}/api/stars/tu_vi`)).json();
+    const routes = new Map();
+    const bad = http.createServer((req, res) => {
+        const route = routes.get(req.url);
+        if (!route) { res.statusCode = 404; return res.end('{}'); }
+        res.statusCode = 200;
+        return route(res);
+    });
+    await new Promise((r) => bad.listen(0, '127.0.0.1', r));
+    open.push(bad);
+    const json = (value) => (res) => { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(value)); };
+    const withParagraphs = (paragraphs) => ({ ...good, content: { ...good.content, paragraphs } });
+    routes.set('/nonjson', (res) => res.end('<html>not json</html>'));
+    routes.set('/truncated', (res) => res.end(JSON.stringify(good).slice(0, 80)));
+    routes.set('/empty', (res) => res.end(''));
+    routes.set('/oversized-declared', json(withParagraphs(['x'.repeat(70000)])));
+    routes.set('/oversized-chunked', (res) => { res.setHeader('content-type', 'application/json'); res.write('{"pad":"'); for (let i = 0; i < 80; i += 1) res.write('y'.repeat(1024)); res.end('"}'); });
+    routes.set('/angle', json(withParagraphs([...good.content.paragraphs.slice(0, 1), 'script <b>x</b>'])));
+    routes.set('/angle-close', json(withParagraphs(['a > b'])));
+    routes.set('/too-many', json(withParagraphs(Array.from({ length: 25 }, (_, i) => `Đoạn ${i + 1}`))));
+    routes.set('/empty-list', json(withParagraphs([])));
+    routes.set('/too-long-paragraph', json(withParagraphs(['z'.repeat(4001)])));
+    routes.set('/total-too-long', json(withParagraphs(Array.from({ length: 7 }, () => 'q'.repeat(3999)))));
+    routes.set('/control-char', json(withParagraphs(['bad\u0000text'])));
+    routes.set('/non-string', json(withParagraphs([1, 2])));
+    routes.set('/array-body', json([good]));
+    routes.set('/released-bad-audience', json({ ...good, publication: { state: 'released', audience: 'internal' } }));
+    routes.set('/released-no-content', json({ ...good, content: undefined }));
+    const client = (route) => createStarKnowledgeClient({ fetcher: fetch, endpointForStar: () => `http://127.0.0.1:${bad.address().port}${route}` });
+    for (const route of [...routes.keys()]) assert.deepEqual(await client(route).load('tu_vi'), { status: 'error' }, route);
+    routes.set('/ok', json(good));
+    assert.equal((await client('/ok').load('tu_vi')).status, 'available', 'control: valid payload through the same transport');
+    assert.deepEqual(normalizeStarKnowledge(withParagraphs(['<']), 'tu_vi'), { status: 'error' });
+    assert.deepEqual(normalizeStarKnowledge(withParagraphs(Array(25).fill('a')), 'tu_vi'), { status: 'error' });
+    assert.deepEqual(normalizeStarKnowledge('{"a":1}', 'tu_vi'), { status: 'error' });
+    assert.deepEqual(normalizeStarKnowledge(null, 'tu_vi'), { status: 'error' });
+});
+
+// ---- 8. unavailable record
+test('8. a missing star or a corrupt artifact fails closed: withheld or 404, never content', async () => {
+    const full = releasedArtifact(['tu_vi', 'thien_phu']);
+    const tamper = (fn) => { const copy = JSON.parse(JSON.stringify(full)); fn(copy); return copy; };
+    const itemOf = (a) => a.stars.find((s) => s.starId === 'tu_vi');
+    const cases = {
+        'star missing from artifact': tamper((a) => { a.stars = a.stars.filter((s) => s.starId !== 'tu_vi'); }),
+        'duplicated star': tamper((a) => { a.stars.push({ starId: 'tu_vi', publication: 'withheld' }); }),
+        'digest mismatch': tamper((a) => { itemOf(a).contentDigest = 'a'.repeat(64); }),
+        'text edited after approval': tamper((a) => { itemOf(a).publicContent.paragraphs[0] += ' sửa'; }),
+        'angle bracket injected': tamper((a) => { itemOf(a).publicContent.paragraphs[0] = '<img>'; }),
+        'extra key on item': tamper((a) => { itemOf(a).reviewerId = 'x'; }),
+        'released without content': tamper((a) => { delete itemOf(a).publicContent; }),
+        'unknown schema': tamper((a) => { a.schema = 'b3.star-release/9'; }),
+        'wrong contentVersion': tamper((a) => { a.contentVersion = 'star-library-v1'; }),
+        'stars not an array': tamper((a) => { a.stars = { tu_vi: full.stars[0] }; }),
+        'null artifact': null,
+        'string artifact': 'corrupt',
+        'array artifact': [],
+        'empty object': {}
+    };
+    for (const [label, artifact] of Object.entries(cases)) {
+        const origin = await appOrigin(artifact);
+        const tuVi = await rawFetch(`${origin}/api/stars/tu_vi`);
+        assert([200, 404].includes(tuVi.status), `${label}: status ${tuVi.status}`);
+        const body = JSON.parse(tuVi.raw);
+        assert(!body.content, `${label}: tu_vi has no content`);
+        assert.equal(body.publication?.state ?? 'withheld', 'withheld', label);
+        assert.deepEqual(await clientFor(origin).load('tu_vi'), tuVi.status === 404 ? { status: 'not_found' } : { status: 'withheld' }, label);
+        assertNoLeak(tuVi.raw, `${label} tu_vi`, ['thien_phu']);
+        const index = JSON.parse((await rawFetch(`${origin}/api/stars`)).raw);
+        assert.equal(index.stars.length, 14, label);
+        assert(!index.stars.some((s) => s.starId === 'tu_vi' && s.content), label);
+    }
+});
+
+// ---- 9. no draft-text leak
+test('9. withheld responses and 404s carry no draft sentence, locator, reviewer or ledger key', async () => {
+    const scenarios = [
+        { label: 'committed', origin: await appOrigin(), released: [] },
+        { label: 'one released', origin: await appOrigin(releasedArtifact(['tu_vi'])), released: ['tu_vi'] },
+        { label: 'three of four gates', origin: await appOrigin(derive((id) => (id === 'cu_mon' ? GATES.slice(0, 3) : [])).artifact), released: [] },
+        { label: 'null artifact', origin: await appOrigin(null), released: [] }
+    ];
+    const notFound = ['loc_ton', 'TU_VI', 'tu%5Fvi', 'tu_vi/extra', 'a'.repeat(40), '__proto__', 'tu_vi.json'];
+    for (const { label, origin, released } of scenarios) {
+        for (const starId of STAR_IDS.filter((id) => !released.includes(id))) {
+            const { status, raw } = await rawFetch(`${origin}/api/stars/${starId}`);
+            assert.equal(status, 200, `${label} ${starId}`);
+            assert.equal(JSON.parse(raw).publication.state, 'withheld', `${label} ${starId}`);
+            assertNoLeak(raw, `${label} ${starId}`, released);
+        }
+        for (const id of notFound) {
+            const { status, raw } = await rawFetch(`${origin}/api/stars/${id}`);
+            assert.equal(status, 404, `${label} ${id}`);
+            assertNoLeak(raw, `${label} 404 ${id}`, released);
+        }
+        assertNoLeak((await rawFetch(`${origin}/api/stars`)).raw, `${label} index`, released);
+        assert.equal(await (await fetch(`${origin}/api/stars/cu_mon`, { method: 'HEAD' })).text(), '');
+    }
+    // The scanner is not vacuous.
+    assert.throws(() => assertNoLeak(`{"x":"${draftSentences()[0]}"}`, 'canary'));
+    assert.throws(() => assertNoLeak('{"reviewerId":"a"}', 'canary'));
+});
