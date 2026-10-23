@@ -238,7 +238,8 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
     const lint = lintContextualProfile(profile, { qualifierCatalog: built.catalog.rows, conflicts: contextualConflicts.map((k) => ({ kind: k.kind, candidateIds: k.candidateIds, explained: k.explained })),
         ...(paragraphs.editorial ? { editorial: paragraphs.editorial } : {}) });
     if (!lint.ok) problems.push(...lint.errors.map((e) => `lint: ${e}`));
-    const notesLint = notes.editorial ? lintContextualProfile(profile, { editorial: notes.editorial }) : { ok: true, findings: [] };
+    const notesLint = notes.editorial ? lintContextualProfile(profile, { editorial: notes.editorial }) : { ok: true, errors: [], findings: [] };
+    if (!notesLint.ok) problems.push(...notesLint.errors.map((e) => `notes lint: ${e}`));
     const noteFindings = notesLint.findings.filter((f) => f.code === 'SENSITIVE_OUTCOME_TERM' || f.code === 'CERTAINTY_MARKER');
     const bySeverity = {};
     for (const f of lint.findings) bump(bySeverity, f.severity);
@@ -272,7 +273,8 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
                 byKind: sortKeys(contextualConflicts.reduce((o, k) => (bump(o, k.kind, k.charts), o), {})),
                 unexplained: contextualConflicts.filter((k) => !k.explained).reduce((n, k) => n + k.charts, 0),
                 perGroup,
-                oppositeValence: contextualConflicts.filter((k) => k.kind === 'OPPOSITE_VALENCE').map((k) => ({ candidateIds: k.candidateIds, explained: k.explained, charts: k.charts }))
+                oppositeValence: contextualConflicts.filter((k) => k.kind === 'OPPOSITE_VALENCE').map((k) => ({ candidateIds: k.candidateIds, explained: k.explained, charts: k.charts })),
+                declaredDispute: contextualConflicts.filter((k) => k.kind === 'DECLARED_DISPUTE').map((k) => ({ candidateIds: k.candidateIds, charts: k.charts }))
             },
             duplicates: { total: Object.values(dupScopes).reduce((n, v) => n + v, 0), byScope: sortKeys(dupScopes) }
         },

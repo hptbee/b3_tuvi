@@ -65,7 +65,7 @@ Profile keys are exactly `profileId`, `version`, `status`, `authority`, `researc
 | `valence` | `FAVOURABLE`, `UNFAVOURABLE`, `MIXED` or `NEUTRAL`. It is used for opposite-valence conflicts and for the linter. |
 | `locators`, `sourceEdition`, `sourceProfile`, `confidence`, `boardVerdict`, `sensitivity`, `unresolvedBehaviour`, `rollback`, `enabled` | As in K, through the same functions. `REJECTED` and `ABSTAIN_INSUFFICIENT_EVIDENCE` can never be enabled. |
 | `schoolProfile` | A lower-case profile id, for example `vn-tam-hop-default` |
-| `condition` | A required tree. It must place `starId` in `palaceRole` positively (`star_present`, `same_palace` or `host_stars`, not under `not`). |
+| `condition` | A required tree. It must place `starId` in `palaceRole` with an anchor (`star_present`, `same_palace` or `host_stars` naming it) that is the root, or a direct conjunct of a root `and`. An anchor under `or` or `not`, or deeper, is rejected, because it would let the entry MATCH while the star is absent. |
 | `exclusion` | A tree or `null` |
 | `qualifiers` | Exactly `brightness`, `tu_hoa`, `birth_stem`, `coHost` and `malefic`, each `{status, evidence?}`. The status is `ENCODED`, `BLOCKED`, `DISPUTED`, `NOT_STATED` or `NOT_APPLICABLE`. `ENCODED`, `BLOCKED` and `DISPUTED` need `evidence`: 1..8 locator indexes of the entry. |
 | `mutualExclusionGroup` | `null` or `MX-<id>` |
@@ -78,7 +78,13 @@ Profile keys are exactly `profileId`, `version`, `status`, `authority`, `researc
 - `tu_hoa` is `ENCODED` if and only if a `tu_hoa` leaf is present. A `tu_hoa` placeholder requires `BLOCKED` or `DISPUTED`.
 - `birth_stem` is `ENCODED` if and only if a `birth_stem` leaf is present.
 - `coHost` `ENCODED` needs a `host_stars` or `same_palace` leaf on the palace.
-- `malefic` `ENCODED` needs an exclusion, or a condition that names a malefic star positively. The second form covers an unfavourable reading whose clause *is* the malefic case, such as Thiên Phủ with Địa Kiếp (J2:246).
+- `malefic` `ENCODED` needs an exclusion, or a condition that names a malefic positively. The second form covers an unfavourable reading whose clause *is* the malefic case, such as Thiên Phủ with Địa Kiếp (J2:246). A leaf names a malefic (`namesMalefic`) in two cases:
+  - it is a placement leaf (`star_present`, `same_palace`, `host_stars`, `tam_hop`, `tam_phuong_tu_chinh`, `opposite`, `nhi_hop`, `flank_split`) on one of the six sát (`MALEFIC_STARS`);
+  - it is a `tu_hoa` leaf with `hoa: "hoa_ky"`.
+
+**No Tứ Hóa star as a structural operand.** A star of category `tu_hoa` (Hóa Lộc, Quyền, Khoa or Kỵ) is rejected as an operand of `star_present`, `star_absent`, `same_palace`, `host_stars`, `tam_hop`, `tam_phuong_tu_chinh`, `opposite`, `nhi_hop`, `flank_split` or `brightness`. The `tu_hoa` leaf is required instead.
+
+The engine places those stars from its own table (`tuHoaMap.json`) only. So `star_present(<palace>, hoa_ky)` would be determinate on a school-variant cell where the `tu_hoa` leaf abstains (`TU_HOA_SCHOOL_VARIANT`): a silent choice of school. For the same reason Hóa Kỵ is no longer in `MALEFIC_STARS`. The committed profile has no such operand.
 
 ### 3.1 Bounds (contextual kind only)
 
@@ -173,6 +179,14 @@ resolveContextualInterpretation(normalizedChart, { enabled: true, profiles?: { c
 
 A disabled entry is `DISABLED` and is not evaluated. `asIfEnabled: true` evaluates every entry as if enabled, as the cohort reports do, but never a `REJECTED` or `ABSTAIN` entry. Either way `committedEnabled` and the eligibility reason `ENTRY_DISABLED_IN_PROFILE` record the committed state.
 
+`committedEnabled` is read from the committed default profile by entry id, never from a caller-supplied profile. An entry that is not in the committed profile is `false`. Each of `sources.contextual` and `sources.domain` reports:
+- `profileId`, `version` and `entries`;
+- `overridden`: whether the caller supplied the profile;
+- `profileSha256`: the sha256 of the profile's canonical JSON, with keys sorted at every level and entries sorted by `entryId`. It is LF-free and independent of key and entry order.
+- `matchesCommitted`: whether that sha equals the committed profile's.
+
+**Anchor invariant.** A contextual MATCH also requires `star_present` MATCH for its own palace and star. Otherwise the result is UNRESOLVED, with the reasons `ANCHOR_NOT_PRESENT` and `FAIL_CLOSED` and the requirement `{part: condition, path: $, operand: anchor, code: ANCHOR_NOT_PRESENT}`. This is the run-time guard behind the anchor rule of §3, and a valid profile never triggers it.
+
 **Per palace x star context.** Contexts are ordered by palace order, then by star id. Candidates are ordered by source (CONTEXTUAL, CLAIM, DOMAIN_CANDIDATE), then by id.
 
 | Key | Content |
@@ -201,6 +215,7 @@ Each `candidates[]` record holds:
 **Conflicts and duplicates.**
 - **MUTUAL_EXCLUSION:** at least two MATCH candidates in one group.
 - **OPPOSITE_VALENCE:** a FAVOURABLE and an UNFAVOURABLE candidate both MATCH and are not in a shared group. The conflict is `explained` only when a dispute between them is declared.
+- **DECLARED_DISPUTE:** two candidates both MATCH, and one declares a `SOURCE_CONFLICT` dispute `against` the other, whatever their valence. This covers MIXED and NEUTRAL entries, which never form OPPOSITE_VALENCE. It is always `explained`, with mode `REPORT_BOTH_WITH_CONFLICT` and no winner. It is not reported for a pair that a MUTUAL_EXCLUSION or OPPOSITE_VALENCE conflict already covers. A dispute never creates a conflict between candidates that do not both MATCH.
 - **Resolution:** `EXPLICIT_PRECEDENCE` only when every candidate in the conflict has an integer precedence and the minimum is unique. Otherwise `REPORT_BOTH_WITH_CONFLICT`. Precedence never changes a result or eligibility.
 - **Duplicates:** at least two MATCH candidates with the same non-null scope. Claims and domain candidates have a null scope and an `UNSPECIFIED` valence, so they are never paired.
 
@@ -211,6 +226,7 @@ Each `candidates[]` record holds:
 | Placeholder | `BRIGHTNESS_PLACEHOLDER`, `TU_HOA_PLACEHOLDER`, `FORMATION_PLACEHOLDER`, ... |
 | Leaf | `BRIGHTNESS_UNAPPROVED`, `TU_HOA_SCHOOL_VARIANT`, `BIRTH_STEM_MISSING`, `BIRTH_STEM_INCONSISTENT`, `STAR_MISSING`, `CHART_FACTS_MISSING`, `INVALID_LEAF` |
 | Chart | `CHART_UNREADABLE`, `CHART_FACTS_MISSING` |
+| Anchor | `ANCHOR_NOT_PRESENT` (run-time invariant, §5) |
 | Claim | `CLAIM_BINDING_UNVERIFIED`, `CLAIM_CONDITIONS_NOT_EVALUATED`, `CLAIM_GATE_UNAVAILABLE` |
 
 **Eligibility** is always `WITHHELD`. The base reasons are `INTERNAL_RESOLVER_ONLY` and `NO_PUBLICATION_OR_RELEASE_GRANT`. Each source adds its own: `CONTEXTUAL_ENTRY_PROVISIONAL`, `CLAIM_RELEASE_WITHHELD` or `DOMAIN_CANDIDATE_PROVISIONAL`. A candidate that did not match adds `NOT_MATCHED`; an UNRESOLVED one adds `UNRESOLVED_FAIL_CLOSED`.
@@ -234,7 +250,7 @@ Claims and domain candidates never carry a preview. The resolver never reads a f
 | Code | Severity | Detects |
 | --- | --- | --- |
 | `GENERIC_REPETITION` | WARNING | One star, two palaces, identical text (`IDENTICAL`) or a word-bigram Dice score of at least 0.8 (`NEAR_IDENTICAL`). The text is NFC-lowercased, with palace names and punctuation removed first. |
-| `FAVOURABLE_IGNORES_MALEFIC` | BLOCKER | A FAVOURABLE entry whose sources name a malefic (`malefic` status `ENCODED`, `BLOCKED` or `DISPUTED`, or a catalog row), with no exclusion that names Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp or Hóa Kỵ |
+| `FAVOURABLE_IGNORES_MALEFIC` | BLOCKER | A FAVOURABLE entry whose sources name a malefic (`malefic` status `ENCODED`, `BLOCKED` or `DISPUTED`, or a catalog row), with no exclusion that names a malefic (`namesMalefic`). That means a placement leaf on Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không or Địa Kiếp, or a `tu_hoa` leaf for Hóa Kỵ. |
 | `BRIGHTNESS_ONLY_CONDITION` | BLOCKER | Every determinant of the condition other than the star anchor is a brightness leaf or placeholder |
 | `MISSING_TU_HOA_QUALIFIER` | BLOCKER | The qualifier catalog states Tứ Hóa for the star x palace, but the entry says `NOT_STATED` or `NOT_APPLICABLE`. Other qualifiers are reported as `MISSING_QUALIFIER` (WARNING). |
 | `CONTRADICTION_UNEXPLAINED` | BLOCKER | Opposite valence on one star x palace with no shared group and no dispute, unless the pair provably cannot co-match: disjoint required branches or birth stems in the conjunction |
@@ -291,7 +307,7 @@ The cross-checks below fail `--check`:
 - The committed profile equals the generator output. The linter reports no BLOCKER (profile or editorial text) and no unclassified `MISSING_QUALIFIER`.
 - When the editorial file is present, it has text for every entry and no id outside the profile.
 
-The report holds 119 candidates: the 99 contextual entries, the 14 claims and the 6 domain candidates. 853 charts have any MATCH (it was 665 before the pilot: 647 claim charts plus the domain gain of 18). The default totals are unchanged at 647 / 770.
+The report holds 119 candidates: the 99 contextual entries, the 14 claims and the 6 domain candidates. 850 charts have any MATCH (it was 665 before the pilot: 647 claim charts plus the domain gain of 18). The default totals are unchanged at 647 / 770.
 
 **`pilot` section** (schema `contextual-report/v2`). It is kept apart from the claim and domain figures, and its knowledge coverage is not code coverage.
 
@@ -305,11 +321,11 @@ The report holds 119 candidates: the 99 contextual entries, the 14 claims and th
 | `lint` | Counts by detector and severity, profile and text blockers, the editorial's coverage (present, entries with text, missing, extra ids), the notes pass, repetition pairs, catalog rows, qualifier fixes, and the `MISSING_QUALIFIER` classification | `MISSING_QUALIFIER` 14; 0 blockers; editorial 99 / 99, AI-authored with second review pending |
 
 Cohort figures today (114,048 entry x chart evaluations):
-- **Totals:** MATCH 789, NO_MATCH 112,368, EXCLUDED 658, UNRESOLVED 233.
-- **UNRESOLVED share:** 0.2%. Counted per entry and chart, the requirement codes are BRIGHTNESS_UNAPPROVED 203, FORMATION_PLACEHOLDER 155 and TU_HOA_SCHOOL_VARIANT 2. One result can carry several codes.
-- **Charts with a contextual MATCH:** 517.
+- **Totals:** MATCH 777, NO_MATCH 112,368, EXCLUDED 663, UNRESOLVED 240.
+- **UNRESOLVED share:** 0.2%. Counted per entry and chart, the requirement codes are BRIGHTNESS_UNAPPROVED 205, FORMATION_PLACEHOLDER 160 and TU_HOA_SCHOOL_VARIANT 4. One result can carry several codes.
+- **Charts with a contextual MATCH:** 513.
 - **Top matches:** `thien_phu-menh-12` (61), `thien_phu-thien_di-01` (38), `thien_phu-dien_trach-01` (29).
-- **Conflicts:** 54 conflict instances, 52 mutual-exclusion and 2 opposite-valence, all explained. MX-01 does not fire on this cohort (the tests cover it on another chart). The two source-tail groups never fire.
+- **Conflicts:** 56 conflict instances, all explained: 44 mutual-exclusion, 10 opposite-valence and 2 declared-dispute. The declared-dispute pair is `tu_vi-menh-08` (FAVOURABLE) with `tu_vi-menh-18` (MIXED), on 2 charts that already had another conflict. Before the DECLARED_DISPUTE kind the count was 54. MX-01 does not fire on this cohort (the tests cover it on another chart). The two source-tail groups never fire.
 - **Duplicates:** 0.
 - **No cohort match:** 13 entries never match on the 1,152 charts. They do match on Worker B's larger search grid, and they are listed for Worker D.
 
