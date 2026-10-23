@@ -16,7 +16,9 @@ The text is AI-written (`author: ai_editorial_agent`, `secondReview: pending`). 
   - [A5 terminology](../vietnamese-editorial-adjudication-v1/a5-terminology/TERMINOLOGY.md);
   - [the terminology standard](../full-knowledge-audit/TERMINOLOGY_STANDARD.md).
 - **Revision 2 inputs:** the structured fields of [inputs/source-evidence.json](inputs/source-evidence.json) (corrections, attribute values and confidence, disputes, themes, gaps, global findings) and the prose of [SOURCES.md](SOURCES.md).
+- **Revision 3 inputs:** the findings of the independent content review (D), as relayed by the Lead.
 - **What the author did not open:** no classical source file, no evidence locator target and no legacy meaning seed. `sourceTextVisibleToAuthor` is `false`.
+- **Disclosure: revisions 2 and 3 were not written from structured facts alone.** Worker A's structured fields include English paraphrases of individual source lines and short Han anchors, for example the `reads` values in `witnessAgreement`, the theme `note` texts and the correction texts. SOURCES.md also quotes short Han readings. Revision 1 used only V1's structured facts; revisions 2 and 3 used these paraphrases and anchors too. No source line was read in full and no Han text was copied into the file. The method label `clean_room_from_structured_facts` and `sourceTextVisibleToAuthor: false` therefore hold only in that narrower sense, and the copy check of the validator remains the guard.
 - **Han text:** none appears in the file. Supporting-star names that occur in V1's Han dispute alternatives are written as their standard Vietnamese names, such as Kình Dương, Đà La and Quan Phù.
 
 ## What changed versus V1, and why
@@ -69,7 +71,7 @@ The text is AI-written (`author: ai_editorial_agent`, `secondReview: pending`). 
 - Make no health, life, childbirth or financial prediction. Wealth and longevity themes are marked as symbols.
 - Names: star names in Title Case; palace names in Title Case after a lowercase "cung"; hóa khí terms capitalised. Keep Ám (Cự Môn) and Ấm (Thiên Lương) distinct.
 - Format: plain text only, with no `<` or `>`, no HTML, no control characters and no Han.
-- Limits per star: at most 24 paragraphs, ≤4000 characters each and ≤24000 in total. After revision 2 the maximums are 12 paragraphs (Thái Âm) and 2,931 characters (Liêm Trinh).
+- Limits per star: at most 24 paragraphs, ≤4000 characters each and ≤24000 in total. After revision 3 the maximums are 12 paragraphs (Thái Âm) and 2,977 characters (Liêm Trinh).
 - Public text never mentions the app or its internal data (Lead decision, revision 2).
 - Name the text layer when layers disagree: "bảng tra", "phần mô tả riêng", "lớp vấn đáp", "lớp bình chú", "hai ấn bản". A condition-bound statement is a "ngoại lệ có điều kiện", not a rival general reading. A copying difference is a "khác biệt về chữ chép", not a dispute of meaning.
 
@@ -120,4 +122,43 @@ All 14 records move to `skv2-editorial-2`. Shared limitation 5 changed for every
 - Liêm Trinh's harsher clause and Thái Âm's "cảnh thấp kém": are they faithful enough without sounding like a verdict?
 - Thái Âm's sentence saying harsher predictions are not repeated: is it acceptable for a public page?
 - The lay phrasing of "hai ấn bản" and "lớp vấn đáp" for non-expert readers.
-- Two statements rest on Q&A readings that are not committed, so they cannot yet be checked: Thiên Lương's Phụ Mẫu reading and Thiên Cơ's Q&A observation. Both are worded "phần chưa được đối chiếu đầy đủ".
+- Two statements rest on Q&A readings that are not committed, so they cannot yet be checked: Thiên Lương's Phụ Mẫu reading and Thiên Cơ's Q&A observation. Both are worded "phần chưa được đối chiếu đầy đủ". (Superseded by revision 3: both were removed or replaced by a caveat.)
+
+## Revision 3 (`skv2-editorial-3`)
+
+This revision applies the independent content review (D). All 14 records move to `skv2-editorial-3`. Every record changed, for two reasons: each now carries served labels (`themeLabelsVi`) and a governs note (`otherVi`), and shared limitation 5 no longer calls the second copy an edition that was compared.
+
+**New record fields (M1).**
+- `themeLabelsVi` covers all 76 themes and replaces V1's `labelVi`, which had never been revised.
+- `otherVi` replaces `attributes.governs.otherVi`. It is `null` exactly where V1 has `null`: Thiên Cơ, Thiên Đồng, Thiên Tướng and Phá Quân.
+- The current assembler rejects `otherVi` as an unknown record key. Worker C is adding it.
+
+**Label rule (L6).** A label is read on its own, so it has to carry its own traditional frame:
+- a cautionary label starts with "Sách cổ …" or "Hóa khí …";
+- any other label is a descriptive noun phrase, or starts with "Được mô tả" or "Được cho là".
+
+For example, Thất Sát's "Mang sát khí, không phải sao lành" becomes "Sách cổ xem là mang sát khí", and Phá Quân's label becomes "Sách cổ mô tả: gay gắt, xảo quyệt, khắc nghiệt với người thân". Vũ Khúc's label becomes "Có vui có giận; phúc họa tùy sao đi kèm".
+
+| Finding | Star | Change |
+| --- | --- | --- |
+| H1 | Thiên Phủ | [1] The main-copy table and a commentary layer give Tài Bạch and Điền Trạch; only the per-star block and the main Q&A answer give Tài Bạch alone. [9] The limitation is rewritten as two grammatical sentences. [0] The hóa khí is "được hiểu khác nhau", because that dispute is about parsing. The same rule is applied to Tham Lang's summary and Liêm Trinh's hóa khí ("ghi và hiểu khác nhau"). |
+| M1 | all | `themeLabelsVi` and `otherVi`. Thái Âm's `otherVi` now matches [2], and Thiên Lương's states the open question. |
+| M2 | Thiên Cơ | The temperament dispute is keyed `theme.resourceful_changeable_mind`, `theme.impatient_temper` and `theme.kind_hearted`, replacing `scope.temperament_condition`. |
+| M3 | Thất Sát | The giáng/tướng star-title note stays `noteKind: textual_variant`. The text now says "Đây là chuyện chữ chép, không phải tranh luận về hóa khí", and the limitation no longer mentions the hóa khí. |
+| M4 | Thiên Lương, Thiên Cơ | Thiên Lương [1]: the Phụ Mẫu reading is replaced by "một lớp văn bản khác, chưa được kiểm tra trên bản chép lưu trữ, có thể ghi khác", and the note key is `governs.palace`. Thiên Cơ [4]: the online-read Q&A observation is dropped. |
+| M5 | Thái Âm | [4] "cảnh thấp kém" is dropped, and the harsher-wording sentence becomes "đoạn này dùng lời lẽ rất nặng và không được nhắc lại ở đây". |
+| M6 | 11 stars (all except Tử Vi, Thiên Tướng, Phá Quân) | "bảng tra ở hai ấn bản" is gone. Text now reads "bảng tra ở bản chép chính, và một bản chép khác (chưa được người kiểm tra) cũng ghi như vậy", or names only the main copy. |
+| L2 | Thiên Đồng | The resilience note is `noteKind: conditional_exception`, and the label no longer says "(còn tranh luận)". |
+| L3 | Thái Dương, Thái Âm | "thực hành Việt Nam thường xếp" becomes "trong thực hành Việt Nam hiện nay có cách xếp", which asserts no frequency. |
+| L4 | Liêm Trinh | "khi sao tối" becomes "khi sao không sáng". |
+| L7 | Vũ Khúc | Longevity is stated as a celestial role ("vai trò coi giữ việc thọ ở trên trời"), not an implied association. |
+| L8 | Tử Vi, Thất Sát | Tử Vi is "được sách cổ xem là sao đứng đầu", without a count of 14. Thất Sát's variant is given as "giáng tinh hoặc hàng tinh". |
+
+**Domain note (L8).** The variant character in Thất Sát's table row is rendered "giáng" here, but "hàng" is an equally possible reading of the same character. The text gives both, and the Ming copy, the per-star block and the Q&A layer read "tướng" (the general). A domain reviewer should confirm the Sino-Vietnamese readings.
+
+**Glossary:** 41 entries. Added: "bản chép chính / một bản chép khác (chưa được người kiểm tra)", which replaces "ấn bản", plus "câu đáp chính", "lớp văn bản khác, chưa được kiểm tra trên bản chép lưu trữ" and the theme-label frame. Revised: "Trung thiên" (no "thường"), "độ sáng" (adds "không sáng"), the star epithets (giáng or hàng) and "thọ" (the celestial role). Phụ Mẫu is removed from the palace list.
+
+**Editor checks added by revision 3:**
+- Whether the 76 labels read naturally. The "Sách cổ lưu ý:" prefix repeats often; a human editor may prefer varied but equally framed wording.
+- Whether "bản chép chính" and "một bản chép khác (chưa được người kiểm tra)" are clear to lay readers.
+- Thái Dương's and Thái Âm's `otherVi`, which say that a gender-linked role is withheld: is mentioning the withholding acceptable?
