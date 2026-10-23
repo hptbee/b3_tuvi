@@ -106,7 +106,21 @@ A released item is `{ starId, publication: "released", contentDigest, publicCont
 - `scripts/release/check-star-ledger.mjs` (CI research job, base-anchored like the research checks) fails a change that removes or rewrites an earlier decision or reviewer entry;
 - the evaluator rules below.
 
-**Owner action required.** CODEOWNERS enforces nothing by itself. The owner must enable a branch ruleset on `main` with "Require a pull request", "Require review from Code Owners" and the required status check `ci-gate`. This is a repository setting that only the owner can change; until it is on, a self-merged pull request could still edit the reviewer list.
+**Owner action required.** CODEOWNERS enforces nothing by itself. The owner must enable a branch ruleset on `main` with:
+- "Require a pull request";
+- "Require review from Code Owners";
+- the required status check `ci-gate`;
+- "Dismiss stale approvals" and "Require approval of the most recent push", so approvals cannot be pushed after the owner reviewed;
+- force pushes and branch deletion blocked on `main`, because the append-only check anchors on the push base;
+- no bypass actors, and GitHub Actions not allowed to approve pull requests.
+
+This is a repository setting that only the owner can change. Until it is on, a self-merged pull request could still edit the reviewer list. CODEOWNERS also covers the code these controls depend on: `scripts/research/` (base anchoring), `backend/src/app.js`, `backend/scripts/runTests.mjs`, `deploy/` and `.dockerignore`.
+
+**Sole code owner.** GitHub does not let an author approve their own pull request. With `@hptbee` as the only code owner, an owner-authored reviewer bootstrap therefore needs a second code owner or a deliberate, recorded bypass.
+
+**Known limits.**
+- Roles carry no grant time, so a role appended later also validates decisions dated before it. This needs a reviewed pull request, so it is accepted for now.
+- `addedBy` is a claim inside the file, not provenance; it is trustworthy only under the ruleset above.
 
 **Reviewers** (`authorized-reviewers.json`, `b3.authorized-reviewers/1`): `{ schema, policy, reviewers: [] }`. Each entry has exactly:
 - `reviewerId` (`^[a-z0-9][a-z0-9._-]{2,63}$`) and `displayName`;

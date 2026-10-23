@@ -15,6 +15,14 @@
 /docs/knowledge/research/star-library-v2/          @hptbee
 /scripts/research/frozen-research-manifest.json    @hptbee
 
+# Code the release controls depend on: the base-anchoring used by the append-only ledger check, the app mount and
+# test seam, test registration, and the image build that keeps governance files out of the runtime.
+/scripts/research/                                 @hptbee
+/backend/src/app.js                                @hptbee
+/backend/scripts/runTests.mjs                      @hptbee
+/deploy/                                           @hptbee
+/.dockerignore                                     @hptbee
+
 # CI, workflows and this file.
 /.github/                                          @hptbee
 /.github/CODEOWNERS                                @hptbee
