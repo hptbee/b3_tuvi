@@ -124,11 +124,11 @@ test('adapter rejects incorrect identity, invalid scope, malformed payloads; map
         (p) => { p.contentVersion = 'v'.repeat(81); },
         (p) => { delete p.content; }
     ];
-    for (const edit of errors) assert.equal(statusOf(edit), 'error', edit.toString());
-    assert.equal(normalizeStarKnowledge(base, 'thien_co').status, 'error', 'envelope for another star');
+    for (const edit of errors) assert.equal(statusOf(edit), 'invalid_response', edit.toString());
+    assert.equal(normalizeStarKnowledge(base, 'thien_co').status, 'invalid_response', 'envelope for another star');
     assert.equal(normalizeStarKnowledge(base, 'loc_ton').status, 'unsupported');
-    assert.equal(normalizeStarKnowledge([base], 'tu_vi').status, 'error');
-    assert.equal(normalizeStarKnowledge(null, 'tu_vi').status, 'error');
+    assert.equal(normalizeStarKnowledge([base], 'tu_vi').status, 'invalid_response');
+    assert.equal(normalizeStarKnowledge(null, 'tu_vi').status, 'invalid_response');
     for (const state of ['not_found', 'unsupported', 'withheld']) assert.equal(statusOf((p) => { p.publication = { state, audience: 'public' }; delete p.content; }), state);
     // A withheld envelope never becomes available, whatever content it carries.
     assert.equal(statusOf((p) => { p.publication.state = 'withheld'; }), 'withheld');

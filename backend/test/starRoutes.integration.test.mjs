@@ -230,10 +230,10 @@ test("adapter client against the server: withheld, not_found, and the 403/404 ma
     const fake = (status) => createStarKnowledgeClient({ endpointForStar: (id) => `${base}/api/stars/${id}`, fetcher: async () => new Response('{}', { status }) });
     assert.deepEqual(await fake(403).load('tu_vi'), { status: 'withheld' });
     assert.deepEqual(await fake(404).load('tu_vi'), { status: 'not_found' });
-    assert.deepEqual(await fake(500).load('tu_vi'), { status: 'error' });
+    assert.deepEqual(await fake(500).load('tu_vi'), { status: 'server_error' });
     // The client refuses the blocked legacy meanings route and query strings.
-    assert.deepEqual(await client(base, () => `${base}/api/meanings/star/tu_vi`).load('tu_vi'), { status: 'error' });
-    assert.deepEqual(await client(base, (id) => `${base}/api/stars/${id}?x=1`).load('tu_vi'), { status: 'error' });
+    assert.deepEqual(await client(base, () => `${base}/api/meanings/star/tu_vi`).load('tu_vi'), { status: 'invalid_response' });
+    assert.deepEqual(await client(base, (id) => `${base}/api/stars/${id}?x=1`).load('tu_vi'), { status: 'invalid_response' });
     const releasedClient = client(releasedBase);
     const available = await releasedClient.load('thien_phu');
     assert.equal(available.status, 'available');

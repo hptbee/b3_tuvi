@@ -94,9 +94,9 @@ test('3. wrong identity is an error; unknown id is unsupported with no fetch; se
         ['wrong displayName', (p) => ({ ...p, displayName: 'Thiên Cơ' })],
         ['missing displayName', (p) => ({ ...p, displayName: undefined })],
         ['wrong schema', (p) => ({ ...p, schema: 'b3.public-star-knowledge/2' })]
-    ]) assert.deepEqual(normalizeStarKnowledge(mutate(good), 'tu_vi'), { status: 'error' }, label);
+    ]) assert.deepEqual(normalizeStarKnowledge(mutate(good), 'tu_vi'), { status: 'invalid_response' }, label);
     const withheld = await (await fetch(`${origin}/api/stars/thien_co`)).json();
-    assert.deepEqual(normalizeStarKnowledge({ ...withheld, starId: 'tu_vi' }, 'tu_vi'), { status: 'error' });
+    assert.deepEqual(normalizeStarKnowledge({ ...withheld, starId: 'tu_vi' }, 'tu_vi'), { status: 'invalid_response' });
     assert.deepEqual(normalizeStarKnowledge(withheld, 'thien_co'), { status: 'withheld' });
 
     let calls = 0;
@@ -108,7 +108,7 @@ test('3. wrong identity is an error; unknown id is unsupported with no fetch; se
 
     assert.deepEqual(await createStarKnowledgeClient({ fetcher: fetch, endpointForStar: () => `${origin}/api/stars/not_a_star` }).load('tu_vi'), { status: 'not_found' });
     // A real served envelope for tu_vi, requested as thien_co: identity mismatch is an error.
-    assert.deepEqual(await createStarKnowledgeClient({ fetcher: fetch, endpointForStar: () => `${origin}/api/stars/tu_vi` }).load('thien_co'), { status: 'error' });
+    assert.deepEqual(await createStarKnowledgeClient({ fetcher: fetch, endpointForStar: () => `${origin}/api/stars/tu_vi` }).load('thien_co'), { status: 'invalid_response' });
 });
 
 // ---- 4. missing authorization
@@ -138,9 +138,9 @@ test('4. 3 of 4 gates, or a stale digest, built through the real evaluator, come
 test('5. a payload whose scope is not general is an error', async () => {
     const origin = await appOrigin(releasedArtifact(['tu_vi']));
     const good = await (await fetch(`${origin}/api/stars/tu_vi`)).json();
-    for (const scope of ['personal', 'chart', 'General', '', null, undefined, 1, ['general']]) assert.deepEqual(normalizeStarKnowledge({ ...good, scope }, 'tu_vi'), { status: 'error' }, String(scope));
+    for (const scope of ['personal', 'chart', 'General', '', null, undefined, 1, ['general']]) assert.deepEqual(normalizeStarKnowledge({ ...good, scope }, 'tu_vi'), { status: 'invalid_response' }, String(scope));
     const withheld = await (await fetch(`${origin}/api/stars/thien_co`)).json();
-    assert.deepEqual(normalizeStarKnowledge({ ...withheld, scope: 'personal' }, 'thien_co'), { status: 'error' });
+    assert.deepEqual(normalizeStarKnowledge({ ...withheld, scope: 'personal' }, 'thien_co'), { status: 'invalid_response' });
 });
 
 // ---- 6. disputed attributes
@@ -161,11 +161,24 @@ test('6. content.facts.*.disputed matches the packet; facts never change paragra
     const body = await (await fetch(`${origin}/api/stars/thien_phu`)).json();
     const baseline = normalizeStarKnowledge(body, 'thien_phu');
     assert.equal(baseline.status, 'available');
+    // Since #172 the adapter validates content.facts and exposes structural rows (element, dipper, transformation,
+    // governs) with their dispute flags; invalid facts reject the whole payload, absent facts are allowed.
+    const rows = (record) => Object.fromEntries((record.facts ?? []).map((row) => [row.key, row.disputed]));
+    const servedFacts = body.content.facts;
+    assert.deepEqual(rows(baseline.record), { element: servedFacts.element.disputed, dipper: servedFacts.dipper.disputed,
+        transformation: servedFacts.transformation.disputed, governs: servedFacts.governs.disputed }, 'adapter shows the served dispute flags');
     const flip = (facts) => JSON.parse(JSON.stringify(facts, (k, v) => (k === 'disputed' ? !v : v)));
-    for (const facts of [undefined, null, {}, flip(body.content.facts), 'garbage']) {
-        const variant = normalizeStarKnowledge({ ...body, content: { ...body.content, facts } }, 'thien_phu');
-        assert.deepEqual([...variant.record.paragraphs], [...baseline.record.paragraphs]);
-        assert(!('facts' in variant.record), 'facts are not exposed by the adapter');
+    const flipped = normalizeStarKnowledge({ ...body, content: { ...body.content, facts: flip(servedFacts) } }, 'thien_phu');
+    assert.equal(flipped.status, 'available');
+    assert.deepEqual([...flipped.record.paragraphs], [...baseline.record.paragraphs], 'facts never change paragraphs');
+    assert.equal(rows(flipped.record).governs, !servedFacts.governs.disputed, 'dispute flags pass through unchanged');
+    const { facts: _omit, ...withoutFacts } = body.content;
+    const absent = normalizeStarKnowledge({ ...body, content: withoutFacts }, 'thien_phu');
+    assert.equal(absent.status, 'available');
+    assert.deepEqual([...absent.record.paragraphs], [...baseline.record.paragraphs]);
+    assert(!('facts' in absent.record), 'no facts when none are served');
+    for (const facts of [null, 'garbage', { element: { valuesVi: ['Gỗ'], disputed: false } }, { governs: { palaceIds: ['unknown'], otherVi: null, disputed: false } }]) {
+        assert.equal(normalizeStarKnowledge({ ...body, content: { ...body.content, facts } }, 'thien_phu').status, 'invalid_response', JSON.stringify(facts));
     }
 });
 
@@ -201,13 +214,13 @@ test('7. non-JSON, oversized, "<" paragraphs and too many paragraphs are errors'
     routes.set('/released-bad-audience', json({ ...good, publication: { state: 'released', audience: 'internal' } }));
     routes.set('/released-no-content', json({ ...good, content: undefined }));
     const client = (route) => createStarKnowledgeClient({ fetcher: fetch, endpointForStar: () => `http://127.0.0.1:${bad.address().port}${route}` });
-    for (const route of [...routes.keys()]) assert.deepEqual(await client(route).load('tu_vi'), { status: 'error' }, route);
+    for (const route of [...routes.keys()]) assert.deepEqual(await client(route).load('tu_vi'), { status: 'invalid_response' }, route);
     routes.set('/ok', json(good));
     assert.equal((await client('/ok').load('tu_vi')).status, 'available', 'control: valid payload through the same transport');
-    assert.deepEqual(normalizeStarKnowledge(withParagraphs(['<']), 'tu_vi'), { status: 'error' });
-    assert.deepEqual(normalizeStarKnowledge(withParagraphs(Array(25).fill('a')), 'tu_vi'), { status: 'error' });
-    assert.deepEqual(normalizeStarKnowledge('{"a":1}', 'tu_vi'), { status: 'error' });
-    assert.deepEqual(normalizeStarKnowledge(null, 'tu_vi'), { status: 'error' });
+    assert.deepEqual(normalizeStarKnowledge(withParagraphs(['<']), 'tu_vi'), { status: 'invalid_response' });
+    assert.deepEqual(normalizeStarKnowledge(withParagraphs(Array(25).fill('a')), 'tu_vi'), { status: 'invalid_response' });
+    assert.deepEqual(normalizeStarKnowledge('{"a":1}', 'tu_vi'), { status: 'invalid_response' });
+    assert.deepEqual(normalizeStarKnowledge(null, 'tu_vi'), { status: 'invalid_response' });
 });
 
 // ---- 8. unavailable record

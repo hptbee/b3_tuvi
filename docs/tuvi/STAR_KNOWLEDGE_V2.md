@@ -191,7 +191,7 @@ A star that changes is withheld again immediately: the runtime only serves conte
 
 All of the following must hold, in reviewed pull requests:
 
-1. The owner has enabled the branch ruleset on `main`: a pull request, review from Code Owners, and `ci-gate` required.
+1. The owner has enabled the branch ruleset on `main` with every item listed in §5: a pull request, Code Owner review, `ci-gate`, stale-approval dismissal and most-recent-push approval, no force push or deletion, and no bypass.
 2. The packet is final for that star: the inputs are reassembled, `validate-star-library-v2.mjs` passes, and the packet is frozen with `freeze-research.mjs`.
 3. `authorized-reviewers.json` lists the human reviewers, added by `hptbee` or by an authorized product owner:
    - at least one holder each of `research_evidence`, `vietnamese_editorial`, `rights_clearance` and `product_owner`;
@@ -208,8 +208,16 @@ Nothing else can release a star: not a test, an AI review, a status value in the
 - The endpoint exists. Configure the merged client (`frontend/src/tuvi/starKnowledge.js`) with ``endpointForStar: (id) => `${API_BASE}/api/stars/${id}` `` and keep `credentials: 'omit'` and no query string. No adapter change is needed.
 - Every star answers 200 `withheld` today; `normalizeStarKnowledge` maps it to `{ status: 'withheld' }`. Show the withheld state, never a fallback text.
 - A released star maps to `available` with `record.paragraphs` (plain text, render as text, not HTML) and `contentVersion: 'star-library-v2'`.
-- `content.facts` is additive and ignored by the adapter today. A later UI may show it: `transformation.termVi` can be `null` and `governs.palaceIds` can be empty (show "không ghi" or `governs.otherVi`); show every `disputed: true` as "các nguồn ghi khác nhau"; dipper labels as in the [V1 handoff](STAR_KNOWLEDGE_LIBRARY.md).
-- HTTP 404 (`STAR_NOT_FOUND`) maps to `not_found`; the client's 403 → `withheld` mapping remains valid but the route does not emit 403. Unknown ids never reach the network (`unsupported`).
+- `content.facts`: since #172 the adapter validates it and exposes structural rows (element, dipper, transformation, governs) with their dispute flags. Invalid facts reject the whole payload; absent facts are allowed. The served facts stay within the adapter's limits: 3–6 themes (≤12), theme labels ≤300 characters, `otherVi` ≤500, palace ids from the 12 canonical ids, and 1–2 elements from the five. `transformation.termVi` can be `null` (Thất Sát) and `governs.palaceIds` can be empty; show "không ghi" or `governs.otherVi`, and show every `disputed: true` as "các nguồn ghi khác nhau".
+- HTTP status mapping with the adapter from #172:
+  - 404 (`STAR_NOT_FOUND`) → `not_found`;
+  - 429 (the shared limiter) → `rate_limited`;
+  - 5xx → `server_error`;
+  - an invalid body → `invalid_response`;
+  - transport failure or timeout → `network_failure`;
+  - 403 → `withheld` still holds, but the route does not emit 403.
+
+  Unknown ids never reach the network (`unsupported`). Responses are `Cache-Control: no-store`; cache a released record only in memory, as the client does.
 - Never call `/api/meanings` and never fall back to the legacy seed. The index route `GET /api/stars` is available for a list view; it carries the same envelopes.
 
 ## 9. What it does not establish
