@@ -10,50 +10,29 @@ Release is not decided here. Each record carries a `publicContent` block and its
 | --- | --- |
 | `STAR_LIBRARY.json` | 14 records, assembled; do not edit by hand |
 | `assemble-star-library.mjs` | Builds `STAR_LIBRARY.json` from V1 and the inputs (`--write`, `--check`) |
-| `inputs/source-evidence.json` | Source verification (Worker A), `b3.star-source-evidence/1`; optional |
-| `inputs/editorial-vi.json` | Revised Vietnamese text (Worker B, clean-room), `b3.star-editorial-vi/1`; optional |
+| `inputs/source-evidence.json` | Source re-verification (Worker A), `b3.star-library-v2-source-evidence/1`; see [SOURCES.md](SOURCES.md) |
+| `inputs/editorial-vi.json` | Clean-room Vietnamese revision (Worker B), `b3.star-library-v2-editorial/<n>`; see [EDITORIAL.md](EDITORIAL.md) |
+| `SOURCES.md`, `EDITORIAL.md` | The workers' method notes |
 | `validate-star-library-v2.mjs` | Structure, locator hashes, rights, public-content, digest and release guards |
-| `validate-star-library-v2.test.mjs` | Validator tests |
+| `validate-star-library-v2.test.mjs` | Validator and assembly tests |
 
 ## Assembly
 
-`assemble-star-library.mjs` is deterministic: the same V1 file and inputs give byte-identical output. An absent input falls back to the V1 values and is reported (`source evidence: absent: V1 evidence used for all 14 records`).
+`assemble-star-library.mjs` is deterministic: the same V1 file and inputs give byte-identical output. It reads the inputs as they are on every run, so a new revision of either file (new text, a new per-record `editorialVersion`) is picked up by `--write` without code changes; a new key is an assembly error rather than being dropped. An absent input falls back to the V1 values and is reported. Mismatches between the two inputs are printed as `NOTE` lines.
 
 | Record field | Source |
 | --- | --- |
-| `attributes`, `themes` (evidence, polarity, confidence), `disputedReadings`, `excludedScopes`, `gaps`, `sourceIndependence` | Source-evidence input when it has the field for that star (whole-field replacement; attributes per key), else V1 |
-| `editorial.summaryVi`, `editorial.explainerVi`, `limitationsVi`, theme labels, `transformation.termVi`, `governs.otherVi` | Editorial input when it has the star, else V1 (`explainerVi` is then empty) |
-| `editorialVersion` | The editorial input's `editorialVersion`, else `star-library-v1.editorial` |
-| `sourceRevision` | sha256 of the canonical JSON of the record's evidence projection (attributes without wording, themes without labels, disputes, exclusions, gaps, independence, and the whole-file hashes of the cited sources) |
+| `attributes.<key>` | V1 attribute with Worker A's `value`, `parse`, `confidence` and complete `evidence` (it replaces V1's list); A's audit (`witnessAgreement`, `addedVsV1`, `confidenceChange`, external witnesses, note) under `sourceCheck`. V1 `alternatives`, `otherVi` and `legacyEngineElement` are kept; `agreesWithLegacy` is recomputed. |
+| `themes[]` | V1 theme (key, label, polarity, strength) with A's `confidence` and `evidence`; A's check under `sourceCheck`. Labels change only through an editorial `themeLabelsVi`. |
+| `disputedReadings` | V1 disputes with A's changes: `amended` replaces state, affects, alternatives (when given) and evidence; `unchanged_with_note` adds the note; `new` adds a dispute; `withdrawn_as_source_dispute` moves it to `withdrawnDisputes` (it flags nothing). A change naming no V1 dispute is kept under `sourceNotes` and reported. |
+| `excludedScopes`, `gaps` | V1 plus A's `excludedScopesAdded` and `gaps`; A's `externalExcludedScopes`, `transformationNote`, `spellingNote` and `corrections` (as `sourceCorrections`) are kept as provenance |
+| `editorial` | B's `summaryVi`, `explainerVi`, `disputeNotes`, `withdrawnDisputes`, `changeLog`, method and author; `secondReview: pending` |
+| `limitationsVi`, `editorialVersion` | B's record values, else V1 and `star-library-v1.editorial` |
+| `sourceRevision` | sha256 of the canonical JSON of the record without its wording and derived fields, plus the whole-file hashes of the cited sources |
 | `publicContent` | Derived: `paragraphs` = summaryVi, explainerVi…, limitationsVi; `facts` = element, dipper, transformation, governs and themes, each with `disputed` |
 | `contentDigest` | sha256 of the canonical JSON of `publicContent` (keys sorted recursively, no whitespace, UTF-8) |
 
-`disputed` is true when a disputed reading lists the attribute key, or `theme:<key>` for a theme, in `affects`.
-
-### Input contracts
-
-`inputs/source-evidence.json`:
-
-```json
-{ "schema": "b3.star-source-evidence/1",
-  "sourceFiles": { "<KEY>": { "path": "…", "sourceId": "…", "editionId": null, "witness": "…", "fileLfSha256": "…" } },
-  "records": [ { "starId": "tu_vi", "attributes": { "element": { "values": ["Thổ"], "parse": "unambiguous", "confidence": "MEDIUM", "evidence": [ … ] } },
-                 "themes": [ … ], "disputedReadings": [ … ], "excludedScopes": [ … ], "gaps": [ … ], "sourceIndependence": { … } } ],
-  "notes": "optional" }
-```
-
-New `sourceFiles` keys are added; a V1 key may not be redefined. Every record field is optional.
-
-`inputs/editorial-vi.json`:
-
-```json
-{ "schema": "b3.star-editorial-vi/1", "editorialVersion": "star-library-v2.editorial-1",
-  "method": "independent_wording_from_structured_facts", "sourceTextVisibleToAuthor": false, "author": "ai_editorial_agent",
-  "records": [ { "starId": "tu_vi", "summaryVi": "…", "explainerVi": ["…"], "limitationsVi": ["…"],
-                 "themeLabelsVi": { "<themeKey>": "…" }, "transformationTermVi": "…", "governsOtherVi": "…", "revision": "optional note" } ] }
-```
-
-Unknown keys are assembly errors. A theme key added by the source input needs a label from the editorial input.
+An attribute fact is `disputed` when a current disputed reading lists it in `affects` (Worker A's data). A theme fact is `disputed` when a current disputed reading lists `theme:<key>`, or when an editorial dispute note keyed `theme.<key>` names that dispute (recorded as `editorialAffects`). Notes are linked through their `basis`: `v1_disputedReadings` (`v1Index`), `a_source_evidence_disputes` (`aDisputeIndex`) or `v1_gaps`. Editorial `withdrawnDisputes` must match a dispute Worker A withdrew. The dispute notes, change log and source audit stay in the packet; only `publicContent` can ever be served.
 
 ## What the validator enforces
 

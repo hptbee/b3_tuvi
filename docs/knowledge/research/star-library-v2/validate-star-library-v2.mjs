@@ -28,6 +28,8 @@ const HAN_ALLOWED = ['紫微斗數全書'];
 const LEGACY = 'backend/src/data/meanings/legacy-stars.v1.json';
 const SOURCES = 'docs/knowledge/sources.json';
 const VERSION = /^[\w.:-]{1,80}$/;
+// V1's method and Worker B's clean-room revision method; both mean the author never saw the source text.
+export const EDITORIAL_METHODS = [EDITORIAL_METHOD, 'clean_room_from_structured_facts'];
 
 const linesOf = (file) => lfText(file).replace(/\n$/, '').split('\n');
 const words = (text) => text.toLocaleLowerCase('vi').normalize('NFC').match(/[\p{L}\p{N}]+/gu) || [];
@@ -140,7 +142,7 @@ export function checkRecord(r, ctx) {
     if (typeof e.summaryVi !== 'string' || e.summaryVi.length < 200 || e.summaryVi.length > 1400) p.push(`${at}: summaryVi must be 200-1400 characters`);
     else if (e.wordingSha256 !== sha256Hex(e.summaryVi)) p.push(`${at}: wordingSha256 does not match summaryVi`);
     if (!Array.isArray(e.explainerVi) || !e.explainerVi.every((x) => typeof x === 'string' && x.trim())) p.push(`${at}: explainerVi must be an array of non-empty strings`);
-    if (e.method !== EDITORIAL_METHOD || e.sourceTextVisibleToAuthor !== false) p.push(`${at}: editorial must be independent wording without source text visible`);
+    if (!EDITORIAL_METHODS.includes(e.method) || e.sourceTextVisibleToAuthor !== false) p.push(`${at}: editorial must be independent wording without source text visible`);
     if (!['pending', 'ai_reviewed'].includes(e.secondReview)) p.push(`${at}: secondReview must be pending or ai_reviewed`);
     if (!Array.isArray(r?.limitationsVi) || !r.limitationsVi.length || r.limitationsVi.some((x) => typeof x !== 'string' || !x.trim())) p.push(`${at}: limitationsVi required`);
     for (const [i, text] of [e.summaryVi, ...(Array.isArray(e.explainerVi) ? e.explainerVi : []), ...(Array.isArray(r?.limitationsVi) ? r.limitationsVi : [])].entries()) {
@@ -151,10 +153,18 @@ export function checkRecord(r, ctx) {
         if (!Array.isArray(d?.affects) || !d.affects.every((k) => ATTRIBUTES.includes(k) || (/^theme:/.test(k) && keys.has(k.slice(6))))) {
             p.push(`${at}: disputed reading affects must be attribute keys or theme:<key of this record>`);
         }
+        if (d?.editorialAffects !== undefined && (!Array.isArray(d.editorialAffects) || !d.editorialAffects.every((k) => /^theme:/.test(k) && keys.has(k.slice(6))))) {
+            p.push(`${at}: editorialAffects must be theme:<key of this record>`);
+        }
         if (!DISPUTE_STATES.includes(d?.state) || !Array.isArray(d?.alternatives) || d.alternatives.length < 2) p.push(`${at}: disputed reading needs a known state and two alternatives`);
         checkLocators(`${at}.dispute`, d?.evidence, ctx, p);
     }
     if (!Array.isArray(r?.disputedReadings)) p.push(`${at}: disputedReadings must be an array`);
+    // Withdrawn disputes, source notes and the transformation note keep their locators checkable; they flag nothing.
+    for (const d of Array.isArray(r?.withdrawnDisputes) ? r.withdrawnDisputes : []) checkLocators(`${at}.withdrawnDispute`, d?.evidence, ctx, p);
+    for (const d of Array.isArray(r?.sourceNotes) ? r.sourceNotes : []) checkLocators(`${at}.sourceNote`, d?.evidence, ctx, p);
+    if (r?.transformationNote !== undefined) checkLocators(`${at}.transformationNote`, r.transformationNote?.evidence, ctx, p);
+    for (const [key, note] of Object.entries(isObject(e.disputeNotes) ? e.disputeNotes : {})) checkVietnamese(`${at}.disputeNotes.${key}`, note?.textVi, ctx, p);
     for (const x of Array.isArray(r?.excludedScopes) ? r.excludedScopes : []) {
         if (!EXCLUDED_KINDS.includes(x?.kind)) p.push(`${at}: unknown excluded scope kind ${x?.kind}`);
         checkLocators(`${at}.excluded`, x?.evidence, ctx, p);

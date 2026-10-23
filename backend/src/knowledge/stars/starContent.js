@@ -43,9 +43,13 @@ export const contentDigestOf = (publicContent) => sha256Hex(canonicalJson(public
 
 const asList = (value) => (value === undefined || value === null ? [] : Array.isArray(value) ? value : [value]);
 
-/** Attribute keys and `theme:<key>` markers that the record's disputed readings affect. */
+/**
+ * Attribute keys and `theme:<key>` markers that the record's disputed readings affect: the source `affects` list plus
+ * the editorial `editorialAffects` links (a dispute the editor tied to a theme). A withdrawn dispute flags nothing.
+ */
 export function disputedMarkers(record) {
-    return new Set((record?.disputedReadings || []).flatMap((item) => (Array.isArray(item?.affects) ? item.affects : [])));
+    const list = (value) => (Array.isArray(value) ? value : []);
+    return new Set((record?.disputedReadings || []).flatMap((item) => [...list(item?.affects), ...list(item?.editorialAffects)]));
 }
 
 /**

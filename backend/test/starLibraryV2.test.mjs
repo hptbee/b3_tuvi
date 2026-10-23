@@ -82,14 +82,32 @@ test('every publicContent fits the adapter limits and passes normalizeStarKnowle
 test('disputed facts follow the disputed readings', () => {
     for (const r of library.records) {
         const affected = new Set(r.disputedReadings.flatMap((d) => d.affects));
+        const themeLinks = new Set(r.disputedReadings.flatMap((d) => d.editorialAffects ?? []));
         for (const key of ['element', 'dipper', 'transformation', 'governs']) assert.equal(r.publicContent.facts[key].disputed, affected.has(key), `${r.starId}.${key}`);
-        for (const theme of r.publicContent.facts.themes) assert.equal(theme.disputed, affected.has(`theme:${theme.key}`));
+        for (const theme of r.publicContent.facts.themes) assert.equal(theme.disputed, affected.has(`theme:${theme.key}`) || themeLinks.has(`theme:${theme.key}`));
+        // A withdrawn dispute flags nothing.
+        for (const w of r.withdrawnDisputes ?? []) for (const key of w.affects) if (!affected.has(key)) assert.equal(r.publicContent.facts[key].disputed, false, `${r.starId}.${key}`);
     }
     const byId = Object.fromEntries(library.records.map((r) => [r.starId, r.publicContent.facts]));
     assert.equal(byId.thien_phu.governs.disputed, true);
     assert.equal(byId.thien_phu.transformation.disputed, true);
     assert.equal(byId.that_sat.transformation.termVi, null);
     assert.deepEqual(byId.cu_mon.governs.palaceIds, []);
+    if (library.inputs.sourceEvidence) {
+        // Worker A withdrew the Thất Sát element dispute (SKV2-A-17) and added a Thiên Lương governs dispute (SKV2-A-16).
+        assert.equal(byId.that_sat.element.disputed, false);
+        assert.equal(byId.thien_luong.governs.disputed, true);
+        assert(library.records.find((r) => r.starId === 'that_sat').withdrawnDisputes.some((w) => w.affects.includes('element')));
+    }
+});
+
+test('internal provenance stays in the packet: publicContent carries only paragraphs and facts', () => {
+    for (const r of library.records) {
+        const served = JSON.stringify(r.publicContent);
+        for (const note of Object.values(r.editorial.disputeNotes ?? {})) assert(!served.includes(note.textVi), `${r.starId}: dispute note served`);
+        for (const entry of r.editorial.changeLog ?? []) assert(!served.includes(entry), `${r.starId}: changeLog served`);
+        assert.doesNotMatch(served, /changeLog|disputeNotes|sourceCheck|editorialAffects|witnessAgreement|SKV2-A-|lfSha256/);
+    }
 });
 
 test('non-granting: status vocabulary, pending second review, and the packet validator passes', () => {

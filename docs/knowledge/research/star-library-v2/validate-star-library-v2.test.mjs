@@ -95,29 +95,57 @@ test('public text: Han runs over 4 characters, adapter limits and legacy overlap
     assert.match(checkEdited((l) => editSummary(l, 2, `${legacyText} ${base}`.slice(0, 1400))), /repeats legacy prose/);
 });
 
-test('assembly applies the inputs and fails on unknown keys; the drift check catches a stale library', () => withTempDir((d) => {
+test('assembly reads whatever revision the inputs hold: a text change re-digests one star only', () => withTempDir((d) => {
     copyPacket(d);
-    fs.mkdirSync(path.join(d, 'inputs'), { recursive: true });
     const v2 = library();
-    const summary = `${v2.records[0].editorial.summaryVi} Bản biên tập thử nghiệm.`;
-    fs.writeFileSync(path.join(d, 'inputs/editorial-vi.json'), `${JSON.stringify({
-        schema: 'b3.star-editorial-vi/1', editorialVersion: 'test-editorial-1', method: 'independent_wording_from_structured_facts', sourceTextVisibleToAuthor: false,
-        records: [{ starId: 'tu_vi', summaryVi: summary, explainerVi: 'Một đoạn giải thích thêm.' }]
-    }, null, 2)}\n`);
-    const { library: assembled, problems, report } = assembleLibrary({ dir: d });
+    const editorialFile = path.join(d, 'inputs/editorial-vi.json');
+    const editorial = JSON.parse(fs.readFileSync(editorialFile, 'utf8'));
+    const tuViText = editorial.records.find((r) => r.starId === 'tu_vi');
+    tuViText.summaryVi = `${tuViText.summaryVi} Bản biên tập thử nghiệm.`;
+    tuViText.editorialVersion = 'test-editorial-next';
+    fs.writeFileSync(editorialFile, `${JSON.stringify(editorial, null, 2)}\n`);
+    const { library: assembled, problems } = assembleLibrary({ dir: d });
     assert.deepEqual(problems, []);
-    assert.match(report.editorial, /applied to 1 records/);
     const tuVi = assembled.records[0];
-    assert.equal(tuVi.editorialVersion, 'test-editorial-1');
-    assert.deepEqual(tuVi.publicContent.paragraphs.slice(0, 2), [summary, 'Một đoạn giải thích thêm.']);
+    assert.equal(tuVi.editorialVersion, 'test-editorial-next');
+    assert.equal(tuVi.publicContent.paragraphs[0], tuViText.summaryVi);
     assert.notEqual(tuVi.contentDigest, v2.records[0].contentDigest, 'a text change changes the digest');
     assert.equal(tuVi.sourceRevision, v2.records[0].sourceRevision, 'wording does not change the source revision');
     assert.equal(assembled.records[1].contentDigest, v2.records[1].contentDigest, 'other stars are unaffected');
     assert.match(checkPacket(d).join('\n'), /STAR_LIBRARY\.json is stale/);
-    fs.writeFileSync(path.join(d, 'inputs/editorial-vi.json'), `${JSON.stringify({ schema: 'b3.star-editorial-vi/1', editorialVersion: 'x', records: [{ starId: 'tu_vi', approved: true }] })}\n`);
-    assert.match(assembleLibrary({ dir: d }).problems.join('\n'), /unknown key approved/);
-    fs.writeFileSync(path.join(d, 'inputs/source-evidence.json'), `${JSON.stringify({ schema: 'b3.star-source-evidence/1', records: [{ starId: 'loc_ton' }] })}\n`);
-    assert.match(assembleLibrary({ dir: d }).problems.join('\n'), /unknown starId/);
+}));
+
+test('assembly rejects unknown keys, unknown stars and broken links between the inputs', () => {
+    const editRun = (file, edit) => withTempDir((d) => {
+        copyPacket(d);
+        const target = path.join(d, 'inputs', file);
+        const json = JSON.parse(fs.readFileSync(target, 'utf8'));
+        edit(json);
+        fs.writeFileSync(target, `${JSON.stringify(json, null, 2)}\n`);
+        return assembleLibrary({ dir: d }).problems.join('\n');
+    });
+    assert.match(editRun('editorial-vi.json', (e) => { e.records[0].approved = true; }), /unknown key approved/);
+    assert.match(editRun('editorial-vi.json', (e) => { e.records[0].starId = 'loc_ton'; }), /unknown starId/);
+    assert.match(editRun('editorial-vi.json', (e) => { e.sourceTextVisibleToAuthor = true; }), /without source text in view/);
+    assert.match(editRun('editorial-vi.json', (e) => { e.records[0].paragraphCount += 1; }), /paragraphCount does not match/);
+    assert.match(editRun('editorial-vi.json', (e) => { e.records[0].disputeNotes = { 'theme.nope': { basis: 'v1_gaps', textVi: 'x' }, element: { basis: 'v1_disputedReadings', v1Index: 99, textVi: 'x' } }; }), /points at no dispute/);
+    assert.match(editRun('editorial-vi.json', (e) => { e.records.find((r) => r.starId === 'tu_vi').withdrawnDisputes = [{ v1Index: 0, reason: 'x' }]; }), /not a dispute the source evidence withdrew/);
+    assert.match(editRun('source-evidence.json', (s) => { s.stars[0].attributes.element.verified = true; }), /unknown source attribute key verified/);
+    assert.match(editRun('source-evidence.json', (s) => { s.sourceFiles.W2.fileLfSha256 = '0'.repeat(64); }), /redefines a V1 source/);
+    assert.match(editRun('source-evidence.json', (s) => { s.inputPacket.fileLfSha256 = '0'.repeat(64); }), /inputPacket hash/);
+    assert.match(editRun('source-evidence.json', (s) => { s.stars[1].disputes = [{ v1Topic: 'x', change: 'merged' }]; }), /matches no V1 dispute|unknown dispute change/);
+    assert.match(editRun('source-evidence.json', (s) => { s.stars[2].themes[0].key = 'not_a_theme'; }), /unknown theme not_a_theme/);
+});
+
+test('absent inputs fall back to V1 and are reported', () => withTempDir((d) => {
+    copyPacket(d);
+    fs.rmSync(path.join(d, 'inputs'), { recursive: true, force: true });
+    const { library: fallback, report, problems } = assembleLibrary({ dir: d });
+    assert.deepEqual(problems, []);
+    assert.match(report.sourceEvidence, /absent/);
+    assert.match(report.editorial, /absent/);
+    assert(fallback.records.every((r) => r.editorialVersion === 'star-library-v1.editorial'));
+    assert.equal(fallback.inputs.editorial, null);
 }));
 
 test('the rights overlap check fails closed when the legacy seed is missing', () => withTempDir((root) => {

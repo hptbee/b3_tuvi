@@ -96,6 +96,9 @@ function assertNoLeak(body, label, { withheld }) {
     assert(!/[㐀-鿿]{5,}/.test(text), `${label}: Han source text`);
     for (const record of packet.records) {
         assert(!text.includes(record.contentDigest) && !text.includes(record.sourceRevision), `${label}: ${record.starId} digest`);
+        // Internal provenance (editorial dispute notes, change log, source corrections) never reaches a response.
+        for (const note of Object.values(record.editorial.disputeNotes ?? {})) assert(!text.includes(note.textVi), `${label}: ${record.starId} dispute note`);
+        for (const entry of [...(record.editorial.changeLog ?? []), ...(record.sourceCorrections ?? []).map((c) => c.id)]) assert(!text.includes(entry), `${label}: ${record.starId} provenance`);
         if (withheld(record.starId)) {
             // Shared boilerplate (for example the common closing limitation) may legitimately appear in a released star.
             const served = servedText(withheld);

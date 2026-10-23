@@ -65,7 +65,7 @@ The raw path is matched against `^[a-z_]{1,32}$` **without decoding**, so `tu%5F
 | `content` | Present only when `released`: exactly `paragraphs` (1–24 plain-text strings, ≤ 4000 characters each, ≤ 24000 in total, no `<>`, no control characters) and `facts` |
 | `facts` | `element`, `dipper`, `transformation` (`termVi` may be `null`), `governs` (`palaceIds` may be empty; `otherVi` may be `null`), `themes`; each carries `disputed`. `disputed: true` means the packet records conflicting readings: never present it as settled. |
 | `contentVersion` | `star-library-v2` (≤ 80 characters) |
-| Never present | Locators, line hashes, file paths, record ids, `contentDigest`, `sourceRevision`, review decisions, reviewer ids, confidence, claim ids, draft text of a withheld star, Han source text, birth data |
+| Never present | Locators, line hashes, file paths, record ids, `contentDigest`, `sourceRevision`, review decisions, reviewer ids, confidence, claim ids, editorial dispute notes, change logs, source audits and correction ids, draft text of a withheld star, Han source text, birth data |
 | Fallback | None. Nothing falls back to `/api/meanings` or the legacy seed, and nothing is inferred from a chart. |
 | Caching | `no-store` on every response |
 | Body size | Per-star responses stay below the adapter's 64 KiB limit (tested) |
@@ -74,7 +74,7 @@ The raw path is matched against `^[a-z_]{1,32}$` **without decoding**, so `tu%5F
 
 ## 3. Packet, public content and digest
 
-`STAR_LIBRARY.json` is assembled from the frozen V1 packet and two inputs (Worker A's source evidence, Worker B's clean-room editorial revision). Each record carries:
+`STAR_LIBRARY.json` is assembled from the frozen V1 packet and two inputs: Worker A's source re-verification (`inputs/source-evidence.json`, [SOURCES.md](../knowledge/research/star-library-v2/SOURCES.md)) and Worker B's clean-room editorial revision (`inputs/editorial-vi.json`, [EDITORIAL.md](../knowledge/research/star-library-v2/EDITORIAL.md)). Re-running the assembler picks up a new revision of either input. Attribute `disputed` flags follow Worker A's disputes (for example, the Thất Sát element dispute is withdrawn and not flagged; Thiên Lương's governed palace is disputed). Each record carries:
 
 - `publicContent`, derived deterministically: `paragraphs` = `summaryVi`, `explainerVi`…, `limitationsVi`; `facts` as in section 2.
 - `contentDigest` = sha256 of the canonical JSON of `publicContent` (object keys sorted recursively, no whitespace, UTF-8). **This digest is what reviewers approve.**
