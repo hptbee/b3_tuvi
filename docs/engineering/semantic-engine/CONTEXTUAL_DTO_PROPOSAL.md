@@ -61,12 +61,15 @@
 | `conflicts[]` with `EXPLICIT_PRECEDENCE` | Only the winner may be released, and only with its own grant | The suppressed candidate is never mentioned |
 | `eligibility` (always `WITHHELD` today) | `publication` | Only a future release ledger can say `RELEASED` |
 | `trace`, `evidence`, `reasons`, `disputes`, ids, `preview` | (not mapped) | Internal only |
+| Profile `boardVerdict`, `confidence`, `verdictProvenance` | (not mapped) | Today these are AI proposals with no board ruling (`verdictProvenance.boardRuling: null`). Even a future ruling is a release-gate input, never a public field. |
+| Editorial `paragraphs` (`inputs/editorial-vi.json`) | `content.text`, only when released | Only the reviewed version, after the second review that is still pending |
+| Editorial `conditionNote`, `cautionNote`, `conflictNote` | (not mapped yet) | These are candidates for a future `content.notes` block. They need the same review and linter gates as the text. `conflictNote` must never resolve a REPORT_BOTH conflict in public. |
 
 ## 4. Required gates before any implementation
 
 1. An owner decision on the public schema, and a contract test that pins the exact key set. It must also reject every internal key name: `trace`, `evidence`, `entryId`, `claimId`, `locator`, `reasons` and `preview`.
 2. A release ledger for contextual content, separate from the claim ledgers. It needs a per-context grant and two reviewers.
-3. The quality linter has no BLOCKER on the released texts. Generic repetition is reviewed.
+3. The quality linter has no BLOCKER on the released texts and notes. Generic repetition is reviewed. The internal report already runs the linter on the AI-authored pilot editorial (0 findings); a human second review is still required.
 4. A Tứ Hóa table decision, or the permanent `TU_HOA_SCHOOL_VARIANT` abstention.
 5. Isolation tests: the serializer imports only the public DTO builder, never the resolver internals.
 

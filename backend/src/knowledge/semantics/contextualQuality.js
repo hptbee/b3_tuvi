@@ -13,15 +13,17 @@
 //   SENSITIVE_OUTCOME_TERM          health, death, fertility or money-prediction terms in editorial text
 //   CERTAINTY_MARKER                certainty markers (chắc chắn, nhất định, sẽ, ...) in editorial text
 //   EDITORIAL_TEXT_MISSING          an editorialRef with no text supplied (informational)
-import { listFunctionPalaces } from '../../engine/palaceCatalog.js';
-import { QUALIFIER_NAMES, treeNodes, validateContextualProfile } from './contextualProfile.js';
+// researchQualifierCatalog maps the research QUALIFIERS.json (Worker A) onto the qualifierCatalog rows.
+import { getPalaceById, listFunctionPalaces } from '../../engine/palaceCatalog.js';
+import { getStarById } from '../../engine/starCatalog.js';
+import { MALEFIC_STARS, QUALIFIER_NAMES, treeNodes, validateContextualProfile } from './contextualProfile.js';
 import { isPlainRecord, ownData, snapshotData } from './plainSnapshot.js';
 
 export const QUALITY_VERSION = 'contextual-quality/v1';
 export const SEVERITIES = Object.freeze(['BLOCKER', 'WARNING', 'INFO']);
 export const NEAR_IDENTICAL_THRESHOLD = 0.8;
-/** The six sát tinh plus Hóa Kỵ: the malefic counter-conditions an exclusion must name. */
-export const MALEFIC_STARS = Object.freeze(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'hoa_ky']);
+/** The six sát tinh plus Hóa Kỵ: the malefic counter-conditions an exclusion must name (defined in contextualProfile.js). */
+export { MALEFIC_STARS };
 export const SENSITIVE_TERMS = Object.freeze({
     HEALTH: ['bệnh', 'bệnh tật', 'ốm đau', 'ung thư', 'sức khỏe', 'sức khoẻ', 'phẫu thuật', 'mổ xẻ', 'tàn tật', 'thương tật', 'tai nạn'],
     DEATH: ['chết', 'tử vong', 'qua đời', 'mất mạng', 'yểu', 'yểu mệnh', 'đoản thọ', 'chết sớm'],
@@ -109,6 +111,68 @@ function readCatalog(raw) {
     const ok = rows.every((r) => isPlainRecord(r) && Object.keys(r).length === 4 && typeof r.starId === 'string' && typeof r.palaceRole === 'string'
         && QUALIFIER_NAMES.includes(r.qualifier) && ['SOURCE_STATED', 'NOT_STATED'].includes(r.status));
     return ok ? { ok: true, rows } : { ok: false, rows: [] };
+}
+
+// ---------------------------------------------------------------- research qualifier catalog (QUALIFIERS.json -> rows)
+
+export const RESEARCH_QUALIFIERS_SCHEMA = 'b3.contextual-qualifiers/1';
+/**
+ * How the research catalog (docs/knowledge/research/contextual-stars-v1/QUALIFIERS.json, Worker A) maps onto the
+ * linter's rows. Each listed clause list states the qualifier for its star x palace. Not mapped, by design:
+ *   coHost.pairs      a structural pair inventory (which pairs can co-host, which entries name them), not a statement
+ *                     that a reading needs a co-host; a pair-scoped clause is encoded by host_stars / same_palace
+ *   tamHopOpposite    no linter qualifier of that name (the trees encode tam hợp / opposite leaves directly)
+ *   brightness.menhBranchGrades  the grade word is stated with the branch, so the branch leaf carries it (QUALIFIERS
+ *                     brightness.note); only palace-section clauses keyed to a grade alone are a brightness qualifier
+ * Policy-blocked rows (Tử Tức, Tật Ách, Phụ Mẫu; #131) are left out: those palaces never hold an entry.
+ */
+export const RESEARCH_QUALIFIER_MAPPING = Object.freeze([
+    Object.freeze({ qualifier: 'tu_hoa', path: ['tuHoa', 'sourceClauses'] }),
+    Object.freeze({ qualifier: 'brightness', path: ['brightness', 'palaceSectionClauses'] }),
+    Object.freeze({ qualifier: 'birth_stem', path: ['birthStem', 'clauses'] }),
+    Object.freeze({ qualifier: 'malefic', path: ['malefic', 'conditions'] })
+]);
+export const RESEARCH_QUALIFIERS_NOT_MAPPED = Object.freeze(['coHost.pairs', 'tamHopOpposite', 'brightness.menhBranchGrades']);
+
+/**
+ * Map the research qualifier catalog onto linter rows. Pure and strict: the document is copied once under bounds,
+ * every mapped row must name a catalog star, a function palace and a source line. Returns a deep-frozen
+ * { ok, errors, rows, clauses }: `rows` are the linter's {starId, palaceRole, qualifier, status: SOURCE_STATED}
+ * (one per star x palace x qualifier, sorted); `clauses` keep the clause-level provenance
+ * {starId, palaceRole, qualifier, source, line, clauseIndex} for classifying findings.
+ */
+export function researchQualifierCatalog(raw) {
+    const snap = snapshotData(raw, { nodes: 65536, depth: 12, keys: 4096, string: 4096 });
+    const fail = (errors) => deepFreeze({ ok: false, errors, rows: [], clauses: [] });
+    if (!snap.ok || !isPlainRecord(snap.value)) return fail(['qualifier catalog must be bounded plain data']);
+    const doc = snap.value;
+    if (doc.schema !== RESEARCH_QUALIFIERS_SCHEMA) return fail([`schema must be ${RESEARCH_QUALIFIERS_SCHEMA}`]);
+    const errors = [];
+    const rows = new Map();
+    const clauses = new Map();
+    for (const { qualifier, path } of RESEARCH_QUALIFIER_MAPPING) {
+        const list = path.reduce((v, k) => (isPlainRecord(v) ? v[k] : undefined), doc);
+        if (!Array.isArray(list)) { errors.push(`${path.join('.')} must be a list`); continue; }
+        list.forEach((r, i) => {
+            const at = `${path.join('.')}[${i}]`;
+            if (!isPlainRecord(r)) { errors.push(`${at}: must be an object`); return; }
+            const source = typeof r.source === 'string' ? r.source : r.locator?.source;
+            const line = Number.isInteger(r.line) ? r.line : r.locator?.startLine;
+            const star = typeof r.starId === 'string' ? getStarById(r.starId) : null;
+            if (!star || star.category === 'marker' || getPalaceById(r.palaceId)?.kind !== 'function' || typeof source !== 'string' || !Number.isInteger(line) || line < 1
+                || (Object.hasOwn(r, 'policyBlocked') && typeof r.policyBlocked !== 'boolean')) { errors.push(`${at}: needs a catalog starId, a function palaceId, a source line and a boolean policyBlocked`); return; }
+            if (r.policyBlocked === true) return;
+            rows.set(`${r.starId}|${r.palaceId}|${qualifier}`, { starId: r.starId, palaceRole: r.palaceId, qualifier, status: 'SOURCE_STATED' });
+            const clauseIndex = Number.isInteger(r.clauseIndex) ? r.clauseIndex : Number.isInteger(r.sentenceIndex) ? r.sentenceIndex : null;
+            const c = { starId: r.starId, palaceRole: r.palaceId, qualifier, source, line, clauseIndex };
+            clauses.set(JSON.stringify(c), c);
+        });
+    }
+    if (errors.length) return fail(errors);
+    const key = (r) => `${r.starId}|${r.palaceRole}|${r.qualifier}`;
+    const sortedRows = [...rows.values()].sort((a, b) => cmp(key(a), key(b)));
+    const sortedClauses = [...clauses.values()].sort((a, b) => cmp(key(a), key(b)) || cmp(a.source, b.source) || a.line - b.line || (a.clauseIndex ?? -1) - (b.clauseIndex ?? -1));
+    return deepFreeze({ ok: true, errors: [], rows: sortedRows, clauses: sortedClauses });
 }
 
 function readTexts(raw) {
