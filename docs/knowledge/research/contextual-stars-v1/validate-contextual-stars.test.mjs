@@ -92,3 +92,19 @@ test('editorial, when present, must cover exactly the PILOT_READY ids and stay p
     const excludedId = specs.candidates.find((c) => c.classification === 'EXCLUDED').id;
     assert.match(write({ ...base, entries: { ...entries, [excludedId]: entries[ids[0]] } }), /not a PILOT_READY candidate/);
 }));
+
+test('a locator without a hash is malformed, never skipped', () => {
+    assert.match(checkEdited('COVERAGE_MATRIX.json', (m) => {
+        const l = m.cells[0].ownEntryLocator; l.lfSha = l.lfSha256; delete l.lfSha256; l.startLine = 999999;
+    }), /locator without lfSha256/);
+    assert.match(checkEdited('QUALIFIERS.json', (q) => { q.extraLocator = { source: 'J2', line: 999999 }; }), /locator without lfSha256/);
+    assert.match(checkEdited('COVERAGE_MATRIX.json', (m) => { m.cells[0].slices[0].line = 999999; }), /no line hash|locator without lfSha256/);
+});
+
+test('entry drafts must carry the candidate trees and non-granting verdict vocabulary', () => {
+    const ready = (s) => s.candidates.find((c) => c.classification === 'PILOT_READY');
+    assert.match(checkEdited('PILOT_SPECS.json', (s) => { ready(s).entryDraft.condition = { op: 'star_present', target: 'menh', starId: 'tu_vi' }; }), /trees differ/);
+    assert.match(checkEdited('PILOT_SPECS.json', (s) => { ready(s).entryDraft.boardVerdict = 'APPROVED'; }), /boardVerdict APPROVED/);
+    assert.match(checkEdited('PILOT_SPECS.json', (s) => { ready(s).entryDraft.confidence = 'HIGH'; }), /confidence HIGH/);
+    assert.match(checkEdited('PILOT_SPECS.json', (s) => { const d = ready(s).entryDraft; d.qualifiers.brightness = { status: 'ENCODED' }; }), /brightness is encoded/);
+});

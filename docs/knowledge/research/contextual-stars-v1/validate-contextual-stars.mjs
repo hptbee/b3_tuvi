@@ -15,6 +15,8 @@ export const POLICY_BLOCKED_PALACES = ['tu_tuc', 'tat_ach', 'phu_mau'];
 export const PILOT_STARS = ['tu_vi', 'thien_phu'];
 const PILOT_ID = /^CSI-v1-(tu_vi|thien_phu)-([a-z_]+)-\d{2}$/;
 const PILOT_CLASSES = ['PILOT_READY', 'EXCLUDED'];
+const DRAFT_VERDICTS = ['PROVISIONAL_SUPPORTED_WITH_LIMITATIONS', 'CONTESTED'];
+const DRAFT_CONFIDENCE = ['LOW', 'LOW-MEDIUM', 'MEDIUM'];
 const EDITORIAL_FILE = 'inputs/editorial-vi.json';
 const EDITORIAL_TEXT_KEYS = ['paragraphs', 'conditionNote', 'cautionNote', 'conflictNote'];
 const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f<>]/;
@@ -69,12 +71,19 @@ function loadSources(sourceFiles, root, p, label) {
 }
 
 // Every range locator {source,startLine,endLine,lfSha256} and clause item {source,line,lfSha256} anywhere in the JSON.
-function checkLocators(value, sources, p, label, where = '$') {
-    if (Array.isArray(value)) return value.reduce((n, v, i) => n + checkLocators(v, sources, p, label, `${where}[${i}]`), 0);
+// Anything else that names a source and a line must be a matrix clause slice whose line hash is in `lineHashes`;
+// a locator without a hash is malformed, never skipped.
+function checkLocators(value, sources, p, label, where = '$', lineHashes = null) {
+    if (Array.isArray(value)) return value.reduce((n, v, i) => n + checkLocators(v, sources, p, label, `${where}[${i}]`, lineHashes), 0);
     if (!isObject(value)) return 0;
     let n = 0;
     const range = Number.isInteger(value.startLine) && 'lfSha256' in value;
     const single = !range && Number.isInteger(value.line) && 'lfSha256' in value;
+    const locatorLike = typeof value.source === 'string' && ('startLine' in value || 'line' in value);
+    if (locatorLike && !range && !single) {
+        const slice = lineHashes && Number.isInteger(value.line) && Number.isInteger(value.clauseIndex) && !('startLine' in value);
+        if (!slice || !lineHashes[`${value.source}:${value.line}`]) p.push(`${label} ${where}: locator without lfSha256`);
+    }
     if (range || single) {
         n += 1;
         const lines = sources.get(value.source);
@@ -84,7 +93,7 @@ function checkLocators(value, sources, p, label, where = '$') {
         else if (!(start >= 1 && end >= start && end <= lines.length)) p.push(`${label} ${where}: lines ${start}-${end} out of range`);
         else if (sha256(lines.slice(start - 1, end).join('\n')) !== value.lfSha256) p.push(`${label} ${where}: lfSha256 mismatch (${value.source}:${start}-${end})`);
     }
-    for (const [k, v] of Object.entries(value)) n += checkLocators(v, sources, p, label, `${where}.${k}`);
+    for (const [k, v] of Object.entries(value)) n += checkLocators(v, sources, p, label, `${where}.${k}`, lineHashes);
     return n;
 }
 
@@ -158,6 +167,12 @@ function checkPilot(specs, root, p) {
         const d = c.entryDraft;
         if (!isObject(d) || d.entryId !== c.id || d.enabled !== false || d.starId !== c.starId || d.palaceRole !== c.palaceRole) { p.push(`pilot: ${c.id} entry draft identity or enabled flag`); continue; }
         if (!(d.locators ?? []).length) p.push(`pilot: ${c.id} entry draft has no locators`);
+        // The draft is what the engine profile is generated from: it must carry the candidate's own trees and
+        // only non-granting verdict vocabulary (an AI proposal, never a board ruling).
+        if (JSON.stringify(d.condition) !== JSON.stringify(c.condition) || JSON.stringify(d.exclusion) !== JSON.stringify(c.exclusion)) p.push(`pilot: ${c.id} entry draft trees differ from the candidate`);
+        if (!DRAFT_VERDICTS.includes(d.boardVerdict)) p.push(`pilot: ${c.id} entry draft boardVerdict ${d.boardVerdict}`);
+        if (!DRAFT_CONFIDENCE.includes(d.confidence)) p.push(`pilot: ${c.id} entry draft confidence ${d.confidence}`);
+        if (d.qualifiers?.brightness?.status === 'ENCODED') p.push(`pilot: ${c.id} entry draft claims brightness is encoded`);
         // Engine-form locators hash the single line plus one LF (K_DOMAIN_CANDIDATES §2).
         for (const l of d.locators ?? []) {
             if (!fileLines.has(l.file)) {
@@ -202,7 +217,7 @@ export function checkPacket(dir = PACKET_DIR, { root = REPO_ROOT } = {}) {
     if (JSON.stringify(q.sourceFiles) !== JSON.stringify(m.sourceFiles)) p.push('qualifiers: sourceFiles differ from the matrix');
     checkMatrix(m, sources, p);
     checkQualifiers(q, p);
-    if (checkLocators(m, sources, p, 'matrix') === 0) p.push('matrix: no locators');
+    if (checkLocators(m, sources, p, 'matrix', '$', m.lineHashes ?? {}) === 0) p.push('matrix: no locators');
     if (checkLocators(q, sources, p, 'qualifiers') === 0) p.push('qualifiers: no locators');
     const specs = readJson(dir, 'PILOT_SPECS.json', p);
     if (!specs) { p.push('PILOT_SPECS.json missing or unreadable'); return p; }
