@@ -177,6 +177,21 @@ async function runSmoke(baseInput) {
         }
     });
 
+    // Star Knowledge V2: the runtime artifact is in the image and the index serves the 14 main stars.
+    await check('GET /api/stars', async () => {
+        const order = ['tu_vi', 'thien_co', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thien_phu',
+            'thai_am', 'tham_lang', 'cu_mon', 'thien_tuong', 'thien_luong', 'that_sat', 'pha_quan'];
+        const res = await request(base, '/api/stars');
+        record('GET /api/stars is 200', res.status === 200, `status ${res.status}`);
+        record('GET /api/stars schema is b3.public-star-index/1', res.json?.schema === 'b3.public-star-index/1', `schema=${res.json?.schema}`);
+        const ids = Array.isArray(res.json?.stars) ? res.json.stars.map(star => star?.starId) : [];
+        record('GET /api/stars lists the 14 stars in canonical order', JSON.stringify(ids) === JSON.stringify(order), ids.join(','));
+        checkApiHeaders('GET /api/stars', res);
+        const missing = await request(base, '/api/stars/TU_VI');
+        record('GET /api/stars/TU_VI is 404 STAR_NOT_FOUND', missing.status === 404 && missing.json?.code === 'STAR_NOT_FOUND', `status ${missing.status} code=${missing.json?.code}`);
+        record('GET /api/stars/TU_VI does not echo the id', !/TU_VI/i.test(missing.text), missing.text.slice(0, 120));
+    });
+
     await check('GET /api/test-direct', async () => {
         const res = await request(base, '/api/test-direct');
         record('GET /api/test-direct is 404', res.status === 404, `status ${res.status}`);

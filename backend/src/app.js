@@ -5,13 +5,15 @@ import chartRoutes from './routes/chartRoutes.js';
 import combinationRoutes from './routes/combinationRoutes.js';
 import interpretationRoutes from './routes/interpretationRoutes.js';
 import numerologyRoutes, { numerologyNoStore, numerologyErrorHandler } from './routes/numerologyRoutes.js';
+import { createStarRoutes } from './routes/starRoutes.js';
 import { requestLogLine } from './http/requestLog.js';
 import { createNumerologyRateLimit } from './http/numerologyRateLimit.js';
 import { publicRateConfig } from './http/publicRateConfig.js';
 import { apiErrorHandler } from './http/apiErrors.js';
 import { securityHeaders, notFoundHandler } from './http/hardening.js';
 
-export function createApp({ publicRateLimit = {} } = {}) {
+// starRelease: test seam for an isolated release runtime (server.js never passes it; the default serves the committed artifact).
+export function createApp({ publicRateLimit = {}, starRelease } = {}) {
     const app = express();
     app.disable('x-powered-by');
     // First: every response (rate-limit 429, parser errors, 404s) carries the same headers.
@@ -45,6 +47,8 @@ export function createApp({ publicRateLimit = {} } = {}) {
         error: 'Interpretation content is not publicly released.', code: 'INTERPRETATION_WITHHELD'
     }));
     app.use('/api/combinations', combinationRoutes);
+    // Star Knowledge V2: per-star publication state; content only for records that passed the human review gates.
+    app.use('/api/stars', createStarRoutes(starRelease));
     app.use('/api/interpretations', interpretationRoutes);
     app.use('/api/numerology', numerologyRoutes);
     app.get('/api/health', (req, res) => res.json({

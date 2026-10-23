@@ -61,6 +61,18 @@ test('frozen research data and validators cannot bypass: backend selected, runti
     assert.ok(!scoped(['docs/knowledge/research/knowledge-wave-2/x.json']).images);
 });
 
+test('star knowledge V2 packet and release governance feed the runtime artifact: backend on both OSes and images', () => {
+    for (const file of ['docs/knowledge/research/star-library-v2/STAR_LIBRARY.json', 'docs/knowledge/research/star-library-v2/inputs/editorial-vi.json',
+        'docs/knowledge/releases/authorized-reviewers.json', 'docs/knowledge/releases/star-library-v2/review-ledger.json']) {
+        const s = scoped([file]);
+        assert.ok(s.backend && s.backend_windows && s.images, file);
+        assert.deepEqual(s.categories, ['research-knowledge'], file);
+    }
+    const artifact = scoped(['backend/src/knowledge/stars/star-release.v2.json']);
+    assert.ok(artifact.backend && artifact.backend_windows && artifact.frontend && artifact.images);
+    assert.ok(!scoped(['docs/knowledge/research/star-library-v1/README.md']).images, 'frozen V1 is not runtime knowledge');
+});
+
 test('documentation-only PR: no optional job; docs and research still run unconditionally', () => {
     for (const file of ['README.md', 'docs/architecture/overview.md', 'docs/CHANGELOG.md', 'rules/x.md', 'AGENTS.md']) {
         assert.deepEqual(selected(scoped([file])), [], file);

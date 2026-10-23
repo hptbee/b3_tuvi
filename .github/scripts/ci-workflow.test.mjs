@@ -110,4 +110,16 @@ test('backend test step parallelises with an explicit, bounded job count', () =>
     assert.match(backend, /npm run test:ci\n        env:\n          TEST_JOBS: auto/);
     assert.match(backend, /buildCalendarProfiles\.mjs --check/);
     assert.match(backend, /calendarImpactReport\.mjs --check/);
+    assert.match(backend, /buildStarRelease\.mjs --check/);
+});
+
+test('research job runs the base-anchored star ledger check; the image contract excludes star governance', () => {
+    const research = jobBody('research');
+    assert.match(research, /node --test scripts\/release\/check-star-ledger\.test\.mjs/);
+    assert.match(research, /node scripts\/release\/check-star-ledger\.mjs/);
+    assert.match(research, /fetch-depth: 0/, 'the merge-base must be reachable');
+    const images = jobBody('images');
+    assert.match(images, /test -f \/app\/backend\/src\/knowledge\/stars\/star-release\.v2\.json/);
+    assert.match(images, /\/app\/docs\/knowledge\/releases/);
+    assert.match(images, /\/app\/docs\/knowledge\/research\/star-library-v2/);
 });

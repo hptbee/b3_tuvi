@@ -1,0 +1,5 @@
+{
+  "schema": "b3.authorized-reviewers/1",
+  "policy": "Human reviewers only, recorded through a reviewed pull request; an AI agent never adds, edits or removes an entry. Each entry has exactly reviewerId, displayName, githubLogin (the reviewer's GitHub account), roles (research_evidence, vietnamese_editorial, rights_clearance, product_owner), kind (human), addedBy (the githubLogin of the bootstrap owner hptbee, or of a product_owner already listed here and added no later) and addedAt (ISO-8601 UTC, not in the future). Entries are add-only: no removal or rewrite, roles may only be appended (scripts/release/check-star-ledger.mjs). See docs/tuvi/STAR_KNOWLEDGE_V2.md.",
+  "reviewers": []
+}
