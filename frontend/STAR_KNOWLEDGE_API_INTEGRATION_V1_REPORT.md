@@ -198,3 +198,13 @@ Outcome: PASS for disabled-by-default integration preparation and tested fronten
 behavior. **INCOMPLETE for actual production API connectivity**, blocked on the
 unimplemented public route and final contract. No content is publicly released by
 this change. No merge or deployment was performed.
+
+## Delivery
+
+Draft PR [#172](https://github.com/hptbee/b3_tuvi/pull/172) targets main.
+Implementation commit: `344bd893ba733fff4e216bbae0668fd65eb28958`.
+GitHub confirmed draft/open/unmerged and mergeable at delivery inspection.
+Hosted [CI run 730](https://github.com/hptbee/b3_tuvi/actions/runs/39916148097)
+was QUEUED at inspection; no hosted PASS is claimed. The frontend report records
+all remaining API/Claude dependencies and activation steps above. No merge or
+deployment occurred.
