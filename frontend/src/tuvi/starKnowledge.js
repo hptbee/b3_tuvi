@@ -1,5 +1,5 @@
-// Proposed adapter contract only. No public star-knowledge endpoint is currently
-// established. The default client has no transport and cannot fetch private data.
+// Mounted public API contract. The view supplies the configured endpoint;
+// publication and content release remain exclusively server-controlled.
 const SCHEMA = 'b3.public-star-knowledge/1';
 const MAX_BODY = 65536;
 const PUBLIC_STARS = Object.freeze({
@@ -28,7 +28,7 @@ export function mapPublicStarIdentity(star) {
   return entry ? { starId: entry[0], displayName: entry[1] } : null;
 }
 
-// Proposed V1 public facts only; reconcile with the mounted contract before activation.
+// Validated public facts from the mounted V2 library contract.
 const DIPPERS = Object.freeze({ nam_dau: 'Nam đẩu', bac_dau: 'Bắc đẩu', nam_bac_dau: 'Nam và Bắc đẩu',
   trung_thien_nam_bac_dau: 'Trung thiên, được ghi thuộc cả Nam lẫn Bắc đẩu', unspecified: 'Không ghi' });
 const PALACES = Object.freeze({ menh: 'Mệnh', phu_mau: 'Phụ Mẫu', phuc_duc: 'Phúc Đức', dien_trach: 'Điền Trạch',
@@ -66,7 +66,7 @@ function normalizeFacts(facts) {
     const value = valid ? [...ids.map(id => PALACES[id]), ...(other === null ? [] : [other])].join(', ') : '';
     if (!add('governs', 'Cung chủ', valid, value || 'Không ghi')) return null;
   }
-  // Themes are part of the proposal but are not a structural attribute row.
+  // Themes are part of the public contract but are not a structural attribute row.
   if (Object.hasOwn(facts, 'themes') && (!Array.isArray(facts.themes) || facts.themes.length > 12
     || !facts.themes.every(theme => object(theme) && safeString(theme.key, 80) && safeString(theme.labelVi, 300)
       && ['neutral', 'favourable', 'cautionary'].includes(theme.polarity)))) return null;
@@ -74,7 +74,7 @@ function normalizeFacts(facts) {
 }
 
 /**
- * PROPOSAL, not an implemented server API: schema + identity + general scope +
+ * Mounted public API: schema + identity + general scope +
  * explicit public publication state are mandatory. No legacy approval, claim,
  * releasePermission or absent flag can grant release. Returned records contain
  * only presentation fields and a validated release marker.
@@ -103,7 +103,7 @@ export function normalizeStarKnowledge(payload, requestedStarId) {
   }) };
 }
 
-// Future integration must explicitly supply the reviewed endpoint. Never use the
+// Integration explicitly supplies the mounted public endpoint. Never use the
 // blocked legacy meanings routes, including encoded/case variants or query data.
 function safeEndpoint(value) {
   if (typeof value !== 'string' || value.length > 500) return false;

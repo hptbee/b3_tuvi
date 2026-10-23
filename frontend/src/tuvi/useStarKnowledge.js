@@ -1,10 +1,11 @@
+import { API_BASE } from '../apiBase';
 import { useEffect, useState } from 'react';
 import { createStarKnowledgeClient, mapPublicStarIdentity } from './starKnowledge';
 
 // A client belongs to this detail view. No birth input or chart object crosses
-// the knowledge boundary, and production supplies no endpoint until approved.
+// the knowledge boundary. Publication remains exclusively server-controlled.
 export default function useStarKnowledge(star, enabled, suppliedClient) {
-  const [localClient] = useState(() => createStarKnowledgeClient());
+  const [localClient] = useState(() => createStarKnowledgeClient({ endpointForStar: id => `${API_BASE}/api/stars/${id}` }));
   const client = suppliedClient || localClient;
   const identity = mapPublicStarIdentity(star);
   const starId = identity?.starId;
