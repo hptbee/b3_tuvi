@@ -1,0 +1,928 @@
+{
+  "schema": "b3.star-library-v2-editorial/1",
+  "shapeDoc": {
+    "purpose": "Bản biên tập tiếng Việt cho 14 Chính tinh (Worker B, Star Knowledge V2). Worker C assembles it into STAR_LIBRARY.json v2.",
+    "topLevel": {
+      "schema": "b3.star-library-v2-editorial/1",
+      "method": "clean_room_from_structured_facts",
+      "sourceTextVisibleToAuthor": "false: the author read only the structured facts of the V1 packet and the project terminology files",
+      "author": "ai_editorial_agent",
+      "authorModel": "self-reported model id",
+      "secondReview": "pending (human Vietnamese editor required)",
+      "inputs": "what the author read",
+      "paragraphLimits": "frontend adapter limits that every record satisfies",
+      "glossary": "array of { termVi, concept, meaningVi, avoid[] }; one Vietnamese term per concept across all records",
+      "records": "array of 14 records in V1 order"
+    },
+    "record": {
+      "starId": "V1 starId",
+      "v1RecordId": "V1 recordId this text revises",
+      "nameVi": "catalog Vietnamese name",
+      "editorialVersion": "string; changes whenever this record text changes",
+      "summaryVi": "string, 2-4 sentences",
+      "explainerVi": "array of 2-5 paragraph strings: attributes (element, dipper, hóa khí, governed palace, with disputes), then favourable/neutral themes, then cautionary themes",
+      "limitationsVi": "array of boundary statements: 5 shared statements, then star-specific ones",
+      "disputeNotes": "object. Key = attribute name (element | dipper | transformation | governs) for a dispute whose affects lists it; attribute.<suffix> when a second dispute affects the same attribute (thien_luong governs.phu_mau); theme.<V1 theme key> / scope.<slug> / interaction.<starId> for disputes whose affects is empty. Value = { basis, textVi, ... }. basis v1_disputedReadings: v1Index (index into V1 disputedReadings) and v1State. basis v1_gaps: v1State GAP_NOTE. basis a_source_evidence_disputes: aDisputeIndex (index into that star's disputes in inputs/source-evidence.json) and state. Optional noteKind: textual_variant.",
+      "withdrawnDisputes": "optional array of { v1Index, reason }: V1 disputedReadings that Worker A withdrew; they get no disputeNotes entry",
+      "changeLog": "array of English strings, one per editorialVersion after the first, naming the changes and the Worker A correction ids",
+      "paragraphCount": "informational: 1 + explainerVi.length + limitationsVi.length"
+    },
+    "servedParagraphOrder": "summaryVi, then explainerVi[], then limitationsVi[]"
+  },
+  "method": "clean_room_from_structured_facts",
+  "sourceTextVisibleToAuthor": false,
+  "author": "ai_editorial_agent",
+  "authorModel": "claude-opus-5-5",
+  "secondReview": "pending",
+  "createdAt": "2026-10-23",
+  "inputs": {
+    "v1Packet": "docs/knowledge/research/star-library-v1/STAR_LIBRARY.json",
+    "v1FieldsRead": [
+      "nameVi",
+      "attributes (values, termVi, palaceIds, otherVi, confidence, alternatives)",
+      "themes (key, labelVi, polarity, strength)",
+      "editorial.summaryVi",
+      "limitationsVi",
+      "disputedReadings (state, alternatives, affects)",
+      "excludedScopes (kind only)",
+      "gaps"
+    ],
+    "v1FieldsNotRead": [
+      "evidence locators and the files they point to",
+      "sourceFiles"
+    ],
+    "terminology": [
+      "docs/knowledge/research/vietnamese-editorial-adjudication-v1/a5-terminology/TERMINOLOGY.md",
+      "docs/knowledge/research/full-knowledge-audit/TERMINOLOGY_STANDARD.md"
+    ],
+    "sourceEvidence": "docs/knowledge/research/star-library-v2/inputs/source-evidence.json (revision 2; structured fields only: corrections, attribute values and confidence, disputes with state and alternatives, themes, gaps, globalFindings)",
+    "sourcesNote": "docs/knowledge/research/star-library-v2/SOURCES.md (prose findings)",
+    "notOpened": [
+      "classical source files",
+      "files referenced by evidence locators",
+      "legacy meaning seed"
+    ]
+  },
+  "revision": 2,
+  "paragraphLimits": {
+    "maxParagraphsPerStar": 24,
+    "maxCharsPerParagraph": 4000,
+    "maxCharsPerStar": 24000,
+    "forbidden": [
+      "<",
+      ">",
+      "control characters",
+      "HTML",
+      "Han characters"
+    ]
+  },
+  "editorialNotes": "docs/knowledge/research/star-library-v2/EDITORIAL.md",
+  "glossary": [
+    {
+      "termVi": "Chính tinh",
+      "concept": "main_star",
+      "meaningVi": "Một trong 14 sao chính của lá số Tử Vi; mỗi mục trong thư viện này nói về một Chính tinh.",
+      "avoid": [
+        "chủ tinh",
+        "sao chính tinh"
+      ]
+    },
+    {
+      "termVi": "sao",
+      "concept": "star",
+      "meaningVi": "Cách gọi chung các sao trên lá số; tên sao viết hoa từng chữ (Tử Vi, Thiên Cơ).",
+      "avoid": []
+    },
+    {
+      "termVi": "lá số",
+      "concept": "chart",
+      "meaningVi": "Bảng an sao theo giờ, ngày, tháng, năm sinh, gồm 12 cung.",
+      "avoid": [
+        "bản số",
+        "tử vi của bạn"
+      ]
+    },
+    {
+      "termVi": "cung",
+      "concept": "palace",
+      "meaningVi": "Một trong 12 ô của lá số; tên cung viết hoa từng chữ, chữ “cung” viết thường (cung Quan Lộc).",
+      "avoid": []
+    },
+    {
+      "termVi": "cung Mệnh",
+      "concept": "palace_menh",
+      "meaningVi": "Cung trung tâm của lá số; phần lớn mô tả cổ về một Chính tinh nói về sao khi ở cung này.",
+      "avoid": [
+        "Mệnh cung"
+      ]
+    },
+    {
+      "termVi": "cung có Thân cư",
+      "concept": "than_overlay",
+      "meaningVi": "Cung mà Thân đóng; Thân là một dấu đặt lên một trong 12 cung, không phải cung thứ 13.",
+      "avoid": [
+        "cung Thân (như một cung riêng)",
+        "nơi Thân cư"
+      ]
+    },
+    {
+      "termVi": "Huynh Đệ, Phu Thê, Tử Tức, Tài Bạch, Quan Lộc, Nô Bộc, Điền Trạch, Phúc Đức, Phụ Mẫu",
+      "concept": "palace_names",
+      "meaningVi": "Tên các cung được nhắc trong thư viện, theo cách hiểu thông thường: anh chị em; vợ chồng; con cái; tiền bạc; công danh, sự nghiệp; bạn bè, người dưới; nhà cửa, đất đai; phúc phần; cha mẹ. Tử Nữ là tên khác của Tử Tức và chỉ dùng khi ghi rõ là tên khác.",
+      "avoid": [
+        "Giao Hữu",
+        "Quan lộc",
+        "Tài bạch"
+      ]
+    },
+    {
+      "termVi": "hành",
+      "concept": "element",
+      "meaningVi": "Một trong năm hành Kim, Mộc, Thủy, Hỏa, Thổ mà sách cổ gán cho mỗi sao.",
+      "avoid": [
+        "ngũ hành của sao",
+        "mệnh hành"
+      ]
+    },
+    {
+      "termVi": "Nam đẩu, Bắc đẩu",
+      "concept": "dipper",
+      "meaningVi": "Hai nhóm sao mà truyền thống dùng để phân loại Chính tinh.",
+      "avoid": [
+        "Nam Đẩu tinh",
+        "chòm Bắc Đẩu"
+      ]
+    },
+    {
+      "termVi": "Trung thiên",
+      "concept": "dipper_central",
+      "meaningVi": "Cách xếp một sao vào hàng ở giữa, không thuộc riêng Nam đẩu hay Bắc đẩu.",
+      "avoid": [
+        "Trung tinh"
+      ]
+    },
+    {
+      "termVi": "hóa khí",
+      "concept": "transformation",
+      "meaningVi": "Tính chất đặc trưng của một sao, được sách cổ ghi bằng một chữ, như Tài của Vũ Khúc. Không nhầm với Tứ Hóa.",
+      "avoid": [
+        "hoá khí",
+        "hóa tinh"
+      ]
+    },
+    {
+      "termVi": "Đế tọa, Thiện, Quý, Tài, Phúc, Sát, Tù, Lệnh, Phú, Đào hoa, Ám, Ấn, Ấm, Hao",
+      "concept": "transformation_terms",
+      "meaningVi": "Các thuật ngữ hóa khí xuất hiện trong thư viện, viết hoa chữ đầu. Ám (tối tăm, của Cự Môn) và Ấm (che chở, của Thiên Lương) chỉ khác nhau ở dấu, phải giữ đúng dấu.",
+      "avoid": []
+    },
+    {
+      "termVi": "Tứ Hóa, Hóa Lộc",
+      "concept": "four_transformations",
+      "meaningVi": "Bốn biến hóa theo can năm (Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ); khác với hóa khí riêng của từng sao.",
+      "avoid": [
+        "tứ hoá",
+        "Hoá Lộc"
+      ]
+    },
+    {
+      "termVi": "chủ (cung), cung chủ",
+      "concept": "governs",
+      "meaningVi": "“Sao chủ cung X” là cách sách cổ ghi cung mà sao được gắn với; “cung chủ” là danh từ chỉ cung đó.",
+      "avoid": [
+        "cai quản",
+        "làm chủ cung",
+        "vai trò chủ quản"
+      ]
+    },
+    {
+      "termVi": "độ sáng; sáng; tối",
+      "concept": "brightness",
+      "meaningVi": "Mức sáng của sao theo vị trí trên lá số; trong thư viện chỉ dùng hai từ chung “sáng” và “tối”, không dùng thang Miếu, Vượng, Đắc, Bình, Hãm.",
+      "avoid": [
+        "lạc hãm",
+        "miếu địa",
+        "hãm địa"
+      ]
+    },
+    {
+      "termVi": "sát tinh",
+      "concept": "malefic_class",
+      "meaningVi": "Tên phân loại truyền thống cho nhóm sao mang tính sát phạt; là tên nhóm, không phải lời phán tốt xấu.",
+      "avoid": [
+        "hung tinh",
+        "sao xấu"
+      ]
+    },
+    {
+      "termVi": "cát tinh",
+      "concept": "benefic_class",
+      "meaningVi": "Tên phân loại truyền thống cho nhóm sao mang tính lành; là tên nhóm, không phải lời phán tốt xấu.",
+      "avoid": [
+        "sao tốt"
+      ]
+    },
+    {
+      "termVi": "sao đi kèm",
+      "concept": "accompanying_stars",
+      "meaningVi": "Cách nói chung cho các sao cùng cung hoặc chiếu tới một sao, khi không cần nêu rõ quan hệ.",
+      "avoid": [
+        "sao hội tụ"
+      ]
+    },
+    {
+      "termVi": "đồng cung",
+      "concept": "same_palace",
+      "meaningVi": "Hai sao cùng ở một cung.",
+      "avoid": [
+        "cùng cung với nhau (trong phần thuộc tính)"
+      ]
+    },
+    {
+      "termVi": "Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Lộc Tồn, Quan Phù",
+      "concept": "supporting_star_names",
+      "meaningVi": "Tên các sao phụ được nhắc trong thư viện, viết đầy đủ, không dùng tên tắt.",
+      "avoid": [
+        "Kình",
+        "Đà",
+        "Dương Đà"
+      ]
+    },
+    {
+      "termVi": "đào hoa; thứ đào hoa",
+      "concept": "peach_blossom",
+      "meaningVi": "Tính chất gắn với tình cảm, ham vui; “thứ đào hoa” là đào hoa ở mức thứ yếu.",
+      "avoid": [
+        "sao dâm"
+      ]
+    },
+    {
+      "termVi": "thị phi",
+      "concept": "disputes_gossip",
+      "meaningVi": "Chuyện đúng sai, phải trái, lời ra tiếng vào giữa người với người.",
+      "avoid": []
+    },
+    {
+      "termVi": "danh xưng của sao (thiện tinh, phúc tinh, tù tinh, tướng tinh, giáng tinh, Thọ tinh, Lệnh tinh)",
+      "concept": "star_epithets",
+      "meaningVi": "Tên gọi khác mà sách cổ dùng cho một sao; viết thường, trừ khi là danh hiệu riêng như Thọ tinh, Lệnh tinh.",
+      "avoid": []
+    },
+    {
+      "termVi": "thọ",
+      "concept": "longevity_symbol",
+      "meaningVi": "Hình ảnh tượng trưng về sự lâu bền gắn với một số sao; luôn ghi rõ là biểu tượng, không dùng để nói về sức khỏe hay đời sống của ai.",
+      "avoid": [
+        "tuổi thọ",
+        "sống lâu"
+      ]
+    },
+    {
+      "termVi": "sách cổ",
+      "concept": "classical_texts",
+      "meaningVi": "Cách gọi chung các văn bản truyền thống về Tử Vi khi mô tả quan điểm chung.",
+      "avoid": [
+        "sách xưa",
+        "cổ thư"
+      ]
+    },
+    {
+      "termVi": "nguồn; đoạn ghi",
+      "concept": "source_witness",
+      "meaningVi": "“Nguồn” là một văn bản cụ thể được dẫn; “đoạn ghi” là một đoạn trong nguồn. Dùng khi các nguồn ghi khác nhau: “các nguồn ghi khác nhau”, “có nguồn ghi…, có nguồn ghi…”.",
+      "avoid": [
+        "tài liệu gốc chắc chắn",
+        "theo chính sử"
+      ]
+    },
+    {
+      "termVi": "bảng tra",
+      "concept": "star_table",
+      "meaningVi": "Bảng liệt kê hành, nhóm sao, hóa khí và cung chủ của từng Chính tinh trong sách cổ.",
+      "avoid": [
+        "bảng sao",
+        "bảng tổng hợp"
+      ]
+    },
+    {
+      "termVi": "phần mô tả riêng (của sao)",
+      "concept": "per_star_block",
+      "meaningVi": "Đoạn văn sách cổ viết riêng về một sao, khác với bảng tra và lớp vấn đáp.",
+      "avoid": [
+        "đoạn chính",
+        "ghi chép chính"
+      ]
+    },
+    {
+      "termVi": "lớp vấn đáp",
+      "concept": "qa_layer",
+      "meaningVi": "Phần sách cổ viết theo lối hỏi và đáp về các sao; thuộc cùng dòng bản chép với phần mô tả riêng, nên không phải xác nhận độc lập.",
+      "avoid": [
+        "đoạn vấn đáp (khi nói về cả lớp)",
+        "phần hỏi đáp"
+      ]
+    },
+    {
+      "termVi": "lớp bình chú",
+      "concept": "commentary_layer",
+      "meaningVi": "Phần lời bàn thêm đi kèm lớp vấn đáp.",
+      "avoid": [
+        "chú giải",
+        "lời chú"
+      ]
+    },
+    {
+      "termVi": "ấn bản; hai ấn bản",
+      "concept": "edition",
+      "meaningVi": "Một bản truyền khác của cùng bộ sách. “Hai ấn bản” chỉ dòng bản chép thường dùng và một bản in khác được so ở phần bảng tra; việc so sánh chưa được người kiểm tra trên bản in.",
+      "avoid": [
+        "bản gốc",
+        "chính bản"
+      ]
+    },
+    {
+      "termVi": "khác biệt về chữ chép",
+      "concept": "textual_variant",
+      "meaningVi": "Chỗ các bản chép ghi một chữ khác nhau, khác với tranh luận về cách hiểu.",
+      "avoid": [
+        "lỗi chép (khi chưa được kiểm tra)"
+      ]
+    },
+    {
+      "termVi": "ngoại lệ có điều kiện",
+      "concept": "conditional_exception",
+      "meaningVi": "Mô tả chỉ áp dụng trong trường hợp cụ thể (vị trí cung, can năm sinh, độ sáng), không phải một cách hiểu chung đối lập.",
+      "avoid": []
+    },
+    {
+      "termVi": "truyền thống; theo sách cổ",
+      "concept": "traditional_frame",
+      "meaningVi": "Cụm từ mở đầu bắt buộc khi nêu một thuộc tính hay chủ đề, để luôn là mô tả truyền thống chứ không phải khẳng định về một người.",
+      "avoid": [
+        "chắc chắn",
+        "nhất định",
+        "bạn sẽ"
+      ]
+    },
+    {
+      "termVi": "mặt thuận lợi; trung tính; điểm cần lưu ý",
+      "concept": "theme_polarity",
+      "meaningVi": "Ba cách gọi cố định cho ba loại chủ đề trong dữ liệu gốc (favourable, neutral, cautionary).",
+      "avoid": [
+        "mặt tốt",
+        "mặt xấu",
+        "lời lưu ý",
+        "mặt cần lưu ý"
+      ]
+    },
+    {
+      "termVi": "chủ đề",
+      "concept": "theme",
+      "meaningVi": "Một nét ý nghĩa mà truyền thống gắn với sao.",
+      "avoid": []
+    },
+    {
+      "termVi": "tượng trưng; biểu tượng",
+      "concept": "symbolic",
+      "meaningVi": "Dùng để nhắc rằng mô tả là hình ảnh của sách cổ, không phải dự đoán.",
+      "avoid": []
+    },
+    {
+      "termVi": "luận giải",
+      "concept": "reading",
+      "meaningVi": "Việc xem và giải thích một lá số cụ thể; thư viện này không phải là luận giải.",
+      "avoid": [
+        "lời luận",
+        "lời phán",
+        "xem bói"
+      ]
+    },
+    {
+      "termVi": "mức tin cậy thấp",
+      "concept": "low_confidence",
+      "meaningVi": "Ghi chú cho thuộc tính mà dữ liệu gốc đánh dấu LOW; không dùng con số hay phần trăm.",
+      "avoid": [
+        "độ chính xác %"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "starId": "tu_vi",
+      "v1RecordId": "star-library-v1.tu_vi",
+      "nameVi": "Tử Vi",
+      "editorialVersion": "skv2-editorial-2",
+      "summaryVi": "Tử Vi là sao đứng đầu trong 14 Chính tinh. Theo sách cổ, sao mang hình ảnh một vị vua: tôn quý, giữ vị trí trung tâm và được xem như chủ tể của vận mệnh. Truyền thống gắn Tử Vi với sự ngay thẳng, trung hậu và với quan tước; lớp vấn đáp của sách cổ còn nói sao có thể ban phúc, và nhắc rằng một vị vua thiếu người phụ tá thì khó phát huy hết sức mạnh.",
+      "explainerVi": [
+        "Về thuộc tính, sách cổ ghi Tử Vi hành Thổ. Sao được xếp vào hàng Trung thiên và được ghi là thuộc cả Nam đẩu lẫn Bắc đẩu, tức không thuộc riêng nhóm nào. Hóa khí của Tử Vi là Đế tọa, nghĩa là ngôi vị của bậc đế vương. Sao được ghi là chủ cung Quan Lộc, cung nói về công danh, sự nghiệp; ngoài ra, lớp vấn đáp còn mô tả Tử Vi theo nghĩa rộng hơn, như ngôi sao làm chủ vận mệnh con người và nắm giữ quan tước, bổng lộc, không gắn với một cung cụ thể.",
+        "Truyền thống xem Tử Vi là biểu tượng của sự tôn quý và địa vị; lớp vấn đáp còn gắn sao với quan tước và bổng lộc, tức chức vị cùng những gì đi kèm chức vị. Hai chủ đề này được xếp là trung tính. Ở mặt thuận lợi, những phẩm chất được gán cho sao gồm lòng trung hậu, sự chín chắn và tính ngay thẳng. Ý nói sao có thể ban phúc và làm giảm bớt điều xấu chỉ xuất hiện trong lớp vấn đáp; phần mô tả riêng của sao chỉ nói hẹp hơn, rằng Tử Vi chế ngự được một số sao như Thất Sát, Hỏa Tinh, Linh Tinh.",
+        "Điểm cần lưu ý được sách cổ diễn đạt bằng hình ảnh một vị vua cô độc, nhưng hai lớp văn bản nói khác nhau về phạm vi. Lớp vấn đáp nêu hình ảnh này ở dạng chung: khi thiếu các sao phụ tá đi kèm, Tử Vi được cho là khó phát huy trọn vẹn sức mạnh. Phần mô tả riêng chỉ nêu nó kèm điều kiện: khi sao không sáng và đồng thời thiếu sao phụ tá. Đây là cách nói tượng trưng về nhu cầu được nâng đỡ, không phải lời nhận xét về tính cách hay số phận của một người."
+      ],
+      "limitationsVi": [
+        "Đây là phần giới thiệu ý nghĩa chung của sao Tử Vi theo truyền thống, không phải là luận giải cho riêng ai.",
+        "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+        "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+        "Mục này không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con hay tiền bạc của bất kỳ ai.",
+        "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một ấn bản khác, và việc so sánh đó chưa được người kiểm tra trên bản in. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.",
+        "Ý ban phúc, ý quan tước và hình ảnh vị vua cô độc ở dạng chung chỉ dựa trên lớp vấn đáp, là lớp văn bản thuộc cùng dòng bản chép với phần mô tả riêng, nên không phải là xác nhận độc lập."
+      ],
+      "disputeNotes": {},
+      "changeLog": [
+        "skv2-editorial-2: blessing theme attributed to the Q&A layer only, with the narrower subduing sense from the per-star block (SKV2-A-01); lonely-ruler image given as general in the Q&A layer and brightness-and-support conditioned in the block (SKV2-A-02); rank and emolument attributed to the Q&A layer; new limitation; shared limitation 5 updated."
+      ],
+      "paragraphCount": 10
+    },
+    {
+      "starId": "thien_co",
+      "v1RecordId": "star-library-v1.thien_co",
+      "nameVi": "Thiên Cơ",
+      "editorialVersion": "skv2-editorial-2",
+      "summaryVi": "Thiên Cơ là một Chính tinh được sách cổ gọi là thiện tinh, tức ngôi sao hướng về điều tốt. Hình ảnh trung tâm của sao là một trí óc linh hoạt: nhiều suy tính, lắm kế hoạch và dễ đổi hướng. Truyền thống gắn Thiên Cơ với tấm lòng hiền hậu, nhưng cũng nhắc đến tính nóng vội, thiếu kiên nhẫn. Tư liệu về sao này khá ít, nên các mô tả cần được đọc thận trọng.",
+      "explainerVi": [
+        "Theo sách cổ, Thiên Cơ hành Mộc và thuộc Nam đẩu. Hóa khí của sao là Thiện, nghĩa là điều lành, điều tốt; vì vậy sao thường được gọi là thiện tinh. Sao được ghi là chủ cung Huynh Đệ, cung nói về anh chị em.",
+        "Ở mặt thuận lợi, truyền thống mô tả Thiên Cơ qua sự hướng thiện và lòng dạ hiền hậu. Nét nổi bật hơn cả là đầu óc mưu trí: hay suy nghĩ, nhiều kế hoạch và hay thay đổi. Nét này được xếp là trung tính, không hẳn thuận lợi cũng không hẳn là điểm cần lưu ý.",
+        "Điểm cần lưu ý mà sách cổ nhắc đến là tính khí nóng vội, thiếu kiên nhẫn. Đây là một mô tả mang tính tượng trưng, không phải điều định sẵn cho ai.",
+        "Có một điểm các nguồn hiểu khác nhau. Toàn bộ mô tả về tính tình của Thiên Cơ đến từ một đoạn ghi ngắn có kèm điều kiện “khi sao sáng”. Có cách đọc cho rằng điều kiện này chỉ áp dụng cho phần mô tả hình dáng, còn tính tình là mô tả chung; cũng có cách đọc cho rằng điều kiện áp dụng cho cả tính tình, tức những nét kể trên chỉ được nói đến khi sao sáng. Lớp vấn đáp của sách cổ, phần chưa được đối chiếu đầy đủ, nêu lòng hiền hậu và sự linh hoạt mà không kèm điều kiện này, nhưng không nhắc đến tính nóng vội; điều đó thu hẹp câu hỏi chứ chưa giải quyết được nó."
+      ],
+      "limitationsVi": [
+        "Đây là phần giới thiệu ý nghĩa chung của sao Thiên Cơ theo truyền thống, không phải là luận giải cho riêng ai.",
+        "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+        "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+        "Mục này không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con hay tiền bạc của bất kỳ ai.",
+        "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một ấn bản khác, và việc so sánh đó chưa được người kiểm tra trên bản in. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.",
+        "Ngoài ý nghĩa hướng thiện, vốn chính là hóa khí và được bảng tra ở hai ấn bản ghi giống nhau, các nét tính cách chỉ dựa trên một đoạn ghi duy nhất, nên mức tin cậy thấp hơn so với nhiều sao khác."
+      ],
+      "disputeNotes": {
+        "scope.temperament_condition": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 0,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Các nguồn hiểu khác nhau về phạm vi của điều kiện “khi sao sáng” trong đoạn ghi về Thiên Cơ: điều kiện chỉ áp dụng cho hình dáng, hay áp dụng cho cả tính tình. Lớp vấn đáp nêu lòng hiền hậu và sự linh hoạt không kèm điều kiện nhưng không nhắc tính nóng vội, nên câu hỏi được thu hẹp mà chưa giải quyết."
+        }
+      },
+      "changeLog": [
+        "skv2-editorial-2: dispute paragraph adds the Q&A-layer observation (kindness and adaptability unconditional, no haste); limitation now separates the benevolent theme (confirmed by both table editions, SKV2-A-03) from the single-line temperament themes; shared limitation 5 updated."
+      ],
+      "paragraphCount": 11
+    },
+    {
+      "starId": "thai_duong",
+      "v1RecordId": "star-library-v1.thai_duong",
+      "nameVi": "Thái Dương",
+      "editorialVersion": "skv2-editorial-2",
+      "summaryVi": "Trong hình dung của sách cổ, Thái Dương là mặt trời của lá số. Sao tượng trưng cho sự quý hiển, danh dự và con đường công danh, cùng tấm lòng nhân hậu, rộng rãi và tính thẳng thắn. Đặc điểm riêng của Thái Dương là ý nghĩa thay đổi rất nhiều theo độ sáng: truyền thống xem sao sáng là vinh hiển, sao tối là vất vả.",
+      "explainerVi": [
+        "Theo sách cổ, Thái Dương hành Hỏa, hóa khí là Quý, chỉ sự cao sang, danh giá. Sao được ghi là chủ cung Quan Lộc, cung nói về công danh, sự nghiệp.",
+        "Về nhóm sao, sách cổ và thực hành hiện nay ghi khác nhau. Mọi nguồn được dẫn, kể cả bảng tra ở hai ấn bản, đều ghi Thái Dương thuộc cả Nam đẩu lẫn Bắc đẩu. Thực hành Việt Nam lại thường xếp sao vào hàng Trung thiên; cách xếp này chưa có nguồn nào trong tư liệu hiện có ghi nhận, nên chưa thể đối chiếu.",
+        "Ở mặt thuận lợi, truyền thống gắn Thái Dương với sự quý hiển và công danh, cả trong việc văn lẫn việc võ. Về tính cách, sao được mô tả là nhân hậu, rộng rãi, sẵn lòng giúp người; thẳng thắn và không chấp nhặt chuyện nhỏ.",
+        "Chủ đề trung tính nhưng quan trọng nhất của Thái Dương là sự phụ thuộc vào độ sáng. Giống như mặt trời lúc rạng rỡ và lúc khuất bóng, sách cổ cho rằng khi sao sáng thì những nét tốt kể trên được phát huy, còn khi sao tối thì chủ yếu nói đến sự vất vả, nhọc nhằn. Vì thế, không thể hiểu Thái Dương nếu không xét vị trí của sao trên lá số."
+      ],
+      "limitationsVi": [
+        "Đây là phần giới thiệu ý nghĩa chung của sao Thái Dương theo truyền thống, không phải là luận giải cho riêng ai.",
+        "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+        "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+        "Mục này không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con hay tiền bạc của bất kỳ ai.",
+        "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một ấn bản khác, và việc so sánh đó chưa được người kiểm tra trên bản in. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.",
+        "Một số mô tả cổ về Thái Dương liên quan đến giới tính, quan hệ gia đình hoặc sức khỏe không được đưa vào phần giới thiệu chung này."
+      ],
+      "disputeNotes": {
+        "dipper": {
+          "basis": "v1_gaps",
+          "v1State": "GAP_NOTE",
+          "textVi": "Mọi nguồn được dẫn, kể cả bảng tra ở hai ấn bản, ghi Thái Dương thuộc cả Nam đẩu lẫn Bắc đẩu; thực hành Việt Nam thường xếp sao vào hàng Trung thiên, nhưng cách xếp này chưa có nguồn nào trong tư liệu hiện có ghi nhận."
+        }
+      },
+      "changeLog": [
+        "skv2-editorial-2: dipper paragraph reflects that every source witness, including the Ming table, reads Nam and Bắc đẩu (SKV2-A-04); Trung thiên stays a practice note without a witness; shared limitation 5 updated."
+      ],
+      "paragraphCount": 11
+    },
+    {
+      "starId": "vu_khuc",
+      "v1RecordId": "star-library-v1.vu_khuc",
+      "nameVi": "Vũ Khúc",
+      "editorialVersion": "skv2-editorial-2",
+      "summaryVi": "Vũ Khúc là một Chính tinh được truyền thống xem là sao của tiền bạc. Sách cổ mô tả sao qua tính cách cứng cỏi, quyết đoán và thẳng thắn, không mang ác ý. Ý nghĩa của Vũ Khúc được cho là thay đổi tùy những sao mà nó gặp, nên không thể đọc tách rời phần còn lại của lá số.",
+      "explainerVi": [
+        "Theo sách cổ, Vũ Khúc hành Kim, thuộc Bắc đẩu, hóa khí là Tài, tức tiền của. Về cung chủ, các nguồn ghi khác nhau ở phạm vi: mọi nguồn đều nêu cung Tài Bạch, cung nói về tiền bạc, và bảng tra ở hai ấn bản chỉ nêu cung này; riêng một lớp bình chú nêu thêm cung Điền Trạch, cung nói về nhà cửa, đất đai, như phạm vi riêng của sao. Cả hai cách ghi đều được ghi nhận, chưa có cách nào được xem là duy nhất.",
+        "Chủ đề trung tâm của Vũ Khúc là tiền bạc và việc quản lý tài chính, được xếp là trung tính. Truyền thống hiểu đây là một biểu tượng về mối quan hệ với của cải, không phải lời dự đoán hay lời khuyên về chuyện làm ăn. Về tính cách, sao được mô tả là cứng cỏi, dứt khoát, một nét trung tính; ở mặt thuận lợi, sao còn được mô tả là thẳng thắn, không để bụng hay mang ý xấu với ai.",
+        "Sách cổ cũng nói Vũ Khúc có vui có giận, và có thể đem lại phúc hay họa tùy theo những sao đi kèm. Ngoài ra, một đoạn ghi gián tiếp liên hệ sao với ý niệm về thọ; đây chỉ là liên tưởng tượng trưng, được ngụ ý chứ không ghi rõ, và không nói gì về sức khỏe của ai."
+      ],
+      "limitationsVi": [
+        "Đây là phần giới thiệu ý nghĩa chung của sao Vũ Khúc theo truyền thống, không phải là luận giải cho riêng ai.",
+        "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+        "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+        "Mục này không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con hay tiền bạc của bất kỳ ai.",
+        "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một ấn bản khác, và việc so sánh đó chưa được người kiểm tra trên bản in. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.",
+        "Mối liên hệ giữa Vũ Khúc và ý niệm về thọ chỉ là ngụ ý trong một đoạn ghi, không được nêu rõ."
+      ],
+      "disputeNotes": {
+        "governs": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 0,
+          "v1State": "MULTIPLE_VALID_PROFILES",
+          "textVi": "Các nguồn ghi khác nhau về cung chủ của Vũ Khúc: mọi nguồn đều nêu cung Tài Bạch; riêng một lớp bình chú nêu thêm cung Điền Trạch."
+        }
+      },
+      "changeLog": [
+        "skv2-editorial-2: \"vui giận thất thường\" softened to \"có vui có giận\" (SKV2-A-05); governs wording now says Tài Bạch is common to every witness and the Điền Trạch extension is a single commentary statement; shared limitation 5 updated."
+      ],
+      "paragraphCount": 10
+    },
+    {
+      "starId": "thien_dong",
+      "v1RecordId": "star-library-v1.thien_dong",
+      "nameVi": "Thiên Đồng",
+      "editorialVersion": "skv2-editorial-2",
+      "summaryVi": "Thiên Đồng được sách cổ xem là phúc tinh, ngôi sao của phúc lộc và sự hiền hòa. Hầu hết các chủ đề gắn với sao mang sắc thái thuận lợi: nhân từ, khiêm tốn, mềm mỏng, liêm khiết. Tuy vậy, hành của sao được các nguồn ghi khác nhau, và sách cổ cũng nêu những trường hợp ngoại lệ, có điều kiện, khi sao chịu tác động của sát tinh.",
+      "explainerVi": [
+        "Về hành, các nguồn ghi khác nhau: bảng tra, ở cả hai ấn bản, ghi Thiên Đồng mang hai hành Thủy và Kim, còn phần mô tả riêng của sao và lớp vấn đáp chỉ ghi hành Thủy. Theo sách cổ, sao thuộc Nam đẩu, hóa khí là Phúc và được ghi là chủ cung Phúc Đức, cung nói về phúc phần; ba thuộc tính này được các nguồn ghi giống nhau.",
+        "Ở mặt thuận lợi, truyền thống gắn Thiên Đồng với phúc lộc, may mắn và cho rằng sao thuận lợi ở nhiều cung. Tính cách được mô tả là nhân từ, hiền lành, ngay thẳng; khiêm tốn, mềm mỏng, không hiếu thắng; liêm khiết và có phong thái thanh nhã. Sao cũng mang hình ảnh tượng trưng cho thọ và sự gìn giữ; đây là một biểu tượng, không phải lời nói về sức khỏe.",
+        "Về tác động của sát tinh, lớp vấn đáp nêu ở dạng chung rằng Thiên Đồng ít bị Thất Sát hay các sát tinh làm xáo trộn. Một số đoạn ghi khác nói sao có thể bị tổn hại, nhưng chỉ trong những trường hợp cụ thể, gắn với vị trí cung hoặc can năm sinh. Đó là ngoại lệ có điều kiện, không phải một cách hiểu chung đối lập, và nằm ngoài phạm vi phần giới thiệu này; mức tin cậy của chủ đề này vẫn thấp. Dù vậy, một sao được mô tả tích cực cũng không có nghĩa là mọi việc đều suôn sẻ; ý nghĩa thực tế luôn phải đặt trong toàn bộ lá số."
+      ],
+      "limitationsVi": [
+        "Đây là phần giới thiệu ý nghĩa chung của sao Thiên Đồng theo truyền thống, không phải là luận giải cho riêng ai.",
+        "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+        "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+        "Mục này không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con hay tiền bạc của bất kỳ ai.",
+        "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một ấn bản khác, và việc so sánh đó chưa được người kiểm tra trên bản in. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.",
+        "Hành của Thiên Đồng được ghi với mức tin cậy thấp, vì các nguồn ghi khác nhau."
+      ],
+      "disputeNotes": {
+        "element": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 0,
+          "v1State": "MULTIPLE_VALID_PROFILES",
+          "textVi": "Các nguồn ghi khác nhau về hành của Thiên Đồng: bảng tra ở hai ấn bản ghi cả Thủy và Kim, phần mô tả riêng và lớp vấn đáp chỉ ghi Thủy."
+        },
+        "theme.resilience_to_malefics": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 1,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Lớp vấn đáp nêu ở dạng chung rằng Thiên Đồng ít bị sát tinh làm xáo trộn; các đoạn ghi nói sao bị tổn hại chỉ áp dụng cho những vị trí cung hoặc can năm sinh cụ thể, nên đó là ngoại lệ có điều kiện chứ không phải cách hiểu chung đối lập."
+        }
+      },
+      "changeLog": [
+        "skv2-editorial-2: resilience dispute reframed as a general statement with palace- and stem-conditioned exceptions (SKV2-A-07); dipper, hóa khí and governs no longer described as low confidence (SKV2-A-06); element dispute names the table reading of both editions; shared limitation 5 updated."
+      ],
+      "paragraphCount": 10
+    },
+    {
+      "starId": "liem_trinh",
+      "v1RecordId": "star-library-v1.liem_trinh",
+      "nameVi": "Liêm Trinh",
+      "editorialVersion": "skv2-editorial-2",
+      "summaryVi": "Liêm Trinh là một Chính tinh thuộc Bắc đẩu và là một trong những sao có hình ảnh phức tạp nhất. Sách cổ gắn sao với tính khí cứng rắn, sự gò bó và khắc nghiệt, nhưng cũng với phẩm trật, kỷ cương và quyền chỉ huy. Nhiều thuộc tính của Liêm Trinh, kể cả hóa khí và cách sao chủ cung Quan Lộc, được các nguồn ghi khác nhau.",
+      "explainerVi": [
+        "Theo sách cổ, Liêm Trinh hành Hỏa và thuộc Bắc đẩu. Hóa khí của sao là điểm các nguồn ghi khác nhau. Có cách đọc là hai chữ Sát và Tù, tức sát phạt và giam hãm. Có cách đọc gắn chữ Sát với tính chất thứ đào hoa, còn tù tinh là một danh xưng riêng của sao. Lại có cách đọc cho rằng tính Tù là chính, và chỉ chuyển thành Sát khi sao tối và gặp sao Quan Phù. Chưa có cách đọc nào được xem là duy nhất.",
+        "Về cung chủ, Liêm Trinh được ghi là chủ cung Quan Lộc, cung nói về công danh, sự nghiệp, nhưng các nguồn cũng ghi khác nhau ở điểm này: bảng tra, ở cả hai ấn bản, chỉ nói như vậy khi sao đóng tại cung Quan Lộc, còn phần mô tả riêng của sao ghi không kèm điều kiện. Ngoài ra, sao còn được gán những vai trò không gắn với cung nào, như giữ phẩm trật và quyền lệnh.",
+        "Ở mặt trung tính, truyền thống gắn Liêm Trinh với phẩm trật, kỷ cương và sự chỉ huy; một số đoạn ghi ngụ ý rằng khi sáng, sao có thể chỉ sự nổi bật trong nghiệp võ. Ở mặt thuận lợi, sự khắc nghiệt của sao được cho là dịu đi khi đồng cung với Thiên Tướng.",
+        "Điểm cần lưu ý chiếm phần lớn mô tả về Liêm Trinh, và lời lẽ của sách cổ ở đây khá nặng. Phần mô tả riêng nói đến tính khí cứng rắn, khó yên, hay tranh cãi; lớp vấn đáp còn đi xa hơn, mô tả một hình tượng lòng dạ nhẫn tâm, tính khí ngông cuồng và coi nhẹ lễ nghĩa. Hình ảnh tù tinh tượng trưng cho sự gò bó và khắc nghiệt. Sao còn được xếp vào hàng thứ đào hoa, liên quan đến sự ham vui và chuyện tình cảm; các nguồn ghi khác nhau về việc nét này chỉ được tính khi sao ở cung Mệnh hoặc cung có Thân cư, hay được áp dụng chung. Những lời lẽ gay gắt này là cách sách cổ khắc họa một hình tượng, không phải lời nhận xét hay dự đoán về một người nào."
+      ],
+      "limitationsVi": [
+        "Đây là phần giới thiệu ý nghĩa chung của sao Liêm Trinh theo truyền thống, không phải là luận giải cho riêng ai.",
+        "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+        "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+        "Mục này không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con hay tiền bạc của bất kỳ ai.",
+        "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một ấn bản khác, và việc so sánh đó chưa được người kiểm tra trên bản in. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.",
+        "Hóa khí và cung chủ của Liêm Trinh được ghi với mức tin cậy thấp, và có ba điểm tranh luận chưa được giải quyết: hóa khí, điều kiện chủ cung Quan Lộc, và phạm vi của tính chất thứ đào hoa."
+      ],
+      "disputeNotes": {
+        "transformation": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 0,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Các nguồn ghi khác nhau về hóa khí của Liêm Trinh: đọc là Sát và Tù; đọc chữ Sát gắn với thứ đào hoa và tù tinh là danh xưng riêng; hoặc tính Tù là chính, chỉ chuyển thành Sát khi có điều kiện."
+        },
+        "governs": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 1,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Các nguồn ghi khác nhau về việc Liêm Trinh chủ cung Quan Lộc có kèm điều kiện vị trí hay không."
+        },
+        "theme.secondary_peach_blossom": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 2,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Các nguồn ghi khác nhau về việc tính chất thứ đào hoa của Liêm Trinh chỉ tính khi sao ở cung Mệnh hoặc cung có Thân cư, hay áp dụng chung."
+        }
+      },
+      "changeLog": [
+        "skv2-editorial-2: cautionary paragraph adds the harsher Q&A-layer portrayal in general, non-predictive terms (SKV2-A-09); element and dipper no longer described as low confidence (SKV2-A-08); governs dispute names the conditional table phrasing of both editions; shared limitation 5 updated."
+      ],
+      "paragraphCount": 11
+    },
+    {
+      "starId": "thien_phu",
+      "v1RecordId": "star-library-v1.thien_phu",
+      "nameVi": "Thiên Phủ",
+      "editorialVersion": "skv2-editorial-2",
+      "summaryVi": "Thiên Phủ thường được hình dung như kho tàng của lá số, ngôi sao của của cải và sự ổn định. Sách cổ xem sao như bậc phụ tá của Tử Vi và gắn sao với tính ôn hòa, hiểu biết rộng, khả năng thích nghi. Hóa khí và cung chủ của Thiên Phủ được các nguồn ghi khác nhau.",
+      "explainerVi": [
+        "Theo sách cổ, Thiên Phủ hành Thổ và thuộc Nam đẩu. Hóa khí của sao có nhiều cách đọc: có cách hiểu là Lệnh, tức hiệu lệnh; có cách hiểu Lệnh tinh là một danh hiệu của sao, và bảng tra cũng dùng danh hiệu này cho một số sao khác; lại có nguồn không dùng thuật ngữ hóa khí mà chỉ mô tả Thiên Phủ là sao đứng đầu trong việc giữ hiệu lệnh. Về cung chủ, các nguồn ghi khác nhau: bảng tra, ở cả hai ấn bản, ghi sao chủ cả cung Tài Bạch, cung nói về tiền bạc, và cung Điền Trạch, cung nói về nhà cửa, đất đai; phần mô tả riêng của sao và lớp vấn đáp chỉ nêu cung Tài Bạch.",
+        "Ở mặt thuận lợi, chủ đề nổi bật nhất là kho lộc: của cải, nhà đất và sự đủ đầy. Truyền thống cũng mô tả Thiên Phủ là ôn hòa, học rộng, biết thích nghi; cho rằng sao có thể hóa giải tai ương, mang hình ảnh tượng trưng cho thọ và nhìn chung thuận lợi ở nhiều cung. Với vai trò phụ tá của Tử Vi, sao gắn với sự ổn định, một chủ đề được xếp là trung tính. Những mô tả về của cải ở đây là biểu tượng, không phải dự đoán về tài chính của ai.",
+        "Điểm cần lưu ý là khi gặp một số sát tinh, sự khéo léo của Thiên Phủ được cho là có thể chuyển thành mưu mẹo. Tuy vậy, các nguồn mô tả điểm này khác nhau: có đoạn ghi rằng khi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì sao dễ thành gian xảo; có đoạn lại cho rằng Thiên Phủ chế ngự được Kình Dương và Đà La, khiến hai sao này trở nên phục tùng."
+      ],
+      "limitationsVi": [
+        "Đây là phần giới thiệu ý nghĩa chung của sao Thiên Phủ theo truyền thống, không phải là luận giải cho riêng ai.",
+        "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+        "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+        "Mục này không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con hay tiền bạc của bất kỳ ai.",
+        "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một ấn bản khác, và việc so sánh đó chưa được người kiểm tra trên bản in. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.",
+        "Hóa khí và cung chủ của Thiên Phủ được ghi với mức tin cậy thấp; hai điểm này cùng tác động qua lại với Kình Dương, Đà La là ba điểm tranh luận chưa được giải quyết."
+      ],
+      "disputeNotes": {
+        "governs": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 0,
+          "v1State": "MULTIPLE_VALID_PROFILES",
+          "textVi": "Các nguồn ghi khác nhau về cung chủ của Thiên Phủ: bảng tra ở hai ấn bản ghi cả cung Tài Bạch và cung Điền Trạch, phần mô tả riêng và lớp vấn đáp chỉ nêu cung Tài Bạch."
+        },
+        "transformation": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 1,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Các nguồn ghi khác nhau về hóa khí của Thiên Phủ: đọc là Lệnh; đọc Lệnh tinh như một danh hiệu; hoặc không có thuật ngữ hóa khí mà chỉ mô tả vai trò giữ hiệu lệnh."
+        },
+        "theme.cunning_when_afflicted": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 2,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Các nguồn ghi trái ngược nhau về tác động giữa Thiên Phủ và Kình Dương, Đà La: sao chế ngự được hai sao này, hay gặp chúng thì dễ thành gian xảo."
+        }
+      },
+      "changeLog": [
+        "skv2-editorial-2: element and dipper no longer described as low confidence (SKV2-A-10); governs dispute names the two-palace table reading of both editions against the block and Q&A layer; the Lệnh tinh title reading notes that the table uses the title for other stars (SKV2-A-11); shared limitation 5 updated."
+      ],
+      "paragraphCount": 10
+    },
+    {
+      "starId": "thai_am",
+      "v1RecordId": "star-library-v1.thai_am",
+      "nameVi": "Thái Âm",
+      "editorialVersion": "skv2-editorial-2",
+      "summaryVi": "Nếu Thái Dương là mặt trời thì Thái Âm là mặt trăng của lá số. Truyền thống gắn sao với của cải, nhà đất và với tính cách dịu dàng, thanh nhã, thông minh. Giống Thái Dương, ý nghĩa của Thái Âm được cho là phụ thuộc nhiều vào độ sáng, và một số thuộc tính của sao được các nguồn ghi khác nhau.",
+      "explainerVi": [
+        "Theo sách cổ, Thái Âm hành Thủy. Về nhóm sao, sách cổ và thực hành hiện nay ghi khác nhau: mọi nguồn được dẫn, kể cả bảng tra ở hai ấn bản, ghi sao thuộc cả Nam đẩu lẫn Bắc đẩu, trong khi thực hành Việt Nam thường xếp sao vào hàng Trung thiên; cách xếp sau chưa có nguồn nào trong tư liệu hiện có ghi nhận.",
+        "Hóa khí của Thái Âm được ghi là Phú, tức giàu có; tuy vậy, một lớp bình chú lại ghi là Lộc, và chưa rõ chữ này nói về hóa khí riêng của sao hay về Hóa Lộc trong Tứ Hóa. Về cung chủ, các nguồn cũng ghi khác nhau: bảng tra, ở cả hai ấn bản, ghi sao chủ cả cung Tài Bạch và cung Điền Trạch, còn phần mô tả riêng của sao và lớp vấn đáp chỉ nêu cung Điền Trạch, cung nói về nhà cửa, đất đai.",
+        "Chủ đề trung tâm của Thái Âm là của cải, tài sản và nhà đất, được xếp là trung tính và hiểu theo nghĩa biểu tượng. Ở mặt thuận lợi, tính cách được mô tả là dịu dàng, thanh nhã, thông minh. Sao cũng được mô tả là ưa văn chương và ưa thú vui phong lưu, một nét trung tính.",
+        "Như mặt trăng lúc tròn lúc khuyết, sách cổ cho rằng tốt hay kém ở Thái Âm tùy thuộc độ sáng: sao sáng được xem là tốt, sao tối thì kém hơn. Điểm cần lưu ý được sách cổ nói khá nặng: khi gặp các sát tinh như Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, sao được cho là dễ dẫn đến sa đà vào thú vui, đi kèm cảnh thấp kém; đoạn ghi này còn có những lời đoán nặng nề hơn mà phần giới thiệu chung không nhắc lại. Đây là lời lẽ của sách cổ về một tổ hợp sao, không phải dự đoán cho một người nào."
+      ],
+      "limitationsVi": [
+        "Đây là phần giới thiệu ý nghĩa chung của sao Thái Âm theo truyền thống, không phải là luận giải cho riêng ai.",
+        "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+        "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+        "Mục này không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con hay tiền bạc của bất kỳ ai.",
+        "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một ấn bản khác, và việc so sánh đó chưa được người kiểm tra trên bản in. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.",
+        "Một số mô tả cổ về Thái Âm liên quan đến giới tính và quan hệ gia đình không được đưa vào phần giới thiệu chung này.",
+        "Hóa khí và cung chủ của Thái Âm được ghi với mức tin cậy thấp."
+      ],
+      "disputeNotes": {
+        "dipper": {
+          "basis": "v1_gaps",
+          "v1State": "GAP_NOTE",
+          "textVi": "Mọi nguồn được dẫn, kể cả bảng tra ở hai ấn bản, ghi Thái Âm thuộc cả Nam đẩu lẫn Bắc đẩu; thực hành Việt Nam thường xếp sao vào hàng Trung thiên, nhưng cách xếp này chưa có nguồn nào trong tư liệu hiện có ghi nhận."
+        },
+        "governs": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 0,
+          "v1State": "MULTIPLE_VALID_PROFILES",
+          "textVi": "Các nguồn ghi khác nhau về cung chủ của Thái Âm: bảng tra ở hai ấn bản ghi cả cung Tài Bạch và cung Điền Trạch, phần mô tả riêng và lớp vấn đáp chỉ nêu cung Điền Trạch."
+        },
+        "transformation": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 1,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Các nguồn ghi khác nhau về hóa khí của Thái Âm: phần lớn ghi là Phú, một lớp bình chú ghi là Lộc, chưa rõ có phải Hóa Lộc trong Tứ Hóa hay không."
+        }
+      },
+      "changeLog": [
+        "skv2-editorial-2: cautionary clause now reflects the harsher source wording in general terms (decline, lowliness) and states that harsher predictions are deliberately not repeated, with no death or health content (SKV2-A-13); element and dipper no longer described as low confidence (SKV2-A-12); dipper and governs wording updated for the Ming table; shared limitation 5 updated."
+      ],
+      "paragraphCount": 12
+    },
+    {
+      "starId": "tham_lang",
+      "v1RecordId": "star-library-v1.tham_lang",
+      "nameVi": "Tham Lang",
+      "editorialVersion": "skv2-editorial-2",
+      "summaryVi": "Tham Lang là một Chính tinh thuộc Bắc đẩu, thường được nhắc đến như sao đào hoa tiêu biểu, gắn với ham muốn và hưởng thụ. Sách cổ cũng mô tả sao qua sự mạnh mẽ, uy thế và mưu lược, và cho rằng sao chủ về họa phúc, tốt hay kém tùy những sao đi kèm. Nhiều thuộc tính của Tham Lang, kể cả hành và hóa khí, được các nguồn ghi khác nhau.",
+      "explainerVi": [
+        "Về hành, các nguồn ghi khác nhau: bảng tra, ở cả hai ấn bản, ghi cả Thủy và Mộc; phần mô tả riêng của sao chỉ ghi Mộc; một đoạn vấn đáp chỉ ghi Thủy; và một đoạn khác phân biệt khí thuộc Mộc còn thể thuộc Thủy. Về nhóm sao, các nguồn có nêu đều ghi Tham Lang thuộc Bắc đẩu.",
+        "Hóa khí của Tham Lang thường được hiểu là Đào hoa, nhưng đoạn ghi về hóa khí có thể tách câu theo nhiều cách: đọc thành một cụm đào hoa mang ý sát; đọc Đào hoa và Sát thành hai danh xưng riêng; đọc chữ Sát thuộc về vế sau, nói rằng sao chủ về họa phúc; hoặc, như một số đoạn ghi khác, chỉ có Đào hoa mà không kèm ý sát. Cách tách câu này cũng ảnh hưởng đến cách hiểu vai trò của sao: Tham Lang không được ghi là chủ một cung cụ thể mà được biết đến qua vai trò chủ họa phúc; có đoạn ghi còn mô tả sao như vị thần giải trừ tai ách.",
+        "Ở mặt trung tính, truyền thống mô tả Tham Lang là mạnh mẽ, có uy thế và mưu lược sâu; họa hay phúc tùy theo sao đi kèm, gặp cát tinh thì thuận, gặp sát tinh thì kém.",
+        "Điểm cần lưu ý chiếm phần lớn mô tả về Tham Lang: ham muốn và hưởng thụ, nhất là trong chuyện tình cảm; tính hay thay đổi, tính toán, khó yên; mưu khéo đôi khi đem lại kết quả ngược; ý định giấu kín và vẻ ngoài nhiều hơn thực chất. Đây là ngôn ngữ biểu tượng của sách cổ, không phải nhận xét về một con người cụ thể."
+      ],
+      "limitationsVi": [
+        "Đây là phần giới thiệu ý nghĩa chung của sao Tham Lang theo truyền thống, không phải là luận giải cho riêng ai.",
+        "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+        "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+        "Mục này không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con hay tiền bạc của bất kỳ ai.",
+        "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một ấn bản khác, và việc so sánh đó chưa được người kiểm tra trên bản in. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.",
+        "Hành, hóa khí và vai trò của Tham Lang được ghi với mức tin cậy thấp và vẫn chưa có cách đọc duy nhất."
+      ],
+      "disputeNotes": {
+        "element": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 0,
+          "v1State": "MULTIPLE_VALID_PROFILES",
+          "textVi": "Các nguồn ghi khác nhau về hành của Tham Lang: cả Thủy và Mộc; chỉ Mộc; chỉ Thủy; hoặc khí thuộc Mộc, thể thuộc Thủy."
+        },
+        "transformation": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 1,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Các nguồn ghi khác nhau về hóa khí của Tham Lang, tùy cách tách câu: một cụm đào hoa mang ý sát; Đào hoa và Sát là hai danh xưng; chữ Sát thuộc vế chủ họa phúc; hoặc chỉ có Đào hoa."
+        },
+        "governs": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 1,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Vai trò chủ họa phúc của Tham Lang phụ thuộc cùng cách tách câu với hóa khí, nên các nguồn hiểu khác nhau."
+        }
+      },
+      "changeLog": [
+        "skv2-editorial-2: element dispute names which text layer gives which reading (dual element is the table reading of both editions); dipper no longer described as low confidence (SKV2-A-14); shared limitation 5 updated."
+      ],
+      "paragraphCount": 11
+    },
+    {
+      "starId": "cu_mon",
+      "v1RecordId": "star-library-v1.cu_mon",
+      "nameVi": "Cự Môn",
+      "editorialVersion": "skv2-editorial-2",
+      "summaryVi": "Cự Môn là một Chính tinh thuộc Bắc đẩu, được sách cổ gọi là sao chủ thị phi. Hóa khí của sao là Ám, tức tối tăm, che khuất, nên phần lớn chủ đề gắn với Cự Môn là lời nói, tranh cãi và những điều chưa minh bạch. Truyền thống cũng cho rằng tính chất của sao có thể được làm dịu khi gặp Tử Vi hoặc Lộc Tồn.",
+      "explainerVi": [
+        "Về hành, các nguồn ghi khác nhau ở một điểm: mọi nguồn đều ghi Cự Môn hành Thủy, và bảng tra ở hai ấn bản chỉ ghi Thủy; riêng lớp vấn đáp ghi thêm hành Kim. Theo sách cổ, sao thuộc Bắc đẩu, hóa khí là Ám. Cự Môn không được ghi là chủ một cung cụ thể; vai trò được nêu là chủ thị phi, tức chuyện đúng sai, phải trái giữa người với người.",
+        "Phần lớn chủ đề của Cự Môn là điểm cần lưu ý. Sách cổ nói đến tranh cãi, đồn đại và thị phi; những điều bị che giấu hoặc không rõ ràng; tính đa nghi, do dự, tiến lui không dứt; hiểu biết rộng nhưng chưa sâu; và những mối quan hệ khởi đầu hòa hợp nhưng về sau dễ tan.",
+        "Ở mặt trung tính, sách cổ cho rằng tính chất của Cự Môn có thể được chế ngự, giảm bớt khi gặp Tử Vi hoặc Lộc Tồn. Nên hiểu các mô tả trên như một bức tranh biểu tượng về lời nói và sự minh bạch, không phải nhận xét về một con người cụ thể."
+      ],
+      "limitationsVi": [
+        "Đây là phần giới thiệu ý nghĩa chung của sao Cự Môn theo truyền thống, không phải là luận giải cho riêng ai.",
+        "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+        "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+        "Mục này không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con hay tiền bạc của bất kỳ ai.",
+        "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một ấn bản khác, và việc so sánh đó chưa được người kiểm tra trên bản in. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh."
+      ],
+      "disputeNotes": {
+        "element": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 0,
+          "v1State": "MULTIPLE_VALID_PROFILES",
+          "textVi": "Các nguồn ghi khác nhau về hành của Cự Môn: mọi nguồn đều ghi Thủy; riêng lớp vấn đáp ghi thêm Kim."
+        }
+      },
+      "changeLog": [
+        "skv2-editorial-2: element dispute now says Thủy is common to every witness (including the Ming table) and only the Q&A layer adds Kim; shared limitation 5 updated."
+      ],
+      "paragraphCount": 9
+    },
+    {
+      "starId": "thien_tuong",
+      "v1RecordId": "star-library-v1.thien_tuong",
+      "nameVi": "Thiên Tướng",
+      "editorialVersion": "skv2-editorial-2",
+      "summaryVi": "Thiên Tướng là một Chính tinh thuộc Nam đẩu, mang hình ảnh chiếc ấn, biểu tượng của chức vụ và quyền hành chính thức. Hầu hết các phẩm chất truyền thống gắn với sao đều mang sắc thái thuận lợi: thành thật, thương người, ghét điều sai, đường hoàng, vững vàng. Mức độ sao giữ được tính tốt khi gặp sát tinh là điểm các nguồn ghi khác nhau.",
+      "explainerVi": [
+        "Theo sách cổ, Thiên Tướng hành Thủy, thuộc Nam đẩu, hóa khí là Ấn, tức con dấu của người giữ chức vụ. Sao được ghi là chủ cung Quan Lộc, cung nói về công danh, sự nghiệp; ngoài ra, có đoạn ghi gán cho sao vai trò giữ tước vị, không gắn với cung nào.",
+        "Ở mặt thuận lợi, truyền thống mô tả Thiên Tướng là thành thật, không giả dối; có lòng thương người và ghét điều sai trái; phong thái đường hoàng, vững vàng. Sao cũng gắn với sự đủ đầy về cơm áo, và được cho là có tính thiện bền bỉ, có thể làm dịu bớt tính chất của các sao khác. Chủ đề ấn tín, tức chức vụ và quyền hành, được xếp là trung tính.",
+        "Điểm các nguồn ghi khác nhau là sự vững vàng của Thiên Tướng trước sát tinh. Có đoạn ghi cho rằng sao không vì sát tinh mà đổi tính; có đoạn lại cho rằng khi gặp một số sao như Vũ Khúc, Phá Quân, Kình Dương, Đà La thì sao bị tổn hại. Hai cách ghi này chưa được giải quyết."
+      ],
+      "limitationsVi": [
+        "Đây là phần giới thiệu ý nghĩa chung của sao Thiên Tướng theo truyền thống, không phải là luận giải cho riêng ai.",
+        "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+        "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+        "Mục này không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con hay tiền bạc của bất kỳ ai.",
+        "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một ấn bản khác, và việc so sánh đó chưa được người kiểm tra trên bản in. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh."
+      ],
+      "disputeNotes": {
+        "theme.steadfast_moderating": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 0,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Các nguồn ghi trái ngược nhau về việc Thiên Tướng có giữ được tính thiện khi gặp sát tinh hay bị tổn hại khi gặp một số sao như Vũ Khúc, Phá Quân, Kình Dương, Đà La."
+        }
+      },
+      "changeLog": [
+        "skv2-editorial-2: shared limitation 5 updated only (Worker A made no correction for this star)."
+      ],
+      "paragraphCount": 9
+    },
+    {
+      "starId": "thien_luong",
+      "v1RecordId": "star-library-v1.thien_luong",
+      "nameVi": "Thiên Lương",
+      "editorialVersion": "skv2-editorial-2",
+      "summaryVi": "Thiên Lương là một Chính tinh thuộc Nam đẩu, mang hình ảnh bóng mát che chở. Truyền thống gắn sao với sự bảo vệ, với hình ảnh tượng trưng cho thọ, và với tính cách chính trực, vô tư, thích giúp người. Tư liệu về tính cách của sao khá ít, và các nguồn ghi khác nhau về việc sao có chủ một cung nào hay không.",
+      "explainerVi": [
+        "Theo sách cổ, Thiên Lương hành Thổ, thuộc Nam đẩu, hóa khí là Ấm, nghĩa là che chở, bảo bọc như bóng cây. Về cung chủ, các nguồn ghi khác nhau: bảng tra, ở cả hai ấn bản, không ghi cung chủ nào mà chỉ nói sao chủ về thọ; lớp vấn đáp, phần chưa được đối chiếu đầy đủ, lại gọi Thiên Lương là sao chủ cung Phụ Mẫu, cung nói về cha mẹ. Hai cách ghi này đều được ghi nhận, chưa có cách nào được xem là duy nhất.",
+        "Câu ghi trong bảng tra về vai trò của sao cũng có hai cách đọc: có cách hiểu là sao chủ về thọ, có cách hiểu là sao chính là Thọ tinh. Cả hai cách đều hướng về cùng một ý tượng trưng nên khác biệt này ít ảnh hưởng đến ý nghĩa chung, nhưng vẫn chưa có cách đọc duy nhất.",
+        "Ở mặt thuận lợi, truyền thống mô tả Thiên Lương là che chở, bảo vệ; thông minh, chính trực, vô tư, không thiên lệch; thích giúp đỡ người khác. Dáng vẻ được mô tả là chững chạc, đôn hậu, thanh nhã, một nét được xếp là trung tính. Hình ảnh thọ ở đây chỉ là biểu tượng, không phải lời nói về sức khỏe.",
+        "Điểm cần lưu ý liên quan đến độ sáng: sách cổ cho rằng sao cần sáng mới phát huy, còn khi tối mà gặp sát tinh thì dễ vất vả."
+      ],
+      "limitationsVi": [
+        "Đây là phần giới thiệu ý nghĩa chung của sao Thiên Lương theo truyền thống, không phải là luận giải cho riêng ai.",
+        "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+        "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+        "Mục này không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con hay tiền bạc của bất kỳ ai.",
+        "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một ấn bản khác, và việc so sánh đó chưa được người kiểm tra trên bản in. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.",
+        "Ý che chở và ý thọ được bảng tra ở hai ấn bản ghi giống nhau; các nét tính cách còn lại chỉ dựa trên một đoạn ghi ngắn, nên mức tin cậy có hạn."
+      ],
+      "disputeNotes": {
+        "governs": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 0,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Câu ghi về vai trò của Thiên Lương có hai cách đọc: sao chủ về thọ, hoặc sao chính là Thọ tinh; cả hai đều mang ý tượng trưng về thọ."
+        },
+        "governs.phu_mau": {
+          "basis": "a_source_evidence_disputes",
+          "aDisputeIndex": 1,
+          "state": "MULTIPLE_VALID_PROFILES",
+          "textVi": "Các nguồn ghi khác nhau về cung chủ của Thiên Lương: bảng tra ở hai ấn bản không ghi cung nào, còn lớp vấn đáp gọi sao là chủ cung Phụ Mẫu."
+        }
+      },
+      "changeLog": [
+        "skv2-editorial-2: new governs dispute, no palace in both table editions versus Phụ Mẫu in the Q&A layer (SKV2-A-16), as its own explainer paragraph; the longevity-star parse dispute moved to a second paragraph; limitation now separates shelter and longevity (confirmed by both table editions, SKV2-A-15) from the single-line temperament themes; summary updated; shared limitation 5 updated."
+      ],
+      "paragraphCount": 11
+    },
+    {
+      "starId": "that_sat",
+      "v1RecordId": "star-library-v1.that_sat",
+      "nameVi": "Thất Sát",
+      "editorialVersion": "skv2-editorial-2",
+      "summaryVi": "Thất Sát là một Chính tinh thuộc Nam đẩu, được ví như vị tướng cầm quân, tượng trưng cho uy lực và sự chỉ huy. Theo cách phân loại truyền thống, sao thuộc nhóm mang sát khí, nên nhiều chủ đề là điểm cần lưu ý, như nóng vội, vất vả, đơn độc. Khi sáng, sao được gắn với khả năng mưu lược.",
+      "explainerVi": [
+        "Theo sách cổ, Thất Sát mang hai hành Hỏa và Kim và thuộc Nam đẩu; các nguồn được dẫn ghi giống nhau ở cả hai điểm này. Sao không được ghi là chủ một cung cụ thể; có đoạn ghi gán cho sao vai trò giữ kỷ cương, phép tắc.",
+        "Sách cổ không nêu một thuật ngữ hóa khí riêng cho Thất Sát; bảng tra chỉ cho biết sao hóa thành quyền khi gặp Tử Vi. Về danh xưng của sao trong bảng tra có một khác biệt về chữ chép: một dòng bản chép ghi một chữ đọc là giáng tinh, còn ấn bản kia, cùng phần mô tả riêng và lớp vấn đáp, đều ghi là tướng tinh, vị tướng. Các dấu hiệu nghiêng về tướng tinh, nhưng điểm này chưa được người kiểm tra trên bản in.",
+        "Ở mặt trung tính, truyền thống gắn Thất Sát với hình ảnh tướng tinh: uy lực và chỉ huy; khi gặp Tử Vi thì hóa thành quyền; khi sáng thì có mưu lược. Điểm cần lưu ý là sao mang sát khí: sách cổ nói đến tính nóng vội, thất thường, có lúc lại do dự; cùng sự vất vả, đơn độc và thăng trầm. Đây là ngôn ngữ biểu tượng của sách cổ, không nên hiểu theo nghĩa đen."
+      ],
+      "limitationsVi": [
+        "Đây là phần giới thiệu ý nghĩa chung của sao Thất Sát theo truyền thống, không phải là luận giải cho riêng ai.",
+        "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+        "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+        "Mục này không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con hay tiền bạc của bất kỳ ai.",
+        "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một ấn bản khác, và việc so sánh đó chưa được người kiểm tra trên bản in. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.",
+        "Danh xưng tướng tinh hay giáng tinh trong bảng tra là một khác biệt về chữ chép giữa các bản, chưa được kiểm tra trên bản in; Thất Sát vẫn không có thuật ngữ hóa khí riêng."
+      ],
+      "disputeNotes": {
+        "transformation": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 1,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Thất Sát không có thuật ngữ hóa khí riêng. Danh xưng của sao trong bảng tra có một khác biệt về chữ chép: một dòng bản chép ghi giáng tinh, các nguồn còn lại ghi tướng tinh; các dấu hiệu nghiêng về tướng tinh, nhưng chưa được kiểm tra trên bản in.",
+          "noteKind": "textual_variant"
+        }
+      },
+      "withdrawnDisputes": [
+        {
+          "v1Index": 0,
+          "reason": "SKV2-A-17: the V1 element dispute compared the sources with internal data, not with another source; every source witness gives Hỏa and Kim."
+        }
+      ],
+      "changeLog": [
+        "skv2-editorial-2: element dispute withdrawn, it was against internal data and not a source (SKV2-A-17); all mention of the app and its chart data removed (Lead decision); the star-title difference recast as a textual-variant note favouring tướng tinh, hóa khí stays absent (SKV2-A-18); element, dipper and governs no longer described as low confidence (SKV2-A-17, SKV2-A-19); shared limitation 5 updated."
+      ],
+      "paragraphCount": 10
+    },
+    {
+      "starId": "pha_quan",
+      "v1RecordId": "star-library-v1.pha_quan",
+      "nameVi": "Phá Quân",
+      "editorialVersion": "skv2-editorial-2",
+      "summaryVi": "Phá Quân là một Chính tinh thuộc Bắc đẩu, hóa khí là Hao, gắn với hình ảnh hao tán và biến động. Sách cổ mô tả sao qua tính khí cứng rắn, hiếu thắng, và qua việc rời xa gốc gác, nền cũ. Tương tác của Phá Quân với một số sao khác, như Tử Vi và Thiên Phủ, được các nguồn ghi trái ngược nhau.",
+      "explainerVi": [
+        "Theo sách cổ, Phá Quân hành Thủy, thuộc Bắc đẩu, hóa khí là Hao, tức hao tán, tiêu hao. Sao được ghi là chủ ba cung: Phu Thê, cung nói về vợ chồng; Tử Tức, cung nói về con cái (có bản gọi là Tử Nữ); và Nô Bộc, cung nói về bạn bè, người dưới. Một đoạn ghi khác có thể đọc thành ba cung như trên hoặc chỉ hai cung, tùy cách hiểu một từ có thể nghĩa là vợ con hoặc chỉ là vợ; một đoạn ghi thứ ba ủng hộ cách đọc ba cung.",
+        "Chủ đề trung tâm là hao tán: mất mát, tiêu tốn. Sách cổ cũng nói đến tính cứng rắn, hiếu thắng, ít hòa hợp; sự gay gắt, xảo quyệt và khắc nghiệt với người thân. Đây đều là điểm cần lưu ý, được diễn đạt bằng ngôn ngữ biểu tượng, không phải lời phán xét về ai. Một chủ đề trung tính hơn là việc tách khỏi gốc gác, nền cũ.",
+        "Về tương tác với các sao khác, sách cổ cho rằng tác hại của Phá Quân được Thiên Lương kiềm chế. Với Thiên Phủ, các nguồn ghi trái ngược: có đoạn cho rằng Thiên Phủ cũng kiềm chế được sao, có đoạn lại cho rằng khi gặp Thiên Phủ thì sao trở nên dối trá. Với Tử Vi cũng vậy: có đoạn cho rằng sao được thêm quyền thế khi gặp Tử Vi, có đoạn lại cho rằng sao mất quyền thế."
+      ],
+      "limitationsVi": [
+        "Đây là phần giới thiệu ý nghĩa chung của sao Phá Quân theo truyền thống, không phải là luận giải cho riêng ai.",
+        "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+        "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+        "Mục này không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con hay tiền bạc của bất kỳ ai.",
+        "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ phần bảng tra được so với một ấn bản khác, và việc so sánh đó chưa được người kiểm tra trên bản in. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.",
+        "Việc Phá Quân được ghi là chủ cung Phu Thê hay Tử Tức không nói lên điều gì về hôn nhân hay con cái của một người cụ thể."
+      ],
+      "disputeNotes": {
+        "interaction.tu_vi": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 0,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Các nguồn ghi trái ngược nhau về việc Phá Quân được thêm hay mất quyền thế khi gặp Tử Vi."
+        },
+        "interaction.thien_phu": {
+          "basis": "v1_disputedReadings",
+          "v1Index": 1,
+          "v1State": "UNRESOLVED_CONFLICT",
+          "textVi": "Các nguồn ghi trái ngược nhau về việc Thiên Phủ kiềm chế được Phá Quân, hay khi gặp Thiên Phủ thì Phá Quân trở nên dối trá."
+        }
+      },
+      "changeLog": [
+        "skv2-editorial-2: shared limitation 5 updated only (Worker A made no correction for this star)."
+      ],
+      "paragraphCount": 10
+    }
+  ]
+}

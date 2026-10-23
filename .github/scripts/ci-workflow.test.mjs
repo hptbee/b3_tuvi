@@ -110,4 +110,5 @@ test('backend test step parallelises with an explicit, bounded job count', () =>
     assert.match(backend, /npm run test:ci\n        env:\n          TEST_JOBS: auto/);
     assert.match(backend, /buildCalendarProfiles\.mjs --check/);
     assert.match(backend, /calendarImpactReport\.mjs --check/);
+    assert.match(backend, /buildStarRelease\.mjs --check/);
 });
