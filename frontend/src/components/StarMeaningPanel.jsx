@@ -5,8 +5,8 @@ import './StarMeaningPanel.css';
 
 const STATUS_TEXT = Object.freeze({
   loading: 'Đang tải thông tin sao…',
-  withheld: 'Nội dung ý nghĩa sao này chưa được phát hành.',
-  not_found: 'Chưa có thông tin cho sao này.',
+  withheld: 'Ý nghĩa tổng quan của sao này chưa được phát hành.',
+  not_found: 'Chưa có bản ghi công khai cho sao này.',
   unsupported: 'Thư viện ý nghĩa tổng quan chưa hỗ trợ sao này.',
   invalid_response: 'Thông tin sao hiện chưa khả dụng.',
   server_error: 'Máy chủ chưa thể tải thông tin sao. Vui lòng thử lại sau.',
@@ -103,7 +103,7 @@ export default function StarMeaningPanel({ star, palace, formations = [], knowle
 
     <section aria-labelledby={`${id}-personal`}>
       <h4 id={`${id}-personal`}>Luận giải cá nhân</h4>
-      <p>Luận giải cá nhân chưa được cung cấp trong phiên bản này. Ý nghĩa tổng quan không phải dự đoán hay đánh giá dành riêng cho bạn.</p>
+      <p>Luận giải cá nhân chưa được phát hành.</p>
     </section>
     {available && <nav className="star-meaning-return" aria-label="Điều hướng thông tin sao">
       <button type="button" onClick={() => heading.current?.focus()}>Về đầu thông tin sao</button>

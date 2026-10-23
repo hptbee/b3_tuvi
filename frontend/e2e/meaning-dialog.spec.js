@@ -42,7 +42,7 @@ test('main-star directory opens the existing knowledge panel with native focus a
     const panel = page.getByRole('region', { name: 'Ý nghĩa sao Tử Vi', exact: true });
     await expect(panel).toBeVisible();
     await expect(panel.getByRole('heading').first()).toBeFocused();
-    await expect(panel).toContainText('Nội dung ý nghĩa sao này chưa được phát hành.');
+    await expect(panel).toContainText('Ý nghĩa tổng quan của sao này chưa được phát hành.');
     await expect(page.getByRole('dialog')).toHaveCount(inline ? 0 : 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
@@ -76,7 +76,7 @@ test('star knowledge consumes Escape before the native palace dialog and restore
   await page.keyboard.press('Enter');
   const panel = dialog.locator('.star-meaning-panel');
   await expect(panel.getByRole('heading').first()).toBeFocused();
-  await expect(panel).toContainText('Nội dung ý nghĩa sao này chưa được phát hành.');
+  await expect(panel).toContainText('Ý nghĩa tổng quan của sao này chưa được phát hành.');
   await expect(page.getByRole('dialog')).toHaveCount(1);
   await page.keyboard.press('Tab');
   expect(await dialog.evaluate(node => node.contains(document.activeElement))).toBe(true);
@@ -112,7 +112,7 @@ test('star knowledge fits reading widths, remains keyboard accessible at enlarge
     await page.keyboard.press('Enter');
     const panel = page.getByRole('region', { name: 'Ý nghĩa sao Tử Vi', exact: true });
     await expect(panel.getByRole('heading').first()).toBeFocused();
-    await expect(panel).toContainText('Nội dung ý nghĩa sao này chưa được phát hành.');
+    await expect(panel).toContainText('Ý nghĩa tổng quan của sao này chưa được phát hành.');
     await expect(panel.getByRole('heading', { name: 'Thuộc tính cấu trúc' })).toBeVisible();
     await expect(page.getByRole('dialog')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -206,7 +206,7 @@ test('palace details trap keyboard focus, never request meanings and restore the
   const close = dialog.getByRole('button', { name: 'Đóng thông tin' });
   await expect(close).toBeFocused();
   await expect(dialog.getByRole('heading', { name: 'Sao trong cung' })).toBeVisible();
-  await expect(dialog.getByRole('heading', { name: 'Lời luận' })).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Luận giải cung' })).toBeVisible();
   await expect(dialog.locator('[aria-current="true"]')).toHaveCount(1);
   await page.keyboard.press('Tab');
   await expect(dialog.getByRole('button', { name: 'Cung trước trong chi tiết', exact: true })).toBeFocused();
