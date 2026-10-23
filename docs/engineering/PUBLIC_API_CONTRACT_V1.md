@@ -27,7 +27,7 @@ Five shapes exist today. All are JSON, `no-store`, and free of request data.
 | Id | Shape | Where |
 | --- | --- | --- |
 | E1 | `{ error: string }` | malformed JSON (400 `JSON không hợp lệ`), oversize body (413 `Dữ liệu gửi lên quá lớn`), `lunar` conversion failure (400), `POST` handler 500s (`Lỗi tính toán lá số`, `Lỗi đối chiếu cách cục`, `Lỗi phân tích lá số`, `Lỗi hỏi đáp lá số`) |
-| E2 | `{ error: string, code: string }` | 404 `NOT_FOUND`; 403 `INTERPRETATION_WITHHELD`; 400 from `/analyze` (`client_chart_rejected`, `invalid_minor_period`, `invalid_major_period`, `invalid_view_year_branch`, `knowledge_bundle_invalid`); 415 `UNSUPPORTED_CHARSET`/`UNSUPPORTED_ENCODING`; 400 `INVALID_PATH`/`INVALID_BODY`; 500 `INTERNAL_ERROR` |
+| E2 | `{ error: string, code: string }` | 404 `NOT_FOUND`; 404 `STAR_NOT_FOUND` (section 12); 403 `INTERPRETATION_WITHHELD`; 400 from `/analyze` (`client_chart_rejected`, `invalid_minor_period`, `invalid_major_period`, `invalid_view_year_branch`, `knowledge_bundle_invalid`); 415 `UNSUPPORTED_CHARSET`/`UNSUPPORTED_ENCODING`; 400 `INVALID_PATH`/`INVALID_BODY`; 500 `INTERNAL_ERROR` |
 | E3 | `{ error: "Dữ liệu lập lá số không hợp lệ", details: string[] }` | birth input validation failure on `/charts/generate` and `/analyze` (messages in section 4) |
 | E4 | `{ ok: false, error: { code, message, fields: [] } }` | 429 `RATE_LIMITED` on **all** routes; every numerology error |
 | E5 | `{ ok: false, error: string, prose: null }` | `/ask` failures: `unknown_question`, `client_analysis_rejected`, `analysis_failed`, `missing_statement` |
@@ -43,6 +43,8 @@ Consumers should branch on **HTTP status first**, then on `code` where one exist
 | `POST /api/interpretations/ask` | One of seven structured answers | 200 answer | 6 |
 | `GET /api/combinations` | Formation catalog (identity only) | 200 array | 7 |
 | `POST /api/combinations/match` | Structural formation matches for a chart | 200 `{count, combinations}` | 7 |
+| `GET /api/stars` | Publication state of the 14 main stars (index) | 200 `{schema, stars[14]}` | 12 |
+| `GET /api/stars/:starId` | One star: withheld, or released general content | 200 envelope; 404 `STAR_NOT_FOUND` | 12 |
 | `ALL /api/meanings/*` | Withheld | 403 always | 3 |
 | `GET /api/health` | Liveness | 200 `{status, database}` | 8 |
 | `/api/numerology/*` | Separate product; own contracts, limiter and E4 envelope | see numerology docs | 8 |
@@ -197,7 +199,7 @@ Formation names and profiles are **source-scoped conventions** (`sourceProfile` 
 
 ## 10. Test coverage map
 
-`backend/test/publicApiContract.test.mjs` (23 tests, 5 cohort inputs including leap month, 23:00 and both date bounds): chart shape and bounds; analysis exact shape, withheld constants and absence of claim ids/locators/approval/experimental metadata (deep key scan plus every claim id from the claim catalog); time-option shapes, ages and typed errors; seven answers; catalog and match DTOs and leniency; meanings 403 across methods and `test-direct` 404; headers, CORS, preflight, request id; privacy (no name echo or logging); 429 envelope and spoof resistance; error-envelope inventory (E1..E5, no request data, no HTML); numerology envelope smoke; hardening headers and terminal JSON 404; `time.research` enum-only block; a value scan for repository locators. Values are never pinned.
+`backend/test/publicApiContract.test.mjs` (25 tests, including the `/api/stars` shapes of section 12, whose full matrix is `backend/test/starRoutes.integration.test.mjs`; 5 cohort inputs including leap month, 23:00 and both date bounds): chart shape and bounds; analysis exact shape, withheld constants and absence of claim ids/locators/approval/experimental metadata (deep key scan plus every claim id from the claim catalog); time-option shapes, ages and typed errors; seven answers; catalog and match DTOs and leniency; meanings 403 across methods and `test-direct` 404; headers, CORS, preflight, request id; privacy (no name echo or logging); 429 envelope and spoof resistance; error-envelope inventory (E1..E5, no request data, no HTML); numerology envelope smoke; hardening headers and terminal JSON 404; `time.research` enum-only block; a value scan for repository locators. Values are never pinned.
 
 ## 11. Calendar V4 (versioned contract)
 
@@ -285,3 +287,19 @@ On each of these dates the lunar day shifts by one, and the month (and on 1965-0
 | 1,139 dates carry `certainty: "BOUNDARY_UNCERTAIN"` | Display only. Values equal the previous converter's except 2054-05-07..06-05 (best estimate). **The public `time` overlay (modern Đại hạn/Tiểu hạn placements in `/analyze`) is not gated by this flag:** on a flagged birth date the overlay still places periods from the convention's value, and the `calendar` block is the signal. Gating the overlay would be a separate, versioned contract change. |
 | Root key `calendar` on `/charts/generate` and `/analyze` | Consumers that assert exact root keys. The current frontend validators ignore unknown root keys (`validAnalysisBody` reads `statements` and `time.capabilities` only; the chart page reads `lunarInfo`/`tuviInfo`). |
 | Numerology (`/api/numerology/*`) | Not affected. It keeps its own range. |
+
+## 12. Star knowledge (`/api/stars`)
+
+**Status:** mounted (Star Knowledge V2; owner route decision of 2026-10-23). Full contract, governance and reviewer instructions: [STAR_KNOWLEDGE_V2.md](../tuvi/STAR_KNOWLEDGE_V2.md). Every star is `withheld` until four human review gates approve its exact content digest; today none is approved.
+
+| Request | Response |
+| --- | --- |
+| `GET /api/stars` | 200 `{ schema: "b3.public-star-index/1", stars: [14 envelopes] }`, canonical order `tu_vi thien_co thai_duong vu_khuc thien_dong liem_trinh thien_phu thai_am tham_lang cu_mon thien_tuong thien_luong that_sat pha_quan` |
+| `GET /api/stars/:starId` (one of the 14) | 200 envelope `b3.public-star-knowledge/1` |
+| Any other id (unknown, upper-case, percent-encoded, dot segment, over 32 characters, extra segment) | 404 E2 `{ error, code: "STAR_NOT_FOUND" }`, constant body, id never echoed |
+| Other methods | 404 E2 `NOT_FOUND` (the `/api` convention; no 405) |
+| Query string and headers | Ignored |
+
+**Envelope.** Exact keys `schema`, `starId`, `displayName` (engine catalog), `scope` (`general`), `publication { state, audience: "public" }` with `state` `withheld` or `released`. A released envelope adds exactly `content { paragraphs, facts }` and `contentVersion: "star-library-v2"`. `paragraphs`: 1–24 plain-text strings, each ≤ 4000 characters, ≤ 24000 in total, no `<>` or control characters. `facts`: `element {valuesVi, disputed}`, `dipper {value, disputed}`, `transformation {termVi|null, disputed}`, `governs {palaceIds, otherVi|null, disputed}`, `themes [{key, labelVi, polarity, disputed}]`.
+
+**Withheld fields.** No locator, path, record id, digest, review decision, reviewer id, confidence, claim id, draft text of a withheld star, birth data or legacy-meanings fallback appears in any response. The routes share the headers, `no-store`, CORS and rate budget of section 1. Tests: `publicApiContract.test.mjs` (shapes) and `starRoutes.integration.test.mjs` (status matrix, headers, bounded bodies, leak scan, frontend adapter).
