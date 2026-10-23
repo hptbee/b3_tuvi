@@ -29,7 +29,7 @@ describe('birth input and result flow', () => {
     expect(screen.getByRole('alert')).toHaveFocus();
     expect(screen.getByRole('spinbutton', { name: 'Ngày' })).toHaveAttribute('aria-describedby', 'birth-date-hint birth-validation');
   });
-  it.each([[29, 2, 2000], [29, 2, 1200], [31, 12, 2199]])('accepts supported Gregorian boundaries %s/%s/%s unchanged', async (day, month, year) => {
+  it.each([[1, 1, 1960], [29, 2, 2000], [29, 2, 1960], [31, 12, 2199]])('accepts supported Gregorian boundaries %s/%s/%s unchanged', async (day, month, year) => {
     start();
     fillDate(day, month, year);
     await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
@@ -37,17 +37,17 @@ describe('birth input and result flow', () => {
     expect(JSON.parse(fetch.mock.calls[0][1].body)).toMatchObject({ day, month, year, hour: 1, gender: 1 });
   });
   it('labels Gregorian-only input, keeps lunar/leap input unavailable and allows explicit correction', async () => {
-    start('/la-so?day=31&month=1&year=1200&hour=23&gender=-1&calendar=lunar&isLeapMonth=true');
+    start('/la-so?day=31&month=1&year=1960&hour=23&gender=-1&calendar=lunar&isLeapMonth=true');
     expect(await screen.findByRole('alert')).toHaveTextContent('Liên kết có tùy chọn lịch chưa được hỗ trợ');
     expect(fetch).not.toHaveBeenCalled();
     expect(screen.getByRole('heading', { name: 'Lịch nhập: Dương lịch' })).toBeVisible();
-    expect(screen.getByText('Phạm vi ngày dương lịch: 31/01/1200 – 31/12/2199.')).toBeVisible();
+    expect(screen.getByText('Phạm vi ngày dương lịch: 01/01/1960 – 31/12/2199.')).toBeVisible();
     await userEvent.click(screen.getByText('Tôi chỉ biết ngày âm lịch hoặc tháng nhuận?'));
     expect(screen.getByText(/Chưa hỗ trợ nhập ngày âm lịch hay chọn tháng nhuận/)).toBeVisible();
     expect(screen.queryByRole('combobox', { name: /lịch|nhuận/i })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
     await screen.findByTestId('rendered-chart');
-    expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ name: '', day: 31, month: 1, year: 1200, hour: 23, gender: -1 });
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ name: '', day: 31, month: 1, year: 1960, hour: 23, gender: -1 });
   });
   it.each(['day=1&month=1&year=1990', 'day=1&month=1&year=1990&hour=0'])('requires confirmation of an incomplete legacy link: %s', async query => {
     start(`/la-so?${query}`);
@@ -59,16 +59,16 @@ describe('birth input and result flow', () => {
     expect(JSON.parse(fetch.mock.calls[0][1].body)).toMatchObject({ day: 1, month: 1, year: 1990, hour: query.includes('hour=0') ? 0 : 1, gender: 1 });
   });
   it('rejects the lower date boundary, marks only its field and retains the entered values', async () => {
-    start(); fillDate(30, 1, 1200);
+    start(); fillDate(31, 12, 1959);
     await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
     expect(screen.getByRole('alert')).toHaveTextContent('Ngày sinh nằm ngoài phạm vi hỗ trợ');
-    expect(screen.getByRole('spinbutton', { name: 'Ngày' })).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByRole('spinbutton', { name: 'Năm' })).toHaveAttribute('aria-invalid', 'true');
     expect(screen.getByRole('spinbutton', { name: 'Tháng' })).not.toHaveAttribute('aria-invalid');
-    expect(screen.getByRole('spinbutton', { name: 'Ngày' })).toHaveValue(30);
+    expect(screen.getByRole('spinbutton', { name: 'Ngày' })).toHaveValue(31);
     expect(fetch).not.toHaveBeenCalled();
   });
   it('clears only the draft, focuses the form, and distinguishes missing input from invalid dates', async () => {
-    start('/la-so?day=31&month=1&year=1200&hour=23&gender=-1');
+    start('/la-so?day=31&month=1&year=1960&hour=23&gender=-1');
     await screen.findByTestId('rendered-chart');
     await userEvent.click(screen.getByText('Chỉnh sửa thông tin'));
     await userEvent.click(screen.getByRole('button', { name: 'Xóa bản nhập' }));
@@ -77,7 +77,7 @@ describe('birth input and result flow', () => {
     expect(screen.getByRole('combobox', { name: 'Giờ sinh' })).toHaveValue('');
     expect(screen.getByRole('combobox', { name: 'Giới tính' })).toHaveValue('');
     expect(screen.getByRole('status')).toHaveTextContent('Đã xóa bản nhập');
-    expect(screen.getByTestId('rendered-chart')).toHaveTextContent('31/1/1200');
+    expect(screen.getByTestId('rendered-chart')).toHaveTextContent('31/1/1960');
     await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
     expect(screen.getByRole('alert')).toHaveTextContent('Vui lòng nhập hoặc chọn ngày sinh');
     expect(screen.getByRole('alert')).toHaveFocus();
@@ -86,8 +86,8 @@ describe('birth input and result flow', () => {
   it('keeps edits made during a failed request and corrects them without resubmitting stale birth data', async () => {
     let fail;
     fetch.mockImplementationOnce(() => new Promise(resolve => { fail = resolve; }));
-    start('/la-so?name=An&day=31&month=1&year=1200&hour=23&gender=-1');
-    fillDate(1, 2, 1200);
+    start('/la-so?name=An&day=31&month=1&year=1960&hour=23&gender=-1');
+    fillDate(1, 2, 1960);
     fail({ ok: false, status: 503, json: async () => ({ error: '<html>PRIVATE</html>' }) });
     expect(await screen.findByRole('alert')).toHaveTextContent('Chưa tải được thông tin');
     expect(screen.getByRole('spinbutton', { name: 'Ngày' })).toHaveValue(1);
@@ -95,7 +95,7 @@ describe('birth input and result flow', () => {
     expect(screen.getByRole('combobox', { name: 'Giờ sinh' })).toHaveValue('23');
     await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
     await screen.findByTestId('rendered-chart');
-    expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({ name: 'An', day: 1, month: 2, year: 1200, hour: 23, gender: -1 });
+    expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({ name: 'An', day: 1, month: 2, year: 1960, hour: 23, gender: -1 });
     expect(document.body).not.toHaveTextContent('PRIVATE');
   });
   it.each(['day=31&month=2&year=2000', 'day=1&month=1&year=1990&hour=24', 'day=1&month=1&year=1990&gender=0', 'day=1.5&month=1&year=1990'])('rejects invalid shared-link metadata: %s', async query => {

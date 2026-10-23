@@ -30,7 +30,7 @@ function relationRoles(relations) {
  * Natal chart grid plus structural palace details. `analysis` (mapAnalysis) and
  * `formations` are optional; the chart stays usable from the chart response alone.
  */
-function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, analysis = null, analysisStatus = 'idle', formations = [], formationsStatus = 'ready', formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, navigation = null }) {
+function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, calendar = null, analysis = null, analysisStatus = 'idle', formations = [], formationsStatus = 'ready', formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, navigation = null }) {
     const chart = useMemo(() => mapChart({ tuviInfo, normalizedChart }), [tuviInfo, normalizedChart]);
     const [mode, setMode] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 600px)').matches ? 'focused' : 'traditional');
     const [interaction, dispatch] = useReducer(chartInteractionReducer, INITIAL_INTERACTION);
@@ -235,7 +235,7 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
             </section>}
             <div className={`grid-container${mode === 'focused' ? ' chart-focused' : ''}`}>
                 {GRID.map(position => position === 'center'
-                    ? <div key="center" className="center-wrapper"><CenterInfo lunarInfo={lunarInfo} tuviInfo={tuviInfo} userInfo={userInfo} chart={chart} /></div>
+                    ? <div key="center" className="center-wrapper"><CenterInfo lunarInfo={lunarInfo} tuviInfo={tuviInfo} userInfo={userInfo} chart={chart} calendar={calendar} /></div>
                     : <PalaceBox key={position} palace={palaces[position]} position={position}
                         onStarClick={select} onPalaceClick={select}
                         focused={position === focusPosition}
