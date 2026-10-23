@@ -683,6 +683,14 @@
       "derivation": "L133 辰戌...天相同度，乙己甲庚癸 (Ất listed), L316 (no stem) and L138 紫微辰戌遇破軍，富而不貴 (Phá Quân opposite at Tuất) all hold. One MX-02 conflict with all three; no opposite valence (-18 is MIXED)."
     },
     {
+      "id": "X-TV-MENH18-KD", "category": "EXCLUSION", "purpose": "Pinned: the rich-not-noble verse with Kình Dương in Mệnh (tu_vi-menh-18 carries no exclusion today)",
+      "chart": { "base": { "palace": "menh", "branchId": 5, "stem": "Ất" }, "layout": { "menh": ["tu_vi", "thien_tuong", "kinh_duong"], "thien_di": ["pha_quan"] } },
+      "expected": { "CSI-v1-tu_vi-menh-18": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-16": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-08": { "result": "EXCLUDED" }, "CSI-v1-tu_vi-menh-23": { "result": "EXCLUDED" } },
+      "conflicts": [],
+      "sourceLines": ["J2:138", "J2:137", "J2:133", "J2:316"],
+      "derivation": "L138 紫微辰戌遇破軍，富而不貴有虛名 states no malefic clause and the current entry has exclusion null, so with Kình Dương in Mệnh -18 still MATCHes. L137 羊陀火鈴來相會只好空門: -16 MATCHes. The branch-table grades -08 (L133, Ất listed) and -23 (L316) carry the Tử Vi counter-verse exclusion: EXCLUDED. MX-02 then has one MATCH (-18) and MX-04 one (-16); -16 is UNFAVOURABLE and -18 MIXED, so no conflict. Pinned on purpose: if -18 gains the four-sát host exclusion its MIXED sibling -05 carries, its expected result here becomes EXCLUDED as a deliberate update."
+    },
+    {
       "id": "C-MX04", "category": "CONTRADICTION", "purpose": "MX-04 and an opposite-valence pair: Tử Vi + Tham Lang + Hỏa Tinh at Mão, Giáp",
       "chart": { "base": { "palace": "menh", "branchId": 4, "stem": "Giáp" }, "layout": { "menh": ["tu_vi", "tham_lang", "hoa_tinh"] } },
       "expected": { "CSI-v1-tu_vi-menh-16": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-22": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-19": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-05": { "result": "EXCLUDED" }, "CSI-v1-tu_vi-menh-21": { "result": "NO_MATCH" } },
@@ -1122,11 +1130,11 @@
     {
       "id": "G-PREVIEW-TEXT", "kind": "PREVIEW", "category": "GATING", "purpose": "Preview with supplied editorial text stays internal and withheld",
       "chart": { "base": { "palace": "menh", "branchId": 1, "stem": "Đinh" }, "layout": { "menh": ["tu_vi"] } },
-      "options": { "preview": true, "editorial": { "golden-unused-ref": "Internal preview text supplied by the golden test." } },
-      "expected": { "CSI-v1-tu_vi-menh-01": { "result": "MATCH" } },
+      "options": { "preview": true, "editorial": { "CSI-v1-tu_vi-menh-01": "Internal preview text supplied by the golden test.", "CSI-v1-tu_vi-menh-02": "Internal preview text for a non-matching entry." } },
+      "expected": { "CSI-v1-tu_vi-menh-01": { "result": "MATCH" }, "CSI-v1-tu_vi-menh-02": { "result": "NO_MATCH" } },
       "conflicts": [],
       "sourceLines": ["J2:128"],
-      "derivation": "Text is shown only for a MATCH whose editorialRef is supplied (INTERNAL_PREVIEW_NOT_RELEASED); otherwise the text is null. Eligibility stays WITHHELD either way."
+      "derivation": "Text is shown only for a MATCH whose editorialRef is supplied (INTERNAL_PREVIEW_NOT_RELEASED, here menh-01 when its committed editorialRef is its own id); a non-MATCH with supplied text is NOT_MATCHED with null text; a null editorialRef is NO_EDITORIAL_REF. Eligibility stays WITHHELD either way."
     },
     {
       "id": "G-GATE-OFF", "kind": "GATE_OFF", "category": "GATING", "purpose": "Gate off: nothing is read without an own data property enabled === true",

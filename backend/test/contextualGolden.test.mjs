@@ -281,6 +281,21 @@ for (const c of GOLDEN.cases.filter((x) => !x.kind)) {
     test(`golden ${c.id} [${c.category}] ${c.purpose}`, () => { checkCase(c); });
 }
 
+// The whole committed profile in one run (no profiles override): an entry's result does not depend on the other
+// entries, so every hand-derived per-candidate expectation must also hold there. Conflicts are not compared here,
+// since the full profile can add matches in the same context that a case's sub-profile leaves out.
+test('golden expectations hold against the full committed profile (default profiles, asIfEnabled)', { skip: !COMMITTED_MODE && 'committed profile holds no entry yet' }, () => {
+    for (const c of GOLDEN.cases.filter((x) => !x.kind && (x.options?.asIfEnabled ?? true) && !x.options?.preview)) {
+        const ids = Object.keys(c.expected).filter((id) => !PROBES.has(id));
+        if (!ids.length) continue;
+        const res = resolveContextualInterpretation(buildChart(c.chart), { enabled: true, asIfEnabled: true });
+        assert.equal(res.ok, true, c.id);
+        assert.equal(res.sources.contextual.entries, DEFAULT_CONTEXTUAL_PROFILE.entries.length, c.id);
+        assertInvariants(res, false, `${c.id} (full profile)`);
+        for (const id of ids) assert.equal(candidateOf(res, id)?.result, c.expected[id].result, `${c.id} ${id} (full profile)`);
+    }
+});
+
 // ---------------------------------------------------------------- special kinds
 
 const special = (kind) => GOLDEN.cases.filter((c) => c.kind === kind);
@@ -331,6 +346,7 @@ for (const c of special('PREVIEW')) {
                 : Object.hasOwn(c.options.editorial || {}, e.editorialRef) ? 'INTERNAL_PREVIEW_NOT_RELEASED' : 'EDITORIAL_UNAVAILABLE';
             assert.equal(got.preview.status, expectStatus, got.id);
             if (expectStatus !== 'INTERNAL_PREVIEW_NOT_RELEASED') assert.equal(got.preview.text, null, got.id);
+            else assert.equal(got.preview.text, c.options.editorial[e.editorialRef], got.id);
             assert.equal(got.eligibility.status, 'WITHHELD', got.id);
         }
     });
