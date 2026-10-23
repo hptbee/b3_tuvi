@@ -486,11 +486,8 @@ function handChart({ menh, stem, stars }) {
 /** Cohort-path charts on which two members of each REPORT_BOTH_WITH_CONFLICT group match (found by an engineering search; the test checks the conflict, not the search). */
 const REPORT_BOTH_CHARTS = {
     'MX-01': { year: 1985, month: 7, day: 1, hour: 6, gender: 1 }, 'MX-02': { year: 1984, month: 8, day: 22, hour: 20, gender: 1 },
-    'MX-04': { year: 1991, month: 9, day: 8, hour: 0, gender: -1 },
-    'MX-10': { year: 1984, month: 1, day: 15, hour: 22, gender: -1 },
     'MX-11': { year: 1984, month: 1, day: 8, hour: 18, gender: -1 }, 'MX-12': { year: 1985, month: 2, day: 1, hour: 6, gender: -1 },
-    'MX-14': { year: 1984, month: 3, day: 1, hour: 12, gender: -1 }, 'MX-15': { year: 1984, month: 1, day: 15, hour: 20, gender: 1 },
-    'MX-16': { year: 1984, month: 2, day: 8, hour: 2, gender: -1 }
+    'MX-14': { year: 1984, month: 3, day: 1, hour: 12, gender: -1 }, 'MX-15': { year: 1984, month: 1, day: 15, hour: 20, gender: 1 }
 };
 
 test('real profile: committed file is valid, disabled, provenance-honest and equals the generator output', () => {
@@ -510,7 +507,7 @@ test('real profile: committed file is valid, disabled, provenance-honest and equ
     }
     assert.equal(validateContextualProfile({ ...clone(PROFILE_FILE), generatedFrom: { ...PROFILE_FILE.generatedFrom, specsLfSha256: 'x' } }).ok, false);
     // Exactly one entry per PILOT_READY spec, in spec order; none for an EXCLUDED candidate.
-    assert.equal(READY.length, 99);
+    assert.equal(READY.length, 88);
     assert.deepEqual(REAL.entries.map((e) => e.entryId), READY.map((c) => c.id));
     for (const c of READY) {
         const e = REAL.entries.find((x) => x.entryId === c.id);

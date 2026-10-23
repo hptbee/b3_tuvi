@@ -207,8 +207,8 @@ test('real profile lint: no BLOCKER; every MISSING_QUALIFIER classified; the thr
     assert.equal(r.counts.EDITORIAL_TEXT_MISSING, PROFILE_FILE.entries.length, 'no editorial text supplied here');
     const warned = r.findings.filter((f) => f.code === 'MISSING_QUALIFIER').map((f) => `${f.entryIds[0]}|${f.detail.qualifier}`).sort();
     assert.deepEqual(warned, Object.keys(QUALIFIER_NOTES).sort());
-    // B's drafts give 16 warnings (17 before tu_vi-menh-18 gained its exclusion); 3 are fixed (malefic is the condition itself) and 13 carry a classification.
-    assert.equal(warned.length + Object.keys(QUALIFIER_FIXES).length, 16);
+    // B's revision-3 drafts give 7 warnings, all classified; the three former fixes named candidates that are now EXCLUDED.
+    assert.equal(warned.length + Object.keys(QUALIFIER_FIXES).length, 7);
     for (const [id, fix] of Object.entries(QUALIFIER_FIXES)) {
         const e = PROFILE_FILE.entries.find((x) => x.entryId === id);
         assert.equal(e.qualifiers[fix.qualifier].status, 'ENCODED', id);
