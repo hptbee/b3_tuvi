@@ -299,6 +299,7 @@ On each of these dates the lunar day shifts by one, and the month (and on 1965-0
 | Any other id (unknown, upper-case, percent-encoded, dot segment, over 32 characters, extra segment) | 404 E2 `{ error, code: "STAR_NOT_FOUND" }`, constant body, id never echoed |
 | Other methods | 404 E2 `NOT_FOUND` (the `/api` convention; no 405) |
 | Query string and headers | Ignored |
+| A `GET` that carries a malformed JSON body (`Content-Type: application/json`) | 400 E1 `JSON không hợp lệ`, from the shared `/api` JSON parser, before the route runs |
 
 **Envelope.** Exact keys `schema`, `starId`, `displayName` (engine catalog), `scope` (`general`), `publication { state, audience: "public" }` with `state` `withheld` or `released`. A released envelope adds exactly `content { paragraphs, facts }` and `contentVersion: "star-library-v2"`. `paragraphs`: 1–24 plain-text strings, each ≤ 4000 characters, ≤ 24000 in total, no `<>` or control characters. `facts`: `element {valuesVi, disputed}`, `dipper {value, disputed}`, `transformation {termVi|null, disputed}`, `governs {palaceIds, otherVi|null, disputed}`, `themes [{key, labelVi, polarity, disputed}]`.
 

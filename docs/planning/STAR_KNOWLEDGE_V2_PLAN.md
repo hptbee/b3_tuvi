@@ -43,7 +43,7 @@
   - has `reviewedDigest == contentDigest`.
 
   Any text change changes the digest and voids every prior approval, so re-review is required. Anything missing or malformed means WITHHELD. Tests passing never grant anything.
-- AI agents never write decisions. The ledger ships with **no** decisions, and the validator's guard rejects unsigned or unknown reviewers.
+- AI agents never write decisions. The ledger ships with **no** decisions, and the evaluator rejects unknown or non-human reviewers. There is no signing: authenticity rests on the reviewed pull request (CODEOWNERS plus the owner's branch ruleset) and on the base-anchored append-only check `scripts/release/check-star-ledger.mjs`. The `owner_publication` approver must differ from the approvers of the other three gates.
 
 ### 2.3 Runtime artifact and API
 

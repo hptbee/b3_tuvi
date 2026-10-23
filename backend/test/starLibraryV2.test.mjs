@@ -81,8 +81,10 @@ test('every publicContent fits the adapter limits and passes normalizeStarKnowle
 
 test('disputed facts follow the disputed readings', () => {
     for (const r of library.records) {
-        const affected = new Set(r.disputedReadings.flatMap((d) => d.affects));
-        const themeLinks = new Set(r.disputedReadings.flatMap((d) => d.editorialAffects ?? []));
+        // A dispute the editor classed as a textual variant or conditional exception flags nothing (content review M3).
+        const flagging = r.disputedReadings.filter((d) => !['textual_variant', 'conditional_exception'].includes(d.editorialKind));
+        const affected = new Set(flagging.flatMap((d) => d.affects));
+        const themeLinks = new Set(flagging.flatMap((d) => d.editorialAffects ?? []));
         for (const key of ['element', 'dipper', 'transformation', 'governs']) assert.equal(r.publicContent.facts[key].disputed, affected.has(key), `${r.starId}.${key}`);
         for (const theme of r.publicContent.facts.themes) assert.equal(theme.disputed, affected.has(`theme:${theme.key}`) || themeLinks.has(`theme:${theme.key}`));
         // A withdrawn dispute flags nothing.
@@ -97,6 +99,21 @@ test('disputed facts follow the disputed readings', () => {
         // Worker A withdrew the Thất Sát element dispute (SKV2-A-17) and added a Thiên Lương governs dispute (SKV2-A-16).
         assert.equal(byId.that_sat.element.disputed, false);
         assert.equal(byId.thien_luong.governs.disputed, true);
+    }
+    if (library.inputs.editorial) {
+        const record = (id) => library.records.find((r) => r.starId === id);
+        // M3: the Thất Sát star-title note is a textual variant; the Thiên Đồng resilience note a conditional exception.
+        assert.equal(byId.that_sat.transformation.disputed, false);
+        assert(record('that_sat').disputedReadings.some((d) => d.editorialKind === 'textual_variant'));
+        assert(record('thien_dong').disputedReadings.some((d) => d.editorialKind === 'conditional_exception'));
+        assert.equal(byId.thien_dong.themes.find((t) => t.key === 'resilience_to_malefics').disputed, false);
+        // M2: Thiên Cơ themes flagged through theme.<key> notes.
+        for (const key of ['resourceful_changeable_mind', 'impatient_temper', 'kind_hearted']) assert.equal(byId.thien_co.themes.find((t) => t.key === key).disputed, true, key);
+        // M1: every served theme label and otherVi comes from the editorial revision.
+        for (const r of library.records) {
+            for (const t of r.publicContent.facts.themes) assert.equal(t.labelVi, r.editorial.themeLabelsVi[t.key], `${r.starId}.${t.key}`);
+            assert.equal(r.publicContent.facts.governs.otherVi, r.editorial.otherVi, r.starId);
+        }
         assert(library.records.find((r) => r.starId === 'that_sat').withdrawnDisputes.some((w) => w.affects.includes('element')));
     }
 });

@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
-    CONTENT_DIGEST_METHOD, FACT_KEYS, STAR_IDS, STAR_LIBRARY_V2_ID, STAR_LIBRARY_V2_SCHEMA,
+    CONTENT_DIGEST_METHOD, FACT_KEYS, NON_FLAGGING_NOTE_KINDS, STAR_IDS, STAR_LIBRARY_V2_ID, STAR_LIBRARY_V2_SCHEMA,
     buildPublicContent, canonicalJson, contentDigestOf, sha256Hex
 } from '../../../../backend/src/knowledge/stars/starContent.js';
 
@@ -43,7 +43,7 @@ const SOURCE_FILE_IDENTITY = ['path', 'sourceId', 'editionId', 'fileLfSha256'];
 const EDITORIAL_TOP_KEYS = ['schema', 'shapeDoc', 'method', 'sourceTextVisibleToAuthor', 'author', 'authorModel', 'secondReview', 'createdAt',
     'revision', 'revisedAt', 'changes', 'inputs', 'paragraphLimits', 'editorialNotes', 'glossary', 'records'];
 const EDITORIAL_RECORD_KEYS = ['starId', 'v1RecordId', 'nameVi', 'editorialVersion', 'summaryVi', 'explainerVi', 'limitationsVi', 'disputeNotes',
-    'paragraphCount', 'themeLabelsVi', 'revisionNote', 'changeLog', 'withdrawnDisputes'];
+    'paragraphCount', 'themeLabelsVi', 'otherVi', 'revisionNote', 'changeLog', 'withdrawnDisputes'];
 
 export const lfText = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 const clone = (value) => (value === undefined ? undefined : JSON.parse(JSON.stringify(value)));
@@ -86,7 +86,7 @@ export function sourceProjection(record, sourceFiles) {
     const projection = omit(record, NON_SOURCE_KEYS);
     projection.attributes = Object.fromEntries(Object.entries(record.attributes).map(([key, attr]) => [key, strip(attr)]));
     projection.themes = record.themes.map((theme) => omit(theme, ['labelVi']));
-    projection.disputedReadings = record.disputedReadings.map((d) => omit(d, ['editorialAffects']));
+    projection.disputedReadings = record.disputedReadings.map((d) => omit(d, ['editorialAffects', 'editorialKind']));
     const used = new Set();
     const visit = (value) => {
         if (Array.isArray(value)) value.forEach(visit);
@@ -204,6 +204,10 @@ export function assembleLibrary({ root = REPO_ROOT, dir = PACKET_DIR } = {}) {
             if (label !== undefined) theme.labelVi = label;
         }
         for (const key of Object.keys(ed?.themeLabelsVi ?? {})) if (!themes.some((t) => t.key === key)) problems.push(`${starId}: editorial label for unknown theme ${key}`);
+        if (ed && Object.hasOwn(ed, 'otherVi')) {
+            if (attributes.governs === null) { if (ed.otherVi !== null) problems.push(`${starId}: editorial otherVi given but governs is null`); }
+            else attributes.governs.otherVi = ed.otherVi;
+        }
         const { disputedReadings, withdrawnDisputes, sourceNotes } = mergeDisputes(base, src, starId, problems, notes);
 
         // Editorial dispute notes name the dispute they describe: a V1 dispute (basis v1_disputedReadings, v1Index) or a
@@ -229,6 +233,12 @@ export function assembleLibrary({ root = REPO_ROOT, dir = PACKET_DIR } = {}) {
             const attribute = noteKey.split('.')[0];
             if (!current) { notes.push(`${starId}: editorial note ${noteKey} refers to a dispute that is not in the assembled record ("${topic}"); nothing flagged`); continue; }
             if (FACT_KEYS.includes(attribute) && !(current.affects ?? []).includes(attribute)) notes.push(`${starId}: editorial note ${noteKey} names ${attribute}, but that dispute's source affects is ${JSON.stringify(current.affects)}`);
+            // A textual variant or a conditional exception is not a disagreement about the fact: it flags nothing.
+            if (note.noteKind !== undefined) {
+                if (!NON_FLAGGING_NOTE_KINDS.includes(note.noteKind)) { problems.push(`${starId}: disputeNotes.${noteKey} has unknown noteKind ${JSON.stringify(note.noteKind)}`); continue; }
+                current.editorialKind = note.noteKind;
+                continue;
+            }
             if (!noteKey.startsWith('theme.')) continue;
             const themeKey = noteKey.slice('theme.'.length);
             if (!themes.some((t) => t.key === themeKey)) { problems.push(`${starId}: disputeNotes.${noteKey} names an unknown theme`); continue; }
@@ -250,6 +260,8 @@ export function assembleLibrary({ root = REPO_ROOT, dir = PACKET_DIR } = {}) {
                 ...(editorialInput.json.authorModel === undefined ? {} : { authorModel: editorialInput.json.authorModel }),
                 secondReview: 'pending',
                 wordingSha256: sha256Hex(summaryVi),
+                ...(ed.themeLabelsVi === undefined ? {} : { themeLabelsVi: clone(ed.themeLabelsVi) }),
+                ...(Object.hasOwn(ed, 'otherVi') ? { otherVi: ed.otherVi } : {}),
                 ...(ed.disputeNotes === undefined ? {} : { disputeNotes: clone(ed.disputeNotes) }),
                 ...(ed.withdrawnDisputes === undefined ? {} : { withdrawnDisputes: clone(ed.withdrawnDisputes) }),
                 ...(ed.changeLog === undefined ? {} : { changeLog: clone(ed.changeLog) }),
