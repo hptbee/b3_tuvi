@@ -7,7 +7,10 @@
     "contextual": {
       "profileId": "b3-contextual-stars",
       "version": "v1",
-      "entries": 99
+      "entries": 99,
+      "overridden": false,
+      "profileSha256": "3bbb8b0796df27143814ba4197c66a002ce61d0089e89e9de7c20c9844d94d51",
+      "matchesCommitted": true
     },
     "claims": {
       "count": 14
@@ -15,7 +18,10 @@
     "domain": {
       "profileId": "b3-domain-candidates",
       "version": "v1",
-      "entries": 6
+      "entries": 6,
+      "overridden": false,
+      "profileSha256": "4eec4f76f533b5e965234e93aa7ad7c391801cc79f6c4997eb8a20aa6a5db849",
+      "matchesCommitted": true
     }
   },
   "cohort": {
@@ -2035,13 +2041,14 @@
     }
   ],
   "conflicts": {
-    "total": 54,
+    "total": 56,
     "byKind": {
+      "DECLARED_DISPUTE": 2,
       "MUTUAL_EXCLUSION": 44,
       "OPPOSITE_VALENCE": 10
     },
     "byMode": {
-      "REPORT_BOTH_WITH_CONFLICT": 54
+      "REPORT_BOTH_WITH_CONFLICT": 56
     },
     "unexplained": 0,
     "chartsWithConflict": 50
@@ -3476,8 +3483,9 @@
         }
       ],
       "conflicts": {
-        "total": 54,
+        "total": 56,
         "byKind": {
+          "DECLARED_DISPUTE": 2,
           "MUTUAL_EXCLUSION": 44,
           "OPPOSITE_VALENCE": 10
         },
@@ -3688,6 +3696,15 @@
               "CSI-v1-tu_vi-menh-22"
             ],
             "explained": true,
+            "charts": 2
+          }
+        ],
+        "declaredDispute": [
+          {
+            "candidateIds": [
+              "CSI-v1-tu_vi-menh-08",
+              "CSI-v1-tu_vi-menh-18"
+            ],
             "charts": 2
           }
         ]

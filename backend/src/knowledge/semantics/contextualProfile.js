@@ -28,8 +28,29 @@ export const CONTEXTUAL_PROFILE_VERSION = 'v1';
 export const CONTEXTUAL_STATUS = 'PROVISIONAL_INTERNAL_CONTEXTUAL';
 export const VALENCES = Object.freeze(['FAVOURABLE', 'UNFAVOURABLE', 'MIXED', 'NEUTRAL']);
 export const QUALIFIER_NAMES = Object.freeze(['brightness', 'tu_hoa', 'birth_stem', 'coHost', 'malefic']);
-/** The six sát tinh plus Hóa Kỵ: the malefic stars a malefic qualifier, exclusion or condition names. */
-export const MALEFIC_STARS = Object.freeze(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'hoa_ky']);
+/**
+ * The six sát tinh: the malefic stars a malefic qualifier, exclusion or condition names by star id. Hóa Kỵ is malefic
+ * too, but it is named only through the tu_hoa leaf ({op: 'tu_hoa', hoa: 'hoa_ky'}): a Tứ Hóa star is never a
+ * structural operand (TU_HOA_STAR_OPERAND below), because the engine places it from its own table only.
+ */
+export const MALEFIC_STARS = Object.freeze(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep']);
+/** Structural leaves that place stars (a malefic named here is a presence test; star_absent and brightness are not). */
+export const PLACEMENT_OPS = Object.freeze(['star_present', 'same_palace', 'host_stars', 'tam_hop', 'tam_phuong_tu_chinh', 'opposite', 'nhi_hop', 'flank_split']);
+/** Leaves that may never take a Tứ Hóa star as an operand (the tu_hoa leaf is required instead). */
+export const TU_HOA_FORBIDDEN_OPS = Object.freeze([...PLACEMENT_OPS, 'star_absent']);
+/** A tree node names a malefic: a placement leaf with a malefic star id, or a tu_hoa leaf for Hóa Kỵ. */
+export function namesMalefic(n) {
+    if (n.op === 'tu_hoa') return n.hoa === 'hoa_ky';
+    return PLACEMENT_OPS.includes(n.op) && starIdsOf(n).some((id) => MALEFIC_STARS.includes(id));
+}
+/** Every star id a leaf names as an operand (starId, starIds, stars, star). */
+function starIdsOf(n) {
+    const ids = [];
+    if (typeof n.starId === 'string') ids.push(n.starId);
+    if (typeof n.star === 'string') ids.push(n.star);
+    for (const k of ['starIds', 'stars']) if (Array.isArray(n[k])) ids.push(...n[k].filter((x) => typeof x === 'string'));
+    return ids;
+}
 /** ENCODED: the source states it and the trees encode it. BLOCKED: stated, but the operand cannot be evaluated (brightness,
  *  a tu_hoa placeholder). DISPUTED: sources disagree. NOT_STATED: the cited sources do not state it. NOT_APPLICABLE. */
 export const QUALIFIER_STATUSES = Object.freeze(['ENCODED', 'BLOCKED', 'DISPUTED', 'NOT_STATED', 'NOT_APPLICABLE']);
@@ -58,7 +79,12 @@ const DOMAIN_ID = /^DE-P\d-\d{2}$/;
 const CLAIM_IDS = new Set(interpretationClaims.claims.map((c) => c.claimId));
 const BRIGHTNESS_OPS = (n) => n.op === 'brightness' || (n.op === 'unresolved' && n.operand === 'brightness');
 const TU_HOA_OPS = (n) => n.op === 'tu_hoa' || (n.op === 'unresolved' && n.operand === 'tu_hoa');
-const namesMalefic = (n) => MALEFIC_STARS.includes(n.starId) || (Array.isArray(n.starIds) && n.starIds.some((id) => MALEFIC_STARS.includes(id)));
+/**
+ * A structural leaf (or a brightness leaf) that names a Tứ Hóa star (Hóa Lộc / Quyền / Khoa / Kỵ) as an operand. The
+ * engine places those stars from its own table only, so such a leaf would be determinate on a school-variant cell
+ * where the tu_hoa leaf abstains (TU_HOA_SCHOOL_VARIANT).
+ */
+const tuHoaStarOperand = (n) => (TU_HOA_FORBIDDEN_OPS.includes(n.op) || n.op === 'brightness') && starIdsOf(n).some((id) => getStarById(id)?.category === 'tu_hoa');
 
 /** Every node of a tree (validated input only), with whether it sits under a `not`. */
 export function treeNodes(root) {
@@ -73,10 +99,15 @@ export function treeNodes(root) {
     return out;
 }
 
-/** True when the tree names `starId` positively in palace `palace` (star_present, same_palace or host_stars). */
+/**
+ * True when the tree REQUIRES `starId` in palace `palace`: the anchor (star_present, same_palace or host_stars naming
+ * it) is the root, or a direct conjunct of a root `and`. An anchor under `or` or `not`, or deeper, does not count: it
+ * would let the entry MATCH while the star is absent.
+ */
 export function anchorsStar(tree, starId, palace) {
-    return treeNodes(tree).some(({ node: n, negated }) => !negated && n.target === palace && (
-        (n.op === 'star_present' && n.starId === starId) || (n.op === 'same_palace' && n.starIds?.includes(starId)) || (n.op === 'host_stars' && n.stars?.includes(starId))));
+    const isAnchor = (n) => n && n.target === palace && (
+        (n.op === 'star_present' && n.starId === starId) || (n.op === 'same_palace' && n.starIds?.includes(starId)) || (n.op === 'host_stars' && n.stars?.includes(starId)));
+    return isAnchor(tree) || (tree?.op === 'and' && Array.isArray(tree.items) && tree.items.some(isAnchor));
 }
 
 function evidenceProblems(list, locatorCount, at) {
@@ -158,7 +189,14 @@ function entryProblems(e, i, seen, retired, profile) {
     const conditionProblems = treeProblems(e.condition, CONTEXTUAL_LEAF_VALIDATORS).map((p) => `${at}.condition${p.slice(1)}`);
     const exclusionProblems = e.exclusion === null ? [] : treeProblems(e.exclusion, CONTEXTUAL_LEAF_VALIDATORS).map((p) => `${at}.exclusion${p.slice(1)}`);
     out.push(...conditionProblems, ...exclusionProblems);
-    if (!conditionProblems.length && !anchorsStar(e.condition, e.starId, e.palaceRole)) out.push(`${at}.condition: must place starId in palaceRole positively (star_present, same_palace or host_stars)`);
+    for (const [part, tree, problems] of [['condition', e.condition, conditionProblems], ['exclusion', e.exclusion, exclusionProblems]]) {
+        if (tree !== null && !problems.length && treeNodes(tree).some(({ node }) => tuHoaStarOperand(node))) {
+            out.push(`${at}.${part}: a Tứ Hóa star (category tu_hoa) cannot be a structural operand; use the tu_hoa leaf {op: 'tu_hoa', target, star, hoa}`);
+        }
+    }
+    if (!conditionProblems.length && !anchorsStar(e.condition, e.starId, e.palaceRole)) {
+        out.push(`${at}.condition: must place starId in palaceRole as the root or a direct conjunct of a root and (star_present, same_palace or host_stars)`);
+    }
     if (!conditionProblems.length && !exclusionProblems.length) out.push(...qualifierProblems(e.qualifiers, e, `${at}.qualifiers`));
     if (e.mutualExclusionGroup !== null && (typeof e.mutualExclusionGroup !== 'string' || !GROUP.test(e.mutualExclusionGroup))) out.push(`${at}: mutualExclusionGroup must be null or MX-<id>`);
     if (e.precedence !== null && (!Number.isInteger(e.precedence) || e.precedence < 1 || e.precedence > 99)) out.push(`${at}: precedence must be null or an integer 1..99 (lower wins)`);

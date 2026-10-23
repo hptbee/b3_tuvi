@@ -16,13 +16,14 @@
 // researchQualifierCatalog maps the research QUALIFIERS.json (Worker A) onto the qualifierCatalog rows.
 import { getPalaceById, listFunctionPalaces } from '../../engine/palaceCatalog.js';
 import { getStarById } from '../../engine/starCatalog.js';
-import { MALEFIC_STARS, QUALIFIER_NAMES, treeNodes, validateContextualProfile } from './contextualProfile.js';
+import { MALEFIC_STARS, QUALIFIER_NAMES, namesMalefic, treeNodes, validateContextualProfile } from './contextualProfile.js';
 import { isPlainRecord, ownData, snapshotData } from './plainSnapshot.js';
 
 export const QUALITY_VERSION = 'contextual-quality/v1';
 export const SEVERITIES = Object.freeze(['BLOCKER', 'WARNING', 'INFO']);
 export const NEAR_IDENTICAL_THRESHOLD = 0.8;
-/** The six sát tinh plus Hóa Kỵ: the malefic counter-conditions an exclusion must name (defined in contextualProfile.js). */
+/** The six sát tinh (defined in contextualProfile.js). An exclusion names a malefic through a placement leaf on one of
+ *  them, or through a tu_hoa leaf for Hóa Kỵ (namesMalefic); a Tứ Hóa star is never a structural operand. */
 export { MALEFIC_STARS };
 export const SENSITIVE_TERMS = Object.freeze({
     HEALTH: ['bệnh', 'bệnh tật', 'ốm đau', 'ung thư', 'sức khỏe', 'sức khoẻ', 'phẫu thuật', 'mổ xẻ', 'tàn tật', 'thương tật', 'tai nạn'],
@@ -242,7 +243,7 @@ export function lintContextualProfile(profile, options = {}) {
     const stated = (e, name) => STATED.has(e.qualifiers[name].status) || catalog.rows.some((r) => r.starId === e.starId && r.palaceRole === e.palaceRole && r.qualifier === name && r.status === 'SOURCE_STATED');
     for (const e of entries) {
         if (e.valence === 'FAVOURABLE' && stated(e, 'malefic')) {
-            const names = e.exclusion ? treeNodes(e.exclusion).filter(({ node: n, negated }) => !negated && n.op === 'star_present' && MALEFIC_STARS.includes(n.starId)).length : 0;
+            const names = e.exclusion ? treeNodes(e.exclusion).filter(({ node: n, negated }) => !negated && namesMalefic(n)).length : 0;
             if (names === 0) add('FAVOURABLE_IGNORES_MALEFIC', [e.entryId], { malefic: e.qualifiers.malefic.status });
         }
         const det = determinants(e.condition, e.starId, e.palaceRole);

@@ -13,6 +13,7 @@
 // publicAnalysis, routes, app.js or server.js; there is no route. The gate is off unless `enabled` is an own
 // enumerable data property exactly `true` (no getter, no Proxy, not inherited). Inputs are copied once as bounded
 // plain data and never mutated; the result is deterministic and deep-frozen.
+import { createHash } from 'node:crypto';
 import { types } from 'node:util';
 import interpretationClaims from '../../../../docs/knowledge/interpretation-claims.json' with { type: 'json' };
 import formulaRules from '../../data/rulesV2.json' with { type: 'json' };
@@ -141,6 +142,7 @@ function withheld(source, result, extra = []) {
 function profileRecord(source, entry, committedEnabled, core, placement, preview, editorial) {
     const requirements = core.result === 'UNRESOLVED'
         ? (core.reasons.includes('CHART_UNREADABLE') ? [{ part: 'chart', path: null, operand: 'chart', code: 'CHART_UNREADABLE' }]
+            : core.reasons.includes(ANCHOR_NOT_PRESENT) ? [{ part: 'condition', path: '$', operand: 'anchor', code: ANCHOR_NOT_PRESENT }]
             : [...requirementsOf(core.parts.condition, entry.condition, 'condition'), ...requirementsOf(core.parts.exclusion, entry.exclusion, 'exclusion')])
         : [];
     const exclusions = entry.exclusion && core.parts.exclusion ? firedExclusions(core.parts.exclusion, entry.exclusion) : { fired: [], unresolved: [] };
@@ -222,6 +224,8 @@ function resolution(candidates) {
 }
 
 const disputed = (a, b) => a.disputes.some((d) => d.against === b.id) || b.disputes.some((d) => d.against === a.id);
+const declaredConflict = (a, b) => a.disputes.some((d) => d.code === 'SOURCE_CONFLICT' && d.against === b.id) || b.disputes.some((d) => d.code === 'SOURCE_CONFLICT' && d.against === a.id);
+const pairKey = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
 
 function analyseContext(candidates) {
     const matched = candidates.filter((c) => c.result === MATCH);
@@ -240,11 +244,56 @@ function analyseContext(candidates) {
         if (sameGroup) continue; // already reported as a mutual-exclusion conflict
         conflicts.push({ kind: 'OPPOSITE_VALENCE', group: null, candidateIds: [a.id, b.id].sort(), explained: disputed(a, b), resolution: resolution([a, b]) });
     }
+    // A declared SOURCE_CONFLICT dispute between two matched candidates is a conflict whatever their valence (a MIXED
+    // or NEUTRAL entry never forms OPPOSITE_VALENCE), unless a mutual-exclusion or opposite-valence conflict already
+    // covers the pair. Never a winner: the sources disagree and no precedence is invented.
+    const covered = new Set();
+    for (const k of conflicts) for (let i = 0; i < k.candidateIds.length; i++) for (let j = i + 1; j < k.candidateIds.length; j++) covered.add(pairKey(k.candidateIds[i], k.candidateIds[j]));
+    for (let i = 0; i < matched.length; i++) for (let j = i + 1; j < matched.length; j++) {
+        const [a, b] = [matched[i], matched[j]];
+        if (!declaredConflict(a, b) || covered.has(pairKey(a.id, b.id))) continue;
+        conflicts.push({ kind: 'DECLARED_DISPUTE', group: null, candidateIds: [a.id, b.id].sort(), explained: true, resolution: { mode: 'REPORT_BOTH_WITH_CONFLICT', winner: null, suppressed: [] } });
+    }
     const byScope = new Map();
     for (const c of matched) if (c.scope) byScope.set(c.scope, [...(byScope.get(c.scope) || []), c.id]);
     const duplicates = [...byScope.entries()].filter(([, ids]) => ids.length > 1).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([scope, ids]) => ({ scope, candidateIds: ids.sort() }));
     return { conflicts, duplicates };
 }
+
+// ---------------------------------------------------------------- invariants and committed state
+
+export const ANCHOR_NOT_PRESENT = 'ANCHOR_NOT_PRESENT';
+
+/**
+ * Invariant: a contextual MATCH requires star_present MATCH for its own (palace, star). The validator already requires
+ * the anchor at the root or as a direct conjunct of a root `and`; this is the run-time guard behind it. A MATCH whose
+ * star is not present is reported UNRESOLVED (ANCHOR_NOT_PRESENT, FAIL_CLOSED), never MATCH.
+ */
+export function applyAnchorInvariant(core, starPresent) {
+    if (core.result !== MATCH || starPresent === MATCH) return core;
+    return { ...core, result: UNRESOLVED, reasons: sortedUnique([...core.reasons, ANCHOR_NOT_PRESENT, 'FAIL_CLOSED']) };
+}
+
+/** Canonical form for the profile sha: object keys sorted at every level, entries sorted by entryId (array order inside an entry kept). */
+function canonical(value) {
+    if (Array.isArray(value)) return value.map(canonical);
+    if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map((k) => [k, canonical(value[k])]));
+    return value;
+}
+const canonicalSha = (profile) => {
+    const c = canonical(profile);
+    if (Array.isArray(c.entries)) c.entries.sort((a, b) => (a.entryId < b.entryId ? -1 : a.entryId > b.entryId ? 1 : 0));
+    return createHash('sha256').update(JSON.stringify(c)).digest('hex');
+};
+/** Committed state by entry id: committedEnabled is read from here, never from a caller-supplied profile. */
+const COMMITTED_ENABLED = Object.freeze({
+    contextual: new Map(DEFAULT_CONTEXTUAL_PROFILE.entries.map((e) => [e.entryId, e.enabled === true])),
+    domain: new Map(DEFAULT_DOMAIN_PROFILE.entries.map((e) => [e.entryId, e.enabled === true]))
+});
+const COMMITTED_SHA = Object.freeze({ contextual: canonicalSha(DEFAULT_CONTEXTUAL_PROFILE), domain: canonicalSha(DEFAULT_DOMAIN_PROFILE) });
+
+/** Test seam (internal functions, frozen). Nothing here is reachable that the entry point does not use itself. */
+export const CONTEXTUAL_RESOLVER_INTERNALS = Object.freeze({ claimRecord, applyAnchorInvariant, analyseContext });
 
 // ---------------------------------------------------------------- options
 
@@ -254,6 +303,7 @@ function readOptions(options) {
     const asIfEnabled = ownValue(options, 'asIfEnabled') === true;
     let contextual = DEFAULT_CONTEXTUAL_PROFILE;
     let domain = DEFAULT_DOMAIN_PROFILE;
+    const overridden = { contextual: false, domain: false };
     const p = ownData(options, 'profiles');
     if (p.found) {
         if (!p.data || !isPlainRecord(p.value)) errors.push('profiles must be a plain data object');
@@ -266,7 +316,7 @@ function readOptions(options) {
                 if (!d.data) { errors.push(`profiles.${key} must be a data property`); continue; }
                 const v = validate(d.value);
                 if (!v.ok) errors.push(...v.errors.map((e) => `profiles.${key}: ${e}`));
-                else if (key === 'contextual') contextual = v.profile; else domain = v.profile;
+                else { overridden[key] = true; if (key === 'contextual') contextual = v.profile; else domain = v.profile; }
             }
         }
     }
@@ -277,10 +327,16 @@ function readOptions(options) {
         if (!snap.ok || !isPlainRecord(snap.value) || !Object.values(snap.value).every((t) => typeof t === 'string' && t.length > 0)) errors.push('editorial must be a plain object of id -> non-empty text');
         else editorial = snap.value;
     }
-    return { errors, preview, asIfEnabled, contextual, domain, editorial };
+    return { errors, preview, asIfEnabled, contextual, domain, editorial, overridden };
 }
 
 // ---------------------------------------------------------------- entry point
+
+/** Source identity: `overridden` when the caller supplied the profile; profileSha256 is the sha256 of its canonical JSON (LF-free). */
+function sourceInfo(profile, overridden, committedSha) {
+    const sha = overridden ? canonicalSha(profile) : committedSha;
+    return { profileId: profile.profileId, version: profile.version, entries: profile.entries.length, overridden, profileSha256: sha, matchesCommitted: sha === committedSha };
+}
 
 /**
  * @param {object} normalizedChart  normalizeChart() output (with lunarInfo for the natal stem)
@@ -300,9 +356,9 @@ export function resolveContextualInterpretation(normalizedChart, options = {}) {
         ok: opts.errors.length === 0, errors: opts.errors,
         options: { asIfEnabled: opts.asIfEnabled, preview: opts.preview },
         sources: {
-            contextual: { profileId: opts.contextual.profileId, version: opts.contextual.version, entries: opts.contextual.entries.length },
+            contextual: sourceInfo(opts.contextual, opts.overridden.contextual, COMMITTED_SHA.contextual),
             claims: { count: CLAIMS.length },
-            domain: { profileId: opts.domain.profileId, version: opts.domain.version, entries: opts.domain.entries.length }
+            domain: sourceInfo(opts.domain, opts.overridden.domain, COMMITTED_SHA.domain)
         },
         chart: null,
         eligibility: { status: ELIGIBILITY, reasons: [...BASE_WITHHELD] },
@@ -326,12 +382,14 @@ export function resolveContextualInterpretation(normalizedChart, options = {}) {
     const domainProfile = opts.asIfEnabled ? DOMAIN_SOURCE.withEnabled(opts.domain, opts.domain.entries.map((e) => e.entryId)) : opts.domain;
     const records = [];
     contextualProfile.entries.forEach((entry, k) => {
-        const core = evaluateContextualEntry(entry, factsOf, context);
-        records.push(profileRecord('CONTEXTUAL', entry, opts.contextual.entries[k].enabled === true, core, { palace: entry.palaceRole, starIds: [entry.starId] }, opts.preview, opts.editorial));
+        const raw = evaluateContextualEntry(entry, factsOf, context);
+        const present = raw.result === MATCH ? evaluateSemanticCondition({ op: 'star_present', target: entry.palaceRole, starId: entry.starId }, facts).status : null;
+        const core = applyAnchorInvariant(raw, present);
+        records.push(profileRecord('CONTEXTUAL', entry, COMMITTED_ENABLED.contextual.get(entry.entryId) === true, core, { palace: entry.palaceRole, starIds: [entry.starId] }, opts.preview, opts.editorial));
     });
-    domainProfile.entries.forEach((entry, k) => {
+    domainProfile.entries.forEach((entry) => {
         const core = evaluateCandidateEntry(entry, factsOf);
-        records.push(profileRecord('DOMAIN_CANDIDATE', entry, opts.domain.entries[k].enabled === true, core, { palace: entry.palace, starIds: anchorsOf(entry.condition, entry.palace) }, false, {}));
+        records.push(profileRecord('DOMAIN_CANDIDATE', entry, COMMITTED_ENABLED.domain.get(entry.entryId) === true, core, { palace: entry.palace, starIds: anchorsOf(entry.condition, entry.palace) }, false, {}));
     });
     let statements = UNREADABLE;
     if (chart !== UNREADABLE) {

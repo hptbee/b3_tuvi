@@ -406,7 +406,7 @@ test('isolation: unreachable from server, app, pipeline, eligibility, publicAnal
     const specs = (f) => [...readFileSync(f, 'utf8').matchAll(/^import [^;]*?from '([^']+)'/gm)].map((m) => m[1]).sort();
     assert.deepEqual(specs(OWN[0]), ['../../data/tuHoaMap.json', '../../engine/constants.js', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', '../conditional/chartFacts.js', './plainSnapshot.js', './profiles/tu-hoa-school-tables.v1.json']);
     assert.deepEqual(specs(OWN[1]), ['../../../../docs/knowledge/interpretation-claims.json', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', './candidateProfile.js', './condition.js', './contextualLeaves.js', './profiles/b3-contextual-stars.v1.json']);
-    assert.deepEqual(specs(OWN[2]), ['../../../../docs/knowledge/interpretation-claims.json', '../../data/rulesV2.json', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', '../../interpretation/pipeline.js', './condition.js', './contextualLeaves.js', './contextualProfile.js', './plainSnapshot.js', 'node:util']);
+    assert.deepEqual(specs(OWN[2]), ['../../../../docs/knowledge/interpretation-claims.json', '../../data/rulesV2.json', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', '../../interpretation/pipeline.js', './condition.js', './contextualLeaves.js', './contextualProfile.js', './plainSnapshot.js', 'node:crypto', 'node:util']);
     assert.deepEqual(specs(OWN[3]), ['../../engine/palaceCatalog.js', '../../engine/starCatalog.js', './contextualProfile.js', './plainSnapshot.js']);
     for (const f of OWN) {
         const text = readFileSync(f, 'utf8');
@@ -686,4 +686,155 @@ test('real profile: the preview needs an own data property preview: true AND edi
     for (const argv of [['--solar', '1985-02-30', '--hour', '4', '--gender', 'm'], ['--solar', '1985-07-01', '--hour', '13', '--gender', 'm'], ['--solar', '1985-07-01', '--hour', '4', '--gender', 'x'], ['--solar', '1985-07-01', '--hour', '4', '--gender', 'm', '--listen']]) {
         assert.equal(parseArgs(argv).ok, false, argv.join(' '));
     }
+});
+
+// ================================================================ review fixes (Reviewer F1, Worker D F-6)
+
+const { MALEFIC_STARS, TU_HOA_FORBIDDEN_OPS, namesMalefic } = await import('../src/knowledge/semantics/contextualProfile.js');
+const { ANCHOR_NOT_PRESENT, CONTEXTUAL_RESOLVER_INTERNALS } = await import('../src/knowledge/semantics/contextualResolver.js');
+const { lintContextualProfile } = await import('../src/knowledge/semantics/contextualQuality.js');
+
+test('fix 1: a Tứ Hóa star is never a structural operand; Hóa Kỵ is named only through the tu_hoa leaf', () => {
+    assert.ok(!MALEFIC_STARS.includes('hoa_ky'));
+    const leaves = {
+        star_present: { op: 'star_present', target: 'menh', starId: 'hoa_ky' }, star_absent: { op: 'star_absent', target: 'menh', starId: 'hoa_ky' },
+        same_palace: { op: 'same_palace', target: 'menh', starIds: ['kinh_duong', 'hoa_ky'] }, tam_hop: { op: 'tam_hop', target: 'menh', starIds: ['hoa_loc'] },
+        tam_phuong_tu_chinh: { op: 'tam_phuong_tu_chinh', target: 'menh', starIds: ['hoa_quyen'] }, opposite: { op: 'opposite', target: 'menh', starIds: ['hoa_khoa'] },
+        nhi_hop: { op: 'nhi_hop', target: 'menh', starId: 'hoa_ky' }, flank_split: { op: 'flank_split', target: 'menh', starIds: ['hoa_ky', 'kinh_duong'] },
+        brightness: { op: 'brightness', target: 'menh', star: 'hoa_ky', grades: ['H'] }
+    };
+    // host_stars takes main stars only, so a Tứ Hóa star there is already an invalid leaf.
+    const hostStars = { op: 'host_stars', target: 'menh', stars: ['tu_vi', 'hoa_ky'], mode: 'includes' };
+    assert.equal(validateContextualProfile(profileOf([entry('tu_vi', 'menh', 1, { condition: hostStars })])).ok, false);
+    assert.deepEqual([...Object.keys(leaves).filter((k) => k !== 'brightness'), 'host_stars'].sort(), [...TU_HOA_FORBIDDEN_OPS].sort());
+    for (const [op, leaf] of Object.entries(leaves)) {
+        const blocked = op === 'brightness' ? { brightness: { status: 'BLOCKED', evidence: [0] } } : {};
+        const asExclusion = entry('tu_vi', 'menh', 1, { exclusion: clone(leaf), qualifiers: quals(blocked) });
+        assert.match(validateContextualProfile(profileOf([asExclusion])).errors.join(';'), /Tứ Hóa star \(category tu_hoa\) cannot be a structural operand/, `${op} in the exclusion`);
+        const asCondition = entry('tu_vi', 'menh', 1, { condition: { op: 'and', items: [present('menh', 'tu_vi'), clone(leaf)] }, qualifiers: quals(blocked) });
+        assert.match(validateContextualProfile(profileOf([asCondition])).errors.join(';'), /cannot be a structural operand/, `${op} in the condition`);
+    }
+    // The tu_hoa leaf is the way to name Hóa Kỵ (it abstains on a school-variant cell).
+    const viaLeaf = entry('tu_vi', 'menh', 1, { exclusion: { op: 'tu_hoa', target: 'menh', star: 'thien_tuong', hoa: 'hoa_ky' }, qualifiers: quals({ tu_hoa: { status: 'ENCODED', evidence: [0] }, malefic: { status: 'ENCODED', evidence: [0] } }) });
+    assert.equal(validateContextualProfile(profileOf([viaLeaf])).ok, true);
+    // namesMalefic: placement leaves on the six sát, and tu_hoa hoa_ky; never star_absent, brightness or another hóa.
+    assert.equal(namesMalefic({ op: 'tu_hoa', target: 'menh', star: 'thien_tuong', hoa: 'hoa_ky' }), true);
+    assert.equal(namesMalefic({ op: 'tu_hoa', target: 'menh', star: 'thien_tuong', hoa: 'hoa_loc' }), false);
+    assert.equal(namesMalefic({ op: 'same_palace', target: 'menh', starIds: ['tu_vi', 'kinh_duong'] }), true);
+    assert.equal(namesMalefic({ op: 'star_absent', target: 'menh', starId: 'kinh_duong' }), false);
+    assert.equal(namesMalefic({ op: 'brightness', target: 'menh', star: 'kinh_duong', grades: ['M'] }), false);
+    // Linter: a favourable entry whose malefic is stated is satisfied by a tu_hoa Kỵ or a same_palace exclusion, not by Lộc.
+    const fav = (exclusion, tuHoa) => entry('tu_vi', 'menh', 1, { exclusion, qualifiers: quals({ malefic: { status: 'ENCODED', evidence: [0] }, ...(tuHoa ? { tu_hoa: { status: 'ENCODED', evidence: [0] } } : {}) }) });
+    const ignores = (e) => lintContextualProfile(profileOf([{ ...e, enabled: false }])).findings.some((f) => f.code === 'FAVOURABLE_IGNORES_MALEFIC');
+    assert.equal(ignores(fav({ op: 'tu_hoa', target: 'menh', star: 'thien_tuong', hoa: 'hoa_ky' }, true)), false);
+    assert.equal(ignores(fav({ op: 'same_palace', target: 'menh', starIds: ['tu_vi', 'kinh_duong'] })), false);
+    assert.equal(ignores(fav({ op: 'tu_hoa', target: 'menh', star: 'thien_tuong', hoa: 'hoa_loc' }, true)), true);
+    // The committed profile names no Tứ Hóa star as an operand (it validates under the new rule).
+    assert.equal(validateContextualProfile(PROFILE_FILE).ok, true);
+});
+
+test('fix 2: the anchor must be the root or a direct conjunct of a root and; a MATCH without the star is UNRESOLVED', () => {
+    const under = (condition) => validateContextualProfile(profileOf([entry('tu_vi', 'menh', 1, { condition })]));
+    assert.match(under({ op: 'or', items: [present('menh', 'tu_vi'), present('menh', 'thai_duong')] }).errors.join(';'), /root or a direct conjunct of a root and/);
+    assert.equal(under({ op: 'and', items: [present('menh', 'thien_khoi'), { op: 'or', items: [present('menh', 'tu_vi'), present('menh', 'thai_duong')] }] }).ok, false, 'nested under or inside and');
+    assert.equal(under({ op: 'and', items: [present('menh', 'thien_khoi'), { op: 'and', items: [present('menh', 'tu_vi')] }] }).ok, false, 'nested and');
+    assert.equal(under(present('menh', 'tu_vi')).ok, true, 'root');
+    assert.equal(under({ op: 'and', items: [present('menh', 'thien_khoi'), present('menh', 'tu_vi')] }).ok, true, 'direct conjunct');
+    assert.equal(under({ op: 'host_stars', target: 'menh', stars: ['tu_vi'], mode: 'exact' }).ok, true);
+    // Every committed entry has a direct anchor.
+    assert.ok(REAL.entries.every((e) => { const c = e.condition; const own = (n) => n.target === e.palaceRole && [n.starId, ...(n.starIds || []), ...(n.stars || [])].includes(e.starId); return own(c) || (c.op === 'and' && c.items.some(own)); }));
+    // Run-time invariant behind the validator.
+    const { applyAnchorInvariant } = CONTEXTUAL_RESOLVER_INTERNALS;
+    const core = { result: 'MATCH', reasons: ['CONDITION_MET'], parts: { condition: null, exclusion: null, intensifier: null } };
+    assert.equal(applyAnchorInvariant(core, 'MATCH'), core);
+    for (const present of ['NO_MATCH', 'UNRESOLVED', null]) {
+        const r = applyAnchorInvariant(core, present);
+        assert.deepEqual([r.result, r.reasons], ['UNRESOLVED', [ANCHOR_NOT_PRESENT, 'CONDITION_MET', 'FAIL_CLOSED']], String(present));
+    }
+    const nm = { result: 'NO_MATCH', reasons: ['CONDITION_NOT_MET'], parts: core.parts };
+    assert.equal(applyAnchorInvariant(nm, 'NO_MATCH'), nm, 'only a MATCH is guarded');
+    // On real charts every contextual MATCH has its star present.
+    for (const input of Object.values(REPORT_BOTH_CHARTS)) {
+        const res = resolveReal(castChart(input));
+        for (const ctx of res.contexts) for (const id of ctx.matched) if (id.startsWith('CSI-')) assert.equal(ctx.starPresent, 'MATCH', id);
+    }
+});
+
+test('fix 3: a caller-supplied profile is reported as overridden; committedEnabled comes from the committed profile', () => {
+    const def = resolveContextualInterpretation(CHART, { enabled: true });
+    assert.deepEqual([def.sources.contextual.overridden, def.sources.contextual.matchesCommitted, def.sources.domain.overridden], [false, true, false]);
+    assert.match(def.sources.contextual.profileSha256, /^[0-9a-f]{64}$/);
+    // The committed profile supplied again is overridden but matches the committed sha (key and entry order do not matter).
+    const again = clone(PROFILE_FILE);
+    again.entries.reverse();
+    const same = resolveContextualInterpretation(CHART, { enabled: true, profiles: { contextual: again } });
+    assert.deepEqual([same.sources.contextual.overridden, same.sources.contextual.matchesCommitted, same.sources.contextual.profileSha256], [true, true, def.sources.contextual.profileSha256]);
+    // A supplied entry that claims enabled: true is evaluated, but reported committedEnabled false (it is not committed).
+    const supplied = resolve(CHART, [entry('tu_vi', TV, 1)]);
+    assert.equal(supplied.sources.contextual.overridden, true);
+    assert.equal(supplied.sources.contextual.matchesCommitted, false);
+    const c = candidateOf(supplied, `CSI-v1-tu_vi-${TV}-01`);
+    assert.deepEqual([c.result, c.committedEnabled], ['MATCH', false]);
+    assert.ok(c.eligibility.reasons.includes('ENTRY_DISABLED_IN_PROFILE'));
+    // A supplied copy of a committed entry, enabled, is still committedEnabled false (the committed one is disabled).
+    const realCopy = clone(PROFILE_FILE);
+    realCopy.entries.forEach((e) => { e.enabled = true; });
+    const enabledCopy = resolveContextualInterpretation(castChart(REPORT_BOTH_CHARTS['MX-01']), { enabled: true, profiles: { contextual: realCopy } });
+    assert.ok(realCandidates(enabledCopy).filter((x) => x.source === 'CONTEXTUAL').every((x) => x.committedEnabled === false));
+});
+
+test('fix 4: asIfEnabled has an effect only as an own enumerable data property exactly true (mutant M12)', () => {
+    const chart = castChart(REPORT_BOTH_CHARTS['MX-01']);
+    const contextualResults = (res) => new Set(realCandidates(res).filter((c) => c.source === 'CONTEXTUAL').map((c) => c.result));
+    const inherited = Object.assign(Object.create({ asIfEnabled: true }), { enabled: true });
+    const nonEnumerable = Object.defineProperty({ enabled: true }, 'asIfEnabled', { value: true, enumerable: false });
+    const getter = Object.defineProperty({ enabled: true }, 'asIfEnabled', { enumerable: true, get() { throw new Error('getter invoked'); } });
+    for (const options of [{ enabled: true, asIfEnabled: 1 }, { enabled: true, asIfEnabled: 'true' }, { enabled: true, asIfEnabled: {} }, inherited, nonEnumerable, getter]) {
+        let res;
+        assert.doesNotThrow(() => { res = resolveContextualInterpretation(chart, options); });
+        assert.equal(res.options.asIfEnabled, false);
+        assert.deepEqual([...contextualResults(res)], ['DISABLED']);
+    }
+    const on = resolveContextualInterpretation(chart, { enabled: true, asIfEnabled: true });
+    assert.equal(on.options.asIfEnabled, true);
+    assert.ok(contextualResults(on).has('MATCH') && !contextualResults(on).has('DISABLED'));
+});
+
+test('fix 5: a claim whose binding is not verified is UNRESOLVED with CLAIM_BINDING_UNVERIFIED (mutant M19)', () => {
+    const { claimRecord } = CONTEXTUAL_RESOLVER_INTERNALS;
+    const claim = CONTEXTUAL_SOURCES.claims[0];
+    const stub = (layers, eligible = false, reasons = ['binding_not_verified']) => [{ thanOverlay: false, functionId: claim.palace, claimApplicability: [{ claimId: claim.claimId, eligible, reasons, layers }] }];
+    const unverified = claimRecord(claim, stub({ interpretationBinding: 'unverified', runtimeConditions: 'evaluated' }));
+    assert.equal(unverified.result, 'UNRESOLVED');
+    assert.deepEqual(unverified.unresolvedRequirements.map((r) => r.code), ['CLAIM_BINDING_UNVERIFIED']);
+    assert.ok(unverified.reasons.includes('FAIL_CLOSED') && unverified.reasons.includes('CLAIM_BINDING_NOT_VERIFIED'));
+    assert.ok(unverified.eligibility.reasons.includes('UNRESOLVED_FAIL_CLOSED'));
+    const notEvaluated = claimRecord(claim, stub({ interpretationBinding: 'verified', runtimeConditions: 'not_evaluated' }, false, ['conditions_not_evaluated']));
+    assert.deepEqual([notEvaluated.result, notEvaluated.unresolvedRequirements.map((r) => r.code)], ['UNRESOLVED', ['CLAIM_CONDITIONS_NOT_EVALUATED']]);
+    const verifiedNo = claimRecord(claim, stub({ interpretationBinding: 'verified', runtimeConditions: 'evaluated' }, false, ['condition_not_met']));
+    assert.deepEqual([verifiedNo.result, verifiedNo.unresolvedRequirements], ['NO_MATCH', []]);
+    assert.equal(claimRecord(claim, stub({ interpretationBinding: 'verified', runtimeConditions: 'evaluated' }, true, [])).result, 'MATCH');
+    assert.equal(claimRecord(claim, null).result, 'UNRESOLVED', 'no gate: fail closed');
+});
+
+test('fix 7 (F-6): a declared SOURCE_CONFLICT dispute between two matched candidates is a conflict whatever their valence', () => {
+    const base = (nn, over) => entry('tu_vi', TV, nn, { scope: `SCOPE_${nn}`, ...over });
+    const id = (nn) => `CSI-v1-tu_vi-${TV}-0${nn}`;
+    const run = (entries) => contextOf(resolve(CHART, entries), TV, 'tu_vi').conflicts;
+    const dispute = (nn, code = 'SOURCE_CONFLICT') => ({ disputes: [{ code, against: id(nn), evidence: [0] }] });
+    // MIXED vs FAVOURABLE never forms OPPOSITE_VALENCE; the declared dispute makes it a conflict.
+    assert.deepEqual(run([base(1, dispute(2)), base(2, { valence: 'MIXED' })]).map((k) => [k.kind, k.candidateIds, k.explained, k.resolution]),
+        [['DECLARED_DISPUTE', [id(1), id(2)], true, { mode: 'REPORT_BOTH_WITH_CONFLICT', winner: null, suppressed: [] }]]);
+    // Either direction; NEUTRAL too.
+    assert.equal(run([base(1), base(2, { valence: 'NEUTRAL', ...dispute(1) })])[0].kind, 'DECLARED_DISPUTE');
+    // Another dispute code, or no dispute: no conflict.
+    assert.deepEqual(run([base(1, dispute(2, 'READING_DISPUTE')), base(2, { valence: 'MIXED' })]), []);
+    assert.deepEqual(run([base(1), base(2, { valence: 'MIXED' })]), []);
+    // Not double-reported: an opposite-valence pair stays OPPOSITE_VALENCE (explained); a shared group stays MUTUAL_EXCLUSION.
+    assert.deepEqual(run([base(1, dispute(2)), base(2, { valence: 'UNFAVOURABLE' })]).map((k) => [k.kind, k.explained]), [['OPPOSITE_VALENCE', true]]);
+    assert.deepEqual(run([base(1, { ...dispute(2), mutualExclusionGroup: 'MX-a' }), base(2, { valence: 'MIXED', mutualExclusionGroup: 'MX-a' })]).map((k) => k.kind), ['MUTUAL_EXCLUSION']);
+    // A group of three covers each of its pairs.
+    assert.deepEqual(run([base(1, { ...dispute(3), mutualExclusionGroup: 'MX-a' }), base(2, { mutualExclusionGroup: 'MX-a' }), base(3, { valence: 'MIXED', mutualExclusionGroup: 'MX-a' })]).map((k) => k.kind), ['MUTUAL_EXCLUSION']);
+    // A non-matching side is no conflict.
+    assert.deepEqual(run([base(1, dispute(2)), base(2, { valence: 'MIXED', condition: { op: 'and', items: [present(TV, 'tu_vi'), present(TV, 'that_sat')] } })]), []);
 });
