@@ -114,14 +114,16 @@ try {
     assert.throws(() => loadStarLibrary(tmpRoot), /unexpected schema/);
 } finally { fs.rmSync(tmpRoot, { recursive: true, force: true }); }
 
-// 6. Nothing in backend/src imports the library, so no route can serve it without a reviewed change.
+// 6. Nothing in backend/src imports the V1 library, so no route can serve it without a reviewed change.
+//    (Star Knowledge V2 mounts routes/starRoutes.js on knowledge/stars/starReleaseV2.js, which reads only the
+//    derived release artifact; its own boundary test is backend/test/starReleaseRuntime.test.mjs.)
 const sourceFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((item) => {
     const full = path.join(dir, item.name);
     return item.isDirectory() ? sourceFiles(full) : /\.(m?js)$/.test(item.name) ? [full] : [];
 });
 for (const file of sourceFiles(path.join(root, 'backend/src'))) {
-    if (file.includes(`${path.sep}knowledge${path.sep}stars${path.sep}`)) continue;
-    assert(!/knowledge\/stars\//.test(fs.readFileSync(file, 'utf8')), `${path.relative(root, file)} imports the unreleased star library`);
+    if (file.endsWith(`${path.sep}knowledge${path.sep}stars${path.sep}starLibrary.js`)) continue;
+    assert(!/starLibrary(\.js)?['"]|star-library-v1/.test(fs.readFileSync(file, 'utf8')), `${path.relative(root, file)} imports the unreleased V1 star library`);
 }
 
 // 7. The packet validator passes on the committed packet and rejects unsafe edits.

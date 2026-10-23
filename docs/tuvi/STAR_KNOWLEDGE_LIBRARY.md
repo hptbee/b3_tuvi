@@ -1,6 +1,8 @@
 # Star Knowledge Library V1
 
-**Status:** research packet plus an unmounted read model. Nothing is released. Every entry is `withheld`, no public route serves it, and no v1 record can ever become releasable (see "Release"). This document is the contract proposal and the handoff for the future Star Meaning UI (Codex).
+**Status:** research packet plus an unmounted read model. Nothing is released. Every entry is `withheld`, no public route serves it, and no v1 record can ever become releasable (see "Release"). This document was the contract proposal and the first handoff for the Star Meaning UI (Codex).
+
+**Superseded for the public API by [Star Knowledge V2](STAR_KNOWLEDGE_V2.md):** the successor packet `star-library-v2`, per-record human review gates bound to a content digest, and the mounted routes `GET /api/stars` and `GET /api/stars/:starId`. V1 stays frozen as an input of V2 and is never served.
 
 ## What exists
 
@@ -39,6 +41,8 @@ The v1 validator pins every record to the non-granting status values and to `sec
 
 ## Proposed public contract (not mounted)
 
+> Historical proposal. The implemented contract is in [STAR_KNOWLEDGE_V2.md](STAR_KNOWLEDGE_V2.md) (same envelope, `contentVersion: "star-library-v2"`, facts with per-theme `disputed`, 404 `STAR_NOT_FOUND` for unknown ids).
+
 **Route proposal:** `GET /api/stars` (index) and `GET /api/stars/:starId` (entry). Not under `/api/meanings`, which is a 403 catch-all. Adding either route needs the owner's route-list decision (roadmap E-02 / OD-CHART) and updates to `PUBLIC_API_CONTRACT_V1.md` and `publicApiContract.test.mjs`. The backend image (`deploy/backend.Dockerfile`) does not copy `docs/`, so a route would also need the packet shipped with the image (or a build step), and `.github/scripts/ci-scope.mjs` would need to treat the packet as runtime knowledge.
 
 **Entry DTO.** The backend emits the envelope that the merged Star Meaning UI already validates (`frontend/src/tuvi/starKnowledge.js`, `b3.public-star-knowledge/1`, from #167), so there is one contract:
@@ -66,7 +70,7 @@ The v1 validator pins every record to the non-granting status values and to `sec
 - `content.paragraphs` is what the current UI adapter renders. `content.facts` is an additive extension it ignores today; a later UI change may show it.
 - `disputed: true` means the packet records conflicting readings for that attribute; show it as "các nguồn ghi khác nhau", never as a settled fact.
 - The DTO never carries locators, record ids, file paths, review states, confidence or dispute evidence. `backend/test/starLibrary.test.mjs` scans all 14 released shapes with the key, claim-id, `experimental`, `internalProse` and repository-path rules of `publicApiContract.test.mjs`, plus library-specific keys, and runs every withheld and released shape through the UI's `normalizeStarKnowledge` (withheld → `WITHHELD`, released → `available` with identical paragraphs).
-- A test guard fails if any file in `backend/src` other than the module itself imports `knowledge/stars`.
+- A test guard fails if any file in `backend/src` other than the module itself imports the V1 read model `knowledge/stars/starLibrary.js`. (V2 adds `knowledge/stars/starReleaseV2.js`, imported only by `routes/starRoutes.js`; see [STAR_KNOWLEDGE_V2.md](STAR_KNOWLEDGE_V2.md).)
 
 ## Handoff for the Star Meaning UI (Codex)
 
