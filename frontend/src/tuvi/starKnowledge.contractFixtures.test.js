@@ -25,7 +25,7 @@ describe('PROPOSED contract transport → normalization → public panel', () =>
     ['released general', {}, 'available', null],
     ['withheld carrying poisoned prose', { publication: { state: 'withheld', audience: 'public' }, content: { paragraphs: [privateMarker] } }, 'withheld', /chưa được phát hành/],
     ['unsupported carrying poisoned prose', { publication: { state: 'unsupported', audience: 'public' }, content: { paragraphs: [privateMarker] } }, 'unsupported', /chưa hỗ trợ sao này/],
-    ['missing carrying poisoned prose', { publication: { state: 'not_found', audience: 'public' }, content: { paragraphs: [privateMarker] } }, 'not_found', /Chưa có thông tin/],
+    ['missing carrying poisoned prose', { publication: { state: 'not_found', audience: 'public' }, content: { paragraphs: [privateMarker] } }, 'not_found', /Chưa có bản ghi công khai/],
     ['legacy approval spoof', { publication: { approved: true }, approved: true }, 'invalid_response', /Thông tin sao hiện chưa khả dụng/],
     ['wrong identity', { starId: 'thien_co', displayName: 'Thiên Cơ' }, 'invalid_response', /Thông tin sao hiện chưa khả dụng/],
     ['personalized masquerading as general', { scope: 'personalized' }, 'invalid_response', /Thông tin sao hiện chưa khả dụng/]
@@ -37,7 +37,7 @@ describe('PROPOSED contract transport → normalization → public panel', () =>
     render(createElement(StarMeaningPanel, { star, palace, knowledge, onRetry: vi.fn() }));
     const general = screen.getByRole('region', { name: 'Ý nghĩa tổng quan' });
     expect(screen.getByText('Thổ')).toBeVisible();
-    expect(screen.getByRole('region', { name: 'Luận giải cá nhân' })).toHaveTextContent(/chưa được cung cấp/);
+    expect(screen.getByRole('region', { name: 'Luận giải cá nhân' })).toHaveTextContent(/Luận giải cá nhân chưa được phát hành/);
     expect(document.body).not.toHaveTextContent(privateMarker);
     expect(JSON.stringify(knowledge)).not.toContain(privateMarker);
     if (expected === 'available') {

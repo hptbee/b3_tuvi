@@ -2,6 +2,7 @@ import React from 'react';
 import { CATEGORY_LABELS, listLabel, palaceTitle } from '../tuvi/chartModel';
 import { STATE_TEXT } from '../tuvi/vocabulary';
 import { formationMatchesSelection } from '../tuvi/formationModel';
+import { mapPublicStarIdentity } from '../tuvi/starKnowledge';
 import StarMeaningDisclosure from './StarMeaningDisclosure';
 import './Explorer.css';
 
@@ -44,7 +45,8 @@ function StarRow({ star, selected, hoa, onSelect }) {
 
 /**
  * Structural palace details: everything shown comes from the chart, analysis and
- * formation responses. Interpretation stays withheld (public meanings return 403).
+ * formation responses. General star knowledge uses its own public disclosure;
+ * personalized palace interpretation remains unavailable.
  */
 export default function PalaceDetails({ chart, palaceId, starKey, analysis, analysisStatus, formations, formationsStatus = 'ready', showTimeState = false,
     onNavigate, onSelectStar, onHighlightFormation, highlightedFormationId = null, knowledgeOpen, onKnowledgeOpenChange }) {
@@ -69,11 +71,10 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
             </dl>
             {tags.length > 0 && <ul className="palace-detail-tags" aria-label="Đánh dấu cấu trúc">{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>}
 
-            {selectedStar && <StarMeaningDisclosure star={selectedStar} palace={palace} chart={chart}
-                formations={formationsStatus === 'ready' ? formations : []} open={knowledgeOpen} onOpenChange={onKnowledgeOpenChange} />}
-
             <section aria-labelledby="palace-detail-stars">
                 <h3 id="palace-detail-stars">Sao trong cung</h3>
+                {onSelectStar && !selectedStar && palace.stars.some(star => star.list === 'major' && mapPublicStarIdentity(star))
+                    && <p className="detail-muted">Chọn một chính tinh để xem ý nghĩa tổng quan.</p>}
                 {palace.stars.length === 0 && <p>Không có sao trong dữ liệu cung này.</p>}
                 {LISTS.map(list => {
                     const stars = palace.stars.filter(star => star.list === list);
@@ -84,6 +85,9 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                 })}
                 {!palace.stars.some(star => star.list === 'major') && <p className="detail-muted">Không có chính tinh trong cung này.</p>}
             </section>
+
+            {selectedStar && <StarMeaningDisclosure star={selectedStar} palace={palace} chart={chart}
+                formations={formationsStatus === 'ready' ? formations : []} open={knowledgeOpen} onOpenChange={onKnowledgeOpenChange} />}
 
             <section aria-labelledby="palace-detail-relations">
                 <h3 id="palace-detail-relations">Quan hệ cung</h3>
@@ -128,8 +132,8 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
             </section>}
 
             <section className="interpretation-unavailable" aria-labelledby="palace-detail-interpretation">
-                <h3 id="palace-detail-interpretation">Lời luận</h3>
-                <p>{STATE_TEXT.interpretationWithheldLong}</p>
+                <h3 id="palace-detail-interpretation">Luận giải cung</h3>
+                <p>Luận giải tổng hợp cho cung này chưa được phát hành.</p>
             </section>
         </div>
     );

@@ -34,7 +34,7 @@ it('selects a star instance and narrows formations to its actual physical placem
   expect(screen.getByRole('button', { name: 'Tử Vi', exact: true })).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByText('Cách khớp sao')).toBeVisible();
   for (const absent of ['Cách sao khác', 'Sai định danh', 'Sao ở cung khác', 'PRIVATE']) expect(screen.queryByText(absent)).not.toBeInTheDocument();
-  expect(screen.getByText(/chưa được phát hành công khai/)).toBeVisible();
+  expect(screen.getByText(/Luận giải tổng hợp cho cung này chưa được phát hành/)).toBeVisible();
   await user.click(screen.getByRole('button', { name: 'Bỏ chọn sao', exact: true }));
   expect(onSelectStar).toHaveBeenLastCalledWith(1, null);
   expect(screen.getByRole('button', { name: 'Tử Vi', exact: true })).toHaveFocus();
@@ -61,7 +61,7 @@ it('keeps read-only relation text and a precise empty selected-star state', () =
   expect(screen.queryByRole('button')).not.toBeInTheDocument();
   view.rerender(<PalaceDetails chart={chart} palaceId={1} starKey="b" analysis={analysis} formations={[]} />);
   expect(screen.getByText('Không có cách cục đã khớp liên quan đến sao này tại cung đang xem.')).toBeVisible();
-  expect(within(screen.getByRole('heading', { name: 'Lời luận' }).parentElement).getByText(/chưa được phát hành/)).toBeVisible();
+  expect(within(screen.getByRole('heading', { name: 'Luận giải cung' }).parentElement).getByText(/chưa được phát hành/)).toBeVisible();
 });
 
 it('describes a selected-star empty result without denying other formations in the same palace', () => {
@@ -73,4 +73,43 @@ it('describes a selected-star empty result without denying other formations in t
   view.rerender(<PalaceDetails chart={chart} palaceId={1} analysis={analysis} formations={otherStarFormation} />);
   expect(screen.getByText('Cách sao khác')).toBeVisible();
   expect(screen.queryByText('Không có cách cục đã khớp liên quan đến sao này tại cung đang xem.')).not.toBeInTheDocument();
+});
+
+it('leads from the star list to its existing disclosure while keeping palace interpretation separate', async () => {
+  const user = userEvent.setup();
+  const onSelectStar = vi.fn();
+  const props = { chart, palaceId: 1, analysis, formations: [], onSelectStar };
+  const view = render(<PalaceDetails {...props} />);
+  expect(screen.getByText('Chọn một chính tinh để xem ý nghĩa tổng quan.')).toBeVisible();
+  expect(screen.queryByRole('button', { name: /^Xem ý nghĩa sao/ })).not.toBeInTheDocument();
+  const interpretation = screen.getByRole('heading', { name: 'Luận giải cung' }).parentElement;
+  expect(interpretation).toHaveTextContent('Luận giải tổng hợp cho cung này chưa được phát hành.');
+  const starButton = screen.getByRole('button', { name: 'Tử Vi', exact: true });
+  await user.click(starButton);
+  expect(onSelectStar).toHaveBeenLastCalledWith(1, 'a');
+  view.rerender(<PalaceDetails {...props} starKey="a" />);
+  const disclosure = screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi' });
+  expect(starButton).toHaveAttribute('aria-pressed', 'true');
+  expect(starButton).toHaveFocus();
+  expect(screen.queryByText('Chọn một chính tinh để xem ý nghĩa tổng quan.')).not.toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Sao trong cung' }).compareDocumentPosition(disclosure) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(disclosure.compareDocumentPosition(screen.getByRole('heading', { name: 'Quan hệ cung' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(interpretation).toHaveTextContent('Luận giải tổng hợp cho cung này chưa được phát hành.');
+});
+
+it('keeps auxiliary-star selection structural and reports unsupported coverage through the existing disclosure', async () => {
+  const user = userEvent.setup();
+  const auxiliary = { key: 'aux', starId: 'van_xuong', name: 'Văn Xương', list: 'good' };
+  const auxiliaryChart = { palaces: { 1: { ...chart.palaces[1], stars: [auxiliary] } } };
+  const onSelectStar = vi.fn();
+  const props = { chart: auxiliaryChart, palaceId: 1, analysis, formations: [], onSelectStar };
+  const view = render(<PalaceDetails {...props} />);
+  expect(screen.queryByText('Chọn một chính tinh để xem ý nghĩa tổng quan.')).not.toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: 'Văn Xương', exact: true }));
+  expect(onSelectStar).toHaveBeenLastCalledWith(1, 'aux');
+  view.rerender(<PalaceDetails {...props} starKey="aux" />);
+  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Văn Xương' }));
+  expect(screen.getByRole('heading', { name: 'Luận giải cung' }).parentElement)
+    .toHaveTextContent('Luận giải tổng hợp cho cung này chưa được phát hành.');
+  expect(screen.getByText('Thư viện ý nghĩa tổng quan chưa hỗ trợ sao này.')).toBeVisible();
 });

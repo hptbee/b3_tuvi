@@ -14,14 +14,14 @@ it('shows mapped identity, structural facts and honest withheld content while fo
   expect(screen.getByText('Chính tinh')).toBeVisible();
   expect(screen.getByText('Thổ')).toBeVisible();
   expect(screen.getByText('Miếu (M)')).toBeVisible();
-  expect(screen.getByRole('status')).toHaveTextContent('Nội dung ý nghĩa sao này chưa được phát hành.');
-  expect(screen.getByText(/Luận giải cá nhân chưa được cung cấp/)).toBeVisible();
+  expect(screen.getByRole('status')).toHaveTextContent('Ý nghĩa tổng quan của sao này chưa được phát hành.');
+  expect(screen.getByText(/Luận giải cá nhân chưa được phát hành/)).toBeVisible();
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
 
 it.each([
   ['loading', 'Đang tải thông tin sao…'],
-  ['not_found', 'Chưa có thông tin cho sao này.'],
+  ['not_found', 'Chưa có bản ghi công khai cho sao này.'],
   ['unsupported', 'Thư viện ý nghĩa tổng quan chưa hỗ trợ sao này.'],
   ['invalid_response', 'Thông tin sao hiện chưa khả dụng.'],
   ['network_failure', 'Chưa kết nối được máy chủ. Vui lòng kiểm tra kết nối rồi thử lại.']
@@ -40,7 +40,7 @@ it('renders released normalized paragraphs as escaped text, separate from person
   expect(within(general).getByText(html)).toBeVisible();
   expect(container.querySelector('img')).toBeNull();
   expect(container).not.toHaveTextContent('PRIVATE_SOURCE');
-  expect(within(screen.getByRole('region', { name: 'Luận giải cá nhân' })).getByText(/chưa được cung cấp/)).toBeVisible();
+  expect(within(screen.getByRole('region', { name: 'Luận giải cá nhân' })).getByText(/Luận giải cá nhân chưa được phát hành/)).toBeVisible();
 });
 
 it.each([

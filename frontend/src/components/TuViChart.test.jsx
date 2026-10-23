@@ -51,8 +51,8 @@ it('opens structural palace details without calling the withheld meanings API', 
   const dialog = screen.getByRole('dialog', { name: 'Cung MỆNH' });
   expect(within(dialog).getByRole('heading', { name: 'Sao trong cung' })).toBeVisible();
   expect(within(dialog).getByText('Tử Vi')).toBeVisible();
-  expect(within(dialog).getByRole('heading', { name: 'Lời luận' })).toBeVisible();
-  expect(within(dialog).getByText(/chưa được phát hành công khai/)).toBeVisible();
+  expect(within(dialog).getByRole('heading', { name: 'Luận giải cung' })).toBeVisible();
+  expect(within(dialog).getByText(/Luận giải tổng hợp cho cung này chưa được phát hành/)).toBeVisible();
   expect(within(dialog).queryByRole('alert')).not.toBeInTheDocument();
   expect(within(dialog).queryByRole('button', { name: 'Thử lại' })).not.toBeInTheDocument();
   expect(fetch).not.toHaveBeenCalled();

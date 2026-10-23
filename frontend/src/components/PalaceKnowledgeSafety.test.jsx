@@ -1,0 +1,75 @@
+import { useState } from 'react';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, expect, it, vi } from 'vitest';
+import PalaceDetails from './PalaceDetails';
+
+// Synthetic transport fixtures exercise the real client boundary, never a grant
+// or traditional meaning. Nothing here is imported into production components.
+const paragraphs = ['Đoạn tổng quan kiểm thử A.', 'Đoạn tổng quan kiểm thử B.'];
+const star = { key: '1:tu_vi', starId: 'tu_vi', name: 'Tử Vi', list: 'major', category: 'chinh_tinh', element: 'Thổ' };
+const palace = { id: 1, cungName: 'MỆNH', branchName: 'Tí', stars: [star], isMenh: true };
+const chart = { palaces: { 1: palace } };
+const released = () => ({ schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi',
+  scope: 'general', publication: { state: 'released', audience: 'public' }, content: { paragraphs }, contentVersion: 'synthetic-v9' });
+const transport = body => vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, text: async () => JSON.stringify(body) })));
+afterEach(() => vi.unstubAllGlobals());
+
+function Detail() {
+  const [starKey, setStarKey] = useState(null);
+  return <PalaceDetails chart={chart} palaceId={1} starKey={starKey} analysisStatus="ready"
+    formations={[]} onSelectStar={(_, key) => setStarKey(key)} />;
+}
+async function openKnowledge(user) {
+  await user.click(screen.getByRole('button', { name: 'Tử Vi', exact: true }));
+  const action = screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi' });
+  await user.click(action);
+  return action;
+}
+function assertPalaceUnavailable() {
+  const region = screen.getByRole('region', { name: 'Luận giải cung' });
+  expect(within(region).getByText('Luận giải tổng hợp cho cung này chưa được phát hành.')).toBeVisible();
+  paragraphs.forEach(text => expect(region).not.toHaveTextContent(text));
+}
+
+it('opens without a star and keeps palace interpretation distinct from structural facts', () => {
+  render(<Detail />);
+  expect(screen.getByRole('heading', { name: 'Sao trong cung' })).toBeVisible();
+  expect(screen.getByText('Địa chi')).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'Xem ý nghĩa sao Tử Vi' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Lời luận' })).not.toBeInTheDocument();
+  assertPalaceUnavailable();
+});
+
+it('renders synthetic authorized paragraphs only as general knowledge and restores focus and selection on Escape', async () => {
+  transport(released());
+  const user = userEvent.setup();
+  render(<Detail />);
+  const action = await openKnowledge(user);
+  const general = await screen.findByRole('region', { name: 'Ý nghĩa tổng quan' });
+  for (const paragraph of paragraphs) expect(await within(general).findByText(paragraph)).toBeVisible();
+  assertPalaceUnavailable();
+  await user.keyboard('{Escape}');
+  expect(action).toHaveFocus();
+  expect(action).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.getByRole('button', { name: 'Tử Vi', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.queryByText(paragraphs[0])).not.toBeInTheDocument();
+  expect(screen.getByText('Địa chi')).toBeVisible();
+  assertPalaceUnavailable();
+});
+
+it.each([
+  ['withheld', { state: 'withheld', audience: 'public' }, 'Ý nghĩa tổng quan của sao này chưa được phát hành.'],
+  ['missing approval', undefined, 'Thông tin sao hiện chưa khả dụng.'],
+  ['private approval', { state: 'released', audience: 'internal' }, 'Thông tin sao hiện chưa khả dụng.']
+])('keeps %s content out of every palace region through the actual client', async (_, publication, message) => {
+  transport({ ...released(), publication, approved: true, releasePermission: true });
+  const user = userEvent.setup();
+  render(<Detail />);
+  await openKnowledge(user);
+  expect(await screen.findByText(message)).toBeVisible();
+  paragraphs.forEach(text => expect(document.body).not.toHaveTextContent(text));
+  expect(screen.getAllByText('Thổ').length).toBeGreaterThan(0);
+  assertPalaceUnavailable();
+  expect(fetch).toHaveBeenCalledTimes(1);
+});
