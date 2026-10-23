@@ -10,21 +10,30 @@ Worker A research packet for the sprint "Contextual Star Interpretation V1" ([pl
 
 ## Outcome
 
-- **168 cells.** 49 `SOURCE_SUPPORTED`, 76 `CONDITIONAL_SUPPORT`, 43 `SOURCE_CONFLICT`, 0 `INSUFFICIENT_EVIDENCE`, 0 `NOT_APPLICABLE`.
-  - If the hard disputes are set aside (`baseStatus`), the split is 64 supported and 104 conditional.
-  - No cell is insufficient, because Juan2 gives every main star an entry, or at least a co-host clause, in every palace section. That says nothing about quality: every palace-section clause rests on one Qing transcription, and no committed witness of the palace sections is independent of it.
+**Revision 2** (after the independent AI domain review F2; not a human approval):
+- Thiên Phủ × Phu Thê and Thiên Cơ × Phu Thê are now `CONDITIONAL_SUPPORT`: the first opens with 相生, an element-generation condition; the second has a garbled opening.
+- Thiên Lương × Mệnh has a conditional base: L340 is character text.
+- CSI-D-002 is re-pointed to L133/L316 against L138. Its cells are Tử Vi and Thiên Tướng × Mệnh; Phá Quân × Mệnh is no longer one of them.
+- CSI-D-003 is downgraded to a soft counter-condition, so Thất Sát × Mệnh is now `CONDITIONAL_SUPPORT`.
+- Thất Sát × Điền Trạch is `INSUFFICIENT_EVIDENCE`.
+- Every cell now carries `branchCoverage`.
+- Before: 49 S, 76 C, 43 X, 0 I. After: see below.
+
+- **168 cells.** 46 `SOURCE_SUPPORTED`, 78 `CONDITIONAL_SUPPORT`, 43 `SOURCE_CONFLICT`, 1 `INSUFFICIENT_EVIDENCE`, 0 `NOT_APPLICABLE`.
+  - If the hard disputes are set aside (`baseStatus`), the split is 61 supported and 106 conditional.
+  - Juan2 gives every main star an entry, or at least a co-host clause, in every palace section. So only Thất Sát × Điền Trạch is insufficient: it has no own entry and one readable co-host clause. Even that statement holds only at cell grain. In many cells the clauses address only some of the 12 branches the star can occupy (see "Branch coverage"), and every palace-section clause rests on one Qing transcription, with no independent committed witness of the palace sections.
 - **Policy-blocked: 42 cells** (Tử Tức, Tật Ách, Phụ Mẫu × 14): 28 conditional and 14 in conflict. None is `SOURCE_SUPPORTED`, because each section preamble conditions every clause. They are classified for completeness only and are never to be implemented (#131, #138).
-- **Not blocked: 126 cells.** 49 supported, 48 conditional, 29 in conflict.
-- **Mệnh is the most conflicted palace.** 10 of its 14 cells are `SOURCE_CONFLICT`. The Mệnh section has the most detail: per-branch lines with co-host stars and birth-stem grades. That detail is also where the intro, the branch lines and the verses contradict each other. Only 4 Mệnh cells have no hard dispute: Vũ Khúc (C), Thiên Đồng (S), Tham Lang (C), Thiên Tướng (S).
-- **Disputes: 71 in total.** 29 hard, 7 parse-dependent, 22 soft, 9 textual and 4 structural. Most hard disputes in the palace sections are reciprocal: the two co-host stars' own entries give contradictory outcomes for the same pair. Phá Quân is involved in 9 of the 29 hard disputes, and the Tử Phá pair alone in 7.
+- **Not blocked: 126 cells.** 46 supported, 50 conditional, 29 in conflict, 1 insufficient.
+- **Mệnh is the most conflicted palace.** 10 of its 14 cells are `SOURCE_CONFLICT`. The Mệnh section has the most detail: per-branch lines with co-host stars and birth-stem grades. That detail is also where the intro, the branch lines and the verses contradict each other. Only 4 Mệnh cells have no hard dispute: Vũ Khúc (C), Thiên Đồng (S), Tham Lang (C), Thất Sát (C).
+- **Disputes: 71 in total.** 28 hard, 7 parse-dependent, 23 soft, 9 textual and 4 structural. Most hard disputes in the palace sections are reciprocal: the two co-host stars' own entries give contradictory outcomes for the same pair. Phá Quân is involved in 8 of the 28 hard disputes, and the Tử Phá pair alone in 6.
 - **Brightness is the main practical blocker.** In 42 of the 126 non-blocked cells, the opening reading is keyed only to 廟旺 or 陷, with no branch. Brightness stays UNRESOLVED in the engine (decision v1-018). Every Quan Lộc opening is keyed to brightness, some also to auspicious stars, so no Quan Lộc cell has an unconditioned reading.
-- **Five cells have no own entry.** Thất Sát in Tài Bạch and in Điền Trạch, Tham Lang and Thiên Lương in Tật Ách, and Thiên Lương in Phúc Đức. They are `CONDITIONAL_SUPPORT` through co-host clauses in other stars' entries, and those clauses cover only some branches.
-- **Pilot.** Thiên Phủ is justified on evidence quality. Tử Vi is justified on density, but only with its Phá Quân and Thất Sát slices carried as conflicts. On quality alone, Thiên Đồng is a better second star than Tử Vi. See "Pilot assessment".
+- **Five cells have no own entry.** Thất Sát in Tài Bạch and in Điền Trạch, Tham Lang and Thiên Lương in Tật Ách, and Thiên Lương in Phúc Đức. Four are `CONDITIONAL_SUPPORT` through co-host clauses in other stars' entries, covering 4–6 of 12 branches. Thất Sát × Điền Trạch is `INSUFFICIENT_EVIDENCE`: one of its two co-host clauses (L770) is opaque.
+- **Pilot.** Thiên Phủ is justified on evidence quality. Tử Vi is justified on density, but only with its Phá Quân slices and the L138 verse carried as conflicts. On quality alone, Thiên Đồng is a better second star than Tử Vi. See "Pilot assessment".
 
 ## The 14 × 12 matrix
 
 Legend:
-- `S` = `SOURCE_SUPPORTED`, `C` = `CONDITIONAL_SUPPORT`.
+- `S` = `SOURCE_SUPPORTED`, `C` = `CONDITIONAL_SUPPORT`, `I` = `INSUFFICIENT_EVIDENCE`.
 - `X/S` and `X/C` = `SOURCE_CONFLICT`. The second letter is the `baseStatus`: the status the cell would have without its hard dispute.
 - Markers:
   - `n`: no own entry; co-host clauses only.
@@ -36,54 +45,72 @@ Legend:
 | Star | Mệnh | Huynh Đệ | Phu Thê | Tử Tức ⊘ | Tài Bạch | Tật Ách ⊘ | Thiên Di | Nô Bộc | Quan Lộc | Điền Trạch | Phúc Đức | Phụ Mẫu ⊘ |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Tử Vi | X/S k | X/S k | S | C b | S kw | X/C | C | S | C | X/S | X/S | X/C |
-| Thiên Cơ | X/C | C b | S | C b | S | C | S | C b | C kb | S k | X/S k | C b |
+| Thiên Cơ | X/C | C b | C | C b | S | C | S | C b | C kb | S k | X/S k | C b |
 | Thái Dương | X/S | C b | C b | X/C b | C b | C | S | X/C b | C wb | C b | S | X/C b |
 | Vũ Khúc | C | X/C b | S | X/C | S w | C | S w | X/C b | C | X/C | S | C |
 | Thiên Đồng | S | C b | S | C b | S | C b | S | S | C b | S | X/S k | C |
 | Liêm Trinh | X/S | C b | S | C | C | X/C | S | C b | C b | X/S | C | C |
-| Thiên Phủ | X/C k | S | S | C | S w | C | S | S | C b | S | S | C |
+| Thiên Phủ | X/C k | S | C | C | S w | C | S | S | C b | S | S | C |
 | Thái Âm | X/S | C b | C wb | C | C wb | C b | C b | C b | C b | C b | X/C b | C b |
 | Tham Lang | C | C b | S | X/C b | C wb | C n | C | S | C | X/C b | S | C b |
 | Cự Môn | X/S | C b | S | X/C b | S | C | S k | X/C b | C kb | C b | X/S k | C b |
-| Thiên Tướng | S | C b | S k | X/C | S | X/C | S | X/S | C b | X/C b | S | C b |
-| Thiên Lương | X/S | C b | S k | C b | S | C n | S kw | S k | C | C b | C nk | X/C b |
-| Thất Sát | X/C | S | S | C | C n | X/C | S | S | C b | C n | C b | C |
+| Thiên Tướng | X/S | C b | S k | X/C | S | X/C | S | X/S | C b | X/C b | S | C b |
+| Thiên Lương | X/C | C b | S k | C b | S | C n | S kw | S k | C | C b | C nk | X/C b |
+| Thất Sát | C | S | S | C | C n | X/C | S | S | C b | I n | C b | C |
 | Phá Quân | X/C | X/C b | S | C b | C k | X/C | S | C b | C wb | X/C | X/S | X/C |
 
 ## Counts
 
-| Palace | S | C | X | Total |
-| --- | ---: | ---: | ---: | ---: |
-| Mệnh | 2 | 2 | 10 | 14 |
-| Huynh Đệ | 2 | 9 | 3 | 14 |
-| Phu Thê | 12 | 2 | 0 | 14 |
-| Tử Tức ⊘ | 0 | 9 | 5 | 14 |
-| Tài Bạch | 8 | 6 | 0 | 14 |
-| Tật Ách ⊘ | 0 | 9 | 5 | 14 |
-| Thiên Di | 11 | 3 | 0 | 14 |
-| Nô Bộc | 6 | 4 | 4 | 14 |
-| Quan Lộc | 0 | 14 | 0 | 14 |
-| Điền Trạch | 3 | 5 | 6 | 14 |
-| Phúc Đức | 5 | 3 | 6 | 14 |
-| Phụ Mẫu ⊘ | 0 | 10 | 4 | 14 |
-| **All** | **49** | **76** | **43** | **168** |
+| Palace | S | C | X | I | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mệnh | 1 | 3 | 10 | 0 | 14 |
+| Huynh Đệ | 2 | 9 | 3 | 0 | 14 |
+| Phu Thê | 10 | 4 | 0 | 0 | 14 |
+| Tử Tức ⊘ | 0 | 9 | 5 | 0 | 14 |
+| Tài Bạch | 8 | 6 | 0 | 0 | 14 |
+| Tật Ách ⊘ | 0 | 9 | 5 | 0 | 14 |
+| Thiên Di | 11 | 3 | 0 | 0 | 14 |
+| Nô Bộc | 6 | 4 | 4 | 0 | 14 |
+| Quan Lộc | 0 | 14 | 0 | 0 | 14 |
+| Điền Trạch | 3 | 4 | 6 | 1 | 14 |
+| Phúc Đức | 5 | 3 | 6 | 0 | 14 |
+| Phụ Mẫu ⊘ | 0 | 10 | 4 | 0 | 14 |
+| **All** | **46** | **78** | **43** | **1** | **168** |
 
 | Star | S | C | X | Hard disputes (non-blocked cells) | Score sum (9 non-blocked cells) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Tử Vi | 3 | 3 | 6 | 6 | 48 |
-| Thiên Cơ | 4 | 6 | 2 | 2 | 42 |
+| Tử Vi | 3 | 3 | 6 | 5 | 48 |
+| Thiên Cơ | 3 | 7 | 2 | 2 | 39 |
 | Thái Dương | 2 | 6 | 4 | 3 | 32 |
 | Vũ Khúc | 4 | 4 | 4 | 3 | 44 |
 | Thiên Đồng | 6 | 5 | 1 | 1 | 52 |
 | Liêm Trinh | 2 | 7 | 3 | 2 | 38 |
-| Thiên Phủ | 7 | 4 | 1 | 1 | 52 |
+| Thiên Phủ | 6 | 5 | 1 | 1 | 49 |
 | Thái Âm | 0 | 10 | 2 | 4 | 27 |
 | Tham Lang | 3 | 7 | 2 | 1 | 39 |
 | Cự Môn | 3 | 5 | 4 | 3 | 38 |
-| Thiên Tướng | 5 | 3 | 4 | 2 | 45 |
-| Thiên Lương | 4 | 6 | 2 | 1 | 47 |
-| Thất Sát | 4 | 6 | 2 | 1 | 38 |
-| Phá Quân | 2 | 4 | 6 | 7 | 31 |
+| Thiên Tướng | 4 | 3 | 5 | 3 | 43 |
+| Thiên Lương | 4 | 6 | 2 | 1 | 44 |
+| Thất Sát | 4 | 6 | 1 | 0 | 40 |
+| Phá Quân | 2 | 4 | 6 | 6 | 31 |
+
+## Branch coverage
+
+A star can sit in a palace at any of the 12 branches, and the branch fixes its co-hosts. Each cell's `branchCoverage` counts the branches for which the cell has a usable reading. There are two counts:
+- **`primary`.** Readings that need only the host configuration: an unconditioned base clause (all 12 branches), a co-host clause, a branch clause or a solo clause.
+- **`anyExecutable`.** This also counts readings that need a malefic, auspicious, stem, Tứ Hóa or trine condition. Malefic-only tails apply at every branch, so this count overstates; `primary` is the meaningful one.
+
+Clauses keyed to brightness, preamble-only clauses, clauses with an undefined auspicious set and Mệnh branch-line headers never count. A clause with no detected kind counts as a continuation of the clause before it.
+
+| Branches covered (non-blocked cells) | 12 | 7–11 | 4–6 | 1–3 | 0 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `primary` | 63 | 16 | 43 | 4 | 0 |
+| `anyExecutable` | 117 | 0 | 8 | 1 | 0 |
+
+- **Most supported cells cover all 12 branches**, because their base clause is unconditioned. Of the 126 non-blocked cells, 63 have full `primary` coverage.
+- **Conditional cells mostly cover only the branches of their co-host clauses**, usually 4–6. Example: a Thái Âm palace entry keyed to 入廟/陷 covers only the six branches where Thái Âm has a co-host named in the section.
+- **20 cells cover 4 or fewer branches:** Thái Dương × Điền Trạch (2); Thái Dương × Huynh Đệ (2); Thái Dương × Phu Thê (2); Thiên Phủ × Phu Thê (2); Cự Môn × Huynh Đệ (4); Cự Môn × Nô Bộc (4); Thái Âm × Điền Trạch (4); Thái Dương × Nô Bộc (4); Thái Dương × Quan Lộc (4); Thái Dương × Tài Bạch (4); Tham Lang × Huynh Đệ (4); Tham Lang × Tài Bạch (4); Thất Sát × Điền Trạch (4); Thất Sát × Quan Lộc (4); Thất Sát × Tài Bạch (4); Thiên Cơ × Nô Bộc (4); Thiên Lương × Điền Trạch (4); Thiên Lương × Huynh Đệ (4); Thiên Lương × Quan Lộc (4); Thiên Phủ × Quan Lộc (4).
+- Branch coverage is a structural count. It says nothing about how often a branch occurs in charts.
 
 ## Hard disputes
 
@@ -92,8 +119,7 @@ Each hard dispute puts every cell it names into `SOURCE_CONFLICT`. Locators are 
 | Id | Kind | Cells | Lines | Summary |
 | --- | --- | --- | --- | --- |
 | CSI-D-001 | internal_clause_contradiction | Tử Vi × Mệnh; Phá Quân × Mệnh | J2 L127, J2 L134, J2 L372 | Tử Vi with Phá Quân in Mệnh: the Tử Vi intro reads a petty-clerk grade, while the Sửu/Mùi branch lines of both entries give the wealth-and-office grade (財官格) for listed stems. |
-| CSI-D-002 | internal_clause_contradiction | Tử Vi × Mệnh; Phá Quân × Mệnh | J2 L138, J2 L367 | Tử Vi at Thìn/Tuất facing Phá Quân: the Tử Vi verse reads rich but not noble; the Phá Quân intro reads Bính/Mậu-born with Tử Vi in or opposite the palace as rich and noble. |
-| CSI-D-003 | internal_clause_contradiction | Tử Vi × Mệnh; Thất Sát × Mệnh | J2 L139, J2 L132, J2 L355 | Tử Vi with Thất Sát (Tỵ/Hợi): the Tử Vi counter-condition verse reads mostly not noble; both branch lines give 財官格 for listed stems (Ất/Mậu; Bính/Mậu/Nhâm). |
+| CSI-D-002 | internal_clause_contradiction | Tử Vi × Mệnh; Thiên Tướng × Mệnh | J2 L133, J2 L316, J2 L138 | Tử Tướng in Mệnh at Thìn/Tuất (Phá Quân always opposite): both branch lines give 財官格 (the Tử Vi line for Ất/Kỷ/Giáp/Canh/Quý-born, the Thiên Tướng line without stems); the Tử Vi verse reads Tử Vi at Thìn/Tuất meeting Phá Quân as rich but not noble. Revision 2: re-pointed from L138 vs L367 (L367 concerns a Phá Quân Mệnh host, so no chart is covered by both lines; review F2 MATRIX-2). pha_quan:menh removed; thien_tuong:menh added because L316 is its own branch line. |
 | CSI-D-006 | stem_grade_contradiction | Thiên Cơ × Mệnh; Cự Môn × Mệnh | J2 L149, J2 L295 | Cơ Cự at Mão/Dậu, Mậu-born: the Thiên Cơ line gives 財官格, the Cự Môn line gives ups and downs (成敗). |
 | CSI-D-008 | stem_grade_contradiction | Thái Dương × Mệnh | J2 L164, J2 L166 | Thái Dương at Mão, Canh-born: the intro calls it the first bright seat; the branch line gives Giáp/Canh-born as stuck (困). |
 | CSI-D-009 | internal_clause_contradiction | Thái Dương × Mệnh; Thái Âm × Mệnh | J2 L170, J2 L173 | Nhật Nguyệt at Sửu/Mùi: the branch line gives 財官格 with auspicious stars; the verse says that without a transformation in the trine even auspicious stars do not make it fine. |
@@ -167,31 +193,33 @@ The corroboration is at formation level only. Juan3 is the same work and the sam
 
 ## Pilot assessment: Tử Vi and Thiên Phủ
 
-**Thiên Phủ: justified.** It has the cleanest row in the matrix. Score sum 52, tied first with Thiên Đồng.
-- 7 of its 9 non-blocked cells are `SOURCE_SUPPORTED`: Huynh Đệ, Phu Thê, Tài Bạch, Thiên Di, Nô Bộc, Điền Trạch and Phúc Đức. Quan Lộc is brightness-only.
-- Its one hard dispute (CSI-D-011) is a single slice of the Mệnh cell: Thìn with Liêm Trinh, Giáp/Canh-born. The rest of the cell is unaffected; it has 23 executable slices in all.
+**Thiên Phủ: justified.** It has the cleanest row in the matrix. Score sum 49 (rank 2).
+- 6 of its 9 non-blocked cells are `SOURCE_SUPPORTED`: Huynh Đệ, Tài Bạch, Thiên Di, Nô Bộc, Điền Trạch and Phúc Đức.
+- Phu Thê and Quan Lộc are conditional. Phu Thê opens with 相生, an element-generation condition (revision 2, as Worker B's `thien_phu-phu_the-01`); Quan Lộc is brightness-only.
+- Its one hard dispute (CSI-D-011) is a single slice of the Mệnh cell: Thìn with Liêm Trinh, Giáp/Canh-born. The rest of that cell is unaffected.
 - Tài Bạch is corroborated three times: J3 L257, L281 and L561, each with a Ming W1 line (W1-D L29, L61; W1-H L61).
 - Caveats:
   - the Mệnh cell has no unconditioned verse, so every Mệnh reading needs a branch, stem or co-host condition;
   - the Tử Phủ stem sets disagree between the two entries (CSI-D-005);
-  - the Nhâm row of the Tứ Hóa tables is school-variant for Thiên Phủ (Khoa in the Qing and Ming verses, Tả Phù in the runtime table).
+  - the Nhâm Khoa position is school-variant for Thiên Phủ: Thiên Phủ in the Qing WS2 and Ming W1 verses, Tả Phù in Tân Biên, iztro and the runtime table.
 
 **Tử Vi: justified on density, not on clean evidence.**
 - Strengths: it has the most existing coverage (3 withheld claims, including 2 in Tài Bạch), the top-ranked cell (Tử Vi × Tài Bạch, score 9, four Juan3/W1 corroborations) and a Mệnh base verse.
-- Weakness: only 3 of its 9 non-blocked cells are `SOURCE_SUPPORTED`, and 4 are in conflict through 6 hard disputes, the second-highest count after Phá Quân:
+- Weakness: only 3 of its 9 non-blocked cells are `SOURCE_SUPPORTED`. 4 are in conflict (Mệnh, Huynh Đệ, Điền Trạch and Phúc Đức) through 5 hard disputes:
   - the Tử Phá pair contradicts itself in Mệnh, Huynh Đệ, Điền Trạch and Phúc Đức (and in the blocked Tật Ách and Phụ Mẫu);
-  - Tử Sát contradicts itself in Mệnh;
+  - Tử Tướng at Thìn/Tuất contradicts the L138 verse in Mệnh (CSI-D-002);
+  - Tử Sát in Mệnh is a counter-condition (CSI-D-003, soft), handled fail-closed;
   - Thiên Di and Quan Lộc have no unconditioned opening (the Thiên Di entry starts with Tả/Hữu).
 - Tử Vi is a sound pilot only on two conditions:
-  - the Tử Phá and Tử Sát slices are carried as `SOURCE_CONFLICT`, or as a mutual-exclusion group with explicit precedence, rather than encoded as readings;
-  - the pilot is scoped to Tài Bạch, Nô Bộc, Phu Thê and the Mệnh slices without Phá Quân or Thất Sát.
+  - the Tử Phá slices and the L138 verse are carried as `SOURCE_CONFLICT`, or as a mutual-exclusion group with explicit precedence, rather than encoded as readings;
+  - the pilot is scoped to Tài Bạch, Nô Bộc, Phu Thê and the Mệnh slices without Phá Quân.
 - Read that way, its conflicts are useful test material for the resolver's conflict reporting.
 
 **Better on evidence quality: Thiên Đồng.**
-- Score sum 52; 6 of its 9 non-blocked cells are supported; one hard dispute (Đồng Cự in Phúc Đức, already recorded in the withheld Đồng Lương claim as `dong_cu_tension_not_adjudicated`).
-- Its Mệnh cell is `SOURCE_SUPPORTED` with no hard dispute. Only Thiên Tướng shares that.
+- Score sum 52 (rank 1); 6 of its 9 non-blocked cells are supported; one hard dispute (Đồng Cự in Phúc Đức, already recorded in the withheld Đồng Lương claim as `dong_cu_tension_not_adjudicated`).
+- Its Mệnh cell is `SOURCE_SUPPORTED`. It is the only Mệnh cell that is supported with no hard dispute; Thiên Tướng lost that position in revision 2 through CSI-D-002.
 - Weaknesses: it has no Juan3/W1 corroboration, Quan Lộc is brightness-only, and its Canh Tứ Hóa row is school-variant (Kỵ in the runtime and Qing tables, Khoa in the Ming verse).
-- Thiên Lương ranks fourth and touches 4 existing claims, which makes it the best regression star.
+- Thiên Lương ranks 5 and touches 4 existing claims, which makes it the best regression star.
 - Phá Quân, Thái Âm and Thái Dương are the weakest pilots: the most conflicts, and the most brightness-only openings.
 
 **Recommendation.** Keep Thiên Phủ. Either keep Tử Vi under the scope above, or swap it for Thiên Đồng if the resolver cannot yet report mutual-exclusion conflicts. Whichever is chosen:
@@ -207,15 +235,15 @@ The corroboration is at formation level only. Juan3 is the same work and the sam
 | Brightness: idle-seat overlay (L57–L60) | 8 stars | 9 soft tensions with favourable branch grades (for example, Tham Lang and Thất Sát idle at Thìn but 入廟 on their branch lines). |
 | Tứ Hóa: source clauses | 39 | 30 in Mệnh, 9 in palace sections. 權祿 and 化吉 are ambiguous; the parse is recorded for each. |
 | Tứ Hóa: Hóa Kỵ essay exceptions (L546) | 7 | Scope is Mệnh or Thân only. The Thiên Đồng (Tuất) exception presupposes the Qing table: under the Ming W1 Canh row, Thiên Đồng never carries Kỵ. |
-| Tứ Hóa: school-variant stems | 3 stems, 4 positions | Canh Khoa and Kỵ (Ming W1 only); Nhâm Khoa (Qing and Ming verses vs runtime/T1); Tân Quyền (T1 only). Six main stars are affected: Thiên Đồng, Thái Âm, Thiên Tướng, Thái Dương, Thiên Lương and Thiên Phủ. TU_VI_SCHOOL_VARIANTS.md lists none of these; this is a gap. |
+| Tứ Hóa: school-variant stems | 3 stems, 4 positions | Canh Khoa and Kỵ (Ming W1 only, AI transcription, HW-01); Nhâm Khoa (Thiên Phủ in the Qing WS2 and Ming W1 verses; Tả Phù in Tân Biên, iztro and runtime); Tân Quyền (Tân Biên only; probable text-layer typo, page image unchecked, HW-09). Six main stars are affected: Thiên Đồng, Thái Âm, Thiên Tướng, Thái Dương, Thiên Lương and Thiên Phủ. Revision 2 adds them to [TU_VI_SCHOOL_VARIANTS.md](../../../tuvi/TU_VI_SCHOOL_VARIANTS.md). |
 | Birth-stem grades | 126 | 88 from branch lines and 38 from intro and verse clauses. All are in Mệnh; no palace section has a birth-stem grade for a main star. Valence: positive 92, mixed 7, negative 21, neutral 5, unstated 1. Each stem carries its Tứ Hóa alignment as an observation only. |
 | Birth-year branch or birthplace direction | 6 | For example 西北/東南 and 午戌 birth. No engine operand. |
-| Co-host pairs (pair × palace) | 263 | hard_contradiction 23, soft_divergence 20, compatible_on_reading 108, one_sided 103, parse_dependent 3, structurally_impossible 6. |
+| Co-host pairs (pair × palace) | 263 | hard_contradiction 23, soft_divergence 21, compatible_on_reading 107, one_sided 103, parse_dependent 3, structurally_impossible 6. |
 | Malefic counter-conditions | 263 | adverse_or_limiting 220, absence_required_or_mitigated 33, favourable_with_malefic 10. 199 are outside the blocked palaces. 殺 and 兇殺 are undefined sets, and the Không/Kiếp aliases are not implemented. |
 | Tam hợp / opposite | 79 clauses + 6 formations | Includes 府相朝垣 (J3 L277 / W1-D L56), 日月夾財 and the Tử Vi–Phá Quân facing at Thìn/Tuất. |
 
 Two qualifier findings matter for the resolver design:
-1. **The Tứ Hóa leaf cannot rely on the variant document.** TU_VI_SCHOOL_VARIANTS.md records no stem disagreement. Against the runtime table and the Qing verse, only Nhâm Khoa differs. Adding the Ming verse adds Canh, and adding Tân Biên adds Tân. Which tables are registered decides which stems return `TU_HOA_SCHOOL_VARIANT`.
+1. **Every attested Tứ Hóa disagreement is UNRESOLVED.** The `tu_hoa` leaf registers five tables: the runtime table, Ming W1, Qing WS2, Tân Biên and iztro (see [tu-hoa-school-tables.v1.json](../../../../backend/src/knowledge/semantics/profiles/tu-hoa-school-tables.v1.json)). All four disagreeing positions (Canh Khoa, Canh Kỵ, Tân Quyền and Nhâm Khoa) therefore return `TU_HOA_SCHOOL_VARIANT`. Against the runtime table and the Qing verse alone, only Nhâm Khoa would differ. TU_VI_SCHOOL_VARIANTS.md now lists all four (revision 2).
 2. **Birth-stem grades are not Tứ Hóa conditions.** Only some favourable stem lists coincide with the star's own Lộc, Quyền or Khoa. Others follow Lộc Tồn, Kình/Đà or Khôi/Việt placement, or nothing stated. Rewriting a stem grade as a `tu_hoa` condition would invent a rule. It must stay a `birth_stem` qualifier.
 
 ## Method
@@ -252,7 +280,9 @@ Two qualifier findings matter for the resolver design:
 
 ## Evidence receipt
 
-- Worker A, classical source research. Model `claude-opus-5-5` (self-reported). Branch `claude/csi-matrix`, cut from `origin/claude/contextual-star-v1` at `6f9e4eb`.
+- Worker A, classical source research. Model `claude-opus-5-5` (self-reported).
+- Revision 1: branch `claude/csi-matrix` at `688293e`, cut from `origin/claude/contextual-star-v1` at `6f9e4eb`.
+- Revision 2 (review F2 fixes): branch `claude/csi-matrix-fix`, cut at `8697794`.
 - The three files were produced by a scratch generator, which is not committed because this packet takes no code. The generator reads only committed files. It recomputes every locator hash and rejects any Han run longer than 4 characters.
 - No file under an existing research packet was edited.
 - Nothing was downloaded, and no network access was used.
