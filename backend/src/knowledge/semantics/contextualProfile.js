@@ -17,7 +17,7 @@ import { evaluateSemanticCondition } from './condition.js';
 import { CONTEXTUAL_LEAF_VALIDATORS, SCHOOL_TABLES_SCHEMA, makeLeafContext } from './contextualLeaves.js';
 
 const { snapshot, exactKeys, isStr, treeProblems, locatorProblems, sensitivityProblems, validateProfileWith, evaluateCandidateEntry,
-    MAX_LOCATORS, CONFIDENCE, UNRESOLVED_BEHAVIOUR, BOARD_VERDICTS, NEVER_ENABLED_VERDICTS } = CANDIDATE_CORE;
+    DEFAULT_BOUNDS, MAX_LOCATORS, CONFIDENCE, UNRESOLVED_BEHAVIOUR, BOARD_VERDICTS, NEVER_ENABLED_VERDICTS } = CANDIDATE_CORE;
 
 /** The shared core, and the domain candidate profile as a candidate source of the resolver (committed, validated, frozen). */
 export { CANDIDATE_CORE };
@@ -28,12 +28,25 @@ export const CONTEXTUAL_PROFILE_VERSION = 'v1';
 export const CONTEXTUAL_STATUS = 'PROVISIONAL_INTERNAL_CONTEXTUAL';
 export const VALENCES = Object.freeze(['FAVOURABLE', 'UNFAVOURABLE', 'MIXED', 'NEUTRAL']);
 export const QUALIFIER_NAMES = Object.freeze(['brightness', 'tu_hoa', 'birth_stem', 'coHost', 'malefic']);
+/** The six sát tinh plus Hóa Kỵ: the malefic stars a malefic qualifier, exclusion or condition names. */
+export const MALEFIC_STARS = Object.freeze(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'hoa_ky']);
 /** ENCODED: the source states it and the trees encode it. BLOCKED: stated, but the operand cannot be evaluated (brightness,
  *  a tu_hoa placeholder). DISPUTED: sources disagree. NOT_STATED: the cited sources do not state it. NOT_APPLICABLE. */
 export const QUALIFIER_STATUSES = Object.freeze(['ENCODED', 'BLOCKED', 'DISPUTED', 'NOT_STATED', 'NOT_APPLICABLE']);
 export const DISPUTE_CODES = Object.freeze(['SOURCE_CONFLICT', 'SCHOOL_VARIANT', 'READING_DISPUTE', 'TRANSCRIPTION_UNCERTAIN']);
+/**
+ * Bounds of the contextual kind only (L_CONTEXTUAL_RESOLVER.md §3.1): the pilot profile holds 99 entries and about
+ * 16,100 data nodes, over the domain bounds (64 / 8,192, unchanged). The committed profile is generated from the
+ * sha-pinned pilot specs (generatedFrom) and checked byte for byte; it is not caller input. The per-tree bounds
+ * (contract LIMITS: 64 nodes, depth 8, 8 children) are unchanged.
+ */
+export const CONTEXTUAL_BOUNDS = Object.freeze({ entries: 160, nodes: 24576 });
+/** Where boardVerdict and confidence come from: an AI proposal, never a board ruling (L_CONTEXTUAL_RESOLVER.md §3). */
+export const VERDICT_PROVENANCE_SOURCE = 'AI_PROPOSAL';
 
-const PROFILE_KEYS = ['profileId', 'version', 'status', 'authority', 'researchRef', 'schoolTablesRef', 'retiredEntryIds', 'entries'];
+const PROFILE_KEYS = ['profileId', 'version', 'status', 'authority', 'researchRef', 'schoolTablesRef', 'generatedFrom', 'verdictProvenance', 'retiredEntryIds', 'entries'];
+const GENERATED_FROM_KEYS = ['specs', 'specsLfSha256', 'generator'];
+const VERDICT_PROVENANCE_KEYS = ['boardVerdict', 'confidence', 'proposedBy', 'boardRuling', 'note'];
 const ENTRY_KEYS = ['entryId', 'starId', 'palaceRole', 'scope', 'valence', 'locators', 'sourceEdition', 'sourceProfile', 'schoolProfile', 'confidence', 'boardVerdict',
     'sensitivity', 'condition', 'exclusion', 'qualifiers', 'mutualExclusionGroup', 'precedence', 'disputes', 'editorialRef', 'unresolvedBehaviour', 'rollback', 'enabled'];
 const ENTRY_ID = /^CSI-v1-([a-z][a-z0-9_]{1,47})-([a-z][a-z0-9_]{1,47})-(\d{2})$/;
@@ -45,6 +58,7 @@ const DOMAIN_ID = /^DE-P\d-\d{2}$/;
 const CLAIM_IDS = new Set(interpretationClaims.claims.map((c) => c.claimId));
 const BRIGHTNESS_OPS = (n) => n.op === 'brightness' || (n.op === 'unresolved' && n.operand === 'brightness');
 const TU_HOA_OPS = (n) => n.op === 'tu_hoa' || (n.op === 'unresolved' && n.operand === 'tu_hoa');
+const namesMalefic = (n) => MALEFIC_STARS.includes(n.starId) || (Array.isArray(n.starIds) && n.starIds.some((id) => MALEFIC_STARS.includes(id)));
 
 /** Every node of a tree (validated input only), with whether it sits under a `not`. */
 export function treeNodes(root) {
@@ -93,7 +107,11 @@ function qualifierProblems(q, e, at) {
     if (has((n) => n.op === 'unresolved' && n.operand === 'tu_hoa') && !['BLOCKED', 'DISPUTED'].includes(q.tu_hoa.status)) out.push(`${at}.tu_hoa: a tu_hoa placeholder requires status BLOCKED or DISPUTED`);
     if (has((n) => n.op === 'birth_stem') !== (q.birth_stem.status === 'ENCODED')) out.push(`${at}.birth_stem: status ENCODED if and only if a birth_stem leaf is present`);
     if (q.coHost.status === 'ENCODED' && !has((n) => (n.op === 'host_stars' || n.op === 'same_palace') && n.target === e.palaceRole)) out.push(`${at}.coHost: ENCODED requires a host_stars or same_palace leaf on the palace`);
-    if (q.malefic.status === 'ENCODED' && e.exclusion === null) out.push(`${at}.malefic: ENCODED requires an exclusion`);
+    // A malefic is encoded either as a counter-condition (an exclusion) or as the condition itself (an unfavourable
+    // reading whose clause IS the malefic case, e.g. Thiên Phủ with Địa Kiếp): a positive condition leaf naming one.
+    if (q.malefic.status === 'ENCODED' && e.exclusion === null && !treeNodes(e.condition).some(({ node, negated }) => !negated && namesMalefic(node))) {
+        out.push(`${at}.malefic: ENCODED requires an exclusion, or a condition that names a malefic star positively`);
+    }
     if (!has(TU_HOA_OPS) && q.tu_hoa.status === 'BLOCKED') out.push(`${at}.tu_hoa: BLOCKED requires a tu_hoa placeholder or leaf`);
     return out;
 }
@@ -152,11 +170,28 @@ function entryProblems(e, i, seen, retired, profile) {
     return out;
 }
 
+function contextualProfileProblems(p) {
+    const out = [];
+    if (p.schoolTablesRef !== SCHOOL_TABLES_SCHEMA) out.push(`schoolTablesRef must be ${SCHOOL_TABLES_SCHEMA}`);
+    const g = p.generatedFrom;
+    if (!exactKeys(g, GENERATED_FROM_KEYS) || typeof g.specs !== 'string' || !/^docs\/knowledge\/[A-Za-z0-9._\/-]+\.json$/.test(g.specs) || g.specs.split('/').includes('..')
+        || typeof g.specsLfSha256 !== 'string' || !/^[0-9a-f]{64}$/.test(g.specsLfSha256) || typeof g.generator !== 'string' || !/^backend\/scripts\/[A-Za-z0-9._-]+\.mjs$/.test(g.generator)) {
+        out.push('generatedFrom must be {specs under docs/knowledge, specsLfSha256, generator under backend/scripts}');
+    }
+    // boardVerdict and confidence are proposals: the profile must say so, and must record that no board ruling exists.
+    const v = p.verdictProvenance;
+    if (!exactKeys(v, VERDICT_PROVENANCE_KEYS) || v.boardVerdict !== VERDICT_PROVENANCE_SOURCE || v.confidence !== VERDICT_PROVENANCE_SOURCE || !isStr(v.proposedBy)
+        || v.boardRuling !== null || !isStr(v.note) || !/not a board ruling/i.test(v.note)) {
+        out.push(`verdictProvenance must be {boardVerdict: ${VERDICT_PROVENANCE_SOURCE}, confidence: ${VERDICT_PROVENANCE_SOURCE}, proposedBy, boardRuling: null, note stating it is not a board ruling}`);
+    }
+    return out;
+}
+
 const CONTEXTUAL_KIND = Object.freeze({
     profileKeys: PROFILE_KEYS, profileId: CONTEXTUAL_PROFILE_ID, version: CONTEXTUAL_PROFILE_VERSION, status: CONTEXTUAL_STATUS, noun: 'contextual',
-    entryId: ENTRY_ID, entryIdLabel: 'CSI-v1-<star>-<palace>-<nn>', entryProblems,
-    profileProblems: (p) => (p.schoolTablesRef === SCHOOL_TABLES_SCHEMA ? [] : [`schoolTablesRef must be ${SCHOOL_TABLES_SCHEMA}`])
+    entryId: ENTRY_ID, entryIdLabel: 'CSI-v1-<star>-<palace>-<nn>', entryProblems, bounds: CONTEXTUAL_BOUNDS, profileProblems: contextualProfileProblems
 });
+if (DEFAULT_BOUNDS.entries > CONTEXTUAL_BOUNDS.entries || DEFAULT_BOUNDS.nodes > CONTEXTUAL_BOUNDS.nodes) throw new Error('contextual bounds must not be below the domain bounds');
 
 /** Whole-profile, fail-closed validation. Returns { ok, errors, profile } (profile deep-frozen, null when invalid). */
 export function validateContextualProfile(raw) {
@@ -177,7 +212,7 @@ export const DEFAULT_CONTEXTUAL_PROFILE = assertCommittedContextualProfile(commi
 /** Plain copy in which exactly the listed entries are enabled; REJECTED / ABSTAIN entries never are. */
 export function withEnabledContextualEntries(profile, entryIds) {
     const ids = new Set(entryIds);
-    const copy = snapshot(profile);
+    const copy = snapshot(profile, CONTEXTUAL_BOUNDS.nodes);
     for (const e of copy.entries) e.enabled = ids.has(e.entryId) && !NEVER_ENABLED_VERDICTS.includes(e.boardVerdict);
     return copy;
 }

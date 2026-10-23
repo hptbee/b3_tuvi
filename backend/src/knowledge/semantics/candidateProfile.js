@@ -48,6 +48,8 @@ const DECISION_CONDITIONS = ['CONDITIONAL_ON_BOARD_RATIFICATION'];
 const HEX64 = /^[0-9a-f]{64}$/;
 const AUTHORITY_MARKER = 'PROVISIONAL INTERNAL';
 const MAX_ENTRIES = 64;
+/** Profile bounds of the domain kind (and the default of any kind that names none): entries and snapshot data nodes. */
+const DEFAULT_BOUNDS = Object.freeze({ entries: MAX_ENTRIES, nodes: 8192 });
 const MAX_LOCATORS = 32;
 const MAX_TEXT = 1024;
 const MATCH = 'MATCH';
@@ -71,8 +73,8 @@ function ownValue(obj, key) {
 }
 
 /** Bounded plain-data copy through the shared snapshot (rejects accessors, Proxies, symbols, holes, cycles, prototype keys). Throws. */
-function snapshot(value) {
-    const r = snapshotData(value, { nodes: 8192, depth: 24, string: 4096 });
+function snapshot(value, nodes = DEFAULT_BOUNDS.nodes) {
+    const r = snapshotData(value, { nodes, depth: 24, string: 4096 });
     if (!r.ok) throw new Error('invalid');
     return r.value;
 }
@@ -196,11 +198,14 @@ export function validateCandidateProfile(raw) {
  * Shared core: whole-profile, fail-closed validation of one profile kind. A kind names its profile keys, identity,
  * status, entry-id pattern and an entry validator `entryProblems(entry, index, seen, retired, profile)`; everything
  * else (bounded snapshot, authority wording, retired ids, entry bound, deep freeze) is common. Extra profile keys
- * beyond the common seven are checked by the kind's optional `profileProblems(profile)`.
+ * beyond the common seven are checked by the kind's optional `profileProblems(profile)`. A kind may name its own
+ * `bounds` { entries, nodes }; without it the domain bounds (64 entries, 8,192 data nodes) apply. The per-tree bounds
+ * (contract LIMITS) are the same for every kind.
  */
 function validateProfileWith(kind, raw) {
+    const bounds = kind.bounds ?? DEFAULT_BOUNDS;
     let p;
-    try { p = snapshot(raw); } catch { return { ok: false, errors: ['profile must be bounded plain data (no accessors, Proxies, holes, symbols or cycles)'], profile: null }; }
+    try { p = snapshot(raw, bounds.nodes); } catch { return { ok: false, errors: ['profile must be bounded plain data (no accessors, Proxies, holes, symbols or cycles)'], profile: null }; }
     if (!exactKeys(p, kind.profileKeys)) return { ok: false, errors: [`profile keys must be exactly ${kind.profileKeys.join(',')}`], profile: null };
     const errors = [];
     if (p.profileId !== kind.profileId) errors.push(`profileId must be ${kind.profileId}`);
@@ -212,10 +217,10 @@ function validateProfileWith(kind, raw) {
     if (!isStr(p.researchRef)) errors.push('researchRef required');
     if (kind.profileProblems) errors.push(...kind.profileProblems(p));
     const retired = new Set();
-    if (!Array.isArray(p.retiredEntryIds) || p.retiredEntryIds.length > MAX_ENTRIES || !p.retiredEntryIds.every((id) => typeof id === 'string' && kind.entryId.test(id)) || new Set(p.retiredEntryIds).size !== p.retiredEntryIds.length) {
+    if (!Array.isArray(p.retiredEntryIds) || p.retiredEntryIds.length > bounds.entries || !p.retiredEntryIds.every((id) => typeof id === 'string' && kind.entryId.test(id)) || new Set(p.retiredEntryIds).size !== p.retiredEntryIds.length) {
         errors.push(`retiredEntryIds must be a unique list of ${kind.entryIdLabel} ids`);
     } else p.retiredEntryIds.forEach((id) => retired.add(id));
-    if (!Array.isArray(p.entries) || p.entries.length > MAX_ENTRIES) errors.push(`entries must be an array of 0..${MAX_ENTRIES}`);
+    if (!Array.isArray(p.entries) || p.entries.length > bounds.entries) errors.push(`entries must be an array of 0..${bounds.entries}`);
     else {
         const seen = new Set();
         p.entries.forEach((e, i) => errors.push(...kind.entryProblems(e, i, seen, retired, p)));
@@ -308,7 +313,7 @@ function chartFactsReader(normalizedChart) {
 export const CANDIDATE_CORE = Object.freeze({
     snapshot, deepFreeze, ownValue, exactKeys, isStr, sortedUnique,
     treeProblems, locatorProblems, sensitivityProblems, validateProfileWith, evaluateCandidateEntry, chartFactsReader,
-    UNREADABLE, MAX_ENTRIES, MAX_LOCATORS, CONFIDENCE, AUTHORITY_MARKER, UNRESOLVED_BEHAVIOUR, BOARD_VERDICTS, NEVER_ENABLED_VERDICTS
+    UNREADABLE, MAX_ENTRIES, DEFAULT_BOUNDS, MAX_LOCATORS, CONFIDENCE, AUTHORITY_MARKER, UNRESOLVED_BEHAVIOUR, BOARD_VERDICTS, NEVER_ENABLED_VERDICTS
 });
 
 /**

@@ -1,24 +1,34 @@
 // Contextual star resolver and profile b3-contextual-stars/v1 (internal, not wired). Spec:
-// docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md. Contextual entries here are SYNTHETIC; the committed
-// profile holds no entry until the pilot specs land. Every result is engineering evidence and every candidate is WITHHELD.
+// docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md. The first part uses SYNTHETIC entries through replacement
+// profiles; the last part ("real profile") runs the committed pilot profile (99 disabled entries generated from
+// PILOT_SPECS.json). Every result is engineering evidence and every candidate is WITHHELD.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { interpretChart } from '../src/interpretation/pipeline.js';
 import { DEFAULT_CANDIDATE_PROFILE, evaluateDomainCandidates, validateCandidateProfile, withEnabledEntries } from '../src/knowledge/semantics/candidateProfile.js';
 import {
-    CONTEXTUAL_STATUS, DEFAULT_CONTEXTUAL_PROFILE, assertCommittedContextualProfile, validateContextualProfile, withEnabledContextualEntries
+    CANDIDATE_CORE, CONTEXTUAL_BOUNDS, CONTEXTUAL_STATUS, DEFAULT_CONTEXTUAL_PROFILE, assertCommittedContextualProfile, validateContextualProfile, withEnabledContextualEntries
 } from '../src/knowledge/semantics/contextualProfile.js';
+import { snapshotData } from '../src/knowledge/semantics/plainSnapshot.js';
 import { CONTEXTUAL_GATE, CONTEXTUAL_SOURCES, resolveContextualInterpretation } from '../src/knowledge/semantics/contextualResolver.js';
 import { castChart } from '../scripts/semanticDiagnosticsReport.mjs';
 import { computeContextualReport, render as renderReport } from '../scripts/contextualReport.mjs';
+import { PROFILE_PATH, QUALIFIER_FIXES, SPECS_PATH, buildContextualProfile } from '../scripts/buildContextualProfile.mjs';
+import { contextualPreview, editorialFromDocument, loadEditorial, parseArgs } from '../scripts/contextualPreview.mjs';
+import { normalizeChart } from '../src/engine/normalizeChart.js';
+import { PALACE_FUNCTION_ORDER, getPalaceById } from '../src/engine/palaceCatalog.js';
+import { resolveStar } from '../src/engine/starCatalog.js';
+import { DIA_CHI, THIEN_CAN } from '../src/engine/constants.js';
 
 const BACKEND = fileURLToPath(new URL('../', import.meta.url));
 const ROOT = path.resolve(BACKEND, '..');
 const PROFILE_FILE = JSON.parse(readFileSync(path.join(BACKEND, 'src', 'knowledge', 'semantics', 'profiles', 'b3-contextual-stars.v1.json'), 'utf8'));
 const clone = (v) => JSON.parse(JSON.stringify(v));
+const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 const isDeepFrozen = (v) => !v || typeof v !== 'object' || (Object.isFrozen(v) && Object.values(v).every(isDeepFrozen));
 
 const CHART = castChart({ year: 1990, month: 3, day: 15, hour: 6, gender: 1 }); // natal stem Canh
@@ -40,15 +50,16 @@ function entry(star, palace, nn, over = {}) {
     };
 }
 const profileOf = (entries, over = {}) => ({ ...clone(PROFILE_FILE), entries, ...over });
+const COMMITTED_CANDIDATES = 14 + DEFAULT_CANDIDATE_PROFILE.entries.length + DEFAULT_CONTEXTUAL_PROFILE.entries.length;
 const resolve = (chart, entries, opts = {}) => resolveContextualInterpretation(chart, { enabled: true, profiles: { contextual: profileOf(entries) }, ...opts });
 const contextOf = (res, palace, starId) => res.contexts.find((c) => c.palace === palace && c.starId === starId);
 const candidateOf = (res, id) => res.contexts.flatMap((c) => c.candidates).find((c) => c.id === id);
 
 // ---------------------------------------------------------------- profile
 
-test('committed profile: valid, provisional, no entry yet, every entry disabled by rule', () => {
+test('committed profile: valid, provisional, every entry disabled by rule', () => {
     assert.equal(DEFAULT_CONTEXTUAL_PROFILE.status, CONTEXTUAL_STATUS);
-    assert.deepEqual(DEFAULT_CONTEXTUAL_PROFILE.entries, []);
+    assert.ok(DEFAULT_CONTEXTUAL_PROFILE.entries.length > 0 && DEFAULT_CONTEXTUAL_PROFILE.entries.every((e) => e.enabled === false));
     assert.ok(isDeepFrozen(DEFAULT_CONTEXTUAL_PROFILE));
     assert.throws(() => assertCommittedContextualProfile(profileOf([entry('tu_vi', 'menh', 1)])), /enabled false/);
     assert.equal(assertCommittedContextualProfile(profileOf([entry('tu_vi', 'menh', 1, { enabled: false })])).entries.length, 1);
@@ -172,7 +183,7 @@ test('claims and domain candidates are included; claim gates equal the unchanged
         const chart = castChart(input);
         const res = resolveContextualInterpretation(chart, { enabled: true, asIfEnabled: true });
         assert.equal(res.ok, true);
-        assert.equal(res.summary.candidates, 20);
+        assert.equal(res.summary.candidates, COMMITTED_CANDIDATES);
         const statements = interpretChart(chart).statements.filter((s) => !s.thanOverlay);
         for (const claim of CONTEXTUAL_SOURCES.claims) {
             const gate = statements.find((s) => s.functionId === claim.palace).claimApplicability.find((g) => g.claimId === claim.claimId);
@@ -375,7 +386,7 @@ const SEM = path.join(BACKEND, 'src', 'knowledge', 'semantics');
 const OWN = ['contextualLeaves.js', 'contextualProfile.js', 'contextualResolver.js', 'contextualQuality.js'].map((f) => path.join(SEM, f));
 
 test('isolation: unreachable from server, app, pipeline, eligibility, publicAnalysis and routes; no other module refers to it; no route; no LLM', () => {
-    const MARK = /contextual(?:Leaves|Profile|Resolver|Quality)|b3-contextual-stars|tu-hoa-school-tables|internal-contextual-resolver|resolveContextualInterpretation/;
+    const MARK = /contextual(?:Leaves|Profile|Resolver|Quality|Preview)|buildContextualProfile|b3-contextual-stars|tu-hoa-school-tables|internal-contextual-resolver|resolveContextualInterpretation/;
     const routes = scan(path.join(BACKEND, 'src', 'routes')).filter((f) => /\.(m?js)$/.test(f));
     const entries = [path.join(BACKEND, 'server.js'), path.join(BACKEND, 'src', 'app.js'), ...['pipeline.js', 'eligibility.js', 'publicAnalysis.js'].map((n) => scan(path.join(BACKEND, 'src')).find((f) => path.basename(f) === n)), ...routes];
     assert.ok(routes.length > 0);
@@ -385,7 +396,8 @@ test('isolation: unreachable from server, app, pipeline, eligibility, publicAnal
         for (const f of reached) assert.ok(!MARK.test(f), `${f} is reachable from ${entryFile}`);
     }
     assert.ok(reachableFiles(path.join(BACKEND, 'server.js')).size > 20, 'the walk sees the real graph');
-    const allowed = new Set([...OWN, path.join(BACKEND, 'scripts', 'contextualReport.mjs'), path.join(BACKEND, 'scripts', 'runTests.mjs')]);
+    const SCRIPTS = ['contextualReport.mjs', 'buildContextualProfile.mjs', 'contextualPreview.mjs'].map((f) => path.join(BACKEND, 'scripts', f));
+    const allowed = new Set([...OWN, ...SCRIPTS, path.join(BACKEND, 'scripts', 'runTests.mjs')]);
     for (const f of [...scan(path.join(BACKEND, 'src')), ...scan(path.join(BACKEND, 'scripts')), path.join(BACKEND, 'server.js')].filter((x) => /\.(m?js)$/.test(x))) {
         if (allowed.has(f)) continue;
         assert.ok(!MARK.test(readFileSync(f, 'utf8')), `${f} refers to the contextual resolver`);
@@ -395,12 +407,19 @@ test('isolation: unreachable from server, app, pipeline, eligibility, publicAnal
     assert.deepEqual(specs(OWN[0]), ['../../data/tuHoaMap.json', '../../engine/constants.js', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', '../conditional/chartFacts.js', './plainSnapshot.js', './profiles/tu-hoa-school-tables.v1.json']);
     assert.deepEqual(specs(OWN[1]), ['../../../../docs/knowledge/interpretation-claims.json', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', './candidateProfile.js', './condition.js', './contextualLeaves.js', './profiles/b3-contextual-stars.v1.json']);
     assert.deepEqual(specs(OWN[2]), ['../../../../docs/knowledge/interpretation-claims.json', '../../data/rulesV2.json', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', '../../interpretation/pipeline.js', './condition.js', './contextualLeaves.js', './contextualProfile.js', './plainSnapshot.js', 'node:util']);
-    assert.deepEqual(specs(OWN[3]), ['../../engine/palaceCatalog.js', './contextualProfile.js', './plainSnapshot.js']);
+    assert.deepEqual(specs(OWN[3]), ['../../engine/palaceCatalog.js', '../../engine/starCatalog.js', './contextualProfile.js', './plainSnapshot.js']);
     for (const f of OWN) {
         const text = readFileSync(f, 'utf8');
         for (const token of [/\bfetch\s*\(/, /node:https?/, /anthropic|openai|langchain|@ai-sdk|node:net|child_process/i, /process\.env/, /writeFileSync|appendFileSync/]) assert.ok(!token.test(text), `${path.basename(f)} matches ${token}`);
     }
     assert.ok(!/contextual/i.test(readFileSync(path.join(BACKEND, 'src', 'app.js'), 'utf8')), 'no route');
+    // The internal scripts: no network, no server, no model. The preview CLI also writes nothing.
+    for (const f of SCRIPTS) {
+        const text = readFileSync(f, 'utf8');
+        for (const token of [/\bfetch\s*\(/, /node:https?|node:net|node:dgram|child_process/, /\.listen\s*\(|express|createServer/, /anthropic|openai|langchain|@ai-sdk/i, /process\.env/]) assert.ok(!token.test(text), `${path.basename(f)} matches ${token}`);
+    }
+    assert.ok(!/writeFileSync|appendFileSync|createWriteStream/.test(readFileSync(SCRIPTS[2], 'utf8')), 'the preview writes no file');
+    assert.deepEqual(specs(SCRIPTS[2]), ['../src/engine/hourBranch.js', '../src/knowledge/semantics/contextualResolver.js', './semanticDiagnosticsReport.mjs', 'node:fs', 'node:path', 'node:url']);
 });
 
 // ---------------------------------------------------------------- report
@@ -415,5 +434,256 @@ test('report: a fresh computation equals the committed report; default totals un
     assert.equal(report.cohort.charts, 1152);
     assert.deepEqual(report.crossChecks, { problems: 0, status: 'PASS' });
     assert.equal(report.candidates.filter((c) => c.source === 'CLAIM').reduce((n, c) => n + c.counts.MATCH, 0), 770);
-    assert.equal(report.chartsWithAnyMatch, 665, '647 claim charts plus the 18 domain-candidate gain charts');
+    // Contextual figures are kept apart from the claim and domain figures; the default totals stay 647 / 770.
+    assert.equal(report.pilot.profile.entries, DEFAULT_CONTEXTUAL_PROFILE.entries.length);
+    assert.equal(report.pilot.profile.enabledEntries, 0);
+    assert.equal(report.pilot.profile.fileLfSha256, sha256(readFileSync(path.join(BACKEND, 'src', 'knowledge', 'semantics', 'profiles', 'b3-contextual-stars.v1.json'), 'utf8').replace(/\r\n?/g, '\n')));
+    assert.equal(report.pilot.cohort.evaluations, report.pilot.cohort.entries * 1152);
+    assert.equal(Object.values(report.pilot.cohort.totals).reduce((a, b) => a + b, 0), report.pilot.cohort.evaluations);
+    assert.equal(report.pilot.cohort.conflicts.unexplained, 0);
+    assert.equal(report.pilot.lint.profileBlockers, 0);
+    // The editorial (Worker E) covers every entry and is linted: no text BLOCKER in the paragraphs or the notes.
+    assert.deepEqual([report.pilot.lint.editorial.present, report.pilot.lint.editorial.profileEntriesWithText, report.pilot.lint.editorial.missing, report.pilot.lint.editorial.extra], [true, 99, [], []]);
+    assert.deepEqual(report.pilot.lint.textBlockers, []);
+    assert.equal(report.pilot.lint.counts.EDITORIAL_TEXT_MISSING, undefined);
+    // A source-tail group is disjoint by construction: it never yields a conflict on the cohort.
+    for (const g of report.pilot.cohort.conflicts.perGroup.filter((x) => x.specPrecedence === 'SOURCE_TAIL_EXCLUSION')) assert.equal(g.chartsWithConflict, 0, g.group);
+    const claimCharts = report.candidates.filter((c) => c.source === 'CLAIM').length;
+    assert.equal(claimCharts, 14);
+    assert.ok(report.chartsWithAnyMatch >= 665, 'claims + domain gain (665) plus contextual matches');
+});
+
+// ================================================================ real profile (the committed pilot)
+//
+// The committed profile is generated from PILOT_SPECS.json (buildContextualProfile.mjs). The representative charts
+// below are HAND-BUILT boxes (normalizeChart over a written-out palace layout), and each expectation is reasoned from
+// the spec clause and its source line, not read from engine output. Worker D owns the independent golden suite.
+
+const SPECS = JSON.parse(readFileSync(path.join(ROOT, SPECS_PATH), 'utf8'));
+const READY = SPECS.candidates.filter((c) => c.classification === 'PILOT_READY');
+const REAL = DEFAULT_CONTEXTUAL_PROFILE;
+const realCandidates = (res) => res.contexts.flatMap((c) => c.candidates).filter((c, i, all) => all.findIndex((x) => x.id === c.id) === i);
+const realOf = (res, id) => realCandidates(res).find((c) => c.id === id);
+const resolveReal = (chart, opts = {}) => resolveContextualInterpretation(chart, { enabled: true, asIfEnabled: true, ...opts });
+
+/**
+ * A chart written out by hand: Mệnh at branch `menh` (1 = Tí ... 12 = Hợi), the function palaces in engine order from
+ * there (Phụ Mẫu at Mệnh + 1, ...), only the listed stars (display names), and the natal stem.
+ */
+function handChart({ menh, stem, stars }) {
+    const isMain = (name) => resolveStar(name).category === 'chinh_tinh';
+    for (const fn of Object.keys(stars)) assert.ok(PALACE_FUNCTION_ORDER.includes(fn), fn);
+    const boxes = {};
+    for (let b = 1; b <= 12; b++) {
+        const fn = PALACE_FUNCTION_ORDER[(b - menh + 12) % 12];
+        const names = stars[fn] || [];
+        for (const n of names) assert.equal(resolveStar(n).status, 'known', n);
+        boxes[b] = { cungName: getPalaceById(fn).chartLabel, chiName: DIA_CHI[b], majorStars: names.filter(isMain), goodStars: names.filter((n) => !isMain(n)), badStars: [] };
+    }
+    return normalizeChart({ input: {}, lunarInfo: { canIndex: THIEN_CAN.indexOf(stem), canName: stem, chiIndex: 0 }, tuviInfo: { boxes, menh, than: menh } });
+}
+
+/** Cohort-path charts on which two members of each REPORT_BOTH_WITH_CONFLICT group match (found by an engineering search; the test checks the conflict, not the search). */
+const REPORT_BOTH_CHARTS = {
+    'MX-01': { year: 1985, month: 7, day: 1, hour: 6, gender: 1 }, 'MX-02': { year: 1984, month: 8, day: 22, hour: 20, gender: 1 },
+    'MX-03': { year: 1985, month: 6, day: 22, hour: 10, gender: 1 }, 'MX-04': { year: 1991, month: 9, day: 8, hour: 0, gender: -1 },
+    'MX-05': { year: 1984, month: 12, day: 8, hour: 4, gender: -1 }, 'MX-10': { year: 1984, month: 1, day: 15, hour: 22, gender: -1 },
+    'MX-11': { year: 1984, month: 1, day: 8, hour: 18, gender: -1 }, 'MX-12': { year: 1985, month: 2, day: 1, hour: 6, gender: -1 },
+    'MX-14': { year: 1984, month: 3, day: 1, hour: 12, gender: -1 }, 'MX-15': { year: 1984, month: 1, day: 15, hour: 20, gender: 1 },
+    'MX-16': { year: 1984, month: 2, day: 8, hour: 2, gender: -1 }
+};
+
+test('real profile: committed file is valid, disabled, provenance-honest and equals the generator output', () => {
+    const built = buildContextualProfile();
+    assert.deepEqual(built.problems, []);
+    assert.equal(readFileSync(path.join(ROOT, PROFILE_PATH), 'utf8').replace(/\r\n?/g, '\n'), built.text, 'run node backend/scripts/buildContextualProfile.mjs --write');
+    assert.equal(validateContextualProfile(PROFILE_FILE).ok, true);
+    assert.ok(isDeepFrozen(REAL));
+    // Pinned to the specs it was generated from.
+    assert.equal(REAL.generatedFrom.specs, SPECS_PATH);
+    assert.equal(REAL.generatedFrom.specsLfSha256, sha256(readFileSync(path.join(ROOT, SPECS_PATH), 'utf8').replace(/\r\n?/g, '\n')));
+    // boardVerdict / confidence are an AI proposal; no board ruling is recorded, and nothing else validates.
+    assert.deepEqual([REAL.verdictProvenance.boardVerdict, REAL.verdictProvenance.confidence, REAL.verdictProvenance.boardRuling], ['AI_PROPOSAL', 'AI_PROPOSAL', null]);
+    assert.match(REAL.verdictProvenance.note, /not a board ruling/);
+    for (const bad of [{ boardRuling: 'APPROVED' }, { boardVerdict: 'BOARD' }, { note: 'Approved by the board.' }]) {
+        assert.equal(validateContextualProfile({ ...clone(PROFILE_FILE), verdictProvenance: { ...PROFILE_FILE.verdictProvenance, ...bad } }).ok, false, JSON.stringify(bad));
+    }
+    assert.equal(validateContextualProfile({ ...clone(PROFILE_FILE), generatedFrom: { ...PROFILE_FILE.generatedFrom, specsLfSha256: 'x' } }).ok, false);
+    // Exactly one entry per PILOT_READY spec, in spec order; none for an EXCLUDED candidate.
+    assert.equal(READY.length, 99);
+    assert.deepEqual(REAL.entries.map((e) => e.entryId), READY.map((c) => c.id));
+    for (const c of READY) {
+        const e = REAL.entries.find((x) => x.entryId === c.id);
+        assert.equal(e.enabled, false, c.id);
+        assert.equal(e.editorialRef, c.id, 'editorialRef is the candidate id (key of inputs/editorial-vi.json)');
+        const { editorialRef, qualifiers, ...rest } = e;
+        const { editorialRef: draftRef, qualifiers: draftQualifiers, ...draftRest } = c.entryDraft;
+        assert.equal(draftRef, null);
+        assert.deepEqual(rest, draftRest, `${c.id}: the entry is the draft`);
+        const fix = QUALIFIER_FIXES[c.id];
+        assert.deepEqual(Object.keys(qualifiers).filter((k) => JSON.stringify(qualifiers[k]) !== JSON.stringify(draftQualifiers[k])), fix ? [fix.qualifier] : [], `${c.id}: only a listed qualifier fix differs`);
+    }
+});
+
+test('real profile: bounds raised for the contextual kind only; the per-tree bound and the domain bounds are unchanged', () => {
+    const e0 = clone(PROFILE_FILE.entries[0]);
+    const copies = (n) => Array.from({ length: n }, (_, i) => ({ ...clone(e0), entryId: `CSI-v1-tu_vi-${i < 100 ? 'menh' : 'quan_loc'}-${String(i % 100).padStart(2, '0')}`,
+        palaceRole: i < 100 ? 'menh' : 'quan_loc', disputes: [] }));
+    assert.equal(validateContextualProfile(profileOf(copies(99))).ok, true, 'more than the domain bound of 64');
+    const small = (n) => Array.from({ length: n }, (_, i) => entry('tu_vi', i < 100 ? 'menh' : 'quan_loc', i % 100, { enabled: false }));
+    assert.equal(validateContextualProfile(profileOf(small(160))).ok, true);
+    assert.match(validateContextualProfile(profileOf(small(161))).errors.join(';'), /entries must be an array of 0\.\.160/);
+    const big = clone(PROFILE_FILE);
+    for (const e of big.entries) e.locators = Array.from({ length: 32 }, () => clone(e.locators[0]));
+    assert.deepEqual(validateContextualProfile(big).errors, ['profile must be bounded plain data (no accessors, Proxies, holes, symbols or cycles)'], 'over 24,576 data nodes');
+    // Per-tree bound (contract LIMITS: 64 nodes per tree) is unchanged.
+    const leaf = present('menh', 'thien_khoi');
+    const wide = { op: 'and', items: [present('menh', 'tu_vi'), ...Array.from({ length: 7 }, () => ({ op: 'or', items: Array.from({ length: 8 }, () => clone(leaf)) }))] };
+    assert.match(validateContextualProfile(profileOf([entry('tu_vi', 'menh', 1, { condition: wide, enabled: false })])).errors.join(';'), /TREE_LIMIT/);
+    // Domain kind: still 64 entries and 8,192 data nodes (the real contextual profile would not fit them).
+    assert.deepEqual(CANDIDATE_CORE.DEFAULT_BOUNDS, { entries: 64, nodes: 8192 });
+    assert.equal(CONTEXTUAL_BOUNDS.entries > 64 && CONTEXTUAL_BOUNDS.nodes > 8192, true);
+    assert.equal(snapshotData(PROFILE_FILE, { nodes: CANDIDATE_CORE.DEFAULT_BOUNDS.nodes, depth: 24, string: 4096 }).ok, false);
+    const domain = clone(DEFAULT_CANDIDATE_PROFILE);
+    const d0 = domain.entries[0];
+    domain.entries = Array.from({ length: 65 }, (_, i) => ({ ...clone(d0), entryId: `B3-DC-v1-${String(100 + i)}`, locators: [clone(d0.locators[0])], condition: { op: 'star_present', target: d0.palace, starId: 'tu_vi' }, exclusion: null, intensifier: null }));
+    assert.match(validateCandidateProfile(domain).errors.join(';'), /entries must be an array of 0\.\.64/);
+    assert.equal(validateCandidateProfile({ ...domain, entries: domain.entries.slice(0, 64) }).errors.some((e) => /entries must be an array/.test(e)), false);
+    assert.equal(validateCandidateProfile(clone(DEFAULT_CANDIDATE_PROFILE)).ok, true);
+});
+
+test('real profile: without asIfEnabled every contextual entry is DISABLED and nothing contextual matches', () => {
+    for (const input of [REPORT_BOTH_CHARTS['MX-01'], REPORT_BOTH_CHARTS['MX-15'], { year: 1990, month: 3, day: 15, hour: 6, gender: 1 }]) {
+        const res = resolveContextualInterpretation(castChart(input), { enabled: true });
+        const ctx = realCandidates(res).filter((c) => c.source === 'CONTEXTUAL');
+        assert.equal(ctx.length, REAL.entries.length);
+        assert.ok(ctx.every((c) => c.result === 'DISABLED' && c.committedEnabled === false && c.eligibility.reasons.includes('ENTRY_DISABLED_IN_PROFILE')));
+        assert.ok(res.contexts.every((c) => c.matched.every((id) => !id.startsWith('CSI-'))));
+        assert.ok(res.contexts.every((c) => c.conflicts.length === 0));
+    }
+});
+
+test('real profile: one hand-built MATCH and NO_MATCH per star (Tử Vi J2:128, Thiên Phủ J2:773)', () => {
+    // CSI-v1-tu_vi-menh-01, J2:128: Tử Vi in Mệnh at Tí for Đinh, Kỷ or Canh is the noble grade; the counter-verses
+    // J2:127/137/139 withhold it when a sát sits in Mệnh. Mệnh at Tí holding Tử Vi alone, stem Đinh, no other star: MATCH.
+    const id1 = 'CSI-v1-tu_vi-menh-01';
+    assert.equal(realOf(resolveReal(handChart({ menh: 1, stem: 'Đinh', stars: { menh: ['Tử Vi'] } })), id1).result, 'MATCH');
+    // Stem Giáp is not in the J2:128 list: NO_MATCH on the condition.
+    const no1 = realOf(resolveReal(handChart({ menh: 1, stem: 'Giáp', stars: { menh: ['Tử Vi'] } })), id1);
+    assert.deepEqual([no1.result, no1.reasons], ['NO_MATCH', ['CONDITION_NOT_MET']]);
+    // Kình Dương in Mệnh fires the host-sufficient counter-verse: EXCLUDED, never MATCH.
+    assert.equal(realOf(resolveReal(handChart({ menh: 1, stem: 'Đinh', stars: { menh: ['Tử Vi', 'Kình Dương'] } })), id1).result, 'EXCLUDED');
+    // Địa Kiếp only in a tam hợp palace (Quan Lộc at Thìn): the meeting zone is a formation placeholder: UNRESOLVED.
+    const un1 = realOf(resolveReal(handChart({ menh: 1, stem: 'Đinh', stars: { menh: ['Tử Vi'], quan_loc: ['Địa Kiếp'] } })), id1);
+    assert.deepEqual([un1.result, un1.unresolvedRequirements.map((r) => r.code)], ['UNRESOLVED', ['FORMATION_PLACEHOLDER']]);
+
+    // CSI-v1-thien_phu-dien_trach-01, J2:773: Thiên Phủ alone in Điền Trạch keeps and adds to the estate; its own tail
+    // names the six sát. Điền Trạch at Sửu (Mệnh at Tuất) holding only Thiên Phủ: MATCH.
+    const id2 = 'CSI-v1-thien_phu-dien_trach-01';
+    assert.equal(realOf(resolveReal(handChart({ menh: 11, stem: 'Giáp', stars: { dien_trach: ['Thiên Phủ'] } })), id2).result, 'MATCH');
+    // With Tử Vi as a second main star the solo clause does not apply: NO_MATCH, and the pair clause matches instead.
+    const pair = resolveReal(handChart({ menh: 11, stem: 'Giáp', stars: { dien_trach: ['Thiên Phủ', 'Tử Vi'] } }));
+    assert.equal(realOf(pair, id2).result, 'NO_MATCH');
+    assert.equal(realOf(pair, 'CSI-v1-thien_phu-dien_trach-02').result, 'MATCH');
+});
+
+test('real profile: each REPORT_BOTH_WITH_CONFLICT group yields a mutual-exclusion conflict when two members match', () => {
+    const groups = SPECS.groups.filter((g) => g.kind === 'MUTUAL_EXCLUSION' && g.precedence === 'REPORT_BOTH_WITH_CONFLICT').map((g) => g.id).sort();
+    assert.deepEqual(Object.keys(REPORT_BOTH_CHARTS).sort(), groups, 'every REPORT_BOTH group has a chart');
+    for (const group of groups) {
+        const res = resolveReal(castChart(REPORT_BOTH_CHARTS[group]));
+        const members = REAL.entries.filter((e) => e.mutualExclusionGroup === group).map((e) => e.entryId);
+        const matched = members.filter((id) => realOf(res, id).result === 'MATCH');
+        assert.ok(matched.length >= 2, `${group}: two members match`);
+        const conflicts = res.contexts.flatMap((c) => c.conflicts).filter((k) => k.kind === 'MUTUAL_EXCLUSION' && k.group === group);
+        assert.equal(conflicts.length, 1, group);
+        assert.deepEqual(conflicts[0].candidateIds, [...matched].sort());
+        assert.deepEqual([conflicts[0].explained, conflicts[0].resolution], [true, { mode: 'REPORT_BOTH_WITH_CONFLICT', winner: null, suppressed: [] }], 'no source precedence is invented');
+        assert.ok(matched.every((id) => realOf(res, id).eligibility.status === 'WITHHELD'));
+    }
+});
+
+test('real profile: UNRESOLVED for a brightness-keyed entry and a Tứ Hóa school variant; the Nhâm Thiên Phủ variant is context only', () => {
+    // CSI-v1-thien_phu-quan_loc-02 (J2:745; exclusion J2:758 keyed to Hữu Bật's fallen grade). Quan Lộc at Dần holds
+    // Thiên Phủ, Tử Vi and Hữu Bật, no sát: the condition holds and the grade cannot be evaluated: UNRESOLVED.
+    const b = realOf(resolveReal(handChart({ menh: 11, stem: 'Giáp', stars: { quan_loc: ['Thiên Phủ', 'Tử Vi', 'Hữu Bật'] } })), 'CSI-v1-thien_phu-quan_loc-02');
+    assert.deepEqual([b.result, b.unresolvedRequirements.map((r) => [r.part, r.code])], ['UNRESOLVED', [['exclusion', 'BRIGHTNESS_UNAPPROVED']]]);
+    assert.ok(b.reasons.includes('FAIL_CLOSED') && b.eligibility.reasons.includes('UNRESOLVED_FAIL_CLOSED'));
+    // CSI-v1-tu_vi-tai_bach-02: the exclusion names 忌 on Thiên Tướng. At Canh the Ming table gives Kỵ to Thiên Tướng and
+    // every other table to Thiên Đồng. Tài Bạch at Thìn with Tử Vi and Thiên Tướng, stem Canh: UNRESOLVED (variant).
+    const xuongKhuc = { menh: ['Văn Xương', 'Văn Khúc'] }; // outside Tài Bạch, so their 忌 leaves are determinate NO_MATCH
+    const v = realOf(resolveReal(handChart({ menh: 9, stem: 'Canh', stars: { tai_bach: ['Tử Vi', 'Thiên Tướng'], ...xuongKhuc } })), 'CSI-v1-tu_vi-tai_bach-02');
+    assert.deepEqual([v.result, v.unresolvedRequirements.map((r) => [r.part, r.code])], ['UNRESOLVED', [['exclusion', 'TU_HOA_SCHOOL_VARIANT']]]);
+    // Stem Giáp: every table gives Kỵ to Thái Dương, so the leaf is determinate: MATCH.
+    assert.equal(realOf(resolveReal(handChart({ menh: 9, stem: 'Giáp', stars: { tai_bach: ['Tử Vi', 'Thiên Tướng'], ...xuongKhuc } })), 'CSI-v1-tu_vi-tai_bach-02').result, 'MATCH');
+    // CSI-v1-thien_phu-menh-08 (J2:242, stems Giáp, Canh, Nhâm). DSP-01: the Nhâm Khoa variant (Thiên Phủ vs Tả Phù) is a
+    // CONTEXT_ONLY qualifier (tu_hoa DISPUTED, no leaf). No pilot clause keys on Khoa, so at Nhâm the entry is determinate.
+    const nhamEntry = REAL.entries.find((e) => e.entryId === 'CSI-v1-thien_phu-menh-08');
+    assert.equal(nhamEntry.qualifiers.tu_hoa.status, 'DISPUTED');
+    assert.ok(!JSON.stringify([nhamEntry.condition, nhamEntry.exclusion]).includes('"tu_hoa"'));
+    const nham = handChart({ menh: 5, stem: 'Nhâm', stars: { menh: ['Thiên Phủ', 'Liêm Trinh'] } });
+    assert.equal(realOf(resolveReal(nham), nhamEntry.entryId).result, 'MATCH');
+    // Were the clause to key on Thiên Phủ Hóa Khoa, the same entry would abstain at Nhâm (TU_HOA_SCHOOL_VARIANT).
+    const keyed = { ...clone(nhamEntry), enabled: true, disputes: [], condition: { op: 'and', items: [...clone(nhamEntry.condition).items, { op: 'tu_hoa', target: 'menh', star: 'thien_phu', hoa: 'hoa_khoa' }] },
+        qualifiers: { ...clone(nhamEntry.qualifiers), tu_hoa: { status: 'ENCODED', evidence: [0] } } };
+    const k = candidateOf(resolve(nham, [keyed]), keyed.entryId);
+    assert.deepEqual([k.result, k.unresolvedRequirements.map((r) => r.code)], ['UNRESOLVED', ['TU_HOA_SCHOOL_VARIANT']]);
+});
+
+test('real profile: eligibility is always WITHHELD; output is deterministic and inputs are not mutated', () => {
+    const charts = [...Object.values(REPORT_BOTH_CHARTS).map((i) => castChart(i)), handChart({ menh: 1, stem: 'Đinh', stars: { menh: ['Tử Vi'] } })];
+    for (const chart of charts) {
+        const before = JSON.stringify(chart);
+        const a = resolveReal(chart);
+        const b = resolveReal(clone(chart));
+        assert.equal(JSON.stringify(a), JSON.stringify(b));
+        assert.equal(JSON.stringify(chart), before);
+        assert.ok(isDeepFrozen(a));
+        assert.equal(a.eligibility.status, 'WITHHELD');
+        for (const ctx of a.contexts) {
+            assert.equal(ctx.eligibility.status, 'WITHHELD');
+            for (const c of ctx.candidates) assert.equal(c.eligibility.status, 'WITHHELD', c.id);
+        }
+    }
+    assert.equal(JSON.stringify(REAL), JSON.stringify(PROFILE_FILE), 'evaluation leaves the committed profile unchanged');
+});
+
+test('real profile: the preview needs an own data property preview: true AND editorial text', () => {
+    const chart = castChart(REPORT_BOTH_CHARTS['MX-01']);
+    const matched = realCandidates(resolveReal(chart)).filter((c) => c.source === 'CONTEXTUAL' && c.result === 'MATCH').map((c) => c.id);
+    assert.ok(matched.length >= 2);
+    const editorial = Object.fromEntries(matched.map((id) => [id, `Đoạn biên tập nội bộ ${id}.`]));
+    const texts = (res) => realCandidates(res).filter((c) => c.preview?.text).map((c) => c.id);
+    assert.deepEqual(texts(resolveReal(chart, { editorial })), [], 'no preview flag');
+    for (const preview of ['true', 1, false]) assert.deepEqual(texts(resolveReal(chart, { editorial, preview })), [], String(preview));
+    const getter = { enabled: true, asIfEnabled: true, editorial };
+    Object.defineProperty(getter, 'preview', { enumerable: true, get() { throw new Error('getter invoked'); } });
+    assert.deepEqual(texts(resolveContextualInterpretation(chart, getter)), []);
+    const noText = resolveReal(chart, { preview: true });
+    assert.ok(matched.every((id) => realOf(noText, id).preview.status === 'EDITORIAL_UNAVAILABLE'));
+    const on = resolveReal(chart, { preview: true, editorial });
+    assert.deepEqual(texts(on).sort(), [...matched].sort());
+    for (const id of matched) assert.deepEqual(realOf(on, id).preview, { editorialRef: id, status: 'INTERNAL_PREVIEW_NOT_RELEASED', text: editorial[id] });
+    assert.ok(realCandidates(on).filter((c) => c.source === 'CONTEXTUAL' && c.result !== 'MATCH').every((c) => c.preview.text === null));
+    // The dev CLI: the cohort chart path, and the editorial file shape b3.contextual-editorial-vi/1 keyed by candidate id.
+    const doc = { schema: 'b3.contextual-editorial-vi/1', entries: Object.fromEntries(matched.map((id) => [id, { paragraphs: [`Một ${id}.`, 'Hai.'] }])) };
+    const mapped = editorialFromDocument(doc);
+    assert.equal(mapped.ok, true);
+    assert.equal(mapped.editorial[matched[0]], `Một ${matched[0]}.\n\nHai.`);
+    for (const bad of [{ ...doc, schema: 'x' }, { schema: doc.schema, entries: { [matched[0]]: { paragraphs: [] } } }, null]) assert.equal(editorialFromDocument(bad).ok, false);
+    const cli = contextualPreview({ year: 1985, month: 7, day: 1, hourBranch: 4, gender: 1, preview: true }, { editorial: mapped.editorial });
+    assert.equal(JSON.stringify(cli), JSON.stringify(resolveReal(chart, { preview: true, editorial: mapped.editorial })), 'clock hour 6 is hour-branch 4 (Mão)');
+    const plain = contextualPreview({ year: 1985, month: 7, day: 1, hourBranch: 4, gender: 1, preview: false }, { editorial: mapped.editorial });
+    assert.ok(!JSON.stringify(plain).includes('Một '), 'without --preview no text is passed');
+    // --preview loads the committed editorial file (inputs/editorial-vi.json): every MATCH entry shows its paragraphs.
+    const real = loadEditorial();
+    assert.equal(real.ok, true);
+    assert.deepEqual(Object.keys(real.editorial).sort(), REAL.entries.map((e) => e.editorialRef).sort());
+    const filePreview = contextualPreview({ year: 1985, month: 7, day: 1, hourBranch: 4, gender: 1, preview: true });
+    for (const id of matched) assert.deepEqual(realOf(filePreview, id).preview, { editorialRef: id, status: 'INTERNAL_PREVIEW_NOT_RELEASED', text: real.editorial[id] });
+    assert.ok(realCandidates(filePreview).every((c) => c.eligibility.status === 'WITHHELD'));
+    assert.deepEqual(parseArgs(['--solar', '1985-07-01', '--hour', '4', '--gender', 'm']).args, { year: 1985, month: 7, day: 1, hourBranch: 4, gender: 1, preview: false });
+    for (const argv of [['--solar', '1985-02-30', '--hour', '4', '--gender', 'm'], ['--solar', '1985-07-01', '--hour', '13', '--gender', 'm'], ['--solar', '1985-07-01', '--hour', '4', '--gender', 'x'], ['--solar', '1985-07-01', '--hour', '4', '--gender', 'm', '--listen']]) {
+        assert.equal(parseArgs(argv).ok, false, argv.join(' '));
+    }
 });

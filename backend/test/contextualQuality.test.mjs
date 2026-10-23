@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { lintContextualProfile, normalizeForComparison, textSimilarity } from '../src/knowledge/semantics/contextualQuality.js';
+import { RESEARCH_QUALIFIER_MAPPING, lintContextualProfile, normalizeForComparison, researchQualifierCatalog, textSimilarity } from '../src/knowledge/semantics/contextualQuality.js';
+import { QUALIFIER_FIXES, QUALIFIER_NOTES, buildContextualProfile } from '../scripts/buildContextualProfile.mjs';
 
 const BACKEND = fileURLToPath(new URL('../', import.meta.url));
 const PROFILE_FILE = JSON.parse(readFileSync(path.join(BACKEND, 'src', 'knowledge', 'semantics', 'profiles', 'b3-contextual-stars.v1.json'), 'utf8'));
@@ -165,4 +166,59 @@ test('EDITORIAL_TEXT_MISSING, determinism and fail-closed inputs', () => {
     const getter = Object.defineProperty({}, 'editorial', { enumerable: true, get() { throw new Error('getter invoked'); } });
     assert.equal(lintContextualProfile(profileOf(entries), getter).ok, false);
     assert.equal(lintContextualProfile(profileOf(entries), undefined).ok, true);
+});
+
+// ---------------------------------------------------------------- research qualifier catalog and the real profile
+
+const ROOT = path.resolve(BACKEND, '..');
+const QUALIFIERS = JSON.parse(readFileSync(path.join(ROOT, 'docs', 'knowledge', 'research', 'contextual-stars-v1', 'QUALIFIERS.json'), 'utf8'));
+
+test('research catalog: QUALIFIERS.json maps onto linter rows (strict, deterministic, policy-blocked rows left out)', () => {
+    const c = researchQualifierCatalog(QUALIFIERS);
+    assert.equal(c.ok, true, c.errors.join('; '));
+    assert.deepEqual(researchQualifierCatalog(clone(QUALIFIERS)), c);
+    assert.ok(c.rows.length > 0 && c.rows.every((r) => Object.keys(r).length === 4 && r.status === 'SOURCE_STATED'));
+    assert.deepEqual([...new Set(c.rows.map((r) => r.qualifier))].sort(), RESEARCH_QUALIFIER_MAPPING.map((m) => m.qualifier).sort());
+    assert.ok(!c.rows.some((r) => ['tu_tuc', 'tat_ach', 'phu_mau'].includes(r.palaceRole)), 'policy-blocked palaces');
+    // The pilot stars: Tứ Hóa is stated for Thiên Phủ in Mệnh (J2:237, J2:245) and Tài Bạch (J2:643) only.
+    assert.deepEqual(c.rows.filter((r) => r.qualifier === 'tu_hoa' && ['tu_vi', 'thien_phu'].includes(r.starId)).map((r) => `${r.starId}:${r.palaceRole}`), ['thien_phu:menh', 'thien_phu:tai_bach']);
+    assert.deepEqual(c.clauses.filter((r) => r.qualifier === 'tu_hoa' && r.starId === 'thien_phu').map((r) => r.line), [237, 245, 643]);
+    // Fail closed on a wrong schema, a row without a catalog star or source line, or a non-list.
+    assert.equal(researchQualifierCatalog({ ...clone(QUALIFIERS), schema: 'x' }).ok, false);
+    const bad = clone(QUALIFIERS);
+    bad.malefic.conditions[0].starId = 'no_such_star';
+    assert.equal(researchQualifierCatalog(bad).ok, false);
+    const noLine = clone(QUALIFIERS);
+    delete noLine.birthStem.clauses[0].locator;
+    assert.equal(researchQualifierCatalog(noLine).ok, false);
+    const notList = clone(QUALIFIERS);
+    notList.tuHoa.sourceClauses = {};
+    assert.equal(researchQualifierCatalog(notList).ok, false);
+    assert.equal(researchQualifierCatalog(new Proxy(clone(QUALIFIERS), {})).ok, false);
+});
+
+test('real profile lint: no BLOCKER; every MISSING_QUALIFIER classified; the three spec-backed qualifier fixes hold', () => {
+    const built = buildContextualProfile();
+    assert.deepEqual(built.problems, []);
+    const r = lintContextualProfile(PROFILE_FILE, { qualifierCatalog: built.catalog.rows });
+    assert.equal(r.ok, true);
+    assert.deepEqual(r.findings.filter((f) => f.severity === 'BLOCKER'), []);
+    assert.deepEqual(Object.keys(r.counts).sort(), ['EDITORIAL_TEXT_MISSING', 'MISSING_QUALIFIER']);
+    assert.equal(r.counts.EDITORIAL_TEXT_MISSING, PROFILE_FILE.entries.length, 'no editorial text supplied here');
+    const warned = r.findings.filter((f) => f.code === 'MISSING_QUALIFIER').map((f) => `${f.entryIds[0]}|${f.detail.qualifier}`).sort();
+    assert.deepEqual(warned, Object.keys(QUALIFIER_NOTES).sort());
+    // B's drafts gave 17 warnings; 3 are fixed (malefic is the condition itself) and 14 carry a classification.
+    assert.equal(warned.length + Object.keys(QUALIFIER_FIXES).length, 17);
+    for (const [id, fix] of Object.entries(QUALIFIER_FIXES)) {
+        const e = PROFILE_FILE.entries.find((x) => x.entryId === id);
+        assert.equal(e.qualifiers[fix.qualifier].status, 'ENCODED', id);
+        assert.equal(e.exclusion, null, `${id}: encoded through the condition`);
+        assert.deepEqual(e.qualifiers[fix.qualifier].evidence.map((k) => e.locators[k].line), fix.evidenceLines);
+    }
+    // Malefic ENCODED still needs a malefic in the trees: a condition without one is rejected.
+    const e = clone(PROFILE_FILE.entries.find((x) => x.entryId === 'CSI-v1-tu_vi-menh-16'));
+    e.disputes = [];
+    assert.equal(lintContextualProfile(profileOf([e])).ok, true);
+    e.condition = { op: 'star_present', target: 'menh', starId: 'tu_vi' };
+    assert.match(lintContextualProfile(profileOf([e])).errors.join(';'), /malefic: ENCODED requires an exclusion, or a condition that names a malefic star positively/);
 });
