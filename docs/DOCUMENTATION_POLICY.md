@@ -22,7 +22,7 @@ Do **not** create duplicate master plans, roadmaps, or “final final” reports
 
 ## When to update
 
-- **Roadmaps and AUTODEV_MASTER_PLAN_V2:** update task status when a sprint task completes; cite PR/commit evidence.
+- **Current Tử Vi status:** update `planning/TUVI_ACTIVE_ROADMAP.md` with merged-code/test evidence. The research roadmap owns research strategy; `AUTODEV_MASTER_PLAN_V2.md` owns task contracts/history. Indexes link to these owners instead of appending duplicate status or research checkpoint summaries.
 - **Architecture / AI context:** update when public API boundaries or primary modules change.
 - **Numerology IMPLEMENTATION_STATUS / API_CONTRACT:** update when shipped behavior changes.
 
@@ -61,4 +61,14 @@ Software tests passing does **not** upgrade source verification or interpretatio
 
 ## Link integrity in CI
 
-`.github/workflows/ci.yml` runs `node scripts/check-doc-links.mjs` on all pushes and pull requests. Fix broken relative links in the same PR as file moves; use `scripts/doc-path-migration-map.json` for bulk path updates when reorganizing.
+`.github/workflows/ci.yml` runs `node scripts/check-doc-links.mjs` on pushes to `main`, manual dispatch and ready pull requests. Draft pull requests skip all jobs until ready; path routing selects additional applicable jobs (see [CI_OPTIMIZATION.md](engineering/CI_OPTIMIZATION.md)). Fix broken relative links in the same PR as file moves; use `scripts/doc-path-migration-map.json` for bulk path updates when reorganizing.
+
+## Ownership and safe maintenance
+
+Before editing, inspect current branches/PRs for active ownership. Keep canonical paths stable. A completed agent report belongs under `docs/archive/sprints/<domain>/`; retain its original evidence/date and add a navigation link, rather than copying its status into every index. Update this index and the canonical map when a new concern actually needs an owner.
+
+For this architecture refactor, `docs/knowledge/**` is immutable: no content changes, moves, hashes, approvals or JSON reformatting. Claude-owned V2/source/editorial/API handoffs remain untouched. Future evidence changes follow their separately authorized research workflow, never a documentation cleanup.
+
+Before any move, enumerate Markdown, backtick, HTML, reference-style, source/test and JSON consumers; check protected callers and potential external links. If a protected consumer needs a rewrite, preserve the original path. Record exact paths in the migration map and manifest; check both ordinary links and literals. External bookmarks and anchors cannot be certified by the local checker: provide the migration record and retain paths where that risk outweighs the benefit.
+
+Regenerate the tracked inventory with `node scripts/docs-inventory.mjs` after documentation changes. Git dates are update proxies, not proof of a substantive review. Empty consumer results mean no tracked literal/link match, not proof of no external readers.

@@ -41,3 +41,7 @@ node scripts/check-doc-links.test.mjs
 - Import paths in source code (use backend tests separately)
 
 Broken links fail CI (`docs` job in `.github/workflows/ci.yml`).
+
+## Execution and migration limits
+
+The docs job runs on `main` pushes, manual runs and ready pull requests; draft PRs skip jobs. See [CI routing](CI_OPTIMIZATION.md). Frontend/backend README files and archived report origins require a separate focused audit: this checker does not scan every tracked Markdown file. For moves, also search basenames, repository-relative literals, HTML/reference links and fragments; record unverified external bookmarks in the [migration manifest](meta/MIGRATION_MANIFEST.md).

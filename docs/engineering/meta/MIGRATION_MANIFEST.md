@@ -49,3 +49,20 @@ Bulk path updates were applied with `scripts/apply-doc-path-migration.mjs` from 
 - Separate **active navigation** (planning, architecture, engineering, domain) from **historical sprint artifacts** and **one-off prompts**.
 - Keep **executable knowledge** under `docs/knowledge/` unchanged.
 - Preserve git history via `git mv`.
+
+## 2026-10-23 — focused architecture refactor
+
+Base: `0d83d0ddc310f25f1c05bd4f56f6e68bcdc8be83`. Four completed frontend reports moved with `git mv` to `docs/archive/sprints/frontend/`:
+
+| Old path | New path |
+| --- | --- |
+| `frontend/FRONTEND_V4_REPORT.md` | `docs/archive/sprints/frontend/FRONTEND_V4_REPORT.md` |
+| `frontend/FRONTEND_V5_REPORT.md` | `docs/archive/sprints/frontend/FRONTEND_V5_REPORT.md` |
+| `frontend/FRONTEND_V6_REPORT.md` | `docs/archive/sprints/frontend/FRONTEND_V6_REPORT.md` |
+| `frontend/FRONTEND_CALENDAR_V4_REPORT.md` | `docs/archive/sprints/frontend/FRONTEND_CALENDAR_V4_REPORT.md` |
+
+Tracked Markdown, source/test, JSON, HTML/reference-link and basename searches found no consumers of these four old paths. New navigation is in `docs/README.md` and `frontend/README.md`. Reports keep their original dated context; relative Markdown destinations, where present, are rebased to the same targets. The JSON migration map records each move. Old paths now occur only as migration/inventory evidence. External bookmarks cannot be enumerated locally; use this map or Git history to resolve them.
+
+The 28 historical checkpoint sections beginning `Knowledge-First Batch 13 checkpoint` were extracted from `docs/README.md` into [RESEARCH_INDEX_CHECKPOINTS_2026-10-23.md](../../archive/sprints/tuvi/RESEARCH_INDEX_CHECKPOINTS_2026-10-23.md). Their original headings and paragraphs are preserved, with relative link targets rebased. Old `docs/README.md` checkpoint fragments map to the same fragments in this archive file. The extraction is not a fifth file move. No tracked fragment consumers were found; unknown external fragment bookmarks require this migration record.
+
+Canonical paths, all `docs/knowledge/**`, pinned Sprint 9/fixture/master-plan paths and concurrent Claude V2/API handoffs remain stable. Star Meaning/Explorer reports remain in `frontend/` because their consumers include stable handoff documents; rewriting those callers would interfere with concurrent ownership. No duplicate evidence was deleted and no release permissions were changed.

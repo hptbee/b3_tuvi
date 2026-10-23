@@ -1,56 +1,30 @@
-# Architectural Overview - Tuvi_B
+# System architecture — b3_tuvi
 
-Tài liệu này cung cấp cái nhìn chi tiết về kiến trúc hệ thống và luồng dữ liệu trong dự án **Tử Vi Việt Nam**.
+This is the system map. [TUVI_ACTIVE_ROADMAP](../planning/TUVI_ACTIVE_ROADMAP.md) owns current Tử Vi status and release gates; [canonical sources](../engineering/meta/CANONICAL_SOURCES.md) assigns the other documentation owners.
 
-## 1. Mô hình tổng quan (3-Tier Architecture)
+## Request and data flow
 
-Dự án tuân thủ mô hình 3 lớp tiêu chuẩn:
+1. React 19 / Vite renders the form and chart views. `frontend/src/App.jsx` manages routing, submitted input and request cancellation; `apiBase.js` selects the API base.
+2. `POST /api/charts/generate` enters Express through `backend/src/app.js`, then `routes/chartRoutes.js`. `engine/chartInput.js` validates the payload against `calendar/b3Range.js`.
+3. Calendar V4 `calendar/b3Calendar.js` applies `b3-vietnamese-utc7/v1`, supported civil dates 1960-01-01 through 2199-12-31. It uses the unchanged legacy converter plus a generated override table. See [calendar conventions](../tuvi/ENGINE_CALENDAR_CONVENTIONS.md); the product UTC+7 convention is distinct from historical civil-time evidence.
+4. `engine/tuviRules.mjs` calculates placements; `normalizeChart.js`, `starCatalog.js` and `palaceCatalog.js` build stable identities. `chartQuery.js` / `palaceRelation.js` provide structural relationships. [Chart domain model](CHART_DOMAIN_MODEL.md) owns the normalized schema.
+5. The response includes `lunarInfo`, `tuviInfo`, `normalizedChart` and additive public `calendar` metadata. The chart UI provides explorer, focused and continuous reading views. The API does not persist birth input.
 
-1.  **Presentation Layer (Frontend)**: 
-    - React 19 + Vite.
-    - Chịu trách nhiệm hiển thị lá số và tiếp nhận dữ liệu đầu vào (Họ tên, Ngày/Giờ sinh).
-    - Giao tiếp với Backend qua REST API.
-2.  **Application Layer (Backend)**:
-    - Node.js + Express.
-    - Chứa thuật toán an sao lõi (Astrology Engine).
-    - Xử lý logic nghiệp vụ và điều phối dữ liệu.
-3.  **Data Layer (Database)**:
-    - SQLite file (`backend/data/tuvi.sqlite`) lưu ý nghĩa sao/cung và catalog cách cục đã seed. API lập lá số không thêm hàng ngày giờ sinh.
-    - Truy cập qua `src/db/repositories.js` (`node:sqlite`).
+## Runtime and research boundaries
 
-## 2. Luồng dữ liệu (Data Flow)
+- Formula V1 (`backend/src/data/formulaV1.mjs`, called by `combinationMatch.js`) is the runtime structural matcher. `rulesV2.json` / `ruleEngine.js` are historical research machinery, not the default matcher. The [Sprint 9 specification](../archive/sprints/tuvi/sprint-9/SPRINT_9_FINAL_FORMULA_SPEC.md) remains at its pinned path.
+- The internal interpretation pipeline evaluates source-bound claims. Public `/analyze` and `/ask` use an allowlist DTO (`backend/src/interpretation/publicAnalysis.js`); internal claim identities, source details and prose are withheld. [Public security contract](../engineering/PUBLIC_API_SECURITY.md) defines this projection boundary.
+- Internal semantic evaluation (`backend/src/knowledge/semantics/`) and opt-in classical Đại hạn (`backend/src/time/classicalMajor.js`) do not become public diagnostic or fortune routes. Modern placement-only time profiles have separate contracts.
+- `docs/knowledge/` holds source identities, passages, decisions and review evidence. Some JSON is runtime-loaded; other artifacts remain research-only. [Path-sensitive files](../engineering/meta/PATH_SENSITIVE_FILES.md) describes consumers. Software tests do not grant research or public approval.
+- Star Knowledge V1 remains internal with 14 withheld records. There is no mounted public Star Knowledge API at this rebaseline. The frontend client can integrate an explicitly configured future transport, but defaults to withheld. Claude's V2/API work remains outside the verified merged baseline; its contracts/handoffs retain their original paths.
+- `backend/src/ai/narrator.js` returns `text: null`. Structured JSON is not authorization to generate public interpretation.
 
-### Quy trình lập lá số:
-1.  **Input**: Người dùng nhập thông tin tại `TuviFormBox` trong `frontend/src/App.jsx`.
-2.  **Request**: Frontend gửi `POST /api/charts/generate` tới gốc URL trong `frontend/src/apiBase.js`.
-3.  **Processing**:
-    - Backend nhận request tại `chartRoutes.js` và kiểm tra payload bằng `chartInput.js` trước khi tính.
-    - Gọi `lunar.js` để chuyển Dương lịch sang Âm lịch (`isLeapMonth`).
-    - Gọi `calculateTuVi` trong `tuviRules.mjs` để an 14 chính tinh, phụ tinh, Tuần, Triệt, đại hạn. Tháng nhuận đi qua `resolveAnSaoMonth`.
-    - Kết quả tính là `{ lunarInfo, tuviInfo }`. Response thêm `normalizedChart` (model P1.1). `tuviInfo` giữ nguyên cho UI.
-4.  **Storage**: `POST /api/charts/generate` không ghi ngày giờ sinh. Hàng `horoscopes` đã có từ trước vẫn nằm trong file SQLite và không bị xóa bởi API lập lá số.
-5.  **Response**: `TuViChart` chỉ đọc `lunarInfo` và `tuviInfo`. Panel cách cục gọi `POST /api/combinations/match`.
+## Storage and privacy
 
-## 3. Cấu trúc Engine (Astrology Engine)
+SQLite (`backend/src/db/sqlite.js`, `repositories.js`) contains legacy seeded star/palace data and historical schema. Chart generation does not insert birth inputs. Historical rows are not deleted by chart generation. Public meanings routes return 403 `INTERPRETATION_WITHHELD`, independent of SQLite seeding. Combination routes read JSON, not the SQLite seed table.
 
-Engine nằm tại `backend/src/engine/` và là "trái tim" của hệ thống:
+Research projection is generated, gitignored and research-only; see [projection contract](../engineering/KNOWLEDGE_PROJECTION_CONTRACT.md). Public logs use constant route templates; birth inputs must not be logged or persisted.
 
--   **`constants.js`**: Định nghĩa danh sách Thiên Can, Địa Chi, Cung Chức, và bảng màu cho các Sao (Ngũ hành).
--   **`lunar.js`**: Thuật toán chuyển đổi lịch và tính toán Can/Chi/Tiết khí. Tương đối phức tạp, dựa trên các công thức thiên văn học.
--   **`tuviRules.mjs`**: `calculateTuVi` an toàn bộ lá số. Bảng độ sáng nằm ở `data/starStatus.json`. Đầu ra là 12 cung, mỗi cung có danh sách sao dạng chuỗi.
--   **`starCatalog.js`**: ID sao ổn định, tách độ sáng khỏi tên.
--   **`normalizeChart.js`**: đổi `tuviInfo` thành model 12 cung. Không ghi đè engine.
--   **`palaceRelation.js` / `chartQuery.js`**: tam hợp, xung chiếu, giáp, tứ chính cho mọi chi. Chi tiết: `docs/tuvi/PALACE_RELATIONSHIPS.md`, `docs/architecture/CHART_DOMAIN_MODEL.md`.
--   **`ruleEngine.js`**: rule trong `rulesV2.json` cho cách `matching_ok` và các cách provisional có công thức vị trí. Cách còn lại vẫn đi `combinationMatch.js`.
+## Engineering entry points
 
-## 4. Mô hình dữ liệu (Database Schemas)
-
--   **Horoscope**: Một lá số đã lập (input dương lịch, âm lịch kể cả `isLeap` và `anSaoMonth`, `full_chart`).
--   **Star / Palace**: Ý nghĩa sao và cung cho thao tác click trên lá số.
--   **Combination**: `GET /api/combinations` và `POST /api/combinations/match` đều đọc `combinations.json`. Bảng SQLite `combinations` chỉ là bản seed, API không đọc.
-
-## 5. Tích hợp AI (AI Ready)
-
-Hệ thống được thiết kế để dễ dàng mở rộng AI:
--   **Dữ liệu cấu trúc**: Kết quả trả về từ API là JSON chuẩn, giúp các mô hình AI dễ dàng đọc hiểu và đưa ra lời luận giải tự động.
--   **Vector Database (Tiềm năng)**: Backend có thể mở rộng để lưu các bản luận giải vào Vector DB nhằm tăng cường khả năng của AI trong tương lai.
+[Public API contract](../engineering/PUBLIC_API_CONTRACT_V1.md) retains its stable path; concurrent Claude API work owns reconciliation of older calendar/status wording. Use the active roadmap for current merged availability. [Backend guide](../../backend/README.md) and [frontend guide](../../frontend/README.md) cover local commands; [test strategy](../engineering/quality/TEST_STRATEGY.md), [CI routing](../engineering/CI_OPTIMIZATION.md) and [deployment guide](../engineering/DEPLOYMENT.md) own their respective procedures. Container packaging is not evidence of a production deployment.
