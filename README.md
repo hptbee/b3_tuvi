@@ -13,9 +13,9 @@
 | Khu vực | Hiện có | Giới hạn |
 |---|---|---|
 | Landing page | Hero, CTA đến form, hai lĩnh vực, hướng dẫn và FAQ | Không có tài khoản hoặc dashboard cá nhân |
-| Tử Vi | Đổi dương lịch sang âm lịch, an sao, 12 cung, Tuần/Triệt, nhãn Đại hạn | Độ đúng theo nguồn phải được đánh giá riêng với test kỹ thuật |
+| Tử Vi | Calendar V4 (1960–2199, quy ước UTC+7), an sao, 12 cung, explorer và reading mode | Độ đúng theo nguồn phải được đánh giá riêng với test kỹ thuật |
 | Vị trí theo nguồn | Thiên Đức / Nguyệt Đức theo năm xem; [Tiểu hạn iztro](docs/tuvi/MODERN_MINOR_PROFILE.md) tuổi mụ 1–120 và [Đại hạn iztro](docs/tuvi/MODERN_MAJOR_PROFILE.md) tuổi mụ 1–125, có lựa chọn chi cung, can–chi hoặc liên kết Tứ Hóa theo bảng mặc định iztro | Chỉ đối chiếu vị trí; Đại hạn chỉ 12 chặng Cục..Cục+119, không tự suy tuổi hoặc luận vận hạn; hồ sơ cổ điển giữ khóa riêng |
-| Ý nghĩa sao/cung | Chạm tên sao/cung để tra cứu API | Cần seed SQLite; nội dung tra cứu không phải luận giải cá nhân đã duyệt |
+| Ý nghĩa sao/cung | Star Meaning UI và Star Explorer hiển thị định danh/ngữ cảnh, xử lý withheld | API meanings trả 403; Star Knowledge API đã mount qua #173, toàn bộ 14 sao vẫn withheld. Không có lời luận công khai đã duyệt |
 | Cách cục | Đối chiếu catalog JSON; hiển thị trạng thái và giới hạn | Khớp điều kiện runtime không tự chứng minh thành/phá cách theo nguồn |
 | Phân tích có cấu trúc | Cung, sao, quan hệ, rule và trạng thái chứng cứ; 14 claim nội bộ theo đúng phạm vi nguồn trên 9 cung; ghi chú sao chính bổ sung Thiên Di / Nô Bộc / Điền Trạch / Huynh Đệ / Phu Thê | Public prose vẫn khóa; ghi chú mở đoạn của sách không phải dự đoán hay tổng luận cả cung |
 | In / xuất JSON | In lá số, tải `la-so.json` | Không kèm luận giải đã duyệt |
@@ -26,7 +26,7 @@
 
 1. Vào trang chủ, chọn **Khám phá lá số của bạn** hoặc **Lập lá số** trên menu.
 2. Nhập ngày sinh **dương lịch**, giờ sinh theo giờ Việt Nam và giới tính; họ tên không bắt buộc.
-3. Chọn **Lập Lá Số** để mở trang kết quả. Chạm tên sao/cung để đọc thêm.
+3. Chọn **Lập Lá Số** để mở trang kết quả. Chạm tên sao/cung để xem định danh, ngữ cảnh và trạng thái withheld.
 4. Có thể in, tải JSON hoặc chia sẻ đường dẫn. Trên điện thoại, vuốt ngang trong vùng lá số để xem đủ 12 cung.
 
 Form đang sửa và dữ liệu lá số đã lập được tách riêng. Thay giờ sinh trong form chưa làm thay đổi lá số cho đến khi gửi lại. Request cũ bị hủy khi chuyển input/route; lỗi API có thông báo và thao tác thử lại.
@@ -87,7 +87,7 @@ b3_tuvi/
 └── docs/                         # Domain, kiến trúc, roadmap và báo cáo
 ```
 
-Frontend gọi REST API; không import thuật toán backend. Engine Tử Vi ở `backend/src/engine/`. API cách cục đọc `backend/src/data/combinations.json`, không đọc bảng SQLite `combinations`.
+Frontend product code gọi REST API; một số frontend tests import backend làm fixture, không phải oracle độc lập. Engine Tử Vi ở `backend/src/engine/`. API cách cục đọc `backend/src/data/combinations.json`, không đọc bảng SQLite `combinations`.
 
 ## Yêu cầu
 

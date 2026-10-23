@@ -2,6 +2,8 @@
 
 Tài liệu này được thiết kế để cung cấp cho mô hình AI (như Claude, GPT, Gemini) các hướng dẫn kỹ thuật cụ thể để làm việc với codebase này hiệu quả nhất.
 
+For current implementation and release availability, use the [active roadmap](../planning/TUVI_ACTIVE_ROADMAP.md); this handbook owns the module map, not another status tracker. [Canonical ownership](meta/CANONICAL_SOURCES.md) and [protected paths](meta/PATH_SENSITIVE_FILES.md) govern edits.
+
 ## Nguyên tắc chung (AI Guidelines)
 
 - **Ngôn ngữ**: Mã nguồn sử dụng tên biến và comments kết hợp tiếng Anh và tiếng Việt (chủ yếu là thuật ngữ chuyên môn). Khi viết code mới, hãy duy trì phong cách này.
@@ -12,7 +14,7 @@ Tài liệu này được thiết kế để cung cấp cho mô hình AI (như C
 
 | Chức năng | File/Thư mục quan trọng |
 |---|---|
-| Chuyển đổi lịch | `backend/src/engine/lunar.js` |
+| Public calendar conversion | `backend/src/calendar/b3Calendar.js`, `b3Range.js`; `engine/lunar.js` remains the legacy evidence converter |
 | Tháng nhuận dùng để an sao | `resolveAnSaoMonth` trong `backend/src/engine/tuviRules.mjs` |
 | Thuật toán an sao | `backend/src/engine/tuviRules.mjs` (`calculateTuVi`) |
 | Độ sáng sao (M/V/Đ/B/H) | `backend/src/data/starStatus.json` |
@@ -53,6 +55,7 @@ Tài liệu này được thiết kế để cung cấp cho mô hình AI (như C
 
 - **Index Địa Chi**: Trong mảng `DIA_CHI`, index 1 là "Tí", index 12 là "Hợi".
 - **Tháng nhuận**: `solarToLunar` trả `isLeapMonth`. `calculateTuVi` nhận cờ đó và gọi `resolveAnSaoMonth`: trước ngày 15 giữ số tháng, từ ngày 15 tính tháng sau (tháng 12 nhuận sang tháng 1).
+- **Calendar V4**: public input range is 1960–2199 under `b3-vietnamese-utc7/v1`; see [calendar conventions](../tuvi/ENGINE_CALENDAR_CONVENTIONS.md). Star Knowledge client readiness does not imply a mounted public API. Public meanings, prose and internal diagnostics remain withheld.
 - **Múi giờ**: Giờ nhập là giờ đồng hồ, route đổi sang canh giờ 1–12 trước khi gọi engine. Mặc định giờ Việt Nam (GMT+7).
 - **Cách cục**: `POST /api/combinations/match` dùng `combinations.json`. Matcher mặc định Tọa thủ. Chi tiết P0: `docs/archive/implementation/p0-p1/P0_IMPLEMENTATION_REPORT.md`.
 - **Lá số chuẩn hóa**: `POST /api/charts/generate` thêm `normalizedChart`. UI vẫn dùng `tuviInfo`. Xem `docs/archive/implementation/p0-p1/P1_1_CHART_MODEL_REPORT.md`.

@@ -1,32 +1,26 @@
-# Backend API Server - Tuvi_B
+# Backend API — b3_tuvi
 
-Máy chủ API **Node.js** + **Express**, xử lý an sao và lưu dữ liệu trong **SQLite** (file `data/tuvi.sqlite`).
+Node.js / Express, ES modules, Node 22+ (`node:sqlite`). Chart generation is stateless: birth inputs are not stored. SQLite supports historical schema and legacy seeded data; public meanings remain withheld regardless of seed state.
 
-## Cấu trúc thư mục
-
-- **`src/engine/`**: Thuật toán lõi (lunar, tuviRules, matcher cách cục).
-- **`src/db/`**: Kết nối SQLite và repositories.
-- **`src/routes/`**: Endpoints API.
-- **`src/config/`**: Khởi tạo database.
-- **`src/scripts/`**: Seed, migrate, cleanup.
-
-## Khởi chạy
+## Local development
 
 ```bash
-npm install
-npm run db:seed          # sao + cung (lần đầu)
-npm run db:combinations  # catalog cách cục (tùy chọn cho GET /api/combinations)
-npm run knowledge:project:check  # (tùy chọn) kiểm tra projection nghiên cứu, research-only
+npm ci
 npm run dev
 ```
 
-## API tiêu biểu
+Optional legacy seed: `npm run db:seed`. Combination matching reads JSON and needs no SQLite seed. `npm run knowledge:project:check` checks the research-only projection.
 
-- `POST /api/charts/generate` — lập lá số và lưu `horoscopes`.
-- `GET /api/meanings/star/:name` — ý nghĩa sao (cần seed).
-- `POST /api/combinations/match` — khớp cách cục (catalog JSON, không phụ thuộc DB).
+## Navigation
 
-## Công nghệ
+- [System architecture](../docs/architecture/ARCHITECTURAL_OVERVIEW.md): request flow, storage and module boundaries.
+- [Active Tử Vi roadmap](../docs/planning/TUVI_ACTIVE_ROADMAP.md): current capabilities and independent release gates.
+- [Public API contract](../docs/engineering/PUBLIC_API_CONTRACT_V1.md) and [security](../docs/engineering/PUBLIC_API_SECURITY.md): stable contract paths; concurrent API owner reconciles older status text.
+- [Calendar conventions](../docs/tuvi/ENGINE_CALENDAR_CONVENTIONS.md): Calendar V4 product range and UTC+7 convention.
+- [Test strategy](../docs/engineering/quality/TEST_STRATEGY.md): unit first, then focused integration. `npm run test:unit`, `npm run test:integration`, `npm run test:ci` (coverage floors).
 
-- Express 5, CORS, dotenv
-- SQLite qua `node:sqlite` (Node 22+)
+## Route boundaries
+
+`POST /api/charts/generate` calculates without storing input. `/api/combinations` serves structural matching with interpretation withheld. `/api/interpretations/analyze` and `/ask` project public structural data; internal claim/source/prose fields do not leave the server. All `/api/meanings/*` routes return 403 `INTERPRETATION_WITHHELD`. Merged #173 mounts `GET /api/stars` and `GET /api/stars/:starId`; all 14 known stars return withheld envelopes.
+
+`src/app.js` owns route mounting and middleware; `src/engine/` owns placements, `src/calendar/` product calendar conversion, `src/knowledge/` research/runtime gates, `src/time/` placement profiles and internal time context. Do not expose internal diagnostic runners for test convenience.

@@ -15,8 +15,8 @@
 
 | Item | Value |
 | --- | --- |
-| `main` | `c918916` (merge of PR #116; includes #114–#120). Reconciled 2026-10-20. The earlier baseline was `a3e34e2` (#113). |
-| Hosted CI on `main` | Runs #498 (`10afdd0`) and #499 (`c918916`): **failure** in backend `test:ci`. #118 and #120 were each green alone; together the PC-008 tests (#118) hit the meanings routes that #120 closes. Fix: #121 (test-only). The last green run on `main` was #497 (`c6b6796`). |
+| `main` | `d4c9184` (includes Star Knowledge V2 #173), reconciled 2026-10-23; includes Calendar V4 #164, frontend Calendar V4 #171 and frontend Star Knowledge transport #172. |
+| Hosted CI on `main` | The earlier #498/#499 failure was a historical snapshot, not the current CI verdict. This documentation rebaseline does not certify hosted CI; use the run for the exact commit. Draft PRs skip CI until ready. |
 | Backend tests | Every `backend/test` file is registered in `backend/scripts/runTests.mjs`; `npm run test:ci` enforces a coverage floor |
 | Evidence | Merge commits and file history on `main`; current code; `.github/workflows/ci.yml` |
 
@@ -37,33 +37,33 @@
 
 | Layer | Implemented | Public exposure | Internal only | Gate / blocker |
 | --- | --- | --- | --- | --- |
-| **Chart calculation** | `calculateTuVi` (`backend/src/engine/tuviRules.mjs`): lunar conversion for 1200–2199, the `vn-tam-hop-default` school, placements, brightness and Tứ Hóa | `POST /api/charts/generate`: stateless, no auth, open CORS. Shared process-local limit of 120 requests per 60 s per socket address on all non-numerology `/api` routes (#120). This is not a distributed limit; production still needs a trusted ingress limit ([PUBLIC_API_SECURITY.md](../engineering/PUBLIC_API_SECURITY.md)). | Editorial recommendation module (data only) | No expert-verified golden charts. Only 2 of 9 `DEFAULT_SCHOOL` keys are wired. Calendar conventions are engine conventions. |
+| **Chart calculation** | `calculateTuVi` (`backend/src/engine/tuviRules.mjs`): Calendar V4 conversion for 1960-01-01–2199-12-31 under `b3-vietnamese-utc7/v1` (UTC+7 product convention), the `vn-tam-hop-default` school, placements, brightness and Tứ Hóa | `POST /api/charts/generate`: stateless, no auth, open CORS. Shared process-local limit of 120 requests per 60 s per socket address on all non-numerology `/api` routes (#120). This is not a distributed limit; production still needs a trusted ingress limit ([PUBLIC_API_SECURITY.md](../engineering/PUBLIC_API_SECURITY.md)). | Editorial recommendation module (data only) | No expert-verified golden charts. Only 2 of 9 `DEFAULT_SCHOOL` keys are wired. Calendar conventions are engine conventions. |
 | **Formation matching** | 63 formulas in `formulaV1.mjs` (29 ACTIVE, 24 VARIANT, 8 DISABLED, 2 INTERNAL_ONLY) | `/api/combinations`: structural match only, `interpretationReleased: false`, catalog prose withheld | — | A structural match is not interpretive approval. The combo_15 grade rule is not a transcription of its classical line (pinned; SP-02). It is labelled in `formulaV1.mjs` as `B3_EDITORIAL_CONVENTION` from the 108s source (A1, targeted-closure-v1 R3); served behaviour is unchanged. |
 | **Internal interpretation** | Pipeline and eligibility; **14 source-bound internal claims** across 9 palaces; whole-chart; Sprint 3B conditional foundation (#104); SP-01 marker fix (#113) | `/api/interpretations/analyze` and `/ask`: `prose: null`, `publicInterpretationReleased: false`. Since #120, an allowlist DTO (`publicAnalysis.js`) serialises them: no claim ids, applicability rows, source locators or claim-dependent availability. Structural placements and formation identities remain public. | Claims' wording, conditional module, slices, narrator, editorial module | All 14 claims have `releasePermission: withheld` (`docs/knowledge/interpretation-claims.json`, `evaluateClaimRelease`) |
-| **Research source verification** | Projection: 187 records, 168 cells; research CI; frozen packets | None | All | Source Review 0/19. Every record has `sourceReview: not_executed`. |
-| **Public interpretation** | None released | **None.** Since #120 every `/api/meanings/*` route (V1 and V2) returns 403 `INTERPRETATION_WITHHELD`. The lookup router stays unmounted, for compatibility tests only. The chart meaning dialog (`TuViChart.jsx`) still calls it; handling that UI is Codex's. | — | Record grants: `RECORD_GRANTS` (`backend/src/knowledge/projection/releasePolicy.js`) is empty. Claim grants: 0 of 14. |
-| **Fortune** | Placement-only `timeOverlay` (top level `interpretation: null`; `publicFortune: false` set per capability in `modernMajor.js`, `modernMinor.js` and `thienDuc.js`). Modern Đại hạn/Tiểu hạn only with an explicit profile and age. Time Context foundation (#105). | Inside analyze, placement only | `timeContext` (no route) | The classical Đại hạn/Tiểu hạn formulas are blocked (no age step in the source). Lưu niên, Lưu tinh and Tứ Hóa hạn are blocked. |
+| **Research source verification** | Research projection and frozen packets; measurements retain their own dated scope (see the research roadmap) | None | All | Source Review 0/19. Every record has `sourceReview: not_executed`. |
+| **Public interpretation** | None released | **None.** Since #120 every `/api/meanings/*` route (V1 and V2) returns 403 `INTERPRETATION_WITHHELD`. The lookup router stays unmounted, for compatibility tests only. The chart UI handles withholding and offers identity/context views; it does not release legacy prose. | — | Record grants: `RECORD_GRANTS` (`backend/src/knowledge/projection/releasePolicy.js`) is empty. Claim grants: 0 of 14. |
+| **Fortune** | Placement-only `timeOverlay` (top level `interpretation: null`; `publicFortune: false` set per capability in `modernMajor.js`, `modernMinor.js` and `thienDuc.js`). Modern Đại hạn/Tiểu hạn only with an explicit profile and age. Time Context foundation (#105). | Inside analyze, placement only | `timeContext` (no route) | Classical Đại hạn V1 is INTERNAL_ONLY and opt-in in `timeContext`, with an AI-read start-age limitation; it is not exposed through public validators. Classical Tiểu hạn, Lưu niên, Lưu tinh and Tứ Hóa hạn remain gated. |
 | **AI narration** | `narrator.js` always returns `text: null`; tested with a mock provider only | None | All | S13 not started; no provider, key or SDK |
-| **Production release** | CI matrix | `/api/health`. `/api/test-direct` was removed in all environments (#120). | — | No deploy job, Dockerfile or staging on `main` (E-03). Request logs are constant route templates (E-05 review pending). Rate limiting is process-local only (#120). |
+| **Production release** | CI matrix | `/api/health`. `/api/test-direct` was removed in all environments (#120). | — | Container packaging and smoke infrastructure exist (`deploy/`, #134); this does not prove staging or production deployment (E-03). Request logs are constant route templates (E-05 review pending). Rate limiting is process-local only (#120). |
 
-## 3a. Domain progress (2026-10-21; no single completion percentage)
+## 3a. Verified implementation and release boundaries (2026-10-23)
 
+These labels describe merged code at the baseline above. They are not domain-completion percentages. Historical sprint reports keep their original branch context.
 **Latest sprint report:** [Star Knowledge V2](progress/2026-10-23_STAR_KNOWLEDGE_V2.md) (PR #173: successor packet `star-library-v2`, per-star human release gates bound to content digests, `GET /api/stars`; every star withheld). Previous: [Calendar V4 + classical Đại hạn V1](progress/2026-10-23_CALENDAR_V4_DAIHAN.md) (PR #164: owner decisions OD-CAL-01..05; 1960–2199 range; default convention `b3-vietnamese-utc7/v1`; 4 decided changed spans before 1968 plus one flagged 2054 span; internal opt-in classical Đại hạn). Previous: [Calendar V3](progress/2026-10-22_CALENDAR_V3.md) (merged in #162), [Domain expansion & time V2](progress/2026-10-22_DOMAIN_TIME_V2.md) (merged in #159).
 
-Each domain is assessed separately on evidence. Draft PRs are not on `main` until merged.
 
-| Domain | Status | Evidence and open items |
+| Concern | Verified status | Evidence / boundary |
 | --- | --- | --- |
-| Chart calculation | Engineering sound for 1800–2199 | Audit: 23 of 33 areas MATCH their rule, with independent rule-derived tests. L1/L2 are fixed with byte-identical in-range output (#128). **Open (owner):** the pre-1800 lunar tables are corrupt, and pre-1582 dates are read as Julian by the converter but Gregorian by the input gate. The supported range is OD-CHART sub-decision 3. **V3 (Draft PR #162):** the converter matches the official Qing calendar 1813–1912 (1,234/1,236 month starts); the 1925 Tết (01-25) contradicts HKO, ytliu0 and DE441 (01-24), and the Vietnamese date is unlocated; 438 malformed pre-1800 dates are now refused. |
-| Formation matching | Structural matching in place; one grade open | 63 formulas, including combo_15 labelled A1 (#117). E-11 still needs R-B3. |
-| Internal interpretation | 14 claims, 647/1152 cohort charts (56.16%), unchanged; an internal semantic engine v1 is in Draft PR #148, gated and inactive | Four structural operators were added to the conditional contract (#129); eligibility is unchanged. The quality audit (#133) finds over-match on 11/14 claims, 0 declared contradictions, and claim #1 certainty wording. |
-| Candidates beyond the 14 claims | Draft PR #159: 6 internal entries, all disabled; hypothetical +20 charts in Tài Bạch | Conditional on board ratification of each record and of CO-1; DE-P2-06 and DE-P2-09 ABSTAIN. |
-| Missing palaces | 0 claims; **no safe candidate** | 69 of 70 Juan2 opening clauses are blocked by the harm/fertility/health policy. L845 needs a policy change (#131). |
-| Knowledge / source validation | Source Review 0/19; the claims are unscored | c7/c9 prep (#126); readiness checklist (#133). Human gates are unchanged. |
-| Public interpretation | Not released | No grants; rights holders UNKNOWN. |
-| Time-based analysis | Modern Đại hạn/Tiểu hạn placements; opt-in derived tuổi mụ (#130); internal Thái Tuế pointer (#156). Draft PR #159 adds it to the internal time context with evidence statuses, and adds an independent calendar oracle. | 5 capabilities are blocked by evidence (classical periods, Lưu niên, Lưu tinh, Nguyệt hạn) and 3 by owner decision (`docs/engineering/TIME_ANALYSIS_STATUS.md`, #132). Pre-1968 calendar meridian (H-MER) and 1800–1899 acceptance need an owner decision; a public pointer needs a policy change (E-A9-04). **V4 (PR #164):** classical Đại hạn (`quanshu-classical-major-v1`) internal and opt-in; the first palace and direction are classical text, the start age is implied by the Ming example charts (needs a human check). Next per OD-CAL-05: classical Tiểu hạn, then Lưu niên. |
-| AI narration | Not started (gated) | `narrator.js` returns `text: null`. |
-| Release readiness | See [CHART_ONLY_RELEASE_READINESS.md](CHART_ONLY_RELEASE_READINESS.md) | OD-CHART is undecided. |
+| Calendar V4 | IMPLEMENTED | `backend/src/calendar/b3Range.js`, `b3Calendar.js`, `backend/test/b3Calendar.test.mjs`; public input range 1960–2199, convention `b3-vietnamese-utc7/v1`. UTC+7 is a product convention, not a claim about historical civil time. Frontend boundary handling merged in #171. See [calendar conventions](../tuvi/ENGINE_CALENDAR_CONVENTIONS.md). |
+| Chart explorer and reading | IMPLEMENTED | `frontend/src/components/TuViChart.jsx`: explorer, focused and continuous reading views, Star Explorer and Star Meaning UI. These views do not authorize interpretation text. |
+| Internal interpretation and semantic evaluation | INTERNAL_ONLY | 14 source-bound claims; the semantic engine exists in `backend/src/knowledge/semantics/` and runs only on internal opt-in. Default/public behavior remains gated. The fixed-cohort coverage below is a dated measurement, not a new release approval. |
+| Star Knowledge Library V1 | INTERNAL_ONLY; NOT_RELEASED publicly | `backend/src/knowledge/stars/`, `backend/test/starLibrary.test.mjs`: 14 main-star records, all withheld. |
+| Public Star Knowledge API | IMPLEMENTED; content NOT_RELEASED | #173 mounts `GET /api/stars` and `GET /api/stars/:starId` in `backend/src/app.js`. All 14 known stars return withheld envelopes; human, rights and owner gates remain closed. #172 supplied the frontend transport contract. |
+| Classical Đại hạn V1 | INTERNAL_ONLY | `backend/src/time/classicalMajor.js`, internal opt-in profile `quanshu-classical-major-v1`; start age derives from an unverified AI read and needs human checking. No public fortune or prose. [Report](progress/2026-10-23_CALENDAR_V4_DAIHAN.md). |
+| Research/source approval | NOT_RELEASED | Source Review and rights gates remain independent of implementation. Research progress and pending work belong to the [research roadmap](ROADMAP_KNOWLEDGE_RESEARCH.md). |
+| AI narration | NOT_RELEASED | `backend/src/ai/narrator.js` returns `text: null`; implementation readiness does not authorize narration. |
+
+The [public API contract](../engineering/PUBLIC_API_CONTRACT_V1.md) remains at its stable path and is owned by concurrent Claude API work. Its older calendar/merge-status wording requires owner reconciliation; current implementation status is stated here. No V2 source, editorial, review, release or API handoff artifact is modified by this documentation refactor.
 
 ## 4. Interpretation coverage (internal, fixed cohort)
 
@@ -89,7 +89,9 @@ Source: [INTERPRETATION_COVERAGE.md](../engineering/quality/INTERPRETATION_COVER
 - **Human and owner decisions pending:** 92 rows (#106; AI dispositions in #112). The human gates are unchanged.
 - **The 14 claims have no Source Review scoring.** c1–c10 was applied only to the 19 candidates; no claim id appears in the readiness or priority matrices. Rights: 13 claims come from the iztro transcription page and 1 (Tử Phủ) from T1. This corrects "all 14" in targeted-closure-v1 D-R6-11 and FINAL_ASSESSMENT. Details: [INTERPRETATION_READINESS.md](../engineering/quality/INTERPRETATION_READINESS.md).
 
-## 6. Task status corrections (verified against `main`)
+## 6. Historical task status corrections (2026-10-20 snapshot)
+
+Retained task evidence below predates §3a; use §3/§3a for current capabilities. Historical draft/not-started labels here do not override later merged work.
 
 | Task | Verified status | Evidence | Note |
 | --- | --- | --- | --- |
@@ -127,7 +129,7 @@ Source: [INTERPRETATION_COVERAGE.md](../engineering/quality/INTERPRETATION_COVER
 | # | Id | Work | Depends on | Exit criterion |
 | --- | --- | --- | --- | --- |
 | E-01 | S14-03 | Security and abuse for the chart-only surface: rate limits on `/api/charts` and `/api/interpretations`; remove `/api/test-direct`; threat review | OD-CHART | Limits enforced in front of production; debug endpoint gone; review recorded. **Engineering partial (#120):** process-local shared limit and debug route removed; Codex's self-review is recorded in [PUBLIC_API_SECURITY.md](../engineering/PUBLIC_API_SECURITY.md). **Open:** a trusted-ingress or shared limit in front of production, and an independent threat review. |
-| E-02 | — | Decide and implement what the chart-only release exposes: remove or clearly label the v1 meaning routes; decide whether `/analyze` and `/ask` (claim ids, locators) ship | OD-CHART | Route list agreed and tested. **Engineering done (#120):** meanings 403, `/analyze` and `/ask` projected with no claim linkage, route matrix tested. **Open:** the owner's agreement to the route list (OD-CHART sub-decision 1), and frontend handling of the 403 (Codex). |
+| E-02 | — | Decide and implement what the chart-only release exposes: remove or clearly label the v1 meaning routes; decide whether `/analyze` and `/ask` (claim ids, locators) ship | OD-CHART | Route list agreed and tested. **Engineering done (#120):** meanings 403, `/analyze` and `/ask` projected with no claim linkage, route matrix tested. **Open:** the owner's agreement to the route list (OD-CHART sub-decision 1), Frontend withholding handling is implemented; the owner's route-list agreement remains open. |
 | E-03 | S14-04 | Deploy, staging and rollback for the chart-only service | E-01, E-02 | Staging exists; rollback rehearsed |
 | E-04 | S14-01, S14-05, S14-07 | Rerun P0/P1; e2e, a11y and print for chart pages; a release matrix | E-03 | Matrix green on staging |
 | E-05 | S14-06 | Safe observability: no birth data in logs | E-03 | Log review recorded |

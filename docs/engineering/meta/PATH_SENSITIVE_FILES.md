@@ -32,3 +32,7 @@ These paths are imported by runtime code, tests, or embedded in JSON decision re
 ## Preserved in place (2026-10-14)
 
 All files under `docs/knowledge/` **except** sprint markdown reports and B3 prompt markdown (moved to `docs/archive/`) remain at original paths. Numerology tree unchanged. Migration rationale: minimize churn on JSON graph and review references.
+
+## Architecture refactor protection (2026-10-23)
+
+All `docs/knowledge/**` paths and bytes are protected in this refactor, including Markdown reports and prompts. The 2026-10-14 exception above describes past migration only. Do not repeat it. Claude-owned Star Knowledge V2 plans, contracts, editorial/source/review evidence and API handoff files retain their paths and contents. Canonical master-plan/fixture/Sprint 9 paths above are preserved; the master plan routing banner can link to the current owner without rewriting historical task evidence.

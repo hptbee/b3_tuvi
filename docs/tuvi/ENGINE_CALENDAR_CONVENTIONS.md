@@ -2,7 +2,7 @@
 
 Roadmap item E-08. Every row below is an **engine convention**: what the code does today, pinned by a test. None of it is a verified classical rule, and nothing here is expert or human verified. Alternatives exist and are listed. Reasoning and measured impact of the alternatives are in the [A9 fortune conventions](../knowledge/research/vietnamese-editorial-adjudication-v1/a9-fortune/FORTUNE_CONVENTIONS.md); school key background is in [TU_VI_SCHOOL_VARIANTS.md](TU_VI_SCHOOL_VARIANTS.md).
 
-All tests are in [calendarConventions.test.mjs](../../backend/test/calendarConventions.test.mjs) (test numbers 1-6 below).
+Legacy convention tests are in [calendarConventions.test.mjs](../../backend/test/calendarConventions.test.mjs) (test numbers 1-6 below). Public Calendar V4 behavior is additionally pinned by `backend/test/b3Calendar.test.mjs` and `b3CalendarRoutes.integration.test.mjs`. The [active roadmap](../planning/TUVI_ACTIVE_ROADMAP.md) owns implementation/release status.
 
 ## Tóm tắt cho người dùng (user summary)
 
@@ -12,7 +12,7 @@ All tests are in [calendarConventions.test.mjs](../../backend/test/calendarConve
 | Giờ Tý (23h-1h) | Giờ 23 và giờ 0 đều là giờ Tý; ngày dương giữ nguyên như đã nhập, không đổi ngày lúc 23h. |
 | Đổi năm | Năm Can Chi đổi vào mùng 1 Tết, không phải 1/1 dương lịch hay Lập Xuân. |
 | Tuổi mụ | Engine không tự tính tuổi; tuổi do người gọi nhập. |
-| Phạm vi | Dương lịch từ 31/01/1200 đến 31/12/2199, ngày dương lịch theo lịch Việt Nam, không xử lý múi giờ. |
+| Phạm vi | Public input: 01/01/1960–31/12/2199, convention `b3-vietnamese-utc7/v1`. UTC+7 là quy ước sản phẩm; không tái tạo toàn bộ múi giờ lịch sử. |
 | Trường phái | Chỉ 2 trong 9 tùy chọn của hồ sơ mặc định thực sự đổi kết quả. |
 
 ## Conventions
@@ -42,11 +42,13 @@ All tests are in [calendarConventions.test.mjs](../../backend/test/calendarConve
 - Alternatives: a recommended future derivation is lunar-year difference + 1 advancing at Tết (A9-06); Western birthday age and a lunar-birthday variant are other conventions.
 - Internal opt-in helper (not a default): `backend/src/time/derivedAge.js` `deriveNominalAge({ natalLunarYear, viewLunarYear })` returns `{ age, reason }` with age = view lunar year - natal lunar year + 1 (range 1-125, else `null` with `DERIVED_AGE_OUT_OF_RANGE` / `VIEW_YEAR_BEFORE_NATAL_YEAR` / `INVALID_LUNAR_YEAR`). `createFortuneTimeContext` uses it only when the caller sets `conventions.ageConvention = 'lunar_year_difference_plus_one'`; it then requires `view.date` (a bare civil `view.year` is rejected with `DERIVED_AGE_REQUIRES_VIEW_DATE`), `yearBoundary = lunar_new_year` and the Vietnam timezone, fills `derived.age` and `provenance.ageDerivation`, rejects a differing explicit age (`CONFLICTING_EXPLICIT_AGES`) and fills the age into a `majorPeriod` / `minorPeriod` given as `{ profile }` only (public validators unchanged and strict). Provisional Vietnamese convention (A9-06, E-A9-04); the upstream "after the birthday" variant is not applied; Tý-hour and leap-month natal conventions are inherited from the natal chart; not exposed by any route, `timeOverlay` or `/analyze`. Under the default `caller_supplied_nominal_age` the engine still derives no age. Test: `backend/test/derivedAge.test.mjs`.
 
-### 5. Lunar conversion range and timezone
-- Behaviour: `solarToLunar(day, month, year)` covers 31 Jan 1200 to 31 Dec 2199 (lunar 14/1/1200 to 14/11/2199). Outside it returns `lunarDay/Month/Year` = 0 and no error is thrown; callers must check for 0 (the route does, returning 400). The converter works on civil dates only and has no timezone parameter; Vietnamese lunar calendar tables (Hồ Ngọc Đức) are assumed. The fortune time context additionally requires the label `Asia/Ho_Chi_Minh` (UTC+7) and rejects other values; true solar time and historical Vietnam timezone changes are not modelled.
-- Code: `backend/src/engine/lunar.js:82-97`; input year gate `backend/src/engine/chartInput.js:1-2,36`; `backend/src/time/timeContext.js:12,151-152`.
-- Test: 5 (1199/1200/2199/2200 and the 30/31 Jan 1200 edge; timezone `UTC` rejected).
-- Alternatives: other calendar sources or Chinese-calendar month rules can differ near month boundaries; none are implemented.
+### 5. Product calendar range and timezone
+
+- Public behavior: chart generation and analysis validate 1960-01-01 through 2199-12-31 (`backend/src/calendar/b3Range.js`, `engine/chartInput.js`). `calendar/b3Calendar.js` applies the default `b3-vietnamese-utc7/v1` convention using the legacy conversion plus a generated, hash-checked override table. Frontend form/query/import handling uses the same supported range.
+- Public chart/analyze responses add `calendar: { convention, certainty, reason }`, without source locators. `BOUNDARY_UNCERTAIN` denotes a near-midnight calendar boundary; it is not permission to make a fortune prediction.
+- UTC+7 is the product convention, including 1960–1967; it is not certification of Vietnam's historical civil calendar. Legacy meridian evidence is retained separately (`backend/src/calendar/legacyConverterEvidence.js`).
+- Legacy `solarToLunar` still accepts 31 Jan 1200 through 31 Dec 2199, with an out-of-range sentinel. This is an unchanged evidence/converter interface, not the public supported birth range. `calendarConventions.test.mjs` deliberately tests both the old converter and the narrower public input gate.
+- Tests: `b3Calendar.test.mjs`, `b3CalendarOracle.test.mjs`, `b3CalendarRoutes.integration.test.mjs`, `frontend/src/App.flow.test.jsx`; generated behavior/compatibility is recorded in [Calendar V4 compatibility](../engineering/calendar/CALENDAR_V4_COMPATIBILITY.md).
 
 ### 6. DEFAULT_SCHOOL wiring
 `DEFAULT_SCHOOL` (`backend/src/engine/schoolProfile.js`) has `id`, `label` and **9** option keys. Exactly **2 are wired** into `calculateTuVi`; the other **7 are descriptive only** (changing them changes no chart). The roadmap figure (2 of 9) is confirmed.
@@ -61,12 +63,11 @@ Test: 6 (varies every key over a sample of 240 inputs including leap months). Wi
 
 ## Known limitations (recorded, not changed)
 
-These are reported for an owner or engineering decision. No test pins them, and behaviour is unchanged.
+Historical limitations below concern the legacy converter and terminology. Calendar V4 supersedes its public range/meridian exposure; the original measurements remain in their linked audit reports.
 
 - **L1. Out-of-range sentinel (fixed).** Outside the range, `solarToLunar` returns `lunarYear` 0 with empty `canName`/`chiName` and `null` `canIndex`/`chiIndex`. It formerly returned a fake "Canh Thân". In-range output is unchanged ([CALCULATION_AUDIT.md](../engineering/quality/CALCULATION_AUDIT.md) C-5).
-- **L2. Input gate vs converter range (fixed).** `validateChartInput` rejects 1–30 January 1200, which have no lunar date. The gate now matches the converter range 31 Jan 1200 – 31 Dec 2199 (CALCULATION_AUDIT.md C-6).
-- **L3. Data base before 1800.** The header of `lunar.js` says the data base is 1800–2199, while the code accepts dates from 1200. No independent table checks dates before 1800. The provisional historical fixtures are listed in [GOLDEN_TEST_REFERENCE.md](GOLDEN_TEST_REFERENCE.md). For a chart-only release, the owner should decide the supported range (OD-CHART, roadmap R-B0).
-- **L5. Pre-1968 meridian (observed, 2026-10-22).** An independent astronomical oracle ([TEMPORAL_SOURCE_VALIDATION_V2.md](../engineering/TEMPORAL_SOURCE_VALIDATION_V2.md) §4, `lunisolarOracle.test.mjs`) shows that before 1968 the converter's tables follow the Chinese meridian, not UTC+7: Beijing local time before 1929, then UTC+8 until 1967. From 1968 they follow UTC+7. This is hypothesis H-MER. Under it, the converter agrees with astronomy on Tết, leap months and month starts in 1900–2100, outside the near-boundary years 1916, 1917, 1922 and 1954, except the 1925 Tết, whose cause is unknown. The change years come from AI recall and are not located in a repository source. §5's "Vietnamese tables are assumed" is therefore exact only from 1968. The converter is unchanged. The internal Thái Tuế pointer marks dated views with convention and window codes (TSV-12 to TSV-17). Which calendar pre-1968 and 1968–1975 Southern dates should follow is an owner decision.
+- **L2/L3. Legacy range and pre-1800 tables (historical).** The converter's old 1200–2199 range and earlier gate correction are recorded in [CALCULATION_AUDIT.md](../engineering/quality/CALCULATION_AUDIT.md). Calendar V4 now rejects public birth dates before 1960. This does not validate or repair legacy pre-1800 tables; [GOLDEN_TEST_REFERENCE.md](GOLDEN_TEST_REFERENCE.md) retains provisional historical fixtures.
+- **L5. Legacy pre-1968 meridian (historical evidence).** [TEMPORAL_SOURCE_VALIDATION_V2.md](../engineering/TEMPORAL_SOURCE_VALIDATION_V2.md) records H-MER observations on the legacy tables. Calendar V4 adopts owner-decided UTC+7 product overrides, while retaining the old converter/evidence. See the [owner decision record](../planning/OD_CALENDAR_V4_DECISION_RECORD.md); historical timezone reconstruction remains separate research.
 - **L4. Tý terminology.** `schoolProfile.js:23` calls 23:00–00:00 "Tý muộn", while `docs/knowledge/schools.json:58` uses "Tý sớm" for the variant that changes the day at 23:00 (A9-07).
 
 ## Not in scope

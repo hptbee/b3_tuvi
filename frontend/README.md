@@ -1,37 +1,24 @@
-# Frontend Web App - Tuvi_B
+# Frontend — b3_tuvi
 
-Ứng dụng web được xây dựng bằng **React 19** và **Vite**, mang lại trải nghiệm mượt mà với giao diện hiện đại.
+React 19, React Router and Vite. `src/App.jsx` owns routing, submitted chart input and request lifecycle; `src/apiBase.js` selects `VITE_API_BASE_URL`. Product code calls backend APIs; backend imports in tests do not make frontend code an independent calculation oracle.
 
-## 📁 Cấu trúc thư mục
+## Local development and validation
 
--   **`src/components/`**: Các thành phần giao diện dùng chung và chuyên biệt (Form, Chart, Panels).
--   **`src/pages/`**: Các trang chính của ứng dụng (Home, Analysis, Knowledge).
--   **`src/assets/`**: Hình ảnh, biểu tượng và các tài nguyên tĩnh khác.
--   **`src/engine/`**: (Lưu ý) Có thể chứa bản copy hoặc logic phụ trợ liên quan đến hiển thị lá số.
--   **`App.jsx`**: Điểm bắt đầu chính, quản lý Routing và Layout.
--   **`App.css`**: Chứa các style chính và các biến màu CSS (Glassmorphism).
+```bash
+npm ci
+npm run dev
+```
 
-## 🚀 Khởi chạy
+Run `npm run lint`, `npm run test:ci` and `npm run build` for the frontend CI scope. Browser E2E requires a specific browser-only risk; follow the [test strategy](../docs/engineering/quality/TEST_STRATEGY.md).
 
-1.  Cài đặt dependencies:
-    ```bash
-    npm install
-    ```
-2.  Chạy ở chế độ phát triển:
-    ```bash
-    npm run dev
-    ```
-3.  Truy cập tại: `http://localhost:5173`
+## Product and implementation entry points
 
-## 🎨 Design System
+- [Active Tử Vi roadmap](../docs/planning/TUVI_ACTIVE_ROADMAP.md): sole current capability/release status owner.
+- [System architecture](../docs/architecture/ARCHITECTURAL_OVERVIEW.md): server/client boundaries.
+- `src/components/TuViChart.jsx`: chart explorer, focused and continuous reading modes; Star Meaning and Star Explorer presentation.
+- `src/tuvi/starKnowledge.js`: validated, fail-closed transport. An absent endpoint means withheld; a frontend integration does not create a public backend API.
+- `src/numerology/`: separate numerology flow; [implementation status](../docs/numerology/IMPLEMENTATION_STATUS.md).
 
-Dự án sử dụng phong cách **Glassmorphism**:
--   Nền mờ (Backdrop filter blur).
--   Màu sắc hài hòa, hiện đại.
--   Responsive tốt trên các thiết bị di động.
+## Historical reports
 
-## 🛠 Công nghệ sử dụng
--   **React 19**: Library UI chính.
--   **Vite**: Build tool siêu nhanh.
--   **React Router**: Quản lý điều hướng đa trang.
--   **Lucide React**: Hệ thống icon.
+Completed frontend [V4](../docs/archive/sprints/frontend/FRONTEND_V4_REPORT.md), [V5](../docs/archive/sprints/frontend/FRONTEND_V5_REPORT.md), [V6](../docs/archive/sprints/frontend/FRONTEND_V6_REPORT.md) and [Calendar V4](../docs/archive/sprints/frontend/FRONTEND_CALENDAR_V4_REPORT.md) reports are archived with original evidence. [Star Meaning](STAR_MEANING_UI_V1_REPORT.md), [Star Explorer](STAR_KNOWLEDGE_EXPLORER_V2_REPORT.md) and [API integration](STAR_KNOWLEDGE_API_INTEGRATION_V1_REPORT.md) remain at stable paths for handoff consumers; their dated results are historical.
