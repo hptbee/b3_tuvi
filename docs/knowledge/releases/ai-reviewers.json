@@ -1,5 +1,48 @@
 {
   "schema": "b3.ai-reviewers/2",
-  "policy": "AI editorial reviewer profiles for release policy V2, revision 3 (b3-release-policy/3, docs/tuvi/RELEASE_GOVERNANCE_V2.md, Revision 3). Each profile has exactly profileId (never the bootstrap owner or a human reviewer id or login), kind (ai), provider (anthropic), model (the exact model id), rubricVersion (b3-ai-editorial-rubric/1), roles (ai_editorial_verification), tier (default, the ordinary reviewer, model claude-opus-5-5 or claude-sonnet-5-5; or escalation, model claude-fable-5-1, used only on a documented escalation criterion, whose reports must state escalationReason; one provider and model policy, REVIEWER_MODEL_POLICY, applies to every profile whatever its registration) and registration. registration is either an owner record {basis: OWNER_RECORD, addedBy: the GitHub login of the bootstrap owner hptbee or of an authorized human product owner of authorized-reviewers.json, registeredAt} or a delegated registration {basis: OWNER_DELEGATION, decisionId: an owner delegation recorded in code (RECORDED_DELEGATIONS, currently OD-P2-02), registeredBy: {kind: ai-agent, agent, model}, registeredAt}. A delegated registration is authorized only on or after the delegation's effectiveFrom and only for the provider and models it lists, and it never names a human as its author (no addedBy). addedBy and registeredBy are claims, not proof. Profiles are add-only: no removal or rewrite, and one change may not both add a profile and use it (scripts/release/check-star-ledger.mjs). An AI profile never records a source-authentication or rights status. Registering a profile changes this file's hash in every artifact's derivedFrom, so run both release builders with --write in the same change; registration alone releases nothing. This file ships empty.",
-  "profiles": []
+  "policy": "AI editorial reviewer profiles for release policy V2, revision 3 (b3-release-policy/3, docs/tuvi/RELEASE_GOVERNANCE_V2.md, Revision 3). Each profile has exactly profileId (never the bootstrap owner or a human reviewer id or login), kind (ai), provider (anthropic), model (the exact model id), rubricVersion (b3-ai-editorial-rubric/1), roles (ai_editorial_verification), tier (default, the ordinary reviewer, model claude-opus-5-5 or claude-sonnet-5-5; or escalation, model claude-fable-5-1, used only on a documented escalation criterion, whose reports must state escalationReason; one provider and model policy, REVIEWER_MODEL_POLICY, applies to every profile whatever its registration) and registration. registration is either an owner record {basis: OWNER_RECORD, addedBy: the GitHub login of the bootstrap owner hptbee or of an authorized human product owner of authorized-reviewers.json, registeredAt} or a delegated registration {basis: OWNER_DELEGATION, decisionId: an owner delegation recorded in code (RECORDED_DELEGATIONS, currently OD-P2-02), registeredBy: {kind: ai-agent, agent, model}, registeredAt}. A delegated registration is authorized only on or after the delegation's effectiveFrom and only for the provider and models it lists, and it never names a human as its author (no addedBy). addedBy and registeredBy are claims, not proof. Profiles are add-only: no removal or rewrite, and one change may not both add a profile and use it (scripts/release/check-star-ledger.mjs). An AI profile never records a source-authentication or rights status. Registering a profile changes this file's hash in every artifact's derivedFrom, so run both release builders with --write in the same change; registration alone releases nothing.",
+  "profiles": [
+    {
+      "profileId": "claude-opus-editorial",
+      "kind": "ai",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "rubricVersion": "b3-ai-editorial-rubric/1",
+      "roles": [
+        "ai_editorial_verification"
+      ],
+      "tier": "default",
+      "registration": {
+        "basis": "OWNER_DELEGATION",
+        "decisionId": "OD-P2-02",
+        "registeredBy": {
+          "kind": "ai-agent",
+          "agent": "claude-code",
+          "model": "claude-opus-5-5"
+        },
+        "registeredAt": "2026-10-24T16:37:00Z"
+      }
+    },
+    {
+      "profileId": "claude-fable-escalation",
+      "kind": "ai",
+      "provider": "anthropic",
+      "model": "claude-fable-5-1",
+      "rubricVersion": "b3-ai-editorial-rubric/1",
+      "roles": [
+        "ai_editorial_verification"
+      ],
+      "tier": "escalation",
+      "registration": {
+        "basis": "OWNER_DELEGATION",
+        "decisionId": "OD-P2-02",
+        "registeredBy": {
+          "kind": "ai-agent",
+          "agent": "claude-code",
+          "model": "claude-opus-5-5"
+        },
+        "registeredAt": "2026-10-24T16:37:00Z"
+      }
+    }
+  ]
 }

@@ -28,6 +28,28 @@ export const withRegistration = (profile, patch, extra = {}) => ({ ...profile, .
 export const FIXTURE_OWNER = Object.freeze({
     reviewerId: 'fixture-owner', displayName: 'Fixture product owner', githubLogin: 'fixture-owner', roles: Object.freeze(['product_owner']), kind: 'human', addedBy: 'hptbee', addedAt: ADDED
 });
+/**
+ * The AI reviewer profiles committed to docs/knowledge/releases/ai-reviewers.json (reviewer activation, OD-P2-02).
+ * Both are delegated registrations by an AI agent: never a human author, no addedBy, and no decision exists yet.
+ */
+export const COMMITTED_PROFILES = Object.freeze([
+    Object.freeze({ profileId: 'claude-opus-editorial', model: 'claude-opus-5-5', tier: 'default' }),
+    Object.freeze({ profileId: 'claude-fable-escalation', model: 'claude-fable-5-1', tier: 'escalation' })
+]);
+/** Asserts that the committed registry holds exactly COMMITTED_PROFILES, each a well-formed OD-P2-02 delegation. */
+export function assertCommittedRegistry(assert, registryText) {
+    const file = JSON.parse(registryText);
+    assert.equal(file.schema, 'b3.ai-reviewers/2');
+    assert.deepEqual(file.profiles.map(({ profileId, model, tier }) => ({ profileId, model, tier })), COMMITTED_PROFILES.map((p) => ({ ...p })));
+    for (const p of file.profiles) {
+        assert.equal(p.provider, 'anthropic', p.profileId);
+        assert.deepEqual(p.roles, ['ai_editorial_verification'], p.profileId);
+        assert.equal(p.registration.basis, 'OWNER_DELEGATION', p.profileId);
+        assert.equal(p.registration.decisionId, 'OD-P2-02', p.profileId);
+        assert.equal(p.registration.registeredBy.kind, 'ai-agent', p.profileId);
+        assert.equal(Object.hasOwn(p.registration, 'addedBy'), false, `${p.profileId}: a delegated registration names no human`);
+    }
+}
 export const aiReviewersText = (profiles = [FIXTURE_PROFILE]) => serialize({ schema: 'b3.ai-reviewers/2', policy: 'TEST FIXTURE ONLY', profiles });
 export const humanReviewersText = (reviewers = []) => serialize({ schema: 'b3.authorized-reviewers/1', policy: 'TEST FIXTURE ONLY', reviewers });
 
