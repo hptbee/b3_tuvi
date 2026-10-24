@@ -83,7 +83,7 @@ All were recorded on 2026-10-24.
 | `scripts/release/check-star-ledger.test.mjs` | The forged single-change approval and status are refused, and the legitimate two-step path passes. Also covers append-only, orphan reports and symlinks. |
 | Updated tests | Runtime, routes, adapter matrix, and the conditional frontend-readiness tests. |
 
-Full `npm run test:ci`: exit 0, 1,218 tests, 0 failing; the coverage floor holds at 97.05% lines and 92.74% branches.
+Full `npm run test:ci`: exit 0, 1,220 tests, 0 failing; the coverage floor holds at 97.05% lines and 92.77% branches.
 
 ## 6. Remaining evidence and rights blockers
 
@@ -102,4 +102,10 @@ Full `npm run test:ci`: exit 0, 1,218 tests, 0 failing; the coverage floor holds
   - 3 MEDIUM: regression gaps, release while the frontend is not ready, and a provenance overclaim.
   - 8 LOW.
 - **Verified as holding:** every crafted approval attack was refused, nothing leaked, and the files fail closed.
-- **Verification pass 2:** see the PR.
+- **Verification pass 2:**
+  - HIGH-1 passed: the forged single-change approval or status is refused twice, and the legitimate two-step path works.
+  - MEDIUM-3, MEDIUM-4 and every LOW fix passed.
+  - MEDIUM-2 partly failed: reader-addressed bypasses such as "Bạn sẽ không thể có con", "mất năm bốn mươi", "quý khách", "em" and mixed diacritics. It is fixed by a triple rule (reader address, marker, life/fertility/health word) with a spelling-safe unaccented pass.
+  - A new LOW (template placeholders accepted as evidence) is fixed (`AI_REPORT_PLACEHOLDER`).
+  - The 561 served strings still give 0 false positives.
+- **Residual risk, documented:** a standalone change recording a status under the bootstrap owner `hptbee` passes every automated check. Only the owner's branch ruleset stops it.
