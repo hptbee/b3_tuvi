@@ -1,6 +1,6 @@
 # Contextual stars v1: Vietnamese editorial (reviewer note)
 
-Input file: [inputs/editorial-vi.json](inputs/editorial-vi.json), schema `b3.contextual-editorial-vi/1`. It holds one entry for each of the 99 PILOT_READY candidates in [PILOT_SPECS.json](PILOT_SPECS.json) and no entry for the 48 EXCLUDED ones. The candidate id is the `editorialRef` key.
+Input file: [inputs/editorial-vi.json](inputs/editorial-vi.json), schema `b3.contextual-editorial-vi/1`. It holds one entry for each of the 88 PILOT_READY candidates in [PILOT_SPECS.json](PILOT_SPECS.json) (spec revision 3) and no entry for the 59 EXCLUDED ones. The candidate id is the `editorialRef` key.
 
 **Status: AI draft, not human-reviewed.** The file says `author: AI (Worker E), not human-reviewed` and `secondReview: pending`. A human Vietnamese editor must review every entry before any of it is used. The text grants nothing: every candidate stays disabled and withheld, as [PILOT.md](PILOT.md) states.
 
@@ -11,10 +11,14 @@ Input file: [inputs/editorial-vi.json](inputs/editorial-vi.json), schema `b3.con
   entries: { "<candidateId>": { paragraphs: [1-3 strings], conditionNote, cautionNote?, conflictNote? } } }
 ```
 
-- **`paragraphs`:** two paragraphs per entry, 70 to 107 words in total (mean 85). They say what the traditional source describes for this star, in this palace, under these conditions.
+- **`paragraphs`:** two paragraphs per entry, 70 to 113 words in total (mean 85). They say what the traditional source describes for this star, in this palace, under these conditions.
 - **`conditionNote`:** the condition in plain words: the palace and its branch, the birth stem and the co-host stars.
-- **`cautionNote`:** what cancels the reading or puts it on hold. It is drawn from the exclusion tree and the exclusion audit. All 99 entries have one.
-- **`conflictNote`:** present on 75 entries. Since round 2, it is required on 66 of them: members of a REPORT_BOTH_WITH_CONFLICT group, or entries whose draft carries a `SOURCE_CONFLICT` dispute. A `SCHOOL_VARIANT` dispute adds the Nhâm Hóa Khoa sentence only when the entry's stem set includes Nhâm (thien_phu-menh-08). The remaining notes are optional ones, for reading disputes (DSP-04, DSP-16, DSP-33, DSP-36) or for a conflict the counterpart declares (tu_vi-menh-19, thien_phu-menh-03).
+- **`cautionNote`:** what cancels the reading or puts it on hold. It is drawn from the exclusion tree and the exclusion audit. All 88 entries have one.
+- **`conflictNote`:** present on exactly 21 entries (round 3, Lead ruling).
+  - Both sides of the 7 co-matchable `SOURCE_CONFLICT` pairs (`coMatch: POSSIBLE`): tu_vi-menh-08 ↔ -18, -09 ↔ -11, -10 ↔ -02, -10 ↔ -11, -25 ↔ -11, thien_phu-menh-08 ↔ -03 and thien_phu-menh-11 ↔ -03.
+  - The members of the REPORT_BOTH_WITH_CONFLICT groups MX-01, MX-02, MX-11, MX-12, MX-14 and MX-15.
+
+  No other entry has one. The 22 `NEVER_BY_EXCLUSION` pairs are an opening and its own tail, and are not presented as a disagreement. The same holds for the MX-06 and MX-07 source-tail exclusions, the now disjoint DE-P2-05 pair, the cross-text and cross-edition records, and the reading disputes. The `SCHOOL_VARIANT` sentence (Nhâm Hóa Khoa) appears only on thien_phu-menh-08.
 
 Glossary entries use the shape of the star-library-v2 glossary, `{termVi, concept, meaningVi, avoid[]}`.
 
@@ -54,19 +58,25 @@ Glossary entries use the shape of the star-library-v2 glossary, `{termVi, concep
 - **Unfavourable readings** are framed as images and never as fate:
   - "lời nhắc", "hình ảnh … không phải lời phán";
   - the monastic verses are "hình ảnh lịch sử … không phải lời khuyên";
-  - the moral and character images (tu_vi-menh-19, thien_phu-menh-12) say explicitly that they are not a judgement of any person.
+  - character and vocational images that could read as judgements (the monastic verses, the moral verse and the character verse) are now EXCLUDED candidates and have no entry.
 
 ## How conflicts are phrased
 
 Every conflict note names where the other statement sits (which entry, verse or prose layer) and which way it points. It then uses the fixed frame "các nguồn ghi khác nhau … được nêu song song, không chọn bên nào". No note ranks one statement over another.
 
 - **REPORT_BOTH groups:** the note names the counterpart statement.
-  - MX-01 (the Tử Vi and Tham Lang tables) and MX-02 (the "có của mà không quý" verse against the Thiên Tướng table) cover the Mệnh pairs that still oppose each other. MX-03 and MX-05 were dissolved into agreement groups AG-19 and AG-20; their notes now name the agreeing table as agreeing and keep the conflict only against the prose (the clerk line; Thìn with Giáp or Canh).
-  - MX-10 to MX-12 and MX-14 to MX-16 cover the palace pairs: timing, the origin of the estate, ease, worry, and the strength of the verdict.
-- **Auto-declared `SOURCE_CONFLICT`** between a favourable opening and a malefic tail of the same star and palace: the note says the same section has a less favourable statement for the malefic case, and that both are reported side by side.
-- **Cross-text records.** IZQA's weak-palace grades (DSP-05, DSP-06, DSP-09) and the Lộc Tồn condition (DSP-31) are stated as "một văn bản khác…" and never presented as the only reading. This follows DSP-05's instruction.
-- **The cross-edition claim** (DSP-26, Giáp only) is stated as "một văn bản khác nêu … với riêng can Giáp". The quarantined claim's wording is not reused.
-- **Reading disputes are named neutrally** ("được hiểu khác nhau", "các cách đọc khác nhau"), together with the reading the condition uses. Examples are the pair lists (DSP-12), Lộc as Hóa Lộc or Lộc Tồn (DSP-35), Không as Địa Không (DSP-34), the attachment of a tail (DSP-13, DSP-33) and the repunctuation (DSP-16).
+  - MX-01: the Tử Vi and Tham Lang tables at Mão and Dậu.
+  - MX-02: the "có của mà không quý" verse against the Thiên Tướng table at Thìn and Tuất.
+  - MX-11, MX-12, MX-14 and MX-15: the palace pairs (the origin of the estate, ease, worry, and the strength of the verdict).
+- **Co-matchable `SOURCE_CONFLICT` pairs:**
+  - the Tử Vi and Phá Quân tables against the clerk prose;
+  - Lộc Tồn with Tử Vi against the Nhâm and Quý line and against the clerk prose;
+  - the Tử Vi and Thiên Tướng table against the verse;
+  - the Thiên Phủ and Liêm Trinh tables against the prose at Thìn (Giáp, Canh).
+
+  Agreeing tables (AG-19, AG-20, AG-21) are named as agreeing, not as a conflict.
+- **An opening against its own tail** (`NEVER_BY_EXCLUSION`, MX-06, MX-07): no conflict note. The paragraph or caution may say that the source has a different statement for the malefic case, which then takes over.
+- **Cross-text records** (IZQA), the cross-edition claim (DSP-26) and **reading disputes** no longer get a conflict note. Where the spec asks for it, the point is kept in the cautionNote: tu_vi-no_boc-01 says that another text rates Nô Bộc weak for Tử Vi (DSP-05). Where a condition depends on the chosen reading, the reading is kept in the paragraph or caution: Lộc as Hóa Lộc or Lộc Tồn (DSP-35) in thien_phu-tai_bach-05, and Không as Địa Không (DSP-34) in thien_phu-quan_loc-02.
 - **Agreement groups** (AG-nn) are described as two entries that go in one direction. Stem lists that differ are described as "chỗ mỗi mục nói thêm", silence rather than conflict, following DSP-22.
 
 ## Sensitive content
@@ -112,8 +122,8 @@ The star-library-v2 glossary (41 entries) stays the base. Its terms are reused u
 
 ## Checks run (author's scratch scripts, not committed)
 
-- **Coverage:** all 99 PILOT_READY ids, and no EXCLUDED id. The top-level and entry keys are exact.
-- **Word counts:** 70 to 107 per entry (the limit is 40 to 120).
+- **Coverage:** all 88 PILOT_READY ids, and no EXCLUDED id. The top-level and entry keys are exact.
+- **Word counts:** 70 to 113 per entry (the limit is 40 to 120).
 - **Framing:** every paragraph carries a traditional frame (sách cổ, theo truyền thống, a named mục, câu phú or bảng xếp cách).
 - **Certainty words:** none, checked against the linter list plus chắc, luôn, không bao giờ and bảo đảm.
 - **Sensitive terms:** none, checked against the linter list plus a wider health, death, kin, money, legal and app list.
@@ -121,11 +131,12 @@ The star-library-v2 glossary (41 entries) stays the base. Its terms are reused u
 - **conflictNote:** present on every entry that requires one, with the neutral phrase. The trường phái difference is named wherever a SCHOOL_VARIANT entry's stem set includes Nhâm, and the Nhâm Hóa Khoa sentence appears nowhere else (apart from the two entries awaiting reclassification).
 - **Wording (round 2):** no "sách cổ không giữ" or "không được giữ", and no "Tả Phù".
 - **Brightness:** explained on every entry with `brightness: BLOCKED` or a named seat grade. Tứ Hóa is named on every `tu_hoa: ENCODED` entry.
-- **Shingles:** the largest 8-word shingle overlap between two entries' paragraphs is 0.16. The notes share fixed phrasing by design, for example the same Mệnh malefic caution.
+- **conflictNote set:** exactly the REPORT_BOTH members plus both sides of the `coMatch: POSSIBLE` disputes (21 entries). The check fails on a missing note and on any extra one.
+- **Shingles:** the largest 8-word shingle overlap between two entries' paragraphs is 0.15. The notes share fixed phrasing by design, for example the same Mệnh malefic caution.
 - **`lintContextualProfile`:** run over the `entryDraft`s with `editorialRef` set to the candidate id and the editorial text (paragraphs and notes joined) as `{editorial}`:
   - per star × palace batch: 16 batches, all valid, 0 findings;
-  - across palaces: Thiên Phủ as one profile (39 entries) and Tử Vi as two mixed-palace profiles (28 and 42), with 0 findings (the full Tử Vi set exceeds the snapshot bound);
-  - the largest cross-palace text similarity is 0.558 for Tử Vi and 0.496 for Thiên Phủ, against the 0.8 threshold.
+  - across palaces: Thiên Phủ as one profile (38 entries) and Tử Vi as two mixed-palace profiles (23 and 35), with 0 findings;
+  - the largest cross-palace text similarity is 0.559 for Tử Vi and 0.606 for Thiên Phủ, against the 0.8 threshold.
 
 ## Known limits
 
@@ -168,20 +179,26 @@ The star-library-v2 glossary (41 entries) stays the base. Its terms are reused u
 - **tu_vi-menh-10:** "khác thường" becomes "đặc biệt".
 - **Terminology:** "Tả Phụ" replaces "Tả Phù" throughout, following the star-library-v2 records and the engine star names. "Tí" and "Tị" are kept; an editor may choose "Tý" and "Tỵ".
 
-**Waiting on Worker B's next spec change:**
-- **F2 item 3:** thien_phu-menh-12, thien_phu-menh-13, tu_vi-menh-16 and tu_vi-menh-19 are expected to become EXCLUDED. They were not polished, apart from a minimal attribution fix in tu_vi-menh-16 P2. They will be removed once B confirms the ids.
-- **F2 item 4:** conflict notes for disputes that can never apply to the same chart. These notes stay until the final dispute list arrives, because the drafts still carry the SOURCE_CONFLICT disputes. Marked for review:
-  - tu_vi-menh-01, -03, -06, -07, -08, -10, -21, -22, -23, -24 (against menh-11 and menh-16);
-  - thien_phu-menh-01, -02, -04, -05, -06, -07, -10 (against menh-12 and menh-13);
-  - tu_vi-dien_trach-01, -04, -05, -06;
-  - tu_vi-phuc_duc-01, -02, -03, -07;
-  - tu_vi-tai_bach-01 (DE-P2-05).
+Round 2 left three items waiting on Worker B: the entries expected to become EXCLUDED, the conflict notes for disputes that never co-match, and the Tham Lang brightness hold. Round 3 resolves all three.
 
-  Likely also, because the favourable openings exclude the trigger of the malefic tail:
-  - tu_vi-thien_di-01, -02, -03, -05, -06;
-  - tu_vi-no_boc-01, -03, -04, -05;
-  - thien_phu-no_boc-01 to -04;
-  - tu_vi-quan_loc-03, -04, -05, -07, -08;
-  - thien_phu-tai_bach-03, -05;
-  - thien_phu-phuc_duc-01, -02, -04.
-- **F2 item 6:** the Tham Lang brightness hold is written ahead of B's exclusion leaf. Once B lands the leaf, the wording must be confirmed against it.
+## Round 3 (spec revision 3: 88 ready, 59 excluded)
+
+- **Removed (13 entries, now EXCLUDED):**
+  - Mệnh: thien_phu-menh-12, -13; tu_vi-menh-16, -19, -22;
+  - Tài Bạch: tu_vi-tai_bach-08, -09;
+  - Nô Bộc: tu_vi-no_boc-02, -04;
+  - Quan Lộc: tu_vi-quan_loc-04, -05, -08;
+  - Điền Trạch: tu_vi-dien_trach-06.
+
+  The three Tham Lang pair entries that carried the round-2 brightness hold are among them, so that hold no longer appears in the file.
+- **Added (2 entries), written from their specs:**
+  - thien_phu-thien_di-04: Thiên Phủ with Vũ Khúc in Thiên Di, the same trading image as the Liêm Trinh pair. The note says that the Vũ Khúc opening is solo-scoped and is not used for the pair.
+  - tu_vi-phuc_duc-08: Tham Lang with Tử Vi in Phúc Đức, a delayed reading of ease with no age or date. The caution lists the Hỏa Tinh, minor-star and brightness or set holds.
+- **Conflict notes:** cut to the final list of 21 entries; see the Shape section. The notes on tu_vi-menh-02 (against Lộc Tồn, menh-10) and on menh-10 and menh-11 were rewritten to name only co-matchable statements. The DSP-36 note on thien_phu-phuc_duc-06 and the DE-P2-05 note on tu_vi-tai_bach-01 were removed.
+- **Stale caution:** thien_phu-tai_bach-02 no longer says that Vũ Khúc withholds the reading.
+- **Trees re-checked** for the EXCLUDED and UNRESOLVED wording, including the structurally implied branch leaves (SI-1):
+  - tu_vi-phu_the-01 now lists Lộc Tồn and Văn Xương with Địa Không or Địa Kiếp as EXCLUDED;
+  - tu_vi-phuc_duc-01 drops "bị loại";
+  - the conditionNotes of tu_vi-thien_di-07 and tu_vi-quan_loc-02 follow the widened scopes.
+- **Small wording:** tu_vi-dien_trach-05 now describes AG-14 as two sides of one favourable direction.
+- **Scope note for Worker B:** the scope summary of thien_phu-tai_bach-02 says that Tả Phụ and Hữu Bật exclude and that a Văn Khúc grade clause is UNRESOLVED. Neither appears in the tree. The caution follows the tree.
