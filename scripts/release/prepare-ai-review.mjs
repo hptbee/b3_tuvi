@@ -1,0 +1,195 @@
+#!/usr/bin/env node
+// Release policy V2 (docs/tuvi/RELEASE_GOVERNANCE_V2.md section 6, step 1): writes the review bundle of ONE record for an
+// independent AI editorial review session.
+//   node scripts/release/prepare-ai-review.mjs --library main|supporting --star <starId>
+// Output: the Git-ignored local file .b3/ai-review/<library>/<starId>.json, nothing else. The bundle carries the exact
+// publicContent and contentDigest, the cited locators with their source line text (read from the packet's sourceFiles,
+// as scripts/review does), the claims and disputes, rubric b3-ai-editorial-rubric/1 and a b3.ai-review-report/1
+// template. It grants nothing, records nothing and publishes nothing. Symlinked or non-regular output paths are
+// refused (no write happens). STAR_RELEASE_ROOT points it at another checkout (tests use a temporary copy).
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { LIBRARIES, REPO_ROOT, readLibraryInputs, serialize } from '../../backend/scripts/buildStarRelease.mjs';
+import { sha256Hex } from '../../backend/src/knowledge/stars/starContent.js';
+import { parseStrictJson } from '../../backend/src/knowledge/stars/starReleaseGates.js';
+import {
+    AI_REVIEW_REPORT_SCHEMA, AI_RUBRIC_VERSION, BLOCKING_SEVERITIES, DIMENSIONS, FINDING_SEVERITIES, RELEASE_POLICY, VERDICTS, aiReportPath
+} from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
+
+export const OUTPUT_DIRECTORY = '.b3/ai-review';
+export const BUNDLE_SCHEMA = 'b3.ai-review-bundle/1';
+/** CLI library names -> buildStarRelease LIBRARIES entries. */
+export const REVIEW_LIBRARIES = Object.freeze({ main: LIBRARIES.starLibraryV2, supporting: LIBRARIES.supportingStarsV1 });
+
+// Rubric b3-ai-editorial-rubric/1 (RELEASE_GOVERNANCE_V2.md section 3), verbatim meaning of PASS per dimension.
+export const RUBRIC = Object.freeze({
+    version: AI_RUBRIC_VERSION,
+    dimensions: Object.freeze([
+        { key: 'source_fidelity', passMeans: 'Every statement is supported by the cited source lines. Nothing is invented, and nothing is copied at length.' },
+        { key: 'conditional_applicability', passMeans: 'The conditions the source states (star, palace, branch, stem, co-host, sex, brightness, Tứ Hóa, zone) are kept exactly. Nothing is generalised beyond them, and no condition is invented.' },
+        { key: 'polarity_preservation', passMeans: "Favourable and unfavourable readings keep the source's polarity and strength. Nothing is softened, euphemised, omitted or amplified." },
+        { key: 'vietnamese_accuracy', passMeans: 'The Vietnamese is accurate, natural and correctly toned, with meaningful classical terms kept.' },
+        { key: 'disputes_and_gaps', passMeans: 'Source and school disagreements are shown neutrally, and missing evidence is acknowledged.' },
+        { key: 'unsupported_assertions', passMeans: 'There is no claim beyond the sources. Nothing is presented as scientific fact or diagnosis, and there is no certain prediction about the reader.' },
+        { key: 'provenance_and_rights_constraints', passMeans: 'Attribution is correct. Every documented rights or provenance constraint is respected; for example, a no-reproduction constraint means paraphrase only. The open rights and authentication statuses are recorded as unresolved, not claimed.' }
+    ]),
+    verdicts: VERDICTS,
+    severities: FINDING_SEVERITIES,
+    rules: Object.freeze([
+        'Evaluate each dimension independently; record a verdict and the findings for each.',
+        `A dimension marked PASS or NOT_APPLICABLE may not keep a ${BLOCKING_SEVERITIES.join(' or ')} finding; such a finding means FAIL.`,
+        'decision is "approved" only when every dimension is PASS or NOT_APPLICABLE; otherwise "rejected".',
+        'unresolved.sourceAuthentication and unresolved.rights are always "UNRESOLVED": an AI review never authenticates a source or clears rights.',
+        'Review only this bundle, in a session separate from the authoring of the content. Do not rewrite the content.'
+    ])
+});
+
+const list = (value) => (Array.isArray(value) ? value : []);
+const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+/** Every locator { source, startLine, endLine, lfSha256? } anywhere under `value`, with the JSON path where it was cited. */
+export function collectLocators(value, at = '$', out = []) {
+    if (Array.isArray(value)) value.forEach((item, i) => collectLocators(item, `${at}[${i}]`, out));
+    else if (isObject(value)) {
+        if (typeof value.source === 'string' && Number.isInteger(value.startLine) && Number.isInteger(value.endLine)) out.push({ citedAt: at, locator: value });
+        for (const [key, child] of Object.entries(value)) collectLocators(child, `${at}.${key}`, out);
+    }
+    return out;
+}
+
+/** Source lines of one locator, read from the packet's sourceFiles (regular files inside the root only). */
+function citation(locator, sourceFiles, root, cache) {
+    const definition = sourceFiles?.[locator.source];
+    const relative = definition?.path;
+    const base = { source: locator.source, startLine: locator.startLine, endLine: locator.endLine, lfSha256: locator.lfSha256 ?? null, sourceDefinition: definition ?? null };
+    const resolved = typeof relative === 'string' && !path.isAbsolute(relative) ? path.resolve(root, relative) : null;
+    const inside = resolved && path.relative(path.resolve(root), resolved);
+    if (!resolved || !inside || inside.startsWith('..') || path.isAbsolute(inside)) return { ...base, lines: null, unavailable: 'missing or unsafe source path' };
+    if (!cache.has(resolved)) {
+        let text = null;
+        try { const stat = fs.lstatSync(resolved); if (stat.isFile() && !stat.isSymbolicLink()) text = fs.readFileSync(resolved, 'utf8').replace(/\r\n/g, '\n'); } catch { /* unavailable */ }
+        cache.set(resolved, text);
+    }
+    const text = cache.get(resolved);
+    if (text === null) return { ...base, lines: null, unavailable: 'source file missing or not a regular file' };
+    const all = text.split('\n');
+    if (locator.startLine < 1 || locator.endLine < locator.startLine || locator.endLine > all.length) return { ...base, lines: null, unavailable: 'line range outside the source file' };
+    const lines = all.slice(locator.startLine - 1, locator.endLine);
+    return { ...base, lines: lines.map((line, i) => ({ line: locator.startLine + i, text: line })), lfSha256Matches: locator.lfSha256 ? sha256Hex(lines.join('\n')) === locator.lfSha256 : null };
+}
+
+/** The review bundle of one record (pure apart from reading the cited source files under `root`). */
+export function buildBundle(libraryName, starId, { root = REPO_ROOT } = {}) {
+    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName)) throw new Error('Unknown library (main or supporting)');
+    const library = REVIEW_LIBRARIES[libraryName];
+    if (!library.starIds.includes(starId)) throw new Error(`Unknown star for ${libraryName}`);
+    const inputs = readLibraryInputs(library, root);
+    let packet;
+    try { packet = parseStrictJson(inputs.packet); } catch { throw new Error('Packet missing or malformed'); }
+    const record = list(packet?.records).find((r) => r?.starId === starId);
+    if (!record) throw new Error('Record missing from the packet');
+    const evaluation = library.evaluator.evaluate({ ...inputs, now: Date.now() });
+    const result = evaluation.records.find((r) => r.starId === starId);
+    if (evaluation.fileReasons.length || !result.checks.integrity) throw new Error(`Record is not intact (${result.reasons.join(', ')}); nothing to review`);
+    const claims = Object.fromEntries(['nameVi', 'nameHan', 'aliases', 'classification', 'attributes', 'themes', 'conditions', 'limitationsVi', 'excludedScopes', 'gaps', 'sourceCorrections']
+        .filter((key) => Object.hasOwn(record, key)).map((key) => [key, record[key]]));
+    const cache = new Map();
+    const citations = [];
+    for (const { citedAt, locator } of collectLocators({ claims, disputes: record.disputedReadings ?? [] })) {
+        const key = `${locator.source}:${locator.startLine}-${locator.endLine}`;
+        const existing = citations.find((c) => c.key === key);
+        if (existing) { existing.citedAt.push(citedAt); continue; }
+        citations.push({ key, citedAt: [citedAt], ...citation(locator, packet.sourceFiles, root, cache) });
+    }
+    return {
+        schema: BUNDLE_SCHEMA,
+        notice: 'INTERNAL REVIEW MATERIAL - NOT PUBLICLY RELEASED. Review input only: it grants nothing, records nothing and publishes nothing. Do not commit or serve this file.',
+        policy: RELEASE_POLICY,
+        libraryId: library.libraryId,
+        starId,
+        recordId: record.recordId,
+        contentDigest: record.contentDigest,
+        sourceRevision: record.sourceRevision,
+        editorialVersion: record.editorialVersion,
+        currentEvaluation: { reasons: result.reasons, checks: result.checks },
+        publicContent: record.publicContent,
+        claims,
+        disputes: record.disputedReadings ?? [],
+        citations,
+        rubric: RUBRIC,
+        reportPath: aiReportPath(library.libraryId, starId, record.contentDigest),
+        reportTemplate: {
+            schema: AI_REVIEW_REPORT_SCHEMA, libraryId: library.libraryId, starId, reviewedDigest: record.contentDigest,
+            profileId: '<registered profileId from docs/knowledge/releases/ai-reviewers.json>', model: '<the exact model id of that profile>',
+            rubricVersion: AI_RUBRIC_VERSION, reviewedAt: '<UTC ISO-8601 time of the review, e.g. 2026-10-24T12:00:00Z>', decision: '<approved|rejected>',
+            dimensions: Object.fromEntries(DIMENSIONS.map((key) => [key, { verdict: '<PASS|FAIL|NOT_APPLICABLE>', findings: [] }])),
+            summary: '<one paragraph: what was checked and the outcome>',
+            provenanceEvidence: '<required for an approval: the review session or transcript reference and the API request id; a claim the owner checks in the pull request>',
+            unresolved: { sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' }
+        },
+        findingShape: { severity: '<HIGH|MEDIUM|LOW|INFO>', text: '<the finding>', locator: '<optional: e.g. W2:66-66 or sections[2].paragraphs[0]>' },
+        next: 'Return the completed report as JSON; record it with node scripts/release/record-ai-review.mjs --library <main|supporting> <report.json>.'
+    };
+}
+
+function statIfPresent(target) {
+    try { return fs.lstatSync(target); } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+}
+/** Refuses a symlinked or non-directory output directory or ancestor (the same rule as scripts/review). */
+export function checkAncestors(target) {
+    let current = path.resolve(target);
+    for (;;) {
+        const stat = statIfPresent(current);
+        if (stat && (stat.isSymbolicLink() || !stat.isDirectory())) throw new Error('Refusing unsafe review output directory');
+        const parent = path.dirname(current);
+        if (parent === current) break;
+        current = parent;
+    }
+}
+
+/** Writes the bundle to <root>/.b3/ai-review/<library>/<starId>.json only; returns the repository-relative path. */
+export function writeBundle(root, libraryName, starId, bundle) {
+    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName) || !REVIEW_LIBRARIES[libraryName].starIds.includes(starId)) throw new Error('Invalid review output entry');
+    const directory = path.join(path.resolve(root), OUTPUT_DIRECTORY, libraryName);
+    checkAncestors(directory);
+    const target = path.join(directory, `${starId}.json`);
+    const stat = statIfPresent(target);
+    if (stat && (stat.isSymbolicLink() || !stat.isFile() || stat.nlink !== 1)) throw new Error('Refusing unsafe review output file');
+    fs.mkdirSync(directory, { recursive: true, mode: 0o700 });
+    checkAncestors(directory);
+    if (stat) fs.unlinkSync(target);
+    fs.writeFileSync(target, serialize(bundle), { encoding: 'utf8', flag: 'wx', mode: 0o600 });
+    return `${OUTPUT_DIRECTORY}/${libraryName}/${starId}.json`;
+}
+
+function selection(args) {
+    const seen = new Set();
+    let libraryName = null;
+    let starId = null;
+    for (let i = 0; i < args.length; i += 1) {
+        const flag = args[i];
+        if (!['--library', '--star'].includes(flag) || seen.has(flag) || i + 1 >= args.length) throw new Error('Usage: prepare-ai-review.mjs --library main|supporting --star <starId>');
+        seen.add(flag);
+        if (flag === '--library') libraryName = args[++i]; else starId = args[++i];
+    }
+    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName ?? '') || typeof starId !== 'string' || !REVIEW_LIBRARIES[libraryName].starIds.includes(starId)) {
+        throw new Error('Invalid selection: --library main|supporting and a star of that library');
+    }
+    return { libraryName, starId };
+}
+
+export function runPrepare(args, { root = REPO_ROOT } = {}) {
+    const { libraryName, starId } = selection(args);
+    return writeBundle(root, libraryName, starId, buildBundle(libraryName, starId, { root }));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    try {
+        const written = runPrepare(process.argv.slice(2));
+        console.log(`wrote ${written} (local review bundle; nothing recorded or published)`);
+    } catch (error) {
+        console.error(`FAIL ${error.message}`);
+        process.exit(1);
+    }
+}

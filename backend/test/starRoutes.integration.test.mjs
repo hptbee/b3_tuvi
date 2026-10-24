@@ -1,7 +1,8 @@
 // GET /api/stars and GET /api/stars/:starId over real HTTP (createApp): contract, status codes, headers,
 // bounded bodies, a leak scan on every response, and the merged frontend adapter's client against the server.
-// The "released" app uses an ISOLATED, IN-MEMORY test artifact with fixture approvals (createApp's starRelease
-// seam); it is never written to disk. The default app serves the committed artifact: all 14 stars withheld.
+// The "released" app uses an ISOLATED, IN-MEMORY test artifact with fixture AI approvals under release policy V2
+// (createApp's starRelease seam); it is never written to disk. The default app serves the committed artifact: all 14
+// stars withheld. A released entry carries the additive `provenance` field; the internal rights status never appears.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,9 +12,10 @@ import { fileURLToPath } from 'node:url';
 import { createApp } from '../src/app.js';
 import { getStarById } from '../src/engine/starCatalog.js';
 import { STAR_IDS } from '../src/knowledge/stars/starContent.js';
-import { GATES } from '../src/knowledge/stars/starReleaseGates.js';
+import { PROVENANCE_NOTE_VI } from '../src/knowledge/stars/starContent.js';
 import { createStarReleaseRuntime } from '../src/knowledge/stars/starReleaseV2.js';
-import { deriveStarRelease, readInputs, serialize, syncLedger } from '../scripts/buildStarRelease.mjs';
+import { LIBRARIES, deriveStarRelease, readInputs } from '../scripts/buildStarRelease.mjs';
+import { FIXTURE_PROFILE, aiFixtureTexts } from './fixtures/aiReleaseFixtures.mjs';
 import { createStarKnowledgeClient, normalizeStarKnowledge } from '../../frontend/src/tuvi/starKnowledge.js';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -22,18 +24,12 @@ const packet = JSON.parse(committed.packet);
 const claimIds = JSON.parse(fs.readFileSync(path.join(root, 'docs/knowledge/interpretation-claims.json'), 'utf8')).claims.map((c) => c.claimId);
 const committedReviewerIds = JSON.parse(committed.reviewers).reviewers.map((r) => r.reviewerId);
 
-// ---- isolated fixture (in memory only)
-const ROLE_HOLDER = { research_evidence: 'fixture-research', vietnamese_editorial: 'fixture-editor', rights_clearance: 'fixture-rights', owner_publication: 'fixture-owner' };
-const FIXTURE_REVIEWER_IDS = Object.values(ROLE_HOLDER);
-const fixtureReviewers = serialize({ schema: 'b3.authorized-reviewers/1', policy: 'TEST FIXTURE ONLY', reviewers: Object.entries(ROLE_HOLDER).map(([gate, reviewerId]) => ({
-    reviewerId, displayName: `Fixture ${gate}`, roles: [gate === 'owner_publication' ? 'product_owner' : gate], githubLogin: reviewerId, kind: 'human', addedBy: 'hptbee', addedAt: '2026-01-01T00:00:00Z'
-})) });
+// ---- isolated fixture (in memory only): fixture AI approvals, and a fixture rights record that must never be served
+const FIXTURE_REVIEWER_IDS = [FIXTURE_PROFILE.profileId, 'fixture-owner'];
 function fixtureRuntime(starIds) {
-    const ledger = syncLedger(committed.packet, null);
-    for (const entry of ledger.entries) if (starIds.includes(entry.starId)) {
-        for (const gate of GATES) entry.gates[gate].push({ decision: 'approved', reviewerId: ROLE_HOLDER[gate], reviewedAt: '2026-06-01T00:00:00Z', reviewedDigest: entry.contentDigest, note: 'test fixture' });
-    }
-    return createStarReleaseRuntime(deriveStarRelease({ packet: committed.packet, ledger: serialize(ledger), reviewers: fixtureReviewers }).artifact);
+    const texts = aiFixtureTexts(LIBRARIES.starLibraryV2, committed.packet, { approve: starIds, humans: [{ reviewerId: 'fixture-owner', displayName: 'Fixture owner', githubLogin: 'fixture-owner', roles: ['product_owner'], kind: 'human', addedBy: 'hptbee', addedAt: '2026-01-01T00:00:00Z' }],
+        edit: ({ entry }) => { for (const starId of starIds) entry(starId).rights = { status: 'CLEARED', basis: 'test fixture rights basis', recordedBy: 'fixture-owner', recordedAt: '2026-06-02T00:00:00Z' }; } });
+    return createStarReleaseRuntime(deriveStarRelease(texts).artifact);
 }
 const RELEASED = ['thien_phu', 'tham_lang', 'that_sat'];
 
@@ -76,7 +72,7 @@ function assertHeaders(response, label) {
 }
 
 // Leak scan: no locator, path, review metadata, reviewer id, digest, record id, claim id or internal key.
-const FORBIDDEN_KEY = /claimId|claimApplic|locator|approval|approved|experimental|releasePermission|grant|internalProse|sourceRef|sourceLocator|bindingId|recordId|reviewer|evidence|lfSha256|confidence|secondReview|digest|revision|ledger|gates|decision|reviewed|startLine|endLine|sourceFile|derivedFrom|editorial|summaryVi|limitations|anchors|witness|status|nameHan/i;
+const FORBIDDEN_KEY = /claimId|claimApplic|locator|approval|approved|experimental|releasePermission|grant|internalProse|sourceRef|sourceLocator|bindingId|recordId|reviewer|evidence|lfSha256|confidence|secondReview|digest|revision|ledger|gates|decision|reviewed|startLine|endLine|sourceFile|derivedFrom|editorial|summaryVi|limitations|anchors|witness|status|nameHan|rights|aiVerification|profile|report|recordedBy|basis/i;
 function assertNoLeak(body, label, { withheld }) {
     const walk = (value, at) => {
         if (Array.isArray(value)) return value.forEach((item, i) => walk(item, `${at}[${i}]`));
@@ -93,6 +89,7 @@ function assertNoLeak(body, label, { withheld }) {
     for (const id of [...committedReviewerIds, ...FIXTURE_REVIEWER_IDS]) assert(!text.includes(id), `${label}: reviewer id ${id}`);
     assert(!text.includes('star-library-v2.') && !text.includes('star-library-v1'), `${label}: record id`);
     assert(!/experimental|internalProse|test fixture/i.test(text), `${label}: internal metadata`);
+    assert(!/CLEARED|NOT_REQUIRED|UNRESOLVED|AUTHENTICATED|fixture-model|b3-ai-editorial-rubric/.test(text), `${label}: internal release status or reviewer model`);
     assert(!/[㐀-鿿]{5,}/.test(text), `${label}: Han source text`);
     for (const record of packet.records) {
         assert(!text.includes(record.contentDigest) && !text.includes(record.sourceRevision), `${label}: ${record.starId} digest`);
@@ -201,7 +198,8 @@ test('released (isolated fixture): content only for approved stars, adapter acce
         assert(response.bytes < 65536, `${starId}: within the adapter's 64 KiB body limit`);
         const record = packet.records.find((r) => r.starId === starId);
         if (RELEASED.includes(starId)) {
-            assert.deepEqual(Object.keys(response.json), ['schema', 'starId', 'displayName', 'scope', 'publication', 'content', 'contentVersion']);
+            assert.deepEqual(Object.keys(response.json), ['schema', 'starId', 'displayName', 'scope', 'publication', 'content', 'contentVersion', 'provenance']);
+            assert.deepEqual(response.json.provenance, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI });
             assert.deepEqual(response.json.publication, { state: 'released', audience: 'public' });
             assert.equal(response.json.contentVersion, 'star-library-v2');
             assert.deepEqual(response.json.content, record.publicContent);

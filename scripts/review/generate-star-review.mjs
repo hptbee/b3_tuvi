@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 // Local presentation only. No decision, source, release or production file is writable here.
+// Release follows policy V2 (docs/tuvi/RELEASE_GOVERNANCE_V2.md): the evaluated eligibility and the committed-artifact
+// comparison use the canonical V2 build (deriveRelease); the four human gates are shown as legacy V1 history
+// (LIBRARIES[...].legacyEvaluator), which the build no longer consults. For the V2 AI review bundle use
+// scripts/release/prepare-ai-review.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readLibraryInputs, LIBRARIES, deriveRelease } from '../../backend/scripts/buildStarRelease.mjs';
-import { STAR_LIBRARY_V2_SCHEMA, buildPublicContent, canonicalJson, contentDigestOf } from '../../backend/src/knowledge/stars/starContent.js';
+import { STAR_LIBRARY_V2_SCHEMA, STAR_RELEASE_SCHEMA, buildPublicContent, canonicalJson, contentDigestOf } from '../../backend/src/knowledge/stars/starContent.js';
 import { GATES, parseStrictJson } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 
 import { SUPPORTING_LIBRARY_SCHEMA, buildSupportingPublicContent, SECTION_KEYS, SECTION_TITLES } from '../../backend/src/knowledge/stars/supportingStarContent.js';
@@ -102,7 +106,7 @@ function sourceSection(record, library, registry, availability) {
 }
 
 function artifactStatus(artifact, starId, config, consistent) {
-    if (!object(artifact) || artifact.schema !== 'b3.star-release/1' || artifact.libraryId !== config.canonical.libraryId
+    if (!object(artifact) || artifact.schema !== STAR_RELEASE_SCHEMA || artifact.libraryId !== config.canonical.libraryId
         || artifact.contentVersion !== config.canonical.contentVersion) return 'UNKNOWN (artifact missing or malformed)';
     const matches = list(artifact.stars).filter((star) => star?.starId === starId);
     if (matches.length !== 1 || !['withheld', 'released'].includes(matches[0].publication)) return 'UNKNOWN (artifact entry missing, duplicate or malformed)';
@@ -112,7 +116,7 @@ function artifactStatus(artifact, starId, config, consistent) {
 }
 
 function renderPacket(record, context) {
-    const { library, registry, provenance, artifact, ledger, result, sourceAvailability, config, artifactConsistent } = context;
+    const { library, registry, provenance, artifact, ledger, result, legacy, sourceAvailability, config, artifactConsistent } = context;
     let digest = null;
     let rederived = false;
     try {
@@ -166,19 +170,20 @@ function renderPacket(record, context) {
         '## F. Release readiness — canonical gate evaluation\n',
         `Explicit evaluated release eligibility: **${result.eligible ? 'ELIGIBLE' : 'WITHHELD'}**. No publication operation is performed.\n`,
         `Committed artifact consistency: **${artifactConsistent ? 'MATCHES CANONICAL INPUTS' : 'INVALID / UNAVAILABLE / CONFLICT — never use as publication authority'}**.\n`,
-        '### Four existing human gates\n'
+        '### Release policy V2 evaluation (b3-release-policy/2)\n', json({ reasons: result.reasons, checks: result.checks, provenance: result.provenance }),
+        '### Four legacy human gates (policy V1 history; no longer consulted by the build)\n'
     ];
     for (const gate of GATES) {
         const decisions = list(entry?.gates?.[gate]);
         lines.push(`#### ${gate}\n`, json({ recordedDecisionCount: decisions.length,
-            latestRecordedDecision: decisions.at(-1) ?? null, recordedValidApproval: result.gates[gate].passed,
-            canonicalEvaluation: result.gates[gate] }), 'Recorded decisions (history preserved):\n', decisions.length ? json(decisions) : 'NO RECORDED DECISION. Human review remains incomplete.\n');
+            latestRecordedDecision: decisions.at(-1) ?? null, recordedValidApproval: legacy.gates[gate].passed,
+            canonicalEvaluation: legacy.gates[gate] }), 'Recorded decisions (history preserved):\n', decisions.length ? json(decisions) : 'NO RECORDED DECISION. Human review remains incomplete.\n');
     }
-    lines.push('### Current blocker reasons\n', json(result.reasons),
+    lines.push('### Current blocker reasons\n', json(result.reasons), '### Legacy V1 gate reasons (history)\n', json(legacy.reasons),
         '### Existing ledger identity and research status\n', json({ ledgerIdentity: entry ? { recordId: entry.recordId, contentDigest: entry.contentDigest,
             sourceRevision: entry.sourceRevision, editorialVersion: entry.editorialVersion } : null, researchStatus: record.status }),
-        'Canonical evaluator results include malformed metadata, reviewer authorization, timestamps, digest binding and separation of duties. A gate passing alone does not make the record eligible. Tests, generated packets and AI review do not grant approval.\n',
-        `Policy and manual human procedure: docs/tuvi/${config.guide} in the repository. The workbench has no decision-writing command.\n`);
+        'Eligibility is the release policy V2 evaluation (integrity, regression validation, AI editorial verification bound to the digest, owner-recorded statuses). The legacy V1 gates above are history and no longer consulted. Tests and generated packets grant nothing.\n',
+        'Policy: docs/tuvi/RELEASE_GOVERNANCE_V2.md. The AI review bundle and recording tools are scripts/release/prepare-ai-review.mjs and scripts/release/record-ai-review.mjs. The workbench has no decision-writing command.\n');
     return `${lines.join('\n').trimEnd()}\n`;
 }
 
@@ -202,6 +207,7 @@ function buildLibrary(inputs, { now, library }) {
     // The existing canonical builder evaluates the correct library profile and derives its expected artifact.
     // Comparing artifacts is an integrity observation, not another approval policy.
     const derived = deriveRelease(config.canonical, inputs, { now });
+    const legacy = config.canonical.legacyEvaluator.evaluate({ packet: inputs.packet, ledger: inputs.ledger, reviewers: inputs.reviewers, now });
     const artifact = parse(inputs.artifact);
     const artifactConsistent = object(artifact) && canonicalJson(artifact) === canonicalJson(derived.artifact);
     const context = { library: packet, registry: parse(inputs.sources), provenance: parse(inputs.provenance), artifact,
@@ -211,11 +217,12 @@ function buildLibrary(inputs, { now, library }) {
     for (const starId of ids) {
         const record = packet.records.find(item => item.starId === starId);
         const result = derived.evaluation.records.find(item => item.starId === starId);
+        const legacyResult = legacy.records.find(item => item.starId === starId);
         const filename = `${config.directory}${starId}.md`;
-        packets.set(filename, renderPacket(record, { ...context, result }));
+        packets.set(filename, renderPacket(record, { ...context, result, legacy: legacyResult }));
         rows.push({ starId, name: record.nameVi, filename, artifact: artifactStatus(artifact, starId, config, artifactConsistent),
             digest: typeof record.contentDigest === 'string' && /^[a-f0-9]{64}$/.test(record.contentDigest) ? record.contentDigest : 'INVALID',
-            eligibility: result.eligible ? 'ELIGIBLE' : 'WITHHELD', validGates: GATES.filter(gate => result.gates[gate].passed).length,
+            eligibility: result.eligible ? 'ELIGIBLE' : 'WITHHELD', validGates: GATES.filter(gate => legacyResult.gates[gate].passed).length,
             artifactConsistent });
     }
     const indexRows = rows.map(row => indexRow(row, config, true)).join('\n');
@@ -225,10 +232,10 @@ function buildLibrary(inputs, { now, library }) {
 
 function indexRow(row, config, relative = false) {
     const target = relative ? `${row.starId}.md` : row.filename;
-    return `- [${row.starId}](${target}) — library: ${config.canonical.libraryId}; artifact: ${row.artifact}; eligibility: ${row.eligibility}; valid gates: ${row.validGates}/4; digest: ${row.digest}; artifact consistency: ${row.artifactConsistent ? 'MATCH' : 'INVALID / UNAVAILABLE / CONFLICT'}.\n\n${block(row.name ?? missing)}`;
+    return `- [${row.starId}](${target}) — library: ${config.canonical.libraryId}; artifact: ${row.artifact}; eligibility: ${row.eligibility}; valid legacy gates: ${row.validGates}/4; digest: ${row.digest}; artifact consistency: ${row.artifactConsistent ? 'MATCH' : 'INVALID / UNAVAILABLE / CONFLICT'}.\n\n${block(row.name ?? missing)}`;
 }
 function workflow(config) {
-    return `## Human review workflow\n\n1. Select a star above and read every Vietnamese section, fact, theme, dispute and qualification.\n2. Check source definitions, original locators, related witness families and human-verification gaps.\n3. Assess editorial fidelity and rights independently; absence of a restriction is not clearance.\n4. Review the exact content digest and all four existing gate decisions. Missing or invalid decisions remain blockers.\n5. Follow docs/tuvi/${config.guide} in a human-reviewed repository change. This tool cannot record a decision or publish.\n`;
+    return `## Review workflow (release policy V2)\n\n1. Select a star above and read every Vietnamese section, fact, theme, dispute and qualification.\n2. Check source definitions, original locators, related witness families and verification gaps.\n3. Assess editorial fidelity independently; rights and source authentication are separate statuses that only the owner records, and absence of a restriction is not clearance.\n4. Review the exact content digest and the V2 evaluation. The four legacy V1 gates are shown as history only.\n5. Release follows docs/tuvi/RELEASE_GOVERNANCE_V2.md (AI editorial verification recorded with scripts/release/record-ai-review.mjs in a reviewed pull request; library contract docs/tuvi/${config.guide}). This tool cannot record a decision or publish.\n`;
 }
 
 /** Pure per-library presentation; defaults preserve the legacy main-star API and output paths. */

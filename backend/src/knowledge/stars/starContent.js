@@ -3,7 +3,7 @@
  *
  * One definition shared by the packet assembler and validator (docs/knowledge/research/star-library-v2),
  * the release-gate evaluator, the build script and the runtime. `publicContent` is exactly what the API
- * would serve for a released star; `contentDigest` (sha256 of its canonical JSON) is what a human reviewer
+ * would serve for a released star; `contentDigest` (sha256 of its canonical JSON) is what the release reviewer
  * approves. Any text change changes the digest and voids earlier approvals.
  */
 import crypto from 'node:crypto';
@@ -11,8 +11,28 @@ import crypto from 'node:crypto';
 export const STAR_LIBRARY_V2_SCHEMA = 'b3.star-library/2';
 export const STAR_LIBRARY_V2_ID = 'star-library-v2';
 export const CONTENT_VERSION = 'star-library-v2';
-// Runtime artifact backend/src/knowledge/stars/star-release.v2.json (derived by backend/scripts/buildStarRelease.mjs).
-export const STAR_RELEASE_SCHEMA = 'b3.star-release/1';
+// Runtime artifacts backend/src/knowledge/stars/star-release.v2.json and supporting-star-release.v1.json (derived by
+// backend/scripts/buildStarRelease.mjs under release policy V2, docs/tuvi/RELEASE_GOVERNANCE_V2.md). The runtimes
+// accept only this schema; the earlier `b3.star-release/1` (human four-gate policy) is history and fails closed.
+export const STAR_RELEASE_SCHEMA = 'b3.star-release/2';
+export const LEGACY_STAR_RELEASE_SCHEMA = 'b3.star-release/1';
+export const RELEASE_POLICY = 'b3-release-policy/2';
+// Exact top-level keys of a b3.star-release/2 artifact (the runtimes refuse any other key set).
+export const RELEASE_ARTIFACT_KEYS = Object.freeze(['schema', 'policy', 'libraryId', 'contentVersion', 'derivedFrom', 'stars']);
+// OD-REL-04: the one disclosure sentence carried by a released entry whose source authentication is unresolved.
+export const PROVENANCE_NOTE_VI = 'Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.';
+export const PUBLIC_SOURCE_AUTHENTICATION = Object.freeze(['unverified', 'authenticated']);
+/** Public provenance of a released entry: `unverified` always carries the fixed disclosure; nothing else is public. */
+export const publicProvenance = (sourceAuthentication) => (sourceAuthentication === 'authenticated'
+    ? { sourceAuthentication: 'authenticated' }
+    : { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI });
+/** True only for exactly one of the two publicProvenance shapes (the runtimes fail closed on anything else). */
+export function isPublicProvenance(value) {
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+    const keys = Object.keys(value).sort().join(',');
+    if (value.sourceAuthentication === 'authenticated') return keys === 'sourceAuthentication';
+    return value.sourceAuthentication === 'unverified' && keys === 'noteVi,sourceAuthentication' && value.noteVi === PROVENANCE_NOTE_VI;
+}
 // Same order and set as the V1 library (Juan2 per-star blocks); a test pins equality with V1 and the catalog.
 export const STAR_IDS = Object.freeze([
     'tu_vi', 'thien_co', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thien_phu',

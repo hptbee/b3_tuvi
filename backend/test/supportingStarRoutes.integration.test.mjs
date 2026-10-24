@@ -1,8 +1,9 @@
 // GET /api/supporting-stars and /api/supporting-stars/:starId over real HTTP (createApp): contract of
 // docs/tuvi/SUPPORTING_STAR_KNOWLEDGE_V1.md section 5, the same 404 rules as /api/stars, headers, bounded bodies and a
-// leak scan. The "released" app uses an ISOLATED, IN-MEMORY runtime built from the SYNTHETIC packet and fixture
-// approvals of test/fixtures/supportingStarFixtures.mjs (createApp's supportingStarRelease seam); it is never written
-// to disk. The default app serves the committed artifact: every supporting star withheld.
+// leak scan. The "released" app uses an ISOLATED, IN-MEMORY runtime built from the SYNTHETIC packet of
+// test/fixtures/supportingStarFixtures.mjs and fixture AI approvals of test/fixtures/aiReleaseFixtures.mjs (release
+// policy V2; createApp's supportingStarRelease seam); it is never written to disk. The default app serves the committed
+// artifact: every supporting star withheld. Released entries carry the additive `provenance` field.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -11,13 +12,15 @@ import { getStarById } from '../src/engine/starCatalog.js';
 import { STAR_IDS } from '../src/knowledge/stars/starContent.js';
 import { SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
 import { createSupportingStarReleaseRuntime } from '../src/knowledge/stars/supportingStarRelease.js';
-import { deriveSupportingStarRelease, readSupportingInputs } from '../scripts/buildStarRelease.mjs';
-import { ROLE_HOLDER, approveAll, ledgerText, packetText, reviewersText } from './fixtures/supportingStarFixtures.mjs';
+import { PROVENANCE_NOTE_VI } from '../src/knowledge/stars/starContent.js';
+import { LIBRARIES, deriveSupportingStarRelease, readSupportingInputs } from '../scripts/buildStarRelease.mjs';
+import { ROLE_HOLDER, packetText } from './fixtures/supportingStarFixtures.mjs';
+import { FIXTURE_PROFILE, aiFixtureTexts } from './fixtures/aiReleaseFixtures.mjs';
 
 const PACKET = packetText();
 const packet = JSON.parse(PACKET);
 const RELEASED = ['kinh_duong', 'thien_ma'];
-const releasedRuntime = createSupportingStarReleaseRuntime(deriveSupportingStarRelease({ packet: PACKET, ledger: ledgerText(PACKET, approveAll(RELEASED)), reviewers: reviewersText() }).artifact);
+const releasedRuntime = createSupportingStarReleaseRuntime(deriveSupportingStarRelease(aiFixtureTexts(LIBRARIES.supportingStarsV1, PACKET, { approve: RELEASED })).artifact);
 const committedReviewerIds = JSON.parse(readSupportingInputs().reviewers).reviewers.map((r) => r.reviewerId);
 
 const logs = [];
@@ -79,7 +82,8 @@ function assertNoLeak(body, label, { withheld = () => true } = {}) {
     walk(body, label);
     const text = JSON.stringify(body);
     assert(!text.includes('supporting-stars-v1.') && !text.includes('star-library-v2.'), `${label}: record id`);
-    for (const id of [...committedReviewerIds, ...Object.values(ROLE_HOLDER), 'fixture-bot', 'hptbee']) assert(!text.includes(id), `${label}: reviewer id ${id}`);
+    for (const id of [...committedReviewerIds, ...Object.values(ROLE_HOLDER), 'fixture-bot', 'hptbee', FIXTURE_PROFILE.profileId, FIXTURE_PROFILE.model]) assert(!text.includes(id), `${label}: reviewer id ${id}`);
+    assert(!/CLEARED|NOT_REQUIRED|UNRESOLVED|AUTHENTICATED|b3-ai-editorial-rubric|"rights"/.test(text), `${label}: internal release status`);
     assert(!/test fixture|synthetic|fixture-source|fixture-editorial/i.test(text), `${label}: internal metadata`);
     assert(!/[㐀-鿿]/.test(text), `${label}: Han source text`);
     for (const record of packet.records) assert(!text.includes(record.contentDigest) && !text.includes(record.sourceRevision), `${label}: ${record.starId} digest`);
@@ -192,7 +196,8 @@ test('released (isolated synthetic runtime): content only for approved stars, di
         assert(response.bytes < 65536, `${starId}: bounded`);
         if (!RELEASED.includes(starId)) { assert.deepEqual(response.json, withheldEnvelope(starId)); continue; }
         const record = packet.records.find((r) => r.starId === starId);
-        assert.deepEqual(Object.keys(response.json), ['schema', 'starId', 'displayName', 'scope', 'publication', 'content', 'contentVersion']);
+        assert.deepEqual(Object.keys(response.json), ['schema', 'starId', 'displayName', 'scope', 'publication', 'content', 'contentVersion', 'provenance']);
+        assert.deepEqual(response.json.provenance, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI });
         assert.deepEqual(response.json.publication, { state: 'released', audience: 'public' });
         assert.equal(response.json.contentVersion, 'supporting-stars-v1');
         assert.deepEqual(response.json.content, record.publicContent);

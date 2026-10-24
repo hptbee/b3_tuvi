@@ -1,23 +1,32 @@
-// Derives the star release runtime artifacts from their packets, review ledgers and the shared authorized reviewers:
+// Derives the star release runtime artifacts under release policy V2 (`b3-release-policy/2`,
+// docs/tuvi/RELEASE_GOVERNANCE_V2.md) from each library's packet, AI release ledger and committed AI review reports, the
+// AI reviewer registry and the shared authorized (human) reviewers:
 //   Star Knowledge V2            backend/src/knowledge/stars/star-release.v2.json          (docs/tuvi/STAR_KNOWLEDGE_V2.md)
 //   Supporting Star Knowledge V1 backend/src/knowledge/stars/supporting-star-release.v1.json (docs/tuvi/SUPPORTING_STAR_KNOWLEDGE_V1.md)
-//   node scripts/buildStarRelease.mjs                report: per-star publication state and WITHHELD reasons (both libraries)
+//   node scripts/buildStarRelease.mjs                report: per-star publication state, WITHHELD reasons and the
+//                                                    internal rights status (both libraries; never written anywhere)
 //   node scripts/buildStarRelease.mjs --write        write both artifacts
-//   node scripts/buildStarRelease.mjs --check        exit 1 if an artifact is stale or a ledger is out of sync
-//   node scripts/buildStarRelease.mjs --sync-ledger  align ledger entry identity fields (recordId, starId, contentDigest,
-//                                                    sourceRevision, editorialVersion) with each packet; adds missing
-//                                                    entries with empty gates. It NEVER writes, edits or removes a decision.
-// An artifact lists every star of its cohort; publicContent and contentDigest appear ONLY for records that pass every
-// gate, so while nothing is approved the image carries no draft text. A missing packet withholds every star of that
-// library (report, --write); --check and --sync-ledger fail on it, as for V2. --check skips a library only when its
-// packet, ledger AND artifact are all absent from the root (a root that does not carry that library at all; the
-// committed artifact is pinned by the backend tests). Run from backend/ or the repository root.
+//   node scripts/buildStarRelease.mjs --check        exit 1 if an artifact is stale, an AI ledger is out of sync or a
+//                                                    legacy (V1) human ledger fails validation
+//   node scripts/buildStarRelease.mjs --sync-ledger  align AI ledger identity fields (recordId, starId, contentDigest,
+//                                                    sourceRevision, editorialVersion) with each packet; creates missing
+//                                                    entries with no decision and both statuses UNRESOLVED. It NEVER
+//                                                    writes, edits or removes a decision or a status.
+// A record is released automatically once it passes integrity, regression validation and AI editorial verification
+// (OD-REL-02); publicContent, contentDigest and provenance appear ONLY for released records, so while nothing is verified
+// the image carries no draft text. The legacy V1 human ledgers (review-ledger.json) are kept, still validated here and
+// append-only (scripts/release/check-star-ledger.mjs), and no longer consulted. A missing packet withholds every star of
+// that library (report, --write); --check and --sync-ledger fail on it. --check skips the supporting library only when
+// none of its files exists in the root. Run from backend/ or the repository root.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { CONTENT_VERSION, STAR_IDS, STAR_LIBRARY_V2_ID, STAR_RELEASE_SCHEMA, sha256Hex } from '../src/knowledge/stars/starContent.js';
+import { CONTENT_VERSION, LEGACY_STAR_RELEASE_SCHEMA, RELEASE_POLICY, STAR_IDS, STAR_LIBRARY_V2_ID, STAR_RELEASE_SCHEMA, publicProvenance, sha256Hex } from '../src/knowledge/stars/starContent.js';
 import { SUPPORTING_CONTENT_VERSION, SUPPORTING_LIBRARY_ID, SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
 import { GATES, RELEASE_LEDGER_SCHEMA, parseStrictJson, starLibraryV2Evaluator, supportingStarEvaluator } from '../src/knowledge/stars/starReleaseGates.js';
+import {
+    AI_RELEASE_LEDGER_SCHEMA, AI_REVIEWERS_PATH, UNRESOLVED_STATUS, aiLedgerPath, aiReviewsDir, mainAiReleaseEvaluator, supportingAiReleaseEvaluator
+} from '../src/knowledge/stars/aiReleasePolicy.js';
 
 // STAR_RELEASE_ROOT points the CLI at another checkout (tests use a temporary copy); the default is this repository.
 export const REPO_ROOT = path.resolve(process.env.STAR_RELEASE_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '../..'));
@@ -26,47 +35,111 @@ export const PATHS = Object.freeze({
     packet: 'docs/knowledge/research/star-library-v2/STAR_LIBRARY.json',
     ledger: 'docs/knowledge/releases/star-library-v2/review-ledger.json',
     reviewers: REVIEWERS_PATH,
+    aiLedger: aiLedgerPath(STAR_LIBRARY_V2_ID),
+    aiReviewers: AI_REVIEWERS_PATH,
     artifact: 'backend/src/knowledge/stars/star-release.v2.json'
 });
 export const SUPPORTING_PATHS = Object.freeze({
     packet: 'docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json',
     ledger: 'docs/knowledge/releases/supporting-stars-v1/review-ledger.json',
     reviewers: REVIEWERS_PATH,
+    aiLedger: aiLedgerPath(SUPPORTING_LIBRARY_ID),
+    aiReviewers: AI_REVIEWERS_PATH,
     artifact: 'backend/src/knowledge/stars/supporting-star-release.v1.json'
 });
+// Legacy V1 ledger policies (history; the V1 ledgers are no longer consulted).
 export const LEDGER_POLICY = 'Append-only human review decisions per record and gate. Only authorized human reviewers (authorized-reviewers.json) record decisions, each bound to the record contentDigest it reviewed; an AI agent never writes a decision. Identity fields are kept in sync with the packet by buildStarRelease.mjs --sync-ledger, which never touches decisions. See docs/tuvi/STAR_KNOWLEDGE_V2.md.';
 export const SUPPORTING_LEDGER_POLICY = 'Append-only human review decisions per record and gate. Only authorized human reviewers (authorized-reviewers.json) record decisions, each bound to the record contentDigest it reviewed; an AI agent never writes a decision. Identity fields are kept in sync with the packet by buildStarRelease.mjs --sync-ledger, which never touches decisions. See docs/tuvi/SUPPORTING_STAR_KNOWLEDGE_V1.md.';
+export const AI_LEDGER_POLICY = 'Release policy V2 (b3-release-policy/2, docs/tuvi/RELEASE_GOVERNANCE_V2.md). One entry per record: identity fields kept in sync with the packet by backend/scripts/buildStarRelease.mjs --sync-ledger (which never touches a decision or a status); an append-only aiVerification list of AI editorial decisions, each bound to the contentDigest it reviewed and to its committed report under ai-reviews/, appended only by scripts/release/record-ai-review.mjs from a report produced in a separate review session by a profile registered in ../ai-reviewers.json (an AI review is never a human approval); sourceAuthentication (UNRESOLVED or AUTHENTICATED) and rights (UNRESOLVED, CLEARED or NOT_REQUIRED), which start UNRESOLVED and change only with a basis recorded by the bootstrap owner or an authorized human product owner (recordedBy, recordedAt), never by an AI. Rights stay internal.';
 
-/** The libraries this script builds, in report order. */
+/** The libraries this script builds, in report order. `evaluator` is policy V2; `legacyEvaluator` is the V1 human gates (history). */
 export const LIBRARIES = Object.freeze({
-    starLibraryV2: Object.freeze({ libraryId: STAR_LIBRARY_V2_ID, contentVersion: CONTENT_VERSION, starIds: STAR_IDS, paths: PATHS, policy: LEDGER_POLICY, evaluator: starLibraryV2Evaluator }),
-    supportingStarsV1: Object.freeze({ libraryId: SUPPORTING_LIBRARY_ID, contentVersion: SUPPORTING_CONTENT_VERSION, starIds: SUPPORTING_STAR_IDS, paths: SUPPORTING_PATHS, policy: SUPPORTING_LEDGER_POLICY, evaluator: supportingStarEvaluator })
+    starLibraryV2: Object.freeze({
+        libraryId: STAR_LIBRARY_V2_ID, contentVersion: CONTENT_VERSION, starIds: STAR_IDS, paths: PATHS, reviewsDir: aiReviewsDir(STAR_LIBRARY_V2_ID),
+        policy: LEDGER_POLICY, aiPolicy: AI_LEDGER_POLICY, evaluator: mainAiReleaseEvaluator, legacyEvaluator: starLibraryV2Evaluator
+    }),
+    supportingStarsV1: Object.freeze({
+        libraryId: SUPPORTING_LIBRARY_ID, contentVersion: SUPPORTING_CONTENT_VERSION, starIds: SUPPORTING_STAR_IDS, paths: SUPPORTING_PATHS, reviewsDir: aiReviewsDir(SUPPORTING_LIBRARY_ID),
+        policy: SUPPORTING_LEDGER_POLICY, aiPolicy: AI_LEDGER_POLICY, evaluator: supportingAiReleaseEvaluator, legacyEvaluator: supportingStarEvaluator
+    })
 });
 
 const lf = (value) => value.replace(/\r\n/g, '\n');
-const readText = (root, rel) => { const file = path.join(root, rel); return fs.existsSync(file) ? lf(fs.readFileSync(file, 'utf8')) : null; };
+/** True when any path component below `root` up to and including `rel` is a symbolic link (or junction). */
+export function symlinkedUnder(root, rel) {
+    let current = path.resolve(root);
+    for (const part of rel.split(/[\\/]/).filter(Boolean)) {
+        current = path.join(current, part);
+        let stat;
+        try { stat = fs.lstatSync(current); } catch { return false; }
+        if (stat.isSymbolicLink()) return true;
+    }
+    return false;
+}
+// Governance inputs are read only as regular files reached without a symlink below the root; anything else is
+// refused (read as missing, so the library fails closed) and reported by --write and --check.
+const readText = (root, rel) => {
+    if (symlinkedUnder(root, rel)) return null;
+    const file = path.join(root, rel);
+    try { if (!fs.lstatSync(file).isFile()) return null; } catch { return null; }
+    return lf(fs.readFileSync(file, 'utf8'));
+};
 export const serialize = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
-/** Raw texts (null = missing) of one library's packet, ledger and the shared reviewers. */
+/**
+ * Committed AI review reports of one library, keyed by repository path (POSIX), LF text. Only regular `*.json` files
+ * directly under the library's ai-reviews/ directory count; a symlink or any other entry is ignored (a decision that
+ * references it then fails AI_REPORT_MISSING). A symlinked ai-reviews/ directory yields no report at all.
+ */
+export function readReports(library, root = REPO_ROOT) {
+    const dir = path.join(root, library.reviewsDir);
+    if (symlinkedUnder(root, library.reviewsDir)) return {};
+    let stat;
+    try { stat = fs.lstatSync(dir); } catch { return {}; }
+    if (!stat.isDirectory() || stat.isSymbolicLink()) return {};
+    const reports = {};
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+        if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
+        reports[`${library.reviewsDir}/${entry.name}`] = lf(fs.readFileSync(path.join(dir, entry.name), 'utf8'));
+    }
+    return reports;
+}
+
+/** Raw texts (null = missing) of one library: packet, legacy ledger, AI ledger, both reviewer files and its reports. */
 export function readLibraryInputs(library, root = REPO_ROOT) {
-    return { packet: readText(root, library.paths.packet), ledger: readText(root, library.paths.ledger), reviewers: readText(root, library.paths.reviewers) };
+    return {
+        packet: readText(root, library.paths.packet), ledger: readText(root, library.paths.ledger), reviewers: readText(root, library.paths.reviewers),
+        aiLedger: readText(root, library.paths.aiLedger), aiReviewers: readText(root, library.paths.aiReviewers), reports: readReports(library, root)
+    };
 }
 export const readInputs = (root = REPO_ROOT) => readLibraryInputs(LIBRARIES.starLibraryV2, root);
 export const readSupportingInputs = (root = REPO_ROOT) => readLibraryInputs(LIBRARIES.supportingStarsV1, root);
 
-/** Pure derivation for one library: { artifact, evaluation }. Content is copied only for eligible records. */
+/** sha256 of the concatenation, in path order, of `<path>\n<sha256 of the LF report text>\n` (empty set = sha256 of ''). */
+export function reportsSha256(reports = {}) {
+    const entries = Object.entries(reports ?? {}).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    return sha256Hex(entries.map(([p, value]) => `${p}\n${sha256Hex(typeof value === 'string' ? lf(value) : '')}\n`).join(''));
+}
+
+/** Pure derivation for one library: { artifact, evaluation }. Content and provenance are copied only for released records. */
 export function deriveRelease(library, texts, { now = Date.now() } = {}) {
-    const evaluation = library.evaluator.evaluate({ ...texts, now });
+    const inputs = { packet: texts.packet ?? null, aiLedger: texts.aiLedger ?? null, aiReviewers: texts.aiReviewers ?? null, reviewers: texts.reviewers ?? null, reports: texts.reports ?? {} };
+    const evaluation = library.evaluator.evaluate({ ...inputs, now });
     const records = new Map();
-    if (!evaluation.fileReasons.length) for (const record of JSON.parse(texts.packet).records) records.set(record.starId, record);
+    if (!evaluation.fileReasons.length) for (const record of JSON.parse(inputs.packet).records) records.set(record.starId, record);
     const hash = (value) => (value === null || value === undefined ? null : sha256Hex(value));
     const artifact = {
         schema: STAR_RELEASE_SCHEMA,
+        policy: RELEASE_POLICY,
         libraryId: library.libraryId,
         contentVersion: library.contentVersion,
-        derivedFrom: { packetSha256: hash(texts.packet), ledgerSha256: hash(texts.ledger), reviewersSha256: hash(texts.reviewers) },
+        derivedFrom: {
+            packetSha256: hash(inputs.packet), aiLedgerSha256: hash(inputs.aiLedger), aiReviewersSha256: hash(inputs.aiReviewers),
+            reviewersSha256: hash(inputs.reviewers), reportsSha256: reportsSha256(inputs.reports)
+        },
+        // The rights status is internal (OD-REL-03): never copied here.
         stars: evaluation.records.map((result) => (result.eligible
-            ? { starId: result.starId, publication: 'released', contentDigest: result.contentDigest, publicContent: records.get(result.starId).publicContent }
+            ? { starId: result.starId, publication: 'released', contentDigest: result.contentDigest, publicContent: records.get(result.starId).publicContent, provenance: publicProvenance(result.provenance.sourceAuthentication) }
             : { starId: result.starId, publication: 'withheld' }))
     };
     return { artifact, evaluation };
@@ -75,34 +148,97 @@ export function deriveRelease(library, texts, { now = Date.now() } = {}) {
 export const deriveStarRelease = (texts, options) => deriveRelease(LIBRARIES.starLibraryV2, texts, options);
 /** Supporting Star Knowledge V1 derivation. */
 export const deriveSupportingStarRelease = (texts, options) => deriveRelease(LIBRARIES.supportingStarsV1, texts, options);
+export { LEGACY_STAR_RELEASE_SCHEMA };
 
-/** Reviewer addedAt and decision reviewedAt values later than `now` (each is a build failure). */
+/** Reviewer, profile, decision and status timestamps later than `now` (each is a --write / --check failure). */
 export function futureTimestamps(texts, now = Date.now()) {
     const problems = [];
     const later = (value) => typeof value === 'string' && Number.isFinite(Date.parse(value)) && Date.parse(value) > now;
-    try {
-        for (const r of parseStrictJson(texts.reviewers).reviewers ?? []) if (later(r?.addedAt)) problems.push(`reviewer ${r.reviewerId}: addedAt ${r.addedAt} is later than the build time`);
-    } catch { /* malformed files are reported by the evaluator */ }
-    try {
-        for (const e of parseStrictJson(texts.ledger).entries ?? []) for (const gate of GATES) for (const d of e?.gates?.[gate] ?? []) {
+    const each = (source, fn) => { try { if (typeof source === 'string') fn(parseStrictJson(source)); } catch { /* malformed files are reported by the evaluator */ } };
+    each(texts.reviewers, (file) => { for (const r of file.reviewers ?? []) if (later(r?.addedAt)) problems.push(`reviewer ${r.reviewerId}: addedAt ${r.addedAt} is later than the build time`); });
+    each(texts.aiReviewers, (file) => { for (const p of file.profiles ?? []) if (later(p?.addedAt)) problems.push(`AI profile ${p.profileId}: addedAt ${p.addedAt} is later than the build time`); });
+    each(texts.ledger, (file) => {
+        for (const e of file.entries ?? []) for (const gate of GATES) for (const d of e?.gates?.[gate] ?? []) {
             if (later(d?.reviewedAt)) problems.push(`${e.starId}.${gate}: reviewedAt ${d.reviewedAt} is later than the build time`);
         }
-    } catch { /* idem */ }
+    });
+    each(texts.aiLedger, (file) => {
+        for (const e of file.entries ?? []) {
+            for (const d of Array.isArray(e?.aiVerification) ? e.aiVerification : []) if (later(d?.reviewedAt)) problems.push(`${e.starId}.aiVerification: reviewedAt ${d.reviewedAt} is later than the build time`);
+            for (const key of ['sourceAuthentication', 'rights']) if (later(e?.[key]?.recordedAt)) problems.push(`${e.starId}.${key}: recordedAt ${e[key].recordedAt} is later than the build time`);
+        }
+    });
     return problems;
 }
+
+// ---------------------------------------------------------------- AI ledgers (policy V2)
+
+const verificationOf = (ledger) => Object.fromEntries((ledger?.entries ?? []).map((e) => [e.starId, { aiVerification: e.aiVerification, sourceAuthentication: e.sourceAuthentication, rights: e.rights }]));
+
+/**
+ * One library's AI ledger with identity fields aligned to the packet. Refuses (throws) unless the current AI ledger
+ * passes the full validation: no duplicate, unknown, mismatched or malformed entry. It never drops an entry; a missing
+ * one is created with no decision and both statuses UNRESOLVED. It asserts every decision and status is unchanged.
+ */
+export function syncAiLedger(library, packetText, aiLedgerText) {
+    const packet = JSON.parse(packetText);
+    let current = null;
+    if (aiLedgerText !== null && aiLedgerText !== undefined) {
+        const checked = library.evaluator.readLedger(aiLedgerText);
+        if (checked.reason) throw new Error(checked.starId ? `duplicate AI ledger entry for ${checked.starId}` : `AI ledger fails validation (${checked.reason})`);
+        current = parseStrictJson(aiLedgerText);
+    }
+    const existing = new Map((current?.entries ?? []).map((entry) => [entry.starId, entry]));
+    const synced = {
+        schema: AI_RELEASE_LEDGER_SCHEMA,
+        libraryId: library.libraryId,
+        policy: current?.policy ?? library.aiPolicy,
+        entries: library.starIds.map((starId) => {
+            const record = packet.records.find((item) => item.starId === starId);
+            if (!record) throw new Error(`packet has no record for ${starId}`);
+            const before = existing.get(starId);
+            return {
+                recordId: record.recordId, starId, contentDigest: record.contentDigest, sourceRevision: record.sourceRevision, editorialVersion: record.editorialVersion,
+                aiVerification: before?.aiVerification ?? [],
+                sourceAuthentication: before?.sourceAuthentication ?? { ...UNRESOLVED_STATUS },
+                rights: before?.rights ?? { ...UNRESOLVED_STATUS }
+            };
+        })
+    };
+    if (current && synced.entries.length < current.entries.length) throw new Error('sync would drop an AI ledger entry');
+    const before = verificationOf(current);
+    const after = verificationOf(synced);
+    for (const [starId, value] of Object.entries(before)) if (JSON.stringify(value) !== JSON.stringify(after[starId])) throw new Error(`sync would change the decisions or statuses of ${starId}`);
+    return synced;
+}
+export const syncMainAiLedger = (packetText, aiLedgerText) => syncAiLedger(LIBRARIES.starLibraryV2, packetText, aiLedgerText);
+export const syncSupportingAiLedger = (packetText, aiLedgerText) => syncAiLedger(LIBRARIES.supportingStarsV1, packetText, aiLedgerText);
+
+/** One library's AI ledger identity drift against its packet (empty = in sync). Duplicates get their own message. */
+export function aiLedgerDrift(library, packetText, aiLedgerText) {
+    const ledgerPath = library.paths.aiLedger;
+    if (packetText === null || aiLedgerText === null) return [`${library.libraryId}: packet or AI ledger missing`];
+    const checked = library.evaluator.readLedger(aiLedgerText);
+    if (checked.reason === 'AI_LEDGER_DUPLICATE_ENTRY') return [`${ledgerPath} has a duplicate entry for ${checked.starId}`];
+    if (checked.reason) return [`${ledgerPath} fails validation (${checked.reason})`];
+    let synced;
+    try { synced = syncAiLedger(library, packetText, aiLedgerText); } catch (error) { return [`${ledgerPath}: ${error.message}`]; }
+    return serialize(synced) === aiLedgerText ? [] : [`${ledgerPath} is out of sync with the packet: run scripts/buildStarRelease.mjs --sync-ledger`];
+}
+
+// ---------------------------------------------------------------- legacy V1 human ledgers (history, validated only)
 
 const decisionsOf = (ledger) => Object.fromEntries((ledger?.entries ?? []).map((e) => [e.starId, e.gates]));
 
 /**
- * One library's ledger with identity fields aligned to the packet. Refuses (throws) unless the current ledger passes
- * the full ledger validation: no duplicate, unknown, mismatched or malformed entry. It never drops an entry, only adds
- * a missing one with empty gates, and asserts the decision set is unchanged before returning.
+ * LEGACY (policy V1): one library's human ledger with identity fields aligned to the packet. Kept for the V1 evaluator's
+ * history and its tests; the CLI no longer syncs V1 ledgers. Refuses on any validation reason and never touches a decision.
  */
-export function syncLibraryLedger(library, packetText, ledgerText) {
+export function syncLegacyLedger(library, packetText, ledgerText) {
     const packet = JSON.parse(packetText);
     let current = null;
     if (ledgerText !== null) {
-        const checked = library.evaluator.readLedger(ledgerText);
+        const checked = library.legacyEvaluator.readLedger(ledgerText);
         if (checked.reason) throw new Error(checked.starId ? `duplicate ledger entry for ${checked.starId}` : `ledger fails validation (${checked.reason})`);
         current = parseStrictJson(ledgerText);
     }
@@ -115,10 +251,7 @@ export function syncLibraryLedger(library, packetText, ledgerText) {
             const record = packet.records.find((item) => item.starId === starId);
             if (!record) throw new Error(`packet has no record for ${starId}`);
             const gates = existing.get(starId)?.gates ?? Object.fromEntries(GATES.map((gate) => [gate, []]));
-            return {
-                recordId: record.recordId, starId, contentDigest: record.contentDigest,
-                sourceRevision: record.sourceRevision, editorialVersion: record.editorialVersion, gates
-            };
+            return { recordId: record.recordId, starId, contentDigest: record.contentDigest, sourceRevision: record.sourceRevision, editorialVersion: record.editorialVersion, gates };
         })
     };
     if (current && synced.entries.length < current.entries.length) throw new Error('sync would drop a ledger entry');
@@ -127,28 +260,69 @@ export function syncLibraryLedger(library, packetText, ledgerText) {
     for (const [starId, gates] of Object.entries(before)) if (JSON.stringify(gates) !== JSON.stringify(after[starId])) throw new Error(`sync would change the decisions of ${starId}`);
     return synced;
 }
-export const syncLedger = (packetText, ledgerText) => syncLibraryLedger(LIBRARIES.starLibraryV2, packetText, ledgerText);
-export const syncSupportingLedger = (packetText, ledgerText) => syncLibraryLedger(LIBRARIES.supportingStarsV1, packetText, ledgerText);
+/** LEGACY (policy V1) Star Knowledge V2 human ledger sync (test fixtures for the V1 evaluator). */
+export const syncLedger = (packetText, ledgerText) => syncLegacyLedger(LIBRARIES.starLibraryV2, packetText, ledgerText);
+/** LEGACY (policy V1) supporting human ledger sync (test fixtures for the V1 evaluator). */
+export const syncSupportingLedger = (packetText, ledgerText) => syncLegacyLedger(LIBRARIES.supportingStarsV1, packetText, ledgerText);
 
-/** One library's ledger identity drift against its packet (empty = in sync). Duplicates get their own message. */
-export function libraryLedgerDrift(library, packetText, ledgerText) {
-    const ledgerPath = library.paths.ledger;
+/** LEGACY (policy V1): one library's human ledger identity drift against its packet (used by the V1 tests; not a --check rule). */
+export function legacyLedgerDrift(library, packetText, ledgerText) {
     if (packetText === null || ledgerText === null) return [`${library.libraryId}: packet or ledger missing`];
-    const checked = library.evaluator.readLedger(ledgerText);
-    if (checked.reason === 'LEDGER_DUPLICATE_ENTRY') return [`${ledgerPath} has a duplicate entry for ${checked.starId}`];
-    if (checked.reason) return [`${ledgerPath} fails validation (${checked.reason})`];
+    const problems = legacyLedgerProblems(library, ledgerText);
+    if (problems.length) return problems;
     let synced;
-    try { synced = syncLibraryLedger(library, packetText, ledgerText); } catch (error) { return [`${ledgerPath}: ${error.message}`]; }
-    return serialize(synced) === ledgerText ? [] : [`${ledgerPath} is out of sync with the packet: run scripts/buildStarRelease.mjs --sync-ledger`];
+    try { synced = syncLegacyLedger(library, packetText, ledgerText); } catch (error) { return [`${library.paths.ledger}: ${error.message}`]; }
+    return serialize(synced) === ledgerText ? [] : [`${library.paths.ledger} is out of sync with the packet`];
 }
-export function ledgerDrift(packetText, ledgerText) {
-    if (packetText === null || ledgerText === null) return ['packet or ledger missing'];
-    return libraryLedgerDrift(LIBRARIES.starLibraryV2, packetText, ledgerText);
-}
-export const supportingLedgerDrift = (packetText, ledgerText) => libraryLedgerDrift(LIBRARIES.supportingStarsV1, packetText, ledgerText);
+export const ledgerDrift = (packetText, ledgerText) => legacyLedgerDrift(LIBRARIES.starLibraryV2, packetText, ledgerText);
+export const supportingLedgerDrift = (packetText, ledgerText) => legacyLedgerDrift(LIBRARIES.supportingStarsV1, packetText, ledgerText);
 
-/** True when the root carries no file of this library at all (no packet, ledger or artifact). */
-export const libraryAbsent = (library, root = REPO_ROOT) => ['packet', 'ledger', 'artifact'].every((key) => readText(root, library.paths[key]) === null);
+/** Validation problems of a committed legacy V1 ledger (empty = valid or absent). It is no longer synced or consulted. */
+export function legacyLedgerProblems(library, ledgerText) {
+    if (ledgerText === null) return [];
+    const checked = library.legacyEvaluator.readLedger(ledgerText);
+    if (checked.reason === 'LEDGER_DUPLICATE_ENTRY') return [`${library.paths.ledger} has a duplicate entry for ${checked.starId}`];
+    return checked.reason ? [`${library.paths.ledger} fails validation (${checked.reason})`] : [];
+}
+
+/** Governance input paths of a library reached through a symlink below the root (each is a --write / --check failure). */
+export function symlinkedInputs(library, root = REPO_ROOT) {
+    return [...new Set([...Object.values(library.paths), library.reviewsDir])].filter((rel) => symlinkedUnder(root, rel)).map((rel) => `${rel}: reached through a symbolic link (refused)`);
+}
+
+/**
+ * One prominent warning per RELEASED record, naming the AI profile, model and report of the decision that released it.
+ * Release is automatic (OD-REL-02): the reviewed pull request is the only human check, so the warning is never silent.
+ */
+export function releaseWarnings(library, texts, evaluation) {
+    let entries = new Map();
+    try { entries = new Map(parseStrictJson(texts.aiLedger).entries.map((e) => [e.starId, e])); } catch { /* no release without a valid ledger */ }
+    return evaluation.records.filter((r) => r.eligible).map((r) => {
+        const d = entries.get(r.starId)?.aiVerification?.at(-1) ?? {};
+        return `WARNING ${library.libraryId}.${r.starId} is RELEASED (public) on the AI approval of profile ${d.profileId} (model ${d.model}), report ${d.reportPath}. `
+            + 'Merging publishes it: confirm the report, its provenanceEvidence and the owner branch ruleset (RELEASE_GOVERNANCE_V2.md section 7).';
+    });
+}
+
+// derivedFrom key -> the input it hashes (for the --check message).
+const DERIVED_INPUTS = Object.freeze({
+    packetSha256: 'the packet', aiLedgerSha256: 'the AI release ledger', aiReviewersSha256: 'ai-reviewers.json (an AI profile was registered or changed)',
+    reviewersSha256: 'authorized-reviewers.json', reportsSha256: 'the ai-reviews/ reports'
+});
+/**
+ * The --check message for a stale artifact, naming every derivedFrom input that changed. Any change to these inputs,
+ * including registering an AI profile in ai-reviewers.json, makes both artifacts stale: run --write in that same change.
+ */
+export function staleArtifactMessage(library, committedText, artifact) {
+    let committed = null;
+    try { committed = JSON.parse(committedText); } catch { /* missing or unreadable artifact */ }
+    const changed = Object.keys(DERIVED_INPUTS).filter((key) => committed?.derivedFrom?.[key] !== artifact.derivedFrom[key]).map((key) => DERIVED_INPUTS[key]);
+    const why = committed ? (changed.length ? ` (derivedFrom changed: ${changed.join('; ')})` : ' (its content differs from the derivation)') : ' (missing or unreadable)';
+    return `${library.paths.artifact} is stale${why}: run scripts/buildStarRelease.mjs --write in this same change`;
+}
+
+/** True when the root carries no file of this library at all (no packet, ledger, AI ledger or artifact). */
+export const libraryAbsent = (library, root = REPO_ROOT) => ['packet', 'ledger', 'aiLedger', 'artifact'].every((key) => readText(root, library.paths[key]) === null);
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     const libraries = Object.values(LIBRARIES);
@@ -156,28 +330,31 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const args = process.argv.slice(2);
     const now = Date.now();
     if (args.includes('--sync-ledger')) {
-        // All or nothing: every ledger is validated and synced in memory before any file is written.
+        // All or nothing: every AI ledger is validated and synced in memory before any file is written.
         const writes = [];
         for (const library of libraries) {
             const texts = inputs.get(library);
             if (texts.packet === null) { console.error(`FAIL missing ${library.paths.packet}`); process.exit(1); }
-            try { writes.push([library, syncLibraryLedger(library, texts.packet, texts.ledger)]); } catch (error) { console.error(`FAIL --sync-ledger refused: ${error.message}`); process.exit(1); }
+            try { writes.push([library, syncAiLedger(library, texts.packet, texts.aiLedger)]); } catch (error) { console.error(`FAIL --sync-ledger refused: ${error.message}`); process.exit(1); }
         }
         for (const [library, synced] of writes) {
-            fs.mkdirSync(path.dirname(path.join(REPO_ROOT, library.paths.ledger)), { recursive: true });
-            fs.writeFileSync(path.join(REPO_ROOT, library.paths.ledger), serialize(synced));
-            console.log(`synced ${library.paths.ledger} (identity fields only; decisions untouched)`);
+            fs.mkdirSync(path.dirname(path.join(REPO_ROOT, library.paths.aiLedger)), { recursive: true });
+            fs.writeFileSync(path.join(REPO_ROOT, library.paths.aiLedger), serialize(synced));
+            console.log(`synced ${library.paths.aiLedger} (identity fields only; decisions and statuses untouched)`);
         }
         process.exit(0);
     }
     const builds = libraries.map((library) => ({ library, texts: inputs.get(library), ...deriveRelease(library, inputs.get(library), { now }) }));
     for (const { library, evaluation } of builds) {
-        console.log(`[${library.libraryId}]`);
+        console.log(`[${library.libraryId}] ${RELEASE_POLICY}`);
         for (const record of evaluation.records) {
-            console.log(`${record.starId.padEnd(12)} ${record.eligible ? 'RELEASED' : 'WITHHELD'}${record.eligible ? '' : `  ${record.reasons.join(', ')}`}`);
+            const state = record.eligible ? `RELEASED  provenance=${record.provenance.sourceAuthentication}` : `WITHHELD  ${record.reasons.join(', ')}`;
+            console.log(`${record.starId.padEnd(12)} ${state}  (internal rights: ${record.rightsStatus})`);
         }
     }
-    const future = [...new Set(builds.flatMap(({ texts }) => futureTimestamps(texts, now)))];
+    const future = [...new Set(builds.flatMap(({ texts }) => futureTimestamps(texts, now))), ...libraries.flatMap((library) => symlinkedInputs(library))];
+    const warnings = builds.flatMap(({ library, texts, evaluation }) => releaseWarnings(library, texts, evaluation));
+    if (args.includes('--write') || args.includes('--check')) for (const line of warnings) console.warn(`\n${'!'.repeat(12)} ${line}\n`);
     if (args.includes('--write')) {
         if (future.length) { for (const item of future) console.error(`FAIL ${item}`); process.exit(1); }
         for (const { library, artifact } of builds) {
@@ -189,9 +366,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         const summaries = [];
         for (const { library, texts, artifact, evaluation } of builds) {
             if (library !== LIBRARIES.starLibraryV2 && libraryAbsent(library)) { summaries.push(`${library.libraryId}: not present in this root (skipped)`); continue; }
-            problems.push(...(library === LIBRARIES.starLibraryV2 ? ledgerDrift(texts.packet, texts.ledger) : libraryLedgerDrift(library, texts.packet, texts.ledger)));
-            if (readText(REPO_ROOT, library.paths.artifact) !== serialize(artifact)) problems.push(`${library.paths.artifact} is stale: run scripts/buildStarRelease.mjs --write`);
-            summaries.push(`${library.paths.artifact} is up to date (${evaluation.eligibleStarIds.length} released, ${library.starIds.length - evaluation.eligibleStarIds.length} withheld)`);
+            problems.push(...aiLedgerDrift(library, texts.packet, texts.aiLedger), ...legacyLedgerProblems(library, texts.ledger));
+            const committedText = readText(REPO_ROOT, library.paths.artifact);
+            if (committedText !== serialize(artifact)) problems.push(staleArtifactMessage(library, committedText, artifact));
+            summaries.push(`${library.paths.artifact} is up to date (${evaluation.eligibleStarIds.length} released, ${library.starIds.length - evaluation.eligibleStarIds.length} withheld; ${RELEASE_POLICY})`);
         }
         if (problems.length) { for (const item of problems) console.error(`FAIL ${item}`); process.exit(1); }
         for (const line of summaries) console.log(line);

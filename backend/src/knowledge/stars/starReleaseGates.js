@@ -130,8 +130,9 @@ function parseFile(source, missing, malformed) {
  * Reviewers keyed by reviewerId. Each value carries `authorized`: false when the entry was not added by
  * BOOTSTRAP_OWNER or by an authorized product_owner of the same file (addedBy = that owner's githubLogin, owner added
  * no later than this entry), or when it is dated after `now`. Self-addition counts only for BOOTSTRAP_OWNER.
+ * Exported for release policy V2 (aiReleasePolicy.js), which reuses this file and chain for product-owner records.
  */
-function readReviewers(source, now) {
+export function readReviewers(source, now) {
     const parsed = parseFile(source, REASONS.REVIEWERS_MISSING, REASONS.REVIEWERS_MALFORMED);
     if (parsed.reason) return parsed;
     const file = parsed.value;
@@ -301,7 +302,9 @@ export function createReleaseEvaluator(profile) {
         return { fileReasons, records, eligibleStarIds: records.filter((r) => r.eligible).map((r) => r.starId) };
     }
 
-    return Object.freeze({ libraryId, starIds, readLedger, evaluate });
+    // readPacket and recordProblem are shared with release policy V2 (aiReleasePolicy.js): the same packet reading and
+    // the same digest re-derivation decide record integrity under both policies.
+    return Object.freeze({ libraryId, starIds, readLedger, evaluate, readPacket, recordProblem });
 }
 
 /** Star Knowledge V2 profile (the default library). */

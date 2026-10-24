@@ -49,6 +49,7 @@ Do not create a competing “Master Plan V3”. Completed sprint **reports** liv
 | Document | Role |
 | --- | --- |
 | [DOMAIN_KNOWLEDGE.md](tuvi/DOMAIN_KNOWLEDGE.md) | Domain terminology and rules |
+| [RELEASE_GOVERNANCE_V2.md](tuvi/RELEASE_GOVERNANCE_V2.md) | **Canonical release policy** (`b3-release-policy/2`): AI-verified, digest-bound publication |
 | [INTERPRETATION_EDITORIAL_POLICY.md](tuvi/INTERPRETATION_EDITORIAL_POLICY.md) | **Canonical interpretation policy** (OD-INTERP-01): classical fidelity, no topic-based exclusion, separate release gates |
 | [TU_VI_SCHOOL_VARIANTS.md](tuvi/TU_VI_SCHOOL_VARIANTS.md) | School variants |
 | [ENGINE_CALENDAR_CONVENTIONS.md](tuvi/ENGINE_CALENDAR_CONVENTIONS.md) | Engine calendar and hour conventions (E-08) |

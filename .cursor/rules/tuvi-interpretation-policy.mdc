@@ -1,5 +1,5 @@
 ---
-description: Product rule. Classical Tử Vi interpretation fidelity: no topic-based exclusion; release gates are separate.
+description: Product rule. Classical Tử Vi interpretation fidelity: no topic-based exclusion or hiding; AI-verified release under b3-release-policy/2.
 globs: docs/knowledge/research/**,docs/tuvi/**,backend/src/knowledge/**,backend/test/contextual*
 alwaysApply: false
 ---
@@ -12,4 +12,7 @@ When researching, encoding, rewriting or reviewing Tử Vi interpretations, foll
 - Encode only the conditions the source supports. Anything that cannot be evaluated is UNRESOLVED.
 - Attribute every statement to its source or school.
 - Never state a certain personal medical, mortality or fertility prediction.
-- Research, rule eligibility, editorial approval and public release are separate gates. Everything stays WITHHELD until the human gates pass.
+- Never hide, weaken or euphemise kin, family, health, longevity, fertility, morality, wealth or fate readings (OD-INTERP-02).
+- Research, rule eligibility, editorial verification and public release are separate gates.
+- Release follows `docs/tuvi/RELEASE_GOVERNANCE_V2.md`: automatic once AI editorial verification (digest-bound) and regression validation pass.
+- Never fabricate a human reviewer, approval or authorization record. Never claim that a source is authenticated or that rights are cleared.
