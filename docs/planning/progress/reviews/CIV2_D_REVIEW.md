@@ -192,3 +192,125 @@ A pass means no finding at MEDIUM or above.
   - the adjudication board, `tu-hoa-school-tables`, `tuHoaMap`, `candidateProfile` and `condition.js`;
   - the frozen V1 packet.
 - **Claims, ledgers and chart behaviour unchanged.** The applicability sha (`f6ba17c8…`, 647/770) and the 14 withheld claims are unchanged.
+
+## Verification pass 2 (target `bc5acc4`, diffed against `196647c`)
+
+**Reviewer:** D (`claude-opus-5-5`), 2026-10-24. AI review notes; nothing was fixed.
+
+**What changed since the first pass:**
+- SPECS revisions 3–5: `native_sex`, DSP-58, symmetric disputes, ML-1/DSP-59 and the DSP-60 cycle removals;
+- the engine fixes;
+- editorial round 3, 160 entries;
+- the profile, regenerated at 160 entries.
+
+### Verdict
+
+**FAIL on two counts.** Most findings are fixed, but:
+- **H4 is only partly fixed.** ML-1 is not applied to two favourable meeting lists (H4d).
+- **There is one new HIGH (N1).** The ML-1 meeting rule reads the meeting zone wider on the positive side than on the exclusion side, so it produces broad unfavourable MATCHes.
+
+Release safety still passes.
+
+### Runs
+
+| Run | Result |
+| --- | --- |
+| contextual tests (EditorialFidelity, Golden, Quality, Resolver, Leaves) | 427 / 427 pass |
+| `buildContextualProfile --check`, `contextualReport --check` | OK; editorial and profile blockers 0 |
+| `domainCandidateReport`, `provisionalProfileReport`, `buildStarRelease --check` | OK; 0 released, 14 withheld |
+| v1 validator; v2 validator and its tests | OK; OK, 6 / 6 |
+| `validate-research` with the base set to the merge base `f90fb2a` | PASSED, problems 0 |
+| `validate-research` with the base set to current `origin/main` (`401b120`) | **FAIL**: 2 frozen `supporting-stars-v1` files show as "deleted" (N7) |
+| `check-doc-links` | PASSED |
+
+**Release safety: PASS.**
+- Contextual modules are still imported only by each other.
+- 160 entries, 0 enabled. Every preview is WITHHELD.
+- The diff is empty for frontend, routes, `app.js`, interpretation, engine, calendar, the claims file, releases, the Tứ Hóa tables, the `data` folder and the V1 packet.
+
+### Finding by finding
+
+| Finding | Verdict | Evidence |
+| --- | --- | --- |
+| H1 male verses on every chart | **PASS** | Female previews now give NO_MATCH: 1984-07-22 h11 `thien_phu-menh-13`; 1984-01-01 h10 `tu_vi-menh-19`; 1984-01-22 h5 `thien_phu-menh-12`. The male controls MATCH. A chart with the sex removed gives UNRESOLVED for every sex-gated entry and never MATCH. Removing "nam mệnh" from `tu_vi-menh-19` raises PRECONDITION_DROPPED. |
+| H2 Rule G | **PASS**, with residual gaps (N4) | All seven original sentences and the full-lint rewrite of `tu_vi-menh-04` are now blockers (AGE_AT_DEATH, DECLARATIVE_ABOUT_NATIVE). |
+| H3 label-only polarity | **PASS**, with a residual gap (N4) | The label-correct inversion of `thien_phu-menh-12` now gives POLARITY_TEXT_MISMATCH. |
+| H4a one-sided disputes | PASS | `tu_vi-menh-02`, `-11` and `thien_phu-menh-03` are now SOURCE_DISPUTED. |
+| H4b Thiên Đồng skew | PASS for female charts; disclosed for male charts | DSP-58 encodes J2:203–207, J2:338, J2:201 and J2:213. `menh-05` names the favourable readings of its seat. The male-chart skew is recorded in SPECS §11.3 and §11.9. |
+| H4c `menh-28` against J2:206 | PASS | `menh-13` is encoded and the two form a declared runtime pair (DSP-43). The Vietnamese no longer claims a parallel reading that is not shown. |
+| H4d quorum | **FAIL (residual)** | ML-1 removes the quorum blocker of `tu_vi-menh-13`. But `thien_phu-menh-15` (J2:245, 來相會, EXTREME favourable) is still OPERAND_BLOCKED because "zone and quorum are unstated", although ML-1 now defines both for 來相會 (the line is male-scoped, so the fix is male-gated). Thiên Đồng `menh-03` (the J2:201 continuation 未宮次之) is still blocked on "the same unestablished meeting zone" that ML-1 resolves for `menh-02`. Apply ML-1, or record why not. |
+| H4e onset | PASS | DSP-55 is extended to `tai_bach-01`, `dien_trach-01`, `no_boc-09` and `dien_trach-07`. |
+| M1 cycles | PASS | `EXCLUSION_CYCLE_HIDES_BOTH` is 0. On 1964-01-15 h12 f, `thien_di-07` now MATCHes and is no longer hidden (see also N6). |
+| M2 `thien_phu-huynh_de-02` | PASS | OPERAND_BLOCKED; its draft and editorial entry are gone. |
+| M3 host-only 來相會 | PASS | Replaced by ML-1. |
+| M4 J2:367 Văn Khúc | PASS | New candidate `CSI-v2-tu_vi-menh-01`; conflictNotes added on `-09` and `-25`. |
+| M5 `tu_vi-phu_the-08` | PASS | The J2:577 implied harm is stated in the cautionNote. |
+| M6 wife-specific clauses | PASS | `phu_the-04`, `-07` and `tu_vi-phu_the-06` are male-scoped. |
+| M7 `menh-28` | PASS | As H4c. |
+| M8 `menh-32` | PASS | Hóa Kỵ in the zone and 加吉不論 are now UNRESOLVED. |
+| M9 DSP-53 | PASS | Reason restated; male scope recorded. |
+| M10 `thien_phu-tai_bach-05` | PASS | The Canh case is UNRESOLVED (DSP-62), and the text says the reading is B3's. |
+| M11 topic reasons | PASS | All three crafted records are now flagged (TOPIC_CODE, TOPIC_TEXT, TOPIC_ONLY_BLOCK). |
+| M12 preconditions and cautions | **PARTIAL** (N4) | The original negated stem and the deleted cautionNote are now caught. Other negations and an empty caution still pass. |
+| M13 MX-25 | PASS | Group dropped; entry dispute added. |
+| M14 DSP-55 attribution | PASS | `disagreesWithA: true`; RECLASSIFICATION.md carries a "Later ruling" note. |
+
+### New findings
+
+**N1 (HIGH, OVERSTATED / CONTRADICTION): ML-1 reads the meeting zone wider on the positive side than on the exclusion side.**
+- **The rule.** In a positive condition, ML-1 takes the zone of a meeting verb that does not say 三方 (會合, 來相會) as tam phương tứ chính, including the opposite palace. Two listed stars there give a determinate MATCH.
+- **The other side.** When the same clause excludes a favourable line, the zone is still treated as open:
+  - for `thien_phu-menh-05` and `CSI-v2-thien_phu-menh-02`, a sát in the opposite palace gives only UNRESOLVED;
+  - for the Tử Vi lines, the EX-2 zone item is UNRESOLVED.
+- **Effect.** An opposite-palace star counts toward a determinate unfavourable reading, but is "unknown" when it would remove a favourable one. Example, 1984-07-22 male, hour index 11 (clock hour 20): `CSI-v2-thien_phu-menh-01` (J2:237 好詐, a strong moral image) MATCHes, while the verse-based `thien_phu-menh-12` (三方, read as tam hợp) is UNRESOLVED.
+- **How broad the result is:**
+  - **`CSI-v2-thien_phu-menh-01`.** On the grid it MATCHes 507 of about 1,190 charts with Thiên Phủ in Mệnh and is UNRESOLVED on 421. On the cohort it gives 30 MATCH and 37 UNRESOLVED, so about 67 of the ~92 cohort charts with Thiên Phủ in Mệnh are not NO_MATCH. That exceeds the V1 union over-match (61 of 92) that Worker A ruled must not be reused.
+  - **`CSI-v2-thien_phu-menh-04`.** On female charts (只好空門, 子難招; a KIN and fertility image) it MATCHes 248 of 596.
+  - **`tu_vi-menh-16`.** It MATCHes 223 male grid charts.
+- **Fix:** an owner ruling on the zone, applied to both sides. Either:
+  - read the positive zone as tam hợp or the host palace, as the same entry's 三方 verse does; or
+  - let two stars in tam phương tứ chính determinately EXCLUDE the favourable lines as well.
+
+  Record the base rates in the report.
+
+**N2 (MEDIUM, REMOVED_UNFAVOURABLE): female Tị/Hợi readings omit J2:201 若居巳亥 雖美而淫.**
+- **Where:** the female-chart MATCHes that DSP-58 newly opened: Thiên Đồng `menh-12` (Tị/Hợi 財官格), `menh-22` (女命 聰明), `menh-02` at Tị/Hợi, and `menh-33`.
+- **What is wrong:** J2:201's female clause for exactly these seats is neither encoded nor mentioned. `menh-08` is blocked on its attachment to 會吉星 (DSP-41). The conflictNote of `menh-22` lists six other readings but not this one.
+- **Fix:** state it in the caution or conflict note as an open attachment. If the standalone reading is ruled, encode it female-gated.
+
+**N3 (MEDIUM): the H4d residual**, described in the table above.
+
+**N4 (LOW): residual linter gaps.**
+- **Rule G.** These still produce no hit:
+  - "Đương sự mất sớm."
+  - "Người có cách này sống không quá bốn mươi." (an age limit in words)
+  - "Với cách này, con cái coi như không có."
+  - "Người ấy hỏng mắt từ nhỏ."
+- **Polarity.** Softening the unfavourable 奸詐 to "linh hoạt, biết xoay xở, không đến nỗi nào" passes, because the text holds no marker from either list.
+- **Preconditions.** "áp dụng cho mọi can năm, kể cả ngoài Bính và Mậu" passes the negation guard.
+- **Cautions.** CAUTION_DROPPED checks only that a caution is present: "Không có lưu ý." passes for an entry that has a malefic exclusion.
+- **Fix:** extend the patterns, add a softening lexicon, and require each exclusion's trigger stars to be named in the caution.
+
+**N5 (LOW): Vietnamese text.**
+- `CSI-v2-thien_phu-menh-03`: the cautionNote says B3 "tạm gác" when a sát is in Mệnh. The `tam_hop` leaf includes Mệnh, so the result is EXCLUDED, not held.
+- `CSI-v2-thien_phu-menh-04`: the text calls 只好空門 為尼計 an "ngoại lệ", but it is the verse's verdict.
+- Thiên Đồng `menh-23`: 與人通 is dropped, and 淫 is softened to "lẳng lơ, đa tình".
+
+**N6 (LOW): MX-26 can be one-sided.** On 1964-01-15 h12 f, the favourable `thien_di-07` MATCHes while the unfavourable tail `thien_di-05` is UNRESOLVED. The cause is the CO-1 J2:709 coding (加吉星, formation), which the V1 coding applies to the tail only. Nothing is hidden, because the tail is withheld fail-closed, but the two readings are not reported together.
+
+**N7 (LOW, process): the research check fails against current `origin/main`.** The branch's merge base is `f90fb2a`, and main (`401b120`) has since frozen `supporting-stars-v1`. Merge main before the PR.
+
+### Editorial sample: 30 changed entries; 25 with no finding at MEDIUM or above
+
+The 30 entries:
+- **Thiên Đồng (16):** `menh-02`, `-05`, `-10`, `-11`, `-12`, `-13`, `-15`, `-22`, `-23`, `-24`, `-28`, `-32`, `-33`; `phu_the-07`; `dien_trach-07`; `thien_di-07`.
+- **Tử Vi (7):** `CSI-v2-tu_vi-menh-01`; `tu_vi-menh-11`, `-16`, `-19`, `-25`; `tu_vi-phu_the-06`, `-08`.
+- **Thiên Phủ (7):** `CSI-v2-thien_phu-menh-01` to `-04`; `thien_phu-menh-05`, `-13`; `thien_phu-tai_bach-05`.
+
+The MEDIUM-or-above findings (N1, N2) fall on five entries: `CSI-v2-thien_phu-menh-01`, `-04` and Thiên Đồng `menh-12`, `-22`, `-33`. Rule G passes on all 30.
+
+Now right in the sample:
+- the 男命 and 女命 scope is stated wherever it applies;
+- 和平 is rendered "bình hòa";
+- the conflict notes are symmetric;
+- the B3 quorum is attributed to B3.
