@@ -465,7 +465,7 @@ test('golden findings: every source reading that differs from the spec encoding 
 // ---------------------------------------------------------------- Thiên Đồng Mệnh: the L211 seat grade
 //
 // SPECS.md §3 and §12.3 (DSP-58): the J2 counter-verse L211 (落閑宮, a seat grade) sits under the 男命 header J2:208. Revision
-// 4 encodes the favourable J2 table lines with two L211 exclusions, and(native_sex male, brightness B/H) and the same with
+// 4 (and 6, for menh-03) encodes the favourable J2 table lines with two L211 exclusions, and(native_sex male, brightness B/H) and the same with
 // 火鈴殺湊. A brightness leaf is never MATCH, so on a male chart the lines are UNRESOLVED (BRIGHTNESS_UNAPPROVED) wherever
 // the condition holds and never MATCH; on a female chart L211 is silent; with the sex unknown they are never MATCH.
 // The male-only verses that carry their own L211 (L209: menh-16, -17) stay OPERAND_BLOCKED: their would-be entry (the
@@ -481,7 +481,7 @@ const isL211Gate = (n) => n.op === 'and' && n.items.some((x) => x.op === 'native
 
 test('golden V2: L211 (男命, DSP-58) on the favourable Thiên Đồng Mệnh lines: never MATCH on a male or unknown-sex chart, silent on a female chart', () => {
     const encoded = [...V2_SOURCE.values()].filter((e) => e.starId === 'thien_dong' && e.palaceRole === 'menh' && e.polarity === 'TRADITIONAL_FAVOURABLE' && nodesHaving(e.exclusion, isL211Gate).length);
-    assert.deepEqual(encoded.map((e) => e.entryId).sort(), ['02', '10', '11', '12', '13', '15', '24'].map((n) => `CSI-v2-thien_dong-menh-${n}`), 'the L211-gated table lines (SPECS §12.3)');
+    assert.deepEqual(encoded.map((e) => e.entryId).sort(), ['02', '03', '10', '11', '12', '13', '15', '24'].map((n) => `CSI-v2-thien_dong-menh-${n}`), 'the L211-gated table lines (SPECS §12.3; menh-03 since revision 6, §14.2)');
     for (const e of encoded) assert.equal(nodesHaving(e.exclusion, isL211Gate).length, 2, `${e.entryId}: both L211 items are male-gated`);
     const blocked = SPECS_V2.candidates.filter((c) => c.starId === 'thien_dong' && c.palaceRole === 'menh' && c.polarity === 'TRADITIONAL_FAVOURABLE' && c.blockingFragment?.tree);
     assert.deepEqual(blocked.map((c) => c.id).sort(), ['CSI-v2-thien_dong-menh-16', 'CSI-v2-thien_dong-menh-17'], 'the still-blocked L209 verses');

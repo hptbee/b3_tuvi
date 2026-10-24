@@ -636,17 +636,29 @@ test('real profile: one hand-built MATCH and NO_MATCH per star (Tử Vi J2:128, 
     // Stem Giáp is not in the J2:128 list: NO_MATCH on the condition.
     const no1 = realOf(resolveReal(handChart({ menh: 1, stem: 'Giáp', stars: { menh: ['Tử Vi'] } })), id1);
     assert.deepEqual([no1.result, no1.reasons], ['NO_MATCH', ['CONDITION_NOT_MET']]);
-    // Kình Dương in Mệnh fires the host-sufficient counter-verse J2:137/139, which sits under the 男命 header J2:135
-    // (DSP-58): on a male chart EXCLUDED, never MATCH. On a female chart only the L127 meeting clause remains, and one
-    // sát is the ML-1 formation placeholder: UNRESOLVED. With no sex on the chart the gate itself is UNRESOLVED.
-    const kinh = (gender) => realOf(resolveReal(handChart({ menh: 1, stem: 'Đinh', gender, stars: { menh: ['Tử Vi', 'Kình Dương'] } })), id1);
-    assert.equal(kinh(1).result, 'EXCLUDED');
-    assert.deepEqual([kinh(-1).result, [...new Set(kinh(-1).unresolvedRequirements.map((r) => r.code))]], ['UNRESOLVED', ['FORMATION_PLACEHOLDER']]);
-    assert.equal(kinh(undefined).result, 'UNRESOLVED');
-    assert.ok(kinh(undefined).unresolvedRequirements.some((r) => r.code === 'NATIVE_SEX_MISSING'));
+    // The counter-verse J2:137 (羊陀火鈴 來相會) sits under the 男命 header J2:135 (DSP-58) and, since revision 6
+    // (ML-1b, DSP-64), is the ML-1 quorum on the exclusion side too: item 0 = and(male, two of Kình/Đà/Hỏa/Linh in tam
+    // phương tứ chính MATCH, exactly one UNRESOLVED); item 1 = the sex-neutral L127 meeting (a sát in the zone with the
+    // undefined 吉多, UNRESOLVED). Kình Dương alone in Mệnh, male: item 0 = and(MATCH, UNRESOLVED) = UNRESOLVED and item
+    // 1 = UNRESOLVED, so the reading is UNRESOLVED (never MATCH). Female: item 0 is NO_MATCH, item 1 UNRESOLVED: the
+    // same. No sex: the gate itself is UNRESOLVED as well.
+    const kinh = (gender, more = {}) => realOf(resolveReal(handChart({ menh: 1, stem: 'Đinh', gender, stars: { menh: ['Tử Vi', 'Kình Dương'], ...more } })), id1);
+    const codesOf = (c) => [...new Set(c.unresolvedRequirements.map((r) => r.code))].sort();
+    assert.deepEqual([kinh(1).result, codesOf(kinh(1))], ['UNRESOLVED', ['FORMATION_PLACEHOLDER']]);
+    assert.deepEqual([kinh(-1).result, codesOf(kinh(-1))], ['UNRESOLVED', ['FORMATION_PLACEHOLDER']]);
+    assert.deepEqual([kinh(undefined).result, codesOf(kinh(undefined))], ['UNRESOLVED', ['FORMATION_PLACEHOLDER', 'NATIVE_SEX_MISSING']]);
+    // A second sát in the zone (Hỏa Tinh in Thiên Di at Ngọ, opposite Tí) completes the quorum: male EXCLUDED by item 0;
+    // female still UNRESOLVED, because the male verse is silent and only L127 remains.
+    const two = (gender) => kinh(gender, { thien_di: ['Hỏa Tinh'] });
+    assert.deepEqual([two(1).result, two(1).exclusionsFired], ['EXCLUDED', ['$.items[0]']]);
+    assert.deepEqual([two(-1).result, codesOf(two(-1))], ['UNRESOLVED', ['FORMATION_PLACEHOLDER']]);
     // Địa Kiếp only in a tam hợp palace (Quan Lộc at Thìn), male chart: the meeting zone is a formation placeholder: UNRESOLVED.
     const un1 = realOf(resolveReal(handChart({ menh: 1, stem: 'Đinh', gender: 1, stars: { menh: ['Tử Vi'], quan_loc: ['Địa Kiếp'] } })), id1);
-    assert.deepEqual([un1.result, un1.unresolvedRequirements.map((r) => r.code)], ['UNRESOLVED', ['FORMATION_PLACEHOLDER']]);
+    // Địa Kiếp is not in the J2:137 list, so item 0 is NO_MATCH; the L127 item 1 (its list has Không and Kiếp) decides.
+    // The resolver names every unresolved leaf of the exclusion, including the placeholder inside item 0's quorum.
+    assert.deepEqual([un1.result, codesOf(un1)], ['UNRESOLVED', ['FORMATION_PLACEHOLDER']]);
+    assert.ok(un1.unresolvedRequirements.some((r) => r.path === '$.items[1].items[1]'), 'the L127 placeholder');
+    assert.deepEqual(un1.exclusionsFired, []);
 
     // CSI-v1-thien_phu-dien_trach-01, J2:773: Thiên Phủ alone in Điền Trạch keeps and adds to the estate; its own tail
     // names the six sát. Điền Trạch at Sửu (Mệnh at Tuất) holding only Thiên Phủ: MATCH.
