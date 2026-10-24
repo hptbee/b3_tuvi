@@ -5895,15 +5895,379 @@
     "lint": {
       "version": "contextual-quality/v2",
       "counts": {
+        "EXCLUSION_CYCLE_HIDES_BOTH": 14,
         "FAVOURABLE_IGNORES_MALEFIC": 1,
         "MISSING_QUALIFIER": 20,
+        "RAW_ID_IN_TEXT": 1,
         "TOPIC_TERM": 45
       },
       "bySeverity": {
+        "BLOCKER": 15,
         "INFO": 45,
         "WARNING": 21
       },
       "profileBlockers": 0,
+      "pendingBlockers": [
+        {
+          "code": "EXCLUSION_CYCLE_HIDES_BOTH",
+          "entryIds": [
+            "CSI-v1-thien_phu-no_boc-03",
+            "CSI-v1-thien_phu-no_boc-05"
+          ],
+          "detail": {
+            "starId": "thien_phu",
+            "palace": "no_boc",
+            "evidence": "STRUCTURAL_AND_COHORT",
+            "charts": 3
+          }
+        },
+        {
+          "code": "EXCLUSION_CYCLE_HIDES_BOTH",
+          "entryIds": [
+            "CSI-v1-thien_phu-no_boc-04",
+            "CSI-v1-thien_phu-no_boc-05"
+          ],
+          "detail": {
+            "starId": "thien_phu",
+            "palace": "no_boc",
+            "evidence": "STRUCTURAL_AND_COHORT",
+            "charts": 3
+          }
+        },
+        {
+          "code": "EXCLUSION_CYCLE_HIDES_BOTH",
+          "entryIds": [
+            "CSI-v1-thien_phu-phuc_duc-04",
+            "CSI-v1-thien_phu-phuc_duc-06"
+          ],
+          "detail": {
+            "starId": "thien_phu",
+            "palace": "phuc_duc",
+            "evidence": "STRUCTURAL_AND_COHORT",
+            "charts": 6
+          }
+        },
+        {
+          "code": "EXCLUSION_CYCLE_HIDES_BOTH",
+          "entryIds": [
+            "CSI-v1-tu_vi-thien_di-02",
+            "CSI-v1-tu_vi-thien_di-07"
+          ],
+          "detail": {
+            "starId": "tu_vi",
+            "palace": "thien_di",
+            "evidence": "STRUCTURAL_AND_COHORT",
+            "charts": 10
+          }
+        },
+        {
+          "code": "EXCLUSION_CYCLE_HIDES_BOTH",
+          "entryIds": [
+            "CSI-v1-tu_vi-thien_di-03",
+            "CSI-v1-tu_vi-thien_di-07"
+          ],
+          "detail": {
+            "starId": "tu_vi",
+            "palace": "thien_di",
+            "evidence": "STRUCTURAL_AND_COHORT",
+            "charts": 10
+          }
+        },
+        {
+          "code": "EXCLUSION_CYCLE_HIDES_BOTH",
+          "entryIds": [
+            "CSI-v1-tu_vi-thien_di-06",
+            "CSI-v1-tu_vi-thien_di-07"
+          ],
+          "detail": {
+            "starId": "tu_vi",
+            "palace": "thien_di",
+            "evidence": "STRUCTURAL_AND_COHORT",
+            "charts": 10
+          }
+        },
+        {
+          "code": "EXCLUSION_CYCLE_HIDES_BOTH",
+          "entryIds": [
+            "CSI-v2-thien_dong-no_boc-04",
+            "CSI-v2-thien_dong-no_boc-05"
+          ],
+          "detail": {
+            "starId": "thien_dong",
+            "palace": "no_boc",
+            "evidence": "STRUCTURAL",
+            "charts": null
+          }
+        },
+        {
+          "code": "EXCLUSION_CYCLE_HIDES_BOTH",
+          "entryIds": [
+            "CSI-v2-thien_dong-no_boc-04",
+            "CSI-v2-thien_dong-no_boc-06"
+          ],
+          "detail": {
+            "starId": "thien_dong",
+            "palace": "no_boc",
+            "evidence": "STRUCTURAL_AND_COHORT",
+            "charts": 2
+          }
+        },
+        {
+          "code": "EXCLUSION_CYCLE_HIDES_BOTH",
+          "entryIds": [
+            "CSI-v2-thien_dong-no_boc-05",
+            "CSI-v2-thien_dong-no_boc-09"
+          ],
+          "detail": {
+            "starId": "thien_dong",
+            "palace": "no_boc",
+            "evidence": "STRUCTURAL_AND_COHORT",
+            "charts": 8
+          }
+        },
+        {
+          "code": "EXCLUSION_CYCLE_HIDES_BOTH",
+          "entryIds": [
+            "CSI-v2-thien_dong-no_boc-05",
+            "CSI-v2-thien_dong-no_boc-10"
+          ],
+          "detail": {
+            "starId": "thien_dong",
+            "palace": "no_boc",
+            "evidence": "STRUCTURAL",
+            "charts": null
+          }
+        },
+        {
+          "code": "EXCLUSION_CYCLE_HIDES_BOTH",
+          "entryIds": [
+            "CSI-v2-thien_dong-no_boc-06",
+            "CSI-v2-thien_dong-no_boc-09"
+          ],
+          "detail": {
+            "starId": "thien_dong",
+            "palace": "no_boc",
+            "evidence": "STRUCTURAL",
+            "charts": null
+          }
+        },
+        {
+          "code": "EXCLUSION_CYCLE_HIDES_BOTH",
+          "entryIds": [
+            "CSI-v2-thien_dong-no_boc-06",
+            "CSI-v2-thien_dong-no_boc-10"
+          ],
+          "detail": {
+            "starId": "thien_dong",
+            "palace": "no_boc",
+            "evidence": "STRUCTURAL_AND_COHORT",
+            "charts": 2
+          }
+        },
+        {
+          "code": "EXCLUSION_CYCLE_HIDES_BOTH",
+          "entryIds": [
+            "CSI-v2-thien_dong-thien_di-04",
+            "CSI-v2-thien_dong-thien_di-05"
+          ],
+          "detail": {
+            "starId": "thien_dong",
+            "palace": "thien_di",
+            "evidence": "STRUCTURAL_AND_COHORT",
+            "charts": 12
+          }
+        },
+        {
+          "code": "EXCLUSION_CYCLE_HIDES_BOTH",
+          "entryIds": [
+            "CSI-v2-thien_dong-thien_di-05",
+            "CSI-v2-thien_dong-thien_di-07"
+          ],
+          "detail": {
+            "starId": "thien_dong",
+            "palace": "thien_di",
+            "evidence": "STRUCTURAL_AND_COHORT",
+            "charts": 12
+          }
+        },
+        {
+          "code": "RAW_ID_IN_TEXT",
+          "entryIds": [
+            "CSI-v2-thien_dong-menh-32"
+          ],
+          "detail": {
+            "ids": [
+              "thien_co"
+            ],
+            "fields": [
+              "attribution"
+            ]
+          }
+        }
+      ],
+      "exclusionCyclesOnCohort": [
+        {
+          "candidateIds": [
+            "CSI-v1-thien_phu-no_boc-02",
+            "CSI-v1-thien_phu-no_boc-05"
+          ],
+          "charts": 6
+        },
+        {
+          "candidateIds": [
+            "CSI-v1-thien_phu-no_boc-03",
+            "CSI-v1-thien_phu-no_boc-05"
+          ],
+          "charts": 3
+        },
+        {
+          "candidateIds": [
+            "CSI-v1-thien_phu-no_boc-04",
+            "CSI-v1-thien_phu-no_boc-05"
+          ],
+          "charts": 3
+        },
+        {
+          "candidateIds": [
+            "CSI-v1-thien_phu-phuc_duc-01",
+            "CSI-v1-thien_phu-phuc_duc-06"
+          ],
+          "charts": 3
+        },
+        {
+          "candidateIds": [
+            "CSI-v1-thien_phu-phuc_duc-02",
+            "CSI-v1-thien_phu-phuc_duc-06"
+          ],
+          "charts": 10
+        },
+        {
+          "candidateIds": [
+            "CSI-v1-thien_phu-phuc_duc-04",
+            "CSI-v1-thien_phu-phuc_duc-06"
+          ],
+          "charts": 6
+        },
+        {
+          "candidateIds": [
+            "CSI-v1-thien_phu-tai_bach-01",
+            "CSI-v1-thien_phu-tai_bach-02"
+          ],
+          "charts": 6
+        },
+        {
+          "candidateIds": [
+            "CSI-v1-thien_phu-tai_bach-02",
+            "CSI-v1-thien_phu-tai_bach-03"
+          ],
+          "charts": 2
+        },
+        {
+          "candidateIds": [
+            "CSI-v1-tu_vi-phuc_duc-04",
+            "CSI-v1-tu_vi-phuc_duc-05"
+          ],
+          "charts": 6
+        },
+        {
+          "candidateIds": [
+            "CSI-v1-tu_vi-quan_loc-02",
+            "CSI-v1-tu_vi-quan_loc-03"
+          ],
+          "charts": 4
+        },
+        {
+          "candidateIds": [
+            "CSI-v1-tu_vi-thien_di-02",
+            "CSI-v1-tu_vi-thien_di-07"
+          ],
+          "charts": 10
+        },
+        {
+          "candidateIds": [
+            "CSI-v1-tu_vi-thien_di-03",
+            "CSI-v1-tu_vi-thien_di-07"
+          ],
+          "charts": 10
+        },
+        {
+          "candidateIds": [
+            "CSI-v1-tu_vi-thien_di-05",
+            "CSI-v1-tu_vi-thien_di-07"
+          ],
+          "charts": 2
+        },
+        {
+          "candidateIds": [
+            "CSI-v1-tu_vi-thien_di-06",
+            "CSI-v1-tu_vi-thien_di-07"
+          ],
+          "charts": 10
+        },
+        {
+          "candidateIds": [
+            "CSI-v2-thien_dong-dien_trach-01",
+            "CSI-v2-thien_dong-dien_trach-05"
+          ],
+          "charts": 4
+        },
+        {
+          "candidateIds": [
+            "CSI-v2-thien_dong-no_boc-04",
+            "CSI-v2-thien_dong-no_boc-06"
+          ],
+          "charts": 2
+        },
+        {
+          "candidateIds": [
+            "CSI-v2-thien_dong-no_boc-05",
+            "CSI-v2-thien_dong-no_boc-09"
+          ],
+          "charts": 8
+        },
+        {
+          "candidateIds": [
+            "CSI-v2-thien_dong-no_boc-06",
+            "CSI-v2-thien_dong-no_boc-10"
+          ],
+          "charts": 2
+        },
+        {
+          "candidateIds": [
+            "CSI-v2-thien_dong-phuc_duc-03",
+            "CSI-v2-thien_dong-phuc_duc-06"
+          ],
+          "charts": 2
+        },
+        {
+          "candidateIds": [
+            "CSI-v2-thien_dong-tai_bach-02",
+            "CSI-v2-thien_dong-tai_bach-06"
+          ],
+          "charts": 5
+        },
+        {
+          "candidateIds": [
+            "CSI-v2-thien_dong-thien_di-01",
+            "CSI-v2-thien_dong-thien_di-05"
+          ],
+          "charts": 2
+        },
+        {
+          "candidateIds": [
+            "CSI-v2-thien_dong-thien_di-04",
+            "CSI-v2-thien_dong-thien_di-05"
+          ],
+          "charts": 12
+        },
+        {
+          "candidateIds": [
+            "CSI-v2-thien_dong-thien_di-05",
+            "CSI-v2-thien_dong-thien_di-07"
+          ],
+          "charts": 12
+        }
+      ],
       "editorial": {
         "file": "docs/knowledge/research/contextual-stars-v2/inputs/editorial-vi.json",
         "present": true,

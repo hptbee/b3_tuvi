@@ -462,7 +462,7 @@ test('isolation: unreachable from server, app, pipeline, eligibility, publicAnal
 
 // ---------------------------------------------------------------- report
 
-test('report: a fresh computation equals the committed report; default totals untouched; cross-checks pass', () => {
+test('report: a fresh computation equals the committed report; default totals untouched; cross-checks pass', async () => {
     const { report, problems } = computeContextualReport();
     assert.deepEqual(problems, []);
     const file = path.join(ROOT, 'docs', 'engineering', 'semantic-engine', 'contextual-report.json');
@@ -502,6 +502,9 @@ test('report: a fresh computation equals the committed report; default totals un
         assert.equal(report.pilot.lint.counts.EDITORIAL_TEXT_MISSING, undefined);
     } else assert.equal(report.pilot.lint.counts.EDITORIAL_TEXT_MISSING, DEFAULT_CONTEXTUAL_PROFILE.entries.length);
     assert.deepEqual(report.pilot.lint.textBlockers, []);
+    // Interim, self-expiring allowlists (Lead ruling): every pending blocker is reported, and the lists must be empty at the PR.
+    const { PENDING_EDITORIAL_FINDINGS, PENDING_EXCLUSION_CYCLES } = await import('../scripts/buildContextualProfile.mjs');
+    assert.equal(report.pilot.lint.pendingBlockers.length, PENDING_EXCLUSION_CYCLES.length + PENDING_EDITORIAL_FINDINGS.length);
     // A source-tail group is disjoint by construction: it never yields a conflict on the cohort.
     for (const g of report.pilot.cohort.conflicts.perGroup.filter((x) => x.specPrecedence === 'SOURCE_TAIL_EXCLUSION')) assert.equal(g.chartsWithConflict, 0, g.group);
     const claimCharts = report.candidates.filter((c) => c.source === 'CLAIM').length;
@@ -1093,4 +1096,22 @@ test('V2: no public leak; chart and calendar behaviour unchanged', () => {
     assert.deepEqual(CHART.lunar, { lunarDay: 19, lunarMonth: 2, lunarYear: 1990, canIndex: 6, chiIndex: 7, canName: 'Canh', chiName: 'Ngọ', isLeapMonth: false });
     const shas = [{ year: 1990, month: 3, day: 15, hour: 6, gender: 1 }, { year: 1986, month: 7, day: 15, hour: 12, gender: -1 }, { year: 2024, month: 2, day: 10, hour: 0, gender: 1 }].map((i) => sha256(JSON.stringify(castChart(i))));
     assert.deepEqual(shas, ['2a9b4f5785f5048ff3f537d4e90f321c06833c1c5ab09ee5a20d6268e2ff0716', 'e8524e8339d91d61fa4a5949a66b253960a814404080e4615b9846e2542ca5d9', 'b3a26cfdabcbf2326f00fc5369dfa04c37fe8ca527a5987d74b654c6f0714746']);
+});
+
+test('native_sex leaf (Reviewer D H1): a 男命 / 女命 condition validates in a v2 profile, evaluates on the chart gender, and is UNRESOLVED without one', () => {
+    const verse = (sex, nn) => entry('tu_vi', TV, nn, { scope: `SEX_${nn}`, condition: and(present(TV, 'tu_vi'), { op: 'native_sex', sex }) });
+    const entries = [verse('male', 1), verse('female', 2)];
+    assert.equal(validateContextualProfile(profileOf(entries)).ok, true);
+    assert.equal(validateContextualProfile(profileOf([verse('Nam', 3)])).ok, false, 'strict leaf grammar');
+    const res = resolve(CHART, entries, { asIfEnabled: true });
+    assert.equal(res.chart.nativeSexStatus, 'KNOWN', 'the cohort chart carries the gender through amDuong');
+    assert.deepEqual(entries.map((e) => candidateOf(res, e.entryId).result), ['MATCH', 'NO_MATCH'], 'CHART is male');
+    const female = castChart({ year: 1990, month: 3, day: 15, hour: 6, gender: -1 });
+    const rf = resolve(female, entries, { asIfEnabled: true });
+    assert.deepEqual(entries.map((e) => candidateOf(rf, e.entryId)?.result), ['NO_MATCH', 'MATCH']);
+    const unknown = clone(CHART);
+    unknown.amDuong = null;
+    const ru = resolve(unknown, entries, { asIfEnabled: true });
+    assert.equal(ru.chart.nativeSexStatus, 'MISSING');
+    for (const e of entries) assert.deepEqual([candidateOf(ru, e.entryId).result, candidateOf(ru, e.entryId).unresolvedRequirements.map((r) => r.code)], ['UNRESOLVED', ['NATIVE_SEX_MISSING']]);
 });

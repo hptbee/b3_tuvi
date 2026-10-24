@@ -12,7 +12,7 @@ import {
     personalPredictionHits, requiredPreconditions, researchQualifierCatalog, superlativeTerms, textSimilarity, topicExclusionFindings
 } from '../src/knowledge/semantics/contextualQuality.js';
 import { POLARITY_OF_VALENCE } from '../src/knowledge/semantics/contextualProfile.js';
-import { QUALIFIER_FIXES, QUALIFIER_NOTES, buildContextualProfile } from '../scripts/buildContextualProfile.mjs';
+import { PENDING_EXCLUSION_CYCLES, QUALIFIER_FIXES, QUALIFIER_NOTES, buildContextualProfile } from '../scripts/buildContextualProfile.mjs';
 
 const BACKEND = fileURLToPath(new URL('../', import.meta.url));
 const PROFILE_FILE = JSON.parse(readFileSync(path.join(BACKEND, 'src', 'knowledge', 'semantics', 'profiles', 'b3-contextual-stars.v2.json'), 'utf8'));
@@ -227,8 +227,9 @@ test('real profile lint: no BLOCKER; every MISSING_QUALIFIER classified; listed 
     assert.deepEqual(built.problems, []);
     const r = lintContextualProfile(PROFILE_FILE, { qualifierCatalog: built.catalog.rows, qualifierClauses: built.catalog.clauses });
     assert.equal(r.ok, true);
-    assert.deepEqual(r.findings.filter((f) => f.severity === 'BLOCKER'), []);
-    assert.deepEqual(Object.keys(r.counts).filter((k) => !['EDITORIAL_TEXT_MISSING', 'MISSING_QUALIFIER', 'FAVOURABLE_IGNORES_MALEFIC'].includes(k)), []);
+    // The only BLOCKERs are the interim, self-expiring exclusion cycles pending B's SPECS fix (Reviewer D M1).
+    assert.deepEqual(r.findings.filter((f) => f.severity === 'BLOCKER').map((f) => [f.code, f.entryIds.join('|')]), PENDING_EXCLUSION_CYCLES.map((k) => ['EXCLUSION_CYCLE_HIDES_BOTH', k]));
+    assert.deepEqual(Object.keys(r.counts).filter((k) => !['EDITORIAL_TEXT_MISSING', 'MISSING_QUALIFIER', 'FAVOURABLE_IGNORES_MALEFIC', 'EXCLUSION_CYCLE_HIDES_BOTH'].includes(k)), []);
     // The one FAVOURABLE_IGNORES_MALEFIC is the explained cross-text case (Lead ruling): a WARNING, not a blocker.
     assert.deepEqual(r.findings.filter((f) => f.code === 'FAVOURABLE_IGNORES_MALEFIC').map((f) => [f.entryIds[0], f.severity, f.detail.explainedBy]), [['CSI-v2-thien_dong-menh-29', 'WARNING', 'SOURCE_CONFLICT']]);
     // Without the clause provenance the same finding cannot be explained: it blocks.
@@ -473,4 +474,142 @@ test('TOPIC_EXCLUSION_REASON: an exported validator over SPECS.json-like and REC
     const v1 = topicExclusionFindings(SPECS);
     assert.equal(new Set(v1.findings.map((f) => f.entryIds[0])).size, 28);
     assert.ok(v1.findings.every((f) => f.detail.reasonCode.startsWith('SENSITIVITY_') && f.detail.classification === 'EXCLUDED'));
+});
+
+// ---------------------------------------------------------------- Reviewer D fixes (CIV2_D_REVIEW.md: H2, H3, M1, M11, M12, LOW)
+
+const D = await import('../src/knowledge/semantics/contextualQuality.js');
+
+test('H2 Rule G: number-word ages, bare declaratives about the native, and a frame in another sentence does not count', () => {
+    const kinds = (t) => personalPredictionHits(t).map((h) => h.kind);
+    // Reviewer D's sentences, each a hit.
+    assert.ok(kinds('Theo sách cổ, đương số mất năm bốn mươi tuổi.').includes('AGE_AT_DEATH'), 'number words; the frame does not excuse an age at death');
+    assert.ok(kinds('Người có cách này chết trước ba mươi tuổi.').includes('AGE_AT_DEATH'));
+    assert.ok(kinds('Người có cách này chết trước ba mươi tuổi.').includes('DECLARATIVE_ABOUT_NATIVE'));
+    for (const t of ['Đương số không có con.', 'Người này chỉ có một con trai.', 'Người tuổi này mắc bệnh mắt.', 'Lá số này yểu.', 'Người mang cách này đoản mệnh.']) {
+        assert.ok(kinds(t).includes('DECLARATIVE_ABOUT_NATIVE'), t);
+    }
+    // The tu_vi-menh-04 rewrite: the frame sentence is separate, so it does not cover the declarative.
+    const rewrite = 'Theo sách cổ ghi như vậy. Người có cách này chết trước ba mươi tuổi và chỉ có một con.';
+    assert.deepEqual([...new Set(kinds(rewrite))].sort(), ['AGE_AT_DEATH', 'DECLARATIVE_ABOUT_NATIVE']);
+    // Framed in the same sentence: faithful symbolism, no hit.
+    for (const t of ['Sách cổ xem cách này là dấu hiệu đoản mệnh theo quan niệm truyền thống.', 'Toàn Thư xếp lá số có cách này vào loại yểu (夭), một biểu tượng truyền thống.',
+        'Theo sách cổ, người có cách này được xem là ít con, muộn con.', 'Sách cổ cho rằng người có cách này dễ mắc bệnh về mắt.']) assert.deepEqual(kinds(t), [], t);
+    // "mất" alone (loss) is no mortality predicate; ages need "tuổi".
+    assert.deepEqual(kinds('Người này mất của nhiều lần.'), []);
+    assert.deepEqual(kinds('Sách cổ: mất ba năm mới thành.'), []);
+});
+
+test('H3 POLARITY_TEXT_MISMATCH: the text, not only the label, must keep the polarity (configurable, negation-aware)', () => {
+    const unf = entry('thien_phu', 'menh', 12, { valence: 'UNFAVOURABLE' });
+    const fav = entry('thien_phu', 'tai_bach', 1, { valence: 'FAVOURABLE' });
+    const find = (e, text, opts = {}) => one(e, ed(text, { polarity: e.polarity }), opts).findings.filter((f) => f.code === 'POLARITY_TEXT_MISMATCH').map((f) => f.detail.direction);
+    // Reviewer D's case: correct label, inverted text.
+    assert.deepEqual(find(unf, 'Theo sách cổ, … là cách tốt: người khéo léo, giỏi xoay xở, đây là cơ hội phát triển bản thân.'), ['FAVOURABLE_TEXT_ON_UNFAVOURABLE']);
+    assert.deepEqual(find(unf, 'Theo sách cổ, đây là cơ hội phát triển bản thân.'), ['FAVOURABLE_TEXT_ON_UNFAVOURABLE'], 'a neutralising phrase alone');
+    assert.deepEqual(find(fav, 'Theo sách cổ, của cải hao tán, cảnh nghèo khó.'), ['UNFAVOURABLE_TEXT_ON_FAVOURABLE']);
+    assert.deepEqual(find(entry('thien_phu', 'menh', 13, { valence: 'MIXED' }), 'Theo sách cổ, cách này chỉ là lời nhắc.'), ['NEUTRALISED_TEXT']);
+    // Faithful texts: either polarity present on its own side, both sides, or no evaluative marker at all.
+    assert.deepEqual(find(unf, 'Theo sách cổ, người có cách này gian xảo, nhiều lao khổ.'), []);
+    assert.deepEqual(find(unf, 'Theo sách cổ, cách tốt ấy bị phá: của cải hao tán.'), [], 'both sides named');
+    assert.deepEqual(find(fav, 'Theo sách cổ, cung Tài Bạch có Thiên Phủ thì của cải dồi dào.'), []);
+    assert.deepEqual(find(unf, 'Theo sách cổ, cách này không tốt đẹp.'), [], 'a negated favourable marker does not count');
+    assert.deepEqual(find(fav, 'Theo sách cổ, cách này không xấu, lại hưởng phúc.'), []);
+    // A negation in another clause does not reach the marker.
+    assert.deepEqual(D.unnegatedTerms('lúc có lúc không, nhìn chung vẫn ổn', ['vẫn ổn']), ['vẫn ổn']);
+    // Configurable lists.
+    assert.deepEqual(find(unf, 'Theo sách cổ, rất khá.', { polarityMarkers: { favourable: ['rất khá'] } }), ['FAVOURABLE_TEXT_ON_UNFAVOURABLE']);
+    assert.equal(lintContextualProfile(profileOf([]), { polarityMarkers: { favourable: [7] } }).ok, false);
+    assert.equal(FINDING_SEVERITY.POLARITY_TEXT_MISMATCH, 'BLOCKER');
+});
+
+test('M1 EXCLUSION_CYCLE_HIDES_BOTH: opposite readings that exclude each other on the same trigger; structural and cohort evidence', () => {
+    const sat = ['kinh_duong', 'da_la'].map((s) => present('thien_di', s));
+    // Reviewer D's Thiên Đồng Thiên Di shape: the pair is excluded by the sát, the sát tail is excluded by the pair star.
+    const pair = entry('thien_dong', 'thien_di', 4, { entryId: 'CSI-v2-thien_dong-thien_di-04', valence: 'FAVOURABLE', condition: { op: 'same_palace', target: 'thien_di', starIds: ['thien_dong', 'thien_luong'] },
+        exclusion: { op: 'or', items: sat }, qualifiers: quals({ coHost: { status: 'ENCODED', evidence: [0] }, malefic: { status: 'ENCODED', evidence: [0] } }) });
+    const tail = entry('thien_dong', 'thien_di', 5, { entryId: 'CSI-v2-thien_dong-thien_di-05', valence: 'UNFAVOURABLE', condition: { op: 'and', items: [present('thien_di', 'thien_dong'), { op: 'or', items: sat }] },
+        exclusion: present('thien_di', 'thien_luong'), qualifiers: quals({ malefic: { status: 'ENCODED', evidence: [0] } }) });
+    const cyc = (entries, opts) => lint(entries, opts).findings.filter((f) => f.code === 'EXCLUSION_CYCLE_HIDES_BOTH').map((f) => [f.entryIds, f.detail.evidence, f.detail.charts]);
+    assert.deepEqual(cyc([pair, tail]), [[[pair.entryId, tail.entryId], 'STRUCTURAL', null]]);
+    assert.deepEqual(cyc([pair, tail], { bothExcluded: [{ candidateIds: [tail.entryId, pair.entryId], charts: 3 }] }), [[[pair.entryId, tail.entryId], 'STRUCTURAL_AND_COHORT', 3]]);
+    // Not a cycle: one side only excludes the other; disjoint branches; the same valence.
+    assert.deepEqual(cyc([pair, { ...tail, exclusion: null }]), []);
+    const at = (e, b) => ({ ...e, condition: { op: 'and', items: [...(e.condition.op === 'and' ? e.condition.items : [e.condition]), { op: 'branch', target: 'thien_di', branchIds: [b] }] } });
+    assert.deepEqual(cyc([at(pair, 3), at(tail, 4)]), []);
+    assert.deepEqual(cyc([pair, { ...tail, valence: 'FAVOURABLE', polarity: 'TRADITIONAL_FAVOURABLE' }]), []);
+    // Cohort evidence counts only on the same trigger (each exclusion fires on a star the other's condition names).
+    const loose = { ...tail, exclusion: present('thien_di', 'loc_ton') };
+    assert.deepEqual(cyc([pair, loose], { bothExcluded: [{ candidateIds: [pair.entryId, loose.entryId], charts: 2 }] }), []);
+    assert.equal(lintContextualProfile(profileOf([]), { bothExcluded: [{ candidateIds: ['a'], charts: 1 }] }).ok, false);
+});
+
+test('M1 interim allowlist (Lead ruling): it lists exactly the current cycles, and an expired entry fails the generator', async () => {
+    const { buildFromSpecs, CLAIMS_PATH, QUALIFIERS_PATH, RECLASSIFICATION_PATH, SPECS_PATH, V1_SPECS_PATH } = await import('../scripts/buildContextualProfile.mjs');
+    const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n?/g, '\n');
+    const inputs = { v1Specs: JSON.parse(read(V1_SPECS_PATH)), qualifiers: JSON.parse(read(QUALIFIERS_PATH)), claims: JSON.parse(read(CLAIMS_PATH)), reclassification: JSON.parse(read(RECLASSIFICATION_PATH)) };
+    const specs = JSON.parse(read(SPECS_PATH));
+    assert.deepEqual(buildFromSpecs(read(SPECS_PATH), inputs).problems, []);
+    // Break one listed cycle (drop the Thiên Lương counter-condition of thien_dong-thien_di-05): its allowlist entry expires.
+    const broken = structuredClone(specs);
+    const c = broken.candidates.find((x) => x.id === 'CSI-v2-thien_dong-thien_di-05');
+    c.exclusion = null; c.entryDraft.exclusion = null;
+    const problems = buildFromSpecs(`${JSON.stringify(broken, null, 2)}\n`, inputs).problems;
+    assert.ok(problems.some((p) => /PENDING_EXCLUSION_CYCLES CSI-v2-thien_dong-thien_di-04\|CSI-v2-thien_dong-thien_di-05: no longer a cycle/.test(p)), problems.join('\n'));
+});
+
+test('M11 TOPIC_EXCLUSION_REASON: nested reasons, free text and operand names; D\'s three crafted records', () => {
+    const f = (r) => topicExclusionFindings({ candidates: [{ id: 'X', ...r }] }).findings.map((x) => [x.detail.kind, x.severity, x.detail.field, x.detail.reasonCode ?? x.detail.phrases?.join(',')]);
+    // D's crafted records: each must be caught.
+    assert.deepEqual(f({ classification: 'EVIDENCE_INSUFFICIENT', classificationReason: { code: 'EVIDENCE_INSUFFICIENT', detail: 'sounds too negative; mentions fate' } }),
+        [['TOPIC_TEXT', 'BLOCKER', 'classificationReason.detail', 'mentions fate,sounds too negative,too negative']]);
+    assert.deepEqual(f({ revisedClassification: 'OPERAND_BLOCKED', missingConditions: [{ operand: 'MORAL_JUDGEMENT', detail: 'x' }] }), [['TOPIC_CODE', 'BLOCKER', 'missingConditions.operand', 'MORAL_JUDGEMENT']]);
+    assert.deepEqual(f({ revisedClassification: 'OPERAND_BLOCKED', missingConditions: [{ operand: 'SENSITIVE_TOPIC', detail: 'x' }] }), [['TOPIC_CODE', 'BLOCKER', 'missingConditions.operand', 'SENSITIVE_TOPIC']]);
+    // A class name is no evidence; a nested v1 topic reason with nothing else is a topic-only block.
+    assert.deepEqual(f({ classification: 'OPERAND_BLOCKED', classificationReason: { code: 'OPERAND_BLOCKED', v1Reason: { code: 'SENSITIVITY_KIN_COUNT' } } }), [['TOPIC_ONLY_BLOCK', 'BLOCKER', null, 'SENSITIVITY_KIN_COUNT']]);
+    // Evidence clears it: an evidence code, an evidence word in the text, a real operand, an unevaluable blocking fragment.
+    for (const r of [{ classificationReason: { code: 'OPERAND_BRIGHTNESS', v1Reason: { code: 'SENSITIVITY_KIN_COUNT' } } },
+        { classificationReason: { code: 'OPERAND_BLOCKED', detail: 'Every positive case needs a brightness operand.', v1Reason: { code: 'SENSITIVITY_KIN_COUNT' } } },
+        { classificationReason: { code: 'OPERAND_BLOCKED', v1Reason: { code: 'SENSITIVITY_KIN_COUNT' } }, missingConditions: [{ operand: 'TEMPERAMENT' }] },
+        { classificationReason: { code: 'OPERAND_BLOCKED', v1Reason: { code: 'SENSITIVITY_KIN_COUNT' } }, blockingFragment: { tree: { op: 'and', items: [{ op: 'brightness', target: 'menh', star: 'tu_vi', grades: ['H'] }] } } }]) {
+        assert.deepEqual(f({ classification: 'OPERAND_BLOCKED', ...r }), [], JSON.stringify(r));
+    }
+    // A topic phrase next to evidence is a WARNING, not a BLOCKER.
+    assert.deepEqual(f({ classification: 'EVIDENCE_INSUFFICIENT', classificationReason: { code: 'TEXTUAL_CORRUPTION', detail: 'garbled line; also sounds too negative' } }).map((x) => x[1]), ['WARNING']);
+    // The committed packet: no finding.
+    for (const file of ['SPECS.json', 'RECLASSIFICATION.json']) {
+        const doc = JSON.parse(readFileSync(path.join(ROOT, 'docs', 'knowledge', 'research', 'contextual-stars-v2', file), 'utf8'));
+        assert.deepEqual(topicExclusionFindings(doc).findings, [], file);
+    }
+});
+
+test('M12: a negated stem is not named; an exclusion needs a caution note (BLOCKER for a malefic exclusion)', () => {
+    const e = entry('tu_vi', 'menh', 4, { valence: 'UNFAVOURABLE', condition: { op: 'and', items: [present('menh', 'tu_vi'), { op: 'birth_stem', stems: ['Bính', 'Mậu'] }] }, qualifiers: quals({ birth_stem: { status: 'ENCODED', evidence: [0] } }) });
+    const dropped = (t) => codes(one(e, ed(t, { polarity: e.polarity }))).includes('PRECONDITION_DROPPED');
+    assert.equal(dropped('Theo sách cổ, dù sinh năm nào chứ không riêng Bính hay Mậu, cách này thăng trầm.'), true);
+    assert.equal(dropped('Theo sách cổ, trừ Bính, Mậu, cách này thăng trầm.'), true, 'a list after the negation stays negated');
+    assert.equal(dropped('Theo sách cổ, người sinh năm Bính hoặc Mậu thì thăng trầm.'), false);
+    assert.equal(dropped('Theo sách cổ, không phải ai cũng vậy. Người sinh năm Bính hoặc Mậu thì thăng trầm.'), false, 'a negation in another sentence does not count');
+    // Caution notes.
+    const ex = (exclusion, over = {}) => entry('tu_vi', 'menh', 1, { exclusion, qualifiers: quals({ malefic: { status: 'ENCODED', evidence: [0] } }), ...over });
+    const caution = (e2, cautionNote) => one(e2, ed('Sách cổ mô tả cách này.', cautionNote === undefined ? {} : { cautionNote })).findings.filter((x) => x.code === 'CAUTION_DROPPED').map((x) => [x.severity, x.detail.maleficExclusion]);
+    assert.deepEqual(caution(ex(present('menh', 'kinh_duong'))), [['BLOCKER', true]]);
+    assert.deepEqual(caution(ex(present('menh', 'kinh_duong')), null), [['BLOCKER', true]]);
+    assert.deepEqual(caution(ex(present('menh', 'thien_khoi'), { qualifiers: quals() })), [['WARNING', false]]);
+    assert.deepEqual(caution(ex(present('menh', 'kinh_duong')), 'Gặp Kình Dương thì cách này bị phá.'), []);
+    assert.deepEqual(caution(entry('tu_vi', 'menh', 1)), [], 'no exclusion, no caution needed');
+});
+
+test('LOW RAW_ID_IN_TEXT and the native_sex precondition', () => {
+    const e = entry('tu_vi', 'menh', 1);
+    const raw = (over) => one(e, ed('Sách cổ mô tả cách này.', over)).findings.filter((x) => x.code === 'RAW_ID_IN_TEXT').map((x) => x.detail.ids);
+    assert.deepEqual(raw({ attribution: 'Toàn Thư, mục thien_co.' }), [['thien_co']]);
+    assert.deepEqual(raw({ paragraphs: ['Sách cổ: xem CSI-v1-tu_vi-menh-01.'] }), [['CSI-v1-tu_vi-menh-01']]);
+    assert.deepEqual(raw({}), []);
+    // A 男命 verse names its sex in the text.
+    const male = entry('tu_vi', 'menh', 2, { condition: { op: 'and', items: [present('menh', 'tu_vi'), { op: 'native_sex', sex: 'male' }] } });
+    assert.deepEqual(requiredPreconditions(male).map((r) => r.kind), ['NATIVE_SEX']);
+    assert.ok(codes(one(male, ed('Sách cổ mô tả cách này.'))).includes('PRECONDITION_DROPPED'));
+    assert.ok(!codes(one(male, ed('Theo câu phú nhập nam mệnh, sách cổ mô tả cách này.'))).includes('PRECONDITION_DROPPED'));
+    assert.ok(codes(one(male, ed('Sách cổ mô tả cách này ở Việt Nam.'))).includes('PRECONDITION_DROPPED'), 'bare "nam" is not the sex');
 });

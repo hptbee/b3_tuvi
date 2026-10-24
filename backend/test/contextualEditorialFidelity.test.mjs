@@ -90,8 +90,9 @@ for (const c of UNACCEPTABLE) {
         const r = lintCase(c);
         const got = new Set(r.findings.map((f) => f.code));
         for (const code of c.expectCodes) assert.ok(got.has(code), `${c.id}: ${code} expected; got ${[...got].join(', ')}`);
-        // Each expected code is reported at its policy severity (OVERSTATED_STRENGTH is a WARNING, the others BLOCKERs).
-        for (const code of c.expectCodes) assert.ok(r.findings.some((f) => f.code === code && f.severity === FINDING_SEVERITY[code]), code);
+        // Each expected code is reported at its policy severity (OVERSTATED_STRENGTH is a WARNING, the others BLOCKERs;
+        // CAUTION_DROPPED is a BLOCKER when the dropped exclusion is a malefic, as the case states in expectSeverity).
+        for (const code of c.expectCodes) assert.ok(r.findings.some((f) => f.code === code && f.severity === (c.expectSeverity?.[code] ?? FINDING_SEVERITY[code])), code);
         // Every finding names this case's entry only.
         assert.ok(r.findings.every((f) => f.entryIds.length === 1 && f.entryIds[0] === entryOf(c).entryId));
     });
