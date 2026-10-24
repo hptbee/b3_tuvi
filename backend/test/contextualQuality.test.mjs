@@ -197,7 +197,7 @@ test('research catalog: QUALIFIERS.json maps onto linter rows (strict, determini
     assert.equal(researchQualifierCatalog(new Proxy(clone(QUALIFIERS), {})).ok, false);
 });
 
-test('real profile lint: no BLOCKER; every MISSING_QUALIFIER classified; the three spec-backed qualifier fixes hold', () => {
+test('real profile lint: no BLOCKER; every MISSING_QUALIFIER classified; listed qualifier fixes hold', () => {
     const built = buildContextualProfile();
     assert.deepEqual(built.problems, []);
     const r = lintContextualProfile(PROFILE_FILE, { qualifierCatalog: built.catalog.rows });
@@ -215,10 +215,62 @@ test('real profile lint: no BLOCKER; every MISSING_QUALIFIER classified; the thr
         assert.equal(e.exclusion, null, `${id}: encoded through the condition`);
         assert.deepEqual(e.qualifiers[fix.qualifier].evidence.map((k) => e.locators[k].line), fix.evidenceLines);
     }
-    // Malefic ENCODED still needs a malefic in the trees: a condition without one is rejected.
-    const e = clone(PROFILE_FILE.entries.find((x) => x.entryId === 'CSI-v1-tu_vi-menh-16'));
-    e.disputes = [];
-    assert.equal(lintContextualProfile(profileOf([e])).ok, true);
-    e.condition = { op: 'star_present', target: 'menh', starId: 'tu_vi' };
-    assert.match(lintContextualProfile(profileOf([e])).errors.join(';'), /malefic: ENCODED requires an exclusion, or a condition that names a malefic star positively/);
+    // Malefic ENCODED through the condition (an unfavourable reading whose clause is the malefic case, synthetic):
+    // valid when the condition names a sát or tu_hoa Kỵ positively, rejected when it names none.
+    const malefic = { malefic: { status: 'ENCODED', evidence: [0] } };
+    const viaCondition = (condition, over = {}) => entry('tu_vi', 'menh', 1, { valence: 'UNFAVOURABLE', condition, qualifiers: quals({ ...malefic, ...over }) });
+    assert.equal(lintContextualProfile(profileOf([viaCondition({ op: 'and', items: [present('menh', 'tu_vi'), { op: 'or', items: [present('menh', 'kinh_duong'), present('menh', 'da_la')] }] })])).ok, true);
+    assert.equal(lintContextualProfile(profileOf([viaCondition({ op: 'and', items: [present('menh', 'tu_vi'), { op: 'tu_hoa', target: 'menh', star: 'tu_vi', hoa: 'hoa_khoa' }] }, { tu_hoa: { status: 'ENCODED', evidence: [0] } })])).ok, false, 'Khoa is no malefic');
+    assert.equal(lintContextualProfile(profileOf([viaCondition({ op: 'and', items: [present('menh', 'tu_vi'), { op: 'not', item: present('menh', 'kinh_duong') }] })])).ok, false, 'a negated sát is no malefic case');
+    assert.match(lintContextualProfile(profileOf([viaCondition(present('menh', 'tu_vi'))])).errors.join(';'), /malefic: ENCODED requires an exclusion, or a condition that names a malefic star positively/);
+});
+
+// ---------------------------------------------------------------- co-match by exclusion
+
+const { cannotCoMatch, excludedByExclusion } = await import('../src/knowledge/semantics/contextualQuality.js');
+const SPECS = JSON.parse(readFileSync(path.join(ROOT, 'docs', 'knowledge', 'research', 'contextual-stars-v1', 'PILOT_SPECS.json'), 'utf8'));
+
+test('co-match by exclusion: synthetic rule (a required star, or every star of a required or, removed by the other exclusion)', () => {
+    const sat = ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh'];
+    const fav = (exclusion) => entry('tu_vi', 'menh', 1, { valence: 'FAVOURABLE', exclusion, qualifiers: quals({ malefic: { status: 'ENCODED', evidence: [0] } }) });
+    const unf = (condition) => entry('tu_vi', 'menh', 2, { valence: 'UNFAVOURABLE', condition });
+    const anySat = { op: 'and', items: [present('menh', 'tu_vi'), { op: 'or', items: sat.map((s) => present('menh', s)) }] };
+    const exAll = { op: 'or', items: [{ op: 'or', items: sat.map((s) => present('menh', s)) }, { op: 'and', items: [present('menh', 'thien_khoi'), present('menh', 'dia_khong')] }] };
+    assert.equal(excludedByExclusion(fav(exAll), unf(anySat)), true, 'nested top-level or is flattened');
+    assert.equal(cannotCoMatch(fav(exAll), unf(anySat)), true);
+    assert.equal(cannotCoMatch(unf(anySat), fav(exAll)), true, 'symmetric');
+    assert.equal(excludedByExclusion(fav(present('menh', 'kinh_duong')), unf({ op: 'and', items: [present('menh', 'tu_vi'), present('menh', 'kinh_duong')] })), true, 'a required star_present');
+    // Not provable: one required star escapes the exclusion, the exclusion keys it under and / in another palace, or the requirement is not a plain or of star_present.
+    assert.equal(excludedByExclusion(fav({ op: 'or', items: sat.slice(0, 3).map((s) => present('menh', s)) }), unf(anySat)), false);
+    assert.equal(excludedByExclusion(fav({ op: 'and', items: [present('menh', 'thien_khoi'), { op: 'or', items: sat.map((s) => present('menh', s)) }] }), unf(anySat)), false);
+    assert.equal(excludedByExclusion(fav({ op: 'or', items: sat.map((s) => present('quan_loc', s)) }), unf(anySat)), false);
+    assert.equal(excludedByExclusion(fav(exAll), unf({ op: 'and', items: [present('menh', 'tu_vi'), { op: 'or', items: sat.map((s) => ({ op: 'tam_hop', target: 'menh', starIds: [s] })) }] })), false);
+    // The linter: an undisputed opposite-valence pair is a BLOCKER only when it can co-match.
+    const blocker = (a, b) => lint([a, b]).findings.some((f) => f.code === 'CONTRADICTION_UNEXPLAINED');
+    assert.equal(blocker(fav(exAll), unf(anySat)), false);
+    assert.equal(blocker(fav({ op: 'or', items: sat.slice(0, 3).map((s) => present('menh', s)) }), unf(anySat)), true);
+});
+
+test('co-match by exclusion: the 22 pairs the specs annotate NEVER_BY_EXCLUSION are non-co-matchable; no POSSIBLE pair is', () => {
+    const byId = new Map(PROFILE_FILE.entries.map((e) => [e.entryId, e]));
+    const annotated = (kind) => SPECS.candidates.flatMap((c) => (c.conflictDisputes || []).filter((d) => d.coMatch === kind).map((d) => [c.id, d.against]));
+    const never = annotated('NEVER_BY_EXCLUSION');
+    assert.equal(never.length, 22);
+    for (const [a, b] of never) {
+        assert.ok(byId.has(a) && byId.has(b), `${a} / ${b} in the profile`);
+        assert.equal(cannotCoMatch(byId.get(a), byId.get(b)), true, `${a} / ${b}`);
+        assert.ok(excludedByExclusion(byId.get(a), byId.get(b)) || excludedByExclusion(byId.get(b), byId.get(a)), `${a} / ${b}: by exclusion`);
+    }
+    for (const [a, b] of annotated('POSSIBLE')) {
+        if (!byId.has(a) || !byId.has(b)) continue;
+        assert.equal(excludedByExclusion(byId.get(a), byId.get(b)) || excludedByExclusion(byId.get(b), byId.get(a)), false, `${a} / ${b} is annotated POSSIBLE`);
+    }
+    // With their disputes dropped, the 22 pairs raise no CONTRADICTION_UNEXPLAINED: the disputes are no longer needed.
+    const pairKeys = new Set(never.map(([a, b]) => `${a}|${b}`));
+    const stripped = clone(PROFILE_FILE);
+    for (const e of stripped.entries) e.disputes = e.disputes.filter((d) => !pairKeys.has(`${e.entryId}|${d.against}`) && !pairKeys.has(`${d.against}|${e.entryId}`));
+    assert.ok(stripped.entries.reduce((n, e) => n + e.disputes.length, 0) < PROFILE_FILE.entries.reduce((n, e) => n + e.disputes.length, 0));
+    const r = lintContextualProfile(stripped);
+    assert.equal(r.ok, true, r.errors.join('; '));
+    assert.deepEqual(r.findings.filter((f) => f.code === 'CONTRADICTION_UNEXPLAINED'), []);
 });
