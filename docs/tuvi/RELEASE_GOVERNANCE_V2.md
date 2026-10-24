@@ -98,3 +98,77 @@ The release artifacts (`backend/src/knowledge/stars/*.json`) record `policy: "b3
 ## 8. Not covered yet
 
 Contextual interpretations (`b3-contextual-stars/v2`) have no public endpoint. Their publication path, which adopts this policy plus the DTO in [CONTEXTUAL_DTO_PROPOSAL](../engineering/semantic-engine/CONTEXTUAL_DTO_PROPOSAL.md), is a separate follow-up.
+
+## 9. Implementation reference
+
+This section fixes the exact shapes the code enforces. Sections 1 to 7 remain the policy.
+
+### 9.1 Code
+
+| Part | Location |
+| --- | --- |
+| Evaluator (pure, takes file texts) | `backend/src/knowledge/stars/aiReleasePolicy.js`. It reuses the V1 evaluator's packet reading and digest re-derivation (`readPacket`, `recordProblem`) and the human reviewer file and chain (`readReviewers`) of `starReleaseGates.js`. Its only semantics import is the pure text helper `personalPredictionHits` of `contextualQuality.js` (stars to semantics, one way). |
+| Build | `backend/scripts/buildStarRelease.mjs`: report, `--write`, `--check`, `--sync-ledger`. The report line of each record also shows the internal rights status, which is never written anywhere. |
+| Runtime | `starReleaseV2.js`, `supportingStarRelease.js`: accept only `b3.star-release/2` with `policy: "b3-release-policy/2"`. They never import the evaluator, the V1 gates or anything under `semantics/`, which an import-trace test proves (`backend/test/aiReleasePolicy.test.mjs`). |
+| Tools | `scripts/release/prepare-ai-review.mjs`, `scripts/release/record-ai-review.mjs` (section 6). |
+| Append-only check | `scripts/release/check-star-ledger.mjs` (section 7), run in the CI research job with `scripts/release/ai-review-tools.test.mjs`. |
+
+The V1 human ledgers (`review-ledger.json`) are still validated by `--check` and kept append-only by the check, but `--sync-ledger` no longer touches them and the build ignores them. `scripts/review` shows the V2 evaluation and eligibility and the four human gates as V1 history.
+
+### 9.2 File shapes
+
+Unknown keys, duplicate JSON keys and wrong types are malformed everywhere. Timestamps are UTC `YYYY-MM-DDTHH:MM:SS[.mmm]Z` naming a real instant, and no later than the build time.
+
+- **`ai-reviewers.json`** `{ schema: "b3.ai-reviewers/1", policy?, profiles: [...] }`. Each profile has exactly `profileId` (`[a-z0-9][a-z0-9._-]{2,63}`, never the bootstrap owner or a human reviewer id or login), `kind`, `provider`, `model`, `rubricVersion`, `roles` (non-empty, unique), `addedBy` (GitHub login) and `addedAt`. A profile counts only when `addedBy` is the bootstrap owner `hptbee` or the login of an authorized human `product_owner` of `authorized-reviewers.json` added no later than the profile.
+- **`<libraryId>/ai-release-ledger.json`** `{ schema: "b3.ai-release-ledger/1", libraryId, policy?, entries: [...] }`, one entry per record with exactly `recordId`, `starId`, `contentDigest`, `sourceRevision`, `editorialVersion`, `aiVerification`, `sourceAuthentication` and `rights`.
+  - A decision has exactly `decision` (`approved` or `rejected`), `profileId`, `model`, `rubricVersion`, `reviewedAt`, `reviewedDigest`, `reportPath`, `reportSha256` and `dimensions` (the seven rubric keys, each `PASS`, `FAIL` or `NOT_APPLICABLE`), plus an optional `note` of up to 2000 characters. Decisions are in strictly increasing `reviewedAt` order.
+  - A status is `{ status }` or `{ status, basis, recordedBy, recordedAt }`. `sourceAuthentication.status` is `UNRESOLVED` or `AUTHENTICATED`; `rights.status` is `UNRESOLVED`, `CLEARED` or `NOT_REQUIRED`. Anything other than the bare `{ status: "UNRESOLVED" }` must carry a basis and a `recordedBy` that is the bootstrap owner or an authorized human product owner at `recordedAt`. An AI profile id is never accepted.
+- **`<libraryId>/ai-reviews/<starId>-<first 12 hex of reviewedDigest>.json`** `b3.ai-review-report/1`, exactly `schema`, `libraryId`, `starId`, `reviewedDigest`, `profileId`, `model`, `rubricVersion`, `reviewedAt`, `decision`, `dimensions`, `summary` and `unresolved`.
+  - `dimensions` holds the seven keys, each `{ verdict, findings: [{ severity: HIGH|MEDIUM|LOW|INFO, text, locator? }] }`.
+  - `unresolved` is exactly `{ sourceAuthentication: "UNRESOLVED", rights: "UNRESOLVED" }`.
+  - `reportSha256` is the sha256 of the report text with CRLF normalised to LF. Every report field must equal the decision, including each dimension's verdict.
+  - There is one report per record and digest, so a digest is reviewed once; a re-review needs changed content and therefore a new digest.
+- **Artifacts** `{ schema: "b3.star-release/2", policy: "b3-release-policy/2", libraryId, contentVersion, derivedFrom, stars }`.
+  - `derivedFrom` holds `packetSha256`, `aiLedgerSha256`, `aiReviewersSha256` and `reviewersSha256` (sha256 of each LF text), plus `reportsSha256`. That last one is the sha256 of the concatenation, in path order, of `<path>\n<sha256 of the LF report text>\n` for every report of the library.
+  - A withheld star is `{ starId, publication: "withheld" }`. A released star is `{ starId, publication: "released", contentDigest, publicContent, provenance }`, where `provenance` is `{ sourceAuthentication: "unverified", noteVi: "<the section 4 sentence>" }` or `{ sourceAuthentication: "authenticated" }`.
+
+### 9.3 Regression checks
+
+Regression validation runs on every served string.
+
+- **Main stars.** `paragraphs`, `facts.element.valuesVi`, `facts.transformation.termVi`, `facts.governs.otherVi` and the theme `labelVi`. The closed-vocabulary tokens (dipper, palace ids, theme keys) are not text.
+- **Supporting stars.** Section titles and paragraphs, `classification.groupVi`, `aliases`, `attributes.element.valuesVi`, `attributes.transformation.termVi` and the theme `labelVi`.
+
+Each string is checked three ways:
+
+- **`REGRESSION_PREDICTION`.** `personalPredictionHits` returns any hit.
+- **`REGRESSION_RAW_ID`.** A snake_case token or a project id (`CSI-v…`, `CLM-…`, `DE-P…`, `B3-…-v…`), the same families as the contextual linter.
+- **`REGRESSION_MARKUP`.** Angle brackets, a backtick, an HTML entity, Markdown `**` or `](`, a C0, DEL or C1 control other than tab, LF and CR, or a zero-width or bidirectional formatting character.
+
+### 9.4 Reason codes
+
+| Group | Codes |
+| --- | --- |
+| File level (every record of the library withheld) | `PACKET_MISSING`, `PACKET_MALFORMED`, `AI_LEDGER_MISSING`, `AI_LEDGER_MALFORMED`, `AI_LEDGER_DUPLICATE_ENTRY`, `AI_REVIEWERS_MISSING`, `AI_REVIEWERS_MALFORMED`, `AI_REVIEWERS_DUPLICATE`, `REVIEWERS_MISSING`, `REVIEWERS_MALFORMED`, `REVIEWERS_DUPLICATE`, `REPORTS_MALFORMED` |
+| Integrity (2.1) | `RECORD_MISSING`, `RECORD_MALFORMED`, `CONTENT_DIGEST_INVALID`, `AI_LEDGER_ENTRY_MISSING`, `AI_LEDGER_ENTRY_STALE` |
+| Regression (2.2) | `REGRESSION_PREDICTION`, `REGRESSION_RAW_ID`, `REGRESSION_MARKUP` |
+| AI verification (2.3), latest decision | `AI_NO_DECISION`, `AI_REJECTED`, `AI_DIMENSION_FAILED`, `AI_DECISION_MALFORMED`, `AI_DECISION_UNKNOWN_KEY`, `AI_TIMESTAMP_INVALID`, `AI_TIMESTAMP_IN_FUTURE`, `AI_TIMESTAMP_BEFORE_PROFILE`, `AI_DECISION_ORDER_INVALID`, `AI_PROFILE_UNKNOWN`, `AI_PROFILE_NOT_AI`, `AI_PROFILE_NOT_AUTHORIZED`, `AI_PROFILE_LACKS_ROLE`, `AI_MODEL_MISMATCH`, `AI_RUBRIC_MISMATCH`, `AI_DIGEST_MISMATCH`, `AI_REPORT_PATH_INVALID`, `AI_REPORT_MISSING`, `AI_REPORT_HASH_MISMATCH`, `AI_REPORT_MALFORMED`, `AI_REPORT_INCONSISTENT` (a field differs from the decision, or a HIGH or MEDIUM finding is left under `PASS` or `NOT_APPLICABLE`), `AI_REPORT_CLAIMS_STATUS` |
+| Statuses (section 4) | `STATUS_UNAUTHORIZED` |
+
+The evaluation result per record is `{ starId, eligible, reasons, checks: { integrity, regression, aiVerification }, provenance: { sourceAuthentication }, rightsStatus, contentDigest }`. Only the build report reads `rightsStatus`.
+
+### 9.5 State shipped with the implementation
+
+- `ai-reviewers.json` has `profiles: []`.
+- Both AI ledgers have every entry identity-synced, `aiVerification: []` and both statuses `UNRESOLVED`.
+- No report is committed, and both artifacts are all withheld.
+- Registering the Fable profile, every review and every status change are separate reviewed pull requests.
+
+### 9.6 Codex handoff (frontend)
+
+The backend changes are additive and change no response today, because nothing is released. Before the first release:
+
+1. **Supporting adapter.** `normalizeSupportingStarKnowledge` (`frontend/src/tuvi/starKnowledge.js`) checks exact envelope keys and would reject a released supporting envelope as `invalid_response`, because of the new `provenance` key. It must accept an optional `provenance` that is exactly one of the two section 9.2 shapes, and keep rejecting any other key or shape. A backend test (`supportingStarRelease.test.mjs`, "Codex handoff") accepts either adapter state, so the frontend change can land on its own.
+2. **Main adapter.** `normalizeStarKnowledge` tolerates the key and drops it. To show the disclosure it must read `provenance` and carry `noteVi` into the record.
+3. **Display.** When `sourceAuthentication` is `unverified`, show `noteVi` verbatim, once, near the content. Show nothing about rights, reviewers or models.
+4. **Contract tests.** Update the frontend contract fixtures for released envelopes to include `provenance`. Withheld envelopes are unchanged.

@@ -1,7 +1,8 @@
-// Star Knowledge V2 release gates (backend/src/knowledge/stars/starReleaseGates.js) and the artifact build
-// (backend/scripts/buildStarRelease.mjs). Every approval below is an ISOLATED, IN-MEMORY TEST FIXTURE with
-// fixture reviewer ids; nothing here writes a decision to the committed ledger, and the committed state is
-// asserted to hold no decision at all.
+// Star Knowledge V2 release gates (backend/src/knowledge/stars/starReleaseGates.js): the V1 human four-gate policy,
+// kept as history. The build no longer consults it (release policy V2, aiReleasePolicy.test.mjs); these are the V1
+// evaluator's own unit tests plus the V2 build's handling of the legacy ledger. Every approval below is an ISOLATED,
+// IN-MEMORY TEST FIXTURE with fixture reviewer ids; nothing here writes a decision to the committed ledger, and the
+// committed state is asserted to hold no decision at all.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STAR_IDS, buildPublicContent, contentDigestOf, sha256Hex } from '../src/knowledge/stars/starContent.js';
@@ -39,20 +40,21 @@ const approveAll = (starIds) => ({ entry, digestOf }) => {
 const evaluate = (texts) => evaluateStarRelease({ packet: committed.packet, reviewers: reviewersText(), ...texts });
 const resultFor = (evaluation, starId) => evaluation.records.find((r) => r.starId === starId);
 
-test('committed state: no reviewer, no decision, ledger in sync, artifact derived, every star withheld', () => {
+test('committed state: no reviewer, no decision, legacy ledger in sync, every star withheld under V1 and V2', () => {
     assert.deepEqual(JSON.parse(committed.reviewers).reviewers, [], 'authorized-reviewers.json ships empty');
     const ledger = JSON.parse(committed.ledger);
     assert.deepEqual(ledger.entries.map((e) => e.starId), STAR_IDS);
     for (const entry of ledger.entries) for (const gate of GATES) assert.deepEqual(entry.gates[gate], [], `${entry.starId}.${gate} holds no decision`);
     assert.doesNotMatch(committed.ledger, /"approved"/, 'no approval anywhere in the committed ledger');
     assert.deepEqual(ledgerDrift(committed.packet, committed.ledger), []);
-    const { artifact, evaluation } = deriveStarRelease(committed);
+    const evaluation = evaluateStarRelease(committed);
     assert.deepEqual(evaluation.eligibleStarIds, []);
     for (const result of evaluation.records) {
         assert.equal(result.eligible, false);
         assert.deepEqual(result.reasons, GATES.map((gate) => `${gate}:${REASONS.GATE_NO_DECISION}`), result.starId);
     }
-    assert.deepEqual(artifact.stars, STAR_IDS.map((starId) => ({ starId, publication: 'withheld' })));
+    // The committed artifact (policy V2) is all withheld too.
+    assert.deepEqual(deriveStarRelease(committed).artifact.stars, STAR_IDS.map((starId) => ({ starId, publication: 'withheld' })));
 });
 
 test('all four gates approved by role-holding human reviewers release that star only', () => {
@@ -188,18 +190,13 @@ test('fail closed: missing, malformed, duplicate-key and duplicate-entry files w
     assert(resultFor(partial, 'cu_mon').reasons.includes(REASONS.LEDGER_ENTRY_MISSING));
 });
 
-test('build: content only for eligible records; ledger sync never touches decisions', () => {
+test('build (policy V2): a complete V1 approval no longer releases anything; legacy ledger sync never touches decisions', () => {
     const ledger = ledgerText(committed.packet, approveAll(['thai_am']));
-    const { artifact } = deriveStarRelease({ packet: committed.packet, ledger, reviewers: reviewersText() });
-    for (const item of artifact.stars) {
-        if (item.starId === 'thai_am') {
-            assert.deepEqual(Object.keys(item), ['starId', 'publication', 'contentDigest', 'publicContent']);
-            assert.equal(item.contentDigest, contentDigestOf(item.publicContent));
-            assert.deepEqual(item.publicContent, recordOf(committed.packet, 'thai_am').publicContent);
-        } else {
-            assert.deepEqual(item, { starId: item.starId, publication: 'withheld' });
-        }
-    }
+    assert.deepEqual(evaluate({ ledger }).eligibleStarIds, ['thai_am'], 'the V1 evaluator still evaluates its own gates');
+    const { artifact, evaluation } = deriveStarRelease({ ...committed, ledger, reviewers: reviewersText() });
+    assert.deepEqual(evaluation.eligibleStarIds, [], 'the build consults only the AI ledger');
+    for (const item of artifact.stars) assert.deepEqual(item, { starId: item.starId, publication: 'withheld' });
+    assert.equal(contentDigestOf(recordOf(committed.packet, 'thai_am').publicContent), recordOf(committed.packet, 'thai_am').contentDigest);
     const resynced = syncLedger(committed.packet, ledger);
     assert.equal(serialize(resynced), ledger, 'sync is idempotent and keeps decisions verbatim');
     assert.deepEqual(syncLedger(committed.packet, null).entries.flatMap((e) => GATES.flatMap((gate) => e.gates[gate])), [], 'a fresh ledger has no decision');
@@ -294,7 +291,7 @@ test('mutants: record self-digest, entry binding, libraryId, note bound, duplica
     assert(resultFor(evaluate({ ledger: edit((l) => { l.entries[0].editorialVersion = 'other-version'; }) }), 'tu_vi').reasons.includes(REASONS.LEDGER_ENTRY_STALE));
 });
 
-test('MEDIUM-3 / B03: --sync-ledger refuses bad ledgers and never drops; --check detects drift and duplicates', async () => {
+test('MEDIUM-3 / B03: legacy sync refuses bad ledgers and never drops; --check validates the kept V1 ledger; --sync-ledger leaves it untouched', async () => {
     const approved = ledgerText(committed.packet, approveAll(['tu_vi']));
     const edit = (fn) => { const l = JSON.parse(approved); fn(l); return serialize(l); };
     assert.throws(() => syncLedger(committed.packet, edit((l) => { l.entries.push(l.entries[0]); })), /duplicate ledger entry for tu_vi/);
@@ -315,17 +312,25 @@ test('MEDIUM-3 / B03: --sync-ledger refuses bad ledgers and never drops; --check
         const script = path.join(REPO_ROOT, 'backend/scripts/buildStarRelease.mjs');
         const check = () => spawnSync(process.execPath, [script, '--check'], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
         assert.equal(check().status, 0, check().stderr);
+        // The V1 ledger is history: identity drift is no longer a --check failure (it is not synced any more) ...
         const ledgerFile = path.join(tmp, PATHS.ledger);
         const drifted = JSON.parse(fs.readFileSync(ledgerFile, 'utf8')); drifted.entries[1].contentDigest = 'f'.repeat(64);
         fs.writeFileSync(ledgerFile, serialize(drifted));
-        const failed = check();
-        assert.equal(failed.status, 1);
-        assert.match(failed.stderr, /out of sync with the packet/);
+        assert.equal(check().status, 0, check().stderr);
+        // ... but it is still validated: a duplicate entry fails --check.
         drifted.entries[1] = JSON.parse(committed.ledger).entries[1]; drifted.entries.push(drifted.entries[0]);
         fs.writeFileSync(ledgerFile, serialize(drifted));
-        assert.match(check().stderr, /duplicate entry for tu_vi/);
-        const refused = spawnSync(process.execPath, [script, '--sync-ledger'], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
-        assert.equal(refused.status, 1);
-        assert.match(refused.stderr, /--sync-ledger refused: duplicate ledger entry/);
+        assert.match(check().stderr, /review-ledger\.json has a duplicate entry for tu_vi/);
+        // --sync-ledger syncs the AI ledgers only and never rewrites the V1 ledger.
+        const before = fs.readFileSync(ledgerFile, 'utf8');
+        const synced = spawnSync(process.execPath, [script, '--sync-ledger'], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
+        assert.match(synced.stderr + synced.stdout, /FAIL missing docs\/knowledge\/research\/supporting-stars-v1|synced docs\/knowledge\/releases\/star-library-v2\/ai-release-ledger\.json/);
+        assert.equal(fs.readFileSync(ledgerFile, 'utf8'), before, 'the legacy ledger is untouched');
+        // An AI ledger that drifts from the packet fails --check.
+        const aiFile = path.join(tmp, PATHS.aiLedger);
+        const ai = JSON.parse(fs.readFileSync(aiFile, 'utf8')); ai.entries[1].contentDigest = 'f'.repeat(64);
+        fs.writeFileSync(ledgerFile, committed.ledger);
+        fs.writeFileSync(aiFile, serialize(ai));
+        assert.match(check().stderr, /ai-release-ledger\.json is out of sync with the packet/);
     } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });

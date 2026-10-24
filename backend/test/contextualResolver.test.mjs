@@ -431,7 +431,12 @@ test('isolation: unreachable from server, app, pipeline, eligibility, publicAnal
     }
     assert.ok(reachableFiles(path.join(BACKEND, 'server.js')).size > 20, 'the walk sees the real graph');
     const SCRIPTS = ['contextualReport.mjs', 'buildContextualProfile.mjs', 'contextualPreview.mjs'].map((f) => path.join(BACKEND, 'scripts', f));
-    const allowed = new Set([...OWN, ...SCRIPTS, path.join(BACKEND, 'scripts', 'runTests.mjs')]);
+    // Release policy V2 (aiReleasePolicy.js) imports only the pure text helper personalPredictionHits for its regression
+    // validation (stars -> semantics, one way). It is build-time only: the reachability walk above proves no public
+    // entry (server, app, routes) reaches it or anything contextual.
+    const RELEASE_POLICY_V2 = path.join(BACKEND, 'src', 'knowledge', 'stars', 'aiReleasePolicy.js');
+    assert.match(readFileSync(RELEASE_POLICY_V2, 'utf8'), /^import \{ personalPredictionHits \} from '\.\.\/semantics\/contextualQuality\.js';$/m);
+    const allowed = new Set([...OWN, ...SCRIPTS, RELEASE_POLICY_V2, path.join(BACKEND, 'scripts', 'runTests.mjs')]);
     for (const f of [...scan(path.join(BACKEND, 'src')), ...scan(path.join(BACKEND, 'scripts')), path.join(BACKEND, 'server.js')].filter((x) => /\.(m?js)$/.test(x))) {
         if (allowed.has(f)) continue;
         assert.ok(!MARK.test(readFileSync(f, 'utf8')), `${f} refers to the contextual resolver`);

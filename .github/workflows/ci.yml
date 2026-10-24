@@ -101,11 +101,12 @@ jobs:
         run: node scripts/research/validate-research.mjs
       - name: Every in-scope research file is frozen
         run: node scripts/research/freeze-research.mjs --check
-      # Star Knowledge V2 release governance, base-anchored like the research checks: the review ledger is
-      # append-only and reviewer entries are add-only (no npm install needed).
+      # Star release governance (release policy V2, docs/tuvi/RELEASE_GOVERNANCE_V2.md), base-anchored like the research
+      # checks: ledgers and AI decisions are append-only, reviewer entries and AI profiles add-only, AI review reports
+      # immutable; the AI review tools are tested in a temporary copy (no npm install needed).
       - name: Star release ledger append-only check (tests, then current state)
         run: |
-          node --test scripts/release/check-star-ledger.test.mjs
+          node --test scripts/release/check-star-ledger.test.mjs scripts/release/ai-review-tools.test.mjs
           node scripts/release/check-star-ledger.mjs
 
   # Windows is a matrix leg of backend/docs: kept for every change that can affect backend behaviour (CRLF-sensitive

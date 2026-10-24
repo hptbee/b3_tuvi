@@ -1,0 +1,207 @@
+// Tests for prepare-ai-review.mjs and record-ai-review.mjs (release policy V2, docs/tuvi/RELEASE_GOVERNANCE_V2.md
+// section 6). Run from the repository root: node --test scripts/release/ai-review-tools.test.mjs
+// Everything runs in a TEMPORARY COPY of the release files: the AI profile registered there and every report recorded
+// there are SYNTHETIC TEST FIXTURES. The repository's own registry, ledgers and reports are never written.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { LIBRARIES, PATHS, SUPPORTING_PATHS, serialize } from '../../backend/scripts/buildStarRelease.mjs';
+import { DIMENSIONS, aiReportPath, decisionFromReport } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
+import { PROVENANCE_NOTE_VI } from '../../backend/src/knowledge/stars/starContent.js';
+import { FIXTURE_PROFILE, aiReviewersText } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
+import { OUTPUT_DIRECTORY, buildBundle, runPrepare } from './prepare-ai-review.mjs';
+import { runRecord } from './record-ai-review.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const lf = (t) => t.replace(/\r\n/g, '\n');
+const readRepo = (rel) => lf(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+const NOW = Date.parse('2026-10-01T00:00:00Z');
+
+/** A temporary copy holding the release inputs of both libraries and every source file their packets cite. */
+function scratch(t) {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-ai-review-tools-'));
+    t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+    const put = (rel, text) => { fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true }); fs.writeFileSync(path.join(tmp, rel), text); };
+    for (const rel of new Set([...Object.values(PATHS), ...Object.values(SUPPORTING_PATHS)])) put(rel, readRepo(rel));
+    for (const rel of [PATHS.packet, SUPPORTING_PATHS.packet]) for (const def of Object.values(JSON.parse(readRepo(rel)).sourceFiles ?? {})) if (def?.path && fs.existsSync(path.join(ROOT, def.path))) put(def.path, readRepo(def.path));
+    // TEST FIXTURE: a profile registered in the temporary copy only.
+    put(PATHS.aiReviewers, aiReviewersText([FIXTURE_PROFILE]));
+    return { tmp, put, read: (rel) => lf(fs.readFileSync(path.join(tmp, rel), 'utf8')), exists: (rel) => fs.existsSync(path.join(tmp, rel)) };
+}
+
+/** A completed report from the bundle's template (all PASS, approved) with optional edits. */
+function completed(bundle, edit) {
+    const report = structuredClone(bundle.reportTemplate);
+    Object.assign(report, { profileId: FIXTURE_PROFILE.profileId, model: FIXTURE_PROFILE.model, reviewedAt: '2026-09-01T00:00:00Z', decision: 'approved', summary: 'TEST FIXTURE: synthetic review, not a real review.' });
+    for (const key of DIMENSIONS) report.dimensions[key] = { verdict: 'PASS', findings: [] };
+    if (edit) edit(report);
+    return report;
+}
+const writeReport = (dir, name, report) => { const file = path.join(dir, name); fs.writeFileSync(file, serialize(report)); return file; };
+const tree = (dir) => fs.readdirSync(dir, { recursive: true }).map((p) => p.split(path.sep).join('/')).filter((p) => !p.startsWith('.b3')).sort();
+
+test('prepare: writes only the local bundle, with exact content, digest, cited source lines, rubric and template', (t) => {
+    const { tmp, read, exists } = scratch(t);
+    const before = tree(tmp);
+    const written = runPrepare(['--library', 'main', '--star', 'tu_vi'], { root: tmp });
+    assert.equal(written, `${OUTPUT_DIRECTORY}/main/tu_vi.json`);
+    assert.deepEqual(tree(tmp), before, 'nothing outside .b3/ai-review is written');
+    const bundle = JSON.parse(read(written));
+    const record = JSON.parse(read(PATHS.packet)).records.find((r) => r.starId === 'tu_vi');
+    assert.equal(bundle.schema, 'b3.ai-review-bundle/1');
+    assert.equal(bundle.policy, 'b3-release-policy/2');
+    assert.deepEqual(bundle.publicContent, record.publicContent);
+    assert.equal(bundle.contentDigest, record.contentDigest);
+    assert.equal(bundle.reportPath, aiReportPath('star-library-v2', 'tu_vi', record.contentDigest));
+    assert.deepEqual(bundle.claims.themes, record.themes);
+    assert.deepEqual(bundle.disputes, record.disputedReadings);
+    assert(bundle.citations.length > 0);
+    for (const c of bundle.citations) {
+        assert(Array.isArray(c.lines) && c.lines.length > 0, c.key);
+        assert.equal(c.lfSha256Matches, true, `${c.key}: the cited lines hash as the packet records`);
+        assert(c.citedAt.length > 0);
+    }
+    assert.deepEqual(bundle.rubric.dimensions.map((d) => d.key), DIMENSIONS);
+    assert.equal(bundle.rubric.version, 'b3-ai-editorial-rubric/1');
+    assert.equal(bundle.reportTemplate.reviewedDigest, record.contentDigest);
+    assert.deepEqual(bundle.reportTemplate.unresolved, { sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' });
+    assert.match(bundle.notice, /NOT PUBLICLY RELEASED/);
+    // Supporting library, and a re-run overwrites only its own regular file.
+    assert.equal(runPrepare(['--library', 'supporting', '--star', 'kinh_duong'], { root: tmp }), `${OUTPUT_DIRECTORY}/supporting/kinh_duong.json`);
+    const supporting = JSON.parse(read(`${OUTPUT_DIRECTORY}/supporting/kinh_duong.json`));
+    assert(supporting.disputes.length > 0, 'supporting disputes are carried');
+    assert(supporting.citations.every((c) => c.lfSha256Matches === true));
+    runPrepare(['--library', 'main', '--star', 'tu_vi'], { root: tmp });
+    assert(exists(written));
+    // The CLI entry point (STAR_RELEASE_ROOT) writes the same bundle path.
+    const out = spawnSync(process.execPath, [path.join(ROOT, 'scripts/release/prepare-ai-review.mjs'), '--library', 'supporting', '--star', 'loc_ton'], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
+    assert.equal(out.status, 0, out.stderr);
+    assert.match(out.stdout, /wrote \.b3\/ai-review\/supporting\/loc_ton\.json/);
+    assert.deepEqual(tree(tmp), before);
+});
+
+test('prepare: strict selection and refusal of symlinked or non-regular output paths', (t) => {
+    const { tmp } = scratch(t);
+    for (const args of [[], ['--library', 'main'], ['--library', 'main', '--star', 'loc_ton'], ['--library', 'supporting', '--star', 'tu_vi'], ['--library', 'all', '--star', 'tu_vi'],
+        ['--library', 'main', '--star', '../tu_vi'], ['--library', 'main', '--library', 'main', '--star', 'tu_vi'], ['--star', 'tu_vi', '--star', 'thien_co'], ['--library', 'main', '--star', 'tu_vi', '--out', 'x']]) {
+        assert.throws(() => runPrepare(args, { root: tmp }), /Usage|Invalid selection/, args.join(' '));
+    }
+    assert.equal(fs.existsSync(path.join(tmp, '.b3')), false, 'nothing written on a refused selection');
+    const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-ai-review-outside-'));
+    t.after(() => fs.rmSync(outside, { recursive: true, force: true }));
+    fs.symlinkSync(outside, path.join(tmp, '.b3'), process.platform === 'win32' ? 'junction' : 'dir');
+    assert.throws(() => runPrepare(['--library', 'main', '--star', 'tu_vi'], { root: tmp }), /Refusing unsafe review output directory/);
+    assert.deepEqual(fs.readdirSync(outside), [], 'the symlink target is untouched');
+    fs.unlinkSync(path.join(tmp, '.b3'));
+    fs.mkdirSync(path.join(tmp, OUTPUT_DIRECTORY, 'main'), { recursive: true });
+    fs.mkdirSync(path.join(tmp, OUTPUT_DIRECTORY, 'main', 'tu_vi.json'));
+    assert.throws(() => runPrepare(['--library', 'main', '--star', 'tu_vi'], { root: tmp }), /Refusing unsafe review output file/);
+    assert.throws(() => buildBundle('main', 'loc_ton', { root: tmp }), /Unknown star/);
+});
+
+test('record: validates against the current digest and profile, copies the report, appends one decision; the build then releases', (t) => {
+    const { tmp, read, exists } = scratch(t);
+    const bundle = buildBundle('main', 'tu_vi', { root: tmp });
+    const report = completed(bundle);
+    const file = writeReport(tmp, 'report.json', report);
+    const ledgerBefore = read(PATHS.aiLedger);
+    const result = runRecord(['--library', 'main', file], { root: tmp, now: NOW });
+    assert.deepEqual(result, { status: 'recorded', reportPath: bundle.reportPath, starId: 'tu_vi' });
+    assert.equal(read(bundle.reportPath), serialize(report), 'the report is copied verbatim (LF)');
+    const ledger = JSON.parse(read(PATHS.aiLedger));
+    const entry = ledger.entries.find((e) => e.starId === 'tu_vi');
+    assert.deepEqual(entry.aiVerification, [decisionFromReport(report, serialize(report), { libraryId: 'star-library-v2' })]);
+    assert.deepEqual([entry.sourceAuthentication, entry.rights], [{ status: 'UNRESOLVED' }, { status: 'UNRESOLVED' }], 'statuses untouched');
+    const others = JSON.parse(ledgerBefore).entries.filter((e) => e.starId !== 'tu_vi');
+    assert.deepEqual(ledger.entries.filter((e) => e.starId !== 'tu_vi'), others, 'other entries untouched');
+    assert.equal(read(PATHS.aiReviewers), aiReviewersText([FIXTURE_PROFILE]), 'the registry is untouched');
+    assert.equal(read(PATHS.ledger), readRepo(PATHS.ledger), 'the legacy ledger is untouched');
+    // Idempotent: the same report again changes nothing.
+    const recorded = read(PATHS.aiLedger);
+    assert.equal(runRecord(['--library', 'main', file], { root: tmp, now: NOW }).status, 'already-recorded');
+    assert.equal(read(PATHS.aiLedger), recorded);
+    // A different report for the same record and digest is refused; nothing is rewritten.
+    const other = writeReport(tmp, 'other.json', completed(bundle, (r) => { r.summary = 'TEST FIXTURE: a second opinion.'; r.reviewedAt = '2026-09-02T00:00:00Z'; }));
+    assert.throws(() => runRecord(['--library', 'main', other], { root: tmp, now: NOW }), /A different report is already recorded/);
+    assert.equal(read(PATHS.aiLedger), recorded);
+    assert.equal(read(bundle.reportPath), serialize(report));
+    // The build in the copy releases tu_vi with the unverified disclosure; --check passes.
+    const script = path.join(ROOT, 'backend/scripts/buildStarRelease.mjs');
+    const build = (...args) => spawnSync(process.execPath, [script, ...args], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
+    let out = build('--write');
+    assert.equal(out.status, 0, out.stderr);
+    assert.match(out.stdout, /tu_vi\s+RELEASED\s+provenance=unverified/);
+    const artifact = JSON.parse(read(PATHS.artifact));
+    const item = artifact.stars.find((s) => s.starId === 'tu_vi');
+    assert.deepEqual(item.provenance, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI });
+    assert.deepEqual(artifact.stars.filter((s) => s.publication === 'released').map((s) => s.starId), ['tu_vi']);
+    out = build('--check');
+    assert.equal(out.status, 0, out.stderr);
+    assert(exists(bundle.reportPath));
+    // The CLI entry point (STAR_RELEASE_ROOT), for the same report: already recorded.
+    out = spawnSync(process.execPath, [path.join(ROOT, 'scripts/release/record-ai-review.mjs'), '--library', 'main', file], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
+    assert.equal(out.status, 0, out.stderr);
+    assert.match(out.stdout, /already recorded/);
+});
+
+test('record: refuses every invalid report and writes nothing', (t) => {
+    const { tmp, read, put } = scratch(t);
+    const bundle = buildBundle('main', 'thien_co', { root: tmp });
+    const snapshot = () => [read(PATHS.aiLedger), fs.existsSync(path.join(tmp, 'docs/knowledge/releases/star-library-v2/ai-reviews'))];
+    const before = snapshot();
+    const refuse = (label, edit, pattern, { library = 'main', now = NOW } = {}) => {
+        const file = writeReport(tmp, 'bad.json', typeof edit === 'function' || edit === undefined ? completed(bundle, edit) : edit);
+        assert.throws(() => runRecord(['--library', library, file], { root: tmp, now }), pattern, label);
+        assert.deepEqual(snapshot(), before, `${label}: nothing written`);
+    };
+    refuse('unfilled template', bundle.reportTemplate, /AI_REPORT_MALFORMED/);
+    refuse('unknown profile', (r) => { r.profileId = 'fixture-unregistered'; }, /AI_PROFILE_UNKNOWN/);
+    refuse('model mismatch', (r) => { r.model = 'fixture-model-2'; }, /AI_MODEL_MISMATCH/);
+    refuse('stale digest', (r) => { r.reviewedDigest = 'f'.repeat(64); }, /AI_DIGEST_MISMATCH/);
+    refuse('claims clearance', (r) => { r.unresolved.rights = 'CLEARED'; }, /AI_REPORT_CLAIMS_STATUS/);
+    refuse('HIGH finding under PASS', (r) => { r.dimensions.source_fidelity.findings.push({ severity: 'HIGH', text: 'Invented claim.' }); }, /AI_REPORT_INCONSISTENT/);
+    refuse('approved with a failed dimension', (r) => { r.dimensions.source_fidelity = { verdict: 'FAIL', findings: [{ severity: 'HIGH', text: 'x' }] }; }, /AI_DIMENSION_FAILED/);
+    refuse('future review time', (r) => { r.reviewedAt = '2026-12-01T00:00:00Z'; }, /AI_TIMESTAMP_IN_FUTURE/);
+    refuse('before the profile was added', (r) => { r.reviewedAt = '2025-06-01T00:00:00Z'; }, /AI_TIMESTAMP_BEFORE_PROFILE/);
+    refuse('another library', (r) => { r.libraryId = 'supporting-stars-v1'; }, /libraryId is not star-library-v2/);
+    refuse('a main report recorded as supporting', undefined, /libraryId is not supporting-stars-v1/, { library: 'supporting' });
+    refuse('not JSON', null, /AI_REPORT_MALFORMED/);
+    fs.writeFileSync(path.join(tmp, 'bad.json'), '{ not json');
+    assert.throws(() => runRecord(['--library', 'main', path.join(tmp, 'bad.json')], { root: tmp, now: NOW }), /AI_REPORT_MALFORMED/);
+    assert.throws(() => runRecord(['--library', 'main'], { root: tmp }), /Usage/);
+    assert.throws(() => runRecord(['--library', 'main', path.join(tmp, 'missing.json')], { root: tmp }), /regular file/);
+    // An unregistered registry (the committed, empty one) refuses every report.
+    const good = writeReport(tmp, 'good.json', completed(bundle));
+    put(PATHS.aiReviewers, readRepo(PATHS.aiReviewers));
+    assert.throws(() => runRecord(['--library', 'main', good], { root: tmp, now: NOW }), /AI_PROFILE_UNKNOWN/);
+    put(PATHS.aiReviewers, aiReviewersText([{ ...FIXTURE_PROFILE, addedBy: 'stranger' }]));
+    assert.throws(() => runRecord(['--library', 'main', good], { root: tmp, now: NOW }), /AI_PROFILE_NOT_AUTHORIZED/);
+    put(PATHS.aiReviewers, aiReviewersText([FIXTURE_PROFILE]));
+    // An AI ledger out of sync with the packet is refused until --sync-ledger.
+    const ledgerText = read(PATHS.aiLedger);
+    const drifted = JSON.parse(ledgerText); drifted.entries[1].editorialVersion = 'other';
+    put(PATHS.aiLedger, serialize(drifted));
+    assert.throws(() => runRecord(['--library', 'main', good], { root: tmp, now: NOW }), /AI ledger refused: .*out of sync/);
+    put(PATHS.aiLedger, ledgerText);
+    // A symlinked ai-reviews directory is refused before anything is written.
+    const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-ai-reviews-outside-'));
+    t.after(() => fs.rmSync(outside, { recursive: true, force: true }));
+    fs.symlinkSync(outside, path.join(tmp, 'docs/knowledge/releases/star-library-v2/ai-reviews'), process.platform === 'win32' ? 'junction' : 'dir');
+    assert.throws(() => runRecord(['--library', 'main', good], { root: tmp, now: NOW }), /Refusing symlinked path/);
+    assert.deepEqual(fs.readdirSync(outside), []);
+    assert.equal(read(PATHS.aiLedger), ledgerText);
+    fs.unlinkSync(path.join(tmp, 'docs/knowledge/releases/star-library-v2/ai-reviews'));
+    // A valid rejection is recorded (and withholds).
+    const rejection = writeReport(tmp, 'rejection.json', completed(bundle, (r) => { r.decision = 'rejected'; r.dimensions.polarity_preservation = { verdict: 'FAIL', findings: [{ severity: 'HIGH', text: 'Softened unfavourable reading.' }] }; }));
+    assert.equal(runRecord(['--library', 'main', rejection], { root: tmp, now: NOW }).status, 'recorded');
+    assert.equal(JSON.parse(read(PATHS.aiLedger)).entries.find((e) => e.starId === 'thien_co').aiVerification[0].decision, 'rejected');
+    // The repository files were never written by any of this.
+    assert.deepEqual(JSON.parse(readRepo(PATHS.aiReviewers)).profiles, []);
+    for (const rel of [PATHS.aiLedger, SUPPORTING_PATHS.aiLedger]) for (const e of JSON.parse(readRepo(rel)).entries) assert.deepEqual(e.aiVerification, []);
+    assert.equal(fs.existsSync(path.join(ROOT, 'docs/knowledge/releases/star-library-v2/ai-reviews')), false);
+    assert.equal(LIBRARIES.starLibraryV2.paths.aiLedger, PATHS.aiLedger);
+});

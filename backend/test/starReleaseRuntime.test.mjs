@@ -1,18 +1,19 @@
 // Star Knowledge V2 runtime (backend/src/knowledge/stars/starReleaseV2.js) and its committed artifact
-// (star-release.v2.json). The committed artifact carries no draft text while nothing is approved; the runtime
-// re-verifies every released digest and fails closed; envelopes pass the merged frontend adapter.
-// Released envelopes below come from an ISOLATED, IN-MEMORY test artifact built with fixture approvals; it is
-// never written to disk and never used as the runtime artifact.
+// (star-release.v2.json, schema b3.star-release/2, release policy V2). The committed artifact carries no draft text
+// while nothing is verified; the runtime accepts only the V2 schema and policy, re-verifies every released digest and
+// provenance and fails closed; envelopes pass the merged frontend adapter.
+// Released envelopes below come from an ISOLATED, IN-MEMORY test artifact built with fixture AI approvals
+// (fixtures/aiReleaseFixtures.mjs); it is never written to disk and never used as the runtime artifact.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getStarById } from '../src/engine/starCatalog.js';
-import { STAR_IDS, contentDigestOf } from '../src/knowledge/stars/starContent.js';
-import { GATES } from '../src/knowledge/stars/starReleaseGates.js';
+import { PROVENANCE_NOTE_VI, STAR_IDS, contentDigestOf } from '../src/knowledge/stars/starContent.js';
 import { STAR_ENTRY_SCHEMA, STAR_INDEX_SCHEMA, createStarReleaseRuntime, defaultStarRelease, loadStarReleaseArtifact } from '../src/knowledge/stars/starReleaseV2.js';
-import { PATHS, deriveStarRelease, readInputs, serialize, syncLedger } from '../scripts/buildStarRelease.mjs';
+import { LIBRARIES, PATHS, deriveStarRelease, readInputs, serialize } from '../scripts/buildStarRelease.mjs';
+import { aiFixtureTexts } from './fixtures/aiReleaseFixtures.mjs';
 import { normalizeStarKnowledge } from '../../frontend/src/tuvi/starKnowledge.js';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -20,25 +21,18 @@ const committed = readInputs();
 const packet = JSON.parse(committed.packet);
 const artifactText = fs.readFileSync(path.join(root, PATHS.artifact), 'utf8').replace(/\r\n/g, '\n');
 
-// ---- isolated fixture: all 14 stars approved by fixture reviewers (in memory only)
-const AT = '2026-06-01T00:00:00Z';
-const ROLE_HOLDER = { research_evidence: 'fixture-research', vietnamese_editorial: 'fixture-editor', rights_clearance: 'fixture-rights', owner_publication: 'fixture-owner' };
-const fixtureReviewers = serialize({ schema: 'b3.authorized-reviewers/1', policy: 'TEST FIXTURE ONLY', reviewers: Object.entries(ROLE_HOLDER).map(([gate, reviewerId]) => ({
-    reviewerId, displayName: `Fixture ${gate}`, roles: [gate === 'owner_publication' ? 'product_owner' : gate], githubLogin: reviewerId, kind: 'human', addedBy: 'hptbee', addedAt: '2026-01-01T00:00:00Z'
-})) });
-function fixtureArtifact(starIds = STAR_IDS) {
-    const ledger = syncLedger(committed.packet, null);
-    for (const entry of ledger.entries) if (starIds.includes(entry.starId)) {
-        for (const gate of GATES) entry.gates[gate].push({ decision: 'approved', reviewerId: ROLE_HOLDER[gate], reviewedAt: AT, reviewedDigest: entry.contentDigest });
-    }
-    return deriveStarRelease({ packet: committed.packet, ledger: serialize(ledger), reviewers: fixtureReviewers }).artifact;
-}
+// ---- isolated fixture: all 14 stars approved by a fixture AI profile (in memory only)
+const fixtureArtifact = (starIds = STAR_IDS) => deriveStarRelease(aiFixtureTexts(LIBRARIES.starLibraryV2, committed.packet, { approve: starIds })).artifact;
 const released = createStarReleaseRuntime(fixtureArtifact());
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
-test('committed artifact: 14 withheld stars, no draft text, no digest, derived from the committed inputs', () => {
+test('committed artifact: schema and policy V2, 14 withheld stars, no draft text, no digest, derived from the committed inputs', () => {
     const artifact = JSON.parse(artifactText);
     assert.equal(artifactText, serialize(deriveStarRelease(committed).artifact), 'artifact is current (buildStarRelease --check)');
+    assert.deepEqual(Object.keys(artifact), ['schema', 'policy', 'libraryId', 'contentVersion', 'derivedFrom', 'stars']);
+    assert.equal(artifact.schema, 'b3.star-release/2');
+    assert.equal(artifact.policy, 'b3-release-policy/2');
+    assert.deepEqual(Object.keys(artifact.derivedFrom), ['packetSha256', 'aiLedgerSha256', 'aiReviewersSha256', 'reviewersSha256', 'reportsSha256']);
     assert.deepEqual(artifact.stars, STAR_IDS.map((starId) => ({ starId, publication: 'withheld' })));
     assert.doesNotMatch(artifactText, /publicContent|contentDigest|paragraphs|summaryVi|labelVi/);
     for (const record of packet.records) {
@@ -46,7 +40,7 @@ test('committed artifact: 14 withheld stars, no draft text, no digest, derived f
         for (const theme of record.themes) assert(!artifactText.includes(theme.labelVi), `${record.starId}: theme label in the artifact`);
         assert(!artifactText.includes(record.contentDigest), `${record.starId}: digest in the artifact`);
     }
-    assert.doesNotMatch(artifactText, /docs\/|reviewerId|decision|evidence|lfSha256|recordId/);
+    assert.doesNotMatch(artifactText, /docs\/|reviewerId|decision|evidence|lfSha256|recordId|provenance|rights|UNRESOLVED/);
 });
 
 test('default runtime serves the committed artifact: catalog identity, withheld, exact keys', () => {
@@ -71,6 +65,9 @@ test('runtime fails closed: bad artifact, tampered digest or shape, duplicates a
     withheldAll(null, 'null artifact');
     withheldAll(loadStarReleaseArtifact(new URL('file:///nonexistent/star-release.json')), 'unreadable file');
     withheldAll({ ...clone(good), schema: 'b3.star-release/9' }, 'unknown schema');
+    withheldAll({ ...clone(good), schema: 'b3.star-release/1' }, 'the V1 artifact schema');
+    withheldAll((({ policy, ...rest }) => rest)(clone(good)), 'no policy');
+    withheldAll({ ...clone(good), policy: 'b3-release-policy/1' }, 'another policy');
     withheldAll({ ...clone(good), contentVersion: 'star-library-v1' }, 'wrong content version');
     withheldAll({ ...clone(good), stars: 'all' }, 'stars not an array');
     const edit = (fn) => { const a = clone(good); fn(a.stars[0]); return createStarReleaseRuntime(a).releasedStarIds(); };
@@ -80,6 +77,14 @@ test('runtime fails closed: bad artifact, tampered digest or shape, duplicates a
     assert.deepEqual(edit((s) => { s.publicContent.facts.extra = true; s.contentDigest = contentDigestOf(s.publicContent); }), ['thien_co'], 'unknown fact key');
     assert.deepEqual(edit((s) => { s.reviewerId = 'x'; }), ['thien_co'], 'unknown item key');
     assert.deepEqual(edit((s) => { s.publication = 'RELEASED'; }), ['thien_co'], 'unknown publication value');
+    // Provenance: exactly one of the two public shapes, with the fixed disclosure.
+    assert.deepEqual(edit((s) => { delete s.provenance; }), ['thien_co'], 'released item without provenance (a V1 item)');
+    assert.deepEqual(edit((s) => { s.provenance.noteVi = 'Đã xác thực.'; }), ['thien_co'], 'another disclosure');
+    assert.deepEqual(edit((s) => { delete s.provenance.noteVi; }), ['thien_co'], 'unverified without the disclosure');
+    assert.deepEqual(edit((s) => { s.provenance = { sourceAuthentication: 'authenticated', noteVi: PROVENANCE_NOTE_VI }; }), ['thien_co'], 'authenticated with a note');
+    assert.deepEqual(edit((s) => { s.provenance.rights = 'CLEARED'; }), ['thien_co'], 'rights never public');
+    assert.deepEqual(edit((s) => { s.provenance = { sourceAuthentication: 'AUTHENTICATED' }; }), ['thien_co'], 'internal status value');
+    assert.deepEqual(edit((s) => { s.provenance = { sourceAuthentication: 'authenticated' }; }), ['tu_vi', 'thien_co'], 'authenticated shape is accepted');
     const dup = clone(good); dup.stars.push(clone(dup.stars[0]));
     assert.deepEqual(createStarReleaseRuntime(dup).releasedStarIds(), ['thien_co'], 'duplicate star entries');
     const missing = clone(good); missing.stars = missing.stars.filter((s) => s.starId !== 'thien_co');
@@ -90,14 +95,16 @@ test('adapter: all 14 released fixtures are available with identical paragraphs;
     for (const starId of STAR_IDS) {
         const entry = released.entry(starId);
         const record = packet.records.find((r) => r.starId === starId);
-        assert.deepEqual(Object.keys(entry), ['schema', 'starId', 'displayName', 'scope', 'publication', 'content', 'contentVersion']);
+        assert.deepEqual(Object.keys(entry), ['schema', 'starId', 'displayName', 'scope', 'publication', 'content', 'contentVersion', 'provenance']);
         assert.deepEqual(Object.keys(entry.content), ['paragraphs', 'facts']);
         assert.equal(entry.contentVersion, 'star-library-v2');
+        assert.deepEqual(entry.provenance, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI });
         assert.deepEqual(entry.content, record.publicContent);
         const normalized = normalizeStarKnowledge(clone(entry), starId);
         assert.equal(normalized.status, 'available', starId);
         assert.deepEqual([...normalized.record.paragraphs], record.publicContent.paragraphs);
         assert.equal(normalized.record.contentVersion, 'star-library-v2');
+        assert.equal(Object.hasOwn(normalized.record, 'provenance'), false, 'the main adapter tolerates and drops the additive provenance key');
     }
     assert.equal(released.entry('thien_phu').content.facts.governs.disputed, true);
     assert.equal(released.entry('tham_lang').content.facts.transformation.disputed, true);
@@ -140,7 +147,10 @@ test('import boundary: only the star route imports the runtime; the runtime read
     const importers = files(src).filter((f) => !f.includes(`${path.sep}knowledge${path.sep}stars${path.sep}`) && /knowledge\/stars\//.test(fs.readFileSync(f, 'utf8')));
     assert.deepEqual(importers.map((f) => path.relative(src, f).split(path.sep).join('/')), ['routes/starRoutes.js']);
     assert.match(fs.readFileSync(path.join(src, 'routes/starRoutes.js'), 'utf8'), /from '\.\.\/knowledge\/stars\/starReleaseV2\.js'/);
-    for (const file of ['starReleaseV2.js', 'starContent.js', 'starReleaseGates.js']) {
+    // The runtime never imports the release evaluator (V1 gates or V2 policy) or the contextual semantics.
+    const runtimeSource = fs.readFileSync(path.join(src, 'knowledge/stars/starReleaseV2.js'), 'utf8');
+    assert.doesNotMatch(runtimeSource, /aiReleasePolicy|starReleaseGates|semantics\//);
+    for (const file of ['starReleaseV2.js', 'starContent.js', 'starReleaseGates.js', 'aiReleasePolicy.js']) {
         const text = fs.readFileSync(path.join(src, 'knowledge/stars', file), 'utf8');
         assert.doesNotMatch(text, /from '\.\/starLibrary\.js'|legacy-stars|meaningLookup|meaningV2|readFileSync\([^)]*docs/, file);
     }
@@ -152,7 +162,8 @@ test('mutants R09 R10 C02 C03 C04: deep freeze, runtime libraryId, control chara
     // R09: every nested level of a served envelope is frozen.
     const entry = released.entry('thien_phu');
     for (const value of [entry, entry.publication, entry.content, entry.content.paragraphs, entry.content.facts, entry.content.facts.governs,
-        entry.content.facts.governs.palaceIds, entry.content.facts.themes, entry.content.facts.themes[0]]) assert(Object.isFrozen(value));
+        entry.content.facts.governs.palaceIds, entry.content.facts.themes, entry.content.facts.themes[0], entry.provenance]) assert(Object.isFrozen(value));
+    assert.throws(() => { entry.provenance.noteVi = 'x'; }, TypeError);
     assert.throws(() => { entry.content.paragraphs[0] = 'x'; }, TypeError);
     assert.throws(() => { entry.content.facts.themes[0].disputed = true; }, TypeError);
     assert(Object.isFrozen(released.index().stars));

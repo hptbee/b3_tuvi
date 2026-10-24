@@ -1,0 +1,5 @@
+{
+  "schema": "b3.ai-reviewers/1",
+  "policy": "AI editorial reviewer profiles for release policy V2 (b3-release-policy/2, docs/tuvi/RELEASE_GOVERNANCE_V2.md). A profile is registered only by the repository owner (bootstrap owner hptbee) or an authorized human product owner of authorized-reviewers.json, in a reviewed pull request; an AI agent never adds, edits or removes a profile. Each profile has exactly profileId (never a human reviewer id or login), kind (ai), provider, model (the exact model id), rubricVersion (b3-ai-editorial-rubric/1), roles (ai_editorial_verification), addedBy (the GitHub login of the bootstrap owner or of a product owner authorized no later than addedAt) and addedAt (ISO-8601 UTC, not in the future). Profiles are add-only: no removal or rewrite (scripts/release/check-star-ledger.mjs). An AI profile never records a source-authentication or rights status. This file ships empty: no profile exists until the owner registers one.",
+  "profiles": []
+}
