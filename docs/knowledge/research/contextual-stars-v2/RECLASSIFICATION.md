@@ -57,7 +57,7 @@ Reading the table:
 
 - All 16 brightness exclusions stay `OPERAND_BLOCKED`. Each records its source seat grade. If C-STRICT were approved, 12 would become evaluable on brightness alone (the 8 R-GRADE pairs, `thien_phu-tai_bach-04`, `thien_phu-quan_loc-05`, `tu_vi-phuc_duc-09`, `thien_phu-phuc_duc-05`: the J2 grade of the co-host seat is not 陷, or not 廟 for the timing clauses), 2 only at the seats the table grades (`thien_phu-quan_loc-01`; `tu_vi-menh-12`, which also needs a zone ruling for 無左右), and 2 would still need a quorum ruling (`thien_phu-menh-14`, `tu_vi-quan_loc-01`). The basis is not approved, so all 16 stay blocked. For the three Tham Lang pairs the J2 grade (利益) and the runtime grade (H) disagree, and the choice flips the reading between office and corrupt official, abundance and poverty, ancestral estate and leaving it (RD-06).
 - Of the 28 sensitivity-coded exclusions, 22 become candidates for encoding and 6 stay blocked on a real operand or reading gap (no sex operand, an undefined auspicious set, the unresolved 二殺, the referent of 性剛者).
-- No non-topic exclusion was promoted. The formation, undefined-set, zone, referent, text and structural gaps all stand.
+- No non-topic exclusion was promoted in this reclassification. The formation, undefined-set, zone, referent, text and structural gaps all stand. **Later ruling:** the Lead's DSP-55 ruling afterwards promoted two non-topic brightness exclusions, `tu_vi-phuc_duc-09` and `thien_phu-phuc_duc-05`, to ELIGIBLE (both clauses favourable, differing only in onset), so this statement holds for Worker A's reclassification only (§9, `laterRulings` in the JSON).
 
 ## 3. Promoted candidates
 
@@ -194,3 +194,13 @@ Duplicates (`UNCHANGED_DUPLICATE`): `tu_vi-huynh_de-01` (claim #12 interp-quansh
 - Every palace-section clause rests on one registered transcription (J2). Ming W1 lines are AI transcriptions not checked against images.
 - Seat grades are raw J2 labels; no brightness profile is approved, and nothing here changes an UNRESOLVED result.
 - The classification is an AI reading. The readings of 二殺, 年少, 性剛者, 相生 and 極急, and the quorum of every meeting list, remain open for a human classical reviewer.
+
+## 9. Later rulings (after this reclassification)
+
+These changes were made by Lead rulings or SPECS revisions after the reclassification. The entries in the JSON still record the reclassification as delivered; `laterRulings` lists the changes.
+
+| Candidates | Ruling | Effect |
+| --- | --- | --- |
+| `tu_vi-phuc_duc-09`, `thien_phu-phuc_duc-05` | DSP-55 (Lead) | Two non-topic brightness exclusions (OPERAND_BLOCKED here) promoted to ELIGIBLE: the temple clause they ran against is also favourable and differs only in onset. |
+| `thien_phu-huynh_de-02` | SPECS revision 3 (Reviewer D M2) | OPERAND_BLOCKED (CONDITIONAL here): Tả Phù and Hữu Bật never share Dần or Thân, so the all-four branch never matches. |
+| `tu_vi-menh-16`, `-19`, `-20`, `thien_phu-menh-12`, `-13`, `tu_vi-phu_the-06` | DSP-58 (Lead), native_sex leaf (Reviewer D H1) | Scoped to male charts (男命 headers J2:135, J2:244; the wife named in J2:591). `tu_vi-phu_the-06` is no longer blocked on the sex operand. CLAIMS.json records the scope in `scopeSex`. |

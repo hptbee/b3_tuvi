@@ -17,7 +17,9 @@
       "claims[].notes": "related clauses of other entries, reading notes",
       "claims[].v2Reclassification": "revisedClassification from RECLASSIFICATION.json, or null for V1 PILOT_READY candidates (Worker B classifies those in SPECS.json)",
       "claims[].publicationRestrictionSuggested": "policy §4 codes derived from the categories (KIN for kin or marriage); advisory for Layer B",
-      "claims[].v1ValenceDiffers": "present only where the Layer A polarity differs from V1 statement.valence"
+      "claims[].v1ValenceDiffers": "present only where the Layer A polarity differs from V1 statement.valence",
+      "claims[].scopeSex": "MALE | FEMALE | null: the native sex the source scopes the claim to (男命 / 女命 headers, or an outcome that names the spouse, RD-10); added after Reviewer D H1 and the DSP-58 ruling",
+      "claims[].scopeSexBasis": "the header line or wording that sets scopeSex, or null"
     },
     "hanText": "Han characters appear only as anchors in runs of at most four characters.",
     "authority": "AI research claims (Claude). Not human or classical-expert verification."
@@ -62,7 +64,8 @@
       "EXTREME": 6,
       "MODEST": 6
     },
-    "v1ValenceDiffers": 23
+    "v1ValenceDiffers": 23,
+    "sexScoped": 11
   },
   "omitted": [
     {
@@ -124,8 +127,10 @@
         "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
       },
       "disputes": [],
-      "notes": "Counter-verses of the Tử Vi Mệnh entry (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
-      "publicationRestrictionSuggested": null
+      "notes": "Counter-verses of the Tử Vi Mệnh entry, under the 男命 header J2:135 and so male charts only (DSP-58) (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-02",
@@ -171,7 +176,9 @@
       },
       "disputes": [],
       "notes": "The same line grades Đinh, Kỷ, Canh noble (tu_vi-menh-01).",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-03",
@@ -216,8 +223,10 @@
         "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
       },
       "disputes": [],
-      "notes": "The same line gives Bính and Mậu births rise-and-fall with illness (tu_vi-menh-04); both halves belong to one line. Counter-verses of the Tử Vi Mệnh entry (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
-      "publicationRestrictionSuggested": null
+      "notes": "The same line gives Bính and Mậu births rise-and-fall with illness (tu_vi-menh-04); both halves belong to one line. Counter-verses of the Tử Vi Mệnh entry, under the 男命 header J2:135 and so male charts only (DSP-58) (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-04",
@@ -265,7 +274,9 @@
       "notes": "Encode as one unfavourable candidate; do not split 成敗 from 帶疾. The Tử Vi EX-4 counter-verses only intensify an unfavourable reading, so they are not exclusions here.",
       "publicationRestrictionSuggested": [
         "HEALTH"
-      ]
+      ],
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-05",
@@ -315,8 +326,10 @@
       "disputes": [
         "DSP-22"
       ],
-      "notes": "The Tham Lang table (L274) grades the same pair 財官格 for Ất, Tân, Kỷ and noble with Hỏa Tinh; L138 adds a moral verse for the same seat (tu_vi-menh-19). Counter-verses of the Tử Vi Mệnh entry (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
-      "publicationRestrictionSuggested": null
+      "notes": "The Tham Lang table (L274) grades the same pair 財官格 for Ất, Tân, Kỷ and noble with Hỏa Tinh; L138 adds a moral verse for the same seat (tu_vi-menh-19). Counter-verses of the Tử Vi Mệnh entry, under the 男命 header J2:135 and so male charts only (DSP-58) (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-06",
@@ -367,8 +380,10 @@
         "DSP-22",
         "DSP-26"
       ],
-      "notes": "The Thiên Phủ table (L240) names Đinh and Kỷ only: silence, not conflict. Counter-verses of the Tử Vi Mệnh entry (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20). Counter-verse of the Thiên Phủ Mệnh entry (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
-      "publicationRestrictionSuggested": null
+      "notes": "The Thiên Phủ table (L240) names Đinh and Kỷ only: silence, not conflict. Counter-verses of the Tử Vi Mệnh entry, under the 男命 header J2:135 and so male charts only (DSP-58) (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20). Counter-verse of the Thiên Phủ Mệnh entry, under the 男命 header J2:244 and so male charts only (DSP-58) (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the sex-neutral prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-07",
@@ -419,8 +434,10 @@
         "DSP-22",
         "DSP-10"
       ],
-      "notes": "L139 is a sát-conditioned counter-verse for exactly this pair (tu_vi-menh-20). Counter-verses of the Tử Vi Mệnh entry (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
-      "publicationRestrictionSuggested": null
+      "notes": "L139 is a sát-conditioned counter-verse for exactly this pair (tu_vi-menh-20). Counter-verses of the Tử Vi Mệnh entry, under the 男命 header J2:135 and so male charts only (DSP-58) (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-08",
@@ -470,8 +487,10 @@
       "disputes": [
         "DSP-22"
       ],
-      "notes": "Opposed by L138 for the same seat (rich but not noble, empty fame; tu_vi-menh-18). Counter-verses of the Tử Vi Mệnh entry (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
-      "publicationRestrictionSuggested": null
+      "notes": "Opposed by L138 for the same seat (rich but not noble, empty fame; tu_vi-menh-18). Counter-verses of the Tử Vi Mệnh entry, under the 男命 header J2:135 and so male charts only (DSP-58) (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-09",
@@ -521,8 +540,10 @@
       "disputes": [
         "DSP-22"
       ],
-      "notes": "Opposed by the L127 prose (with Phá Quân, a petty clerk; tu_vi-menh-11); agrees with the Phá Quân table L372 and prose L367. Counter-verses of the Tử Vi Mệnh entry (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
-      "publicationRestrictionSuggested": null
+      "notes": "Opposed by the L127 prose (with Phá Quân, a petty clerk; tu_vi-menh-11); agrees with the Phá Quân table L372 and prose L367. Counter-verses of the Tử Vi Mệnh entry, under the 男命 header J2:135 and so male charts only (DSP-58) (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-10",
@@ -567,8 +588,10 @@
       "disputes": [
         "DSP-31"
       ],
-      "notes": "IZQA (unregistered) adds the Sun and Moon in the trines for a \"beyond words noble\" grade. Counter-verses of the Tử Vi Mệnh entry (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
-      "publicationRestrictionSuggested": null
+      "notes": "IZQA (unregistered) adds the Sun and Moon in the trines for a \"beyond words noble\" grade. Counter-verses of the Tử Vi Mệnh entry, under the 男命 header J2:135 and so male charts only (DSP-58) (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-11",
@@ -616,7 +639,9 @@
         "DSP-07"
       ],
       "notes": "Opposed by the branch tables for the same pair (L134, L372: 財官格) and by L367 (Bính, Mậu: wealth and honour not small). IZQA gives a different clerk trigger (DSP-07).",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-12",
@@ -665,7 +690,9 @@
         "DSP-29"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-13",
@@ -712,7 +739,9 @@
         "RD-05"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-14",
@@ -761,7 +790,9 @@
         "DSP-11"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-15",
@@ -792,6 +823,7 @@
         "fertility"
       ],
       "conditionsStated": [
+        "female chart only (nữ mệnh; J2:127 女命 clause)",
         "female native",
         "Tử Vi in Mệnh",
         "meets auspicious stars (會吉)"
@@ -812,7 +844,9 @@
       "publicationRestrictionSuggested": [
         "KIN",
         "FERTILITY"
-      ]
+      ],
+      "scopeSex": "FEMALE",
+      "scopeSexBasis": "J2:127 女命 clause"
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-16",
@@ -842,6 +876,7 @@
         "status"
       ],
       "conditionsStated": [
+        "male chart only (nam mệnh; 男命 verse (header J2:135))",
         "Tử Vi in Mệnh",
         "Kình Dương, Đà La, Hỏa Tinh, Linh Tinh come to meet (來相會)"
       ],
@@ -862,7 +897,9 @@
         "DSP-32"
       ],
       "notes": "Still applies as a counter-condition to favourable Tử Vi Mệnh entries; where it co-matches a favourable entry that names the same star (tu_vi-menh-22), report both.",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": "MALE",
+      "scopeSexBasis": "男命 verse (header J2:135)"
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-17",
@@ -890,6 +927,7 @@
         "longevity"
       ],
       "conditionsStated": [
+        "male chart only (nam mệnh; 男命 verse (header J2:135))",
         "Tử Vi in Mệnh",
         "meets the two sát (二殺; which stars is unresolved)"
       ],
@@ -910,7 +948,9 @@
       "notes": null,
       "publicationRestrictionSuggested": [
         "LONGEVITY"
-      ]
+      ],
+      "scopeSex": "MALE",
+      "scopeSexBasis": "男命 verse (header J2:135)"
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-18",
@@ -939,6 +979,7 @@
         "status"
       ],
       "conditionsStated": [
+        "male chart only (nam mệnh; 男命 verse (header J2:135))",
         "Tử Vi in Mệnh",
         "Mệnh at Thìn or Tuất (Phá Quân is then always opposite)"
       ],
@@ -954,8 +995,10 @@
         "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
       },
       "disputes": [],
-      "notes": "Opposed by the branch tables L133 and L316 (財官格 for the same seat). Counter-verses of the Tử Vi Mệnh entry (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
-      "publicationRestrictionSuggested": null
+      "notes": "Opposed by the branch tables L133 and L316 (財官格 for the same seat). Counter-verses of the Tử Vi Mệnh entry, under the 男命 header J2:135 and so male charts only (DSP-58) (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": "MALE",
+      "scopeSexBasis": "男命 verse (header J2:135)"
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-19",
@@ -988,6 +1031,7 @@
         "status"
       ],
       "conditionsStated": [
+        "male chart only (nam mệnh; 男命 verse (header J2:135))",
         "Tử Vi and Tham Lang together in Mệnh",
         "Mệnh at Mão or Dậu"
       ],
@@ -1006,7 +1050,9 @@
         "RD-07"
       ],
       "notes": "Axis differs from the branch-table grades for the same seat: L130 (Ất, Tân, Giáp, Canh: noble but not lasting) and L274 (Ất, Tân, Kỷ: 財官格; with Hỏa Tinh noble). The verse presupposes office, so F-9 judged it compatible with L274; editorial must present it beside those grades, not merge them or choose one.",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": "MALE",
+      "scopeSexBasis": "男命 verse (header J2:135)"
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-20",
@@ -1041,6 +1087,7 @@
         "vocation"
       ],
       "conditionsStated": [
+        "male chart only (nam mệnh; 男命 verse (header J2:135))",
         "Tử Vi and Thất Sát together in Mệnh (Tị or Hợi)",
         "Hỏa Tinh, Linh Tinh, Kình Dương, Đà La come to meet (來相會)"
       ],
@@ -1064,7 +1111,9 @@
       "notes": "Keep 多 (mostly) as a hedge; keep the monastic exception; never render 刑傷 as a predicted injury (Rule G).",
       "publicationRestrictionSuggested": [
         "HEALTH"
-      ]
+      ],
+      "scopeSex": "MALE",
+      "scopeSexBasis": "男命 verse (header J2:135)"
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-21",
@@ -1114,8 +1163,10 @@
       "disputes": [
         "DSP-22"
       ],
-      "notes": "The same line also says that seeing Hỏa Tinh it is noble (tu_vi-menh-22). Opposed in part by L130 (noble but not lasting). Counter-verses of the Tử Vi Mệnh entry (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
-      "publicationRestrictionSuggested": null
+      "notes": "The same line also says that seeing Hỏa Tinh it is noble (tu_vi-menh-22). Opposed in part by L130 (noble but not lasting). Counter-verses of the Tử Vi Mệnh entry, under the 男命 header J2:135 and so male charts only (DSP-58) (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-22",
@@ -1186,7 +1237,9 @@
         "DSP-11"
       ],
       "notes": "Host presence MATCH; Hỏa Tinh only in the tam phương is UNRESOLVED.",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-23",
@@ -1235,8 +1288,10 @@
       "disputes": [
         "DSP-22"
       ],
-      "notes": "No stem is named: that is silence, not a statement that every stem qualifies. Opposed by L138. Counter-verses of the Tử Vi Mệnh entry (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
-      "publicationRestrictionSuggested": null
+      "notes": "No stem is named: that is silence, not a statement that every stem qualifies. Opposed by L138. Counter-verses of the Tử Vi Mệnh entry, under the 男命 header J2:135 and so male charts only (DSP-58) (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-24",
@@ -1286,8 +1341,10 @@
       "disputes": [
         "DSP-22"
       ],
-      "notes": "Counter-verses of the Tử Vi Mệnh entry (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
-      "publicationRestrictionSuggested": null
+      "notes": "Counter-verses of the Tử Vi Mệnh entry, under the 男命 header J2:135 and so male charts only (DSP-58) (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-25",
@@ -1337,8 +1394,10 @@
       "disputes": [
         "DSP-22"
       ],
-      "notes": "Opposed by L127 (petty clerk). Counter-verses of the Tử Vi Mệnh entry (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
-      "publicationRestrictionSuggested": null
+      "notes": "Opposed by L127 (petty clerk). Counter-verses of the Tử Vi Mệnh entry, under the 男命 header J2:135 and so male charts only (DSP-58) (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-menh-26",
@@ -1407,7 +1466,9 @@
         "RD-01"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-01",
@@ -1451,8 +1512,10 @@
         "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
       },
       "disputes": [],
-      "notes": "Counter-verse of the Thiên Phủ Mệnh entry (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
-      "publicationRestrictionSuggested": null
+      "notes": "Counter-verse of the Thiên Phủ Mệnh entry, under the 男命 header J2:244 and so male charts only (DSP-58) (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the sex-neutral prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-02",
@@ -1497,8 +1560,10 @@
         "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
       },
       "disputes": [],
-      "notes": "Counter-verse of the Thiên Phủ Mệnh entry (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
-      "publicationRestrictionSuggested": null
+      "notes": "Counter-verse of the Thiên Phủ Mệnh entry, under the 男命 header J2:244 and so male charts only (DSP-58) (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the sex-neutral prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-03",
@@ -1544,7 +1609,9 @@
       },
       "disputes": [],
       "notes": "At Thìn this opposes the Liêm Phủ tables L242 and L224 (財官格 for Giáp, Canh).",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-04",
@@ -1595,8 +1662,10 @@
       "disputes": [
         "DSP-22"
       ],
-      "notes": "Counter-verse of the Thiên Phủ Mệnh entry (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
-      "publicationRestrictionSuggested": null
+      "notes": "Counter-verse of the Thiên Phủ Mệnh entry, under the 男命 header J2:244 and so male charts only (DSP-58) (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the sex-neutral prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-05",
@@ -1641,8 +1710,10 @@
         "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
       },
       "disputes": [],
-      "notes": "Counter-verse of the Thiên Phủ Mệnh entry (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
-      "publicationRestrictionSuggested": null
+      "notes": "Counter-verse of the Thiên Phủ Mệnh entry, under the 男命 header J2:244 and so male charts only (DSP-58) (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the sex-neutral prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-06",
@@ -1693,8 +1764,10 @@
         "DSP-22",
         "DSP-26"
       ],
-      "notes": "Counter-verses of the Tử Vi Mệnh entry (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20). Counter-verse of the Thiên Phủ Mệnh entry (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
-      "publicationRestrictionSuggested": null
+      "notes": "Counter-verses of the Tử Vi Mệnh entry, under the 男命 header J2:135 and so male charts only (DSP-58) (L137 monastic path and short life with the sát; L139 not noble, deceit, solitude and injury with Thất Sát and the sát) and the prose tail of L127 narrow every favourable Tử Vi Mệnh grade; they are separate statements, reported with their own content (tu_vi-menh-16, -17, -20). Counter-verse of the Thiên Phủ Mệnh entry, under the 男命 header J2:244 and so male charts only (DSP-58) (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the sex-neutral prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-07",
@@ -1739,8 +1812,10 @@
         "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
       },
       "disputes": [],
-      "notes": "Counter-verse of the Thiên Phủ Mệnh entry (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
-      "publicationRestrictionSuggested": null
+      "notes": "Counter-verse of the Thiên Phủ Mệnh entry, under the 男命 header J2:244 and so male charts only (DSP-58) (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the sex-neutral prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-08",
@@ -1791,8 +1866,10 @@
         "DSP-22",
         "DSP-01"
       ],
-      "notes": "At Thìn with Giáp or Canh it opposes the L237 prose (not noble; thien_phu-menh-03). Counter-verse of the Thiên Phủ Mệnh entry (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
-      "publicationRestrictionSuggested": null
+      "notes": "At Thìn with Giáp or Canh it opposes the L237 prose (not noble; thien_phu-menh-03). Counter-verse of the Thiên Phủ Mệnh entry, under the 男命 header J2:244 and so male charts only (DSP-58) (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the sex-neutral prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-09",
@@ -1854,7 +1931,9 @@
         "DSP-01"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-10",
@@ -1904,8 +1983,10 @@
       "disputes": [
         "DSP-22"
       ],
-      "notes": "Counter-verse of the Thiên Phủ Mệnh entry (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
-      "publicationRestrictionSuggested": null
+      "notes": "Counter-verse of the Thiên Phủ Mệnh entry, under the 男命 header J2:244 and so male charts only (DSP-58) (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the sex-neutral prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-11",
@@ -1955,8 +2036,10 @@
       "disputes": [
         "DSP-22"
       ],
-      "notes": "At Thìn it opposes the L237 prose (not noble). Counter-verse of the Thiên Phủ Mệnh entry (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
-      "publicationRestrictionSuggested": null
+      "notes": "At Thìn it opposes the L237 prose (not noble). Counter-verse of the Thiên Phủ Mệnh entry, under the 男命 header J2:244 and so male charts only (DSP-58) (L246: with the four sát meeting in the three directions, crafty and toiling; with Không/Kiếp in the palace, not good, only monastic life is blessed) and the sex-neutral prose L237 (meeting the sát: fond of deceit) are separate statements (thien_phu-menh-12, -13).",
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-12",
@@ -1983,7 +2066,7 @@
           "role": "primary"
         }
       ],
-      "claim": "Thiên Phủ Mệnh verse (L246, first line) and prose (L237): when Hỏa Tinh, Linh Tinh, Kình Dương and Đà La meet in the three directions (三方會), the person is crafty and deceitful (奸詐) and toils much (多勞碌); the prose says meeting them makes one fond of deceit (好詐).",
+      "claim": "Thiên Phủ Mệnh verse under the 男命 header (L246, first line): when Hỏa Tinh, Linh Tinh, Kình Dương and Đà La meet in the three directions (三方會), the person is crafty and deceitful (奸詐) and toils much (多勞碌). The sex-neutral L237 prose (會合好詐) is a separate claim (CSI-v2-thien_phu-menh-01 in SPECS.json claims).",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "strength": "STRONG",
       "strengthAnchor": "奸詐",
@@ -1993,6 +2076,7 @@
         "fortune"
       ],
       "conditionsStated": [
+        "male chart only (nam mệnh; 男命 verse (header J2:244))",
         "Thiên Phủ in Mệnh",
         "Kình Dương, Đà La, Hỏa Tinh, Linh Tinh meet in the three directions (三方: Mệnh and its two tam hợp palaces)"
       ],
@@ -2012,7 +2096,9 @@
         "DSP-12"
       ],
       "notes": "Render 奸詐 as the source's character term with attribution; do not soften it to \"cunning in business\" and do not present it as a judgement of the reader (Rules A, D, H).",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": "MALE",
+      "scopeSexBasis": "男命 verse (header J2:244)"
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-13",
@@ -2041,6 +2127,7 @@
         "vocation"
       ],
       "conditionsStated": [
+        "male chart only (nam mệnh; 男命 verse (header J2:244))",
         "Thiên Phủ in Mệnh",
         "Địa Không or Địa Kiếp in Mệnh (同垣 = same palace; pair list read disjunctively per DSP-12)"
       ],
@@ -2061,7 +2148,9 @@
         "DSP-12"
       ],
       "notes": "空 is Địa Không (B3-ADJ-v1-001); Thiên Không is not read here.",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": "MALE",
+      "scopeSexBasis": "男命 verse (header J2:244)"
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-14",
@@ -2106,7 +2195,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-15",
@@ -2154,7 +2245,9 @@
         "DSP-35"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-menh-16",
@@ -2201,6 +2294,7 @@
         "vocation"
       ],
       "conditionsStated": [
+        "female chart only (nữ mệnh; J2:237 女命 clause and the 女命 verses under header J2:247)",
         "female native",
         "Thiên Phủ in Mệnh (L248 also Thân: 命身宮)",
         "(a) Tử Vi with Tả Phù or Hữu Bật",
@@ -2223,7 +2317,9 @@
       "publicationRestrictionSuggested": [
         "KIN",
         "FERTILITY"
-      ]
+      ],
+      "scopeSex": "FEMALE",
+      "scopeSexBasis": "J2:237 女命 clause and the 女命 verses under header J2:247"
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-huynh_de-02",
@@ -2279,7 +2375,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "NEUTRAL"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-huynh_de-03",
@@ -2333,7 +2431,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "NEUTRAL"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-huynh_de-04",
@@ -2389,7 +2489,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "NEUTRAL"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-huynh_de-05",
@@ -2439,7 +2541,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "UNFAVOURABLE"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-huynh_de-06",
@@ -2493,7 +2597,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "NEUTRAL"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-huynh_de-07",
@@ -2547,7 +2653,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "NEUTRAL"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-huynh_de-08",
@@ -2603,7 +2711,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "NEUTRAL"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-huynh_de-01",
@@ -2656,7 +2766,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "NEUTRAL"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-huynh_de-02",
@@ -2707,14 +2819,16 @@
         "DSP-12",
         "RD-03"
       ],
-      "notes": null,
+      "notes": "Later ruling: SPECS revision 3 classifies it OPERAND_BLOCKED (Tả Phù and Hữu Bật never share Dần/Thân, so the all-four branch is unsatisfiable; Reviewer D M2).",
       "publicationRestrictionSuggested": [
         "KIN"
       ],
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "NEUTRAL"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-huynh_de-03",
@@ -2768,7 +2882,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "NEUTRAL"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-huynh_de-04",
@@ -2818,7 +2934,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "UNFAVOURABLE"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-huynh_de-05",
@@ -2876,7 +2994,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "NEUTRAL"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phu_the-01",
@@ -2928,7 +3048,9 @@
       "notes": "Phu Thê verbs are male-perspective (聘, 娶); this outcome names no spouse attribute.",
       "publicationRestrictionSuggested": [
         "KIN"
-      ]
+      ],
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phu_the-02",
@@ -2979,7 +3101,9 @@
       "notes": null,
       "publicationRestrictionSuggested": [
         "KIN"
-      ]
+      ],
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phu_the-03",
@@ -3036,7 +3160,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "NEUTRAL"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phu_the-04",
@@ -3087,7 +3213,9 @@
       "notes": "The Thiên Tướng opening (a beautiful, virtuous spouse; the husband should be older) is solo-scoped.",
       "publicationRestrictionSuggested": [
         "KIN"
-      ]
+      ],
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phu_the-05",
@@ -3140,7 +3268,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "UNFAVOURABLE"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phu_the-06",
@@ -3172,6 +3302,7 @@
         "kin"
       ],
       "conditionsStated": [
+        "male chart only (nam mệnh; J2:591 (the outcome names a wife, RD-10))",
         "male native (the outcome names a wife, 妻)",
         "Phá Quân and Tử Vi together in Phu Thê (Sửu or Mùi)"
       ],
@@ -3192,7 +3323,9 @@
       "notes": null,
       "publicationRestrictionSuggested": [
         "KIN"
-      ]
+      ],
+      "scopeSex": "MALE",
+      "scopeSexBasis": "J2:591 (the outcome names a wife, RD-10)"
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phu_the-07",
@@ -3246,7 +3379,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "FAVOURABLE"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phu_the-08",
@@ -3297,7 +3432,9 @@
       "notes": null,
       "publicationRestrictionSuggested": [
         "KIN"
-      ]
+      ],
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phu_the-09",
@@ -3350,7 +3487,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "UNFAVOURABLE"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-phu_the-01",
@@ -3380,6 +3519,7 @@
         "status"
       ],
       "conditionsStated": [
+        "female chart only (nữ mệnh; J2:584 (夫主貴 names the husband))",
         "Thiên Phủ in Phu Thê",
         "mutual generation (相生), direction and terms unstated",
         "female native for 夫主貴 (the husband's rank)"
@@ -3407,7 +3547,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "FAVOURABLE"
-      }
+      },
+      "scopeSex": "FEMALE",
+      "scopeSexBasis": "J2:584 (夫主貴 names the husband)"
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-phu_the-02",
@@ -3456,7 +3598,9 @@
       "notes": null,
       "publicationRestrictionSuggested": [
         "KIN"
-      ]
+      ],
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-phu_the-03",
@@ -3507,7 +3651,9 @@
       "notes": "The Liêm Trinh opening (three times a bridegroom) is solo-scoped; the following 性剛者 phrase is thien_phu-phu_the-04.",
       "publicationRestrictionSuggested": [
         "KIN"
-      ]
+      ],
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-phu_the-04",
@@ -3564,7 +3710,9 @@
       "v1ValenceDiffers": {
         "v1": "MIXED",
         "layerA": "FAVOURABLE"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-tai_bach-01",
@@ -3609,7 +3757,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-tai_bach-02",
@@ -3657,7 +3807,9 @@
       },
       "disputes": [],
       "notes": "The Thiên Tướng entry says wealth surges in for the same pair (tu_vi-tai_bach-03): same direction.",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-tai_bach-03",
@@ -3705,7 +3857,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-tai_bach-04",
@@ -3753,7 +3907,9 @@
       },
       "disputes": [],
       "notes": "保守 refers to keeping the wealth, not to a temperament.",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-tai_bach-05",
@@ -3807,7 +3963,9 @@
         "RD-04"
       ],
       "notes": "Reading variant: J2 財富 (wealth) against J3 L258/L559 and W1 財賦 (revenue). Present both.",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-tai_bach-06",
@@ -3856,7 +4014,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-tai_bach-08",
@@ -3961,7 +4121,9 @@
       "v1ValenceDiffers": {
         "v1": "FAVOURABLE",
         "layerA": "MIXED"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-tai_bach-09",
@@ -4040,7 +4202,9 @@
         "RD-06"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-tai_bach-01",
@@ -4088,7 +4252,9 @@
         "DSP-06"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-tai_bach-02",
@@ -4132,7 +4298,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-tai_bach-03",
@@ -4180,7 +4348,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-tai_bach-04",
@@ -4269,7 +4439,9 @@
         "RD-11"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-tai_bach-05",
@@ -4323,7 +4495,9 @@
         "RD-11"
       ],
       "notes": "Corroborated by J3 L257, L281, L561 and W1 (富奢翁 with 權祿). 奢 (lavish) is part of the image.",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-thien_di-01",
@@ -4372,7 +4546,9 @@
         "DSP-12"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-thien_di-02",
@@ -4420,7 +4596,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-thien_di-03",
@@ -4468,7 +4646,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-thien_di-04",
@@ -4527,7 +4707,9 @@
         "DSP-11"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-thien_di-05",
@@ -4575,7 +4757,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-thien_di-06",
@@ -4621,7 +4805,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-thien_di-07",
@@ -4665,7 +4851,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-thien_di-01",
@@ -4711,7 +4899,9 @@
         "DSP-16"
       ],
       "notes": "Repunctuated reading: 扶持 closes the clause and 同紫微 opens the next (DSP-16).",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-thien_di-02",
@@ -4759,7 +4949,9 @@
         "DSP-16"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-thien_di-03",
@@ -4806,7 +4998,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-thien_di-04",
@@ -4855,7 +5049,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-no_boc-01",
@@ -4905,7 +5101,9 @@
         "DSP-17"
       ],
       "notes": "IZQA lists Nô Bộc as a weak palace for Tử Vi (DSP-05).",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-no_boc-02",
@@ -4996,7 +5194,9 @@
       "v1ValenceDiffers": {
         "v1": "FAVOURABLE",
         "layerA": "MIXED"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-no_boc-03",
@@ -5044,7 +5244,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-no_boc-04",
@@ -5131,7 +5333,9 @@
         "DSP-28"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-no_boc-05",
@@ -5179,7 +5383,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-no_boc-06",
@@ -5231,7 +5437,9 @@
       "v1ValenceDiffers": {
         "v1": "FAVOURABLE",
         "layerA": "NEUTRAL"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-no_boc-07",
@@ -5275,7 +5483,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-no_boc-08",
@@ -5321,7 +5531,9 @@
         "DSP-33"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-no_boc-01",
@@ -5368,7 +5580,9 @@
         "DSP-06"
       ],
       "notes": "IZQA grades Nô Bộc weak for Thiên Phủ (DSP-06).",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-no_boc-02",
@@ -5418,7 +5632,9 @@
         "RD-08"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-no_boc-03",
@@ -5466,7 +5682,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-no_boc-04",
@@ -5512,7 +5730,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-no_boc-05",
@@ -5556,7 +5776,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-quan_loc-01",
@@ -5603,7 +5825,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-quan_loc-02",
@@ -5647,7 +5871,9 @@
       },
       "disputes": [],
       "notes": "The same entry opens with rank up to marquis or earl for a temple seat with the supports (tu_vi-quan_loc-01, brightness-blocked).",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-quan_loc-03",
@@ -5698,7 +5924,9 @@
         "DSP-34"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-quan_loc-04",
@@ -5771,7 +5999,9 @@
         "DSP-37"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-quan_loc-05",
@@ -5843,7 +6073,9 @@
         "DSP-37"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-quan_loc-06",
@@ -5891,7 +6123,9 @@
       },
       "disputes": [],
       "notes": "The Phá Quân entry says fame spreads for the same pair (tu_vi-quan_loc-07).",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-quan_loc-07",
@@ -5939,7 +6173,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-quan_loc-08",
@@ -6006,7 +6242,9 @@
         "RD-06"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-quan_loc-01",
@@ -6053,7 +6291,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-quan_loc-02",
@@ -6103,7 +6343,9 @@
         "DSP-34"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-quan_loc-03",
@@ -6151,7 +6393,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-quan_loc-04",
@@ -6198,7 +6442,9 @@
       },
       "disputes": [],
       "notes": "The Liêm Trinh opening (in a temple seat, military power not lasting) is solo-scoped.",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-quan_loc-05",
@@ -6263,7 +6509,9 @@
         "DSP-29"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-dien_trach-01",
@@ -6309,7 +6557,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-dien_trach-02",
@@ -6358,7 +6608,9 @@
         "DSP-20"
       ],
       "notes": "The Phá Quân entry says the same pair has a ready-made family estate (tu_vi-dien_trach-03): report both.",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-dien_trach-03",
@@ -6406,7 +6658,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-dien_trach-04",
@@ -6457,7 +6711,9 @@
         "DSP-20"
       ],
       "notes": "The trailing 左右昌曲 phrase has no predicate (DSP-19).",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-dien_trach-05",
@@ -6505,7 +6761,9 @@
         "DSP-20"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-dien_trach-06",
@@ -6564,7 +6822,9 @@
         "RD-06"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-dien_trach-01",
@@ -6612,7 +6872,9 @@
         "DSP-04"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-dien_trach-02",
@@ -6661,7 +6923,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-dien_trach-03",
@@ -6709,7 +6973,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-dien_trach-04",
@@ -6755,7 +7021,9 @@
       },
       "disputes": [],
       "notes": "The Liêm Trinh opening (breaks the ancestral estate) is solo-scoped.",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-dien_trach-05",
@@ -6803,7 +7071,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-dien_trach-06",
@@ -6851,7 +7121,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phuc_duc-01",
@@ -6899,7 +7171,9 @@
         "DSP-09"
       ],
       "notes": "IZQA (unregistered): Phúc Đức is weak for Tử Vi in a man's chart and temple-happy in a woman's (DSP-09).",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phuc_duc-02",
@@ -6948,7 +7222,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phuc_duc-03",
@@ -6997,7 +7273,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phuc_duc-04",
@@ -7043,7 +7321,9 @@
       },
       "disputes": [],
       "notes": "The Phá Quân entry says at ease for the same pair (tu_vi-phuc_duc-05): report both.",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phuc_duc-05",
@@ -7091,7 +7371,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phuc_duc-06",
@@ -7140,7 +7422,9 @@
         "DSP-21"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phuc_duc-07",
@@ -7188,7 +7472,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phuc_duc-08",
@@ -7236,7 +7522,9 @@
         "DSP-28"
       ],
       "notes": "晚年 is a stated life stage (old age), not \"eventually\".",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-tu_vi-phuc_duc-09",
@@ -7305,7 +7593,9 @@
       "v1ValenceDiffers": {
         "v1": "FAVOURABLE",
         "layerA": "MIXED"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-phuc_duc-01",
@@ -7350,7 +7640,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-phuc_duc-02",
@@ -7398,7 +7690,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-phuc_duc-03",
@@ -7446,7 +7740,9 @@
       },
       "disputes": [],
       "notes": "The Liêm Trinh entry says at ease without worries for the same pair (thien_phu-phuc_duc-04).",
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-phuc_duc-04",
@@ -7492,7 +7788,9 @@
       },
       "disputes": [],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-phuc_duc-05",
@@ -7555,7 +7853,9 @@
       "v1ValenceDiffers": {
         "v1": "FAVOURABLE",
         "layerA": "MIXED"
-      }
+      },
+      "scopeSex": null,
+      "scopeSexBasis": null
     },
     {
       "claimId": "CLM-CSI-v1-thien_phu-phuc_duc-06",
@@ -7601,7 +7901,12 @@
         "DSP-36"
       ],
       "notes": null,
-      "publicationRestrictionSuggested": null
+      "publicationRestrictionSuggested": null,
+      "scopeSex": null,
+      "scopeSexBasis": null
     }
+  ],
+  "revisionNotes": [
+    "Revision 2 (Worker A, 2026-10-24, after Reviewer D and SPECS revisions 3-4): sex scope (scopeSex, scopeSexBasis, and the first conditionsStated item) for the 男命 / 女命 claims; male-only scope of the J2:135 and J2:244 counter-verses in the notes; thien_phu-menh-12 restricted to L246 (the L237 prose is its own claim); later classification of thien_phu-huynh_de-02 noted."
   ]
 }
