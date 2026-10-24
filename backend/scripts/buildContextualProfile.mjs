@@ -34,7 +34,7 @@ import {
     CONTEXTUAL_BOUNDS, CONTEXTUAL_ENTRY_KEYS, CONTEXTUAL_PROFILE_ID, CONTEXTUAL_PROFILE_VERSION, CONTEXTUAL_STATUS, ENCODABLE_CLASSIFICATIONS, CLASSIFICATIONS,
     VERDICT_PROVENANCE_SOURCE, validateContextualProfile
 } from '../src/knowledge/semantics/contextualProfile.js';
-import { lintContextualProfile, researchQualifierCatalog, topicExclusionFindings } from '../src/knowledge/semantics/contextualQuality.js';
+import { lintContextualProfile, researchQualifierCatalog, sexScopesFromLines, topicExclusionFindings } from '../src/knowledge/semantics/contextualQuality.js';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const PROFILE_PATH = 'backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json';
@@ -74,6 +74,7 @@ export const QUALIFIER_FIXES = Object.freeze({
  *                          this entry's verdict is unfavourable, so a malefic cannot withhold it
  *   MALEFIC_CASE           a favourable clause whose own condition requires the malefic (e.g. 火貪, Tham Lang with Hỏa
  *                          Tinh): the malefic is the case itself, so no malefic counter-condition applies
+ *   CITED_DISPUTE          the cell's qualifier is in another clause the entry does not import; an entry dispute cites it
  *   CROSS_TEXT_DISPUTE     the cell's qualifier is stated by another text; the entry records it as a dispute citing that
  *                          clause instead of importing it (Lead ruling, CIV2)
  *   OPEN_SPEC_QUESTION     not settled by the spec; reported to the Lead as a spec defect
@@ -96,6 +97,21 @@ export const QUALIFIER_NOTES = Object.freeze({
     'CSI-v2-thien_dong-menh-28|malefic': note('NOT_FAVOURABLE', 'Unfavourable (J3:305). The J2 cell names malefics at J2:201 clause 12 and J2:211 clause 1.'),
     'CSI-v2-thien_dong-menh-29|malefic': note('CROSS_TEXT_DISPUTE', 'Favourable J3:305 (Đinh, Mệnh at Tuất); J3 states no malefic. The J2 counter-verses (J2:201 clause 12, J2:211 clause 1) are not imported (Lead ruling): an entry SOURCE_CONFLICT dispute cites them (DSP-57), so FAVOURABLE_IGNORES_MALEFIC is an explained WARNING.'),
     'CSI-v2-thien_dong-menh-32|birth_stem': note('OTHER_CLAUSE', 'J3:313 states its own reading; the J2 cell stems are J2:201 clauses 5, 10, 11 and the branch lines J2:202 to J2:207.'),
+    // SPECS revisions 3 to 5 (Reviewer D fixes, DSP-58 sex scope, the thien_phu-menh-16 split, J2:367, the menh-22 split).
+    'CSI-v1-tu_vi-phu_the-06|malefic': note('OTHER_CLAUSE', 'J2:591 (the older-wife verse, male) names no malefic; the cell malefic clause is J2:577 clause 4 (破軍同刑克 … 加羊陀火鈴亦刑).'),
+    'CSI-v2-thien_dong-dien_trach-01|brightness': note('SAME_LINE_OTHER_CLAUSE', 'J2:771 clause 3 (太陰同入廟大富) is the Thái Âm pair sub-clause; the opening 天同先少後多 states no grade.'),
+    'CSI-v2-thien_dong-menh-22|birth_stem': note('OTHER_CLAUSE', 'J2:213 (女命 verse) names no stem; the stems are on the table lines J2:201 to J2:207.'),
+    'CSI-v2-thien_dong-menh-22|malefic': note('CITED_DISPUTE', 'Female J2:213 first line. J2:211 clause 1 is male-scoped (DSP-58, not applied); J2:201 clause 12 is recorded as a SOURCE_CONFLICT entry dispute citing it (revision 5), so FAVOURABLE_IGNORES_MALEFIC is explained.'),
+    'CSI-v2-thien_dong-menh-23|birth_stem': note('OTHER_CLAUSE', 'J2:214 (女命 verse) names no stem; the stems are on the table lines J2:201 to J2:207.'),
+    'CSI-v2-thien_dong-menh-23|malefic': note('NOT_FAVOURABLE', 'Unfavourable (J2:214 淫巧容). The cell names malefics at J2:201 clause 12 and the male J2:211 clause 1.'),
+    'CSI-v2-thien_dong-menh-33|birth_stem': note('OTHER_CLAUSE', 'J2:213 (女命 verse, second line) names no stem; the stems are on the table lines J2:201 to J2:207.'),
+    'CSI-v2-thien_dong-menh-33|malefic': note('CITED_DISPUTE', 'Female J2:213 second line. J2:211 clause 1 is male-scoped (DSP-58); J2:201 clause 12 is a cited SOURCE_CONFLICT entry dispute (revision 5).'),
+    'CSI-v2-thien_phu-menh-01|birth_stem': note('SAME_LINE_OTHER_CLAUSE', 'Its J2:237 clause (會合 好詐) names no stem; the stems are J2:237 clauses 13, 15, 18 and the branch lines J2:238 to J2:242.'),
+    'CSI-v2-thien_phu-menh-02|birth_stem': note('SAME_LINE_OTHER_CLAUSE', 'Its J2:237 female clause (旺夫益子) names no stem; the stems are J2:237 clauses 13, 15, 18 and J2:238 to J2:242.'),
+    'CSI-v2-thien_phu-menh-03|birth_stem': note('SAME_LINE_OTHER_CLAUSE', 'Its J2:237 female clause (命婦) names no stem; the stems are J2:237 clauses 13, 15, 18 and J2:238 to J2:242.'),
+    'CSI-v2-thien_phu-menh-04|birth_stem': note('OTHER_CLAUSE', 'J2:249 (女命 verse) names no stem; the stems are on J2:237 and the branch lines J2:238 to J2:242.'),
+    'CSI-v2-tu_vi-menh-01|birth_stem': note('OTHER_CLAUSE', 'The Phá Quân line J2:367 names no stem; the Tử Vi stems are on the branch lines J2:128 to J2:134.'),
+    'CSI-v2-tu_vi-menh-01|malefic': note('NOT_FAVOURABLE', 'Unfavourable (一生貧士, J2:367). The cell names malefics at J2:127 clauses 7 and 14 and in the male verses J2:137 and J2:139.'),
     // V1 pilot entries, unchanged.
     'CSI-v1-thien_phu-menh-03|malefic': note('NOT_FAVOURABLE', 'Unfavourable (有始無終). The four sát of J2:237 clause 11 are candidate thien_phu-menh-12; J2:246 and J2:249 are verses of other readings.'),
     'CSI-v1-tu_vi-menh-02|malefic': note('NOT_FAVOURABLE', 'Unfavourable (不耐久, J2:128). The cell names malefics only at J2:127 clauses 7 and 14, J2:137, J2:139 and J2:142.'),
@@ -107,24 +123,21 @@ export const QUALIFIER_NOTES = Object.freeze({
 });
 
 /**
- * INTERIM (Reviewer D M1): exclusion cycles the linter proves in SPECS revision 2, reported to the Lead and pending
+ * INTERIM (Reviewer D M1), now EMPTY: SPECS revisions 3 and 4 removed all 14 cycles of revision 2, and every entry
+ * expired. It must stay empty at the PR (Lead ruling). Former use: exclusion cycles reported to the Lead and pending
  * Worker B's SPECS fix. The linter still reports each as a BLOCKER (and the report lists them); only the generator
  * lets these exact pairs through, so the committed profile stays the SPECS encoding. Any other cycle refuses, and a
  * listed pair that no longer cycles must be removed (stale entry), so the list can only shrink.
  */
-export const PENDING_EXCLUSION_CYCLES = Object.freeze([
-    'CSI-v1-thien_phu-no_boc-03|CSI-v1-thien_phu-no_boc-05', 'CSI-v1-thien_phu-no_boc-04|CSI-v1-thien_phu-no_boc-05', 'CSI-v1-thien_phu-phuc_duc-04|CSI-v1-thien_phu-phuc_duc-06',
-    'CSI-v1-tu_vi-thien_di-02|CSI-v1-tu_vi-thien_di-07', 'CSI-v1-tu_vi-thien_di-03|CSI-v1-tu_vi-thien_di-07', 'CSI-v1-tu_vi-thien_di-06|CSI-v1-tu_vi-thien_di-07',
-    'CSI-v2-thien_dong-no_boc-04|CSI-v2-thien_dong-no_boc-05', 'CSI-v2-thien_dong-no_boc-04|CSI-v2-thien_dong-no_boc-06', 'CSI-v2-thien_dong-no_boc-05|CSI-v2-thien_dong-no_boc-09',
-    'CSI-v2-thien_dong-no_boc-05|CSI-v2-thien_dong-no_boc-10', 'CSI-v2-thien_dong-no_boc-06|CSI-v2-thien_dong-no_boc-09', 'CSI-v2-thien_dong-no_boc-06|CSI-v2-thien_dong-no_boc-10',
-    'CSI-v2-thien_dong-thien_di-04|CSI-v2-thien_dong-thien_di-05', 'CSI-v2-thien_dong-thien_di-05|CSI-v2-thien_dong-thien_di-07'
-]);
+export const PENDING_EXCLUSION_CYCLES = Object.freeze([]);
 
 /**
- * INTERIM, same rule: editorial BLOCKERs of the V2 editorial (Worker A) reported to the Lead and pending A's fix,
- * keyed `${code}|${entryIds}`. The report lists them; a listed finding that is gone fails the report's cross-checks.
+ * INTERIM (Reviewer D round), now EMPTY: Worker A's editorial round 3 (160 entries) cleared every finding listed
+ * here (48 at revision 5). Former use: editorial findings keyed `${code}|${entryIds}` (EDITORIAL_TEXT_MISSING|id,
+ * EDITORIAL_EXTRA|id, editorial BLOCKERs) pending A's fix. The report fails on a listed item that is gone, so the list
+ * can only shrink, and it must stay empty at the PR (Lead ruling).
  */
-export const PENDING_EDITORIAL_FINDINGS = Object.freeze(['RAW_ID_IN_TEXT|CSI-v2-thien_dong-menh-32']);
+export const PENDING_EDITORIAL_FINDINGS = Object.freeze([]);
 
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 const lf = (text) => text.replace(/\r\n?/g, '\n');
@@ -170,7 +183,7 @@ export function strengthsOf(specs, claims = null) {
  * qualifier catalog document and the optional CLAIMS / RECLASSIFICATION documents. Returns
  * { profile, text, problems, lint, catalog, topic, stats } (plain data).
  */
-export function buildFromSpecs(specsText, { v1Specs, qualifiers, claims = null, reclassification = null, specsPath = SPECS_PATH } = {}) {
+export function buildFromSpecs(specsText, { v1Specs, qualifiers, claims = null, reclassification = null, specsPath = SPECS_PATH, sexScopes = {}, pendingCycles = PENDING_EXCLUSION_CYCLES } = {}) {
     const problems = [];
     let specs;
     try { specs = JSON.parse(specsText); } catch { return { profile: null, text: '', problems: [`${specsPath}: not valid JSON`], lint: null, catalog: null, topic: null, stats: null }; }
@@ -195,7 +208,8 @@ export function buildFromSpecs(specsText, { v1Specs, qualifiers, claims = null, 
         if (!ORIGINS.includes(c.origin)) problems.push(`${c.id}: origin must be ${ORIGINS.join('|')}`);
         else if (c.origin === 'V2_NEW') {
             if (m && m[1] !== 'v2') problems.push(`${c.id}: a V2_NEW candidate has a CSI-v2 id`);
-            if (c.v1Ref !== null) problems.push(`${c.id}: a V2_NEW candidate has v1Ref null`);
+            // A V2_NEW candidate split out of a V1 candidate (revision 3: thien_phu-menh-16) may name it as provenance.
+            if (c.v1Ref !== null && !v1.has(c.v1Ref)) problems.push(`${c.id}: a V2_NEW candidate has v1Ref null or the V1 candidate it was split from`);
         } else {
             if (m && m[1] !== 'v1') problems.push(`${c.id}: a ${c.origin} candidate keeps its CSI-v1 id`);
             const old = typeof c.v1Ref === 'string' ? v1.get(c.v1Ref) : null;
@@ -258,17 +272,17 @@ export function buildFromSpecs(specsText, { v1Specs, qualifiers, claims = null, 
     }
 
     // Quality linter on the real profile with the real research catalog.
-    const catalog = researchQualifierCatalog(qualifiers);
+    const catalog = researchQualifierCatalog(qualifiers, { sexScopes });
     if (!catalog.ok) problems.push(...catalog.errors.map((e) => `${QUALIFIERS_PATH}: ${e}`));
     const lint = v.ok && catalog.ok ? lintContextualProfile(profile, { qualifierCatalog: catalog.rows, qualifierClauses: catalog.clauses, strengths: strengthsOf(specs, claims) }) : { ok: false, errors: ['not run'], findings: [], counts: {} };
     if (!lint.ok) problems.push(...lint.errors.map((e) => `lint: ${e}`));
     const cycles = lint.findings.filter((f) => f.code === 'EXCLUSION_CYCLE_HIDES_BOTH').map((f) => f.entryIds.join('|'));
     for (const f of lint.findings) {
         if (f.severity !== 'BLOCKER') continue;
-        if (f.code === 'EXCLUSION_CYCLE_HIDES_BOTH' && PENDING_EXCLUSION_CYCLES.includes(f.entryIds.join('|'))) continue;
+        if (f.code === 'EXCLUSION_CYCLE_HIDES_BOTH' && pendingCycles.includes(f.entryIds.join('|'))) continue;
         problems.push(`lint BLOCKER ${f.code} ${f.entryIds.join(',')}`);
     }
-    for (const k of PENDING_EXCLUSION_CYCLES) if (!cycles.includes(k)) problems.push(`PENDING_EXCLUSION_CYCLES ${k}: no longer a cycle (remove it)`);
+    for (const k of pendingCycles) if (!cycles.includes(k)) problems.push(`PENDING_EXCLUSION_CYCLES ${k}: no longer a cycle (remove it)`);
     const warned = new Set(lint.findings.filter((f) => f.code === 'MISSING_QUALIFIER').map((f) => `${f.entryIds[0]}|${f.detail.qualifier}`));
     for (const k of warned) if (!QUALIFIER_NOTES[k]) problems.push(`lint MISSING_QUALIFIER ${k}: no classification in QUALIFIER_NOTES`);
     for (const k of Object.keys(QUALIFIER_NOTES)) if (!warned.has(k)) problems.push(`QUALIFIER_NOTES ${k}: no longer matches a warning (stale note)`);
@@ -284,10 +298,24 @@ export function buildFromSpecs(specsText, { v1Specs, qualifiers, claims = null, 
 /** Build the profile from the committed files under `root` and run every check. */
 export function buildContextualProfile({ root = ROOT } = {}) {
     if (!existsSync(join(root, SPECS_PATH))) return { profile: null, text: '', problems: [`${SPECS_PATH}: missing`], lint: null, catalog: null, topic: null, stats: null };
+    const qualifiers = readJson(root, QUALIFIERS_PATH);
     return buildFromSpecs(lf(readFileSync(join(root, SPECS_PATH), 'utf8')), {
-        v1Specs: readJson(root, V1_SPECS_PATH), qualifiers: readJson(root, QUALIFIERS_PATH),
+        v1Specs: readJson(root, V1_SPECS_PATH), qualifiers, sexScopes: catalogSexScopes(qualifiers, root),
         claims: readOptionalJson(root, CLAIMS_PATH), reclassification: readOptionalJson(root, RECLASSIFICATION_PATH)
     });
+}
+
+/**
+ * DSP-58: the sex scope of every catalog source line, derived from the 男命 / 女命 verse headers of each source file
+ * the qualifier catalog names (QUALIFIERS.json sourceFiles: J2, J3). A missing file gives no scope.
+ */
+export function catalogSexScopes(qualifiers, root = ROOT) {
+    const out = {};
+    for (const [key, s] of Object.entries(qualifiers?.sourceFiles || {})) {
+        if (typeof s?.path !== 'string' || !existsSync(join(root, s.path))) continue;
+        out[key] = sexScopesFromLines(lf(readFileSync(join(root, s.path), 'utf8')).split('\n'));
+    }
+    return out;
 }
 
 /** The V2 editorial file (Layer C, Worker A): the key of each entry's editorialRef. */

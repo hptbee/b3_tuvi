@@ -359,6 +359,13 @@ export function requiredPreconditions(entry) {
     return out;
 }
 
+/** The entry's sex gate: the `sex` of a native_sex leaf that is the condition root or a direct conjunct of it, else null. */
+export function nativeSexGate(entry) {
+    const items = entry?.condition?.op === 'and' ? entry.condition.items : [entry?.condition];
+    const n = items.find((x) => x && x.op === 'native_sex');
+    return n ? n.sex : null;
+}
+
 const presenceKey = (n) => `${n.target}|${n.starId}`;
 
 /**
@@ -480,7 +487,32 @@ export const RESEARCH_QUALIFIERS_NOT_MAPPED = Object.freeze(['coHost.pairs', 'ta
  * {starId, palaceRole, qualifier, source, file, line, clauseIndex} (file from the catalog's sourceFiles, or null),
  * for classifying findings and for the linter's qualifierClauses option.
  */
-export function researchQualifierCatalog(raw, { policyBlocked = 'include' } = {}) {
+/** The verse-header line of a 男命 / 女命 block ("紫微入男命吉兇訣"); any "…吉兇訣" header ends the block. */
+const SEX_HEADER = /^\S*入(男|女)命吉兇訣\s*$/u;
+const ANY_HEADER = /吉兇訣\s*$/u;
+/**
+ * Sex scope of each line of a source text (DSP-58, Lead ruling): the lines after a 男命 header (J2:135, J2:208,
+ * J2:244, ...) up to the next "吉兇訣" header are male-scoped, those after a 女命 header (J2:140, J2:212, J2:247, ...)
+ * female-scoped. Returns { [lineNumber]: 'male' | 'female' } (1-based) for the scoped lines only.
+ */
+export function sexScopesFromLines(lines) {
+    const out = {};
+    let scope = null;
+    (Array.isArray(lines) ? lines : []).forEach((text, i) => {
+        const t = typeof text === 'string' ? text.trim() : '';
+        const m = SEX_HEADER.exec(t);
+        if (m) { scope = m[1] === '男' ? 'male' : 'female'; return; }
+        if (ANY_HEADER.test(t)) { scope = null; return; }
+        if (scope) out[i + 1] = scope;
+    });
+    return out;
+}
+
+/**
+ * `sexScopes` (optional): { [source key, e.g. J2]: { [line]: 'male' | 'female' } }, from sexScopesFromLines over the
+ * catalog's source files (or passed in explicitly). Each clause then carries `sexScope` (null when unscoped).
+ */
+export function researchQualifierCatalog(raw, { policyBlocked = 'include', sexScopes = {} } = {}) {
     const snap = snapshotData(raw, { nodes: 65536, depth: 12, keys: 4096, string: 4096 });
     const fail = (errors) => deepFreeze({ ok: false, errors, rows: [], clauses: [] });
     if (!['include', 'exclude'].includes(policyBlocked)) return fail(['policyBlocked must be include or exclude']);
@@ -505,7 +537,8 @@ export function researchQualifierCatalog(raw, { policyBlocked = 'include' } = {}
             rows.set(`${r.starId}|${r.palaceId}|${qualifier}`, { starId: r.starId, palaceRole: r.palaceId, qualifier, status: 'SOURCE_STATED' });
             const clauseIndex = Number.isInteger(r.clauseIndex) ? r.clauseIndex : Number.isInteger(r.sentenceIndex) ? r.sentenceIndex : null;
             const file = isPlainRecord(doc.sourceFiles) && isPlainRecord(doc.sourceFiles[source]) && typeof doc.sourceFiles[source].path === 'string' ? doc.sourceFiles[source].path : null;
-            const c = { starId: r.starId, palaceRole: r.palaceId, qualifier, source, file, line, clauseIndex };
+            const scope = isPlainRecord(sexScopes) && isPlainRecord(sexScopes[source]) ? sexScopes[source][line] ?? sexScopes[source][String(line)] : undefined;
+            const c = { starId: r.starId, palaceRole: r.palaceId, qualifier, source, file, line, clauseIndex, sexScope: scope === 'male' || scope === 'female' ? scope : null };
             clauses.set(JSON.stringify(c), c);
         });
     }
@@ -564,7 +597,7 @@ function readClauses(raw) {
     const snap = snapshotData(raw, { nodes: 65536, depth: 3, string: 512 });
     if (!snap.ok || !Array.isArray(snap.value)) return { ok: false, clauses: [] };
     const ok = snap.value.every((c) => isPlainRecord(c) && typeof c.starId === 'string' && typeof c.palaceRole === 'string' && QUALIFIER_NAMES.includes(c.qualifier)
-        && (c.file === null || typeof c.file === 'string') && Number.isInteger(c.line));
+        && (c.file === null || typeof c.file === 'string') && Number.isInteger(c.line) && (c.sexScope === undefined || c.sexScope === null || c.sexScope === 'male' || c.sexScope === 'female'));
     return ok ? { ok: true, clauses: snap.value } : { ok: false, clauses: [] };
 }
 
@@ -813,7 +846,16 @@ export function lintContextualProfile(profile, options = {}) {
     }
 
     // Per-entry structure.
-    const stated = (e, name) => STATED.has(e.qualifiers[name].status) || catalog.rows.some((r) => r.starId === e.starId && r.palaceRole === e.palaceRole && r.qualifier === name && r.status === 'SOURCE_STATED');
+    // DSP-58: a catalog clause scoped to the other sex than the entry's native_sex gate states nothing for that entry.
+    // With clause provenance, a cell counts only through a clause of a compatible scope; without it, the cell row decides.
+    const catalogStates = (e, name) => {
+        if (!catalog.rows.some((r) => r.starId === e.starId && r.palaceRole === e.palaceRole && r.qualifier === name && r.status === 'SOURCE_STATED')) return false;
+        const cell = clauseList.clauses.filter((c) => c.starId === e.starId && c.palaceRole === e.palaceRole && c.qualifier === name);
+        if (!cell.length) return true;
+        const gate = nativeSexGate(e);
+        return cell.some((c) => !c.sexScope || !gate || c.sexScope === gate);
+    };
+    const stated = (e, name) => STATED.has(e.qualifiers[name].status) || catalogStates(e, name);
     for (const e of entries) {
         // A favourable reading whose own clause requires a malefic (a condition naming one positively, such as 火貪
         // Tham Lang with Hỏa Tinh) is the malefic case itself, not a reading that ignores one.
@@ -823,7 +865,8 @@ export function lintContextualProfile(profile, options = {}) {
             if (names === 0) {
                 // Explained (Lead ruling, CIV2): an entry-level dispute whose evidence is a locator of a catalog malefic
                 // clause of this cell records the other text's counter-condition without importing it: WARNING.
-                const maleficClauses = clauseList.clauses.filter((c) => c.starId === e.starId && c.palaceRole === e.palaceRole && c.qualifier === 'malefic');
+                const gate = nativeSexGate(e);
+                const maleficClauses = clauseList.clauses.filter((c) => c.starId === e.starId && c.palaceRole === e.palaceRole && c.qualifier === 'malefic' && (!c.sexScope || !gate || c.sexScope === gate));
                 const explainedBy = e.disputes.find((d) => EXPLAINING_DISPUTES.includes(d.code) && d.evidence.some((k) => maleficClauses.some((c) => c.file === e.locators[k]?.file && c.line === e.locators[k]?.line)));
                 if (explainedBy) add('FAVOURABLE_IGNORES_MALEFIC', [e.entryId], { malefic: e.qualifiers.malefic.status, explainedBy: explainedBy.code }, 'WARNING');
                 else add('FAVOURABLE_IGNORES_MALEFIC', [e.entryId], { malefic: e.qualifiers.malefic.status });
@@ -832,7 +875,7 @@ export function lintContextualProfile(profile, options = {}) {
         const det = determinants(e.condition, e.starId, e.palaceRole);
         if (det.length > 0 && det.some(isBrightness) && det.every(isBrightness)) add('BRIGHTNESS_ONLY_CONDITION', [e.entryId], { leaves: det.length });
         for (const r of catalog.rows) {
-            if (r.starId !== e.starId || r.palaceRole !== e.palaceRole || r.status !== 'SOURCE_STATED' || !MISSING.has(e.qualifiers[r.qualifier].status)) continue;
+            if (r.starId !== e.starId || r.palaceRole !== e.palaceRole || r.status !== 'SOURCE_STATED' || !MISSING.has(e.qualifiers[r.qualifier].status) || !catalogStates(e, r.qualifier)) continue;
             add(r.qualifier === 'tu_hoa' ? 'MISSING_TU_HOA_QUALIFIER' : 'MISSING_QUALIFIER', [e.entryId], { qualifier: r.qualifier, declared: e.qualifiers[r.qualifier].status });
         }
     }

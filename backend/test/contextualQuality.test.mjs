@@ -230,8 +230,8 @@ test('real profile lint: no BLOCKER; every MISSING_QUALIFIER classified; listed 
     // The only BLOCKERs are the interim, self-expiring exclusion cycles pending B's SPECS fix (Reviewer D M1).
     assert.deepEqual(r.findings.filter((f) => f.severity === 'BLOCKER').map((f) => [f.code, f.entryIds.join('|')]), PENDING_EXCLUSION_CYCLES.map((k) => ['EXCLUSION_CYCLE_HIDES_BOTH', k]));
     assert.deepEqual(Object.keys(r.counts).filter((k) => !['EDITORIAL_TEXT_MISSING', 'MISSING_QUALIFIER', 'FAVOURABLE_IGNORES_MALEFIC', 'EXCLUSION_CYCLE_HIDES_BOTH'].includes(k)), []);
-    // The one FAVOURABLE_IGNORES_MALEFIC is the explained cross-text case (Lead ruling): a WARNING, not a blocker.
-    assert.deepEqual(r.findings.filter((f) => f.code === 'FAVOURABLE_IGNORES_MALEFIC').map((f) => [f.entryIds[0], f.severity, f.detail.explainedBy]), [['CSI-v2-thien_dong-menh-29', 'WARNING', 'SOURCE_CONFLICT']]);
+    // The three FAVOURABLE_IGNORES_MALEFIC are explained cross-text cases (Lead ruling; menh-22/-33 cite L201 clause 12, DSP-63): WARNINGs, not blockers.
+    assert.deepEqual(r.findings.filter((f) => f.code === 'FAVOURABLE_IGNORES_MALEFIC').map((f) => [f.entryIds[0], f.severity, f.detail.explainedBy]).sort(), ['22', '29', '33'].map((n) => [`CSI-v2-thien_dong-menh-${n}`, 'WARNING', 'SOURCE_CONFLICT']));
     // Without the clause provenance the same finding cannot be explained: it blocks.
     assert.ok(lintContextualProfile(PROFILE_FILE, { qualifierCatalog: built.catalog.rows }).findings.some((f) => f.code === 'FAVOURABLE_IGNORES_MALEFIC' && f.severity === 'BLOCKER'));
     assert.equal(r.counts.EDITORIAL_TEXT_MISSING, PROFILE_FILE.entries.length, 'no editorial text supplied here');
@@ -279,13 +279,22 @@ test('co-match by exclusion: synthetic rule (a required star, or every star of a
     assert.equal(blocker(fav({ op: 'or', items: sat.slice(0, 3).map((s) => present('menh', s)) }), unf(anySat)), true);
 });
 
-test('co-match by exclusion: the 22 pairs the specs annotate NEVER_BY_EXCLUSION are non-co-matchable; no POSSIBLE pair is', () => {
+// SPECS v2 section 11.6 (DSP-60) removed the exclusion of these three V1-annotated pairs (exclusion cycles): both may MATCH
+// and are reported through declared SOURCE_CONFLICT disputes on both sides (MX-28, MX-27, Phúc Đức).
+const DSP60_UNEXCLUDED = ['CSI-v1-tu_vi-thien_di-06|CSI-v1-tu_vi-thien_di-07', 'CSI-v1-thien_phu-no_boc-04|CSI-v1-thien_phu-no_boc-05', 'CSI-v1-thien_phu-phuc_duc-04|CSI-v1-thien_phu-phuc_duc-06'];
+
+test('co-match by exclusion: the 22 pairs the V1 specs annotate NEVER_BY_EXCLUSION are non-co-matchable, except the 3 DSP-60 pairs; no POSSIBLE pair is', () => {
     const byId = new Map(PROFILE_FILE.entries.map((e) => [e.entryId, e]));
     const annotated = (kind) => SPECS.candidates.flatMap((c) => (c.conflictDisputes || []).filter((d) => d.coMatch === kind).map((d) => [c.id, d.against]));
     const never = annotated('NEVER_BY_EXCLUSION');
     assert.equal(never.length, 22);
     for (const [a, b] of never) {
         assert.ok(byId.has(a) && byId.has(b), `${a} / ${b} in the profile`);
+        if (DSP60_UNEXCLUDED.includes(`${a}|${b}`)) {
+            assert.equal(cannotCoMatch(byId.get(a), byId.get(b)), false, `${a} / ${b}: DSP-60 removed the exclusion`);
+            for (const [x, y] of [[a, b], [b, a]]) assert.ok(byId.get(x).disputes.some((d) => d.code === 'SOURCE_CONFLICT' && d.against === y), `${x} declares ${y}`);
+            continue;
+        }
         assert.equal(cannotCoMatch(byId.get(a), byId.get(b)), true, `${a} / ${b}`);
         assert.ok(excludedByExclusion(byId.get(a), byId.get(b)) || excludedByExclusion(byId.get(b), byId.get(a)), `${a} / ${b}: by exclusion`);
     }
@@ -294,7 +303,7 @@ test('co-match by exclusion: the 22 pairs the specs annotate NEVER_BY_EXCLUSION 
         assert.equal(excludedByExclusion(byId.get(a), byId.get(b)) || excludedByExclusion(byId.get(b), byId.get(a)), false, `${a} / ${b} is annotated POSSIBLE`);
     }
     // With their disputes dropped, the 22 pairs raise no CONTRADICTION_UNEXPLAINED: the disputes are no longer needed.
-    const pairKeys = new Set(never.map(([a, b]) => `${a}|${b}`));
+    const pairKeys = new Set(never.map(([a, b]) => `${a}|${b}`).filter((k) => !DSP60_UNEXCLUDED.includes(k)));
     const stripped = clone(PROFILE_FILE);
     for (const e of stripped.entries) e.disputes = e.disputes.filter((d) => !pairKeys.has(`${e.entryId}|${d.against}`) && !pairKeys.has(`${d.against}|${e.entryId}`));
     // V2 (fix DROP_NEVER_BY_EXCLUSION_DISPUTES) already dropped them: stripping removes nothing more.
@@ -548,14 +557,44 @@ test('M1 interim allowlist (Lead ruling): it lists exactly the current cycles, a
     const { buildFromSpecs, CLAIMS_PATH, QUALIFIERS_PATH, RECLASSIFICATION_PATH, SPECS_PATH, V1_SPECS_PATH } = await import('../scripts/buildContextualProfile.mjs');
     const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n?/g, '\n');
     const inputs = { v1Specs: JSON.parse(read(V1_SPECS_PATH)), qualifiers: JSON.parse(read(QUALIFIERS_PATH)), claims: JSON.parse(read(CLAIMS_PATH)), reclassification: JSON.parse(read(RECLASSIFICATION_PATH)) };
-    const specs = JSON.parse(read(SPECS_PATH));
-    assert.deepEqual(buildFromSpecs(read(SPECS_PATH), inputs).problems, []);
-    // Break one listed cycle (drop the Thiên Lương counter-condition of thien_dong-thien_di-05): its allowlist entry expires.
-    const broken = structuredClone(specs);
-    const c = broken.candidates.find((x) => x.id === 'CSI-v2-thien_dong-thien_di-05');
-    c.exclusion = null; c.entryDraft.exclusion = null;
-    const problems = buildFromSpecs(`${JSON.stringify(broken, null, 2)}\n`, inputs).problems;
-    assert.ok(problems.some((p) => /PENDING_EXCLUSION_CYCLES CSI-v2-thien_dong-thien_di-04\|CSI-v2-thien_dong-thien_di-05: no longer a cycle/.test(p)), problems.join('\n'));
+    // SPECS revisions 3 and 4 removed every cycle: the allowlist expired to empty and must stay empty (Lead ruling).
+    assert.deepEqual(PENDING_EXCLUSION_CYCLES, []);
+    const base = buildFromSpecs(read(SPECS_PATH), inputs).problems;
+    assert.ok(!base.some((p) => /EXCLUSION_CYCLE_HIDES_BOTH|PENDING_EXCLUSION_CYCLES/.test(p)), base.join('\n'));
+    // An entry for a pair that does not cycle is stale and fails the generator.
+    const stale = buildFromSpecs(read(SPECS_PATH), { ...inputs, pendingCycles: ['CSI-v2-thien_dong-thien_di-04|CSI-v2-thien_dong-thien_di-05'] }).problems;
+    assert.ok(stale.some((p) => /PENDING_EXCLUSION_CYCLES CSI-v2-thien_dong-thien_di-04\|CSI-v2-thien_dong-thien_di-05: no longer a cycle/.test(p)), stale.join('\n'));
+});
+
+test('DSP-58 sex-scoped catalog clauses: a 男命 clause is no counter-condition for a female-gated entry, and the reverse', () => {
+    const J2 = JSON.parse(readFileSync(path.join(ROOT, 'docs', 'knowledge', 'research', 'contextual-stars-v1', 'QUALIFIERS.json'), 'utf8')).sourceFiles.J2.path;
+    const lines = readFileSync(path.join(ROOT, J2), 'utf8').replace(/\r\n?/g, '\n').split('\n');
+    const scopes = D.sexScopesFromLines(lines);
+    // The header lines of B's SPECS.md §12 and their verses.
+    for (const l of [136, 137, 138, 139, 209, 210, 211, 245, 246]) assert.equal(scopes[l], 'male', `J2:${l}`);
+    for (const l of [141, 142, 213, 214, 248, 249]) assert.equal(scopes[l], 'female', `J2:${l}`);
+    for (const l of [135, 140, 143, 144, 201, 208, 212, 237, 244, 247, 250]) assert.equal(scopes[l], undefined, `J2:${l} is unscoped (prose or a header)`);
+    // The catalog clauses carry the scope.
+    const c = researchQualifierCatalog(QUALIFIERS, { sexScopes: { J2: scopes } });
+    assert.deepEqual(c.clauses.filter((x) => x.starId === 'thien_dong' && x.palaceRole === 'menh' && x.qualifier === 'malefic').map((x) => [x.line, x.sexScope]), [[201, null], [211, 'male']]);
+    // The linter: a favourable entry gated female, against a male-only malefic clause, vs a sex-neutral one.
+    const row = [{ starId: 'tu_vi', palaceRole: 'menh', qualifier: 'malefic', status: 'SOURCE_STATED' }];
+    const clause = (sexScope) => [{ starId: 'tu_vi', palaceRole: 'menh', qualifier: 'malefic', source: 'J2', file: J2, line: 137, clauseIndex: 1, sexScope }];
+    const gated = (sex) => entry('tu_vi', 'menh', 1, { valence: 'FAVOURABLE', condition: { op: 'and', items: [present('menh', 'tu_vi'), { op: 'native_sex', sex }] } });
+    const fim = (e, cl) => lint([e], { qualifierCatalog: row, qualifierClauses: cl }).findings.filter((f) => f.code === 'FAVOURABLE_IGNORES_MALEFIC').length;
+    assert.equal(fim(gated('female'), clause('male')), 0, 'a 男命 clause does not withhold a female-only reading');
+    assert.equal(fim(gated('male'), clause('female')), 0, 'and the reverse');
+    assert.equal(fim(gated('male'), clause('male')), 1, 'the same sex applies');
+    assert.equal(fim(gated('female'), clause(null)), 1, 'a sex-neutral clause applies to both');
+    assert.equal(fim(entry('tu_vi', 'menh', 1, { valence: 'FAVOURABLE' }), clause('male')), 1, 'an ungated entry keeps every clause');
+    assert.equal(fim(gated('female'), undefined), 1, 'without clause provenance the cell row decides');
+    // MISSING_QUALIFIER follows the same scope.
+    const mq = (e, cl) => lint([e], { qualifierCatalog: row, qualifierClauses: cl }).findings.filter((f) => f.code === 'MISSING_QUALIFIER').length;
+    const unf = (sex) => ({ ...gated(sex), valence: 'UNFAVOURABLE', polarity: 'TRADITIONAL_UNFAVOURABLE' });
+    assert.equal(mq(unf('female'), clause('male')), 0);
+    assert.equal(mq(unf('female'), clause(null)), 1);
+    assert.equal(D.nativeSexGate(gated('female')), 'female');
+    assert.equal(D.nativeSexGate(entry('tu_vi', 'menh', 1)), null);
 });
 
 test('M11 TOPIC_EXCLUSION_REASON: nested reasons, free text and operand names; D\'s three crafted records', () => {
