@@ -1,0 +1,634 @@
+{
+  "schema": "b3.van-xuong-editorial-proposal/1",
+  "status": "PROPOSAL_ONLY",
+  "publication": "WITHHELD",
+  "canonicalActivation": false,
+  "baseline": "17740e17732b999b3690896dc0cf03f659fee72c",
+  "original": {
+    "recordId": "supporting-stars-v1.van_xuong",
+    "starId": "van_xuong",
+    "contentDigest": "3373bf190a4ef073fd17becb41ec1dd491e7ca3e54172cc09182ee7adf8910b3",
+    "sourceRevision": "eafa0040a6a6d0e2cd1d10f2615159645dd5948b0799a6b034b3078d50a4ed5d",
+    "editorialVersion": "supporting-stars-v1.editorial.2"
+  },
+  "libraryId": "supporting-stars-v1",
+  "originalRecordIndex": 7,
+  "candidateEditorialVersion": "van-xuong-editorial-proposal-v2.1",
+  "proposedEditorial": {
+    "overviewVi": "Sách cổ ghi Văn Xương hành Kim, thuộc cả Nam đẩu và Bắc đẩu, chủ khoa cử và đứng đầu các văn tinh; mô tả sao gắn với dung mạo thanh tú và tài học đa năng. Các lời luận cát, hung dưới đây có phạm vi và điều kiện riêng của từng câu nguồn, không phải kết luận chung chỉ vì sao ở đất hãm hoặc gặp một sát tinh bất kỳ.",
+    "favourableVi": [
+      "Sách cổ chép Văn Xương chủ khoa cử và là sao đứng đầu các văn tinh. Người có sao này được mô tả mày mắt thanh tú, tướng mạo rất đẹp, khéo léo, học rộng, có nhiều tài. Gặp Thái Dương, Thiên Lương và Lộc Tồn thì giàu sang, chức vị nổi bật, danh tiếng lan xa.",
+      "Riêng câu Văn Xương đi cùng Vũ Khúc được chép là học nhiều, giỏi nhiều việc có lời chú nhắc Tứ Mộ, Mão, Dậu, Tị, Hợi ở Thân/Mệnh và việc xét tam phương. Bản chép Thanh (IZ3) ghi rõ xét Khoa, Quyền, Lộc ở tam phương; bản chép Minh bằng AI (W1_D) chỉ ghi xét tam phương. Cách ngắt câu và quan hệ giữa các điều kiện này chưa được xác minh; không lấy riêng việc hai sao đi cùng làm điều kiện đủ.",
+      "Một câu khác nói Văn Xương và Vũ Khúc ở Thân/Mệnh: bản chép Minh bằng AI (W1_D) đọc là văn võ kiêm toàn, còn bản chép Thanh (IZ3) có chữ khác. Đây là hai cách đọc còn phải đối chiếu, không dùng câu này để thay điều kiện của câu học nhiều, giỏi nhiều việc.",
+      "Cùng Tả Phù thì chức vị lên tới hàng tam đài."
+    ],
+    "unfavourableVi": [
+      "Theo sách cổ, Văn Xương ở đất hãm, đơn độc lại gặp sát tinh thì mang bệnh tật, tuy vẫn có thể kéo dài tuổi thọ. Đây là lời của nguồn truyền thống trong điều kiện ấy, không phải chẩn đoán hay dự đoán tuổi thọ cá nhân.",
+      "Xương, Khúc ở cung hãm bị sát tinh phá, gồm Kình Dương, Đà La, Không, Kiếp, thì chỉ có hư danh. Đây là câu riêng, không gộp với mệnh đề bệnh tật hoặc bôn ba.",
+      "Xương, Khúc cùng Liêm Trinh ở Tị, Hợi thì chủ hình phạt, không tốt, hay khoe khoang.",
+      "Riêng câu Xương, Khúc cùng Phá Quân ở Dần, Mão với điều kiện nguồn ghi là sát/Kình Dương xung phá được bản chép Thanh (IZ3) luận là bôn ba, vất vả, phiêu bạt. Cách nối các yếu tố sát/Kình trong cụm ấy còn cần thẩm định, không tự đặt một quy tắc và/hoặc mới. Bản chép Minh bằng AI (W1_D) cũng có ý bôn ba nhưng lời chú về chi còn một chữ chưa chắc đọc là Ngọ hay Dần; chưa xác minh ảnh gốc nên không dùng bản ấy để chốt chi. Không mở rộng câu này thành lời luận cho mọi trường hợp hãm hoặc gặp sát.",
+      "Xương, Khúc ở nơi hung địa thì lạnh lẽo cô quạnh chốn rừng suối, tức ẩn dật không được trọng dụng."
+    ],
+    "limitationsVi": [
+      "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; không thể kết luận về học vấn hay khoa danh của ai chỉ từ một sao.",
+      "Không có quy tắc an Văn Xương trong các dòng được dẫn; vai trò của sao trong Tứ Hóa thuộc phần nghiên cứu Tứ Hóa riêng, chưa ghi ở đây.",
+      "Phần hỏi đáp riêng về Văn Xương trong bản chép chưa được đưa vào hồ sơ; việc đối chiếu ảnh gốc và phạm vi các cách đọc còn cần người thẩm định."
+    ]
+  },
+  "scopes": {
+    "illness": {
+      "subject": "van_xuong",
+      "requirements": [
+        "fallen",
+        "alone",
+        "malefics"
+      ],
+      "outcome": "illness_with_lifespan_extension_qualification",
+      "evidence": [
+        "illness"
+      ]
+    },
+    "emptyFame": {
+      "subject": "chang_qu_pair",
+      "requirements": [
+        "fallen_palace",
+        "broken_by_yang_tuo_kong_jie"
+      ],
+      "outcome": "empty_fame",
+      "evidence": [
+        "empty-fame-qing",
+        "empty-fame-ming"
+      ]
+    },
+    "wandering": {
+      "subject": "chang_qu_pair",
+      "coStar": "pha_quan",
+      "qingBranches": [
+        "dan",
+        "mao"
+      ],
+      "attack": "sat_yang_xung_pha",
+      "mingBranchReading": "[午/寅?]卯",
+      "mingBranchState": "UNRESOLVED",
+      "outcome": "toil_wandering",
+      "evidence": [
+        "toil-qing",
+        "toil-ming"
+      ],
+      "attackConjunctionState": "UNRESOLVED_NO_BOOLEAN_RULE"
+    },
+    "versatility": {
+      "subject": "van_xuong",
+      "coStar": "vu_khuc",
+      "commentaryTerms": [
+        "tu_mo",
+        "mao",
+        "dau",
+        "ti",
+        "hoi",
+        "than_menh",
+        "tam_phuong"
+      ],
+      "qingAdditionalTerms": [
+        "khoa",
+        "quyen",
+        "loc"
+      ],
+      "mingAdditionalTerms": [],
+      "conjunctionState": "UNRESOLVED_NO_BOOLEAN_RULE",
+      "outcome": "learned_versatile",
+      "evidence": [
+        "versatile-qing",
+        "versatile-ming"
+      ]
+    },
+    "civilMilitary": {
+      "subject": "van_xuong",
+      "coStar": "vu_khuc",
+      "context": "than_menh",
+      "qingReading": "文正兼備",
+      "mingReading": "文武兼備",
+      "state": "TEXTUAL_VARIANT_NOT_ADJUDICATED",
+      "evidence": [
+        "civil-military-qing",
+        "civil-military-ming"
+      ]
+    },
+    "classification": {
+      "value": "cat_tinh",
+      "groupAttested": false,
+      "groupVi": null,
+      "decision": "OMIT_UNSUPPORTED_PUBLIC_GROUP_ASSERTION",
+      "notConclusion": "NOT_PROOF_GROUP_IS_FALSE",
+      "evidence": [
+        "classification-1",
+        "classification-2",
+        "classification-3",
+        "classification-4",
+        "classification-5"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "toil-qing",
+      "recordReference": "conditions[key=chang_qu_with_pha_quan_yin_mao]",
+      "source": "IZ3",
+      "startLine": 369,
+      "endLine": 369,
+      "lfSha256": "820262d3d5804e3c1dd010bc849e40c3fbc4ef48c790369a216023c568403e40",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": null,
+      "family": "QING_IZTRO",
+      "witnessKind": "pinned_transcription",
+      "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+    },
+    {
+      "id": "toil-ming",
+      "recordReference": "conditions[key=chang_qu_with_pha_quan_yin_mao]",
+      "source": "W1_D",
+      "startLine": 178,
+      "endLine": 178,
+      "lfSha256": "eaa078b42a60e459f0dc9680493ff046161ac7f7d41db609ac3bfe84eeb6997c",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "sourceId": "ziwei-quanshu-tradition",
+      "editionId": null,
+      "family": "MING_NAJ",
+      "witnessKind": "ai_transcription",
+      "fileLfSha256": "a575073c6efba8a1cabdbce1fe7fdcdd2a5ebd57288a39c380eab0a6f4317822"
+    },
+    {
+      "id": "illness",
+      "recordReference": "themes[key=fallen_alone_illness]",
+      "source": "W2",
+      "startLine": 388,
+      "endLine": 388,
+      "lfSha256": "c5f4eecec263e975b8db893a54f53bacd4219eae83ff349495be4428dcb00002",
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "family": "QING_IZTRO",
+      "witnessKind": "pinned_transcription",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "empty-fame-qing",
+      "recordReference": "conditions[key=chang_qu_fallen_with_malefics]",
+      "source": "IZ3",
+      "startLine": 364,
+      "endLine": 364,
+      "lfSha256": "33c6c23438536eea81db1187d7036230b39996d050042bf518283c6b41b4c825",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": null,
+      "family": "QING_IZTRO",
+      "witnessKind": "pinned_transcription",
+      "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+    },
+    {
+      "id": "empty-fame-ming",
+      "recordReference": "conditions[key=chang_qu_fallen_with_malefics]",
+      "source": "W1_D",
+      "startLine": 170,
+      "endLine": 170,
+      "lfSha256": "cafd5635fd59ca0fb33051e4aca7ca6217ca93086cf85f16baf9625319b45895",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "sourceId": "ziwei-quanshu-tradition",
+      "editionId": null,
+      "family": "MING_NAJ",
+      "witnessKind": "ai_transcription",
+      "fileLfSha256": "a575073c6efba8a1cabdbce1fe7fdcdd2a5ebd57288a39c380eab0a6f4317822"
+    },
+    {
+      "id": "versatile-qing",
+      "recordReference": "conditions[key=with_vu_khuc_versatile]",
+      "source": "IZ3",
+      "startLine": 350,
+      "endLine": 350,
+      "lfSha256": "c21cb386c05bc5ee7013b8674fb3945328fca17b381abd7940b1f5cacc91671d",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": null,
+      "family": "QING_IZTRO",
+      "witnessKind": "pinned_transcription",
+      "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+    },
+    {
+      "id": "versatile-ming",
+      "recordReference": "conditions[key=with_vu_khuc_versatile]",
+      "source": "W1_D",
+      "startLine": 155,
+      "endLine": 155,
+      "lfSha256": "57e942032aad6a94f01ca87b7432cf43d9dbd473ef204805a3d8262e19b09ddb",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "sourceId": "ziwei-quanshu-tradition",
+      "editionId": null,
+      "family": "MING_NAJ",
+      "witnessKind": "ai_transcription",
+      "fileLfSha256": "a575073c6efba8a1cabdbce1fe7fdcdd2a5ebd57288a39c380eab0a6f4317822"
+    },
+    {
+      "id": "civil-military-qing",
+      "recordReference": "conditions[key=with_vu_khuc_in_than_menh]",
+      "source": "IZ3",
+      "startLine": 353,
+      "endLine": 353,
+      "lfSha256": "e45e20de87facaf27253a5a71da1e5a00cb6d3cd1317a7c0bec799b7e3981086",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": null,
+      "family": "QING_IZTRO",
+      "witnessKind": "pinned_transcription",
+      "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+    },
+    {
+      "id": "civil-military-ming",
+      "recordReference": "conditions[key=with_vu_khuc_in_than_menh]",
+      "source": "W1_D",
+      "startLine": 157,
+      "endLine": 157,
+      "lfSha256": "b11881eb68f22656edc851c6cc9524a484a4bee8091dee31d80d7bd6bbf038db",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "sourceId": "ziwei-quanshu-tradition",
+      "editionId": null,
+      "family": "MING_NAJ",
+      "witnessKind": "ai_transcription",
+      "fileLfSha256": "a575073c6efba8a1cabdbce1fe7fdcdd2a5ebd57288a39c380eab0a6f4317822"
+    },
+    {
+      "id": "classification-1",
+      "recordReference": "classification.evidence",
+      "source": "IZ3",
+      "startLine": 539,
+      "endLine": 539,
+      "lfSha256": "e5cb1f06e51e9e5c4142ab829298340649b30eefa813764601c5cc7d915b3a5b",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": null,
+      "family": "QING_IZTRO",
+      "witnessKind": "pinned_transcription",
+      "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+    },
+    {
+      "id": "classification-2",
+      "recordReference": "classification.evidence",
+      "source": "W1_H",
+      "startLine": 27,
+      "endLine": 27,
+      "lfSha256": "32c4e18b90506eb35fa727ecacd21c0d913279aa761978c03d631e6cbda72905",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "sourceId": "ziwei-quanshu-tradition",
+      "editionId": null,
+      "family": "MING_NAJ",
+      "witnessKind": "ai_transcription",
+      "fileLfSha256": "846f63da34de910f719c1d3fa60c767a9bd7429d66feaec7dce9e0fc3053cd59"
+    },
+    {
+      "id": "classification-3",
+      "recordReference": "classification.evidence",
+      "source": "IZ3",
+      "startLine": 130,
+      "endLine": 130,
+      "lfSha256": "84fb0bccc8137d74190e9455f7ebfda9fc5975b53615e5a10d7b8ab2fe8294e5",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": null,
+      "family": "QING_IZTRO",
+      "witnessKind": "pinned_transcription",
+      "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+    },
+    {
+      "id": "classification-4",
+      "recordReference": "classification.evidence",
+      "source": "W2",
+      "startLine": 85,
+      "endLine": 85,
+      "lfSha256": "4179878baffb5370235a28ac595ee3ef782f59f48e05b8d5e495ab7986c3cf75",
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "family": "QING_IZTRO",
+      "witnessKind": "pinned_transcription",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "classification-5",
+      "recordReference": "classification.evidence",
+      "source": "W1_K",
+      "startLine": 142,
+      "endLine": 143,
+      "lfSha256": "8cd622a9a4516d1a14278059d9db9e67c965b5da9d6036f1c2e94da9517e70d1",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "sourceId": "ziwei-quanshu-tradition",
+      "editionId": null,
+      "family": "MING_NAJ",
+      "witnessKind": "ai_transcription",
+      "fileLfSha256": "65a8d81c26981399ea83b2b181697c6079e737b28e121dd9724739f28080567e"
+    }
+  ],
+  "filePins": {
+    "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json": "35400b8339b7b19e7a25b7888e318aed3bd6a15b788b7c8d44b32e245406f959",
+    "docs/knowledge/research/supporting-stars-v1/inputs/editorial-vi.json": "ca5a79d4ed31979ab0b0ae6198fef5a58e6ccac3df8ec7a2377cf71d2ebbb877",
+    "docs/knowledge/research/supporting-stars-v1/inputs/source-evidence.json": "bbc696b5546679f30abd7bab5ddfff6a92274316cb08cb02c1739dc065891670",
+    "docs/knowledge/releases/supporting-stars-v1/review-ledger.json": "e85ffe5bc26d1ba7ce1debdbf1f927016a30f71b6c732b2a4c955b2e3c7ba507",
+    "docs/knowledge/releases/star-library-v2/review-ledger.json": "c8d3de27b0ca0fae158578ff5aaea341ccca5a4ec7f882987602134cd833afcf",
+    "docs/knowledge/releases/authorized-reviewers.json": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
+    "backend/src/knowledge/stars/supporting-star-release.v1.json": "6dbff3324ea4f2b43c3390744e7854e4abd45f4a5cd7280487c9658ebcb4b0d5",
+    "backend/src/knowledge/stars/star-release.v2.json": "90ecbcd531c8646261ec3cb9bfea8aee25bf677d12fc08b1eda63d9324aa7996",
+    "docs/knowledge/sources.json": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671"
+  },
+  "traceability": [
+    {
+      "finding": "V-02",
+      "originalJsonPointers": [
+        "/records/7/editorial/overviewVi",
+        "/records/7/editorial/unfavourableVi"
+      ],
+      "candidateBindings": [
+        "overview:0",
+        "unfavourable:0",
+        "unfavourable:1",
+        "unfavourable:3"
+      ],
+      "scopeKeys": [
+        "illness",
+        "emptyFame",
+        "wandering"
+      ],
+      "evidenceIds": [
+        "toil-qing",
+        "toil-ming",
+        "illness",
+        "empty-fame-qing",
+        "empty-fame-ming"
+      ],
+      "disputeImpact": "PRESERVED_UNRESOLVED",
+      "digestImpact": "CANDIDATE_ONLY_CHANGES",
+      "scopeChange": "Remove generic adverse overview; retain illness, empty fame and Phá Quân toil separately. Keep pair/single-star distinctions, Qing Dần/Mão and unverified Ming branch/connective.",
+      "sourceRevisionImpact": "NO_CANONICAL_UPDATE; evidence unchanged in this proposal",
+      "humanReviewRequirement": "HUMAN_SOURCE_SCOPE_AND_VIETNAMESE_EDITORIAL_ASSESSMENT_REQUIRED; no approval granted",
+      "evidenceBindings": {
+        "toil-qing": [
+          "overview:0",
+          "unfavourable:3"
+        ],
+        "toil-ming": [
+          "overview:0",
+          "unfavourable:3"
+        ],
+        "illness": [
+          "overview:0",
+          "unfavourable:0"
+        ],
+        "empty-fame-qing": [
+          "overview:0",
+          "unfavourable:1"
+        ],
+        "empty-fame-ming": [
+          "overview:0",
+          "unfavourable:1"
+        ]
+      }
+    },
+    {
+      "finding": "V-03",
+      "originalJsonPointers": [
+        "/records/7/editorial/favourableVi"
+      ],
+      "candidateBindings": [
+        "favourable:1",
+        "favourable:2"
+      ],
+      "scopeKeys": [
+        "versatility",
+        "civilMilitary"
+      ],
+      "evidenceIds": [
+        "versatile-qing",
+        "versatile-ming",
+        "civil-military-qing",
+        "civil-military-ming"
+      ],
+      "disputeImpact": "PRESERVED_UNRESOLVED",
+      "digestImpact": "CANDIDATE_ONLY_CHANGES",
+      "scopeChange": "Restore commentary terms, Qing-only Khoa–Quyền–Lộc and unresolved conjunction. Keep the separately attested civil/military variant separate; retain W2 general versatility.",
+      "sourceRevisionImpact": "NO_CANONICAL_UPDATE; evidence unchanged in this proposal",
+      "humanReviewRequirement": "HUMAN_SOURCE_SCOPE_AND_VIETNAMESE_EDITORIAL_ASSESSMENT_REQUIRED; no approval granted",
+      "evidenceBindings": {
+        "versatile-qing": [
+          "favourable:1"
+        ],
+        "versatile-ming": [
+          "favourable:1"
+        ],
+        "civil-military-qing": [
+          "favourable:2"
+        ],
+        "civil-military-ming": [
+          "favourable:2"
+        ]
+      }
+    },
+    {
+      "finding": "V-04",
+      "originalJsonPointers": [
+        "/records/7/editorial/overviewVi",
+        "/records/7/editorial/limitationsVi/2"
+      ],
+      "candidateBindings": [
+        "overview:0",
+        "limitations:2"
+      ],
+      "scopeKeys": [
+        "classification"
+      ],
+      "evidenceIds": [
+        "classification-1",
+        "classification-2",
+        "classification-3",
+        "classification-4",
+        "classification-5"
+      ],
+      "disputeImpact": "NO_NEW_CLASSIFICATION_OR_ADJUDICATION",
+      "digestImpact": "CANDIDATE_ONLY_CHANGES",
+      "scopeChange": "Omit unsupported categorical Vietnamese grouping from overview/limitation wording. Preserve cat_tinh, groupAttested:false and groupVi:null; no claim the modern convention is false.",
+      "sourceRevisionImpact": "NO_CANONICAL_UPDATE; evidence unchanged in this proposal",
+      "humanReviewRequirement": "HUMAN_SOURCE_SCOPE_AND_VIETNAMESE_EDITORIAL_ASSESSMENT_REQUIRED; no approval granted",
+      "evidenceBindings": {
+        "classification-1": [
+          "overview:0",
+          "limitations:2"
+        ],
+        "classification-2": [
+          "overview:0",
+          "limitations:2"
+        ],
+        "classification-3": [
+          "overview:0",
+          "limitations:2"
+        ],
+        "classification-4": [
+          "overview:0",
+          "limitations:2"
+        ],
+        "classification-5": [
+          "overview:0",
+          "limitations:2"
+        ]
+      }
+    }
+  ],
+  "remainingBlockers": {
+    "V-01": "UNRESOLVED",
+    "sourceImages": "NOT_AUTHENTICATED",
+    "placementAndQA": "MISSING_EVIDENCE",
+    "brightnessBranches": "UNRESOLVED",
+    "rights": "HUMAN_CLEARANCE_REQUIRED",
+    "humanGates": "NO_APPROVAL_GRANTED",
+    "editorialPolicy": "ABSENT_FROM_MAIN_DEPENDS_ON_PR_182",
+    "ownerTerminology": "OMISSION_PROPOSED_OWNER_DECISION_REQUIRED",
+    "rightsNotes": "Availability, a software license and byte hashes do not clear underlying books, transcriptions, editions or images. Originality and attribution require authorized human assessment.",
+    "editorialQuestions": [
+      "How should the Qing/Ming commentary punctuation and conjunctions be understood?",
+      "Does an authorized Vietnamese editor accept the omission-only terminology decision?",
+      "What rights, attribution and historical-image restrictions apply before any successor activation?"
+    ]
+  },
+  "candidatePublicContent": {
+    "sections": [
+      {
+        "key": "overview",
+        "titleVi": "Tổng quan",
+        "paragraphs": [
+          "Sách cổ ghi Văn Xương hành Kim, thuộc cả Nam đẩu và Bắc đẩu, chủ khoa cử và đứng đầu các văn tinh; mô tả sao gắn với dung mạo thanh tú và tài học đa năng. Các lời luận cát, hung dưới đây có phạm vi và điều kiện riêng của từng câu nguồn, không phải kết luận chung chỉ vì sao ở đất hãm hoặc gặp một sát tinh bất kỳ."
+        ]
+      },
+      {
+        "key": "favourable",
+        "titleVi": "Ý nghĩa cát",
+        "paragraphs": [
+          "Sách cổ chép Văn Xương chủ khoa cử và là sao đứng đầu các văn tinh. Người có sao này được mô tả mày mắt thanh tú, tướng mạo rất đẹp, khéo léo, học rộng, có nhiều tài. Gặp Thái Dương, Thiên Lương và Lộc Tồn thì giàu sang, chức vị nổi bật, danh tiếng lan xa.",
+          "Riêng câu Văn Xương đi cùng Vũ Khúc được chép là học nhiều, giỏi nhiều việc có lời chú nhắc Tứ Mộ, Mão, Dậu, Tị, Hợi ở Thân/Mệnh và việc xét tam phương. Bản chép Thanh (IZ3) ghi rõ xét Khoa, Quyền, Lộc ở tam phương; bản chép Minh bằng AI (W1_D) chỉ ghi xét tam phương. Cách ngắt câu và quan hệ giữa các điều kiện này chưa được xác minh; không lấy riêng việc hai sao đi cùng làm điều kiện đủ.",
+          "Một câu khác nói Văn Xương và Vũ Khúc ở Thân/Mệnh: bản chép Minh bằng AI (W1_D) đọc là văn võ kiêm toàn, còn bản chép Thanh (IZ3) có chữ khác. Đây là hai cách đọc còn phải đối chiếu, không dùng câu này để thay điều kiện của câu học nhiều, giỏi nhiều việc.",
+          "Cùng Tả Phù thì chức vị lên tới hàng tam đài."
+        ]
+      },
+      {
+        "key": "unfavourable",
+        "titleVi": "Ý nghĩa hung",
+        "paragraphs": [
+          "Theo sách cổ, Văn Xương ở đất hãm, đơn độc lại gặp sát tinh thì mang bệnh tật, tuy vẫn có thể kéo dài tuổi thọ. Đây là lời của nguồn truyền thống trong điều kiện ấy, không phải chẩn đoán hay dự đoán tuổi thọ cá nhân.",
+          "Xương, Khúc ở cung hãm bị sát tinh phá, gồm Kình Dương, Đà La, Không, Kiếp, thì chỉ có hư danh. Đây là câu riêng, không gộp với mệnh đề bệnh tật hoặc bôn ba.",
+          "Xương, Khúc cùng Liêm Trinh ở Tị, Hợi thì chủ hình phạt, không tốt, hay khoe khoang.",
+          "Riêng câu Xương, Khúc cùng Phá Quân ở Dần, Mão với điều kiện nguồn ghi là sát/Kình Dương xung phá được bản chép Thanh (IZ3) luận là bôn ba, vất vả, phiêu bạt. Cách nối các yếu tố sát/Kình trong cụm ấy còn cần thẩm định, không tự đặt một quy tắc và/hoặc mới. Bản chép Minh bằng AI (W1_D) cũng có ý bôn ba nhưng lời chú về chi còn một chữ chưa chắc đọc là Ngọ hay Dần; chưa xác minh ảnh gốc nên không dùng bản ấy để chốt chi. Không mở rộng câu này thành lời luận cho mọi trường hợp hãm hoặc gặp sát.",
+          "Xương, Khúc ở nơi hung địa thì lạnh lẽo cô quạnh chốn rừng suối, tức ẩn dật không được trọng dụng."
+        ]
+      },
+      {
+        "key": "conditions",
+        "titleVi": "Điều kiện và tương tác",
+        "paragraphs": [
+          "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số. Về vị trí: một câu phú cho Thìn, Tị là Vượng địa của Văn Xương, Ngọ là có lợi, Mão, Dậu là không ưa, và sao không lợi cho người mệnh Hỏa (nạp âm). Bảng độ sáng ở phần phú, đời Thanh và đời Minh như nhau, ghi Miếu ở Tị, Dậu, Sửu, đắc địa ở Thân, Tí, Thìn, hãm ở Dần, Ngọ, Tuất. Xương, Khúc ở Tị, Hợi thì không quý cũng rất giàu. Xương, Khúc ở Sửu, Mùi với người sinh giờ Mão, Dậu thì được gần thiên nhan, nhưng chỉ khi ở Mệnh và có hóa cát. Văn Xương ở đất hãm thì trước khó sau dễ.",
+          "Về sao đi cùng: gặp Kình Dương, Hỏa Tinh, Linh Tinh thì thành người sống bằng nghề, kỹ năng; Xương, Khúc và Tả, Hữu gặp Kình, Đà thì có nốt ruồi lạ. Văn Xương ở Vượng địa thì có nốt ruồi kín, hãm thì có vết, sẹo. Xương, Khúc gặp Lộc Tồn thì đặc biệt tốt.",
+          "Về thế giáp: Xương, Khúc giáp Mệnh là cách rất quý, không quý cũng giàu, ví dụ Mệnh ở Sửu, Xương ở Dần, Khúc ở Tí; nhưng chỉ luận như vậy khi có nhiều cát tinh."
+        ]
+      },
+      {
+        "key": "disputes",
+        "titleVi": "Khác biệt nguồn",
+        "paragraphs": [
+          "Các nguồn ghi khác nhau về cung tốt và cung xấu của Văn Xương: một câu phú cho Thìn, Tị là Vượng địa, Ngọ có lợi, Mão, Dậu không ưa; các bảng độ sáng lại xếp Ngọ vào đất hãm; còn một bản khác kèm điều kiện Thiên can. Chưa có phán quyết."
+        ]
+      },
+      {
+        "key": "limitations",
+        "titleVi": "Giới hạn",
+        "paragraphs": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; không thể kết luận về học vấn hay khoa danh của ai chỉ từ một sao.",
+          "Không có quy tắc an Văn Xương trong các dòng được dẫn; vai trò của sao trong Tứ Hóa thuộc phần nghiên cứu Tứ Hóa riêng, chưa ghi ở đây.",
+          "Phần hỏi đáp riêng về Văn Xương trong bản chép chưa được đưa vào hồ sơ; việc đối chiếu ảnh gốc và phạm vi các cách đọc còn cần người thẩm định."
+        ]
+      }
+    ],
+    "facts": {
+      "classification": {
+        "value": "cat_tinh",
+        "groupVi": null,
+        "disputed": false
+      },
+      "aliases": [],
+      "attributes": {
+        "element": {
+          "valuesVi": [
+            "Kim"
+          ],
+          "disputed": false
+        },
+        "dipper": {
+          "value": "nam_bac_dau",
+          "disputed": false
+        }
+      },
+      "themes": [
+        {
+          "key": "head_of_literary_stars_exams",
+          "labelVi": "Chủ khoa cử, đứng đầu văn tinh",
+          "polarity": "favourable",
+          "conditional": false,
+          "disputed": false
+        },
+        {
+          "key": "refined_handsome_appearance",
+          "labelVi": "Mày mắt thanh tú, tướng đẹp",
+          "polarity": "favourable",
+          "conditional": false,
+          "disputed": false
+        },
+        {
+          "key": "clever_versatile",
+          "labelVi": "Khéo léo, học rộng, đa tài",
+          "polarity": "favourable",
+          "conditional": false,
+          "disputed": false
+        },
+        {
+          "key": "wealth_fame_with_yang_liang_lu",
+          "labelVi": "Gặp Dương Lương Lộc, giàu sang hiển danh",
+          "polarity": "favourable",
+          "conditional": true,
+          "disputed": false
+        },
+        {
+          "key": "fallen_hard_then_easy",
+          "labelVi": "Đất hãm, trước khó sau dễ",
+          "polarity": "neutral",
+          "conditional": true,
+          "disputed": true
+        },
+        {
+          "key": "craftsman_with_malefics",
+          "labelVi": "Gặp Kình Hỏa Linh, sống bằng nghề",
+          "polarity": "neutral",
+          "conditional": true,
+          "disputed": false
+        },
+        {
+          "key": "fallen_alone_illness",
+          "labelVi": "Hãm, đơn độc gặp sát, mang bệnh",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "disputed": true
+        },
+        {
+          "key": "marks_by_brightness",
+          "labelVi": "Vượng có nốt ruồi kín, hãm có vết sẹo",
+          "polarity": "neutral",
+          "conditional": true,
+          "disputed": true
+        }
+      ]
+    }
+  },
+  "candidateContentDigest": "8fa5e7dbcb34805ba4383975f39ece601c6fba81b6db4c7d4514c8ad27d52349"
+}
