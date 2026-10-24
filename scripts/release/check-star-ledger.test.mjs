@@ -156,6 +156,14 @@ test('AI ledger: valid appended decisions pass; removing or rewriting a decision
     assert.match(refused(aiFixtureTexts(SUP, SPACKET, { edit: ({ review }) => { review('da_la', { edit: (r) => { r.dimensions.source_fidelity = { verdict: 'FAIL', findings: [] }; } }); } })), /AI_DIMENSION_FAILED/, 'an approval with a failed dimension');
     const rejection = aiFixtureTexts(SUP, SPACKET, { edit: ({ review }) => { review('da_la', { decision: 'rejected', edit: (r) => { r.dimensions.polarity_preservation = { verdict: 'FAIL', findings: [{ severity: 'HIGH', text: 'Softened.' }] }; } }); } });
     assert.deepEqual(compareAiLedgers(empty.aiLedger, rejection.aiLedger, SUP_AI, ctxFor(rejection)), [], 'a valid rejection may be appended');
+    // A per-record revision changed the digest in the same change: the rejection of its base digest is accepted only
+    // when that digest is in the verified revision chain (`superseded`); an approval binds only the effective digest.
+    const daLa = JSON.parse(SPACKET).records.find((r) => r.starId === 'da_la').contentDigest;
+    const revised = (texts) => ({ ...ctxFor(texts), records: new Map([...ctxFor(texts).records, ['da_la', 'e'.repeat(64)]]) });
+    assert.match(compareAiLedgers(empty.aiLedger, rejection.aiLedger, SUP_AI, revised(rejection)).join('\n'), /da_la\.aiVerification\[0\]: appended decision refused \(AI_DIGEST_MISMATCH\)/);
+    assert.deepEqual(compareAiLedgers(empty.aiLedger, rejection.aiLedger, SUP_AI, { ...revised(rejection), superseded: new Map([['da_la', new Set([daLa])]]) }), [], 'the rejection that motivated the revision');
+    assert.match(compareAiLedgers(empty.aiLedger, rejection.aiLedger, SUP_AI, { ...revised(rejection), superseded: new Map([['loc_ton', new Set([daLa])]]) }).join('\n'), /AI_DIGEST_MISMATCH/, 'another record\'s chain does not count');
+    assert.match(compareAiLedgers(empty.aiLedger, one.aiLedger, SUP_AI, { ...revised(one), superseded: new Map([['da_la', new Set([daLa])]]) }).join('\n'), /da_la\.aiVerification\[0\]: appended decision refused \(AI_DIGEST_MISMATCH\)/, 'an approval of a superseded digest is refused');
     // Appended after an existing decision: it must be later.
     const second = aiFixtureTexts(SUP, SPACKET, { edit: ({ review }) => { review('da_la'); review('da_la', { reviewedAt: '2026-05-01T00:00:00Z', digest: JSON.parse(SPACKET).records.find((r) => r.starId === 'da_la').contentDigest }); } });
     assert.match(compareAiLedgers(editLedger(second.aiLedger, (l, e) => { e('da_la').aiVerification.pop(); }), second.aiLedger, SUP_AI, ctxFor(second)).join('\n'), /aiVerification\[1\]: appended decision refused \(AI_DECISION_ORDER_INVALID\)/);
