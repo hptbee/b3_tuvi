@@ -62,7 +62,9 @@ test('prepare: writes only the local bundle, with exact content, digest, cited s
     assert.equal(written, `${OUTPUT_DIRECTORY}/main/tu_vi.json`);
     assert.deepEqual(tree(tmp), before, 'nothing outside .b3/ai-review is written');
     const bundle = JSON.parse(read(written));
-    const record = JSON.parse(read(PATHS.packet)).records.find((r) => r.starId === 'tu_vi');
+    // The bundle carries the EFFECTIVE record (the committed tu_vi.r1 applies in the copy).
+    const record = JSON.parse(readLibraryInputs(LIBRARIES.starLibraryV2, tmp).packet).records.find((r) => r.starId === 'tu_vi');
+    assert.equal(record.editorialVersion, 'skv2-editorial-3+tu_vi.r1');
     assert.equal(bundle.schema, 'b3.ai-review-bundle/1');
     assert.equal(bundle.policy, 'b3-release-policy/3');
     assert.deepEqual(bundle.publicContent, record.publicContent);
@@ -215,7 +217,10 @@ test('per-record revision: prepare bundles the EFFECTIVE content; record validat
     assert.equal(bundle.reportTemplate.reviewedDigest, effective.contentDigest);
     assert.match(JSON.stringify(bundle.publicContent), /TEST FIXTURE: đoạn tóm tắt thay thế/);
     // record validates against the revised digest, and refuses while the ledger is not synced.
-    const report = completed(bundle, (r) => { r.reviewedAt = '2026-10-24T17:55:00Z'; });
+    // Later than every committed decision of tu_vi (the second recorded rejection is dated 2026-10-24T18:20:25Z).
+    const latest = JSON.parse(synced).entries.find((e) => e.starId === 'tu_vi').aiVerification.at(-1).reviewedAt;
+    const report = completed(bundle, (r) => { r.reviewedAt = '2026-10-24T18:30:00Z'; });
+    assert(Date.parse(report.reviewedAt) > Date.parse(latest));
     const file = writeReport(tmp, 'revised.json', report);
     put(PATHS.aiLedger, oldLedger);
     assert.throws(() => runRecord(['--library', 'main', file], { root: tmp, now: NOW + 30 * 86400000 }), /AI ledger refused: .*out of sync/);
@@ -223,7 +228,8 @@ test('per-record revision: prepare bundles the EFFECTIVE content; record validat
     assert.equal(runRecord(['--library', 'main', file], { root: tmp, now: NOW + 30 * 86400000 }).status, 'recorded');
     const entry = JSON.parse(read(PATHS.aiLedger)).entries.find((e) => e.starId === 'tu_vi');
     assert.equal(entry.contentDigest, effective.contentDigest);
-    assert.deepEqual(entry.aiVerification.map((d) => d.decision), ['rejected', 'approved'], 'the rejection of the old digest stays as history');
+    assert.deepEqual(entry.aiVerification.map((d) => d.decision), [...JSON.parse(oldLedger).entries.find((e) => e.starId === 'tu_vi').aiVerification.map((d) => d.decision), 'approved'],
+        'the rejections of earlier digests stay as history');
 });
 
 test('record: refuses every invalid report and writes nothing', (t) => {
@@ -295,7 +301,7 @@ test('record: refuses every invalid report and writes nothing', (t) => {
     fs.cpSync(libDir, moved, { recursive: true });
     fs.rmSync(libDir, { recursive: true, force: true });
     fs.symlinkSync(moved, libDir, process.platform === 'win32' ? 'junction' : 'dir');
-    assert.throws(() => runRecord(['--library', 'main', good], { root: tmp, now: NOW }), /AI ledger refused/);
+    assert.throws(() => runRecord(['--library', 'main', good], { root: tmp, now: NOW }), /Refusing symlinked path docs.knowledge.releases.star-library-v2/, "the symlinked release directory is refused before anything is read through it");
     assert.equal(lf(fs.readFileSync(path.join(moved, 'ai-release-ledger.json'), 'utf8')), ledgerText, 'the symlink target is untouched');
     fs.unlinkSync(libDir);
     fs.cpSync(moved, libDir, { recursive: true });

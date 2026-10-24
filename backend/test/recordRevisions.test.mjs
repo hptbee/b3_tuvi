@@ -1,7 +1,8 @@
 // Per-record editorial revisions (backend/src/knowledge/stars/recordRevisions.js; docs/tuvi/RELEASE_GOVERNANCE_V2.md,
 // "Per-record editorial revisions") and their wiring into the build. Every revision below is a SYNTHETIC TEST FIXTURE
-// (placeholder Vietnamese, fixture author), in memory or in a temporary copy; no revision file is committed
-// (docs/knowledge/releases/<libraryId>/revisions/ is absent) and none is ever written to the repository. The motivating report is the committed review report of tu_vi at its current digest.
+// (placeholder Vietnamese, fixture author), applied to the RAW frozen packet in memory or in a temporary copy that is
+// built without the committed revisions; nothing is ever written to the repository. The committed state itself (the
+// real tu_vi.r1 in REVISIONS-1.json and its two recorded rejections) is pinned by the first test. The motivating report is the committed review report of tu_vi at its current digest.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -40,14 +41,37 @@ function revision({ id = 'tu_vi.r1', base = baseOf(TU_VI), patch, edit } = {}) {
 }
 const apply = (revisions, opts = {}) => applyRecordRevisions(RAW, [file(revisions)], { reports, starIds: MAIN.starIds, ...opts });
 
-test('fixture premises: the committed review report of tu_vi exists; no revision file is committed', () => {
+test('committed state: REVISIONS-1.json carries tu_vi.r1; tu_vi has two recorded rejections and every star is withheld', () => {
+    // Fixture premise: the review report of tu_vi at the RAW digest is committed (it motivated tu_vi.r1).
     assert.equal(typeof reports[REPORT], 'string', REPORT);
     assert.equal(JSON.parse(reports[REPORT]).decision, 'rejected');
     assert.equal(MAIN.revisionsDir, 'docs/knowledge/releases/star-library-v2/revisions');
     assert.equal(LIBRARIES.supportingStarsV1.revisionsDir, 'docs/knowledge/releases/supporting-stars-v1/revisions', 'same convention');
-    assert.deepEqual(committed.revisions, {}, 'no file means no revision');
+    // The committed revision: exactly REVISIONS-1.json with tu_vi.r1, based on the raw record and motivated by REPORT.
+    assert.deepEqual(Object.keys(committed.revisions), [`${MAIN.revisionsDir}/REVISIONS-1.json`]);
+    const [r1] = JSON.parse(committed.revisions[`${MAIN.revisionsDir}/REVISIONS-1.json`]).revisions;
+    assert.equal(JSON.parse(committed.revisions[`${MAIN.revisionsDir}/REVISIONS-1.json`]).revisions.length, 1);
+    assert.equal(r1.revisionId, 'tu_vi.r1');
+    assert.deepEqual(r1.base, baseOf(TU_VI));
+    assert.deepEqual(r1.motivatedBy, { reportPath: REPORT, reviewedDigest: TU_VI.contentDigest, decision: 'rejected' });
     assert.equal(committed.revisionProblem, null);
-    assert.equal(committed.packet, RAW, 'no revision: the effective packet is the committed one');
+    // The effective packet: only tu_vi differs from the raw packet.
+    const effective = JSON.parse(committed.packet);
+    const revised = effective.records.find((r) => r.starId === 'tu_vi');
+    assert.equal(revised.editorialVersion, 'skv2-editorial-3+tu_vi.r1');
+    assert.notEqual(revised.contentDigest, TU_VI.contentDigest);
+    for (const r of packet.records.filter((x) => x.starId !== 'tu_vi')) assert.equal(canonicalJson(effective.records.find((x) => x.starId === r.starId)), canonicalJson(r), r.starId);
+    // The ledger: tu_vi at the revised identity, two rejections (raw digest, then r1 digest); no approval anywhere.
+    const ledger = JSON.parse(committed.aiLedger);
+    const entry = ledger.entries.find((e) => e.starId === 'tu_vi');
+    assert.equal(entry.contentDigest, revised.contentDigest);
+    assert.deepEqual(entry.aiVerification.map((d) => [d.decision, d.reviewedDigest]), [['rejected', TU_VI.contentDigest], ['rejected', revised.contentDigest]]);
+    assert.deepEqual(ledger.entries.filter((e) => e.starId !== 'tu_vi').flatMap((e) => e.aiVerification), []);
+    // Every star withheld; tu_vi by its rejection at the current digest.
+    const { evaluation, artifact } = deriveRelease(MAIN, committed);
+    assert.deepEqual(evaluation.eligibleStarIds, []);
+    assert.deepEqual(evaluation.records.find((r) => r.starId === 'tu_vi').reasons, [REASONS.AI_REJECTED]);
+    assert.deepEqual(artifact.stars.map((s) => s.publication), MAIN.starIds.map(() => 'withheld'));
 });
 
 test('identity without revisions; one revision changes only its record', () => {
@@ -180,7 +204,12 @@ test('CLI (temporary copy): r1 makes the artifact and the ledger stale; --sync-l
     for (const [rel, text] of Object.entries(reports)) put(rel, text);
     const script = path.join(REPO_ROOT, 'backend/scripts/buildStarRelease.mjs');
     const run = (...args) => spawnSync(process.execPath, [script, ...args], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
+    // Premise built in the copy: no committed revision is copied, so the raw packet applies; --sync-ledger resets the
+    // ledger identity of tu_vi to the raw record (its decisions stay as history).
+    assert.equal(fs.existsSync(path.join(tmp, MAIN.revisionsDir)), false);
     put(`${MAIN.revisionsDir}/REVISIONS-1.json`, file([]));
+    assert.equal(run('--sync-ledger').status, 0);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(tmp, PATHS.aiLedger), 'utf8')).entries.find((e) => e.starId === 'tu_vi').contentDigest, TU_VI.contentDigest);
     assert.equal(run('--write').status, 0);
     assert.equal(run('--check').status, 0);
     put(`${MAIN.revisionsDir}/REVISIONS-1.json`, file([revision()]));
