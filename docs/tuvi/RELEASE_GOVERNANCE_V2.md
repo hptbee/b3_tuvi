@@ -18,15 +18,20 @@
 **What changed in code.**
 
 - **Policy id.** It is now `b3-release-policy/3`, and the runtimes accept only that. The release criteria (section 2: integrity, regression validation and AI editorial verification) are unchanged.
-- **Registry.** The registry is now `b3.ai-reviewers/2` (section 9.2). A profile records its `tier` and a truthful `registration`, in one of two forms:
-  - An **owner record**, `{ basis: OWNER_RECORD, addedBy, registeredAt }`. It is authorized only when `addedBy` is the bootstrap owner or an authorized human product owner at `registeredAt`.
-  - A **delegated registration**, `{ basis: OWNER_DELEGATION, decisionId, registeredBy: { kind: "ai-agent", agent, model }, registeredAt }`. It is authorized only when all of the following hold:
-    - `decisionId` is a delegation recorded in code (`RECORDED_DELEGATIONS` in `aiReleasePolicy.js`; today only `OD-P2-02`, effective from 2026-10-24T00:00:00Z);
-    - `registeredAt` is on or after that date and not in the future;
-    - the profile's provider and model, and the registering agent's model, are on that delegation's allowlist (`anthropic`; `claude-opus-5-5`, `claude-fable-5-1`, `claude-sonnet-5-5`);
-    - `registeredBy.kind` is `ai-agent`.
-  - A delegated registration never names a human: it has no `addedBy`, and its agent may not be a human id or login.
-  - The allowlist is the compensating control for a registration made without an owner act. Changing it is a code change under CODEOWNERS.
+- **Registry.** The registry is now `b3.ai-reviewers/2` (section 9.2).
+  - **One model policy for every profile.** `REVIEWER_MODEL_POLICY` in `aiReleasePolicy.js` applies whatever the registration basis. The provider must be `anthropic`, and each tier is bound to its models:
+    - tier `default`: `claude-opus-5-5` or `claude-sonnet-5-5`;
+    - tier `escalation`: `claude-fable-5-1`.
+  - **Anything else is not authorized.** That covers any other provider, model or tier pairing, including Fable as `default`, which would otherwise skip `escalationReason`. It also covers a `kind` other than `ai`.
+  - **Truthful registration.** A profile records its `tier` and a truthful `registration`, in one of two forms:
+    - An **owner record**, `{ basis: OWNER_RECORD, addedBy, registeredAt }`. It is authorized only when `addedBy` is the bootstrap owner or an authorized human product owner at `registeredAt`.
+    - A **delegated registration**, `{ basis: OWNER_DELEGATION, decisionId, registeredBy: { kind: "ai-agent", agent, model }, registeredAt }`. It is authorized only when all of the following hold:
+      - `decisionId` is a delegation recorded in code (`RECORDED_DELEGATIONS` in `aiReleasePolicy.js`; today only `OD-P2-02`, effective from 2026-10-24T00:00:00Z);
+      - `registeredAt` is on or after that date and not in the future;
+      - the profile's provider and model, and the registering agent's model, are within `REVIEWER_MODEL_POLICY`, which the delegation references (`anthropic`; `claude-opus-5-5`, `claude-fable-5-1`, `claude-sonnet-5-5`, each on its own tier);
+      - `registeredBy.kind` is `ai-agent`.
+  - A delegated registration never names a human: it has no `addedBy`. Its agent is a lower-case slug (`^[a-z0-9][a-z0-9-]{2,63}$`, e.g. `claude-code`), and no hyphen-delimited part of it may be a human login, a reviewer id or the bootstrap owner.
+  - The delegation references the same `REVIEWER_MODEL_POLICY`. That policy is the compensating control for a registration made without an owner act. Changing it is a code change under CODEOWNERS.
 - **Escalation.** A review by an `escalation`-tier profile must state `escalationReason` in its report (`AI_ESCALATION_REASON_MISSING` otherwise). A placeholder is refused.
 - **Check.** `check-star-ledger.mjs` keeps every base-anchored rule (section 7). It also:
   - allows the registry schema change `/1 -> /2` only from an empty base registry;
@@ -51,10 +56,13 @@
 
 **Residual risk (stated plainly).** Repository checks cannot stop malicious direct commits to an unprotected `main`, and they are not equivalent to enforced branch protection.
 
-- **What a pusher can do.** Without protection on `main`, anyone with push access can commit a delegated profile and then, in a later commit, a forged report and decision.
+- **What a pusher can do.** Without protection on `main`, anyone with push access can make any of these forgeries:
+  - **The cheapest: a one-commit status record.** Setting `sourceAuthentication: AUTHENTICATED` with `recordedBy: "hptbee"`, a basis and a timestamp passes every check, and it removes the public "unverified" disclosure from every released entry of that record.
+  - **A one-commit owner-record profile.** A forged `OWNER_RECORD` profile (`addedBy: "hptbee"`) is indistinguishable from a real one; the model policy only limits which models it can name.
+  - **A two-commit forgery.** A delegated or owner-record profile, then in a later commit a forged report and decision, releases a record.
 - **What the checks catch.** `check-star-ledger` catches a forgery made in one change, malformed records, a registration outside the delegation's allowlist, rewritten history and orphan reports. It cannot catch a deliberate two-commit forgery, and CI runs after the commit lands.
 - **What stays a claim.** Model provenance remains a claim. So do `addedBy`, `registeredBy`, `recordedBy` and `provenanceEvidence` (section 7).
-- **The main tripwire.** It is the build's `WARNING … is RELEASED` line, printed for every released record. A branch ruleset (pull request required, Code Owner review, `ci-gate`, dismiss stale approvals, most-recent-push approval, no bypass) remains strongly recommended. It is no longer a precondition (OD-P2-01).
+- **The main tripwire.** It is the build's `WARNING … is RELEASED` line, printed for every released record. It appears only in CI and local build logs: nobody is notified, and a status record that removes the disclosure prints no warning at all. A branch ruleset (pull request required, Code Owner review, `ci-gate`, dismiss stale approvals, most-recent-push approval, no bypass) remains strongly recommended. It is no longer a precondition (OD-P2-01).
 
 **Revision 2 policy id:** `b3-release-policy/2` (superseded by revision 3 above).
 
@@ -130,7 +138,7 @@ Each ledger entry carries two statuses. Both start as `UNRESOLVED`.
 | `docs/knowledge/releases/<libraryId>/ai-reviews/<starId>-<digest12>.json` | `b3.ai-review-report/1` | The reviewer's full report: dimensions, verdicts and findings. Immutable once committed. |
 | `docs/knowledge/releases/<libraryId>/review-ledger.json` | `b3.star-release-ledger/1` | The legacy human ledger. It is kept, still append-only, and no longer consulted. |
 
-The release artifacts (`backend/src/knowledge/stars/*.json`) record `policy: "b3-release-policy/2"`. A released star also carries `provenance`.
+The release artifacts (`backend/src/knowledge/stars/*.json` and `backend/src/knowledge/contextualRelease/contextual-release.v1.json`) record `policy: "b3-release-policy/3"`. A released star also carries `provenance`.
 
 ## 6. Workflow
 
@@ -185,7 +193,7 @@ This section fixes the exact shapes the code enforces. Sections 1 to 7 remain th
 | --- | --- |
 | Evaluator (pure, takes file texts) | `backend/src/knowledge/stars/aiReleasePolicy.js`. It reuses the V1 evaluator's packet reading and digest re-derivation (`readPacket`, `recordProblem`) and the human reviewer file and chain (`readReviewers`) of `starReleaseGates.js`. Its only semantics import is the pure text helper `personalPredictionHits` of `contextualQuality.js` (stars to semantics, one way). |
 | Build | `backend/scripts/buildStarRelease.mjs`: report, `--write`, `--check`, `--sync-ledger`. The report line of each record also shows the internal rights status, and `--write` and `--check` warn about every released record. |
-| Runtime | `starReleaseV2.js`, `supportingStarRelease.js`: accept only `b3.star-release/2` with `policy: "b3-release-policy/2"`. They never import the evaluator, the V1 gates or anything under `semantics/`, which an import-trace test proves (`backend/test/aiReleasePolicy.test.mjs`). |
+| Runtime | `starReleaseV2.js`, `supportingStarRelease.js`: accept only `b3.star-release/2` with `policy: "b3-release-policy/3"` (exact top-level keys; the contextual runtime likewise accepts only `b3-release-policy/3`). They never import the evaluator, the V1 gates or anything under `semantics/`, which an import-trace test proves (`backend/test/aiReleasePolicy.test.mjs`). |
 | Tools | `scripts/release/prepare-ai-review.mjs`, `scripts/release/record-ai-review.mjs` (section 6). |
 | Append-only check | `scripts/release/check-star-ledger.mjs` (section 7), run in the CI research job with `scripts/release/ai-review-tools.test.mjs`. |
 
@@ -201,6 +209,7 @@ Unknown keys, duplicate JSON keys and wrong types are malformed everywhere. Time
   - **Profile keys.** Each profile has exactly `profileId` (`[a-z0-9][a-z0-9._-]{2,63}`, never the bootstrap owner or a human reviewer id or login), `kind`, `provider`, `model`, `rubricVersion`, `roles` (non-empty, unique), `tier` (`default` or `escalation`) and `registration`.
   - **Owner record.** `{ basis: "OWNER_RECORD", addedBy, registeredAt }`. It counts when `addedBy` is the bootstrap owner `hptbee` or the login of an authorized human `product_owner` of `authorized-reviewers.json` at `registeredAt`.
   - **Delegated registration.** `{ basis: "OWNER_DELEGATION", decisionId, registeredBy: { kind, agent, model }, registeredAt }`, with no `addedBy`. It counts under the rules of "Revision 3".
+  - **Model policy.** On every basis the profile's `kind` is `ai` and its provider, model and tier pairing are within `REVIEWER_MODEL_POLICY` (default: `claude-opus-5-5`, `claude-sonnet-5-5`; escalation: `claude-fable-5-1`; provider `anthropic`). A delegated registration's `registeredBy.agent` is a lower-case slug with no human login, id or owner as a hyphen-delimited part.
   - **Not authorized.** A well-formed profile that is not authorized is read, but every decision by it is withheld (`AI_PROFILE_NOT_AUTHORIZED`). A profile added in a change while not authorized fails the check.
 - **`<libraryId>/ai-release-ledger.json`** `{ schema: "b3.ai-release-ledger/1", libraryId, policy?, entries: [...] }`, one entry per record with exactly `recordId`, `starId`, `contentDigest`, `sourceRevision`, `editorialVersion`, `aiVerification`, `sourceAuthentication` and `rights`.
   - A decision has exactly `decision` (`approved` or `rejected`), `profileId`, `model`, `rubricVersion`, `reviewedAt`, `reviewedDigest`, `reportPath`, `reportSha256` and `dimensions` (the seven rubric keys, each `PASS`, `FAIL` or `NOT_APPLICABLE`), plus an optional `note` of up to 2000 characters. Decisions are in strictly increasing `reviewedAt` order.
@@ -210,7 +219,7 @@ Unknown keys, duplicate JSON keys and wrong types are malformed everywhere. Time
   - `unresolved` is exactly `{ sourceAuthentication: "UNRESOLVED", rights: "UNRESOLVED" }`.
   - `reportSha256` is the sha256 of the report text with CRLF normalised to LF. Every report field must equal the decision, including each dimension's verdict.
   - There is one report per record and digest, so a digest is reviewed once; a re-review needs changed content and therefore a new digest. The evaluator enforces this too (`AI_DUPLICATE_REVIEW`).
-- **Artifacts** `{ schema: "b3.star-release/2", policy: "b3-release-policy/2", libraryId, contentVersion, derivedFrom, stars }`.
+- **Artifacts** `{ schema: "b3.star-release/2", policy: "b3-release-policy/3", libraryId, contentVersion, derivedFrom, stars }`.
   - `derivedFrom` holds `packetSha256`, `aiLedgerSha256`, `aiReviewersSha256` and `reviewersSha256` (sha256 of each LF text), plus `reportsSha256`. That last one is the sha256 of the concatenation, in path order, of `<path>\n<sha256 of the LF report text>\n` for every report of the library.
   - The runtimes accept exactly these six top-level keys and nothing else.
   - A withheld star is `{ starId, publication: "withheld" }`. A released star is `{ starId, publication: "released", contentDigest, publicContent, provenance }`, where `provenance` is `{ sourceAuthentication: "unverified", noteVi: "<the section 4 sentence>" }` or `{ sourceAuthentication: "authenticated" }`.

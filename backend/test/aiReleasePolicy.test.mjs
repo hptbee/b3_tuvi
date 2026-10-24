@@ -10,13 +10,14 @@ import { fileURLToPath } from 'node:url';
 import { STAR_IDS, PROVENANCE_NOTE_VI, buildPublicContent, contentDigestOf } from '../src/knowledge/stars/starContent.js';
 import { SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
 import {
-    AI_RUBRIC_VERSION, DIMENSIONS, REASONS, RECORDED_DELEGATIONS, RELEASE_POLICY, aiReportPath, readAiReviewers, registrationProblem, decisionFromReport, decisionProblem, isOwnerAt, mainAiReleaseEvaluator, readReport,
+    AI_RUBRIC_VERSION, DIMENSIONS, REASONS, RECORDED_DELEGATIONS, RELEASE_POLICY, REVIEWER_MODEL_POLICY, aiReportPath, readAiReviewers, registrationProblem, decisionFromReport, decisionProblem, isOwnerAt, mainAiReleaseEvaluator, readReport,
     readerAddressedTriple, regressionReasons, releasePredictionFindings, reportSha256Of, stripDiacritics, statusProblem, supportingAiReleaseEvaluator, supportingServedTexts, mainServedTexts, textRegressionReasons
 } from '../src/knowledge/stars/aiReleasePolicy.js';
 import { LIBRARIES, deriveRelease, readInputs, readReports, readSupportingInputs, serialize, symlinkedInputs } from '../scripts/buildStarRelease.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { readReviewers } from '../src/knowledge/stars/starReleaseGates.js';
 import { createStarReleaseRuntime } from '../src/knowledge/stars/starReleaseV2.js';
 import { createSupportingStarReleaseRuntime } from '../src/knowledge/stars/supportingStarRelease.js';
 import { packetText as supportingPacketText, syntheticPacket, withDerived } from './fixtures/supportingStarFixtures.mjs';
@@ -197,6 +198,41 @@ test('revision 3: a delegated registration under OD-P2-02 is authorized only wit
     assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate({ ...texts, now: Date.parse('2026-10-24T00:30:00Z') }), STAR).reasons, [REASONS.AI_TIMESTAMP_IN_FUTURE]);
     // A review dated before the registration.
     assert.deepEqual(reasonsOf({ profiles: [DELEGATED_PROFILE], edit: reviewWith({ profile: DELEGATED_PROFILE, reviewedAt: '2026-10-24T00:30:00Z' }) }), [REASONS.AI_TIMESTAMP_BEFORE_PROFILE]);
+});
+
+test('revision 3 review: one model policy for every basis, tiers bound to models, kind ai, agent names', () => {
+    const authorization = (profile) => readAiReviewers(aiReviewersText([profile]), new Map()).value.get(profile.profileId);
+    const owner = (extra) => ({ ...FIXTURE_PROFILE, ...extra });
+    const delegated = (extra) => ({ ...DELEGATED_PROFILE, ...extra });
+    assert(Object.isFrozen(REVIEWER_MODEL_POLICY) && Object.isFrozen(REVIEWER_MODEL_POLICY.tiers) && Object.isFrozen(REVIEWER_MODEL_POLICY.tiers.default));
+    assert.equal(RECORDED_DELEGATIONS['OD-P2-02'].modelPolicy, REVIEWER_MODEL_POLICY, 'the delegation references the one policy');
+    // M1: the OWNER_RECORD path no longer bypasses the allowlist.
+    for (const [label, make] of [['owner record', owner], ['delegation', delegated]]) {
+        const bad = authorization(make({ provider: 'openai', model: 'gpt-9' }));
+        assert.equal(bad.authorized, false, label);
+        assert.match(bad.authorizationProblem, /provider openai is not covered by the reviewer model policy/, label);
+        assert.match(authorization(make({ model: 'claude-haiku-4-5' })).authorizationProblem, /model claude-haiku-4-5 is not on the allowlist of the reviewer model policy/, label);
+        // M2: every bad pairing refused, both good ones accepted.
+        for (const [tier, model, ok] of [['default', 'claude-opus-5-5', true], ['default', 'claude-sonnet-5-5', true], ['escalation', 'claude-fable-5-1', true],
+            ['default', 'claude-fable-5-1', false], ['escalation', 'claude-opus-5-5', false], ['escalation', 'claude-sonnet-5-5', false]]) {
+            const read = authorization(make({ tier, model }));
+            assert.equal(read.authorized, ok, `${label}: ${tier} + ${model}`);
+            if (!ok) assert.match(read.authorizationProblem, new RegExp(`model ${model} is not allowed for tier ${tier}`), `${label}: ${tier} + ${model}`);
+        }
+        // L2: kind must be ai for authorization.
+        assert.match(authorization(make({ kind: 'service' })).authorizationProblem, /kind service is not ai/, label);
+        assert.match(registrationProblem(make({ kind: 'human' }), new Map()), /kind human is not ai/, label);
+    }
+    // Fable registered as default would skip escalationReason: refused, so any decision by it is withheld.
+    assert.deepEqual(withDelegated(delegated({ model: 'claude-fable-5-1' })), [REASONS.AI_PROFILE_NOT_AUTHORIZED]);
+    assert.deepEqual(reasonsOf({ approve: [STAR], profiles: [owner({ provider: 'openai', model: 'gpt-9' })] }), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'owner record outside the policy');
+    // L1: the registering agent is a lower-case slug and none of its tokens is a human login, id or the owner.
+    const humans = readReviewers(humanReviewersText([FIXTURE_OWNER]), undefined).value;
+    const agentReason = (agent) => readAiReviewers(aiReviewersText([withRegistration(DELEGATED_PROFILE, { registeredBy: { kind: 'ai-agent', agent, model: 'claude-opus-5-5' } })]), humans).reason ?? null;
+    for (const agent of ['hptbee ', '@hptbee', 'hptbee (owner)', 'hptbee', 'HPTBEE', 'claude-hptbee', 'fixture-owner', 'agent-fixture-owner-x', 'Claude-Code', 'cc', '-claude', 'claude_code', 'x'.repeat(65)]) {
+        assert.equal(agentReason(agent), REASONS.AI_REVIEWERS_MALFORMED, JSON.stringify(agent));
+    }
+    for (const agent of ['claude-code', 'codex-cli', 'b3-release-bot']) assert.equal(agentReason(agent), null, agent);
 });
 
 test('revision 3: registry shape, b3.ai-reviewers/1 rejected, malformed registrations are file-level', () => {

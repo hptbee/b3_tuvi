@@ -75,14 +75,32 @@ export const REGISTERED_BY_KEYS = Object.freeze(['kind', 'agent', 'model']);
  * names a human as its author (no addedBy): the registering AI agent is recorded as such. This allowlist is the
  * compensating control for registration without an owner act; changing it is a code change under CODEOWNERS.
  */
+/**
+ * The one provider and model allowlist for EVERY reviewer profile, whatever its registration basis (owner record or
+ * delegation), with each tier bound to its models: `default` reviews with Claude Opus or Sonnet, `escalation` with
+ * Claude Fable. Any other provider, model or pairing is not authorized (so Fable can never be registered as `default`
+ * to skip escalationReason). Changing this policy is a code change under CODEOWNERS.
+ */
+export const REVIEWER_MODEL_POLICY = Object.freeze({
+    provider: 'anthropic',
+    tiers: Object.freeze({
+        default: Object.freeze(['claude-opus-5-5', 'claude-sonnet-5-5']),
+        escalation: Object.freeze(['claude-fable-5-1'])
+    }),
+    models: Object.freeze(['claude-opus-5-5', 'claude-fable-5-1', 'claude-sonnet-5-5'])
+});
 export const RECORDED_DELEGATIONS = Object.freeze({
     'OD-P2-02': Object.freeze({
         effectiveFrom: '2026-10-24T00:00:00Z',
-        provider: 'anthropic',
-        models: Object.freeze(['claude-opus-5-5', 'claude-fable-5-1', 'claude-sonnet-5-5']),
+        // The delegation covers exactly the reviewer model policy (provider, models and tier pairing).
+        modelPolicy: REVIEWER_MODEL_POLICY,
+        provider: REVIEWER_MODEL_POLICY.provider,
+        models: REVIEWER_MODEL_POLICY.models,
         record: 'docs/tuvi/RELEASE_GOVERNANCE_V2.md#revision-3-b3-release-policy3'
     })
 });
+// A registering agent's name: a lower-case slug (for example claude-code), never a human login, id or the owner.
+const AGENT = /^[a-z0-9][a-z0-9-]{2,63}$/;
 export const AI_ENTRY_KEYS = Object.freeze(['recordId', 'starId', 'contentDigest', 'sourceRevision', 'editorialVersion', 'aiVerification', 'sourceAuthentication', 'rights']);
 export const AI_DECISION_REQUIRED = Object.freeze(['decision', 'profileId', 'model', 'rubricVersion', 'reviewedAt', 'reviewedDigest', 'reportPath', 'reportSha256', 'dimensions']);
 export const AI_DECISION_KEYS = Object.freeze([...AI_DECISION_REQUIRED, 'note']);
@@ -318,24 +336,39 @@ function registrationShapeOk(r, humanNames) {
     if (r.basis === 'OWNER_RECORD') return exactKeys(r, OWNER_RECORD_KEYS) && typeof r.addedBy === 'string' && GITHUB_LOGIN.test(r.addedBy);
     // A delegated registration never names a human author: no addedBy, and the agent is never a human id or login.
     return exactKeys(r, DELEGATION_KEYS) && typeof r.decisionId === 'string' && /^[A-Z0-9][A-Z0-9-]{2,31}$/.test(r.decisionId)
-        && exactKeys(r.registeredBy, REGISTERED_BY_KEYS) && typeof r.registeredBy.kind === 'string' && text(r.registeredBy.agent, 80)
-        && !humanNames.includes(r.registeredBy.agent.toLowerCase()) && typeof r.registeredBy.model === 'string' && MODEL.test(r.registeredBy.model);
+        && exactKeys(r.registeredBy, REGISTERED_BY_KEYS) && typeof r.registeredBy.kind === 'string'
+        && typeof r.registeredBy.agent === 'string' && AGENT.test(r.registeredBy.agent)
+        // No hyphen-delimited token run of the agent name is a human login or id, or the bootstrap owner.
+        && !humanNames.some((name) => `-${r.registeredBy.agent}-`.includes(`-${name}-`))
+        && typeof r.registeredBy.model === 'string' && MODEL.test(r.registeredBy.model);
 }
 
 /**
- * Why a well-formed profile is NOT authorized, or null when it is. OWNER_RECORD: addedBy is the bootstrap owner or an
- * authorized human product owner at registeredAt. OWNER_DELEGATION: decisionId is a RECORDED_DELEGATIONS key,
+ * Why a well-formed profile is NOT authorized, or null when it is. Every basis: kind ai, and provider, model and tier
+ * pairing within REVIEWER_MODEL_POLICY. OWNER_RECORD: addedBy is the bootstrap owner or an authorized human product
+ * owner at registeredAt. OWNER_DELEGATION: decisionId is a RECORDED_DELEGATIONS key,
  * registeredAt is on or after its effectiveFrom, the profile's provider and model are on its lists, and the registering
  * agent is recorded as an AI agent (registeredBy.kind 'ai-agent') running a listed model.
  */
+/** Why a profile's kind, provider, model or tier pairing is outside REVIEWER_MODEL_POLICY, or null. Every basis. */
+export function modelPolicyProblem(p, policy = REVIEWER_MODEL_POLICY) {
+    if (p.kind !== 'ai') return `kind ${p.kind} is not ai`;
+    if (p.provider !== policy.provider) return `provider ${p.provider} is not covered by the reviewer model policy`;
+    if (!policy.models.includes(p.model)) return `model ${p.model} is not on the allowlist of the reviewer model policy`;
+    if (!(policy.tiers[p.tier] ?? []).includes(p.model)) return `model ${p.model} is not allowed for tier ${p.tier} (default: ${policy.tiers.default.join(', ')}; escalation: ${policy.tiers.escalation.join(', ')})`;
+    return null;
+}
+
 export function registrationProblem(p, humans) {
     const r = p.registration;
+    const model = modelPolicyProblem(p);
+    if (model) return model;
     if (r.basis === 'OWNER_RECORD') return isOwnerAt(r.addedBy, r.registeredAt, humans) ? null : `owner record by ${r.addedBy}, who is not the bootstrap owner or an authorized human product owner at ${r.registeredAt}`;
     const delegation = Object.hasOwn(RECORDED_DELEGATIONS, r.decisionId) ? RECORDED_DELEGATIONS[r.decisionId] : null;
     if (!delegation) return `unknown delegation ${r.decisionId}`;
     if (Date.parse(r.registeredAt) < Date.parse(delegation.effectiveFrom)) return `registered before delegation ${r.decisionId} took effect (${delegation.effectiveFrom})`;
-    if (p.provider !== delegation.provider) return `provider ${p.provider} is not covered by delegation ${r.decisionId}`;
-    if (!delegation.models.includes(p.model)) return `model ${p.model} is not on the allowlist of delegation ${r.decisionId}`;
+    const covered = modelPolicyProblem(p, delegation.modelPolicy);
+    if (covered) return `${covered} (delegation ${r.decisionId})`;
     if (r.registeredBy.kind !== 'ai-agent') return 'a delegated registration must be recorded as made by an AI agent (registeredBy.kind ai-agent)';
     if (!delegation.models.includes(r.registeredBy.model)) return `registering agent model ${r.registeredBy.model} is not on the allowlist of delegation ${r.decisionId}`;
     return null;
