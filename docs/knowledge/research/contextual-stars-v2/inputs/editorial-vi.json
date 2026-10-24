@@ -25,21 +25,21 @@
     "v1Editorial": "docs/knowledge/research/contextual-stars-v1/inputs/editorial-vi.json"
   },
   "counts": {
-    "entries": 162,
+    "entries": 161,
     "byOrigin": {
-      "V1_READY": 88,
+      "V1_READY": 87,
       "V1_PROMOTED": 20,
       "V2_NEW": 54
     },
     "byPolarity": {
-      "TRADITIONAL_FAVOURABLE": 108,
+      "TRADITIONAL_FAVOURABLE": 107,
       "TRADITIONAL_UNFAVOURABLE": 39,
       "MIXED": 10,
       "TRADITIONAL_NEUTRAL": 5
     },
     "withConflictNote": 58,
     "withPublicationRestriction": 28,
-    "withAuditFixes": 50
+    "withAuditFixes": 49
   },
   "glossary": [
     {
@@ -1976,25 +1976,6 @@
       "cautionNote": "Hình ảnh này không được áp dụng khi có sát tinh trong cung Tài Bạch, khi Văn Khúc gặp Hóa Kỵ (trên Văn Xương hoặc Văn Khúc), hoặc khi Tả Phụ, Hữu Bật hay Lộc Tồn đi cùng sao Hao hay Hóa Kỵ.",
       "v1EditorialRef": "CSI-v1-thien_phu-tai_bach-03",
       "auditFixes": []
-    },
-    "CSI-v1-thien_phu-tai_bach-05": {
-      "candidateId": "CSI-v1-thien_phu-tai_bach-05",
-      "claimRef": "CLM-CSI-v1-thien_phu-tai_bach-05",
-      "classification": "CONDITIONAL_CANDIDATE",
-      "origin": "V1_READY",
-      "polarity": "TRADITIONAL_FAVOURABLE",
-      "publicationRestriction": null,
-      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Tài Bạch, mục Thiên Phủ",
-      "paragraphs": [
-        "Mục Thiên Phủ của Toàn Thư ghi rằng khi Thiên Phủ và Vũ Khúc cùng ở cung Tài Bạch tại Tí hoặc Ngọ, lại có thêm Quyền, Lộc, thì là bậc gia chủ giàu có và xa hoa.",
-        "Câu sách nêu cả Quyền lẫn Lộc. Với người sinh năm Kỷ, Vũ Khúc mang Hóa Lộc; vì chữ Lộc có thể là Hóa Lộc hoặc Lộc Tồn, B3 chỉ tính trường hợp ấy khi Lộc Tồn cũng ở trong cung, để Lộc thỏa cả hai cách đọc. Các câu cách cục ở quyển 3 cũng chép hình ảnh giàu có, xa hoa này. Đây là hình ảnh truyền thống, không phải lời nói trước về tài sản."
-      ],
-      "conditionNote": "Thiên Phủ đồng cung Vũ Khúc ở cung Tài Bạch (Tí hoặc Ngọ), và: Vũ Khúc mang Hóa Lộc (năm Kỷ) đồng thời có Lộc Tồn trong cung; hoặc Vũ Khúc mang Hóa Quyền (năm Canh), trường hợp được B3 tạm gác lại (xem lưu ý về cách đọc).",
-      "cautionNote": "Với người sinh năm Canh, Vũ Khúc mang Hóa Quyền nhưng trong cung không có Lộc. Coi một trong hai chữ Quyền, Lộc là đủ là cách đọc của B3, không phải lời của sách; vì vậy B3 tạm gác mô tả lại với năm Canh. Mô tả không được áp dụng khi một trong sáu sát tinh ở cung Tài Bạch, khi Văn Khúc có mặt cùng Hóa Kỵ, hay khi Tả Phụ, Hữu Bật, Lộc Tồn đi cùng Đại Hao, Tiểu Hao hoặc Hóa Kỵ.",
-      "v1EditorialRef": "CSI-v1-thien_phu-tai_bach-05",
-      "auditFixes": [
-        "C1"
-      ]
     },
     "CSI-v1-thien_phu-thien_di-01": {
       "candidateId": "CSI-v1-thien_phu-thien_di-01",

@@ -178,3 +178,7 @@ The V1 glossary is kept (with "Tả Phụ" spelling and method-hold wording). Th
 - **CO-1 cautions.** The minor-star cautions summarise the SPECS.json exclusion audit; they are only as exact as that coding. A spec change requires the caution to be regenerated.
 - **A conflict the specs still declare but that cannot happen.** SPECS.json still declares `tu_vi-menh-10` against `tu_vi-menh-11` as a co-match POSSIBLE. Lộc Tồn can never share Sửu or Mùi with Tử Vi and Phá Quân, so the editorial reports no such conflict; the spec entry should become never-co-match.
 - **Out of scope.** The L804 female-solo clause (a woman with Thất Sát alone in Phúc Đức) is a separate solo statement and is not part of `tu_vi-phuc_duc-09`.
+
+## Lead integration note (SPECS revision 7)
+
+`CSI-v1-thien_phu-tai_bach-05` was withdrawn from the editorial. Under the revised DSP-65 (one 權祿 convention: both readings of 祿 must hold), its J2:643 seat can never satisfy the line, so it is EVIDENCE_INSUFFICIENT and has no engine draft. The editorial now covers the 161 drafts of revision 7.

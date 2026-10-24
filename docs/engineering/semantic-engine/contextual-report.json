@@ -6572,9 +6572,7 @@
       "profileBlockers": 0,
       "pendingBlockers": [],
       "pendingTextMissing": [],
-      "pendingExtra": [
-        "CSI-v1-thien_phu-tai_bach-05"
-      ],
+      "pendingExtra": [],
       "bothExcludedOnCohortSeparateTriggers": [
         {
           "candidateIds": [
@@ -6667,12 +6665,10 @@
         "schema": "b3.contextual-editorial-vi/2",
         "author": "AI (Worker A, model claude-opus-5-5), 2026-10-24; not human-reviewed",
         "secondReview": "pending",
-        "entries": 162,
+        "entries": 161,
         "profileEntriesWithText": 161,
         "missing": [],
-        "extra": [
-          "CSI-v1-thien_phu-tai_bach-05"
-        ]
+        "extra": []
       },
       "topicTerms": {
         "HEALTH": 5,

@@ -141,11 +141,7 @@ export const PENDING_EXCLUSION_CYCLES = Object.freeze([]);
  * EDITORIAL_EXTRA|id, editorial BLOCKERs) pending A's fix. The report fails on a listed item that is gone, so the list
  * can only shrink, and it must stay empty at the PR (Lead ruling).
  */
-export const PENDING_EDITORIAL_FINDINGS = Object.freeze([
-    // SPECS revision 7 (DSP-65 revised, Reviewer D pass 3 P3-1), pending Worker A: thien_phu-tai_bach-05 is now
-    // EVIDENCE_INSUFFICIENT (no draft), so its editorial entry has no profile entry. Must be empty again at the PR.
-    'EDITORIAL_EXTRA|CSI-v1-thien_phu-tai_bach-05'
-]);
+export const PENDING_EDITORIAL_FINDINGS = Object.freeze([]);
 
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 const lf = (text) => text.replace(/\r\n?/g, '\n');
