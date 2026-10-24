@@ -99,7 +99,7 @@ function Detail({ statement, statements }) {
   );
 }
 
-export default function StructuredAnalysis({ userInfo, onAnalysis, onTimeFocus }) {
+export default function StructuredAnalysis({ userInfo, onAnalysis, onTimeFocus, showPalaces = true }) {
   const key = birthKey(userInfo);
   const [viewYearBranch, setViewYearBranch] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -299,12 +299,12 @@ export default function StructuredAnalysis({ userInfo, onAnalysis, onTimeFocus }
   return (
     <section className="panel evidence-panel" aria-labelledby="evidence-heading">
       <div className="panel-header evidence-header">
-        <h2 id="evidence-heading" ref={heading} tabIndex={-1}>Cấu trúc theo từng cung</h2>
-        <p>Chỉ gồm dữ liệu cấu trúc của lá số: sao, độ sáng và quan hệ giữa các cung. Không phải luận giải đã duyệt, không có lời luận và không chấm điểm cuộc đời.</p>
-        <p>Chọn một cung để xem sao và quan hệ trên lá số. Công cụ đối chiếu vị trí nằm ở phần chi tiết.</p>
+        <h2 id="evidence-heading" ref={heading} tabIndex={-1}>{showPalaces ? 'Cấu trúc theo từng cung' : 'Đối chiếu vị trí'}</h2>
+        <p>{showPalaces ? 'Chỉ gồm dữ liệu cấu trúc của lá số: sao, độ sáng và quan hệ giữa các cung. Không phải luận giải đã duyệt, không có lời luận và không chấm điểm cuộc đời.' : 'Chỉ đối chiếu vị trí, không luận vận hạn.'}</p>
+        {showPalaces && <p>Chọn một cung để xem sao và quan hệ trên lá số. Công cụ đối chiếu vị trí nằm ở phần chi tiết.</p>}
       </div>
       <div className="evidence-body">
-        <p className="evidence-note">{WITHHELD_MESSAGE}</p>
+        {showPalaces && <p className="evidence-note">{WITHHELD_MESSAGE}</p>}
         {current.status === 'withheld' && <p role="status">{WITHHELD_ANALYSIS_MESSAGE}</p>}
         {loading && <p role="status">Đang tải cấu trúc cung…</p>}
         {current.status === 'error' && (
@@ -314,7 +314,7 @@ export default function StructuredAnalysis({ userInfo, onAnalysis, onTimeFocus }
           </>
         )}
         {current.status === 'ready' && statements.length === 0 && <p>{STATE_TEXT.missing} về các cung trong lần tải này.</p>}
-        {current.status === 'ready' && statements.length > 0 && (
+        {showPalaces && current.status === 'ready' && statements.length > 0 && (
           <>
             <h3>Khám phá theo cung</h3>
             <p className="evidence-selection-hint">{selected ? '' : 'Chọn một cung bên dưới để mở thông tin tương ứng. '}Mỗi cung đều có dữ liệu cấu trúc; {STATE_TEXT.interpretationWithheld.toLowerCase()}.</p>

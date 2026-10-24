@@ -12,6 +12,7 @@ const emptyFilters = chart => ({ chart, query: '', category: '', directory: fals
 function StarExplorer({ chart, selectedPalaceId = null, selectedStarKey = null, onSelect, onOpenKnowledge }) {
   const id = useId();
   const [open, setOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [filters, setFilters] = useState(() => emptyFilters(chart));
   const results = useRef(null);
   const nextResultFocus = useRef(null);
@@ -39,27 +40,30 @@ function StarExplorer({ chart, selectedPalaceId = null, selectedStarKey = null, 
   const change = patch => setFilters({ ...current, ...patch, limit: PAGE_SIZE });
 
   return <details className="chart-star-explorer" onToggle={event => setOpen(event.currentTarget.open)}>
-    <summary>Tìm sao trên lá số</summary>
+    <summary>Tìm sao</summary>
     {open && <div className="star-explorer-body">
-      <p id={`${id}-help`}>Tìm theo tên sao, có thể nhập không dấu. Chọn kết quả để xem đúng cung chứa sao; không kèm lời luận.</p>
-      <div className="star-explorer-modes" role="group" aria-label="Phạm vi tìm sao">
-        <button type="button" aria-pressed={!current.directory} onClick={() => change({ directory: false })}>Tất cả sao</button>
-        <button type="button" aria-pressed={current.directory} onClick={() => change({ directory: true, category: '' })}>Danh mục chính tinh</button>
-      </div>
-      {current.directory && <p className="star-explorer-directory-note">Danh mục trên lá số hiện tại: {identityCount} / 14 chính tinh, {directoryEntries.length} vị trí đã xác định. {identityCount < 14 ? 'Dữ liệu hiện tại chưa có đủ 14 chính tinh hợp lệ; không tạo sao hoặc vị trí còn thiếu. ' : ''}Chỉ hiển thị thông tin cấu trúc công khai. Ý nghĩa tổng quát chưa được công bố; đây không phải lỗi tải dữ liệu.</p>}
+      <p id={`${id}-help`}>Nhập tên sao, có thể không dấu, rồi chọn kết quả.</p>
       <div className="star-explorer-controls">
         <label htmlFor={`${id}-query`}>Tìm tên sao<input id={`${id}-query`} type="search" maxLength={80} value={current.query}
           aria-describedby={`${id}-help`} placeholder="Ví dụ: Tử Vi" onChange={event => change({ query: event.target.value })} /></label>
-        <label htmlFor={`${id}-category`}>Nhóm sao<select id={`${id}-category`} value={current.category} onChange={event => change({ category: event.target.value })}>
-          <option value="">Tất cả nhóm sao</option>
-          {categories.map(category => <option key={category} value={category}>{CATEGORY_LABELS[category] || 'Chưa có phân loại'}</option>)}
-        </select></label>
         <button type="button" disabled={!current.query && !current.category} onClick={() => {
           setFilters({ ...emptyFilters(chart), directory: current.directory });
           document.getElementById(`${id}-query`)?.focus();
         }}>Xóa bộ lọc sao</button>
       </div>
-      <p className="star-explorer-count" role="status">Hiển thị {visible.length} / {matches.length} vị trí sao{matches.length !== candidates.length ? ` (tổng ${candidates.length})` : ''}.</p>
+      <button type="button" className="star-explorer-more" aria-expanded={filtersOpen} aria-controls={`${id}-filters`} onClick={() => setFiltersOpen(value => !value)}>Lọc sao</button>
+      <div id={`${id}-filters`} hidden={!filtersOpen}>
+      <div className="star-explorer-modes" role="group" aria-label="Phạm vi tìm sao">
+        <button type="button" aria-pressed={!current.directory} onClick={() => change({ directory: false })}>Tất cả sao</button>
+        <button type="button" aria-pressed={current.directory} onClick={() => change({ directory: true, category: '' })}>Danh mục chính tinh</button>
+      </div>
+      {current.directory && <p className="star-explorer-directory-note">Danh mục trên lá số hiện tại: {identityCount} / 14 chính tinh, {directoryEntries.length} vị trí đã xác định. {identityCount < 14 ? 'Dữ liệu hiện tại chưa có đủ 14 chính tinh hợp lệ; không tạo sao hoặc vị trí còn thiếu. ' : ''}Chọn “Xem ý nghĩa sao” để đọc khi nội dung có sẵn.</p>}
+        <label htmlFor={`${id}-category`}>Nhóm sao<select id={`${id}-category`} value={current.category} onChange={event => change({ category: event.target.value })}>
+          <option value="">Tất cả nhóm sao</option>
+          {categories.map(category => <option key={category} value={category}>{CATEGORY_LABELS[category] || 'Chưa có phân loại'}</option>)}
+        </select></label>
+      </div>
+      <p className="star-explorer-count" role="status">Hiển thị {visible.length} / {matches.length} vị trí sao{current.category ? ` · ${CATEGORY_LABELS[current.category] || 'Chưa có phân loại'}` : ''}{matches.length !== candidates.length ? ` (tổng ${candidates.length})` : ''}.</p>
       {matches.length === 0 && <p>{entries.length === 0 ? 'Chưa có sao trong dữ liệu lá số.' : current.directory && directoryEntries.length === 0 ? 'Chưa xác định được chính tinh hợp lệ trong dữ liệu lá số hiện tại.' : 'Không có sao phù hợp bộ lọc. Thử tên khác hoặc xóa bộ lọc sao.'}</p>}
       <ul className="star-explorer-results" aria-label="Kết quả tìm sao" ref={results}>
         {visible.map(({ palace, star, hoa }) => <li key={`${palace.id}:${star.key}`}>

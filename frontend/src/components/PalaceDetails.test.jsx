@@ -22,6 +22,7 @@ it('navigates to public related palaces without deriving or offering absent pala
   await user.click(screen.getByRole('button', { name: 'Đi đến cung Cung 5 — Tam hợp' }));
   expect(onNavigate).toHaveBeenLastCalledWith(5);
   expect(screen.getAllByRole('button', { name: /^Đi đến cung/ })).toHaveLength(5);
+  await user.click(screen.getByText('Thông tin cung', { selector: 'summary' }));
   expect(screen.getByText('Cung Mệnh')).toBeVisible();
 });
 

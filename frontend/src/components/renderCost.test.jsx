@@ -1,3 +1,4 @@
+import { openStarFilters, openViewOptions } from '../test/uxControls';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach } from 'vitest';
@@ -65,7 +66,7 @@ it('keeps star-search edits local to the finder without re-rendering any palace'
   const user = userEvent.setup();
   render(<TuViChart tuviInfo={chartData.tuviInfo} lunarInfo={chartData.lunarInfo} userInfo={userInfo} />);
   const initial = palaceRenders.count;
-  await user.click(screen.getByText('Tìm sao trên lá số', { selector: 'summary' }));
+  await user.click(screen.getByText('Tìm sao', { selector: 'summary' }));
   await user.type(await screen.findByRole('searchbox', { name: 'Tìm tên sao' }), 'thien khoi');
   expect(palaceRenders.count - initial).toBe(0);
   expect(screen.getAllByRole('button', { name: /^Xem sao Thiên Khôi tại cung/ })).toHaveLength(12);
@@ -77,12 +78,14 @@ it('reuses one chart and bounded palace renders across continuous reading entry 
   const chart = container.querySelector('.tuvi-chart');
   const firstPalace = container.querySelector('.palace-box');
   const beforeEntry = palaceRenders.count;
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc liên tục', exact: true }));
   // Entry selects the existing Mệnh; it must not remount all twelve palaces.
   expect(palaceRenders.count - beforeEntry).toBeLessThanOrEqual(1);
   expect(screen.getByRole('region', { name: 'Đọc cấu trúc lá số' })).toBeInTheDocument();
   expect(container.querySelectorAll('.palace-details')).toHaveLength(1);
   const beforeExit = palaceRenders.count;
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Toàn bộ 12 cung', exact: true }));
   expect(palaceRenders.count - beforeExit).toBe(0);
   expect(container.querySelector('.tuvi-chart')).toBe(chart);
@@ -124,7 +127,8 @@ it('keeps browsing local and changes only the selected palace for direct directo
   const user = userEvent.setup();
   render(<TuViChart tuviInfo={chartData.tuviInfo} />);
   const before = palaceRenders.count;
-  await user.click(screen.getByText('Tìm sao trên lá số', { selector: 'summary' }));
+  await user.click(screen.getByText('Tìm sao', { selector: 'summary' }));
+  await openStarFilters(user);
   await user.click(screen.getByRole('button', { name: 'Danh mục chính tinh' }));
   await user.type(screen.getByRole('searchbox', { name: 'Tìm tên sao' }), 'tu vi');
   expect(palaceRenders.count - before).toBe(0);

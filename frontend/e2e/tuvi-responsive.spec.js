@@ -1,3 +1,4 @@
+import { openAdvancedTools, openViewOptions } from './ux-controls.js';
 import { test, expect } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -35,7 +36,7 @@ test('focused and traditional charts fit realistic phone/tablet/desktop layouts'
       await page.keyboard.press('Enter');
       await expect(legend).toHaveAttribute('open', '');
       await expect(legend).toContainText('Không có ký hiệu không đồng nghĩa');
-      for (const control of await page.locator('.chart-mode-switch button, .chart-legend summary').all()) {
+      for (const control of await page.locator('.chart-view-options > summary, .chart-legend summary').all()) {
         expect((await control.boundingBox()).height).toBeGreaterThanOrEqual(44);
       }
       const artifactDir = path.resolve('..', '.b3', 'autodev', 'frontend-v3');
@@ -43,6 +44,7 @@ test('focused and traditional charts fit realistic phone/tablet/desktop layouts'
       await page.locator('.tuvi-chart').screenshot({ path: path.join(artifactDir, `chart-${width}.png`) });
       await page.keyboard.press('Enter');
       await expect(legend).not.toHaveAttribute('open');
+      await openAdvancedTools(page);
       const timePanel = page.getByRole('region', { name: 'Vị trí Đại hạn — hồ sơ phần mềm iztro' });
       await timePanel.getByLabel('Hồ sơ Đại hạn', { exact: true }).selectOption('iztro-pinned-menh-cuc-decadal');
       await timePanel.getByLabel('Tuổi mụ cho Đại hạn', { exact: true }).fill('15');
@@ -71,6 +73,7 @@ test('focused and traditional charts fit realistic phone/tablet/desktop layouts'
       const original = await choice.inputValue();
       await page.getByRole('button', { name: 'Cung tiếp theo' }).click();
       await expect(choice).not.toHaveValue(original);
+      await openViewOptions(page);
       await page.getByRole('button', { name: 'Toàn bộ 12 cung' }).click();
     }
     await expect(page.locator('.palace-box:visible')).toHaveCount(12);
@@ -172,6 +175,7 @@ test('A4 continuous-reading print retains dense stars and excludes draft and int
   }] } }));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${chartUrl}&name=CommittedV6`);
+  await openViewOptions(page);
   await page.getByRole('button', { name: 'Đọc liên tục', exact: true }).click();
   await expect(page.locator('.cach-cuc-panel')).toContainText('Tổ hợp cấu trúc mẫu');
   await page.getByText('Chỉnh sửa thông tin', { exact: true }).click();
@@ -214,6 +218,7 @@ test('Calendar V4 uncertainty stays committed in reading and A4 print without pr
   await expect(page.locator('.calendar-notice[data-calendar-status="uncertain"]')).toHaveCount(3);
   const notice = page.locator('.chart-view > .calendar-notice');
   await expect(notice).toContainText('Ngày âm lịch này nằm gần thời điểm chuyển tháng.');
+  await openViewOptions(page);
   await page.getByRole('button', { name: 'Đọc liên tục', exact: true }).click();
   await expect(notice).toBeVisible();
   await expect(page.getByRole('region', { name: 'Đọc cấu trúc lá số', exact: true })).toBeVisible();

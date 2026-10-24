@@ -1,3 +1,4 @@
+import { openViewOptions } from './test/uxControls';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
@@ -32,6 +33,7 @@ it('keeps committed uncertainty in birth summary, chart and reading while drafts
   const center = view.container.querySelector('.center-info .calendar-notice');
   for (const node of [summary, notice, center]) expect(node.querySelector('[data-calendar-status]') || node).toHaveAttribute('data-calendar-status', 'uncertain');
   expect(notice).toHaveTextContent('Ngày âm lịch này nằm gần thời điểm chuyển tháng.');
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc liên tục' }));
   expect(notice).toBeVisible();
   expect(screen.getByRole('region', { name: 'Đọc cấu trúc lá số' })).toBeVisible();

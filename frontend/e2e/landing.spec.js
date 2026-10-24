@@ -1,3 +1,4 @@
+import { openViewOptions } from './ux-controls.js';
 import { test, expect } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -51,23 +52,28 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await page.getByRole('button', { name: 'Lập Lá Số' }).click();
     await expect(page).toHaveURL(/\/la-so\?.*hour=8/);
     if (viewport.width <= 600) {
+      await openViewOptions(page);
       await expect(page.getByRole('button', { name: 'Đọc từng cung', exact: true })).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('.palace-box.is-focused')).toBeVisible();
       // Single-palace reading keeps the chart summary, placed below the focused palace.
       expect(await page.evaluate(() => document.querySelector('.center-info').getBoundingClientRect().top >= document.querySelector('.palace-box.is-focused').getBoundingClientRect().bottom)).toBe(true);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await openViewOptions(page);
       await page.getByRole('button', { name: 'Toàn bộ 12 cung', exact: true }).click();
     }
     await expect(page.locator('.center-info')).toBeVisible();
     await expect(page.locator('.center-info')).toContainText('8:00 · Thìn');
     await expect(page.locator('.birth-edit')).not.toHaveAttribute('open', '');
     await page.locator('.birth-edit > summary').click();
-    const calendarHelp = page.locator('.birth-edit .birth-calendar-mode summary');
+    const calendarHelps = page.locator('.birth-edit .birth-calendar-mode summary');
+    await expect(calendarHelps).toHaveCount(2);
+    for (const calendarHelp of await calendarHelps.all()) {
     await expect(calendarHelp).toBeVisible();
     expect(await calendarHelp.evaluate(node => getComputedStyle(node).display)).toBe('flex');
     const helpBounds = await calendarHelp.boundingBox();
     expect(helpBounds.height).toBeGreaterThanOrEqual(44);
     expect(helpBounds.x + helpBounds.width).toBeLessThanOrEqual(viewport.width);
+    }
     await page.locator('.birth-edit > summary').click();
     await expect(page.locator('.birth-edit')).not.toHaveAttribute('open', '');
   });

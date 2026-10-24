@@ -9,6 +9,7 @@ import { chartInteractionReducer, INITIAL_INTERACTION } from '../tuvi/chartInter
 import { formationMatchesSelection } from '../tuvi/formationModel';
 import { POSITIONS, mapChart, palaceTitle } from '../tuvi/chartModel';
 import './Chart.css';
+import './UxSimplification.css';
 import './ChartReading.css';
 import './ChartPrint.css';
 
@@ -161,11 +162,15 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, cale
     return (
         <div className={`tuvi-chart chart-mode-${mode}`} ref={chartElement}>
             <div className="chart-toolbar" aria-label="Cách xem lá số">
+                <details className="chart-view-options"><summary>Cách xem lá số</summary>
                 <div className="chart-mode-switch" role="group" aria-label="Chế độ xem">
                     <button type="button" aria-pressed={mode === 'traditional'} onClick={() => setMode('traditional')}>Toàn bộ 12 cung</button>
                     <button type="button" aria-pressed={mode === 'focused'} onClick={() => setMode('focused')}>Đọc từng cung</button>
                     <button type="button" aria-pressed={mode === 'reading'} onClick={enterReading}>Đọc liên tục</button>
                 </div>
+                {mode !== 'traditional' && <ChartOverview palaces={palaces} focusPosition={mode === 'reading' ? readingPosition : focusPosition} onFocus={focusPalace}
+                overlaysByPalace={overlaysByPalace} formationPalaces={formationPalaces} roles={roles} anchorName={selectedPalace ? palaceTitle(selectedPalace) : ''} />}
+                </details>
                 {mode !== 'traditional' && <div className="chart-palace-nav">
                     <button type="button" aria-label="Cung trước" onClick={() => movePalace(-1)}>←</button>
                     <label>Cung đang xem<select value={mode === 'reading' ? readingPosition : focusPosition} onChange={event => focusPalace(Number(event.target.value))}>
@@ -180,10 +185,11 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, cale
                 <p>Đang đánh dấu thời gian: <strong>{timeFocus.label}</strong> — {timeFocus.detail}, cung {palaceTitle(palaces[timePalace])}.</p>
                 {onClearTimeFocus && <button type="button" onClick={() => {
                     onClearTimeFocus();
-                    document.getElementById(timeFocus.id === 'dai_han_modern' ? 'modern-major-heading' : 'modern-minor-heading')?.focus();
+                    const target = document.getElementById(timeFocus.id === 'dai_han_modern' ? 'modern-major-heading' : 'modern-minor-heading');
+                    const tools = target?.closest('.chart-more-tools'); if (tools) tools.open = true; target?.focus();
                 }}>Bỏ đánh dấu thời gian</button>}
             </div>}
-            <p className="chart-reading-guide">{mode === 'traditional' ? 'Giữ bố cục truyền thống. Trên màn hình nhỏ, cuộn ngang hoặc chọn “Đọc từng cung”.' : 'Chọn cung hoặc dùng hai nút mũi tên để đọc. Bạn có thể trở lại toàn bộ lá số bất cứ lúc nào.'}</p>
+            <p className="chart-reading-guide">{mode === 'traditional' ? 'Chọn một cung, rồi chọn sao để xem ý nghĩa.' : 'Chọn cung bằng danh sách hoặc mũi tên, rồi chọn sao để xem ý nghĩa.'}</p>
             <details className="chart-legend"><summary>Ký hiệu trên lá số</summary><p>Chính tinh được in đậm; các sao phụ nằm ở hai cột bên dưới. Ký hiệu độ sáng giữ nguyên theo dữ liệu: M — Miếu, V — Vượng, Đ — Đắc, B — Bình, H — Hãm. Không có ký hiệu không đồng nghĩa với một mức độ sáng cụ thể.</p><p>Tuần và Triệt được ghi trong từng cung có dữ liệu tương ứng. Số bên cạnh tên cung là nhãn Đại hạn nguyên cục, không phải luận vận hạn đã duyệt. Nhãn nhỏ Lộc, Quyền, Khoa, Kỵ đặt cạnh sao gốc của Tứ Hóa trong cùng cung. Khi chọn một cung, các cung Tam hợp (viền liền), Xung chiếu (viền gạch) và Giáp (viền chấm) được ghi nhãn. ĐH, TH, T.Đức, N.Đức là vị trí theo công cụ đối chiếu thời gian bạn đã chọn. Màu sắc chỉ giúp phân biệt sao.</p></details>
             {(selectedPalace || formation) && <div className="chart-highlight-status" role="status">
                 {selectedPalace && !isOpen && <p>Đang chọn cung <strong>{palaceTitle(selectedPalace)}</strong>{analysis?.relations?.[current.palaceId] ? ' — tam hợp, xung chiếu và giáp được đánh dấu trên lá số.' : '.'}
@@ -191,12 +197,16 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, cale
                         // In single-palace reading the selected palace may be hidden; fall back to the visible one.
                         (mode === 'reading' ? readingHeading.current : target?.getClientRects().length ? target : chartElement.current?.querySelector('.palace-box.is-focused .cung-name-group') || target)?.focus(); }}>Bỏ chọn cung</button></p>}
                 {formation && <p>Đang đánh dấu cách cục <strong>{formation.name}</strong> trên lá số.{' '}
-                    {onClearFormation && <button type="button" className="text-button" onClick={() => { onClearFormation(); document.getElementById('cach-cuc-heading')?.focus(); }}>Bỏ đánh dấu</button>}</p>}
+                    {onClearFormation && <button type="button" className="text-button" onClick={() => { onClearFormation(); const target = document.getElementById('cach-cuc-heading'); const tools = target?.closest('.chart-more-tools'); if (tools) tools.open = true; target?.focus(); }}>Bỏ đánh dấu</button>}</p>}
             </div>}
             {isOpen && (
                 <dialog className="star-modal-content" ref={dialog} aria-labelledby={headingId} onCancel={event => { event.preventDefault(); closeInfo(); }} onKeyDown={event => {
                     if (event.key !== 'Tab') return;
-                    const buttons = [...event.currentTarget.querySelectorAll('button:not(:disabled), select:not(:disabled), a[href], input:not(:disabled)')].filter(node => !node.closest('[hidden]'));
+                    const buttons = [...event.currentTarget.querySelectorAll('button:not(:disabled), select:not(:disabled), a[href], input:not(:disabled), summary')].filter(node => {
+                        if (node.closest('[hidden]')) return false;
+                        const closed = node.closest('details:not([open])');
+                        return !closed || (node.tagName === 'SUMMARY' && node.parentElement === closed);
+                    });
                     const first = buttons[0];
                     const last = buttons.at(-1);
                     const active = document.activeElement;
@@ -218,17 +228,16 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, cale
                         </select></label>
                         <button type="button" onClick={() => select(available[(available.indexOf(current.palaceId) + 1) % available.length])}>Cung tiếp theo trong chi tiết</button>
                     </div>
-                    <p className="chart-reference-note">Thông tin cấu trúc từ lá số do máy chủ tính. Không phải luận giải cá nhân hay dự đoán.</p>
+                    <p className="chart-reference-note">Chọn sao trong cung để xem ý nghĩa tổng quan.</p>
                     <PalaceDetails chart={chart} palaceId={current.palaceId} starKey={current.starKey} analysis={analysis} analysisStatus={analysisStatus} formations={formations} formationsStatus={formationsStatus}
                         onNavigate={select} onSelectStar={selectStar} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} knowledgeOpen={owned.knowledgeOpen} onKnowledgeOpenChange={onKnowledgeOpenChange} />
                 </dialog>
             )}
 
-            {mode !== 'traditional' && <ChartOverview palaces={palaces} focusPosition={mode === 'reading' ? readingPosition : focusPosition} onFocus={focusPalace}
-                overlaysByPalace={overlaysByPalace} formationPalaces={formationPalaces} roles={roles} anchorName={selectedPalace ? palaceTitle(selectedPalace) : ''} />}
+
             {mode === 'reading' && <section className="chart-reading-panel" aria-label="Đọc cấu trúc lá số">
                 <h2 ref={readingHeading} tabIndex={-1}>Cung {palaceTitle(palaces[readingPosition])}</h2>
-                <p className="chart-reference-note">Đọc thông tin cấu trúc của cung đang chọn. Không phải luận giải cá nhân hay dự đoán.</p>
+                <p className="chart-reference-note">Chọn sao trong cung để xem ý nghĩa tổng quan.</p>
                 <PalaceDetails chart={chart} palaceId={readingPosition} starKey={current?.starKey}
                     analysis={analysis} analysisStatus={analysisStatus} formations={formations} formationsStatus={formationsStatus} showTimeState
                     onNavigate={select} onSelectStar={selectStar} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} knowledgeOpen={owned.knowledgeOpen} onKnowledgeOpenChange={onKnowledgeOpenChange} />

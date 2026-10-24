@@ -32,9 +32,11 @@ function assertPalaceUnavailable() {
   paragraphs.forEach(text => expect(region).not.toHaveTextContent(text));
 }
 
-it('opens without a star and keeps palace interpretation distinct from structural facts', () => {
+it('opens without a star and keeps palace interpretation distinct from structural facts', async () => {
+  const user = userEvent.setup();
   render(<Detail />);
   expect(screen.getByRole('heading', { name: 'Sao trong cung' })).toBeVisible();
+  await user.click(screen.getByText('Thông tin cung', { selector: 'summary' }));
   expect(screen.getByText('Địa chi')).toBeVisible();
   expect(screen.queryByRole('button', { name: 'Xem ý nghĩa sao Tử Vi' })).not.toBeInTheDocument();
   expect(screen.queryByRole('heading', { name: 'Lời luận' })).not.toBeInTheDocument();
@@ -54,6 +56,7 @@ it('renders synthetic authorized paragraphs only as general knowledge and restor
   expect(action).toHaveAttribute('aria-expanded', 'false');
   expect(screen.getByRole('button', { name: 'Tử Vi', exact: true })).toHaveAttribute('aria-pressed', 'true');
   expect(screen.queryByText(paragraphs[0])).not.toBeInTheDocument();
+  await user.click(screen.getByText('Thông tin cung', { selector: 'summary' }));
   expect(screen.getByText('Địa chi')).toBeVisible();
   assertPalaceUnavailable();
 });
