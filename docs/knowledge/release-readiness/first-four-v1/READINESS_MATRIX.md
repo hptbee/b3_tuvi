@@ -1,7 +1,8 @@
 # Readiness matrix and exact review pins
 
 Baseline: `095cb6fed92436f65688c25ddb710ecde7678ff8`. All statuses describe this
-snapshot. A later source/editorial revision must rederive and repin the record;
+snapshot, rechecked unchanged after rebasing onto main `0eeb849441e9d8800b877027ced07f072af484a8`
+(PR #179). A later source/editorial revision must rederive and repin the record;
 never copy an approval from these hashes to another digest.
 
 ## Four-star summary

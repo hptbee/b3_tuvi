@@ -135,18 +135,36 @@ Canonical derivation, hash, ledger alignment and withheld artifact: PASS.
 | 6 | Actual authorized humans append decisions to the matching library ledger. They provide their real identities, decisions and genuine review instants; scripts/AI must not generate them. Owner decides publication independently after the other gates. |
 | 7 | In a future deliberately reviewed release PR only, use the canonical artifact builder; update current-state all-withheld/no-decision assertions identified by STAR_KNOWLEDGE_V2 §7, review the now-public DTO, and rerun full required release/CI checks. This readiness PR executes no write/sync/release command. |
 
-## After PR #179 merges
+## PR #179 integration (now merged)
 
-Recheck its **final** README, accepted IDs/libraries, fixed ignored output path,
-redaction/privacy behavior and digest/ledger derivation contract. At discovery its
-reported `--all`/`--star` contract covers only the main14; do not assume supporting
-IDs work or pass unsupported flags. If it retains that scope, use it locally for
-Tử Vi/Thiên Phủ as documented, keep supporting review in the canonical JSON, and
-request a separate owner-scoped supporting-library enhancement if useful. Do not
-build another review UI or modify `scripts/review/` in this sprint.
+PR #179 merged during this sprint as main
+`0eeb849441e9d8800b877027ced07f072af484a8`. The branch was safely rebased and the
+final [workbench README](../../../../scripts/review/README.md) and implementation
+inspected read-only. It accepts exactly the 14 canonical main-star IDs with
+`--all` or `--star <id>`, uses the main-star evaluator/packet/ledger, and writes
+only fixed names under ignored `.b3/star-review/`. No output/root override or
+supporting-library mode exists. The workbench observes source-file availability;
+it does **not** recompute citation hashes or authenticate images.
 
-Compare any generated packet's digest/sourceRevision/editorialVersion with the
-pins here. Generated Markdown remains ignored **INTERNAL REVIEW MATERIAL**, never
-committed or served. The workbench improves navigation, not source verification,
-rights clearance or authorization; it cannot make a missing gate pass. If it
-merges during this sprint, inspect and record the actual contract before delivery.
+Executed successfully in this checkout:
+
+```sh
+node --test scripts/review/generate-star-review.test.mjs
+node scripts/review/generate-star-review.mjs --star tu_vi
+node scripts/review/generate-star-review.mjs --star thien_phu
+git check-ignore .b3/star-review/tu_vi.md .b3/star-review/thien_phu.md
+```
+
+All 20 existing workbench tests pass. Both generated main-star packets were checked
+locally for the exact current digest/sourceRevision/editorialVersion and internal
+review label; neither is tracked or quoted here. Detailed private packet content
+stays in `.b3/star-review/`. This sprint changes no `scripts/review/` or workflow file.
+
+**Next:** use those local packets for Tử Vi/Thiên Phủ human sessions alongside this
+issue checklist. Keep Lộc Tồn/Văn Xương review in canonical supporting JSON;
+request a separately scoped supporting-library enhancement from the owner if
+useful. Do not pass supporting IDs to this main-only CLI, build another UI, or
+mistake a generated packet for source verification, rights clearance or a gate
+decision. On any later source/editorial change, regenerate and compare its pins
+before review. PR #179 is no longer a merge blocker; supporting-library support is
+a future tooling convenience, not a condition preventing human review now.

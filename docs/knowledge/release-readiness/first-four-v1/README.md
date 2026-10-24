@@ -1,6 +1,9 @@
 # First four stars: human release-review readiness V1
 
 **Baseline:** `095cb6fed92436f65688c25ddb710ecde7678ff8` (main, PR #181).
+**Final integration base:** `0eeb849441e9d8800b877027ced07f072af484a8` (main, PR #179).
+The source packets, ledgers, runtime and frontend are unchanged between these
+two bases; all four integrity pins were rechecked after the rebase.
 **Purpose:** a bounded review handoff, not a publication grant or a new roadmap.
 All 26 records remain **WITHHELD**. No authorized reviewer exists and none of the
 16 target human gate decisions exists. AI findings below are not human decisions.
@@ -25,7 +28,10 @@ source transcription and contains no generated private review packet.
 - [PR #179](https://github.com/hptbee/b3_tuvi/pull/179), the local review workbench,
   was **open, unmerged**, head `d21c57959313b64adfe3dc357a1063c7429c14ec`, at discovery.
   It was the only open PR returned. Its inspected description covers 14 main
-  stars, not the supporting library; its final merged contract must be checked.
+  stars, not the supporting library. It subsequently merged as final base
+  `0eeb849441e9d8800b877027ced07f072af484a8`; its final README/implementation were
+  inspected and the two main-star packets generated locally. Supporting IDs remain
+  unsupported. See the [final integration handoff](RELEASE_HANDOFF.md#pr-179-integration-now-merged).
 - New isolated branch/worktree: `codex/first-star-release-readiness`. Other
   worktrees were inventoried and left unchanged. No workbench implementation,
   workflow, source packet, ledger, reviewer authorization, gate or runtime file

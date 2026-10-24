@@ -1,6 +1,6 @@
 # Validation and independent review evidence
 
-Source/runtime baseline for every executed check below:
+Source/runtime baseline for the initial executed-check table below:
 `095cb6fed92436f65688c25ddb710ecde7678ff8`. New readiness documents were uncommitted
 working-tree additions during validation; all runtime/research/governance inputs
 were byte-identical to that commit. Final documentation commit and GitHub status
@@ -199,3 +199,47 @@ registry, ledger, runtime artifact, gate, frontend/backend implementation,
 No release/reviewer write, human decision, publication activation, merge or
 deployment was performed. Source/editorial/rights findings remain the explicit
 human blockers in SOURCE_GAPS; they are not unresolved engineering fixes.
+
+## Final rebase and merged-workbench verification
+
+PR #179 merged during execution. Final base is
+`0eeb849441e9d8800b877027ced07f072af484a8`. Initial readiness commit was safely
+rebased to `49e984b81f7f34bf31465e5bb59d1b530056ae27`; the commands below ran at that
+commit with documentation-only follow-up edits in the working tree. This initial
+rebased commit SHA is verification provenance, not a claim it is the final PR head.
+The final delivery head is identified in the PR.
+
+`git diff --name-only 095cb6fed92436f65688c25ddb710ecde7678ff8..origin/main -- docs/knowledge/research docs/knowledge/releases backend frontend`
+returned no paths: the source/runtime inputs behind the initial targeted test
+results are identical at the final base. This sprint's diff against final main is
+still only the five readiness Markdown files. The workflow/workbench changes in
+the new base belong to merged PR #179; this branch adds no changes to them.
+
+| Command / check | Result at rebased commit 49e984b |
+| --- | --- |
+| `RESEARCH_CI_BASE=0eeb849441e9d8800b877027ced07f072af484a8 node scripts/research/validate-research.mjs` | PASS, base-anchored, 2,205 frozen files, zero problems/policy changes |
+| `RESEARCH_CI_BASE=0eeb849441e9d8800b877027ced07f072af484a8 node scripts/release/check-star-ledger.mjs` | PASS against final trusted base; no untrusted override |
+| `node backend/scripts/buildStarRelease.mjs --check` | PASS, artifacts current, all 26 withheld |
+| `node scripts/research/freeze-research.mjs --check` | PASS, wouldAdd0/changedExisting0 |
+| `node --test scripts/review/generate-star-review.test.mjs` | PASS, 20/20, no skips, final merged workbench |
+| `node scripts/review/generate-star-review.mjs --star tu_vi` | PASS, one ignored internal review file generated |
+| `node scripts/review/generate-star-review.mjs --star thien_phu` | PASS, one ignored internal review file generated |
+| `git check-ignore .b3/star-review/tu_vi.md .b3/star-review/thien_phu.md` | PASS, both ignored; neither staged/tracked |
+| Generated-packet local inspection | PASS, 2/2: exact canonical digest/sourceRevision/editorialVersion and internal-only label present; draft text not copied to this report |
+| `npm run docs:links:test` and `npm run docs:links` | PASS, checker regressions and 977 Markdown files after rebase |
+| `git diff --cached --check` and diff against final main | PASS, only five readiness Markdown files; no protected-path change |
+| Full policy availability | NOT_VERIFIABLE: referenced `docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md` still absent after rebase |
+
+Final main-only workbench contract and next reviewer actions are recorded in the
+[updated handoff](RELEASE_HANDOFF.md#pr-179-integration-now-merged). PR #179 is now
+available for the two main stars; lack of supporting-star CLI support is a tooling
+convenience dependency, not a publication gate or a blocker to manual human review.
+No new full runtime test cycle is needed for upstream tooling-only changes to
+unchanged packet/runtime inputs; the newly used workbench got its own 20 tests.
+
+Final fresh closure after the rebase: both independent reviewers confirmed the
+corrected citation, unchanged integrity pins, merged main-only workbench contract,
+ignored private outputs and zero protected-path changes. **No unresolved HIGH or
+MEDIUM engineering, documentation or privacy finding remains in this PR's scope.**
+Human source/editorial/rights blockers remain open as explicitly listed; no human
+gate, source authenticity or rights decision is marked passed by this outcome.
