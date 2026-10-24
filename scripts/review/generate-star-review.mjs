@@ -3,14 +3,28 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { readInputs, PATHS } from '../../backend/scripts/buildStarRelease.mjs';
-import { CONTENT_VERSION, STAR_IDS, buildPublicContent, canonicalJson, contentDigestOf } from '../../backend/src/knowledge/stars/starContent.js';
-import { GATES, evaluateStarRelease, parseStrictJson } from '../../backend/src/knowledge/stars/starReleaseGates.js';
+import { readLibraryInputs, LIBRARIES, deriveRelease } from '../../backend/scripts/buildStarRelease.mjs';
+import { STAR_LIBRARY_V2_SCHEMA, buildPublicContent, canonicalJson, contentDigestOf } from '../../backend/src/knowledge/stars/starContent.js';
+import { GATES, parseStrictJson } from '../../backend/src/knowledge/stars/starReleaseGates.js';
+
+import { SUPPORTING_LIBRARY_SCHEMA, buildSupportingPublicContent, SECTION_KEYS, SECTION_TITLES } from '../../backend/src/knowledge/stars/supportingStarContent.js';
+
+// Only presentation differs here. Identity lists, file paths, versions and gate logic belong to the canonical builder.
+export const REVIEW_LIBRARIES = Object.freeze({
+    main: Object.freeze({ canonical: LIBRARIES.starLibraryV2, schema: STAR_LIBRARY_V2_SCHEMA, name: 'Main Stars V2', directory: '',
+        deriveContent: buildPublicContent, guide: 'STAR_KNOWLEDGE_V2.md' }),
+    supporting: Object.freeze({ canonical: LIBRARIES.supportingStarsV1, schema: SUPPORTING_LIBRARY_SCHEMA, name: 'Supporting Stars V1', directory: 'supporting/',
+        deriveContent: buildSupportingPublicContent, guide: 'SUPPORTING_STAR_KNOWLEDGE_V1.md' })
+});
+function configuration(library) {
+    if (!Object.hasOwn(REVIEW_LIBRARIES, library)) throw new Error('Unknown review library');
+    return REVIEW_LIBRARIES[library];
+}
 
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const OUTPUT_DIRECTORY = '.b3/star-review';
 export const LABEL = 'INTERNAL REVIEW MATERIAL — NOT PUBLICLY RELEASED.';
-const AUXILIARY = Object.freeze({ artifact: PATHS.artifact, sources: 'docs/knowledge/sources.json', provenance: 'docs/knowledge/provenance-contract.json' });
+const AUXILIARY = Object.freeze({ sources: 'docs/knowledge/sources.json', provenance: 'docs/knowledge/provenance-contract.json' });
 const missing = 'NOT RECORDED / UNAVAILABLE — requires human verification; no inference made.';
 const list = (value) => Array.isArray(value) ? value : [];
 const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -20,11 +34,12 @@ const read = (root, relative) => {
 };
 
 /** Explicit root; intentionally ignores STAR_RELEASE_ROOT and accepts no output-path environment variable. */
-export function readReviewInputs(root = REPO_ROOT) {
-    const inputs = { ...readInputs(root), ...Object.fromEntries(Object.entries(AUXILIARY).map(([key, relative]) => [key, read(root, relative)])) };
-    const library = parse(inputs.packet);
+export function readReviewInputs(root = REPO_ROOT, library = 'main') {
+    const config = configuration(library);
+    const inputs = { ...readLibraryInputs(config.canonical, root), artifact: read(root, config.canonical.paths.artifact), ...Object.fromEntries(Object.entries(AUXILIARY).map(([key, relative]) => [key, read(root, relative)])) };
+    const packet = parse(inputs.packet);
     inputs.sourceAvailability = {};
-    for (const [key, definition] of Object.entries(library?.sourceFiles ?? {})) {
+    for (const [key, definition] of Object.entries(packet?.sourceFiles ?? {})) {
         const relative = definition?.path;
         const resolved = typeof relative === 'string' ? path.resolve(root, relative) : null;
         const inside = resolved && path.relative(path.resolve(root), resolved);
@@ -86,21 +101,23 @@ function sourceSection(record, library, registry, availability) {
     return sections.length ? sections.join('\n') : missing;
 }
 
-function artifactStatus(artifact, starId) {
-    if (!object(artifact) || artifact.schema !== 'b3.star-release/1') return 'UNKNOWN (artifact missing or malformed)';
+function artifactStatus(artifact, starId, config, consistent) {
+    if (!object(artifact) || artifact.schema !== 'b3.star-release/1' || artifact.libraryId !== config.canonical.libraryId
+        || artifact.contentVersion !== config.canonical.contentVersion) return 'UNKNOWN (artifact missing or malformed)';
     const matches = list(artifact.stars).filter((star) => star?.starId === starId);
     if (matches.length !== 1 || !['withheld', 'released'].includes(matches[0].publication)) return 'UNKNOWN (artifact entry missing, duplicate or malformed)';
     // This is the committed artifact field, not a new claim that the live service has published it.
-    return matches[0].publication.toUpperCase();
+    const state = matches[0].publication.toUpperCase();
+    return consistent ? state : `${state} (INVALID / CONFLICT with canonical inputs)`;
 }
 
 function renderPacket(record, context) {
-    const { library, registry, provenance, artifact, ledger, result, sourceAvailability } = context;
+    const { library, registry, provenance, artifact, ledger, result, sourceAvailability, config, artifactConsistent } = context;
     let digest = null;
     let rederived = false;
     try {
         digest = contentDigestOf(record.publicContent);
-        rederived = canonicalJson(buildPublicContent(record)) === canonicalJson(record.publicContent);
+        rederived = canonicalJson(config.deriveContent(record)) === canonicalJson(record.publicContent);
     } catch { /* explicitly displayed as invalid below */ }
     const entries = list(ledger?.entries).filter((entry) => entry?.starId === record.starId);
     const entry = entries.length === 1 ? entries[0] : null;
@@ -109,39 +126,46 @@ function renderPacket(record, context) {
         'This packet presents existing evidence for authorized human review. It grants no authority and never approves, rebuilds or publishes anything. Local files must not be served or committed.\n',
         '[Review index](index.md)\n',
         '## A. Identity and digest\n',
-        json({ starId: record.starId, nameVi: record.nameVi, recordId: record.recordId, contentVersion: CONTENT_VERSION,
+        json({ libraryId: config.canonical.libraryId, starId: record.starId, nameVi: record.nameVi, recordId: record.recordId, contentVersion: config.canonical.contentVersion,
             editorialVersion: record.editorialVersion, contentDigest: record.contentDigest, recomputedContentDigest: digest,
             digestMatches: digest !== null && digest === record.contentDigest, publicContentMatchesDerivation: rederived,
-            sourceRevision: record.sourceRevision, committedArtifactPublication: artifactStatus(artifact, record.starId),
-            evaluatedReleaseEligibility: result.eligible ? 'ELIGIBLE' : 'WITHHELD' }),
+            sourceRevision: record.sourceRevision, committedArtifactPublication: artifactStatus(artifact, record.starId, config, artifactConsistent),
+            evaluatedReleaseEligibility: result.eligible ? 'ELIGIBLE' : 'WITHHELD',
+            artifactConsistentWithCanonicalInputs: artifactConsistent,
+            publicationReadiness: result.eligible && artifactConsistent ? 'ELIGIBLE — no publication performed' : 'WITHHELD' }),
         'The committed artifact field, research status and evaluated eligibility are separate observations. This tool does not attest the live HTTP deployment or write an artifact.\n',
         '## B. Complete Vietnamese proposed content\n',
-        textSection('Proposed public paragraphs (exact publicContent order; qualifications included)', record.publicContent?.paragraphs),
+        ...(config.directory ? supportingContent(record) : [textSection('Proposed public paragraphs (exact publicContent order; qualifications included)', record.publicContent?.paragraphs)]),
         '### Proposed structured facts\n\nNot approved by this workbench; inspect the human gates below.\n', json(record.publicContent?.facts),
         textSection('Traditional favorable themes (original labels)', list(record.themes).filter((theme) => theme.polarity === 'favourable').map((theme) => theme.labelVi)),
         textSection('Traditional unfavorable / cautionary themes (original labels)', list(record.themes).filter((theme) => ['unfavourable', 'cautionary'].includes(theme.polarity)).map((theme) => theme.labelVi)),
         '### All themes, polarity, confidence and precise evidence\n', json(record.themes),
         '### Disputed readings and explanations (including withdrawn / conditional notes)\n', json(record.disputedReadings),
-        textSection('Limitations and qualifications (original wording)', record.limitationsVi),
+        ...(config.directory ? [] : [textSection('Limitations and qualifications (original wording)', record.limitationsVi)]),
         '## C. Evidence and verification\n',
         'The following definitions and locators are copied from existing records. The workbench does not authenticate editions, re-read source images or promote agreement to independent corroboration. Missing metadata is explicitly unavailable.\n',
         sourceSection(record, library, registry, sourceAvailability),
+        '### Library witness catalog (includes uncited witnesses, not independent corroboration)\n', json(library.sourceFiles),
         '### Structured attributes, source readings, alternatives and existing locators\n', json(record.attributes),
         '### Exclusions, preconditions and source corrections\n', json({ excludedScopes: record.excludedScopes, sourceCorrections: record.sourceCorrections }),
+        ...(config.directory ? ['### Complete recorded supporting-star conditions and source families\n', json({ conditions: record.conditions, sourceFamilies: record.sourceFamilies })] : []),
         '### Record verification gaps\n', list(record.gaps).length ? json(record.gaps) : `${missing}\n`,
         '### Library verification policy and human image checks\n', json({ producedBy: library.sourceVerification?.producedBy,
             confidencePolicy: library.sourceVerification?.confidencePolicy, globalFindings: library.sourceVerification?.globalFindings,
-            v1LocatorAudit: library.sourceVerification?.v1LocatorAudit }),
+            v1LocatorAudit: library.sourceVerification?.v1LocatorAudit,
+            recordedPolicy: library.sourceVerification ?? missing }),
+        '### Complete canonical research record (all original fields; no inferred attributes)\n', json(record),
         '### Current provenance contract (status definitions, not publication permission)\n', provenance ? json(provenance) : `${missing}\n`,
         '## D. Editorial review questions — human judgment required\n',
-        '- [ ] Is the Vietnamese faithful to the cited source and its precise locator?\n- [ ] Were strong classical judgments preserved?\n- [ ] Were unfavorable statements incorrectly softened?\n- [ ] Are preconditions and exclusions preserved?\n- [ ] Are source disagreements represented accurately?\n',
+        '- [ ] Is the Vietnamese faithful to the cited source and its precise locator?\n- [ ] Were strong classical judgments preserved?\n- [ ] Were unfavorable statements incorrectly softened?\n- [ ] Are preconditions and exclusions preserved?\n- [ ] Are source disagreements represented accurately?\n- [ ] Are identity, aliases and traditional terminology accurate?\n- [ ] Are unverified attributes, sensitive claims and unsupported generalizations clearly qualified?\n- [ ] What editorial revisions remain necessary?\n',
         'These are unanswered reviewer questions, never automatic approvals.\n',
         '### Existing editorial method, disputes, changes and second-review status\n', json(record.editorial),
         '## E. Rights review — human clearance required\n',
-        'The editorial method and author declarations above describe existing provenance; they do not establish originality or copyright clearance. Source-derived facts and original wording must be assessed separately. Current registry copyright notes are shown for each source in section C; missing notes or editions mean restrictions are not recorded, not unrestricted. No copyright conclusion is inferred from age, availability, hashes or test success.\n',
+        'The editorial method and author declarations above describe existing provenance; they do not establish originality or copyright clearance. Source-derived facts and original wording must be assessed separately. Current registry copyright notes are shown for each source in section C; missing notes or editions mean restrictions are not recorded, not unrestricted. No copyright conclusion is inferred from age, availability, hashes or test success. An open-source software license does not clear underlying books, transcriptions or images; adaptation originality and attribution require human examination.\n',
         '- [ ] Confirm original versus copied or closely paraphrased wording against each source.\n- [ ] Identify applicable transcription, image, edition and reuse restrictions.\n- [ ] Resolve absent rights metadata and unresolved copyright concerns with the authorized rights reviewer.\n',
         '## F. Release readiness — canonical gate evaluation\n',
         `Explicit evaluated release eligibility: **${result.eligible ? 'ELIGIBLE' : 'WITHHELD'}**. No publication operation is performed.\n`,
+        `Committed artifact consistency: **${artifactConsistent ? 'MATCHES CANONICAL INPUTS' : 'INVALID / UNAVAILABLE / CONFLICT — never use as publication authority'}**.\n`,
         '### Four existing human gates\n'
     ];
     for (const gate of GATES) {
@@ -154,28 +178,71 @@ function renderPacket(record, context) {
         '### Existing ledger identity and research status\n', json({ ledgerIdentity: entry ? { recordId: entry.recordId, contentDigest: entry.contentDigest,
             sourceRevision: entry.sourceRevision, editorialVersion: entry.editorialVersion } : null, researchStatus: record.status }),
         'Canonical evaluator results include malformed metadata, reviewer authorization, timestamps, digest binding and separation of duties. A gate passing alone does not make the record eligible. Tests, generated packets and AI review do not grant approval.\n',
-        'Policy and manual human procedure: `docs/tuvi/STAR_KNOWLEDGE_V2.md`, sections 5–7, in the repository. The workbench has no decision-writing command.\n');
+        `Policy and manual human procedure: docs/tuvi/${config.guide} in the repository. The workbench has no decision-writing command.\n`);
     return `${lines.join('\n').trimEnd()}\n`;
 }
 
-/** Pure presentation of raw canonical input texts; no reads, writes, mutation or independent approval rules. */
-export function buildReviewPackets(inputs, { now = Date.now() } = {}) {
+function supportingContent(record) {
+    return [
+        ...SECTION_KEYS.map(key => textSection(SECTION_TITLES[key], list(record.publicContent?.sections).find(section => section?.key === key)?.paragraphs)),
+        '### Complete recorded public content (including section structure)\n', json(record.publicContent),
+        '### Classification and aliases with original evidence and qualifications\n', json({ classification: record.classification, aliases: record.aliases })
+    ];
+}
+
+function buildLibrary(inputs, { now, library }) {
     if (!Number.isFinite(now)) throw new Error('Invalid evaluation time');
-    const library = parse(inputs.packet);
-    if (!object(library) || !Array.isArray(library.records) || library.records.length !== STAR_IDS.length
-        || new Set(library.records.map((record) => record?.starId)).size !== STAR_IDS.length
-        || !STAR_IDS.every((id) => library.records.some((record) => record?.starId === id))) throw new Error('Expected exactly 14 canonical star records');
-    const evaluation = evaluateStarRelease({ packet: inputs.packet, ledger: inputs.ledger, reviewers: inputs.reviewers, now });
-    const context = { library, registry: parse(inputs.sources), provenance: parse(inputs.provenance), artifact: parse(inputs.artifact), ledger: parse(inputs.ledger), sourceAvailability: inputs.sourceAvailability };
+    const config = configuration(library);
+    const ids = config.canonical.starIds;
+    const packet = parse(inputs.packet);
+    if (!object(packet) || packet.schema !== config.schema || packet.libraryId !== config.canonical.libraryId
+        || !Array.isArray(packet.records) || packet.records.length !== ids.length
+        || new Set(packet.records.map(record => record?.starId)).size !== ids.length
+        || !ids.every(id => packet.records.some(record => record?.starId === id))) throw new Error('Invalid canonical library packet');
+    // The existing canonical builder evaluates the correct library profile and derives its expected artifact.
+    // Comparing artifacts is an integrity observation, not another approval policy.
+    const derived = deriveRelease(config.canonical, inputs, { now });
+    const artifact = parse(inputs.artifact);
+    const artifactConsistent = object(artifact) && canonicalJson(artifact) === canonicalJson(derived.artifact);
+    const context = { library: packet, registry: parse(inputs.sources), provenance: parse(inputs.provenance), artifact,
+        ledger: parse(inputs.ledger), sourceAvailability: inputs.sourceAvailability, config, artifactConsistent };
     const packets = new Map();
     const rows = [];
-    for (const starId of STAR_IDS) {
-        const record = library.records.find((item) => item.starId === starId);
-        const result = evaluation.records.find((item) => item.starId === starId);
-        packets.set(`${starId}.md`, renderPacket(record, { ...context, result }));
-        rows.push(`- [${starId}](${starId}.md) — artifact: ${artifactStatus(context.artifact, starId)}; eligibility: ${result.eligible ? 'ELIGIBLE' : 'WITHHELD'}; valid gates: ${GATES.filter((gate) => result.gates[gate].passed).length}/4; digest: ${typeof record.contentDigest === 'string' && /^[a-f0-9]{64}$/.test(record.contentDigest) ? record.contentDigest : 'INVALID'}.`);
+    for (const starId of ids) {
+        const record = packet.records.find(item => item.starId === starId);
+        const result = derived.evaluation.records.find(item => item.starId === starId);
+        const filename = `${config.directory}${starId}.md`;
+        packets.set(filename, renderPacket(record, { ...context, result }));
+        rows.push({ starId, name: record.nameVi, filename, artifact: artifactStatus(artifact, starId, config, artifactConsistent),
+            digest: typeof record.contentDigest === 'string' && /^[a-f0-9]{64}$/.test(record.contentDigest) ? record.contentDigest : 'INVALID',
+            eligibility: result.eligible ? 'ELIGIBLE' : 'WITHHELD', validGates: GATES.filter(gate => result.gates[gate].passed).length,
+            artifactConsistent });
     }
-    packets.set('index.md', `# Star Knowledge V2 human review index\n\n**${LABEL}**\n\nAll ${STAR_IDS.length} canonical stars. Local review only: no auto-approval, publication, HTTP server or release artifact writes. Artifact publication is distinct from evaluated eligibility.\n\n${rows.join('\n')}\n\n## Human review workflow\n\n1. Select a star above and read every Vietnamese paragraph, fact, theme, dispute and qualification.\n2. Check source definitions, original locators, duplicate witness families, current registry status and human-verification gaps.\n3. Assess editorial fidelity and rights independently; absence of a restriction is not clearance.\n4. Review the exact content digest and all four existing gate decisions. Missing or invalid decisions remain blockers.\n5. Follow sections 5–7 of docs/tuvi/STAR_KNOWLEDGE_V2.md in a human-reviewed repository change. This tool cannot record a decision or publish.\n\nFile-level canonical evaluator blockers:\n\n${json(evaluation.fileReasons)}\nDo not commit or serve this directory. Tests and generated packets are not authorization.\n`);
+    const indexRows = rows.map(row => indexRow(row, config, true)).join('\n');
+    packets.set(`${config.directory}index.md`, `# ${config.name} human review index\n\n**${LABEL}**\n\nAll ${ids.length} canonical stars. Local review only: no auto-approval, publication, HTTP server or release artifact writes. Artifact publication is distinct from evaluated eligibility.\n\n${indexRows}\n\n${workflow(config)}\nFile-level canonical evaluator blockers:\n\n${json(derived.evaluation.fileReasons)}\nDo not commit or serve this directory. Tests and generated packets are not authorization.\n`);
+    return { packets, rows, config };
+}
+
+function indexRow(row, config, relative = false) {
+    const target = relative ? `${row.starId}.md` : row.filename;
+    return `- [${row.starId}](${target}) — library: ${config.canonical.libraryId}; artifact: ${row.artifact}; eligibility: ${row.eligibility}; valid gates: ${row.validGates}/4; digest: ${row.digest}; artifact consistency: ${row.artifactConsistent ? 'MATCH' : 'INVALID / UNAVAILABLE / CONFLICT'}.\n\n${block(row.name ?? missing)}`;
+}
+function workflow(config) {
+    return `## Human review workflow\n\n1. Select a star above and read every Vietnamese section, fact, theme, dispute and qualification.\n2. Check source definitions, original locators, related witness families and human-verification gaps.\n3. Assess editorial fidelity and rights independently; absence of a restriction is not clearance.\n4. Review the exact content digest and all four existing gate decisions. Missing or invalid decisions remain blockers.\n5. Follow docs/tuvi/${config.guide} in a human-reviewed repository change. This tool cannot record a decision or publish.\n`;
+}
+
+/** Pure per-library presentation; defaults preserve the legacy main-star API and output paths. */
+export function buildReviewPackets(inputs, { now = Date.now(), library = 'main' } = {}) {
+    return buildLibrary(inputs, { now, library }).packets;
+}
+
+/** Build both libraries completely before any write; a failure in either leaves output untouched. */
+export function buildUnifiedReviewPackets(inputs, { now = Date.now() } = {}) {
+    const main = buildLibrary(inputs.main, { now, library: 'main' });
+    const supporting = buildLibrary(inputs.supporting, { now, library: 'supporting' });
+    const packets = new Map([...main.packets, ...supporting.packets]);
+    const groups = [main, supporting].map(({ config, rows }) => `## ${config.name} — ${rows.length} records\n\n${rows.map(row => indexRow(row, config)).join('\n')}`);
+    packets.set('index.md', `# Unified Star Knowledge human review index\n\n**${LABEL}**\n\nAll 26 canonical stars, grouped by library. Artifact states, canonical eligibility and actual deployment are distinct. No publication or approval operation.\n\n${groups.join('\n')}\n${workflow(main.config)}\nSupporting-library procedure: docs/tuvi/${supporting.config.guide}.\n`);
     return packets;
 }
 
@@ -200,30 +267,69 @@ function checkAncestors(target) {
 export function writeReviewPackets(root, packets) {
     const directory = path.join(path.resolve(root), OUTPUT_DIRECTORY);
     checkAncestors(directory);
+    const allowed = new Set(['index.md', ...Object.values(REVIEW_LIBRARIES).flatMap(config =>
+        [`${config.directory}index.md`, ...config.canonical.starIds.map(id => `${config.directory}${id}.md`)])]);
     for (const [filename, content] of packets) {
-        if (!(filename === 'index.md' || STAR_IDS.some((id) => filename === `${id}.md`)) || typeof content !== 'string') throw new Error('Invalid review output entry');
-        const stat = statIfPresent(path.join(directory, filename));
+        if (!allowed.has(filename) || typeof content !== 'string') throw new Error('Invalid review output entry');
+        const target = path.join(directory, filename);
+        checkAncestors(path.dirname(target));
+        const stat = statIfPresent(target);
         if (stat && (stat.isSymbolicLink() || !stat.isFile() || stat.nlink !== 1)) throw new Error('Refusing unsafe review output file');
     }
-    fs.mkdirSync(directory, { recursive: true, mode: 0o700 });
-    // Exclusive creation avoids following a file symlink created after preflight. Existing regular files are
-    // unlinked first (unlink never follows a symlink); flags wx then prevent writing through a replacement.
-    for (const [filename, content] of packets) {
-        const target = path.join(directory, filename);
-        if (statIfPresent(target)) fs.unlinkSync(target);
-        fs.writeFileSync(target, content, { encoding: 'utf8', flag: 'wx', mode: 0o600 });
+    const indexes = [...packets.keys()].filter(name => path.posix.basename(name) === 'index.md');
+    const entries = [...packets].sort(([a], [b]) => Number(indexes.includes(a)) - Number(indexes.includes(b))
+        || Number(a === 'index.md') - Number(b === 'index.md'));
+    for (const [filename] of entries) fs.mkdirSync(path.dirname(path.join(directory, filename)), { recursive: true, mode: 0o700 });
+    // Preflight finishes before any modification. Invalidate selected indexes before refreshing packets;
+    // install indexes last, with the unified root last of all, so I/O failure never leaves a new success index.
+    for (const filename of indexes) if (statIfPresent(path.join(directory, filename))) fs.unlinkSync(path.join(directory, filename));
+    try {
+        for (const [filename, content] of entries) {
+            const target = path.join(directory, filename);
+            if (statIfPresent(target)) fs.unlinkSync(target);
+            fs.writeFileSync(target, content, { encoding: 'utf8', flag: 'wx', mode: 0o600 });
+        }
+    } catch (error) {
+        for (const filename of indexes) if (statIfPresent(path.join(directory, filename))) fs.unlinkSync(path.join(directory, filename));
+        throw error;
     }
     return [...packets.keys()];
 }
 
+function selection(args) {
+    let library = 'main';
+    let mode = null;
+    let starId = null;
+    const seen = new Set();
+    for (let i = 0; i < args.length; i++) {
+        const flag = args[i];
+        if (!['--library', '--all', '--star'].includes(flag) || seen.has(flag)) throw new Error('Invalid arguments');
+        seen.add(flag);
+        if (flag === '--library') {
+            library = args[++i];
+            if (!['main', 'supporting', 'all'].includes(library)) throw new Error('Invalid library');
+        } else {
+            if (mode) throw new Error('Conflicting selection');
+            mode = flag;
+            if (flag === '--star') starId = args[++i];
+        }
+    }
+    if (!mode || (library === 'all' && mode !== '--all')
+        || (mode === '--star' && !configuration(library).canonical.starIds.includes(starId))) throw new Error('Invalid selection');
+    return { library, mode, starId };
+}
+
 export function runCli(args, { root = REPO_ROOT, now = Date.now() } = {}) {
-    const all = args.length === 1 && args[0] === '--all';
-    const one = args.length === 2 && args[0] === '--star' && STAR_IDS.includes(args[1]);
-    if (!all && !one) throw new Error('Usage: node scripts/review/generate-star-review.mjs --all | --star <canonical_star_id>');
-    const packets = buildReviewPackets(readReviewInputs(root), { now });
-    if (all) return writeReviewPackets(root, packets);
-    const filename = `${args[1]}.md`;
-    const single = packets.get(filename).replace('[Review index](index.md)', 'For a navigable review index, run `node scripts/review/generate-star-review.mjs --all` and open `.b3/star-review/index.md` locally.');
+    const { library, mode, starId } = selection(args);
+    if (library === 'all') return writeReviewPackets(root, buildUnifiedReviewPackets({
+        main: readReviewInputs(root, 'main'), supporting: readReviewInputs(root, 'supporting')
+    }, { now }));
+    const config = configuration(library);
+    const packets = buildReviewPackets(readReviewInputs(root, library), { now, library });
+    if (mode === '--all') return writeReviewPackets(root, packets);
+    const filename = `${config.directory}${starId}.md`;
+    const command = library === 'main' ? '--all' : '--library supporting --all';
+    const single = packets.get(filename).replace('[Review index](index.md)', `For a navigable review index, run \`node scripts/review/generate-star-review.mjs ${command}\` and open \`.b3/star-review/${config.directory}index.md\` locally.`);
     return writeReviewPackets(root, new Map([[filename, single]]));
 }
 
@@ -233,7 +339,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         console.log(`Generated ${names.length} local review file(s) in ${OUTPUT_DIRECTORY}/. No decisions or publication state changed.`);
     } catch {
         // Errors deliberately omit source strings, filesystem paths and generated private content.
-        console.error('Review generation failed. Use --all or --star <canonical_star_id>; inputs must be readable canonical records and the fixed output path must contain no links.');
+        console.error('Review generation failed. Use [--library main|supporting|all] --all or --library main|supporting --star <canonical_star_id>; inputs must be readable canonical records and the fixed output path must contain no links.');
         process.exitCode = 1;
     }
 }

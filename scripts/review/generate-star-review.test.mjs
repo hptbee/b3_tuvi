@@ -1,3 +1,5 @@
+// Preserve the existing npm/CI entrypoint while registering multi-library coverage.
+import './multi-library.test.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
