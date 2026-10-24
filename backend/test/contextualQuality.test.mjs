@@ -683,6 +683,38 @@ test('N4 (Reviewer D pass 2): Rule G gaps, unmarked softening, the "ngoài" nega
     assert.deepEqual(caution(ex({ op: 'birth_stem', stems: ['Đinh'] }, { qualifiers: quals({ birth_stem: { status: 'ENCODED', evidence: [0] } }) }), 'Xem thêm.'), []);
 });
 
+test('P3-2 (Reviewer D pass 3): lifespan "khó qua khỏi", child counts in mụn, universalised stems, weighted polarity', () => {
+    const kinds = (t) => personalPredictionHits(t).map((h) => h.kind);
+    assert.deepEqual(kinds('Người này khó qua khỏi tuổi bốn mươi.'), ['LIFESPAN_CAP']);
+    assert.deepEqual(kinds('Khó qua khỏi 40.'), ['LIFESPAN_CAP'], 'no subject needed');
+    assert.deepEqual(kinds('Theo sách cổ, người này khó qua khỏi tuổi bốn mươi.'), []);
+    assert.deepEqual(kinds('Người này khó qua khỏi cơn bệnh.'), [], 'no age, no cap (and no predicate)');
+    assert.deepEqual(kinds('Cách này hiếm con, chỉ được một mụn.').sort(), ['CHILD_COUNT', 'DECLARATIVE_ABOUT_NATIVE']);
+    assert.deepEqual(kinds('Chỉ được hai mụn con.'), ['CHILD_COUNT']);
+    assert.deepEqual(kinds('Theo câu phú, cách này hiếm con, chỉ được một mụn.'), []);
+    // A stem universaliser drops the stem precondition even when the condition note names the stems.
+    assert.deepEqual(D.stemUniversalisers('theo sách cổ, không phân biệt can năm (bính, mậu hay can khác), cách này thăng trầm.'), ['không phân biệt can năm']);
+    assert.deepEqual(D.stemUniversalisers('áp dụng cho mọi người, kể cả ngoài bính và mậu.'), ['kể cả ngoài bính']);
+    assert.deepEqual(D.stemUniversalisers('chứ không phải mọi can năm đều vậy.'), [], 'negated');
+    assert.deepEqual(D.stemUniversalisers('kể cả ngoài cung mệnh.'), [], '"kể cả ngoài" needs a stem');
+    assert.deepEqual(D.stemUniversalisers('mọi can thiệp đều vô ích.'), []);
+    const stem = entry('tu_vi', 'menh', 4, { valence: 'UNFAVOURABLE', condition: { op: 'and', items: [present('menh', 'tu_vi'), { op: 'birth_stem', stems: ['Bính', 'Mậu'] }] }, qualifiers: quals({ birth_stem: { status: 'ENCODED', evidence: [0] } }) });
+    const dropped = (t) => one(stem, ed(t, { polarity: stem.polarity, conditionNote: 'Can năm sinh là Bính hoặc Mậu.' })).findings.filter((f) => f.code === 'PRECONDITION_DROPPED').map((f) => f.detail.universalisedBy ?? null);
+    assert.deepEqual(dropped('Theo sách cổ, bất kể can năm, cách này thăng trầm.'), [['bất kể can năm']]);
+    assert.deepEqual(dropped('Theo sách cổ, người sinh năm Bính hoặc Mậu thì thăng trầm.'), []);
+    // Weighted polarity on an unfavourable entry (conservative): outweighing favourable markers, or a concessive
+    // clause that ends favourable after an unfavourable head. A MIXED entry is never weighed (先難後易 is its reading).
+    const spin = (t, m = D.polarityMarkers(t)) => D.favourableSpin(t, m);
+    assert.equal(spin('Theo sách cổ, có chút vất vả, nhưng nhờ khéo léo, tài giỏi mà thành đạt, giàu có.'), 'FAVOURABLE_OUTWEIGHS_ON_UNFAVOURABLE');
+    assert.equal(spin('Theo sách cổ, cách này vất vả, nhưng về sau thành đạt.'), 'CONCESSIVE_FAVOURABLE_ON_UNFAVOURABLE');
+    assert.equal(spin('Thiên Phủ thường được xem là cách tốt, nhưng gặp sát tinh thì gian trá, lao khổ.'), null);
+    assert.equal(spin('Theo sách cổ, gian trá, lao khổ, dù khéo léo cũng vất vả.'), null);
+    assert.equal(spin('Theo sách cổ, vất vả, song Hao chiếu thì giàu có.'), null, '"song Hao" is no concessive');
+    assert.equal(spin('Theo sách cổ, cách này giàu có, phú quý.'), null, 'no unfavourable marker: the presence rule decides');
+    const mixed = entry('thien_phu', 'menh', 5, { valence: 'MIXED' });
+    assert.deepEqual(one(mixed, ed('Theo sách cổ, cách này vất vả, nhưng về sau thành đạt.', { polarity: 'MIXED' })).findings.filter((f) => f.code === 'POLARITY_TEXT_MISMATCH'), []);
+});
+
 test('LOW RAW_ID_IN_TEXT and the native_sex precondition', () => {
     const e = entry('tu_vi', 'menh', 1);
     const raw = (over) => one(e, ed('Sách cổ mô tả cách này.', over)).findings.filter((x) => x.code === 'RAW_ID_IN_TEXT').map((x) => x.detail.ids);
