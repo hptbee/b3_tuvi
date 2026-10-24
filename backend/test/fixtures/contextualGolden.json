@@ -40,7 +40,8 @@
     "options": "Default {enabled: true, asIfEnabled: true, profiles: {contextual: sub-profile}}; asIfEnabled false runs the committed disabled state. Preview is off unless a case sets it.",
     "subProfile": "The named entries plus the transitive closure of their dispute targets (the validator requires them). Entries not named in `expected` must not MATCH (asserted).",
     "codes": "For UNRESOLVED: requirement codes the candidate must name (it may name more: every unresolved leaf of the deciding part is reported).",
-    "result vs sourceReading": "`result` is derived by hand under the spec encoding (what the engine must implement). Where the plain source line reads differently, `sourceReading` and a finding id record it."
+    "result vs sourceReading": "`result` is derived by hand under the spec encoding (what the engine must implement). Where the plain source line reads differently, `sourceReading` and a finding id record it.",
+    "chart.sex": "Synthetic charts keep the base chart's male cast (input.gender 1) unless `sex` says 'female' (input.gender -1) or 'unknown' (no input.gender, no amDuong): the native_sex leaf is then UNRESOLVED (NATIVE_SEX_MISSING). DSP-58: a 男命 counter-verse is `and(native_sex male, trigger)`, so it fires on male charts, is silent on female charts and is UNRESOLVED with the sex unknown."
   },
   "categories": [
     "POSITIVE",
@@ -2263,11 +2264,14 @@
       },
       "expectedV2": {
         "CSI-v1-tu_vi-menh-16": {
-          "result": "MATCH",
-          "polarity": "TRADITIONAL_UNFAVOURABLE"
+          "result": "UNRESOLVED",
+          "polarity": "TRADITIONAL_UNFAVOURABLE",
+          "codes": [
+            "FORMATION_PLACEHOLDER"
+          ]
         }
       },
-      "v2Note": "V2 promotes tu_vi-menh-16 (J2:137 二殺逢之壽不長…只好空門): Hỏa Tinh in the host satisfies its condition. Only it matches; no conflict."
+      "v2Note": "V2 promotes -16 (J2:137, under the 男命 header J2:135). Revision 3 applies the ML-1 meeting rule (SPECS §11.4): two listed sát in the tam phương tứ chính MATCH, exactly one is UNRESOLVED. Male chart, Hỏa Tinh alone in Mệnh: the pair or is NO_MATCH, the single-star branch is and(MATCH, unresolved formation) = UNRESOLVED. -01 stays EXCLUDED by its first item, now and(native_sex male, host sát) = MATCH on this male chart (DSP-58)."
     },
     {
       "id": "X-TV-MENH-KHONG",
@@ -2548,7 +2552,17 @@
         "J2:688",
         "J2:694"
       ],
-      "derivation": "Kình Dương in the host: -02 (L688 tail 加羊陀火鈴空劫在外不安靜) is EXCLUDED. The tail -07 has its condition (Tử Vi + a sát) but its CO-1 exclusion item 0 (Thiên Phủ or Thiên Tướng co-host, L694 同紫微發福) is MATCH: EXCLUDED. Fail closed on both sides; no MATCH, no conflict."
+      "derivation": "Kình Dương in the host: -02 (L688 tail 加羊陀火鈴空劫在外不安靜) is EXCLUDED. The tail -07 has its condition (Tử Vi + a sát) but its CO-1 exclusion item 0 (Thiên Phủ or Thiên Tướng co-host, L694 同紫微發福) is MATCH: EXCLUDED. Fail closed on both sides; no MATCH, no conflict.",
+      "expectedV2": {
+        "CSI-v1-tu_vi-thien_di-07": {
+          "result": "UNRESOLVED",
+          "codes": [
+            "BRIGHTNESS_UNAPPROVED",
+            "FORMATION_PLACEHOLDER"
+          ]
+        }
+      },
+      "v2Note": "Revision 3 (SPECS §11.6, DSP-60) removes the Thiên Phủ / Thiên Tướng exclusion from tu_vi-thien_di-07 (exclusion cycle, MX-28). Its condition (Tử Vi with a sát) holds; of its own exclusions only X[3] applies: and(Kình present, or(brightness Kình M, unresolved formation)) = UNRESOLVED. So -07 is UNRESOLVED, not EXCLUDED. tu_vi-thien_di-02 and thien_phu-thien_di-02 stay EXCLUDED by their sát items."
     },
     {
       "id": "X-TV-DI-07",
@@ -3016,11 +3030,14 @@
       },
       "expectedV2": {
         "CSI-v1-tu_vi-menh-16": {
-          "result": "MATCH",
-          "polarity": "TRADITIONAL_UNFAVOURABLE"
+          "result": "UNRESOLVED",
+          "polarity": "TRADITIONAL_UNFAVOURABLE",
+          "codes": [
+            "FORMATION_PLACEHOLDER"
+          ]
         }
       },
-      "v2Note": "Kình Dương in the host satisfies the promoted -16 (J2:137); it is the only match."
+      "v2Note": "Revision 3 ML-1 quorum (SPECS §11.4) on -16: Kình Dương is the only sát in the Mệnh zone (Phá Quân in Thiên Di is not one), so the single-star branch gives UNRESOLVED (formation), not MATCH. Male chart: the native_sex gate is MATCH. -18, -08 and -23 keep their male-gated host-sát exclusions (DSP-58)."
     },
     {
       "id": "C-MX04",
@@ -3073,8 +3090,11 @@
       },
       "expectedV2": {
         "CSI-v1-tu_vi-menh-16": {
-          "result": "MATCH",
-          "polarity": "TRADITIONAL_UNFAVOURABLE"
+          "result": "UNRESOLVED",
+          "polarity": "TRADITIONAL_UNFAVOURABLE",
+          "codes": [
+            "FORMATION_PLACEHOLDER"
+          ]
         },
         "CSI-v1-tu_vi-menh-19": {
           "result": "MATCH",
@@ -3088,17 +3108,6 @@
       "conflictsV2": [
         {
           "context": "menh|tu_vi",
-          "kind": "MUTUAL_EXCLUSION",
-          "group": "MX-04",
-          "candidateIds": [
-            "CSI-v1-tu_vi-menh-16",
-            "CSI-v1-tu_vi-menh-22"
-          ],
-          "explained": true,
-          "mode": "REPORT_BOTH_WITH_CONFLICT"
-        },
-        {
-          "context": "menh|tu_vi",
           "kind": "OPPOSITE_VALENCE",
           "group": null,
           "candidateIds": [
@@ -3109,7 +3118,7 @@
           "mode": "REPORT_BOTH_WITH_CONFLICT"
         }
       ],
-      "v2Note": "V2 promotes -16, -19 and -22. At Mão with Hỏa Tinh: -16 (J2:137 sát in the host), -19 (J2:138) and -22 (J2:274 見火星貴) all MATCH. MX-04 (REPORT_BOTH) holds -16 and -22; -19 against -22 is an opposite-valence conflict explained by -22's READING_DISPUTE. Both sides of the Hỏa dispute are now visible (F-3 resolved by reporting both)."
+      "v2Note": "V2 promotes -16, -19 and -22. Revision 3 (ML-1, SPECS §11.4): Hỏa Tinh is the only sát in the Mệnh zone, so -16 is UNRESOLVED (formation) and no longer MATCHes; MX-04 needs two matched members and is silent. -19 (J2:138, male, Tử Tham with a sát) and -22 (J2:274 見火星貴; Hỏa is its own trigger, never withheld) MATCH on this male chart; -19 against -22 is the opposite-valence pair explained by their READING_DISPUTE."
     },
     {
       "id": "C-MX04-AT",
@@ -3164,8 +3173,11 @@
           "polarity": "TRADITIONAL_FAVOURABLE"
         },
         "CSI-v1-tu_vi-menh-16": {
-          "result": "MATCH",
-          "polarity": "TRADITIONAL_UNFAVOURABLE"
+          "result": "UNRESOLVED",
+          "polarity": "TRADITIONAL_UNFAVOURABLE",
+          "codes": [
+            "FORMATION_PLACEHOLDER"
+          ]
         },
         "CSI-v1-tu_vi-menh-19": {
           "result": "MATCH",
@@ -3177,28 +3189,6 @@
         }
       },
       "conflictsV2": [
-        {
-          "context": "menh|tu_vi",
-          "kind": "MUTUAL_EXCLUSION",
-          "group": "MX-04",
-          "candidateIds": [
-            "CSI-v1-tu_vi-menh-16",
-            "CSI-v1-tu_vi-menh-22"
-          ],
-          "explained": true,
-          "mode": "REPORT_BOTH_WITH_CONFLICT"
-        },
-        {
-          "context": "menh|tu_vi",
-          "kind": "OPPOSITE_VALENCE",
-          "group": null,
-          "candidateIds": [
-            "CSI-v1-tu_vi-menh-16",
-            "CSI-v1-tu_vi-menh-21"
-          ],
-          "explained": true,
-          "mode": "REPORT_BOTH_WITH_CONFLICT"
-        },
         {
           "context": "menh|tu_vi",
           "kind": "OPPOSITE_VALENCE",
@@ -3222,7 +3212,7 @@
           "mode": "REPORT_BOTH_WITH_CONFLICT"
         }
       ],
-      "v2Note": "V2 fix HOA_TINH_REPORT_BOTH: -21 no longer treats Hỏa Tinh in the host as a counter-condition (the zone fragment guards not(Hỏa in Mệnh)), so -21 MATCHes, as the plain J2:274 reading says (sourceReading MATCH, F-3). -16, -19 and -22 MATCH too. -16/-22 share MX-04; the other opposite pairs are explained by -21's SOURCE_CONFLICT (against -16) and READING_DISPUTE (against -19) and by -22's READING_DISPUTE (against -19)."
+      "v2Note": "As C-MX04 at Dậu, Ất: -16 is UNRESOLVED under the ML-1 quorum (one sát), so neither MX-04 nor the -16/-21 pair is reported. -21 (Tham Lang table grade), -19 and -22 MATCH; the two opposite-valence pairs with -19 remain, each explained by its declared dispute."
     },
     {
       "id": "C-MX05-THIN",
@@ -4105,7 +4095,16 @@
         "J2:643",
         "J2:638"
       ],
-      "derivation": "L643 廉貞武曲同加權祿為富奢翁: Canh Quyền is Vũ Khúc in every table (Canh disagrees only on Khoa and Kỵ) and Vũ Khúc is in Tài Bạch: the Quyền leaf is MATCH, the condition holds. No sát, no Văn Khúc, no Tả/Hữu/Lộc: MATCH. Positive case for thien_phu x tai_bach -05."
+      "derivation": "L643 廉貞武曲同加權祿為富奢翁: Canh Quyền is Vũ Khúc in every table (Canh disagrees only on Khoa and Kỵ) and Vũ Khúc is in Tài Bạch: the Quyền leaf is MATCH, the condition holds. No sát, no Văn Khúc, no Tả/Hữu/Lộc: MATCH. Positive case for thien_phu x tai_bach -05.",
+      "expectedV2": {
+        "CSI-v1-thien_phu-tai_bach-05": {
+          "result": "UNRESOLVED",
+          "codes": [
+            "FORMATION_PLACEHOLDER"
+          ]
+        }
+      },
+      "v2Note": "Revision 3 M10 (DSP-62): the Canh case (Vũ Khúc Hóa Quyền alone, no Lộc) is and(tu_hoa Quyền MATCH, unresolved formation) = UNRESOLVED; the disjunctive reading of 權祿 is B3's and is not asserted. The Lộc branch needs Hóa Lộc on Vũ Khúc (Kỷ), NO_MATCH at Canh. So the condition is UNRESOLVED."
     },
     {
       "id": "H-TP05-KY-NOLOC",
@@ -4236,7 +4235,16 @@
         "J2:798",
         "J2:797"
       ],
-      "derivation": "L798 tail 加...耗忌勞苦過日 and L797 再加...勞苦: Bính Kỵ is Liêm Trinh in every table and Liêm Trinh is in Phúc Đức: item 2 MATCH for both, EXCLUDED, so the MX-14 conflict of C-MX14 disappears."
+      "derivation": "L798 tail 加...耗忌勞苦過日 and L797 再加...勞苦: Bính Kỵ is Liêm Trinh in every table and Liêm Trinh is in Phúc Đức: item 2 MATCH for both, EXCLUDED, so the MX-14 conflict of C-MX14 disappears.",
+      "expectedV2": {
+        "CSI-v1-thien_phu-phuc_duc-04": {
+          "result": "EXCLUDED",
+          "fired": [
+            "$.items[1]"
+          ]
+        }
+      },
+      "v2Note": "Revision 3 (SPECS §11.6) drops the sát/Hao part of the cross-entry tail from thien_phu-phuc_duc-04, so its exclusion is or(Xương/Khúc Kỵ, Liêm Trinh Kỵ); Bính puts Hóa Kỵ on Liêm Trinh, which is now item 1. -03 keeps its own three items and fires item 2."
     },
     {
       "id": "H-PT04-CANH-VK",
@@ -5951,8 +5959,8 @@
     },
     {
       "id": "V2-TD-MENH06-POS",
-      "category": "POSITIVE",
-      "purpose": "Hợi/Canh seat met by Kình Dương in Mệnh: the 孤單破相目疾 image MATCHes (HEALTH restriction)",
+      "category": "TU_HOA",
+      "purpose": "Hợi/Canh seat with Kình Dương alone in Mệnh: one sát and a school-variant Kỵ: UNRESOLVED under the ML-1 quorum (HEALTH restriction)",
       "chart": {
         "base": {
           "palace": "menh",
@@ -5972,21 +5980,29 @@
       },
       "expected": {
         "CSI-v2-thien_dong-menh-06": {
-          "result": "MATCH",
+          "result": "UNRESOLVED",
           "polarity": "TRADITIONAL_UNFAVOURABLE",
-          "restriction": "HEALTH"
+          "restriction": "HEALTH",
+          "codes": [
+            "FORMATION_PLACEHOLDER",
+            "TU_HOA_SCHOOL_VARIANT"
+          ]
+        },
+        "CSI-v2-thien_dong-menh-05": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
         }
       },
       "conflicts": [],
       "sourceLines": [
         "J2:201"
       ],
-      "derivation": "J2:201 更遇羊陀火鈴忌沖合: Kình Dương in the host makes the first disjunct MATCH, so the or is MATCH whatever the Tứ Hóa leaf says (Kleene or). Publication restriction HEALTH is a WITHHELD reason, not a block."
+      "derivation": "J2:201 更遇羊陀火鈴忌沖合: Kình Dương in the host makes the first disjunct MATCH, so the or is MATCH whatever the Tứ Hóa leaf says (Kleene or). Publication restriction HEALTH is a WITHHELD reason, not a block. Revision 3 (ML-1, SPECS §11.4, DSP-59): the meeting list 羊陀火鈴忌 needs two listed stars in the zone. Kình Dương alone: every pair is NO_MATCH; and(Kỵ on Thiên Đồng, Kình) is UNRESOLVED (the Canh tables disagree on Thiên Đồng Kỵ); and(Kình in the zone, unresolved formation) is UNRESOLVED. The or is UNRESOLVED. The two-sát MATCH is V2-TD-MENH06-PAIR. Closure: menh-05 (J2:201 下局, Hợi/Canh, no exclusion; reached through -06 -> -22 -> -05) MATCHes; both unfavourable, and -22 is NO_MATCH on this male chart: no conflict."
     },
     {
       "id": "V2-TD-MENH06-KY",
-      "category": "TU_HOA",
-      "purpose": "Hợi/Canh seat with no sát: only the Canh Hóa Kỵ could fire, and the tables disagree: UNRESOLVED",
+      "category": "NEGATIVE",
+      "purpose": "Hợi/Canh seat with no sát: Kỵ alone no longer counts, so not the 孤單破相目疾 image (NO_MATCH)",
       "chart": {
         "base": {
           "palace": "menh",
@@ -6005,24 +6021,18 @@
       },
       "expected": {
         "CSI-v2-thien_dong-menh-06": {
-          "result": "UNRESOLVED",
-          "codes": [
-            "TU_HOA_SCHOOL_VARIANT"
-          ],
-          "traceLeaves": [
-            {
-              "op": "tu_hoa",
-              "status": "UNRESOLVED",
-              "code": "TU_HOA_SCHOOL_VARIANT"
-            }
-          ]
+          "result": "NO_MATCH"
+        },
+        "CSI-v2-thien_dong-menh-05": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
         }
       },
       "conflicts": [],
       "sourceLines": [
         "J2:201"
       ],
-      "derivation": "Canh Kỵ is the disputed cell (Thiên Đồng in every table but Ming, which gives Thiên Tướng; Thiên Tướng is parked in Tật Ách). No sát anywhere and the zone fragment is NO_MATCH, so the or is UNRESOLVED: the school disagreement is not resolved silently."
+      "derivation": "Canh Kỵ is the disputed cell (Thiên Đồng in every table but Ming, which gives Thiên Tướng; Thiên Tướng is parked in Tật Ách). No sát anywhere and the zone fragment is NO_MATCH, so the or is UNRESOLVED: the school disagreement is not resolved silently. Revision 3 (ML-1): the school-variant Kỵ only counts together with a sát in the zone (and(tu_hoa Kỵ, sát)); with no sát every disjunct has a NO_MATCH conjunct, so the condition is NO_MATCH whatever the Canh table says. Closure: menh-05 (J2:201 下局, Hợi/Canh, no exclusion; reached through -06 -> -22 -> -05) MATCHes; both unfavourable, and -22 is NO_MATCH on this male chart: no conflict."
     },
     {
       "id": "V2-TD-MENH14-POS",
@@ -6211,7 +6221,8 @@
           ],
           "tat_ach": [
             "thai_am",
-            "cu_mon"
+            "cu_mon",
+            "thien_co"
           ]
         }
       },
@@ -6224,7 +6235,7 @@
       "sourceLines": [
         "J3:313"
       ],
-      "derivation": "J3:313 無吉無殺亦是平常人: no malefic in the host or the zone; Giáp: every Tứ Hóa table gives Kỵ to Thái Dương, so the hóa-kỵ leaves on Thiên Đồng, Thái Âm, Cự Môn, Văn Xương or Văn Khúc are determinate NO_MATCH. The zone fragment is and(NO_MATCH, placeholder) = NO_MATCH."
+      "derivation": "J3:313 無吉無殺亦是平常人: no malefic in the host or the zone; Giáp: every Tứ Hóa table gives Kỵ to Thái Dương, so the hóa-kỵ leaves on Thiên Đồng, Thái Âm, Cự Môn, Văn Xương or Văn Khúc are determinate NO_MATCH. The zone fragment is and(NO_MATCH, placeholder) = NO_MATCH. Revision 3 (M8) adds Hóa Kỵ on Thiên Cơ, Thái Âm, Xương or Khúc in the zone; Thiên Cơ is now placed in Tật Ách (outside the zone, like the park) so its tu_hoa leaves are NO_MATCH, not STAR_MISSING. Giáp puts Kỵ on Thái Dương: no Kỵ leaf holds, no sát is anywhere: NO_MATCH."
     },
     {
       "id": "V2-TD-MENH32-ZONE",
@@ -6682,8 +6693,8 @@
     },
     {
       "id": "V2-TD-TB01-EX",
-      "category": "EXCLUSION",
-      "purpose": "The same with Thiên Khôi: the minor-star clauses take over (exclusion)",
+      "category": "POSITIVE",
+      "purpose": "The same with Thiên Khôi: the onset ruling keeps the delayed reading (MATCH)",
       "chart": {
         "base": {
           "palace": "tai_bach",
@@ -6703,10 +6714,8 @@
       },
       "expected": {
         "CSI-v2-thien_dong-tai_bach-01": {
-          "result": "EXCLUDED",
-          "fired": [
-            "$.items[1]"
-          ]
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
         }
       },
       "conflicts": [],
@@ -6714,7 +6723,7 @@
         "J2:640",
         "J2:655"
       ],
-      "derivation": "Spec exclusion item 1 (Xương, Phụ, Bật, Khôi, Việt present) fires: their own clauses (J2:653, J2:655) read the palace instead."
+      "derivation": "Spec exclusion item 1 (Xương, Phụ, Bật, Khôi, Việt present) fires: their own clauses (J2:653, J2:655) read the palace instead. Revision 3 (SPECS §11.5, DSP-55 extended): the undelayed favourable minor openings no longer exclude tai_bach-01. Its exclusion is now the sát, Văn Khúc with Kỵ, and Tả/Hữu with Hao or Kỵ; Thiên Khôi is none of them: MATCH."
     },
     {
       "id": "V2-TD-TB02-06-POS",
@@ -7019,7 +7028,7 @@
     {
       "id": "V2-TD-TD04-07-EX",
       "category": "EXCLUSION",
-      "purpose": "The same with Địa Không: both withheld",
+      "purpose": "The same with Địa Không: -04 withheld; -07 and the -05 tail both MATCH and MX-26 reports both",
       "chart": {
         "base": {
           "palace": "thien_di",
@@ -7046,17 +7055,31 @@
           ]
         },
         "CSI-v2-thien_dong-thien_di-07": {
-          "result": "EXCLUDED",
-          "fired": [
-            "$.items[4]"
-          ]
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        },
+        "CSI-v2-thien_dong-thien_di-05": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
         }
       },
-      "conflicts": [],
+      "conflicts": [
+        {
+          "context": "thien_di|thien_dong",
+          "kind": "MUTUAL_EXCLUSION",
+          "group": "MX-26",
+          "candidateIds": [
+            "CSI-v2-thien_dong-thien_di-05",
+            "CSI-v2-thien_dong-thien_di-07"
+          ],
+          "explained": true,
+          "mode": "REPORT_BOTH_WITH_CONFLICT"
+        }
+      ],
       "sourceLines": [
         "J2:692"
       ],
-      "derivation": "J2:692 tail 加羊陀火鈴空劫: item 4 (Địa Không)."
+      "derivation": "J2:692 tail 加羊陀火鈴空劫: item 4 (Địa Không). Revision 3 (SPECS §11.6, DSP-60): MX-26 joins the -05 tail and the Thiên Lương pair -07, and neither excludes the other any more. -07 (J2:699) names Địa Không only together with Xương, Hữu or Lộc Tồn, so its exclusion is NO_MATCH: MATCH. -05 (Thiên Đồng with a sát) holds and none of its own exclusions applies: MATCH. Both members of the REPORT_BOTH group MATCH: one explained MX-26 conflict. -04 is still EXCLUDED by Địa Không (item 4)."
     },
     {
       "id": "V2-TD-TD05-POS",
@@ -7093,8 +7116,8 @@
     },
     {
       "id": "V2-TD-TD05-EX",
-      "category": "EXCLUSION",
-      "purpose": "The same with Thiên Lương: J2:699 天同同福厚 overrides",
+      "category": "POSITIVE",
+      "purpose": "The same with Thiên Lương: the J2:699 pair no longer withholds the tail (MATCH)",
       "chart": {
         "base": {
           "palace": "thien_di",
@@ -7115,17 +7138,15 @@
       },
       "expected": {
         "CSI-v2-thien_dong-thien_di-05": {
-          "result": "EXCLUDED",
-          "fired": [
-            "$.items[0]"
-          ]
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
         }
       },
       "conflicts": [],
       "sourceLines": [
         "J2:699"
       ],
-      "derivation": "Exclusion item 0 (Thiên Lương present)."
+      "derivation": "Exclusion item 0 (Thiên Lương present). Revision 3 (SPECS §11.6): the -05 tail no longer excludes the Thiên Lương pair (cycle with -07, now REPORT_BOTH in MX-26). Địa Không meets the condition; no exclusion of -05 names Thiên Lương or Địa Không: MATCH. -07 needs Dần/Thân and is not in this sub-profile's closure as a match."
     },
     {
       "id": "V2-TD-NB01-POS",
@@ -7265,7 +7286,7 @@
         "CSI-v2-thien_dong-no_boc-10": {
           "result": "EXCLUDED",
           "fired": [
-            "$.items[2]"
+            "$.items[1]"
           ]
         }
       },
@@ -7273,7 +7294,7 @@
       "sourceLines": [
         "J2:729"
       ],
-      "derivation": "Exclusion item 2: Phụ/Bật/Lộc with Hao or Kỵ."
+      "derivation": "Exclusion item 2: Phụ/Bật/Lộc with Hao or Kỵ. Revision 3 (SPECS §11.6): -10 no longer applies the Thiên Đồng tails, so its J2:729 Tả/Hữu/Lộc-with-Hao item is now item 1; -04 keeps it as item 2."
     },
     {
       "id": "V2-TD-NB05-POS",
@@ -7301,13 +7322,17 @@
         "CSI-v2-thien_dong-no_boc-05": {
           "result": "MATCH",
           "polarity": "TRADITIONAL_UNFAVOURABLE"
+        },
+        "CSI-v2-thien_dong-no_boc-06": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
         }
       },
       "conflicts": [],
       "sourceLines": [
         "J2:717"
       ],
-      "derivation": "J2:717 加羊陀火鈴有背主之奴: Linh Tinh present. The Linh Tinh temple mitigation (item 3) needs no Không/Kiếp/Hao; Địa Không is present, so item 3 is NO_MATCH and its brightness leaf is never reached. No Thiên Lương / Cự Môn in the palace."
+      "derivation": "J2:717 加羊陀火鈴有背主之奴: Linh Tinh present. The Linh Tinh temple mitigation (item 3) needs no Không/Kiếp/Hao; Địa Không is present, so item 3 is NO_MATCH and its brightness leaf is never reached. No Thiên Lương / Cự Môn in the palace. Closure: no_boc-06 (reached through -05 -> -09 -> -06) holds on Địa Không; its exclusions need Lộc Tồn or Kình/Đà/Hỏa: MATCH. Both unfavourable: no conflict."
     },
     {
       "id": "V2-TD-NB05-KD",
@@ -7346,8 +7371,8 @@
     },
     {
       "id": "V2-TD-NB05-EX",
-      "category": "EXCLUSION",
-      "purpose": "With Thiên Lương in the palace: J2:724 衛家之奴 overrides",
+      "category": "POSITIVE",
+      "purpose": "With Thiên Lương in the palace: the tail no longer withholds the Lương pair, the -05 reading stands (MATCH)",
       "chart": {
         "base": {
           "palace": "no_boc",
@@ -7369,17 +7394,19 @@
       },
       "expected": {
         "CSI-v2-thien_dong-no_boc-05": {
-          "result": "EXCLUDED",
-          "fired": [
-            "$.items[0]"
-          ]
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
+        },
+        "CSI-v2-thien_dong-no_boc-06": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
         }
       },
       "conflicts": [],
       "sourceLines": [
         "J2:724"
       ],
-      "derivation": "Exclusion item 0 (Thiên Lương)."
+      "derivation": "Exclusion item 0 (Thiên Lương). Revision 3 (SPECS §11.6): the tails -05 and -06 no longer exclude the Cự Môn and Thiên Lương pairs; they carry declared SOURCE_CONFLICT disputes instead. Linh Tinh meets the condition; X[0] needs Kình, Đà or Hỏa; X[1] (Linh without Không/Kiếp/Hao) is NO_MATCH since Địa Không is present: MATCH. -10 needs Dần/Thân: NO_MATCH, no conflict. Closure: no_boc-06 (reached through -05 -> -09 -> -06) holds on Địa Không; its exclusions need Lộc Tồn or Kình/Đà/Hỏa: MATCH. Both unfavourable: no conflict."
     },
     {
       "id": "V2-TD-NB06-POS",
@@ -7416,8 +7443,8 @@
     },
     {
       "id": "V2-TD-NB06-EX",
-      "category": "EXCLUSION",
-      "purpose": "The same with Cự Môn: J2:722 末年招得 overrides",
+      "category": "POSITIVE",
+      "purpose": "The same with Cự Môn: the tail no longer withholds the Cự pair, the -06 reading stands (MATCH)",
       "chart": {
         "base": {
           "palace": "no_boc",
@@ -7437,17 +7464,15 @@
       },
       "expected": {
         "CSI-v2-thien_dong-no_boc-06": {
-          "result": "EXCLUDED",
-          "fired": [
-            "$.items[1]"
-          ]
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
         }
       },
       "conflicts": [],
       "sourceLines": [
         "J2:722"
       ],
-      "derivation": "Exclusion item 1 (Cự Môn)."
+      "derivation": "Exclusion item 1 (Cự Môn). Revision 3 (SPECS §11.6): -06 no longer excludes the Cự Môn pair. Địa Kiếp meets the condition; X[0] needs Lộc Tồn, X[1] Kình, Đà or Hỏa: MATCH. -09 needs Sửu/Mùi: NO_MATCH."
     },
     {
       "id": "V2-TD-NB09-POS",
@@ -7483,8 +7508,8 @@
     },
     {
       "id": "V2-TD-NB09-EX",
-      "category": "EXCLUSION",
-      "purpose": "The same with Lộc Tồn: its own clause takes over",
+      "category": "POSITIVE",
+      "purpose": "The same with Lộc Tồn: the onset ruling keeps the delayed reading (MATCH)",
       "chart": {
         "base": {
           "palace": "no_boc",
@@ -7504,17 +7529,15 @@
       },
       "expected": {
         "CSI-v2-thien_dong-no_boc-09": {
-          "result": "EXCLUDED",
-          "fired": [
-            "$.items[3]"
-          ]
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
         }
       },
       "conflicts": [],
       "sourceLines": [
         "J2:722"
       ],
-      "derivation": "Exclusion item 3 (Lộc Tồn present)."
+      "derivation": "Exclusion item 3 (Lộc Tồn present). Revision 3 (SPECS §11.5): the undelayed favourable openings (Lộc Tồn) no longer exclude no_boc-09, and §11.6 drops the Thiên Đồng tails from it. Lộc Tồn without a sát fires none of the three items (Tả/Hữu with Hao, a helper with a sát, Kình or Đà): MATCH."
     },
     {
       "id": "V2-TD-QL07-POS",
@@ -7837,8 +7860,8 @@
     },
     {
       "id": "V2-TD-DT06-EX",
-      "category": "EXCLUSION",
-      "purpose": "The same with Linh Tinh: withheld",
+      "category": "BRIGHTNESS",
+      "purpose": "The same with Linh Tinh: the sát only withholds on the hãm Thái Âm seat, an unapproved brightness: UNRESOLVED",
       "chart": {
         "base": {
           "palace": "dien_trach",
@@ -7858,9 +7881,9 @@
       },
       "expected": {
         "CSI-v2-thien_dong-dien_trach-06": {
-          "result": "EXCLUDED",
-          "fired": [
-            "$.items[0]"
+          "result": "UNRESOLVED",
+          "codes": [
+            "BRIGHTNESS_UNAPPROVED"
           ]
         }
       },
@@ -7868,7 +7891,7 @@
       "sourceLines": [
         "J2:774"
       ],
-      "derivation": "J2:774 tail: item 0 (four sát, Không, Kỵ)."
+      "derivation": "J2:774 tail: item 0 (four sát, Không, Kỵ). Revision 3 (SPECS §11.6): -06 left MX-23, and its exclusion is J2:774 alone: and(brightness Thái Âm H, sát or Kỵ). Linh Tinh holds; the brightness leaf is UNRESOLVED (no approved basis), so the exclusion and the candidate are UNRESOLVED."
     },
     {
       "id": "V2-TD-PD01-02-POS",
@@ -8223,8 +8246,8 @@
     },
     {
       "id": "V2-TV-MENH20-POS",
-      "category": "POSITIVE",
-      "purpose": "Promoted: Tử Vi with Thất Sát at Tị and Kình Dương in Mệnh: not noble, solitude and injury (HEALTH restriction)",
+      "category": "EXCLUSION",
+      "purpose": "Promoted: Tử Vi with Thất Sát at Tị and Kình Dương alone: one sát meets the ML-1 quorum only halfway (UNRESOLVED)",
       "chart": {
         "base": {
           "palace": "menh",
@@ -8254,7 +8277,18 @@
       "sourceLines": [
         "J2:139"
       ],
-      "derivation": "J2:139 火鈴羊陀來相會，七殺同宮多不貴，欺人孤獨更刑傷: pair at Tị with a sát in the host."
+      "derivation": "J2:139 火鈴羊陀來相會，七殺同宮多不貴，欺人孤獨更刑傷: pair at Tị with a sát in the host.",
+      "expectedV2": {
+        "CSI-v1-tu_vi-menh-20": {
+          "result": "UNRESOLVED",
+          "polarity": "TRADITIONAL_UNFAVOURABLE",
+          "restriction": "HEALTH",
+          "codes": [
+            "FORMATION_PLACEHOLDER"
+          ]
+        }
+      },
+      "v2Note": "Revision 3 (ML-1, SPECS §11.4) and 4 (J2:139 is under the 男命 header J2:135): -20 is and(native_sex male, Tử Sát at Tị/Hợi, quorum). Male chart, Kình Dương the only sát in the zone: the single-star branch is UNRESOLVED (formation). The two-sát MATCH is V2-TV-MENH20-PAIR."
     },
     {
       "id": "V2-TV-MENH20-ZONE",
@@ -8320,9 +8354,6 @@
           "result": "MATCH",
           "polarity": "TRADITIONAL_NEUTRAL",
           "restriction": "KIN"
-        },
-        "CSI-v1-thien_phu-huynh_de-02": {
-          "result": "NO_MATCH"
         }
       },
       "conflicts": [],
@@ -8330,7 +8361,14 @@
         "J2:554",
         "J2:560"
       ],
-      "derivation": "J2:554 天府同三人: pair at Dần, no malefic and no helper star. The Thiên Phủ line J2:560 (紫微同加左右昌曲有六七人, thien_phu-huynh_de-02) needs helpers: or(all four NO_MATCH, and(any NO_MATCH, placeholder)) = NO_MATCH."
+      "derivation": "J2:554 天府同三人: pair at Dần, no malefic and no helper star. The Thiên Phủ line J2:560 (紫微同加左右昌曲有六七人, thien_phu-huynh_de-02) needs helpers: or(all four NO_MATCH, and(any NO_MATCH, placeholder)) = NO_MATCH.",
+      "expectedV1": {
+        "CSI-v1-thien_phu-huynh_de-02": {
+          "result": "NO_MATCH"
+        }
+      },
+      "v1Note": "The frozen V1 draft of thien_phu-huynh_de-02 (J2:560 helper count) is kept as V1 evidence only.",
+      "v2Note": "Revision 3 M2 (SPECS §11.7): thien_phu-huynh_de-02 is OPERAND_BLOCKED and its draft is dropped (the all-four branch is unsatisfiable, the one-to-three branch needs the open quorum), so V2 asserts only the Tử Vi entry."
     },
     {
       "id": "V2-TV-HD02-KHUC",
@@ -8360,12 +8398,6 @@
           "fired": [
             "$.items[1]"
           ]
-        },
-        "CSI-v1-thien_phu-huynh_de-02": {
-          "result": "UNRESOLVED",
-          "codes": [
-            "FORMATION_PLACEHOLDER"
-          ]
         }
       },
       "conflicts": [],
@@ -8373,7 +8405,17 @@
         "J2:554",
         "J2:560"
       ],
-      "derivation": "-02 (Tử Vi) item 1 (Phụ/Bật/Xương/Khúc) fires. thien_phu-huynh_de-02: and(Khúc MATCH, formation placeholder) = UNRESOLVED; the dispute between the two lines stays declared (SOURCE_DISPUTED)."
+      "derivation": "-02 (Tử Vi) item 1 (Phụ/Bật/Xương/Khúc) fires. thien_phu-huynh_de-02: and(Khúc MATCH, formation placeholder) = UNRESOLVED; the dispute between the two lines stays declared (SOURCE_DISPUTED).",
+      "expectedV1": {
+        "CSI-v1-thien_phu-huynh_de-02": {
+          "result": "UNRESOLVED",
+          "codes": [
+            "FORMATION_PLACEHOLDER"
+          ]
+        }
+      },
+      "v1Note": "The frozen V1 draft of thien_phu-huynh_de-02 (J2:560 helper count) is kept as V1 evidence only.",
+      "v2Note": "Revision 3 M2 (SPECS §11.7): thien_phu-huynh_de-02 is OPERAND_BLOCKED and its draft is dropped (the all-four branch is unsatisfiable, the one-to-three branch needs the open quorum), so V2 asserts only the Tử Vi entry."
     },
     {
       "id": "V2-TV-HD03-07-POS",
@@ -9154,6 +9196,2280 @@
         "J2:801"
       ],
       "derivation": "J2:801 加羊陀火鈴空劫生平多憂: -06 item 0 fires on Kình. -03 item 3 is and(Kình MATCH, or(brightness, placeholder)) = UNRESOLVED; its other items need Xương/Phụ/Bật/Lộc without a malefic, or Khôi/Việt."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-SEX-TV01-M",
+      "category": "EXCLUSION",
+      "purpose": "Male chart: the 男命 counter-verse J2:137/139 (Kình Dương in Mệnh) EXCLUDES the Tí noble grade",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 1,
+          "stem": "Đinh"
+        },
+        "layout": {
+          "menh": [
+            "tu_vi",
+            "kinh_duong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "male"
+      },
+      "expected": {
+        "CSI-v1-tu_vi-menh-01": {
+          "result": "EXCLUDED",
+          "fired": [
+            "$.items[0]"
+          ]
+        }
+      },
+      "sourceLines": [
+        "J2:128",
+        "J2:135",
+        "J2:137",
+        "J2:139"
+      ],
+      "derivation": "tu_vi-menh-01 (J2:128: Tí, Đinh/Kỷ/Canh) holds. Its item 0 is and(native_sex male, a sát in Mệnh): the verse sits under the 男命 header J2:135 (DSP-58). Male chart, Kình Dương in Mệnh: item 0 is MATCH, so the candidate is EXCLUDED. The V1 draft applied the verse on all charts: also EXCLUDED, also item 0."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-SEX-TV01-F",
+      "category": "EXCLUSION",
+      "purpose": "Female chart, same stars: the 男命 verse is silent; the sex-neutral L127 meeting clause leaves it UNRESOLVED (not EXCLUDED)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 1,
+          "stem": "Đinh"
+        },
+        "layout": {
+          "menh": [
+            "tu_vi",
+            "kinh_duong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {},
+      "expectedV2": {
+        "CSI-v1-tu_vi-menh-01": {
+          "result": "UNRESOLVED",
+          "codes": [
+            "FORMATION_PLACEHOLDER"
+          ]
+        }
+      },
+      "expectedV1": {
+        "CSI-v1-tu_vi-menh-01": {
+          "result": "EXCLUDED"
+        }
+      },
+      "sourceLines": [
+        "J2:127",
+        "J2:135",
+        "J2:137"
+      ],
+      "v2Note": "DSP-58: item 0 is and(native_sex male, host sát) = NO_MATCH on a female chart. Item 1 is the L127 clause (與羊陀火鈴沖合，吉多亦發財, sex-neutral; revision 4 adds the host case): and(a sát in the zone or the host, unresolved formation) = UNRESOLVED, since 吉多 is undefined. The exclusion is UNRESOLVED, so the candidate is UNRESOLVED, never MATCH.",
+      "v1Note": "The frozen V1 draft has no sex gate: the host-sát item EXCLUDES on every chart.",
+      "derivation": "Same chart as V2-SEX-TV01-M cast female (input.gender -1). Hand evaluation of tu_vi-menh-01: condition MATCH (Tí, Đinh, Tử Vi); exclusion or(and(male NO_MATCH, sát MATCH) = NO_MATCH, and(sát MATCH, formation UNRESOLVED) = UNRESOLVED) = UNRESOLVED."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-SEX-TV01-U",
+      "category": "EXCLUSION",
+      "purpose": "Sex unknown, same stars: the gate itself is UNRESOLVED, so the candidate is UNRESOLVED, never MATCH",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 1,
+          "stem": "Đinh"
+        },
+        "layout": {
+          "menh": [
+            "tu_vi",
+            "kinh_duong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "unknown"
+      },
+      "expected": {},
+      "expectedV2": {
+        "CSI-v1-tu_vi-menh-01": {
+          "result": "UNRESOLVED",
+          "codes": [
+            "FORMATION_PLACEHOLDER",
+            "NATIVE_SEX_MISSING"
+          ]
+        }
+      },
+      "expectedV1": {
+        "CSI-v1-tu_vi-menh-01": {
+          "result": "EXCLUDED"
+        }
+      },
+      "sourceLines": [
+        "J2:135",
+        "J2:137"
+      ],
+      "v2Note": "No input.gender and no amDuong: native_sex is UNRESOLVED (NATIVE_SEX_MISSING). Item 0 = and(UNRESOLVED, MATCH) = UNRESOLVED; item 1 = UNRESOLVED (formation). The or is UNRESOLVED, so the result is UNRESOLVED (SPECS §12.1: unknown sex is UNRESOLVED wherever the trigger holds).",
+      "v1Note": "The frozen V1 draft has no sex gate: EXCLUDED on every chart.",
+      "derivation": "Same chart as V2-SEX-TV01-M with the sex removed. The resolver reports both the missing sex and the formation placeholder."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH10-F",
+      "category": "POSITIVE",
+      "purpose": "Female chart, Thiên Đồng at Mão, Ất: J2:203 MATCHes (the 男命 L211 seat grade is silent); the 女命 L213 temperament line also MATCHes",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 4,
+          "stem": "Ất"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-10": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:203",
+        "J2:208",
+        "J2:211",
+        "J2:212",
+        "J2:213"
+      ],
+      "derivation": "menh-10 condition: Thiên Đồng in Mệnh at Mão, Ất: MATCH. Its exclusions are the two L211 items and(native_sex male, brightness B/H [, 火鈴殺湊]): NO_MATCH on a female chart, so MATCH (SPECS §12.3). menh-22 is and(native_sex female, Thiên Đồng in Mệnh): MATCH. Both favourable; the unfavourable Mệnh readings in -22's closure (-05, -06 Hợi; -14, -28 Thìn/Tuất; -23 Đồng Âm; -32 Đồng Lương) do not hold at Mão: no conflict."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH10-M",
+      "category": "BRIGHTNESS",
+      "purpose": "Male chart, same stars: the L211 seat grade (落閑宮, unapproved brightness) leaves J2:203 UNRESOLVED; the 女命 line is NO_MATCH",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 4,
+          "stem": "Ất"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "male"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-10": {
+          "result": "UNRESOLVED",
+          "codes": [
+            "BRIGHTNESS_UNAPPROVED"
+          ]
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:203",
+        "J2:208",
+        "J2:211",
+        "J2:213"
+      ],
+      "derivation": "Male chart: L211 item 0 is and(male MATCH, brightness UNRESOLVED) = UNRESOLVED; item 1 adds the sát meeting, NO_MATCH here. The exclusion is UNRESOLVED, so menh-10 is UNRESOLVED (BRIGHTNESS_UNAPPROVED), never MATCH. menh-22: the female gate is NO_MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH10-U",
+      "category": "GATING",
+      "purpose": "Sex unknown, same stars: neither the 男命 seat grade nor the 女命 line can be decided: both UNRESOLVED",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 4,
+          "stem": "Ất"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "unknown"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-10": {
+          "result": "UNRESOLVED",
+          "codes": [
+            "BRIGHTNESS_UNAPPROVED",
+            "NATIVE_SEX_MISSING"
+          ]
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "UNRESOLVED",
+          "codes": [
+            "NATIVE_SEX_MISSING"
+          ]
+        }
+      },
+      "sourceLines": [
+        "J2:208",
+        "J2:211",
+        "J2:212",
+        "J2:213"
+      ],
+      "derivation": "No input.gender, no amDuong. menh-10: exclusion item 0 = and(UNRESOLVED, UNRESOLVED) = UNRESOLVED: UNRESOLVED. menh-22: condition and(native_sex UNRESOLVED, Thiên Đồng MATCH) = UNRESOLVED."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH10-NEG",
+      "category": "NEGATIVE",
+      "purpose": "Female chart at Mão with Giáp: not a J2:203 stem (NO_MATCH)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 4,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-10": {
+          "result": "NO_MATCH"
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:203",
+        "J2:213"
+      ],
+      "derivation": "J2:203 lists Ất, Bính and Tân; Giáp fails the birth_stem leaf: NO_MATCH. menh-22 has no stem: MATCH on the female chart."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH02-12-F",
+      "category": "POSITIVE",
+      "purpose": "Female, Thiên Đồng at Tị, Bính, Tả Phù in Mệnh and Hữu Bật in Thiên Di: J2:201 嘉會 (two helpers) and J2:205 both MATCH",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 6,
+          "stem": "Bính"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "ta_phu"
+          ],
+          "thien_di": [
+            "huu_bat"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-02": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        },
+        "CSI-v2-thien_dong-menh-12": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:201",
+        "J2:205",
+        "J2:211"
+      ],
+      "derivation": "menh-02: Tị is a listed seat, Bính; the 嘉會 list (Lương, Tả, Hữu) follows ML-1: Tả in Mệnh and Hữu in Thiên Di (Hợi, in the tam phương tứ chính of Tị) are two listed stars: MATCH. menh-12: Tị, Bính: MATCH. Female chart: the L211 items are NO_MATCH, so both MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH02-ONE",
+      "category": "TU_HOA",
+      "purpose": "Female, same seat with Tả Phù alone: one 嘉會 star is the ML-1 half-quorum (UNRESOLVED); J2:205 still MATCHes",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 6,
+          "stem": "Bính"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "ta_phu"
+          ],
+          "thien_di": [],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-02": {
+          "result": "UNRESOLVED",
+          "codes": [
+            "FORMATION_PLACEHOLDER"
+          ]
+        },
+        "CSI-v2-thien_dong-menh-12": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:201",
+        "J2:205"
+      ],
+      "derivation": "ML-1 (SPECS §11.4): exactly one listed star in the zone gives and(MATCH, unresolved formation) = UNRESOLVED. menh-12 has no meeting list: MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH02-12-NEG",
+      "category": "NEGATIVE",
+      "purpose": "Female, same stars with Giáp: neither the Bính line nor the Nhâm/Bính/Mậu line applies (NO_MATCH)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 6,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "ta_phu"
+          ],
+          "thien_di": [
+            "huu_bat"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-02": {
+          "result": "NO_MATCH"
+        },
+        "CSI-v2-thien_dong-menh-12": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:201",
+        "J2:205"
+      ],
+      "derivation": "Giáp fails both birth_stem leaves: both NO_MATCH, whatever the meeting."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH11-24-F",
+      "category": "POSITIVE",
+      "purpose": "Female, Thiên Đồng with Thiên Lương at Dần, Giáp: J2:204 and J2:338 both MATCH; the J3 low pattern does not hold",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 3,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "thien_luong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-11": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        },
+        "CSI-v2-thien_dong-menh-24": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        },
+        "CSI-v2-thien_dong-menh-32": {
+          "result": "NO_MATCH"
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:204",
+        "J2:338",
+        "J3:313"
+      ],
+      "derivation": "menh-11: Đồng Lương at Dần, Giáp: MATCH (female: L211 silent). menh-24: Dần, Giáp: MATCH. menh-32 (J3:313, in the closure through their disputes) needs a sát, Không, Kiếp or Kỵ: none (Giáp Kỵ is Thái Dương; Thiên Cơ, Thái Âm, Xương, Khúc sit in Tật Ách): NO_MATCH, so the POSSIBLE pair is not reported here. Closure: menh-22 (reached through the -32/-28/-05 disputes) is and(female, Thiên Đồng in Mệnh): MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH11-24-NEG",
+      "category": "NEGATIVE",
+      "purpose": "Female, same stars with Bính: neither stem list applies (NO_MATCH)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 3,
+          "stem": "Bính"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "thien_luong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-11": {
+          "result": "NO_MATCH"
+        },
+        "CSI-v2-thien_dong-menh-24": {
+          "result": "NO_MATCH"
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:204",
+        "J2:338"
+      ],
+      "derivation": "Bính is in neither list (Ất/Giáp/Đinh; Đinh/Kỷ/Giáp/Canh): both NO_MATCH. Closure: menh-22 (reached through the -32/-28/-05 disputes) is and(female, Thiên Đồng in Mệnh): MATCH."
+    },
+    {
+      "conflicts": [
+        {
+          "context": "menh|thien_dong",
+          "kind": "OPPOSITE_VALENCE",
+          "group": null,
+          "candidateIds": [
+            "CSI-v2-thien_dong-menh-11",
+            "CSI-v2-thien_dong-menh-32"
+          ],
+          "explained": true,
+          "mode": "REPORT_BOTH_WITH_CONFLICT"
+        },
+        {
+          "context": "menh|thien_dong",
+          "kind": "OPPOSITE_VALENCE",
+          "group": null,
+          "candidateIds": [
+            "CSI-v2-thien_dong-menh-22",
+            "CSI-v2-thien_dong-menh-32"
+          ],
+          "explained": true,
+          "mode": "REPORT_BOTH_WITH_CONFLICT"
+        }
+      ],
+      "id": "V2-TD-MENH11-32-PAIR",
+      "category": "CONTRADICTION",
+      "purpose": "Female, Đồng Lương at Dần, Giáp, Kình Dương in Mệnh: J2:204 and the J3:313 low pattern both MATCH, reported as an explained pair",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 3,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "thien_luong",
+            "kinh_duong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-11": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        },
+        "CSI-v2-thien_dong-menh-32": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:204",
+        "J2:211",
+        "J3:313"
+      ],
+      "derivation": "menh-11: condition MATCH; on a female chart neither L211 item applies (the sát item is also male-gated): MATCH. menh-32: Đồng Lương at Dần with Kình in the host: MATCH; its 加吉不論 exception needs a helper in the zone (none): NO_MATCH. Both MATCH with opposite valence: the POSSIBLE pair of SPECS §12.3 (J2 L204 against J3 L313), explained by the declared SOURCE_CONFLICT disputes. Closure: menh-22 (reached through the -32/-28/-05 disputes) is and(female, Thiên Đồng in Mệnh): MATCH, an explained opposite-valence pair with menh-32."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH13-F",
+      "category": "POSITIVE",
+      "purpose": "Female, Thiên Đồng at Thìn, Bính: J2:206 利達 MATCHes",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 5,
+          "stem": "Bính"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-13": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        },
+        "CSI-v2-thien_dong-menh-28": {
+          "result": "NO_MATCH"
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:206",
+        "J3:305"
+      ],
+      "derivation": "menh-13: Thìn, Bính: MATCH (female: L211 silent). menh-28 (J3 Tuất 反背, the DSP-43 pair) needs Tuất: NO_MATCH. Closure: menh-22 (reached through the -32/-28/-05 disputes) is and(female, Thiên Đồng in Mệnh): MATCH."
+    },
+    {
+      "conflicts": [
+        {
+          "context": "menh|thien_dong",
+          "kind": "OPPOSITE_VALENCE",
+          "group": null,
+          "candidateIds": [
+            "CSI-v2-thien_dong-menh-13",
+            "CSI-v2-thien_dong-menh-28"
+          ],
+          "explained": true,
+          "mode": "REPORT_BOTH_WITH_CONFLICT"
+        },
+        {
+          "context": "menh|thien_dong",
+          "kind": "OPPOSITE_VALENCE",
+          "group": null,
+          "candidateIds": [
+            "CSI-v2-thien_dong-menh-22",
+            "CSI-v2-thien_dong-menh-28"
+          ],
+          "explained": true,
+          "mode": "REPORT_BOTH_WITH_CONFLICT"
+        }
+      ],
+      "id": "V2-TD-MENH13-28-PAIR",
+      "category": "CONTRADICTION",
+      "purpose": "Female, Thiên Đồng at Tuất, Bính: J2:206 利達 and J3 Tuất 反背 both MATCH (DSP-43, now a runtime pair)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 11,
+          "stem": "Bính"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-13": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        },
+        "CSI-v2-thien_dong-menh-28": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
+        },
+        "CSI-v2-thien_dong-menh-33": {
+          "result": "NO_MATCH"
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:206",
+        "J3:305"
+      ],
+      "derivation": "menh-13: Tuất, Bính: MATCH. menh-28: Thiên Đồng at Tuất, its only exclusion is Đinh: MATCH. Opposite valence, declared SOURCE_CONFLICT on both sides: one explained conflict. menh-33 (closure of -28) needs Xương and Khúc in the zone; both sit in Tật Ách: NO_MATCH. Closure: menh-22 (reached through the -32/-28/-05 disputes) is and(female, Thiên Đồng in Mệnh): MATCH, an explained opposite-valence pair with menh-28."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH13-NEG",
+      "category": "NEGATIVE",
+      "purpose": "Female, Thiên Đồng at Thìn, Giáp: not a J2:206 stem (NO_MATCH)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 5,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-13": {
+          "result": "NO_MATCH"
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:206"
+      ],
+      "derivation": "J2:206 lists Bính and Đinh: Giáp is NO_MATCH. Closure: menh-22 (reached through the -32/-28/-05 disputes) is and(female, Thiên Đồng in Mệnh): MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH15-F",
+      "category": "POSITIVE",
+      "purpose": "Female, Thiên Đồng with Cự Môn at Sửu, Giáp: J2:207 MATCHes",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 2,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "cu_mon"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-15": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:207"
+      ],
+      "derivation": "Đồng Cự at Sửu, Giáp (in Ất/Nhâm/Giáp/Tân/Canh): MATCH; female chart, L211 silent."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH15-NEG",
+      "category": "NEGATIVE",
+      "purpose": "Female, same stars with Bính: not a J2:207 stem (NO_MATCH)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 2,
+          "stem": "Bính"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "cu_mon"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-15": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:207"
+      ],
+      "derivation": "Bính is not in the J2:207 list: NO_MATCH."
+    },
+    {
+      "conflicts": [
+        {
+          "context": "menh|thien_dong",
+          "kind": "OPPOSITE_VALENCE",
+          "group": null,
+          "candidateIds": [
+            "CSI-v2-thien_dong-menh-22",
+            "CSI-v2-thien_dong-menh-23"
+          ],
+          "explained": true,
+          "mode": "REPORT_BOTH_WITH_CONFLICT"
+        }
+      ],
+      "id": "V2-TD-MENH23-F",
+      "category": "POSITIVE",
+      "purpose": "Female, Thiên Đồng with Thái Âm at Tí: J2:214 MATCHes (KIN restriction); the L213 temperament line also MATCHes, an explained DIFFERENT_AXIS pair",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 1,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "thai_am"
+          ],
+          "tat_ach": [
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-23": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE",
+          "restriction": "KIN"
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:212",
+        "J2:213",
+        "J2:214"
+      ],
+      "derivation": "menh-23: and(female, Đồng Âm, Tí/Ngọ): MATCH. menh-22: and(female, Thiên Đồng): MATCH; L214 is not applied to it (a different axis, SPECS §12.3). Opposite valence, declared READING_DISPUTE on both sides: one explained conflict."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH23-M",
+      "category": "NEGATIVE",
+      "purpose": "Male chart, same stars: both 女命 lines are NO_MATCH",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 1,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "thai_am"
+          ],
+          "tat_ach": [
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "male"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-23": {
+          "result": "NO_MATCH"
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:212",
+        "J2:214"
+      ],
+      "derivation": "The native_sex female conjunct is NO_MATCH on a male chart: both NO_MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH33-F",
+      "category": "POSITIVE",
+      "purpose": "Female, Thiên Đồng at Thìn with Văn Xương in Mệnh and Văn Khúc in Quan Lộc: J2:213 昌曲 財祿 MATCHes",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 5,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "van_xuong"
+          ],
+          "quan_loc": [
+            "van_khuc"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-33": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:213",
+        "J2:214"
+      ],
+      "derivation": "menh-33: female, Thiên Đồng in Mệnh; Xương (Mệnh) and Khúc (Quan Lộc, Thân, in the tam phương tứ chính of Thìn) are two listed stars (ML-1): MATCH. L214 exclusion needs Đồng Âm: NO_MATCH. The closure readings (-05, -06 Hợi; -14 Canh/Quý; -23 Đồng Âm; -28 Tuất; -32 Đồng Lương) do not hold. Closure: menh-22 (reached through the -32/-28/-05 disputes) is and(female, Thiên Đồng in Mệnh): MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH33-ONE",
+      "category": "TU_HOA",
+      "purpose": "Female, same seat with Văn Xương only: one star of the 昌曲 meeting is UNRESOLVED (ML-1)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 5,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "van_xuong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-33": {
+          "result": "UNRESOLVED",
+          "codes": [
+            "FORMATION_PLACEHOLDER"
+          ]
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:213"
+      ],
+      "derivation": "Văn Khúc is parked in Tật Ách (outside the zone): one listed star, and(MATCH, unresolved formation) = UNRESOLVED. Closure: menh-22 (reached through the -32/-28/-05 disputes) is and(female, Thiên Đồng in Mệnh): MATCH."
+    },
+    {
+      "conflicts": [
+        {
+          "context": "menh|thien_dong",
+          "kind": "OPPOSITE_VALENCE",
+          "group": null,
+          "candidateIds": [
+            "CSI-v2-thien_dong-menh-22",
+            "CSI-v2-thien_dong-menh-23"
+          ],
+          "explained": true,
+          "mode": "REPORT_BOTH_WITH_CONFLICT"
+        }
+      ],
+      "id": "V2-TD-MENH33-L214",
+      "category": "EXCLUSION",
+      "purpose": "Female, Đồng Âm at Tí with Xương and Khúc meeting: L214 衣祿雖豐 終不美 EXCLUDES the wealth line; J2:214 itself MATCHes",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 1,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "thai_am",
+            "van_xuong"
+          ],
+          "quan_loc": [
+            "van_khuc"
+          ],
+          "tat_ach": [
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-33": {
+          "result": "EXCLUDED"
+        },
+        "CSI-v2-thien_dong-menh-23": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE",
+          "restriction": "KIN"
+        },
+        "CSI-v2-thien_dong-menh-22": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:213",
+        "J2:214"
+      ],
+      "derivation": "menh-33 condition: female, Thiên Đồng, Xương (Mệnh) and Khúc (Quan Lộc, Thìn, in the zone of Tí): MATCH. Exclusion and(female, Đồng Âm same palace): MATCH: EXCLUDED. menh-23 (in the closure) is MATCH; it is the only MATCH, so no conflict. Closure: menh-22 (reached through the -32/-28/-05 disputes) is and(female, Thiên Đồng in Mệnh): MATCH, an explained opposite-valence pair with menh-23."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH33-M",
+      "category": "NEGATIVE",
+      "purpose": "Male chart, the V2-TD-MENH33-F stars: the 女命 wealth line is NO_MATCH",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 5,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "van_xuong"
+          ],
+          "quan_loc": [
+            "van_khuc"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "male"
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-33": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:212",
+        "J2:213"
+      ],
+      "derivation": "The native_sex female conjunct is NO_MATCH on a male chart."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-MENH06-PAIR",
+      "category": "POSITIVE",
+      "purpose": "Hợi/Canh seat with Kình Dương in Mệnh and Hỏa Tinh in Thiên Di: two sát meet, the 孤單破相目疾 image MATCHes (HEALTH restriction)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 12,
+          "stem": "Canh"
+        },
+        "layout": {
+          "menh": [
+            "thien_dong",
+            "kinh_duong"
+          ],
+          "thien_di": [
+            "hoa_tinh"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        }
+      },
+      "expected": {
+        "CSI-v2-thien_dong-menh-06": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE",
+          "restriction": "HEALTH"
+        },
+        "CSI-v2-thien_dong-menh-05": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:201"
+      ],
+      "derivation": "J2:201 更遇羊陀火鈴忌沖合 under ML-1: Kình (Mệnh) and Hỏa (Thiên Di, Tị, opposite Hợi) are two listed stars in the tam phương tứ chính: the pair disjunct is MATCH, so the or is MATCH whatever the school-variant Kỵ leaf says. Male chart; menh-22 in the closure is female-only: NO_MATCH. Closure: menh-05 (J2:201 下局, Hợi/Canh, no exclusion; reached through -06 -> -22 -> -05) MATCHes; both unfavourable, and -22 is NO_MATCH on this male chart: no conflict."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-DT07-POS",
+      "category": "POSITIVE",
+      "purpose": "Thiên Đồng with Thiên Lương in Điền Trạch at Dần: J2:778 先難後易 MATCHes",
+      "chart": {
+        "base": {
+          "palace": "dien_trach",
+          "branchId": 3,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "dien_trach": [
+            "thien_dong",
+            "thien_luong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        }
+      },
+      "expected": {
+        "CSI-v2-thien_dong-dien_trach-07": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:778"
+      ],
+      "derivation": "Đồng Lương at Dần: MATCH; none of the three items (a helper with a sát, Đà or Linh, Kình hãm) holds. The revision 3 onset ruling drops the R-GRADE block (SPECS §11.5). -05 (closure) needs a sát or Kỵ: NO_MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-DT07-EX",
+      "category": "EXCLUSION",
+      "purpose": "The same with Đà La: J2:785 withholds",
+      "chart": {
+        "base": {
+          "palace": "dien_trach",
+          "branchId": 3,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "dien_trach": [
+            "thien_dong",
+            "thien_luong",
+            "da_la"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        }
+      },
+      "expected": {
+        "CSI-v2-thien_dong-dien_trach-07": {
+          "result": "EXCLUDED",
+          "fired": [
+            "$.items[1]"
+          ]
+        }
+      },
+      "sourceLines": [
+        "J2:778",
+        "J2:785"
+      ],
+      "derivation": "Item 1 is or(Đà La, Linh Tinh) in the palace: MATCH, EXCLUDED. Item 0 needs a helper with the sát, item 2 Kình: NO_MATCH, so only item 1 fires."
+    },
+    {
+      "conflicts": [
+        {
+          "context": "menh|tu_vi",
+          "kind": "OPPOSITE_VALENCE",
+          "group": null,
+          "candidateIds": [
+            "CSI-v1-tu_vi-menh-09",
+            "CSI-v1-tu_vi-menh-11"
+          ],
+          "explained": true,
+          "mode": "REPORT_BOTH_WITH_CONFLICT"
+        },
+        {
+          "context": "menh|tu_vi",
+          "kind": "OPPOSITE_VALENCE",
+          "group": null,
+          "candidateIds": [
+            "CSI-v1-tu_vi-menh-09",
+            "CSI-v2-tu_vi-menh-01"
+          ],
+          "explained": true,
+          "mode": "REPORT_BOTH_WITH_CONFLICT"
+        }
+      ],
+      "id": "V2-TV-MENH01-POS",
+      "category": "CONTRADICTION",
+      "purpose": "Tử Vi with Phá Quân and Văn Khúc at Sửu, Giáp: J2:367 lifelong poor scholar MATCHes, reported against the favourable J2:134 grade",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 2,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "tu_vi",
+            "pha_quan",
+            "van_khuc"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        }
+      },
+      "expected": {
+        "CSI-v2-tu_vi-menh-01": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
+        },
+        "CSI-v1-tu_vi-menh-09": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        },
+        "CSI-v1-tu_vi-menh-11": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
+        },
+        "CSI-v1-tu_vi-menh-25": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:367",
+        "J2:134",
+        "J2:127",
+        "J2:372"
+      ],
+      "derivation": "CSI-v2-tu_vi-menh-01: Tử Phá at Sửu with Văn Khúc in Mệnh: MATCH. Its closure: -25 (J2:372, Bính/Mậu/Ất) fails on Giáp; -11 (J2:127 胥吏, Tử Phá Sửu/Mùi, no stem) MATCH; -09 (J2:134, Giáp listed; no sát anywhere) MATCH; -16 needs a sát: NO_MATCH. -09 against -11 and -09 against the new entry are opposite-valence pairs with declared disputes (DSP-61): two explained conflicts; -11 and the new entry are both unfavourable."
+    },
+    {
+      "conflicts": [
+        {
+          "context": "menh|tu_vi",
+          "kind": "OPPOSITE_VALENCE",
+          "group": null,
+          "candidateIds": [
+            "CSI-v1-tu_vi-menh-09",
+            "CSI-v1-tu_vi-menh-11"
+          ],
+          "explained": true,
+          "mode": "REPORT_BOTH_WITH_CONFLICT"
+        }
+      ],
+      "id": "V2-TV-MENH01-NEG",
+      "category": "NEGATIVE",
+      "purpose": "The same without Văn Khúc: not the J2:367 scholar (NO_MATCH); -09 and -11 still conflict",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 2,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "tu_vi",
+            "pha_quan"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        }
+      },
+      "expected": {
+        "CSI-v2-tu_vi-menh-01": {
+          "result": "NO_MATCH"
+        },
+        "CSI-v1-tu_vi-menh-09": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        },
+        "CSI-v1-tu_vi-menh-11": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:367",
+        "J2:134",
+        "J2:127"
+      ],
+      "derivation": "Văn Khúc is parked in Tật Ách: the star_present leaf is NO_MATCH. -09 and -11 as in V2-TV-MENH01-POS."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TV-PT06-POS",
+      "category": "POSITIVE",
+      "purpose": "Promoted, male chart: Tử Vi with Phá Quân in Phu Thê at Sửu: J2:591 older wife (MIXED, KIN restriction)",
+      "chart": {
+        "base": {
+          "palace": "phu_the",
+          "branchId": 2,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "phu_the": [
+            "tu_vi",
+            "pha_quan"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "male"
+      },
+      "expected": {
+        "CSI-v1-tu_vi-phu_the-06": {
+          "result": "MATCH",
+          "polarity": "MIXED",
+          "restriction": "KIN"
+        }
+      },
+      "sourceLines": [
+        "J2:591",
+        "J2:592",
+        "J2:594"
+      ],
+      "derivation": "and(native_sex male (the line names the wife, RD-10), Tử Phá, Sửu/Mùi): MATCH. Exclusions: Văn Xương bright (Xương parked outside) and Lộc Tồn: NO_MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TV-PT06-F",
+      "category": "NEGATIVE",
+      "purpose": "Promoted, female chart, same stars: the wife line does not apply (NO_MATCH)",
+      "chart": {
+        "base": {
+          "palace": "phu_the",
+          "branchId": 2,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "phu_the": [
+            "tu_vi",
+            "pha_quan"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v1-tu_vi-phu_the-06": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:591"
+      ],
+      "derivation": "The native_sex male conjunct is NO_MATCH on a female chart."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TV-PT06-LOC",
+      "category": "EXCLUSION",
+      "purpose": "Promoted, male chart, with Lộc Tồn: J2:594 withholds",
+      "chart": {
+        "base": {
+          "palace": "phu_the",
+          "branchId": 2,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "phu_the": [
+            "tu_vi",
+            "pha_quan",
+            "loc_ton"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "male"
+      },
+      "expected": {
+        "CSI-v1-tu_vi-phu_the-06": {
+          "result": "EXCLUDED",
+          "fired": [
+            "$.items[1]"
+          ]
+        }
+      },
+      "sourceLines": [
+        "J2:591",
+        "J2:594"
+      ],
+      "derivation": "Item 1 is Lộc Tồn in Phu Thê: MATCH, EXCLUDED; item 0 needs Văn Xương: NO_MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TV-MENH20-PAIR",
+      "category": "POSITIVE",
+      "purpose": "Promoted, male chart: Tử Sát at Tị with Kình Dương in Mệnh and Hỏa Tinh in Thiên Di: J2:139 and J2:137 MATCH (HEALTH restriction on -20)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 6,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "tu_vi",
+            "that_sat",
+            "kinh_duong"
+          ],
+          "thien_di": [
+            "hoa_tinh"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "male"
+      },
+      "expected": {
+        "CSI-v1-tu_vi-menh-20": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE",
+          "restriction": "HEALTH"
+        },
+        "CSI-v1-tu_vi-menh-16": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
+        },
+        "CSI-v1-tu_vi-menh-22": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:135",
+        "J2:137",
+        "J2:139"
+      ],
+      "derivation": "Kình (Mệnh) and Hỏa (Thiên Di, Hợi) are two sát in the tam phương tứ chính of Tị: the pair disjunct of the ML-1 quorum is MATCH. -20: male, Tử Sát, Tị: MATCH. -16: male, Tử Vi in Mệnh: MATCH. Both unfavourable. -22 (closure of -16) needs Tử Tham: NO_MATCH. No conflict."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TV-MENH20-F",
+      "category": "NEGATIVE",
+      "purpose": "Female chart, same stars: the 男命 verses J2:137 and J2:139 do not apply (NO_MATCH)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 6,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "tu_vi",
+            "that_sat",
+            "kinh_duong"
+          ],
+          "thien_di": [
+            "hoa_tinh"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v1-tu_vi-menh-20": {
+          "result": "NO_MATCH"
+        },
+        "CSI-v1-tu_vi-menh-16": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:135",
+        "J2:137",
+        "J2:139"
+      ],
+      "derivation": "Both conditions open with native_sex male (header J2:135, SPECS §11.1): NO_MATCH on a female chart."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TP-MENH01-04-F",
+      "category": "POSITIVE",
+      "purpose": "Female chart, Thiên Phủ at Mão with Kình Dương in Mệnh and Hỏa Tinh in Thiên Di: J2:237 有始無終 and the 女命 J2:249 只好空門 both MATCH (KIN restriction on -04)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 4,
+          "stem": "Bính"
+        },
+        "layout": {
+          "menh": [
+            "thien_phu",
+            "kinh_duong"
+          ],
+          "thien_di": [
+            "hoa_tinh"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_phu-menh-01": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
+        },
+        "CSI-v2-thien_phu-menh-04": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE",
+          "restriction": "KIN"
+        }
+      },
+      "sourceLines": [
+        "J2:237",
+        "J2:247",
+        "J2:249"
+      ],
+      "derivation": "Two sát (Kình in Mệnh, Hỏa in Thiên Di, Dậu) meet in the tam phương tứ chính of Mão: the ML-1 pair disjunct is MATCH. v2-01 (sex-neutral J2:237 會合): MATCH. v2-04 (header J2:247 女命): female: MATCH. Both unfavourable, disputes have no partner entries: no conflict."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TP-MENH01-04-M",
+      "category": "NEGATIVE",
+      "purpose": "Male chart, same stars: J2:237 still MATCHes; the 女命 J2:249 line does not (NO_MATCH)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 4,
+          "stem": "Bính"
+        },
+        "layout": {
+          "menh": [
+            "thien_phu",
+            "kinh_duong"
+          ],
+          "thien_di": [
+            "hoa_tinh"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "male"
+      },
+      "expected": {
+        "CSI-v2-thien_phu-menh-01": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
+        },
+        "CSI-v2-thien_phu-menh-04": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:237",
+        "J2:249"
+      ],
+      "derivation": "v2-04 opens with native_sex female: NO_MATCH on a male chart. v2-01 has no sex gate: MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TP-MENH01-ONE",
+      "category": "TU_HOA",
+      "purpose": "Thiên Phủ at Mão with Kình Dương alone: one sát is the ML-1 half-quorum (UNRESOLVED)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 4,
+          "stem": "Bính"
+        },
+        "layout": {
+          "menh": [
+            "thien_phu",
+            "kinh_duong"
+          ],
+          "thien_di": [],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "male"
+      },
+      "expected": {
+        "CSI-v2-thien_phu-menh-01": {
+          "result": "UNRESOLVED",
+          "codes": [
+            "FORMATION_PLACEHOLDER"
+          ]
+        }
+      },
+      "sourceLines": [
+        "J2:237"
+      ],
+      "derivation": "One listed star in the zone: and(MATCH, unresolved formation) = UNRESOLVED."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TP-MENH01-NEG",
+      "category": "NEGATIVE",
+      "purpose": "Thiên Phủ at Mão with no sát: not the J2:237 meeting (NO_MATCH)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 4,
+          "stem": "Bính"
+        },
+        "layout": {
+          "menh": [
+            "thien_phu"
+          ],
+          "thien_di": [],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "male"
+      },
+      "expected": {
+        "CSI-v2-thien_phu-menh-01": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:237"
+      ],
+      "derivation": "No sát anywhere: every disjunct of the meeting is NO_MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TP-MENH02-F",
+      "category": "POSITIVE",
+      "purpose": "Female chart, Thiên Phủ alone at Mão, Bính, no sát: J2:237 旺夫益子 MATCHes (KIN restriction)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 4,
+          "stem": "Bính"
+        },
+        "layout": {
+          "menh": [
+            "thien_phu"
+          ],
+          "thien_di": [],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_phu-menh-02": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE",
+          "restriction": "KIN"
+        }
+      },
+      "sourceLines": [
+        "J2:237",
+        "J2:246"
+      ],
+      "derivation": "and(female, Thiên Phủ in Mệnh): MATCH. Exclusions: sát in the tam hợp, or opposite with formation: no sát anywhere: NO_MATCH. Closure: V1 -03 (Giáp/Canh) fails on Bính; -12, -13 are male-only; v2-01, v2-04 need sát: all NO_MATCH. No conflict."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TP-MENH02-M",
+      "category": "NEGATIVE",
+      "purpose": "Male chart, same stars: the 女命 line does not apply (NO_MATCH)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 4,
+          "stem": "Bính"
+        },
+        "layout": {
+          "menh": [
+            "thien_phu"
+          ],
+          "thien_di": [],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "male"
+      },
+      "expected": {
+        "CSI-v2-thien_phu-menh-02": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:237"
+      ],
+      "derivation": "native_sex female is NO_MATCH on a male chart."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TP-MENH02-EX",
+      "category": "EXCLUSION",
+      "purpose": "Female chart, Thiên Phủ at Mão with Đà La in Quan Lộc (tam hợp): J2:237 withholds 旺夫益子",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 4,
+          "stem": "Bính"
+        },
+        "layout": {
+          "menh": [
+            "thien_phu"
+          ],
+          "quan_loc": [
+            "da_la"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_phu-menh-02": {
+          "result": "EXCLUDED",
+          "fired": [
+            "$.items[0]"
+          ]
+        },
+        "CSI-v2-thien_phu-menh-01": {
+          "result": "UNRESOLVED",
+          "codes": [
+            "FORMATION_PLACEHOLDER"
+          ]
+        },
+        "CSI-v2-thien_phu-menh-04": {
+          "result": "UNRESOLVED",
+          "codes": [
+            "FORMATION_PLACEHOLDER"
+          ]
+        }
+      },
+      "sourceLines": [
+        "J2:237",
+        "J2:249"
+      ],
+      "derivation": "Đà La in Quan Lộc (Mùi, tam hợp of Mão): v2-02 item 0 (a sát in the tam hợp) is MATCH: EXCLUDED; item 1 needs a sát opposite: NO_MATCH. In its closure v2-01 and v2-04 (female) see one sát: UNRESOLVED (ML-1)."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TP-MENH03-F",
+      "category": "POSITIVE",
+      "purpose": "Female chart, Tử Phủ at Dần with Tả Phù: J2:237 命婦 MATCHes",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 3,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "thien_phu",
+            "tu_vi",
+            "ta_phu"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "female"
+      },
+      "expected": {
+        "CSI-v2-thien_phu-menh-03": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        }
+      },
+      "sourceLines": [
+        "J2:237"
+      ],
+      "derivation": "and(female, Tử Phủ, Dần/Thân, Tả or Hữu): MATCH. No sát anywhere: the three exclusion items are NO_MATCH. Closure (-12, -13 male; v2-01, v2-04 need sát): NO_MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TP-MENH03-M",
+      "category": "NEGATIVE",
+      "purpose": "Male chart, same stars: the 女命 命婦 line does not apply (NO_MATCH)",
+      "chart": {
+        "base": {
+          "palace": "menh",
+          "branchId": 3,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "menh": [
+            "thien_phu",
+            "tu_vi",
+            "ta_phu"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        },
+        "sex": "male"
+      },
+      "expected": {
+        "CSI-v2-thien_phu-menh-03": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:237"
+      ],
+      "derivation": "native_sex female is NO_MATCH on a male chart."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-TB01-SAT",
+      "category": "EXCLUSION",
+      "purpose": "Thiên Đồng alone in Tài Bạch at Thìn with Kình Dương: the J2:654 sát clause withholds",
+      "chart": {
+        "base": {
+          "palace": "tai_bach",
+          "branchId": 5,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "tai_bach": [
+            "thien_dong",
+            "kinh_duong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        }
+      },
+      "expected": {
+        "CSI-v2-thien_dong-tai_bach-01": {
+          "result": "EXCLUDED",
+          "fired": [
+            "$.items[0]"
+          ]
+        }
+      },
+      "sourceLines": [
+        "J2:640",
+        "J2:654"
+      ],
+      "derivation": "host_stars exact counts main stars, so Thiên Đồng is still alone: the condition holds. Item 0 (a sát in the palace) is MATCH: EXCLUDED; items 1 and 2 need Văn Khúc or Tả/Hữu: NO_MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-TD05-NEG",
+      "category": "NEGATIVE",
+      "purpose": "Thiên Đồng alone in Thiên Di at Tị, no sát: not the J2:692 tail (NO_MATCH)",
+      "chart": {
+        "base": {
+          "palace": "thien_di",
+          "branchId": 6,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "thien_di": [
+            "thien_dong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        }
+      },
+      "expected": {
+        "CSI-v2-thien_dong-thien_di-05": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:692"
+      ],
+      "derivation": "The condition needs one of the six sát in Thiên Di: none is placed: NO_MATCH. -07 (closure) needs Đồng Lương at Dần/Thân: NO_MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-TD05-LOC",
+      "category": "EXCLUSION",
+      "purpose": "Thiên Đồng with Địa Không and Lộc Tồn in Thiên Di: J2:706 Lộc Tồn withholds the tail",
+      "chart": {
+        "base": {
+          "palace": "thien_di",
+          "branchId": 6,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "thien_di": [
+            "thien_dong",
+            "dia_khong",
+            "loc_ton"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        }
+      },
+      "expected": {
+        "CSI-v2-thien_dong-thien_di-05": {
+          "result": "EXCLUDED",
+          "fired": [
+            "$.items[6]"
+          ]
+        }
+      },
+      "sourceLines": [
+        "J2:692",
+        "J2:706"
+      ],
+      "derivation": "Địa Không meets the condition. Item 6 (Lộc Tồn in the palace) is MATCH: EXCLUDED. Items 0 to 5 need Thái Âm, Khúc/Tả, or Kình/Đà/Hỏa/Linh: NO_MATCH, so only item 6 fires."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-TD07-EX",
+      "category": "EXCLUSION",
+      "purpose": "Đồng Lương in Thiên Di at Dần with Hữu Bật and Linh Tinh: J2:702 helper with a sát withholds -07",
+      "chart": {
+        "base": {
+          "palace": "thien_di",
+          "branchId": 3,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "thien_di": [
+            "thien_dong",
+            "thien_luong",
+            "huu_bat",
+            "linh_tinh"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        }
+      },
+      "expected": {
+        "CSI-v2-thien_dong-thien_di-07": {
+          "result": "EXCLUDED",
+          "fired": [
+            "$.items[0]"
+          ]
+        },
+        "CSI-v2-thien_dong-thien_di-05": {
+          "result": "UNRESOLVED",
+          "codes": [
+            "FORMATION_PLACEHOLDER"
+          ]
+        }
+      },
+      "sourceLines": [
+        "J2:699",
+        "J2:702",
+        "J2:710"
+      ],
+      "derivation": "-07: item 0 is and(Xương or Hữu, a sát): Hữu and Linh: MATCH: EXCLUDED; item 6 (Linh with Kình/Hỏa/Không/Kiếp) is NO_MATCH, item 1 needs Khúc or Tả. -05 (closure, MX-26): Linh meets its condition; its Linh item is and(Linh, no Không/Kiếp/Hỏa/Kình, unresolved formation) = UNRESOLVED, no other item holds: UNRESOLVED. Not both MATCH: no conflict."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-NB05-06-NEG",
+      "category": "NEGATIVE",
+      "purpose": "Thiên Đồng alone in Nô Bộc at Mão: neither the sát tail (J2:732) nor the Không/Kiếp tail (J2:731) applies",
+      "chart": {
+        "base": {
+          "palace": "no_boc",
+          "branchId": 4,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "no_boc": [
+            "thien_dong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        }
+      },
+      "expected": {
+        "CSI-v2-thien_dong-no_boc-05": {
+          "result": "NO_MATCH"
+        },
+        "CSI-v2-thien_dong-no_boc-06": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:731",
+        "J2:732"
+      ],
+      "derivation": "No sát, Không or Kiếp in Nô Bộc: both conditions NO_MATCH. -09 and -10 (closure) need Cự Môn or Thiên Lương: NO_MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-NB09-HAO",
+      "category": "EXCLUSION",
+      "purpose": "Đồng Cự in Nô Bộc at Mùi with Tả Phù and Đại Hao: J2:729 背主 withholds -09",
+      "chart": {
+        "base": {
+          "palace": "no_boc",
+          "branchId": 8,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "no_boc": [
+            "thien_dong",
+            "cu_mon",
+            "ta_phu",
+            "dai_hao"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "thien_co"
+          ]
+        }
+      },
+      "expected": {
+        "CSI-v2-thien_dong-no_boc-09": {
+          "result": "EXCLUDED",
+          "fired": [
+            "$.items[0]"
+          ]
+        }
+      },
+      "sourceLines": [
+        "J2:722",
+        "J2:729"
+      ],
+      "derivation": "Item 0 is and(Tả or Hữu, Hao or Kỵ): Tả Phù and Đại Hao: MATCH: EXCLUDED. Items 1 and 2 need a sát: NO_MATCH. -05 and -06 (closure) need a sát, Không or Kiếp: NO_MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "V2-TD-DT06-NEG",
+      "category": "NEGATIVE",
+      "purpose": "Thiên Đồng with Thái Âm in Điền Trạch at Dần: not a J2:774 seat (NO_MATCH)",
+      "chart": {
+        "base": {
+          "palace": "dien_trach",
+          "branchId": 3,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "dien_trach": [
+            "thien_dong",
+            "thai_am"
+          ],
+          "tat_ach": [
+            "cu_mon",
+            "thien_co"
+          ]
+        }
+      },
+      "expected": {
+        "CSI-v2-thien_dong-dien_trach-06": {
+          "result": "NO_MATCH"
+        }
+      },
+      "sourceLines": [
+        "J2:774"
+      ],
+      "derivation": "The condition names Tí/Ngọ: Dần fails the branch leaf: NO_MATCH. -05 (closure) needs a sát or a Kỵ (Giáp puts Kỵ on Thái Dương): NO_MATCH; -07 (closure of -05) needs Thiên Lương: NO_MATCH."
+    },
+    {
+      "conflicts": [],
+      "id": "C-MX27",
+      "category": "CONTRADICTION",
+      "purpose": "Thiên Phủ with Vũ Khúc and Địa Không in Nô Bộc at Tí: the former cycle is gone, -04 and -05 both MATCH and MX-27 reports both",
+      "chart": {
+        "base": {
+          "palace": "no_boc",
+          "branchId": 1,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "no_boc": [
+            "thien_phu",
+            "vu_khuc",
+            "dia_khong"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        }
+      },
+      "expected": {},
+      "expectedV2": {
+        "CSI-v1-thien_phu-no_boc-04": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        },
+        "CSI-v1-thien_phu-no_boc-05": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
+        }
+      },
+      "conflictsV2": [
+        {
+          "context": "no_boc|thien_phu",
+          "kind": "MUTUAL_EXCLUSION",
+          "group": "MX-27",
+          "candidateIds": [
+            "CSI-v1-thien_phu-no_boc-04",
+            "CSI-v1-thien_phu-no_boc-05"
+          ],
+          "explained": true,
+          "mode": "REPORT_BOTH_WITH_CONFLICT"
+        }
+      ],
+      "expectedV1": {
+        "CSI-v1-thien_phu-no_boc-04": {
+          "result": "EXCLUDED",
+          "fired": [
+            "$.items[0]"
+          ]
+        },
+        "CSI-v1-thien_phu-no_boc-05": {
+          "result": "EXCLUDED",
+          "fired": [
+            "$.items[0]"
+          ]
+        }
+      },
+      "sourceLines": [
+        "J2:716",
+        "J2:719",
+        "J2:731"
+      ],
+      "v2Note": "SPECS §11.6: -05 loses the Vũ Khúc exclusion and -04 the cross-entry Thiên Phủ sát tail. -04: Phủ Vũ at Tí; its own items need Văn Khúc hãm or a helper with Hao/Kỵ (Giáp Kỵ is on Thái Dương): MATCH. -05: Thiên Phủ with Địa Không; Liêm Trinh (parked), Lộc Tồn, Kình/Đà/Hỏa, Linh: none: MATCH. One explained MX-27 conflict.",
+      "v1Note": "The V1 drafts are the cycle Reviewer D found: -04 is EXCLUDED by Địa Không (its sát item 0) and -05 by Vũ Khúc (item 0), so both readings were hidden.",
+      "derivation": "Hand evaluation of both trees on a synthetic Nô Bộc at Tí holding Thiên Phủ, Vũ Khúc and Địa Không only."
+    },
+    {
+      "conflicts": [],
+      "id": "C-MX28",
+      "category": "CONTRADICTION",
+      "purpose": "Tử Vi with Thiên Tướng and Địa Kiếp in Thiên Di at Thìn: the former cycle is gone, -06 and -07 both MATCH and MX-28 reports both",
+      "chart": {
+        "base": {
+          "palace": "thien_di",
+          "branchId": 5,
+          "stem": "Giáp"
+        },
+        "layout": {
+          "thien_di": [
+            "tu_vi",
+            "thien_tuong",
+            "dia_kiep"
+          ],
+          "tat_ach": [
+            "thai_am",
+            "cu_mon",
+            "thien_co"
+          ]
+        }
+      },
+      "expected": {},
+      "expectedV2": {
+        "CSI-v1-tu_vi-thien_di-06": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_FAVOURABLE"
+        },
+        "CSI-v1-tu_vi-thien_di-07": {
+          "result": "MATCH",
+          "polarity": "TRADITIONAL_UNFAVOURABLE"
+        }
+      },
+      "conflictsV2": [
+        {
+          "context": "thien_di|tu_vi",
+          "kind": "MUTUAL_EXCLUSION",
+          "group": "MX-28",
+          "candidateIds": [
+            "CSI-v1-tu_vi-thien_di-06",
+            "CSI-v1-tu_vi-thien_di-07"
+          ],
+          "explained": true,
+          "mode": "REPORT_BOTH_WITH_CONFLICT"
+        }
+      ],
+      "expectedV1": {
+        "CSI-v1-tu_vi-thien_di-06": {
+          "result": "EXCLUDED",
+          "fired": [
+            "$.items[5]"
+          ]
+        },
+        "CSI-v1-tu_vi-thien_di-07": {
+          "result": "EXCLUDED",
+          "fired": [
+            "$.items[0]"
+          ]
+        }
+      },
+      "sourceLines": [
+        "J2:688",
+        "J2:698",
+        "J2:702",
+        "J2:705"
+      ],
+      "v2Note": "SPECS §11.6: -07 loses its Thiên Phủ / Thiên Tướng exclusion and -06 is rebuilt from the Thiên Di minor-star clauses. -06: Tử Tướng at Thìn; Địa Kiếp alone fires none of its items (each pairs a sát with a helper, Lộc Tồn, or another sát, or needs Kình/Đà): MATCH. -07: Tử Vi with Địa Kiếp; Phá Quân, Khúc/Tả, Lộc Tồn and the Kình/Đà/Hỏa/Linh items: none: MATCH. One explained MX-28 conflict.",
+      "v1Note": "The V1 drafts are the cycle Reviewer D found: -06 is EXCLUDED by Địa Kiếp (item 5) and -07 by Thiên Tướng (item 0).",
+      "derivation": "Hand evaluation of both trees on a synthetic Thiên Di at Thìn holding Tử Vi, Thiên Tướng and Địa Kiếp only."
     }
   ]
 }

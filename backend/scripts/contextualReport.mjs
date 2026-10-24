@@ -312,7 +312,9 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
         missing: edRead.doc ? profile.entries.filter((e) => !edIds.includes(e.editorialRef)).map((e) => e.entryId) : [],
         extra: edIds.filter((id) => !byEntry.has(id))
     };
-    if (editorial.present && editorial.extra.length) problems.push(`${EDITORIAL_PATH}: ids not in the profile: ${editorial.extra.join(', ')}`);
+    const pendingExtra = editorial.extra.filter((id) => PENDING_EDITORIAL_FINDINGS.includes(`EDITORIAL_EXTRA|${id}`));
+    const unlistedExtra = editorial.extra.filter((id) => !pendingExtra.includes(id));
+    if (editorial.present && unlistedExtra.length) problems.push(`${EDITORIAL_PATH}: ids not in the profile: ${unlistedExtra.join(', ')}`);
 
     // Lint on the committed profile with the research catalog, the cohort conflicts, the claim strengths and the editorial.
     const lint = lintContextualProfile(profile, { qualifierCatalog: built.catalog.rows, qualifierClauses: built.catalog.clauses, conflicts: contextualConflicts.map((k) => ({ kind: k.kind, candidateIds: k.candidateIds, explained: k.explained })),
@@ -328,12 +330,14 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
     const isPending = (f) => pendingList.includes(pendingKey(f));
     const blockers = lint.findings.filter((f) => f.severity === 'BLOCKER');
     const pendingBlockers = blockers.filter(isPending);
-    for (const k of pendingList) if (!blockers.some((f) => pendingKey(f) === k)) problems.push(`pending allowlist ${k}: no longer a blocker (remove it)`);
+    const stillPending = (k) => (k.startsWith('EDITORIAL_TEXT_MISSING|') ? editorial.missing.includes(k.split('|')[1]) : k.startsWith('EDITORIAL_EXTRA|') ? editorial.extra.includes(k.split('|')[1]) : blockers.some((f) => pendingKey(f) === k));
+    for (const k of pendingList) if (!stillPending(k)) problems.push(`pending allowlist ${k}: no longer pending (remove it)`);
     const profileBlockers = blockers.filter((f) => !EDITORIAL_CODES.has(f.code) && !isPending(f));
     for (const f of profileBlockers) problems.push(`lint BLOCKER ${f.code} ${f.entryIds.join(',')}`);
     const textBlockers = blockers.filter((f) => EDITORIAL_CODES.has(f.code) && !isPending(f));
     for (const f of textBlockers) problems.push(`lint editorial BLOCKER ${f.code} ${f.entryIds.join(',')}`);
-    if (editorial.present && editorial.missing.length) problems.push(`${EDITORIAL_PATH}: no text for ${editorial.missing.join(', ')}`);
+    const unlistedMissing = editorial.missing.filter((id) => !PENDING_EDITORIAL_FINDINGS.includes(`EDITORIAL_TEXT_MISSING|${id}`));
+    if (editorial.present && unlistedMissing.length) problems.push(`${EDITORIAL_PATH}: no text for ${unlistedMissing.join(', ')}`);
     const classified = {};
     for (const n of Object.values(QUALIFIER_NOTES)) bump(classified, n.category);
     const topic = built.topic ?? { specs: null, reclassification: null };
@@ -387,6 +391,7 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
         lint: {
             version: lint.version, counts: sortKeys(lint.counts), bySeverity: sortKeys(bySeverity), profileBlockers: profileBlockers.length,
             pendingBlockers: pendingBlockers.map((f) => ({ code: f.code, entryIds: f.entryIds, detail: f.detail })),
+            pendingTextMissing: editorial.missing.filter((id) => !unlistedMissing.includes(id)), pendingExtra,
             exclusionCyclesOnCohort: [...bothExcluded.entries()].sort(([a], [b]) => cmp(a, b)).map(([k, charts]) => ({ candidateIds: k.split('|'), charts })),
             editorial,
             topicTerms: sortKeys(lint.findings.filter((f) => f.code === 'TOPIC_TERM').reduce((o, f) => (bump(o, f.detail.category), o), {})),

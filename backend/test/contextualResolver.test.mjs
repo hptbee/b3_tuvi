@@ -493,7 +493,9 @@ test('report: a fresh computation equals the committed report; default totals un
     assert.equal(report.pilot.topicExclusion.reclassification, 0);
     const notes = report.pilot.classificationNotes;
     for (const [k, n] of Object.entries(notes.counts)) assert.equal(notes.entryIds[k].length, n, k);
-    assert.ok(notes.counts.SOURCE_DISPUTED_WITHOUT_ENTRY_DISPUTE > 0 && notes.counts.ELIGIBLE_WITH_UNEVALUABLE_EXCLUSION > 0, 'the review notes the Lead asked to keep reporting');
+    // The review notes the Lead asked to keep reporting. Revisions 3 to 5 gave every SOURCE_DISPUTED entry an entry dispute.
+    assert.ok(notes.counts.ELIGIBLE_WITH_UNEVALUABLE_EXCLUSION > 0, 'the review notes the Lead asked to keep reporting');
+    assert.equal(notes.counts.SOURCE_DISPUTED_WITHOUT_ENTRY_DISPUTE ?? 0, 0);
     assert.equal(Object.values(report.pilot.cohort.totalsByPolarity).reduce((n, t) => n + Object.values(t).reduce((a, b) => a + b, 0), 0), report.pilot.cohort.evaluations);
     // The V2 editorial, when present, covers every entry and is linted: no text BLOCKER in any field.
     const ed = report.pilot.lint.editorial;
@@ -504,7 +506,8 @@ test('report: a fresh computation equals the committed report; default totals un
     assert.deepEqual(report.pilot.lint.textBlockers, []);
     // Interim, self-expiring allowlists (Lead ruling): every pending blocker is reported, and the lists must be empty at the PR.
     const { PENDING_EDITORIAL_FINDINGS, PENDING_EXCLUSION_CYCLES } = await import('../scripts/buildContextualProfile.mjs');
-    assert.equal(report.pilot.lint.pendingBlockers.length, PENDING_EXCLUSION_CYCLES.length + PENDING_EDITORIAL_FINDINGS.length);
+    assert.deepEqual(PENDING_EXCLUSION_CYCLES, [], "the cycle allowlist expired to empty");
+    assert.equal(report.pilot.lint.pendingBlockers.length + report.pilot.lint.pendingTextMissing.length + report.pilot.lint.pendingExtra.length, PENDING_EDITORIAL_FINDINGS.length);
     // A source-tail group is disjoint by construction: it never yields a conflict on the cohort.
     for (const g of report.pilot.cohort.conflicts.perGroup.filter((x) => x.specPrecedence === 'SOURCE_TAIL_EXCLUSION')) assert.equal(g.chartsWithConflict, 0, g.group);
     const claimCharts = report.candidates.filter((c) => c.source === 'CLAIM').length;
@@ -529,7 +532,7 @@ const resolveReal = (chart, opts = {}) => resolveContextualInterpretation(chart,
  * A chart written out by hand: Mệnh at branch `menh` (1 = Tí ... 12 = Hợi), the function palaces in engine order from
  * there (Phụ Mẫu at Mệnh + 1, ...), only the listed stars (display names), and the natal stem.
  */
-function handChart({ menh, stem, stars }) {
+function handChart({ menh, stem, stars, gender }) {
     const isMain = (name) => resolveStar(name).category === 'chinh_tinh';
     for (const fn of Object.keys(stars)) assert.ok(PALACE_FUNCTION_ORDER.includes(fn), fn);
     const boxes = {};
@@ -539,7 +542,7 @@ function handChart({ menh, stem, stars }) {
         for (const n of names) assert.equal(resolveStar(n).status, 'known', n);
         boxes[b] = { cungName: getPalaceById(fn).chartLabel, chiName: DIA_CHI[b], majorStars: names.filter(isMain), goodStars: names.filter((n) => !isMain(n)), badStars: [] };
     }
-    return normalizeChart({ input: {}, lunarInfo: { canIndex: THIEN_CAN.indexOf(stem), canName: stem, chiIndex: 0 }, tuviInfo: { boxes, menh, than: menh } });
+    return normalizeChart({ input: gender === undefined ? {} : { gender }, lunarInfo: { canIndex: THIEN_CAN.indexOf(stem), canName: stem, chiIndex: 0 }, tuviInfo: { boxes, menh, than: menh } });
 }
 
 /** Cohort-path charts on which two members of each REPORT_BOTH_WITH_CONFLICT group match (found by an engineering search; the test checks the conflict, not the search). */
@@ -633,10 +636,16 @@ test('real profile: one hand-built MATCH and NO_MATCH per star (Tử Vi J2:128, 
     // Stem Giáp is not in the J2:128 list: NO_MATCH on the condition.
     const no1 = realOf(resolveReal(handChart({ menh: 1, stem: 'Giáp', stars: { menh: ['Tử Vi'] } })), id1);
     assert.deepEqual([no1.result, no1.reasons], ['NO_MATCH', ['CONDITION_NOT_MET']]);
-    // Kình Dương in Mệnh fires the host-sufficient counter-verse: EXCLUDED, never MATCH.
-    assert.equal(realOf(resolveReal(handChart({ menh: 1, stem: 'Đinh', stars: { menh: ['Tử Vi', 'Kình Dương'] } })), id1).result, 'EXCLUDED');
-    // Địa Kiếp only in a tam hợp palace (Quan Lộc at Thìn): the meeting zone is a formation placeholder: UNRESOLVED.
-    const un1 = realOf(resolveReal(handChart({ menh: 1, stem: 'Đinh', stars: { menh: ['Tử Vi'], quan_loc: ['Địa Kiếp'] } })), id1);
+    // Kình Dương in Mệnh fires the host-sufficient counter-verse J2:137/139, which sits under the 男命 header J2:135
+    // (DSP-58): on a male chart EXCLUDED, never MATCH. On a female chart only the L127 meeting clause remains, and one
+    // sát is the ML-1 formation placeholder: UNRESOLVED. With no sex on the chart the gate itself is UNRESOLVED.
+    const kinh = (gender) => realOf(resolveReal(handChart({ menh: 1, stem: 'Đinh', gender, stars: { menh: ['Tử Vi', 'Kình Dương'] } })), id1);
+    assert.equal(kinh(1).result, 'EXCLUDED');
+    assert.deepEqual([kinh(-1).result, [...new Set(kinh(-1).unresolvedRequirements.map((r) => r.code))]], ['UNRESOLVED', ['FORMATION_PLACEHOLDER']]);
+    assert.equal(kinh(undefined).result, 'UNRESOLVED');
+    assert.ok(kinh(undefined).unresolvedRequirements.some((r) => r.code === 'NATIVE_SEX_MISSING'));
+    // Địa Kiếp only in a tam hợp palace (Quan Lộc at Thìn), male chart: the meeting zone is a formation placeholder: UNRESOLVED.
+    const un1 = realOf(resolveReal(handChart({ menh: 1, stem: 'Đinh', gender: 1, stars: { menh: ['Tử Vi'], quan_loc: ['Địa Kiếp'] } })), id1);
     assert.deepEqual([un1.result, un1.unresolvedRequirements.map((r) => r.code)], ['UNRESOLVED', ['FORMATION_PLACEHOLDER']]);
 
     // CSI-v1-thien_phu-dien_trach-01, J2:773: Thiên Phủ alone in Điền Trạch keeps and adds to the estate; its own tail
@@ -652,14 +661,34 @@ test('real profile: one hand-built MATCH and NO_MATCH per star (Tử Vi J2:128, 
     assert.equal(realOf(resolveReal(handChart({ menh: 12, stem: 'Giáp', stars: { dien_trach: ['Thiên Phủ'] } })), id2).result, 'NO_MATCH');
 });
 
-test('real profile: each REPORT_BOTH_WITH_CONFLICT group yields a mutual-exclusion conflict when two members match', () => {
+// SPECS revision 3 (ML-1 quorum, §11.4) leaves MX-04 with no chart on which both members MATCH: tu_vi-menh-16 needs two
+// of Kình, Đà, Hỏa, Linh in the Mệnh zone, and any of Kình, Đà or Linh in that zone leaves tu_vi-menh-22 UNRESOLVED
+// (its L127 item), so Hỏa alone gives -16 UNRESOLVED and Hỏa plus another sát gives -22 UNRESOLVED. Reported to the
+// Lead as a spec observation. The cohort check below fails as soon as a chart reaches both (then add a golden case).
+const UNREACHABLE_REPORT_BOTH = Object.freeze({ 'MX-04': ['CSI-v1-tu_vi-menh-16', 'CSI-v1-tu_vi-menh-22'] });
+
+test('real profile: each REPORT_BOTH_WITH_CONFLICT group yields a mutual-exclusion conflict when two members match', async () => {
     const all = SPECS.groups.filter((g) => g.kind === 'MUTUAL_EXCLUSION' && g.precedence === 'REPORT_BOTH_WITH_CONFLICT').map((g) => g.id).sort();
     // The V1 groups have a cohort chart here; each V2 group with two encoded members has a hand-derived golden case
-    // asserting its MUTUAL_EXCLUSION conflict (contextualGolden.json: C-MX04, V2-TD-TB02-06-POS, V2-TD-PD03-06-POS).
+    // asserting its MUTUAL_EXCLUSION conflict (contextualGolden.json: V2-TD-TB02-06-POS, V2-TD-PD03-06-POS, V2-TD-TD04-07-EX).
     const GOLDEN = JSON.parse(readFileSync(path.join(BACKEND, 'test', 'fixtures', 'contextualGolden.json'), 'utf8'));
     const goldenGroups = new Set(GOLDEN.cases.flatMap((c) => [...(c.conflicts || []), ...(c.conflictsV2 || [])]).filter((k) => k.kind === 'MUTUAL_EXCLUSION').map((k) => k.group));
     const encoded = (g) => REAL.entries.filter((e) => e.mutualExclusionGroup === g).length;
-    for (const g of all) if (!Object.hasOwn(REPORT_BOTH_CHARTS, g) && encoded(g) >= 2) assert.ok(goldenGroups.has(g), `${g}: a golden conflict case`);
+    const { fixedCoverageInputs } = await import('../scripts/interpretationApplicability.mjs');
+    const { evaluateContextualEntry } = await import('../src/knowledge/semantics/contextualProfile.js');
+    const { chartContextOf } = await import('../src/knowledge/semantics/contextualLeaves.js');
+    for (const [g, ids] of Object.entries(UNREACHABLE_REPORT_BOTH)) {
+        assert.deepEqual(REAL.entries.filter((e) => e.mutualExclusionGroup === g).map((e) => e.entryId).sort(), ids, `${g} members`);
+        assert.ok(!goldenGroups.has(g), `${g}: a golden conflict case exists, remove it from UNREACHABLE_REPORT_BOTH`);
+        const live = ids.map((id) => ({ ...REAL.entries.find((e) => e.entryId === id), enabled: true }));
+        for (const input of fixedCoverageInputs()) {
+            const chart = castChart(input);
+            const factsOf = CANDIDATE_CORE.chartFactsReader(chart);
+            const context = chartContextOf(chart);
+            assert.ok(live.some((e) => evaluateContextualEntry(e, factsOf, context).result !== 'MATCH'), `${g}: both members MATCH on ${JSON.stringify(input)}`);
+        }
+    }
+    for (const g of all) if (!Object.hasOwn(REPORT_BOTH_CHARTS, g) && !Object.hasOwn(UNREACHABLE_REPORT_BOTH, g) && encoded(g) >= 2) assert.ok(goldenGroups.has(g), `${g}: a golden conflict case`);
     const groups = Object.keys(REPORT_BOTH_CHARTS).sort();
     assert.ok(groups.every((g) => all.includes(g)), 'the cohort charts name REPORT_BOTH groups');
     for (const group of groups) {

@@ -141,7 +141,11 @@ function synthChart(spec) {
         assert.ok(s, `unknown star ${id}`);
         (s.category === 'chinh_tinh' ? boxes[branchOf[fn]].majorStars : boxes[branchOf[fn]].minorStars).push(s.displayName);
     }
-    const chart = normalizeChart({ input: {}, lunarInfo, tuviInfo: { boxes, menh: real.menhPalaceId, than: real.thanPalaceId } });
+    // The base chart is cast male (gender 1); the rebuild keeps that gender in input.gender (native_sex leaf). A case may
+    // state `sex: 'female'` or `sex: 'unknown'` (no input.gender and no amDuong: the leaf is UNRESOLVED).
+    const sex = spec.sex ?? 'male';
+    const input = sex === 'unknown' ? {} : { gender: sex === 'female' ? -1 : 1 };
+    const chart = normalizeChart({ input, lunarInfo, tuviInfo: { boxes, menh: real.menhPalaceId, than: real.thanPalaceId } });
     assert.equal(chart.ok, true);
     assert.deepEqual(chart.unknownStars, []);
     // Guard: the chart holds exactly the layout.
@@ -460,46 +464,71 @@ test('golden findings: every source reading that differs from the spec encoding 
 
 // ---------------------------------------------------------------- Thiên Đồng Mệnh: the L211 seat grade
 //
-// SPECS.md §3: the J2 counter-verse L211 (落閑宮, a seat grade) blocks every favourable J2 Thiên Đồng Mệnh line. Those
-// candidates are OPERAND_BLOCKED and carry no entry; their would-be entry is the candidate condition with the L211
-// blocking fragment as its exclusion. Its first conjunct is a brightness leaf, so the fragment can only be UNRESOLVED or
-// NO_MATCH, never MATCH; B's spec records that it is never NO_MATCH where the condition holds. Asserted on the fixed
-// 1,152-chart cohort: never MATCH, UNRESOLVED (BRIGHTNESS_UNAPPROVED) wherever the condition holds, and absent from the
-// committed profile and from every resolver result.
+// SPECS.md §3 and §12.3 (DSP-58): the J2 counter-verse L211 (落閑宮, a seat grade) sits under the 男命 header J2:208. Revision
+// 4 encodes the favourable J2 table lines with two L211 exclusions, and(native_sex male, brightness B/H) and the same with
+// 火鈴殺湊. A brightness leaf is never MATCH, so on a male chart the lines are UNRESOLVED (BRIGHTNESS_UNAPPROVED) wherever
+// the condition holds and never MATCH; on a female chart L211 is silent; with the sex unknown they are never MATCH.
+// The male-only verses that carry their own L211 (L209: menh-16, -17) stay OPERAND_BLOCKED: their would-be entry (the
+// candidate condition with the blocking fragment as exclusion) is never MATCH either. Asserted on the fixed 1,152-chart
+// cohort (both sexes, cast through the engine), each chart also evaluated with the sex removed.
 const { castChart } = await import('../scripts/semanticDiagnosticsReport.mjs');
 const { fixedCoverageInputs } = await import('../scripts/interpretationApplicability.mjs');
 const { CANDIDATE_CORE, evaluateContextualEntry } = await import('../src/knowledge/semantics/contextualProfile.js');
 const { chartContextOf } = await import('../src/knowledge/semantics/contextualLeaves.js');
 
-test('golden V2: favourable Thiên Đồng Mệnh lines blocked by L211 are UNRESOLVED wherever they apply and never MATCH', () => {
+const nodesHaving = (t, pred) => nodesOf(t).filter(pred);
+const isL211Gate = (n) => n.op === 'and' && n.items.some((x) => x.op === 'native_sex' && x.sex === 'male') && n.items.some((x) => x.op === 'brightness' && x.star === 'thien_dong');
+
+test('golden V2: L211 (男命, DSP-58) on the favourable Thiên Đồng Mệnh lines: never MATCH on a male or unknown-sex chart, silent on a female chart', () => {
+    const encoded = [...V2_SOURCE.values()].filter((e) => e.starId === 'thien_dong' && e.palaceRole === 'menh' && e.polarity === 'TRADITIONAL_FAVOURABLE' && nodesHaving(e.exclusion, isL211Gate).length);
+    assert.deepEqual(encoded.map((e) => e.entryId).sort(), ['02', '10', '11', '12', '13', '15', '24'].map((n) => `CSI-v2-thien_dong-menh-${n}`), 'the L211-gated table lines (SPECS §12.3)');
+    for (const e of encoded) assert.equal(nodesHaving(e.exclusion, isL211Gate).length, 2, `${e.entryId}: both L211 items are male-gated`);
     const blocked = SPECS_V2.candidates.filter((c) => c.starId === 'thien_dong' && c.palaceRole === 'menh' && c.polarity === 'TRADITIONAL_FAVOURABLE' && c.blockingFragment?.tree);
-    assert.ok(blocked.length >= 8, `L211-blocked favourable lines (${blocked.length})`);
+    assert.deepEqual(blocked.map((c) => c.id).sort(), ['CSI-v2-thien_dong-menh-16', 'CSI-v2-thien_dong-menh-17'], 'the still-blocked L209 verses');
     const base = V2_SOURCE.get('CSI-v2-thien_dong-menh-29');
     const wouldBe = blocked.map((c) => {
         assert.equal(c.classification, 'OPERAND_BLOCKED', c.id);
         assert.equal(Object.hasOwn(c, 'entryDraft'), false, `${c.id}: no draft`);
         assert.ok(!V2_SOURCE.has(c.id), `${c.id}: not in the committed profile`);
-        assert.equal(c.blockingFragment.tree.op, 'and');
-        assert.equal(c.blockingFragment.tree.items[0].op, 'brightness', `${c.id}: the L211 fragment opens with the seat grade`);
+        const tree = c.blockingFragment.tree;
+        assert.equal((tree.op === 'and' ? tree.items[0] : tree).op, 'brightness', `${c.id}: the L211 fragment is (or opens with) the seat grade`);
         return { ...clone(base), entryId: c.id, valence: 'FAVOURABLE', polarity: 'TRADITIONAL_FAVOURABLE', condition: clone(c.condition), exclusion: clone(c.blockingFragment.tree), enabled: true, disputes: [] };
     });
-    let applied = 0;
+    const live = encoded.map((e) => ({ ...clone(e), enabled: true }));
+    const tally = { male: 0, female: 0, femaleMatch: 0, blocked: 0 };
     for (const input of fixedCoverageInputs()) {
         const chart = castChart(input);
         const factsOf = CANDIDATE_CORE.chartFactsReader(chart);
         const context = chartContextOf(chart);
+        assert.equal(context.sexStatus, 'KNOWN', 'the cohort casts carry amDuong');
+        const unknown = { ...context, sex: null, sexStatus: 'MISSING', sexSource: null };
+        for (const e of live) {
+            const r = evaluateContextualEntry(e, factsOf, context);
+            const u = evaluateContextualEntry(e, factsOf, unknown);
+            assert.notEqual(u.result, 'MATCH', `${e.entryId} on ${JSON.stringify(input)} with the sex unknown`);
+            if (r.parts.condition?.status !== 'MATCH') continue;
+            if (context.sex === 'male') {
+                tally.male++;
+                assert.equal(r.result, 'UNRESOLVED', `${e.entryId} on ${JSON.stringify(input)}: the male seat grade is unevaluable`);
+                assert.ok(r.parts.exclusion.details.some((d) => d.op === 'brightness' && d.code === 'BRIGHTNESS_UNAPPROVED'), e.entryId);
+            } else {
+                tally.female++;
+                // L211 is silent; only the ML-1 half-quorum of menh-02 can leave a female chart UNRESOLVED (its condition then is not MATCH).
+                assert.equal(r.result, 'MATCH', `${e.entryId} on ${JSON.stringify(input)}: female, L211 silent`);
+                tally.femaleMatch++;
+            }
+        }
         for (const e of wouldBe) {
             const r = evaluateContextualEntry(e, factsOf, context);
             assert.notEqual(r.result, 'MATCH', `${e.entryId} on ${JSON.stringify(input)}`);
             if (r.parts.condition?.status === 'MATCH') {
-                applied++;
+                tally.blocked++;
                 assert.equal(r.result, 'UNRESOLVED', `${e.entryId} on ${JSON.stringify(input)}: the seat grade is unevaluable`);
-                assert.ok(r.parts.exclusion.details.some((d) => d.op === 'brightness' && d.code === 'BRIGHTNESS_UNAPPROVED'), e.entryId);
             }
         }
     }
-    assert.ok(applied > 0, 'the cohort reaches some of the blocked lines');
-    // The committed profile reports none of them on any chart.
+    assert.ok(tally.male > 0 && tally.female > 0 && tally.femaleMatch === tally.female, `the cohort reaches the gated lines on both sexes ${JSON.stringify(tally)}`);
+    // The committed profile reports none of the blocked verses on any chart.
     const res = resolveContextualInterpretation(castChart(fixedCoverageInputs()[0]), { enabled: true, asIfEnabled: true });
     for (const c of blocked) assert.equal(candidateOf(res, c.id), undefined, c.id);
 });
