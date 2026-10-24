@@ -1108,7 +1108,7 @@
       "DISSOLVED_RECORD": 4,
       "AGREEMENT": 31
     },
-    "disputes": 57,
+    "disputes": 58,
     "claims": {
       "thienDong": 98,
       "tuViThienPhu": "CLAIMS.json (Worker A)"
@@ -1117,7 +1117,7 @@
       "validateContextualProfile": true,
       "errors": [],
       "wholeProfileEntries": 160,
-      "dataNodesTotal": 29266,
+      "dataNodesTotal": 29290,
       "contextualBounds": {
         "entries": 320,
         "nodes": 49152
@@ -123584,10 +123584,19 @@
           "endLine": 212,
           "lfSha256": "8140237c19ce05a2e691eaef61203f5a1d68e4fa6a7dca00da624f6cd9c557a2",
           "role": "condition"
+        },
+        {
+          "id": "J2:201",
+          "source": "J2",
+          "startLine": 201,
+          "endLine": 201,
+          "lfSha256": "29c628179ae7216bfc596b60c982110357699e60973cd6519206e5ea11d3abae",
+          "role": "related"
         }
       ],
       "disputes": [
-        "DSP-58"
+        "DSP-58",
+        "DSP-63"
       ],
       "mutualExclusionGroup": null,
       "agreementGroup": null,
@@ -123608,6 +123617,7 @@
       "sourceSeatGrade": [],
       "scopeSex": "FEMALE",
       "encodingNote": "DSP-58 ruling: the 男命 counter-verse L211 does not apply to a 女命 verse; the 女命 counter-verse L214 concerns Thiên Đồng with Thái Âm (licentious, 衣祿雖豐 終不美), a different axis from temperament, so no exclusion is stated.",
+      "crossReadingNote": "Lead ruling (DSP-63): the sex-neutral J2 prose L201 clause 12 (Mệnh at Hợi, Canh-born, with Kình, Đà, Hỏa, Linh or Hóa Kỵ clashing or combining: 孤單 破相目疾; candidate menh-06) is a separate reading, not a counter-condition of this 女命 verse, so it is not imported as an exclusion. The entry records it as a SOURCE_CONFLICT dispute citing J2:201 (as menh-29 does, DSP-57). The 男命 L211 does not apply (DSP-58). The malefic qualifier stays NOT_STATED: the 女命 verse states none.",
       "conflictDisputes": [
         {
           "against": "CSI-v2-thien_dong-menh-05",
@@ -123693,6 +123703,14 @@
             "lfLineSha256": "d092bb47d3bf24d21e1dbb0f9fb2ad4c953f93a9bbfaed06f4e513efd80f0459",
             "lineChars": 8,
             "role": "related"
+          },
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/命宮/天同",
+            "line": 201,
+            "lfLineSha256": "ae2874da0d5f7498c26a8bc7b714f60ba4c82b1dac72fb4547c9a92073d1bc22",
+            "lineChars": 128,
+            "role": "related"
           }
         ],
         "sourceEdition": {
@@ -123744,6 +123762,13 @@
         "mutualExclusionGroup": null,
         "precedence": null,
         "disputes": [
+          {
+            "code": "SOURCE_CONFLICT",
+            "against": null,
+            "evidence": [
+              2
+            ]
+          },
           {
             "code": "READING_DISPUTE",
             "against": "CSI-v2-thien_dong-menh-05",
@@ -127951,11 +127976,20 @@
           "endLine": 214,
           "lfSha256": "16379ad80a0370172a801eb6ec7393c05e09a02ed22ac72bababd619bfabd40c",
           "role": "exclusion"
+        },
+        {
+          "id": "J2:201",
+          "source": "J2",
+          "startLine": 201,
+          "endLine": 201,
+          "lfSha256": "29c628179ae7216bfc596b60c982110357699e60973cd6519206e5ea11d3abae",
+          "role": "related"
         }
       ],
       "disputes": [
         "DSP-58",
-        "DSP-59"
+        "DSP-59",
+        "DSP-63"
       ],
       "mutualExclusionGroup": null,
       "agreementGroup": null,
@@ -127976,6 +128010,7 @@
       "sourceSeatGrade": [],
       "scopeSex": "FEMALE",
       "encodingNote": "DSP-58 ruling: female verse; the 女命 counter-verse L214 (衣祿雖豐 終不美) runs against the wealth reading where Thiên Đồng sits with Thái Âm; the 男命 L211 does not apply.",
+      "crossReadingNote": "Lead ruling (DSP-63): the sex-neutral J2 prose L201 clause 12 (Mệnh at Hợi, Canh-born, with Kình, Đà, Hỏa, Linh or Hóa Kỵ clashing or combining: 孤單 破相目疾; candidate menh-06) is a separate reading, not a counter-condition of this 女命 verse, so it is not imported as an exclusion. The entry records it as a SOURCE_CONFLICT dispute citing J2:201 (as menh-29 does, DSP-57). The 男命 L211 does not apply (DSP-58). The malefic qualifier stays NOT_STATED: the 女命 verse states none.",
       "conflictDisputes": [
         {
           "against": "CSI-v2-thien_dong-menh-05",
@@ -128078,6 +128113,14 @@
             "lfLineSha256": "b1abaf3ff9331151e6f28221389f953c4629463be500209c486b73f57248b22b",
             "lineChars": 32,
             "role": "exclusion"
+          },
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/命宮/天同",
+            "line": 201,
+            "lfLineSha256": "ae2874da0d5f7498c26a8bc7b714f60ba4c82b1dac72fb4547c9a92073d1bc22",
+            "lineChars": 128,
+            "role": "related"
           }
         ],
         "sourceEdition": {
@@ -128191,6 +128234,13 @@
         "mutualExclusionGroup": null,
         "precedence": null,
         "disputes": [
+          {
+            "code": "SOURCE_CONFLICT",
+            "against": null,
+            "evidence": [
+              3
+            ]
+          },
           {
             "code": "SOURCE_CONFLICT",
             "against": "CSI-v2-thien_dong-menh-05",
@@ -163101,7 +163151,10 @@
         "registered": true,
         "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
       },
-      "disputes": [],
+      "disputes": [
+        "DSP-58",
+        "DSP-63"
+      ],
       "notes": null,
       "publicationRestrictionSuggested": null
     },
@@ -163150,7 +163203,8 @@
       },
       "disputes": [
         "DSP-58",
-        "DSP-59"
+        "DSP-59",
+        "DSP-63"
       ],
       "notes": null,
       "publicationRestrictionSuggested": null
@@ -169883,6 +169937,33 @@
         "CSI-v2-thien_dong-menh-30",
         "CSI-v2-thien_dong-phu_the-04",
         "CSI-v2-thien_dong-phu_the-07"
+      ],
+      "origin": "V2"
+    },
+    {
+      "id": "DSP-63",
+      "kind": "CROSS_READING",
+      "state": "OPEN",
+      "topic": "Thiên Đồng 女命 verse L213 (menh-22: clever; menh-33: 昌曲 meet, wealth) states no counter-condition, while the sex-neutral J2 prose L201 clause 12 (Mệnh at Hợi, Canh-born, with Kình, Đà, Hỏa, Linh or Hóa Kỵ clashing or combining: 孤單 破相目疾) is a malefic clause of the same star and palace (the qualifier catalog lists it).",
+      "chosenForm": "Lead ruling (revision 5): L201 clause 12 is a separate Canh/Hợi reading (menh-06), not a counter-condition of the 女命 verse; it is not imported as an exclusion. Each entry declares a SOURCE_CONFLICT entry dispute citing J2:201, as menh-29 does (DSP-57). The 男命 counter-verse L211 does not apply to them (DSP-58). The malefic qualifier stays NOT_STATED.",
+      "alternative": "Import L201 clause 12 as an exclusion (rejected: a counter-condition the verse does not state, Rule C).",
+      "evidence": [
+        {
+          "source": "J2",
+          "startLine": 213,
+          "endLine": 213,
+          "lfSha256": "e8c7dddeb9dc117cb125c6b069e5b2c0b1d88a840b368281e3f33dd20371a0cb"
+        },
+        {
+          "source": "J2",
+          "startLine": 201,
+          "endLine": 201,
+          "lfSha256": "29c628179ae7216bfc596b60c982110357699e60973cd6519206e5ea11d3abae"
+        }
+      ],
+      "affects": [
+        "CSI-v2-thien_dong-menh-22",
+        "CSI-v2-thien_dong-menh-33"
       ],
       "origin": "V2"
     },
