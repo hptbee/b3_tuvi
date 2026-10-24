@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { listCatalogStars, getStarById } from '../src/engine/starCatalog.js';
 import { MAIN_STAR_IDS } from '../src/knowledge/stars/starLibrary.js';
 import {
-    CONTENT_VERSION, PARAGRAPH_LIMITS, STAR_IDS, buildPublicContent, canonicalJson, contentDigestOf, publicContentProblems, sha256Hex
+    CONTENT_VERSION, PARAGRAPH_LIMITS, STAR_IDS, buildPublicContent, canonicalJson, contentDigestOf, publicContentProblems, publicProvenance, sha256Hex
 } from '../src/knowledge/stars/starContent.js';
 import { checkPacket } from '../../docs/knowledge/research/star-library-v2/validate-star-library-v2.mjs';
 import { V1_PATH, assembleLibrary, serializeLibrary } from '../../docs/knowledge/research/star-library-v2/assemble-star-library.mjs';
@@ -70,9 +70,10 @@ test('every publicContent fits the adapter limits and passes normalizeStarKnowle
         assert(paragraphs.length >= PARAGRAPH_LIMITS.min && paragraphs.length <= PARAGRAPH_LIMITS.max);
         assert.equal(paragraphs[0], r.editorial.summaryVi);
         assert.deepEqual(paragraphs.slice(-r.limitationsVi.length), r.limitationsVi);
-        // Shape check only: this envelope is constructed in memory and never served.
+        // Shape check only: this envelope is constructed in memory and never served. A released envelope always carries
+        // provenance under release policy V2, and the adapter now requires it.
         const envelope = { schema: 'b3.public-star-knowledge/1', starId: r.starId, displayName: getStarById(r.starId).displayName, scope: 'general',
-            publication: { state: 'released', audience: 'public' }, content: r.publicContent, contentVersion: CONTENT_VERSION };
+            publication: { state: 'released', audience: 'public' }, content: r.publicContent, contentVersion: CONTENT_VERSION, provenance: publicProvenance('unverified') };
         const normalized = normalizeStarKnowledge(JSON.parse(JSON.stringify(envelope)), r.starId);
         assert.equal(normalized.status, 'available', r.starId);
         assert.deepEqual([...normalized.record.paragraphs], paragraphs);
