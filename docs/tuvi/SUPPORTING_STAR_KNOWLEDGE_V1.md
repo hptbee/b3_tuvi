@@ -1,0 +1,73 @@
+# Supporting Star Knowledge V1
+
+**Status:** implemented on branch `claude/supporting-star-knowledge-v1`. General traditional knowledge for a first cohort of supporting stars (phụ tinh), published through the same four human review gates as [Star Knowledge V2](STAR_KNOWLEDGE_V2.md). **Every supporting star is `withheld`**: no reviewer and no decision exist. The 14-main-star contract (`/api/stars`) is unchanged.
+
+## 1. Scope
+
+**Cohort (12):** `loc_ton` Lộc Tồn, `kinh_duong` Kình Dương, `da_la` Đà La, `hoa_tinh` Hỏa Tinh, `linh_tinh` Linh Tinh, `dia_khong` Địa Không, `dia_kiep` Địa Kiếp, `van_xuong` Văn Xương, `van_khuc` Văn Khúc, `thien_ma` Thiên Mã, plus `ta_phu` Tả Phù and `huu_bat` Hữu Bật, whose evidence held. `thien_khoi` and `thien_viet` are excluded: every committed witness treats them only as a pair (see the [packet README](../knowledge/research/supporting-stars-v1/README.md)).
+
+Ids are the engine catalog ids (`backend/src/engine/starCatalog.js`). A name match is never treated as identity: an alias is recorded only when research establishes it.
+
+**Deferred:** `thien_khong` and any historical Thiên Không / Địa Không conflation; Lưu (period) variants; Tuần and Triệt; the four Tứ Hóa stars; every star without sufficient evidence.
+
+**Three levels, kept apart.** *General* (what a classical source says about the star) is served here. *Contextual* claims (the star in a palace or with given stars) are researched as `conditions` and described in prose, but no rule engine is built: the contextual engine belongs to Contextual Interpretation V2. *Personalized* readings of a user's chart are never produced.
+
+**Editorial policy.** Interpretation and editorial work follows the canonical Tử Vi interpretation and editorial policy (OD-INTERP-01, `docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md`, being merged by Contextual Interpretation V2): keep favourable and unfavourable meanings with their polarity and conditions, attribute every claim, never soften, never invent conditions, never turn longevity or illness symbolism into a personal prediction, and keep research separate from publication.
+
+## 2. Packet (research, frozen)
+
+`docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json`, schema `b3.supporting-star-library/1`, `libraryId: "supporting-stars-v1"`. One record per cohort star, `recordId: "supporting-stars-v1.<starId>"`:
+
+| Field | Content |
+| --- | --- |
+| `starId`, `nameVi`, `nameHan` | Catalog id and name; Han name of at most 4 characters |
+| `aliases` | `[{ name, kind: "spelling" \| "historical" \| "school", note }]`, only when established |
+| `classification` | `{ value: "cat_tinh" \| "sat_tinh" \| "trung_tinh" \| "unclassified", groupVi, evidence, confidence, disputed }` |
+| `sourceFamilies` | Registered `sourceId`s cited; duplicate transcriptions of one family never count as corroboration |
+| `attributes` | **Optional keys only**: `element`, `dipper`, `transformation`. A key is present only when a source records it. Brightness, governed palace and the like are absent, never guessed |
+| `themes` | `{ key, labelVi, polarity: "favourable" \| "unfavourable" \| "neutral", conditional, evidence, confidence }` |
+| `conditions` | Sourced contextual statements: `{ key, kind, summaryEn, polarity, evidence }`; prose only, no engine |
+| `disputedReadings`, `excludedScopes`, `gaps` | As in Star Knowledge V2 |
+| `editorial` | `overviewVi`, `favourableVi`, `unfavourableVi`, `conditionsVi`, `disputesVi` (may be empty), `limitationsVi[]`, `method`, `sourceTextVisibleToAuthor: false`, `version` |
+| `status` | The non-granting research vocabulary; `secondReview: "pending"` |
+| `publicContent`, `contentDigest`, `sourceRevision`, `editorialVersion` | Derived; the digest is what reviewers approve |
+
+Evidence locators are `{ source, startLine, endLine, lfSha256 }` into `sourceFiles`, exactly as in Star Library V1/V2. Confidence is `MEDIUM` or `LOW` only.
+
+## 3. Public content and digest
+
+`backend/src/knowledge/stars/supportingStarContent.js` (pure) defines `buildSupportingPublicContent(record)`, `supportingPublicContentProblems(content)` and reuses `canonicalJson` / `contentDigestOf` from `starContent.js`.
+
+```json
+{ "sections": [
+    { "key": "overview", "titleVi": "Tổng quan", "paragraphs": ["…"] },
+    { "key": "favourable", "titleVi": "Ý nghĩa cát", "paragraphs": ["…"] },
+    { "key": "unfavourable", "titleVi": "Ý nghĩa hung", "paragraphs": ["…"] },
+    { "key": "conditions", "titleVi": "Điều kiện và tương tác", "paragraphs": ["…"] },
+    { "key": "disputes", "titleVi": "Khác biệt nguồn", "paragraphs": ["…"] },
+    { "key": "limitations", "titleVi": "Giới hạn", "paragraphs": ["…"] } ],
+  "facts": {
+    "classification": { "value": "sat_tinh", "groupVi": "Tứ sát", "disputed": false },
+    "aliases": ["…"],
+    "attributes": { "element": { "valuesVi": ["Kim"], "disputed": false } },
+    "themes": [{ "key": "…", "labelVi": "…", "polarity": "unfavourable", "conditional": true, "disputed": false }] } }
+```
+
+Rules: sections in that fixed order; `overview`, `favourable`, `unfavourable`, `conditions` and `limitations` always present; `disputes` present only when the record has disputes; 1–8 paragraphs per section; every paragraph a safe string (non-blank, ≤ 4000 characters, no `<>`, no control characters), at most 24000 characters in total. `facts.attributes` carries only keys that the record has (`element` → `{ valuesVi, disputed }`, `dipper` → `{ value, disputed }`, `transformation` → `{ termVi, disputed }`). `themes`: 1–16, `labelVi` ≤ 200. `aliases`: 0–8 strings ≤ 40.
+
+## 4. Release (same gates as Star Knowledge V2)
+
+- Reviewers: the shared `docs/knowledge/releases/authorized-reviewers.json` (unchanged, empty).
+- Ledger: `docs/knowledge/releases/supporting-stars-v1/review-ledger.json`, schema `b3.star-release-ledger/1`, `libraryId: "supporting-stars-v1"`, one entry per record, four empty append-only gate lists.
+- Evaluator: `starReleaseGates.js` gains a library profile (`createReleaseEvaluator`); `evaluateStarRelease` keeps its exact V2 behaviour. Gates, reasons, separation of duties, digest binding and the bootstrap rule are shared, not copied.
+- Artifact: `backend/src/knowledge/stars/supporting-star-release.v1.json` (`b3.star-release/1`, `libraryId: "supporting-stars-v1"`), built and checked by `backend/scripts/buildStarRelease.mjs` alongside the V2 artifact.
+
+## 5. Public API
+
+| Request | Response |
+| --- | --- |
+| `GET /api/supporting-stars` (also `/`) | 200 `{ schema: "b3.public-supporting-star-index/1", stars: [envelopes] }` in cohort order |
+| `GET /api/supporting-stars/:starId`, a cohort id | 200 `b3.public-supporting-star-knowledge/1` envelope |
+| anything else | 404 `{ error, code: "STAR_NOT_FOUND" }`, same path rules as `/api/stars` (raw path `^[a-z_]{1,32}$`, no decoding) |
+
+Withheld: `{ schema, starId, displayName, scope: "general", publication: { state: "withheld", audience: "public" } }`. Released adds `content` (section 3) and `contentVersion: "supporting-stars-v1"`. `displayName` comes from the engine catalog. Shared `/api` stack: security headers, `no-store`, public rate limit, JSON 404. No query parameter, no birth data, no fallback to `/api/meanings`. `/api/stars` is not changed.

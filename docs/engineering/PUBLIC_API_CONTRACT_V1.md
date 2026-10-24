@@ -45,6 +45,8 @@ Consumers should branch on **HTTP status first**, then on `code` where one exist
 | `POST /api/combinations/match` | Structural formation matches for a chart | 200 `{count, combinations}` | 7 |
 | `GET /api/stars` | Publication state of the 14 main stars (index) | 200 `{schema, stars[14]}` | 12 |
 | `GET /api/stars/:starId` | One star: withheld, or released general content | 200 envelope; 404 `STAR_NOT_FOUND` | 12 |
+| `GET /api/supporting-stars` | Publication state of the supporting-star cohort (index) | 200 `{schema, stars[12]}` | 13 |
+| `GET /api/supporting-stars/:starId` | One supporting star: withheld, or released general content | 200 envelope; 404 `STAR_NOT_FOUND` | 13 |
 | `ALL /api/meanings/*` | Withheld | 403 always | 3 |
 | `GET /api/health` | Liveness | 200 `{status, database}` | 8 |
 | `/api/numerology/*` | Separate product; own contracts, limiter and E4 envelope | see numerology docs | 8 |
@@ -199,7 +201,7 @@ Formation names and profiles are **source-scoped conventions** (`sourceProfile` 
 
 ## 10. Test coverage map
 
-`backend/test/publicApiContract.test.mjs` (25 tests, including the `/api/stars` shapes of section 12, whose full matrix is `backend/test/starRoutes.integration.test.mjs`; 5 cohort inputs including leap month, 23:00 and both date bounds): chart shape and bounds; analysis exact shape, withheld constants and absence of claim ids/locators/approval/experimental metadata (deep key scan plus every claim id from the claim catalog); time-option shapes, ages and typed errors; seven answers; catalog and match DTOs and leniency; meanings 403 across methods and `test-direct` 404; headers, CORS, preflight, request id; privacy (no name echo or logging); 429 envelope and spoof resistance; error-envelope inventory (E1..E5, no request data, no HTML); numerology envelope smoke; hardening headers and terminal JSON 404; `time.research` enum-only block; a value scan for repository locators. Values are never pinned.
+`backend/test/publicApiContract.test.mjs` (26 tests, including the `/api/stars` shapes of section 12, whose full matrix is `backend/test/starRoutes.integration.test.mjs`, and the `/api/supporting-stars` shapes of section 13, whose full matrix is `backend/test/supportingStarRoutes.integration.test.mjs`; 5 cohort inputs including leap month, 23:00 and both date bounds): chart shape and bounds; analysis exact shape, withheld constants and absence of claim ids/locators/approval/experimental metadata (deep key scan plus every claim id from the claim catalog); time-option shapes, ages and typed errors; seven answers; catalog and match DTOs and leniency; meanings 403 across methods and `test-direct` 404; headers, CORS, preflight, request id; privacy (no name echo or logging); 429 envelope and spoof resistance; error-envelope inventory (E1..E5, no request data, no HTML); numerology envelope smoke; hardening headers and terminal JSON 404; `time.research` enum-only block; a value scan for repository locators. Values are never pinned.
 
 ## 11. Calendar V4 (versioned contract)
 
@@ -304,3 +306,19 @@ On each of these dates the lunar day shifts by one, and the month (and on 1965-0
 **Envelope.** Exact keys `schema`, `starId`, `displayName` (engine catalog), `scope` (`general`), `publication { state, audience: "public" }` with `state` `withheld` or `released`. A released envelope adds exactly `content { paragraphs, facts }` and `contentVersion: "star-library-v2"`. `paragraphs`: 1–24 plain-text strings, each ≤ 4000 characters, ≤ 24000 in total, no `<>` or control characters. `facts`: `element {valuesVi, disputed}`, `dipper {value, disputed}`, `transformation {termVi|null, disputed}`, `governs {palaceIds, otherVi|null, disputed}`, `themes [{key, labelVi, polarity, disputed}]`.
 
 **Withheld fields.** No locator, path, record id, digest, review decision, reviewer id, confidence, claim id, draft text of a withheld star, birth data or legacy-meanings fallback appears in any response. The routes share the headers, `no-store`, CORS and rate budget of section 1. Tests: `publicApiContract.test.mjs` (shapes) and `starRoutes.integration.test.mjs` (status matrix, headers, bounded bodies, leak scan, frontend adapter).
+
+## 13. Supporting star knowledge (`/api/supporting-stars`)
+
+**Status:** mounted (Supporting Star Knowledge V1). Full contract: [SUPPORTING_STAR_KNOWLEDGE_V1.md](../tuvi/SUPPORTING_STAR_KNOWLEDGE_V1.md). Same four human review gates, shared reviewer list and route rules as section 12; its own packet, ledger (`docs/knowledge/releases/supporting-stars-v1/review-ledger.json`) and artifact (`backend/src/knowledge/stars/supporting-star-release.v1.json`). Every supporting star is `withheld`; today none is approved. Section 12 is unchanged.
+
+| Request | Response |
+| --- | --- |
+| `GET /api/supporting-stars` | 200 `{ schema: "b3.public-supporting-star-index/1", stars: [12 envelopes] }`, cohort order `loc_ton kinh_duong da_la hoa_tinh linh_tinh dia_khong dia_kiep van_xuong van_khuc thien_ma ta_phu huu_bat` |
+| `GET /api/supporting-stars/:starId` (a cohort id) | 200 envelope `b3.public-supporting-star-knowledge/1` |
+| Any other id (a main-star id, unknown, upper-case, percent-encoded, dot segment, over 32 characters, extra segment) | 404 E2 `{ error, code: "STAR_NOT_FOUND" }`, the same constant body as section 12. A supporting id on `/api/stars` is likewise 404 |
+| Other methods | 404 E2 `NOT_FOUND` |
+| Query string and headers | Ignored |
+
+**Envelope.** Exact keys `schema`, `starId`, `displayName` (engine catalog), `scope` (`general`), `publication { state, audience: "public" }`. A released envelope adds exactly `content { sections, facts }` and `contentVersion: "supporting-stars-v1"`. `sections`: in the fixed order `overview`, `favourable`, `unfavourable`, `conditions`, `disputes` (only when the record has disputes), `limitations`, each `{ key, titleVi, paragraphs }` with 1–8 plain-text paragraphs (each ≤ 4000 characters, ≤ 24000 in total, no `<>` or control characters). `facts`: `classification { value: cat_tinh|sat_tinh|trung_tinh|unclassified, groupVi|null, disputed }`, `aliases [string]` (0–8), `attributes` with only the keys the source records (`element { valuesVi, disputed }`, `dipper { value, disputed }`, `transformation { termVi, disputed }`), `themes [{ key, labelVi, polarity: favourable|unfavourable|neutral, conditional, disputed }]` (1–16).
+
+**Withheld fields.** As in section 12: no locator, path, record id, digest, review data, reviewer id, confidence, Han source text, draft text of a withheld star, birth data or legacy-meanings fallback. Shared headers, `no-store`, CORS and rate budget of section 1.

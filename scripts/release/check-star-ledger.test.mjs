@@ -3,7 +3,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { LEDGER_PATH, PACKET_PATH, REVIEWERS_PATH, checkStarLedger, compareLedgers, compareReviewers, headFileProblems } from './check-star-ledger.mjs';
+import {
+    LEDGER_PATH, PACKET_PATH, REVIEWERS_PATH, SUPPORTING_LEDGER_PATH, SUPPORTING_PACKET_PATH, checkStarLedger, compareLedgers, compareReviewers, headFileProblems
+} from './check-star-ledger.mjs';
 
 const read = (p) => fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
 const ledger = JSON.parse(read(LEDGER_PATH));
@@ -67,6 +69,34 @@ test('base anchoring: the base comes from the git range; CI without a base fails
     const noBase = { ...git, mergeBase: () => { throw new Error('no origin/main'); } };
     assert.throws(() => checkStarLedger({ env: { CI: 'true', GITHUB_EVENT_NAME: 'workflow_dispatch' }, git: noBase, read: () => null }), /fails closed/);
     assert.equal(checkStarLedger({ env: { STAR_LEDGER_LOCAL_UNTRUSTED: '1' }, git: noBase, read: (p) => headFiles[p] ?? null }).base, null);
+});
+
+test('supporting ledger (Supporting Star Knowledge V1): same append-only rules, its own path, its own validation', () => {
+    const entry = (starId, list = []) => ({ recordId: `supporting-stars-v1.${starId}`, starId, contentDigest: 'a'.repeat(64), sourceRevision: 'b'.repeat(64), editorialVersion: 'fixture-1',
+        gates: { research_evidence: list, vietnamese_editorial: [], rights_clearance: [], owner_publication: [] } });
+    const supporting = (entries) => text({ schema: 'b3.star-release-ledger/1', libraryId: 'supporting-stars-v1', policy: 'TEST FIXTURE ONLY', entries });
+    const one = supporting([entry('loc_ton', [decision('2026-06-01T00:00:00Z')])]);
+    const two = supporting([entry('loc_ton', [decision('2026-06-01T00:00:00Z'), decision('2026-06-02T00:00:00Z')])]);
+    assert.deepEqual(compareLedgers(one, two, SUPPORTING_LEDGER_PATH), []);
+    assert.deepEqual(compareLedgers(null, one, SUPPORTING_LEDGER_PATH), [], 'a new ledger has nothing to preserve');
+    const removed = compareLedgers(two, one, SUPPORTING_LEDGER_PATH).join('\n');
+    assert.match(removed, /supporting-stars-v1\/review-ledger\.json: loc_ton\.research_evidence: a decision was removed/);
+    assert.doesNotMatch(removed, /star-library-v2/);
+    assert.match(compareLedgers(one, supporting([]), SUPPORTING_LEDGER_PATH).join('\n'), /entry loc_ton removed/);
+    assert.match(compareLedgers(one, null, SUPPORTING_LEDGER_PATH).join('\n'), /supporting-stars-v1\/review-ledger\.json: removed/);
+    // Head validation uses the supporting profile: a V2 ledger shape or a main-star entry is malformed there.
+    const packet = read(PACKET_PATH);
+    assert.deepEqual(headFileProblems({ packet, ledger: read(LEDGER_PATH), reviewers: read(REVIEWERS_PATH), supportingLedger: one }), []);
+    assert.match(headFileProblems({ packet, ledger: read(LEDGER_PATH), reviewers: read(REVIEWERS_PATH), supportingLedger: read(LEDGER_PATH) }).join('\n'), /supporting-stars-v1\/review-ledger\.json: LEDGER_MALFORMED/);
+    assert.match(headFileProblems({ packet, ledger: read(LEDGER_PATH), reviewers: read(REVIEWERS_PATH), supportingLedger: supporting([entry('loc_ton'), entry('loc_ton')]) }).join('\n'), /LEDGER_DUPLICATE_ENTRY \(loc_ton\)/);
+    // Base-anchored: removing a supporting decision fails even when the V2 ledger is untouched.
+    const base = 'd'.repeat(40);
+    const files = { [LEDGER_PATH]: read(LEDGER_PATH), [REVIEWERS_PATH]: read(REVIEWERS_PATH), [SUPPORTING_LEDGER_PATH]: two };
+    const git = { diffNames: () => [], untracked: () => [], show: (sha, p) => (sha === base && files[p] ? Buffer.from(files[p]) : null), mergeBase: () => base };
+    const head = { ...files, [PACKET_PATH]: packet, [SUPPORTING_LEDGER_PATH]: one };
+    assert.match(checkStarLedger({ env: { RESEARCH_CI_BASE: base }, git, read: (p) => head[p] ?? null }).problems.join('\n'), /supporting-stars-v1\/review-ledger\.json: loc_ton\.research_evidence: a decision was removed/);
+    assert.deepEqual(checkStarLedger({ env: { RESEARCH_CI_BASE: base }, git, read: (p) => ({ ...head, [SUPPORTING_LEDGER_PATH]: two })[p] ?? null }).problems, []);
+    assert.equal(SUPPORTING_PACKET_PATH, 'docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json');
 });
 
 test('the committed governance files pass against the real merge-base', () => {

@@ -2,7 +2,7 @@ import React from 'react';
 import { CATEGORY_LABELS, listLabel, palaceTitle } from '../tuvi/chartModel';
 import { STATE_TEXT } from '../tuvi/vocabulary';
 import { formationMatchesSelection } from '../tuvi/formationModel';
-import { mapPublicStarIdentity } from '../tuvi/starKnowledge';
+import { mapStarKnowledgeIdentity } from '../tuvi/starKnowledge';
 import StarMeaningDisclosure from './StarMeaningDisclosure';
 import './Explorer.css';
 
@@ -75,8 +75,8 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
 
             <section aria-labelledby="palace-detail-stars">
                 <h3 id="palace-detail-stars">Sao trong cung</h3>
-                {onSelectStar && !selectedStar && palace.stars.some(star => star.list === 'major' && mapPublicStarIdentity(star))
-                    && <p className="detail-muted">Chọn một chính tinh để xem ý nghĩa tổng quan.</p>}
+                {onSelectStar && !selectedStar && palace.stars.some(star => mapStarKnowledgeIdentity(star))
+                    && <p className="detail-muted">Chọn một chính tinh hoặc phụ tinh để xem ý nghĩa tổng quan.</p>}
                 {palace.stars.length === 0 && <p>Không có sao trong dữ liệu cung này.</p>}
                 {LISTS.map(list => {
                     const stars = palace.stars.filter(star => star.list === list);

@@ -210,6 +210,9 @@ Dữ liệu dựng trong test, database tạm, hoặc lỗi giả. Không dùng 
 - `thienDuc.test.mjs`
 - `narrator.test.mjs`
 - `qualityEdges.test.mjs`
+- `supportingStarContent.test.mjs`: Supporting Star Knowledge V1 public content ([SUPPORTING_STAR_KNOWLEDGE_V1.md](../tuvi/SUPPORTING_STAR_KNOWLEDGE_V1.md) §3) on SYNTHETIC placeholder records (`fixtures/supportingStarFixtures.mjs`): fixed section order and titles, string/list paragraph normalisation, dispute flags (`affects`, `editorialAffects`, non-flagging kinds), refusal of non-derivable records, digest determinism, every shape and limit rule. Not research, editorial content or a release decision.
+- `supportingStarRelease.test.mjs`: the shared release gates under the supporting library profile, the build script and the runtime, with SYNTHETIC packet, ledger and fixture reviewers in memory: withheld by default, a complete approval releases that star only, digest change voids approval, separation of duties, fail-closed metadata/identity/text/key/file cases, ledger sync, CLI behaviour without the packet, committed artifact all withheld. Approvals exist only as test fixtures.
+- `supportingStarRoutes.integration.test.mjs` (integration list): `GET /api/supporting-stars` and `/:starId` over HTTP: withheld index and envelopes, the `/api/stars` 404 rules (encoded, upper-case, traversal, over-long, extra segments, cross-library ids), HEAD, methods, no-store, rate limit, ignored queries, bounded bodies, leak scan, and an isolated synthetic released runtime.
 
 ## Property/invariant test
 
