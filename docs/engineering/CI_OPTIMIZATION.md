@@ -99,7 +99,7 @@ Changes:
   ephemeral ports), output is buffered per file so logs do not interleave, the first failure prints its file, kills the siblings and exits
   non-zero, and `c8` still sees every child. CI sets `TEST_JOBS: auto` on the `test:ci` step. Measured locally (20-core machine, `TEST_JOBS=4`
   to mimic a 4 vCPU runner): serial 460 s, concurrent 145 s for `runTests.mjs all`; `npm run test:ci` with coverage 156 s and the coverage
-  floor holds (lines 96.37 against a 76.06 floor). CI timings are not yet measured; see the PR for the first run.
+  floor holds (lines 96.37 against a 76.06 floor). Measured CI timings are recorded below.
 - **Playwright image instead of `install --with-deps`.** The `e2e` job runs in `mcr.microsoft.com/playwright:v1.55.0-noble`, which already
   contains Chromium and its OS libraries. `ci-workflow.test.mjs` fails if the image tag differs from the `@playwright/test` version in
   `frontend/package-lock.json`, and the job re-checks `npx playwright --version` and Node 22 at run time. Bump the tag together with the lock.
@@ -118,6 +118,11 @@ First GitHub run of the PR (measured): `backend (ubuntu)` 349 s (was 639-644), `
 Windows backend failed after 171 s because `semanticHardening` asserts a wall-clock budget (2000 lookups, 6000 ms) that a loaded 4 vCPU
 runner exceeded. Fix: `serialTests` in `runTests.mjs` (semanticHardening, backendHardening, perfSmoke) run alone after the concurrent
 phase, and `runTestsPool.test.mjs` fails if another test file adds a wall-clock budget without being listed.
+
+Second run, all green (measured, run 39827078565): `backend (windows)` 540 s (was 890-903), `backend (ubuntu)` 380 s (was 639-644),
+`e2e` 140 s, `frontend` 78 s, `research` 82 s, `images` 58 s, `ci-gate` pass. The complete run is now bounded by Windows backend at about 9 minutes
+(was about 15), still above the 5 minute target for backend-affecting PRs; frontend/docs/research PRs without backend scope finish in about 1.5 minutes
+plus E2E (about 2.5 minutes) when browser scope is selected.
 
 Expected (estimate until measured on GitHub): complete run critical path (Windows backend) about 890 s -> roughly 400-450 s, ubuntu backend
 about 640 s -> roughly 300 s; E2E job about 560 s worst case -> about 150 s; frontend-only PR without browser scope is unchanged at about 1.5 minutes.
