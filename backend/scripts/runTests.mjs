@@ -84,6 +84,7 @@ export const unitTests = [
     'test/contextualResolver.test.mjs',
     'test/contextualQuality.test.mjs',
     'test/contextualGolden.test.mjs',
+    'test/contextualEditorialFidelity.test.mjs',
     'test/domainCandidateAgreement.test.mjs',
     'test/temporalStructure.test.mjs',
     'test/timeContextV2.test.mjs',
