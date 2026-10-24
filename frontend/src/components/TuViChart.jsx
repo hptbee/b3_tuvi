@@ -19,6 +19,7 @@ import './ChartPrint.css';
 const GRID = [6, 7, 8, 9, 5, 'center', 10, 4, 11, 3, 2, 1, 12];
 const NAV_ORDER = [6, 7, 8, 9, 5, 10, 4, 11, 3, 2, 1, 12];
 const NO_OVERLAYS = [];
+const NO_CONTEXT = Object.freeze({});
 
 function relationRoles(relations) {
     if (!relations) return {};
@@ -33,7 +34,7 @@ function relationRoles(relations) {
  * Natal chart grid plus structural palace details. `analysis` (mapAnalysis) and
  * `formations` are optional; the chart stays usable from the chart response alone.
  */
-function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, calendar = null, analysis = null, analysisStatus = 'idle', formations = [], formationsStatus = 'ready', formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, navigation = null }) {
+function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, calendar = null, analysis = null, analysisStatus = 'idle', formations = [], formationsStatus = 'ready', formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, navigation = null, contextualByPalace = NO_CONTEXT }) {
     const chart = useMemo(() => mapChart({ tuviInfo, normalizedChart }), [tuviInfo, normalizedChart]);
     const [mode, setMode] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 600px)').matches ? 'focused' : 'traditional');
     const [interaction, dispatch] = useReducer(chartInteractionReducer, INITIAL_INTERACTION);
@@ -208,7 +209,7 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, cale
                 selection={`${current.palaceId}:${current.starKey || ''}`} onClose={closeInfo}>
                 {current.starKey ? <StarQuickView star={selectedPalace.stars.find(star => star.key === current.starKey)} palace={selectedPalace}
                     formations={formationsStatus === 'ready' ? formations : []} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />
-                    : <PalaceDetails key={current.palaceId} chart={chart} palaceId={current.palaceId} analysis={analysis} analysisStatus={analysisStatus}
+                    : <PalaceDetails key={current.palaceId} contextualByPalace={contextualByPalace} chart={chart} palaceId={current.palaceId} analysis={analysis} analysisStatus={analysisStatus}
                         formations={formations} formationsStatus={formationsStatus} onNavigate={select} onSelectStar={selectStar}
                         onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />}
             </ChartInspector>}
@@ -217,7 +218,7 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, cale
             {mode === 'reading' && <section className="chart-reading-panel" aria-label="Đọc cấu trúc lá số">
                 <h2 ref={readingHeading} tabIndex={-1}>Cung {palaceTitle(palaces[readingPosition])}</h2>
                 <p className="chart-reference-note">Chọn sao trong cung để xem ý nghĩa tổng quan.</p>
-                <PalaceDetails chart={chart} palaceId={readingPosition} starKey={current?.starKey}
+                <PalaceDetails contextualByPalace={contextualByPalace} chart={chart} palaceId={readingPosition} starKey={current?.starKey}
                     analysis={analysis} analysisStatus={analysisStatus} formations={formations} formationsStatus={formationsStatus} showTimeState
                     onNavigate={select} onSelectStar={selectStar} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />
             </section>}

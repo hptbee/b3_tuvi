@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach } from 'vitest';
 import TuViWorkspace from './TuViWorkspace';
 import TuViChart from './TuViChart';
+import { contextualItem, contextualPayload } from '../test/contextualFixtures';
 
 // Render-count regression checks (counted PalaceBox renders, not timings).
 const palaceRenders = vi.hoisted(() => ({ count: 0 }));
@@ -30,6 +31,21 @@ const boxes = Object.fromEntries(Array.from({ length: 12 }, (_, index) => [index
 }]));
 const chartData = { lunarInfo: { lunarDay: 1, lunarMonth: 1, lunarYear: 1990, canName: 'Canh', chiName: 'Ngọ' }, tuviInfo: { menh: 2, than: 12, boxes }, normalizedChart: null };
 const userInfo = { name: '', day: 15, month: 6, year: 1990, hour: 9, gender: 1 };
+
+it('loads chart-scoped contextual readings without rerendering any palace cell', async () => {
+  let finish;
+  vi.stubGlobal('fetch', vi.fn(url => url.endsWith('/api/contextual-interpretations')
+    ? new Promise(resolve => { finish = resolve; }) : new Promise(() => {})));
+  const view = render(<TuViWorkspace chartData={chartData} userInfo={userInfo} />);
+  const before = palaceRenders.count;
+  const cells = [...view.container.querySelectorAll('.palace-box')];
+  await act(async () => finish(new Response(JSON.stringify(contextualPayload(contextualItem())))));
+  expect(palaceRenders.count - before).toBe(0);
+  expect([...view.container.querySelectorAll('.palace-box')]).toEqual(cells);
+  const user = userEvent.setup();
+  await user.click(screen.getByRole('button', { name: /^MỆNH/ }));
+  expect(await screen.findByText('Điều kiện kiểm thử phải có đủ.')).toBeVisible();
+});
 
 beforeEach(() => {
   palaceRenders.count = 0;

@@ -7,10 +7,12 @@ import CachCucPanel from './CachCucPanel';
 import StructuredAnalysis from './StructuredAnalysis';
 import ChartActions from './ChartActions';
 import { mapAnalysis } from '../tuvi/chartModel';
+import useContextualInterpretations from '../tuvi/useContextualInterpretations';
 
 // Owns cross-panel state so the chart can show formation and time-position data
 // that the side panels fetch. Each panel stays independently usable.
 function TuViWorkspace({ chartData, userInfo }) {
+  const contextualByPalace = useContextualInterpretations(chartData, userInfo);
   // Analysis depends on the birth input only; the panels re-report when it changes.
   const birth = [userInfo?.year, userInfo?.month, userInfo?.day, userInfo?.hour, userInfo?.gender].join('-');
   const [analysisState, setAnalysisState] = useState({ birth: null, status: 'loading', body: null });
@@ -48,7 +50,7 @@ function TuViWorkspace({ chartData, userInfo }) {
       <CalendarNotice calendar={chartData.calendar} />
       <ChartScroll skipTargetId="chart-more-tools">
         <TuViChart lunarInfo={chartData.lunarInfo} tuviInfo={chartData.tuviInfo} normalizedChart={chartData.normalizedChart} userInfo={userInfo} calendar={chartData.calendar}
-          analysis={analysis} analysisStatus={current.status} formations={formations} formationsStatus={formationsStatus} formation={formation} onClearFormation={() => onHighlight(null)}
+          contextualByPalace={contextualByPalace} analysis={analysis} analysisStatus={current.status} formations={formations} formationsStatus={formationsStatus} formation={formation} onClearFormation={() => onHighlight(null)}
           timeFocus={timeFocus} onClearTimeFocus={() => onTimeFocus(null)} onSelectionChange={onSelectionChange}
           onHighlightFormation={onHighlight} navigation={navigation?.chart === chartData ? navigation : null} />
       </ChartScroll>

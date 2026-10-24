@@ -8,6 +8,9 @@ vi.mock('./components/TuViChart', () => ({ default: ({ userInfo }) => <div data-
 vi.mock('./components/CachCucPanel', () => ({ default: () => null }));
 vi.mock('./components/StructuredAnalysis', () => ({ default: () => null }));
 vi.mock('./components/ChartActions', () => ({ default: () => null }));
+// Birth-form transport is isolated here; contextual lifecycle and payload joins
+// are exercised by the dedicated hook/workspace and browser integration tests.
+vi.mock('./tuvi/useContextualInterpretations', () => ({ default: () => ({}) }));
 
 function start(path = '/la-so') {
   return render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);

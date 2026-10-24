@@ -1,0 +1,9 @@
+.contextual-readings { line-height: 1.7; overflow-wrap: anywhere; }
+.contextual-readings .contextual-context, .contextual-readings .contextual-provenance { color: var(--ink-soft); font-size: .9rem; }
+.contextual-readings .contextual-reading { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
+.contextual-readings .contextual-reading h4 { font-size: 1rem; margin: 0 0 .75rem; }
+.contextual-readings .contextual-polarity { display: inline-block; border: 1px solid var(--line); border-radius: .35rem; padding: .1rem .4rem; font-size: .85rem; font-weight: 600; }
+.contextual-readings .contextual-condition, .contextual-readings .contextual-caution { margin-block: 1rem; border-left: 3px solid var(--accent); padding-left: .75rem; }
+.contextual-readings .contextual-caution { border-left-color: var(--ink); }
+.contextual-readings h5 { font: inherit; font-weight: 600; margin: 0 0 .35rem; }
+.contextual-readings p { margin: .5rem 0; }

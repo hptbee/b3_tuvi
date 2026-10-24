@@ -1,0 +1,34 @@
+# Contextual interpretation frontend
+
+Baseline `da73e209ca51bb90ef988f59d76e395d1f7eb6d9`; backend dependency PR188 is merged. No backend runtime, release, research or calculation files are changed. This branch is independently based on main, separate from provenance PR A. Both branches introduce the identical small public provenance helper; after either merges, that shared addition drops from the other's diff.
+
+Plan: strict pure adapter for public API section14 and the Codex handoff; one bounded POST resource per committed chart with Strict Mode reuse, stale-result isolation and cancellation; memoized grouping by functional palace; complete text/conditions/counter-readings in palace views only; no extra UI on empty/error; focused contract/lifecycle/component tests, mounted endpoint verification, two browser scenarios and independent UX/engineering review.
+
+Public star identities are a metadata-only snapshot of the engine catalog, verified by a contract test. Production code imports no backend catalog or seed meanings. Function-palace identity uses the existing public palace vocabulary, distinct from physical branch position. Client body is bounded at16MiB and deadline8seconds; per-item limits match backend8paragraphs,4096characters/string,24000total,200items. Invalid root or item rejects the complete response.
+
+## Implementation
+
+`contextualInterpretations.js` is a pure strict whole-response adapter. It rejects unknown fields/identities/polarities, malformed text/provenance and exceeded limits, and preserves complete text and server order. `publicStarIdentities.js` contains public ID/name metadata only; its contract test checks the engine catalog without a production backend/seed import. Functional palace vocabulary reuses the existing public response vocabulary; no branch or astrology calculation is introduced.
+
+`contextualClient.js` sends only a no-store POST with omitted credentials, no URL/query birth fields, an8second deadline and a16MiB streamed-body limit. HTTP400/404/429/5xx, network, malformed and oversized responses fail quietly. `useContextualInterpretations` owns one active-chart memory resource in the workspace, shares an in-flight request across Strict Mode's effect replay, aborts replaced/unmounted work and synchronously hides old results before a new chart resolves. It submits exactly the six existing validated birth fields, ignoring extra chart/release flags. Reopening/switching inspectors and modes never triggers another contextual fetch.
+
+`ContextualReadings` renders only under PalaceDetails, before optional relationships, in both side inspection and continuous reading. General Star Quick View is unchanged. Each functional palace gets its own server-ordered items, public star names, Vietnamese polarity labels, complete paragraphs, conditions and equally visible counter-readings. The exact unverified disclosure is shown once per section, never per item. Authenticated-only and empty/invalid/unavailable responses add no disclosure or contextual placeholder. No source/reviewer/rights/digest/internal IDs are rendered.
+
+## Verification
+
+- Full frontend `npm run test:ci -- --maxWorkers=1 --minWorkers=1`: **1012/1012 tests,51 files**, coverage98.44% statements/lines,94.54% branches,95.23% functions. No floors or assertions weakened. Existing chart-form/keyboard unit suites mock the new contextual hook consistently with their pre-existing child-service isolation; real request/lifecycle joins are covered separately.
+- Lint and production build PASS. JS433.96kB/136.15kB gzip; CSS100.00kB/18.63kB gzip. These are build sizes, not measured page-load claims.
+- `cd backend && node --test test/contextualRoutes.integration.test.mjs`: **5/5 PASS**, actual mounted API status/shape/privacy/release tests from merged PR188.
+- `cd frontend && node --test test-contracts/contextual-http.integration.mjs`: **1/1 PASS**. Real HTTP with an isolated backend release runtime tests all returned public fields against the frontend adapter for the four canonical synthetic birth inputs and checks birth-sentinel log exclusion. All fixture grants remain memory-only. This explicit integration probe requires installed backend dependencies; it is outside default Vitest so frontend-only CI requires no Express installation.
+- Focused browser `npx playwright test --config=playwright.contextual.config.js --workers=1`: **3/3 PASS**, desktop1280/mobile390, correct palace grouping/order, one disclosure, visible adverse caution,200% text, committed-chart exact request body, Chart A→B stale protection and the real `none_released` endpoint. Strict Mode may abort an initial chart-generation request; assertions count one contextual fetch per committed chart, not per aborted generation attempt.
+- Render-cost regression: contextual loading/success causes **zero palace-cell rerenders** and preserves existing DOM nodes. Shared parent state remains within the existing workspace/reducer architecture.
+- Focused adapter/client/lifecycle cases include200/201items,4096character limits,24000total, unknown keys, C0/C1/format controls, markup, all provenance variants, HTTP failures, cancellation, deadline and stream cancellation without Content-Length.
+- Docs link tests/check and `git diff --check`: PASS. Initial simultaneous full-suite runs had unrelated timeout cascades; final serial verification passed without timeout increases.
+
+## Review and visual evidence
+
+Independent engineering/security and Product/UX passes, followed by fresh rechecks, found no remaining confirmed HIGH/MEDIUM findings. Product review inspected actual `.b3/autodev/contextual-ui-v1/palace-1280.png` and `caution-390.png` (also palace390/caution1280). Caution has comparable paragraph typography and a visible border, with no details/ellipsis/hidden wrapper. Mobile body scroll preserves the close/return controls. The obsolete PalaceDetails comment was corrected. Independent focused review runs passed60 and26 tests respectively; overlapping runs are not summed.
+
+The parent caught and corrected a CI dependency issue during final validation: the actual-HTTP probe was moved from default frontend Vitest to the explicit Node integration command above. This preserves its assertions and keeps the frontend-only CI job independent of backend packages.
+
+Limits: screenshots/fixtures prove contract/grouping/rendering, not source authenticity or astrological applicability. Chromium automation only; no physical touch, Safari/Firefox or live screen-reader run. Real committed content remains none_released; there is no content activation, release ledger edit, merge or deployment. The two PRs are independently buildable; their identical public provenance helper/tests can merge in either order. [PR A](https://github.com/hptbee/b3_tuvi/pull/189) supplies general-star provenance compatibility separately.
