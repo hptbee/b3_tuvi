@@ -25,7 +25,8 @@ export function fixtureReport(libraryId, starId, digest, { profile = FIXTURE_PRO
     const report = {
         schema: AI_REVIEW_REPORT_SCHEMA, libraryId, starId, reviewedDigest: digest, profileId: profile.profileId, model: profile.model,
         rubricVersion: profile.rubricVersion, reviewedAt, decision, dimensions: passing(),
-        summary: 'TEST FIXTURE: synthetic review report, not a real review.', unresolved: { sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' }
+        summary: 'TEST FIXTURE: synthetic review report, not a real review.', unresolved: { sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
+        provenanceEvidence: 'TEST FIXTURE: no real review session or API request'
     };
     if (edit) edit(report);
     return report;

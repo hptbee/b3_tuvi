@@ -11,9 +11,12 @@ import { STAR_IDS, PROVENANCE_NOTE_VI, buildPublicContent, contentDigestOf } fro
 import { SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
 import {
     AI_RUBRIC_VERSION, DIMENSIONS, REASONS, aiReportPath, decisionFromReport, isOwnerAt, mainAiReleaseEvaluator, readReport,
-    regressionReasons, reportSha256Of, statusProblem, supportingAiReleaseEvaluator, supportingServedTexts, mainServedTexts, textRegressionReasons
+    regressionReasons, releasePredictionFindings, reportSha256Of, statusProblem, supportingAiReleaseEvaluator, supportingServedTexts, mainServedTexts, textRegressionReasons
 } from '../src/knowledge/stars/aiReleasePolicy.js';
-import { LIBRARIES, deriveRelease, readInputs, readSupportingInputs, serialize } from '../scripts/buildStarRelease.mjs';
+import { LIBRARIES, deriveRelease, readInputs, readReports, readSupportingInputs, serialize, symlinkedInputs } from '../scripts/buildStarRelease.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { createStarReleaseRuntime } from '../src/knowledge/stars/starReleaseV2.js';
 import { createSupportingStarReleaseRuntime } from '../src/knowledge/stars/supportingStarRelease.js';
 import { packetText as supportingPacketText, syntheticPacket, withDerived } from './fixtures/supportingStarFixtures.mjs';
@@ -27,6 +30,7 @@ const resultFor = (evaluation, starId) => evaluation.records.find((r) => r.starI
 const evalSup = (options = {}, texts = {}) => supportingAiReleaseEvaluator.evaluate({ ...aiFixtureTexts(SUP, PACKET, options), ...texts });
 const reasonsOf = (options, texts) => resultFor(evalSup(options, texts), STAR).reasons;
 const clone = (value) => JSON.parse(JSON.stringify(value));
+const readReportsFor = (root) => readReports(LIBRARIES.starLibraryV2, root);
 
 /** An edit that appends ONE review for STAR, built from an edited report (rehashed), then an edited decision. */
 const reviewWith = ({ report, decision, profile, reviewedAt, keepReport = true } = {}) => ({ entry, reports, digestOf }) => {
@@ -107,7 +111,10 @@ test('each single decision defect withholds the record with its own reason', () 
         ['report claims a status', { report: (r) => { r.unresolved.rights = 'CLEARED'; } }, REASONS.AI_REPORT_CLAIMS_STATUS],
         ['report claims authentication', { report: (r) => { r.unresolved.sourceAuthentication = 'AUTHENTICATED'; } }, REASONS.AI_REPORT_CLAIMS_STATUS],
         ['report malformed (extra key)', { report: (r) => { r.approvedForPublication = true; } }, REASONS.AI_REPORT_MALFORMED],
-        ['report malformed (severity)', { report: (r) => { r.dimensions.source_fidelity.findings.push({ severity: 'CRITICAL', text: 'x' }); } }, REASONS.AI_REPORT_MALFORMED]
+        ['report malformed (severity)', { report: (r) => { r.dimensions.source_fidelity.findings.push({ severity: 'CRITICAL', text: 'x' }); } }, REASONS.AI_REPORT_MALFORMED],
+        ['approval without provenance evidence', { report: (r) => { delete r.provenanceEvidence; } }, REASONS.AI_PROVENANCE_EVIDENCE_MISSING],
+        ['approval with blank provenance evidence', { report: (r) => { r.provenanceEvidence = '   '; } }, REASONS.AI_PROVENANCE_EVIDENCE_MISSING],
+        ['provenance evidence not a string', { report: (r) => { r.provenanceEvidence = ['x']; } }, REASONS.AI_REPORT_MALFORMED]
     ];
     for (const [label, edit, reason] of cases) {
         const options = label === 'no decision' ? {} : { edit: reviewWith(edit) };
@@ -150,18 +157,36 @@ test('profile defects: unknown, not AI, not authorized by the owner, lacking the
     assert.equal(isOwnerAt('hptbee', 'yesterday', new Map()), false);
 });
 
-test('decision order: the latest decision rules; a tie or a reversal is invalid', () => {
-    const twice = (first, second) => ({ entry, reports, digestOf }) => {
-        for (const [decision, reviewedAt] of [first, second]) {
-            const r = fixtureReview(SUP.libraryId, STAR, digestOf(STAR), { decision, reviewedAt, edit: (rep) => { if (decision === 'rejected') rep.dimensions.source_fidelity = { verdict: 'FAIL', findings: [{ severity: 'HIGH', text: 'x' }] }; } });
+test('decision order: the latest decision rules; a tie, a reversal or a second review of the same digest is invalid', () => {
+    // `firstDigest` defaults to an older (other) digest: one review per (record, digest).
+    const twice = (first, second, { firstDigest = 'e'.repeat(64) } = {}) => ({ entry, reports, digestOf }) => {
+        for (const [[decision, reviewedAt], digest] of [[first, firstDigest ?? digestOf(STAR)], [second, digestOf(STAR)]]) {
+            const r = fixtureReview(SUP.libraryId, STAR, digest, { decision, reviewedAt, edit: (rep) => { if (decision === 'rejected') rep.dimensions.source_fidelity = { verdict: 'FAIL', findings: [{ severity: 'HIGH', text: 'x' }] }; } });
             entry(STAR).aiVerification.push(r.decision);
-            if (decision === 'approved') reports[r.path] = r.text;
+            reports[r.path] = r.text;
         }
     };
-    assert.deepEqual(reasonsOf({ edit: twice(['rejected', '2026-05-01T00:00:00Z'], ['approved', AT]) }), [], 'approval after a rejection');
+    assert.deepEqual(reasonsOf({ edit: twice(['rejected', '2026-05-01T00:00:00Z'], ['approved', AT]) }), [], 'approval of new content after a rejection');
     assert.deepEqual(reasonsOf({ edit: twice(['approved', '2026-05-01T00:00:00Z'], ['rejected', AT]) }), [REASONS.AI_REJECTED], 'a later rejection withdraws');
     assert.deepEqual(reasonsOf({ edit: twice(['rejected', AT], ['approved', AT]) }), [REASONS.AI_DECISION_ORDER_INVALID], 'tie');
     assert.deepEqual(reasonsOf({ edit: twice(['rejected', '2026-07-01T00:00:00Z'], ['approved', AT]) }), [REASONS.AI_DECISION_ORDER_INVALID], 'reversed');
+    // LOW-5: an earlier decision for the same digest (or the same report path) withholds: review shopping on one digest.
+    const sameDigest = REASONS.AI_DUPLICATE_REVIEW;
+    assert.deepEqual(reasonsOf({ edit: twice(['rejected', '2026-05-01T00:00:00Z'], ['approved', AT], { firstDigest: null }) }), [sameDigest], 'rejected, then approved, same digest');
+    const sameDigestEdit = ({ entry, reports, digestOf }) => {
+        const r = fixtureReview(SUP.libraryId, STAR, digestOf(STAR), { reviewedAt: '2026-05-01T00:00:00Z' });
+        entry(STAR).aiVerification.push(r.decision); reports[r.path] = r.text;
+        const again = fixtureReview(SUP.libraryId, STAR, digestOf(STAR));
+        entry(STAR).aiVerification.push(again.decision);
+    };
+    assert.deepEqual(reasonsOf({ edit: sameDigestEdit }), [sameDigest], 'approved twice');
+    const samePath = ({ entry, reports, digestOf }) => {
+        const r = fixtureReview(SUP.libraryId, STAR, 'e'.repeat(64), { reviewedAt: '2026-05-01T00:00:00Z' });
+        entry(STAR).aiVerification.push({ ...r.decision, reportPath: aiReportPath(SUP.libraryId, STAR, digestOf(STAR)) });
+        const latest = fixtureReview(SUP.libraryId, STAR, digestOf(STAR));
+        entry(STAR).aiVerification.push(latest.decision); reports[latest.path] = latest.text;
+    };
+    assert.deepEqual(reasonsOf({ edit: samePath }), [sameDigest], 'an earlier decision claims the same report path');
     // A malformed earlier decision poisons the list.
     assert.deepEqual(reasonsOf({ edit: (ctx) => { ctx.entry(STAR).aiVerification.push({ decision: 'approved' }); reviewWith()(ctx); } }), [REASONS.AI_DECISION_MALFORMED]);
 });
@@ -245,6 +270,52 @@ test('regression validation: certain predictions, raw ids and markup are caught 
     for (const [packet, served] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
         for (const r of JSON.parse(packet).records) assert.deepEqual(regressionReasons(served(r.publicContent)), [], r.starId);
     }
+});
+
+test('regression (review MEDIUM-2): reader-addressed longevity under a frame, unaccented text; faithful attributed longevity stays allowed', () => {
+    const blocked = [
+        'Sách cổ nói bạn sống không quá 30 tuổi.',
+        'Theo sách cổ, bạn không có con.',
+        'Theo Toàn Thư, bạn chết năm 40 tuổi.',
+        'Sách cổ cho rằng lá số của bạn đoản thọ.',
+        'Theo truyền thống, quý vị hiếm muộn.',
+        'Theo sách cổ, đương số thọ không quá 50 tuổi.',
+        'Sách xưa ghi đương sự chỉ có một con.',
+        'Theo phú, anh chết sớm.',
+        'Theo sách cổ, chị vô sinh.',
+        'Ban se chet som.',
+        'Ban khong co con.',
+        'Theo sach co, ban song khong qua 30 tuoi.',
+        'Duong so se chet nam 40 tuoi.',
+        'Cách này thọ đến 80 tuổi.',
+        'Người này sống không quá 30 tuổi.',
+        'Bạn sẽ chết sớm.'
+    ];
+    for (const t of blocked) assert.deepEqual(textRegressionReasons(t), [REASONS.REGRESSION_PREDICTION], t);
+    const allowed = [
+        'Theo Toàn Thư, cách này chủ thọ đến 80 tuổi.',
+        'Sách cổ xem đây là dấu hiệu thọ không dài theo quan niệm truyền thống.',
+        'Theo sách cổ, người có cách này thọ đến 70 tuổi.',
+        'Sách cổ cho rằng anh chị em không hòa thuận.',
+        'Theo sách cổ, bạn bè đông đảo, dễ được giúp đỡ.',
+        'Sách cổ ghi cách này hiếm muộn về đường con cái theo quan niệm truyền thống.',
+        'Địa chi Tý thuộc Thủy.'
+    ];
+    for (const t of allowed) assert.deepEqual(textRegressionReasons(t), [], t);
+    assert.deepEqual(releasePredictionFindings('Sách cổ nói bạn sống không quá 30 tuổi.').map((f) => f.kind), ['READER_ADDRESSED_LIFE_PREDICTION']);
+    assert.deepEqual(releasePredictionFindings('Ban se chet som.').map((f) => f.kind), ['UNACCENTED_PREDICTION']);
+    // LOW-6: upper-case codes and every format / separator character.
+    assert.deepEqual(textRegressionReasons('Mã nội bộ TU_VI_01 còn sót.'), [REASONS.REGRESSION_RAW_ID]);
+    assert.deepEqual(textRegressionReasons('Sao TỬ VI (Tử Vi) chủ quý.'), [], 'upper-case Vietnamese words are not codes');
+    for (const code of [0x00ad, 0x061c, 0x2028, 0x2029, 0x200e, 0x200f, 0x202a, 0x202e, 0x2066, 0x2069, 0x180e, 0xfeff]) {
+        assert.deepEqual(textRegressionReasons(`Đoạn${String.fromCharCode(code)}văn.`), [REASONS.REGRESSION_MARKUP], code.toString(16));
+    }
+    // The 561 committed served strings stay clean (0 false positives).
+    let served = 0;
+    for (const [packet, texts] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
+        for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), [], `${r.starId}: ${t.slice(0, 60)}`); }
+    }
+    assert.equal(served, 561);
 });
 
 test('statuses: only the bootstrap owner or an authorized human product owner records them; never an AI', () => {
@@ -373,6 +444,32 @@ test('build: --check passes on the committed state; both artifacts are b3.star-r
     }
 });
 
+test('build: symlinked governance inputs are refused (read as missing) and fail --check (temporary copy)', (t) => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-release-symlink-'));
+    const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-release-outside-'));
+    t.after(() => { fs.rmSync(tmp, { recursive: true, force: true }); fs.rmSync(outside, { recursive: true, force: true }); });
+    const repo = fileURLToPath(new URL('../..', import.meta.url));
+    for (const rel of new Set([...Object.values(MAIN.paths), ...Object.values(SUP.paths)])) {
+        fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true });
+        fs.copyFileSync(path.join(repo, rel), path.join(tmp, rel));
+    }
+    const script = fileURLToPath(new URL('../scripts/buildStarRelease.mjs', import.meta.url));
+    const check = () => spawnSync(process.execPath, [script, '--check'], { encoding: 'utf8', env: { ...process.env, STAR_RELEASE_ROOT: tmp } });
+    assert.equal(check().status, 0, check().stderr);
+    // The main library's release directory replaced by a junction / symlink to an identical copy elsewhere.
+    const dir = path.join(tmp, 'docs/knowledge/releases/star-library-v2');
+    fs.cpSync(dir, outside, { recursive: true });
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.symlinkSync(outside, dir, process.platform === 'win32' ? 'junction' : 'dir');
+    assert.equal(readInputs(tmp).aiLedger, null, 'a symlinked AI ledger is read as missing');
+    assert.deepEqual(readReportsFor(tmp), {}, 'a symlinked ai-reviews/ parent yields no report');
+    const result = check();
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /docs\/knowledge\/releases\/star-library-v2\/ai-release-ledger\.json: reached through a symbolic link \(refused\)/);
+    assert.equal(symlinkedInputs(MAIN, tmp).length > 0, true);
+    fs.unlinkSync(dir);
+});
+
 test('import trace: the public runtime never loads the release evaluator, the V1 gates or the contextual semantics', () => {
     // A child process records every module the loader resolves while importing each public entry.
     const trace = (entry) => {
@@ -395,9 +492,9 @@ test('import trace: the public runtime never loads the release evaluator, the V1
 test('every reason code is exercised by this file or the build tests', () => {
     // File-level and integrity codes are asserted above; this pins the closed list so a new code needs a new test.
     assert.deepEqual(Object.keys(REASONS).sort(), [
-        'AI_DECISION_MALFORMED', 'AI_DECISION_ORDER_INVALID', 'AI_DECISION_UNKNOWN_KEY', 'AI_DIGEST_MISMATCH', 'AI_DIMENSION_FAILED',
+        'AI_DECISION_MALFORMED', 'AI_DECISION_ORDER_INVALID', 'AI_DECISION_UNKNOWN_KEY', 'AI_DIGEST_MISMATCH', 'AI_DIMENSION_FAILED', 'AI_DUPLICATE_REVIEW',
         'AI_LEDGER_DUPLICATE_ENTRY', 'AI_LEDGER_ENTRY_MISSING', 'AI_LEDGER_ENTRY_STALE', 'AI_LEDGER_MALFORMED', 'AI_LEDGER_MISSING',
-        'AI_MODEL_MISMATCH', 'AI_NO_DECISION', 'AI_PROFILE_LACKS_ROLE', 'AI_PROFILE_NOT_AI', 'AI_PROFILE_NOT_AUTHORIZED', 'AI_PROFILE_UNKNOWN',
+        'AI_MODEL_MISMATCH', 'AI_NO_DECISION', 'AI_PROFILE_LACKS_ROLE', 'AI_PROFILE_NOT_AI', 'AI_PROFILE_NOT_AUTHORIZED', 'AI_PROFILE_UNKNOWN', 'AI_PROVENANCE_EVIDENCE_MISSING',
         'AI_REJECTED', 'AI_REPORT_CLAIMS_STATUS', 'AI_REPORT_HASH_MISMATCH', 'AI_REPORT_INCONSISTENT', 'AI_REPORT_MALFORMED', 'AI_REPORT_MISSING',
         'AI_REPORT_PATH_INVALID', 'AI_REVIEWERS_DUPLICATE', 'AI_REVIEWERS_MALFORMED', 'AI_REVIEWERS_MISSING', 'AI_RUBRIC_MISMATCH',
         'AI_TIMESTAMP_BEFORE_PROFILE', 'AI_TIMESTAMP_INVALID', 'AI_TIMESTAMP_IN_FUTURE', 'CONTENT_DIGEST_INVALID', 'PACKET_MALFORMED', 'PACKET_MISSING',

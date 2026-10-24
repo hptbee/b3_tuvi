@@ -68,6 +68,8 @@ test('runtime fails closed: bad artifact, tampered digest or shape, duplicates a
     withheldAll({ ...clone(good), schema: 'b3.star-release/1' }, 'the V1 artifact schema');
     withheldAll((({ policy, ...rest }) => rest)(clone(good)), 'no policy');
     withheldAll({ ...clone(good), policy: 'b3-release-policy/1' }, 'another policy');
+    withheldAll({ ...clone(good), rights: { tu_vi: 'CLEARED' } }, 'an unknown top-level key (exact keys)');
+    withheldAll((({ derivedFrom, ...rest }) => rest)(clone(good)), 'a missing top-level key');
     withheldAll({ ...clone(good), contentVersion: 'star-library-v1' }, 'wrong content version');
     withheldAll({ ...clone(good), stars: 'all' }, 'stars not an array');
     const edit = (fn) => { const a = clone(good); fn(a.stars[0]); return createStarReleaseRuntime(a).releasedStarIds(); };
@@ -91,6 +93,22 @@ test('runtime fails closed: bad artifact, tampered digest or shape, duplicates a
     assert.equal(createStarReleaseRuntime(missing).entry('thien_co').publication.state, 'withheld', 'missing star');
 });
 
+test('first-release blocker (Codex handoff): every released committed entry is available and surfaces the disclosure', () => {
+    // The merged main adapter tolerates `provenance` but drops it today, so it would hide the OD-REL-04 disclosure.
+    // While nothing is released this only records the adapter state; the first released main star fails this test
+    // until normalizeStarKnowledge carries provenance.noteVi (docs/tuvi/RELEASE_GOVERNANCE_V2.md section 9.6).
+    const fixture = normalizeStarKnowledge(clone(released.entry('tu_vi')), 'tu_vi');
+    assert.equal(fixture.status, 'available');
+    for (const starId of defaultStarRelease.releasedStarIds()) {
+        const served = clone(defaultStarRelease.entry(starId));
+        const normalized = normalizeStarKnowledge(served, starId);
+        assert.equal(normalized.status, 'available', `${starId}: the merged main adapter must accept the released envelope`);
+        if (served.provenance.sourceAuthentication === 'unverified') {
+            assert(JSON.stringify(normalized.record).includes(PROVENANCE_NOTE_VI), `${starId}: the merged main adapter must surface provenance.noteVi (Codex handoff)`);
+        }
+    }
+});
+
 test('adapter: all 14 released fixtures are available with identical paragraphs; facts keep dispute flags', () => {
     for (const starId of STAR_IDS) {
         const entry = released.entry(starId);
@@ -104,7 +122,7 @@ test('adapter: all 14 released fixtures are available with identical paragraphs;
         assert.equal(normalized.status, 'available', starId);
         assert.deepEqual([...normalized.record.paragraphs], record.publicContent.paragraphs);
         assert.equal(normalized.record.contentVersion, 'star-library-v2');
-        assert.equal(Object.hasOwn(normalized.record, 'provenance'), false, 'the main adapter tolerates and drops the additive provenance key');
+        // Today the main adapter tolerates and drops the additive key; the first-release blocker above requires it to surface noteVi.
     }
     assert.equal(released.entry('thien_phu').content.facts.governs.disputed, true);
     assert.equal(released.entry('tham_lang').content.facts.transformation.disputed, true);

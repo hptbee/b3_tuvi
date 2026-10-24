@@ -435,7 +435,11 @@ test('isolation: unreachable from server, app, pipeline, eligibility, publicAnal
     // validation (stars -> semantics, one way). It is build-time only: the reachability walk above proves no public
     // entry (server, app, routes) reaches it or anything contextual.
     const RELEASE_POLICY_V2 = path.join(BACKEND, 'src', 'knowledge', 'stars', 'aiReleasePolicy.js');
-    assert.match(readFileSync(RELEASE_POLICY_V2, 'utf8'), /^import \{ personalPredictionHits \} from '\.\.\/semantics\/contextualQuality\.js';$/m);
+    // Import-scoped, not path-scoped: the ONLY statement of that file naming semantics/ (static import, re-export or
+    // dynamic import) is the single personalPredictionHits import.
+    const semanticsStatements = (readFileSync(RELEASE_POLICY_V2, 'utf8').replace(/\r\n/g, '\n').match(/^[^\n]*\bsemantics\/[^\n]*$/gm) ?? [])
+        .filter((line) => /\bimport\b|\bexport\b|\brequire\(|\bfrom\b/.test(line));
+    assert.deepEqual(semanticsStatements, ["import { personalPredictionHits } from '../semantics/contextualQuality.js';"]);
     const allowed = new Set([...OWN, ...SCRIPTS, RELEASE_POLICY_V2, path.join(BACKEND, 'scripts', 'runTests.mjs')]);
     for (const f of [...scan(path.join(BACKEND, 'src')), ...scan(path.join(BACKEND, 'scripts')), path.join(BACKEND, 'server.js')].filter((x) => /\.(m?js)$/.test(x))) {
         if (allowed.has(f)) continue;

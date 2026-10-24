@@ -125,6 +125,7 @@ export function buildBundle(libraryName, starId, { root = REPO_ROOT } = {}) {
             rubricVersion: AI_RUBRIC_VERSION, reviewedAt: '<UTC ISO-8601 time of the review, e.g. 2026-10-24T12:00:00Z>', decision: '<approved|rejected>',
             dimensions: Object.fromEntries(DIMENSIONS.map((key) => [key, { verdict: '<PASS|FAIL|NOT_APPLICABLE>', findings: [] }])),
             summary: '<one paragraph: what was checked and the outcome>',
+            provenanceEvidence: '<required for an approval: the review session or transcript reference and the API request id; a claim the owner checks in the pull request>',
             unresolved: { sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' }
         },
         findingShape: { severity: '<HIGH|MEDIUM|LOW|INFO>', text: '<the finding>', locator: '<optional: e.g. W2:66-66 or sections[2].paragraphs[0]>' },

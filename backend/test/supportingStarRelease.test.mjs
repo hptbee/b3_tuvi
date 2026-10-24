@@ -250,6 +250,8 @@ test('runtime fails closed: bad artifact, tampered digest or shape, duplicates, 
     withheldAll({ ...clone(good), schema: 'b3.star-release/9' }, 'schema');
     withheldAll({ ...clone(good), schema: 'b3.star-release/1' }, 'the V1 artifact schema');
     withheldAll({ ...clone(good), policy: 'b3-release-policy/1' }, 'policy');
+    withheldAll({ ...clone(good), approvedBy: 'x' }, 'an unknown top-level key (exact keys)');
+    withheldAll((({ derivedFrom, ...rest }) => rest)(clone(good)), 'a missing top-level key');
     withheldAll((({ policy, ...rest }) => rest)(clone(good)), 'no policy');
     withheldAll({ ...clone(good), libraryId: 'star-library-v2' }, 'library');
     withheldAll({ ...clone(good), contentVersion: 'star-library-v2' }, 'version');
@@ -410,11 +412,21 @@ test('Codex handoff: the merged supporting adapter and the additive provenance k
     const { provenance, ...withoutProvenance } = entry;
     assert.deepEqual(provenance, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI });
     assert.equal(normalizeSupportingStarKnowledge(withoutProvenance, 'loc_ton').status, 'available', 'the released content itself is adapter-compatible');
-    // The merged adapter (exactKeys) refuses the unknown `provenance` key today ('invalid_response'); it must accept it
-    // before the first supporting star is released (docs/tuvi/RELEASE_GOVERNANCE_V2.md, Codex handoff). Either state is
-    // accepted here so the frontend change can land independently.
-    assert(['invalid_response', 'available'].includes(normalizeSupportingStarKnowledge(entry, 'loc_ton').status));
-    // Withheld envelopes are unchanged, and nothing is released by the committed artifact.
+    // The merged adapter (exactKeys) refuses the unknown `provenance` key today ('invalid_response'). Before the FIRST
+    // supporting release it must accept it and surface the disclosure: this test is the release blocker
+    // (docs/tuvi/RELEASE_GOVERNANCE_V2.md section 9.6). While nothing is released it only records the adapter state.
+    const fixtureState = normalizeSupportingStarKnowledge(entry, 'loc_ton').status;
+    assert(['invalid_response', 'available'].includes(fixtureState));
+    // Withheld envelopes are unchanged.
     assert.equal(normalizeSupportingStarKnowledge(clone(defaultSupportingStarRelease.entry('loc_ton')), 'loc_ton').status, 'withheld');
-    assert.deepEqual(defaultSupportingStarRelease.releasedStarIds(), []);
+    // BLOCKER: every RELEASED entry of the committed artifact must be `available` through the merged adapter and must
+    // carry the unverified-source disclosure into the normalized record.
+    for (const starId of defaultSupportingStarRelease.releasedStarIds()) {
+        const served = clone(defaultSupportingStarRelease.entry(starId));
+        const normalized = normalizeSupportingStarKnowledge(served, starId);
+        assert.equal(normalized.status, 'available', `${starId}: the merged supporting adapter must accept the released envelope (Codex handoff)`);
+        if (served.provenance.sourceAuthentication === 'unverified') {
+            assert(JSON.stringify(normalized.record).includes(PROVENANCE_NOTE_VI), `${starId}: the merged supporting adapter must surface provenance.noteVi (Codex handoff)`);
+        }
+    }
 });
