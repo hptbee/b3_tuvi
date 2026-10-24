@@ -44,7 +44,7 @@ All were recorded on 2026-10-24.
 
 | Area | Change |
 | --- | --- |
-| `backend/src/knowledge/stars/aiReleasePolicy.js` (new) | The V2 evaluator. It is pure and takes file texts. It covers the registry chain, the AI ledger, report verification, the regression text checks and statuses, and defines 45 reason codes. |
+| `backend/src/knowledge/stars/aiReleasePolicy.js` (new) | The V2 evaluator. It is pure and takes file texts. It covers the registry chain, the AI ledger, report verification, the regression text checks and statuses, and defines its own fail-closed reason codes, listed in RELEASE_GOVERNANCE_V2 §9.4. |
 | `backend/scripts/buildStarRelease.mjs` | Both libraries now build on V2. Artifact schema is `b3.star-release/2`, with `policy: "b3-release-policy/2"`. The script refuses symlinked governance inputs, prints a WARNING line for each released record, and syncs identity only for the AI ledgers. |
 | `starContent.js`, `starReleaseGates.js` | Schema bump; provenance helpers. The V1 gates are kept as history and their behaviour is unchanged. |
 | `starReleaseV2.js`, `supportingStarRelease.js` | The runtimes accept only artifact v2, with exactly six top-level keys. A released envelope adds `provenance: {sourceAuthentication, noteVi?}`. Rights, reviewer, model and report details never reach the public. |
