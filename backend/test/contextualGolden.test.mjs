@@ -221,6 +221,15 @@ function checkCase(c) {
         if (exp.committedEnabled !== undefined) assert.equal(got.committedEnabled, exp.committedEnabled, where);
         if (exp.preview) assert.equal(got.preview?.status, exp.preview, `${where}: preview`);
     }
+    // Entries the spec withdrew: absent from the profile and from the output, excluded in PILOT_SPECS for the stated reason.
+    for (const [id, exp] of Object.entries(c.absent || {})) {
+        assert.ok(!ENTRY_SOURCE.has(id), `${c.id}: ${id} should have left the entry source`);
+        const spec = SPECS.candidates.find((x) => x.id === id);
+        assert.ok(spec, `${c.id}: ${id} is still a PILOT_SPECS candidate`);
+        assert.equal(spec.classification, 'EXCLUDED', `${c.id}: ${id} classification`);
+        assert.equal(spec.exclusionReason?.code, exp.code, `${c.id}: ${id} exclusion reason`);
+        assert.equal(candidateOf(res, id), undefined, `${c.id}: ${id} must not be reported`);
+    }
     // No contextual MATCH that the hand derivation did not list (closure entries included).
     for (const got of contextualCandidates(res)) {
         if (!Object.hasOwn(c.expected, got.id)) assert.notEqual(got.result, 'MATCH', `${c.id}: unexpected MATCH of ${got.id}`);
@@ -248,6 +257,10 @@ test('golden fixture: schema, ids, categories and finding references', () => {
         assert.ok(Array.isArray(c.sourceLines), `${c.id} source lines`);
         for (const exp of Object.values(c.expected || {})) {
             assert.ok(['MATCH', 'NO_MATCH', 'UNRESOLVED', 'EXCLUDED', 'DISABLED'].includes(exp.result), c.id);
+            if (exp.finding) assert.ok(findings.has(exp.finding), `${c.id} finding ${exp.finding}`);
+        }
+        for (const [id, exp] of Object.entries(c.absent || {})) {
+            assert.ok(typeof exp.code === 'string' && !Object.hasOwn(c.expected || {}, id), `${c.id} absent ${id}`);
             if (exp.finding) assert.ok(findings.has(exp.finding), `${c.id} finding ${exp.finding}`);
         }
     }
@@ -353,8 +366,11 @@ for (const c of special('PREVIEW')) {
 }
 
 test('golden findings: every source reading that differs from the spec encoding is recorded', () => {
-    const differing = GOLDEN.cases.flatMap((c) => Object.entries(c.expected || {})
-        .filter(([, e]) => e.sourceReading && e.sourceReading !== e.result).map(([id, e]) => ({ caseId: c.id, id, finding: e.finding })));
+    const differing = GOLDEN.cases.flatMap((c) => [
+        ...Object.entries(c.expected || {}).filter(([, e]) => e.sourceReading && e.sourceReading !== e.result),
+        // An entry the spec withdrew while the source reading would keep it is a disagreement too.
+        ...Object.entries(c.absent || {}).filter(([, e]) => e.sourceReading)
+    ].map(([id, e]) => ({ caseId: c.id, id, finding: e.finding })));
     for (const d of differing) assert.ok(d.finding, `${d.caseId} ${d.id}: a differing source reading needs a finding`);
     const byFinding = new Map();
     for (const d of differing) byFinding.set(d.finding, [...(byFinding.get(d.finding) || []), d.caseId]);
