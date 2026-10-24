@@ -1,26 +1,28 @@
 # Contextual Interpretation V2: Layer B specs (Tử Vi, Thiên Phủ, Thiên Đồng)
 
+**Revision 2** (branch `claude/civ2-specs-fix` from `c9e6681`) applies the Lead's CIV2 fix rulings on Worker C's catalog lint (§10).
+
 **Status:** PROVISIONAL INTERNAL research specification. AI work (Worker B, model `claude-opus-5-5`, 2026-10-24, branch `claude/civ2-specs` from `origin/claude/contextual-interpretation-v2` @ `b9a5aeb`, with Worker A's packet merged at `d6a18a5` and the packet validator at `19d49b1`). It is not a human, classical-expert, board or owner approval and not a publication grant. Every candidate is disabled and WITHHELD.
 
 **Governing policy:** [Tử Vi interpretation and editorial policy](../../../tuvi/INTERPRETATION_EDITORIAL_POLICY.md) (OD-INTERP-01). **Plan:** [CONTEXTUAL_INTERPRETATION_V2_PLAN](../../../planning/CONTEXTUAL_INTERPRETATION_V2_PLAN.md) §2. **Data:** [SPECS.json](SPECS.json) (`b3.contextual-specs/2`; its `shape` key documents every field). **Inputs:** [RECLASSIFICATION](RECLASSIFICATION.md), [CLAIMS.json](CLAIMS.json), [EDITORIAL_AUDIT](EDITORIAL_AUDIT.md), the frozen [contextual-stars-v1](../contextual-stars-v1/README.md) packet ([PILOT](../contextual-stars-v1/PILOT.md), revision 3).
 
 ## 1. Result
 
-**236 candidates and 3 recorded duplicates; 142 disabled entry drafts.**
+**236 candidates and 3 recorded duplicates; 144 disabled entry drafts.**
 
 | Origin | Candidates | Eligible | Conditional | Disputed | Restricted | Blocked | Insufficient | Drafts |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | V1 PILOT_READY, carried (`V1_READY`) | 88 | 66 | 0 | 18 | 4 | 0 | 0 | 88 |
-| V1 exclusions promoted by Worker A (`V1_PROMOTED`) | 23 | 2 | 2 | 3 | 11 | 5 | 0 | 18 |
-| V1 exclusions still blocked (`V1_EXCLUDED_CARRIED`) | 33 | 0 | 0 | 0 | 0 | 28 | 5 | 0 |
-| Thiên Đồng pilot (`V2_NEW`) | 92 | 22 | 2 | 4 | 8 | 50 | 6 | 36 |
-| **Total** | **236** | **90** | **4** | **25** | **23** | **83** | **11** | **142** |
+| V1 exclusions promoted (`V1_PROMOTED`: Worker A's 23, plus 2 by Lead ruling DSP-55) | 25 | 4 | 2 | 3 | 11 | 5 | 0 | 20 |
+| V1 exclusions still blocked (`V1_EXCLUDED_CARRIED`) | 31 | 0 | 0 | 0 | 0 | 26 | 5 | 0 |
+| Thiên Đồng pilot (`V2_NEW`) | 92 | 21 | 2 | 5 | 8 | 50 | 6 | 36 |
+| **Total** | **236** | **91** | **4** | **26** | **23** | **81** | **11** | **144** |
 
 The three V1 duplicates of shipped claims (`tu_vi-huynh_de-01`, `tu_vi-tai_bach-07`, `tu_vi-tai_bach-10`; Worker A `UNCHANGED_DUPLICATE`) are listed under `duplicates[]`, not as candidates, because the packet validator admits only the six policy classes.
 
-**Against V1.** V1 had 147 candidates for two stars: 88 PILOT_READY and 59 EXCLUDED. For the same two stars V2 has 144 candidates plus 3 duplicates, and **106 drafts** (88 carried, 18 promoted). Thiên Đồng adds 92 candidates and 36 drafts. The publication restriction is on 53 candidates (KIN 45, HEALTH 4, LONGEVITY 4); 25 of them carry drafts.
+**Against V1.** V1 had 147 candidates for two stars: 88 PILOT_READY and 59 EXCLUDED. For the same two stars V2 has 144 candidates plus 3 duplicates, and **108 drafts** (88 carried, 20 promoted). Thiên Đồng adds 92 candidates and 36 drafts. The publication restriction is on 53 candidates (KIN 45, HEALTH 4, LONGEVITY 4); 25 of them carry drafts.
 
-**Engine check.** All 142 drafts validate as one profile with `validateContextualProfile` and produce **no lint finding** with `lintContextualProfile`, either as one profile or per star (§8).
+**Engine check.** All 144 drafts validate as one profile with `validateContextualProfile` and produce no lint finding with `lintContextualProfile`, either as one profile or per star. With the research qualifier catalog (V1 QUALIFIERS.json, `researchQualifierCatalog`) one BLOCKER remains, `FAVOURABLE_IGNORES_MALEFIC` on Thiên Đồng `menh-29`, by ruling (§8, §10).
 
 ## 2. Method
 
@@ -60,7 +62,7 @@ The three V1 duplicates of shipped claims (`tu_vi-huynh_de-01`, `tu_vi-tai_bach-
 
 | Palace | Cands | E | C | D | R | B | I | Drafts | Why |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Mệnh | 32 | 4 | 1 | 0 | 1 | 25 | 1 | 6 | J2 counter-verse L211 blocks every favourable J2 line; female clauses lack a sex operand |
+| Mệnh | 32 | 3 | 1 | 1 | 1 | 25 | 1 | 6 | J2 counter-verse L211 blocks every favourable J2 line; female clauses lack a sex operand |
 | Huynh Đệ | 8 | 0 | 0 | 0 | 1 | 7 | 0 | 1 | Grade-keyed counts (R-GRADE); only the sát/Kỵ tail is encodable |
 | Phu Thê | 8 | 0 | 0 | 0 | 5 | 2 | 1 | 5 | Marriage images, KIN; the sát tails meet L596/L597 |
 | Tài Bạch | 7 | 1 | 0 | 2 | 0 | 3 | 1 | 3 | Thái Âm and Thiên Lương entries carry 陷 clauses (R-GRADE) |
@@ -69,7 +71,7 @@ The three V1 duplicates of shipped claims (`tu_vi-huynh_de-01`, `tu_vi-tai_bach-
 | Quan Lộc | 7 | 1 | 0 | 0 | 0 | 5 | 1 | 1 | Own entry is grade-keyed (入廟 / 陷宮) |
 | Điền Trạch | 7 | 2 | 1 | 0 | 0 | 4 | 0 | 3 | Cự Môn and Thiên Lương grade clauses |
 | Phúc Đức | 6 | 3 | 0 | 2 | 1 | 0 | 0 | 6 | No tail; minor-star clauses supply the counter-conditions |
-| **Total** | **92** | **22** | **2** | **4** | **8** | **50** | **6** | **36** | |
+| **Total** | **92** | **21** | **2** | **5** | **8** | **50** | **6** | **36** | |
 
 ### Mệnh
 
@@ -84,7 +86,7 @@ The three V1 duplicates of shipped claims (`tu_vi-huynh_de-01`, `tu_vi-tai_bach-
 - `menh-05`: Hợi, Canh-born: low pattern (下局). ELIGIBLE.
 - `menh-06`: the same seat met by Kình, Đà, Hỏa, Linh or Hóa Kỵ: solitary, marred appearance, eye ailment. HEALTH-restricted and CONDITIONAL. The Kỵ leaf is the school-variant Canh cell, and the 沖合 zone is UNRESOLVED. Grid: 2 MATCH, 14 UNRESOLVED.
 - `menh-14`: Thìn/Tuất, Canh or Quý: fortune not lasting. ELIGIBLE.
-- `menh-28` and `menh-29` (J3 L305): Tuất is a reversed seat, but Đinh-born turn it good. ELIGIBLE, MX-20 (SOURCE_TAIL_EXCLUSION), confidence LOW, limitation `unregistered_edition_juan3`.
+- `menh-28` and `menh-29` (J3 L305): Tuất is a reversed seat, but Đinh-born turn it good. MX-20 (SOURCE_TAIL_EXCLUSION), confidence LOW, limitation `unregistered_edition_juan3`. `menh-28` is ELIGIBLE. `menh-29` is SOURCE_DISPUTED (revision 2): J2 states malefic and idle-seat counter-conditions for the same star in the same palace (L201 clause 12, L211 clause 1), J3 states none, so the J2 clauses are not imported as exclusions but reported as the cross-text dispute DSP-57.
 - `menh-32` (J3 L313 gloss): Đồng Lương at Dần/Thân in the 機月同梁 formation with sát, Không/Kiếp or Hóa Kỵ is a low pattern. CONDITIONAL.
 
 **Blocked or insufficient Mệnh candidates:**
@@ -157,11 +159,11 @@ Encoded with A's conditions and the Lead's rulings:
 | `tu_vi-huynh_de-06, -08`, `thien_phu-huynh_de-03, -05` | **OPERAND_BLOCKED** | R-GRADE counts (§6) |
 | `tu_vi-phu_the-09` | **OPERAND_BLOCKED** | L596/L597 on every positive (§6) |
 
-### Still blocked (33 carried, A's class unchanged)
+### Still blocked (31 carried, A's class unchanged)
 
 - 28 OPERAND_BLOCKED and 5 EVIDENCE_INSUFFICIENT, with A's reasons and unblock paths.
-- The 16 brightness candidates stay OPERAND_BLOCKED and carry A's `sourceSeatGrade` facts (`approved: false`, effect NONE; Lead ruling 4).
-- `tu_vi-phuc_duc-09` and `thien_phu-phuc_duc-05` were re-evaluated (`reEvaluation`, DSP-55). Their only blocker is the DSP-28 two-way timing coding. Both clauses are favourable and differ in onset only, so limiting DSP-28 to opposite verdicts would make them evaluable without brightness. Ruling 4 keeps them blocked, so this is a proposal for the Lead.
+- 14 of the 16 V1 brightness candidates stay OPERAND_BLOCKED and carry A's `sourceSeatGrade` facts (`approved: false`, effect NONE; Lead ruling 4).
+- `tu_vi-phuc_duc-09` and `thien_phu-phuc_duc-05` are now encoded (revision 2, Lead ruling DSP-55, §10). Their only blocker was the DSP-28 two-way timing coding against an undelayed favourable 入廟 clause; both clauses are favourable and differ only in onset.
 
 ## 5. Groups and disputes
 
@@ -196,8 +198,9 @@ V1 groups and disputes are carried unchanged. DSP-02 gains the Thiên Đồng Ca
 | DSP-52 | BRIGHTNESS | Thiên Đồng seat grades (J2 table, J3 L301) against L211 閑宮; F-7 not approved |
 | DSP-53 | READING | Scope of 天機梁月 來相會 in L211 |
 | DSP-54 | CODING | Numeric R-GRADE in Huynh Đệ (disagreement with A) |
-| DSP-55 | CODING | DSP-28 timing coding re-evaluated |
+| DSP-55 | CODING | DSP-28 timing coding: dropped for two favourable-versus-favourable onset cases (Lead ruling) |
 | DSP-56 | STRUCTURE | L718 (Liêm Trinh with Thiên Đồng) and L722 (天同 天一心) |
+| DSP-57 | CROSS_TEXT_COUNTER_CONDITION | J3 L305 (no counter-condition) against the J2 Thiên Đồng Mệnh counter-conditions L201 clause 12 and L211 clause 1 (revision 2) |
 
 ## 6. Where this file differs from Worker A
 
@@ -205,7 +208,7 @@ Worker A's classification is followed except in six cases, each recorded with `a
 
 1. **`tu_vi-huynh_de-06`, `tu_vi-huynh_de-08`, `thien_phu-huynh_de-03`, `thien_phu-huynh_de-05`: OPERAND_BLOCKED, not POLICY_RESTRICTED or DISPUTED.**
    - A reads the co-host entry's grade-keyed opening as solo-scoped and not governing the pair.
-   - V1 revision 3 R-GRADE (DSP-37) rules the opposite: a grade-keyed clause is a further condition on the seat and still applies next to the pair sub-clause. That ruling is why the 16 brightness candidates A keeps blocked are blocked.
+   - V1 revision 3 R-GRADE (DSP-37) rules the opposite: a grade-keyed clause is a further condition on the seat and still applies next to the pair sub-clause. That ruling is why the brightness candidates A keeps blocked are blocked.
    - Each count here meets a grade-keyed count of the same entry that is disjoint from it: 貪狼 廟旺二人 against three; 破軍 入廟三人 against two; 廉貞 入廟二人 against three, twice.
    - Unblocking these four alone would reverse R-GRADE for kin counts only. They unblock together with the brightness basis.
    - Overlapping ranges are not conflicts: 天相和平 有二三人 does not block the Tử Tướng three-or-four, so `tu_vi-huynh_de-03` and `-07` stay encodable (DSP-54).
@@ -230,19 +233,20 @@ Kept as A classifies them, with notes:
   - The two DSP-28 cases were re-evaluated (§4).
   - RD-05 is in the structural facts, and RD-07 conditions `menh-19`.
   - RD-02 (the L559 vernacular sentence) is cited nowhere.
-- **Ruling 4.** The brightness candidates stay blocked, and every `sourceSeatGrade` has `approved: false` and no effect.
+- **Ruling 4.** The brightness candidates stay blocked (except the two DSP-55 cases, by the later fix ruling), and every `sourceSeatGrade` has `approved: false` and no effect.
 
 ## 8. Self-validation
 
 | Check | Result |
 | --- | --- |
-| `validateContextualProfile`, all 142 drafts as one `b3-contextual-stars/v1` profile | **ok**, 0 errors |
-| Same, per star (Tử Vi 62, Thiên Phủ 44, Thiên Đồng 36) | ok |
+| `validateContextualProfile`, all 144 drafts as one `b3-contextual-stars/v1` profile | **ok**, 0 errors |
+| Same, per star (Tử Vi 63, Thiên Phủ 45, Thiên Đồng 36) | ok |
+| `lintContextualProfile` with the research qualifier catalog (196 rows) | 1 BLOCKER (`FAVOURABLE_IGNORES_MALEFIC`, Thiên Đồng `menh-29`, by ruling: §10) and 20 `MISSING_QUALIFIER` warnings (birth stem and malefic on Mệnh entries whose clause states neither); the three `MISSING_TU_HOA_QUALIFIER` blockers are fixed |
 | `lintContextualProfile`, whole profile and per star | **0 findings** (no BLOCKER, no WARNING) |
 | Packet validator `validate-contextual-stars-v2.mjs` | `contextual-stars-v2: OK` (every locator and digest recomputed) |
 | Packet validator tests (`node --test`) | pass |
 | Draft V2 fields equal the candidate's; Tứ Hóa stars never a `star_present` operand; Thiên Đồng anchored as root or root conjunct | ok |
-| Profile size | 142 entries and 23,924 data nodes, inside the contextual bounds (160 / 24,576), but close: a v2 profile with more stars must raise the node bound or split |
+| Profile size | 144 entries and 24,302 data nodes without the V2 fields, inside the contextual bounds (160 / 24,576). **With the four V2 fields kept the snapshot exceeds 24,576 nodes** (`profile must be bounded plain data`), so the v2 profile must raise the node bound or be split per star |
 
 **Two adaptations for the v1 validator, both temporary.** The current validator does not yet accept V2 ids or V2 fields. With the fields kept, it rejects the first draft (`keys must be exactly …`), as expected. For the check, `CSI-v2-…` ids were mapped to `CSI-v1-…` (the v1 `ENTRY_ID` pattern), and the four V2 fields (`classification`, `polarity`, `publicationRestriction`, `claimRef`) were stripped. Worker C's v2 profile is expected to accept both.
 
@@ -261,3 +265,17 @@ Kept as A classifies them, with notes:
   - Proposed linter rule for Worker C: a required `or` whose non-`star_present` members contain an `unresolved` conjunct can only make the condition UNRESOLVED, never MATCH, so it counts as a presence requirement. That would make most of these disputes provable.
 - **Grid hints are reachability, not prevalence.** Golden cases must be derived independently.
 - **Nothing here is source-verified, human-verified or released.** The Vietnamese layer (Layer C) is separate work and must keep the polarity, conditions and disputes recorded here.
+
+## 10. Revision 2: CIV2 fix rulings (Worker C's catalog lint)
+
+1. **Thiên Đồng `menh-29` (J3 L305, Đinh-born, Mệnh at Tuất).** The J2 counter-verses (L201 clause 12, L211 clause 1) are not imported as exclusions: J3 states no counter-condition (Rule C). The readings coexist across texts, so the candidate is now SOURCE_DISPUTED. Its entry declares a SOURCE_CONFLICT dispute citing J2:201 and J2:211 (both added as related locators), and DSP-57 (CROSS_TEXT_COUNTER_CONDITION) records them. The malefic qualifier stays NOT_STATED, because J3 states none.
+   - **Still blocked.** With the catalog, `lintContextualProfile` still reports `FAVOURABLE_IGNORES_MALEFIC` on this entry. The catalog states malefic for Thiên Đồng in Mệnh, and the rule looks only for a malefic exclusion, not a dispute. The Lead asked to be told: Worker C's linter must accept the documented cross-text dispute as the explanation.
+2. **`thien_phu-menh-12`, `thien_phu-menh-13`, Thiên Đồng `quan_loc-07`: MISSING_TU_HOA_QUALIFIER, fixed.**
+   - The two Thiên Phủ Mệnh entries now set `qualifiers.tu_hoa` DISPUTED (context only, V1 practice), with J2:237 clause 9 and J2:245 clause 1 as related locators, a SCHOOL_VARIANT entry dispute and DSP-01.
+   - `quan_loc-07` sets tu_hoa DISPUTED on J2:743 clause 3 (科權祿), with a READING_DISPUTE and DSP-48.
+   - The candidate's `qualifierNotes` and its `entryDraft` agree. No Tứ Hóa leaf is added.
+3. **DSP-55: `tu_vi-phuc_duc-09`, `thien_phu-phuc_duc-05`.** The DSP-28 timing coding is dropped for these two: both clauses are favourable and differ only in onset. Re-evaluated:
+   - **`tu_vi-phuc_duc-09`** (Thất Sát with Tử Vi; 先勞後逸): the only other grade-keyed clause, 陷地 加 羊陀火鈴, needs a sát. The Tử Vi tail excludes Kình, Đà, Linh, Không and Kiếp, and the minor clause L813 excludes Hỏa Tinh. No brightness dependency remains: **ELIGIBLE**, MIXED (Layer A polarity), DELAYED, with an `onsetNote`. Grid: 117 MATCH, 77 EXCLUDED.
+   - **`thien_phu-phuc_duc-05`** (Thiên Phủ with Vũ Khúc; harder early, at ease from middle age): the Thiên Phủ tail (six sát, Hao, Hóa Kỵ) remains. Vũ Khúc is added as a Hóa Kỵ carrier (Nhâm; all tables agree; F-1). No brightness dependency remains: **ELIGIBLE**, MIXED, DELAYED, `onsetNote`. Grid: 70 MATCH, 126 EXCLUDED.
+   - Both are `V1_PROMOTED` with `promotedBy` naming the ruling. Their `sourceSeatGrade` facts are kept (`approved: false`). DSP-28 still applies to opposite verdicts.
+4. **`tu_vi-menh-22`.** The catalog lint also flagged it, because its exclusion was empty. It now keeps the V1 EX-4/EX-2 exclusions for Kình, Đà and Linh and for the zone, exactly as `tu_vi-menh-21`. Hỏa Tinh, its own trigger, is still never withheld: with Hỏa Tinh in Mệnh it is reported both ways with `tu_vi-menh-16` (MX-04). Grid: 6 MATCH, 16 UNRESOLVED, 2 EXCLUDED.

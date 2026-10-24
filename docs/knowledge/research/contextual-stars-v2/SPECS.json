@@ -187,18 +187,18 @@
   },
   "counts": {
     "candidates": 236,
-    "entryDrafts": 142,
+    "entryDrafts": 144,
     "byOrigin": {
       "V1_READY": 88,
-      "V1_PROMOTED": 23,
-      "V1_EXCLUDED_CARRIED": 33,
+      "V1_PROMOTED": 25,
+      "V1_EXCLUDED_CARRIED": 31,
       "V2_NEW": 92
     },
     "byClassification": {
-      "ELIGIBLE_CONTEXTUAL_CANDIDATE": 90,
+      "ELIGIBLE_CONTEXTUAL_CANDIDATE": 91,
       "POLICY_RESTRICTED_FROM_PUBLICATION": 23,
-      "SOURCE_DISPUTED": 25,
-      "OPERAND_BLOCKED": 83,
+      "SOURCE_DISPUTED": 26,
+      "OPERAND_BLOCKED": 81,
       "CONDITIONAL_CANDIDATE": 4,
       "EVIDENCE_INSUFFICIENT": 11
     },
@@ -206,29 +206,29 @@
       "tu_vi|V1_READY|ELIGIBLE_CONTEXTUAL_CANDIDATE": 33,
       "tu_vi|V1_PROMOTED|POLICY_RESTRICTED_FROM_PUBLICATION": 8,
       "tu_vi|V1_READY|SOURCE_DISPUTED": 14,
-      "tu_vi|V1_EXCLUDED_CARRIED|OPERAND_BLOCKED": 19,
+      "tu_vi|V1_EXCLUDED_CARRIED|OPERAND_BLOCKED": 18,
       "tu_vi|V1_PROMOTED|CONDITIONAL_CANDIDATE": 1,
       "tu_vi|V1_EXCLUDED_CARRIED|EVIDENCE_INSUFFICIENT": 4,
-      "tu_vi|V1_PROMOTED|ELIGIBLE_CONTEXTUAL_CANDIDATE": 1,
+      "tu_vi|V1_PROMOTED|ELIGIBLE_CONTEXTUAL_CANDIDATE": 2,
       "tu_vi|V1_PROMOTED|SOURCE_DISPUTED": 2,
       "tu_vi|V1_PROMOTED|OPERAND_BLOCKED": 3,
       "tu_vi|V1_READY|POLICY_RESTRICTED_FROM_PUBLICATION": 3,
       "thien_phu|V1_READY|ELIGIBLE_CONTEXTUAL_CANDIDATE": 33,
       "thien_phu|V1_READY|SOURCE_DISPUTED": 4,
-      "thien_phu|V1_EXCLUDED_CARRIED|OPERAND_BLOCKED": 9,
+      "thien_phu|V1_EXCLUDED_CARRIED|OPERAND_BLOCKED": 8,
       "thien_phu|V1_PROMOTED|CONDITIONAL_CANDIDATE": 1,
-      "thien_phu|V1_PROMOTED|ELIGIBLE_CONTEXTUAL_CANDIDATE": 1,
+      "thien_phu|V1_PROMOTED|ELIGIBLE_CONTEXTUAL_CANDIDATE": 2,
       "thien_phu|V1_PROMOTED|POLICY_RESTRICTED_FROM_PUBLICATION": 3,
       "thien_phu|V1_PROMOTED|SOURCE_DISPUTED": 1,
       "thien_phu|V1_PROMOTED|OPERAND_BLOCKED": 2,
       "thien_phu|V1_READY|POLICY_RESTRICTED_FROM_PUBLICATION": 1,
       "thien_phu|V1_EXCLUDED_CARRIED|EVIDENCE_INSUFFICIENT": 1,
       "thien_dong|V2_NEW|OPERAND_BLOCKED": 50,
-      "thien_dong|V2_NEW|ELIGIBLE_CONTEXTUAL_CANDIDATE": 22,
+      "thien_dong|V2_NEW|ELIGIBLE_CONTEXTUAL_CANDIDATE": 21,
       "thien_dong|V2_NEW|POLICY_RESTRICTED_FROM_PUBLICATION": 8,
       "thien_dong|V2_NEW|EVIDENCE_INSUFFICIENT": 6,
-      "thien_dong|V2_NEW|CONDITIONAL_CANDIDATE": 2,
-      "thien_dong|V2_NEW|SOURCE_DISPUTED": 4
+      "thien_dong|V2_NEW|SOURCE_DISPUTED": 5,
+      "thien_dong|V2_NEW|CONDITIONAL_CANDIDATE": 2
     },
     "byStarPalace": {
       "thien_dong/dien_trach|CONDITIONAL_CANDIDATE": 1,
@@ -237,10 +237,11 @@
       "thien_dong/huynh_de|OPERAND_BLOCKED": 7,
       "thien_dong/huynh_de|POLICY_RESTRICTED_FROM_PUBLICATION": 1,
       "thien_dong/menh|CONDITIONAL_CANDIDATE": 1,
-      "thien_dong/menh|ELIGIBLE_CONTEXTUAL_CANDIDATE": 4,
+      "thien_dong/menh|ELIGIBLE_CONTEXTUAL_CANDIDATE": 3,
       "thien_dong/menh|EVIDENCE_INSUFFICIENT": 1,
       "thien_dong/menh|OPERAND_BLOCKED": 25,
       "thien_dong/menh|POLICY_RESTRICTED_FROM_PUBLICATION": 1,
+      "thien_dong/menh|SOURCE_DISPUTED": 1,
       "thien_dong/no_boc|ELIGIBLE_CONTEXTUAL_CANDIDATE": 6,
       "thien_dong/no_boc|EVIDENCE_INSUFFICIENT": 2,
       "thien_dong/no_boc|OPERAND_BLOCKED": 2,
@@ -271,8 +272,7 @@
       "thien_phu/phu_the|EVIDENCE_INSUFFICIENT": 1,
       "thien_phu/phu_the|OPERAND_BLOCKED": 1,
       "thien_phu/phu_the|POLICY_RESTRICTED_FROM_PUBLICATION": 2,
-      "thien_phu/phuc_duc|ELIGIBLE_CONTEXTUAL_CANDIDATE": 3,
-      "thien_phu/phuc_duc|OPERAND_BLOCKED": 1,
+      "thien_phu/phuc_duc|ELIGIBLE_CONTEXTUAL_CANDIDATE": 4,
       "thien_phu/phuc_duc|SOURCE_DISPUTED": 2,
       "thien_phu/quan_loc|ELIGIBLE_CONTEXTUAL_CANDIDATE": 3,
       "thien_phu/quan_loc|OPERAND_BLOCKED": 2,
@@ -297,9 +297,8 @@
       "tu_vi/phu_the|EVIDENCE_INSUFFICIENT": 1,
       "tu_vi/phu_the|OPERAND_BLOCKED": 3,
       "tu_vi/phu_the|POLICY_RESTRICTED_FROM_PUBLICATION": 5,
-      "tu_vi/phuc_duc|ELIGIBLE_CONTEXTUAL_CANDIDATE": 5,
+      "tu_vi/phuc_duc|ELIGIBLE_CONTEXTUAL_CANDIDATE": 6,
       "tu_vi/phuc_duc|EVIDENCE_INSUFFICIENT": 1,
-      "tu_vi/phuc_duc|OPERAND_BLOCKED": 1,
       "tu_vi/phuc_duc|SOURCE_DISPUTED": 2,
       "tu_vi/quan_loc|ELIGIBLE_CONTEXTUAL_CANDIDATE": 2,
       "tu_vi/quan_loc|OPERAND_BLOCKED": 4,
@@ -585,7 +584,7 @@
       "DISSOLVED_RECORD": 4,
       "AGREEMENT": 31
     },
-    "disputes": 51,
+    "disputes": 52,
     "claims": {
       "thienDong": 92,
       "tuViThienPhu": "CLAIMS.json (Worker A)"
@@ -593,8 +592,8 @@
     "engineCheck": {
       "validateContextualProfile": true,
       "errors": [],
-      "wholeProfileEntries": 142,
-      "dataNodesTotal": 23924,
+      "wholeProfileEntries": 144,
+      "dataNodesTotal": 24302,
       "contextualBounds": {
         "entries": 160,
         "nodes": 24576
@@ -602,12 +601,12 @@
       "lintWholeProfile": {},
       "perStar": {
         "tu_vi": {
-          "entries": 62,
+          "entries": 63,
           "validate": true,
           "lint": {}
         },
         "thien_phu": {
-          "entries": 44,
+          "entries": 45,
           "validate": true,
           "lint": {}
         },
@@ -11841,7 +11840,80 @@
           }
         ]
       },
-      "exclusion": null,
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "linh_tinh"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "tam_phuong_tu_chinh",
+                    "target": "menh",
+                    "starIds": [
+                      "kinh_duong"
+                    ]
+                  },
+                  {
+                    "op": "tam_phuong_tu_chinh",
+                    "target": "menh",
+                    "starIds": [
+                      "da_la"
+                    ]
+                  },
+                  {
+                    "op": "tam_phuong_tu_chinh",
+                    "target": "menh",
+                    "starIds": [
+                      "linh_tinh"
+                    ]
+                  },
+                  {
+                    "op": "tam_phuong_tu_chinh",
+                    "target": "menh",
+                    "starIds": [
+                      "dia_khong"
+                    ]
+                  },
+                  {
+                    "op": "tam_phuong_tu_chinh",
+                    "target": "menh",
+                    "starIds": [
+                      "dia_kiep"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
       "nodeLocators": {
         "condition": [
           {
@@ -11877,15 +11949,160 @@
             "rule": "host presence (見), narrow reading"
           }
         ],
-        "exclusion": []
+        "exclusion": [
+          {
+            "path": "$",
+            "op": "or",
+            "evidence": [
+              "J2:137",
+              "J2:139",
+              "J2:127"
+            ],
+            "rule": "EXCLUSION_UNION"
+          },
+          {
+            "path": "$.items[0]",
+            "op": "or",
+            "evidence": [
+              "J2:137",
+              "J2:139",
+              "J2:127"
+            ],
+            "rule": "EX-4 counter-verse, host sufficient (V2: Hỏa Tinh removed, it is this clause's own trigger, L274 見火星貴)"
+          },
+          {
+            "path": "$.items[0].items[0]",
+            "op": "star_present",
+            "evidence": [
+              "J2:137",
+              "J2:139",
+              "J2:127"
+            ],
+            "rule": "EX-4 counter-verse, host sufficient (V2: Hỏa Tinh removed, it is this clause's own trigger, L274 見火星貴)"
+          },
+          {
+            "path": "$.items[0].items[1]",
+            "op": "star_present",
+            "evidence": [
+              "J2:137",
+              "J2:139",
+              "J2:127"
+            ],
+            "rule": "EX-4 counter-verse, host sufficient (V2: Hỏa Tinh removed, it is this clause's own trigger, L274 見火星貴)"
+          },
+          {
+            "path": "$.items[0].items[2]",
+            "op": "star_present",
+            "evidence": [
+              "J2:137",
+              "J2:139",
+              "J2:127"
+            ],
+            "rule": "EX-4 counter-verse, host sufficient (V2: Hỏa Tinh removed, it is this clause's own trigger, L274 見火星貴)"
+          },
+          {
+            "path": "$.items[1]",
+            "op": "and",
+            "evidence": [
+              "J2:137",
+              "J2:127"
+            ],
+            "rule": "EX-2 zone (Hỏa Tinh omitted: always in Mệnh here)"
+          },
+          {
+            "path": "$.items[1].items[0]",
+            "op": "or",
+            "evidence": [
+              "J2:137",
+              "J2:127"
+            ],
+            "rule": "EX-2 zone (Hỏa Tinh omitted: always in Mệnh here)"
+          },
+          {
+            "path": "$.items[1].items[0].items[0]",
+            "op": "tam_phuong_tu_chinh",
+            "evidence": [
+              "J2:137",
+              "J2:127"
+            ],
+            "rule": "EX-2 zone (Hỏa Tinh omitted: always in Mệnh here)"
+          },
+          {
+            "path": "$.items[1].items[0].items[1]",
+            "op": "tam_phuong_tu_chinh",
+            "evidence": [
+              "J2:137",
+              "J2:127"
+            ],
+            "rule": "EX-2 zone (Hỏa Tinh omitted: always in Mệnh here)"
+          },
+          {
+            "path": "$.items[1].items[0].items[2]",
+            "op": "tam_phuong_tu_chinh",
+            "evidence": [
+              "J2:137",
+              "J2:127"
+            ],
+            "rule": "EX-2 zone (Hỏa Tinh omitted: always in Mệnh here)"
+          },
+          {
+            "path": "$.items[1].items[0].items[3]",
+            "op": "tam_phuong_tu_chinh",
+            "evidence": [
+              "J2:137",
+              "J2:127"
+            ],
+            "rule": "EX-2 zone (Hỏa Tinh omitted: always in Mệnh here)"
+          },
+          {
+            "path": "$.items[1].items[0].items[4]",
+            "op": "tam_phuong_tu_chinh",
+            "evidence": [
+              "J2:137",
+              "J2:127"
+            ],
+            "rule": "EX-2 zone (Hỏa Tinh omitted: always in Mệnh here)"
+          },
+          {
+            "path": "$.items[1].items[1]",
+            "op": "unresolved",
+            "evidence": [
+              "J2:137",
+              "J2:127"
+            ],
+            "rule": "EX-2 zone (Hỏa Tinh omitted: always in Mệnh here)"
+          }
+        ]
       },
       "blockingFragment": null,
       "exclusionAudit": {
-        "fragments": []
+        "fragments": [
+          {
+            "kind": "EXCLUDE",
+            "rule": "EX-4 counter-verse, host sufficient (V2: Hỏa Tinh removed, it is this clause's own trigger, L274 見火星貴)",
+            "example": "Kình Dương in Mệnh",
+            "evidence": [
+              "J2:137",
+              "J2:139",
+              "J2:127"
+            ]
+          },
+          {
+            "kind": "UNRESOLVE",
+            "rule": "EX-2 zone (Hỏa Tinh omitted: always in Mệnh here)",
+            "example": "Địa Kiếp in a tam hợp or opposite palace of Mệnh",
+            "evidence": [
+              "J2:137",
+              "J2:127"
+            ]
+          }
+        ]
       },
       "unresolvedExposure": {
         "condition": [],
-        "exclusion": []
+        "exclusion": [
+          "FORMATION"
+        ]
       },
       "treeStats": {
         "condition": {
@@ -11893,7 +12110,11 @@
           "depth": 2,
           "maxChildren": 3
         },
-        "exclusion": null
+        "exclusion": {
+          "nodes": 13,
+          "depth": 4,
+          "maxChildren": 5
+        }
       },
       "sourceEdition": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
@@ -11910,6 +12131,30 @@
           "lfSha256": "50b84e67786db0519ce91567ee585ff91b3aa5380e15e4070bf257fd63b6ce23",
           "role": "primary",
           "anchor": "見火星貴"
+        },
+        {
+          "id": "J2:137",
+          "source": "J2",
+          "startLine": 137,
+          "endLine": 137,
+          "lfSha256": "12d204d9d9d95c34be2f0baa805b2f64a05bf653d3c1c2a56e679351737448b4",
+          "role": "exclusion"
+        },
+        {
+          "id": "J2:139",
+          "source": "J2",
+          "startLine": 139,
+          "endLine": 139,
+          "lfSha256": "37c5dbc823aeca801a913e1658fe5d9ae8561f4ab2bb431c6a555ed793c1a583",
+          "role": "exclusion"
+        },
+        {
+          "id": "J2:127",
+          "source": "J2",
+          "startLine": 127,
+          "endLine": 127,
+          "lfSha256": "30acceab24f97c99f97f81a2adbd2e7100265363cbd12d9541b1fc53b2d936f7",
+          "role": "exclusion"
         }
       ],
       "disputes": [
@@ -11932,7 +12177,7 @@
       "editorialRef": null,
       "enabled": false,
       "sourceSeatGrade": [],
-      "encodingNote": "V2: the L137 counter-verse is no longer an exclusion here; tu_vi-menh-16 is a reported candidate and MX-04 (REPORT_BOTH_WITH_CONFLICT) is restored (Lead ruling 2).",
+      "encodingNote": "V2: Hỏa Tinh, this clause's own trigger, is no longer withheld by the L137 counter-verse; with Hỏa Tinh in Mệnh it is reported both ways with tu_vi-menh-16 (MX-04, Lead ruling 2). The other sát keep the V1 EX-4/EX-2 exclusions, as for tu_vi-menh-21 (CIV2 fix).",
       "reclassificationRef": "CSI-v1-tu_vi-menh-22",
       "aClassification": "SOURCE_DISPUTED",
       "disagreesWithA": false,
@@ -11941,10 +12186,10 @@
           "against": "CSI-v1-tu_vi-menh-19",
           "coMatch": "POSSIBLE",
           "kind": "DIFFERENT_AXIS",
-          "note": "co-match on 24 grid charts"
+          "note": "co-match on 6 grid charts"
         }
       ],
-      "qualifierNote": "malefic NOT_APPLICABLE: Hỏa Tinh is the clause's own favourable trigger (見火星貴); the L137 counter-verse is reported through MX-04, not withheld.",
+      "qualifierNote": "Hỏa Tinh is the clause's own favourable trigger (見火星貴): with Hỏa Tinh in Mệnh the L137 counter-verse is reported through MX-04 (REPORT_BOTH with tu_vi-menh-16), not withheld. Kình, Đà and Linh in Mệnh, and the sát elsewhere in the zone, still withhold it, exactly as for tu_vi-menh-21 (CIV2 fix: the catalog lint requires a malefic exclusion).",
       "witnesses": {
         "positive": [
           {
@@ -11956,16 +12201,32 @@
           {
             "desc": "The Mệnh conditions not met (another host composition, branch or stem)",
             "expected": "NO_MATCH"
+          },
+          {
+            "desc": "Tử Vi with Tham Lang in Mệnh at Mão or Dậu; Hỏa Tinh there; plus Kình Dương in Mệnh",
+            "expected": "EXCLUDED",
+            "via": "EX-4 counter-verse, host sufficient (V2: Hỏa Tinh removed, it is this clause's own trigger, L274 見火星貴)"
+          },
+          {
+            "desc": "Tử Vi with Tham Lang in Mệnh at Mão or Dậu; Hỏa Tinh there; plus Địa Kiếp in a tam hợp or opposite palace of Mệnh",
+            "expected": "UNRESOLVED",
+            "via": "EX-2 zone (Hỏa Tinh omitted: always in Mệnh here)"
           }
         ],
         "gridHint": {
           "grid": "csi-pilot-grid",
           "counts": {
-            "MATCH": 24
+            "UNRESOLVED": 16,
+            "EXCLUDED": 2,
+            "MATCH": 6
           },
-          "unresolvedCodes": {},
+          "unresolvedCodes": {
+            "FORMATION_OR_PLACEHOLDER": 16
+          },
           "examples": {
-            "MATCH": "1984-04-22 h14 g1"
+            "UNRESOLVED": "1984-04-22 h14 g1",
+            "EXCLUDED": "1991-02-01 h8 g-1",
+            "MATCH": "1991-09-08 h0 g1"
           },
           "note": "Engineering search (gridHintDefinition). Worker D must re-derive every expectation; tuples are hints, not golden cases."
         }
@@ -11984,6 +12245,30 @@
             "lfLineSha256": "e04573ba1c6f3fbcc040e3cacfc71276d22577f83e11d0b444369426d3624939",
             "lineChars": 29,
             "role": "primary"
+          },
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/命宮/紫微",
+            "line": 137,
+            "lfLineSha256": "0693697d445a052c962da037b0c729320e53dd72819ec403380bd0bd9d9049eb",
+            "lineChars": 32,
+            "role": "exclusion"
+          },
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/命宮/紫微",
+            "line": 139,
+            "lfLineSha256": "56172ce2c8ce79aae6e7dfb4b8ff964ed6805048cc6565a868d2c8fca2e0df26",
+            "lineChars": 32,
+            "role": "exclusion"
+          },
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/命宮/紫微",
+            "line": 127,
+            "lfLineSha256": "7fbeb5e0cb86001f79b660fe7be0f43897d07563e15d25c3ca3e18dcbc75fcf6",
+            "lineChars": 140,
+            "role": "exclusion"
           }
         ],
         "sourceEdition": {
@@ -12026,7 +12311,80 @@
             }
           ]
         },
-        "exclusion": null,
+        "exclusion": {
+          "op": "or",
+          "items": [
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "menh",
+                  "starId": "kinh_duong"
+                },
+                {
+                  "op": "star_present",
+                  "target": "menh",
+                  "starId": "da_la"
+                },
+                {
+                  "op": "star_present",
+                  "target": "menh",
+                  "starId": "linh_tinh"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "items": [
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "tam_phuong_tu_chinh",
+                      "target": "menh",
+                      "starIds": [
+                        "kinh_duong"
+                      ]
+                    },
+                    {
+                      "op": "tam_phuong_tu_chinh",
+                      "target": "menh",
+                      "starIds": [
+                        "da_la"
+                      ]
+                    },
+                    {
+                      "op": "tam_phuong_tu_chinh",
+                      "target": "menh",
+                      "starIds": [
+                        "linh_tinh"
+                      ]
+                    },
+                    {
+                      "op": "tam_phuong_tu_chinh",
+                      "target": "menh",
+                      "starIds": [
+                        "dia_khong"
+                      ]
+                    },
+                    {
+                      "op": "tam_phuong_tu_chinh",
+                      "target": "menh",
+                      "starIds": [
+                        "dia_kiep"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "unresolved",
+                  "operand": "formation"
+                }
+              ]
+            }
+          ]
+        },
         "qualifiers": {
           "brightness": {
             "status": "NOT_STATED"
@@ -12044,7 +12402,13 @@
             ]
           },
           "malefic": {
-            "status": "NOT_APPLICABLE"
+            "status": "ENCODED",
+            "evidence": [
+              0,
+              1,
+              2,
+              3
+            ]
           }
         },
         "mutualExclusionGroup": "MX-04",
@@ -60858,7 +61222,8 @@
       "palaceName": "Phúc Đức",
       "sourceEntry": {
         "entryStar": "that_sat",
-        "kind": "palace_section"
+        "kind": "palace_section",
+        "source": "J2"
       },
       "pairStars": [
         "that_sat",
@@ -60866,16 +61231,23 @@
       ],
       "scope": {
         "code": "TU_VI_PHUC_DUC_09",
-        "summary": "Phúc Đức holds Tử Vi with Thất Sát",
+        "summary": "Thất Sát with Tử Vi in Phúc Đức",
         "zone": "HOST_PALACE",
         "widerZoneEvaluated": false
       },
       "statement": {
         "valence": "MIXED",
         "timing": "DELAYED",
-        "domain": "WELLBEING",
-        "meaningSummary": "Thất Sát entry: Thất Sát with Tử Vi in Phúc Đức: toil first, ease later; contentment only in the last years."
+        "domain": "FORTUNE"
       },
+      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "encodingStatus": "DETERMINATE",
+      "polarity": "MIXED",
+      "publicationRestriction": null,
+      "claimRef": "CLM-CSI-v1-tu_vi-phuc_duc-09",
+      "origin": "V1_PROMOTED",
+      "v1Ref": "CSI-v1-tu_vi-phuc_duc-09",
+      "classificationReason": null,
       "condition": {
         "op": "and",
         "items": [
@@ -60931,22 +61303,9 @@
             ]
           },
           {
-            "op": "and",
-            "items": [
-              {
-                "op": "star_present",
-                "target": "phuc_duc",
-                "starId": "that_sat"
-              },
-              {
-                "op": "brightness",
-                "target": "phuc_duc",
-                "star": "that_sat",
-                "grades": [
-                  "M"
-                ]
-              }
-            ]
+            "op": "star_present",
+            "target": "phuc_duc",
+            "starId": "hoa_tinh"
           }
         ]
       },
@@ -60974,7 +61333,7 @@
             "evidence": [
               "J2:804"
             ],
-            "rule": "BRANCH"
+            "rule": "SI-1 implied branch"
           }
         ],
         "exclusion": [
@@ -60983,6 +61342,7 @@
             "op": "or",
             "evidence": [
               "J2:790",
+              "J2:813",
               "J2:803"
             ],
             "rule": "EXCLUSION_UNION"
@@ -60993,7 +61353,7 @@
             "evidence": [
               "J2:790"
             ],
-            "rule": "EX-1 Tử Vi tail (加羊陀鈴…; Hỏa not named)"
+            "rule": "CO-1 Tử Vi entry tail (加羊陀鈴…; Hỏa not named)"
           },
           {
             "path": "$.items[0].items[0]",
@@ -61001,7 +61361,7 @@
             "evidence": [
               "J2:790"
             ],
-            "rule": "EX-1 Tử Vi tail (加羊陀鈴…; Hỏa not named)"
+            "rule": "CO-1 Tử Vi entry tail (加羊陀鈴…; Hỏa not named)"
           },
           {
             "path": "$.items[0].items[1]",
@@ -61009,7 +61369,7 @@
             "evidence": [
               "J2:790"
             ],
-            "rule": "EX-1 Tử Vi tail (加羊陀鈴…; Hỏa not named)"
+            "rule": "CO-1 Tử Vi entry tail (加羊陀鈴…; Hỏa not named)"
           },
           {
             "path": "$.items[0].items[2]",
@@ -61017,7 +61377,7 @@
             "evidence": [
               "J2:790"
             ],
-            "rule": "EX-1 Tử Vi tail (加羊陀鈴…; Hỏa not named)"
+            "rule": "CO-1 Tử Vi entry tail (加羊陀鈴…; Hỏa not named)"
           },
           {
             "path": "$.items[0].items[3]",
@@ -61025,7 +61385,7 @@
             "evidence": [
               "J2:790"
             ],
-            "rule": "EX-1 Tử Vi tail (加羊陀鈴…; Hỏa not named)"
+            "rule": "CO-1 Tử Vi entry tail (加羊陀鈴…; Hỏa not named)"
           },
           {
             "path": "$.items[0].items[4]",
@@ -61033,54 +61393,44 @@
             "evidence": [
               "J2:790"
             ],
-            "rule": "EX-1 Tử Vi tail (加羊陀鈴…; Hỏa not named)"
+            "rule": "CO-1 Tử Vi entry tail (加羊陀鈴…; Hỏa not named)"
           },
           {
             "path": "$.items[1]",
-            "op": "and",
-            "evidence": [
-              "J2:803"
-            ],
-            "rule": "AND"
-          },
-          {
-            "path": "$.items[1].items[0]",
             "op": "star_present",
             "evidence": [
+              "J2:813",
               "J2:803"
             ],
-            "rule": "STAR_PRESENT"
-          },
-          {
-            "path": "$.items[1].items[1]",
-            "op": "brightness",
-            "evidence": [
-              "J2:803"
-            ],
-            "rule": "R-GRADE 入廟享福 (undelayed)"
+            "rule": "CO-1 minor clause (火星欠安…); it also covers the Thất Sát clause 陷地加羊… for Hỏa Tinh, the one sát the Tử Vi tail omits"
           }
         ]
       },
+      "blockingFragment": null,
       "exclusionAudit": {
         "fragments": [
           {
             "kind": "EXCLUDE",
-            "rule": "EX-1 Tử Vi tail (加羊陀鈴…; Hỏa not named)",
-            "example": "Kình Dương in the host palace",
+            "rule": "CO-1 Tử Vi entry tail (加羊陀鈴…; Hỏa not named)",
+            "example": "Linh Tinh in Phúc Đức",
             "evidence": [
               "J2:790"
             ]
           },
           {
-            "kind": "UNRESOLVE",
-            "rule": "R-GRADE Thất Sát entry (J2:803)",
-            "example": "Thất Sát in the host palace (its 入廟 clause is undelayed)",
+            "kind": "EXCLUDE",
+            "rule": "CO-1 minor clause (火星欠安…); it also covers the Thất Sát clause 陷地加羊… for Hỏa Tinh, the one sát the Tử Vi tail omits",
+            "example": "Hỏa Tinh in Phúc Đức",
             "evidence": [
+              "J2:813",
               "J2:803"
             ]
           }
-        ],
-        "co1MinorStarClauses": []
+        ]
+      },
+      "unresolvedExposure": {
+        "condition": [],
+        "exclusion": []
       },
       "treeStats": {
         "condition": {
@@ -61089,24 +61439,17 @@
           "maxChildren": 2
         },
         "exclusion": {
-          "nodes": 10,
+          "nodes": 8,
           "depth": 3,
           "maxChildren": 5
         }
       },
-      "qualifierNotes": {
-        "brightness": "EXCLUSION_TRIGGER_KEYED_TO_GRADE (UNRESOLVED when the star is present)",
-        "tu_hoa": "NOT_IN_CLAUSE",
-        "birth_stem": "NOT_IN_CLAUSE",
-        "coHost": "PAIR_SCOPED (Thất Sát + Tử Vi; sub-clause of the Thất Sát entry)",
-        "malefic": "EXCLUSION"
-      },
-      "schoolProfile": "csi-v1-tuhoa-agreement",
-      "sourceProfile": "quanshu-iztro-2f00e2ab",
       "sourceEdition": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "editionId": "iztro-juan2-2f00e2ab0c80"
       },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "schoolProfile": "csi-v1-tuhoa-agreement",
       "evidence": [
         {
           "id": "J2:804",
@@ -61126,6 +61469,14 @@
           "role": "exclusion"
         },
         {
+          "id": "J2:813",
+          "source": "J2",
+          "startLine": 813,
+          "endLine": 813,
+          "lfSha256": "fea103a17301272aae64a4b0a81e407657f74fc5e33efffc75579be9e532943a",
+          "role": "exclusion"
+        },
+        {
           "id": "J2:803",
           "source": "J2",
           "startLine": 803,
@@ -61135,62 +61486,16 @@
         }
       ],
       "disputes": [
-        "DSP-28",
         "DSP-55"
       ],
-      "matrixDisputeRefs": [],
-      "autoConflictDisputes": [],
-      "conflictDisputes": [],
       "mutualExclusionGroup": null,
       "agreementGroup": null,
       "overlaps": [],
       "sensitivity": {
-        "level": "LOW",
+        "level": "MEDIUM",
         "codes": [
           "STATUS"
         ]
-      },
-      "witnesses": {
-        "positive": [
-          {
-            "desc": "Phúc Đức holds Tử Vi with Thất Sát; none of the exclusion triggers present",
-            "expected": "UNRESOLVED"
-          }
-        ],
-        "negative": [
-          {
-            "desc": "Phúc Đức holds Tử Vi with Thất Sát; plus Kình Dương in the host palace",
-            "expected": "EXCLUDED",
-            "via": "EX-1 Tử Vi tail (加羊陀鈴…; Hỏa not named)"
-          },
-          {
-            "desc": "Phúc Đức holds Tử Vi with Thất Sát; plus Thất Sát in the host palace (its 入廟 clause is undelayed); no determinate exclusion trigger",
-            "expected": "UNRESOLVED",
-            "via": "R-GRADE Thất Sát entry (J2:803)"
-          }
-        ],
-        "gridHint": {
-          "counts": {
-            "MATCH": 0,
-            "EXCLUDED": 65,
-            "UNRESOLVED": 129
-          },
-          "unresolvedCodes": {
-            "BRIGHTNESS_UNAPPROVED": 129
-          },
-          "examples": {
-            "EXCLUDED": "1984-02-01 h8 g-1",
-            "UNRESOLVED": "1984-03-01 h22 g-1"
-          },
-          "note": "Engineering search (see gridHintDefinition). Worker D must re-derive every expectation; tuples are hints, not golden cases."
-        }
-      },
-      "impliedBranchLeaf": {
-        "branchIds": [
-          6,
-          12
-        ],
-        "rule": "SI-1: structurally implied by the host composition; never changes a result"
       },
       "unresolvedBehaviour": "FAIL_CLOSED",
       "limitations": [
@@ -61199,21 +61504,6 @@
       ],
       "editorialRef": null,
       "enabled": false,
-      "classification": "OPERAND_BLOCKED",
-      "encodingStatus": "BLOCKED",
-      "classificationReason": {
-        "code": "OPERAND_BLOCKED",
-        "detail": "Every positive is UNRESOLVED on the Thất Sát 入廟 clause under the V1 timing coding. Note that both clauses are favourable and differ only in onset; if Worker B drops the two-way timing coding (DSP-28 alternative), the candidate is evaluable without brightness.",
-        "unblockPath": "Owner approval of a brightness basis, or a DSP-28 ruling that onset differences are not conflicts.",
-        "v1Reason": "BLOCKED_OPERAND_BRIGHTNESS"
-      },
-      "polarity": "MIXED",
-      "publicationRestriction": null,
-      "claimRef": "CLM-CSI-v1-tu_vi-phuc_duc-09",
-      "origin": "V1_EXCLUDED_CARRIED",
-      "v1Ref": "CSI-v1-tu_vi-phuc_duc-09",
-      "reclassificationRef": "CSI-v1-tu_vi-phuc_duc-09",
-      "aClassification": "OPERAND_BLOCKED",
       "sourceSeatGrade": [
         {
           "starId": "that_sat",
@@ -61259,10 +61549,199 @@
           ]
         }
       ],
-      "reEvaluation": {
-        "ruling": "Lead ruling 3 (re-evaluate) against ruling 4 (all 16 brightness candidates stay OPERAND_BLOCKED)",
-        "finding": "Re-read: the only blocker is the DSP-28 two-way timing coding, which treats the co-host entry's undelayed favourable 入廟 clause as running against this delayed favourable clause. Both are favourable and differ only in onset; under Rule E/H that is not a polarity conflict. Dropping the coding for favourable-versus-favourable onset differences would remove the brightness leaf and make the candidate evaluable without brightness.",
-        "decision": "Kept OPERAND_BLOCKED (ruling 4 is explicit). Proposed for a Lead ruling: limit DSP-28 to opposite verdicts; then encode both with the V1 condition and the remaining CO-1 fragments."
+      "onsetNote": "Delayed reading (先勞後逸, contentment only in the last years). The Thất Sát entry undelayed 入廟享福 clause is also favourable and differs only in onset; under the Lead ruling (DSP-55) onset is not an opposition, so the brightness-keyed DSP-28 fragment is dropped. The remaining grade-keyed clause (陷地加羊…) needs a sát, every one of which is excluded determinately, so no brightness operand remains.",
+      "promotedBy": "Lead ruling (CIV2 fix 3, DSP-55)",
+      "reclassificationRef": "CSI-v1-tu_vi-phuc_duc-09",
+      "aClassification": "OPERAND_BLOCKED",
+      "disagreesWithA": false,
+      "witnesses": {
+        "positive": [
+          {
+            "desc": "Thất Sát with Tử Vi in Phúc Đức; none of the exclusion triggers present",
+            "expected": "MATCH"
+          }
+        ],
+        "negative": [
+          {
+            "desc": "The Phúc Đức conditions not met (another host composition, branch or stem)",
+            "expected": "NO_MATCH"
+          },
+          {
+            "desc": "Thất Sát with Tử Vi in Phúc Đức; plus Linh Tinh in Phúc Đức",
+            "expected": "EXCLUDED",
+            "via": "CO-1 Tử Vi entry tail (加羊陀鈴…; Hỏa not named)"
+          },
+          {
+            "desc": "Thất Sát with Tử Vi in Phúc Đức; plus Hỏa Tinh in Phúc Đức",
+            "expected": "EXCLUDED",
+            "via": "CO-1 minor clause (火星欠安…); it also covers the Thất Sát clause 陷地加羊… for Hỏa Tinh, the one sát the Tử Vi tail omits"
+          }
+        ],
+        "gridHint": {
+          "grid": "csi-pilot-grid",
+          "counts": {
+            "EXCLUDED": 77,
+            "MATCH": 117
+          },
+          "unresolvedCodes": {},
+          "examples": {
+            "EXCLUDED": "1984-02-01 h8 g1",
+            "MATCH": "1984-03-01 h22 g1"
+          },
+          "note": "Engineering search (gridHintDefinition). Worker D must re-derive every expectation; tuples are hints, not golden cases."
+        }
+      },
+      "entryDraft": {
+        "entryId": "CSI-v1-tu_vi-phuc_duc-09",
+        "starId": "tu_vi",
+        "palaceRole": "phuc_duc",
+        "scope": "TU_VI_PHUC_DUC_09",
+        "valence": "MIXED",
+        "locators": [
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/福德宮/紫微",
+            "line": 804,
+            "lfLineSha256": "90977e622c0b978ead0c71f27bc18d51cfc5e5dab10ea9716f93714734576d8f",
+            "lineChars": 29,
+            "role": "primary"
+          },
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/福德宮/紫微",
+            "line": 790,
+            "lfLineSha256": "3559ed45c85b463912313f5443524011c5e35b9d4c7371d389f9e7a1ac799a21",
+            "lineChars": 46,
+            "role": "exclusion"
+          },
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/福德宮/火星",
+            "line": 813,
+            "lfLineSha256": "26ca404762ad423cb030aa32591d96face00b57c8291d2b956061df84cb3d321",
+            "lineChars": 17,
+            "role": "exclusion"
+          },
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/福德宮/七殺",
+            "line": 803,
+            "lfLineSha256": "284c7bd712df13f198f1c8f12539447d25703c16192fd50af06581faca335f47",
+            "lineChars": 31,
+            "role": "exclusion"
+          }
+        ],
+        "sourceEdition": {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80"
+        },
+        "sourceProfile": "quanshu-iztro-2f00e2ab",
+        "schoolProfile": "csi-v1-tuhoa-agreement",
+        "confidence": "LOW-MEDIUM",
+        "boardVerdict": "PROVISIONAL_SUPPORTED_WITH_LIMITATIONS",
+        "sensitivity": {
+          "level": "MEDIUM",
+          "codes": [
+            "STATUS"
+          ]
+        },
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "same_palace",
+              "target": "phuc_duc",
+              "starIds": [
+                "tu_vi",
+                "that_sat"
+              ]
+            },
+            {
+              "op": "branch",
+              "target": "phuc_duc",
+              "branchIds": [
+                6,
+                12
+              ]
+            }
+          ]
+        },
+        "exclusion": {
+          "op": "or",
+          "items": [
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "kinh_duong"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "da_la"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "linh_tinh"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "dia_khong"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "dia_kiep"
+                }
+              ]
+            },
+            {
+              "op": "star_present",
+              "target": "phuc_duc",
+              "starId": "hoa_tinh"
+            }
+          ]
+        },
+        "qualifiers": {
+          "brightness": {
+            "status": "NOT_STATED"
+          },
+          "tu_hoa": {
+            "status": "NOT_STATED"
+          },
+          "birth_stem": {
+            "status": "NOT_STATED"
+          },
+          "coHost": {
+            "status": "ENCODED",
+            "evidence": [
+              0
+            ]
+          },
+          "malefic": {
+            "status": "ENCODED",
+            "evidence": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "mutualExclusionGroup": null,
+        "precedence": null,
+        "disputes": [],
+        "editorialRef": null,
+        "unresolvedBehaviour": "FAIL_CLOSED",
+        "rollback": "Set enabled to false or delete the entry; no other entry, claim or module depends on it.",
+        "enabled": false,
+        "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+        "polarity": "MIXED",
+        "publicationRestriction": null,
+        "claimRef": "CLM-CSI-v1-tu_vi-phuc_duc-09"
       }
     },
     {
@@ -69354,9 +69833,19 @@
           "endLine": 237,
           "lfSha256": "97272c0d484337e91dd1e134b3654584be350e3cf6cc11a278f8714de382f27a",
           "role": "condition"
+        },
+        {
+          "id": "J2:245",
+          "source": "J2",
+          "startLine": 245,
+          "endLine": 245,
+          "lfSha256": "078df28dce8850fb31a6fc513797dbd56f3290267d2168429e2acdebebebc84a",
+          "role": "related"
         }
       ],
-      "disputes": [],
+      "disputes": [
+        "DSP-01"
+      ],
       "mutualExclusionGroup": null,
       "agreementGroup": null,
       "overlaps": [],
@@ -69374,6 +69863,9 @@
       "editorialRef": null,
       "enabled": false,
       "sourceSeatGrade": [],
+      "qualifierNotes": {
+        "tu_hoa": "DISPUTED (context only; V1 practice for Thiên Phủ Mệnh): the entry names 權祿 (J2:237 clause 9, J2:245 clause 1) and Thiên Phủ carries Hóa Khoa only in the 全書 Nhâm cell (DSP-01); no Tứ Hóa leaf is encoded."
+      },
       "reclassificationRef": "CSI-v1-thien_phu-menh-12",
       "aClassification": "CONDITIONAL_CANDIDATE",
       "disagreesWithA": false,
@@ -69431,6 +69923,14 @@
             "line": 237,
             "lfLineSha256": "960da7f193eac16d83e74683bebbd4361f79e11e61356b1230f4b4a4858ce32c",
             "lineChars": 174,
+            "role": "related"
+          },
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/命宮/天府",
+            "line": 245,
+            "lfLineSha256": "673ecb1ffe2c06f4503a8df5f38e7d1223e3a17759ac526d6d4a60d0e96a0f92",
+            "lineChars": 32,
             "role": "related"
           }
         ],
@@ -69564,7 +70064,11 @@
             "status": "NOT_STATED"
           },
           "tu_hoa": {
-            "status": "NOT_STATED"
+            "status": "DISPUTED",
+            "evidence": [
+              1,
+              2
+            ]
           },
           "birth_stem": {
             "status": "NOT_STATED"
@@ -69581,7 +70085,16 @@
         },
         "mutualExclusionGroup": null,
         "precedence": null,
-        "disputes": [],
+        "disputes": [
+          {
+            "code": "SCHOOL_VARIANT",
+            "against": null,
+            "evidence": [
+              1,
+              2
+            ]
+          }
+        ],
         "editorialRef": null,
         "unresolvedBehaviour": "FAIL_CLOSED",
         "rollback": "Set enabled to false or delete the entry; no other entry, claim or module depends on it.",
@@ -69724,9 +70237,27 @@
           "lfSha256": "8686cb83ebc1b8949ff6e618f5a5401b3c865e5445635d285a8aeca0a928d105",
           "role": "primary",
           "anchor": "空劫同垣"
+        },
+        {
+          "id": "J2:237",
+          "source": "J2",
+          "startLine": 237,
+          "endLine": 237,
+          "lfSha256": "97272c0d484337e91dd1e134b3654584be350e3cf6cc11a278f8714de382f27a",
+          "role": "related"
+        },
+        {
+          "id": "J2:245",
+          "source": "J2",
+          "startLine": 245,
+          "endLine": 245,
+          "lfSha256": "078df28dce8850fb31a6fc513797dbd56f3290267d2168429e2acdebebebc84a",
+          "role": "related"
         }
       ],
-      "disputes": [],
+      "disputes": [
+        "DSP-01"
+      ],
       "mutualExclusionGroup": null,
       "agreementGroup": null,
       "overlaps": [],
@@ -69744,6 +70275,9 @@
       "editorialRef": null,
       "enabled": false,
       "sourceSeatGrade": [],
+      "qualifierNotes": {
+        "tu_hoa": "DISPUTED (context only; V1 practice for Thiên Phủ Mệnh): the entry names 權祿 (J2:237 clause 9, J2:245 clause 1) and Thiên Phủ carries Hóa Khoa only in the 全書 Nhâm cell (DSP-01); no Tứ Hóa leaf is encoded."
+      },
       "reclassificationRef": "CSI-v1-thien_phu-menh-13",
       "aClassification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
       "disagreesWithA": false,
@@ -69786,6 +70320,22 @@
             "lfLineSha256": "ac6948cdb1b555c81beeaeec24472388d63d30475834e799689615b28f61325b",
             "lineChars": 32,
             "role": "primary"
+          },
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/命宮/天府",
+            "line": 237,
+            "lfLineSha256": "960da7f193eac16d83e74683bebbd4361f79e11e61356b1230f4b4a4858ce32c",
+            "lineChars": 174,
+            "role": "related"
+          },
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/命宮/天府",
+            "line": 245,
+            "lfLineSha256": "673ecb1ffe2c06f4503a8df5f38e7d1223e3a17759ac526d6d4a60d0e96a0f92",
+            "lineChars": 32,
+            "role": "related"
           }
         ],
         "sourceEdition": {
@@ -69833,7 +70383,11 @@
             "status": "NOT_STATED"
           },
           "tu_hoa": {
-            "status": "NOT_STATED"
+            "status": "DISPUTED",
+            "evidence": [
+              1,
+              2
+            ]
           },
           "birth_stem": {
             "status": "NOT_STATED"
@@ -69850,7 +70404,16 @@
         },
         "mutualExclusionGroup": null,
         "precedence": null,
-        "disputes": [],
+        "disputes": [
+          {
+            "code": "SCHOOL_VARIANT",
+            "against": null,
+            "evidence": [
+              1,
+              2
+            ]
+          }
+        ],
         "editorialRef": null,
         "unresolvedBehaviour": "FAIL_CLOSED",
         "rollback": "Set enabled to false or delete the entry; no other entry, claim or module depends on it.",
@@ -102274,7 +102837,8 @@
       "palaceName": "Phúc Đức",
       "sourceEntry": {
         "entryStar": "thien_phu",
-        "kind": "palace_section"
+        "kind": "palace_section",
+        "source": "J2"
       },
       "pairStars": [
         "thien_phu",
@@ -102282,16 +102846,23 @@
       ],
       "scope": {
         "code": "THIEN_PHU_PHUC_DUC_05",
-        "summary": "Phúc Đức at Tí/Ngọ holds Thiên Phủ with Vũ Khúc",
+        "summary": "Thiên Phủ with Vũ Khúc in Phúc Đức",
         "zone": "HOST_PALACE",
         "widerZoneEvaluated": false
       },
       "statement": {
         "valence": "MIXED",
         "timing": "DELAYED",
-        "domain": "WELLBEING",
-        "meaningSummary": "Sub-clause: Thiên Phủ with Vũ Khúc in Phúc Đức: harder in early years, at ease and blessed from middle age on."
+        "domain": "FORTUNE"
       },
+      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "encodingStatus": "DETERMINATE",
+      "polarity": "MIXED",
+      "publicationRestriction": null,
+      "claimRef": "CLM-CSI-v1-thien_phu-phuc_duc-05",
+      "origin": "V1_PROMOTED",
+      "v1Ref": "CSI-v1-thien_phu-phuc_duc-05",
+      "classificationReason": null,
       "condition": {
         "op": "and",
         "items": [
@@ -102375,24 +102946,12 @@
                 "target": "phuc_duc",
                 "star": "van_khuc",
                 "hoa": "hoa_ky"
-              }
-            ]
-          },
-          {
-            "op": "and",
-            "items": [
-              {
-                "op": "star_present",
-                "target": "phuc_duc",
-                "starId": "vu_khuc"
               },
               {
-                "op": "brightness",
+                "op": "tu_hoa",
                 "target": "phuc_duc",
                 "star": "vu_khuc",
-                "grades": [
-                  "M"
-                ]
+                "hoa": "hoa_ky"
               }
             ]
           }
@@ -102422,7 +102981,7 @@
             "evidence": [
               "J2:798"
             ],
-            "rule": "BRANCH"
+            "rule": "SI-1 implied branch"
           }
         ],
         "exclusion": [
@@ -102430,8 +102989,7 @@
             "path": "$",
             "op": "or",
             "evidence": [
-              "J2:798",
-              "J2:794"
+              "J2:798"
             ],
             "rule": "EXCLUSION_UNION"
           },
@@ -102441,7 +102999,7 @@
             "evidence": [
               "J2:798"
             ],
-            "rule": "EX-1 Thiên Phủ tail"
+            "rule": "EX-1 Thiên Phủ tail (加羊陀火…)"
           },
           {
             "path": "$.items[0].items[0]",
@@ -102449,7 +103007,7 @@
             "evidence": [
               "J2:798"
             ],
-            "rule": "EX-1 Thiên Phủ tail"
+            "rule": "EX-1 Thiên Phủ tail (加羊陀火…)"
           },
           {
             "path": "$.items[0].items[1]",
@@ -102457,7 +103015,7 @@
             "evidence": [
               "J2:798"
             ],
-            "rule": "EX-1 Thiên Phủ tail"
+            "rule": "EX-1 Thiên Phủ tail (加羊陀火…)"
           },
           {
             "path": "$.items[0].items[2]",
@@ -102465,7 +103023,7 @@
             "evidence": [
               "J2:798"
             ],
-            "rule": "EX-1 Thiên Phủ tail"
+            "rule": "EX-1 Thiên Phủ tail (加羊陀火…)"
           },
           {
             "path": "$.items[0].items[3]",
@@ -102473,7 +103031,7 @@
             "evidence": [
               "J2:798"
             ],
-            "rule": "EX-1 Thiên Phủ tail"
+            "rule": "EX-1 Thiên Phủ tail (加羊陀火…)"
           },
           {
             "path": "$.items[0].items[4]",
@@ -102481,7 +103039,7 @@
             "evidence": [
               "J2:798"
             ],
-            "rule": "EX-1 Thiên Phủ tail"
+            "rule": "EX-1 Thiên Phủ tail (加羊陀火…)"
           },
           {
             "path": "$.items[0].items[5]",
@@ -102489,7 +103047,7 @@
             "evidence": [
               "J2:798"
             ],
-            "rule": "EX-1 Thiên Phủ tail"
+            "rule": "EX-1 Thiên Phủ tail (加羊陀火…)"
           },
           {
             "path": "$.items[0].items[6]",
@@ -102497,7 +103055,7 @@
             "evidence": [
               "J2:798"
             ],
-            "rule": "EX-1 Thiên Phủ tail"
+            "rule": "EX-1 Thiên Phủ tail (加羊陀火…)"
           },
           {
             "path": "$.items[0].items[7]",
@@ -102505,7 +103063,7 @@
             "evidence": [
               "J2:798"
             ],
-            "rule": "EX-1 Thiên Phủ tail"
+            "rule": "EX-1 Thiên Phủ tail (加羊陀火…)"
           },
           {
             "path": "$.items[1]",
@@ -102513,7 +103071,7 @@
             "evidence": [
               "J2:798"
             ],
-            "rule": "OR"
+            "rule": "EX-1 Thiên Phủ tail (忌 on every carrier that can sit there; V2 adds Vũ Khúc, Nhâm Kỵ, F-1)"
           },
           {
             "path": "$.items[1].items[0]",
@@ -102521,7 +103079,7 @@
             "evidence": [
               "J2:798"
             ],
-            "rule": "TU_HOA"
+            "rule": "EX-1 Thiên Phủ tail (忌 on every carrier that can sit there; V2 adds Vũ Khúc, Nhâm Kỵ, F-1)"
           },
           {
             "path": "$.items[1].items[1]",
@@ -102529,62 +103087,42 @@
             "evidence": [
               "J2:798"
             ],
-            "rule": "TU_HOA"
+            "rule": "EX-1 Thiên Phủ tail (忌 on every carrier that can sit there; V2 adds Vũ Khúc, Nhâm Kỵ, F-1)"
           },
           {
-            "path": "$.items[2]",
-            "op": "and",
+            "path": "$.items[1].items[2]",
+            "op": "tu_hoa",
             "evidence": [
-              "J2:794"
+              "J2:798"
             ],
-            "rule": "AND"
-          },
-          {
-            "path": "$.items[2].items[0]",
-            "op": "star_present",
-            "evidence": [
-              "J2:794"
-            ],
-            "rule": "STAR_PRESENT"
-          },
-          {
-            "path": "$.items[2].items[1]",
-            "op": "brightness",
-            "evidence": [
-              "J2:794"
-            ],
-            "rule": "Vũ Khúc 入廟 clause, undelayed"
+            "rule": "EX-1 Thiên Phủ tail (忌 on every carrier that can sit there; V2 adds Vũ Khúc, Nhâm Kỵ, F-1)"
           }
         ]
       },
+      "blockingFragment": null,
       "exclusionAudit": {
         "fragments": [
           {
             "kind": "EXCLUDE",
-            "rule": "EX-1 Thiên Phủ tail",
-            "example": "Kình Dương in the host palace",
+            "rule": "EX-1 Thiên Phủ tail (加羊陀火…)",
+            "example": "Kình Dương in Phúc Đức",
             "evidence": [
               "J2:798"
             ]
           },
           {
             "kind": "EXCLUDE",
-            "rule": "EX-1 Thiên Phủ tail (忌)",
-            "example": "Văn Xương in the host palace with a Tân birth stem (Văn Xương carries Hóa Kỵ in both registered tables)",
+            "rule": "EX-1 Thiên Phủ tail (忌 on every carrier that can sit there; V2 adds Vũ Khúc, Nhâm Kỵ, F-1)",
+            "example": "Vũ Khúc with Hóa Kỵ (Nhâm) in Phúc Đức",
             "evidence": [
               "J2:798"
             ]
-          },
-          {
-            "kind": "UNRESOLVE",
-            "rule": "CO-1 Vũ Khúc brightness-keyed undelayed clause",
-            "example": "Vũ Khúc in the host palace",
-            "evidence": [
-              "J2:794"
-            ]
           }
-        ],
-        "co1MinorStarClauses": []
+        ]
+      },
+      "unresolvedExposure": {
+        "condition": [],
+        "exclusion": []
       },
       "treeStats": {
         "condition": {
@@ -102593,24 +103131,17 @@
           "maxChildren": 2
         },
         "exclusion": {
-          "nodes": 16,
+          "nodes": 14,
           "depth": 3,
           "maxChildren": 8
         }
       },
-      "qualifierNotes": {
-        "brightness": "EXCLUSION_TRIGGER_KEYED_TO_GRADE (UNRESOLVED when the star is present)",
-        "tu_hoa": "EXCLUSION_LEAF (忌 on every carrier that can sit in the host)",
-        "birth_stem": "NOT_IN_CLAUSE",
-        "coHost": "PAIR_SCOPED (Thiên Phủ + Vũ Khúc; sub-clause of the Thiên Phủ entry)",
-        "malefic": "EXCLUSION"
-      },
-      "schoolProfile": "csi-v1-tuhoa-agreement",
-      "sourceProfile": "quanshu-iztro-2f00e2ab",
       "sourceEdition": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "editionId": "iztro-juan2-2f00e2ab0c80"
       },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "schoolProfile": "csi-v1-tuhoa-agreement",
       "evidence": [
         {
           "id": "J2:798",
@@ -102627,66 +103158,20 @@
           "startLine": 794,
           "endLine": 794,
           "lfSha256": "ed8593eb9230653ff66c9f469fc8887366b1e795a9f30637dec8c841019fac65",
-          "role": "exclusion"
+          "role": "related"
         }
       ],
       "disputes": [
-        "DSP-29",
         "DSP-55"
       ],
-      "matrixDisputeRefs": [],
-      "autoConflictDisputes": [],
-      "conflictDisputes": [],
       "mutualExclusionGroup": null,
       "agreementGroup": null,
       "overlaps": [],
       "sensitivity": {
-        "level": "LOW",
+        "level": "MEDIUM",
         "codes": [
           "STATUS"
         ]
-      },
-      "witnesses": {
-        "positive": [
-          {
-            "desc": "Phúc Đức at Tí/Ngọ holds Thiên Phủ with Vũ Khúc; none of the exclusion triggers present",
-            "expected": "UNRESOLVED"
-          }
-        ],
-        "negative": [
-          {
-            "desc": "Phúc Đức at Tí/Ngọ holds Thiên Phủ with Vũ Khúc; plus Kình Dương in the host palace",
-            "expected": "EXCLUDED",
-            "via": "EX-1 Thiên Phủ tail"
-          },
-          {
-            "desc": "Phúc Đức at Tí/Ngọ holds Thiên Phủ with Vũ Khúc; plus Vũ Khúc in the host palace; no determinate exclusion trigger",
-            "expected": "UNRESOLVED",
-            "via": "CO-1 Vũ Khúc brightness-keyed undelayed clause"
-          }
-        ],
-        "gridHint": {
-          "counts": {
-            "MATCH": 0,
-            "EXCLUDED": 126,
-            "UNRESOLVED": 70
-          },
-          "unresolvedCodes": {
-            "BRIGHTNESS_UNAPPROVED": 70
-          },
-          "examples": {
-            "EXCLUDED": "1984-01-08 h6 g-1",
-            "UNRESOLVED": "1984-01-08 h6 g1"
-          },
-          "note": "Engineering search (see gridHintDefinition). Worker D must re-derive every expectation; tuples are hints, not golden cases."
-        }
-      },
-      "impliedBranchLeaf": {
-        "branchIds": [
-          1,
-          7
-        ],
-        "rule": "SI-1: structurally implied by the host composition; never changes a result"
       },
       "unresolvedBehaviour": "FAIL_CLOSED",
       "limitations": [
@@ -102695,21 +103180,6 @@
       ],
       "editorialRef": null,
       "enabled": false,
-      "classification": "OPERAND_BLOCKED",
-      "encodingStatus": "BLOCKED",
-      "classificationReason": {
-        "code": "OPERAND_BLOCKED",
-        "detail": "Every positive is UNRESOLVED on the Vũ Khúc 入廟 clause (timing coding). As for tu_vi-phuc_duc-09, both clauses are favourable and differ in onset only.",
-        "unblockPath": "Owner approval of a brightness basis, or a DSP-28 ruling.",
-        "v1Reason": "BLOCKED_OPERAND_BRIGHTNESS"
-      },
-      "polarity": "MIXED",
-      "publicationRestriction": null,
-      "claimRef": "CLM-CSI-v1-thien_phu-phuc_duc-05",
-      "origin": "V1_EXCLUDED_CARRIED",
-      "v1Ref": "CSI-v1-thien_phu-phuc_duc-05",
-      "reclassificationRef": "CSI-v1-thien_phu-phuc_duc-05",
-      "aClassification": "OPERAND_BLOCKED",
       "sourceSeatGrade": [
         {
           "starId": "vu_khuc",
@@ -102755,10 +103225,209 @@
           ]
         }
       ],
-      "reEvaluation": {
-        "ruling": "Lead ruling 3 (re-evaluate) against ruling 4 (all 16 brightness candidates stay OPERAND_BLOCKED)",
-        "finding": "Re-read: the only blocker is the DSP-28 two-way timing coding, which treats the co-host entry's undelayed favourable 入廟 clause as running against this delayed favourable clause. Both are favourable and differ only in onset; under Rule E/H that is not a polarity conflict. Dropping the coding for favourable-versus-favourable onset differences would remove the brightness leaf and make the candidate evaluable without brightness.",
-        "decision": "Kept OPERAND_BLOCKED (ruling 4 is explicit). Proposed for a Lead ruling: limit DSP-28 to opposite verdicts; then encode both with the V1 condition and the remaining CO-1 fragments."
+      "onsetNote": "Delayed reading (harder in early years, at ease from middle age). The Vũ Khúc entry undelayed 入廟安然… clause is also favourable and differs only in onset; under the Lead ruling (DSP-55) the brightness-keyed DSP-28 fragment is dropped and no brightness operand remains (the Vũ Khúc opening 勞心費力 is solo-scoped; 加羊陀 and 見火鈴 are covered by the Thiên Phủ tail). V2 also adds the missing Vũ Khúc Hóa Kỵ carrier (F-1).",
+      "promotedBy": "Lead ruling (CIV2 fix 3, DSP-55)",
+      "reclassificationRef": "CSI-v1-thien_phu-phuc_duc-05",
+      "aClassification": "OPERAND_BLOCKED",
+      "disagreesWithA": false,
+      "witnesses": {
+        "positive": [
+          {
+            "desc": "Thiên Phủ with Vũ Khúc in Phúc Đức; none of the exclusion triggers present",
+            "expected": "MATCH"
+          }
+        ],
+        "negative": [
+          {
+            "desc": "The Phúc Đức conditions not met (another host composition, branch or stem)",
+            "expected": "NO_MATCH"
+          },
+          {
+            "desc": "Thiên Phủ with Vũ Khúc in Phúc Đức; plus Kình Dương in Phúc Đức",
+            "expected": "EXCLUDED",
+            "via": "EX-1 Thiên Phủ tail (加羊陀火…)"
+          },
+          {
+            "desc": "Thiên Phủ with Vũ Khúc in Phúc Đức; plus Vũ Khúc with Hóa Kỵ (Nhâm) in Phúc Đức",
+            "expected": "EXCLUDED",
+            "via": "EX-1 Thiên Phủ tail (忌 on every carrier that can sit there; V2 adds Vũ Khúc, Nhâm Kỵ, F-1)"
+          }
+        ],
+        "gridHint": {
+          "grid": "csi-pilot-grid",
+          "counts": {
+            "MATCH": 70,
+            "EXCLUDED": 126
+          },
+          "unresolvedCodes": {},
+          "examples": {
+            "MATCH": "1984-01-08 h6 g1",
+            "EXCLUDED": "1984-01-08 h6 g-1"
+          },
+          "note": "Engineering search (gridHintDefinition). Worker D must re-derive every expectation; tuples are hints, not golden cases."
+        }
+      },
+      "entryDraft": {
+        "entryId": "CSI-v1-thien_phu-phuc_duc-05",
+        "starId": "thien_phu",
+        "palaceRole": "phuc_duc",
+        "scope": "THIEN_PHU_PHUC_DUC_05",
+        "valence": "MIXED",
+        "locators": [
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/福德宮/天府",
+            "line": 798,
+            "lfLineSha256": "f530bb9b0ed8e265cc81321b0e742c851e2669e1b3f71aa2e009db9454ec0cd3",
+            "lineChars": 51,
+            "role": "primary"
+          }
+        ],
+        "sourceEdition": {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80"
+        },
+        "sourceProfile": "quanshu-iztro-2f00e2ab",
+        "schoolProfile": "csi-v1-tuhoa-agreement",
+        "confidence": "LOW-MEDIUM",
+        "boardVerdict": "PROVISIONAL_SUPPORTED_WITH_LIMITATIONS",
+        "sensitivity": {
+          "level": "MEDIUM",
+          "codes": [
+            "STATUS"
+          ]
+        },
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "same_palace",
+              "target": "phuc_duc",
+              "starIds": [
+                "thien_phu",
+                "vu_khuc"
+              ]
+            },
+            {
+              "op": "branch",
+              "target": "phuc_duc",
+              "branchIds": [
+                1,
+                7
+              ]
+            }
+          ]
+        },
+        "exclusion": {
+          "op": "or",
+          "items": [
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "kinh_duong"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "da_la"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "hoa_tinh"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "linh_tinh"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "dia_khong"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "dia_kiep"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "dai_hao"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "tieu_hao"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "tu_hoa",
+                  "target": "phuc_duc",
+                  "star": "van_xuong",
+                  "hoa": "hoa_ky"
+                },
+                {
+                  "op": "tu_hoa",
+                  "target": "phuc_duc",
+                  "star": "van_khuc",
+                  "hoa": "hoa_ky"
+                },
+                {
+                  "op": "tu_hoa",
+                  "target": "phuc_duc",
+                  "star": "vu_khuc",
+                  "hoa": "hoa_ky"
+                }
+              ]
+            }
+          ]
+        },
+        "qualifiers": {
+          "brightness": {
+            "status": "NOT_STATED"
+          },
+          "tu_hoa": {
+            "status": "ENCODED",
+            "evidence": [
+              0
+            ]
+          },
+          "birth_stem": {
+            "status": "NOT_STATED"
+          },
+          "coHost": {
+            "status": "ENCODED",
+            "evidence": [
+              0
+            ]
+          },
+          "malefic": {
+            "status": "ENCODED",
+            "evidence": [
+              0
+            ]
+          }
+        },
+        "mutualExclusionGroup": null,
+        "precedence": null,
+        "disputes": [],
+        "editorialRef": null,
+        "unresolvedBehaviour": "FAIL_CLOSED",
+        "rollback": "Set enabled to false or delete the entry; no other entry, claim or module depends on it.",
+        "enabled": false,
+        "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+        "polarity": "MIXED",
+        "publicationRestriction": null,
+        "claimRef": "CLM-CSI-v1-thien_phu-phuc_duc-05"
       }
     },
     {
@@ -114068,7 +114737,7 @@
         "domain": "SEAT_GRADE",
         "meaningSummary": "J3 verse: for a Đinh-born native with Thiên Đồng in Mệnh at Tuất, the reversed seat turns good (丁人命遇…)."
       },
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "encodingStatus": "DETERMINATE",
       "polarity": "TRADITIONAL_FAVOURABLE",
       "publicationRestriction": null,
@@ -114168,10 +114837,27 @@
           "lfSha256": "e506fb4343b1dd2bbf6b10f458117e551f39967de76dcce6b9d2ec8ea48673e4",
           "role": "primary",
           "anchor": "反為佳"
+        },
+        {
+          "id": "J2:201",
+          "source": "J2",
+          "startLine": 201,
+          "endLine": 201,
+          "lfSha256": "29c628179ae7216bfc596b60c982110357699e60973cd6519206e5ea11d3abae",
+          "role": "related"
+        },
+        {
+          "id": "J2:211",
+          "source": "J2",
+          "startLine": 211,
+          "endLine": 211,
+          "lfSha256": "9f931544f17566fbdba60664cf1d8e650654cd729aa73ec469726184596c4658",
+          "role": "related"
         }
       ],
       "disputes": [
-        "DSP-43"
+        "DSP-43",
+        "DSP-57"
       ],
       "mutualExclusionGroup": "MX-20",
       "agreementGroup": null,
@@ -114191,6 +114877,7 @@
       "editorialRef": null,
       "enabled": false,
       "sourceSeatGrade": [],
+      "crossTextNote": "Lead ruling (CIV2 fix 1): the J2 counter-conditions for Thiên Đồng in Mệnh (L201 clause 12: Kình, Đà, Hỏa, Linh, Hóa Kỵ clashing; L211 clause 1: the idle seat 落閑宮) are not imported as exclusions into this J3 claim (Rule C: J3 states none). The readings coexist across texts, so the candidate is SOURCE_DISPUTED with the cross-text dispute DSP-57 naming the J2 clauses. The malefic qualifier stays NOT_STATED, because J3 states none.",
       "witnesses": {
         "positive": [
           {
@@ -114235,6 +114922,22 @@
             "lfLineSha256": "bc1828004d71ba4bde54364c807705d2d66466666022da1f282bb9ba3c7fb299",
             "lineChars": 14,
             "role": "primary"
+          },
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/命宮/天同",
+            "line": 201,
+            "lfLineSha256": "ae2874da0d5f7498c26a8bc7b714f60ba4c82b1dac72fb4547c9a92073d1bc22",
+            "lineChars": 128,
+            "role": "related"
+          },
+          {
+            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "entry": "juan2/命宮/天同",
+            "line": 211,
+            "lfLineSha256": "42c284d6b8a1e86888b027697dc90a7095803f5e406f6bde0a8f605ea0da3d43",
+            "lineChars": 32,
+            "role": "related"
           }
         ],
         "sourceEdition": {
@@ -114244,7 +114947,7 @@
         "sourceProfile": "quanshu-iztro-juan3-2f00e2ab",
         "schoolProfile": "csi-v1-tuhoa-agreement",
         "confidence": "LOW",
-        "boardVerdict": "PROVISIONAL_SUPPORTED_WITH_LIMITATIONS",
+        "boardVerdict": "CONTESTED",
         "sensitivity": {
           "level": "MEDIUM",
           "codes": [
@@ -114297,12 +115000,21 @@
         },
         "mutualExclusionGroup": "MX-20",
         "precedence": null,
-        "disputes": [],
+        "disputes": [
+          {
+            "code": "SOURCE_CONFLICT",
+            "against": null,
+            "evidence": [
+              1,
+              2
+            ]
+          }
+        ],
         "editorialRef": null,
         "unresolvedBehaviour": "FAIL_CLOSED",
         "rollback": "Set enabled to false or delete the entry; no other entry, claim or module depends on it.",
         "enabled": false,
-        "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+        "classification": "SOURCE_DISPUTED",
         "polarity": "TRADITIONAL_FAVOURABLE",
         "publicationRestriction": null,
         "claimRef": "CLM-CSI-v2-thien_dong-menh-29"
@@ -137842,7 +138554,9 @@
           "role": "exclusion"
         }
       ],
-      "disputes": [],
+      "disputes": [
+        "DSP-48"
+      ],
       "mutualExclusionGroup": null,
       "agreementGroup": null,
       "overlaps": [],
@@ -137860,6 +138574,9 @@
       "editorialRef": null,
       "enabled": false,
       "sourceSeatGrade": [],
+      "qualifierNotes": {
+        "tu_hoa": "DISPUTED (context only; V1 practice): the Thiên Đồng entry names 科權祿 (J2:743 clause 3) in a run-together clause (CSI-D-055, DSP-48); no Tứ Hóa leaf is encoded."
+      },
       "witnesses": {
         "positive": [
           {
@@ -138137,7 +138854,10 @@
             ]
           },
           "tu_hoa": {
-            "status": "NOT_STATED"
+            "status": "DISPUTED",
+            "evidence": [
+              1
+            ]
           },
           "birth_stem": {
             "status": "NOT_STATED"
@@ -138161,7 +138881,15 @@
         },
         "mutualExclusionGroup": null,
         "precedence": null,
-        "disputes": [],
+        "disputes": [
+          {
+            "code": "READING_DISPUTE",
+            "against": null,
+            "evidence": [
+              1
+            ]
+          }
+        ],
         "editorialRef": null,
         "unresolvedBehaviour": "FAIL_CLOSED",
         "rollback": "Set enabled to false or delete the entry; no other entry, claim or module depends on it.",
@@ -148488,7 +149216,7 @@
       "palaceRole": "menh",
       "pairStars": null,
       "v1Classification": null,
-      "v2Classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "v2Classification": "SOURCE_DISPUTED",
       "sourceRef": [
         {
           "source": "J3",
@@ -148522,7 +149250,8 @@
         "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
       },
       "disputes": [
-        "DSP-43"
+        "DSP-43",
+        "DSP-57"
       ],
       "notes": null,
       "publicationRestrictionSuggested": null
@@ -150874,7 +151603,9 @@
         "registered": true,
         "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
       },
-      "disputes": [],
+      "disputes": [
+        "DSP-48"
+      ],
       "notes": null,
       "publicationRestrictionSuggested": null
     },
@@ -154195,7 +154926,8 @@
         }
       ],
       "affects": [
-        "CSI-v2-thien_dong-quan_loc-03"
+        "CSI-v2-thien_dong-quan_loc-03",
+        "CSI-v2-thien_dong-quan_loc-07"
       ],
       "origin": "V2",
       "matrixDisputeRefs": [
@@ -154412,15 +155144,21 @@
       "id": "DSP-55",
       "kind": "CODING",
       "state": "OPEN",
-      "topic": "DSP-28 two-way timing coding: a delayed favourable verdict and an undelayed favourable one are coded as running against each other. Re-evaluated for tu_vi-phuc_duc-09 and thien_phu-phuc_duc-05 (Lead ruling 3).",
-      "chosenForm": "Kept (Lead ruling 4 keeps every brightness candidate blocked). Proposal: limit DSP-28 to opposite verdicts; both would then be evaluable without brightness.",
-      "alternative": "Drop the coding for favourable-versus-favourable onset.",
+      "topic": "DSP-28 two-way timing coding: a delayed favourable verdict and an undelayed favourable one were coded as running against each other, which made a brightness-keyed 入廟 clause block tu_vi-phuc_duc-09 and thien_phu-phuc_duc-05.",
+      "chosenForm": "Lead ruling (CIV2 fix 3): both clauses are favourable and differ only in onset, which is not an opposition, so the coding is dropped for these two. Re-evaluated: no brightness dependency remains (the only other grade-keyed clause, 陷地加羊… in the Thất Sát entry, needs a sát that is excluded determinately), so both are encoded (ELIGIBLE, with an onsetNote). DSP-28 still applies to opposite verdicts and to the other V1 timing codings.",
+      "alternative": "Keep the two-way coding (both OPERAND_BLOCKED, the V1 and Worker A classification).",
       "evidence": [
         {
           "source": "J2",
           "startLine": 804,
           "endLine": 804,
           "lfSha256": "9a868025c39b509e2fed163a4a54b209e61a892c1e0f7e7bb16766713e7a3e28"
+        },
+        {
+          "source": "J2",
+          "startLine": 803,
+          "endLine": 803,
+          "lfSha256": "9ed413986d389288dda3e2508ef7a2598285290532e24109f23cd51f610fce75"
         },
         {
           "source": "J2",
@@ -154438,6 +155176,38 @@
       "affects": [
         "CSI-v1-tu_vi-phuc_duc-09",
         "CSI-v1-thien_phu-phuc_duc-05"
+      ],
+      "origin": "V2"
+    },
+    {
+      "id": "DSP-57",
+      "kind": "CROSS_TEXT_COUNTER_CONDITION",
+      "state": "OPEN",
+      "topic": "J3 L305 (Đinh-born, Thiên Đồng in Mệnh at Tuất: the reversed seat turns good) states no counter-condition, while J2 states malefic and seat-grade counter-conditions for the same star in the same palace: L201 clause 12 (with Kình, Đà, Hỏa, Linh or Hóa Kỵ clashing or combining) and L211 clause 1 (in an idle seat, 落閑宮).",
+      "chosenForm": "Lead ruling (CIV2 fix 1): the J2 clauses are not imported as exclusions into the J3 claim (Rule C); the readings coexist across texts and are reported together: the candidate is SOURCE_DISPUTED, and its entry declares a SOURCE_CONFLICT dispute citing the J2 lines. The malefic qualifier stays NOT_STATED (J3 states none).",
+      "alternative": "Import the J2 counter-verses as exclusions (rejected: a counter-condition the J3 source does not state).",
+      "evidence": [
+        {
+          "source": "J3",
+          "startLine": 305,
+          "endLine": 305,
+          "lfSha256": "e506fb4343b1dd2bbf6b10f458117e551f39967de76dcce6b9d2ec8ea48673e4"
+        },
+        {
+          "source": "J2",
+          "startLine": 201,
+          "endLine": 201,
+          "lfSha256": "29c628179ae7216bfc596b60c982110357699e60973cd6519206e5ea11d3abae"
+        },
+        {
+          "source": "J2",
+          "startLine": 211,
+          "endLine": 211,
+          "lfSha256": "9f931544f17566fbdba60664cf1d8e650654cd729aa73ec469726184596c4658"
+        }
+      ],
+      "affects": [
+        "CSI-v2-thien_dong-menh-29"
       ],
       "origin": "V2"
     },
