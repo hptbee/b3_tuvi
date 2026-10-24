@@ -36,7 +36,8 @@ function scratch(t) {
 /** A completed report from the bundle's template (all PASS, approved) with optional edits. */
 function completed(bundle, edit) {
     const report = structuredClone(bundle.reportTemplate);
-    Object.assign(report, { profileId: FIXTURE_PROFILE.profileId, model: FIXTURE_PROFILE.model, reviewedAt: '2026-09-01T00:00:00Z', decision: 'approved', summary: 'TEST FIXTURE: synthetic review, not a real review.' });
+    Object.assign(report, { profileId: FIXTURE_PROFILE.profileId, model: FIXTURE_PROFILE.model, reviewedAt: '2026-09-01T00:00:00Z', decision: 'approved', summary: 'TEST FIXTURE: synthetic review, not a real review.',
+        provenanceEvidence: 'TEST FIXTURE: no real session; a real report names its session or transcript and API request id.' });
     for (const key of DIMENSIONS) report.dimensions[key] = { verdict: 'PASS', findings: [] };
     if (edit) edit(report);
     return report;
@@ -139,8 +140,11 @@ test('record: validates against the current digest and profile, copies the repor
     const item = artifact.stars.find((s) => s.starId === 'tu_vi');
     assert.deepEqual(item.provenance, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI });
     assert.deepEqual(artifact.stars.filter((s) => s.publication === 'released').map((s) => s.starId), ['tu_vi']);
+    const warning = new RegExp(`WARNING star-library-v2\\.tu_vi is RELEASED \\(public\\) on the AI approval of profile fixture-ai-reviewer \\(model fixture-model-1\\), report ${bundle.reportPath.replace(/[./]/g, '\\$&')}`);
+    assert.match(out.stderr, warning, '--write warns about every released record');
     out = build('--check');
     assert.equal(out.status, 0, out.stderr);
+    assert.match(out.stderr, warning, '--check warns too, without failing');
     assert(exists(bundle.reportPath));
     // The CLI entry point (STAR_RELEASE_ROOT), for the same report: already recorded.
     out = spawnSync(process.execPath, [path.join(ROOT, 'scripts/release/record-ai-review.mjs'), '--library', 'main', file], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
@@ -167,6 +171,9 @@ test('record: refuses every invalid report and writes nothing', (t) => {
     refuse('approved with a failed dimension', (r) => { r.dimensions.source_fidelity = { verdict: 'FAIL', findings: [{ severity: 'HIGH', text: 'x' }] }; }, /AI_DIMENSION_FAILED/);
     refuse('future review time', (r) => { r.reviewedAt = '2026-12-01T00:00:00Z'; }, /AI_TIMESTAMP_IN_FUTURE/);
     refuse('before the profile was added', (r) => { r.reviewedAt = '2025-06-01T00:00:00Z'; }, /AI_TIMESTAMP_BEFORE_PROFILE/);
+    refuse('approval without provenance evidence', (r) => { delete r.provenanceEvidence; }, /AI_PROVENANCE_EVIDENCE_MISSING/);
+    refuse('approval with blank provenance evidence', (r) => { r.provenanceEvidence = ' '; }, /AI_PROVENANCE_EVIDENCE_MISSING/);
+    refuse('non-string provenance evidence', (r) => { r.provenanceEvidence = 7; }, /AI_REPORT_MALFORMED/);
     refuse('another library', (r) => { r.libraryId = 'supporting-stars-v1'; }, /libraryId is not star-library-v2/);
     refuse('a main report recorded as supporting', undefined, /libraryId is not supporting-stars-v1/, { library: 'supporting' });
     refuse('not JSON', null, /AI_REPORT_MALFORMED/);
@@ -195,6 +202,17 @@ test('record: refuses every invalid report and writes nothing', (t) => {
     assert.deepEqual(fs.readdirSync(outside), []);
     assert.equal(read(PATHS.aiLedger), ledgerText);
     fs.unlinkSync(path.join(tmp, 'docs/knowledge/releases/star-library-v2/ai-reviews'));
+    // A ledger reached through a symlinked directory is refused (read as missing), and nothing is written.
+    const libDir = path.join(tmp, 'docs/knowledge/releases/star-library-v2');
+    const moved = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-ai-ledger-moved-'));
+    t.after(() => fs.rmSync(moved, { recursive: true, force: true }));
+    fs.cpSync(libDir, moved, { recursive: true });
+    fs.rmSync(libDir, { recursive: true, force: true });
+    fs.symlinkSync(moved, libDir, process.platform === 'win32' ? 'junction' : 'dir');
+    assert.throws(() => runRecord(['--library', 'main', good], { root: tmp, now: NOW }), /AI ledger refused/);
+    assert.equal(lf(fs.readFileSync(path.join(moved, 'ai-release-ledger.json'), 'utf8')), ledgerText, 'the symlink target is untouched');
+    fs.unlinkSync(libDir);
+    fs.cpSync(moved, libDir, { recursive: true });
     // A valid rejection is recorded (and withholds).
     const rejection = writeReport(tmp, 'rejection.json', completed(bundle, (r) => { r.decision = 'rejected'; r.dimensions.polarity_preservation = { verdict: 'FAIL', findings: [{ severity: 'HIGH', text: 'Softened unfavourable reading.' }] }; }));
     assert.equal(runRecord(['--library', 'main', rejection], { root: tmp, now: NOW }).status, 'recorded');

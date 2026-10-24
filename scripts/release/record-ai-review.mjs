@@ -6,8 +6,13 @@
 // (LF text) to docs/knowledge/releases/<libraryId>/ai-reviews/<starId>-<digest12>.json and appends the decision to that
 // library's ai-release-ledger.json. It refuses (exit 1, nothing written) on any problem. It never rewrites or removes an
 // existing report or decision: recording the same report again is a no-op, a different report for the same digest is
-// refused. It never touches a status, a human reviewer, a profile or a legacy ledger, and cannot tell which model really
-// wrote the report: that rests on the reviewed pull request. STAR_RELEASE_ROOT points it at another checkout (tests).
+// refused. It never touches a status, a human reviewer, a profile or a legacy ledger. An approval must carry a
+// non-empty `provenanceEvidence` (session or transcript reference, API request id).
+// MODEL PROVENANCE IS NOT VERIFIABLE FROM THE REPOSITORY: the report is plain JSON that anyone can write, and
+// `provenanceEvidence`, `profileId` and `model` are claims, not proof. Merging the pull request that carries the report
+// is an act of trust by the owner, who must check the evidence in the pull request (RELEASE_GOVERNANCE_V2.md section 7).
+// The ledger, its directory and the ai-reviews/ directory are refused when reached through a symlink.
+// STAR_RELEASE_ROOT points it at another checkout (tests).
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -74,7 +79,11 @@ export function recordReview(library, reportFile, { root = REPO_ROOT, now = Date
     const ledger = parseStrictJson(inputs.aiLedger);
     const entry = ledger.entries.find((e) => e.starId === report.starId);
     const target = path.join(root, decision.reportPath);
+    const ledgerFile = path.join(root, library.paths.aiLedger);
     checkInside(root, path.dirname(target));
+    checkInside(root, ledgerFile);
+    const ledgerStat = statIfPresent(ledgerFile);
+    if (!ledgerStat || !ledgerStat.isFile() || ledgerStat.isSymbolicLink() || ledgerStat.nlink !== 1) throw new Error('Refusing a non-regular AI ledger file');
     const existing = statIfPresent(target);
     const recorded = entry.aiVerification.find((d) => d?.reportPath === decision.reportPath);
     if (existing) {
@@ -92,7 +101,8 @@ export function recordReview(library, reportFile, { root = REPO_ROOT, now = Date
     fs.mkdirSync(path.dirname(target), { recursive: true });
     checkInside(root, path.dirname(target));
     if (!existing) fs.writeFileSync(target, text, { encoding: 'utf8', flag: 'wx' });
-    fs.writeFileSync(path.join(root, library.paths.aiLedger), serialize(ledger));
+    checkInside(root, ledgerFile);
+    fs.writeFileSync(ledgerFile, serialize(ledger));
     return { status: 'recorded', reportPath: decision.reportPath, starId: report.starId };
 }
 

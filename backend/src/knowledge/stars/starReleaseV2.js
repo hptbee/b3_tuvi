@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import { getStarById } from '../../engine/starCatalog.js';
 import {
-    CONTENT_VERSION, RELEASE_POLICY, STAR_IDS, STAR_LIBRARY_V2_ID, STAR_RELEASE_SCHEMA, canonicalJson, contentDigestOf, isPublicProvenance, publicContentProblems
+    CONTENT_VERSION, RELEASE_ARTIFACT_KEYS, RELEASE_POLICY, STAR_IDS, STAR_LIBRARY_V2_ID, STAR_RELEASE_SCHEMA, canonicalJson, contentDigestOf, isPublicProvenance, publicContentProblems
 } from './starContent.js';
 
 export const STAR_ENTRY_SCHEMA = 'b3.public-star-knowledge/1';
@@ -48,7 +48,7 @@ function identity(starId) {
  * Returns frozen envelopes: entry(starId) → envelope | null (unknown id), index() → index envelope.
  */
 export function createStarReleaseRuntime(artifact) {
-    const valid = isObject(artifact) && artifact.schema === STAR_RELEASE_SCHEMA && artifact.policy === RELEASE_POLICY && artifact.libraryId === STAR_LIBRARY_V2_ID
+    const valid = exactKeys(artifact, RELEASE_ARTIFACT_KEYS) && artifact.schema === STAR_RELEASE_SCHEMA && artifact.policy === RELEASE_POLICY && artifact.libraryId === STAR_LIBRARY_V2_ID
         && artifact.contentVersion === CONTENT_VERSION && Array.isArray(artifact.stars);
     const items = new Map();
     if (valid) {

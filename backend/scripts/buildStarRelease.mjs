@@ -65,7 +65,25 @@ export const LIBRARIES = Object.freeze({
 });
 
 const lf = (value) => value.replace(/\r\n/g, '\n');
-const readText = (root, rel) => { const file = path.join(root, rel); return fs.existsSync(file) ? lf(fs.readFileSync(file, 'utf8')) : null; };
+/** True when any path component below `root` up to and including `rel` is a symbolic link (or junction). */
+export function symlinkedUnder(root, rel) {
+    let current = path.resolve(root);
+    for (const part of rel.split(/[\\/]/).filter(Boolean)) {
+        current = path.join(current, part);
+        let stat;
+        try { stat = fs.lstatSync(current); } catch { return false; }
+        if (stat.isSymbolicLink()) return true;
+    }
+    return false;
+}
+// Governance inputs are read only as regular files reached without a symlink below the root; anything else is
+// refused (read as missing, so the library fails closed) and reported by --write and --check.
+const readText = (root, rel) => {
+    if (symlinkedUnder(root, rel)) return null;
+    const file = path.join(root, rel);
+    try { if (!fs.lstatSync(file).isFile()) return null; } catch { return null; }
+    return lf(fs.readFileSync(file, 'utf8'));
+};
 export const serialize = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
 /**
@@ -75,6 +93,7 @@ export const serialize = (value) => `${JSON.stringify(value, null, 2)}\n`;
  */
 export function readReports(library, root = REPO_ROOT) {
     const dir = path.join(root, library.reviewsDir);
+    if (symlinkedUnder(root, library.reviewsDir)) return {};
     let stat;
     try { stat = fs.lstatSync(dir); } catch { return {}; }
     if (!stat.isDirectory() || stat.isSymbolicLink()) return {};
@@ -266,6 +285,25 @@ export function legacyLedgerProblems(library, ledgerText) {
     return checked.reason ? [`${library.paths.ledger} fails validation (${checked.reason})`] : [];
 }
 
+/** Governance input paths of a library reached through a symlink below the root (each is a --write / --check failure). */
+export function symlinkedInputs(library, root = REPO_ROOT) {
+    return [...new Set([...Object.values(library.paths), library.reviewsDir])].filter((rel) => symlinkedUnder(root, rel)).map((rel) => `${rel}: reached through a symbolic link (refused)`);
+}
+
+/**
+ * One prominent warning per RELEASED record, naming the AI profile, model and report of the decision that released it.
+ * Release is automatic (OD-REL-02): the reviewed pull request is the only human check, so the warning is never silent.
+ */
+export function releaseWarnings(library, texts, evaluation) {
+    let entries = new Map();
+    try { entries = new Map(parseStrictJson(texts.aiLedger).entries.map((e) => [e.starId, e])); } catch { /* no release without a valid ledger */ }
+    return evaluation.records.filter((r) => r.eligible).map((r) => {
+        const d = entries.get(r.starId)?.aiVerification?.at(-1) ?? {};
+        return `WARNING ${library.libraryId}.${r.starId} is RELEASED (public) on the AI approval of profile ${d.profileId} (model ${d.model}), report ${d.reportPath}. `
+            + 'Merging publishes it: confirm the report, its provenanceEvidence and the owner branch ruleset (RELEASE_GOVERNANCE_V2.md section 7).';
+    });
+}
+
 /** True when the root carries no file of this library at all (no packet, ledger, AI ledger or artifact). */
 export const libraryAbsent = (library, root = REPO_ROOT) => ['packet', 'ledger', 'aiLedger', 'artifact'].every((key) => readText(root, library.paths[key]) === null);
 
@@ -297,7 +335,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
             console.log(`${record.starId.padEnd(12)} ${state}  (internal rights: ${record.rightsStatus})`);
         }
     }
-    const future = [...new Set(builds.flatMap(({ texts }) => futureTimestamps(texts, now)))];
+    const future = [...new Set(builds.flatMap(({ texts }) => futureTimestamps(texts, now))), ...libraries.flatMap((library) => symlinkedInputs(library))];
+    const warnings = builds.flatMap(({ library, texts, evaluation }) => releaseWarnings(library, texts, evaluation));
+    if (args.includes('--write') || args.includes('--check')) for (const line of warnings) console.warn(`\n${'!'.repeat(12)} ${line}\n`);
     if (args.includes('--write')) {
         if (future.length) { for (const item of future) console.error(`FAIL ${item}`); process.exit(1); }
         for (const { library, artifact } of builds) {

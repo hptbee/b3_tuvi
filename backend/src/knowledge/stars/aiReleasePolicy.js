@@ -13,7 +13,9 @@
  *      bootstrap owner or an authorized human product owner no later than the decision; it names the profile's exact
  *      model and rubric, is bound to the current contentDigest, carries a valid UTC timestamp (not in the future, later
  *      than every earlier decision), references a committed report whose LF sha256 matches and whose fields equal the
- *      decision, and every rubric dimension is PASS or NOT_APPLICABLE with no HIGH or MEDIUM finding left under it.
+ *      decision, and every rubric dimension is PASS or NOT_APPLICABLE with no HIGH or MEDIUM finding left under it. An
+ *      approval's report names its review session (`provenanceEvidence`, a claim the owner checks in the pull request)
+ *      and no earlier decision of the list reviewed the same digest or report path (one review per digest).
  * Separate statuses (spec section 4): `sourceAuthentication` and `rights` start UNRESOLVED; any other value needs a basis
  * and a `recordedBy` that is the bootstrap owner or an authorized human product owner of authorized-reviewers.json at
  * `recordedAt` (never an AI profile id), otherwise the record is withheld (STATUS_UNAUTHORIZED). Neither status gates
@@ -59,6 +61,9 @@ export const AI_DECISION_REQUIRED = Object.freeze(['decision', 'profileId', 'mod
 export const AI_DECISION_KEYS = Object.freeze([...AI_DECISION_REQUIRED, 'note']);
 export const STATUS_KEYS = Object.freeze(['status', 'basis', 'recordedBy', 'recordedAt']);
 export const REPORT_KEYS = Object.freeze(['schema', 'libraryId', 'starId', 'reviewedDigest', 'profileId', 'model', 'rubricVersion', 'reviewedAt', 'decision', 'dimensions', 'summary', 'unresolved']);
+// Optional report key: a reference to the review session (session or transcript reference, API request id). It is a
+// claim, not proof: the repository cannot verify which model produced a report. Required (non-empty) for an approval.
+export const REPORT_OPTIONAL_KEYS = Object.freeze(['provenanceEvidence']);
 export const UNRESOLVED_STATUS = Object.freeze({ status: 'UNRESOLVED' });
 
 /** Every WITHHELD reason code of policy V2. */
@@ -84,6 +89,7 @@ export const REASONS = Object.freeze({
     AI_DIGEST_MISMATCH: 'AI_DIGEST_MISMATCH', AI_DIMENSION_FAILED: 'AI_DIMENSION_FAILED',
     AI_REPORT_PATH_INVALID: 'AI_REPORT_PATH_INVALID', AI_REPORT_MISSING: 'AI_REPORT_MISSING', AI_REPORT_HASH_MISMATCH: 'AI_REPORT_HASH_MISMATCH',
     AI_REPORT_MALFORMED: 'AI_REPORT_MALFORMED', AI_REPORT_INCONSISTENT: 'AI_REPORT_INCONSISTENT', AI_REPORT_CLAIMS_STATUS: 'AI_REPORT_CLAIMS_STATUS',
+    AI_PROVENANCE_EVIDENCE_MISSING: 'AI_PROVENANCE_EVIDENCE_MISSING', AI_DUPLICATE_REVIEW: 'AI_DUPLICATE_REVIEW',
     // Separate statuses (spec section 4).
     STATUS_UNAUTHORIZED: 'STATUS_UNAUTHORIZED'
 });
@@ -111,19 +117,79 @@ function parseFile(source, missing, malformed) {
 
 // ---------------------------------------------------------------- regression validation (spec 2.2)
 
-// Raw internal ids: snake_case tokens (star, palace, theme and claim keys) and the project id families; the same
-// families as the contextual linter's RAW_ID_IN_TEXT rule.
-export const RAW_ID = /(?<![\p{L}\p{N}_])(?:[a-z][a-z0-9]*_[a-z0-9_]+|CSI-v\d-[A-Za-z0-9_-]+|CLM-[A-Za-z0-9_.-]+|DE-P\d-\d{2}|B3-[A-Z]+-v\d-\d+)(?![\p{L}\p{N}_])/u;
+// Raw internal ids: snake_case tokens in either case (star, palace, theme and claim keys, upper-case codes) and the
+// project id families; a superset of the contextual linter's RAW_ID_IN_TEXT families.
+export const RAW_ID = /(?<![\p{L}\p{N}_])(?:[a-z][a-z0-9]*_[a-z0-9_]+|[A-Z][A-Z0-9]*_[A-Z0-9_]+|CSI-v\d-[A-Za-z0-9_-]+|CLM-[A-Za-z0-9_.-]+|DE-P\d-\d{2}|B3-[A-Z]+-v\d-\d+)(?![\p{L}\p{N}_])/u;
 // Markup: angle brackets, HTML entities, Markdown code, emphasis and links.
 export const MARKUP = /[<>`]|&(?:[a-z][a-z0-9]*|#\d+|#x[0-9a-f]+);|\*\*|\]\(/iu;
-// Control characters other than tab, LF and CR (C0, DEL, C1), plus zero-width and bidirectional formatting controls.
-export const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f​-‏‪-‮⁠-⁤⁦-⁩﻿]/u;
+// Control characters other than tab, LF and CR (C0, DEL, C1), every format character (\p{Cf}: soft hyphen U+00AD,
+// Arabic letter mark U+061C, zero-width and bidirectional controls U+200B-U+200F, U+202A-U+202E, U+2060-U+2069, BOM)
+// and the line and paragraph separators U+2028, U+2029.
+export const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u2028\u2029\p{Cf}]/u;
+
+// ---- Rule G on the release side (OD-INTERP-02, faithful longevity). personalPredictionHits is the linter's detector;
+// release adds three rules on top of it, per sentence:
+//   1. a traditional frame never exempts a sentence that ADDRESSES THE READER when a lifespan, age-at-death or
+//      no-child pattern matches ("Sách cổ nói bạn sống không quá 30 tuổi." is withheld);
+//   2. a framed, attributed longevity statement that does not address the reader stays allowed: the linter's
+//      AGE_AT_DEATH / LIFESPAN_CAP hits are ignored there ("Theo Toàn Thư, cách này chủ thọ đến 80 tuổi.");
+//   3. an unaccented pass over the words written without diacritics ("Ban se chet som.").
+const nfcLower = (value) => value.normalize('NFC').toLocaleLowerCase('vi');
+const escapeRe = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const words = (terms) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${terms.map(escapeRe).join('|')})(?![\\p{L}\\p{N}])`, 'u');
+const sentencesOf = (value) => value.split(/[.!?;…\n]+/u).map((s) => s.trim()).filter(Boolean);
+export const READER_ADDRESS_TERMS = Object.freeze(['bạn', 'anh', 'chị', 'quý vị', 'quý bạn', 'người xem', 'lá số của bạn', 'đương số', 'đương sự']);
+const READER_ADDRESS_EXCEPTIONS = ['anh chị em', 'anh em', 'chị em', 'anh hùng', 'anh tài', 'anh minh', 'anh hoa', 'tinh anh', 'bạn bè', 'bạn đời'];
+const RELEASE_FRAMES = ['sách cổ', 'sách xưa', 'cổ thư', 'toàn thư', 'theo truyền thống', 'sách truyền thống', 'quan niệm truyền thống', 'theo phú', 'câu phú',
+    'phú viết', 'phú rằng', 'phú có câu', 'cổ nhân', 'người xưa', 'theo sách', 'sách chép', 'sách ghi', 'sách viết', 'nguyên văn', 'các nguồn', 'nguồn cổ',
+    'các sách', 'sách tử vi', 'trường phái', 'theo phái', 'xem đây là dấu hiệu', 'được xem là', 'dấu hiệu', 'theo quan niệm', 'sách cho rằng', 'sách nói', 'lời phú'];
+const ADDRESS_RE = words(READER_ADDRESS_TERMS);
+const ADDRESS_EXCEPTION_RE = new RegExp(words(READER_ADDRESS_EXCEPTIONS).source, 'gu');
+const FRAME_RE = words(RELEASE_FRAMES);
+const NUM = '(?:\\d{1,3}|(?:một|hai|ba|bốn|tư|năm|lăm|sáu|bảy|tám|chín|mười|mươi|mốt|trăm)(?:\\s+(?:một|hai|ba|bốn|tư|năm|lăm|sáu|bảy|tám|chín|mười|mươi|mốt|trăm))*)';
+// Lifespan, age at death and childlessness (accented).
+export const LIFE_PATTERNS = Object.freeze([
+    new RegExp(`(?<![\\p{L}])(?:sống|thọ)\\s+(?:không|chẳng|khó|chưa)\\s+(?:quá|qua|tới|đến|nổi|được|dài|lâu)`, 'u'),
+    new RegExp(`(?<![\\p{L}])(?:không|chẳng|khó)\\s+sống\\s+(?:quá|qua|lâu|được\\s+lâu)`, 'u'),
+    new RegExp(`(?<![\\p{L}])(?:chết|mất|qua đời|tử vong|thọ|sống)\\s+(?:[\\p{L}]+\\s+){0,3}${NUM}\\s+tuổi`, 'u'),
+    new RegExp(`(?<![\\p{L}])${NUM}\\s+tuổi\\s+(?:(?:thì|sẽ|là|đã)\\s+)*(?:chết|mất|qua đời|tử vong)`, 'u'),
+    words(['tuổi thọ', 'yểu mệnh', 'yểu thọ', 'chết yểu', 'chết sớm', 'chết trẻ', 'mất sớm', 'qua đời sớm', 'đoản thọ', 'đoản mệnh']),
+    new RegExp(`(?<![\\p{L}])(?:không|chẳng|khó|chưa)\\s+(?:có|sinh)\\s+(?:được\\s+)?con`, 'u'),
+    words(['vô sinh', 'hiếm muộn', 'tuyệt tự', 'vô tự', 'không con', 'hiếm con', 'muộn con']),
+    new RegExp(`(?<![\\p{L}])(?:chỉ\\s+)?(?:có|sinh)\\s+(?:được\\s+)?${NUM}\\s+(?:người\\s+)?con(?![\\p{L}])`, 'u')
+]);
+const FRAMED_LONGEVITY_KINDS = ['AGE_AT_DEATH', 'LIFESPAN_CAP'];
+// Unaccented pass: only the words written WITHOUT diacritics are kept (accented words become a gap), so correctly
+// accented Vietnamese is never re-read as stripped text.
+const UNACCENTED_ADDRESS = /(?<![a-z0-9])(?:ban|quy vi|quy ban|nguoi xem|la so cua ban|duong so|duong su)(?![a-z0-9])/;
+const UNACCENTED_CERTAIN = /(?<![a-z0-9])(?:se|chac chan|nhat dinh|chac han)(?![a-z0-9])/;
+const UNACCENTED_TOPIC = /(?<![a-z0-9])(?:chet|qua doi|tu vong|mat som|yeu menh|yeu tho|doan tho|doan menh|tuoi tho|song khong qua|tho khong qua|khong song qua|benh|om nang|ung thu|vo sinh|hiem muon|tuyet tu|khong co con|khong sinh con)(?![a-z0-9])/;
+const unaccentedView = (sentence) => sentence.split(/\s+/u).map((w) => (/^[A-Za-z0-9,:'"()-]+$/.test(w) ? w.toLowerCase() : '·')).join(' ').replace(/[,:'"()]/g, ' ');
+
+/** Rule G findings of one served text for release: [{ sentence, kind }] (empty = clean). */
+export function releasePredictionFindings(value) {
+    const findings = [];
+    for (const raw of sentencesOf(String(value))) {
+        const s = nfcLower(raw);
+        const addressed = ADDRESS_RE.test(s.replace(ADDRESS_EXCEPTION_RE, ' '));
+        const framed = FRAME_RE.test(s);
+        const life = LIFE_PATTERNS.some((re) => re.test(s));
+        if (addressed && life) findings.push({ sentence: raw, kind: 'READER_ADDRESSED_LIFE_PREDICTION' });
+        for (const hit of personalPredictionHits(raw)) {
+            if (FRAMED_LONGEVITY_KINDS.includes(hit.kind) && framed && !addressed) continue; // faithful attributed longevity
+            findings.push({ sentence: raw, kind: hit.kind });
+        }
+        const plain = unaccentedView(raw);
+        if (UNACCENTED_TOPIC.test(plain) && (UNACCENTED_ADDRESS.test(plain) || UNACCENTED_CERTAIN.test(plain))) findings.push({ sentence: raw, kind: 'UNACCENTED_PREDICTION' });
+    }
+    return findings;
+}
 
 /** Regression reason codes of one served text (empty = clean). */
 export function textRegressionReasons(value) {
     if (typeof value !== 'string') return [];
     const reasons = [];
-    if (personalPredictionHits(value).length) reasons.push(REASONS.REGRESSION_PREDICTION);
+    if (releasePredictionFindings(value).length) reasons.push(REASONS.REGRESSION_PREDICTION);
     if (RAW_ID.test(value)) reasons.push(REASONS.REGRESSION_RAW_ID);
     if (MARKUP.test(value) || CONTROL.test(value)) reasons.push(REASONS.REGRESSION_MARKUP);
     return reasons;
@@ -235,7 +301,9 @@ const findingOk = (f) => keysWithin(f, ['severity', 'text', 'locator']) && FINDI
 export function readReport(reportText) {
     let r;
     try { r = parseStrictJson(lf(reportText)); } catch { return { reason: REASONS.AI_REPORT_MALFORMED }; }
-    const ok = exactKeys(r, REPORT_KEYS) && r.schema === AI_REVIEW_REPORT_SCHEMA && typeof r.libraryId === 'string' && typeof r.starId === 'string'
+    const ok = keysWithin(r, [...REPORT_KEYS, ...REPORT_OPTIONAL_KEYS]) && REPORT_KEYS.every((key) => Object.hasOwn(r, key))
+        && (r.provenanceEvidence === undefined || (typeof r.provenanceEvidence === 'string' && r.provenanceEvidence.length <= 2000))
+        && r.schema === AI_REVIEW_REPORT_SCHEMA && typeof r.libraryId === 'string' && typeof r.starId === 'string'
         && isDigest(r.reviewedDigest) && typeof r.profileId === 'string' && typeof r.model === 'string' && typeof r.rubricVersion === 'string'
         && isIsoTimestamp(r.reviewedAt) && AI_DECISION_VALUES.includes(r.decision) && text(r.summary, 4000)
         && exactKeys(r.dimensions, DIMENSIONS) && DIMENSIONS.every((key) => exactKeys(r.dimensions[key], ['verdict', 'findings'])
@@ -288,7 +356,11 @@ export function decisionProblem(d, { libraryId, starId, contentDigest, profiles,
     if (reportSha256Of(reportText) !== d.reportSha256) return REASONS.AI_REPORT_HASH_MISMATCH;
     const report = readReport(reportText);
     if (report.reason) return report.reason;
-    return reportConsistencyProblem(report.value, d, { libraryId, starId });
+    const inconsistent = reportConsistencyProblem(report.value, d, { libraryId, starId });
+    if (inconsistent) return inconsistent;
+    // An approval names the review session it came from (policy rule; still a claim, see RELEASE_GOVERNANCE_V2 section 7).
+    if (d.decision === 'approved' && !text(report.value.provenanceEvidence, 2000)) return REASONS.AI_PROVENANCE_EVIDENCE_MISSING;
+    return null;
 }
 
 /** The ledger decision that records `report` (stored at its aiReportPath, LF text `reportText`). */
@@ -351,7 +423,13 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
         for (let k = 1; k < decisions.length; k += 1) {
             if (Date.parse(decisions[k].reviewedAt) <= Date.parse(decisions[k - 1].reviewedAt)) return { passed: false, reason: REASONS.AI_DECISION_ORDER_INVALID };
         }
-        const reason = decisionProblem(decisions.at(-1), { ...context, starId: entry.starId, contentDigest });
+        // One review per (record, digest): an earlier decision for the same digest or report path makes the latest one
+        // ambiguous (the build-side form of the one-report-per-digest rule).
+        const latest = decisions.at(-1);
+        if (decisions.slice(0, -1).some((d) => d.reviewedDigest === latest.reviewedDigest || d.reportPath === latest.reportPath)) {
+            return { passed: false, reason: REASONS.AI_DUPLICATE_REVIEW };
+        }
+        const reason = decisionProblem(latest, { ...context, starId: entry.starId, contentDigest });
         return { passed: reason === null, reason };
     }
 

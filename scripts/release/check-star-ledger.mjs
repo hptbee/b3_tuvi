@@ -11,12 +11,16 @@
 //     appended to.
 //   Release policy V2 (docs/tuvi/RELEASE_GOVERNANCE_V2.md section 7):
 //   - each ai-release-ledger.json: no entry removed; every base aiVerification decision unchanged (same keys, values and
-//     key order), new decisions only appended, each fully valid against the head files (registered, owner-authorized AI
-//     profile, current digest, committed report with matching sha256, consistent report) and later than the previous
-//     one. A changed sourceAuthentication or rights status must be a record (basis, recordedBy, recordedAt later than
-//     the base record) by the bootstrap owner or an authorized human product owner; an AI profile id never counts.
+//     key order), new decisions only appended, each fully valid against the head files (current digest, committed
+//     report with matching sha256, consistent report, provenance evidence for an approval) and later than the previous
+//     one, by an AI profile that is ALREADY registered and owner-authorized AT BASE. A changed sourceAuthentication or
+//     rights status must be a record (basis, recordedBy, recordedAt later than the base record) whose recordedBy is the
+//     bootstrap owner or a human product owner ALREADY authorized AT BASE; an AI profile id never counts.
+//   - one change may not both add an AI profile and append a decision or change a status (HIGH-1: no single change
+//     can register a reviewer and use it).
 //   - ai-reviewers.json: add-only. No profile removed or rewritten (any field).
-//   - ai-reviews/*.json: a report on the base can be neither modified nor deleted.
+//   - ai-reviews/*.json: a report on the base can be neither modified nor deleted; every head report is referenced by
+//     an AI decision (no orphan); a symlinked ai-reviews/ directory is refused.
 //   - every head file passes the evaluators' file validation (no duplicate key, duplicate entry or malformed entry), and
 //     no record carries an unauthorized status.
 // CI fails closed without a trusted base; a local run without origin/main needs STAR_LEDGER_LOCAL_UNTRUSTED=1.
@@ -24,6 +28,7 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { makeGit, resolveRange } from '../research/validate-research.mjs';
+import { symlinkedUnder } from '../../backend/scripts/buildStarRelease.mjs';
 import { GATES, REVIEWER_KEYS, evaluateStarRelease, parseStrictJson, readLedger, readReviewers, supportingStarEvaluator } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import {
     AI_REVIEWERS_PATH, PROFILE_KEYS, REASONS as AI_REASONS, aiLedgerPath, aiReviewsDir, decisionProblem, mainAiReleaseEvaluator, readAiReviewers,
@@ -139,7 +144,10 @@ export function compareAiLedgers(baseText, headText, ledgerPath, context = {}) {
     const baseEntries = new Map(list(base?.entries).map((e) => [e?.starId, e]));
     const headEntries = new Map(list(head.entries).map((e) => [e?.starId, e]));
     for (const starId of baseEntries.keys()) if (!headEntries.has(starId)) problems.push(`${ledgerPath}: entry ${starId} removed`);
-    const { libraryId, records = new Map(), registries = { humans: new Map(), profiles: new Map() }, reports = {}, now = Date.now() } = context;
+    const empty = { humans: new Map(), profiles: new Map() };
+    // baseRegistries defaults to empty: without a trusted base no appended decision or status change is accepted.
+    const { libraryId, records = new Map(), registries = empty, baseRegistries = empty, reports = {}, now = Date.now(), stats = { appended: 0, statusChanges: 0 } } = context;
+    const allProfiles = new Map([...baseRegistries.profiles, ...registries.profiles]);
     for (const [starId, entry] of headEntries) {
         const before = baseEntries.get(starId);
         const was = list(before?.aiVerification);
@@ -152,6 +160,12 @@ export function compareAiLedgers(baseText, headText, ledgerPath, context = {}) {
         // Every appended decision must be fully valid now (a rejection too) and later than the previous decision.
         for (let i = was.length; i < after.length; i += 1) {
             const d = after[i];
+            stats.appended += 1;
+            const atBase = baseRegistries.profiles.get(d?.profileId);
+            if (!atBase || atBase.kind !== 'ai' || !atBase.authorized || !atBase.roles.includes('ai_editorial_verification')) {
+                problems.push(`${ledgerPath}: ${starId}.aiVerification[${i}]: appended decision refused (profile ${d?.profileId} is not a registered, owner-authorized AI profile at base; register it in an earlier, separate change)`);
+                continue;
+            }
             const ctx = { libraryId, starId, contentDigest: records.get(starId) ?? null, profiles: registries.profiles, reports, now };
             const problem = decisionProblem(d, { ...ctx, requireApproval: false }) ?? (d?.decision === 'approved' ? decisionProblem(d, ctx) : null)
                 ?? (i > 0 && !(Date.parse(d.reviewedAt) > Date.parse(after[i - 1]?.reviewedAt)) ? AI_REASONS.AI_DECISION_ORDER_INVALID : null);
@@ -162,9 +176,11 @@ export function compareAiLedgers(baseText, headText, ledgerPath, context = {}) {
             const old = before?.[key] ?? { status: 'UNRESOLVED' };
             const now2 = entry?.[key];
             if (same(old, now2)) continue;
+            stats.statusChanges += 1;
             const bare = now2 && typeof now2 === 'object' && Object.keys(now2).length === 1 && now2.status === 'UNRESOLVED';
-            if (bare || statusProblem(now2, { humans: registries.humans, profiles: registries.profiles, now }) !== null) {
-                problems.push(`${ledgerPath}: ${starId}.${key}: changed without an authorized human product-owner record (basis, recordedBy, recordedAt)`);
+            // recordedBy must be authorized at BASE: a product owner added in the same change cannot record a status.
+            if (bare || statusProblem(now2, { humans: baseRegistries.humans, profiles: allProfiles, now }) !== null) {
+                problems.push(`${ledgerPath}: ${starId}.${key}: changed without an authorized human product-owner record (basis, recordedBy authorized at base, recordedAt)`);
             } else if (typeof old?.recordedAt === 'string' && !(Date.parse(now2.recordedAt) > Date.parse(old.recordedAt))) {
                 problems.push(`${ledgerPath}: ${starId}.${key}: a new status record must be later than the one it replaces`);
             }
@@ -212,11 +228,22 @@ export function headFileProblems({ packet, ledger, reviewers, supportingLedger =
     return [...new Set(problems)];
 }
 
-/** Repository paths of the regular *.json report files directly under `dir` in the working tree. */
+/**
+ * Repository paths of the regular *.json report files directly under `dir` in the working tree, or null when `dir`
+ * (or a parent below the working directory) is a symbolic link: that is refused, never followed.
+ */
 export function listReportFiles(dir) {
+    if (symlinkedUnder(process.cwd(), dir)) return null;
     let entries;
     try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return []; }
     return entries.filter((e) => e.isFile() && e.name.endsWith('.json')).map((e) => `${dir}/${e.name}`).sort();
+}
+
+/** Ids of the profiles in `headText` that `baseText` does not have (raw JSON; malformed files count as none). */
+export function addedProfileIds(baseText, headText) {
+    const ids = (t) => { try { return list(parseStrictJson(t)?.profiles).map((p) => p?.profileId); } catch { return []; } };
+    const base = new Set(baseText === null ? [] : ids(baseText));
+    return (headText === null ? [] : ids(headText)).filter((id) => !base.has(id));
 }
 
 export function checkStarLedger({
@@ -229,7 +256,9 @@ export function checkStarLedger({
     if (range.base && typeof git.lsTree !== 'function') throw new Error('git.lsTree unavailable: cannot list the base reports');
     const baseReportPaths = range.base ? AI_LIBRARIES.flatMap((lib) => git.lsTree(range.base, [`${lib.reviewsDir}/`])).filter((p) => /\/ai-reviews\/[^/]+\.json$/.test(p)) : [];
     const baseReports = Object.fromEntries(baseReportPaths.map((p) => [p, atBase(p)]));
-    const headReports = Object.fromEntries(AI_LIBRARIES.flatMap((lib) => listHead(lib.reviewsDir)).map((p) => [p, lf(read(p))]).filter(([, text]) => text !== null));
+    const listed = AI_LIBRARIES.map((lib) => [lib, listHead(lib.reviewsDir)]);
+    const dirProblems = listed.filter(([, paths]) => paths === null).map(([lib]) => `${lib.reviewsDir}: a symlinked review directory is refused`);
+    const headReports = Object.fromEntries(listed.flatMap(([, paths]) => paths ?? []).map((p) => [p, lf(read(p))]).filter(([, text]) => text !== null));
     for (const p of baseReportPaths) if (!Object.hasOwn(headReports, p)) headReports[p] = null;
     const head = {
         packet: lf(read(PACKET_PATH)), ledger: lf(read(LEDGER_PATH)), reviewers: lf(read(REVIEWERS_PATH)), supportingLedger: lf(read(SUPPORTING_LEDGER_PATH)),
@@ -237,17 +266,27 @@ export function checkStarLedger({
     };
     const reports = Object.fromEntries(Object.entries(headReports).filter(([, text]) => text !== null));
     const registries = headRegistries(head, now);
+    const baseRegistries = headRegistries({ reviewers: atBase(REVIEWERS_PATH), aiReviewers: atBase(AI_REVIEWERS_PATH) }, now);
+    const stats = { appended: 0, statusChanges: 0 };
     const aiProblems = AI_LIBRARIES.flatMap((lib) => {
         const evaluation = lib.evaluator.evaluate({ packet: head[lib.packetKey], aiLedger: head[lib.ledgerKey], aiReviewers: head.aiReviewers, reviewers: head.reviewers, reports, now });
         const records = new Map(evaluation.records.map((r) => [r.starId, r.contentDigest]));
-        return compareAiLedgers(atBase(lib.ledgerPath), head[lib.ledgerKey], lib.ledgerPath, { libraryId: lib.evaluator.libraryId, records, registries, reports, now });
+        return compareAiLedgers(atBase(lib.ledgerPath), head[lib.ledgerKey], lib.ledgerPath, { libraryId: lib.evaluator.libraryId, records, registries, baseRegistries, reports, now, stats });
     });
+    const added = addedProfileIds(atBase(AI_REVIEWERS_PATH), head.aiReviewers);
+    if (added.length && (stats.appended || stats.statusChanges)) {
+        aiProblems.push(`${AI_REVIEWERS_PATH}: this change adds AI profile(s) ${added.join(', ')} and also appends AI decisions or changes a status; a profile must be registered in a separate, earlier change`);
+    }
+    // Every committed report is referenced by an AI decision of the head ledgers (no orphan report).
+    const referenced = new Set(AI_LIBRARIES.flatMap((lib) => { try { return list(parseStrictJson(head[lib.ledgerKey])?.entries).flatMap((e) => list(e?.aiVerification).map((d) => d?.reportPath)); } catch { return []; } }));
+    for (const p of Object.keys(reports)) if (!referenced.has(p)) aiProblems.push(`${p}: not referenced by any AI decision (orphan report)`);
     const problems = [
         ...compareLedgers(atBase(LEDGER_PATH), head.ledger),
         ...compareLedgers(atBase(SUPPORTING_LEDGER_PATH), head.supportingLedger, SUPPORTING_LEDGER_PATH),
         ...compareReviewers(atBase(REVIEWERS_PATH), head.reviewers),
         ...compareAiReviewers(atBase(AI_REVIEWERS_PATH), head.aiReviewers),
         ...compareReports(baseReports, headReports),
+        ...dirProblems,
         ...aiProblems,
         ...headFileProblems({ ...head, reports, now })
     ];

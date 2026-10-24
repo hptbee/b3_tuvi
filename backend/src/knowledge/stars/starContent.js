@@ -17,6 +17,8 @@ export const CONTENT_VERSION = 'star-library-v2';
 export const STAR_RELEASE_SCHEMA = 'b3.star-release/2';
 export const LEGACY_STAR_RELEASE_SCHEMA = 'b3.star-release/1';
 export const RELEASE_POLICY = 'b3-release-policy/2';
+// Exact top-level keys of a b3.star-release/2 artifact (the runtimes refuse any other key set).
+export const RELEASE_ARTIFACT_KEYS = Object.freeze(['schema', 'policy', 'libraryId', 'contentVersion', 'derivedFrom', 'stars']);
 // OD-REL-04: the one disclosure sentence carried by a released entry whose source authentication is unresolved.
 export const PROVENANCE_NOTE_VI = 'Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.';
 export const PUBLIC_SOURCE_AUTHENTICATION = Object.freeze(['unverified', 'authenticated']);

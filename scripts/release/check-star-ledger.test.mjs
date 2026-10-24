@@ -3,9 +3,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import {
     AI_LEDGER_PATH, AI_REVIEWERS_PATH, LEDGER_PATH, PACKET_PATH, REVIEWERS_PATH, SUPPORTING_AI_LEDGER_PATH, SUPPORTING_LEDGER_PATH, SUPPORTING_PACKET_PATH,
-    checkStarLedger, compareAiLedgers, compareAiReviewers, compareLedgers, compareReports, compareReviewers, headFileProblems, headRegistries
+    checkStarLedger, compareAiLedgers, compareAiReviewers, compareLedgers, compareReports, compareReviewers, headFileProblems, headRegistries, listReportFiles
 } from './check-star-ledger.mjs';
 import { LIBRARIES } from '../../backend/scripts/buildStarRelease.mjs';
 import { FIXTURE_OWNER, FIXTURE_PROFILE, aiFixtureTexts, aiReviewersText, fixtureReview, humanReviewersText } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
@@ -108,9 +110,10 @@ test('supporting ledger (Supporting Star Knowledge V1): same append-only rules, 
 const SUP = LIBRARIES.supportingStarsV1;
 const SPACKET = supportingPacketText();
 const SUP_AI = 'docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json';
-const ctxFor = (texts) => {
+// `base` holds the registries at base (default: the same as head, i.e. the profile and owner were registered earlier).
+const ctxFor = (texts, base = texts) => {
     const evaluation = SUP.evaluator.evaluate(texts);
-    return { libraryId: SUP.libraryId, records: new Map(evaluation.records.map((r) => [r.starId, r.contentDigest])), registries: headRegistries(texts), reports: texts.reports };
+    return { libraryId: SUP.libraryId, records: new Map(evaluation.records.map((r) => [r.starId, r.contentDigest])), registries: headRegistries(texts), baseRegistries: headRegistries(base), reports: texts.reports };
 };
 const editLedger = (ledgerText, fn) => { const l = JSON.parse(ledgerText); fn(l, (starId) => l.entries.find((e) => e.starId === starId)); return text(l); };
 
@@ -131,9 +134,17 @@ test('AI ledger: valid appended decisions pass; removing or rewriting a decision
     const synced = editLedger(one.aiLedger, (l, e) => { e('loc_ton').editorialVersion = 'other'; });
     assert.deepEqual(compareAiLedgers(one.aiLedger, synced, SUP_AI, ctxFor(one)), [], 'identity fields may change (--sync-ledger)');
     // An appended decision must be valid against the head files, including a rejection.
-    const refused = (texts, base = empty) => compareAiLedgers(base.aiLedger, texts.aiLedger, SUP_AI, ctxFor(texts)).join('\n');
+    const refused = (texts, base = empty, registriesAtBase = one) => compareAiLedgers(base.aiLedger, texts.aiLedger, SUP_AI, ctxFor(texts, registriesAtBase)).join('\n');
     assert.match(refused({ ...one, aiReviewers: aiReviewersText([]) }), /da_la\.aiVerification\[0\]: appended decision refused \(AI_PROFILE_UNKNOWN\)/);
     assert.match(refused({ ...one, aiReviewers: aiReviewersText([{ ...FIXTURE_PROFILE, addedBy: 'stranger' }]) }), /AI_PROFILE_NOT_AUTHORIZED/);
+    // HIGH-1: the profile must already be registered and owner-authorized AT BASE.
+    const notAtBase = /da_la\.aiVerification\[0\]: appended decision refused \(profile fixture-ai-reviewer is not a registered, owner-authorized AI profile at base/;
+    assert.match(refused(one, empty, { ...one, aiReviewers: aiReviewersText([]) }), notAtBase, 'profile added in the same change');
+    assert.match(refused(one, empty, { ...one, aiReviewers: aiReviewersText([{ ...FIXTURE_PROFILE, addedBy: 'stranger' }]) }), notAtBase, 'profile not owner-authorized at base');
+    assert.match(compareAiLedgers(empty.aiLedger, one.aiLedger, SUP_AI, { ...ctxFor(one), baseRegistries: undefined }).join('\n'), notAtBase, 'no trusted base registries: nothing is accepted');
+    // Provenance evidence is required for an approval.
+    assert.match(refused(aiFixtureTexts(SUP, SPACKET, { edit: ({ review }) => { review('da_la', { edit: (r) => { delete r.provenanceEvidence; } }); } })), /AI_PROVENANCE_EVIDENCE_MISSING/);
+    assert.match(refused(aiFixtureTexts(SUP, SPACKET, { edit: ({ review }) => { review('da_la', { edit: (r) => { r.provenanceEvidence = '  '; } }); } })), /AI_PROVENANCE_EVIDENCE_MISSING/);
     assert.match(refused({ ...one, reports: {} }), /AI_REPORT_MISSING/);
     const tampered = { ...one, reports: Object.fromEntries(Object.entries(one.reports).map(([p, t]) => [p, t.replace('TEST FIXTURE', 'EDITED')])) };
     assert.match(refused(tampered), /AI_REPORT_HASH_MISMATCH/);
@@ -238,10 +249,77 @@ test('base anchoring (V2): removing or editing a committed report, decision or p
     assert.match(run(noNewReport), /thien_co\.aiVerification\[0\]: appended decision refused \(AI_REPORT_MISSING\)/);
     const rogue = aiFixtureTexts(MAIN, packet, { approve: ['tu_vi'], profiles: [FIXTURE_PROFILE, { ...FIXTURE_PROFILE, profileId: 'fixture-rogue', addedBy: 'stranger' }],
         edit: ({ review }) => { review('thien_co', { profile: { ...FIXTURE_PROFILE, profileId: 'fixture-rogue' } }); } });
-    assert.match(run(headOf(rogue)), /thien_co\.aiVerification\[0\]: appended decision refused \(AI_PROFILE_NOT_AUTHORIZED\)/);
+    assert.match(run(headOf(rogue)), /thien_co\.aiVerification\[0\]: appended decision refused \(profile fixture-rogue is not a registered, owner-authorized AI profile at base/);
+    // Orphan report: a committed report that no decision references.
+    const orphan = fixtureReview('star-library-v2', 'cu_mon', 'c'.repeat(64));
+    assert.match(run({ ...headOf(before), [orphan.path]: orphan.text }), /cu_mon-cccccccccccc\.json: not referenced by any AI decision \(orphan report\)/);
+    // A symlinked ai-reviews/ directory (the lister reports null) is refused.
+    const symlinked = checkStarLedger({ env: { RESEARCH_CI_BASE: base }, git, read: (p) => headOf(before)[p] ?? null, list: (dir) => (dir.includes('star-library-v2') ? null : []) });
+    assert.match(symlinked.problems.join('\n'), /star-library-v2\/ai-reviews: a symlinked review directory is refused/);
     // Without lsTree the base reports cannot be listed: fail closed.
     const { lsTree, ...noTree } = git;
     assert.throws(() => checkStarLedger({ env: { RESEARCH_CI_BASE: base }, git: noTree, read: () => null }), /lsTree unavailable/);
+});
+
+test('listReportFiles: regular report files only; a symlinked ai-reviews/ directory (or parent) is refused', (t) => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-list-reports-'));
+    const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-list-outside-'));
+    const cwd = process.cwd();
+    t.after(() => { process.chdir(cwd); fs.rmSync(tmp, { recursive: true, force: true }); fs.rmSync(outside, { recursive: true, force: true }); });
+    process.chdir(tmp);
+    fs.mkdirSync('lib/ai-reviews', { recursive: true });
+    fs.writeFileSync('lib/ai-reviews/a.json', '{}');
+    fs.writeFileSync('lib/ai-reviews/notes.txt', 'x');
+    assert.deepEqual(listReportFiles('lib/ai-reviews'), ['lib/ai-reviews/a.json']);
+    assert.deepEqual(listReportFiles('lib/missing'), []);
+    fs.writeFileSync(path.join(outside, 'b.json'), '{}');
+    fs.symlinkSync(outside, 'linked', process.platform === 'win32' ? 'junction' : 'dir');
+    assert.equal(listReportFiles('linked'), null);
+    fs.mkdirSync('parent');
+    fs.symlinkSync(outside, 'parent/ai-reviews', process.platform === 'win32' ? 'junction' : 'dir');
+    assert.equal(listReportFiles('parent/ai-reviews'), null);
+});
+
+test('HIGH-1: one change cannot register a profile and use it, nor change a status with a newly added owner', () => {
+    const MAIN = LIBRARIES.starLibraryV2;
+    const packet = read(PACKET_PATH);
+    const base = 'f'.repeat(40);
+    const harness = (baseTexts) => {
+        const baseFiles = { [AI_LEDGER_PATH]: baseTexts.aiLedger, [AI_REVIEWERS_PATH]: baseTexts.aiReviewers, [REVIEWERS_PATH]: baseTexts.reviewers, ...baseTexts.reports };
+        const git = { diffNames: () => [], untracked: () => [], mergeBase: () => base, show: (sha, p) => (sha === base && baseFiles[p] ? Buffer.from(baseFiles[p]) : null),
+            lsTree: (sha, [prefix]) => Object.keys(baseFiles).filter((p) => p.startsWith(prefix)) };
+        return (t) => {
+            const headFiles = { [PACKET_PATH]: packet, [AI_LEDGER_PATH]: t.aiLedger, [AI_REVIEWERS_PATH]: t.aiReviewers, [REVIEWERS_PATH]: t.reviewers, ...t.reports };
+            return checkStarLedger({ env: { RESEARCH_CI_BASE: base }, git, read: (p) => headFiles[p] ?? null, list: (dir) => Object.keys(headFiles).filter((p) => p.startsWith(`${dir}/`)) }).problems.join('\n');
+        };
+    };
+    const authenticated = (recordedBy) => ({ status: 'AUTHENTICATED', basis: 'TEST FIXTURE basis', recordedBy, recordedAt: '2026-06-02T00:00:00Z' });
+    // The forgery the review found: from the committed (empty) state, ONE change registers a profile addedBy the
+    // bootstrap owner, records a hand-written approval and marks the source AUTHENTICATED. Every part is refused.
+    const fromEmpty = harness(aiFixtureTexts(MAIN, packet, { profiles: [] }));
+    const forged = aiFixtureTexts(MAIN, packet, { approve: ['tu_vi'], edit: ({ entry }) => { entry('tu_vi').sourceAuthentication = authenticated('hptbee'); } });
+    const problems = fromEmpty(forged);
+    assert.match(problems, /tu_vi\.aiVerification\[0\]: appended decision refused \(profile fixture-ai-reviewer is not a registered, owner-authorized AI profile at base/);
+    assert.match(problems, /this change adds AI profile\(s\) fixture-ai-reviewer and also appends AI decisions or changes a status/);
+    // Registering the profile alone passes; the review in a LATER change then passes.
+    const registered = aiFixtureTexts(MAIN, packet);
+    assert.equal(fromEmpty(registered), '', 'a profile-only change');
+    const afterRegistration = harness(registered);
+    assert.equal(afterRegistration(aiFixtureTexts(MAIN, packet, { approve: ['tu_vi'] })), '', 'a review appended after the profile is on base');
+    // Adding a second profile together with a decision (even by the first, registered profile) is refused.
+    const second = { ...FIXTURE_PROFILE, profileId: 'fixture-ai-reviewer-2' };
+    assert.match(afterRegistration(aiFixtureTexts(MAIN, packet, { approve: ['tu_vi'], profiles: [FIXTURE_PROFILE, second] })), /adds AI profile\(s\) fixture-ai-reviewer-2 and also appends/);
+    // A profile added together with a status change is refused, even when the status record itself is valid.
+    assert.match(afterRegistration(aiFixtureTexts(MAIN, packet, { profiles: [FIXTURE_PROFILE, second], edit: ({ entry }) => { entry('thien_co').rights = { ...authenticated('hptbee'), status: 'CLEARED' }; } })),
+        /adds AI profile\(s\) fixture-ai-reviewer-2 and also appends AI decisions or changes a status/);
+    // A status change alone, recorded by the bootstrap owner, passes.
+    assert.equal(afterRegistration(aiFixtureTexts(MAIN, packet, { edit: ({ entry }) => { entry('thien_co').rights = { ...authenticated('hptbee'), status: 'CLEARED' }; } })), '');
+    // A product owner added in the same change cannot record a status: recordedBy must be authorized at base.
+    const sameChangeOwner = aiFixtureTexts(MAIN, packet, { humans: [FIXTURE_OWNER], edit: ({ entry }) => { entry('thien_co').sourceAuthentication = authenticated('fixture-owner'); } });
+    assert.match(afterRegistration(sameChangeOwner), /thien_co\.sourceAuthentication: changed without an authorized human product-owner record \(basis, recordedBy authorized at base/);
+    // Once that owner is on base, the same record passes.
+    const ownerOnBase = harness(aiFixtureTexts(MAIN, packet, { humans: [FIXTURE_OWNER] }));
+    assert.equal(ownerOnBase(sameChangeOwner), '');
 });
 
 test('the committed governance files pass against the real merge-base', () => {

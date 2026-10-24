@@ -18,7 +18,7 @@ import {
     STAR_RELEASE_SCHEMA, SUPPORTING_CONTENT_VERSION, SUPPORTING_LIBRARY_ID, SUPPORTING_STAR_IDS,
     canonicalJson, contentDigestOf, supportingPublicContentProblems
 } from './supportingStarContent.js';
-import { RELEASE_POLICY, isPublicProvenance } from './starContent.js';
+import { RELEASE_ARTIFACT_KEYS, RELEASE_POLICY, isPublicProvenance } from './starContent.js';
 
 export const SUPPORTING_ENTRY_SCHEMA = 'b3.public-supporting-star-knowledge/1';
 export const SUPPORTING_INDEX_SCHEMA = 'b3.public-supporting-star-index/1';
@@ -52,7 +52,7 @@ function identity(starId) {
  * Returns frozen envelopes: entry(starId) → envelope | null (not a cohort id), index() → index envelope.
  */
 export function createSupportingStarReleaseRuntime(artifact) {
-    const valid = isObject(artifact) && artifact.schema === STAR_RELEASE_SCHEMA && artifact.policy === RELEASE_POLICY && artifact.libraryId === SUPPORTING_LIBRARY_ID
+    const valid = exactKeys(artifact, RELEASE_ARTIFACT_KEYS) && artifact.schema === STAR_RELEASE_SCHEMA && artifact.policy === RELEASE_POLICY && artifact.libraryId === SUPPORTING_LIBRARY_ID
         && artifact.contentVersion === SUPPORTING_CONTENT_VERSION && Array.isArray(artifact.stars);
     const items = new Map();
     if (valid) {

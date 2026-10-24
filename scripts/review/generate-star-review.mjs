@@ -182,8 +182,8 @@ function renderPacket(record, context) {
     lines.push('### Current blocker reasons\n', json(result.reasons), '### Legacy V1 gate reasons (history)\n', json(legacy.reasons),
         '### Existing ledger identity and research status\n', json({ ledgerIdentity: entry ? { recordId: entry.recordId, contentDigest: entry.contentDigest,
             sourceRevision: entry.sourceRevision, editorialVersion: entry.editorialVersion } : null, researchStatus: record.status }),
-        'Canonical evaluator results include malformed metadata, reviewer authorization, timestamps, digest binding and separation of duties. A gate passing alone does not make the record eligible. Tests, generated packets and AI review do not grant approval.\n',
-        `Policy and manual human procedure: docs/tuvi/${config.guide} in the repository. The workbench has no decision-writing command.\n`);
+        'Eligibility is the release policy V2 evaluation (integrity, regression validation, AI editorial verification bound to the digest, owner-recorded statuses). The legacy V1 gates above are history and no longer consulted. Tests and generated packets grant nothing.\n',
+        'Policy: docs/tuvi/RELEASE_GOVERNANCE_V2.md. The AI review bundle and recording tools are scripts/release/prepare-ai-review.mjs and scripts/release/record-ai-review.mjs. The workbench has no decision-writing command.\n');
     return `${lines.join('\n').trimEnd()}\n`;
 }
 
@@ -235,7 +235,7 @@ function indexRow(row, config, relative = false) {
     return `- [${row.starId}](${target}) — library: ${config.canonical.libraryId}; artifact: ${row.artifact}; eligibility: ${row.eligibility}; valid legacy gates: ${row.validGates}/4; digest: ${row.digest}; artifact consistency: ${row.artifactConsistent ? 'MATCH' : 'INVALID / UNAVAILABLE / CONFLICT'}.\n\n${block(row.name ?? missing)}`;
 }
 function workflow(config) {
-    return `## Human review workflow\n\n1. Select a star above and read every Vietnamese section, fact, theme, dispute and qualification.\n2. Check source definitions, original locators, related witness families and human-verification gaps.\n3. Assess editorial fidelity and rights independently; absence of a restriction is not clearance.\n4. Review the exact content digest and all four existing gate decisions. Missing or invalid decisions remain blockers.\n5. Follow docs/tuvi/${config.guide} in a human-reviewed repository change. This tool cannot record a decision or publish.\n`;
+    return `## Review workflow (release policy V2)\n\n1. Select a star above and read every Vietnamese section, fact, theme, dispute and qualification.\n2. Check source definitions, original locators, related witness families and verification gaps.\n3. Assess editorial fidelity independently; rights and source authentication are separate statuses that only the owner records, and absence of a restriction is not clearance.\n4. Review the exact content digest and the V2 evaluation. The four legacy V1 gates are shown as history only.\n5. Release follows docs/tuvi/RELEASE_GOVERNANCE_V2.md (AI editorial verification recorded with scripts/release/record-ai-review.mjs in a reviewed pull request; library contract docs/tuvi/${config.guide}). This tool cannot record a decision or publish.\n`;
 }
 
 /** Pure per-library presentation; defaults preserve the legacy main-star API and output paths. */
