@@ -4133,26 +4133,32 @@
           ]
         }
       },
-      "expected": {
-        "CSI-v1-thien_phu-tai_bach-05": {
-          "result": "MATCH"
-        }
-      },
+      "expected": {},
       "conflicts": [],
       "sourceLines": [
         "J2:643",
         "J2:638"
       ],
       "derivation": "L643 廉貞武曲同加權祿為富奢翁: Canh Quyền is Vũ Khúc in every table (Canh disagrees only on Khoa and Kỵ) and Vũ Khúc is in Tài Bạch: the Quyền leaf is MATCH, the condition holds. No sát, no Văn Khúc, no Tả/Hữu/Lộc: MATCH. Positive case for thien_phu x tai_bach -05.",
-      "expectedV2": {
+      "v2Note": "Revision 7 (DSP-65 revised, SPECS §16): 權祿 is one convention, a Quyền carrier and a 祿 star together, 祿 read as Hóa Lộc and as Lộc Tồn; the line MATCHes only where both readings hold. In Tài Bạch with Thiên Phủ and Vũ Khúc (Tí/Ngọ) the only Quyền carrier is Vũ Khúc (Canh), and Canh never brings Hóa Lộc on Vũ Khúc (Kỷ) nor Lộc Tồn to Tí/Ngọ (Quý, Đinh/Kỷ): no chart satisfies either reading, so the line is EVIDENCE_INSUFFICIENT (STRUCTURALLY_UNSATISFIABLE) and has left the profile. Its recorded tree is or(and(Quyền, Hóa Lộc, Lộc Tồn), and(or(Quyền, Hóa Lộc, Lộc Tồn), formation)) inside the Phủ Vũ and Tí/Ngọ conjuncts; a condition that is UNRESOLVED gives UNRESOLVED whatever the exclusion (K §3). As encoded on this chart: Canh at Tí: Quyền on Vũ Khúc holds, Hóa Lộc (Canh: Thái Dương) and Lộc Tồn do not: the full and is NO_MATCH, the one-of branch and(MATCH, formation) is UNRESOLVED: UNRESOLVED.",
+      "expectedV1": {
         "CSI-v1-thien_phu-tai_bach-05": {
-          "result": "UNRESOLVED",
-          "codes": [
-            "FORMATION_PLACEHOLDER"
-          ]
+          "result": "MATCH"
         }
       },
-      "v2Note": "Revision 3 M10 (DSP-62): the Canh case (Vũ Khúc Hóa Quyền alone, no Lộc) is and(tu_hoa Quyền MATCH, unresolved formation) = UNRESOLVED; the disjunctive reading of 權祿 is B3's and is not asserted. The Lộc branch needs Hóa Lộc on Vũ Khúc (Kỷ), NO_MATCH at Canh. So the condition is UNRESOLVED."
+      "absentV2": {
+        "CSI-v1-thien_phu-tai_bach-05": {
+          "classification": "EVIDENCE_INSUFFICIENT",
+          "reason": "STRUCTURALLY_UNSATISFIABLE",
+          "wouldBe": {
+            "result": "UNRESOLVED",
+            "codes": [
+              "FORMATION_PLACEHOLDER"
+            ]
+          }
+        }
+      },
+      "v1Note": "The frozen V1 draft (祿 read as Hóa Lộc only, Quyền or Lộc disjunctive) is kept as V1 evidence."
     },
     {
       "id": "H-TP05-KY-NOLOC",
@@ -4171,16 +4177,31 @@
           ]
         }
       },
-      "expected": {
-        "CSI-v1-thien_phu-tai_bach-05": {
-          "result": "NO_MATCH"
-        }
-      },
+      "expected": {},
       "conflicts": [],
       "sourceLines": [
         "J2:643"
       ],
-      "derivation": "Kỷ Quyền is Tham Lang: the Quyền leaf is NO_MATCH (all agree). Kỷ Lộc is Vũ Khúc (MATCH), but the spec reads 祿 as Hóa Lộc only together with Lộc Tồn (DSP-35, the narrower reading for a condition); Lộc Tồn is absent: NO_MATCH."
+      "derivation": "Kỷ Quyền is Tham Lang: the Quyền leaf is NO_MATCH (all agree). Kỷ Lộc is Vũ Khúc (MATCH), but the spec reads 祿 as Hóa Lộc only together with Lộc Tồn (DSP-35, the narrower reading for a condition); Lộc Tồn is absent: NO_MATCH.",
+      "expectedV1": {
+        "CSI-v1-thien_phu-tai_bach-05": {
+          "result": "NO_MATCH"
+        }
+      },
+      "absentV2": {
+        "CSI-v1-thien_phu-tai_bach-05": {
+          "classification": "EVIDENCE_INSUFFICIENT",
+          "reason": "STRUCTURALLY_UNSATISFIABLE",
+          "wouldBe": {
+            "result": "UNRESOLVED",
+            "codes": [
+              "FORMATION_PLACEHOLDER"
+            ]
+          }
+        }
+      },
+      "v1Note": "The frozen V1 draft (祿 read as Hóa Lộc only, Quyền or Lộc disjunctive) is kept as V1 evidence.",
+      "v2Note": "Revision 7 (DSP-65 revised, SPECS §16): 權祿 is one convention, a Quyền carrier and a 祿 star together, 祿 read as Hóa Lộc and as Lộc Tồn; the line MATCHes only where both readings hold. In Tài Bạch with Thiên Phủ and Vũ Khúc (Tí/Ngọ) the only Quyền carrier is Vũ Khúc (Canh), and Canh never brings Hóa Lộc on Vũ Khúc (Kỷ) nor Lộc Tồn to Tí/Ngọ (Quý, Đinh/Kỷ): no chart satisfies either reading, so the line is EVIDENCE_INSUFFICIENT (STRUCTURALLY_UNSATISFIABLE) and has left the profile. Its recorded tree is or(and(Quyền, Hóa Lộc, Lộc Tồn), and(or(Quyền, Hóa Lộc, Lộc Tồn), formation)) inside the Phủ Vũ and Tí/Ngọ conjuncts; a condition that is UNRESOLVED gives UNRESOLVED whatever the exclusion (K §3). As encoded on this chart: Kỷ at Tí, no Lộc Tồn: Hóa Lộc on Vũ Khúc holds, no Quyền (Kỷ: Tham Lang): the one-of branch is UNRESOLVED: UNRESOLVED (only 祿)."
     },
     {
       "id": "H-TP05-KY-LOC",
@@ -4200,17 +4221,32 @@
           ]
         }
       },
-      "expected": {
-        "CSI-v1-thien_phu-tai_bach-05": {
-          "result": "MATCH"
-        }
-      },
+      "expected": {},
       "conflicts": [],
       "sourceLines": [
         "J2:643",
         "J2:656"
       ],
-      "derivation": "Kỷ puts Lộc Tồn at Ngọ. Hóa Lộc on Vũ Khúc (all tables) and Lộc Tồn present: condition MATCH. Exclusion item 2 (L656 祿存...羊陀火鈴空劫耗忌): Lộc Tồn present, but no Hao; Kỷ Kỵ is Văn Khúc, parked outside the palace: NO_MATCH. MATCH."
+      "derivation": "Kỷ puts Lộc Tồn at Ngọ. Hóa Lộc on Vũ Khúc (all tables) and Lộc Tồn present: condition MATCH. Exclusion item 2 (L656 祿存...羊陀火鈴空劫耗忌): Lộc Tồn present, but no Hao; Kỷ Kỵ is Văn Khúc, parked outside the palace: NO_MATCH. MATCH.",
+      "expectedV1": {
+        "CSI-v1-thien_phu-tai_bach-05": {
+          "result": "MATCH"
+        }
+      },
+      "absentV2": {
+        "CSI-v1-thien_phu-tai_bach-05": {
+          "classification": "EVIDENCE_INSUFFICIENT",
+          "reason": "STRUCTURALLY_UNSATISFIABLE",
+          "wouldBe": {
+            "result": "UNRESOLVED",
+            "codes": [
+              "FORMATION_PLACEHOLDER"
+            ]
+          }
+        }
+      },
+      "v1Note": "The frozen V1 draft (祿 read as Hóa Lộc only, Quyền or Lộc disjunctive) is kept as V1 evidence.",
+      "v2Note": "Revision 7 (DSP-65 revised, SPECS §16): 權祿 is one convention, a Quyền carrier and a 祿 star together, 祿 read as Hóa Lộc and as Lộc Tồn; the line MATCHes only where both readings hold. In Tài Bạch with Thiên Phủ and Vũ Khúc (Tí/Ngọ) the only Quyền carrier is Vũ Khúc (Canh), and Canh never brings Hóa Lộc on Vũ Khúc (Kỷ) nor Lộc Tồn to Tí/Ngọ (Quý, Đinh/Kỷ): no chart satisfies either reading, so the line is EVIDENCE_INSUFFICIENT (STRUCTURALLY_UNSATISFIABLE) and has left the profile. Its recorded tree is or(and(Quyền, Hóa Lộc, Lộc Tồn), and(or(Quyền, Hóa Lộc, Lộc Tồn), formation)) inside the Phủ Vũ and Tí/Ngọ conjuncts; a condition that is UNRESOLVED gives UNRESOLVED whatever the exclusion (K §3). As encoded on this chart: Kỷ at Ngọ with Lộc Tồn: both readings of 祿 hold but there is no Quyền: the full and is NO_MATCH, the one-of branch UNRESOLVED: UNRESOLVED (no 權)."
     },
     {
       "id": "H-TP05-KY-LOC-VK",
@@ -4231,7 +4267,14 @@
           ]
         }
       },
-      "expected": {
+      "expected": {},
+      "conflicts": [],
+      "sourceLines": [
+        "J2:654",
+        "J2:656"
+      ],
+      "derivation": "Văn Khúc now sits in Tài Bạch and carries Kỷ Kỵ in every table: item 1 (Văn Khúc with 忌, L654) and item 2 (Lộc Tồn with 忌, L656) both MATCH: EXCLUDED.",
+      "expectedV1": {
         "CSI-v1-thien_phu-tai_bach-05": {
           "result": "EXCLUDED",
           "fired": [
@@ -4240,12 +4283,20 @@
           ]
         }
       },
-      "conflicts": [],
-      "sourceLines": [
-        "J2:654",
-        "J2:656"
-      ],
-      "derivation": "Văn Khúc now sits in Tài Bạch and carries Kỷ Kỵ in every table: item 1 (Văn Khúc with 忌, L654) and item 2 (Lộc Tồn with 忌, L656) both MATCH: EXCLUDED."
+      "absentV2": {
+        "CSI-v1-thien_phu-tai_bach-05": {
+          "classification": "EVIDENCE_INSUFFICIENT",
+          "reason": "STRUCTURALLY_UNSATISFIABLE",
+          "wouldBe": {
+            "result": "UNRESOLVED",
+            "codes": [
+              "FORMATION_PLACEHOLDER"
+            ]
+          }
+        }
+      },
+      "v1Note": "The frozen V1 draft (祿 read as Hóa Lộc only, Quyền or Lộc disjunctive) is kept as V1 evidence.",
+      "v2Note": "Revision 7 (DSP-65 revised, SPECS §16): 權祿 is one convention, a Quyền carrier and a 祿 star together, 祿 read as Hóa Lộc and as Lộc Tồn; the line MATCHes only where both readings hold. In Tài Bạch with Thiên Phủ and Vũ Khúc (Tí/Ngọ) the only Quyền carrier is Vũ Khúc (Canh), and Canh never brings Hóa Lộc on Vũ Khúc (Kỷ) nor Lộc Tồn to Tí/Ngọ (Quý, Đinh/Kỷ): no chart satisfies either reading, so the line is EVIDENCE_INSUFFICIENT (STRUCTURALLY_UNSATISFIABLE) and has left the profile. Its recorded tree is or(and(Quyền, Hóa Lộc, Lộc Tồn), and(or(Quyền, Hóa Lộc, Lộc Tồn), formation)) inside the Phủ Vũ and Tí/Ngọ conjuncts; a condition that is UNRESOLVED gives UNRESOLVED whatever the exclusion (K §3). As encoded on this chart: As H-TP05-KY-LOC with Văn Khúc (Kỷ: Văn Khúc Hóa Kỵ): the condition is UNRESOLVED, so the result is UNRESOLVED and the Kỵ exclusion is never reached."
     },
     {
       "id": "H-MX14-BINH",
@@ -12076,6 +12127,78 @@
         "J2:201"
       ],
       "derivation": "Both open with native_sex female: NO_MATCH on a male chart."
+    },
+    {
+      "id": "R-TP-MENH15-LOCTON",
+      "category": "REAL_CHART",
+      "purpose": "Real chart 1992-04-15 h22 male, Nhâm: J2:245 with the Lộc Tồn reading of 祿 only; the candidate is absent and its recorded tree is UNRESOLVED",
+      "chart": {
+        "birth": [
+          1992,
+          4,
+          15,
+          22,
+          1
+        ],
+        "verifyStem": "Nhâm",
+        "verifyBranch": {
+          "menh": 6
+        },
+        "verify": {
+          "menh": [
+            "thien_phu"
+          ],
+          "thien_di": [
+            "tu_vi",
+            "loc_ton",
+            "van_xuong"
+          ]
+        },
+        "verifyAbsent": {
+          "menh": [
+            "thien_khoi",
+            "ta_phu",
+            "huu_bat"
+          ],
+          "tai_bach": [
+            "thien_khoi",
+            "ta_phu",
+            "huu_bat",
+            "van_xuong"
+          ],
+          "quan_loc": [
+            "thien_khoi",
+            "ta_phu",
+            "huu_bat",
+            "van_xuong"
+          ],
+          "thien_di": [
+            "thien_khoi",
+            "ta_phu",
+            "huu_bat"
+          ]
+        }
+      },
+      "expected": {},
+      "conflicts": [],
+      "absentV2": {
+        "CSI-v1-thien_phu-menh-15": {
+          "classification": "EVIDENCE_INSUFFICIENT",
+          "reason": "UNRESOLVED_READING",
+          "wouldBe": {
+            "result": "UNRESOLVED",
+            "codes": [
+              "FORMATION_PLACEHOLDER"
+            ]
+          }
+        }
+      },
+      "sourceLines": [
+        "J2:244",
+        "J2:245"
+      ],
+      "v2Note": "Revision 7 (DSP-65 revised, SPECS §16.3): J2:245 加之權祿 喜相逢 needs Hóa Quyền and 祿 meeting, 祿 read as Hóa Lộc and as Lộc Tồn (MATCH only where both hold), and the 魁昌左右 ML-1 quorum. The candidate is EVIDENCE_INSUFFICIENT (UNRESOLVED_READING) and not in the profile.",
+      "derivation": "Hand evaluation of the recorded tree on the verified chart. Male (Dương Nam), Thiên Phủ in Mệnh at Tị. 權祿: Hóa Quyền on Tử Vi (Nhâm) in Thiên Di, in the zone; Hóa Lộc (Nhâm: Thiên Lương) is on neither Liêm Trinh nor Vũ Khúc; Lộc Tồn is in Thiên Di. The both-readings and is NO_MATCH, the one-of branch and(MATCH, formation) UNRESOLVED. 魁昌左右: Văn Xương in Thiên Di is the only one in the zone (Thiên Việt is not 魁): the half-quorum, UNRESOLVED. and(male, Thiên Phủ, UNRESOLVED, UNRESOLVED) = UNRESOLVED. The sub-profile is empty: the check is on the spec record and its recorded tree only."
     }
   ]
 }

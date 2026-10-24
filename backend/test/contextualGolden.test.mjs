@@ -26,7 +26,8 @@ import { calculateTuVi } from '../src/engine/tuviRules.mjs';
 import { normalizeChart, toLegacyBoxes } from '../src/engine/normalizeChart.js';
 import { getStarById } from '../src/engine/starCatalog.js';
 import { THIEN_CAN } from '../src/engine/constants.js';
-import { CONTEXTUAL_ENTRY_KEYS, DEFAULT_CONTEXTUAL_PROFILE, POLARITY_OF_VALENCE, validateContextualProfile } from '../src/knowledge/semantics/contextualProfile.js';
+import { CANDIDATE_CORE, CONTEXTUAL_ENTRY_KEYS, DEFAULT_CONTEXTUAL_PROFILE, POLARITY_OF_VALENCE, evaluateContextualEntry, validateContextualProfile } from '../src/knowledge/semantics/contextualProfile.js';
+import { chartContextOf } from '../src/knowledge/semantics/contextualLeaves.js';
 import { CONTEXTUAL_GATE, resolveContextualInterpretation } from '../src/knowledge/semantics/contextualResolver.js';
 
 const BACKEND = fileURLToPath(new URL('../', import.meta.url));
@@ -240,7 +241,7 @@ const expectedOf = (c) => ({ ...c.expected, ...((isV1() ? c.expectedV1 : c.expec
 const conflictsExpected = (c) => (isV1() ? c.conflictsV1 : c.conflictsV2) ?? c.conflicts ?? [];
 
 function checkCase(c) {
-    const { res } = runCase(c);
+    const { res, chart } = runCase(c);
     assertInvariants(res, c.options?.preview === true, c.id);
     if (c.chart.birthStemStatus) assert.equal(res.chart.birthStemStatus, c.chart.birthStemStatus, `${c.id} birth stem status`);
     for (const [id, exp] of Object.entries(expectedOf(c))) {
@@ -279,6 +280,27 @@ function checkCase(c) {
         assert.equal(spec.exclusionReason?.code, exp.code, `${c.id}: ${id} exclusion reason`);
         assert.equal(candidateOf(res, id), undefined, `${c.id}: ${id} must not be reported`);
     }
+    // Entries the V2 spec withdrew (not encodable any more; V2 only): absent from the committed profile and the output,
+    // a V2 candidate of the stated class and reason with no draft. `wouldBe` is the hand-derived result its recorded
+    // trees would give if encoded (evidence for the reason, evaluated as a would-be entry on the same chart).
+    if (!isV1()) for (const [id, exp] of Object.entries(c.absentV2 || {})) {
+        assert.ok(!ENTRY_SOURCE.has(id), `${c.id}: ${id} should have left the committed profile`);
+        assert.equal(candidateOf(res, id), undefined, `${c.id}: ${id} must not be reported`);
+        const spec = SPECS_V2.candidates.find((x) => x.id === id);
+        assert.ok(spec, `${c.id}: ${id} is a V2 candidate`);
+        assert.deepEqual([spec.classification, spec.classificationReason?.code, Object.hasOwn(spec, 'entryDraft')], [exp.classification, exp.reason, false], `${c.id}: ${id} class and reason`);
+        if (exp.wouldBe) {
+            const base = [...V2_SOURCE.values()][0];
+            const e = { ...clone(base), entryId: id, starId: spec.starId, palaceRole: spec.palaceRole, valence: spec.statement.valence, condition: clone(spec.condition), exclusion: clone(spec.exclusion ?? null), enabled: true, disputes: [] };
+            const r = evaluateContextualEntry(e, CANDIDATE_CORE.chartFactsReader(chart), chartContextOf(chart));
+            assert.equal(r.result, exp.wouldBe.result, `${c.id}: ${id} as encoded`);
+            // The requirement codes, named as the resolver names them (a placeholder leaf: <OPERAND>_PLACEHOLDER; a resolver
+            // leaf: its detail code).
+            const nodeAt = (tree, p) => [...p.matchAll(/items\[(\d+)\]|\.item(?!s)/g)].reduce((n, m) => (m[1] !== undefined ? n?.items?.[Number(m[1])] : n?.item), tree);
+            const codes = ['condition', 'exclusion'].flatMap((part) => (r.parts[part]?.status === 'UNRESOLVED' ? r.parts[part].unresolved : []).map((u) => (u.reason === 'UNSUPPORTED_OPERAND' ? `${String(nodeAt(e[part], u.path)?.operand).toUpperCase()}_PLACEHOLDER` : (r.parts[part].details || []).find((d) => d.path === u.path)?.code ?? u.reason)));
+            for (const code of exp.wouldBe.codes || []) assert.ok(codes.includes(code), `${c.id}: ${id} as encoded names ${code} (${codes.join(',')})`);
+        }
+    }
     // No contextual MATCH that the hand derivation did not list (closure entries included).
     const expected = expectedOf(c);
     for (const got of contextualCandidates(res)) {
@@ -312,6 +334,10 @@ test('golden fixture: schema, ids, categories and finding references', () => {
             if (exp.polarity) assert.ok(['TRADITIONAL_FAVOURABLE', 'TRADITIONAL_UNFAVOURABLE', 'MIXED', 'TRADITIONAL_NEUTRAL'].includes(exp.polarity), c.id);
         }
         if (c.expectedV1) assert.ok(typeof c.v1Note === 'string' && c.v1Note.length > 20, `${c.id}: expectedV1 needs a v1Note`);
+        for (const [id, exp] of Object.entries(c.absentV2 || {})) {
+            assert.ok(typeof exp.classification === 'string' && typeof exp.reason === 'string' && !Object.hasOwn(c.expected || {}, id) && !Object.hasOwn(c.expectedV2 || {}, id), `${c.id} absentV2 ${id}`);
+            assert.ok(typeof c.v2Note === 'string' && c.v2Note.length > 20, `${c.id}: absentV2 needs a v2Note`);
+        }
         for (const [id, exp] of Object.entries(c.absent || {})) {
             assert.ok(typeof exp.code === 'string' && !Object.hasOwn(c.expected || {}, id), `${c.id} absent ${id}`);
             if (exp.finding) assert.ok(findings.has(exp.finding), `${c.id} finding ${exp.finding}`);
@@ -473,8 +499,6 @@ test('golden findings: every source reading that differs from the spec encoding 
 // cohort (both sexes, cast through the engine), each chart also evaluated with the sex removed.
 const { castChart } = await import('../scripts/semanticDiagnosticsReport.mjs');
 const { fixedCoverageInputs } = await import('../scripts/interpretationApplicability.mjs');
-const { CANDIDATE_CORE, evaluateContextualEntry } = await import('../src/knowledge/semantics/contextualProfile.js');
-const { chartContextOf } = await import('../src/knowledge/semantics/contextualLeaves.js');
 
 const nodesHaving = (t, pred) => nodesOf(t).filter(pred);
 const isL211Gate = (n) => n.op === 'and' && n.items.some((x) => x.op === 'native_sex' && x.sex === 'male') && n.items.some((x) => x.op === 'brightness' && x.star === 'thien_dong');
