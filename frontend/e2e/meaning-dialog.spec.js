@@ -16,14 +16,15 @@ async function search(page) {
   await page.getByRole('searchbox', { name: 'Tìm tên sao' }).fill('tu vi');
   return page.getByRole('button', { name: /^Xem sao Tử Vi tại cung/ }).first();
 }
-test('real public directory remains withheld and opens the same inspector at six viewport widths', async ({ page, request }) => {
-  const index = await request.get('http://127.0.0.1:5093/api/stars/');
+test('real public directory remains withheld and opens the same inspector at six viewport widths', async ({ page, request }, testInfo) => {
+  const { apiBaseURL } = testInfo.config.metadata;
+  const index = await request.get(`${apiBaseURL}/api/stars/`);
   expect(index.status()).toBe(200);
   const body = await index.json();
   const entries = Array.isArray(body) ? body : body.stars;
   expect(entries).toHaveLength(14);
   for (const entry of entries) {
-    const response = await request.get('http://127.0.0.1:5093/api/stars/' + entry.starId);
+    const response = await request.get(`${apiBaseURL}/api/stars/${entry.starId}`);
     const record = await response.json();
     expect(record.publication.state).toBe('withheld');
     expect(record.content == null).toBe(true);
