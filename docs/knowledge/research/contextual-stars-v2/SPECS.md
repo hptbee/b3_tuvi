@@ -1,6 +1,6 @@
 # Contextual Interpretation V2: Layer B specs (Tử Vi, Thiên Phủ, Thiên Đồng)
 
-**Revision 5** (branch `claude/civ2-specs-fix4` from `ab84b87`) records L201 clause 12 as an entry dispute on Thiên Đồng `menh-22` and `menh-33` (§13). **Revision 4** (branch `claude/civ2-specs-fix3` from `414b5d1`) applied the Lead's ruling DSP-58 on the sex scope of counter-verses (§12). Where §12 and earlier sections differ, §12 is current. **Revision 3** (branch `claude/civ2-specs-fix2` from `83cc9cd`, with Worker C's `native_sex` leaf merged at `81d00de`) applied Reviewer D's findings ([CIV2_D_REVIEW](../../../planning/progress/reviews/CIV2_D_REVIEW.md)) and the Lead's exclusion-cycle addendum (§11). **Revision 2** (`claude/civ2-specs-fix`) applied the CIV2 catalog-lint rulings (§10).
+**Revision 6** (branch `claude/civ2-specs-fix5` from `3b2fc8d`) applies Reviewer D's verification pass 2: ML-1b (one meeting zone for both sides), H4d, N2 and N6 (§14). Where §14 and earlier sections differ, §14 is current. **Revision 5** (branch `claude/civ2-specs-fix4` from `ab84b87`) recorded L201 clause 12 as an entry dispute on Thiên Đồng `menh-22` and `menh-33` (§13). **Revision 4** (branch `claude/civ2-specs-fix3` from `414b5d1`) applied the Lead's ruling DSP-58 on the sex scope of counter-verses (§12). Where §12 and earlier sections differ, §12 is current. **Revision 3** (branch `claude/civ2-specs-fix2` from `83cc9cd`, with Worker C's `native_sex` leaf merged at `81d00de`) applied Reviewer D's findings ([CIV2_D_REVIEW](../../../planning/progress/reviews/CIV2_D_REVIEW.md)) and the Lead's exclusion-cycle addendum (§11). **Revision 2** (`claude/civ2-specs-fix`) applied the CIV2 catalog-lint rulings (§10).
 
 **Status:** PROVISIONAL INTERNAL research specification. AI work (Worker B, model `claude-opus-5-5`, 2026-10-24, branch `claude/civ2-specs` from `origin/claude/contextual-interpretation-v2` @ `b9a5aeb`, with Worker A's packet merged at `d6a18a5` and the packet validator at `19d49b1`). It is not a human, classical-expert, board or owner approval and not a publication grant. Every candidate is disabled and WITHHELD.
 
@@ -8,22 +8,22 @@
 
 ## 1. Result
 
-**242 candidates and 3 recorded duplicates; 160 disabled entry drafts** (revision 4).
+**242 candidates and 3 recorded duplicates; 162 disabled entry drafts** (revision 6).
 
 | Origin | Candidates | Eligible | Conditional | Disputed | Restricted | Blocked | Insufficient | Drafts |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | V1 PILOT_READY, carried (`V1_READY`) | 88 | 57 | 1 | 26 | 4 | 0 | 0 | 88 |
 | V1 exclusions promoted (`V1_PROMOTED`: Worker A's 23, 2 by Lead ruling DSP-55, `tu_vi-phu_the-06` by the sex leaf) | 26 | 4 | 1 | 3 | 12 | 6 | 0 | 20 |
-| V1 exclusions still blocked (`V1_EXCLUDED_CARRIED`) | 30 | 0 | 0 | 0 | 0 | 24 | 6 | 0 |
-| Thiên Đồng pilot (`V2_NEW`) | 93 | 17 | 1 | 20 | 9 | 39 | 7 | 47 |
+| V1 exclusions still blocked (`V1_EXCLUDED_CARRIED`) | 30 | 0 | 0 | 0 | 0 | 23 | 7 | 0 |
+| Thiên Đồng pilot (`V2_NEW`) | 93 | 15 | 1 | 24 | 9 | 37 | 7 | 49 |
 | New Tử Vi / Thiên Phủ candidates (`V2_NEW`: J2:367, the L237/L249 splits) | 5 | 1 | 1 | 2 | 1 | 0 | 0 | 5 |
-| **Total** | **242** | **79** | **4** | **51** | **26** | **69** | **13** | **160** |
+| **Total** | **242** | **77** | **4** | **55** | **26** | **66** | **14** | **162** |
 
 The three V1 duplicates of shipped claims (`tu_vi-huynh_de-01`, `tu_vi-tai_bach-07`, `tu_vi-tai_bach-10`; Worker A `UNCHANGED_DUPLICATE`) are listed under `duplicates[]`, not as candidates, because the packet validator admits only the six policy classes.
 
-**Against V1.** V1 had 147 candidates for two stars: 88 PILOT_READY and 59 EXCLUDED. For the same two stars V2 has 149 candidates plus 3 duplicates, and **113 drafts** (88 carried, 20 promoted, 5 new). Thiên Đồng adds 93 candidates and 47 drafts. The publication restriction is on 54 candidates (KIN 46, HEALTH 4, LONGEVITY 4); 28 of them carry drafts.
+**Against V1.** V1 had 147 candidates for two stars: 88 PILOT_READY and 59 EXCLUDED. For the same two stars V2 has 149 candidates plus 3 duplicates, and **113 drafts** (88 carried, 20 promoted, 5 new). Thiên Đồng adds 93 candidates and 49 drafts. The publication restriction is on 54 candidates (KIN 46, HEALTH 4, LONGEVITY 4); 28 of them carry drafts.
 
-**Engine check (revision 4, real engine with the `native_sex` leaf).** All 160 drafts validate as one `b3-contextual-stars/v2` profile and produce no lint finding. With the research qualifier catalog and the grid cohort for the cycle check, three `FAVOURABLE_IGNORES_MALEFIC` BLOCKERs remain: Thiên Đồng `menh-29` (kept by ruling, §10, §11.8) and the two female verses `menh-22` and `menh-33` (a linter limitation on sex scope, §12.5). Passing the catalog's clause locators as well turns `menh-29` into an explained WARNING. No exclusion cycle remains (§11.6).
+**Engine check (revision 6, real engine).** With the catalog clause locators the catalog lint has 0 BLOCKERs (§14.5). Revision 4 check: all 160 drafts validate as one `b3-contextual-stars/v2` profile and produce no lint finding. With the research qualifier catalog and the grid cohort for the cycle check, three `FAVOURABLE_IGNORES_MALEFIC` BLOCKERs remain: Thiên Đồng `menh-29` (kept by ruling, §10, §11.8) and the two female verses `menh-22` and `menh-33` (a linter limitation on sex scope, §12.5). Passing the catalog's clause locators as well turns `menh-29` into an explained WARNING. No exclusion cycle remains (§11.6).
 
 ## 2. Method
 
@@ -59,11 +59,11 @@ The three V1 duplicates of shipped claims (`tu_vi-huynh_de-01`, `tu_vi-tai_bach-
 
 ### Candidates per palace
 
-`E` eligible, `C` conditional, `D` disputed, `R` restricted, `B` operand-blocked, `I` insufficient. Counts as of revision 4.
+`E` eligible, `C` conditional, `D` disputed, `R` restricted, `B` operand-blocked, `I` insufficient. Counts as of revision 6.
 
 | Palace | Cands | E | C | D | R | B | I | Drafts | Why |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Mệnh | 33 | 5 | 1 | 8 | 2 | 15 | 2 | 16 | L211 (男命) withholds the favourable J2 lines on male charts only; L214 (女命) excludes Đồng Âm on female charts (§12) |
+| Mệnh | 33 | 3 | 1 | 12 | 2 | 13 | 2 | 18 | L211 (男命) withholds the favourable J2 lines on male charts only; L214 (女命) excludes Đồng Âm on female charts (§12) |
 | Huynh Đệ | 8 | 0 | 0 | 0 | 1 | 7 | 0 | 1 | Grade-keyed counts (R-GRADE); only the sát/Kỵ tail is encodable |
 | Phu Thê | 8 | 0 | 0 | 0 | 5 | 2 | 1 | 5 | Marriage images, KIN; the sát tails meet L596/L597 |
 | Tài Bạch | 7 | 1 | 0 | 2 | 0 | 3 | 1 | 3 | Thái Âm and Thiên Lương entries carry 陷 clauses (R-GRADE) |
@@ -72,7 +72,7 @@ The three V1 duplicates of shipped claims (`tu_vi-huynh_de-01`, `tu_vi-tai_bach-
 | Quan Lộc | 7 | 1 | 0 | 0 | 0 | 5 | 1 | 1 | Own entry is grade-keyed (入廟 / 陷宮) |
 | Điền Trạch | 7 | 2 | 0 | 2 | 0 | 3 | 0 | 4 | Cự Môn and Thiên Lương grade clauses |
 | Phúc Đức | 6 | 3 | 0 | 2 | 1 | 0 | 0 | 6 | No tail; minor-star clauses supply the counter-conditions |
-| **Total** | **93** | **17** | **1** | **20** | **9** | **39** | **7** | **47** | |
+| **Total** | **93** | **15** | **1** | **24** | **9** | **37** | **7** | **49** | |
 
 ### Mệnh
 
@@ -577,3 +577,182 @@ On a male chart they leave every favourable line UNRESOLVED (brightness). On a f
 - **Scope id.** `CSI-v2-thien_phu-menh-02` carried the same scope code as `CSI-v1-thien_phu-menh-02` (`THIEN_PHU_MENH_02`). The resolver counted that as a duplicate on the cohort. Its scope code is now `THIEN_PHU_MENH_V2_02` in both the candidate and the entry draft. Text only; no tree changed.
 - **MX-04 is currently unreachable.** Under ML-1, `tu_vi-menh-16` needs two of Kình Dương, Đà La, Hỏa Tinh and Linh Tinh in the Mệnh zone. Any Kình Dương, Đà La or Linh Tinh in that zone leaves `tu_vi-menh-22` UNRESOLVED through its L127 item. So the two never MATCH on the same chart, and the "reported both ways with `-16`" wording above (§5, §10) describes the group's intent, not an observed result. The group is kept, because the opposition is real. The resolver test asserts that it is unreachable on the cohort, and fails with a request for a golden case if a chart ever reaches both.
 - **Co-matching V1 pairs.** The §11.6 cycle removals made `tu_vi-thien_di-06`/`-07`, `thien_phu-no_boc-04`/`-05` and `thien_phu-phuc_duc-04`/`-06` co-matchable. Each carries a declared `SOURCE_CONFLICT` on both sides, and the resolver reports them.
+
+## 14. Revision 6: Reviewer D verification pass 2 (ML-1b, H4d, N2, N6)
+
+Source: [CIV2_D_REVIEW](../../../planning/progress/reviews/CIV2_D_REVIEW.md), "Verification pass 2".
+
+### 14.1 ML-1b: one zone for both sides of a meeting clause (DSP-64, finding N1)
+
+**Rule (Lead ruling ML-1b; a B3 reading choice, not the book's wording).** A meeting verb with no named zone (會合, 來相會, 相會, 沖會) is read as tam phương tứ chính. The same rule applies whichever side the clause is on:
+
+| Listed stars in the zone | As a positive condition | As an exclusion of a favourable line |
+| --- | --- | --- |
+| two or more | MATCH | EXCLUDED |
+| exactly one | UNRESOLVED | UNRESOLVED |
+| none | NO_MATCH | does not fire |
+
+Where 三方 or 同垣 is explicit, that zone is used and nothing wider: tam hợp for `thien_phu-menh-12`, the host palace for 空劫同垣.
+
+**Open question OQ-ML1.** The owner may narrow the zone later, for example to tam hợp or the host palace. Any narrowing applies to both sides at once.
+
+**Where it is applied.** To every exclusion item that uses a clause also encoded as a positive:
+
+- **Tử Vi Mệnh lines** (`tu_vi-menh-01`, `-03`, `-05` to `-10`, `-18`, `-21` to `-25`, and `thien_phu-menh-06` for the Tử Phủ pair).
+  - **L137 / L139.** The L137 counter-verse (羊陀火鈴 來相會; male charts only, DSP-58) used to be "one sát in Mệnh EXCLUDES". It is now the ML-1 quorum over Kình, Đà, Hỏa and Linh in tam phương tứ chính, the same tree as the positive `tu_vi-menh-16`. L139 names the same four.
+  - **Hỏa Tinh.** It is left out for `tu_vi-menh-22` and counted only outside Mệnh for `-21`, because L274 calls it ennobling (見火星貴).
+  - **L127.** The V1 EX-2 zone item is restated as the sex-neutral L127 prose (與 羊陀火鈴 沖合，吉多 亦發財). A sát in tam phương tứ chính is UNRESOLVED on every chart, because 吉多 is undefined.
+- **Thiên Phủ Mệnh lines** (`thien_phu-menh-01`, `-02`, `-04` to `-08`, `-10`, `-11`, `tu_vi-menh-06`, CSI-v2-thien_phu-menh-02 and -03).
+  - **Before.** There were two V1 items: L246 三方 (any one sát in tam hợp EXCLUDES) and the EX-2 opposite palace (UNRESOLVED).
+  - **After.** They are one item: the L237 quorum (羊陀火鈴 會合, tam phương tứ chính), the same tree as the positive CSI-v2-thien_phu-menh-01.
+  - **Contained clauses.** That item contains L246 三方會 (male; tam hợp, a narrower zone) and L249 沖會 (female; the same zone), so neither adds an item.
+  - **Unchanged.** 空劫同垣 (male, host palace).
+- **Not changed.**
+  - L211 (火鈴殺湊), because its seat grade decides every case.
+  - The CO-1 minor-star clauses that contain 會 but that no candidate encodes as a positive, for example J2:706 祿存 … 會 羊陀火鈴 空劫. They keep the V1 coding (host MATCH, zone UNRESOLVED) and are left for OQ-ML1.
+
+**Effect on base rates** (full 13,824-chart grid, real engine; revision 5 against revision 6).
+
+The unfavourable meeting readings do not change, because their conditions were already ML-1:
+
+| Entry | MATCH | UNRESOLVED |
+| --- | ---: | ---: |
+| CSI-v2-thien_phu-menh-01 (J2:237 好詐) | 507 | 421 |
+| CSI-v2-thien_phu-menh-04 (J2:249, female) | 248 | 209 |
+| `tu_vi-menh-16` (J2:137, male) | 223 | 221 |
+| `tu_vi-menh-20` (J2:139, male) | 34 | 40 |
+| `thien_phu-menh-12` (J2:246 三方, male) | 158 | 277 |
+
+On the charts where an unfavourable reading MATCHes, the favourable lines of its cell come out as follows. No favourable line MATCHes on any of these charts, before or after.
+
+| Unfavourable reading (charts) | Favourable EXCLUDED, before → after | Favourable UNRESOLVED, before → after |
+| --- | --- | --- |
+| `tu_vi-menh-16` (223) | 54 → **100** | 53 → **5** |
+| `tu_vi-menh-20` (34) | 1 → 3 | 2 → 0 |
+| CSI-v2-thien_phu-menh-01 (507) | 277 → 277 | 0 → 0 |
+| CSI-v2-thien_phu-menh-04 (248) | 248 → 248 | 0 → 0 |
+| `thien_phu-menh-12` (158) | 16 → 16 | 0 → 0 |
+
+The favourable lines themselves (MATCH / UNRESOLVED / EXCLUDED):
+
+| Entry | Revision 5 | Revision 6 |
+| --- | --- | --- |
+| `tu_vi-menh-01` | 6 / 12 / 2 | 6 / 13 / 1 |
+| `tu_vi-menh-03` | 9 / 34 / 5 | 9 / 35 / 4 |
+| `tu_vi-menh-05` | 8 / 58 / 22 | 8 / 67 / 13 |
+| `tu_vi-menh-06` | 28 / 29 / 41 | 28 / 47 / 23 |
+| `tu_vi-menh-07` | 15 / 39 / 2 | 15 / 40 / 1 |
+| `tu_vi-menh-08` | 22 / 73 / 23 | 22 / 73 / 23 |
+| `tu_vi-menh-09` | 4 / 105 / 25 | 4 / 94 / 36 |
+| `tu_vi-menh-10` | 27 / 59 / 10 | 27 / 63 / 6 |
+| `tu_vi-menh-18` | 12 / 43 / 41 | 12 / 45 / 39 |
+| `tu_vi-menh-21` | 14 / 43 / 3 | 14 / 43 / 3 |
+| `tu_vi-menh-22` | 6 / 17 / 1 | 6 / 15 / 3 |
+| `tu_vi-menh-23` | 24 / 127 / 41 | 24 / 129 / 39 |
+| `tu_vi-menh-24` | 14 / 22 / 4 | 14 / 23 / 3 |
+| `tu_vi-menh-25` | 14 / 38 / 2 | 14 / 38 / 2 |
+| `thien_phu-menh-01` | 2 / 2 / 40 | 2 / 18 / 24 |
+| `thien_phu-menh-02` | 41 / 15 / 40 | 41 / 44 / 11 |
+| `thien_phu-menh-04` | 14 / 8 / 26 | 14 / 30 / 4 |
+| `thien_phu-menh-05` | 18 / 7 / 31 | 18 / 31 / 7 |
+| `thien_phu-menh-06` | 6 / 14 / 26 | 6 / 32 / 8 |
+| `thien_phu-menh-07` | 31 / 10 / 27 | 31 / 29 / 8 |
+| `thien_phu-menh-08` | 22 / 4 / 36 | 22 / 14 / 26 |
+| `thien_phu-menh-10` | 21 / 10 / 19 | 21 / 21 / 8 |
+| `thien_phu-menh-11` | 22 / 4 / 8 | 22 / 4 / 8 |
+| CSI-v2-thien_phu-menh-02 (female) | 139 / 35 / 422 | 139 / 209 / 248 |
+| CSI-v2-thien_phu-menh-03 (female) | 7 / 1 / 10 | 7 / 5 / 6 |
+
+**Reading the tables.**
+- **No MATCH changes, and no new MATCH appears.** ML-1b only moves charts between EXCLUDED and UNRESOLVED.
+- **Two-star half of the rule.** Two sát in the zone, one of them opposite, now EXCLUDE. This is the N1 fix: `tu_vi-menh-16`'s co-matching favourable lines go from 53 UNRESOLVED to 5.
+- **One-star half of the rule.** A single sát now gives UNRESOLVED instead of EXCLUDED:
+  - for Tử Vi, a single sát in Mệnh (the old host-sufficient reading);
+  - for Thiên Phủ, a single sát in tam hợp (the V1 any-one reading of 三方).
+- **Totals.** Over the Tử Vi lines, EXCLUDED goes 222 → 196 and UNRESOLVED 699 → 725. Over the Thiên Phủ lines, EXCLUDED goes 685 → 358 and UNRESOLVED 110 → 437.
+- **Mirror check.** The counts of CSI-v2-thien_phu-menh-02 now mirror those of CSI-v2-thien_phu-menh-04. Its 248 EXCLUDED and 209 UNRESOLVED equal -04's 248 MATCH and 209 UNRESOLVED; the co-match table shows all 248 of -04's MATCH charts excluding a favourable line.
+
+### 14.2 H4d: the two favourable meeting lists still blocked
+
+- **Thiên Đồng `menh-03`** (J2:201, 未宮次之: the same 嘉會 with Mệnh at Mùi ranks next).
+  - **Encoding.** As for `menh-02`: the ML-1 quorum over Thiên Lương, Tả Phù and Hữu Bật in tam phương tứ chính, and the Bính stem carried from the 嘉會 clause (elliptic, DSP-41).
+  - **Exclusion.** The male-gated L211 (DSP-58). L214 does not apply, because Mùi is Đồng Cự.
+  - **Class.** CONDITIONAL_CANDIDATE. Grid: 1 MATCH, 1 UNRESOLVED (a rare seat).
+- **`thien_phu-menh-15`** (J2:245, male: 加之權祿 喜相逢，魁昌左右 來相會，附鳳攀龍 上九重).
+  - **ML-1 resolves every operand.** Both lists get their own ML-1 quorum in tam phương tứ chính: 魁昌左右 (at least two of Thiên Khôi, Văn Xương, Tả Phù, Hữu Bật), and 權祿 (Hóa Quyền and Hóa Lộc both there).
+  - **Why it cannot MATCH.** With Thiên Phủ in Mệnh, the only carriers that occur in that zone on the grid are Tử Vi or Vũ Khúc for Hóa Quyền (Nhâm, Canh) and Liêm Trinh or Vũ Khúc for Hóa Lộc (Giáp, Kỷ). These stems never coincide, so natal Tứ Hóa never puts both there.
+  - **Grid check of the recorded tree** (59 nodes, depth 6): 0 MATCH, 101 UNRESOLVED.
+  - **Class.** EVIDENCE_INSUFFICIENT (`STRUCTURALLY_UNSATISFIABLE`), following the DSP-56 precedent, with `disagreesWithA: true` (A had OPERAND_BLOCKED). The tree is recorded as the candidate's condition, with no draft.
+  - **The disjunctive alternative (DSP-65).** The reading of 權祿 that DSP-12 uses for 加權祿 (either one) would give 76 MATCH and 25 UNRESOLVED. That choice is the Lead's or the owner's.
+
+### 14.3 N2: J2:201 若居巳亥 雖美而淫 (DSP-66)
+
+**The line.** 女命 會吉星 作命婦，旺夫益子 極賢能，若居巳亥 雖美而淫. The clause is female-scoped by its own words (女命). J2:201 is the entry prose, not a verse under a header.
+
+**Reading.** 若居巳亥 opens a new condition. 雖美 而淫 is concessive: it adds a character judgement and does not negate the favourable readings of those seats. So it is a separate candidate, not an exclusion (Rule E: not dropped).
+
+**Encoding.** `menh-08`, MIXED: native_sex female, Thiên Đồng in Mệnh, Tị or Hợi. Grid: 98 MATCH.
+- **The intersection reading** (continuing 會吉星, an undefined set) stays recorded in DSP-66. That reading was the revision 3 to 5 coding, and it kept the clause OPERAND_BLOCKED.
+
+**Reported together, not as a group.**
+- `menh-08` and the favourable female readings of the same seats (`menh-02`, `-12`, `-22`, `-33`) declare SOURCE_CONFLICT entry disputes against each other, citing J2:201.
+- The resolver therefore reports each co-matching pair together as a DECLARED_DISPUTE conflict (REPORT_BOTH_WITH_CONFLICT, no winner). The resolver forms these conflicts whatever the valence, and `menh-08` is MIXED.
+- **Why no shared mutual-exclusion group.** A group would also flag the favourable members against each other, for example `menh-22` with `-33` at Thìn, although those readings agree.
+- **Classes.** All five are SOURCE_DISPUTED: `menh-12` and `-22` were ELIGIBLE, and `menh-02` was CONDITIONAL.
+
+### 14.4 N6: MX-26 can be one-sided (note only)
+
+On 1964-01-15 h12 (female), the favourable `thien_di-07` MATCHes while the unfavourable tail `thien_di-05` is UNRESOLVED. The cause is the CO-1 coding of J2:709 (加吉星, a formation placeholder), which the V1 coding applies to the tail only.
+
+Nothing is hidden: the tail is withheld fail-closed. But on such charts the two readings of MX-26 are not reported together. No change.
+
+### 14.5 Checks, profile and golden cases (revision 6)
+
+| Check | Result |
+| --- | --- |
+| `validateContextualProfile`, 162 drafts (real engine) | ok; per star: Tử Vi 65, Thiên Phủ 48, Thiên Đồng 49 |
+| `lintContextualProfile`, without the catalog | 0 findings |
+| Same, with the catalog rows and `qualifierClauses` | 0 BLOCKERs; `FAVOURABLE_IGNORES_MALEFIC` on `menh-22`, `-29`, `-33` explained (WARNING); 36 MISSING_QUALIFIER, all classified |
+| Cycle check (grid `bothExcluded` cohort, structural pairs) | `EXCLUSION_CYCLE_HIDES_BOTH` 0; no structural mutual-exclusion pair |
+| Unknown sex (§12.1; 1,383 charts × 46 drafts with a `native_sex` leaf) | 0 violations; no ungated sex-verse exclusion node |
+| Packet validator and its tests | OK; 6/6 |
+| `buildContextualProfile --write` / `--check`; `contextualReport --write` / `--check` | written; OK (162 entries, 0 enabled, profile blockers 0) |
+
+**Generator tables (`backend/scripts/buildContextualProfile.mjs`).**
+- **QUALIFIER_NOTES:** two notes for `menh-08` (birth_stem, malefic: SAME_LINE_OTHER_CLAUSE).
+- **PENDING_EDITORIAL_FINDINGS:** five interim items pending Worker A.
+  - The missing text of `menh-03` and `-08`.
+  - The labels of `menh-02`, `-12`, `-22`, now SOURCE_DISPUTED.
+  - The list must be empty again at the PR.
+
+**Contextual tests:** 427, 409 pass, 18 fail.
+
+The golden expectations that change (fixture not edited; Worker C re-derives):
+
+| Case | Entry | New output |
+| --- | --- | --- |
+| X-TV-MENH-HOST | `tu_vi-menh-01` | UNRESOLVED (FORMATION_PLACEHOLDER), was EXCLUDED: one sát in Mệnh is the half-quorum |
+| V2-SEX-TV01-M | `tu_vi-menh-01` | UNRESOLVED, was EXCLUDED (the same) |
+| X-TV-MENH18-KD | `tu_vi-menh-18`, `-08`, `-23` | UNRESOLVED, was EXCLUDED |
+| C-MX04, C-MX04-AT | `tu_vi-menh-05` | UNRESOLVED, was EXCLUDED |
+| X-TP-MENH-TH | `thien_phu-menh-01` | UNRESOLVED, was EXCLUDED: one sát in tam hợp is the half-quorum |
+| R-TP-MENH-KD | `thien_phu-menh-01` | UNRESOLVED, was EXCLUDED |
+| V2-TP-MENH02-EX | CSI-v2-thien_phu-menh-02 | UNRESOLVED, was EXCLUDED |
+| X-TP-MENH-KIEP | `thien_phu-menh-01` | still EXCLUDED; the 空劫同垣 item is now `$.items[1]` (was `$.items[2]`) |
+| V2-TD-MENH02-12-F, V2-TD-MENH02-ONE, V2-TD-MENH02-12-NEG | `menh-08`, `menh-22` | new MATCHes (female Tị/Hợi; `-22` joins the sub-profile as a dispute target), with DECLARED_DISPUTE conflicts of `menh-08` against `-02`, `-12` and `-22` |
+
+Other failing tests:
+- **The aggregate test.** "Golden expectations hold against the full committed profile" fails on the same changes.
+- **Golden coverage.** `menh-03` needs a positive case.
+- **The L211 list test.** It must add `menh-03`.
+- **The two editorial tests** (the report's editorial count, and the preview needing text). They fail on the missing text of `menh-03` and `-08`.
+- **The hand-built resolver test** "one MATCH and NO_MATCH per star". It expects `tu_vi-menh-01` with Kình Dương in Mệnh on a male chart to be EXCLUDED; it is now UNRESOLVED (ML-1b).
+
+**Editorial (Layer C), now stale.**
+- **Exclusion or class changed (28).**
+  - Tử Vi: `tu_vi-menh-01`, `-03`, `-05` to `-10`, `-18`, `-21` to `-25`.
+  - Thiên Phủ: `thien_phu-menh-01`, `-02`, `-04` to `-08`, `-10`, `-11`; CSI-v2-thien_phu-menh-02, -03.
+  - Thiên Đồng: `menh-02`, `-12`, `-22`.
+- **Conflict note to add.** `menh-33` needs a conflictNote against `menh-08`.
+- **New drafts without text:** Thiên Đồng `menh-03`, `-08`.
+- **Wording.** The caution notes of the Tử Vi and Thiên Phủ Mệnh lines should say that one sát leaves the reading open, and that two in the three directions and the opposite palace withhold it.
