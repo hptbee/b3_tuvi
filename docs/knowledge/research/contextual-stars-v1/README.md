@@ -11,7 +11,7 @@ Research packet for Contextual Star Interpretation V1 ([plan](../../../planning/
 | `COVERAGE_MATRIX.json` | 14 × 12 cells, `b3.contextual-coverage/1` (Worker A). The shape is in its `about` array. |
 | `QUALIFIERS.json` | Qualifier catalog, kept separate from the matrix, `b3.contextual-qualifiers/1` (Worker A) |
 | `MATRIX.md` | Readable matrix, counts, method and limits |
-| `PILOT_SPECS.json`, `PILOT.md` | Pilot specs for Tử Vi and Thiên Phủ, `b3.contextual-pilot-specs/1` (Worker B): 147 atomic candidates, 99 `PILOT_READY` with disabled engine entry drafts and 48 `EXCLUDED` with reasons; mutual-exclusion and agreement groups; disputes |
+| `PILOT_SPECS.json`, `PILOT.md` | Pilot specs for Tử Vi and Thiên Phủ, `b3.contextual-pilot-specs/1` (Worker B): 147 atomic candidates (revision 3), 88 `PILOT_READY` with disabled engine entry drafts and 59 `EXCLUDED` with reasons; mutual-exclusion and agreement groups; disputes |
 | `inputs/editorial-vi.json`, `EDITORIAL.md` | Clean-room Vietnamese text for the `PILOT_READY` candidates, `b3.contextual-editorial-vi/1` (Worker E), AI draft, `secondReview: pending` |
 | `validate-contextual-stars.mjs`, `.test.mjs` | Read-only integrity checks and their tests |
 
