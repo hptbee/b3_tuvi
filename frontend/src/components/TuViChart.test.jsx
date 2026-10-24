@@ -26,24 +26,19 @@ const normalizedBoxes = () => {
 };
 const show = (props = {}) => render(<TuViChart tuviInfo={props.normalizedChart ? normalizedBoxes() : chart()} lunarInfo={null} userInfo={{ hour: 8 }} {...props} />);
 const palace = () => screen.getByRole('button', { name: /^MỆNH/ });
-const nativeShow = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'showModal');
-const nativeClose = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'close');
-
 beforeEach(() => {
-  // jsdom lacks native modal methods; browser tests verify containment and Escape.
-  Object.defineProperties(HTMLDialogElement.prototype, {
-    showModal: { configurable: true, value() { this.setAttribute('open', ''); this.querySelector('button')?.focus(); } },
-    close: { configurable: true, value() { this.removeAttribute('open'); } }
-  });
   vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('unexpected network call'); }));
 });
+
 afterEach(() => {
   cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks();
-  for (const [name, descriptor] of [['showModal', nativeShow], ['close', nativeClose]]) {
-    if (descriptor) Object.defineProperty(HTMLDialogElement.prototype, name, descriptor);
-    else delete HTMLDialogElement.prototype[name];
-  }
 });
+
+const openRelations = async (user, scope = screen.getByRole('dialog')) => {
+  const summary = within(scope).getByText('Liên hệ và vị trí', { selector: 'summary' });
+  expect(summary.parentElement).not.toHaveAttribute('open');
+  await user.click(summary);
+};
 
 it('opens structural palace details without calling the withheld meanings API', async () => {
   const user = userEvent.setup(); show();
@@ -62,19 +57,22 @@ it('opens structural palace details without calling the withheld meanings API', 
   expect(origin).toHaveFocus();
 });
 
-it('shows server brightness, category, element and Tứ Hóa links and marks the chosen star', async () => {
+it('shows immediate star facts without exposing source locators and keeps the chart interactive', async () => {
   const user = userEvent.setup(); show({ normalizedChart: normalized() });
-  await user.click(screen.getByRole('button', { name: 'Tử Vi (M)' }));
-  const dialog = screen.getByRole('dialog', { name: 'Cung MỆNH' });
-  const chosen = within(dialog).getByText('Tử Vi', { selector: '.detail-star-name' }).closest('li');
-  expect(chosen).toHaveAttribute('aria-current', 'true');
-  expect(chosen).toHaveTextContent('mang Hóa Khoa · Miếu (M) · Chính tinh · hành Thổ');
-  expect(within(dialog).getByText('Hóa Khoa gắn với sao gốc Tử Vi (cùng cung)')).toBeVisible();
-  await user.click(within(dialog).getByText('Thông tin cung', { selector: 'summary' }));
-  expect(within(dialog).getByText('Cung Mệnh')).toBeVisible();
+  const origin = screen.getByRole('button', { name: 'Tử Vi (M)' });
+  await user.click(origin);
+  const inspector = screen.getByRole('dialog', { name: 'Tử Vi' });
+  expect(inspector).not.toHaveAttribute('aria-modal');
+  expect(within(inspector).getByText('Miếu (M)')).toBeVisible();
+  expect(within(inspector).getByText('Thổ', { exact: true })).toBeVisible();
+  expect(within(inspector).getByText('Mang Hóa Khoa (cùng cung)')).toBeVisible();
+  expect(within(inspector).getByText(/Chính tinh/)).toHaveTextContent('Cung MỆNH');
+  expect(origin).toHaveAttribute('aria-pressed', 'true');
   expect(document.body.textContent).not.toContain('SECRET-LOCATOR');
-  // In the grid the source star carries a decorative Tứ Hóa badge.
-  expect(screen.getByRole('button', { name: 'Tử Vi (M)' }).querySelector('.tu-hoa-badge')).toHaveTextContent('Khoa');
+  expect(origin.querySelector('.tu-hoa-badge')).toHaveTextContent('Khoa');
+  await user.click(screen.getByRole('button', { name: 'Hóa Khoa', exact: true }));
+  expect(screen.getAllByRole('dialog')).toHaveLength(1);
+  expect(screen.getByRole('dialog', { name: 'Hóa Khoa' })).toHaveTextContent('Gắn với Tử Vi (cùng cung)');
 });
 
 it('lists relations, time positions and related formations from API data', async () => {
@@ -83,6 +81,7 @@ it('lists relations, time positions and related formations from API data', async
   expect(screen.getByRole('region', { name: 'Cung MỆNH' })).toHaveTextContent('ĐH');
   await user.click(palace());
   const dialog = screen.getByRole('dialog');
+  await openRelations(user, dialog);
   expect(within(dialog).getByText('Tam hợp').nextSibling).toHaveTextContent('Cung 5 (Chi 5), Cung 9 (Chi 9)');
   expect(within(dialog).getByText('Xung chiếu').nextSibling).toHaveTextContent('Cung 7 (Chi 7)');
   expect(within(dialog).getByText('Giáp').nextSibling).toHaveTextContent('Cung 12 (Chi 12), TÀI BẠCH (Chi 2)');
@@ -95,6 +94,7 @@ it.each([['loading', 'Đang tải quan hệ cung…'], ['withheld', 'Phần quan
   'explains missing relations when analysis is %s', async (analysisStatus, message) => {
     const user = userEvent.setup(); show({ analysisStatus });
     await user.click(palace());
+    await openRelations(user);
     expect(within(screen.getByRole('dialog')).getByText(message)).toBeVisible();
   });
 
@@ -126,12 +126,13 @@ it('highlights a formation on the chart and lets the user clear it', async () =>
   expect(onClearFormation).toHaveBeenCalledTimes(1);
 });
 
-it('closes on native cancellation and resets when the committed chart changes', async () => {
+it('closes on Escape from the chart and resets when the committed chart changes', async () => {
   const user = userEvent.setup();
   const view = show();
   const origin = palace();
   await user.click(origin);
-  fireEvent(screen.getByRole('dialog'), new Event('cancel', { cancelable: true }));
+  origin.focus();
+  fireEvent.keyDown(origin, { key: 'Escape' });
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(origin).toHaveFocus();
   await user.click(palace());
@@ -160,16 +161,16 @@ it('preserves traditional palace geometry and offers a single reusable focused v
   expect(container.querySelector('.chart-focused')).toBeNull();
 });
 
-it('defaults small screens to focused reading and restores background scrolling after close', async () => {
+it('defaults small screens to focused reading and preserves background scrolling while inspecting', async () => {
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
   const user = userEvent.setup();
   const { container } = show();
   expect(container.querySelector('.chart-mode-focused')).toBeInTheDocument();
   document.body.style.overflow = 'auto';
   await user.click(screen.getByRole('button', { name: 'Tử Vi' }));
-  expect(document.body.style.overflow).toBe('hidden');
+  expect(document.body.style.overflow).toBe('auto');
   expect(container.querySelector('[data-position="1"]')).toHaveClass('is-selected');
-  expect(screen.getByText('Chọn sao trong cung để xem ý nghĩa tổng quan.')).toBeVisible();
+  expect(screen.getByRole('dialog', { name: 'Tử Vi' })).toBeVisible();
   await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
   expect(document.body.style.overflow).toBe('auto');
   document.body.style.overflow = '';
@@ -246,6 +247,7 @@ it('navigates an API relation inside the dialog and restores the current visible
   await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
   await user.click(container.querySelector('[data-position="1"] .cung-name-group'));
+  await openRelations(user);
   const relation = screen.getByRole('button', { name: 'Đi đến cung Cung 7 — Xung chiếu' });
   await user.click(relation);
   const dialog = screen.getByRole('dialog', { name: 'Cung Cung 7' });
@@ -271,7 +273,7 @@ it('keeps selected palace and formation when a time overlay moves the reading po
   expect(view.container.querySelector('[data-position="7"]')).toHaveClass('is-time-focused', 'is-formation');
 });
 
-it('clears only the star when a separate time placement owns the reading focus', async () => {
+it('switches stars without clearing an independent time placement', async () => {
   const user = userEvent.setup();
   const onClearTimeFocus = vi.fn();
   const props = { tuviInfo: chart(), lunarInfo: null, onClearTimeFocus };
@@ -279,11 +281,10 @@ it('clears only the star when a separate time placement owns the reading focus',
   await user.click(screen.getByRole('button', { name: 'Tử Vi', exact: true }));
   view.rerender(<TuViChart {...props} timeFocus={{ id: 'dai_han_modern', palaceId: 7, label: 'Đại hạn', detail: 'tuổi mụ 24' }} />);
   onClearTimeFocus.mockClear();
-  await user.click(screen.getByRole('button', { name: 'Bỏ chọn sao', exact: true }));
-  expect(screen.getByRole('dialog', { name: 'Cung MỆNH' })).toBeVisible();
-  expect(screen.getByRole('dialog').querySelector('[aria-current="true"]')).toBeNull();
-  expect(view.container.querySelector('[data-position="1"]')).toHaveClass('is-selected');
-  expect(view.container.querySelector('[data-position="7"]')).toHaveClass('is-time-focused', 'is-focused');
+  await user.click(screen.getByRole('button', { name: 'Thiên Cơ', exact: true }));
+  expect(screen.getByRole('dialog', { name: 'Thiên Cơ' })).toBeVisible();
+  expect(view.container.querySelector('[data-position="2"]')).toHaveClass('is-selected', 'is-focused');
+  expect(view.container.querySelector('[data-position="7"]')).toHaveClass('is-time-focused');
   expect(onClearTimeFocus).not.toHaveBeenCalled();
 });
 
@@ -295,25 +296,26 @@ it('never highlights a same-name star with a conflicting known formation identit
   expect(screen.getByRole('button', { name: 'Tử Vi (M)' })).not.toHaveClass('in-formation');
 });
 
-it('uses one selection for previous, next and explicit palace choice inside details', async () => {
+it('uses one selection and one inspector for direct stars, search results and palace overview', async () => {
   const user = userEvent.setup();
   const onSelectionChange = vi.fn();
   show({ onSelectionChange });
   await user.click(screen.getByRole('button', { name: 'Tử Vi', exact: true }));
-  expect(screen.getByRole('dialog').querySelector('[aria-current="true"]')).not.toBeNull();
-  await user.click(screen.getByRole('button', { name: 'Bỏ chọn sao', exact: true }));
+  expect(screen.getByRole('dialog', { name: 'Tử Vi' })).toBeVisible();
+  await user.click(palace());
   expect(screen.getByRole('dialog', { name: 'Cung MỆNH' })).toBeVisible();
-  expect(screen.getByRole('dialog').querySelector('[aria-current="true"]')).toBeNull();
   expect(onSelectionChange).toHaveBeenLastCalledWith({ palaceId: 1, star: null });
   await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Tử Vi', exact: true }));
-  await user.click(screen.getByRole('button', { name: 'Cung tiếp theo trong chi tiết' }));
-  expect(screen.getByRole('dialog', { name: 'Cung Cung 12' })).toBeVisible();
-  await user.selectOptions(screen.getByRole('combobox', { name: 'Chọn cung trong chi tiết' }), '2');
-  expect(screen.getByRole('dialog', { name: 'Cung TÀI BẠCH' })).toBeVisible();
-  await user.click(screen.getByRole('button', { name: 'Cung trước trong chi tiết' }));
-  expect(screen.getByRole('dialog', { name: 'Cung Cung 3' })).toBeVisible();
-  expect(screen.getByRole('dialog').querySelector('[aria-current="true"]')).toBeNull();
-  expect(onSelectionChange.mock.calls.map(([selection]) => selection.palaceId)).toEqual([1, 1, 1, 12, 2, 3]);
+  expect(screen.getByRole('dialog', { name: 'Tử Vi' })).toBeVisible();
+  await user.click(screen.getByRole('button', { name: 'Thiên Cơ', exact: true }));
+  expect(screen.getByRole('dialog', { name: 'Thiên Cơ' })).toBeVisible();
+  expect(screen.getAllByRole('dialog')).toHaveLength(1);
+  await user.click(screen.getByText('Tìm sao', { selector: 'summary' }));
+  await user.type(screen.getByRole('searchbox', { name: 'Tìm tên sao' }), 'tu vi');
+  await user.click(screen.getByRole('button', { name: 'Xem sao Tử Vi tại cung MỆNH' }));
+  expect(screen.getByRole('dialog', { name: 'Tử Vi' })).toBeVisible();
+  expect(screen.getAllByRole('dialog')).toHaveLength(1);
+  expect(onSelectionChange.mock.calls.map(([selection]) => selection.palaceId)).toEqual([1, 1, 1, 2, 1]);
 });
 
 it('keeps star, formation and independent time context when entering and leaving continuous reading', async () => {
@@ -344,6 +346,7 @@ it('navigates continuous reading with one detail instance and distinguishes unav
   await user.click(screen.getByRole('button', { name: 'Cung tiếp theo', exact: true }));
   const reading = screen.getByRole('region', { name: 'Đọc cấu trúc lá số' });
   expect(within(reading).getByRole('heading', { level: 2, name: 'Cung Cung 12' })).toHaveFocus();
+  await openRelations(user, reading);
   expect(within(reading).getByText(/Thông tin cách cục tạm chưa có sẵn/)).toBeVisible();
   expect(within(reading).getByText('Vị trí thời gian tạm chưa có sẵn.')).toBeVisible();
   await user.selectOptions(screen.getByRole('combobox', { name: 'Cung đang xem' }), '2');
@@ -357,7 +360,9 @@ it('explains empty and partial chart responses without inventing missing palaces
   expect(screen.getByRole('status')).toHaveTextContent('Chưa có dữ liệu cung');
   view.rerender(<TuViChart tuviInfo={{ menh: 1, boxes: { 1: chart().boxes[1] } }} />);
   expect(screen.getByText(/Dữ liệu lá số chưa đủ 12 cung/)).toBeVisible();
-  await userEvent.setup().click(screen.getByRole('button', { name: 'Đọc liên tục' }));
+  const user = userEvent.setup();
+  await openViewOptions(user);
+  await user.click(screen.getByRole('button', { name: 'Đọc liên tục' }));
   expect(screen.getByRole('region', { name: 'Đọc cấu trúc lá số' })).toBeVisible();
   expect(screen.getByRole('combobox', { name: 'Cung đang xem' }).options).toHaveLength(1);
 });

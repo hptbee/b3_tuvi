@@ -35,6 +35,7 @@ test('selected-star formations and anchor navigation keep filters and highlights
   await search.fill('thien khoi');
   await page.getByRole('button', { name: /^Xem sao Thiên Khôi tại cung/ }).click();
   const dialog = page.getByRole('dialog');
+  await dialog.getByText('Liên hệ trên lá số', { exact: true }).click();
   await expect(dialog.getByRole('button', { name: 'Đánh dấu cách cục Cách minh họa', exact: true })).toBeVisible();
   await expect(dialog).not.toContainText('Cách sao khác');
   await dialog.getByRole('button', { name: 'Đánh dấu cách cục Cách minh họa', exact: true }).click();

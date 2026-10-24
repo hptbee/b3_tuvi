@@ -1,0 +1,31 @@
+@media screen {
+  .chart-inspector { position: fixed; z-index: 100; right: 1rem; top: 1rem; bottom: 1rem; width: min(390px, calc(100vw - 2rem)); display: flex; flex-direction: column; border: 1px solid var(--line, #d9d3c5); border-radius: 1rem; background: var(--surface, #fffdf8); color: var(--ink, #1d2a24); box-shadow: 0 12px 48px #182d2826; }
+  .chart-inspector-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line, #d9d3c5); }
+  .chart-inspector-header p { margin: 0 0 .35rem; font-size: .75rem; color: var(--muted); }
+  .chart-inspector h2 { margin: 0; font-family: var(--font-heading, serif); font-size: 1.5rem; }
+  .chart-inspector button, .chart-inspector summary { min-height: 44px; }
+  .chart-inspector-header > button { min-width: 44px; font-size: 1.5rem; border: 0; background: transparent; color: inherit; cursor: pointer; }
+  .chart-inspector-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem; min-height: 0; overflow-wrap: anywhere; }
+  .chart-inspector footer { padding: .65rem 1.25rem; border-top: 1px solid var(--line, #d9d3c5); }
+  .chart-inspector footer button { width: 100%; border: 0; border-radius: .5rem; background: var(--accent, #2c5a46); color: white; font: inherit; cursor: pointer; }
+  .chart-inspector :focus-visible { outline: 3px solid var(--accent, #2c5a46); outline-offset: 2px; }
+  @media (min-width: 768px) {
+    .chart-inspector { width: min(360px, 42vw); }
+    body:has(.chart-inspector) .tuvi-results-layout.has-chart { margin-right: min(390px, 45vw); }
+  }
+  .chart-inspector .palace-details section { margin: 1rem 0; }
+  .chart-inspector .detail-star-group ul { list-style: none; padding: 0; }
+  .chart-inspector .detail-star { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .35rem 0; }
+  .chart-inspector .detail-star-facts { font-size: .8rem; color: var(--muted); }
+  .chart-inspector .palace-detail-facts { display: grid; gap: .65rem; }
+  .chart-inspector .palace-detail-facts dd { margin: .25rem 0 0; }
+  .chart-inspector .explorer-action { border: 1px solid var(--line, #d9d3c5); border-radius: .4rem; background: transparent; color: inherit; padding: .4rem .6rem; font: inherit; cursor: pointer; }
+  @media (max-width: 767px) {
+    .chart-inspector { top: auto; bottom: 0; right: 0; width: 100%; max-height: 58dvh; border-radius: 1rem 1rem 0 0; padding-bottom: env(safe-area-inset-bottom); }
+    .chart-inspector-header { padding: .65rem 1rem; }
+    .chart-inspector-body { padding: 1rem; }
+    body:has(.chart-inspector) .tuvi-chart { padding-bottom: 60dvh; }
+    .chart-focused .major-star, .chart-focused .minor-star { min-height: 44px; }
+  }
+}
+@media print { .chart-inspector { display: none !important; } }

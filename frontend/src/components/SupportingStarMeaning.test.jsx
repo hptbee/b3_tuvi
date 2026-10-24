@@ -144,7 +144,7 @@ const normalizedChart = { ok: true, palaces: [{ id: '1', stars: [
   { instanceId: 'alias', starId: 'hoa_tinh', canonicalName: 'Hóa Tinh', displayName: 'Hóa Tinh', list: 'bad', category: 'phu_tinh' }
 ] }] };
 
-it('opens supporting knowledge inside the existing palace dialog with Escape and focus order preserved', async () => {
+it('opens supporting knowledge directly with Escape and focus order preserved', async () => {
   const user = userEvent.setup();
   vi.stubGlobal('fetch', vi.fn(async url => {
     if (!url.endsWith('/api/supporting-stars/kinh_duong')) throw new Error(`Unexpected endpoint ${url}`);
@@ -154,17 +154,14 @@ it('opens supporting knowledge inside the existing palace dialog with Escape and
   const chartStar = view.container.querySelector('[data-position="1"] .minor-star');
   await user.click(chartStar);
   const selection = view.container.querySelector('.palace-box.is-selected');
-  const action = screen.getByRole('button', { name: 'Xem ý nghĩa sao Kình Dương', exact: true });
-  await user.click(action);
-  const panel = screen.getByRole('region', { name: 'Ý nghĩa sao Kình Dương' });
-  expect(panel.querySelector('h3')).toHaveFocus();
-  expect(await within(panel).findByText('Ý nghĩa tổng quan của sao này chưa được phát hành.')).toBeVisible();
+  const panel = screen.getByRole('dialog', { name: 'Kình Dương' });
+  expect(panel.querySelector('h2')).toHaveFocus();
+  expect(await within(panel).findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
   expect(screen.getAllByRole('dialog')).toHaveLength(1);
   expect(view.container.querySelector('.palace-box.is-selected')).toBe(selection);
-  fireEvent.keyDown(panel.querySelector('h3'), { key: 'Escape' });
-  expect(screen.queryByRole('region', { name: 'Ý nghĩa sao Kình Dương' })).toBeNull();
-  expect(action).toHaveFocus();
-  expect(screen.getByRole('dialog')).toBeVisible();
+  fireEvent.keyDown(panel.querySelector('h2'), { key: 'Escape' });
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(chartStar).toHaveFocus();
   expect(fetch).toHaveBeenCalledTimes(1);
 });
 
@@ -173,8 +170,7 @@ it('does not name-match an alias-like chart label into another star and sends no
   vi.stubGlobal('fetch', vi.fn());
   const view = render(<TuViChart tuviInfo={{ menh: 1, boxes }} normalizedChart={normalizedChart} />);
   await user.click(view.container.querySelectorAll('[data-position="1"] .minor-star')[1]);
-  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Hóa Tinh', exact: true }));
-  expect(screen.getByRole('region', { name: 'Ý nghĩa sao Hóa Tinh' })).toHaveTextContent('Thư viện ý nghĩa tổng quan chưa hỗ trợ sao này.');
+  expect(screen.getByRole('dialog', { name: 'Hóa Tinh' })).toHaveTextContent('Sao này chưa có trong thư viện ý nghĩa.');
   expect(fetch).not.toHaveBeenCalled();
 });
 
@@ -184,7 +180,6 @@ it('keeps main stars on the main route in the same chart', async () => {
     scope: 'general', publication: { state: 'withheld', audience: 'public' } })));
   const view = render(<TuViChart tuviInfo={{ menh: 1, boxes }} normalizedChart={normalizedChart} />);
   await user.click(view.container.querySelector('[data-position="1"] .major-star'));
-  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true }));
-  expect(await screen.findByText('Ý nghĩa tổng quan của sao này chưa được phát hành.')).toBeVisible();
+  expect(await screen.findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
   expect(fetch.mock.calls.map(call => call[0])).toEqual([expect.stringMatching(/\/api\/stars\/tu_vi$/)]);
 });

@@ -177,28 +177,7 @@
 .tuvi-chart .chart-focused .minor-stars-container { column-gap: var(--space-4); }
 .tuvi-chart .chart-focused .box-footer { padding-top: var(--space-3); font-size: var(--text-meta); }
 
-/* ---------- Star and palace dialog ---------- */
-.tuvi-chart .star-modal-content {
-  position: fixed;
-  width: min(640px, calc(100% - 2rem));
-  max-height: calc(100dvh - 4rem);
-  margin: auto;
-  padding: var(--space-6);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  border: var(--border);
-  border-top: 4px solid var(--accent);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: var(--shadow-lg);
-  text-align: left;
-}
-.tuvi-chart .star-modal-content::backdrop { background: rgb(22 30 26 / .5); backdrop-filter: blur(2px); }
-.tuvi-chart .star-modal-content h2 { margin: 0 0 var(--space-1); padding-right: 3rem; font-family: var(--font-serif); font-size: var(--text-h2); font-weight: 500; color: var(--ink); }
-.tuvi-chart .star-modal-content .close-btn { position: absolute; top: var(--space-3); right: var(--space-3); display: grid; place-items: center; width: var(--target-min); height: var(--target-min); border: 0; border-radius: 50%; background: transparent; color: var(--ink-soft); font-size: 1.75rem; line-height: 1; cursor: pointer; }
-.tuvi-chart .star-modal-content .close-btn:hover { background: var(--hover); color: var(--ink); }
-.tuvi-chart .star-modal-content .chart-reference-note { margin-bottom: var(--space-5); padding: var(--space-3) var(--space-4); border-left: 3px solid var(--brass); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--brass-soft); font-size: var(--text-meta); line-height: 1.55; color: var(--ink-soft); }
+/* ---------- Palace overview ---------- */
 .tuvi-chart .palace-details { max-width: var(--reading-max); font-size: var(--text-small); line-height: 1.6; overflow-wrap: anywhere; }
 .tuvi-chart .palace-details section { margin-top: var(--space-5); padding-top: var(--space-4); border-top: var(--border); }
 .tuvi-chart .palace-details h3 { margin: 0 0 var(--space-2); font-family: var(--font-serif); font-size: var(--text-h3); font-weight: 500; color: var(--ink); }
@@ -223,8 +202,6 @@
   .tuvi-chart .chart-mode-switch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .tuvi-chart .chart-mode-switch button { min-width: 0; padding: 0 var(--space-2); }
   .tuvi-chart .chart-palace-nav { flex: none; max-width: none; }
-  /* Bottom sheet on phones: thumb-reachable close, full reading width. */
-  .tuvi-chart .star-modal-content { width: 100%; max-width: none; max-height: 88dvh; margin: auto 0 0; padding: var(--space-5) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom)); border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-left: 0; border-right: 0; border-bottom: 0; }
 }
 
 /* ---------- Print: always the full traditional board on one A4 page ---------- */

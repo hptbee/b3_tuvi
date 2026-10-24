@@ -72,7 +72,7 @@ describe('birth input and result flow', () => {
     await screen.findByTestId('rendered-chart');
     await userEvent.click(screen.getByText('Chỉnh sửa thông tin'));
     await userEvent.click(screen.getByRole('button', { name: 'Xóa bản nhập' }));
-    expect(screen.getByRole('textbox', { name: /Họ và tên/ })).toHaveFocus();
+    expect(screen.getByRole('spinbutton', { name: 'Ngày' })).toHaveFocus();
     expect(screen.getByRole('spinbutton', { name: 'Ngày' })).toHaveValue(null);
     expect(screen.getByRole('combobox', { name: 'Giờ sinh' })).toHaveValue('');
     expect(screen.getByRole('combobox', { name: 'Giới tính' })).toHaveValue('');

@@ -90,23 +90,16 @@ it('keeps star knowledge one direct action from palace selection and fails close
   const { container } = show();
   const origin = screen.getByRole('button', { name: 'Tử Vi' });
   await user.click(origin);
-  const dialog = screen.getByRole('dialog', { name: 'Cung MỆNH' });
-  const metadata = within(dialog).getByText('Thông tin cung', { selector: 'summary' });
-  metadata.focus();
-  // jsdom does not model native dialog/details tab order; assert that the
-  // trap permits the browser to advance from this native focusable summary.
-  expect(fireEvent.keyDown(metadata, { key: 'Tab', code: 'Tab' })).toBe(true);
-  expect(metadata).toHaveFocus();
-  const knowledgeAction = within(dialog).getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi' });
-  expect(knowledgeAction).toBeVisible();
-  await user.click(knowledgeAction);
-  expect(await within(dialog).findByText('Ý nghĩa tổng quan của sao này chưa được phát hành.')).toBeVisible();
+  const dialog = screen.getByRole('dialog', { name: 'Tử Vi' });
+  expect(dialog).not.toHaveAttribute('aria-modal', 'true');
+  const heading = within(dialog).getByRole('heading', { name: 'Tử Vi' });
+  expect(heading).toHaveFocus();
+  expect(fireEvent.keyDown(heading, { key: 'Tab', code: 'Tab' })).toBe(true);
+  expect(await within(dialog).findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
   expect(document.body).not.toHaveTextContent('SECRET_UNRELEASED_TEST_CONTENT');
   expect(container.querySelector('[data-position="1"]')).toHaveClass('is-selected');
+  expect(document.body.style.overflow).not.toBe('hidden');
   await user.keyboard('{Escape}');
-  expect(knowledgeAction).toHaveFocus();
-  expect(dialog).toBeVisible();
-  fireEvent(dialog, new Event('cancel', { cancelable: true }));
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(origin).toHaveFocus();
   expect(fetch.mock.calls.filter(([url]) => url.endsWith('/api/stars/tu_vi'))).toHaveLength(1);

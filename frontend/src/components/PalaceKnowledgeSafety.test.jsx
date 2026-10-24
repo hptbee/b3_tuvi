@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, it, vi } from 'vitest';
 import PalaceDetails from './PalaceDetails';
+import StarQuickView from './StarQuickView';
 
 // Synthetic transport fixtures exercise the real client boundary, never a grant
 // or traditional meaning. Nothing here is imported into production components.
@@ -17,14 +18,13 @@ afterEach(() => vi.unstubAllGlobals());
 
 function Detail() {
   const [starKey, setStarKey] = useState(null);
-  return <PalaceDetails chart={chart} palaceId={1} starKey={starKey} analysisStatus="ready"
-    formations={[]} onSelectStar={(_, key) => setStarKey(key)} />;
+  return <><PalaceDetails chart={chart} palaceId={1} starKey={starKey} analysisStatus="ready"
+    formations={[]} onSelectStar={(_, key) => setStarKey(key)} />
+    {starKey && <StarQuickView star={star} palace={palace} />}</>;
 }
 async function openKnowledge(user) {
   await user.click(screen.getByRole('button', { name: 'Tử Vi', exact: true }));
-  const action = screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi' });
-  await user.click(action);
-  return action;
+  return screen.findByRole('region', { name: 'Thông tin nhanh sao Tử Vi' });
 }
 function assertPalaceUnavailable() {
   const region = screen.getByRole('region', { name: 'Luận giải cung' });
@@ -47,24 +47,25 @@ it('renders synthetic authorized paragraphs only as general knowledge and restor
   transport(released());
   const user = userEvent.setup();
   render(<Detail />);
-  const action = await openKnowledge(user);
-  const general = await screen.findByRole('region', { name: 'Ý nghĩa tổng quan' });
+  const general = await openKnowledge(user);
+  const action = await screen.findByRole('button', { name: 'Đọc chi tiết' });
+  await user.click(action);
   for (const paragraph of paragraphs) expect(await within(general).findByText(paragraph)).toBeVisible();
   assertPalaceUnavailable();
   await user.keyboard('{Escape}');
   expect(action).toHaveFocus();
   expect(action).toHaveAttribute('aria-expanded', 'false');
   expect(screen.getByRole('button', { name: 'Tử Vi', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  expect(screen.queryByText(paragraphs[0])).not.toBeInTheDocument();
+  expect(screen.queryByText(paragraphs[1])).not.toBeInTheDocument();
   await user.click(screen.getByText('Thông tin cung', { selector: 'summary' }));
   expect(screen.getByText('Địa chi')).toBeVisible();
   assertPalaceUnavailable();
 });
 
 it.each([
-  ['withheld', { state: 'withheld', audience: 'public' }, 'Ý nghĩa tổng quan của sao này chưa được phát hành.'],
-  ['missing approval', undefined, 'Thông tin sao hiện chưa khả dụng.'],
-  ['private approval', { state: 'released', audience: 'internal' }, 'Thông tin sao hiện chưa khả dụng.']
+  ['withheld', { state: 'withheld', audience: 'public' }, 'Nội dung ý nghĩa sao này đang được hoàn thiện.'],
+  ['missing approval', undefined, 'Thông tin sao tạm chưa khả dụng.'],
+  ['private approval', { state: 'released', audience: 'internal' }, 'Thông tin sao tạm chưa khả dụng.']
 ])('keeps %s content out of every palace region through the actual client', async (_, publication, message) => {
   transport({ ...released(), publication, approved: true, releasePermission: true });
   const user = userEvent.setup();

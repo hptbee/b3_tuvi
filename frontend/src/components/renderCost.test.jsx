@@ -114,9 +114,8 @@ it('opens and closes star knowledge without re-rendering any of the twelve palac
   const { container } = render(<TuViChart tuviInfo={chartData.tuviInfo} />);
   await user.click(container.querySelector('[data-position="2"] .major-star'));
   const before = palaceRenders.count;
-  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true }));
-  expect(await screen.findByText('Ý nghĩa tổng quan của sao này chưa được phát hành.')).toBeVisible();
-  await user.click(screen.getByRole('button', { name: 'Đóng ý nghĩa sao' }));
+  expect(screen.getByRole('dialog', { name: 'Tử Vi' })).toBeVisible();
+  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
   expect(palaceRenders.count - before).toBe(0);
   expect(container.querySelectorAll('.tuvi-chart')).toHaveLength(1);
   expect(container.querySelectorAll('.palace-box')).toHaveLength(12);
@@ -132,10 +131,10 @@ it('keeps browsing local and changes only the selected palace for direct directo
   await user.click(screen.getByRole('button', { name: 'Danh mục chính tinh' }));
   await user.type(screen.getByRole('searchbox', { name: 'Tìm tên sao' }), 'tu vi');
   expect(palaceRenders.count - before).toBe(0);
-  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi tại cung MỆNH', exact: true }));
+  await user.click(screen.getByRole('button', { name: 'Xem sao Tử Vi tại cung MỆNH', exact: true }));
   expect(palaceRenders.count - before).toBe(1);
   const after = palaceRenders.count;
-  await user.click(screen.getByRole('button', { name: 'Đóng ý nghĩa sao' }));
+  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
   expect(palaceRenders.count - after).toBe(0);
 });
 
@@ -162,8 +161,7 @@ it('loads released knowledge inside the detail boundary without rerendering any 
   const palaceNodes = [...container.querySelectorAll('.palace-box')];
   await user.click(container.querySelector('[data-position="2"] .major-star'));
   const before = palaceRenders.count;
-  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true }));
-  expect(await screen.findByText('Đang tải thông tin sao…')).toBeVisible();
+  expect(await screen.findByText('Đang tải ý nghĩa sao…')).toBeVisible();
   expect(palaceRenders.count - before).toBe(0);
   // Synthetic engineering fixture, never a real interpretation or release grant.
   await act(async () => finish(new Response(JSON.stringify({
@@ -173,7 +171,7 @@ it('loads released knowledge inside the detail boundary without rerendering any 
   }))));
   expect(await screen.findByText('Đoạn kiểm thử ranh giới kết xuất.')).toBeVisible();
   expect(palaceRenders.count - before).toBe(0);
-  await user.click(screen.getByRole('button', { name: 'Đóng ý nghĩa sao' }));
+  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
   expect(palaceRenders.count - before).toBe(0);
   expect(container.querySelector('.tuvi-chart')).toBe(chart);
   expect([...container.querySelectorAll('.palace-box')]).toEqual(palaceNodes);
