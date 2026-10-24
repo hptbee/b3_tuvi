@@ -33,7 +33,8 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { makeGit, resolveRange } from '../research/validate-research.mjs';
-import { symlinkedUnder } from '../../backend/scripts/buildStarRelease.mjs';
+import { LIBRARIES, symlinkedUnder } from '../../backend/scripts/buildStarRelease.mjs';
+import { applyRecordRevisions } from '../../backend/src/knowledge/stars/recordRevisions.js';
 import { GATES, REVIEWER_KEYS, evaluateStarRelease, parseStrictJson, readLedger, readReviewers, supportingStarEvaluator } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import {
     AI_REVIEWERS_PATH, AI_REVIEWERS_SCHEMA, LEGACY_AI_REVIEWERS_SCHEMA, PROFILE_KEYS, REASONS as AI_REASONS, aiLedgerPath, aiReviewsDir, decisionProblem, mainAiReleaseEvaluator, readAiReviewers,
@@ -266,8 +267,56 @@ export function addedProfileIds(baseText, headText) {
     return (headText === null ? [] : ids(headText)).filter((id) => !base.has(id));
 }
 
+// Per-record editorial revisions (recordRevisions.js): the libraries that carry them, with the head key of their packet.
+export const REVISION_LIBRARIES = Object.freeze([
+    Object.freeze({ library: LIBRARIES.starLibraryV2, packetKey: 'packet', ledgerKey: 'aiLedger' }),
+    Object.freeze({ library: LIBRARIES.supportingStarsV1, packetKey: 'supportingPacket', ledgerKey: 'supportingAiLedger' })
+]);
+const REVISION_FILE = /(?:^|\/)REVISIONS(?:-(?:[2-9]|[1-9]\d+))?\.json$/;
+const revisionOrder = (p) => Number(/REVISIONS-(\d+)\.json$/.exec(p)?.[1] ?? 1);
+
+/** Repository paths of the revision files under `dir` (application order), or null when `dir` is reached through a symlink. */
+export function listRevisionFiles(dir) {
+    if (symlinkedUnder(process.cwd(), dir)) return null;
+    let entries;
+    try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return []; }
+    return entries.filter((e) => e.isFile() && REVISION_FILE.test(e.name)).map((e) => `${dir}/${e.name}`).sort((a, b) => revisionOrder(a) - revisionOrder(b));
+}
+
+/** Revision files on the base can be neither modified nor deleted (revisions are append-only: a later file appends). */
+export function compareRevisionFiles(baseFiles = {}, headFiles = {}) {
+    const problems = [];
+    for (const [p, textAtBase] of Object.entries(baseFiles)) {
+        if (!Object.hasOwn(headFiles, p) || headFiles[p] === null) problems.push(`${p}: removed (per-record revision files are immutable once on main)`);
+        else if (lf(headFiles[p]) !== lf(textAtBase)) problems.push(`${p}: modified (per-record revision files are immutable once on main; append a new REVISIONS-<n>.json)`);
+    }
+    return problems;
+}
+
+/**
+ * Orphan revisions: every revision must be motivated by a review RECORDED in the head AI ledger, a decision of that
+ * star whose reportPath, reviewedDigest and decision equal its motivatedBy.
+ */
+export function orphanRevisionProblems(revisionTexts, aiLedgerText, label) {
+    const problems = [];
+    let entries = [];
+    try { entries = list(parseStrictJson(aiLedgerText)?.entries); } catch { /* reported by head validation */ }
+    for (const [p, text] of Object.entries(revisionTexts)) {
+        let revisions = [];
+        try { revisions = list(parseStrictJson(text)?.revisions); } catch { continue; }
+        for (const rev of revisions) {
+            const m = rev?.motivatedBy ?? {};
+            const recorded = list(entries.find((e) => e?.starId === rev?.starId)?.aiVerification)
+                .some((d) => d?.reportPath === m.reportPath && d?.reviewedDigest === m.reviewedDigest && d?.decision === m.decision);
+            if (!recorded) problems.push(`${p}: revision ${rev?.revisionId} is not motivated by an AI decision recorded in ${label} (orphan revision)`);
+        }
+    }
+    return problems;
+}
+
 export function checkStarLedger({
-    env = process.env, git = makeGit(), read = (p) => (fs.existsSync(p) && !fs.lstatSync(p).isSymbolicLink() ? fs.readFileSync(p, 'utf8') : null), list: listHead = listReportFiles, now = Date.now()
+    env = process.env, git = makeGit(), read = (p) => (fs.existsSync(p) && !fs.lstatSync(p).isSymbolicLink() ? fs.readFileSync(p, 'utf8') : null), list: listHead = listReportFiles,
+    listRevisions = listRevisionFiles, now = Date.now()
 } = {}) {
     const range = resolveRange(env, git);
     const ci = env.CI === 'true' || env.GITHUB_ACTIONS === 'true' || Boolean(env.GITHUB_EVENT_NAME);
@@ -286,6 +335,22 @@ export function checkStarLedger({
         contextualPacket: deriveContextualPacket(lf(read(CONTEXTUAL_PROFILE_PATH)), lf(read(CONTEXTUAL_EDITORIAL_PATH))).packetText, contextualAiLedger: lf(read(CONTEXTUAL_AI_LEDGER_PATH))
     };
     const reports = Object.fromEntries(Object.entries(headReports).filter(([, text]) => text !== null));
+    // Per-record revisions: base files immutable, head files applied so record digests are the EFFECTIVE ones.
+    const revisionProblems = [];
+    for (const { library, packetKey, ledgerKey } of REVISION_LIBRARIES) {
+        const basePaths = range.base ? git.lsTree(range.base, [`${library.revisionsDir}/`]).filter((p) => REVISION_FILE.test(p)) : [];
+        const headPaths = listRevisions(library.revisionsDir);
+        if (headPaths === null) { revisionProblems.push(`${library.revisionsDir}: a symlinked revision directory is refused`); continue; }
+        const headTexts = Object.fromEntries(headPaths.map((p) => [p, lf(read(p))]).filter(([, text]) => text !== null));
+        const headWithRemoved = { ...headTexts };
+        for (const p of basePaths) if (!Object.hasOwn(headWithRemoved, p)) headWithRemoved[p] = null;
+        revisionProblems.push(...compareRevisionFiles(Object.fromEntries(basePaths.map((p) => [p, atBase(p)])), headWithRemoved));
+        if (Object.keys(headTexts).length === 0 || head[packetKey] === null) continue;
+        const applied = applyRecordRevisions(head[packetKey], Object.values(headTexts), { reports, starIds: library.starIds });
+        if (applied.reason) { revisionProblems.push(`${library.revisionsDir}: per-record revisions refused (${applied.reason}: ${applied.detail})`); head[packetKey] = '{}'; continue; }
+        head[packetKey] = applied.text;
+        revisionProblems.push(...orphanRevisionProblems(headTexts, head[ledgerKey], library.paths.aiLedger));
+    }
     const registries = headRegistries(head, now);
     const baseRegistries = headRegistries({ reviewers: atBase(REVIEWERS_PATH), aiReviewers: atBase(AI_REVIEWERS_PATH) }, now);
     const stats = { appended: 0, statusChanges: 0 };
@@ -314,6 +379,7 @@ export function checkStarLedger({
         ...compareAiReviewers(atBase(AI_REVIEWERS_PATH), head.aiReviewers),
         ...compareReports(baseReports, headReports),
         ...dirProblems,
+        ...revisionProblems,
         ...aiProblems,
         ...headFileProblems({ ...head, reports, now })
     ];

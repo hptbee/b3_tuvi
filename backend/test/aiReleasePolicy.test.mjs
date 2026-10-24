@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { readReviewers } from '../src/knowledge/stars/starReleaseGates.js';
+import { copyReleaseDirs } from './fixtures/revisionFixtures.mjs';
 import { createStarReleaseRuntime } from '../src/knowledge/stars/starReleaseV2.js';
 import { createSupportingStarReleaseRuntime } from '../src/knowledge/stars/supportingStarRelease.js';
 import { packetText as supportingPacketText, syntheticPacket, withDerived } from './fixtures/supportingStarFixtures.mjs';
@@ -42,25 +43,28 @@ const reviewWith = ({ report, decision, profile, reviewedAt, keepReport = true }
     entry(STAR).aiVerification.push(d);
 };
 
-test('committed state: the two registered AI profiles, no decision, every status UNRESOLVED, every record withheld with AI_NO_DECISION', () => {
+test('committed state: the registered AI profiles, no approval, every status UNRESOLVED, every record withheld', () => {
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
         // Registration alone (reviewer activation) publishes nothing.
         assertCommittedRegistry(assert, inputs.aiReviewers);
         assert.deepEqual(JSON.parse(inputs.reviewers).reviewers, [], 'authorized-reviewers.json stays empty');
-        assert.deepEqual(inputs.reports, {}, 'no committed review report');
         const ledger = JSON.parse(inputs.aiLedger);
+        // Committed reviews so far are rejections only (tu_vi, ec075bb); every committed report is referenced by one.
+        const decisions = ledger.entries.flatMap((e) => e.aiVerification.map((d) => ({ starId: e.starId, ...d })));
+        assert.deepEqual(decisions.filter((d) => d.decision !== 'rejected'), [], 'no committed approval');
+        assert.deepEqual(Object.keys(inputs.reports).sort(), decisions.map((d) => d.reportPath).sort(), 'every committed report is referenced by a committed decision');
         assert.deepEqual(ledger.entries.map((e) => e.starId), library.starIds);
         for (const e of ledger.entries) {
-            assert.deepEqual(e.aiVerification, [], e.starId);
             assert.deepEqual(e.sourceAuthentication, { status: 'UNRESOLVED' }, e.starId);
             assert.deepEqual(e.rights, { status: 'UNRESOLVED' }, e.starId);
         }
-        assert.doesNotMatch(JSON.stringify(ledger.entries), /"approved"|AUTHENTICATED|CLEARED|NOT_REQUIRED|recordedBy|basis/);
+        assert.doesNotMatch(JSON.stringify(ledger.entries.map(({ aiVerification, ...rest }) => rest)), /AUTHENTICATED|CLEARED|NOT_REQUIRED|recordedBy|basis/);
         const evaluation = library.evaluator.evaluate(inputs);
         assert.deepEqual(evaluation.fileReasons, []);
         assert.deepEqual(evaluation.eligibleStarIds, []);
+        const rejectedNow = new Set(ledger.entries.filter((e) => e.aiVerification.at(-1)?.reviewedDigest === e.contentDigest).map((e) => e.starId));
         for (const r of evaluation.records) {
-            assert.deepEqual(r.reasons, [REASONS.AI_NO_DECISION], r.starId);
+            assert.deepEqual(r.reasons, [rejectedNow.has(r.starId) ? REASONS.AI_REJECTED : REASONS.AI_NO_DECISION], r.starId);
             assert.deepEqual(r.checks, { integrity: true, regression: true, aiVerification: false }, r.starId);
             assert.deepEqual(r.provenance, { sourceAuthentication: 'unverified' });
             assert.equal(r.rightsStatus, 'UNRESOLVED');
@@ -278,7 +282,7 @@ test('revision 3: one profile serves all three libraries; registration alone rel
     const { contextualAiReleaseEvaluator } = await import('../src/knowledge/contextualRelease/contextualReleasePolicy.js');
     const { CONTEXTUAL_LIBRARY, deriveContextualRelease, readContextualInputs } = await import('../scripts/buildContextualRelease.mjs');
     const registered = aiReviewersText([DELEGATED_PROFILE]);
-    const now = Date.parse('2026-10-24T03:00:00Z');
+    const now = Date.now(); // after every committed decision (the committed tu_vi review is dated 2026-10-24T17:47:14Z)
     const contextual = readContextualInputs();
     // Registration alone: every record of every library withheld.
     for (const [label, evaluator, texts, count] of [['main', MAIN.evaluator, readInputs(), 14], ['supporting', SUP.evaluator, readSupportingInputs(), 12], ['contextual', contextualAiReleaseEvaluator, contextual, 161]]) {
@@ -286,7 +290,7 @@ test('revision 3: one profile serves all three libraries; registration alone rel
         assert.deepEqual(evaluation.fileReasons, [], label);
         assert.deepEqual(evaluation.eligibleStarIds, [], label);
         assert.equal(evaluation.records.length, count, label);
-        assert(evaluation.records.every((r) => r.reasons.join() === REASONS.AI_NO_DECISION), label);
+        assert(evaluation.records.every((r) => [REASONS.AI_NO_DECISION, REASONS.AI_REJECTED].includes(r.reasons.join())), label);
     }
     assert.deepEqual(deriveContextualRelease({ ...contextual, aiReviewers: registered }, { now }).artifact.stars?.filter?.((s) => s.publication !== 'withheld') ?? [], []);
     // The same delegated profile approves one record in each library.
@@ -645,6 +649,7 @@ test('build: symlinked governance inputs are refused (read as missing) and fail 
         fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true });
         fs.copyFileSync(path.join(repo, rel), path.join(tmp, rel));
     }
+    copyReleaseDirs(tmp, [MAIN, SUP]);
     const script = fileURLToPath(new URL('../scripts/buildStarRelease.mjs', import.meta.url));
     const check = () => spawnSync(process.execPath, [script, '--check'], { encoding: 'utf8', env: { ...process.env, STAR_RELEASE_ROOT: tmp } });
     assert.equal(check().status, 0, check().stderr);

@@ -64,6 +64,23 @@
 - **What stays a claim.** Model provenance remains a claim. So do `addedBy`, `registeredBy`, `recordedBy` and `provenanceEvidence` (section 7).
 - **The main tripwire.** It is the build's `WARNING … is RELEASED` line, printed for every released record. It appears only in CI and local build logs: nobody is notified, and a status record that removes the disclosure prints no warning at all. A branch ruleset (pull request required, Code Owner review, `ci-gate`, dismiss stale approvals, most-recent-push approval, no bypass) remains strongly recommended. It is no longer a precondition (OD-P2-01).
 
+### Per-record editorial revisions
+
+A rejected record is revised without reassembling its frozen packet. The packet applies one `editorialVersion` to every record, so reassembly would change every identity. The revision mechanism is content plumbing, not a review framework; it was added under OD-P2-02.
+
+- **Where.** Revisions live in `docs/knowledge/research/star-library-v2-revisions/REVISIONS.json` (`b3.star-record-revisions/1`), a research root with its own [README](../knowledge/research/star-library-v2-revisions/README.md), validator and tests. A revision file is frozen once on `main`; later revisions go into `REVISIONS-2.json`, `REVISIONS-3.json`, …, applied in order. The supporting library has the same hook (`supporting-stars-v1-revisions/`) and no file yet.
+- **What one revision does.** It patches one record's Vietnamese wording: `summaryVi`, `explainerVi`, `limitationsVi` and the labels of existing theme keys. Nothing else is ever patched.
+  - **Base.** `base` must equal the record as it stands, and a later revision chains to the previous one.
+  - **Motivation.** `motivatedBy` names the committed AI review report and decision that prompted it. The decision must be recorded in the AI ledger, or the revision is an orphan and the check fails.
+  - **Citations.** `citationsUsed` may list only locators the record already cites.
+  - **Author.** `author` is the AI agent that wrote it.
+- **Effect.** `backend/src/knowledge/stars/recordRevisions.js` (`effectiveLibraryText`) gives every consumer the same effective packet: the build, ledger sync, `check-star-ledger`, the review tools and the workbench. The revised record gets `editorialVersion` `<base>+<revisionId>`, a chained `sourceRevision`, and a re-derived `publicContent` and `contentDigest`. Every other record is unchanged.
+  - **Fail closed.** Any revision problem withholds the whole library and fails `--check` and `--write`, with one of these reasons: `REVISIONS_MALFORMED`, `REVISION_MALFORMED`, `REVISION_DUPLICATE`, `REVISION_UNKNOWN_STAR`, `REVISION_BASE_STALE`, `REVISION_VERSION_INVALID`, `REVISION_PATCH_NOT_ALLOWED`, `REVISION_PATCH_INVALID`, `REVISION_CITATION_UNKNOWN`, `REVISION_REPORT_MISSING`, `REVISION_REPORT_MISMATCH` or `REVISION_CONTENT_INVALID`.
+  - **Provenance.** Artifacts record `derivedFrom.revisionsSha256`; `packetSha256` hashes the effective packet. The runtime is unchanged.
+- **After a revision.** `--sync-ledger` moves the record's AI ledger identity to the new digest and keeps every earlier decision as history.
+  - **Earlier decisions stop counting.** A rejection of an earlier digest is no longer counted: the record is withheld with `AI_NO_DECISION` until a review of the new digest is recorded. A stale approval still gives `AI_DIGEST_MISMATCH`.
+  - **One review per digest.** This still applies, so a new review always follows new content.
+
 **Revision 2 policy id:** `b3-release-policy/2` (superseded by revision 3 above).
 
 **Owner decisions (2026-10-24, recorded from the owner's instruction in the governance sprint):**

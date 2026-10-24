@@ -10,6 +10,8 @@ import {
     checkStarLedger, compareAiLedgers, compareAiReviewers, compareLedgers, compareReports, compareReviewers, headFileProblems, headRegistries, listReportFiles
 } from './check-star-ledger.mjs';
 import { LIBRARIES } from '../../backend/scripts/buildStarRelease.mjs';
+import { applyRecordRevisions } from '../../backend/src/knowledge/stars/recordRevisions.js';
+import { REVISIONS_DIR, fixtureRevision, revisionsFile } from '../../backend/test/fixtures/revisionFixtures.mjs';
 import { CONTEXTUAL_LIBRARY } from '../../backend/scripts/buildContextualRelease.mjs';
 import { DELEGATED_AT, DELEGATED_PROFILE, DELEGATED_REVIEW_AT, FIXTURE_OWNER, FIXTURE_PROFILE, withRegistration, aiFixtureTexts, aiReviewersText, fixtureReview, humanReviewersText } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
 import { packetText as supportingPacketText } from '../../backend/test/fixtures/supportingStarFixtures.mjs';
@@ -363,6 +365,53 @@ test('revision 3: an added profile must pass its registration rules; a delegated
     assert.match(fromEmpty(used), /adds AI profile\(s\) fixture-delegated-reviewer and also appends AI decisions/);
     assert.equal(harness(aiFixtureTexts(MAIN, packet, { profiles: [DELEGATED_PROFILE] }))(used), '', 'used in a later change');
     assert.equal(DELEGATED_AT < DELEGATED_REVIEW_AT, true);
+});
+
+test('per-record revisions: base files immutable, orphan and invalid revisions refused, effective digests used', () => {
+    const packet = read(PACKET_PATH);
+    const tuVi = JSON.parse(packet).records.find((r) => r.starId === 'tu_vi');
+    const reportPath = `docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-${tuVi.contentDigest.slice(0, 12)}.json`;
+    const realLedger = read(AI_LEDGER_PATH);
+    const tuViDecisions = JSON.parse(realLedger).entries.find((e) => e.starId === 'tu_vi').aiVerification;
+    assert(tuViDecisions.some((d) => d.reportPath === reportPath), 'premise: the committed tu_vi review is in the ledger');
+    const real = { [PACKET_PATH]: packet, [AI_LEDGER_PATH]: realLedger, [AI_REVIEWERS_PATH]: read(AI_REVIEWERS_PATH), [REVIEWERS_PATH]: read(REVIEWERS_PATH), [reportPath]: read(reportPath) };
+    const empty = revisionsFile([]);
+    const r1 = revisionsFile([fixtureRevision(tuVi)]);
+    const base = '7'.repeat(40);
+    const harness = (baseFiles) => {
+        const git = { diffNames: () => [], untracked: () => [], mergeBase: () => base, show: (sha, p) => (sha === base && baseFiles[p] ? Buffer.from(baseFiles[p]) : null),
+            lsTree: (sha, [prefix]) => Object.keys(baseFiles).filter((p) => p.startsWith(prefix)) };
+        return (headFiles, { listRevisions } = {}) => checkStarLedger({ env: { RESEARCH_CI_BASE: base }, git, read: (p) => headFiles[p] ?? null,
+            list: (dir) => Object.keys(headFiles).filter((p) => p.startsWith(`${dir}/`) && p.includes('/ai-reviews/')),
+            listRevisions: listRevisions ?? ((dir) => Object.keys(headFiles).filter((p) => p.startsWith(`${dir}/`))) }).problems.join('\n');
+    };
+    const onBaseEmpty = harness({ ...real, [`${REVISIONS_DIR}/REVISIONS.json`]: empty });
+    const fromNoFile = harness(real);
+    // A first revision file with r1, motivated by the recorded review: passes.
+    assert.equal(fromNoFile({ ...real, [`${REVISIONS_DIR}/REVISIONS.json`]: r1 }), '');
+    // A revision file on base is immutable; a later file appends.
+    assert.match(onBaseEmpty({ ...real, [`${REVISIONS_DIR}/REVISIONS.json`]: r1 }), /REVISIONS\.json: modified \(per-record revision files are immutable once on main/);
+    assert.match(onBaseEmpty(real), /REVISIONS\.json: removed \(per-record revision files are immutable/);
+    assert.equal(onBaseEmpty({ ...real, [`${REVISIONS_DIR}/REVISIONS.json`]: empty, [`${REVISIONS_DIR}/REVISIONS-2.json`]: r1 }), '', 'append in REVISIONS-2.json');
+    // Orphan: the motivating report is committed but no recorded AI decision references it.
+    const noDecision = editLedger(realLedger, (l, e) => { e('tu_vi').aiVerification = []; });
+    const orphan = fromNoFile({ ...real, [AI_LEDGER_PATH]: noDecision, [`${REVISIONS_DIR}/REVISIONS.json`]: r1 });
+    assert.match(orphan, /revision tu_vi\.r1 is not motivated by an AI decision recorded in docs\/knowledge\/releases\/star-library-v2\/ai-release-ledger\.json \(orphan revision\)/);
+    // An invalid revision (non-whitelisted patch, stale base) fails closed with its reason.
+    assert.match(fromNoFile({ ...real, [`${REVISIONS_DIR}/REVISIONS.json`]: revisionsFile([fixtureRevision(tuVi, { patch: { attributes: {} } })]) }), /per-record revisions refused \(REVISION_PATCH_NOT_ALLOWED/);
+    assert.match(fromNoFile({ ...real, [`${REVISIONS_DIR}/REVISIONS.json`]: revisionsFile([fixtureRevision(tuVi, { edit: (r) => { r.base.sourceRevision = 'e'.repeat(64); } })]) }), /REVISION_BASE_STALE/);
+    // A symlinked revision directory is refused.
+    assert.match(fromNoFile({ ...real, [`${REVISIONS_DIR}/REVISIONS.json`]: r1 }, { listRevisions: (dir) => (dir === REVISIONS_DIR ? null : []) }), /star-library-v2-revisions: a symlinked revision directory is refused/);
+    // Effective digests: a decision appended for the REVISED digest is checked against it (a decision for the old digest is refused).
+    const revised = JSON.parse(applyRecordRevisions(packet, [r1], { reports: { [reportPath]: real[reportPath] } }).text).records.find((r) => r.starId === 'tu_vi');
+    assert.notEqual(revised.contentDigest, tuVi.contentDigest);
+    const baseWithProfile = harness({ ...real, [`${REVISIONS_DIR}/REVISIONS.json`]: r1, [AI_REVIEWERS_PATH]: aiReviewersText([FIXTURE_PROFILE]) });
+    const texts = aiFixtureTexts(LIBRARIES.starLibraryV2, applyRecordRevisions(packet, [r1], { reports: { [reportPath]: real[reportPath] } }).text, { edit: ({ review }) => { review('tu_vi', { reviewedAt: '2026-10-24T17:50:00Z' }); } });
+    const ledger = editLedger(realLedger, (l, e) => { e('tu_vi').aiVerification.push(JSON.parse(texts.aiLedger).entries.find((x) => x.starId === 'tu_vi').aiVerification[0]); });
+    const head = { ...real, [`${REVISIONS_DIR}/REVISIONS.json`]: r1, [AI_REVIEWERS_PATH]: aiReviewersText([FIXTURE_PROFILE]), [AI_LEDGER_PATH]: ledger, ...texts.reports };
+    assert.doesNotMatch(baseWithProfile(head), /appended decision refused/, 'an approval of the revised digest is valid');
+    const stale = { ...head, [AI_LEDGER_PATH]: editLedger(ledger, (l, e) => { e('tu_vi').aiVerification.at(-1).reviewedDigest = tuVi.contentDigest; }) };
+    assert.match(baseWithProfile(stale), /tu_vi\.aiVerification\[1\]: appended decision refused \(AI_/);
 });
 
 test('the committed governance files pass against the real merge-base', () => {

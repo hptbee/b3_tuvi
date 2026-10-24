@@ -26,6 +26,7 @@ import {
 } from '../scripts/buildStarRelease.mjs';
 import { PROVENANCE_NOTE_VI } from '../src/knowledge/stars/starContent.js';
 import { FIXTURE_PROFILE, aiFixtureTexts } from './fixtures/aiReleaseFixtures.mjs';
+import { copyReleaseDirs } from './fixtures/revisionFixtures.mjs';
 import { ADDED, FIXTURE_REVIEWERS, approval, approveAll, ledgerText, packetText, reviewersText, syntheticPacket, syntheticRecord, withDerived } from './fixtures/supportingStarFixtures.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -321,6 +322,7 @@ test('CLI (policy V2): report, --write, --check and --sync-ledger cover both lib
     const put = (rel, text) => { fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true }); fs.writeFileSync(path.join(tmp, rel), text); };
     try {
         for (const rel of Object.values(PATHS)) put(rel, fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8'));
+        copyReleaseDirs(tmp, [LIBRARIES.starLibraryV2]);
         // No supporting file at all: --check checks V2 and skips the supporting library.
         let result = run('--check');
         assert.equal(result.status, 0, result.stderr);

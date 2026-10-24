@@ -32,7 +32,7 @@ test('committed artifact: schema and policy V2, 14 withheld stars, no draft text
     assert.deepEqual(Object.keys(artifact), ['schema', 'policy', 'libraryId', 'contentVersion', 'derivedFrom', 'stars']);
     assert.equal(artifact.schema, 'b3.star-release/2');
     assert.equal(artifact.policy, 'b3-release-policy/3');
-    assert.deepEqual(Object.keys(artifact.derivedFrom), ['packetSha256', 'aiLedgerSha256', 'aiReviewersSha256', 'reviewersSha256', 'reportsSha256']);
+    assert.deepEqual(Object.keys(artifact.derivedFrom), ['packetSha256', 'aiLedgerSha256', 'aiReviewersSha256', 'reviewersSha256', 'reportsSha256', 'revisionsSha256']);
     assert.deepEqual(artifact.stars, STAR_IDS.map((starId) => ({ starId, publication: 'withheld' })));
     assert.doesNotMatch(artifactText, /publicContent|contentDigest|paragraphs|summaryVi|labelVi/);
     for (const record of packet.records) {

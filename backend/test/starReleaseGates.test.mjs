@@ -309,6 +309,7 @@ test('MEDIUM-3 / B03: legacy sync refuses bad ledgers and never drops; --check v
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'star-release-check-'));
     try {
         for (const rel of Object.values(PATHS)) { fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true }); fs.copyFileSync(path.join(REPO_ROOT, rel), path.join(tmp, rel)); }
+        (await import('./fixtures/revisionFixtures.mjs')).copyReleaseDirs(tmp, [(await import('../scripts/buildStarRelease.mjs')).LIBRARIES.starLibraryV2]);
         const script = path.join(REPO_ROOT, 'backend/scripts/buildStarRelease.mjs');
         const check = () => spawnSync(process.execPath, [script, '--check'], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
         assert.equal(check().status, 0, check().stderr);
