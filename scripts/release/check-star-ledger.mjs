@@ -151,7 +151,8 @@ export function headRegistries({ reviewers = null, aiReviewers = null } = {}, no
 
 /**
  * Append-only comparison of two AI release ledger texts. `context` = { libraryId, records: Map(starId -> current
- * contentDigest), registries, reports, now } validates each appended decision and each changed status.
+ * contentDigest), registries, reports, now } validates each appended decision and each changed status. `superseded`
+ * (Map starId -> Set of digests) holds the base digests of the head's verified per-record revision chain.
  */
 export function compareAiLedgers(baseText, headText, ledgerPath, context = {}) {
     const problems = [];
@@ -164,7 +165,7 @@ export function compareAiLedgers(baseText, headText, ledgerPath, context = {}) {
     for (const starId of baseEntries.keys()) if (!headEntries.has(starId)) problems.push(`${ledgerPath}: entry ${starId} removed`);
     const empty = { humans: new Map(), profiles: new Map() };
     // baseRegistries defaults to empty: without a trusted base no appended decision or status change is accepted.
-    const { libraryId, records = new Map(), registries = empty, baseRegistries = empty, reports = {}, now = Date.now(), stats = { appended: 0, statusChanges: 0 } } = context;
+    const { libraryId, records = new Map(), registries = empty, baseRegistries = empty, reports = {}, now = Date.now(), stats = { appended: 0, statusChanges: 0 }, superseded = new Map() } = context;
     const allProfiles = new Map([...baseRegistries.profiles, ...registries.profiles]);
     for (const [starId, entry] of headEntries) {
         const before = baseEntries.get(starId);
@@ -184,7 +185,11 @@ export function compareAiLedgers(baseText, headText, ledgerPath, context = {}) {
                 problems.push(`${ledgerPath}: ${starId}.aiVerification[${i}]: appended decision refused (profile ${d?.profileId} is not a registered, owner-authorized AI profile at base; register it in an earlier, separate change)`);
                 continue;
             }
-            const ctx = { libraryId, starId, contentDigest: records.get(starId) ?? null, profiles: registries.profiles, reports, now };
+            // A rejection may be bound to a superseded digest of the record's verified revision chain: a revision must name
+            // the committed rejection of its base digest, so both can land in one change. An approval binds only the
+            // effective digest.
+            const chained = d?.decision !== 'approved' && superseded.get(starId)?.has(d?.reviewedDigest) === true;
+            const ctx = { libraryId, starId, contentDigest: chained ? d.reviewedDigest : records.get(starId) ?? null, profiles: registries.profiles, reports, now };
             const problem = decisionProblem(d, { ...ctx, requireApproval: false }) ?? (d?.decision === 'approved' ? decisionProblem(d, ctx) : null)
                 ?? (i > 0 && !(Date.parse(d.reviewedAt) > Date.parse(after[i - 1]?.reviewedAt)) ? AI_REASONS.AI_DECISION_ORDER_INVALID : null);
             if (problem) problems.push(`${ledgerPath}: ${starId}.aiVerification[${i}]: appended decision refused (${problem})`);
@@ -342,6 +347,7 @@ export function checkStarLedger({
     const reports = Object.fromEntries(Object.entries(headReports).filter(([, text]) => text !== null));
     // Per-record revisions: base files immutable, head files applied so record digests are the EFFECTIVE ones.
     const revisionProblems = [];
+    const supersededByLedger = new Map();
     for (const { library, packetKey, ledgerKey } of REVISION_LIBRARIES) {
         const basePaths = range.base ? git.lsTree(range.base, [`${library.revisionsDir}/`]).filter((p) => p.endsWith('.json')) : [];
         const headPaths = listRevisions(library.revisionsDir);
@@ -354,6 +360,13 @@ export function checkStarLedger({
         const applied = applyRecordRevisions(head[packetKey], Object.values(headTexts), { reports, starIds: library.starIds });
         if (applied.reason) { revisionProblems.push(`${library.revisionsDir}: per-record revisions refused (${applied.reason}: ${applied.detail})`); head[packetKey] = '{}'; continue; }
         head[packetKey] = applied.text;
+        // Applied without a reason: every revision's base equals the record as the chain left it.
+        const superseded = new Map();
+        for (const t of Object.values(headTexts)) for (const rev of list(parseStrictJson(t)?.revisions)) {
+            if (!superseded.has(rev.starId)) superseded.set(rev.starId, new Set());
+            superseded.get(rev.starId).add(rev.base.contentDigest);
+        }
+        supersededByLedger.set(ledgerKey, superseded);
         revisionProblems.push(...orphanRevisionProblems(headTexts, head[ledgerKey], library.paths.aiLedger));
     }
     const registries = headRegistries(head, now);
@@ -362,7 +375,7 @@ export function checkStarLedger({
     const aiProblems = AI_LIBRARIES.flatMap((lib) => {
         const evaluation = lib.evaluator.evaluate({ packet: head[lib.packetKey], aiLedger: head[lib.ledgerKey], aiReviewers: head.aiReviewers, reviewers: head.reviewers, reports, now });
         const records = new Map(evaluation.records.map((r) => [r.starId, r.contentDigest]));
-        return compareAiLedgers(atBase(lib.ledgerPath), head[lib.ledgerKey], lib.ledgerPath, { libraryId: lib.evaluator.libraryId, records, registries, baseRegistries, reports, now, stats });
+        return compareAiLedgers(atBase(lib.ledgerPath), head[lib.ledgerKey], lib.ledgerPath, { libraryId: lib.evaluator.libraryId, records, registries, baseRegistries, reports, now, stats, superseded: supersededByLedger.get(lib.ledgerKey) });
     });
     const added = addedProfileIds(atBase(AI_REVIEWERS_PATH), head.aiReviewers);
     // A profile added in this change must pass its registration rules (owner record by an authorized owner, or a

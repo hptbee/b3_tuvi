@@ -87,6 +87,7 @@ A rejected record is revised without reassembling its frozen packet. The packet 
   - **Provenance.** Artifacts record `derivedFrom.revisionsSha256`; `packetSha256` hashes the effective packet. The runtime is unchanged.
 - **After a revision.** `--sync-ledger` moves the record's AI ledger identity to the new digest and keeps every earlier decision as history.
   - **Earlier decisions stop counting.** A rejection of an earlier digest is no longer counted: the record is withheld with `AI_NO_DECISION` until a review of the new digest is recorded. A stale approval still gives `AI_DIGEST_MISMATCH`.
+  - **A rejection can land with its revision.** In the base-anchored check, an appended rejection may be bound to a digest that a head revision of that record names as its verified `base.contentDigest`. A revision must cite the rejection of its base, so the two may arrive in one change. An approval still binds only the effective digest.
   - **One review per digest.** This still applies, so a new review always follows new content.
 
 **Revision 2 policy id:** `b3-release-policy/2` (superseded by revision 3 above).
