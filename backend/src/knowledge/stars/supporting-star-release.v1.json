@@ -1,11 +1,14 @@
 {
-  "schema": "b3.star-release/1",
+  "schema": "b3.star-release/2",
+  "policy": "b3-release-policy/2",
   "libraryId": "supporting-stars-v1",
   "contentVersion": "supporting-stars-v1",
   "derivedFrom": {
     "packetSha256": "35400b8339b7b19e7a25b7888e318aed3bd6a15b788b7c8d44b32e245406f959",
-    "ledgerSha256": "e85ffe5bc26d1ba7ce1debdbf1f927016a30f71b6c732b2a4c955b2e3c7ba507",
-    "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3"
+    "aiLedgerSha256": "7827f806e6c8ba4afcc27e37cbdfc00201452f96e0b6e6672ba846eb915a19c3",
+    "aiReviewersSha256": "d93c798baf00d576cace43a43e21eb5d746c92666ad565ecb0d9ab6543daa040",
+    "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
+    "reportsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "stars": [
     {

@@ -1,15 +1,16 @@
 // Star Knowledge V2 verification matrix: the REAL app on an ephemeral port, driven by the ACTUAL merged frontend
 // client (createStarKnowledgeClient with a real fetch) and by normalizeStarKnowledge directly. Released stars exist
-// only as IN-MEMORY fixtures through createApp({ starRelease }); nothing is written to disk and no approval is
-// committed. Complements starRoutes.integration.test.mjs (contract, headers, 404 matrix) without repeating it.
+// only as IN-MEMORY fixtures (fixture AI approvals under release policy V2, fixtures/aiReleaseFixtures.mjs) through
+// createApp({ starRelease }); nothing is written to disk and no approval is committed. Complements starRoutes.integration.test.mjs (contract, headers, 404 matrix) without repeating it.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { createApp } from '../src/app.js';
 import { STAR_IDS } from '../src/knowledge/stars/starContent.js';
-import { GATES } from '../src/knowledge/stars/starReleaseGates.js';
+import { REASONS } from '../src/knowledge/stars/aiReleasePolicy.js';
 import { createStarReleaseRuntime } from '../src/knowledge/stars/starReleaseV2.js';
-import { deriveStarRelease, readInputs, serialize, syncLedger } from '../scripts/buildStarRelease.mjs';
+import { LIBRARIES, deriveStarRelease, readInputs } from '../scripts/buildStarRelease.mjs';
+import { aiFixtureTexts } from './fixtures/aiReleaseFixtures.mjs';
 import { createStarKnowledgeClient, normalizeStarKnowledge } from '../../frontend/src/tuvi/starKnowledge.js';
 
 const committed = readInputs();
@@ -17,18 +18,16 @@ const packet = JSON.parse(committed.packet);
 const recordOf = (starId) => packet.records.find((r) => r.starId === starId);
 
 // ---- in-memory fixtures
-const ROLE_HOLDER = { research_evidence: 'fixture-research', vietnamese_editorial: 'fixture-editor', rights_clearance: 'fixture-rights', owner_publication: 'fixture-owner' };
-const fixtureReviewers = serialize({ schema: 'b3.authorized-reviewers/1', policy: 'TEST FIXTURE ONLY', reviewers: Object.entries(ROLE_HOLDER).map(([gate, reviewerId]) => ({
-    reviewerId, displayName: `Fixture ${gate}`, roles: [gate === 'owner_publication' ? 'product_owner' : gate], githubLogin: reviewerId, kind: 'human', addedBy: 'hptbee', addedAt: '2026-01-01T00:00:00Z'
-})) });
-const approval = (gate, digest) => ({ decision: 'approved', reviewerId: ROLE_HOLDER[gate], reviewedAt: '2026-06-01T00:00:00Z', reviewedDigest: digest, note: 'test fixture' });
-/** Builds an artifact through the REAL gate evaluator. `gatesFor(starId)` returns the gates to approve for a star. */
-function derive(gatesFor, { digestFor = (entry) => entry.contentDigest } = {}) {
-    const ledger = syncLedger(committed.packet, null);
-    for (const entry of ledger.entries) for (const gate of gatesFor(entry.starId)) entry.gates[gate].push(approval(gate, digestFor(entry)));
-    return deriveStarRelease({ packet: committed.packet, ledger: serialize(ledger), reviewers: fixtureReviewers });
-}
-const releasedArtifact = (ids) => derive((id) => (ids.includes(id) ? GATES : [])).artifact;
+/** Builds an artifact through the REAL policy V2 evaluator: fixture AI approvals for `ids`, then `edit` (aiFixtureTexts). */
+const derive = (ids, options = {}) => deriveStarRelease(aiFixtureTexts(LIBRARIES.starLibraryV2, committed.packet, { approve: ids, ...options }));
+const releasedArtifact = (ids) => derive(ids).artifact;
+/** A single defective AI decision for `starId` (`report` edits the report, `decision` the ledger decision, `drop` omits the report). */
+const defective = (starId, { report, decision, drop = false, digest } = {}) => derive([], { edit: ({ entry, reports, review }) => {
+    const r = review(starId, { edit: report, digest });
+    const d = entry(starId).aiVerification.at(-1);
+    if (decision) decision(d);
+    if (drop) delete reports[r.path];
+} });
 
 // ---- servers
 const listen = (app) => new Promise((resolve) => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });
@@ -112,22 +111,22 @@ test('3. wrong identity is an error; unknown id is unsupported with no fetch; se
 });
 
 // ---- 4. missing authorization
-test('4. 3 of 4 gates, or a stale digest, built through the real evaluator, come out withheld', async () => {
-    for (const missing of GATES) {
-        const { artifact, evaluation } = derive((id) => (id === 'tu_vi' ? GATES.filter((g) => g !== missing) : []));
-        assert.deepEqual(evaluation.eligibleStarIds, [], `missing ${missing}`);
-        assert.deepEqual(artifact.stars.find((s) => s.starId === 'tu_vi'), { starId: 'tu_vi', publication: 'withheld' }, missing);
-        assert(!JSON.stringify(artifact).includes(recordOf('tu_vi').publicContent.paragraphs[0].slice(0, 30)), `${missing}: no text in artifact`);
+test('4. no AI decision, a rejection, a stale digest, a missing report or a failed dimension, built through the real evaluator, come out withheld', async () => {
+    const cases = [
+        ['no decision', derive([]), REASONS.AI_NO_DECISION],
+        ['rejected', defective('tu_vi', { report: (r) => { r.decision = 'rejected'; } }), REASONS.AI_REJECTED],
+        ['stale digest', defective('tu_vi', { digest: '0'.repeat(64) }), REASONS.AI_DIGEST_MISMATCH],
+        ['report missing', defective('tu_vi', { drop: true }), REASONS.AI_REPORT_MISSING],
+        ['dimension failed', defective('tu_vi', { report: (r) => { r.dimensions.polarity_preservation = { verdict: 'FAIL', findings: [{ severity: 'HIGH', text: 'x' }] }; } }), REASONS.AI_DIMENSION_FAILED],
+        ['HIGH finding under PASS', defective('tu_vi', { report: (r) => { r.dimensions.source_fidelity.findings.push({ severity: 'HIGH', text: 'x' }); } }), REASONS.AI_REPORT_INCONSISTENT]
+    ];
+    for (const [label, { artifact, evaluation }, reason] of cases) {
+        assert.deepEqual(evaluation.eligibleStarIds, [], label);
+        assert.deepEqual(evaluation.records.find((r) => r.starId === 'tu_vi').reasons, [reason], label);
+        assert.deepEqual(artifact.stars.find((s) => s.starId === 'tu_vi'), { starId: 'tu_vi', publication: 'withheld' }, label);
+        assert(!JSON.stringify(artifact).includes(recordOf('tu_vi').publicContent.paragraphs[0].slice(0, 30)), `${label}: no text in artifact`);
     }
-    const stale = derive((id) => (id === 'tu_vi' ? GATES : []), { digestFor: () => '0'.repeat(64) });
-    assert.deepEqual(stale.evaluation.eligibleStarIds, []);
-    assert(stale.evaluation.records.find((r) => r.starId === 'tu_vi').reasons.every((r) => r.endsWith(':DIGEST_MISMATCH')), 'every gate reports DIGEST_MISMATCH');
-    const ledger = syncLedger(committed.packet, null);
-    const entry = ledger.entries.find((e) => e.starId === 'tu_vi');
-    for (const gate of GATES) entry.gates[gate].push(approval(gate, gate === 'rights_clearance' ? 'f'.repeat(64) : entry.contentDigest));
-    const oneStale = deriveStarRelease({ packet: committed.packet, ledger: serialize(ledger), reviewers: fixtureReviewers });
-    assert.deepEqual(oneStale.evaluation.eligibleStarIds, []);
-    for (const artifact of [derive((id) => (id === 'tu_vi' ? GATES.slice(0, 3) : [])).artifact, stale.artifact, oneStale.artifact]) {
+    for (const artifact of cases.map(([, built]) => built.artifact)) {
         const origin = await appOrigin(artifact);
         assert.deepEqual(await clientFor(origin).load('tu_vi'), { status: 'withheld' });
         assertNoLeak((await rawFetch(`${origin}/api/stars/tu_vi`)).raw, 'unauthorized tu_vi');
@@ -264,7 +263,7 @@ test('9. withheld responses and 404s carry no draft sentence, locator, reviewer 
     const scenarios = [
         { label: 'committed', origin: await appOrigin(), released: [] },
         { label: 'one released', origin: await appOrigin(releasedArtifact(['tu_vi'])), released: ['tu_vi'] },
-        { label: 'three of four gates', origin: await appOrigin(derive((id) => (id === 'cu_mon' ? GATES.slice(0, 3) : [])).artifact), released: [] },
+        { label: 'AI decision without its report', origin: await appOrigin(defective('cu_mon', { drop: true }).artifact), released: [] },
         { label: 'null artifact', origin: await appOrigin(null), released: [] }
     ];
     const notFound = ['loc_ton', 'TU_VI', 'tu%5Fvi', 'tu_vi/extra', 'a'.repeat(40), '__proto__', 'tu_vi.json'];

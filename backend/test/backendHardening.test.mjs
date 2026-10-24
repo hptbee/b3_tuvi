@@ -243,7 +243,15 @@ try {
         })(srcRoot);
         assert.ok(files.length > 50);
         const importers = files.filter(f => /(?:from|import\s*\()\s*['"][^'"]*\bsemantics\//.test(readFileSync(f, 'utf8')));
-        assert.deepEqual(importers.map(f => path.relative(srcRoot, f)), [], 'semantic-engine modules are not wired into any served path');
+        // Release policy V2 (knowledge/stars/aiReleasePolicy.js) imports only the pure text helper personalPredictionHits
+        // for build-time regression validation. It is not loaded by the server: contextualResolver.test.mjs (static
+        // reachability from server, app and routes) and aiReleasePolicy.test.mjs (runtime import trace) prove it.
+        const BUILD_ONLY = ['knowledge/stars/aiReleasePolicy.js'];
+        // Import-scoped exemption: its only statement naming semantics/ is the single personalPredictionHits import.
+        const policyText = readFileSync(path.join(srcRoot, 'knowledge/stars/aiReleasePolicy.js'), 'utf8').replace(/\r\n/g, '\n');
+        assert.deepEqual((policyText.match(/^[^\n]*\bsemantics\/[^\n]*$/gm) ?? []).filter((line) => /\bimport\b|\bexport\b|\bfrom\b|\brequire\(/.test(line)),
+            ["import { personalPredictionHits } from '../semantics/contextualQuality.js';"], 'aiReleasePolicy.js imports exactly personalPredictionHits from semantics');
+        assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !BUILD_ONLY.includes(f)), [], 'semantic-engine modules are not wired into any served path');
         const rel = f => path.relative(srcRoot, f).replaceAll('\\', '/');
         const envReaders = files.filter(f => /process\.env/.test(readFileSync(f, 'utf8'))).map(rel).sort();
         assert.deepEqual(envReaders, ['db/sqlite.js', 'http/numerologyRateLimit.js', 'http/publicRateConfig.js', 'knowledge/projection/buildProjection.js'],
