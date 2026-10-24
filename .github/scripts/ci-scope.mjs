@@ -29,8 +29,6 @@ const RUNTIME_KNOWLEDGE = [
     /^docs\/knowledge\/research\/star-library-v2\//,
     // Supporting Star Knowledge V1: same rule for its packet; its ledger is under docs/knowledge/releases/.
     /^docs\/knowledge\/research\/supporting-stars-v1\//,
-    // Per-record editorial revisions of star-library-v2: applied by buildStarRelease.mjs (effective packet).
-    /^docs\/knowledge\/research\/star-library-v2-revisions\//,
     /^docs\/knowledge\/releases\//,
 ];
 const BACKEND_COUPLED_DOCS = /^docs\/(?:engineering|archive|planning|tuvi)\//;

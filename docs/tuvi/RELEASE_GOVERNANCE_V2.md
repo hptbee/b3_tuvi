@@ -68,7 +68,15 @@
 
 A rejected record is revised without reassembling its frozen packet. The packet applies one `editorialVersion` to every record, so reassembly would change every identity. The revision mechanism is content plumbing, not a review framework; it was added under OD-P2-02.
 
-- **Where.** Revisions live in `docs/knowledge/research/star-library-v2-revisions/REVISIONS.json` (`b3.star-record-revisions/1`), a research root with its own [README](../knowledge/research/star-library-v2-revisions/README.md), validator and tests. A revision file is frozen once on `main`; later revisions go into `REVISIONS-2.json`, `REVISIONS-3.json`, …, applied in order. The supporting library has the same hook (`supporting-stars-v1-revisions/`) and no file yet.
+- **Where.** Revisions are **release content, not historical research** (Lead decision). They are not under the research freeze.
+  - **Path.** They live in `docs/knowledge/releases/<libraryId>/revisions/REVISIONS-<n>.json` (`b3.star-record-revisions/1`: `{ schema, libraryId, policy?, revisions: [...] }`), beside the library's AI ledger and under the same CODEOWNERS entry.
+  - **Numbering.** Files start at `REVISIONS-1.json` and apply in numeric order. An absent or empty directory means no revision.
+  - **Check rules.** `check-star-ledger` enforces four rules:
+    - a file on `main` is immutable;
+    - a new file takes the next number, with no gap;
+    - nothing but `REVISIONS-<n>.json` may sit in the directory;
+    - a symlinked directory is refused.
+  - **Both libraries.** The main and supporting libraries follow the same convention. None ships a revision file yet.
 - **What one revision does.** It patches one record's Vietnamese wording: `summaryVi`, `explainerVi`, `limitationsVi` and the labels of existing theme keys. Nothing else is ever patched.
   - **Base.** `base` must equal the record as it stands, and a later revision chains to the previous one.
   - **Motivation.** `motivatedBy` names the committed AI review report and decision that prompted it. The decision must be recorded in the AI ledger, or the revision is an orphan and the check fails.

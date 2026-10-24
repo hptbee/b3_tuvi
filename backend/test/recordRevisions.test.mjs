@@ -1,7 +1,7 @@
 // Per-record editorial revisions (backend/src/knowledge/stars/recordRevisions.js; docs/tuvi/RELEASE_GOVERNANCE_V2.md,
 // "Per-record editorial revisions") and their wiring into the build. Every revision below is a SYNTHETIC TEST FIXTURE
-// (placeholder Vietnamese, fixture author), in memory or in a temporary copy; the committed REVISIONS.json is empty and
-// is never written. The motivating report is the committed review report of tu_vi at its current digest.
+// (placeholder Vietnamese, fixture author), in memory or in a temporary copy; no revision file is committed
+// (docs/knowledge/releases/<libraryId>/revisions/ is absent) and none is ever written to the repository. The motivating report is the committed review report of tu_vi at its current digest.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +10,9 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { buildPublicContent, canonicalJson, contentDigestOf, sha256Hex } from '../src/knowledge/stars/starContent.js';
 import { REASONS } from '../src/knowledge/stars/aiReleasePolicy.js';
-import { RECORD_REVISIONS_SCHEMA, REVISION_REASONS as RR, applyRecordRevisions, effectiveLibraryText, recordLocatorIds } from '../src/knowledge/stars/recordRevisions.js';
+import {
+    RECORD_REVISIONS_SCHEMA, REVISION_REASONS as RR, applyRecordRevisions, effectiveLibraryText, recordLocatorIds, revisionFileNumber, revisionFilesProblem, revisionsDir
+} from '../src/knowledge/stars/recordRevisions.js';
 import { LIBRARIES, PATHS, REPO_ROOT, deriveRelease, effectivePacket, readInputs, serialize, syncAiLedger } from '../scripts/buildStarRelease.mjs';
 
 const MAIN = LIBRARIES.starLibraryV2;
@@ -38,11 +40,12 @@ function revision({ id = 'tu_vi.r1', base = baseOf(TU_VI), patch, edit } = {}) {
 }
 const apply = (revisions, opts = {}) => applyRecordRevisions(RAW, [file(revisions)], { reports, starIds: MAIN.starIds, ...opts });
 
-test('fixture premises: the committed review report of tu_vi exists; the committed REVISIONS.json is empty', () => {
+test('fixture premises: the committed review report of tu_vi exists; no revision file is committed', () => {
     assert.equal(typeof reports[REPORT], 'string', REPORT);
     assert.equal(JSON.parse(reports[REPORT]).decision, 'rejected');
-    assert.deepEqual(Object.keys(committed.revisions), [`${MAIN.revisionsDir}/REVISIONS.json`]);
-    assert.deepEqual(JSON.parse(Object.values(committed.revisions)[0]).revisions, []);
+    assert.equal(MAIN.revisionsDir, 'docs/knowledge/releases/star-library-v2/revisions');
+    assert.equal(LIBRARIES.supportingStarsV1.revisionsDir, 'docs/knowledge/releases/supporting-stars-v1/revisions', 'same convention');
+    assert.deepEqual(committed.revisions, {}, 'no file means no revision');
     assert.equal(committed.revisionProblem, null);
     assert.equal(committed.packet, RAW, 'no revision: the effective packet is the committed one');
 });
@@ -90,7 +93,7 @@ test('chaining: a later revision bases on the previous output; a stale base fail
     assert.equal(after2.editorialVersion, 'skv2-editorial-3+tu_vi.r1+tu_vi.r2');
     assert.deepEqual(after2.limitationsVi, ['TEST FIXTURE: giới hạn thay thế.']);
     assert.equal(after2.editorial.summaryVi, r1.patch.summaryVi, 'r1 stays applied');
-    // Two files apply in order (REVISIONS.json, then REVISIONS-2.json).
+    // Two files apply in order (REVISIONS-1.json, then REVISIONS-2.json).
     assert.equal(applyRecordRevisions(RAW, [file([r1]), file([r2])], { reports: { ...reports, [r1ReportPath]: serialize(r1Report) }, starIds: MAIN.starIds }).text, chained.text);
     // r2 against the committed record (not r1's output) is stale.
     assert.equal(apply([r1, revision({ id: 'tu_vi.r2' })]).reason, RR.REVISION_BASE_STALE);
@@ -123,17 +126,30 @@ test('fail closed: every malformed, stale or unanchored revision', () => {
     assert.equal(applyRecordRevisions(RAW, [serialize({ schema: RECORD_REVISIONS_SCHEMA, libraryId: 'supporting-stars-v1', revisions: [] })], { reports }).reason, RR.REVISIONS_MALFORMED, 'another library');
     assert.throws(() => effectiveLibraryText(RAW, [file([revision({ patch: { attributes: {} } })])], { reports }), /REVISION_PATCH_NOT_ALLOWED/);
     // The build turns any problem into a fail-closed library: PACKET_MALFORMED for every record, and the reason.
-    const failed = effectivePacket(MAIN, RAW, { r: file([revision({ patch: { attributes: {} } })]) }, reports);
+    const failed = effectivePacket(MAIN, RAW, { [`${MAIN.revisionsDir}/REVISIONS-1.json`]: file([revision({ patch: { attributes: {} } })]) }, reports);
     assert.equal(failed.packet, '{}');
     assert.match(failed.revisionProblem, /REVISION_PATCH_NOT_ALLOWED/);
     assert(MAIN.evaluator.evaluate({ ...committed, packet: failed.packet }).fileReasons.includes(REASONS.PACKET_MALFORMED));
 });
 
+test('directory rules: REVISIONS-1.json ... REVISIONS-<n>.json without gaps, nothing else', () => {
+    assert.equal(revisionFilesProblem([]), null, 'absent or empty directory');
+    assert.equal(revisionFilesProblem(['a/REVISIONS-1.json', 'a/REVISIONS-2.json']), null);
+    assert.match(revisionFilesProblem(['a/REVISIONS-2.json']), /numbered REVISIONS-1\.json to REVISIONS-1\.json with no gap/);
+    assert.match(revisionFilesProblem(['a/REVISIONS-1.json', 'a/REVISIONS-3.json']), /no gap/);
+    for (const bad of ['REVISIONS.json', 'REVISIONS-0.json', 'REVISIONS-01.json', 'revisions-1.json', 'notes.json']) assert.match(revisionFilesProblem([bad]), /unexpected file/, bad);
+    assert.equal(revisionFileNumber('x/REVISIONS-12.json'), 12);
+    assert.equal(revisionsDir('star-library-v2'), 'docs/knowledge/releases/star-library-v2/revisions');
+    // The build refuses a gap or a misnamed file and withholds the library.
+    assert.match(effectivePacket(MAIN, RAW, { [`${MAIN.revisionsDir}/REVISIONS-2.json`]: file([]) }, reports).revisionProblem, /REVISIONS_MALFORMED/);
+    assert.equal(effectivePacket(MAIN, RAW, { [`${MAIN.revisionsDir}/REVISIONS.json`]: file([]) }, reports).packet, '{}');
+});
+
 test('build: with r1, tu_vi has a new digest and stays withheld (AI_NO_DECISION); the ledger syncs and keeps the rejection as history', () => {
-    const effective = effectivePacket(MAIN, RAW, { [`${MAIN.revisionsDir}/REVISIONS.json`]: file([revision()]) }, reports);
+    const effective = effectivePacket(MAIN, RAW, { [`${MAIN.revisionsDir}/REVISIONS-1.json`]: file([revision()]) }, reports);
     assert.equal(effective.revisionProblem, null);
     const newDigest = JSON.parse(effective.packet).records.find((r) => r.starId === 'tu_vi').contentDigest;
-    const texts = { ...committed, packet: effective.packet, revisions: { [`${MAIN.revisionsDir}/REVISIONS.json`]: file([revision()]) } };
+    const texts = { ...committed, packet: effective.packet, revisions: { [`${MAIN.revisionsDir}/REVISIONS-1.json`]: file([revision()]) } };
     // Before --sync-ledger: the ledger identity is stale.
     let tuVi = deriveRelease(MAIN, texts).evaluation.records.find((r) => r.starId === 'tu_vi');
     assert(tuVi.reasons.includes(REASONS.AI_LEDGER_ENTRY_STALE));
@@ -164,10 +180,10 @@ test('CLI (temporary copy): r1 makes the artifact and the ledger stale; --sync-l
     for (const [rel, text] of Object.entries(reports)) put(rel, text);
     const script = path.join(REPO_ROOT, 'backend/scripts/buildStarRelease.mjs');
     const run = (...args) => spawnSync(process.execPath, [script, ...args], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
-    put(`${MAIN.revisionsDir}/REVISIONS.json`, file([]));
+    put(`${MAIN.revisionsDir}/REVISIONS-1.json`, file([]));
     assert.equal(run('--write').status, 0);
     assert.equal(run('--check').status, 0);
-    put(`${MAIN.revisionsDir}/REVISIONS.json`, file([revision()]));
+    put(`${MAIN.revisionsDir}/REVISIONS-1.json`, file([revision()]));
     let out = run('--check');
     assert.equal(out.status, 1);
     assert.match(out.stderr, /ai-release-ledger\.json is out of sync with the packet/);
@@ -180,7 +196,7 @@ test('CLI (temporary copy): r1 makes the artifact and the ledger stale; --sync-l
     const ledger = JSON.parse(fs.readFileSync(path.join(tmp, PATHS.aiLedger), 'utf8'));
     assert.equal(ledger.entries.find((e) => e.starId === 'tu_vi').editorialVersion, 'skv2-editorial-3+tu_vi.r1');
     // A broken revision: --check and --write fail and name the reason.
-    put(`${MAIN.revisionsDir}/REVISIONS.json`, file([revision({ patch: { attributes: {} } })]));
+    put(`${MAIN.revisionsDir}/REVISIONS-1.json`, file([revision({ patch: { attributes: {} } })]));
     out = run('--check');
     assert.equal(out.status, 1);
     assert.match(out.stderr, /per-record revisions refused, every record of star-library-v2 withheld: REVISION_PATCH_NOT_ALLOWED/);

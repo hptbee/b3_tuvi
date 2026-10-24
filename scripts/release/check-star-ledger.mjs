@@ -34,7 +34,7 @@ import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { makeGit, resolveRange } from '../research/validate-research.mjs';
 import { LIBRARIES, symlinkedUnder } from '../../backend/scripts/buildStarRelease.mjs';
-import { applyRecordRevisions } from '../../backend/src/knowledge/stars/recordRevisions.js';
+import { applyRecordRevisions, revisionFileNumber, revisionFilesProblem } from '../../backend/src/knowledge/stars/recordRevisions.js';
 import { GATES, REVIEWER_KEYS, evaluateStarRelease, parseStrictJson, readLedger, readReviewers, supportingStarEvaluator } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import {
     AI_REVIEWERS_PATH, AI_REVIEWERS_SCHEMA, LEGACY_AI_REVIEWERS_SCHEMA, PROFILE_KEYS, REASONS as AI_REASONS, aiLedgerPath, aiReviewsDir, decisionProblem, mainAiReleaseEvaluator, readAiReviewers,
@@ -272,15 +272,17 @@ export const REVISION_LIBRARIES = Object.freeze([
     Object.freeze({ library: LIBRARIES.starLibraryV2, packetKey: 'packet', ledgerKey: 'aiLedger' }),
     Object.freeze({ library: LIBRARIES.supportingStarsV1, packetKey: 'supportingPacket', ledgerKey: 'supportingAiLedger' })
 ]);
-const REVISION_FILE = /(?:^|\/)REVISIONS(?:-(?:[2-9]|[1-9]\d+))?\.json$/;
-const revisionOrder = (p) => Number(/REVISIONS-(\d+)\.json$/.exec(p)?.[1] ?? 1);
+const revisionOrder = (p) => revisionFileNumber(p) ?? Number.MAX_SAFE_INTEGER;
 
-/** Repository paths of the revision files under `dir` (application order), or null when `dir` is reached through a symlink. */
+/**
+ * Repository paths of the *.json files under a revisions `dir` (docs/knowledge/releases/<libraryId>/revisions), in
+ * numeric order, or null when `dir` is reached through a symlink. Misnamed files are listed so they are refused.
+ */
 export function listRevisionFiles(dir) {
     if (symlinkedUnder(process.cwd(), dir)) return null;
     let entries;
     try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return []; }
-    return entries.filter((e) => e.isFile() && REVISION_FILE.test(e.name)).map((e) => `${dir}/${e.name}`).sort((a, b) => revisionOrder(a) - revisionOrder(b));
+    return entries.filter((e) => e.isFile() && e.name.endsWith('.json')).map((e) => `${dir}/${e.name}`).sort((a, b) => revisionOrder(a) - revisionOrder(b));
 }
 
 /** Revision files on the base can be neither modified nor deleted (revisions are append-only: a later file appends). */
@@ -290,6 +292,9 @@ export function compareRevisionFiles(baseFiles = {}, headFiles = {}) {
         if (!Object.hasOwn(headFiles, p) || headFiles[p] === null) problems.push(`${p}: removed (per-record revision files are immutable once on main)`);
         else if (lf(headFiles[p]) !== lf(textAtBase)) problems.push(`${p}: modified (per-record revision files are immutable once on main; append a new REVISIONS-<n>.json)`);
     }
+    // New files are numbered next in sequence: the head set is exactly REVISIONS-1..N (base files included).
+    const names = revisionFilesProblem(Object.keys(headFiles).filter((p) => headFiles[p] !== null));
+    if (names) problems.push(`revision files: ${names}`);
     return problems;
 }
 
@@ -338,7 +343,7 @@ export function checkStarLedger({
     // Per-record revisions: base files immutable, head files applied so record digests are the EFFECTIVE ones.
     const revisionProblems = [];
     for (const { library, packetKey, ledgerKey } of REVISION_LIBRARIES) {
-        const basePaths = range.base ? git.lsTree(range.base, [`${library.revisionsDir}/`]).filter((p) => REVISION_FILE.test(p)) : [];
+        const basePaths = range.base ? git.lsTree(range.base, [`${library.revisionsDir}/`]).filter((p) => p.endsWith('.json')) : [];
         const headPaths = listRevisions(library.revisionsDir);
         if (headPaths === null) { revisionProblems.push(`${library.revisionsDir}: a symlinked revision directory is refused`); continue; }
         const headTexts = Object.fromEntries(headPaths.map((p) => [p, lf(read(p))]).filter(([, text]) => text !== null));

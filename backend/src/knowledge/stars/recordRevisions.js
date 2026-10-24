@@ -8,9 +8,13 @@
  * Vietnamese wording, after a committed AI review report motivated it, and every consumer (build, ledger sync and check,
  * review tools) reads the same EFFECTIVE packet: effectiveLibraryText(packetText, revisionsTexts, { reports }).
  *
+ * Revisions are release content, not historical research: docs/knowledge/releases/<libraryId>/revisions/
+ * REVISIONS-<n>.json, starting at REVISIONS-1.json, applied in numeric order (revisionsDir, revisionFilesProblem).
+ * No file means no revision.
+ *
  * Rules (fail closed: any problem gives { reason } and callers withhold the whole library):
- *   - the file is { schema: b3.star-record-revisions/1, libraryId, policy?, revisions: [...] }; several files are
- *     applied in order (a later file appends; files are never edited once on main);
+ *   - a file is { schema: b3.star-record-revisions/1, libraryId, policy?, revisions: [...] }; files are applied in
+ *     numeric order (a later file appends; a file is never edited once on main);
  *   - a revision has exactly revisionId (<starId>.r<n>), starId, base, editorialVersion, motivatedBy, patch,
  *     citationsUsed, rationale and author;
  *   - base equals the record as it stands (the packet record, or the output of the previous revision of that star);
@@ -40,6 +44,25 @@ export const REVISION_REASONS = Object.freeze({
     REVISION_REPORT_MISMATCH: 'REVISION_REPORT_MISMATCH', REVISION_CONTENT_INVALID: 'REVISION_CONTENT_INVALID'
 });
 const R = REVISION_REASONS;
+
+/** The revisions directory of a library (release content beside its AI ledger). */
+export const revisionsDir = (libraryId) => `docs/knowledge/releases/${libraryId}/revisions`;
+/** Revision file names: REVISIONS-1.json, REVISIONS-2.json, ... */
+export const REVISION_FILE = /^REVISIONS-([1-9]\d{0,3})\.json$/;
+/** Number of a revision file path or name, or null when the name is not a revision file name. */
+export const revisionFileNumber = (p) => { const m = REVISION_FILE.exec(String(p).split('/').pop()); return m ? Number(m[1]) : null; };
+/**
+ * Problem with the set of file names in a revisions directory, or null: every *.json is REVISIONS-<n>.json, and the
+ * numbers are exactly 1..N (no gap, no duplicate). An absent or empty directory is fine (no revision).
+ */
+export function revisionFilesProblem(paths) {
+    const names = [...paths].map((p) => String(p).split('/').pop());
+    const unexpected = names.filter((n) => revisionFileNumber(n) === null);
+    if (unexpected.length) return `${R.REVISIONS_MALFORMED}: unexpected file(s) ${unexpected.join(', ')} (only REVISIONS-<n>.json)`;
+    const numbers = names.map(revisionFileNumber).sort((a, b) => a - b);
+    if (numbers.some((n, i) => n !== i + 1)) return `${R.REVISIONS_MALFORMED}: files must be numbered REVISIONS-1.json to REVISIONS-${numbers.length}.json with no gap`;
+    return null;
+}
 
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const exactKeys = (value, keys) => isObject(value) && Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key));

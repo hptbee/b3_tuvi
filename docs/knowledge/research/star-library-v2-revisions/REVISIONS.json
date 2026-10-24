@@ -1,6 +1,0 @@
-{
-  "schema": "b3.star-record-revisions/1",
-  "libraryId": "star-library-v2",
-  "policy": "Per-record editorial revisions of the frozen star-library-v2 packet (docs/tuvi/RELEASE_GOVERNANCE_V2.md, Per-record editorial revisions; README.md here). Each revision patches the Vietnamese wording of ONE record (summaryVi, explainerVi, limitationsVi, theme labels of existing theme keys only) after a committed AI review report motivated it; attributes, theme keys and polarity, disputes, gaps and status are never patched, and only locators the record already cites may be used. A revision's base must equal the record as it stands; a later revision of the same star chains to the previous one. Revisions are append-only: this file is frozen once on main, and later revisions go into REVISIONS-2.json, REVISIONS-3.json, ... A revision is content, never a review decision or an approval: the revised record has a new contentDigest and stays withheld until it is reviewed again at that digest.",
-  "revisions": []
-}

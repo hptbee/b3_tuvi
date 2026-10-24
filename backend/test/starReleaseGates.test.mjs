@@ -40,21 +40,49 @@ const approveAll = (starIds) => ({ entry, digestOf }) => {
 const evaluate = (texts) => evaluateStarRelease({ packet: committed.packet, reviewers: reviewersText(), ...texts });
 const resultFor = (evaluation, starId) => evaluation.records.find((r) => r.starId === starId);
 
-test('committed state: no reviewer, no decision, legacy ledger in sync, every star withheld under V1 and V2', () => {
-    assert.deepEqual(JSON.parse(committed.reviewers).reviewers, [], 'authorized-reviewers.json ships empty');
-    const ledger = JSON.parse(committed.ledger);
+/**
+ * The legacy (V1) state of a set of inputs. The V1 human ledger is history: it is no longer synced, so it is compared
+ * with the RAW frozen packet (`rawPacket`), never with the effective one, from which a revised record legitimately
+ * drifts. It holds no decision, and every star is withheld under V1 and under V2.
+ */
+function assertLegacyState(inputs) {
+    assert.deepEqual(JSON.parse(inputs.reviewers).reviewers, [], 'authorized-reviewers.json ships empty');
+    const ledger = JSON.parse(inputs.ledger);
     assert.deepEqual(ledger.entries.map((e) => e.starId), STAR_IDS);
     for (const entry of ledger.entries) for (const gate of GATES) assert.deepEqual(entry.gates[gate], [], `${entry.starId}.${gate} holds no decision`);
-    assert.doesNotMatch(committed.ledger, /"approved"/, 'no approval anywhere in the committed ledger');
-    assert.deepEqual(ledgerDrift(committed.packet, committed.ledger), []);
-    const evaluation = evaluateStarRelease(committed);
+    assert.doesNotMatch(inputs.ledger, /"approved"/, 'no approval anywhere in the committed ledger');
+    assert.deepEqual(ledgerDrift(inputs.rawPacket, inputs.ledger), [], 'the V1 ledger matches the raw frozen packet');
+    const evaluation = evaluateStarRelease({ ...inputs, packet: inputs.rawPacket });
     assert.deepEqual(evaluation.eligibleStarIds, []);
     for (const result of evaluation.records) {
         assert.equal(result.eligible, false);
         assert.deepEqual(result.reasons, GATES.map((gate) => `${gate}:${REASONS.GATE_NO_DECISION}`), result.starId);
     }
-    // The committed artifact (policy V2) is all withheld too.
-    assert.deepEqual(deriveStarRelease(committed).artifact.stars, STAR_IDS.map((starId) => ({ starId, publication: 'withheld' })));
+    // Over the effective packet too, V1 releases nothing.
+    assert.deepEqual(evaluateStarRelease(inputs).eligibleStarIds, []);
+    // The artifact (policy V2) is all withheld too.
+    assert.deepEqual(deriveStarRelease(inputs).artifact.stars, STAR_IDS.map((starId) => ({ starId, publication: 'withheld' })));
+}
+
+test('committed state: no reviewer, no decision, legacy ledger in sync, every star withheld under V1 and V2', () => {
+    assertLegacyState(committed);
+});
+
+test('with a per-record revision applied, the legacy ledger is unchanged, still matches the raw packet, and every star stays withheld', async () => {
+    const { effectivePacket, LIBRARIES } = await import('../scripts/buildStarRelease.mjs');
+    const { fixtureRevision, revisionsFile } = await import('./fixtures/revisionFixtures.mjs');
+    const MAIN = LIBRARIES.starLibraryV2;
+    const tuVi = JSON.parse(committed.rawPacket).records.find((r) => r.starId === 'tu_vi');
+    const revisions = { [`${MAIN.revisionsDir}/REVISIONS-1.json`]: revisionsFile([fixtureRevision(tuVi)]) };
+    const effective = effectivePacket(MAIN, committed.rawPacket, revisions, committed.reports);
+    assert.equal(effective.revisionProblem, null);
+    const revised = { ...committed, packet: effective.packet, revisions };
+    assert.notEqual(JSON.parse(revised.packet).records.find((r) => r.starId === 'tu_vi').contentDigest, tuVi.contentDigest, 'premise: the revision changed tu_vi');
+    assert.equal(revised.ledger, committed.ledger, 'the V1 ledger is not touched');
+    assertLegacyState(revised);
+    // Against the effective packet the V1 ledger drifts for tu_vi only: expected, because it is history and not synced.
+    assert.match(ledgerDrift(revised.packet, revised.ledger).join('\n'), /out of sync/);
+    assert(resultFor(evaluateStarRelease(revised), 'tu_vi').reasons.includes(REASONS.LEDGER_ENTRY_STALE));
 });
 
 test('all four gates approved by role-holding human reviewers release that star only', () => {

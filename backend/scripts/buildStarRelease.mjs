@@ -24,7 +24,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CONTENT_VERSION, LEGACY_STAR_RELEASE_SCHEMA, RELEASE_POLICY, STAR_IDS, STAR_LIBRARY_V2_ID, STAR_RELEASE_SCHEMA, publicProvenance, sha256Hex } from '../src/knowledge/stars/starContent.js';
 import { SUPPORTING_CONTENT_VERSION, SUPPORTING_LIBRARY_ID, SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
 import { GATES, RELEASE_LEDGER_SCHEMA, parseStrictJson, starLibraryV2Evaluator, supportingStarEvaluator } from '../src/knowledge/stars/starReleaseGates.js';
-import { applyRecordRevisions } from '../src/knowledge/stars/recordRevisions.js';
+import { applyRecordRevisions, revisionFileNumber, revisionFilesProblem, revisionsDir } from '../src/knowledge/stars/recordRevisions.js';
 import {
     AI_RELEASE_LEDGER_SCHEMA, AI_REVIEWERS_PATH, UNRESOLVED_STATUS, aiLedgerPath, aiReviewsDir, mainAiReleaseEvaluator, supportingAiReleaseEvaluator
 } from '../src/knowledge/stars/aiReleasePolicy.js';
@@ -57,13 +57,13 @@ export const AI_LEDGER_POLICY = 'Release policy V2, revision 3 (b3-release-polic
 export const LIBRARIES = Object.freeze({
     starLibraryV2: Object.freeze({
         libraryId: STAR_LIBRARY_V2_ID, contentVersion: CONTENT_VERSION, starIds: STAR_IDS, paths: PATHS, reviewsDir: aiReviewsDir(STAR_LIBRARY_V2_ID),
-        revisionsDir: 'docs/knowledge/research/star-library-v2-revisions',
+        revisionsDir: revisionsDir(STAR_LIBRARY_V2_ID),
         policy: LEDGER_POLICY, aiPolicy: AI_LEDGER_POLICY, evaluator: mainAiReleaseEvaluator, legacyEvaluator: starLibraryV2Evaluator
     }),
     supportingStarsV1: Object.freeze({
         libraryId: SUPPORTING_LIBRARY_ID, contentVersion: SUPPORTING_CONTENT_VERSION, starIds: SUPPORTING_STAR_IDS, paths: SUPPORTING_PATHS, reviewsDir: aiReviewsDir(SUPPORTING_LIBRARY_ID),
-        // The same per-record revision hook; no revision file exists for this library yet.
-        revisionsDir: 'docs/knowledge/research/supporting-stars-v1-revisions',
+        // The same per-record revision convention; no revision file exists for this library yet.
+        revisionsDir: revisionsDir(SUPPORTING_LIBRARY_ID),
         policy: SUPPORTING_LEDGER_POLICY, aiPolicy: AI_LEDGER_POLICY, evaluator: supportingAiReleaseEvaluator, legacyEvaluator: supportingStarEvaluator
     })
 });
@@ -109,17 +109,18 @@ export function readReports(library, root = REPO_ROOT) {
     return reports;
 }
 
-// Revision files of a library: REVISIONS.json, then REVISIONS-2.json, REVISIONS-3.json, ... (a later file appends;
-// a file is never edited once on main, so revisions stay append-only under the research freeze).
-const REVISION_FILE = /^REVISIONS(?:-([2-9]|[1-9]\d+))?\.json$/;
-/** Per-record revision files of one library, keyed by repository path (POSIX), LF text, in application order. */
+/**
+ * Per-record revision files of one library (docs/knowledge/releases/<libraryId>/revisions/REVISIONS-<n>.json), keyed by
+ * repository path (POSIX), LF text, in numeric order. Every *.json of the directory is returned, so a misnamed file is
+ * seen (revisionFilesProblem refuses it); an absent or symlinked directory yields none (a symlink is reported apart).
+ */
 export function readRevisions(library, root = REPO_ROOT) {
     if (!library.revisionsDir || symlinkedUnder(root, library.revisionsDir)) return {};
     const dir = path.join(root, library.revisionsDir);
     let entries;
     try { if (!fs.lstatSync(dir).isDirectory()) return {}; entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return {}; }
-    const order = (name) => Number(REVISION_FILE.exec(name)?.[1] ?? 1);
-    return Object.fromEntries(entries.filter((e) => e.isFile() && REVISION_FILE.test(e.name)).sort((a, b) => order(a.name) - order(b.name))
+    const order = (name) => revisionFileNumber(name) ?? Number.MAX_SAFE_INTEGER;
+    return Object.fromEntries(entries.filter((e) => e.isFile() && e.name.endsWith('.json')).sort((a, b) => order(a.name) - order(b.name) || (a.name < b.name ? -1 : 1))
         .map((e) => [`${library.revisionsDir}/${e.name}`, lf(fs.readFileSync(path.join(dir, e.name), 'utf8'))]));
 }
 
@@ -130,6 +131,8 @@ export function readRevisions(library, root = REPO_ROOT) {
  */
 export function effectivePacket(library, rawPacket, revisions = {}, reports = {}) {
     const texts = Object.values(revisions ?? {});
+    const names = revisionFilesProblem(Object.keys(revisions ?? {}));
+    if (names) return { packet: '{}', revisionProblem: names };
     if (rawPacket === null || texts.length === 0) return { packet: rawPacket, revisionProblem: null };
     const applied = applyRecordRevisions(rawPacket, texts, { reports, starIds: library.starIds });
     return applied.reason ? { packet: '{}', revisionProblem: `${applied.reason} (${applied.detail})` } : { packet: applied.text, revisionProblem: null };

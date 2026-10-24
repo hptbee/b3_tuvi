@@ -5,7 +5,7 @@ import path from 'node:path';
 import { RECORD_REVISIONS_SCHEMA } from '../../src/knowledge/stars/recordRevisions.js';
 import { REPO_ROOT, serialize } from '../../scripts/buildStarRelease.mjs';
 
-export const REVISIONS_DIR = 'docs/knowledge/research/star-library-v2-revisions';
+export const REVISIONS_DIR = 'docs/knowledge/releases/star-library-v2/revisions';
 export const revisionsFile = (revisions, libraryId = 'star-library-v2') => serialize({ schema: RECORD_REVISIONS_SCHEMA, libraryId, revisions });
 export const baseOf = (r) => ({ recordId: r.recordId, contentDigest: r.contentDigest, sourceRevision: r.sourceRevision, editorialVersion: r.editorialVersion });
 

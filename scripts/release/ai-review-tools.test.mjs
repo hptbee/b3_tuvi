@@ -200,7 +200,7 @@ test('record (revision 3): an escalation-tier report needs escalationReason; the
 test('per-record revision: prepare bundles the EFFECTIVE content; record validates against the revised digest (temporary copy)', (t) => {
     const { tmp, read, put } = scratch(t);
     const original = JSON.parse(read(PATHS.packet)).records.find((r) => r.starId === 'tu_vi');
-    put(`${REVISIONS_DIR}/REVISIONS.json`, revisionsFile([fixtureRevision(original)]));
+    put(`${REVISIONS_DIR}/REVISIONS-1.json`, revisionsFile([fixtureRevision(original)]));
     const effective = JSON.parse(readLibraryInputs(LIBRARIES.starLibraryV2, tmp).packet).records.find((r) => r.starId === 'tu_vi');
     assert.notEqual(effective.contentDigest, original.contentDigest);
     // Workflow: --sync-ledger moves tu_vi to the revised identity first (prepare refuses a stale ledger entry).
