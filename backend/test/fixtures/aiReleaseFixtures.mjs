@@ -10,7 +10,7 @@ export const AT = '2026-06-01T00:00:00Z';
 export const ADDED = '2026-01-01T00:00:00Z';
 // An owner-record profile (b3.ai-reviewers/2): registration { basis: OWNER_RECORD, addedBy, registeredAt }.
 export const FIXTURE_PROFILE = Object.freeze({
-    profileId: 'fixture-ai-reviewer', kind: 'ai', provider: 'fixture-provider', model: 'fixture-model-1', rubricVersion: AI_RUBRIC_VERSION,
+    profileId: 'fixture-ai-reviewer', kind: 'ai', provider: 'anthropic', model: 'claude-opus-5-5', rubricVersion: AI_RUBRIC_VERSION,
     roles: Object.freeze(['ai_editorial_verification']), tier: 'default',
     registration: Object.freeze({ basis: 'OWNER_RECORD', addedBy: 'hptbee', registeredAt: ADDED })
 });

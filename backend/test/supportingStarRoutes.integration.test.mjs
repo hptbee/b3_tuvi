@@ -82,7 +82,7 @@ function assertNoLeak(body, label, { withheld = () => true } = {}) {
     walk(body, label);
     const text = JSON.stringify(body);
     assert(!text.includes('supporting-stars-v1.') && !text.includes('star-library-v2.'), `${label}: record id`);
-    for (const id of [...committedReviewerIds, ...Object.values(ROLE_HOLDER), 'fixture-bot', 'hptbee', FIXTURE_PROFILE.profileId, FIXTURE_PROFILE.model]) assert(!text.includes(id), `${label}: reviewer id ${id}`);
+    for (const id of [...committedReviewerIds, ...Object.values(ROLE_HOLDER), 'fixture-bot', 'hptbee', FIXTURE_PROFILE.profileId, FIXTURE_PROFILE.model, 'claude-opus', 'claude-fable']) assert(!text.includes(id), `${label}: reviewer id ${id}`);
     assert(!/CLEARED|NOT_REQUIRED|UNRESOLVED|AUTHENTICATED|b3-ai-editorial-rubric|"rights"/.test(text), `${label}: internal release status`);
     assert(!/test fixture|synthetic|fixture-source|fixture-editorial/i.test(text), `${label}: internal metadata`);
     assert(!/[㐀-鿿]/.test(text), `${label}: Han source text`);

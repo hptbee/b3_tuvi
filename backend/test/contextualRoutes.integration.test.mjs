@@ -56,7 +56,7 @@ function chartOf({ name, day, month, year, hour, gender }) {
 }
 // Internal tokens that must never appear in a response body or a log line.
 const LEAKS = [/CSI-v\d/, /CLM-/, /DE-P\d/, /MX-\w/, /trace/i, /locator/i, /ziwei-quanshu|iztro-juan2|quanshu-iztro|derived-juan2|juan2\/|docs\/knowledge/, /attribution|conflictNote|boardVerdict|classification|publicationRestriction|precedence/,
-    /rights|CLEARED|UNRESOLVED|WITHHELD|eligib/i, /fixture-ai-reviewer|fixture-model|profileId|rubric/i, new RegExp(SENTINEL), /contentDigest|entrySha256|editorialSha256|[a-f0-9]{64}/, /semantic|shadow|provisional|diagnostic/i];
+    /rights|CLEARED|UNRESOLVED|WITHHELD|eligib/i, /fixture-ai-reviewer|fixture-model|claude-opus|claude-fable|profileId|rubric/i, new RegExp(SENTINEL), /contentDigest|entrySha256|editorialSha256|[a-f0-9]{64}/, /semantic|shadow|provisional|diagnostic/i];
 const scan = (label, text) => { for (const re of LEAKS) assert.doesNotMatch(text, re, `${label}: ${re}`); };
 
 test('default app: nothing released; a constant none_released body for valid input; no-store JSON', async () => {
