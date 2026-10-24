@@ -5,7 +5,7 @@
 **Governing policy:** [INTERPRETATION_EDITORIAL_POLICY](../../tuvi/INTERPRETATION_EDITORIAL_POLICY.md), owner decision OD-INTERP-01. It was committed first, in `2b69683`.
 
 **Release state:** internal only, and everything is WITHHELD.
-- All 162 contextual entries are disabled.
+- All 161 contextual entries are disabled.
 - No route, public response or contract changed.
 - No ledger, reviewer list, grant, the 14 claims, chart calculation or calendar changed.
 - The frozen V1 packet is unchanged.
@@ -53,7 +53,7 @@
 - impossible conflict notes;
 - unattributed reading choices.
 
-`inputs/editorial-vi.json` (`b3.contextual-editorial-vi/2`) now holds one entry for each of the 162 drafts. Each entry carries polarity, attribution, the conditions (including nam mệnh or nữ mệnh), the cautions and the conflict notes.
+`inputs/editorial-vi.json` (`b3.contextual-editorial-vi/2`) now holds one entry for each of the 161 drafts. Each entry carries polarity, attribution, the conditions (including nam mệnh or nữ mệnh), the cautions and the conflict notes.
 
 Unfavourable, moral, monastic and short-life readings are stated as the source states them, attributed and at the source's strength. One example: J2:201 女命 若居巳亥 雖美而淫 is rendered "tuy đẹp mà dâm" and attributed to the old society's view. No certain personal prediction appears (Rule G).
 
@@ -61,18 +61,18 @@ The text is an AI draft with `secondReview: pending`; a human Vietnamese editor 
 
 ## 4. V2 candidates (Layer B)
 
-The specs (`SPECS.json` revision 6) hold 242 candidates and 162 disabled entries:
+The specs (`SPECS.json` revision 7) hold 242 candidates and 161 disabled entries:
 
 | Star | Eligible | Conditional | Disputed | Restricted | Operand blocked | Insufficient |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Tử Vi | 31 | 0 | 22 | 12 | 19 | 5 |
-| Thiên Phủ | 31 | 3 | 9 | 5 | 10 | 2 |
+| Thiên Phủ | 31 | 2 | 9 | 5 | 10 | 3 |
 | Thiên Đồng (new) | 15 | 1 | 24 | 9 | 37 | 7 |
 
 **Polarity of all candidates:** 157 favourable, 50 unfavourable, 15 mixed, 20 neutral.
 
 **V1 → V2:**
-- 88 → 162 disabled entries.
+- 88 → 161 disabled entries.
 - Unfavourable entries rose from 12 to 39 and mixed entries from 4 to 10.
 - 28 entries carry a publication restriction: kin 24, health 3, longevity 1.
 
@@ -83,7 +83,9 @@ The specs (`SPECS.json` revision 6) hold 242 candidates and 162 disabled entries
   - exactly one star: UNRESOLVED.
   - Base rates are in SPECS.md §14. Narrowing the zone is left to the owner as OQ-ML1.
 - **DSP-55, onset.** Clauses that differ only in onset are not opposed.
-- **DSP-65.** The conjunctive 權祿 reading is kept, consistent with M10. `thien_phu-menh-15` therefore stays blocked as structurally unsatisfiable.
+- **DSP-65 (revised after pass 3), one 權祿 convention for every line.** 祿 may be Hóa Lộc or Lộc Tồn, and MATCH needs a Quyền carrier and both readings of 祿; anything partial is UNRESOLVED. Consequences:
+  - `thien_phu-tai_bach-05` is structurally unsatisfiable in its seat and has left the profile.
+  - `thien_phu-menh-15` is blocked as an unresolved reading of 祿, no longer as unsatisfiable.
 - **Cross-text readings.** A reading from another text is never imported as an exclusion. It is recorded as a dispute instead (DSP-57, DSP-63).
 - **Exclusion cycles.** Every exclusion cycle was replaced by REPORT_BOTH or a declared dispute. A structural check (`EXCLUSION_CYCLE_HIDES_BOTH`) now prevents new ones.
 
@@ -91,7 +93,7 @@ The specs (`SPECS.json` revision 6) hold 242 candidates and 162 disabled entries
 
 ## 5. Engine (reused; no second evaluator)
 
-- **Profile:** `b3-contextual-stars/v2`, generated from SPECS and pinned to its digest. It has 162 entries and about 30,400 data nodes, with the contextual-kind bounds set to 320 entries and 49,152 nodes. The V1 profile file was retired, and its behaviour is still evidenced by the golden cases that run against the frozen V1 drafts.
+- **Profile:** `b3-contextual-stars/v2`, generated from SPECS and pinned to its digest. It has 161 entries and about 30,000 data nodes, with the contextual-kind bounds set to 320 entries and 49,152 nodes. The V1 profile file was retired, and its behaviour is still evidenced by the golden cases that run against the frozen V1 drafts.
 - **Fields:** each entry carries `classification`, `polarity`, `publicationRestriction` and `claimRef`.
 - **Resolver output:** a candidate with a restriction adds the reason `PUBLICATION_RESTRICTED_<CODE>`.
 - **New leaf:** `native_sex`.
@@ -110,8 +112,8 @@ The specs (`SPECS.json` revision 6) hold 242 candidates and 162 disabled entries
 
 | Test | Count |
 | --- | --- |
-| Golden cases (`contextualGolden.json`) | 297, hand-derived from the source line and the spec tree |
-| Editorial fidelity fixtures (`contextualEditorialFidelity.json`) | 64: 27 acceptable, 37 unacceptable, each asserting its finding code |
+| Golden cases (`contextualGolden.json`) | 298, hand-derived from the source line and the spec tree |
+| Editorial fidelity fixtures (`contextualEditorialFidelity.json`) | 75: 32 acceptable, 43 unacceptable, each asserting its finding code |
 
 **Golden coverage:**
 - every Thiên Đồng entry, positive and negative;
@@ -132,14 +134,14 @@ Knowledge coverage, kept separate from code coverage. The fixed 1,152-chart engi
 
 | Measure | Value |
 | --- | --- |
-| Entries | 162 (V1: 88) |
+| Entries | 161 (V1: 88) |
 | MATCH / EXCLUDED / UNRESOLVED | 1,391 / 887 / 579 |
 | Unfavourable MATCH | 342 |
 | UNRESOLVED reasons | brightness 364, formation placeholder 406, Tứ Hóa school variant 29 |
 | Charts with any contextual MATCH | 761 (937 including claims and domain candidates) |
 | Conflicts | 101, all explained: 44 mutual exclusion, 39 opposite valence, 18 declared dispute |
 | Duplicates | 0 |
-| Lint | 0 blockers; 3 explained warnings, 36 classified qualifier warnings, 44 informational topic tags |
+| Lint | 0 blockers; 3 explained warnings, 36 classified qualifier warnings, 43 informational topic tags |
 | Default cohort | unchanged, 647 / 770, applicability sha `f6ba17c8…` |
 
 ## 8. Review (AI, Opus; not human approval)
@@ -166,7 +168,12 @@ There were also 14 MEDIUM findings, all fixed: exclusion cycles, an unsatisfiabl
   - N6: recorded.
 - Release safety passed again: no imports from public code, 0 entries enabled, everything WITHHELD, and empty diffs on all protected paths.
 
-**Pass 3:** see the review note.
+**Pass 3:**
+- N1, H4d (`menh-03`), N2, N4 and N5 all pass.
+- ML-1b introduced no error in either direction. Charts only move between EXCLUDED and UNRESOLVED; no MATCH appears or disappears.
+- P3-1, MEDIUM: DSP-65 read 祿 more narrowly than M10 did. Fixed by the revised DSP-65 (one convention).
+- P3-2, LOW: linter false negatives. Closed.
+- P3-3: a doc numbering slip. Fixed.
 
 **Worker B against Worker A:** the reviewer sided with B on the kin R-GRADE and Phu Thê cases. Neither was right on `thien_phu-huynh_de-02`, which is structurally unsatisfiable and now blocked.
 
@@ -177,7 +184,8 @@ There were also 14 MEDIUM findings, all fixed: exclusion cycles, an unsatisfiabl
 - **Single transcription.** All palace-section clauses rest on one Qing/iztro transcription. The Ming W1 text is an AI transcription whose images have not been checked (HW-09).
 - **Open owner questions.**
   - OQ-ML1: should the meeting zone be narrowed?
-  - DSP-65: should the disjunctive 權祿 reading be accepted?
+  - DSP-65: should a disjunctive or single-reading 權祿 be accepted? Under the Lộc Tồn reading alone, `thien_phu-menh-15` would match 14 grid charts.
+  - DSP-66: should 若居巳亥 be read as a standalone condition (98 grid matches for `menh-08`)?
   - Whether `TRADITIONAL_NEUTRAL` stays a polarity label.
 - **Human review.** Vietnamese editorial review, a second-witness check of the cited J2 lines, and every publication gate.
 
