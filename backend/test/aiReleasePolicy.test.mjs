@@ -462,7 +462,7 @@ test('regression (review MEDIUM-2): reader-addressed longevity under a frame, un
     for (const [packet, texts] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
         for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), [], `${r.starId}: ${t.slice(0, 60)}`); }
     }
-    assert.equal(served, 561);
+    assert.equal(served, 562, "the committed served strings (tu_vi.r1 applied: one more string than the raw packet)");
 });
 
 test('regression (review pass 2): the reader-addressed triple, framed or not, in any spelling; non-addressed tradition stays allowed', () => {
@@ -498,7 +498,7 @@ test('regression (review pass 2): the reader-addressed triple, framed or not, in
     for (const [packet, texts] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
         for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), [], `${r.starId}: ${t.slice(0, 60)}`); }
     }
-    assert.equal(served, 561);
+    assert.equal(served, 562, "the committed served strings (tu_vi.r1 applied: one more string than the raw packet)");
 });
 
 test('a report still holding a template placeholder is refused (AI_REPORT_PLACEHOLDER)', () => {

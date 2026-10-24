@@ -411,12 +411,12 @@ test('per-record revisions: base files immutable, orphan and invalid revisions r
     const revised = JSON.parse(applyRecordRevisions(packet, [r1], { reports: { [reportPath]: real[reportPath] } }).text).records.find((r) => r.starId === 'tu_vi');
     assert.notEqual(revised.contentDigest, tuVi.contentDigest);
     const baseWithProfile = harness({ ...real, [`${REVISIONS_DIR}/REVISIONS-1.json`]: r1, [AI_REVIEWERS_PATH]: aiReviewersText([FIXTURE_PROFILE]) });
-    const texts = aiFixtureTexts(LIBRARIES.starLibraryV2, applyRecordRevisions(packet, [r1], { reports: { [reportPath]: real[reportPath] } }).text, { edit: ({ review }) => { review('tu_vi', { reviewedAt: '2026-10-24T17:50:00Z' }); } });
+    const texts = aiFixtureTexts(LIBRARIES.starLibraryV2, applyRecordRevisions(packet, [r1], { reports: { [reportPath]: real[reportPath] } }).text, { edit: ({ review }) => { review('tu_vi', { reviewedAt: '2026-10-24T18:30:00Z' }); } }); // after every committed tu_vi decision
     const ledger = editLedger(realLedger, (l, e) => { e('tu_vi').aiVerification.push(JSON.parse(texts.aiLedger).entries.find((x) => x.starId === 'tu_vi').aiVerification[0]); });
     const head = { ...real, [`${REVISIONS_DIR}/REVISIONS-1.json`]: r1, [AI_REVIEWERS_PATH]: aiReviewersText([FIXTURE_PROFILE]), [AI_LEDGER_PATH]: ledger, ...texts.reports };
     assert.doesNotMatch(baseWithProfile(head), /appended decision refused/, 'an approval of the revised digest is valid');
     const stale = { ...head, [AI_LEDGER_PATH]: editLedger(ledger, (l, e) => { e('tu_vi').aiVerification.at(-1).reviewedDigest = tuVi.contentDigest; }) };
-    assert.match(baseWithProfile(stale), /tu_vi\.aiVerification\[1\]: appended decision refused \(AI_/);
+    assert.match(baseWithProfile(stale), new RegExp(`tu_vi\\.aiVerification\\[${tuViDecisions.length}\\]: appended decision refused \\(AI_`));
 });
 
 test('the committed governance files pass against the real merge-base', () => {

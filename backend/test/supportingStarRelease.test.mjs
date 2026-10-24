@@ -21,7 +21,7 @@ import {
     SUPPORTING_ENTRY_SCHEMA, SUPPORTING_INDEX_SCHEMA, createSupportingStarReleaseRuntime, defaultSupportingStarRelease, loadSupportingStarReleaseArtifact
 } from '../src/knowledge/stars/supportingStarRelease.js';
 import {
-    LIBRARIES, PATHS, REPO_ROOT, SUPPORTING_PATHS, deriveSupportingStarRelease, futureTimestamps, readInputs, readSupportingInputs, serialize,
+    LIBRARIES, PATHS, REPO_ROOT, SUPPORTING_PATHS, deriveSupportingStarRelease, futureTimestamps, readInputs, readLibraryInputs, readSupportingInputs, serialize,
     supportingLedgerDrift, syncMainAiLedger, syncSupportingLedger, aiLedgerDrift
 } from '../scripts/buildStarRelease.mjs';
 import { PROVENANCE_NOTE_VI } from '../src/knowledge/stars/starContent.js';
@@ -368,7 +368,8 @@ test('CLI (policy V2): report, --write, --check and --sync-ledger cover both lib
         put(SUPPORTING_PATHS.aiLedger, texts.aiLedger);
         put(PATHS.aiReviewers, texts.aiReviewers);
         for (const [rel, text] of Object.entries(texts.reports)) put(rel, text);
-        put(PATHS.aiLedger, serialize(syncMainAiLedger(fs.readFileSync(path.join(tmp, PATHS.packet), 'utf8'), null)));
+        // A clean main AI ledger synced to the EFFECTIVE main packet of the copy (the committed per-record revisions apply).
+        put(PATHS.aiLedger, serialize(syncMainAiLedger(readLibraryInputs(LIBRARIES.starLibraryV2, tmp).packet, null)));
         result = run('--write');
         assert.equal(result.status, 0, result.stderr);
         assert.match(result.stdout, /kinh_duong\s+RELEASED\s+provenance=unverified\s+\(internal rights: UNRESOLVED\)/);

@@ -58,7 +58,7 @@ for (const [library, ids] of [['main', MAIN], ['supporting', SUPPORTING]]) {
         const packets = output(library);
         assert.deepEqual([...packets.keys()], [...ids.map(id => fileFor(library, id)), library === 'main' ? 'index.md' : 'supporting/index.md']);
         const evaluation = CONFIG[library].evaluator.evaluate({ ...INPUT[library], now: NOW });
-        const legacy = CONFIG[library].legacyEvaluator.evaluate({ ...INPUT[library], now: NOW });
+        const legacy = CONFIG[library].legacyEvaluator.evaluate({ ...INPUT[library], packet: INPUT[library].rawPacket, now: NOW });
         const artifact = JSON.parse(INPUT[library].artifact);
         for (const id of ids) {
             const markdown = packets.get(fileFor(library, id));
@@ -240,7 +240,8 @@ test('multi-library: isolated synthetic main approvals cannot authorize any supp
     const entry = ledger.entries.find(value => value.starId === 'tu_vi');
     for (const gate of GATES) entry.gates[gate].push(approval(gate, entry.contentDigest));
     const legacyTexts = { ...INPUT.main, ledger: JSON.stringify(ledger), reviewers: reviewersText() };
-    assert.equal(starLibraryV2Evaluator.evaluate({ ...legacyTexts, now: NOW }).eligibleStarIds.length, 1, 'the V1 gates evaluate as before');
+    // The V1 gates evaluate against the RAW frozen packet (the V1 ledger is history; a revised record drifts from it).
+    assert.equal(starLibraryV2Evaluator.evaluate({ ...legacyTexts, packet: INPUT.main.rawPacket, now: NOW }).eligibleStarIds.length, 1, 'the V1 gates evaluate as before');
     assert.deepEqual(deriveRelease(CONFIG.main, legacyTexts, { now: NOW }).evaluation.eligibleStarIds, [], 'but the V2 build does not consult them');
     const texts = { ...INPUT.main, ...aiFixtureTexts(CONFIG.main, INPUT.main.packet, { approve: ['tu_vi'] }) };
     const { artifact, evaluation } = deriveRelease(CONFIG.main, texts, { now: NOW });
