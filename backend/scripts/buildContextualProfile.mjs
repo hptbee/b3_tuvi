@@ -135,20 +135,13 @@ export const QUALIFIER_NOTES = Object.freeze({
 export const PENDING_EXCLUSION_CYCLES = Object.freeze([]);
 
 /**
- * INTERIM (Reviewer D round): Worker A's editorial round 3 (160 entries) cleared every finding listed here (48 at
- * revision 5); SPECS revision 6 lists five new ones pending A. Former use: editorial findings keyed `${code}|${entryIds}` (EDITORIAL_TEXT_MISSING|id,
+ * INTERIM (Reviewer D rounds), now EMPTY: Worker A's editorial round 3 cleared the 48 items of SPECS revision 5, and
+ * round 4 (162 entries) the 5 of revision 6 (the text of Thiên Đồng menh-03 and -08, the SOURCE_DISPUTED labels of
+ * menh-02, -12 and -22). Former use: editorial findings keyed `${code}|${entryIds}` (EDITORIAL_TEXT_MISSING|id,
  * EDITORIAL_EXTRA|id, editorial BLOCKERs) pending A's fix. The report fails on a listed item that is gone, so the list
  * can only shrink, and it must stay empty at the PR (Lead ruling).
  */
-export const PENDING_EDITORIAL_FINDINGS = Object.freeze([
-    // SPECS revision 6 (Reviewer D pass 2: H4d, N2), pending Worker A's editorial: two new drafts without text, and
-    // three entries now SOURCE_DISPUTED in the REPORT_BOTH group MX-29 whose editorial label still says otherwise.
-    'EDITORIAL_TEXT_MISSING|CSI-v2-thien_dong-menh-03',
-    'EDITORIAL_TEXT_MISSING|CSI-v2-thien_dong-menh-08',
-    'EDITORIAL_LABEL_MISMATCH|CSI-v2-thien_dong-menh-02',
-    'EDITORIAL_LABEL_MISMATCH|CSI-v2-thien_dong-menh-12',
-    'EDITORIAL_LABEL_MISMATCH|CSI-v2-thien_dong-menh-22'
-]);
+export const PENDING_EDITORIAL_FINDINGS = Object.freeze([]);
 
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 const lf = (text) => text.replace(/\r\n?/g, '\n');

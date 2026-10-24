@@ -6593,75 +6593,17 @@
     "lint": {
       "version": "contextual-quality/v2",
       "counts": {
-        "EDITORIAL_LABEL_MISMATCH": 3,
-        "EDITORIAL_TEXT_MISSING": 2,
         "FAVOURABLE_IGNORES_MALEFIC": 3,
         "MISSING_QUALIFIER": 36,
         "TOPIC_TERM": 44
       },
       "bySeverity": {
-        "BLOCKER": 3,
-        "INFO": 46,
+        "INFO": 44,
         "WARNING": 39
       },
       "profileBlockers": 0,
-      "pendingBlockers": [
-        {
-          "code": "EDITORIAL_LABEL_MISMATCH",
-          "entryIds": [
-            "CSI-v2-thien_dong-menh-02"
-          ],
-          "detail": {
-            "fields": [
-              "classification"
-            ],
-            "entry": {
-              "classification": "SOURCE_DISPUTED"
-            },
-            "editorial": {
-              "classification": "CONDITIONAL_CANDIDATE"
-            }
-          }
-        },
-        {
-          "code": "EDITORIAL_LABEL_MISMATCH",
-          "entryIds": [
-            "CSI-v2-thien_dong-menh-12"
-          ],
-          "detail": {
-            "fields": [
-              "classification"
-            ],
-            "entry": {
-              "classification": "SOURCE_DISPUTED"
-            },
-            "editorial": {
-              "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE"
-            }
-          }
-        },
-        {
-          "code": "EDITORIAL_LABEL_MISMATCH",
-          "entryIds": [
-            "CSI-v2-thien_dong-menh-22"
-          ],
-          "detail": {
-            "fields": [
-              "classification"
-            ],
-            "entry": {
-              "classification": "SOURCE_DISPUTED"
-            },
-            "editorial": {
-              "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE"
-            }
-          }
-        }
-      ],
-      "pendingTextMissing": [
-        "CSI-v2-thien_dong-menh-03",
-        "CSI-v2-thien_dong-menh-08"
-      ],
+      "pendingBlockers": [],
+      "pendingTextMissing": [],
       "pendingExtra": [],
       "bothExcludedOnCohortSeparateTriggers": [
         {
@@ -6755,12 +6697,9 @@
         "schema": "b3.contextual-editorial-vi/2",
         "author": "AI (Worker A, model claude-opus-5-5), 2026-10-24; not human-reviewed",
         "secondReview": "pending",
-        "entries": 160,
-        "profileEntriesWithText": 160,
-        "missing": [
-          "CSI-v2-thien_dong-menh-03",
-          "CSI-v2-thien_dong-menh-08"
-        ],
+        "entries": 162,
+        "profileEntriesWithText": 162,
+        "missing": [],
         "extra": []
       },
       "topicTerms": {
