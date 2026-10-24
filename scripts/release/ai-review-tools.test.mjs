@@ -62,9 +62,9 @@ test('prepare: writes only the local bundle, with exact content, digest, cited s
     assert.equal(written, `${OUTPUT_DIRECTORY}/main/tu_vi.json`);
     assert.deepEqual(tree(tmp), before, 'nothing outside .b3/ai-review is written');
     const bundle = JSON.parse(read(written));
-    // The bundle carries the EFFECTIVE record (the committed tu_vi.r1 applies in the copy).
+    // The bundle carries the EFFECTIVE record (the committed tu_vi.r1 and tu_vi.r2 apply in the copy).
     const record = JSON.parse(readLibraryInputs(LIBRARIES.starLibraryV2, tmp).packet).records.find((r) => r.starId === 'tu_vi');
-    assert.equal(record.editorialVersion, 'skv2-editorial-3+tu_vi.r1');
+    assert.equal(record.editorialVersion, 'skv2-editorial-3+tu_vi.r1+tu_vi.r2');
     assert.equal(bundle.schema, 'b3.ai-review-bundle/1');
     assert.equal(bundle.policy, 'b3-release-policy/3');
     assert.deepEqual(bundle.publicContent, record.publicContent);
@@ -202,6 +202,9 @@ test('record (revision 3): an escalation-tier report needs escalationReason; the
 test('per-record revision: prepare bundles the EFFECTIVE content; record validates against the revised digest (temporary copy)', (t) => {
     const { tmp, read, put } = scratch(t);
     const original = JSON.parse(read(PATHS.packet)).records.find((r) => r.starId === 'tu_vi');
+    // Premise built in the copy: the committed revisions (tu_vi.r1, tu_vi.r2) are replaced by one fixture revision of
+    // the raw record; the committed decisions (two rejections and the approval of the r2 digest) stay as history.
+    for (const name of fs.readdirSync(path.join(tmp, REVISIONS_DIR))) fs.rmSync(path.join(tmp, REVISIONS_DIR, name));
     put(`${REVISIONS_DIR}/REVISIONS-1.json`, revisionsFile([fixtureRevision(original)]));
     const effective = JSON.parse(readLibraryInputs(LIBRARIES.starLibraryV2, tmp).packet).records.find((r) => r.starId === 'tu_vi');
     assert.notEqual(effective.contentDigest, original.contentDigest);
@@ -217,9 +220,9 @@ test('per-record revision: prepare bundles the EFFECTIVE content; record validat
     assert.equal(bundle.reportTemplate.reviewedDigest, effective.contentDigest);
     assert.match(JSON.stringify(bundle.publicContent), /TEST FIXTURE: đoạn tóm tắt thay thế/);
     // record validates against the revised digest, and refuses while the ledger is not synced.
-    // Later than every committed decision of tu_vi (the second recorded rejection is dated 2026-10-24T18:20:25Z).
+    // One minute after the latest committed decision of tu_vi (the approval of the r2 digest, 2026-10-24T18:44:41Z).
     const latest = JSON.parse(synced).entries.find((e) => e.starId === 'tu_vi').aiVerification.at(-1).reviewedAt;
-    const report = completed(bundle, (r) => { r.reviewedAt = '2026-10-24T18:30:00Z'; });
+    const report = completed(bundle, (r) => { r.reviewedAt = new Date(Date.parse(latest) + 60e3).toISOString().replace(/\.\d{3}Z$/, 'Z'); });
     assert(Date.parse(report.reviewedAt) > Date.parse(latest));
     const file = writeReport(tmp, 'revised.json', report);
     put(PATHS.aiLedger, oldLedger);

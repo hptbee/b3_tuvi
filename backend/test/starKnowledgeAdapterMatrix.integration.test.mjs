@@ -1,16 +1,17 @@
 // Star Knowledge V2 verification matrix: the REAL app on an ephemeral port, driven by the ACTUAL merged frontend
 // client (createStarKnowledgeClient with a real fetch) and by normalizeStarKnowledge directly. Released stars exist
 // only as IN-MEMORY fixtures (fixture AI approvals under release policy V2, fixtures/aiReleaseFixtures.mjs) through
-// createApp({ starRelease }); nothing is written to disk and no approval is committed. Complements starRoutes.integration.test.mjs (contract, headers, 404 matrix) without repeating it.
+// createApp({ starRelease }); nothing is written to disk. The default app serves the committed artifact, in which
+// exactly tu_vi is released (its committed AI approval at the r2 digest). Complements starRoutes.integration.test.mjs (contract, headers, 404 matrix) without repeating it.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { createApp } from '../src/app.js';
-import { STAR_IDS } from '../src/knowledge/stars/starContent.js';
+import { PROVENANCE_NOTE_VI, STAR_IDS } from '../src/knowledge/stars/starContent.js';
 import { REASONS } from '../src/knowledge/stars/aiReleasePolicy.js';
 import { createStarReleaseRuntime } from '../src/knowledge/stars/starReleaseV2.js';
 import { LIBRARIES, deriveStarRelease, readInputs } from '../scripts/buildStarRelease.mjs';
-import { aiFixtureTexts } from './fixtures/aiReleaseFixtures.mjs';
+import { PRIVATE_RELEASE_METADATA, RELEASED_STAR_IDS, aiFixtureTexts, unreleasedTextIn } from './fixtures/aiReleaseFixtures.mjs';
 import { createStarKnowledgeClient, normalizeStarKnowledge } from '../../frontend/src/tuvi/starKnowledge.js';
 
 const committed = readInputs();
@@ -64,10 +65,17 @@ function assertNoLeak(raw, label, releasedIds = []) {
 }
 const rawFetch = async (url) => { const r = await fetch(url); return { status: r.status, raw: Buffer.from(await r.arrayBuffer()).toString('utf8') }; };
 
-// ---- 1. all 14 ids withheld through the client
-test('1. the actual client returns withheld for each of the 14 star ids (committed artifact)', async () => {
+// ---- 1. the committed artifact through the client: tu_vi available, 13 withheld
+test('1. the actual client returns available for tu_vi (with the disclosure) and withheld for the other 13 star ids (committed artifact)', async () => {
     const client = clientFor(await appOrigin());
-    for (const starId of STAR_IDS) assert.deepEqual(await client.load(starId), { status: 'withheld' }, starId);
+    for (const starId of STAR_IDS) {
+        const loaded = await client.load(starId);
+        if (!RELEASED_STAR_IDS.includes(starId)) { assert.deepEqual(loaded, { status: 'withheld' }, starId); continue; }
+        assert.equal(loaded.status, 'available', starId);
+        assert.deepEqual([...loaded.record.paragraphs], recordOf(starId).publicContent.paragraphs);
+        assert.deepEqual({ ...loaded.record.provenance }, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI }, `${starId}: disclosure surfaced`);
+    }
+    assert.deepEqual(STAR_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)).length, 13);
 });
 
 // ---- 2. per-star independent release
@@ -261,7 +269,7 @@ test('8. a missing star or a corrupt artifact fails closed: withheld or 404, nev
 // ---- 9. no draft-text leak
 test('9. withheld responses and 404s carry no draft sentence, locator, reviewer or ledger key', async () => {
     const scenarios = [
-        { label: 'committed', origin: await appOrigin(), released: [] },
+        { label: 'committed', origin: await appOrigin(), released: RELEASED_STAR_IDS },
         { label: 'one released', origin: await appOrigin(releasedArtifact(['tu_vi'])), released: ['tu_vi'] },
         { label: 'AI decision without its report', origin: await appOrigin(defective('cu_mon', { drop: true }).artifact), released: [] },
         { label: 'null artifact', origin: await appOrigin(null), released: [] }
@@ -279,7 +287,13 @@ test('9. withheld responses and 404s carry no draft sentence, locator, reviewer 
             assert.equal(status, 404, `${label} ${id}`);
             assertNoLeak(raw, `${label} 404 ${id}`, released);
         }
-        assertNoLeak((await rawFetch(`${origin}/api/stars`)).raw, `${label} index`, released);
+        const index = (await rawFetch(`${origin}/api/stars`)).raw;
+        assertNoLeak(index, `${label} index`, released);
+        if (label === 'committed') {
+            // The committed index: no superseded tu_vi text, no rejected digest, no private release metadata.
+            assert.deepEqual(unreleasedTextIn(index, committed), [], 'committed index');
+            assert(!PRIVATE_RELEASE_METADATA.test(index), 'committed index: private release metadata');
+        }
         assert.equal(await (await fetch(`${origin}/api/stars/cu_mon`, { method: 'HEAD' })).text(), '');
     }
     // The scanner is not vacuous.
