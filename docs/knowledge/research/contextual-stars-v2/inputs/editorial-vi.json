@@ -15,6 +15,7 @@
   "method": "Carried V1 entries start from the V1 round-3 text and are revised for every EDITORIAL_AUDIT.md case, for the counter-verse content (stated instead of hidden) and for method attribution of holds. New entries (promoted V1 exclusions, Thiên Đồng pilot) are written from the J2/J3 lines, CLAIMS.json and the SPECS.json trees. No Han in the Vietnamese; source lines were read, never copied.",
   "author": "AI (Worker A, model claude-opus-5-5), 2026-10-24; not human-reviewed",
   "status": "AI_DRAFT",
+  "revision": "round 3: after Reviewer D (CIV2_D_REVIEW) and SPECS revisions 3 and 4 (DSP-58 sex scope); conflict notes generated from the SPECS pairs (POSSIBLE disputes, REPORT_BOTH groups) so that both sides of a pair carry one",
   "secondReview": "pending",
   "policy": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md (OD-INTERP-01)",
   "sources": {
@@ -24,20 +25,20 @@
     "v1Editorial": "docs/knowledge/research/contextual-stars-v1/inputs/editorial-vi.json"
   },
   "counts": {
-    "entries": 144,
+    "entries": 160,
     "byOrigin": {
       "V1_READY": 88,
       "V1_PROMOTED": 20,
-      "V2_NEW": 36
+      "V2_NEW": 52
     },
     "byPolarity": {
-      "TRADITIONAL_FAVOURABLE": 95,
-      "TRADITIONAL_UNFAVOURABLE": 35,
-      "MIXED": 8,
-      "TRADITIONAL_NEUTRAL": 6
+      "TRADITIONAL_FAVOURABLE": 107,
+      "TRADITIONAL_UNFAVOURABLE": 39,
+      "MIXED": 9,
+      "TRADITIONAL_NEUTRAL": 5
     },
-    "withConflictNote": 31,
-    "withPublicationRestriction": 25,
+    "withConflictNote": 55,
+    "withPublicationRestriction": 28,
     "withAuditFixes": 50
   },
   "glossary": [
@@ -370,7 +371,7 @@
         "Tại Tí, Tử Vi là Chính tinh duy nhất trong cung, nên sách đọc riêng ngôi sao này cùng với can năm sinh. Cùng dòng ấy, sách ghi người sinh năm Nhâm, Quý ở vị trí này thì không bền lâu; vì vậy can năm là một phần của điều kiện chứ không chỉ là chi tiết phụ."
       ],
       "conditionNote": "Tử Vi ở cung Mệnh, cung Mệnh tại Tí, can năm sinh là Đinh, Kỷ hoặc Canh. Không đòi hỏi sao đồng cung nào khác.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính của Mệnh, B3 tạm gác mô tả lại, vì phạm vi \"đến hội\" và việc \"hai sát tinh\" là những sao nào đều chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "cautionNote": "Trong phần Tử Vi nhập nam mệnh, Toàn Thư có câu phú: Tử Vi thủ Mệnh gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục, không phân nam nữ, ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu phú ấy, với nam mệnh phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh; với nữ mệnh hai câu phú không áp dụng, nhưng theo lời văn xuôi, khi các sao ấy ở cung Mệnh thì B3 tạm gác mô tả lại vì nhóm \"nhiều cát tinh\" chưa được xác định. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại với mọi lá số, vì phạm vi gặp gỡ chưa được xác định. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-01",
       "auditFixes": [
         "C4",
@@ -380,7 +381,7 @@
     "CSI-v1-tu_vi-menh-02": {
       "candidateId": "CSI-v1-tu_vi-menh-02",
       "claimRef": "CLM-CSI-v1-tu_vi-menh-02",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V1_READY",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
@@ -391,7 +392,7 @@
       ],
       "conditionNote": "Tử Vi ở cung Mệnh, cung Mệnh tại Tí, can năm sinh là Nhâm hoặc Quý.",
       "cautionNote": "Sách không nêu sao nào làm mất lời này. Đây là một dòng trong bảng xếp cách, cần đặt cạnh các sao khác của lá số chứ không đứng riêng như một kết luận.",
-      "conflictNote": "Các nguồn ghi khác nhau: phần văn xuôi nói Tử Vi cùng Lộc Tồn ở cung Mệnh là một sự kết hợp đặc biệt. Lộc Tồn chỉ đóng ở Tí với người sinh năm Quý, nên chỉ lá số năm Quý có Lộc Tồn đồng cung mới gặp cả hai lời; khi đó hai lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau: phần văn xuôi mục Tử Vi gọi Tử Vi cùng Lộc Tồn ở Mệnh là sự kết hợp đặc biệt (Lộc Tồn chỉ đóng ở Tí với năm Quý). Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-02",
       "auditFixes": [
         "C2",
@@ -411,7 +412,7 @@
         "Sách ghi Ngọ là vị trí Tử Vi nhập miếu; mô tả ở đây dựa vào chính vị trí cung, độ sáng riêng của sao chưa được đánh giá. Cùng dòng ấy, sách ghi người sinh năm Bính, Mậu ở vị trí này thì thành bại thất thường, lại kèm tật bệnh; đó là hình ảnh kém thuận lợi theo quan niệm truyền thống, không phải lời chẩn đoán sức khỏe. Nhãn tài quan là cách sách phân hạng, không phải dự đoán về thu nhập hay chức vụ của ai."
       ],
       "conditionNote": "Tử Vi ở cung Mệnh, cung Mệnh tại Ngọ, can năm sinh là Giáp, Đinh hoặc Kỷ. Tại Ngọ, Tử Vi là Chính tinh duy nhất trong cung.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính của Mệnh, B3 tạm gác mô tả lại, vì phạm vi \"đến hội\" và việc \"hai sát tinh\" là những sao nào đều chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "cautionNote": "Trong phần Tử Vi nhập nam mệnh, Toàn Thư có câu phú: Tử Vi thủ Mệnh gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục, không phân nam nữ, ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu phú ấy, với nam mệnh phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh; với nữ mệnh hai câu phú không áp dụng, nhưng theo lời văn xuôi, khi các sao ấy ở cung Mệnh thì B3 tạm gác mô tả lại vì nhóm \"nhiều cát tinh\" chưa được xác định. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại với mọi lá số, vì phạm vi gặp gỡ chưa được xác định. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-03",
       "auditFixes": [
         "C4",
@@ -448,8 +449,8 @@
         "Theo truyền thống, chữ quý ở đây là một nhãn về địa vị, còn vế sau nhấn vào độ bền. Hai vế đi cùng nhau trong một dòng của bảng, nên không nên tách riêng vế thuận lợi hay riêng vế lưu ý để đọc."
       ],
       "conditionNote": "Tử Vi đồng cung Tham Lang ở cung Mệnh, cung Mệnh tại Mão hoặc Dậu; can năm sinh là Ất, Tân, Giáp hoặc Canh.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính của Mệnh, B3 tạm gác mô tả lại, vì phạm vi \"đến hội\" và việc \"hai sát tinh\" là những sao nào đều chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
-      "conflictNote": "Về cặp Tử Vi, Tham Lang tại Mão, Dậu, các nguồn ghi khác nhau: bảng xếp cách trong mục Tham Lang xếp cặp này vào cách tài quan với can Ất, Tân, Kỷ, và nói gặp Hỏa Tinh thì quý, không nhắc đến chuyện khó bền. Với người sinh năm Ất hoặc Tân, hai lời cùng áp dụng và được nêu song song, không chọn bên nào. Một câu phú khác cho cùng vị trí nói về tiết nghĩa của người làm quan, không về cấp bậc.",
+      "cautionNote": "Trong phần Tử Vi nhập nam mệnh, Toàn Thư có câu phú: Tử Vi thủ Mệnh gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục, không phân nam nữ, ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu phú ấy, với nam mệnh phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh; với nữ mệnh hai câu phú không áp dụng, nhưng theo lời văn xuôi, khi các sao ấy ở cung Mệnh thì B3 tạm gác mô tả lại vì nhóm \"nhiều cát tinh\" chưa được xác định. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại với mọi lá số, vì phạm vi gặp gỡ chưa được xác định. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "conflictNote": "Các nguồn ghi khác nhau: bảng xếp cách trong mục Tham Lang xếp Tham Lang, Tử Vi tại Mão, Dậu vào cách tài quan với can Ất, Tân, Kỷ. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-05",
       "auditFixes": [
         "C6"
@@ -468,7 +469,7 @@
         "Độ sáng ấy được sách gắn vào vị trí Dần, Thân, nên phần này không có đánh giá độ sáng riêng ngoài vị trí cung. Mục Thiên Phủ của sách cổ cũng xếp cùng cặp sao vào cách tài quan, nhưng chỉ với can Đinh và Kỷ."
       ],
       "conditionNote": "Tử Vi đồng cung Thiên Phủ ở cung Mệnh, cung Mệnh tại Dần hoặc Thân; can năm sinh là Giáp, Canh, Đinh hoặc Kỷ.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Toàn Thư có câu phú về Thiên Phủ thủ Mệnh: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục cũng ghi gặp bốn sao ấy hội hợp thì ưa dối trá. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi một trong sáu sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) ở cung Mệnh, hoặc khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở hai cung tam hợp với Mệnh. Khi các sát tinh chỉ ở cung đối diện hay nơi khác trong tam phương tứ chính, B3 tạm gác mô tả lại vì phạm vi gặp gỡ chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "cautionNote": "Trong phần Tử Vi nhập nam mệnh, Toàn Thư có câu phú: Tử Vi thủ Mệnh gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục, không phân nam nữ, ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Trong phần Thiên Phủ nhập nam mệnh, Toàn Thư có câu phú: Hỏa, Linh, Kình, Đà hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục, không phân nam nữ, ghi gặp Kình, Đà, Hỏa, Linh hội hợp thì ưa dối trá. Vì các câu phú ấy, với nam mệnh phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh; với nữ mệnh hai câu phú không áp dụng, nhưng theo lời văn xuôi, khi các sao ấy ở cung Mệnh thì B3 tạm gác mô tả lại vì nhóm \"nhiều cát tinh\" chưa được xác định. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại với mọi lá số, vì phạm vi gặp gỡ chưa được xác định. Theo lời văn xuôi, B3 không áp dụng mô tả này với mọi lá số khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh hay hai cung tam hợp với Mệnh; khi các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại. Theo câu phú nam mệnh, với nam mệnh B3 còn không áp dụng mô tả khi Địa Không hoặc Địa Kiếp ở cung Mệnh; với nữ mệnh câu ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-06",
       "auditFixes": [
         "C6"
@@ -487,7 +488,7 @@
         "Với cặp sao này, sách cổ đặt can năm sinh làm điều kiện chính: mục Tử Vi chỉ nêu hai can Ất, Mậu. Mục Thất Sát cũng xếp cùng cặp vào cách tài quan với một danh sách can khác, và hai mục gặp nhau ở can Mậu."
       ],
       "conditionNote": "Tử Vi đồng cung Thất Sát ở cung Mệnh, cung Mệnh tại Tị hoặc Hợi; can năm sinh là Ất hoặc Mậu.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Riêng cặp Tử Vi, Thất Sát còn có câu phú: khi Hỏa, Linh, Kình, Đà đến hội thì phần nhiều không quý, dối người, cô độc, lại thêm hình thương; đi tu thì lại tốt. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính của Mệnh, B3 tạm gác mô tả lại, vì phạm vi \"đến hội\" và việc \"hai sát tinh\" là những sao nào đều chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "cautionNote": "Trong phần Tử Vi nhập nam mệnh, Toàn Thư có câu phú: Tử Vi thủ Mệnh gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Một câu phú khác cùng phần ấy nói Tử Vi đồng cung Thất Sát mà Hỏa, Linh, Kình, Đà đến hội thì phần nhiều không quý, dối người, cô độc, lại thêm hình thương; đi tu thì lại tốt. Phần văn xuôi cùng mục, không phân nam nữ, ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu phú ấy, với nam mệnh phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh; với nữ mệnh hai câu phú không áp dụng, nhưng theo lời văn xuôi, khi các sao ấy ở cung Mệnh thì B3 tạm gác mô tả lại vì nhóm \"nhiều cát tinh\" chưa được xác định. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại với mọi lá số, vì phạm vi gặp gỡ chưa được xác định. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-07",
       "auditFixes": [
         "C6"
@@ -506,8 +507,8 @@
         "Ở vị trí này, cung đối diện Mệnh có Phá Quân, và sách cổ có một câu phú riêng về thế đối diện ấy. Vì vậy truyền thống không đọc nhãn tài quan một mình mà đặt nó cạnh các lời khác về cùng vị trí."
       ],
       "conditionNote": "Tử Vi đồng cung Thiên Tướng ở cung Mệnh, cung Mệnh tại Thìn hoặc Tuất; can năm sinh là Ất, Kỷ, Giáp, Canh hoặc Quý.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính của Mệnh, B3 tạm gác mô tả lại, vì phạm vi \"đến hội\" và việc \"hai sát tinh\" là những sao nào đều chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
-      "conflictNote": "Các nguồn ghi khác nhau: một câu phú nói Tử Vi tại Thìn, Tuất, với Phá Quân ở cung đối diện, thì có của mà không quý, danh tiếng không thực. Với lá số đúng điều kiện của lời này, hai lời được nêu song song, không chọn bên nào. Bảng trong mục Thiên Tướng thì cùng hướng với lời ở đây.",
+      "cautionNote": "Trong phần Tử Vi nhập nam mệnh, Toàn Thư có câu phú: Tử Vi thủ Mệnh gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục, không phân nam nữ, ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu phú ấy, với nam mệnh phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh; với nữ mệnh hai câu phú không áp dụng, nhưng theo lời văn xuôi, khi các sao ấy ở cung Mệnh thì B3 tạm gác mô tả lại vì nhóm \"nhiều cát tinh\" chưa được xác định. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại với mọi lá số, vì phạm vi gặp gỡ chưa được xác định. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "conflictNote": "Các nguồn ghi khác nhau: một câu phú trong phần Tử Vi nhập nam mệnh nói Tử Vi tại Thìn, Tuất đối diện Phá Quân thì có của mà không quý, danh tiếng không thực. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-08",
       "auditFixes": [
         "C6"
@@ -526,8 +527,8 @@
         "Theo sách cổ, độ sáng ở đây đi liền với hai vị trí Sửu, Mùi; độ sáng riêng của từng sao chưa được xét đến. Danh sách sáu can năm là điều kiện của bảng, còn nhãn tài quan chỉ là bậc phân hạng, không phải lời nói trước về chức vụ hay tiền bạc."
       ],
       "conditionNote": "Tử Vi đồng cung Phá Quân ở cung Mệnh, cung Mệnh tại Sửu hoặc Mùi; can năm sinh là Ất, Kỷ, Giáp, Canh, Đinh hoặc Nhâm.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính của Mệnh, B3 tạm gác mô tả lại, vì phạm vi \"đến hội\" và việc \"hai sát tinh\" là những sao nào đều chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
-      "conflictNote": "Về cặp Tử Vi, Phá Quân ở cung Mệnh, các nguồn ghi khác nhau: phần văn xuôi trong mục Tử Vi nói cặp này chỉ ở một chức việc nhỏ, và hai lời được nêu song song, không chọn bên nào. Bảng xếp cách của mục Phá Quân thì cùng hướng với lời ở đây (cách tài quan; hai bảng cùng nêu can Ất).",
+      "cautionNote": "Trong phần Tử Vi nhập nam mệnh, Toàn Thư có câu phú: Tử Vi thủ Mệnh gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục, không phân nam nữ, ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu phú ấy, với nam mệnh phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh; với nữ mệnh hai câu phú không áp dụng, nhưng theo lời văn xuôi, khi các sao ấy ở cung Mệnh thì B3 tạm gác mô tả lại vì nhóm \"nhiều cát tinh\" chưa được xác định. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại với mọi lá số, vì phạm vi gặp gỡ chưa được xác định. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "conflictNote": "Các nguồn ghi khác nhau: phần văn xuôi mục Tử Vi nói Tử Vi cùng Phá Quân ở Mệnh thì làm chức việc nhỏ. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-09",
       "auditFixes": [
         "C6"
@@ -546,8 +547,8 @@
         "Theo truyền thống, đây là một dấu hiệu thuận lợi đặc biệt; câu này không nêu cấp bậc, chức vụ hay mức của cải cụ thể, và không đòi một cách cục đầy đủ."
       ],
       "conditionNote": "Tử Vi và Lộc Tồn cùng ở cung Mệnh, ở bất kỳ vị trí nào; không đòi hỏi can năm sinh hay Chính tinh đồng cung nào.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính của Mệnh, B3 tạm gác mô tả lại, vì phạm vi \"đến hội\" và việc \"hai sát tinh\" là những sao nào đều chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
-      "conflictNote": "Các nguồn ghi khác nhau ở hai trường hợp có thể cùng xảy ra: bảng xếp cách ghi Tử Vi tại Tí với người sinh năm Quý (năm Lộc Tồn đóng ở Tí) là không bền lâu; và một câu phú nói Tử Vi gặp Tham Lang ở Mão, Dậu (Lộc Tồn đóng ở Mão với năm Ất, ở Dậu với năm Tân) thì làm bề tôi mà thất nghĩa. Ở những lá số ấy, các lời được nêu song song, không chọn bên nào.",
+      "cautionNote": "Trong phần Tử Vi nhập nam mệnh, Toàn Thư có câu phú: Tử Vi thủ Mệnh gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục, không phân nam nữ, ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu phú ấy, với nam mệnh phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh; với nữ mệnh hai câu phú không áp dụng, nhưng theo lời văn xuôi, khi các sao ấy ở cung Mệnh thì B3 tạm gác mô tả lại vì nhóm \"nhiều cát tinh\" chưa được xác định. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại với mọi lá số, vì phạm vi gặp gỡ chưa được xác định. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "conflictNote": "Các nguồn ghi khác nhau: bảng xếp cách trong mục Tử Vi ghi Tử Vi tại Tí với người sinh năm Nhâm, Quý thì không bền lâu (Lộc Tồn chỉ đóng ở Tí với năm Quý, nên hai lời chỉ gặp nhau ở lá số năm Quý). Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào. Cùng điều kiện còn có lời khác trục: một câu phú trong phần Tử Vi nhập nam mệnh nói Tử Vi gặp Tham Lang ở Mão, Dậu thì làm bề tôi mà thất nghĩa, tức nói về tiết nghĩa của người làm quan. Lời ấy nói về một mặt khác nên không phủ định lời ở đây; hai lời được đọc cạnh nhau.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-10",
       "auditFixes": [
         "C1",
@@ -558,7 +559,7 @@
     "CSI-v1-tu_vi-menh-11": {
       "candidateId": "CSI-v1-tu_vi-menh-11",
       "claimRef": "CLM-CSI-v1-tu_vi-menh-11",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V1_READY",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
@@ -569,7 +570,7 @@
       ],
       "conditionNote": "Tử Vi đồng cung Phá Quân ở cung Mệnh (vị trí Sửu hoặc Mùi); không có điều kiện về can năm sinh.",
       "cautionNote": "Sách cổ không nêu điều kiện làm mất lời này. Đây là một lời mô tả ngắn của phần văn xuôi, chỉ nên đọc cùng toàn bộ lá số, không nên dùng như một kết luận về con người.",
-      "conflictNote": "Các nguồn ghi khác nhau về cặp sao này: bảng xếp cách trong mục Tử Vi và trong mục Phá Quân xếp Tử Vi, Phá Quân tại Sửu, Mùi vào cách tài quan khi đúng can năm, và phần văn xuôi mục Phá Quân ghi người sinh năm Bính, Mậu có cặp sao này thì giàu sang không nhỏ. Các lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau: bảng xếp cách trong mục Tử Vi xếp Tử Vi, Phá Quân tại Sửu, Mùi vào cách tài quan với can Ất, Kỷ, Giáp, Canh, Đinh, Nhâm; bảng xếp cách trong mục Phá Quân xếp Phá Quân, Tử Vi tại Sửu, Mùi vào cách tài quan với can Bính, Mậu, Ất. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-11",
       "auditFixes": [
         "C5"
@@ -578,18 +579,18 @@
     "CSI-v1-tu_vi-menh-16": {
       "candidateId": "CSI-v1-tu_vi-menh-16",
       "claimRef": "CLM-CSI-v1-tu_vi-menh-16",
-      "classification": "CONDITIONAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V1_PROMOTED",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Tử Vi",
       "paragraphs": [
-        "Một câu phú trong mục Tử Vi của Toàn Thư nói Tử Vi thủ Mệnh vốn là vị trí tốt nhất, nhưng khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền, lễ bái Phạn vương.",
+        "Một câu phú trong phần Tử Vi nhập nam mệnh của Toàn Thư nói Tử Vi thủ Mệnh vốn là vị trí tốt nhất, nhưng khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền, lễ bái Phạn vương.",
         "Sách cổ dùng hình ảnh này để nói rằng cách ấy không hợp với công danh thế tục mà hợp với đời sống tôn giáo, ẩn dật. Đây là lời đọc truyền thống của câu phú, không phải lời khuyên chọn đường đời cho ai."
       ],
-      "conditionNote": "Tử Vi ở cung Mệnh, và ít nhất một trong Kình Dương, Đà La, Hỏa Tinh, Linh Tinh cũng ở cung Mệnh. Theo cách đọc của B3, một sao ở chính cung Mệnh là đủ để coi là \"đến hội\".",
-      "cautionNote": "Câu phú không nói rõ \"hội\" là ở chính cung Mệnh hay cả tam phương tứ chính, cũng không nói cần bao nhiêu sao. Khi các sao ấy chỉ ở tam phương tứ chính mà không ở cung Mệnh, B3 tạm gác mô tả lại vì phạm vi gặp gỡ chưa được xác định.",
-      "conflictNote": "Các nguồn ghi khác nhau: bảng xếp cách trong mục Tham Lang nói Tử Vi, Tham Lang đồng cung tại Mão, Dậu mà gặp Hỏa Tinh thì quý, và cùng dòng ấy xếp người sinh năm Ất, Tân, Kỷ vào cách tài quan; câu phú ở đây lại xếp Hỏa Tinh vào nhóm sao khiến Tử Vi chỉ hợp cửa thiền. Với lá số có Tử Vi, Tham Lang tại Mão hoặc Dậu và Hỏa Tinh ở cung Mệnh, các lời được nêu song song, không chọn bên nào.",
+      "conditionNote": "Nam mệnh; Tử Vi ở cung Mệnh, và ít nhất hai trong bốn sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung Mệnh hoặc tam phương tứ chính của Mệnh.",
+      "cautionNote": "Câu phú không nói cần bao nhiêu sao \"đến hội\" và hội ở đâu. B3 dùng một quy tắc chung cho mọi danh sách gặp gỡ, thuận hay nghịch: từ hai sao trở lên trong cung Mệnh và tam phương tứ chính thì xét; chỉ có một sao thì B3 tạm gác mô tả lại. Câu phú thuộc phần nam mệnh, nên không xét cho nữ mệnh.",
+      "conflictNote": "Các nguồn ghi khác nhau: bảng xếp cách trong mục Tham Lang nói Tham Lang, Tử Vi tại Mão, Dậu gặp Hỏa Tinh thì quý. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -602,12 +603,12 @@
       "publicationRestriction": null,
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Tử Vi",
       "paragraphs": [
-        "Một câu phú của sách cổ mô tả Tử Vi ở cung Mệnh tại Thìn hoặc Tuất, với Phá Quân ở cung đối diện, là thế có của mà không quý, danh tiếng chỉ là danh suông.",
-        "Theo truyền thống, câu này tách hai điều mà sách cổ thường nói cùng nhau là của cải và địa vị: vế đầu nghiêng về mặt vật chất, vế sau lưu ý rằng tiếng tăm không đi kèm thực chất. Đó là một hình ảnh, không phải lời hứa hẹn hay lời phán về tiền bạc."
+        "Một câu phú trong phần Tử Vi nhập nam mệnh của Toàn Thư mô tả Tử Vi ở cung Mệnh tại Thìn hoặc Tuất, với Phá Quân ở cung đối diện, là thế có của mà không quý, danh tiếng chỉ là danh suông.",
+        "Theo truyền thống, câu này tách hai điều mà sách cổ thường nói cùng nhau là của cải và địa vị: vế đầu nghiêng về mặt vật chất, vế sau ghi rằng tiếng tăm không đi kèm thực chất. Đó là một hình ảnh, không phải lời hứa hẹn hay lời phán về tiền bạc."
       ],
-      "conditionNote": "Tử Vi ở cung Mệnh tại Thìn hoặc Tuất (ở đây Tử Vi đồng cung Thiên Tướng), và Phá Quân ở cung đối diện Mệnh. Không có điều kiện về can năm sinh.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính của Mệnh, B3 tạm gác mô tả lại, vì phạm vi \"đến hội\" và việc \"hai sát tinh\" là những sao nào đều chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách. Tại Thìn, Tuất, cung đối diện vốn có Phá Quân, nên vị trí cung là điều kiện chính của câu phú.",
-      "conflictNote": "Các nguồn ghi khác nhau: bảng xếp cách trong mục Tử Vi (với can Ất, Kỷ, Giáp, Canh, Quý) và trong mục Thiên Tướng (không giới hạn can năm) đều xếp cặp Tử Vi, Thiên Tướng tại Thìn, Tuất vào cách tài quan. Câu phú này đi theo hướng khác; các lời được nêu song song, không chọn bên nào.",
+      "conditionNote": "Nam mệnh; Tử Vi ở cung Mệnh tại Thìn hoặc Tuất (ở đây Tử Vi đồng cung Thiên Tướng), và Phá Quân ở cung đối diện Mệnh. Không có điều kiện về can năm sinh.",
+      "cautionNote": "Cùng phần nam mệnh, Toàn Thư có câu phú nói Tử Vi thủ Mệnh gặp Kình, Đà, Hỏa, Linh đến hội thì chỉ hợp đường tu hành; vì vậy B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại vì phạm vi gặp gỡ chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "conflictNote": "Các nguồn ghi khác nhau: bảng xếp cách trong mục Tử Vi xếp Tử Vi, Thiên Tướng tại Thìn, Tuất vào cách tài quan với can Ất, Kỷ, Giáp, Canh, Quý; bảng xếp cách trong mục Thiên Tướng xếp Thiên Tướng, Tử Vi tại Thìn, Tuất vào cách tài quan. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-18",
       "auditFixes": [
         "C6"
@@ -622,12 +623,12 @@
       "publicationRestriction": null,
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Tử Vi",
       "paragraphs": [
-        "Một câu phú trong mục Tử Vi của Toàn Thư nói: nếu Tử Vi gặp Tham Lang ở Mão hoặc Dậu, thì làm bề tôi mà thất nghĩa, danh vị và phẩm hạnh không tương xứng.",
+        "Một câu phú trong phần Tử Vi nhập nam mệnh của Toàn Thư nói: nếu Tử Vi gặp Tham Lang ở Mão hoặc Dậu, thì làm bề tôi mà thất nghĩa, danh vị và phẩm hạnh không tương xứng.",
         "Sách cổ mô tả đây là hình ảnh một người làm quan thiếu tiết nghĩa; câu phú vốn giả định người ấy có chức vị, nên nó nói về đức hạnh hơn là về cấp bậc. Đây là lời bình truyền thống của câu phú về một cách sao, không phải lời phán xét phẩm chất của một người cụ thể."
       ],
-      "conditionNote": "Tử Vi đồng cung Tham Lang ở cung Mệnh, cung Mệnh tại Mão hoặc Dậu. Không có điều kiện về can năm sinh. Vì khi Tử Vi ở Thìn, Tuất thì Tham Lang không bao giờ ở Mão, Dậu, câu này chỉ có thể nói về cặp Tử Vi, Tham Lang đồng cung.",
-      "cautionNote": "Sách không nêu điều kiện làm mất lời này.",
-      "conflictNote": "Các nguồn ghi khác nhau về cùng vị trí: bảng xếp cách trong mục Tham Lang xếp cặp sao này vào cách tài quan với can Ất, Tân, Kỷ và nói gặp Hỏa Tinh thì quý; bảng trong mục Tử Vi ghi có nét quý nhưng không bền với can Ất, Tân, Giáp, Canh; phần văn xuôi gọi Tử Vi cùng Lộc Tồn ở Mệnh là sự kết hợp đặc biệt. Câu phú này nói về tiết nghĩa, các bảng nói về cấp bậc; các lời được nêu song song, không chọn bên nào.",
+      "conditionNote": "Nam mệnh; Tử Vi đồng cung Tham Lang ở cung Mệnh, cung Mệnh tại Mão hoặc Dậu. Không có điều kiện về can năm sinh. Vì khi Tử Vi ở Thìn, Tuất thì Tham Lang không bao giờ ở Mão, Dậu, câu này chỉ có thể nói về cặp Tử Vi, Tham Lang đồng cung.",
+      "cautionNote": "Sách không nêu điều kiện làm mất lời này. Câu phú thuộc phần nam mệnh, nên không xét cho nữ mệnh.",
+      "conflictNote": "Cùng điều kiện còn có lời khác trục: phần văn xuôi mục Tử Vi gọi Tử Vi cùng Lộc Tồn ở Mệnh là sự kết hợp đặc biệt (Lộc Tồn chỉ đóng ở Tí với năm Quý); bảng xếp cách trong mục Tham Lang xếp Tham Lang, Tử Vi tại Mão, Dậu vào cách tài quan với can Ất, Tân, Kỷ; bảng xếp cách trong mục Tham Lang nói Tham Lang, Tử Vi tại Mão, Dậu gặp Hỏa Tinh thì quý. Những lời ấy nói về một mặt khác nên không phủ định lời ở đây; các lời được đọc cạnh nhau.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -640,11 +641,11 @@
       "publicationRestriction": "HEALTH",
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Tử Vi",
       "paragraphs": [
-        "Một câu phú trong mục Tử Vi của Toàn Thư nói: khi Tử Vi và Thất Sát cùng ở cung Mệnh mà Hỏa Tinh, Linh Tinh, Kình Dương, Đà La đến hội, thì phần nhiều không quý; người ấy dối người, cô độc, lại thêm hình thương; nếu theo cửa thiền thì lại tốt.",
+        "Một câu phú trong phần Tử Vi nhập nam mệnh của Toàn Thư nói: khi Tử Vi và Thất Sát cùng ở cung Mệnh mà Hỏa Tinh, Linh Tinh, Kình Dương, Đà La đến hội, thì phần nhiều không quý; người ấy dối người, cô độc, lại thêm hình thương; nếu theo cửa thiền thì lại tốt.",
         "Sách ghi chữ \"phần nhiều\", nên lời \"không quý\" là một nhận định nghiêng về một phía chứ không tuyệt đối. Hình thương là biểu tượng truyền thống về hình phạt và thương tổn, không phải lời dự đoán một tai nạn hay thương tích của ai. Ngoại lệ tu hành là một phần của câu phú, được giữ như sách chép."
       ],
-      "conditionNote": "Tử Vi đồng cung Thất Sát ở cung Mệnh (tại Tị hoặc Hợi), và ít nhất một trong Hỏa Tinh, Linh Tinh, Kình Dương, Đà La ở cung Mệnh. Theo cách đọc của B3, một sao ở chính cung Mệnh là đủ.",
-      "cautionNote": "Câu phú không nói rõ phạm vi \"đến hội\" và số sao cần có; khi các sao ấy chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại. Ngoại lệ \"theo cửa thiền thì tốt\" không đánh giá được trên lá số, nên chỉ được ghi kèm, không làm điều kiện.",
+      "conditionNote": "Nam mệnh; Tử Vi đồng cung Thất Sát ở cung Mệnh (tại Tị hoặc Hợi), và ít nhất hai trong bốn sao Hỏa Tinh, Linh Tinh, Kình Dương, Đà La ở cung Mệnh hoặc tam phương tứ chính.",
+      "cautionNote": "Câu phú không nói cần bao nhiêu sao \"đến hội\"; theo quy tắc chung của B3, khi chỉ có một sao trong vùng ấy, B3 tạm gác mô tả lại. Câu phú thuộc phần nam mệnh, nên không xét cho nữ mệnh. Ngoại lệ \"theo cửa thiền thì tốt\" không đánh giá được trên lá số, nên chỉ được ghi kèm, không làm điều kiện.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -661,8 +662,8 @@
         "Cùng dòng ấy còn ghi: gặp Hỏa Tinh thì quý. Đây là cách nhìn cặp sao từ phía Tham Lang; nhãn tài quan là một bậc xếp hạng về tiền tài và công danh trong bảng, không phải lời nói trước về nghề nghiệp hay thu nhập."
       ],
       "conditionNote": "Tử Vi đồng cung Tham Lang ở cung Mệnh, cung Mệnh tại Mão hoặc Dậu; can năm sinh là Ất, Tân hoặc Kỷ.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Riêng Hỏa Tinh, chính dòng này lại nói gặp Hỏa Tinh thì quý, nên B3 không dùng Hỏa Tinh để giữ mô tả lại mà nêu song song hai lời (xem ghi chú khác biệt). B3 không áp dụng mô tả này khi Kình Dương, Đà La hoặc Linh Tinh ở cung Mệnh. Khi các sao ấy, Địa Không, Địa Kiếp, hoặc Hỏa Tinh (khi Hỏa Tinh không ở cung Mệnh), chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại vì phạm vi gặp gỡ chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
-      "conflictNote": "Các nguồn ghi khác nhau: bảng xếp cách trong mục Tử Vi cho cặp sao này nét quý nhưng khó bền, với can Ất, Tân, Giáp, Canh; với người sinh năm Ất hoặc Tân, hai lời cùng áp dụng. Khi Hỏa Tinh ở cung Mệnh, câu phú trong mục Tử Vi lại nói Tử Vi gặp Hỏa, Linh, Kình, Đà thì chỉ hợp đường tu hành. Một câu phú khác cho cùng vị trí nói làm bề tôi mà thất nghĩa. Các lời được nêu song song, không chọn bên nào.",
+      "cautionNote": "Trong phần Tử Vi nhập nam mệnh, Toàn Thư có câu phú: Tử Vi thủ Mệnh gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục, không phân nam nữ, ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Riêng Hỏa Tinh, chính dòng này của mục Tham Lang nói gặp Hỏa Tinh thì quý, nên B3 không dùng Hỏa Tinh để giữ mô tả lại mà nêu song song hai lời. Vì các câu phú ấy, với nam mệnh phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La hoặc Linh Tinh ở cung Mệnh; với nữ mệnh hai câu phú không áp dụng, nhưng theo lời văn xuôi, khi các sao ấy ở cung Mệnh thì B3 tạm gác mô tả lại vì nhóm \"nhiều cát tinh\" chưa được xác định. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại với mọi lá số, vì phạm vi gặp gỡ chưa được xác định. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "conflictNote": "Các nguồn ghi khác nhau: bảng xếp cách trong mục Tử Vi ghi Tử Vi, Tham Lang tại Mão, Dậu có nét quý nhưng không bền, với can Ất, Tân, Giáp, Canh. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào. Cùng điều kiện còn có lời khác trục: một câu phú trong phần Tử Vi nhập nam mệnh nói Tử Vi gặp Tham Lang ở Mão, Dậu thì làm bề tôi mà thất nghĩa, tức nói về tiết nghĩa của người làm quan. Lời ấy nói về một mặt khác nên không phủ định lời ở đây; hai lời được đọc cạnh nhau.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-21",
       "auditFixes": [
         "C6",
@@ -678,12 +679,12 @@
       "publicationRestriction": null,
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Tham Lang",
       "paragraphs": [
-        "Bảng xếp cách trong mục Tham Lang của Toàn Thư ghi: Tham Lang ở Mão, Dậu (sách gọi là lợi địa) đồng cung Tử Vi, gặp Hỏa Tinh thì quý.",
-        "Trong mục Tham Lang, việc Hỏa Tinh đi cùng Tham Lang nhiều lần được sách xem là cách tốt. Đây là nhãn quý của bảng xếp cách, không phải lời hứa về chức vị."
+        "Bảng xếp cách trong mục Tham Lang của Toàn Thư ghi: Tham Lang ở Mão, Dậu (sách gọi là lợi địa) đồng cung Tử Vi, gặp Hỏa Tinh thì quý, tức là một cách quý.",
+        "Phần văn xuôi của mục Tham Lang cũng nói Tham Lang miếu gặp Hỏa, Linh thì hợp người sinh năm Mậu, Kỷ, không hợp năm Quý và không bền lâu; dòng ở đây không đặt điều kiện can năm. Đây là nhãn quý của bảng xếp cách, không phải lời hứa về chức vị."
       ],
       "conditionNote": "Tử Vi đồng cung Tham Lang ở cung Mệnh, cung Mệnh tại Mão hoặc Dậu, và Hỏa Tinh ở cung Mệnh. Lời này không đòi can năm sinh; cùng dòng ấy nêu riêng can Ất, Tân, Kỷ cho cách tài quan.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Riêng Hỏa Tinh là chính điều kiện của lời này, nên B3 không dùng Hỏa Tinh để giữ mô tả lại mà nêu song song hai lời (xem ghi chú khác biệt). Phương pháp của B3 không áp dụng mô tả khi Kình Dương, Đà La hoặc Linh Tinh ở cung Mệnh; khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại vì phạm vi gặp gỡ chưa được xác định. B3 chỉ xét Hỏa Tinh ở chính cung Mệnh. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
-      "conflictNote": "Các nguồn ghi khác nhau: câu phú trong mục Tử Vi nói Tử Vi thủ Mệnh mà Kình, Đà, Hỏa, Linh đến hội thì chỉ hợp đường tu hành nơi cửa thiền; một câu phú khác nói Tử Vi gặp Tham Lang ở Mão, Dậu thì làm bề tôi mà thất nghĩa. Với lá số đúng điều kiện ở đây, các lời được nêu song song, không chọn bên nào.",
+      "cautionNote": "Trong phần Tử Vi nhập nam mệnh, Toàn Thư có câu phú: Tử Vi thủ Mệnh gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục, không phân nam nữ, ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Riêng Hỏa Tinh, Hỏa Tinh là chính điều kiện của lời này, nên B3 không dùng Hỏa Tinh để giữ mô tả lại mà nêu song song hai lời. Vì các câu phú ấy, với nam mệnh phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La hoặc Linh Tinh ở cung Mệnh; với nữ mệnh hai câu phú không áp dụng, nhưng theo lời văn xuôi, khi các sao ấy ở cung Mệnh thì B3 tạm gác mô tả lại vì nhóm \"nhiều cát tinh\" chưa được xác định. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại với mọi lá số, vì phạm vi gặp gỡ chưa được xác định. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách. B3 chỉ xét Hỏa Tinh ở chính cung Mệnh.",
+      "conflictNote": "Các nguồn ghi khác nhau: một câu phú trong phần Tử Vi nhập nam mệnh nói Tử Vi thủ Mệnh gặp Kình, Đà, Hỏa, Linh đến hội thì chỉ hợp đường tu hành. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào. Cùng điều kiện còn có lời khác trục: một câu phú trong phần Tử Vi nhập nam mệnh nói Tử Vi gặp Tham Lang ở Mão, Dậu thì làm bề tôi mà thất nghĩa, tức nói về tiết nghĩa của người làm quan. Lời ấy nói về một mặt khác nên không phủ định lời ở đây; hai lời được đọc cạnh nhau.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -700,8 +701,8 @@
         "Bảng trong mục Tử Vi xếp cùng cặp sao vào cách tài quan với can Ất, Kỷ, Giáp, Canh, Quý. Việc mục Thiên Tướng không nêu can năm là chỗ sách không nói tới, không phải lời khẳng định rằng can nào cũng thuộc cách. Đây vẫn là một nhãn phân hạng, không phải lời hứa hẹn về địa vị."
       ],
       "conditionNote": "Tử Vi đồng cung Thiên Tướng ở cung Mệnh, cung Mệnh tại Thìn hoặc Tuất; không có điều kiện về can năm sinh.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính của Mệnh, B3 tạm gác mô tả lại, vì phạm vi \"đến hội\" và việc \"hai sát tinh\" là những sao nào đều chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
-      "conflictNote": "Các nguồn ghi khác nhau: một câu phú nói Tử Vi tại Thìn, Tuất đối diện Phá Quân thì có của mà không quý, danh tiếng không thực. Lời ấy và nhãn tài quan được nêu song song, không chọn bên nào. Bảng trong mục Tử Vi thì cùng hướng với lời ở đây, chỉ hẹp hơn về can năm.",
+      "cautionNote": "Trong phần Tử Vi nhập nam mệnh, Toàn Thư có câu phú: Tử Vi thủ Mệnh gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục, không phân nam nữ, ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu phú ấy, với nam mệnh phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh; với nữ mệnh hai câu phú không áp dụng, nhưng theo lời văn xuôi, khi các sao ấy ở cung Mệnh thì B3 tạm gác mô tả lại vì nhóm \"nhiều cát tinh\" chưa được xác định. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại với mọi lá số, vì phạm vi gặp gỡ chưa được xác định. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "conflictNote": "Các nguồn ghi khác nhau: một câu phú trong phần Tử Vi nhập nam mệnh nói Tử Vi tại Thìn, Tuất đối diện Phá Quân thì có của mà không quý, danh tiếng không thực. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-23",
       "auditFixes": [
         "C6",
@@ -721,7 +722,7 @@
         "Mục Tử Vi của sách cổ cũng xếp cùng cặp sao vào cách tài quan, nhưng với can Ất, Mậu. Cách đọc ở đây xem những can chỉ một mục nêu là chỗ mục kia không nói tới, không phải chỗ hai mục mâu thuẫn."
       ],
       "conditionNote": "Tử Vi đồng cung Thất Sát ở cung Mệnh, cung Mệnh tại Tị hoặc Hợi; can năm sinh là Bính, Mậu hoặc Nhâm.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Riêng cặp Tử Vi, Thất Sát còn có câu phú: khi Hỏa, Linh, Kình, Đà đến hội thì phần nhiều không quý, dối người, cô độc, lại thêm hình thương; đi tu thì lại tốt. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính của Mệnh, B3 tạm gác mô tả lại, vì phạm vi \"đến hội\" và việc \"hai sát tinh\" là những sao nào đều chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "cautionNote": "Trong phần Tử Vi nhập nam mệnh, Toàn Thư có câu phú: Tử Vi thủ Mệnh gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Một câu phú khác cùng phần ấy nói Tử Vi đồng cung Thất Sát mà Hỏa, Linh, Kình, Đà đến hội thì phần nhiều không quý, dối người, cô độc, lại thêm hình thương; đi tu thì lại tốt. Phần văn xuôi cùng mục, không phân nam nữ, ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu phú ấy, với nam mệnh phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh; với nữ mệnh hai câu phú không áp dụng, nhưng theo lời văn xuôi, khi các sao ấy ở cung Mệnh thì B3 tạm gác mô tả lại vì nhóm \"nhiều cát tinh\" chưa được xác định. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại với mọi lá số, vì phạm vi gặp gỡ chưa được xác định. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-24",
       "auditFixes": [
         "C6"
@@ -740,12 +741,30 @@
         "Phần văn xuôi của mục Phá Quân nhắc lại hai can Bính, Mậu bằng một lời khen khá mạnh về của cải và danh giá. Theo truyền thống, những lời như vậy là nhãn xếp hạng của sách, cần đọc như hình ảnh chứ không như dự đoán về tiền bạc."
       ],
       "conditionNote": "Tử Vi đồng cung Phá Quân ở cung Mệnh, cung Mệnh tại Sửu hoặc Mùi; can năm sinh là Bính, Mậu hoặc Ất.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính của Mệnh, B3 tạm gác mô tả lại, vì phạm vi \"đến hội\" và việc \"hai sát tinh\" là những sao nào đều chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
-      "conflictNote": "Về cặp Tử Vi, Phá Quân, các nguồn ghi khác nhau: phần văn xuôi trong mục Tử Vi gắn cặp sao với một chức việc nhỏ, và hai lời được nêu song song, không chọn bên nào. Bảng xếp cách trong mục Tử Vi thì cùng hướng với lời ở đây, chỉ khác danh sách can năm (hai bảng cùng nêu can Ất).",
+      "cautionNote": "Trong phần Tử Vi nhập nam mệnh, Toàn Thư có câu phú: Tử Vi thủ Mệnh gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục, không phân nam nữ, ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Vì các câu phú ấy, với nam mệnh phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh; với nữ mệnh hai câu phú không áp dụng, nhưng theo lời văn xuôi, khi các sao ấy ở cung Mệnh thì B3 tạm gác mô tả lại vì nhóm \"nhiều cát tinh\" chưa được xác định. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại với mọi lá số, vì phạm vi gặp gỡ chưa được xác định. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "conflictNote": "Các nguồn ghi khác nhau: phần văn xuôi mục Tử Vi nói Tử Vi cùng Phá Quân ở Mệnh thì làm chức việc nhỏ; phần văn xuôi mục Phá Quân nói Phá Quân đồng cung Văn Khúc thì suốt đời là kẻ sĩ nghèo. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-menh-25",
       "auditFixes": [
         "C6"
       ]
+    },
+    "CSI-v2-tu_vi-menh-01": {
+      "candidateId": "CSI-v2-tu_vi-menh-01",
+      "claimRef": "CLM-CSI-v2-tu_vi-menh-01",
+      "classification": "SOURCE_DISPUTED",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_UNFAVOURABLE",
+      "publicationRestriction": null,
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Phá Quân",
+      "paragraphs": [
+        "Phần văn xuôi trong mục Phá Quân của Toàn Thư ghi: Phá Quân đồng cung với Văn Khúc thì suốt đời là kẻ sĩ nghèo.",
+        "Ở Sửu, Mùi, Phá Quân luôn đồng cung Tử Vi, nên lời này áp dụng khi Tử Vi, Phá Quân và Văn Khúc cùng ở cung Mệnh. Đây là lời kém thuận lợi của sách về cảnh nghèo của người học, không phải lời phán về đời sống của một người cụ thể."
+      ],
+      "conditionNote": "Tử Vi đồng cung Phá Quân ở cung Mệnh (vị trí Sửu hoặc Mùi), và Văn Khúc cũng ở cung Mệnh. Không có điều kiện về can năm sinh.",
+      "cautionNote": "Sách không nêu điều kiện làm mất lời này. Cùng câu văn xuôi ấy còn có những vế kém thuận lợi hơn (ở thủy hương thì tật bệnh, giàu không lâu) gắn với điều kiện vị trí khác, không được dùng ở đây.",
+      "conflictNote": "Các nguồn ghi khác nhau: bảng xếp cách trong mục Phá Quân xếp Phá Quân, Tử Vi tại Sửu, Mùi vào cách tài quan với can Bính, Mậu, Ất. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
+      "v1EditorialRef": null,
+      "auditFixes": []
     },
     "CSI-v1-tu_vi-huynh_de-02": {
       "candidateId": "CSI-v1-tu_vi-huynh_de-02",
@@ -795,7 +814,7 @@
       ],
       "conditionNote": "Tử Vi đồng cung Phá Quân ở cung Huynh Đệ (vị trí Sửu hoặc Mùi).",
       "cautionNote": "Mục Tử Vi ghi gặp sáu sát tinh thì khắc hại, kém hòa; mục Phá Quân ghi gặp Kình, Đà, Hỏa, Linh, Không, Kiếp thì cô đơn. Vì vậy mô tả này không áp dụng khi một trong sáu sát tinh ở cung Huynh Đệ.",
-      "conflictNote": "Các nguồn ghi khác nhau về số người: mục Phá Quân ghi Phá Quân đồng cung Tử Vi ở cung Huynh Đệ thì có hai anh em. Lời ấy hiện được B3 tạm gác lại vì gắn với độ sáng chưa được đánh giá, nhưng khác biệt vẫn được ghi; hai lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau về số người: mục Phá Quân ghi Phá Quân đồng cung Tử Vi ở cung Huynh Đệ thì có hai anh em. Lời ấy hiện được B3 tạm gác lại vì gắn với độ sáng chưa được đánh giá, nên khác biệt chỉ được ghi ở đây, không được báo song song khi xét lá số.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -901,6 +920,23 @@
       "v1EditorialRef": null,
       "auditFixes": []
     },
+    "CSI-v1-tu_vi-phu_the-06": {
+      "candidateId": "CSI-v1-tu_vi-phu_the-06",
+      "claimRef": "CLM-CSI-v1-tu_vi-phu_the-06",
+      "classification": "POLICY_RESTRICTED_FROM_PUBLICATION",
+      "origin": "V1_PROMOTED",
+      "polarity": "MIXED",
+      "publicationRestriction": "KIN",
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Phu Thê, mục Phá Quân",
+      "paragraphs": [
+        "Mục Phá Quân ở cung Phu Thê của Toàn Thư ghi: Phá Quân đồng cung Tử Vi thì nên lấy người vợ lớn tuổi hơn.",
+        "Mục Phá Quân mở đầu bằng lời chung kém thuận lợi (nam nữ đều khắc, chủ sinh ly); theo cách B3 phân phạm vi, lời mở đầu ấy chỉ được dùng cho Phá Quân đứng một mình. Vế về Tử Vi nói về người vợ, nên chỉ xét cho nam mệnh. Sách viết theo lối hôn nhân thời xưa; đây là hình ảnh truyền thống, không phải lời dự đoán hay lời khuyên về hôn nhân của ai."
+      ],
+      "conditionNote": "Nam mệnh; Tử Vi đồng cung Phá Quân ở cung Phu Thê (vị trí Sửu hoặc Mùi).",
+      "cautionNote": "Lời không áp dụng khi Lộc Tồn có mặt, vì Lộc Tồn ở cung này ghi người vợ nên trẻ tuổi. Khi Văn Xương có mặt (lời riêng: vợ trẻ, trừ khi sao ấy hãm), B3 tạm gác mô tả lại vì độ sáng chưa được đánh giá. Mục Tử Vi ở cùng cung ghi riêng cặp Tử Vi, Phá Quân thì vợ chồng có hình khắc; lời ấy được ghi riêng và đọc cạnh lời ở đây.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
     "CSI-v1-tu_vi-phu_the-08": {
       "candidateId": "CSI-v1-tu_vi-phu_the-08",
       "claimRef": "CLM-CSI-v1-tu_vi-phu_the-08",
@@ -911,10 +947,10 @@
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Phu Thê, mục Tham Lang",
       "paragraphs": [
         "Mục Tham Lang ở cung Phu Thê của Toàn Thư ghi: Tham Lang đồng cung Tử Vi thì chỉ người lớn tuổi hơn mới là đôi lứa xứng hợp.",
-        "Đoạn sách mở đầu bằng lời chung kém thuận lợi về hôn nhân của Tham Lang (nam nữ đều không đẹp, ba lần làm tân lang), nhưng lời mở đầu ấy chỉ nói về Tham Lang đứng một mình. Vế về Tử Vi đặt một điều kiện: hợp với người lớn tuổi hơn. Sách viết theo lối hôn nhân thời xưa; đây là hình ảnh truyền thống, không phải lời dự đoán hay lời khuyên về hôn nhân của ai."
+        "Mục Tham Lang mở đầu bằng lời chung kém thuận lợi về hôn nhân (nam nữ đều không đẹp, ba lần làm tân lang); theo cách B3 phân phạm vi, lời mở đầu ấy chỉ được dùng cho Tham Lang đứng một mình. Vế về Tử Vi đặt một điều kiện: hợp với người lớn tuổi hơn. Sách viết theo lối hôn nhân thời xưa; đây là hình ảnh truyền thống, không phải lời dự đoán hay lời khuyên về hôn nhân của ai."
       ],
       "conditionNote": "Tử Vi đồng cung Tham Lang ở cung Phu Thê (vị trí Mão hoặc Dậu). Không có điều kiện về can năm sinh.",
-      "cautionNote": "Mục Tham Lang ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì chủ sinh ly, mục Tử Vi ghi gặp các sao ấy cũng có hình; vì vậy mô tả không áp dụng khi các sao ấy ở cung Phu Thê. Lời không áp dụng khi Lộc Tồn có mặt, vì Lộc Tồn ở cung này ghi người phối ngẫu nên trẻ tuổi. Khi Văn Xương có mặt, B3 tạm gác mô tả lại vì lời riêng của sao ấy gắn với độ hãm.",
+      "cautionNote": "Mục Tử Vi ở cùng cung ghi riêng cho cặp này: có cát tinh thì tránh được hình khắc, tức không có cát tinh thì có thể có hình khắc; vì nhóm cát tinh chưa được xác định, lời ấy chưa được mã hóa nhưng được ghi ở đây. Mục Tham Lang ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì chủ sinh ly, mục Tử Vi ghi gặp các sao ấy cũng có hình; vì vậy mô tả không áp dụng khi các sao ấy ở cung Phu Thê. Lời không áp dụng khi Lộc Tồn có mặt, vì Lộc Tồn ở cung này ghi người phối ngẫu nên trẻ tuổi. Khi Văn Xương có mặt, B3 tạm gác mô tả lại vì lời riêng của sao ấy gắn với độ hãm.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -1003,7 +1039,7 @@
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Tài Bạch, mục Tử Vi",
       "paragraphs": [
         "Mục Tử Vi của Toàn Thư còn ghi rằng khi Tử Vi, Thiên Phủ cùng ở cung Tài Bạch và có thêm Tả Phụ hoặc Hữu Bật, thì làm vị quan giàu có về tiền của.",
-        "Các bản ghi khác nhau ở một chữ đồng âm \"phú\": bản quyển 2 chép chữ mang nghĩa giàu có, nên đọc là vị quan giàu có; các câu cách cục ở quyển 3 và bản Minh chép chữ mang nghĩa thuế khóa, nên đọc là quan coi việc thu nạp tiền của. Hai cách đọc được nêu song song. Đây là hình ảnh địa vị gắn với tiền của trong bộ máy xưa, không phải lời nói trước về nghề nghiệp."
+        "Các bản ghi khác nhau ở một chữ đồng âm \"phú\": bản quyển 2 chép chữ mang nghĩa giàu có, nên đọc là vị quan giàu có. Quyển 3 và bản Minh có những câu cách cục riêng dùng chữ mang nghĩa thuế khóa (quan coi việc thu nạp tiền của): một câu về Tử Vi với Tả Phụ, Hữu Bật, không nhắc Thiên Phủ, và một câu có thêm chữ \"phần nhiều\". Hai cách đọc được nêu song song. Đây là hình ảnh địa vị gắn với tiền của trong bộ máy xưa, không phải lời nói trước về nghề nghiệp."
       ],
       "conditionNote": "Tử Vi đồng cung Thiên Phủ ở cung Tài Bạch (Dần hoặc Thân), và có thêm Tả Phụ hoặc Hữu Bật trong cung. Theo cách đọc của B3, một trong hai sao là đủ; câu sách không nói rõ.",
       "cautionNote": "Hình ảnh này không được áp dụng khi có sát tinh trong cung Tài Bạch, khi Văn Khúc gặp Hóa Kỵ (trên Văn Xương hoặc Văn Khúc), hoặc khi Tả Phụ, Hữu Bật hay Lộc Tồn đi cùng sao Hao hay Hóa Kỵ.",
@@ -1087,7 +1123,7 @@
     "CSI-v1-tu_vi-thien_di-06": {
       "candidateId": "CSI-v1-tu_vi-thien_di-06",
       "claimRef": "CLM-CSI-v1-tu_vi-thien_di-06",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V1_READY",
       "polarity": "TRADITIONAL_FAVOURABLE",
       "publicationRestriction": null,
@@ -1097,24 +1133,26 @@
         "Theo truyền thống, lời chung này đi cùng hướng với mục Tử Vi, nơi cặp sao được gắn với việc làm ăn ở xa. Vì sách không nói rõ thuận lợi ở mặt nào, chỉ có thể hiểu đây là một dấu hiệu tốt chung khi ra ngoài, không phải dự đoán cụ thể."
       ],
       "conditionNote": "Tử Vi đồng cung Thiên Tướng ở cung Thiên Di (vị trí Thìn hoặc Tuất). Không có điều kiện về can năm sinh.",
-      "cautionNote": "Lời này không được áp dụng khi cung Thiên Di có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp.",
+      "cautionNote": "Đoạn sách về cặp sao này không có lời đuôi riêng; các lời ngược đến từ mục các sao phụ ở cung Thiên Di. Mô tả không áp dụng khi Văn Xương hoặc Hữu Bật đi kèm sát tinh; khi Văn Khúc hoặc Tả Phụ đi kèm Kình, Đà, Hỏa, Linh; khi Lộc Tồn đi kèm Hỏa, Linh, Địa Không hoặc Địa Kiếp; hoặc khi Hỏa Tinh, Linh Tinh đi cùng một sát tinh khác. Khi Kình Dương có mặt, khi Đà La đi cùng một sát tinh khác, hoặc khi Lộc Tồn gặp các sát tinh ấy chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại vì chưa đánh giá được độ sáng hay phạm vi gặp gỡ. Lời đuôi của mục Tử Vi (gặp sáu sát tinh thì ở ngoài không yên) không được dùng để loại trừ cặp sao này mà được nêu song song.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Tử Vi ghi Tử Vi ở Thiên Di gặp sáu sát tinh thì ở ngoài không yên ổn. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-thien_di-06",
       "auditFixes": []
     },
     "CSI-v1-tu_vi-thien_di-07": {
       "candidateId": "CSI-v1-tu_vi-thien_di-07",
       "claimRef": "CLM-CSI-v1-tu_vi-thien_di-07",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V1_READY",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Thiên Di, mục Tử Vi",
       "paragraphs": [
         "Mục Tử Vi của Toàn Thư có lời đuôi kém thuận lợi: khi Tử Vi ở cung Thiên Di mà có một trong sáu sát tinh cùng cung, thì ở ngoài không yên ổn.",
-        "Theo truyền thống, đây là hình ảnh về sự bất an, xáo trộn khi xa nhà, không phải lời cảnh báo về một sự việc cụ thể. Lời này là phần đuôi của đoạn sách về Tử Vi ở cung Thiên Di, đặt đối lại các mô tả thuận lợi dành cho lúc cung vắng sát tinh."
+        "Theo truyền thống, đây là hình ảnh về sự bất an, xáo trộn khi xa nhà, không phải lời cảnh báo về một sự việc cụ thể. Lời này là phần đuôi của đoạn sách về Tử Vi ở cung Thiên Di, đặt đối lại các mô tả thuận lợi."
       ],
-      "conditionNote": "Tử Vi ở cung Thiên Di, và ít nhất một trong sáu sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp cũng ở cung này; Tử Vi đứng một mình, hoặc đồng cung Thất Sát hay Phá Quân, không có sao đồng cung mang lời thuận lợi riêng.",
-      "cautionNote": "Lời này không áp dụng khi trong cung có Thiên Phủ, Thiên Tướng hay Lộc Tồn, hoặc khi Văn Khúc, Tả Phụ có mặt mà sát tinh chỉ là Địa Không, Địa Kiếp, vì các sao ấy có lời riêng thuận lợi. Khi có Phá Quân, khi Kình Dương có mặt, hay khi Đà La, Hỏa Tinh, Linh Tinh đứng riêng lẻ, lời riêng của các sao ấy gắn với độ sáng hoặc một nhóm sao chưa xác định, nên B3 tạm gác mô tả lại vì chưa đánh giá được các điều kiện đó.",
+      "conditionNote": "Tử Vi ở cung Thiên Di, và ít nhất một trong sáu sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp cũng ở cung này.",
+      "cautionNote": "Lời này không áp dụng khi Văn Khúc hoặc Tả Phụ có mặt mà không kèm Kình, Đà, Hỏa, Linh, hoặc khi Lộc Tồn có mặt, vì các sao ấy có lời riêng thuận lợi. Khi Phá Quân đồng cung mà không có Kình, Đà, Hỏa, Linh (lời riêng gắn với độ miếu), khi Kình Dương có mặt, hoặc khi Đà La, Hỏa Tinh, Linh Tinh đứng riêng lẻ, B3 tạm gác mô tả lại vì lời riêng của các sao ấy gắn với độ sáng hoặc một nhóm sao chưa xác định. Khi Thiên Tướng đồng cung, mục Thiên Tướng có lời thuận lợi riêng cho cặp sao; hai lời được nêu song song. Khi Thiên Phủ đồng cung, mục Thiên Phủ cũng có lời thuận lợi riêng; lời ấy được ghi riêng, không dùng để loại trừ lời này.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Thiên Tướng ghi Thiên Tướng, Tử Vi ở Thiên Di thì tốt lành, thuận lợi. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-thien_di-07",
       "auditFixes": [
         "C2"
@@ -1263,7 +1301,7 @@
       ],
       "conditionNote": "Tử Vi đồng cung Phá Quân ở cung Quan Lộc (vị trí Sửu hoặc Mùi). Không có điều kiện về can năm sinh.",
       "cautionNote": "Mô tả này không được áp dụng khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Quan Lộc, hoặc khi Văn Khúc, Tả Phụ, Hữu Bật đi cùng Địa Không, Địa Kiếp. Khi Hữu Bật có mặt, sách có lời riêng gắn với độ sáng của sao ấy; độ sáng chưa được đánh giá nên B3 tạm gác mô tả lại.",
-      "conflictNote": "Các nguồn ghi khác nhau về mức độ: mục Phá Quân nói cùng cặp sao ở cung Quan Lộc thì danh tiếng vang xa. Hai lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Phá Quân ghi Phá Quân, Tử Vi ở Quan Lộc thì danh tiếng vang xa. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-quan_loc-06",
       "auditFixes": []
     },
@@ -1281,7 +1319,7 @@
       ],
       "conditionNote": "Tử Vi đồng cung Phá Quân ở cung Quan Lộc (vị trí Sửu hoặc Mùi). Không có điều kiện về can năm sinh.",
       "cautionNote": "Lời này không được áp dụng khi có Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh trong cung Quan Lộc, hoặc khi Văn Khúc, Tả Phụ, Hữu Bật gặp Địa Không, Địa Kiếp. Khi Hữu Bật có mặt, sách có lời riêng gắn với độ sáng của sao ấy; độ sáng chưa được đánh giá nên B3 tạm gác mô tả lại.",
-      "conflictNote": "Các nguồn ghi khác nhau: mục Tử Vi nói cùng cặp sao chỉ tìm được chỗ đứng giữa cảnh xáo động. Hai lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Tử Vi ghi Tử Vi, Phá Quân ở Quan Lộc thì tìm được chỗ đứng giữa cảnh náo động. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-quan_loc-07",
       "auditFixes": []
     },
@@ -1316,7 +1354,7 @@
       ],
       "conditionNote": "Tử Vi đồng cung Phá Quân ở cung Điền Trạch (Sửu hoặc Mùi), khi trong cung không có Tả Phụ, Lộc Tồn, Văn Xương hay Văn Khúc mang lời riêng thuận lợi.",
       "cautionNote": "Lời này không áp dụng khi Tả Phụ hoặc Lộc Tồn có mặt mà không đi cùng sát tinh, hoặc khi Văn Khúc đi cùng sát tinh, vì các sao ấy có lời riêng trong cùng cung. Một số trường hợp khác (Văn Xương, Văn Khúc đứng riêng, hay sát tinh mà không có Địa Không, Địa Kiếp) phụ thuộc độ sáng hoặc một nhóm sao chưa xác định; vì độ sáng chưa được đánh giá, B3 tạm gác mô tả lại.",
-      "conflictNote": "Các nguồn ghi khác nhau về nguồn gốc nhà đất: mục Phá Quân nói cùng cặp sao ở cung Điền Trạch thì có sẵn cơ nghiệp gia đình. Hai lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Phá Quân ghi Phá Quân, Tử Vi ở Điền Trạch thì có sẵn cơ nghiệp gia đình. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-dien_trach-02",
       "auditFixes": [
         "C2"
@@ -1336,7 +1374,7 @@
       ],
       "conditionNote": "Tử Vi đồng cung Phá Quân ở cung Điền Trạch (vị trí Sửu hoặc Mùi). Không có điều kiện về can năm sinh.",
       "cautionNote": "Mô tả này không được áp dụng khi một trong sáu sát tinh, hoặc Đại Hao, Tiểu Hao, ở cung Điền Trạch, hay khi trong cung có Hóa Kỵ trên Văn Xương hoặc Văn Khúc.",
-      "conflictNote": "Các nguồn ghi khác nhau: mục Tử Vi nói cùng cặp sao thì rời xa cơ nghiệp tổ tiên. Hai lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Tử Vi ghi Tử Vi, Phá Quân ở Điền Trạch thì thoái tổ, không giữ được cơ nghiệp tổ tiên. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-dien_trach-03",
       "auditFixes": []
     },
@@ -1442,7 +1480,7 @@
       ],
       "conditionNote": "Tử Vi đồng cung Phá Quân ở cung Phúc Đức (Sửu hoặc Mùi), khi không có sao phụ mang lời riêng thuận lợi trong cung.",
       "cautionNote": "Lời này không áp dụng khi Thiên Khôi, Thiên Việt có mặt, hoặc khi Hữu Bật, Lộc Tồn có mặt mà không kèm sát tinh, vì các sao ấy có lời riêng thuận lợi. Khi Văn Xương, Tả Phụ có mặt mà không kèm sát tinh, hoặc khi sát tinh có lời riêng gắn với độ sáng, B3 tạm gác mô tả lại vì độ sáng và một số nhóm sao chưa được đánh giá.",
-      "conflictNote": "Các nguồn ghi khác nhau: mục Phá Quân nói cùng cặp sao ở cung Phúc Đức thì an vui, thư thái. Hai lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Phá Quân ghi Phá Quân, Tử Vi ở Phúc Đức thì an vui. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-phuc_duc-04",
       "auditFixes": [
         "C2"
@@ -1462,7 +1500,7 @@
       ],
       "conditionNote": "Tử Vi đồng cung Phá Quân ở cung Phúc Đức (vị trí Sửu hoặc Mùi). Không có điều kiện về can năm sinh.",
       "cautionNote": "Mô tả này không được áp dụng khi một trong sáu sát tinh cùng ở cung Phúc Đức.",
-      "conflictNote": "Các nguồn ghi khác nhau: mục Tử Vi nói cùng cặp sao thì vất vả cả tinh thần lẫn công sức. Hai lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Tử Vi ghi Tử Vi, Phá Quân ở Phúc Đức thì lao tâm phí sức, không được yên. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-tu_vi-phuc_duc-05",
       "auditFixes": []
     },
@@ -1493,7 +1531,7 @@
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Phúc Đức, mục Tham Lang",
       "paragraphs": [
         "Trong mục Tham Lang, Toàn Thư ghi rằng khi Tham Lang và Tử Vi cùng ở cung Phúc Đức, tức tại Mão hoặc Dậu, thì vui vẻ về những năm cuối đời.",
-        "Vãn niên là một giai đoạn của đời người (tuổi già) chứ không phải một tuổi cụ thể. Lời này nhìn cặp sao từ phía Tham Lang; lời mở đầu của mục Tử Vi ở cung Phúc Đức chỉ nói về Tử Vi đứng một mình, nên không được dùng cho cặp sao."
+        "Vãn niên là một giai đoạn của đời người (tuổi già) chứ không phải một tuổi cụ thể. Lời này nhìn cặp sao từ phía Tham Lang; theo cách B3 phân phạm vi, lời mở đầu của mục Tử Vi ở cung Phúc Đức chỉ được dùng cho Tử Vi đứng một mình."
       ],
       "conditionNote": "Tử Vi đồng cung Tham Lang ở cung Phúc Đức (vị trí Mão hoặc Dậu). Không có điều kiện về can năm sinh.",
       "cautionNote": "Mô tả này không được áp dụng khi Kình Dương, Đà La, Linh Tinh, Địa Không hoặc Địa Kiếp ở cung Phúc Đức, vì phần đuôi mục Tử Vi ở cung này ghi gặp các sao ấy thì phúc mỏng; khi Hỏa Tinh có mặt, vì lời riêng của Hỏa Tinh ở cung này mở đầu bằng hình ảnh không yên; hoặc khi Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt có mặt, vì các sao ấy có lời riêng trong cùng cung. Khi Văn Xương hoặc Tả Phụ có mặt, lời riêng của chúng gắn với một nhóm sao chưa xác định và với độ sáng của Văn Xương, nên B3 tạm gác mô tả lại.",
@@ -1512,7 +1550,7 @@
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Phúc Đức, mục Thất Sát",
       "paragraphs": [
         "Mục Thất Sát ở cung Phúc Đức của Toàn Thư ghi: Thất Sát đồng cung Tử Vi thì trước vất vả sau nhàn nhã; đến những năm cuối đời mới được như ý, toại lòng.",
-        "Lời này có hai vế: thời gian đầu lao nhọc, về sau mới an. Mục Thất Sát mở đầu bằng lời Thất Sát nhập miếu thì hưởng phúc, không nói đến chuyện muộn; hai lời cùng hướng thuận lợi, chỉ khác lúc phúc đến, nên B3 không coi là mâu thuẫn. Đây là hình ảnh truyền thống về nhịp đời, không phải lời nói trước về đời sống của ai."
+        "Lời này có hai vế: thời gian đầu lao nhọc, về sau mới an. Mục Thất Sát mở đầu bằng lời Thất Sát nhập miếu thì hưởng phúc, không nói đến giai đoạn vất vả; hai lời khác nhau ở lúc phúc đến, và lời ở đây có thêm giai đoạn vất vả ban đầu, nên B3 không coi là trái nhau. Đây là hình ảnh truyền thống về nhịp đời, không phải lời nói trước về đời sống của ai."
       ],
       "conditionNote": "Tử Vi đồng cung Thất Sát ở cung Phúc Đức (vị trí Tị hoặc Hợi). Không có điều kiện về can năm sinh.",
       "cautionNote": "Phần đuôi mục Tử Vi ở cung này ghi gặp Kình Dương, Đà La, Linh Tinh, Địa Không, Địa Kiếp thì phúc mỏng; mục Hỏa Tinh ở cung này mở đầu bằng thiếu yên, lao lực. Vì vậy mô tả này không áp dụng khi các sao ấy ở cung Phúc Đức.",
@@ -1532,7 +1570,7 @@
         "Đây là một lời xếp hạng chỉ dành cho một can năm, nhưng trải trên sáu vị trí cung. Theo truyền thống, chữ quý nói về địa vị và sự trọng vọng; nó là nhãn của sách, không phải lời nói trước về chức vụ."
       ],
       "conditionNote": "Thiên Phủ ở cung Mệnh, cung Mệnh tại một trong sáu vị trí Dần, Ngọ, Tuất, Hợi, Mão, Mùi; can năm sinh là Kỷ. Có hay không có Chính tinh đồng cung đều được.",
-      "cautionNote": "Toàn Thư có câu phú về Thiên Phủ thủ Mệnh: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục cũng ghi gặp bốn sao ấy hội hợp thì ưa dối trá. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Địa Không hoặc Địa Kiếp ở cung Mệnh, hay khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung Mệnh hoặc hai cung tam hợp với Mệnh. Nếu các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại, vì câu phú nói \"tam phương\" mà không nêu rõ cung này. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "cautionNote": "Trong phần Thiên Phủ nhập nam mệnh, Toàn Thư có câu phú: Hỏa, Linh, Kình, Đà hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục, không phân nam nữ, ghi gặp Kình, Đà, Hỏa, Linh hội hợp thì ưa dối trá. Theo lời văn xuôi, B3 không áp dụng mô tả này với mọi lá số khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh hay hai cung tam hợp với Mệnh; khi các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại. Theo câu phú nam mệnh, với nam mệnh B3 còn không áp dụng mô tả khi Địa Không hoặc Địa Kiếp ở cung Mệnh; với nữ mệnh câu ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
       "v1EditorialRef": "CSI-v1-thien_phu-menh-01",
       "auditFixes": [
         "C6"
@@ -1551,7 +1589,7 @@
         "Theo truyền thống, cụm văn võ cho thấy nhãn xếp hạng này không chỉ nghiêng về một lối công danh. Tại ba vị trí ấy Thiên Phủ không có Chính tinh đồng cung, nên lời mô tả dựa vào chính Thiên Phủ và can năm sinh."
       ],
       "conditionNote": "Thiên Phủ ở cung Mệnh, cung Mệnh tại Tị, Dậu hoặc Sửu (tại đây Thiên Phủ đứng một mình); can năm sinh là Ất, Bính, Mậu hoặc Tân.",
-      "cautionNote": "Toàn Thư có câu phú về Thiên Phủ thủ Mệnh: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục cũng ghi gặp bốn sao ấy hội hợp thì ưa dối trá. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Địa Không hoặc Địa Kiếp ở cung Mệnh, hay khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung Mệnh hoặc hai cung tam hợp với Mệnh. Nếu các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại, vì câu phú nói \"tam phương\" mà không nêu rõ cung này. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "cautionNote": "Trong phần Thiên Phủ nhập nam mệnh, Toàn Thư có câu phú: Hỏa, Linh, Kình, Đà hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục, không phân nam nữ, ghi gặp Kình, Đà, Hỏa, Linh hội hợp thì ưa dối trá. Theo lời văn xuôi, B3 không áp dụng mô tả này với mọi lá số khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh hay hai cung tam hợp với Mệnh; khi các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại. Theo câu phú nam mệnh, với nam mệnh B3 còn không áp dụng mô tả khi Địa Không hoặc Địa Kiếp ở cung Mệnh; với nữ mệnh câu ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
       "v1EditorialRef": "CSI-v1-thien_phu-menh-02",
       "auditFixes": [
         "C6"
@@ -1560,7 +1598,7 @@
     "CSI-v1-thien_phu-menh-03": {
       "candidateId": "CSI-v1-thien_phu-menh-03",
       "claimRef": "CLM-CSI-v1-thien_phu-menh-03",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V1_READY",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
@@ -1571,7 +1609,7 @@
       ],
       "conditionNote": "Thiên Phủ ở cung Mệnh, cung Mệnh tại Hợi, Mão, Mùi, Thìn hoặc Dậu; can năm sinh là Giáp hoặc Canh. Tại Thìn, Thiên Phủ đồng cung Liêm Trinh.",
       "cautionNote": "Sách không nêu điều kiện làm mất lời này.",
-      "conflictNote": "Các nguồn ghi khác nhau ở vị trí Thìn: bảng xếp cách trong mục Thiên Phủ và trong mục Liêm Trinh xếp Thiên Phủ đồng cung Liêm Trinh tại Thìn, Tuất vào cách tài quan với can Giáp, Canh. Với lá số có Thiên Phủ, Liêm Trinh tại Thìn và can Giáp hoặc Canh, hai lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau: bảng xếp cách trong mục Thiên Phủ xếp Thiên Phủ, Liêm Trinh tại Thìn, Tuất vào cách tài quan với can Giáp, Canh, Nhâm; bảng xếp cách trong mục Liêm Trinh xếp Liêm Trinh, Thiên Phủ tại Thìn, Tuất vào cách tài quan với can Giáp, Canh; phần văn xuôi mục Thiên Phủ ghi nữ mệnh có Thiên Phủ thủ Mệnh thì trong sạch, khéo léo, vượng phu ích tử. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-thien_phu-menh-03",
       "auditFixes": [
         "C2",
@@ -1591,7 +1629,7 @@
         "Mục Vũ Khúc của sách cổ cũng xếp cặp sao này vào cách tài quan, nhưng với can Đinh, Kỷ, Canh. Theo cách đọc ở đây, can Quý và can Canh là chỗ mỗi mục nói thêm, không phải chỗ hai mục trái nhau."
       ],
       "conditionNote": "Thiên Phủ đồng cung Vũ Khúc ở cung Mệnh, cung Mệnh tại Tí hoặc Ngọ; can năm sinh là Đinh, Kỷ hoặc Quý.",
-      "cautionNote": "Toàn Thư có câu phú về Thiên Phủ thủ Mệnh: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục cũng ghi gặp bốn sao ấy hội hợp thì ưa dối trá. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Địa Không hoặc Địa Kiếp ở cung Mệnh, hay khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung Mệnh hoặc hai cung tam hợp với Mệnh. Nếu các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại, vì câu phú nói \"tam phương\" mà không nêu rõ cung này. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "cautionNote": "Trong phần Thiên Phủ nhập nam mệnh, Toàn Thư có câu phú: Hỏa, Linh, Kình, Đà hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục, không phân nam nữ, ghi gặp Kình, Đà, Hỏa, Linh hội hợp thì ưa dối trá. Theo lời văn xuôi, B3 không áp dụng mô tả này với mọi lá số khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh hay hai cung tam hợp với Mệnh; khi các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại. Theo câu phú nam mệnh, với nam mệnh B3 còn không áp dụng mô tả khi Địa Không hoặc Địa Kiếp ở cung Mệnh; với nữ mệnh câu ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
       "v1EditorialRef": "CSI-v1-thien_phu-menh-04",
       "auditFixes": [
         "C6"
@@ -1610,7 +1648,7 @@
         "Vì độ sáng được nêu theo từng vị trí, mô tả này dựa vào vị trí Mão, Dậu chứ không có phép đánh giá độ sáng riêng. Theo truyền thống, nhãn tài quan là cách sách phân hạng, không phải lời nói trước về công việc hay tiền bạc."
       ],
       "conditionNote": "Thiên Phủ ở cung Mệnh, cung Mệnh tại Mão hoặc Dậu (tại đây Thiên Phủ đứng một mình); can năm sinh là Ất, Bính hoặc Tân.",
-      "cautionNote": "Toàn Thư có câu phú về Thiên Phủ thủ Mệnh: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục cũng ghi gặp bốn sao ấy hội hợp thì ưa dối trá. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Địa Không hoặc Địa Kiếp ở cung Mệnh, hay khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung Mệnh hoặc hai cung tam hợp với Mệnh. Nếu các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại, vì câu phú nói \"tam phương\" mà không nêu rõ cung này. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "cautionNote": "Trong phần Thiên Phủ nhập nam mệnh, Toàn Thư có câu phú: Hỏa, Linh, Kình, Đà hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục, không phân nam nữ, ghi gặp Kình, Đà, Hỏa, Linh hội hợp thì ưa dối trá. Theo lời văn xuôi, B3 không áp dụng mô tả này với mọi lá số khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh hay hai cung tam hợp với Mệnh; khi các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại. Theo câu phú nam mệnh, với nam mệnh B3 còn không áp dụng mô tả khi Địa Không hoặc Địa Kiếp ở cung Mệnh; với nữ mệnh câu ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
       "v1EditorialRef": "CSI-v1-thien_phu-menh-05",
       "auditFixes": [
         "C6"
@@ -1629,7 +1667,7 @@
         "Mục Tử Vi xếp cùng cặp sao này với bốn can Giáp, Canh, Đinh, Kỷ, nên hai mục gặp nhau ở Đinh và Kỷ. Sách cổ gắn độ sáng với vị trí Dần; ngoài vị trí cung, phần này không xét thêm độ sáng của sao."
       ],
       "conditionNote": "Thiên Phủ đồng cung Tử Vi ở cung Mệnh, cung Mệnh tại Dần hoặc Thân; can năm sinh là Đinh hoặc Kỷ.",
-      "cautionNote": "Toàn Thư có câu phú về Tử Vi thủ Mệnh: gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Toàn Thư có câu phú về Thiên Phủ thủ Mệnh: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục cũng ghi gặp bốn sao ấy hội hợp thì ưa dối trá. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi một trong sáu sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) ở cung Mệnh, hoặc khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở hai cung tam hợp với Mệnh. Khi các sát tinh chỉ ở cung đối diện hay nơi khác trong tam phương tứ chính, B3 tạm gác mô tả lại vì phạm vi gặp gỡ chưa được xác định. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "cautionNote": "Trong phần Tử Vi nhập nam mệnh, Toàn Thư có câu phú: Tử Vi thủ Mệnh gặp hai sát tinh thì theo quan niệm truyền thống là thọ không dài; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh đến hội thì chỉ hợp đường tu hành nơi cửa thiền. Phần văn xuôi cùng mục, không phân nam nữ, ghi Tử Vi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài, và chỉ ở mức người thường được tốt. Trong phần Thiên Phủ nhập nam mệnh, Toàn Thư có câu phú: Hỏa, Linh, Kình, Đà hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục, không phân nam nữ, ghi gặp Kình, Đà, Hỏa, Linh hội hợp thì ưa dối trá. Vì các câu phú ấy, với nam mệnh phương pháp của B3 không áp dụng mô tả này khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh; với nữ mệnh hai câu phú không áp dụng, nhưng theo lời văn xuôi, khi các sao ấy ở cung Mệnh thì B3 tạm gác mô tả lại vì nhóm \"nhiều cát tinh\" chưa được xác định. Khi các sao ấy, hay Địa Không, Địa Kiếp, chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại với mọi lá số, vì phạm vi gặp gỡ chưa được xác định. Theo lời văn xuôi, B3 không áp dụng mô tả này với mọi lá số khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh hay hai cung tam hợp với Mệnh; khi các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại. Theo câu phú nam mệnh, với nam mệnh B3 còn không áp dụng mô tả khi Địa Không hoặc Địa Kiếp ở cung Mệnh; với nữ mệnh câu ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
       "v1EditorialRef": "CSI-v1-thien_phu-menh-06",
       "auditFixes": [
         "C6"
@@ -1648,7 +1686,7 @@
         "Ở Tị và Hợi, Thiên Phủ không có Chính tinh đồng cung. Sách cổ còn có một đoạn văn xuôi nêu cùng bốn can cho Tị, Dậu, Sửu với nhãn văn võ, nên ở vị trí Tị hai lời đi cùng một hướng."
       ],
       "conditionNote": "Thiên Phủ ở cung Mệnh, cung Mệnh tại Tị hoặc Hợi (Thiên Phủ đứng một mình); can năm sinh là Ất, Bính, Mậu hoặc Tân.",
-      "cautionNote": "Toàn Thư có câu phú về Thiên Phủ thủ Mệnh: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục cũng ghi gặp bốn sao ấy hội hợp thì ưa dối trá. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Địa Không hoặc Địa Kiếp ở cung Mệnh, hay khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung Mệnh hoặc hai cung tam hợp với Mệnh. Nếu các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại, vì câu phú nói \"tam phương\" mà không nêu rõ cung này. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "cautionNote": "Trong phần Thiên Phủ nhập nam mệnh, Toàn Thư có câu phú: Hỏa, Linh, Kình, Đà hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục, không phân nam nữ, ghi gặp Kình, Đà, Hỏa, Linh hội hợp thì ưa dối trá. Theo lời văn xuôi, B3 không áp dụng mô tả này với mọi lá số khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh hay hai cung tam hợp với Mệnh; khi các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại. Theo câu phú nam mệnh, với nam mệnh B3 còn không áp dụng mô tả khi Địa Không hoặc Địa Kiếp ở cung Mệnh; với nữ mệnh câu ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
       "v1EditorialRef": "CSI-v1-thien_phu-menh-07",
       "auditFixes": [
         "C6"
@@ -1667,8 +1705,8 @@
         "Mục Liêm Trinh cũng xếp cặp sao này vào cách tài quan với can Giáp, Canh, không nêu Nhâm. Theo truyền thống, nhãn này nói về thứ bậc công danh và tiền tài trong bảng, không phải lời hứa về một kết quả nào."
       ],
       "conditionNote": "Thiên Phủ đồng cung Liêm Trinh ở cung Mệnh, cung Mệnh tại Thìn hoặc Tuất; can năm sinh là Giáp, Canh hoặc Nhâm.",
-      "cautionNote": "Toàn Thư có câu phú về Thiên Phủ thủ Mệnh: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục cũng ghi gặp bốn sao ấy hội hợp thì ưa dối trá. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Địa Không hoặc Địa Kiếp ở cung Mệnh, hay khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung Mệnh hoặc hai cung tam hợp với Mệnh. Nếu các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại, vì câu phú nói \"tam phương\" mà không nêu rõ cung này. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
-      "conflictNote": "Các nguồn ghi khác nhau ở vị trí Thìn: phần văn xuôi của mục Thiên Phủ nói Thiên Phủ tại Thìn với can Giáp, Canh thì không quý, khởi đầu lớn mà kết thúc nhỏ; hai lời được nêu song song, không chọn bên nào. Với người sinh năm Nhâm, các trường phái Tứ Hóa ghi khác nhau: có bảng cho Thiên Phủ Hóa Khoa, có bảng cho Tả Phụ Hóa Khoa. Câu này không đặt điều kiện vào Hóa Khoa, nên khác biệt chỉ được ghi để tham khảo.",
+      "cautionNote": "Trong phần Thiên Phủ nhập nam mệnh, Toàn Thư có câu phú: Hỏa, Linh, Kình, Đà hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục, không phân nam nữ, ghi gặp Kình, Đà, Hỏa, Linh hội hợp thì ưa dối trá. Theo lời văn xuôi, B3 không áp dụng mô tả này với mọi lá số khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh hay hai cung tam hợp với Mệnh; khi các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại. Theo câu phú nam mệnh, với nam mệnh B3 còn không áp dụng mô tả khi Địa Không hoặc Địa Kiếp ở cung Mệnh; với nữ mệnh câu ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "conflictNote": "Các nguồn ghi khác nhau: phần văn xuôi mục Thiên Phủ ghi Thiên Phủ tại Hợi, Mão, Mùi, Thìn, Dậu với người sinh năm Giáp, Canh thì không quý, trước lớn sau nhỏ. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-thien_phu-menh-08",
       "auditFixes": [
         "C6"
@@ -1687,7 +1725,7 @@
         "Mục Thiên Phủ xếp cùng cặp sao với can Đinh, Kỷ, Quý. Sách cổ gắn độ sáng vào hai vị trí này, còn độ sáng riêng của từng sao chưa được xét đến. Đây là nhãn xếp hạng của bảng, không phải dự đoán."
       ],
       "conditionNote": "Thiên Phủ đồng cung Vũ Khúc ở cung Mệnh, cung Mệnh tại Tí hoặc Ngọ; can năm sinh là Đinh, Kỷ hoặc Canh.",
-      "cautionNote": "Toàn Thư có câu phú về Thiên Phủ thủ Mệnh: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục cũng ghi gặp bốn sao ấy hội hợp thì ưa dối trá. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Địa Không hoặc Địa Kiếp ở cung Mệnh, hay khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung Mệnh hoặc hai cung tam hợp với Mệnh. Nếu các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại, vì câu phú nói \"tam phương\" mà không nêu rõ cung này. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "cautionNote": "Trong phần Thiên Phủ nhập nam mệnh, Toàn Thư có câu phú: Hỏa, Linh, Kình, Đà hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục, không phân nam nữ, ghi gặp Kình, Đà, Hỏa, Linh hội hợp thì ưa dối trá. Theo lời văn xuôi, B3 không áp dụng mô tả này với mọi lá số khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh hay hai cung tam hợp với Mệnh; khi các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại. Theo câu phú nam mệnh, với nam mệnh B3 còn không áp dụng mô tả khi Địa Không hoặc Địa Kiếp ở cung Mệnh; với nữ mệnh câu ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
       "v1EditorialRef": "CSI-v1-thien_phu-menh-10",
       "auditFixes": [
         "C6"
@@ -1706,8 +1744,8 @@
         "Đây là cách nhìn cặp sao từ phía Liêm Trinh, và hai can được nêu cũng có trong bảng của mục Thiên Phủ. Theo truyền thống, nhãn tài quan chỉ là một bậc phân hạng, cần đọc cùng các lời khác về Thiên Phủ ở vị trí Thìn."
       ],
       "conditionNote": "Thiên Phủ đồng cung Liêm Trinh ở cung Mệnh, cung Mệnh tại Thìn hoặc Tuất; can năm sinh là Giáp hoặc Canh.",
-      "cautionNote": "Toàn Thư có câu phú về Thiên Phủ thủ Mệnh: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục cũng ghi gặp bốn sao ấy hội hợp thì ưa dối trá. Vì các câu ấy, phương pháp của B3 không áp dụng mô tả này khi Địa Không hoặc Địa Kiếp ở cung Mệnh, hay khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung Mệnh hoặc hai cung tam hợp với Mệnh. Nếu các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại, vì câu phú nói \"tam phương\" mà không nêu rõ cung này. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
-      "conflictNote": "Các nguồn ghi khác nhau ở vị trí Thìn: phần văn xuôi của mục Thiên Phủ nói Thiên Phủ tại Thìn với can Giáp, Canh thì không quý. Hai lời được nêu song song, không chọn bên nào.",
+      "cautionNote": "Trong phần Thiên Phủ nhập nam mệnh, Toàn Thư có câu phú: Hỏa, Linh, Kình, Đà hội ở tam phương thì người gian trá, nhiều lao khổ; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ người theo cửa thiền mới hưởng phúc. Phần văn xuôi cùng mục, không phân nam nữ, ghi gặp Kình, Đà, Hỏa, Linh hội hợp thì ưa dối trá. Theo lời văn xuôi, B3 không áp dụng mô tả này với mọi lá số khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Mệnh hay hai cung tam hợp với Mệnh; khi các sao ấy chỉ ở cung đối diện, B3 tạm gác mô tả lại. Theo câu phú nam mệnh, với nam mệnh B3 còn không áp dụng mô tả khi Địa Không hoặc Địa Kiếp ở cung Mệnh; với nữ mệnh câu ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả. Đây là cách B3 giữ một lời đọc lại, không phải sách cổ xóa bỏ cách.",
+      "conflictNote": "Các nguồn ghi khác nhau: phần văn xuôi mục Thiên Phủ ghi Thiên Phủ tại Hợi, Mão, Mùi, Thìn, Dậu với người sinh năm Giáp, Canh thì không quý, trước lớn sau nhỏ. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-thien_phu-menh-11",
       "auditFixes": [
         "C6"
@@ -1722,11 +1760,11 @@
       "publicationRestriction": null,
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Phủ",
       "paragraphs": [
-        "Một câu phú trong mục Thiên Phủ của Toàn Thư nói: Thiên Phủ thủ Mệnh mà Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì người gian trá, lại nhiều lao khổ. Phần văn xuôi cùng mục cũng ghi Thiên Phủ gặp bốn sao ấy hội hợp thì ưa dối trá.",
-        "Sách cổ dùng những chữ nặng về tính cách và đạo đức ở đây; chúng được giữ như lời bình truyền thống của câu phú, không phải lời phán xét một người cụ thể."
+        "Một câu phú trong phần Thiên Phủ nhập nam mệnh của Toàn Thư nói: Thiên Phủ thủ Mệnh mà Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì người gian trá, lại nhiều lao khổ.",
+        "Sách cổ dùng những chữ nặng về tính cách và đạo đức ở đây; chúng được giữ như lời bình truyền thống của câu phú, không phải lời phán xét một người cụ thể. Lời văn xuôi cùng mục (gặp bốn sao ấy hội hợp thì ưa dối trá) không phân nam nữ và được ghi riêng."
       ],
-      "conditionNote": "Thiên Phủ ở cung Mệnh, và ít nhất hai trong bốn sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung Mệnh hoặc hai cung tam hợp với Mệnh.",
-      "cautionNote": "Câu phú không nói cần bao nhiêu sao \"hội\". B3 chỉ xét khi có từ hai sao trở lên trong ba cung ấy; khi chỉ có một sao, B3 tạm gác mô tả lại. Câu phú nói \"tam phương\", nên cung đối diện không được tính. Với người sinh năm Nhâm, các bảng Tứ Hóa ghi khác nhau về sao nhận Hóa Khoa (bản Toàn Thư: Thiên Phủ; bảng hiện dùng, iztro và Tân Biên: Tả Phụ); câu phú này không đặt điều kiện vào Tứ Hóa, nên khác biệt chỉ được ghi để tham khảo.",
+      "conditionNote": "Nam mệnh; Thiên Phủ ở cung Mệnh, và ít nhất hai trong bốn sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung Mệnh hoặc hai cung tam hợp với Mệnh.",
+      "cautionNote": "Câu phú không nói cần bao nhiêu sao \"hội\". B3 chỉ xét khi có từ hai sao trở lên trong ba cung ấy; khi chỉ có một sao, B3 tạm gác mô tả lại. Câu phú nói \"tam phương\", nên cung đối diện không được tính. Câu phú thuộc phần nam mệnh, nên không xét cho nữ mệnh. Với người sinh năm Nhâm, các bảng Tứ Hóa ghi khác nhau về sao nhận Hóa Khoa (bản Toàn Thư: Thiên Phủ; bảng hiện dùng, iztro và Tân Biên: Tả Phụ); lời này không đặt điều kiện vào Tứ Hóa, nên khác biệt chỉ được ghi để tham khảo.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -1739,11 +1777,80 @@
       "publicationRestriction": null,
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Phủ",
       "paragraphs": [
-        "Câu phú trong mục Thiên Phủ của Toàn Thư nói: Địa Không, Địa Kiếp đồng cung với Thiên Phủ thủ Mệnh thì không tốt; chỉ người theo cửa thiền mới hưởng được phúc.",
+        "Câu phú trong phần Thiên Phủ nhập nam mệnh của Toàn Thư nói: Địa Không, Địa Kiếp đồng cung với Thiên Phủ thủ Mệnh thì không tốt; chỉ người theo cửa thiền mới hưởng được phúc.",
         "Sách đánh giá cách này là kém, và xem đời sống tu hành là con đường hợp với nó. Đây là lời đọc truyền thống của câu phú, không phải lời khuyên chọn đường đời cho ai."
       ],
-      "conditionNote": "Thiên Phủ ở cung Mệnh, và Địa Không hoặc Địa Kiếp cũng ở cung Mệnh. Theo cách đọc của B3, một trong hai sao là đủ; một cách đọc khác đòi cả hai.",
-      "cautionNote": "Ngoại lệ \"theo cửa thiền thì hưởng phúc\" không đánh giá được trên lá số, nên chỉ được ghi kèm. Chữ \"Không\" ở đây được hiểu là Địa Không, không phải Thiên Không. Với người sinh năm Nhâm, các bảng Tứ Hóa ghi khác nhau về sao nhận Hóa Khoa (bản Toàn Thư: Thiên Phủ; bảng hiện dùng, iztro và Tân Biên: Tả Phụ); câu phú này không đặt điều kiện vào Tứ Hóa, nên khác biệt chỉ được ghi để tham khảo.",
+      "conditionNote": "Nam mệnh; Thiên Phủ ở cung Mệnh, và Địa Không hoặc Địa Kiếp cũng ở cung Mệnh. Theo cách đọc của B3, một trong hai sao là đủ; một cách đọc khác đòi cả hai.",
+      "cautionNote": "Ngoại lệ \"theo cửa thiền thì hưởng phúc\" không đánh giá được trên lá số, nên chỉ được ghi kèm. Chữ \"Không\" ở đây được hiểu là Địa Không, không phải Thiên Không. Câu phú thuộc phần nam mệnh; câu tương ứng cho nữ mệnh không có vế về Địa Không, Địa Kiếp. Với người sinh năm Nhâm, các bảng Tứ Hóa ghi khác nhau về sao nhận Hóa Khoa (bản Toàn Thư: Thiên Phủ; bảng hiện dùng, iztro và Tân Biên: Tả Phụ); lời này không đặt điều kiện vào Tứ Hóa, nên khác biệt chỉ được ghi để tham khảo.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
+    "CSI-v2-thien_phu-menh-01": {
+      "candidateId": "CSI-v2-thien_phu-menh-01",
+      "claimRef": "CLM-CSI-v2-thien_phu-menh-01",
+      "classification": "CONDITIONAL_CANDIDATE",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_UNFAVOURABLE",
+      "publicationRestriction": null,
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Phủ",
+      "paragraphs": [
+        "Phần văn xuôi trong mục Thiên Phủ của Toàn Thư ghi: Thiên Phủ thủ Mệnh mà Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội hợp thì ưa dối trá.",
+        "Đây là lời bình truyền thống về tính cách, nặng về đạo đức; nó được giữ như sách chép, không phải lời phán xét một người cụ thể. Lời văn xuôi này không phân nam nữ."
+      ],
+      "conditionNote": "Thiên Phủ ở cung Mệnh, và ít nhất hai trong bốn sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung Mệnh hoặc tam phương tứ chính. Áp dụng cho cả nam mệnh lẫn nữ mệnh.",
+      "cautionNote": "Câu sách không nói cần bao nhiêu sao \"hội hợp\" và hội ở đâu; theo quy tắc chung của B3, khi chỉ có một sao trong vùng ấy, B3 tạm gác mô tả lại. Với người sinh năm Nhâm, các bảng Tứ Hóa ghi khác nhau về sao nhận Hóa Khoa (bản Toàn Thư: Thiên Phủ; bảng hiện dùng, iztro và Tân Biên: Tả Phụ); lời này không đặt điều kiện vào Tứ Hóa, nên khác biệt chỉ được ghi để tham khảo.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
+    "CSI-v2-thien_phu-menh-02": {
+      "candidateId": "CSI-v2-thien_phu-menh-02",
+      "claimRef": "CLM-CSI-v2-thien_phu-menh-02",
+      "classification": "SOURCE_DISPUTED",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_FAVOURABLE",
+      "publicationRestriction": "KIN",
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Phủ",
+      "paragraphs": [
+        "Phần văn xuôi trong mục Thiên Phủ của Toàn Thư ghi: nữ mệnh có Thiên Phủ thủ Mệnh thì trong sạch, khéo léo, vượng phu ích tử.",
+        "Vượng phu ích tử là hình ảnh truyền thống về người vợ đem lại hưng vượng cho chồng và lợi cho con cái; nó không phải lời nói trước về gia đình của một người cụ thể."
+      ],
+      "conditionNote": "Nữ mệnh; Thiên Phủ ở cung Mệnh.",
+      "cautionNote": "Phần văn xuôi cùng mục, không phân nam nữ, ghi gặp Kình, Đà, Hỏa, Linh hội hợp thì ưa dối trá; vì vậy mô tả này không áp dụng khi các sao ấy ở cung Mệnh hay hai cung tam hợp với Mệnh, và B3 tạm gác mô tả lại khi chúng chỉ ở cung đối diện. Câu phú của phần nữ mệnh (gặp các sao ấy xung hội thì chỉ hợp đường tu hành) được ghi riêng. Với người sinh năm Nhâm, các bảng Tứ Hóa ghi khác nhau về sao nhận Hóa Khoa (bản Toàn Thư: Thiên Phủ; bảng hiện dùng, iztro và Tân Biên: Tả Phụ); lời này không đặt điều kiện vào Tứ Hóa, nên khác biệt chỉ được ghi để tham khảo.",
+      "conflictNote": "Các nguồn ghi khác nhau: phần văn xuôi mục Thiên Phủ ghi Thiên Phủ tại Hợi, Mão, Mùi, Thìn, Dậu với người sinh năm Giáp, Canh thì không quý, trước lớn sau nhỏ. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
+    "CSI-v2-thien_phu-menh-03": {
+      "candidateId": "CSI-v2-thien_phu-menh-03",
+      "claimRef": "CLM-CSI-v2-thien_phu-menh-03",
+      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_FAVOURABLE",
+      "publicationRestriction": null,
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Phủ",
+      "paragraphs": [
+        "Phần văn xuôi trong mục Thiên Phủ của Toàn Thư ghi: nữ mệnh có Thiên Phủ gặp Tử Vi cùng Tả Phụ hoặc Hữu Bật đồng cung thì rất đẹp, được luận là bậc mệnh phụ.",
+        "Mệnh phụ là người phụ nữ có tước phong trong xã hội xưa; đây là nhãn xếp hạng của sách, không phải lời hứa về địa vị của ai."
+      ],
+      "conditionNote": "Nữ mệnh; Thiên Phủ đồng cung Tử Vi ở cung Mệnh (Dần hoặc Thân), và Tả Phụ hoặc Hữu Bật cũng ở cung Mệnh. Tả Phụ và Hữu Bật không bao giờ cùng ở Dần, Thân, nên một trong hai sao là đủ.",
+      "cautionNote": "Phần văn xuôi cùng mục, không phân nam nữ, ghi gặp Kình, Đà, Hỏa, Linh hội hợp thì ưa dối trá, và mục Tử Vi ghi gặp bốn sao ấy xung hợp thì phải nhiều cát tinh mới phát tài; vì vậy mô tả này không áp dụng khi các sao ấy ở hai cung tam hợp với Mệnh, và B3 tạm gác mô tả lại khi chúng ở cung Mệnh, cung đối diện hay nơi khác trong tam phương tứ chính, hoặc khi Địa Không, Địa Kiếp ở tam phương tứ chính. Với người sinh năm Nhâm, các bảng Tứ Hóa ghi khác nhau về sao nhận Hóa Khoa (bản Toàn Thư: Thiên Phủ; bảng hiện dùng, iztro và Tân Biên: Tả Phụ); lời này không đặt điều kiện vào Tứ Hóa, nên khác biệt chỉ được ghi để tham khảo.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
+    "CSI-v2-thien_phu-menh-04": {
+      "candidateId": "CSI-v2-thien_phu-menh-04",
+      "claimRef": "CLM-CSI-v2-thien_phu-menh-04",
+      "classification": "POLICY_RESTRICTED_FROM_PUBLICATION",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_UNFAVOURABLE",
+      "publicationRestriction": "KIN",
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Phủ",
+      "paragraphs": [
+        "Một câu phú trong phần Thiên Phủ nhập nữ mệnh của Toàn Thư nói: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La đến xung hội thì tính cách tầm thường, nhiều trắc trở; lục thân quay lưng, con cái khó có; chỉ hợp vào cửa thiền làm ni.",
+        "Theo quan niệm truyền thống, đây là hình ảnh kém thuận lợi mạnh về thân thế và gia đình; chữ \"con cái khó có\" là biểu tượng của sách, không phải lời nói trước về con cái của một người cụ thể."
+      ],
+      "conditionNote": "Nữ mệnh; Thiên Phủ ở cung Mệnh, và ít nhất hai trong bốn sao Hỏa Tinh, Linh Tinh, Kình Dương, Đà La ở cung Mệnh hoặc tam phương tứ chính.",
+      "cautionNote": "Câu phú không nói cần bao nhiêu sao \"xung hội\"; theo quy tắc chung của B3, khi chỉ có một sao trong vùng ấy, B3 tạm gác mô tả lại. Ngoại lệ \"làm ni\" là hình ảnh của câu phú, không đánh giá được trên lá số. Với người sinh năm Nhâm, các bảng Tứ Hóa ghi khác nhau về sao nhận Hóa Khoa (bản Toàn Thư: Thiên Phủ; bảng hiện dùng, iztro và Tân Biên: Tả Phụ); lời này không đặt điều kiện vào Tứ Hóa, nên khác biệt chỉ được ghi để tham khảo.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -1760,25 +1867,7 @@
         "Đây là con số theo cách đếm truyền thống của sách cho cách sao ở cung anh em; nó không phải dữ kiện về gia đình của một người cụ thể. Một văn bản khác (bản hỏi đáp, chưa đăng ký ấn bản) xếp cung này ở mức bình thường cho Thiên Phủ."
       ],
       "conditionNote": "Thiên Phủ là Chính tinh duy nhất ở cung Huynh Đệ (Sửu, Mão, Tị, Mùi, Dậu hoặc Hợi).",
-      "cautionNote": "Mục Thiên Phủ ghi gặp sáu sát tinh thì chỉ còn hai người; vì vậy mô tả này không áp dụng khi một trong sáu sát tinh ở cung Huynh Đệ. Mô tả cũng không áp dụng khi Văn Xương, Văn Khúc hoặc Tả Phụ có mặt, vì mục các sao ấy ghi số ba người.",
-      "v1EditorialRef": null,
-      "auditFixes": []
-    },
-    "CSI-v1-thien_phu-huynh_de-02": {
-      "candidateId": "CSI-v1-thien_phu-huynh_de-02",
-      "claimRef": "CLM-CSI-v1-thien_phu-huynh_de-02",
-      "classification": "SOURCE_DISPUTED",
-      "origin": "V1_PROMOTED",
-      "polarity": "TRADITIONAL_NEUTRAL",
-      "publicationRestriction": "KIN",
-      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Huynh Đệ, mục Thiên Phủ",
-      "paragraphs": [
-        "Mục Thiên Phủ ở cung Huynh Đệ của Toàn Thư ghi: Thiên Phủ đồng cung Tử Vi, lại có thêm Tả Phụ, Hữu Bật, Văn Xương, Văn Khúc, thì có sáu, bảy anh em.",
-        "Đây là con số theo cách đếm truyền thống của sách cho cách sao ở cung anh em; nó không phải dữ kiện về gia đình của một người cụ thể."
-      ],
-      "conditionNote": "Thiên Phủ đồng cung Tử Vi ở cung Huynh Đệ (Dần hoặc Thân), và cả bốn sao Tả Phụ, Hữu Bật, Văn Xương, Văn Khúc cùng ở cung này.",
-      "cautionNote": "Câu sách không nói một sao trong bốn sao phụ có đủ hay không; B3 chỉ xét khi đủ cả bốn, còn khi chỉ có một vài sao thì B3 tạm gác mô tả lại. Mục Thiên Phủ ghi gặp sáu sát tinh thì chỉ còn hai người, nên mô tả không áp dụng khi các sao ấy ở cung Huynh Đệ.",
-      "conflictNote": "Các nguồn ghi khác nhau về số anh em của cặp Tử Vi, Thiên Phủ: mục Tử Vi ghi ba người, mục Hữu Bật ghi bốn, năm người khi Hữu Bật đi cùng Thiên Phủ, Thiên Tướng, Tử Vi, Văn Xương, Văn Khúc. Các lời được nêu song song, không chọn bên nào.",
+      "cautionNote": "Mục Thiên Phủ ghi gặp sáu sát tinh thì chỉ còn hai người; vì vậy mô tả này không áp dụng khi một trong sáu sát tinh ở cung Huynh Đệ. Mô tả cũng không áp dụng khi Văn Xương, Văn Khúc hoặc Tả Phụ có mặt, vì mục các sao ấy ghi số ba người. Theo cách B3 phân phạm vi, lời này chỉ được dùng khi Thiên Phủ đứng một mình.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -1808,8 +1897,8 @@
       "publicationRestriction": "KIN",
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Phu Thê, mục Thiên Phủ",
       "paragraphs": [
-        "Mục Thiên Phủ ở cung Phu Thê của Toàn Thư ghi: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì lấy vợ muộn để tránh hình khắc; lấy muộn thì vợ chồng được bên nhau đến già.",
-        "Lời này có hai vế: sát tinh báo nguy cơ hình khắc, và kết hôn muộn là điều kiện để tránh nó. Sách dùng chữ \"lấy vợ\" theo lối viết từ phía nam giới nhưng không nói gì thêm về người phối ngẫu. Sách viết theo lối hôn nhân thời xưa; đây là hình ảnh truyền thống, không phải lời dự đoán hay lời khuyên về hôn nhân của ai."
+        "Mục Thiên Phủ ở cung Phu Thê của Toàn Thư ghi: gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì kết hôn muộn để tránh hình khắc; kết hôn muộn thì vợ chồng được bên nhau đến già.",
+        "Lời này có hai vế: sát tinh báo nguy cơ hình khắc, và kết hôn muộn là điều kiện để tránh nó. Sách dùng chữ \"lấy vợ muộn\" theo lối viết từ phía nam giới, nhưng không nói gì thêm về người phối ngẫu. Sách viết theo lối hôn nhân thời xưa; đây là hình ảnh truyền thống, không phải lời dự đoán hay lời khuyên về hôn nhân của ai."
       ],
       "conditionNote": "Thiên Phủ ở cung Phu Thê, và ít nhất một trong sáu sát tinh cũng ở cung này.",
       "cautionNote": "Kình Dương, Đà La (hãm thì sớm khắc) và Hỏa Tinh, Linh Tinh (hãm thì hình khắc) có lời riêng gắn với độ sáng; khi các sao ấy có mặt, B3 tạm gác mô tả lại. Lời không áp dụng khi phần đuôi của Văn Xương, Văn Khúc hay Lộc Tồn có hiệu lực, hoặc khi Tử Vi, Liêm Trinh, Vũ Khúc đồng cung mà phần đuôi các mục ấy (gặp sát tinh thì hình, sinh ly hoặc khắc) có hiệu lực.",
@@ -1865,7 +1954,7 @@
         "Đây là lời kém thuận lợi ở phần đuôi của chính đoạn mô tả Thiên Phủ giàu có; sách nói thành bại chứ không nói tán sạch. Hai lời không chồng lên nhau: một lời cho lúc vắng sát tinh, một lời cho lúc có."
       ],
       "conditionNote": "Thiên Phủ ở cung Tài Bạch, và ít nhất một trong sáu sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp cũng ở cung này; chỉ xét khi không có sao đồng cung nào mang lời thuận lợi riêng.",
-      "cautionNote": "Lời này không áp dụng khi trong cung có những sao mà sách ghi lời riêng theo hướng khác: Lộc Tồn, Thiên Khôi hoặc Thiên Việt; Kình Dương tại Thìn, Tuất, Sửu, Mùi; Đà La mà không kèm Địa Không, Địa Kiếp; Liêm Trinh gặp Kình Dương hoặc Hỏa Tinh; hay Văn Xương đồng cung khi sát tinh duy nhất là Địa Kiếp. Ngoài các trường hợp đó, khi Liêm Trinh hoặc Hỏa Tinh có mặt, B3 tạm gác mô tả lại vì chưa đánh giá được độ sáng của Liêm Trinh hay nhóm sao mà lời riêng của Hỏa Tinh nhắc tới.",
+      "cautionNote": "Lời này không áp dụng khi trong cung có những sao mà sách ghi lời riêng theo hướng khác: Thiên Khôi hoặc Thiên Việt; Kình Dương tại Thìn, Tuất, Sửu, Mùi; Đà La mà không kèm Địa Không, Địa Kiếp; Liêm Trinh gặp Kình Dương hoặc Hỏa Tinh; hay Văn Xương đồng cung khi sát tinh duy nhất là Địa Kiếp. Khi Liêm Trinh hoặc Hỏa Tinh có mặt trong các trường hợp khác, B3 tạm gác mô tả lại vì chưa đánh giá được độ sáng của Liêm Trinh hay nhóm sao mà lời riêng của Hỏa Tinh nhắc tới. Lời riêng của Lộc Tồn ở cung này được ghi riêng, không dùng để loại trừ lời này.",
       "v1EditorialRef": "CSI-v1-thien_phu-tai_bach-02",
       "auditFixes": [
         "C2"
@@ -1881,7 +1970,7 @@
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Tài Bạch, mục Thiên Phủ",
       "paragraphs": [
         "Trong mục Thiên Phủ, sách cổ dùng hình ảnh tích tụ lớn cho trường hợp Thiên Phủ đồng cung Tử Vi ở cung Tài Bạch, tức tại Dần hoặc Thân.",
-        "Mục Tử Vi cũng mô tả cùng cặp sao này theo hướng thuận lợi, với nét giữ gìn. Theo truyền thống, chữ tích tụ là hình ảnh về sự gom góp vững vàng; nó không phải con số, cũng không phải lời hứa hẹn về tài sản."
+        "Mục Tử Vi cũng mô tả cùng cặp sao này theo hướng thuận lợi, với nét giữ gìn. Theo truyền thống, tích tụ lớn là hình ảnh của cải dồn lại rất nhiều; nó không phải con số, cũng không phải lời hứa hẹn về tài sản."
       ],
       "conditionNote": "Thiên Phủ đồng cung Tử Vi ở cung Tài Bạch (vị trí Dần hoặc Thân). Không có điều kiện về can năm sinh.",
       "cautionNote": "Hình ảnh này không được áp dụng khi có sát tinh trong cung Tài Bạch, khi Văn Khúc gặp Hóa Kỵ (trên Văn Xương hoặc Văn Khúc), hoặc khi Tả Phụ, Hữu Bật hay Lộc Tồn đi cùng sao Hao hay Hóa Kỵ.",
@@ -1891,17 +1980,17 @@
     "CSI-v1-thien_phu-tai_bach-05": {
       "candidateId": "CSI-v1-thien_phu-tai_bach-05",
       "claimRef": "CLM-CSI-v1-thien_phu-tai_bach-05",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "CONDITIONAL_CANDIDATE",
       "origin": "V1_READY",
       "polarity": "TRADITIONAL_FAVOURABLE",
       "publicationRestriction": null,
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Tài Bạch, mục Thiên Phủ",
       "paragraphs": [
         "Mục Thiên Phủ của Toàn Thư ghi rằng khi Thiên Phủ và Vũ Khúc cùng ở cung Tài Bạch tại Tí hoặc Ngọ, lại có thêm Quyền, Lộc, thì là bậc gia chủ giàu có và xa hoa.",
-        "Ở đây Quyền được hiểu là Hóa Quyền trên Vũ Khúc, ứng với người sinh năm Canh. Chữ Lộc có thể là Hóa Lộc hoặc Lộc Tồn, nên trường hợp Hóa Lộc trên Vũ Khúc (người sinh năm Kỷ) chỉ được tính khi Lộc Tồn cũng ở trong cung. Các câu cách cục ở quyển 3 cũng chép cùng hình ảnh giàu có, xa hoa này. Đây là hình ảnh truyền thống, không phải lời nói trước về tài sản."
+        "Câu sách nêu cả Quyền lẫn Lộc. Với người sinh năm Kỷ, Vũ Khúc mang Hóa Lộc; vì chữ Lộc có thể là Hóa Lộc hoặc Lộc Tồn, B3 chỉ tính trường hợp ấy khi Lộc Tồn cũng ở trong cung, để Lộc thỏa cả hai cách đọc. Các câu cách cục ở quyển 3 cũng chép hình ảnh giàu có, xa hoa này. Đây là hình ảnh truyền thống, không phải lời nói trước về tài sản."
       ],
-      "conditionNote": "Thiên Phủ đồng cung Vũ Khúc ở cung Tài Bạch (Tí hoặc Ngọ), và: hoặc Vũ Khúc mang Hóa Quyền (năm Canh), hoặc Vũ Khúc mang Hóa Lộc (năm Kỷ) đồng thời có Lộc Tồn trong cung.",
-      "cautionNote": "Mô tả này không được áp dụng khi một trong sáu sát tinh ở cung Tài Bạch, khi Văn Khúc có mặt cùng Hóa Kỵ, hay khi Tả Phụ, Hữu Bật, Lộc Tồn đi cùng Đại Hao, Tiểu Hao hoặc Hóa Kỵ.",
+      "conditionNote": "Thiên Phủ đồng cung Vũ Khúc ở cung Tài Bạch (Tí hoặc Ngọ), và: Vũ Khúc mang Hóa Lộc (năm Kỷ) đồng thời có Lộc Tồn trong cung; hoặc Vũ Khúc mang Hóa Quyền (năm Canh), trường hợp được B3 tạm gác lại (xem lưu ý về cách đọc).",
+      "cautionNote": "Với người sinh năm Canh, Vũ Khúc mang Hóa Quyền nhưng trong cung không có Lộc. Coi một trong hai chữ Quyền, Lộc là đủ là cách đọc của B3, không phải lời của sách; vì vậy B3 tạm gác mô tả lại với năm Canh. Mô tả không được áp dụng khi một trong sáu sát tinh ở cung Tài Bạch, khi Văn Khúc có mặt cùng Hóa Kỵ, hay khi Tả Phụ, Hữu Bật, Lộc Tồn đi cùng Đại Hao, Tiểu Hao hoặc Hóa Kỵ.",
       "v1EditorialRef": "CSI-v1-thien_phu-tai_bach-05",
       "auditFixes": [
         "C1"
@@ -1970,7 +2059,7 @@
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Thiên Di, mục Thiên Phủ",
       "paragraphs": [
         "Mục Thiên Phủ của sách cổ dùng cùng một hình ảnh cho Thiên Phủ đồng cung Vũ Khúc ở cung Thiên Di, tức tại Tí hoặc Ngọ: làm ăn nơi đông người, náo nhiệt, theo lối buôn bán lớn.",
-        "Theo truyền thống, lời này gắn cung Thiên Di với việc giao thương bên ngoài, và mục Thiên Phủ nêu nó chung cho cặp Thiên Phủ, Vũ Khúc lẫn cặp Thiên Phủ, Liêm Trinh. Lời mở đầu của mục Vũ Khúc ở cung này chỉ nói về Vũ Khúc đứng một mình, nên không được dùng cho cặp sao. Đây là hình ảnh, không phải lời khuyên chọn nghề hay dự báo thu nhập."
+        "Theo truyền thống, lời này gắn cung Thiên Di với việc giao thương bên ngoài, và mục Thiên Phủ nêu nó chung cho cặp Thiên Phủ, Vũ Khúc lẫn cặp Thiên Phủ, Liêm Trinh. Theo cách B3 phân phạm vi, lời mở đầu của mục Vũ Khúc ở cung này chỉ được dùng cho Vũ Khúc đứng một mình. Đây là hình ảnh, không phải lời khuyên chọn nghề hay dự báo thu nhập."
       ],
       "conditionNote": "Thiên Phủ đồng cung Vũ Khúc ở cung Thiên Di (vị trí Tí hoặc Ngọ). Không có điều kiện về can năm sinh.",
       "cautionNote": "Mô tả này không được áp dụng khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ở cung Thiên Di, vì mục Vũ Khúc ở cung này ghi gặp các sao ấy thì ở ngoài chiêu thị phi; hoặc khi Văn Xương, Hữu Bật đi cùng Địa Không, Địa Kiếp. Khi Lộc Tồn có mặt mà Địa Không, Địa Kiếp nằm ở tam phương tứ chính, B3 tạm gác mô tả lại vì chưa xác định được phạm vi gặp gỡ.",
@@ -2007,7 +2096,7 @@
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Nô Bộc, mục Thiên Phủ",
       "paragraphs": [
         "Trong mục Thiên Phủ, sách cổ ghi rằng khi Thiên Phủ và Tử Vi cùng ở cung Nô Bộc, tại Dần hoặc Thân, người giúp việc góp sức gây dựng nhà chủ.",
-        "Theo truyền thống, hình ảnh ở đây là sự đóng góp của người dưới vào cơ nghiệp chung, chứ không chỉ là số đông hay sự vâng lời. Đây là mô tả trong khung xã hội xưa và không phải lời dự đoán về quan hệ làm việc của ai."
+        "Bản chép ghi hai chữ cuối là \"thiên gia\"; ở đây đọc theo nghĩa \"khởi gia\" (gây dựng nhà), như câu tương tự về Lộc Tồn ở cùng cung. Hình ảnh là sự đóng góp của người dưới vào cơ nghiệp chung, trong khung xã hội xưa, không phải lời dự đoán về quan hệ làm việc của ai."
       ],
       "conditionNote": "Thiên Phủ đồng cung Tử Vi ở cung Nô Bộc (vị trí Dần hoặc Thân). Không có điều kiện về can năm sinh.",
       "cautionNote": "Mô tả này không được áp dụng khi một trong sáu sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) ở cung Nô Bộc, hoặc khi Tả Phụ, Hữu Bật, Lộc Tồn đi cùng Đại Hao, Tiểu Hao hay Hóa Kỵ (trên Văn Xương hoặc Văn Khúc). Khi Văn Khúc có mặt, lời riêng của sao ấy gắn với độ sáng chưa được đánh giá, nên B3 tạm gác mô tả lại.",
@@ -2034,7 +2123,7 @@
     "CSI-v1-thien_phu-no_boc-04": {
       "candidateId": "CSI-v1-thien_phu-no_boc-04",
       "claimRef": "CLM-CSI-v1-thien_phu-no_boc-04",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V1_READY",
       "polarity": "TRADITIONAL_FAVOURABLE",
       "publicationRestriction": null,
@@ -2044,14 +2133,15 @@
         "Nhìn từ phía Vũ Khúc, lời này mạnh hơn một chút so với mục Thiên Phủ, nơi chỉ ghi là có người giúp. Theo truyền thống, hai lời cùng hướng và bổ sung cho nhau, đều là hình ảnh của sách cổ chứ không phải lời nói trước."
       ],
       "conditionNote": "Thiên Phủ đồng cung Vũ Khúc ở cung Nô Bộc (vị trí Tí hoặc Ngọ). Không có điều kiện về can năm sinh.",
-      "cautionNote": "Hình ảnh này không được áp dụng khi một trong sáu sát tinh ở cung Nô Bộc, hoặc khi Tả Phụ, Hữu Bật, Lộc Tồn gặp Đại Hao, Tiểu Hao hay Hóa Kỵ (trên Văn Xương, Văn Khúc, Vũ Khúc). Khi Văn Khúc có mặt, lời của sao ấy gắn với độ sáng chưa được đánh giá, nên B3 tạm gác trường hợp đó lại.",
+      "cautionNote": "Mô tả này không được áp dụng khi Tả Phụ, Hữu Bật hoặc Lộc Tồn đi cùng Đại Hao, Tiểu Hao hay Hóa Kỵ (trên Văn Xương, Văn Khúc hoặc Vũ Khúc). Khi Văn Khúc có mặt, lời riêng của sao ấy gắn với độ hãm chưa được đánh giá, nên B3 tạm gác mô tả lại. Lời đuôi của mục Thiên Phủ (gặp sát tinh thì kẻ dưới phản chủ, bỏ đi) không được dùng để loại trừ mà được nêu song song.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Thiên Phủ ghi Thiên Phủ ở Nô Bộc gặp sát tinh thì kẻ dưới phần nhiều phản chủ, bỏ đi. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-thien_phu-no_boc-04",
       "auditFixes": []
     },
     "CSI-v1-thien_phu-no_boc-05": {
       "candidateId": "CSI-v1-thien_phu-no_boc-05",
       "claimRef": "CLM-CSI-v1-thien_phu-no_boc-05",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V1_READY",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
@@ -2061,7 +2151,8 @@
         "Lời này là phần đuôi của đoạn sách, đối lại hình ảnh một gọi trăm dạ dành cho lúc cung vắng sát tinh. Đây là hình ảnh quan hệ chủ tớ của xã hội xưa trong sách, không phải lời nói trước về những người cụ thể."
       ],
       "conditionNote": "Thiên Phủ ở cung Nô Bộc, và ít nhất một trong sáu sát tinh cũng ở cung này. Trên thực tế, lời này chỉ được nêu khi Thiên Phủ đứng một mình hoặc đồng cung Tử Vi, sát tinh trong cung là Địa Không hoặc Địa Kiếp, và không có Kình Dương, Đà La, Hỏa Tinh hay Linh Tinh.",
-      "cautionNote": "Lời này không áp dụng khi Vũ Khúc đồng cung, vì mục Vũ Khúc có lời riêng thuận lợi cho cặp sao, hoặc khi Lộc Tồn có mặt mà không kèm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hay sao Hao, vì Lộc Tồn có lời riêng thuận lợi. Khi Liêm Trinh đồng cung, khi Kình Dương, Đà La hoặc Hỏa Tinh có mặt, hay khi Linh Tinh có mặt mà không kèm Địa Không, Địa Kiếp hoặc sao Hao, B3 tạm gác mô tả lại vì chưa đánh giá được độ sáng mà lời riêng của các sao ấy nhắc tới.",
+      "cautionNote": "Lời này không áp dụng khi Lộc Tồn có mặt mà không kèm Kình, Đà, Hỏa, Linh hay sao Hao, vì Lộc Tồn có lời riêng thuận lợi. Khi Liêm Trinh đồng cung mà không có Kình, Đà, Hỏa, Linh, khi Kình Dương, Đà La hoặc Hỏa Tinh có mặt, hay khi Linh Tinh có mặt mà không kèm Địa Không, Địa Kiếp hoặc sao Hao, B3 tạm gác mô tả lại vì chưa đánh giá được độ sáng mà lời riêng của các sao ấy nhắc tới. Khi Vũ Khúc đồng cung, mục Vũ Khúc có lời thuận lợi riêng cho cặp sao; hai lời được nêu song song.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Vũ Khúc ghi Vũ Khúc, Thiên Phủ ở Nô Bộc thì có nhiều kẻ hầu người hạ. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-thien_phu-no_boc-05",
       "auditFixes": [
         "C2"
@@ -2145,7 +2236,7 @@
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Điền Trạch, mục Thiên Phủ",
       "paragraphs": [
         "Trong mục Thiên Phủ, Toàn Thư dùng lời rất mạnh cho Thiên Phủ đồng cung Tử Vi ở cung Điền Trạch, tại Dần hoặc Thân: đại phú, tức rất giàu có.",
-        "Theo truyền thống, đây là bậc cao nhất trong các lời về của cải ở cung này. Nó là cách sách cổ xếp hạng, không phải con số hay lời hứa hẹn về tài sản của ai."
+        "Đây là một lời mạnh về của cải ở cung này; nó là cách sách cổ xếp hạng hình ảnh, không phải con số hay lời hứa hẹn về tài sản của ai."
       ],
       "conditionNote": "Thiên Phủ đồng cung Tử Vi ở cung Điền Trạch (vị trí Dần hoặc Thân). Không có điều kiện về can năm sinh.",
       "cautionNote": "Hình ảnh này không được áp dụng khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ở cung Điền Trạch.",
@@ -2272,7 +2363,7 @@
       ],
       "conditionNote": "Thiên Phủ đồng cung Liêm Trinh ở cung Phúc Đức (vị trí Thìn hoặc Tuất). Không có điều kiện về can năm sinh.",
       "cautionNote": "Mô tả này không được áp dụng khi một trong sáu sát tinh hoặc sao Hao ở cung Phúc Đức, hay khi trong cung có Hóa Kỵ trên Văn Xương, Văn Khúc hoặc Liêm Trinh.",
-      "conflictNote": "Các nguồn ghi khác nhau: mục Liêm Trinh nói cùng cặp sao ở cung Phúc Đức thì an vui, không lo lắng. Hai lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Liêm Trinh ghi Liêm Trinh, Thiên Phủ ở Phúc Đức thì an vui, không lo. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-thien_phu-phuc_duc-03",
       "auditFixes": []
     },
@@ -2289,8 +2380,8 @@
         "Theo truyền thống, lời này khác với mục Thiên Phủ cho cùng vị trí, nơi tâm trí được mô tả là vẫn bận rộn. Vì hai mục không thống nhất về chuyện lo nghĩ, người đọc nên giữ cả hai cách ghi."
       ],
       "conditionNote": "Thiên Phủ đồng cung Liêm Trinh ở cung Phúc Đức (vị trí Thìn hoặc Tuất). Không có điều kiện về can năm sinh.",
-      "cautionNote": "Lời này không được áp dụng khi có sát tinh hoặc sao Hao trong cung Phúc Đức, hay khi trong cung có Hóa Kỵ trên Văn Xương, Văn Khúc hoặc Liêm Trinh.",
-      "conflictNote": "Các nguồn ghi khác nhau: mục Thiên Phủ nói cùng cặp sao thì thân nhàn mà lòng bận. Hai lời được nêu song song, không chọn bên nào.",
+      "cautionNote": "Mục Thiên Phủ ghi gặp Hóa Kỵ thì ngày tháng lao khổ; vì vậy mô tả này không áp dụng khi Văn Xương, Văn Khúc hoặc Liêm Trinh mang Hóa Kỵ ở cung Phúc Đức. Lời đuôi về sát tinh và sao Hao của mục Thiên Phủ không được dùng để loại trừ mà được nêu song song.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Thiên Phủ ghi Thiên Phủ, Liêm Trinh ở Phúc Đức thì thân nhàn mà lòng bận; mục Thiên Phủ ghi Thiên Phủ ở Phúc Đức gặp sát tinh, sao Hao thì ngày tháng lao khổ. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-thien_phu-phuc_duc-04",
       "auditFixes": []
     },
@@ -2304,7 +2395,7 @@
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Phúc Đức, mục Thiên Phủ",
       "paragraphs": [
         "Mục Thiên Phủ ở cung Phúc Đức của Toàn Thư ghi: Thiên Phủ đồng cung Vũ Khúc thì những năm đầu càng vất vả, từ trung niên về sau mới an vui hưởng phúc.",
-        "Lời này có hai vế: thời gian đầu nhọc nhằn, từ giữa đời về sau mới an. Mục Vũ Khúc ở cung này có lời Vũ Khúc nhập miếu thì an nhiên hưởng phúc, không nói chuyện muộn; hai lời cùng hướng thuận lợi, chỉ khác lúc phúc đến, nên B3 không coi là mâu thuẫn. Đây là hình ảnh truyền thống về nhịp đời, không phải lời nói trước về đời sống của ai."
+        "Lời này có hai vế: những năm đầu càng nhọc nhằn, từ giữa đời về sau mới an. Mục Vũ Khúc ở cung này có lời Vũ Khúc nhập miếu thì an nhiên hưởng phúc, không nói đến giai đoạn vất vả; hai lời khác nhau ở lúc phúc đến, và lời ở đây có thêm giai đoạn vất vả ban đầu, nên B3 không coi là trái nhau. Đây là hình ảnh truyền thống về nhịp đời, không phải lời nói trước về đời sống của ai."
       ],
       "conditionNote": "Thiên Phủ đồng cung Vũ Khúc ở cung Phúc Đức (vị trí Tí hoặc Ngọ). Không có điều kiện về can năm sinh.",
       "cautionNote": "Mục Thiên Phủ ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, sao Hao hoặc Hóa Kỵ thì ngày tháng trôi qua trong lao khổ; vì vậy mô tả này không áp dụng khi các sao ấy ở cung Phúc Đức, kể cả khi Vũ Khúc mang Hóa Kỵ (năm Nhâm).",
@@ -2314,7 +2405,7 @@
     "CSI-v1-thien_phu-phuc_duc-06": {
       "candidateId": "CSI-v1-thien_phu-phuc_duc-06",
       "claimRef": "CLM-CSI-v1-thien_phu-phuc_duc-06",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V1_READY",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
@@ -2324,26 +2415,45 @@
         "Lời này là phần đuôi của đoạn sách, đối lại hình ảnh điềm tĩnh, hưởng phúc khi cung vắng các sao ấy. Đây là hình ảnh truyền thống, không phải lời phán về đời sống của một người cụ thể."
       ],
       "conditionNote": "Thiên Phủ ở cung Phúc Đức, và ít nhất một trong các sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Đại Hao, Tiểu Hao cũng ở cung này. Trên thực tế, lời này chỉ được nêu khi Thiên Phủ đứng một mình, hoặc đồng cung Tử Vi khi có Địa Không hay Địa Kiếp, với Địa Không, Địa Kiếp hoặc sao Hao trong cung và không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh.",
-      "cautionNote": "Lời này không áp dụng khi Liêm Trinh, Thiên Khôi hoặc Thiên Việt cùng ở cung; khi Tử Vi đồng cung mà sao đi kèm chỉ là Hỏa Tinh hay sao Hao; hoặc khi Hữu Bật, Lộc Tồn có mặt mà trong cung không có sát tinh nào, vì các sao ấy có lời riêng thuận lợi. Mô tả được B3 tạm gác lại khi Văn Xương hoặc Tả Phụ có mặt mà không có sát tinh, vì chưa xác định được nhóm sao mà lời riêng của chúng nhắc tới; và khi Vũ Khúc đồng cung, hay khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh có mặt, vì chưa đánh giá được độ sáng. Câu sách còn nhắc Hóa Kỵ, nhưng phần ấy chỉ dùng để loại trừ các mô tả thuận lợi, không dùng làm điều kiện ở đây.",
+      "cautionNote": "Lời này không áp dụng khi Tử Vi đồng cung mà sao đi kèm chỉ là Hỏa Tinh hay sao Hao, khi Thiên Khôi, Thiên Việt có mặt, hoặc khi Hữu Bật, Lộc Tồn có mặt mà trong cung không có sát tinh, vì các sao ấy có lời riêng thuận lợi. Khi Văn Xương hoặc Tả Phụ có mặt mà không có sát tinh, khi Vũ Khúc đồng cung, hay khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh có mặt, B3 tạm gác mô tả lại vì chưa xác định được nhóm sao hay độ sáng mà lời riêng của chúng nhắc tới. Khi Liêm Trinh đồng cung, mục Liêm Trinh có lời thuận lợi riêng cho cặp sao; hai lời được nêu song song. Câu sách còn nhắc Hóa Kỵ, nhưng phần ấy chỉ dùng để loại trừ các mô tả thuận lợi.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Liêm Trinh ghi Liêm Trinh, Thiên Phủ ở Phúc Đức thì an vui, không lo. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": "CSI-v1-thien_phu-phuc_duc-06",
       "auditFixes": [
         "C2"
       ]
     },
+    "CSI-v2-thien_dong-menh-02": {
+      "candidateId": "CSI-v2-thien_dong-menh-02",
+      "claimRef": "CLM-CSI-v2-thien_dong-menh-02",
+      "classification": "CONDITIONAL_CANDIDATE",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_FAVOURABLE",
+      "publicationRestriction": null,
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Đồng",
+      "paragraphs": [
+        "Phần văn xuôi trong mục Thiên Đồng của Toàn Thư ghi: Thiên Đồng gặp Thiên Lương, Tả Phụ, Hữu Bật hội tốt, người sinh năm Bính an Mệnh ở Tị, Hợi hoặc Dậu thì tài quan đều đẹp, phúc không nhỏ.",
+        "Đây là một lời thuận lợi mạnh của sách, xếp hạng theo cách cục, không phải lời hứa hẹn về đời sống của ai."
+      ],
+      "conditionNote": "Thiên Đồng ở cung Mệnh, cung Mệnh tại Tị, Hợi hoặc Dậu; can năm sinh là Bính; và ít nhất hai trong ba sao Thiên Lương, Tả Phụ, Hữu Bật ở tam phương tứ chính của Mệnh.",
+      "cautionNote": "Câu sách không nói cần bao nhiêu sao \"hội\"; theo quy tắc chung của B3, khi chỉ có một sao, B3 tạm gác mô tả lại. Trong phần Thiên Đồng nhập nam mệnh, Toàn Thư có câu phú: Thiên Đồng thủ Mệnh mà rơi vào cung nhàn, lại gặp Hỏa, Linh và sát tinh hợp lại thì càng hung, chỉ hợp đường tu hành. Sách không cho biết vị trí nào là \"cung nhàn\" theo bảng độ sáng, nên với nam mệnh B3 tạm gác mô tả lại; với nữ mệnh câu phú ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
     "CSI-v2-thien_dong-menh-05": {
       "candidateId": "CSI-v2-thien_dong-menh-05",
       "claimRef": "CLM-CSI-v2-thien_dong-menh-05",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V2_NEW",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Đồng",
       "paragraphs": [
         "Phần văn xuôi trong mục Thiên Đồng của Toàn Thư ghi: Thiên Đồng ở cung Mệnh tại Hợi, người sinh năm Canh là hạ cục, tức cách thấp.",
-        "Hạ cục là bậc thấp trong cách xếp hạng của sách. Đây là nhãn truyền thống về cách sao, không phải lời đánh giá một người cụ thể."
+        "Cùng vị trí Hợi, sách xếp các can khác theo hướng thuận lợi: người sinh năm Bính có Thiên Lương, Tả Phụ, Hữu Bật hội tốt thì tài quan đều đẹp, và bảng xếp cách ghi người sinh năm Nhâm, Bính, Mậu thuộc cách tài quan. Hạ cục là bậc thấp trong cách xếp hạng của sách, nhãn truyền thống, không phải lời đánh giá một người cụ thể."
       ],
       "conditionNote": "Thiên Đồng ở cung Mệnh, cung Mệnh tại Hợi (tại đây Thiên Đồng là Chính tinh duy nhất), can năm sinh là Canh.",
       "cautionNote": "Sách không nêu điều kiện làm mất lời này. Cùng đoạn, sách ghi nếu còn gặp thêm Kình, Đà, Hỏa, Linh hay Hóa Kỵ xung hợp thì hình ảnh còn kém hơn nữa.",
+      "conflictNote": "Các nguồn ghi khác nhau: một câu phú trong phần Thiên Đồng nhập nữ mệnh nói Thiên Đồng thủ Mệnh mà Văn Xương, Văn Khúc đến hội thì tài lộc dồi dào. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào. Cùng điều kiện còn có lời khác trục: một câu phú trong phần Thiên Đồng nhập nữ mệnh nói nữ mệnh có Thiên Đồng thủ Mệnh thì thông minh, lanh lợi, tức nói về tính cách. Lời ấy nói về một mặt khác nên không phủ định lời ở đây; hai lời được đọc cạnh nhau.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -2359,32 +2469,174 @@
         "Cũng trong đoạn ấy, Toàn Thư ghi: Thiên Đồng thủ Mệnh tại Hợi, người sinh năm Canh, nếu còn gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hoặc Hóa Kỵ xung hợp, thì cô đơn, phá tướng và có tật ở mắt.",
         "Theo quan niệm truyền thống, đây là những biểu tượng kém thuận lợi về thân thế và diện mạo; chữ \"tật ở mắt\" là hình ảnh của sách, không phải lời chẩn đoán hay dự đoán bệnh của một người."
       ],
-      "conditionNote": "Thiên Đồng ở cung Mệnh tại Hợi, can năm sinh là Canh, và một trong Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung Mệnh, hoặc Thiên Đồng mang Hóa Kỵ.",
-      "cautionNote": "Với năm Canh, các bảng Tứ Hóa ghi khác nhau: phần lớn cho Thiên Đồng Hóa Kỵ, bản Minh (chép bằng AI, chưa đối chiếu ảnh) cho Thiên Đồng Hóa Khoa; vì vậy trường hợp chỉ dựa vào Hóa Kỵ của Thiên Đồng được B3 tạm gác lại. Khi các sát tinh chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại vì phạm vi \"xung hợp\" chưa được xác định.",
+      "conditionNote": "Thiên Đồng ở cung Mệnh tại Hợi, can năm sinh là Canh, và ít nhất hai trong bốn sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở tam phương tứ chính của Mệnh, hoặc Thiên Đồng mang Hóa Kỵ cùng một trong bốn sao ấy.",
+      "cautionNote": "Câu sách không nói cần bao nhiêu sao \"xung hợp\"; theo quy tắc chung của B3, khi chỉ có một sao, B3 tạm gác mô tả lại. Với năm Canh, các bảng Tứ Hóa ghi khác nhau: phần lớn cho Thiên Đồng Hóa Kỵ, bản Minh (chép bằng AI, chưa đối chiếu ảnh) cho Thiên Đồng Hóa Khoa; vì vậy các trường hợp dựa vào Hóa Kỵ của Thiên Đồng được B3 tạm gác lại.",
+      "conflictNote": "Cùng điều kiện còn có lời khác trục: một câu phú trong phần Thiên Đồng nhập nữ mệnh nói nữ mệnh có Thiên Đồng thủ Mệnh thì thông minh, lanh lợi, tức nói về tính cách. Lời ấy nói về một mặt khác nên không phủ định lời ở đây; hai lời được đọc cạnh nhau.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
+    "CSI-v2-thien_dong-menh-10": {
+      "candidateId": "CSI-v2-thien_dong-menh-10",
+      "claimRef": "CLM-CSI-v2-thien_dong-menh-10",
+      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_FAVOURABLE",
+      "publicationRestriction": null,
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Đồng",
+      "paragraphs": [
+        "Bảng xếp cách trong mục Thiên Đồng của Toàn Thư ghi: Thiên Đồng ở cung Mệnh tại Mão hoặc Dậu (sách gọi là bình hòa), người sinh năm Ất, Bính hoặc Tân thuộc cách tài quan.",
+        "Nhãn tài quan là cách sách phân hạng về tiền tài và công danh, không phải dự đoán về thu nhập hay chức vụ của ai."
+      ],
+      "conditionNote": "Thiên Đồng ở cung Mệnh (tại đây đứng một mình), cung Mệnh tại Mão hoặc Dậu; can năm sinh là Ất, Bính hoặc Tân.",
+      "cautionNote": "Trong phần Thiên Đồng nhập nam mệnh, Toàn Thư có câu phú: Thiên Đồng thủ Mệnh mà rơi vào cung nhàn, lại gặp Hỏa, Linh và sát tinh hợp lại thì càng hung, chỉ hợp đường tu hành. Sách không cho biết vị trí nào là \"cung nhàn\" theo bảng độ sáng, nên với nam mệnh B3 tạm gác mô tả lại; với nữ mệnh câu phú ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
+    "CSI-v2-thien_dong-menh-11": {
+      "candidateId": "CSI-v2-thien_dong-menh-11",
+      "claimRef": "CLM-CSI-v2-thien_dong-menh-11",
+      "classification": "SOURCE_DISPUTED",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_FAVOURABLE",
+      "publicationRestriction": null,
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Đồng",
+      "paragraphs": [
+        "Bảng xếp cách trong mục Thiên Đồng của Toàn Thư ghi: Thiên Đồng đồng cung Thiên Lương ở cung Mệnh tại Dần (sách gọi là lợi) hoặc Thân (vượng), người sinh năm Ất, Giáp hoặc Đinh thì phúc dày.",
+        "Đây là nhãn của bảng xếp cách về phúc phần, không phải lời nói trước về đời sống của ai."
+      ],
+      "conditionNote": "Thiên Đồng đồng cung Thiên Lương ở cung Mệnh, cung Mệnh tại Dần hoặc Thân; can năm sinh là Ất, Giáp hoặc Đinh.",
+      "cautionNote": "Trong phần Thiên Đồng nhập nam mệnh, Toàn Thư có câu phú: Thiên Đồng thủ Mệnh mà rơi vào cung nhàn, lại gặp Hỏa, Linh và sát tinh hợp lại thì càng hung, chỉ hợp đường tu hành. Sách không cho biết vị trí nào là \"cung nhàn\" theo bảng độ sáng, nên với nam mệnh B3 tạm gác mô tả lại; với nữ mệnh câu phú ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả.",
+      "conflictNote": "Các nguồn ghi khác nhau: lời chú ở quyển 3 nói cách Cơ Nguyệt Đồng Lương ở Dần, Thân mà gặp hung sát, Không, Kiếp, Hóa Kỵ thì là hạ cách. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
+    "CSI-v2-thien_dong-menh-12": {
+      "candidateId": "CSI-v2-thien_dong-menh-12",
+      "claimRef": "CLM-CSI-v2-thien_dong-menh-12",
+      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_FAVOURABLE",
+      "publicationRestriction": null,
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Đồng",
+      "paragraphs": [
+        "Bảng xếp cách trong mục Thiên Đồng của Toàn Thư ghi: Thiên Đồng ở cung Mệnh tại Tị hoặc Hợi (sách gọi là nhập miếu), người sinh năm Nhâm, Bính hoặc Mậu thuộc cách tài quan, một nhãn thuận lợi của bảng.",
+        "Nhãn tài quan là cách sách phân hạng, không phải dự đoán về thu nhập hay chức vụ của ai. Cùng vị trí Hợi, phần văn xuôi ghi người sinh năm Canh là hạ cục."
+      ],
+      "conditionNote": "Thiên Đồng ở cung Mệnh (tại đây đứng một mình), cung Mệnh tại Tị hoặc Hợi; can năm sinh là Nhâm, Bính hoặc Mậu.",
+      "cautionNote": "Trong phần Thiên Đồng nhập nam mệnh, Toàn Thư có câu phú: Thiên Đồng thủ Mệnh mà rơi vào cung nhàn, lại gặp Hỏa, Linh và sát tinh hợp lại thì càng hung, chỉ hợp đường tu hành. Sách không cho biết vị trí nào là \"cung nhàn\" theo bảng độ sáng, nên với nam mệnh B3 tạm gác mô tả lại; với nữ mệnh câu phú ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
+    "CSI-v2-thien_dong-menh-13": {
+      "candidateId": "CSI-v2-thien_dong-menh-13",
+      "claimRef": "CLM-CSI-v2-thien_dong-menh-13",
+      "classification": "SOURCE_DISPUTED",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_FAVOURABLE",
+      "publicationRestriction": null,
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Đồng",
+      "paragraphs": [
+        "Bảng xếp cách trong mục Thiên Đồng của Toàn Thư ghi: Thiên Đồng ở cung Mệnh tại Thìn hoặc Tuất (sách gọi là bình hòa), người sinh năm Bính hoặc Đinh thì hanh thông, đạt được việc.",
+        "Cùng dòng ấy, người sinh năm Canh, Quý thì phúc không bền lâu, nên can năm sinh làm đổi hướng mô tả. Đây là nhãn của bảng, không phải lời nói trước về đời sống của ai."
+      ],
+      "conditionNote": "Thiên Đồng ở cung Mệnh (tại đây đứng một mình), cung Mệnh tại Thìn hoặc Tuất; can năm sinh là Bính hoặc Đinh.",
+      "cautionNote": "Trong phần Thiên Đồng nhập nam mệnh, Toàn Thư có câu phú: Thiên Đồng thủ Mệnh mà rơi vào cung nhàn, lại gặp Hỏa, Linh và sát tinh hợp lại thì càng hung, chỉ hợp đường tu hành. Sách không cho biết vị trí nào là \"cung nhàn\" theo bảng độ sáng, nên với nam mệnh B3 tạm gác mô tả lại; với nữ mệnh câu phú ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả.",
+      "conflictNote": "Các nguồn ghi khác nhau: một câu ở quyển 3 nói Thiên Đồng ở Tuất là thế phản bối, kém thuận lợi, trừ người sinh năm Đinh. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
     "CSI-v2-thien_dong-menh-14": {
       "candidateId": "CSI-v2-thien_dong-menh-14",
       "claimRef": "CLM-CSI-v2-thien_dong-menh-14",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V2_NEW",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Đồng",
       "paragraphs": [
-        "Bảng xếp cách trong mục Thiên Đồng của Toàn Thư ghi: Thiên Đồng ở cung Mệnh tại Thìn hoặc Tuất (sách gọi là hòa bình), người sinh năm Canh hoặc Quý thì phúc không bền lâu.",
+        "Bảng xếp cách trong mục Thiên Đồng của Toàn Thư ghi: Thiên Đồng ở cung Mệnh tại Thìn hoặc Tuất (sách gọi là bình hòa), người sinh năm Canh hoặc Quý thì phúc không bền lâu.",
         "Cùng dòng ấy, người sinh năm Bính, Đinh được ghi là hanh thông, nên can năm sinh làm đổi hướng mô tả. Đây là nhãn của bảng xếp cách, không phải lời nói trước về đời sống của ai."
       ],
       "conditionNote": "Thiên Đồng ở cung Mệnh (tại đây đứng một mình), cung Mệnh tại Thìn hoặc Tuất, can năm sinh là Canh hoặc Quý.",
       "cautionNote": "Sách không nêu điều kiện làm mất lời này. Quyển 3 có một câu riêng gọi vị trí Tuất là thế phản bối, cùng hướng kém thuận lợi.",
+      "conflictNote": "Các nguồn ghi khác nhau: một câu phú trong phần Thiên Đồng nhập nữ mệnh nói Thiên Đồng thủ Mệnh mà Văn Xương, Văn Khúc đến hội thì tài lộc dồi dào. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào. Cùng điều kiện còn có lời khác trục: một câu phú trong phần Thiên Đồng nhập nữ mệnh nói nữ mệnh có Thiên Đồng thủ Mệnh thì thông minh, lanh lợi, tức nói về tính cách. Lời ấy nói về một mặt khác nên không phủ định lời ở đây; hai lời được đọc cạnh nhau.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
+    "CSI-v2-thien_dong-menh-15": {
+      "candidateId": "CSI-v2-thien_dong-menh-15",
+      "claimRef": "CLM-CSI-v2-thien_dong-menh-15",
+      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_FAVOURABLE",
+      "publicationRestriction": null,
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Đồng",
+      "paragraphs": [
+        "Bảng xếp cách trong mục Thiên Đồng của Toàn Thư ghi: Thiên Đồng đồng cung Cự Môn ở cung Mệnh tại Sửu hoặc Mùi (sách gọi là bất đắc địa), người sinh năm Ất, Nhâm, Giáp, Tân hoặc Canh thuộc cách tài quan.",
+        "Sách ghi vị trí này là bất đắc địa nhưng vẫn xếp các can ấy vào cách tài quan; nhãn này là cách sách phân hạng, không phải dự đoán."
+      ],
+      "conditionNote": "Thiên Đồng đồng cung Cự Môn ở cung Mệnh, cung Mệnh tại Sửu hoặc Mùi; can năm sinh là Ất, Nhâm, Giáp, Tân hoặc Canh.",
+      "cautionNote": "Trong phần Thiên Đồng nhập nam mệnh, Toàn Thư có câu phú: Thiên Đồng thủ Mệnh mà rơi vào cung nhàn, lại gặp Hỏa, Linh và sát tinh hợp lại thì càng hung, chỉ hợp đường tu hành. Sách không cho biết vị trí nào là \"cung nhàn\" theo bảng độ sáng, nên với nam mệnh B3 tạm gác mô tả lại; với nữ mệnh câu phú ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
+    "CSI-v2-thien_dong-menh-22": {
+      "candidateId": "CSI-v2-thien_dong-menh-22",
+      "claimRef": "CLM-CSI-v2-thien_dong-menh-22",
+      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_FAVOURABLE",
+      "publicationRestriction": null,
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Đồng",
+      "paragraphs": [
+        "Một câu phú trong phần Thiên Đồng nhập nữ mệnh của Toàn Thư nói: nữ mệnh có Thiên Đồng thủ Mệnh thì tính tình thông minh, lanh lợi.",
+        "Đây là lời bình truyền thống về tính cách, không phải lời nhận xét về một người cụ thể."
+      ],
+      "conditionNote": "Nữ mệnh; Thiên Đồng ở cung Mệnh.",
+      "cautionNote": "Câu phú không nêu điều kiện làm mất lời này. Một câu phú khác cùng phần nói về Thiên Đồng đồng cung Thái Âm theo hướng khác (về phẩm hạnh); câu ấy nói một mặt khác, không dùng để loại trừ lời về sự thông minh.",
+      "conflictNote": "Cùng điều kiện còn có lời khác trục: phần văn xuôi mục Thiên Đồng ghi Thiên Đồng tại Hợi với người sinh năm Canh là hạ cục; phần văn xuôi mục Thiên Đồng ghi Thiên Đồng tại Hợi, người sinh năm Canh, gặp sát tinh hay Hóa Kỵ xung hợp thì cô đơn, phá tướng; bảng xếp cách trong mục Thiên Đồng ghi Thiên Đồng tại Thìn, Tuất với người sinh năm Canh, Quý thì phúc không bền; một câu phú trong phần Thiên Đồng nhập nữ mệnh nói nữ mệnh có Thiên Đồng đồng cung Thái Âm thì rốt cuộc không đẹp, tức nói về phẩm hạnh và thân phận; một câu ở quyển 3 nói Thiên Đồng ở Tuất là thế phản bối, kém thuận lợi, trừ người sinh năm Đinh; lời chú ở quyển 3 nói cách Cơ Nguyệt Đồng Lương ở Dần, Thân mà gặp hung sát, Không, Kiếp, Hóa Kỵ thì là hạ cách. Những lời ấy nói về một mặt khác nên không phủ định lời ở đây; các lời được đọc cạnh nhau. Quyển 2 có lời văn xuôi về Thiên Đồng thủ Mệnh tại Hợi, người sinh năm Canh, gặp Kình, Đà, Hỏa, Linh hay Hóa Kỵ xung hợp thì cô đơn, phá tướng; câu phú nữ mệnh ở đây không nêu điều kiện ấy. B3 không đưa lời văn xuôi ấy vào câu phú; hai lời được đọc cạnh nhau, không chọn bên nào.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
+    "CSI-v2-thien_dong-menh-23": {
+      "candidateId": "CSI-v2-thien_dong-menh-23",
+      "claimRef": "CLM-CSI-v2-thien_dong-menh-23",
+      "classification": "POLICY_RESTRICTED_FROM_PUBLICATION",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_UNFAVOURABLE",
+      "publicationRestriction": "KIN",
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Đồng",
+      "paragraphs": [
+        "Một câu phú trong phần Thiên Đồng nhập nữ mệnh của Toàn Thư nói: nữ mệnh có Thiên Đồng đồng cung Thái Âm thì dung mạo lẳng lơ, đa tình; cơm áo tuy đủ nhưng rốt cuộc không đẹp, làm vợ lẽ, nàng hầu.",
+        "Sách cổ dùng những chữ nặng về phẩm hạnh và thân phận theo quan niệm xã hội xưa; chúng được giữ như lời bình truyền thống của câu phú, không phải lời phán xét hay lời nói trước về một người cụ thể."
+      ],
+      "conditionNote": "Nữ mệnh; Thiên Đồng đồng cung Thái Âm ở cung Mệnh (vị trí Tí hoặc Ngọ).",
+      "cautionNote": "Câu phú không nêu điều kiện làm mất lời này.",
+      "conflictNote": "Cùng điều kiện còn có lời khác trục: một câu phú trong phần Thiên Đồng nhập nữ mệnh nói nữ mệnh có Thiên Đồng thủ Mệnh thì thông minh, lanh lợi, tức nói về tính cách. Lời ấy nói về một mặt khác nên không phủ định lời ở đây; hai lời được đọc cạnh nhau.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
+    "CSI-v2-thien_dong-menh-24": {
+      "candidateId": "CSI-v2-thien_dong-menh-24",
+      "claimRef": "CLM-CSI-v2-thien_dong-menh-24",
+      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_FAVOURABLE",
+      "publicationRestriction": null,
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Lương",
+      "paragraphs": [
+        "Bảng xếp cách trong mục Thiên Lương của Toàn Thư ghi: Thiên Lương đồng cung Thiên Đồng ở cung Mệnh tại Dần (sách gọi là nhập miếu), người sinh năm Đinh, Kỷ, Giáp hoặc Canh thuộc cách tài quan.",
+        "Cùng dòng ấy ghi vị trí Thân là hãm; B3 chỉ đọc nhãn can năm cho vị trí Dần. Đây là cách sách phân hạng, không phải dự đoán."
+      ],
+      "conditionNote": "Thiên Đồng đồng cung Thiên Lương ở cung Mệnh, cung Mệnh tại Dần; can năm sinh là Đinh, Kỷ, Giáp hoặc Canh.",
+      "cautionNote": "Trong phần Thiên Đồng nhập nam mệnh, Toàn Thư có câu phú: Thiên Đồng thủ Mệnh mà rơi vào cung nhàn, lại gặp Hỏa, Linh và sát tinh hợp lại thì càng hung, chỉ hợp đường tu hành. Sách không cho biết vị trí nào là \"cung nhàn\" theo bảng độ sáng, nên với nam mệnh B3 tạm gác mô tả lại; với nữ mệnh câu phú ấy không áp dụng. Khi chưa rõ lá số là nam mệnh hay nữ mệnh, B3 cũng tạm gác lại ở những trường hợp mà giới tính quyết định kết quả.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
     "CSI-v2-thien_dong-menh-28": {
       "candidateId": "CSI-v2-thien_dong-menh-28",
       "claimRef": "CLM-CSI-v2-thien_dong-menh-28",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V2_NEW",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
@@ -2394,7 +2646,8 @@
         "Cùng câu ấy ghi người sinh năm Đinh gặp cách này thì trái lại thành tốt, nên lời ở đây chỉ dành cho các can năm khác. Đây là nhãn truyền thống về vị trí sao, không phải lời nói trước về một người."
       ],
       "conditionNote": "Thiên Đồng ở cung Mệnh tại Tuất; can năm sinh không phải Đinh.",
-      "cautionNote": "Lời này thuộc quyển 3, một bản chép chưa được đăng ký ấn bản. Bảng xếp cách của quyển 2 ghi Thìn, Tuất ở mức hòa bình, với Bính, Đinh hanh thông và Canh, Quý phúc không bền; với người sinh năm Bính, hai bản đọc theo hai hướng khác nhau và được ghi song song.",
+      "cautionNote": "Lời này thuộc quyển 3, một bản chép chưa được đăng ký ấn bản. Cùng câu ấy ghi người sinh năm Đinh là ngoại lệ, nên mô tả không áp dụng khi can năm sinh là Đinh.",
+      "conflictNote": "Các nguồn ghi khác nhau: bảng xếp cách trong mục Thiên Đồng ghi Thiên Đồng tại Thìn, Tuất với người sinh năm Bính, Đinh thì hanh thông; một câu phú trong phần Thiên Đồng nhập nữ mệnh nói Thiên Đồng thủ Mệnh mà Văn Xương, Văn Khúc đến hội thì tài lộc dồi dào. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào. Cùng điều kiện còn có lời khác trục: một câu phú trong phần Thiên Đồng nhập nữ mệnh nói nữ mệnh có Thiên Đồng thủ Mệnh thì thông minh, lanh lợi, tức nói về tính cách. Lời ấy nói về một mặt khác nên không phủ định lời ở đây; hai lời được đọc cạnh nhau.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -2419,17 +2672,36 @@
     "CSI-v2-thien_dong-menh-32": {
       "candidateId": "CSI-v2-thien_dong-menh-32",
       "claimRef": "CLM-CSI-v2-thien_dong-menh-32",
-      "classification": "CONDITIONAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V2_NEW",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
-      "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 3 (bản chép iztro, dòng Thanh; chưa đăng ký ấn bản), câu phú và lời chú về thien_co",
+      "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 3 (bản chép iztro, dòng Thanh; chưa đăng ký ấn bản), câu phú và lời chú về Thiên Cơ",
       "paragraphs": [
         "Quyển 3 của Toàn Thư có câu phú: Cơ, Nguyệt, Đồng, Lương thì làm lại viên, tức người làm chức việc nhỏ. Lời chú đi kèm nói chỉ luận khi Mệnh ở Dần, Thân; có cát tinh thì không luận theo cách này; không cát không sát là người bình thường; gặp hung sát, Địa Không, Địa Kiếp hay Hóa Kỵ thì là hạ cách.",
         "Mô tả ở đây chỉ lấy vế cuối: khi Thiên Đồng, Thiên Lương đồng cung ở Mệnh tại Dần hoặc Thân (cách Cơ Nguyệt Đồng Lương khi ấy đủ ở tam phương) mà gặp sát tinh, Địa Không, Địa Kiếp hoặc Hóa Kỵ, sách xếp vào hạ cách, tức bậc thấp."
       ],
-      "conditionNote": "Thiên Đồng đồng cung Thiên Lương ở cung Mệnh tại Dần hoặc Thân, và một trong Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp ở cung Mệnh, hoặc Hóa Kỵ trên một sao ở cung Mệnh.",
-      "cautionNote": "Chữ \"hung sát\" của lời chú không có danh sách rõ; B3 đọc là sáu sát tinh. Khi Hóa Kỵ thuộc ô Tứ Hóa mà các trường phái ghi khác nhau, hoặc khi phạm vi của cách chưa xác định, B3 tạm gác mô tả lại. Lời này thuộc quyển 3, bản chép chưa đăng ký ấn bản.",
+      "conditionNote": "Thiên Đồng đồng cung Thiên Lương ở cung Mệnh tại Dần hoặc Thân, và một trong Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp ở cung Mệnh, hoặc Hóa Kỵ trên Thiên Đồng, Văn Xương hay Văn Khúc ở cung Mệnh.",
+      "cautionNote": "Chữ \"hung sát\" của lời chú không có danh sách rõ; B3 đọc là sáu sát tinh. Khi các sao ấy, hoặc Hóa Kỵ trên Thiên Cơ, Thái Âm, Văn Xương, Văn Khúc, chỉ ở tam phương tứ chính mà không ở cung Mệnh, B3 tạm gác mô tả lại như nhau, vì phạm vi của cách chưa được xác định. Lời chú cũng nói \"có cát tinh thì không luận\"; vì nhóm cát tinh chưa được xác định, khi Tả Phụ, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt hoặc Lộc Tồn ở tam phương tứ chính, B3 cũng tạm gác lại. Khi Hóa Kỵ thuộc ô Tứ Hóa mà các trường phái ghi khác nhau, B3 tạm gác lại. Lời này thuộc quyển 3, bản chép chưa đăng ký ấn bản.",
+      "conflictNote": "Các nguồn ghi khác nhau: bảng xếp cách trong mục Thiên Đồng ghi Thiên Đồng, Thiên Lương tại Dần, Thân với người sinh năm Ất, Giáp, Đinh thì phúc dày. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào. Cùng điều kiện còn có lời khác trục: một câu phú trong phần Thiên Đồng nhập nữ mệnh nói nữ mệnh có Thiên Đồng thủ Mệnh thì thông minh, lanh lợi, tức nói về tính cách. Lời ấy nói về một mặt khác nên không phủ định lời ở đây; hai lời được đọc cạnh nhau.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
+    "CSI-v2-thien_dong-menh-33": {
+      "candidateId": "CSI-v2-thien_dong-menh-33",
+      "claimRef": "CLM-CSI-v2-thien_dong-menh-33",
+      "classification": "SOURCE_DISPUTED",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_FAVOURABLE",
+      "publicationRestriction": null,
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Mệnh, mục Thiên Đồng",
+      "paragraphs": [
+        "Cùng câu phú trong phần Thiên Đồng nhập nữ mệnh, vế sau nói: nếu Văn Xương, Văn Khúc lại đến hội, thì tài lộc dồi dào như tự trời ban.",
+        "Đây là hình ảnh thuận lợi của sách về của cải, không phải lời hứa hẹn về thu nhập của ai."
+      ],
+      "conditionNote": "Nữ mệnh; Thiên Đồng ở cung Mệnh, và Văn Xương cùng Văn Khúc ở cung Mệnh hoặc tam phương tứ chính.",
+      "cautionNote": "Câu phú không nói phạm vi \"đến hội\"; khi chỉ có một trong hai sao, B3 tạm gác mô tả lại. Câu phú tiếp theo cùng phần nói nữ mệnh có Thiên Đồng đồng cung Thái Âm thì cơm áo tuy đủ nhưng rốt cuộc không đẹp; vì vậy mô tả này không áp dụng khi Thiên Đồng đồng cung Thái Âm ở cung Mệnh.",
+      "conflictNote": "Các nguồn ghi khác nhau: phần văn xuôi mục Thiên Đồng ghi Thiên Đồng tại Hợi với người sinh năm Canh là hạ cục; bảng xếp cách trong mục Thiên Đồng ghi Thiên Đồng tại Thìn, Tuất với người sinh năm Canh, Quý thì phúc không bền; một câu ở quyển 3 nói Thiên Đồng ở Tuất là thế phản bối, kém thuận lợi, trừ người sinh năm Đinh. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào. Quyển 2 có lời văn xuôi về Thiên Đồng thủ Mệnh tại Hợi, người sinh năm Canh, gặp Kình, Đà, Hỏa, Linh hay Hóa Kỵ xung hợp thì cô đơn, phá tướng; câu phú nữ mệnh ở đây không nêu điều kiện ấy. B3 không đưa lời văn xuôi ấy vào câu phú; hai lời được đọc cạnh nhau, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -2476,10 +2748,10 @@
       "publicationRestriction": "KIN",
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Phu Thê, mục Thiên Đồng",
       "paragraphs": [
-        "Mục Thiên Đồng ở cung Phu Thê của Toàn Thư ghi: Thiên Đồng đồng cung Thái Âm thì có người nội trợ giỏi, dung mạo đẹp.",
-        "Sách viết theo lối người vợ lo việc nội trợ. Sách viết theo lối hôn nhân thời xưa; đây là hình ảnh truyền thống, không phải lời dự đoán hay lời khuyên về hôn nhân của ai."
+        "Mục Thiên Đồng ở cung Phu Thê của Toàn Thư ghi: Thiên Đồng đồng cung Thái Âm thì có người vợ giỏi việc nội trợ, dung mạo đẹp.",
+        "Lời này nói về người vợ, nên chỉ xét cho nam mệnh. Sách viết theo lối hôn nhân thời xưa; đây là hình ảnh truyền thống, không phải lời dự đoán hay lời khuyên về hôn nhân của ai."
       ],
-      "conditionNote": "Thiên Đồng đồng cung Thái Âm ở cung Phu Thê (vị trí Tí hoặc Ngọ).",
+      "conditionNote": "Nam mệnh; Thiên Đồng đồng cung Thái Âm ở cung Phu Thê (vị trí Tí hoặc Ngọ).",
       "cautionNote": "Mục Thiên Đồng ghi gặp bốn sát tinh thì kém hòa, sinh ly; mục Thái Âm ghi gặp sát tinh, Không, Kiếp, Hao hoặc Kỵ thì sinh ly. Vì vậy mô tả này không áp dụng khi các sao ấy ở cung Phu Thê. Khi Văn Xương hoặc Lộc Tồn có mặt, B3 tạm gác mô tả lại (lời riêng gắn với độ hãm hoặc với Tuần, Triệt).",
       "v1EditorialRef": null,
       "auditFixes": []
@@ -2511,10 +2783,10 @@
       "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Phu Thê, mục Cự Môn",
       "paragraphs": [
         "Mục Cự Môn ở cung Phu Thê của Toàn Thư ghi: Cự Môn đồng cung Thiên Đồng thì có người vợ thông minh, vợ chồng sánh đôi xứng hợp.",
-        "Lời mở đầu của mục Cự Môn (nên lấy người lớn tuổi, chắc có khắc, kém hòa) chỉ nói về Cự Môn đứng một mình. Sách viết theo lối hôn nhân thời xưa; đây là hình ảnh truyền thống, không phải lời dự đoán hay lời khuyên về hôn nhân của ai."
+        "Lời này nói về người vợ, nên chỉ xét cho nam mệnh; theo cách B3 phân phạm vi, lời mở đầu của mục Cự Môn (nên lấy người lớn tuổi, chắc có khắc, kém hòa) chỉ được dùng cho Cự Môn đứng một mình. Sách viết theo lối hôn nhân thời xưa; đây là hình ảnh truyền thống, không phải lời dự đoán hay lời khuyên về hôn nhân của ai."
       ],
-      "conditionNote": "Thiên Đồng đồng cung Cự Môn ở cung Phu Thê (vị trí Sửu hoặc Mùi).",
-      "cautionNote": "Mục Cự Môn ghi gặp Kình, Đà, Hỏa, Linh, Không, Kiếp thì chắc có khắc, hai lần lấy vợ hoặc sinh ly; mục Thiên Đồng ghi cặp này gặp bốn sát tinh cũng khắc. Vì vậy mô tả này không áp dụng khi các sao ấy ở cung Phu Thê, hoặc khi Văn Khúc đi cùng Hóa Kỵ. Khi Văn Xương hoặc Lộc Tồn có mặt, B3 tạm gác mô tả lại.",
+      "conditionNote": "Nam mệnh; Thiên Đồng đồng cung Cự Môn ở cung Phu Thê (vị trí Sửu hoặc Mùi).",
+      "cautionNote": "Mục Cự Môn ghi gặp Kình, Đà, Hỏa, Linh, Không, Kiếp thì chắc có khắc, hai lần lấy vợ hoặc sinh ly; vì vậy mô tả này không áp dụng khi các sao ấy ở cung Phu Thê, hoặc khi Văn Khúc đi cùng Hóa Kỵ. Khi Văn Xương hoặc Lộc Tồn có mặt, B3 tạm gác mô tả lại.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -2548,7 +2820,7 @@
         "Sách nhấn hai ý: của cải do tự lập, và đến muộn chứ không sớm. Đây là hình ảnh truyền thống, không phải lời dự báo về thu nhập."
       ],
       "conditionNote": "Thiên Đồng là Chính tinh duy nhất ở cung Tài Bạch (Mão, Dậu, Thìn, Tuất, Tị hoặc Hợi). Không có điều kiện về can năm sinh.",
-      "cautionNote": "Mục Thiên Đồng ghi gặp bốn sát tinh, Địa Không, Địa Kiếp thì là người theo nghề cửu lưu mà làm ra tiền, dựng nên nhà; vì vậy mô tả này không áp dụng khi các sao ấy ở cung Tài Bạch. Mô tả cũng không áp dụng khi Văn Xương có mặt, hoặc Lộc Tồn có mặt mà không kèm Hao, Kỵ (lời riêng của các sao ấy là giàu có ngay, không muộn), hay khi Văn Khúc đi cùng Hóa Kỵ. Khi Văn Khúc có mặt mà không kèm Kỵ, B3 tạm gác mô tả lại vì lời riêng gắn với độ sáng hoặc nhóm cát tinh chưa xác định.",
+      "cautionNote": "Mục Thiên Đồng ghi gặp bốn sát tinh, Địa Không, Địa Kiếp thì là người theo nghề cửu lưu mà làm ra tiền, dựng nên nhà; vì vậy mô tả này không áp dụng khi các sao ấy ở cung Tài Bạch. Mô tả cũng không áp dụng khi Văn Khúc đi cùng Hóa Kỵ, hay khi Tả Phụ, Hữu Bật đi cùng sao Hao hoặc Hóa Kỵ. Văn Xương và Lộc Tồn có lời riêng là giàu có không cần muộn; hai lời khác nhau ở lúc của đến, nên B3 không coi là trái nhau và không dùng chúng để loại trừ.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -2566,7 +2838,7 @@
       ],
       "conditionNote": "Thiên Đồng đồng cung Cự Môn ở cung Tài Bạch (vị trí Sửu hoặc Mùi).",
       "cautionNote": "Lời này không áp dụng khi Văn Xương, Lộc Tồn hoặc Tả Phụ, Hữu Bật (không kèm sát tinh, Hao, Kỵ) có mặt, khi Kình Dương ở Sửu, Mùi, hoặc khi Đà La có mặt mà không kèm Không, Kiếp, vì các sao ấy có lời riêng theo hướng khác. Khi Hỏa Tinh hoặc Văn Khúc có mặt, B3 tạm gác mô tả lại vì lời riêng gắn với nhóm cát tinh hay độ sáng chưa xác định.",
-      "conflictNote": "Các nguồn ghi khác nhau: mục Cự Môn nói Cự Môn đồng cung Thiên Đồng ở Tài Bạch thì tay trắng dựng nên gia nghiệp, người theo nghề cửu lưu thì tốt. Hai lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Cự Môn ghi Cự Môn, Thiên Đồng ở Tài Bạch thì tay trắng dựng nên gia nghiệp, người nghề cửu lưu thì tốt. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -2584,7 +2856,7 @@
       ],
       "conditionNote": "Thiên Đồng đồng cung Cự Môn ở cung Tài Bạch (vị trí Sửu hoặc Mùi).",
       "cautionNote": "Mục Cự Môn ghi gặp Kình, Đà, Hỏa, Linh, Không, Kiếp thì phá tài nhiều đường; vì vậy mô tả này không áp dụng khi các sao ấy ở cung Tài Bạch. Mô tả cũng không áp dụng khi Văn Khúc đi cùng Hóa Kỵ, hay khi Tả Phụ, Hữu Bật, Lộc Tồn đi cùng Hao hoặc Kỵ. Với năm Canh, Hóa Kỵ của một số sao được các bảng ghi khác nhau, nên một số trường hợp được B3 tạm gác lại.",
-      "conflictNote": "Các nguồn ghi khác nhau: mục Thiên Đồng nói Thiên Đồng đồng cung Cự Môn ở Tài Bạch thì tài khí lúc tiến lúc lui. Hai lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Thiên Đồng ghi Thiên Đồng, Cự Môn ở Tài Bạch thì tài khí lúc tiến lúc lui. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -2642,7 +2914,7 @@
     "CSI-v2-thien_dong-thien_di-05": {
       "candidateId": "CSI-v2-thien_dong-thien_di-05",
       "claimRef": "CLM-CSI-v2-thien_dong-thien_di-05",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V2_NEW",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
@@ -2652,14 +2924,15 @@
         "Đây là hình ảnh của sách về việc ở ngoài khó thành điều mình muốn, không phải lời cảnh báo về một chuyến đi cụ thể."
       ],
       "conditionNote": "Thiên Đồng ở cung Thiên Di, và ít nhất một trong sáu sát tinh cũng ở cung này.",
-      "cautionNote": "Lời này không áp dụng khi Thiên Lương đồng cung (mục Thiên Lương ghi cặp này phúc hậu, không kèm lời đuôi), khi Tả Phụ có mặt mà không kèm bốn sát tinh, hoặc khi Lộc Tồn có mặt. Khi Thái Âm đồng cung (lời riêng gắn với độ sáng), hoặc khi Kình, Đà, Hỏa, Linh có mặt (lời riêng gắn với độ sáng hay nhóm cát tinh), B3 tạm gác mô tả lại.",
+      "cautionNote": "Lời này không áp dụng khi Văn Khúc hoặc Tả Phụ có mặt mà không kèm Kình, Đà, Hỏa, Linh, hoặc khi Lộc Tồn có mặt, vì các sao ấy có lời riêng thuận lợi. Khi Thái Âm đồng cung (lời riêng gắn với độ sáng), khi Kình Dương có mặt, hoặc khi Đà La, Hỏa Tinh, Linh Tinh đứng riêng lẻ (lời riêng gắn với độ sáng hay nhóm cát tinh), B3 tạm gác mô tả lại. Khi Thiên Lương đồng cung, mục Thiên Lương có lời thuận lợi riêng cho cặp sao; hai lời được nêu song song.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Thiên Lương ghi Thiên Lương, Thiên Đồng ở Thiên Di thì phúc hậu. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
     "CSI-v2-thien_dong-thien_di-07": {
       "candidateId": "CSI-v2-thien_dong-thien_di-07",
       "claimRef": "CLM-CSI-v2-thien_dong-thien_di-07",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V2_NEW",
       "polarity": "TRADITIONAL_FAVOURABLE",
       "publicationRestriction": null,
@@ -2669,7 +2942,8 @@
         "Mục Thiên Đồng cũng ghi cặp sao này được quý nhân yêu mến. Đây là hình ảnh thuận lợi của sách, không phải dự đoán."
       ],
       "conditionNote": "Thiên Đồng đồng cung Thiên Lương ở cung Thiên Di (vị trí Dần hoặc Thân).",
-      "cautionNote": "Mục Thiên Đồng ghi gặp Kình, Đà, Hỏa, Linh, Không, Kiếp thì ở ngoài ít được toại chí; vì vậy mô tả này không áp dụng khi các sao ấy ở cung Thiên Di.",
+      "cautionNote": "Mô tả không áp dụng khi Văn Xương hoặc Hữu Bật đi kèm sát tinh; khi Văn Khúc hoặc Tả Phụ đi kèm Kình, Đà, Hỏa, Linh; khi Lộc Tồn đi kèm Hỏa, Linh, Địa Không hoặc Địa Kiếp; hoặc khi Hỏa Tinh, Linh Tinh đi cùng một sát tinh khác. Khi Kình Dương có mặt, khi Đà La đi cùng một sát tinh khác, hoặc khi Lộc Tồn gặp các sát tinh ấy chỉ ở tam phương tứ chính, B3 tạm gác mô tả lại. Lời đuôi của mục Thiên Đồng (gặp sát tinh thì ở ngoài ít toại chí) không được dùng để loại trừ cặp sao này mà được nêu song song.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Thiên Đồng ở cung Thiên Di ghi gặp sát tinh thì ra ngoài ít được toại chí. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -2710,7 +2984,7 @@
     "CSI-v2-thien_dong-no_boc-05": {
       "candidateId": "CSI-v2-thien_dong-no_boc-05",
       "claimRef": "CLM-CSI-v2-thien_dong-no_boc-05",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V2_NEW",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
@@ -2720,14 +2994,15 @@
         "Đây là hình ảnh quan hệ chủ tớ của xã hội xưa trong sách, không phải lời nói trước về những người cụ thể."
       ],
       "conditionNote": "Thiên Đồng ở cung Nô Bộc, và ít nhất một trong Kình Dương, Đà La, Hỏa Tinh, Linh Tinh cũng ở cung này.",
-      "cautionNote": "Lời này không áp dụng khi Thiên Lương hoặc Cự Môn đồng cung, vì mục các sao ấy có lời riêng thuận lợi cho cặp với Thiên Đồng. Khi Kình Dương hoặc Linh Tinh có mặt, B3 tạm gác mô tả lại vì lời riêng của các sao ấy gắn với độ miếu.",
+      "cautionNote": "Khi Kình Dương, Đà La hoặc Hỏa Tinh có mặt, hay Linh Tinh có mặt mà không kèm Địa Không, Địa Kiếp hoặc sao Hao, B3 tạm gác mô tả lại vì lời riêng của các sao ấy gắn với độ miếu. Khi Cự Môn hoặc Thiên Lương đồng cung, mục các sao ấy có lời thuận lợi riêng cho cặp với Thiên Đồng; hai lời được nêu song song.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Cự Môn ghi Cự Môn, Thiên Đồng ở Nô Bộc thì cuối đời mới có người giúp việc; mục Thiên Lương ghi Thiên Lương, Thiên Đồng ở Nô Bộc thì có kẻ tớ giữ gìn nhà chủ. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
     "CSI-v2-thien_dong-no_boc-06": {
       "candidateId": "CSI-v2-thien_dong-no_boc-06",
       "claimRef": "CLM-CSI-v2-thien_dong-no_boc-06",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V2_NEW",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
@@ -2737,14 +3012,15 @@
         "Đây là hình ảnh quan hệ chủ tớ của xã hội xưa trong sách, không phải lời nói trước về những người cụ thể."
       ],
       "conditionNote": "Thiên Đồng ở cung Nô Bộc, và Địa Không hoặc Địa Kiếp cũng ở cung này.",
-      "cautionNote": "Lời này không áp dụng khi Thiên Lương hoặc Cự Môn đồng cung (lời riêng thuận lợi cho cặp), hoặc khi Lộc Tồn có mặt mà không kèm sát tinh, Hao, Kỵ. Khi Đà La có mặt, B3 tạm gác mô tả lại vì lời riêng của sao ấy gắn với độ miếu.",
+      "cautionNote": "Lời này không áp dụng khi Lộc Tồn có mặt mà không kèm Kình, Đà, Hỏa, Linh hay sao Hao, vì Lộc Tồn có lời riêng thuận lợi. Khi Kình Dương, Đà La hoặc Hỏa Tinh có mặt, B3 tạm gác mô tả lại vì lời riêng gắn với độ miếu. Khi Cự Môn hoặc Thiên Lương đồng cung, mục các sao ấy có lời thuận lợi riêng cho cặp; hai lời được nêu song song.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Cự Môn ghi Cự Môn, Thiên Đồng ở Nô Bộc thì cuối đời mới có người giúp việc; mục Thiên Lương ghi Thiên Lương, Thiên Đồng ở Nô Bộc thì có kẻ tớ giữ gìn nhà chủ. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
     "CSI-v2-thien_dong-no_boc-09": {
       "candidateId": "CSI-v2-thien_dong-no_boc-09",
       "claimRef": "CLM-CSI-v2-thien_dong-no_boc-09",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V2_NEW",
       "polarity": "TRADITIONAL_FAVOURABLE",
       "publicationRestriction": null,
@@ -2754,14 +3030,15 @@
         "Lời mở đầu của mục Cự Môn (miếu thì lúc đầu không đắc lực, sinh thị phi) chỉ nói về Cự Môn đứng một mình. Đây là hình ảnh quan hệ chủ tớ của xã hội xưa trong sách, không phải lời nói trước về những người cụ thể."
       ],
       "conditionNote": "Thiên Đồng đồng cung Cự Môn ở cung Nô Bộc (vị trí Sửu hoặc Mùi).",
-      "cautionNote": "Mục Thiên Đồng ghi gặp Kình, Đà, Hỏa, Linh thì có kẻ phản chủ, gặp Không, Kiếp thì oán chủ bỏ đi; vì vậy mô tả này không áp dụng khi các sao ấy ở cung Nô Bộc. Mô tả cũng không áp dụng khi Lộc Tồn có mặt (sách ghi nhiều kẻ giúp việc ngay, không muộn), hoặc khi Hữu Bật đi cùng Hóa Kỵ. Khi Văn Khúc có mặt, B3 tạm gác mô tả lại.",
+      "cautionNote": "Mô tả không áp dụng khi Kình Dương hoặc Đà La có mặt, khi Văn Xương, Văn Khúc, Tả Phụ, Hữu Bật hoặc Lộc Tồn đi cùng sát tinh, hay khi Tả Phụ, Hữu Bật đi cùng sao Hao hoặc Hóa Kỵ, theo lời riêng của các sao ấy. Lời đuôi của mục Thiên Đồng (gặp sát tinh thì kẻ tớ phản chủ hay bỏ đi) không được dùng để loại trừ cặp sao này mà được nêu song song. Lộc Tồn có lời riêng là nhiều kẻ giúp việc ngay; hai lời khác nhau ở lúc người đến, nên B3 không coi là trái nhau.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Thiên Đồng ở cung Nô Bộc ghi gặp Kình, Đà, Hỏa, Linh thì có kẻ tớ phản chủ; mục Thiên Đồng ở cung Nô Bộc ghi gặp Địa Không, Địa Kiếp thì kẻ tớ oán chủ mà bỏ đi. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
     "CSI-v2-thien_dong-no_boc-10": {
       "candidateId": "CSI-v2-thien_dong-no_boc-10",
       "claimRef": "CLM-CSI-v2-thien_dong-no_boc-10",
-      "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V2_NEW",
       "polarity": "TRADITIONAL_FAVOURABLE",
       "publicationRestriction": null,
@@ -2771,7 +3048,8 @@
         "Đây là hình ảnh quan hệ chủ tớ của xã hội xưa trong sách, không phải lời nói trước về những người cụ thể."
       ],
       "conditionNote": "Thiên Đồng đồng cung Thiên Lương ở cung Nô Bộc (vị trí Dần hoặc Thân).",
-      "cautionNote": "Mục Thiên Đồng ghi gặp Kình, Đà, Hỏa, Linh thì có kẻ phản chủ, gặp Không, Kiếp thì oán chủ bỏ đi; vì vậy mô tả này không áp dụng khi các sao ấy ở cung Nô Bộc, hoặc khi Tả Phụ, Hữu Bật, Lộc Tồn đi cùng Hao hay Kỵ. Khi Văn Khúc có mặt, B3 tạm gác mô tả lại.",
+      "cautionNote": "Mô tả không áp dụng khi Kình Dương hoặc Đà La có mặt, khi Văn Xương, Văn Khúc, Tả Phụ, Hữu Bật hoặc Lộc Tồn đi cùng sát tinh, hay khi Tả Phụ, Hữu Bật, Lộc Tồn đi cùng sao Hao hoặc Hóa Kỵ. Khi Văn Khúc có mặt, B3 tạm gác mô tả lại vì lời riêng gắn với độ hãm. Lời đuôi của mục Thiên Đồng (gặp sát tinh thì kẻ tớ phản chủ hay bỏ đi) không được dùng để loại trừ cặp sao này mà được nêu song song.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Thiên Đồng ở cung Nô Bộc ghi gặp Kình, Đà, Hỏa, Linh thì có kẻ tớ phản chủ; mục Thiên Đồng ở cung Nô Bộc ghi gặp Địa Không, Địa Kiếp thì kẻ tớ oán chủ mà bỏ đi. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -2805,14 +3083,14 @@
         "Sách nhấn hai ý: tự tạo dựng, và tăng dần theo thời gian. Đây là hình ảnh truyền thống, không phải lời dự đoán về việc mua bán hay sở hữu nhà đất."
       ],
       "conditionNote": "Thiên Đồng là Chính tinh duy nhất ở cung Điền Trạch (Mão, Dậu, Thìn, Tuất, Tị hoặc Hợi).",
-      "cautionNote": "Mục Thiên Đồng ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Hóa Kỵ thì hoàn toàn không có ruộng đất; vì vậy mô tả này không áp dụng khi các sao ấy ở cung Điền Trạch. Tả Phụ và Lộc Tồn có lời riêng về cơ nghiệp có ngay, không theo nhịp trước ít sau nhiều; cách mã hóa của B3 coi đó là hai nhịp khác nhau nên không áp dụng mô tả khi các sao ấy có mặt. Khi Văn Xương hoặc Văn Khúc có mặt, B3 tạm gác mô tả lại vì lời riêng gắn với nhóm cát tinh hay độ sáng chưa xác định.",
+      "cautionNote": "Mục Thiên Đồng ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Hóa Kỵ thì hoàn toàn không có ruộng đất; vì vậy mô tả này không áp dụng khi các sao ấy ở cung Điền Trạch (Hóa Kỵ tính trên Thiên Đồng, Văn Xương, Văn Khúc). Mô tả cũng không áp dụng khi Văn Xương, Văn Khúc, Tả Phụ hoặc Lộc Tồn đi cùng Địa Kiếp. Tả Phụ và Lộc Tồn có lời riêng về cơ nghiệp có ngay; hai lời khác nhau ở lúc thuận lợi đến, nên B3 không coi là trái nhau.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
     "CSI-v2-thien_dong-dien_trach-05": {
       "candidateId": "CSI-v2-thien_dong-dien_trach-05",
       "claimRef": "CLM-CSI-v2-thien_dong-dien_trach-05",
-      "classification": "CONDITIONAL_CANDIDATE",
+      "classification": "SOURCE_DISPUTED",
       "origin": "V2_NEW",
       "polarity": "TRADITIONAL_UNFAVOURABLE",
       "publicationRestriction": null,
@@ -2822,7 +3100,8 @@
         "Đây là hình ảnh mạnh của sách về nhà đất, không phải lời phán về tài sản của một người cụ thể."
       ],
       "conditionNote": "Thiên Đồng ở cung Điền Trạch, và một trong Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không ở cung này, hoặc Hóa Kỵ trên một sao trong cung.",
-      "cautionNote": "Lời này không áp dụng khi Thiên Lương đồng cung, vì mục Thiên Lương ghi cặp này trước lui sau tiến mà không kèm lời đuôi. Khi Thái Âm đồng cung (lời đuôi của Thái Âm chỉ cùng hướng khi Thái Âm hãm), khi Cự Môn đồng cung, hoặc khi Văn Xương, Văn Khúc, Tả Phụ, Lộc Tồn có mặt mà phần đuôi của chúng chưa xác định được, B3 tạm gác mô tả lại. Khi Kình Dương có mặt, B3 cũng tạm gác lại vì lời riêng gắn với độ sáng. Với năm Canh, Hóa Kỵ của Thiên Đồng được các bảng ghi khác nhau, nên trường hợp chỉ dựa vào Kỵ ấy được B3 tạm gác lại.",
+      "cautionNote": "Khi trong cung không có sát tinh nào ngoài Hóa Kỵ, lời này không áp dụng nếu Tả Phụ hoặc Lộc Tồn có mặt (lời riêng thuận lợi), và B3 tạm gác mô tả lại nếu Cự Môn đồng cung (lời riêng gắn với độ sáng) hoặc Văn Xương có mặt (nhóm cát tinh chưa xác định). Khi Văn Khúc có mặt, lời không áp dụng nếu Văn Khúc đi cùng sát tinh, và được B3 tạm gác lại trong các trường hợp khác. Khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh có mặt mà không kèm Địa Không, Địa Kiếp, B3 tạm gác mô tả lại vì lời riêng của các sao ấy gắn với độ sáng hay nhóm cát tinh. Khi Thiên Lương đồng cung, mục Thiên Lương có lời thuận lợi riêng cho cặp với Thiên Đồng; hai lời được nêu song song. Khi Thái Âm đồng cung, lời riêng của mục Thái Âm được ghi riêng, không dùng để loại trừ lời này. Với năm Canh, Hóa Kỵ của Thiên Đồng được các bảng ghi khác nhau, nên trường hợp chỉ dựa vào Kỵ ấy được B3 tạm gác lại.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Thiên Lương ghi Thiên Lương, Thiên Đồng ở Điền Trạch thì trước khó sau dễ. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -2839,7 +3118,25 @@
         "Đây là hình ảnh tự lập về nhà đất trong sách, không phải lời dự đoán về tài sản."
       ],
       "conditionNote": "Thiên Đồng đồng cung Thái Âm ở cung Điền Trạch (vị trí Tí hoặc Ngọ).",
-      "cautionNote": "Mục Thiên Đồng ghi gặp Kình, Đà, Hỏa, Linh, Địa Không hoặc Hóa Kỵ thì không có ruộng đất; vì vậy mô tả này không áp dụng khi các sao ấy ở cung Điền Trạch. Mục Thái Âm ghi Thái Âm hãm mà gặp Kỵ hoặc sát tinh, Không, Kiếp thì không có ruộng đất; vì độ sáng chưa được đánh giá, khi Địa Kiếp có mặt, B3 tạm gác mô tả lại.",
+      "cautionNote": "Mục Thái Âm ghi Thái Âm hãm mà gặp Hóa Kỵ hoặc sát tinh, Không, Kiếp thì không có ruộng đất; vì độ sáng chưa được đánh giá, khi Kình, Đà, Hỏa, Linh, Không, Kiếp hoặc Hóa Kỵ có mặt, B3 tạm gác mô tả lại. Lời đuôi của mục Thiên Đồng (gặp các sao ấy thì không có ruộng đất) được ghi riêng.",
+      "v1EditorialRef": null,
+      "auditFixes": []
+    },
+    "CSI-v2-thien_dong-dien_trach-07": {
+      "candidateId": "CSI-v2-thien_dong-dien_trach-07",
+      "claimRef": "CLM-CSI-v2-thien_dong-dien_trach-07",
+      "classification": "SOURCE_DISPUTED",
+      "origin": "V2_NEW",
+      "polarity": "TRADITIONAL_FAVOURABLE",
+      "publicationRestriction": null,
+      "attribution": "Tử Vi Đẩu Số Toàn Thư (bản chép iztro, dòng Thanh), quyển 2, cung Điền Trạch, mục Thiên Lương",
+      "paragraphs": [
+        "Mục Thiên Lương ở cung Điền Trạch của Toàn Thư ghi: Thiên Lương đồng cung Thiên Đồng thì nhà đất trước khó sau dễ.",
+        "Lời này có hai vế: thời gian đầu khó khăn về nhà đất, về sau mới dễ. Mục Thiên Lương mở đầu bằng lời miếu vượng thì có tổ nghiệp, không nói đến chuyện muộn; hai lời khác nhau ở lúc thuận lợi đến, nên B3 không coi là trái nhau. Đây là hình ảnh truyền thống, không phải lời dự đoán về tài sản."
+      ],
+      "conditionNote": "Thiên Đồng đồng cung Thiên Lương ở cung Điền Trạch (vị trí Dần hoặc Thân).",
+      "cautionNote": "Mô tả không áp dụng khi Văn Xương, Văn Khúc, Tả Phụ hoặc Lộc Tồn đi cùng sát tinh (phần đuôi các mục ấy: có tiến có lui, thoái tổ, ruộng đất ít), hoặc khi Đà La, Linh Tinh có mặt (mục các sao ấy ghi thoái tổ). Khi Kình Dương có mặt, B3 tạm gác mô tả lại vì lời riêng của sao ấy gắn với độ hãm.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Thiên Đồng ở cung Điền Trạch ghi gặp Kình, Đà, Hỏa, Linh, Địa Không hoặc Hóa Kỵ thì hoàn toàn không có ruộng đất. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -2891,7 +3188,7 @@
       ],
       "conditionNote": "Thiên Đồng đồng cung Cự Môn ở cung Phúc Đức (vị trí Sửu hoặc Mùi).",
       "cautionNote": "Lời này không áp dụng khi Hữu Bật (không kèm sát tinh) hoặc Thiên Khôi, Thiên Việt có mặt, vì các sao ấy có lời riêng thuận lợi. Khi Văn Xương có mặt mà không kèm sát tinh, hoặc khi Kình Dương có mặt, B3 tạm gác mô tả lại vì lời riêng gắn với nhóm cát tinh hay độ sáng chưa xác định.",
-      "conflictNote": "Các nguồn ghi khác nhau: mục Cự Môn nói Cự Môn đồng cung Thiên Đồng ở Phúc Đức thì hưởng phúc. Hai lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Cự Môn ghi Cự Môn, Thiên Đồng ở Phúc Đức thì hưởng phúc. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     },
@@ -2943,7 +3240,7 @@
       ],
       "conditionNote": "Thiên Đồng đồng cung Cự Môn ở cung Phúc Đức (vị trí Sửu hoặc Mùi).",
       "cautionNote": "Mục Cự Môn ghi gặp Kình, Đà, Hỏa, Linh, Không, Kiếp thì đời nhiều lo; vì vậy mô tả này không áp dụng khi các sao ấy ở cung Phúc Đức.",
-      "conflictNote": "Các nguồn ghi khác nhau: mục Thiên Đồng nói Thiên Đồng đồng cung Cự Môn ở Phúc Đức thì nhiều lo ít vui. Hai lời được nêu song song, không chọn bên nào.",
+      "conflictNote": "Các nguồn ghi khác nhau: mục Thiên Đồng ghi Thiên Đồng, Cự Môn ở Phúc Đức thì nhiều lo ít vui. Với lá số đúng điều kiện của cả hai bên, các lời được nêu song song, không chọn bên nào.",
       "v1EditorialRef": null,
       "auditFixes": []
     }

@@ -6539,5 +6539,37 @@
       "duplicateOf": null,
       "claimRef": "CLM-CSI-v1-thien_phu-phuc_duc-05"
     }
-  ]
+  ],
+  "laterRulings": {
+    "note": "Changes after this reclassification, made by Lead rulings or SPECS revisions. They do not alter the entries above, which record Worker A's reclassification as delivered.",
+    "items": [
+      {
+        "candidateIds": [
+          "CSI-v1-tu_vi-phuc_duc-09",
+          "CSI-v1-thien_phu-phuc_duc-05"
+        ],
+        "ruling": "DSP-55 (Lead, CIV2 fix 3)",
+        "effect": "Two non-topic V1 brightness exclusions (BLOCKED_OPERAND_BRIGHTNESS, here OPERAND_BLOCKED) were promoted to ELIGIBLE: the 入廟 clause they ran against is favourable too and differs only in onset, so the timing coding was dropped for them. The statement \"no non-topic exclusion was promoted\" therefore holds for this reclassification only."
+      },
+      {
+        "candidateIds": [
+          "CSI-v1-thien_phu-huynh_de-02"
+        ],
+        "ruling": "SPECS revision 3 (Reviewer D M2)",
+        "effect": "Reclassified OPERAND_BLOCKED (here CONDITIONAL_CANDIDATE): Tả Phù and Hữu Bật never share Dần/Thân, so the all-four branch can never MATCH."
+      },
+      {
+        "candidateIds": [
+          "CSI-v1-tu_vi-menh-16",
+          "CSI-v1-tu_vi-menh-19",
+          "CSI-v1-tu_vi-menh-20",
+          "CSI-v1-thien_phu-menh-12",
+          "CSI-v1-thien_phu-menh-13",
+          "CSI-v1-tu_vi-phu_the-06"
+        ],
+        "ruling": "DSP-58 (Lead) and the native_sex leaf (Reviewer D H1)",
+        "effect": "Scoped to male charts. tu_vi-phu_the-06 is no longer blocked on the sex operand (encoded, POLICY_RESTRICTED, KIN). The female verses of thien_phu-menh-16 are split and partly encoded."
+      }
+    ]
+  }
 }
