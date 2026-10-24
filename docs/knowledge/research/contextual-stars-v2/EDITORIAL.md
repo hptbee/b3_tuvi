@@ -1,23 +1,39 @@
 # Contextual Interpretation V2: Vietnamese editorial (Layer C)
 
-**Status:** AI draft (Worker A, model `claude-opus-5-5`, 2026-10-24, round 3 on branch `claude/civ2-editorial-2` from `origin/claude/contextual-interpretation-v2` @ `ab84b87`, SPECS revision 4). `secondReview: pending`. It is not a human, editorial, classical-expert or owner review, and it grants nothing: every candidate stays disabled and WITHHELD.
+**Status:** AI draft (Worker A, model `claude-opus-5-5`, 2026-10-24, round 4 on branch `claude/civ2-editorial-3` from `origin/claude/contextual-interpretation-v2` @ `ca70e7a`, SPECS revision 6). `secondReview: pending`. It is not a human, editorial, classical-expert or owner review, and it grants nothing: every candidate stays disabled and WITHHELD.
 
-**Data:** [inputs/editorial-vi.json](inputs/editorial-vi.json) (`b3.contextual-editorial-vi/2`; its `shape` key documents every field). **Inputs:** [SPECS.json](SPECS.json) (Layer B, specs revision 4), [CLAIMS.json](CLAIMS.json) (Layer A), [EDITORIAL_AUDIT.md](EDITORIAL_AUDIT.md) and the frozen V1 text in [contextual-stars-v1/inputs/editorial-vi.json](../contextual-stars-v1/inputs/editorial-vi.json). **Policy:** [interpretation and editorial policy](../../../tuvi/INTERPRETATION_EDITORIAL_POLICY.md) (OD-INTERP-01).
+**Data:** [inputs/editorial-vi.json](inputs/editorial-vi.json) (`b3.contextual-editorial-vi/2`; its `shape` key documents every field). **Inputs:** [SPECS.json](SPECS.json) (Layer B, specs revision 6), [CLAIMS.json](CLAIMS.json) (Layer A), [EDITORIAL_AUDIT.md](EDITORIAL_AUDIT.md) and the frozen V1 text in [contextual-stars-v1/inputs/editorial-vi.json](../contextual-stars-v1/inputs/editorial-vi.json). **Policy:** [interpretation and editorial policy](../../../tuvi/INTERPRETATION_EDITORIAL_POLICY.md) (OD-INTERP-01).
 
 ## 1. Coverage
 
 | | Entries |
 | --- | ---: |
-| Candidates with an `entryDraft` in SPECS.json (revision 4) | 160 |
-| Editorial entries | 160 (one each, none for any other candidate; the orphan `thien_phu-huynh_de-02` is removed) |
+| Candidates with an `entryDraft` in SPECS.json (revision 6) | 162 |
+| Editorial entries | 162 (one each, none for any other candidate; the orphan `thien_phu-huynh_de-02` is removed) |
 | Carried V1 entries (revised) | 88 |
 | Promoted V1 exclusions | 20 |
-| New V2 candidates (Thiên Đồng pilot, the revision 3 splits and new lines) | 52 |
-| With a `conflictNote` | 55 |
+| New V2 candidates (Thiên Đồng pilot, the revision 3 splits and new lines) | 54 |
+| With a `conflictNote` | 58 |
 | With a `publicationRestriction` code (KIN, HEALTH, LONGEVITY) | 28 |
 | Carried entries with at least one audit fix | 50 |
 
-Polarity is copied from SPECS.json for every entry (107 favourable, 39 unfavourable, 9 mixed, 5 neutral) and the text was written to that polarity and to the CLAIMS.json strength.
+Polarity is copied from SPECS.json for every entry (108 favourable, 39 unfavourable, 10 mixed, 5 neutral) and the text was written to that polarity and to the CLAIMS.json strength.
+
+## Round 4 (SPECS revision 6 and Reviewer D pass 2)
+
+- **ML-1b (DSP-64).** The cautions of the 28 Tử Vi and Thiên Phủ Mệnh lines now follow one zone rule. A meeting clause (đến hội, hội hợp, xung hội) is read over cung Mệnh and tam phương tứ chính, on both sides of the rule:
+  - one listed sát in that zone leaves the reading open ("B3 tạm gác lại");
+  - two or more withhold it ("không áp dụng").
+  - **Scope.** For Tử Vi, the L137/L139 quorum applies to nam mệnh only. The sex-neutral L127 prose holds back the reading on every chart when any of the four, or Địa Không or Địa Kiếp, is in the zone. On nữ mệnh the sát therefore only hold a reading back and never withhold it. For Thiên Phủ, the L237 quorum acts on every chart, and 空劫同垣 stays nam mệnh and host palace.
+  - **Hỏa Tinh** is counted only outside Mệnh for `tu_vi-menh-21` and not at all for `-22`, because L274 calls it ennobling.
+- **New entries.**
+  - Thiên Đồng `menh-03` (未宮次之, ranking one step below Tị, Hợi and Dậu; ML-1 quorum; L211 nam mệnh hold).
+  - Thiên Đồng `menh-08` (nữ mệnh, Tị/Hợi, J2:201 "tuy đẹp mà dâm"). It is MIXED: the "đẹp" half kept, the moral judgement rendered at the source's strength and attributed. It has neutral conflict notes against `menh-02`, `-12`, `-22` and `-33`, and each of those carries one back (DSP-66 declared disputes).
+- **Reviewer D N5.**
+  - `CSI-v2-thien_phu-menh-03`: the two-sát case now says "không được áp dụng" (EXCLUDED), not "tạm gác".
+  - `CSI-v2-thien_phu-menh-04`: "chỉ hợp vào cửa thiền làm ni" is called part of the verse's verdict, not an exception.
+  - Thiên Đồng `menh-23`: 與人通 is restored ("lại tư thông với người khác"), attributed.
+- **DSP-65.** `thien_phu-menh-15` (J2:245, 附鳳攀龍) stays blocked by Lead ruling, under the conjunctive reading of 權祿 (Hóa Quyền and Hóa Lộc both in the zone). That is consistent with the M10 fix of `thien_phu-tai_bach-05`, where Hóa Quyền alone is held back. Under that reading natal Tứ Hóa never puts both in the zone, so the line cannot match. It has no draft and no editorial entry.
 
 ## Round 3 (Reviewer D and SPECS revisions 3 and 4)
 
@@ -138,7 +154,12 @@ The V1 glossary is kept (with "Tả Phụ" spelling and method-hold wording). Th
 | phản bối | The reversed seat of quyển 3 |
 | nghề cửu lưu | The nine trades of the old society, as the book's image |
 
-## 6. Checks (round 3)
+## 6. Checks (round 4)
+
+- **Worker C's v2 linter** (with the N4 rules) over the 162 revision 6 drafts and this editorial: **0 editorial findings at any severity.** TOPIC_TERM 44 is informational. Still present from the profile: 3 FAVOURABLE_IGNORES_MALEFIC (explained by the SPECS disputes) and 36 MISSING_QUALIFIER (all classified).
+- **Generator interim lists.** All five `PENDING_EDITORIAL_FINDINGS` items now expire: the text of `menh-03` and `-08`, and the labels of `menh-02`, `-12` and `-22`. `contextualReport --check` reports each as "no longer pending (remove it)", and the committed report as stale. Removing the list and regenerating the report is the Lead's or Worker C's step.
+
+## 6b. Checks (round 3, superseded)
 
 - **Worker C's v2 linter** (`lintContextualProfile` with the editorial, over the profile built from the SPECS revision 4 drafts by `buildContextualProfile`): 0 editorial findings at any severity. There is no POLARITY_MISMATCH, POLARITY_TEXT_MISMATCH, PRECONDITION_DROPPED (sex names included), CAUTION_DROPPED, UNATTRIBUTED_CLAIM, CERTAINTY_MARKER, CERTAIN_PERSONAL_PREDICTION, RAW_ID_IN_TEXT, OVERSTATED_STRENGTH, EDITORIAL_LABEL_MISMATCH or EDITORIAL_TEXT_MISSING. TOPIC_TERM (44) is informational.
 - **What remains in the same run** comes from the profile, not the editorial: 3 FAVOURABLE_IGNORES_MALEFIC (Thiên Đồng `menh-22`, `-29`, `-33`; SPECS §12.5) and 34 MISSING_QUALIFIER warnings.
