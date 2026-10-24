@@ -88,7 +88,10 @@ Any work that researches, encodes, rewrites or reviews Tử Vi interpretations f
 - Encode only the conditions the source supports; anything else evaluates as UNRESOLVED.
 - Attribute statements to their source or school.
 - Never make a certain medical, mortality or fertility prediction.
-- Research, rule eligibility, editorial approval and publication are separate gates. This policy authorizes no publication.
+- Never hide, weaken or euphemise kin, family, health, longevity, fertility, morality, wealth or fate readings (OD-INTERP-02).
+- Research, rule eligibility, editorial verification and publication are separate gates.
+
+Release follows [Release governance V2](docs/tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/2`). Publication is automatic once a record passes AI editorial verification (Claude Fable, digest-bound) and regression validation. Never fabricate a human reviewer, approval or authorization record. Never claim that a source is authenticated or that rights are cleared.
 
 This is product policy; it does not change the portable `{B3_HOME}/rules/`.
 

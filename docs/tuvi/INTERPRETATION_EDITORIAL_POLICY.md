@@ -1,15 +1,17 @@
 # Tử Vi interpretation and editorial policy
 
 **Status:** canonical, product-specific, binding on every research, rule, editorial and review task in this repository (Claude, Codex, Cursor and human contributors).
-**Owner decision:** OD-INTERP-01, recorded 2026-10-24 by the product owner in the Contextual Interpretation V2 sprint instruction.
+**Owner decisions:** OD-INTERP-01, recorded 2026-10-24 by the product owner in the Contextual Interpretation V2 sprint instruction; OD-INTERP-02 and OD-REL-01..04, recorded 2026-10-24 in the classical-fidelity and AI-review instruction (see §4 and [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md)).
 **Scope:** this repository only. It is astrology-domain policy and does not belong in the portable B3 rules.
 
 **What it supersedes:**
 - The Contextual Star V1 editorial ruling that moral, character and fate imagery may only serve as counter-conditions and never as standalone readings. That ruling is **revoked** (V1 report §11, "Lead rulings"; the reason code `SENSITIVITY_CHARACTER_OR_FATE_JUDGEMENT`).
 - Every use of topic sensitivity alone (health, death, fertility, kin, character, fate, wealth) as a **research or candidacy** exclusion reason.
+- **OD-INTERP-02:** every use of topic sensitivity alone as a **publication** restriction. Kinship, family, health, longevity, fertility, children, morality, wealth, poverty and fate readings are published at their exact traditional strength, polarity, conditions, attribution and disputes. They are never hidden, weakened or euphemised because of their subject.
+- The mandatory human review gates of [STAR_KNOWLEDGE_V2](STAR_KNOWLEDGE_V2.md) §5–7. These are replaced by AI-verified publication under [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md).
 
 **What it does not supersede:**
-- Any release, review or publication gate (§4).
+- The release controls of [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md): digest binding, AI editorial verification, regression validation and fail-closed behaviour (§4).
 - The rule that B3 never makes a certain personal, medical or mortality prediction (Rule G).
 
 ## 1. Principle
@@ -60,10 +62,10 @@ A classical statement can remain strong without becoming a claim of certainty ab
 - **Not permitted:** "sounds negative", "mentions fate", "contains a moral judgment" or "not positive enough".
 
 **Rule G: safety and publication are separate gates.**
-- Research inclusion, deterministic rule eligibility, human editorial approval and public release are four different gates; passing one never passes another.
+- Research inclusion, deterministic rule eligibility, editorial verification and public release are different gates; passing one never passes another.
 - Research may preserve severe classical statements without exposing them as personalised predictions.
 - Classical longevity, illness or fertility symbolism is rendered as what the source says. It is never turned into a certain medical, mortality or fertility prediction about the reader: no diagnosis, no age at death, no number of children as fact.
-- Any publication follows the established review and authorization requirements (§4). Nothing here bypasses them.
+- Any publication follows the release policy in §4. Nothing here bypasses it, and no human approval, reviewer or authorization record is ever fabricated.
 
 **Rule H: editorial fidelity.** A Vietnamese rewrite must preserve the source meaning, polarity, preconditions, exceptions, uncertainty, source disputes and meaningful traditional terms. An editorial change must not silently alter any of these. Where practical, fidelity is enforced by regression fixtures and validation rules (§5).
 
@@ -78,16 +80,21 @@ For contextual candidates, the reason a candidate is not ready is always one of 
 | `SOURCE_DISPUTED` | Witnesses or clauses disagree, and no source precedence exists. Both sides are kept and reported together. |
 | `OPERAND_BLOCKED` | Every positive case needs an operand the engine cannot evaluate, so nothing would ever MATCH. |
 | `EVIDENCE_INSUFFICIENT` | The text is too thin, garbled, ambiguous in subject or scope, or its reading is unresolved. |
-| `POLICY_RESTRICTED_FROM_PUBLICATION` | The research and the encoding may proceed, but an existing binding or release restriction applies to publication (§4). It is still a research candidate. |
+| `POLICY_RESTRICTED_FROM_PUBLICATION` | The research and the encoding may proceed, but a specific binding or release restriction applies to publication (§4). Since OD-INTERP-02 a topic is never such a restriction. The class remains for non-topic restrictions; existing kin, health, longevity and fertility entries carry it only as a historical label (§4). |
 
-Publication eligibility is a separate field and is always `WITHHELD` until §4 is satisfied.
+Publication eligibility is a separate field and is `WITHHELD` until §4 is satisfied.
 
-## 4. Release gates (unchanged by this policy)
+## 4. Release policy
 
-- Every contextual candidate is a disabled internal entry. The resolver reports it as `WITHHELD`.
-- Publication needs the established human gates: research evidence, Vietnamese editorial review, rights clearance and owner publication, as in [STAR_KNOWLEDGE_V2](STAR_KNOWLEDGE_V2.md) and its review ledger. AI review is never human or expert approval, and approvals are never simulated.
-- **Kin, health, longevity and fertility content.** This is the content the earlier no-deterministic-prediction contracts covered (for example `docs/knowledge/research/targeted-closure-v1/CONTRACT.md` and the missing-palace harm policy). It stays research-eligible under Rules B and C. When it is encoded it carries `publicationRestriction`. That flag tells release reviewers that the existing restriction applies; it adds no new gate, and it is not a research exclusion.
-- No public route, response field or contract changes because of this policy.
+**Current policy:** [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/2`). A record is published automatically once it passes AI editorial verification and automated regression validation (OD-REL-01, OD-REL-02). The verification uses Claude Fable as the final AI reviewer, under rubric `b3-ai-editorial-rubric/1`, and is bound to the content digest.
+
+- **No mandatory human gate.** An AI review is recorded as an AI review, with its model, and never as a human approval. No human reviewer, signature or authorization record is ever fabricated.
+- **Source authentication and rights are separate statuses, never claimed.** Both start `UNRESOLVED`, and only an authorized human product owner may set either, with a stated basis.
+  - Unresolved source authentication is disclosed to users in one short sentence (OD-REL-04).
+  - Unresolved rights are recorded internally (OD-REL-03).
+- **Kin, health, longevity and fertility content (OD-INTERP-02).** It is published faithfully like any other reading, under Rule G: traditional symbolism, attributed, never a certain medical, mortality or fertility prediction about the reader. The `publicationRestriction` flag on existing contextual entries is now a historical label only. It restricts nothing, and new work does not add it for a topic.
+- **Contextual interpretations.** Every contextual candidate is still a disabled internal entry reported as `WITHHELD`. Their publication path (a public endpoint plus the DTO proposal) is a separate follow-up that adopts this policy.
+- **Superseded process.** The earlier human-gate process ([STAR_KNOWLEDGE_V2](STAR_KNOWLEDGE_V2.md) §5–7) and its ledgers are kept as history and are no longer consulted.
 
 ## 5. Editorial examples
 
