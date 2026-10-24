@@ -1,0 +1,114 @@
+#!/usr/bin/env node
+// Release policy V2 (docs/tuvi/RELEASE_GOVERNANCE_V2.md section 6, step 3): records ONE AI editorial review report.
+//   node scripts/release/record-ai-review.mjs --library main|supporting <report.json>
+// It validates the b3.ai-review-report/1 report against the CURRENT record digest, the registered AI profile
+// (docs/knowledge/releases/ai-reviewers.json, authorized by the owner chain) and the report rules, then copies the report
+// (LF text) to docs/knowledge/releases/<libraryId>/ai-reviews/<starId>-<digest12>.json and appends the decision to that
+// library's ai-release-ledger.json. It refuses (exit 1, nothing written) on any problem. It never rewrites or removes an
+// existing report or decision: recording the same report again is a no-op, a different report for the same digest is
+// refused. It never touches a status, a human reviewer, a profile or a legacy ledger, and cannot tell which model really
+// wrote the report: that rests on the reviewed pull request. STAR_RELEASE_ROOT points it at another checkout (tests).
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { REPO_ROOT, aiLedgerDrift, readLibraryInputs, serialize } from '../../backend/scripts/buildStarRelease.mjs';
+import { parseStrictJson } from '../../backend/src/knowledge/stars/starReleaseGates.js';
+import { decisionFromReport, decisionProblem, lf, readReport } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
+import { REVIEW_LIBRARIES } from './prepare-ai-review.mjs';
+
+function statIfPresent(target) {
+    try { return fs.lstatSync(target); } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+}
+/** Refuses a symlinked or non-directory path component between `root` and `target` (inclusive). */
+function checkInside(root, target) {
+    const base = path.resolve(root);
+    const relative = path.relative(base, path.resolve(target));
+    if (relative.startsWith('..') || path.isAbsolute(relative)) throw new Error('Refusing a path outside the repository');
+    let current = base;
+    for (const part of relative.split(path.sep).filter(Boolean)) {
+        current = path.join(current, part);
+        const stat = statIfPresent(current);
+        if (stat && stat.isSymbolicLink()) throw new Error(`Refusing symlinked path ${path.relative(base, current)}`);
+    }
+}
+
+function args(argv) {
+    let libraryName = null;
+    let file = null;
+    for (let i = 0; i < argv.length; i += 1) {
+        if (argv[i] === '--library' && libraryName === null && i + 1 < argv.length) libraryName = argv[++i];
+        else if (!argv[i].startsWith('--') && file === null) file = argv[i];
+        else throw new Error('Usage: record-ai-review.mjs --library main|supporting <report.json>');
+    }
+    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName ?? '') || !file) throw new Error('Usage: record-ai-review.mjs --library main|supporting <report.json>');
+    return { library: REVIEW_LIBRARIES[libraryName], file };
+}
+
+/**
+ * Validates and records one report. Returns { status: 'recorded' | 'already-recorded', reportPath, starId }; throws
+ * (writing nothing) on any problem. `now` (ms) rejects a review dated after the recording time.
+ */
+export function recordReview(library, reportFile, { root = REPO_ROOT, now = Date.now() } = {}) {
+    const stat = statIfPresent(reportFile);
+    if (!stat || !stat.isFile() || stat.isSymbolicLink()) throw new Error('The report must be a regular file');
+    const text = lf(fs.readFileSync(reportFile, 'utf8'));
+    const parsed = readReport(text);
+    if (parsed.reason) throw new Error(`Report refused: ${parsed.reason}`);
+    const report = parsed.value;
+    if (report.libraryId !== library.libraryId) throw new Error(`Report refused: libraryId is not ${library.libraryId}`);
+    if (!library.starIds.includes(report.starId)) throw new Error('Report refused: unknown star for this library');
+    const inputs = readLibraryInputs(library, root);
+    const drift = aiLedgerDrift(library, inputs.packet, inputs.aiLedger);
+    if (drift.length) throw new Error(`AI ledger refused: ${drift.join('; ')}`);
+    const evaluation = library.evaluator.evaluate({ ...inputs, now });
+    if (evaluation.fileReasons.length) throw new Error(`Release files refused: ${evaluation.fileReasons.join(', ')}`);
+    const result = evaluation.records.find((r) => r.starId === report.starId);
+    if (!result.checks.integrity || !result.contentDigest) throw new Error(`Record refused: ${result.reasons.join(', ')}`);
+    const registries = library.evaluator.readRegistries({ ...inputs, now });
+    const decision = decisionFromReport(report, text, { libraryId: library.libraryId });
+    const context = { libraryId: library.libraryId, starId: report.starId, contentDigest: result.contentDigest, profiles: registries.profiles, reports: { [decision.reportPath]: text }, now };
+    const problem = decisionProblem(decision, { ...context, requireApproval: false })
+        ?? (decision.decision === 'approved' ? decisionProblem(decision, context) : null);
+    if (problem) throw new Error(`Report refused: ${problem}`);
+
+    const ledger = parseStrictJson(inputs.aiLedger);
+    const entry = ledger.entries.find((e) => e.starId === report.starId);
+    const target = path.join(root, decision.reportPath);
+    checkInside(root, path.dirname(target));
+    const existing = statIfPresent(target);
+    const recorded = entry.aiVerification.find((d) => d?.reportPath === decision.reportPath);
+    if (existing) {
+        if (!existing.isFile() || existing.isSymbolicLink()) throw new Error('Refusing a non-regular report file');
+        if (lf(fs.readFileSync(target, 'utf8')) !== text) throw new Error('A different report is already recorded for this record and digest; reports are never rewritten');
+    }
+    if (recorded) {
+        if (JSON.stringify(recorded) !== JSON.stringify(decision) || !existing) throw new Error('The ledger already holds a different decision for this report path');
+        return { status: 'already-recorded', reportPath: decision.reportPath, starId: report.starId };
+    }
+    const latest = entry.aiVerification.at(-1);
+    if (latest && !(Date.parse(decision.reviewedAt) > Date.parse(latest.reviewedAt))) throw new Error('Report refused: AI_DECISION_ORDER_INVALID (not later than the latest decision)');
+    entry.aiVerification.push(decision);
+    // All checks passed: write the report (never over an existing one), then the ledger.
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    checkInside(root, path.dirname(target));
+    if (!existing) fs.writeFileSync(target, text, { encoding: 'utf8', flag: 'wx' });
+    fs.writeFileSync(path.join(root, library.paths.aiLedger), serialize(ledger));
+    return { status: 'recorded', reportPath: decision.reportPath, starId: report.starId };
+}
+
+export function runRecord(argv, options = {}) {
+    const { library, file } = args(argv);
+    return recordReview(library, path.resolve(file), options);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    try {
+        const { status, reportPath, starId } = runRecord(process.argv.slice(2));
+        console.log(status === 'recorded'
+            ? `recorded ${starId}: ${reportPath} and one appended decision. Next: node backend/scripts/buildStarRelease.mjs --write, then --check.`
+            : `${starId}: this report is already recorded (${reportPath}); nothing changed.`);
+    } catch (error) {
+        console.error(`FAIL ${error.message}`);
+        process.exit(1);
+    }
+}

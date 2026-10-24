@@ -4,8 +4,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
-    LEDGER_PATH, PACKET_PATH, REVIEWERS_PATH, SUPPORTING_LEDGER_PATH, SUPPORTING_PACKET_PATH, checkStarLedger, compareLedgers, compareReviewers, headFileProblems
+    AI_LEDGER_PATH, AI_REVIEWERS_PATH, LEDGER_PATH, PACKET_PATH, REVIEWERS_PATH, SUPPORTING_AI_LEDGER_PATH, SUPPORTING_LEDGER_PATH, SUPPORTING_PACKET_PATH,
+    checkStarLedger, compareAiLedgers, compareAiReviewers, compareLedgers, compareReports, compareReviewers, headFileProblems, headRegistries
 } from './check-star-ledger.mjs';
+import { LIBRARIES } from '../../backend/scripts/buildStarRelease.mjs';
+import { FIXTURE_OWNER, FIXTURE_PROFILE, aiFixtureTexts, aiReviewersText, fixtureReview, humanReviewersText } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
+import { packetText as supportingPacketText } from '../../backend/test/fixtures/supportingStarFixtures.mjs';
 
 const read = (p) => fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
 const ledger = JSON.parse(read(LEDGER_PATH));
@@ -59,7 +63,7 @@ test('head files must pass the evaluator file validation', () => {
 test('base anchoring: the base comes from the git range; CI without a base fails closed', () => {
     const base = 'c'.repeat(40);
     const files = { [LEDGER_PATH]: text(withDecisions([decision('2026-06-01T00:00:00Z')])), [REVIEWERS_PATH]: reviewers([reviewer('fixture-a')]) };
-    const git = { diffNames: () => [], untracked: () => [], show: (sha, p) => (sha === base && files[p] ? Buffer.from(files[p]) : null), mergeBase: () => base };
+    const git = { diffNames: () => [], untracked: () => [], show: (sha, p) => (sha === base && files[p] ? Buffer.from(files[p]) : null), mergeBase: () => base, lsTree: () => [] };
     const headFiles = { [PACKET_PATH]: read(PACKET_PATH), [LEDGER_PATH]: text(withDecisions([])), [REVIEWERS_PATH]: reviewers([reviewer('fixture-a')]) };
     const result = checkStarLedger({ env: { RESEARCH_CI_BASE: base }, git, read: (p) => headFiles[p] ?? null });
     assert.equal(result.base, base);
@@ -92,11 +96,152 @@ test('supporting ledger (Supporting Star Knowledge V1): same append-only rules, 
     // Base-anchored: removing a supporting decision fails even when the V2 ledger is untouched.
     const base = 'd'.repeat(40);
     const files = { [LEDGER_PATH]: read(LEDGER_PATH), [REVIEWERS_PATH]: read(REVIEWERS_PATH), [SUPPORTING_LEDGER_PATH]: two };
-    const git = { diffNames: () => [], untracked: () => [], show: (sha, p) => (sha === base && files[p] ? Buffer.from(files[p]) : null), mergeBase: () => base };
+    const git = { diffNames: () => [], untracked: () => [], show: (sha, p) => (sha === base && files[p] ? Buffer.from(files[p]) : null), mergeBase: () => base, lsTree: () => [] };
     const head = { ...files, [PACKET_PATH]: packet, [SUPPORTING_LEDGER_PATH]: one };
     assert.match(checkStarLedger({ env: { RESEARCH_CI_BASE: base }, git, read: (p) => head[p] ?? null }).problems.join('\n'), /supporting-stars-v1\/review-ledger\.json: loc_ton\.research_evidence: a decision was removed/);
     assert.deepEqual(checkStarLedger({ env: { RESEARCH_CI_BASE: base }, git, read: (p) => ({ ...head, [SUPPORTING_LEDGER_PATH]: two })[p] ?? null }).problems, []);
     assert.equal(SUPPORTING_PACKET_PATH, 'docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json');
+});
+
+// ---- Release policy V2 (docs/tuvi/RELEASE_GOVERNANCE_V2.md section 7). AI profiles, decisions, reports and owner
+// records below are SYNTHETIC TEST FIXTURES (backend/test/fixtures/aiReleaseFixtures.mjs), in memory only.
+const SUP = LIBRARIES.supportingStarsV1;
+const SPACKET = supportingPacketText();
+const SUP_AI = 'docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json';
+const ctxFor = (texts) => {
+    const evaluation = SUP.evaluator.evaluate(texts);
+    return { libraryId: SUP.libraryId, records: new Map(evaluation.records.map((r) => [r.starId, r.contentDigest])), registries: headRegistries(texts), reports: texts.reports };
+};
+const editLedger = (ledgerText, fn) => { const l = JSON.parse(ledgerText); fn(l, (starId) => l.entries.find((e) => e.starId === starId)); return text(l); };
+
+test('AI ledger: valid appended decisions pass; removing or rewriting a decision or an entry fails', () => {
+    const empty = aiFixtureTexts(SUP, SPACKET);
+    const one = aiFixtureTexts(SUP, SPACKET, { approve: ['da_la'] });
+    assert.equal(SUP_AI, SUPPORTING_AI_LEDGER_PATH);
+    assert.deepEqual(compareAiLedgers(empty.aiLedger, one.aiLedger, SUP_AI, ctxFor(one)), []);
+    assert.deepEqual(compareAiLedgers(null, one.aiLedger, SUP_AI, ctxFor(one)), [], 'a new ledger: appended decisions are still validated, and these are valid');
+    assert.deepEqual(compareAiLedgers(one.aiLedger, one.aiLedger, SUP_AI, ctxFor(one)), []);
+    assert.match(compareAiLedgers(one.aiLedger, empty.aiLedger, SUP_AI, ctxFor(empty)).join('\n'), /da_la\.aiVerification: a decision was removed/);
+    assert.match(compareAiLedgers(one.aiLedger, editLedger(one.aiLedger, (l, e) => { e('da_la').aiVerification[0].note = 'edited'; }), SUP_AI, ctxFor(one)).join('\n'), /aiVerification\[0\]: an earlier decision was rewritten/);
+    const reordered = editLedger(one.aiLedger, (l, e) => { const [d] = e('da_la').aiVerification; e('da_la').aiVerification[0] = Object.fromEntries(Object.entries(d).reverse()); });
+    assert.match(compareAiLedgers(one.aiLedger, reordered, SUP_AI, ctxFor(one)).join('\n'), /rewritten/, 'key order is part of the record');
+    assert.match(compareAiLedgers(one.aiLedger, editLedger(one.aiLedger, (l) => { l.entries = l.entries.filter((x) => x.starId !== 'da_la'); }), SUP_AI, ctxFor(one)).join('\n'), /entry da_la removed/);
+    assert.match(compareAiLedgers(one.aiLedger, null, SUP_AI).join('\n'), /removed \(the AI ledger is append-only\)/);
+    assert.match(compareAiLedgers(one.aiLedger, '{', SUP_AI).join('\n'), /not valid JSON/);
+    const synced = editLedger(one.aiLedger, (l, e) => { e('loc_ton').editorialVersion = 'other'; });
+    assert.deepEqual(compareAiLedgers(one.aiLedger, synced, SUP_AI, ctxFor(one)), [], 'identity fields may change (--sync-ledger)');
+    // An appended decision must be valid against the head files, including a rejection.
+    const refused = (texts, base = empty) => compareAiLedgers(base.aiLedger, texts.aiLedger, SUP_AI, ctxFor(texts)).join('\n');
+    assert.match(refused({ ...one, aiReviewers: aiReviewersText([]) }), /da_la\.aiVerification\[0\]: appended decision refused \(AI_PROFILE_UNKNOWN\)/);
+    assert.match(refused({ ...one, aiReviewers: aiReviewersText([{ ...FIXTURE_PROFILE, addedBy: 'stranger' }]) }), /AI_PROFILE_NOT_AUTHORIZED/);
+    assert.match(refused({ ...one, reports: {} }), /AI_REPORT_MISSING/);
+    const tampered = { ...one, reports: Object.fromEntries(Object.entries(one.reports).map(([p, t]) => [p, t.replace('TEST FIXTURE', 'EDITED')])) };
+    assert.match(refused(tampered), /AI_REPORT_HASH_MISMATCH/);
+    assert.match(refused(aiFixtureTexts(SUP, SPACKET, { edit: ({ review }) => { review('da_la', { digest: 'f'.repeat(64) }); } })), /AI_DIGEST_MISMATCH/);
+    assert.match(refused(aiFixtureTexts(SUP, SPACKET, { edit: ({ review }) => { review('da_la', { edit: (r) => { r.dimensions.source_fidelity.findings.push({ severity: 'HIGH', text: 'x' }); } }); } })), /AI_REPORT_INCONSISTENT/);
+    assert.match(refused(aiFixtureTexts(SUP, SPACKET, { edit: ({ review }) => { review('da_la', { edit: (r) => { r.dimensions.source_fidelity = { verdict: 'FAIL', findings: [] }; } }); } })), /AI_DIMENSION_FAILED/, 'an approval with a failed dimension');
+    const rejection = aiFixtureTexts(SUP, SPACKET, { edit: ({ review }) => { review('da_la', { decision: 'rejected', edit: (r) => { r.dimensions.polarity_preservation = { verdict: 'FAIL', findings: [{ severity: 'HIGH', text: 'Softened.' }] }; } }); } });
+    assert.deepEqual(compareAiLedgers(empty.aiLedger, rejection.aiLedger, SUP_AI, ctxFor(rejection)), [], 'a valid rejection may be appended');
+    // Appended after an existing decision: it must be later.
+    const second = aiFixtureTexts(SUP, SPACKET, { edit: ({ review }) => { review('da_la'); review('da_la', { reviewedAt: '2026-05-01T00:00:00Z', digest: JSON.parse(SPACKET).records.find((r) => r.starId === 'da_la').contentDigest }); } });
+    assert.match(compareAiLedgers(editLedger(second.aiLedger, (l, e) => { e('da_la').aiVerification.pop(); }), second.aiLedger, SUP_AI, ctxFor(second)).join('\n'), /aiVerification\[1\]: appended decision refused \(AI_DECISION_ORDER_INVALID\)/);
+});
+
+test('AI ledger statuses: a change needs an authorized human product-owner record; an AI profile id never counts', () => {
+    const humans = [FIXTURE_OWNER];
+    const base = aiFixtureTexts(SUP, SPACKET, { humans });
+    const record = (extra = {}) => ({ status: 'AUTHENTICATED', basis: 'TEST FIXTURE basis', recordedBy: 'fixture-owner', recordedAt: '2026-06-02T00:00:00Z', ...extra });
+    const change = (key, status, texts = base) => {
+        const head = { ...texts, aiLedger: editLedger(texts.aiLedger, (l, e) => { e('loc_ton')[key] = status; }) };
+        return compareAiLedgers(texts.aiLedger, head.aiLedger, SUP_AI, ctxFor(head)).join('\n');
+    };
+    assert.equal(change('sourceAuthentication', record()), '');
+    assert.equal(change('sourceAuthentication', record({ recordedBy: 'hptbee' })), '', 'the bootstrap owner');
+    assert.equal(change('rights', record({ status: 'CLEARED' })), '');
+    assert.equal(change('rights', record({ status: 'NOT_REQUIRED' })), '');
+    for (const [label, status] of [
+        ['an AI profile', record({ recordedBy: FIXTURE_PROFILE.profileId })],
+        ['an unknown login', record({ recordedBy: 'someone-else' })],
+        ['no basis', record({ basis: undefined })],
+        ['no recordedBy', record({ recordedBy: undefined })],
+        ['a future time', record({ recordedAt: '2999-01-01T00:00:00Z' })]
+    ]) {
+        assert.match(change('sourceAuthentication', JSON.parse(JSON.stringify(status))), /loc_ton\.sourceAuthentication: changed without an authorized human product-owner record/, label);
+        assert.match(change('rights', JSON.parse(JSON.stringify({ ...status, status: 'CLEARED' }))), /loc_ton\.rights: changed without an authorized human product-owner record/, label);
+    }
+    // From a recorded status: a bare revert is unrecorded; a new record must be later.
+    const recorded = { ...base, aiLedger: editLedger(base.aiLedger, (l, e) => { e('loc_ton').rights = record({ status: 'CLEARED' }); }) };
+    assert.match(change('rights', { status: 'UNRESOLVED' }, recorded), /changed without an authorized human product-owner record/);
+    assert.equal(change('rights', record({ status: 'UNRESOLVED', basis: 'TEST FIXTURE: clearance withdrawn', recordedAt: '2026-06-03T00:00:00Z' }), recorded), '');
+    assert.match(change('rights', record({ status: 'NOT_REQUIRED', recordedAt: '2026-06-01T00:00:00Z' }), recorded), /must be later than the one it replaces/);
+    // Head validation reports an unauthorized status on a new entry too.
+    const head = { ...base, aiLedger: editLedger(base.aiLedger, (l, e) => { e('loc_ton').sourceAuthentication = record({ recordedBy: FIXTURE_PROFILE.profileId }); }) };
+    assert.match(headFileProblems({ supportingPacket: SPACKET, supportingAiLedger: head.aiLedger, aiReviewers: head.aiReviewers, reviewers: head.reviewers, reports: head.reports }).join('\n'), /loc_ton: STATUS_UNAUTHORIZED/);
+});
+
+test('ai-reviewers.json is add-only; review reports are immutable', () => {
+    const base = aiReviewersText([FIXTURE_PROFILE]);
+    const second = { ...FIXTURE_PROFILE, profileId: 'fixture-ai-reviewer-2', model: 'fixture-model-2' };
+    assert.deepEqual(compareAiReviewers(base, aiReviewersText([FIXTURE_PROFILE, second])), []);
+    assert.deepEqual(compareAiReviewers(null, base), []);
+    assert.deepEqual(compareAiReviewers(base, base), []);
+    assert.match(compareAiReviewers(base, aiReviewersText([])).join('\n'), /profile fixture-ai-reviewer removed \(profiles are add-only\)/);
+    for (const [key, value] of [['model', 'fixture-model-9'], ['kind', 'human'], ['addedBy', 'someone'], ['addedAt', '2025-01-01T00:00:00Z'], ['rubricVersion', 'x'], ['roles', ['ai_editorial_verification', 'extra']], ['provider', 'other']]) {
+        assert.match(compareAiReviewers(base, aiReviewersText([{ ...FIXTURE_PROFILE, [key]: value }])).join('\n'), new RegExp(`${key} rewritten`), key);
+    }
+    assert.match(compareAiReviewers(base, null).join('\n'), /removed/);
+    assert.match(compareAiReviewers(base, base.replace('b3.ai-reviewers/1', 'b3.ai-reviewers/2')).join('\n'), /schema changed/);
+    const { path: p, text: t } = fixtureReview(SUP.libraryId, 'da_la', 'a'.repeat(64));
+    assert.deepEqual(compareReports({ [p]: t }, { [p]: t, other: 'x' }), []);
+    assert.deepEqual(compareReports({ [p]: t }, { [p]: t.replace(/\n/g, '\r\n') }), [], 'CRLF checkout');
+    assert.match(compareReports({ [p]: t }, { [p]: t.replace('TEST FIXTURE', 'EDITED') }).join('\n'), /modified \(AI review reports are immutable\)/);
+    assert.match(compareReports({ [p]: t }, {}).join('\n'), /removed \(AI review reports are immutable\)/);
+    assert.match(compareReports({ [p]: t }, { [p]: null }).join('\n'), /removed/);
+});
+
+test('head validation through the V2 evaluator: file reasons fail the check', () => {
+    const v2 = aiFixtureTexts(SUP, SPACKET, { approve: ['da_la'] });
+    const args = (extra = {}) => ({ supportingPacket: SPACKET, supportingAiLedger: v2.aiLedger, aiReviewers: v2.aiReviewers, reviewers: v2.reviewers, reports: v2.reports, ...extra });
+    assert.deepEqual(headFileProblems(args()), []);
+    assert.match(headFileProblems(args({ supportingAiLedger: editLedger(v2.aiLedger, (l) => { l.entries.push(l.entries[0]); }) })).join('\n'), /ai-release-ledger\.json: AI_LEDGER_DUPLICATE_ENTRY/);
+    assert.match(headFileProblems(args({ supportingAiLedger: editLedger(v2.aiLedger, (l) => { l.entries[0].extra = 1; }) })).join('\n'), /AI_LEDGER_MALFORMED/);
+    assert.match(headFileProblems(args({ aiReviewers: aiReviewersText([FIXTURE_PROFILE, FIXTURE_PROFILE]) })).join('\n'), new RegExp(`${AI_REVIEWERS_PATH.replace(/[./]/g, '\\$&')}: AI_REVIEWERS_DUPLICATE`));
+    assert.match(headFileProblems(args({ aiReviewers: aiReviewersText([{ ...FIXTURE_PROFILE, profileId: 'hptbee' }]) })).join('\n'), /AI_REVIEWERS_MALFORMED/);
+    assert.match(headFileProblems(args({ reviewers: humanReviewersText([FIXTURE_OWNER, FIXTURE_OWNER]) })).join('\n'), /REVIEWERS_DUPLICATE/);
+    assert.match(headFileProblems(args({ supportingPacket: null })).join('\n'), /PACKET_MISSING/);
+    // The committed files are valid.
+    assert.deepEqual(headFileProblems({ packet: read(PACKET_PATH), supportingPacket: read(SUPPORTING_PACKET_PATH), aiLedger: read(AI_LEDGER_PATH), supportingAiLedger: read(SUPPORTING_AI_LEDGER_PATH), aiReviewers: read(AI_REVIEWERS_PATH), reviewers: read(REVIEWERS_PATH), ledger: read(LEDGER_PATH), supportingLedger: read(SUPPORTING_LEDGER_PATH) }), []);
+});
+
+test('base anchoring (V2): removing or editing a committed report, decision or profile fails; appending a valid review passes', () => {
+    const MAIN = LIBRARIES.starLibraryV2;
+    const packet = read(PACKET_PATH);
+    const before = aiFixtureTexts(MAIN, packet, { approve: ['tu_vi'] });
+    const after = aiFixtureTexts(MAIN, packet, { approve: ['tu_vi'], edit: ({ review }) => { review('thien_co'); } });
+    const [reportPath] = Object.keys(before.reports);
+    const base = 'e'.repeat(40);
+    const baseFiles = { [AI_LEDGER_PATH]: before.aiLedger, [AI_REVIEWERS_PATH]: before.aiReviewers, [REVIEWERS_PATH]: before.reviewers, [reportPath]: before.reports[reportPath] };
+    const git = { diffNames: () => [], untracked: () => [], mergeBase: () => base, show: (sha, p) => (sha === base && baseFiles[p] ? Buffer.from(baseFiles[p]) : null),
+        lsTree: (sha, [prefix]) => Object.keys(baseFiles).filter((p) => p.startsWith(prefix)) };
+    const run = (headFiles) => checkStarLedger({ env: { RESEARCH_CI_BASE: base }, git, read: (p) => headFiles[p] ?? null,
+        list: (dir) => Object.keys(headFiles).filter((p) => p.startsWith(`${dir}/`)) }).problems.join('\n');
+    const headOf = (texts) => ({ [PACKET_PATH]: packet, [AI_LEDGER_PATH]: texts.aiLedger, [AI_REVIEWERS_PATH]: texts.aiReviewers, [REVIEWERS_PATH]: texts.reviewers, ...texts.reports });
+    assert.equal(run(headOf(before)), '', 'unchanged');
+    assert.equal(run(headOf(after)), '', 'one valid review appended (report plus decision)');
+    const { [reportPath]: _dropped, ...withoutReport } = headOf(before);
+    assert.match(run(withoutReport), new RegExp(`${reportPath.replace(/[./]/g, '\\$&')}: removed \\(AI review reports are immutable\\)`));
+    assert.match(run({ ...headOf(before), [reportPath]: before.reports[reportPath].replace('TEST FIXTURE', 'EDITED') }), /modified \(AI review reports are immutable\)/);
+    assert.match(run({ ...headOf(before), [AI_LEDGER_PATH]: editLedger(before.aiLedger, (l, e) => { e('tu_vi').aiVerification = []; }) }), /tu_vi\.aiVerification: a decision was removed/);
+    assert.match(run({ ...headOf(before), [AI_REVIEWERS_PATH]: aiReviewersText([]) }), /profile fixture-ai-reviewer removed/);
+    // A decision appended without its report, or by a profile added in the same change by a stranger, is refused.
+    const { [Object.keys(after.reports).find((p) => p.includes('thien_co'))]: _missing, ...noNewReport } = headOf(after);
+    assert.match(run(noNewReport), /thien_co\.aiVerification\[0\]: appended decision refused \(AI_REPORT_MISSING\)/);
+    const rogue = aiFixtureTexts(MAIN, packet, { approve: ['tu_vi'], profiles: [FIXTURE_PROFILE, { ...FIXTURE_PROFILE, profileId: 'fixture-rogue', addedBy: 'stranger' }],
+        edit: ({ review }) => { review('thien_co', { profile: { ...FIXTURE_PROFILE, profileId: 'fixture-rogue' } }); } });
+    assert.match(run(headOf(rogue)), /thien_co\.aiVerification\[0\]: appended decision refused \(AI_PROFILE_NOT_AUTHORIZED\)/);
+    // Without lsTree the base reports cannot be listed: fail closed.
+    const { lsTree, ...noTree } = git;
+    assert.throws(() => checkStarLedger({ env: { RESEARCH_CI_BASE: base }, git: noTree, read: () => null }), /lsTree unavailable/);
 });
 
 test('the committed governance files pass against the real merge-base', () => {

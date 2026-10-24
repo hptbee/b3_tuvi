@@ -1,5 +1,7 @@
 // Repository-data presentation regressions and isolated synthetic metadata mutations.
 // These assertions establish engineering fidelity, never source authenticity or human authorization.
+// Release policy V2: evaluated eligibility comes from the V2 build (fixture AI approvals from
+// backend/test/fixtures/aiReleaseFixtures.mjs); the four human gates are shown as legacy V1 history.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -12,6 +14,7 @@ import { buildSupportingPublicContent } from '../../backend/src/knowledge/stars/
 import { GATES, starLibraryV2Evaluator, supportingStarEvaluator } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import { LIBRARIES, deriveRelease } from '../../backend/scripts/buildStarRelease.mjs';
 import { packetText, ledgerText, approveAll, approval, reviewersText } from '../../backend/test/fixtures/supportingStarFixtures.mjs';
+import { aiFixtureTexts } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
 import { readReviewInputs, buildReviewPackets, buildUnifiedReviewPackets, writeReviewPackets, runCli } from './generate-star-review.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -55,12 +58,14 @@ for (const [library, ids] of [['main', MAIN], ['supporting', SUPPORTING]]) {
         const packets = output(library);
         assert.deepEqual([...packets.keys()], [...ids.map(id => fileFor(library, id)), library === 'main' ? 'index.md' : 'supporting/index.md']);
         const evaluation = CONFIG[library].evaluator.evaluate({ ...INPUT[library], now: NOW });
+        const legacy = CONFIG[library].legacyEvaluator.evaluate({ ...INPUT[library], now: NOW });
         const artifact = JSON.parse(INPUT[library].artifact);
         for (const id of ids) {
             const markdown = packets.get(fileFor(library, id));
             const header = identity(markdown);
             const record = LIBRARY[library].records.find(record => record.starId === id);
             const result = evaluation.records.find(record => record.starId === id);
+            const legacyResult = legacy.records.find(record => record.starId === id);
             assert.equal(header.libraryId, CONFIG[library].libraryId);
             assert.equal(header.contentVersion, CONFIG[library].contentVersion);
             assert.equal(header.recordId, record.recordId);
@@ -75,7 +80,7 @@ for (const [library, ids] of [['main', MAIN], ['supporting', SUPPORTING]]) {
             for (const gate of GATES) {
                 const shown = jsonBlocks(markdown).find(value => value?.canonicalEvaluation?.gate === gate)
                     ?? jsonBlocks(markdown).filter(value => Object.hasOwn(value ?? {}, 'canonicalEvaluation'))[GATES.indexOf(gate)];
-                assert.deepEqual(shown.canonicalEvaluation, result.gates[gate]);
+                assert.deepEqual(shown.canonicalEvaluation, legacyResult.gates[gate]);
             }
         }
     });
@@ -204,7 +209,9 @@ test('multi-library: artifact substitutions/conflicts never masquerade as the se
 
 test('multi-library: synthetic supporting release traverses the real evaluator and cannot release main records', () => {
     const packet = packetText();
-    const texts = { packet, ledger: ledgerText(packet, approveAll(['kinh_duong'])), reviewers: reviewersText() };
+    // A legacy V1 approval alone no longer releases; a fixture AI approval (policy V2) does.
+    assert.deepEqual(deriveRelease(CONFIG.supporting, { ...INPUT.supporting, packet, ledger: ledgerText(packet, approveAll(['kinh_duong'])), reviewers: reviewersText() }, { now: NOW }).evaluation.eligibleStarIds, []);
+    const texts = { ...aiFixtureTexts(CONFIG.supporting, packet, { approve: ['kinh_duong'] }), ledger: ledgerText(packet) };
     const { artifact, evaluation } = deriveRelease(CONFIG.supporting, texts, { now: NOW });
     assert.deepEqual(evaluation.eligibleStarIds, ['kinh_duong']);
     const fixtures = { ...INPUT.supporting, ...texts, artifact: JSON.stringify(artifact) };
@@ -222,8 +229,9 @@ test('multi-library: synthetic supporting release traverses the real evaluator a
     assert.equal(conflicting.artifactConsistentWithCanonicalInputs, false);
     assert.equal(conflicting.publicationReadiness, 'WITHHELD', 'artifact conflict cannot become public readiness');
     assert.match(conflicting.committedArtifactPublication, /WITHHELD.*CONFLICT/);
-    assertClosed('main', { ...INPUT.main, ledger: texts.ledger, reviewers: texts.reviewers });
-    assert.equal(starLibraryV2Evaluator.evaluate({ ...INPUT.main, ledger: texts.ledger, reviewers: texts.reviewers, now: NOW }).eligibleStarIds.length, 0);
+    assertClosed('main', { ...INPUT.main, aiLedger: texts.aiLedger, aiReviewers: texts.aiReviewers, reports: texts.reports });
+    assert.equal(CONFIG.main.evaluator.evaluate({ ...INPUT.main, aiLedger: texts.aiLedger, aiReviewers: texts.aiReviewers, reports: texts.reports, now: NOW }).eligibleStarIds.length, 0);
+    assert.equal(CONFIG.supporting.evaluator.evaluate({ ...texts, aiLedger: INPUT.main.aiLedger, now: NOW }).eligibleStarIds.length, 0);
     assert.equal(supportingStarEvaluator.evaluate({ ...texts, ledger: INPUT.main.ledger, now: NOW }).eligibleStarIds.length, 0);
 });
 
@@ -231,19 +239,23 @@ test('multi-library: isolated synthetic main approvals cannot authorize any supp
     const ledger = JSON.parse(INPUT.main.ledger);
     const entry = ledger.entries.find(value => value.starId === 'tu_vi');
     for (const gate of GATES) entry.gates[gate].push(approval(gate, entry.contentDigest));
-    const texts = { ...INPUT.main, ledger: JSON.stringify(ledger), reviewers: reviewersText() };
+    const legacyTexts = { ...INPUT.main, ledger: JSON.stringify(ledger), reviewers: reviewersText() };
+    assert.equal(starLibraryV2Evaluator.evaluate({ ...legacyTexts, now: NOW }).eligibleStarIds.length, 1, 'the V1 gates evaluate as before');
+    assert.deepEqual(deriveRelease(CONFIG.main, legacyTexts, { now: NOW }).evaluation.eligibleStarIds, [], 'but the V2 build does not consult them');
+    const texts = { ...INPUT.main, ...aiFixtureTexts(CONFIG.main, INPUT.main.packet, { approve: ['tu_vi'] }) };
     const { artifact, evaluation } = deriveRelease(CONFIG.main, texts, { now: NOW });
     assert.deepEqual(evaluation.eligibleStarIds, ['tu_vi']);
     const markdown = output('main', { ...texts, artifact: JSON.stringify(artifact) }).get('tu_vi.md');
     assert.equal(identity(markdown).evaluatedReleaseEligibility, 'ELIGIBLE');
     assert.equal(identity(markdown).committedArtifactPublication, 'RELEASED');
-    assertClosed('supporting', { ...INPUT.supporting, ledger: texts.ledger, reviewers: texts.reviewers });
-    assert.equal(supportingStarEvaluator.evaluate({ ...INPUT.supporting, ledger: texts.ledger, reviewers: texts.reviewers, now: NOW }).eligibleStarIds.length, 0);
+    assertClosed('supporting', { ...INPUT.supporting, aiLedger: texts.aiLedger, aiReviewers: texts.aiReviewers, reports: texts.reports });
+    assert.equal(CONFIG.supporting.evaluator.evaluate({ ...INPUT.supporting, aiLedger: texts.aiLedger, aiReviewers: texts.aiReviewers, reports: texts.reports, now: NOW }).eligibleStarIds.length, 0);
+    assert.equal(supportingStarEvaluator.evaluate({ ...INPUT.supporting, ledger: legacyTexts.ledger, reviewers: legacyTexts.reviewers, now: NOW }).eligibleStarIds.length, 0);
 });
 
 test('multi-library: missing synthetic approvals withhold records without assuming a permanent withheld count', () => {
     const packet = packetText();
-    const inputs = { ...INPUT.supporting, packet, ledger: ledgerText(packet), reviewers: reviewersText() };
+    const inputs = { ...INPUT.supporting, ...aiFixtureTexts(CONFIG.supporting, packet), ledger: ledgerText(packet) };
     const derived = deriveRelease(CONFIG.supporting, inputs, { now: NOW });
     inputs.artifact = JSON.stringify(derived.artifact);
     for (const id of SUPPORTING) assert.equal(identity(output('supporting', inputs).get(`supporting/${id}.md`)).evaluatedReleaseEligibility, 'WITHHELD');

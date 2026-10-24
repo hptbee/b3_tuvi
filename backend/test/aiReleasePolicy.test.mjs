@@ -1,0 +1,418 @@
+// Release policy V2 (backend/src/knowledge/stars/aiReleasePolicy.js, docs/tuvi/RELEASE_GOVERNANCE_V2.md) through the
+// real evaluator. Packets are the SYNTHETIC supporting placeholder packet (fixtures/supportingStarFixtures.mjs) and the
+// committed main-star packet; every AI profile, decision, report and product-owner record is an in-memory TEST
+// FIXTURE (fixtures/aiReleaseFixtures.mjs). Nothing here writes to the repository; the committed registry and ledgers
+// are asserted to hold no profile, no decision and only UNRESOLVED statuses.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { STAR_IDS, PROVENANCE_NOTE_VI, buildPublicContent, contentDigestOf } from '../src/knowledge/stars/starContent.js';
+import { SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
+import {
+    AI_RUBRIC_VERSION, DIMENSIONS, REASONS, aiReportPath, decisionFromReport, isOwnerAt, mainAiReleaseEvaluator, readReport,
+    regressionReasons, reportSha256Of, statusProblem, supportingAiReleaseEvaluator, supportingServedTexts, mainServedTexts, textRegressionReasons
+} from '../src/knowledge/stars/aiReleasePolicy.js';
+import { LIBRARIES, deriveRelease, readInputs, readSupportingInputs, serialize } from '../scripts/buildStarRelease.mjs';
+import { createStarReleaseRuntime } from '../src/knowledge/stars/starReleaseV2.js';
+import { createSupportingStarReleaseRuntime } from '../src/knowledge/stars/supportingStarRelease.js';
+import { packetText as supportingPacketText, syntheticPacket, withDerived } from './fixtures/supportingStarFixtures.mjs';
+import { ADDED, AT, FIXTURE_OWNER, FIXTURE_PROFILE, aiFixtureTexts, aiReviewersText, fixtureReview, humanReviewersText } from './fixtures/aiReleaseFixtures.mjs';
+
+const SUP = LIBRARIES.supportingStarsV1;
+const MAIN = LIBRARIES.starLibraryV2;
+const PACKET = supportingPacketText();
+const STAR = 'da_la';
+const resultFor = (evaluation, starId) => evaluation.records.find((r) => r.starId === starId);
+const evalSup = (options = {}, texts = {}) => supportingAiReleaseEvaluator.evaluate({ ...aiFixtureTexts(SUP, PACKET, options), ...texts });
+const reasonsOf = (options, texts) => resultFor(evalSup(options, texts), STAR).reasons;
+const clone = (value) => JSON.parse(JSON.stringify(value));
+
+/** An edit that appends ONE review for STAR, built from an edited report (rehashed), then an edited decision. */
+const reviewWith = ({ report, decision, profile, reviewedAt, keepReport = true } = {}) => ({ entry, reports, digestOf }) => {
+    const r = fixtureReview(SUP.libraryId, STAR, digestOf(STAR), { edit: report, profile, reviewedAt });
+    const d = { ...r.decision };
+    if (decision) decision(d, r);
+    if (keepReport) reports[r.path] = r.text;
+    entry(STAR).aiVerification.push(d);
+};
+
+test('committed state: empty AI registry, no decision, every status UNRESOLVED, every record withheld with AI_NO_DECISION', () => {
+    for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
+        assert.deepEqual(JSON.parse(inputs.aiReviewers).profiles, [], 'ai-reviewers.json ships empty');
+        assert.deepEqual(JSON.parse(inputs.reviewers).reviewers, [], 'authorized-reviewers.json stays empty');
+        assert.deepEqual(inputs.reports, {}, 'no committed review report');
+        const ledger = JSON.parse(inputs.aiLedger);
+        assert.deepEqual(ledger.entries.map((e) => e.starId), library.starIds);
+        for (const e of ledger.entries) {
+            assert.deepEqual(e.aiVerification, [], e.starId);
+            assert.deepEqual(e.sourceAuthentication, { status: 'UNRESOLVED' }, e.starId);
+            assert.deepEqual(e.rights, { status: 'UNRESOLVED' }, e.starId);
+        }
+        assert.doesNotMatch(JSON.stringify(ledger.entries), /"approved"|AUTHENTICATED|CLEARED|NOT_REQUIRED|recordedBy|basis/);
+        const evaluation = library.evaluator.evaluate(inputs);
+        assert.deepEqual(evaluation.fileReasons, []);
+        assert.deepEqual(evaluation.eligibleStarIds, []);
+        for (const r of evaluation.records) {
+            assert.deepEqual(r.reasons, [REASONS.AI_NO_DECISION], r.starId);
+            assert.deepEqual(r.checks, { integrity: true, regression: true, aiVerification: false }, r.starId);
+            assert.deepEqual(r.provenance, { sourceAuthentication: 'unverified' });
+            assert.equal(r.rightsStatus, 'UNRESOLVED');
+        }
+    }
+});
+
+test('a fully valid synthetic AI approval releases that synthetic record only, with the unverified disclosure', () => {
+    const evaluation = evalSup({ approve: [STAR] });
+    assert.deepEqual(evaluation.eligibleStarIds, [STAR]);
+    const result = resultFor(evaluation, STAR);
+    assert.deepEqual(result.reasons, []);
+    assert.deepEqual(result.checks, { integrity: true, regression: true, aiVerification: true });
+    assert.deepEqual(result.provenance, { sourceAuthentication: 'unverified' });
+    assert.equal(resultFor(evaluation, 'loc_ton').eligible, false);
+    // Every record approved: all twelve released; and the main library through the committed packet.
+    assert.deepEqual(evalSup({ approve: SUPPORTING_STAR_IDS }).eligibleStarIds, SUPPORTING_STAR_IDS);
+    const main = mainAiReleaseEvaluator.evaluate(aiFixtureTexts(MAIN, readInputs().packet, { approve: ['tu_vi', 'pha_quan'] }));
+    assert.deepEqual(main.eligibleStarIds, ['tu_vi', 'pha_quan']);
+    // A NOT_APPLICABLE dimension and LOW / INFO findings under PASS do not block.
+    const relaxed = reasonsOf({ edit: reviewWith({ report: (r) => {
+        r.dimensions.disputes_and_gaps = { verdict: 'NOT_APPLICABLE', findings: [{ severity: 'INFO', text: 'No dispute recorded for this fixture.' }] };
+        r.dimensions.vietnamese_accuracy.findings.push({ severity: 'LOW', text: 'Minor wording preference.', locator: 'overview[0]' });
+    } }) });
+    assert.deepEqual(relaxed, []);
+});
+
+test('each single decision defect withholds the record with its own reason', () => {
+    const cases = [
+        ['no decision', {}, REASONS.AI_NO_DECISION],
+        ['rejected', { report: (r) => { r.decision = 'rejected'; } }, REASONS.AI_REJECTED],
+        ['unknown key', { decision: (d) => { d.approvedBy = 'x'; } }, REASONS.AI_DECISION_UNKNOWN_KEY],
+        ['malformed sha', { decision: (d) => { d.reportSha256 = 'x'; } }, REASONS.AI_DECISION_MALFORMED],
+        ['malformed dimension key', { decision: (d) => { delete d.dimensions.source_fidelity; } }, REASONS.AI_DECISION_MALFORMED],
+        ['malformed verdict', { decision: (d) => { d.dimensions.source_fidelity = 'OK'; } }, REASONS.AI_DECISION_MALFORMED],
+        ['note too long', { decision: (d) => { d.note = 'n'.repeat(2001); } }, REASONS.AI_DECISION_MALFORMED],
+        ['invalid time', { reviewedAt: '2026-02-30T00:00:00Z' }, REASONS.AI_TIMESTAMP_INVALID],
+        ['before the profile', { reviewedAt: '2025-12-31T00:00:00Z' }, REASONS.AI_TIMESTAMP_BEFORE_PROFILE],
+        ['dimension failed', { report: (r) => { r.dimensions.polarity_preservation = { verdict: 'FAIL', findings: [{ severity: 'HIGH', text: 'Softened.' }] }; } }, REASONS.AI_DIMENSION_FAILED],
+        ['model mismatch', { report: (r) => { r.model = 'fixture-model-2'; } }, REASONS.AI_MODEL_MISMATCH],
+        ['digest mismatch', { report: (r) => { r.reviewedDigest = 'f'.repeat(64); } }, REASONS.AI_DIGEST_MISMATCH],
+        ['report path', { decision: (d) => { d.reportPath = 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/other.json'; } }, REASONS.AI_REPORT_PATH_INVALID],
+        ['report missing', { keepReport: false }, REASONS.AI_REPORT_MISSING],
+        ['report hash', { decision: (d) => { d.reportSha256 = 'a'.repeat(64); } }, REASONS.AI_REPORT_HASH_MISMATCH],
+        ['report inconsistent (decision)', { report: (r) => { r.decision = 'rejected'; }, decision: (d) => { d.decision = 'approved'; } }, REASONS.AI_REPORT_INCONSISTENT],
+        ['report inconsistent (verdict)', { report: (r) => { r.dimensions.source_fidelity.verdict = 'NOT_APPLICABLE'; }, decision: (d) => { d.dimensions.source_fidelity = 'PASS'; } }, REASONS.AI_REPORT_INCONSISTENT],
+        ['report inconsistent (time)', { decision: (d) => { d.reviewedAt = '2026-06-02T00:00:00Z'; } }, REASONS.AI_REPORT_INCONSISTENT],
+        ['HIGH finding under PASS', { report: (r) => { r.dimensions.source_fidelity.findings.push({ severity: 'HIGH', text: 'Invented claim.' }); } }, REASONS.AI_REPORT_INCONSISTENT],
+        ['MEDIUM finding under NOT_APPLICABLE', { report: (r) => { r.dimensions.disputes_and_gaps = { verdict: 'NOT_APPLICABLE', findings: [{ severity: 'MEDIUM', text: 'Gap.' }] }; } }, REASONS.AI_REPORT_INCONSISTENT],
+        ['report claims a status', { report: (r) => { r.unresolved.rights = 'CLEARED'; } }, REASONS.AI_REPORT_CLAIMS_STATUS],
+        ['report claims authentication', { report: (r) => { r.unresolved.sourceAuthentication = 'AUTHENTICATED'; } }, REASONS.AI_REPORT_CLAIMS_STATUS],
+        ['report malformed (extra key)', { report: (r) => { r.approvedForPublication = true; } }, REASONS.AI_REPORT_MALFORMED],
+        ['report malformed (severity)', { report: (r) => { r.dimensions.source_fidelity.findings.push({ severity: 'CRITICAL', text: 'x' }); } }, REASONS.AI_REPORT_MALFORMED]
+    ];
+    for (const [label, edit, reason] of cases) {
+        const options = label === 'no decision' ? {} : { edit: reviewWith(edit) };
+        assert.deepEqual(reasonsOf(options), [reason], label);
+    }
+    // A report text that is not JSON (but hashes as recorded) is malformed.
+    const broken = aiFixtureTexts(SUP, PACKET, { approve: [STAR] });
+    const ledger = JSON.parse(broken.aiLedger);
+    const decision = ledger.entries.find((e) => e.starId === STAR).aiVerification[0];
+    broken.reports[decision.reportPath] = '{ not json';
+    decision.reportSha256 = reportSha256Of('{ not json');
+    assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate({ ...broken, aiLedger: serialize(ledger) }), STAR).reasons, [REASONS.AI_REPORT_MALFORMED]);
+});
+
+test('profile defects: unknown, not AI, not authorized by the owner, lacking the role, rubric, future-dated', () => {
+    const withProfile = (profile, humans = []) => reasonsOf({ approve: [STAR], profiles: [profile], humans });
+    assert.deepEqual(reasonsOf({ approve: [STAR], profiles: [] }), [REASONS.AI_PROFILE_UNKNOWN], 'the committed (empty) registry');
+    assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, kind: 'human' }), [REASONS.AI_PROFILE_NOT_AI]);
+    assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, addedBy: 'stranger' }), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'not added by the owner');
+    assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, addedBy: 'fixture-ai-reviewer' }), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'self-addition');
+    const editor = { ...FIXTURE_OWNER, reviewerId: 'fixture-editor', githubLogin: 'fixture-editor', roles: ['vietnamese_editorial'] };
+    assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, addedBy: 'fixture-editor' }, [editor]), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'added by a human who is not a product owner');
+    assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, addedBy: 'fixture-owner' }, [FIXTURE_OWNER]), [], 'added by an authorized human product owner');
+    assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, addedBy: 'fixture-owner', addedAt: '2025-12-01T00:00:00Z' }, [FIXTURE_OWNER]), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'added before the owner was');
+    assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, addedBy: 'fixture-owner' }, [{ ...FIXTURE_OWNER, addedBy: 'stranger' }]), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'an unauthorized owner authorizes nobody');
+    assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, roles: ['ai_translation'] }), [REASONS.AI_PROFILE_LACKS_ROLE]);
+    // The decision names the profile's rubric; a rubric other than b3-ai-editorial-rubric/1 is not this policy's.
+    const other = { ...FIXTURE_PROFILE, rubricVersion: 'b3-ai-editorial-rubric/2' };
+    assert.deepEqual(reasonsOf({ profiles: [other], edit: reviewWith({ profile: other }) }), [REASONS.AI_RUBRIC_MISMATCH]);
+    assert.deepEqual(reasonsOf({ edit: reviewWith({ report: (r) => { r.rubricVersion = 'b3-ai-editorial-rubric/2'; } }) }), [REASONS.AI_RUBRIC_MISMATCH]);
+    // Future-dated: a decision after the build time, a profile added after the build time.
+    const texts = aiFixtureTexts(SUP, PACKET, { approve: [STAR] });
+    assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate({ ...texts, now: Date.parse(AT) }), STAR).reasons, [], 'a decision at the build instant is fine');
+    assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate({ ...texts, now: Date.parse(AT) - 1 }), STAR).reasons, [REASONS.AI_TIMESTAMP_IN_FUTURE]);
+    const late = { ...FIXTURE_PROFILE, addedAt: '2026-07-01T00:00:00Z' };
+    const lateTexts = aiFixtureTexts(SUP, PACKET, { profiles: [late], edit: reviewWith({ profile: late, reviewedAt: '2026-08-01T00:00:00Z' }) });
+    assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate({ ...lateTexts, now: Date.parse('2026-08-01T00:00:00Z') }), STAR).reasons, []);
+    assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate({ ...lateTexts, now: Date.parse('2026-06-15T00:00:00Z') }), STAR).reasons, [REASONS.AI_TIMESTAMP_IN_FUTURE]);
+    assert.equal(isOwnerAt('HPTBEE', ADDED, new Map()), true, 'the bootstrap owner, any case');
+    assert.equal(isOwnerAt('hptbee', 'yesterday', new Map()), false);
+});
+
+test('decision order: the latest decision rules; a tie or a reversal is invalid', () => {
+    const twice = (first, second) => ({ entry, reports, digestOf }) => {
+        for (const [decision, reviewedAt] of [first, second]) {
+            const r = fixtureReview(SUP.libraryId, STAR, digestOf(STAR), { decision, reviewedAt, edit: (rep) => { if (decision === 'rejected') rep.dimensions.source_fidelity = { verdict: 'FAIL', findings: [{ severity: 'HIGH', text: 'x' }] }; } });
+            entry(STAR).aiVerification.push(r.decision);
+            if (decision === 'approved') reports[r.path] = r.text;
+        }
+    };
+    assert.deepEqual(reasonsOf({ edit: twice(['rejected', '2026-05-01T00:00:00Z'], ['approved', AT]) }), [], 'approval after a rejection');
+    assert.deepEqual(reasonsOf({ edit: twice(['approved', '2026-05-01T00:00:00Z'], ['rejected', AT]) }), [REASONS.AI_REJECTED], 'a later rejection withdraws');
+    assert.deepEqual(reasonsOf({ edit: twice(['rejected', AT], ['approved', AT]) }), [REASONS.AI_DECISION_ORDER_INVALID], 'tie');
+    assert.deepEqual(reasonsOf({ edit: twice(['rejected', '2026-07-01T00:00:00Z'], ['approved', AT]) }), [REASONS.AI_DECISION_ORDER_INVALID], 'reversed');
+    // A malformed earlier decision poisons the list.
+    assert.deepEqual(reasonsOf({ edit: (ctx) => { ctx.entry(STAR).aiVerification.push({ decision: 'approved' }); reviewWith()(ctx); } }), [REASONS.AI_DECISION_MALFORMED]);
+});
+
+test('digest binding: a content change voids the AI approval until the new digest is verified', () => {
+    const approved = aiFixtureTexts(SUP, PACKET, { approve: ['van_khuc', 'thien_ma'] });
+    const packet = syntheticPacket();
+    const record = packet.records.find((r) => r.starId === 'van_khuc');
+    const before = record.contentDigest;
+    record.editorial.unfavourableVi = [`${record.editorial.unfavourableVi[0]} Câu bổ sung.`];
+    withDerived(record);
+    assert.notEqual(record.contentDigest, before);
+    const changed = serialize(packet);
+    const stale = supportingAiReleaseEvaluator.evaluate({ ...approved, packet: changed });
+    assert.deepEqual(resultFor(stale, 'van_khuc').reasons, [REASONS.AI_LEDGER_ENTRY_STALE, REASONS.AI_DIGEST_MISMATCH]);
+    // After --sync-ledger the identity is current, the old approval still names the old digest.
+    const ledger = JSON.parse(approved.aiLedger);
+    const entry = ledger.entries.find((e) => e.starId === 'van_khuc');
+    entry.contentDigest = record.contentDigest;
+    const synced = { ...approved, packet: changed, aiLedger: serialize(ledger) };
+    assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate(synced), 'van_khuc').reasons, [REASONS.AI_DIGEST_MISMATCH]);
+    assert.equal(resultFor(supportingAiReleaseEvaluator.evaluate(synced), 'thien_ma').eligible, true, 'other records keep their approvals');
+    const fresh = fixtureReview(SUP.libraryId, 'van_khuc', record.contentDigest, { reviewedAt: '2026-07-01T00:00:00Z' });
+    entry.aiVerification.push(fresh.decision);
+    const reverified = supportingAiReleaseEvaluator.evaluate({ ...synced, aiLedger: serialize(ledger), reports: { ...approved.reports, [fresh.path]: fresh.text } });
+    assert.deepEqual(reverified.eligibleStarIds, ['van_khuc', 'thien_ma']);
+    assert.notEqual(fresh.path, approved.reports[Object.keys(approved.reports)[0]], 'one report per (record, digest)');
+});
+
+test('integrity and identity: tampered records and ledger entries withhold', () => {
+    const tamper = (edit) => {
+        const packet = syntheticPacket(); edit(packet.records.find((r) => r.starId === STAR));
+        return resultFor(evalSup({ approve: [STAR] }, { packet: serialize(packet) }), STAR).reasons;
+    };
+    assert(tamper((r) => { r.recordId = 'star-library-v2.da_la'; }).includes(REASONS.RECORD_MALFORMED));
+    assert(tamper((r) => { r.publicContent.sections[0].paragraphs[0] = 'Văn bản bị sửa trực tiếp.'; }).includes(REASONS.CONTENT_DIGEST_INVALID));
+    const missing = syntheticPacket(); missing.records = missing.records.filter((r) => r.starId !== STAR);
+    assert.deepEqual(resultFor(evalSup({ approve: [STAR] }, { packet: serialize(missing) }), STAR).reasons, [REASONS.RECORD_MISSING]);
+    const noEntry = (() => { const t = aiFixtureTexts(SUP, PACKET, { approve: [STAR] }); const l = JSON.parse(t.aiLedger); l.entries = l.entries.filter((e) => e.starId !== STAR); return serialize(l); })();
+    const partial = evalSup({ approve: [STAR, 'loc_ton'] }, { aiLedger: noEntry });
+    assert.deepEqual(resultFor(partial, STAR).reasons, [REASONS.AI_LEDGER_ENTRY_MISSING]);
+    const staleLedger = (() => { const t = aiFixtureTexts(SUP, PACKET, { approve: [STAR] }); const l = JSON.parse(t.aiLedger); l.entries.find((e) => e.starId === STAR).editorialVersion = 'other'; return { ...t, aiLedger: serialize(l) }; })();
+    assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate(staleLedger), STAR).reasons, [REASONS.AI_LEDGER_ENTRY_STALE]);
+});
+
+test('regression validation: certain predictions, raw ids and markup are caught on every served string', () => {
+    // Direct text checks.
+    assert.deepEqual(textRegressionReasons('Bạn sẽ chết sớm.'), [REASONS.REGRESSION_PREDICTION]);
+    assert.deepEqual(textRegressionReasons('Theo sách cổ, sao tu_vi chủ về quý hiển.'), [REASONS.REGRESSION_RAW_ID]);
+    assert.deepEqual(textRegressionReasons('Sách cổ xem đây là dấu hiệu thọ không dài theo quan niệm truyền thống.'), [], 'framed classical symbolism is fine');
+    for (const markup of ['Đoạn **đậm**.', 'Đoạn `mã`.', 'Đoạn &amp; ký tự.', 'Xem [nguồn](https://x.y).', 'Đoạn​ẩn.', 'Đoạn‮đảo.', 'Đoạn\u0085C1.']) {
+        assert.deepEqual(textRegressionReasons(markup), [REASONS.REGRESSION_MARKUP], JSON.stringify(markup));
+    }
+    // Through the evaluator, with a fresh valid approval of the edited content (so only regression can withhold).
+    const run = (field, value) => {
+        const packet = syntheticPacket();
+        const record = packet.records.find((r) => r.starId === STAR);
+        if (field === 'theme') record.themes[0].labelVi = value; else if (field === 'alias') record.aliases = [{ name: value, kind: 'spelling' }]; else record.editorial[field] = value;
+        withDerived(record);
+        const text = serialize(packet);
+        return resultFor(supportingAiReleaseEvaluator.evaluate(aiFixtureTexts(SUP, text, { approve: [STAR] })), STAR);
+    };
+    const prediction = run('unfavourableVi', ['Bạn sẽ chết sớm.']);
+    assert.deepEqual(prediction.reasons, [REASONS.REGRESSION_PREDICTION]);
+    assert.deepEqual(prediction.checks, { integrity: true, regression: false, aiVerification: true }, 'a passing AI review does not override regression');
+    assert.deepEqual(run('overviewVi', 'Sao da_la thuộc nhóm sát tinh theo sách cổ.').reasons, [REASONS.REGRESSION_RAW_ID]);
+    assert.deepEqual(run('theme', 'Chủ đề tu_vi').reasons, [REASONS.REGRESSION_RAW_ID], 'theme labels are served');
+    assert.deepEqual(run('alias', 'Bí danh **đậm**').reasons, [REASONS.REGRESSION_MARKUP], 'aliases are served');
+    assert.deepEqual(run('conditionsVi', 'Điều kiện​ ẩn.').reasons, [REASONS.REGRESSION_MARKUP]);
+    // Main stars: paragraphs and fact labels.
+    const main = JSON.parse(readInputs().packet);
+    const tuVi = main.records.find((r) => r.starId === 'tu_vi');
+    tuVi.editorial.summaryVi = 'Người có sao này chắc chắn sẽ chết sớm.';
+    tuVi.publicContent = buildPublicContent(tuVi); tuVi.contentDigest = contentDigestOf(tuVi.publicContent);
+    const mainText = serialize(main);
+    const mainResult = resultFor(mainAiReleaseEvaluator.evaluate(aiFixtureTexts(MAIN, mainText, { approve: ['tu_vi'], edit: ({ ledger }) => { ledger.entries[0].contentDigest = tuVi.contentDigest; } })), 'tu_vi');
+    assert.deepEqual(mainResult.reasons, [REASONS.REGRESSION_PREDICTION]);
+    assert.deepEqual(regressionReasons(mainServedTexts({ paragraphs: ['Đoạn sạch.'], facts: { themes: [{ labelVi: 'nhãn pha_quan' }] } })), [REASONS.REGRESSION_RAW_ID]);
+    assert.deepEqual(supportingServedTexts({ sections: [{ titleVi: 'Tổng quan', paragraphs: ['a'] }], facts: { classification: { groupVi: 'b' }, aliases: ['c'], attributes: { element: { valuesVi: ['d'] }, transformation: { termVi: 'e' } }, themes: [{ labelVi: 'f' }] } }), ['Tổng quan', 'a', 'b', 'c', 'd', 'e', 'f']);
+    // The committed packets are clean.
+    for (const [packet, served] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
+        for (const r of JSON.parse(packet).records) assert.deepEqual(regressionReasons(served(r.publicContent)), [], r.starId);
+    }
+});
+
+test('statuses: only the bootstrap owner or an authorized human product owner records them; never an AI', () => {
+    const withStatus = (key, status, humans = [FIXTURE_OWNER]) => resultFor(evalSup({ approve: [STAR], humans, edit: ({ entry }) => { entry(STAR)[key] = status; } }), STAR);
+    const record = (extra) => ({ status: 'AUTHENTICATED', basis: 'TEST FIXTURE: collation of the cited lines against an authenticated print.', recordedBy: 'fixture-owner', recordedAt: '2026-06-02T00:00:00Z', ...extra });
+    // Valid human records.
+    const authenticated = withStatus('sourceAuthentication', record());
+    assert.deepEqual(authenticated.reasons, []);
+    assert.deepEqual(authenticated.provenance, { sourceAuthentication: 'authenticated' });
+    assert.deepEqual(withStatus('sourceAuthentication', record({ recordedBy: 'hptbee' }), []).provenance, { sourceAuthentication: 'authenticated' }, 'bootstrap owner');
+    const cleared = withStatus('rights', { ...record(), status: 'CLEARED' });
+    assert.deepEqual(cleared.reasons, []);
+    assert.equal(cleared.rightsStatus, 'CLEARED');
+    assert.equal(withStatus('rights', { ...record(), status: 'NOT_REQUIRED' }).rightsStatus, 'NOT_REQUIRED');
+    // Unauthorized records fail closed (withheld) and never authenticate.
+    const bad = [
+        ['an AI profile', record({ recordedBy: 'fixture-ai-reviewer' })],
+        ['an unknown login', record({ recordedBy: 'someone-else' })],
+        ['a human who is not a product owner', record({ recordedBy: 'fixture-editor' })],
+        ['no basis', record({ basis: undefined })],
+        ['blank basis', record({ basis: '   ' })],
+        ['invalid time', record({ recordedAt: '2026-02-30T00:00:00Z' })],
+        ['before the owner was authorized', record({ recordedAt: '2025-12-01T00:00:00Z' })],
+        ['no recordedBy', record({ recordedBy: undefined })]
+    ];
+    const editor = { ...FIXTURE_OWNER, reviewerId: 'fixture-editor', githubLogin: 'fixture-editor', roles: ['vietnamese_editorial'] };
+    for (const [label, status] of bad) {
+        for (const key of ['sourceAuthentication', 'rights']) {
+            const value = key === 'rights' ? { ...status, status: 'CLEARED' } : status;
+            const result = withStatus(key, JSON.parse(JSON.stringify(value)), [FIXTURE_OWNER, editor]);
+            assert.deepEqual(result.reasons, [REASONS.STATUS_UNAUTHORIZED], `${key}: ${label}`);
+            assert.equal(result.eligible, false);
+            assert.deepEqual(result.provenance, { sourceAuthentication: 'unverified' });
+            assert.equal(result.rightsStatus, 'UNRESOLVED');
+        }
+    }
+    // Future-dated status record.
+    const future = aiFixtureTexts(SUP, PACKET, { approve: [STAR], humans: [FIXTURE_OWNER], edit: ({ entry }) => { entry(STAR).sourceAuthentication = record({ recordedAt: '2026-09-01T00:00:00Z' }); } });
+    assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate({ ...future, now: Date.parse('2026-08-01T00:00:00Z') }), STAR).reasons, [REASONS.STATUS_UNAUTHORIZED]);
+    // Shape errors are file-level.
+    for (const status of [{ status: 'CLEARED' }, { status: 'UNRESOLVED', extra: 1 }, { status: 'UNRESOLVED', basis: 5 }, 'UNRESOLVED', null]) {
+        const evaluation = evalSup({ approve: [STAR], edit: ({ entry }) => { entry(STAR).sourceAuthentication = status; } });
+        assert.deepEqual(evaluation.fileReasons, [REASONS.AI_LEDGER_MALFORMED], JSON.stringify(status));
+    }
+    assert.equal(statusProblem({ status: 'UNRESOLVED' }), null);
+    assert.equal(statusProblem({ status: 'UNRESOLVED', basis: 'reverted', recordedBy: 'hptbee', recordedAt: AT }, { humans: new Map(), profiles: new Map() }), null, 'a recorded revert to UNRESOLVED');
+});
+
+test('unresolved authentication carries the disclosure; rights never reach the artifact or the envelope', () => {
+    const texts = aiFixtureTexts(SUP, PACKET, { approve: [STAR, 'loc_ton'], humans: [FIXTURE_OWNER], edit: ({ entry }) => {
+        entry(STAR).rights = { status: 'CLEARED', basis: 'TEST FIXTURE rights basis', recordedBy: 'fixture-owner', recordedAt: '2026-06-02T00:00:00Z' };
+        entry('loc_ton').sourceAuthentication = { status: 'AUTHENTICATED', basis: 'TEST FIXTURE authentication basis', recordedBy: 'fixture-owner', recordedAt: '2026-06-02T00:00:00Z' };
+    } });
+    const { artifact, evaluation } = deriveRelease(SUP, texts, { now: Date.parse('2026-10-01T00:00:00Z') });
+    assert.deepEqual(evaluation.eligibleStarIds, ['loc_ton', STAR]);
+    assert.equal(resultFor(evaluation, STAR).rightsStatus, 'CLEARED', 'internal build report only');
+    const item = artifact.stars.find((s) => s.starId === STAR);
+    assert.deepEqual(Object.keys(item), ['starId', 'publication', 'contentDigest', 'publicContent', 'provenance']);
+    assert.deepEqual(item.provenance, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI });
+    assert.equal(PROVENANCE_NOTE_VI, 'Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.');
+    assert.deepEqual(artifact.stars.find((s) => s.starId === 'loc_ton').provenance, { sourceAuthentication: 'authenticated' });
+    const artifactText = serialize(artifact);
+    assert.doesNotMatch(artifactText, /rights|CLEARED|NOT_REQUIRED|UNRESOLVED|recordedBy|basis|fixture-owner|fixture-ai-reviewer|aiVerification|reportSha256/);
+    const runtime = createSupportingStarReleaseRuntime(JSON.parse(artifactText));
+    const envelope = runtime.entry(STAR);
+    assert.deepEqual(envelope.provenance, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI });
+    assert.doesNotMatch(JSON.stringify(runtime.index()), /rights|CLEARED|UNRESOLVED|recordedBy|basis/);
+    // Main library: the same.
+    const main = deriveRelease(MAIN, aiFixtureTexts(MAIN, readInputs().packet, { approve: ['thien_phu'] })).artifact;
+    const mainEntry = createStarReleaseRuntime(main).entry('thien_phu');
+    assert.deepEqual(mainEntry.provenance, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI });
+    assert.doesNotMatch(JSON.stringify(mainEntry), /rights|UNRESOLVED/);
+});
+
+test('file-level failures withhold every record of the library', () => {
+    const base = aiFixtureTexts(SUP, PACKET, { approve: SUPPORTING_STAR_IDS, humans: [FIXTURE_OWNER] });
+    assert.equal(supportingAiReleaseEvaluator.evaluate(base).eligibleStarIds.length, 12, 'baseline');
+    const ledger = (fn) => { const l = JSON.parse(base.aiLedger); fn(l); return serialize(l); };
+    const cases = [
+        [{ packet: null }, REASONS.PACKET_MISSING],
+        [{ packet: '{' }, REASONS.PACKET_MALFORMED],
+        [{ aiLedger: null }, REASONS.AI_LEDGER_MISSING],
+        [{ aiLedger: '{' }, REASONS.AI_LEDGER_MALFORMED],
+        [{ aiLedger: ledger((l) => { l.schema = 'b3.star-release-ledger/1'; }) }, REASONS.AI_LEDGER_MALFORMED],
+        [{ aiLedger: ledger((l) => { l.libraryId = 'star-library-v2'; }) }, REASONS.AI_LEDGER_MALFORMED],
+        [{ aiLedger: ledger((l) => { l.entries[0].gates = {}; }) }, REASONS.AI_LEDGER_MALFORMED],
+        [{ aiLedger: ledger((l) => { l.entries[0].recordId = 'supporting-stars-v1.da_la'; }) }, REASONS.AI_LEDGER_MALFORMED],
+        [{ aiLedger: ledger((l) => { l.entries[0].aiVerification = {}; }) }, REASONS.AI_LEDGER_MALFORMED],
+        [{ aiLedger: ledger((l) => { l.entries.push(l.entries[0]); }) }, REASONS.AI_LEDGER_DUPLICATE_ENTRY],
+        [{ aiLedger: base.aiLedger.replace('"schema": "b3.ai-release-ledger/1",', '"schema": "b3.ai-release-ledger/1", "schema": "b3.ai-release-ledger/1",') }, REASONS.AI_LEDGER_MALFORMED],
+        [{ aiReviewers: null }, REASONS.AI_REVIEWERS_MISSING],
+        [{ aiReviewers: 'not json' }, REASONS.AI_REVIEWERS_MALFORMED],
+        [{ aiReviewers: aiReviewersText([{ ...FIXTURE_PROFILE, trusted: true }]) }, REASONS.AI_REVIEWERS_MALFORMED],
+        [{ aiReviewers: aiReviewersText([{ ...FIXTURE_PROFILE, profileId: 'hptbee' }]) }, REASONS.AI_REVIEWERS_MALFORMED],
+        [{ aiReviewers: aiReviewersText([{ ...FIXTURE_PROFILE, profileId: 'fixture-owner' }]) }, REASONS.AI_REVIEWERS_MALFORMED],
+        [{ aiReviewers: aiReviewersText([{ ...FIXTURE_PROFILE, roles: [] }]) }, REASONS.AI_REVIEWERS_MALFORMED],
+        [{ aiReviewers: aiReviewersText([FIXTURE_PROFILE, { ...FIXTURE_PROFILE, profileId: 'FIXTURE-AI-REVIEWER' }]) }, REASONS.AI_REVIEWERS_MALFORMED],
+        [{ aiReviewers: aiReviewersText([FIXTURE_PROFILE, FIXTURE_PROFILE]) }, REASONS.AI_REVIEWERS_DUPLICATE],
+        [{ reviewers: null }, REASONS.REVIEWERS_MISSING],
+        [{ reviewers: humanReviewersText([{ ...FIXTURE_OWNER, trusted: true }]) }, REASONS.REVIEWERS_MALFORMED],
+        [{ reviewers: humanReviewersText([FIXTURE_OWNER, FIXTURE_OWNER]) }, REASONS.REVIEWERS_DUPLICATE],
+        [{ reports: { 'docs/x.json': 5 } }, REASONS.REPORTS_MALFORMED],
+        [{ reports: 'all' }, REASONS.REPORTS_MALFORMED]
+    ];
+    for (const [texts, reason] of cases) {
+        const evaluation = supportingAiReleaseEvaluator.evaluate({ ...base, ...texts });
+        assert.deepEqual(evaluation.eligibleStarIds, [], reason);
+        assert(evaluation.fileReasons.includes(reason), `${reason}: got ${evaluation.fileReasons}`);
+        for (const r of evaluation.records) assert.deepEqual(r.checks, { integrity: false, regression: false, aiVerification: false });
+        assert.deepEqual(deriveRelease(SUP, { ...base, ...texts }).artifact.stars.filter((s) => s.publication !== 'withheld'), [], reason);
+    }
+    // A main ledger is not a supporting ledger.
+    assert(supportingAiReleaseEvaluator.evaluate({ ...base, aiLedger: readInputs().aiLedger }).fileReasons.includes(REASONS.AI_LEDGER_MALFORMED));
+});
+
+test('build: --check passes on the committed state; both artifacts are b3.star-release/2 and all withheld', () => {
+    const result = spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/buildStarRelease.mjs', import.meta.url)), '--check'], { encoding: 'utf8', env: { ...process.env, STAR_RELEASE_ROOT: '' } });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /star-release\.v2\.json is up to date \(0 released, 14 withheld; b3-release-policy\/2\)/);
+    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 12 withheld; b3-release-policy\/2\)/);
+    for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
+        const { artifact } = deriveRelease(library, inputs);
+        assert.equal(artifact.schema, 'b3.star-release/2');
+        assert.equal(artifact.policy, 'b3-release-policy/2');
+        assert.deepEqual(artifact.stars, library.starIds.map((starId) => ({ starId, publication: 'withheld' })));
+    }
+});
+
+test('import trace: the public runtime never loads the release evaluator, the V1 gates or the contextual semantics', () => {
+    // A child process records every module the loader resolves while importing each public entry.
+    const trace = (entry) => {
+        const script = "import { registerHooks } from 'node:module'; const seen = []; registerHooks({ resolve(s, c, next) { const r = next(s, c); seen.push(r.url); return r; } }); await import(process.argv[1]); process.stdout.write(JSON.stringify(seen));";
+        const result = spawnSync(process.execPath, ['--input-type=module', '-e', script, new URL(entry, import.meta.url).href], { encoding: 'utf8' });
+        assert.equal(result.status, 0, result.stderr);
+        return JSON.parse(result.stdout);
+    };
+    for (const entry of ['../src/knowledge/stars/starReleaseV2.js', '../src/knowledge/stars/supportingStarRelease.js', '../src/routes/starRoutes.js']) {
+        const loaded = trace(entry);
+        assert(loaded.some((url) => url.endsWith('/knowledge/stars/starContent.js')), `${entry}: the walk sees the real graph`);
+        for (const url of loaded) assert.doesNotMatch(url, /aiReleasePolicy|starReleaseGates|\/semantics\/|buildStarRelease|docs\/knowledge/, `${entry} loads ${url}`);
+    }
+    // The build does load the evaluator (and, through it, only the pure text helper of the contextual linter).
+    const build = trace('../scripts/buildStarRelease.mjs');
+    assert(build.some((url) => url.endsWith('/knowledge/stars/aiReleasePolicy.js')));
+    assert(build.some((url) => url.endsWith('/knowledge/semantics/contextualQuality.js')));
+});
+
+test('every reason code is exercised by this file or the build tests', () => {
+    // File-level and integrity codes are asserted above; this pins the closed list so a new code needs a new test.
+    assert.deepEqual(Object.keys(REASONS).sort(), [
+        'AI_DECISION_MALFORMED', 'AI_DECISION_ORDER_INVALID', 'AI_DECISION_UNKNOWN_KEY', 'AI_DIGEST_MISMATCH', 'AI_DIMENSION_FAILED',
+        'AI_LEDGER_DUPLICATE_ENTRY', 'AI_LEDGER_ENTRY_MISSING', 'AI_LEDGER_ENTRY_STALE', 'AI_LEDGER_MALFORMED', 'AI_LEDGER_MISSING',
+        'AI_MODEL_MISMATCH', 'AI_NO_DECISION', 'AI_PROFILE_LACKS_ROLE', 'AI_PROFILE_NOT_AI', 'AI_PROFILE_NOT_AUTHORIZED', 'AI_PROFILE_UNKNOWN',
+        'AI_REJECTED', 'AI_REPORT_CLAIMS_STATUS', 'AI_REPORT_HASH_MISMATCH', 'AI_REPORT_INCONSISTENT', 'AI_REPORT_MALFORMED', 'AI_REPORT_MISSING',
+        'AI_REPORT_PATH_INVALID', 'AI_REVIEWERS_DUPLICATE', 'AI_REVIEWERS_MALFORMED', 'AI_REVIEWERS_MISSING', 'AI_RUBRIC_MISMATCH',
+        'AI_TIMESTAMP_BEFORE_PROFILE', 'AI_TIMESTAMP_INVALID', 'AI_TIMESTAMP_IN_FUTURE', 'CONTENT_DIGEST_INVALID', 'PACKET_MALFORMED', 'PACKET_MISSING',
+        'RECORD_MALFORMED', 'RECORD_MISSING', 'REGRESSION_MARKUP', 'REGRESSION_PREDICTION', 'REGRESSION_RAW_ID', 'REPORTS_MALFORMED',
+        'REVIEWERS_DUPLICATE', 'REVIEWERS_MALFORMED', 'REVIEWERS_MISSING', 'STATUS_UNAUTHORIZED'
+    ]);
+    for (const [key, value] of Object.entries(REASONS)) assert.equal(key, value);
+    // Helpers used by the release tools.
+    const { text, report, path } = fixtureReview(SUP.libraryId, STAR, 'a'.repeat(64));
+    assert.equal(path, `docs/knowledge/releases/supporting-stars-v1/ai-reviews/${STAR}-aaaaaaaaaaaa.json`);
+    assert.equal(aiReportPath('star-library-v2', 'tu_vi', 'b'.repeat(64)), 'docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-bbbbbbbbbbbb.json');
+    assert.deepEqual(readReport(text).value, report);
+    assert.equal(reportSha256Of(text.replace(/\n/g, '\r\n')), reportSha256Of(text), 'the hash is over LF text');
+    assert.deepEqual(Object.keys(decisionFromReport(report, text, { libraryId: SUP.libraryId })), ['decision', 'profileId', 'model', 'rubricVersion', 'reviewedAt', 'reviewedDigest', 'reportPath', 'reportSha256', 'dimensions']);
+    assert.deepEqual(DIMENSIONS, ['source_fidelity', 'conditional_applicability', 'polarity_preservation', 'vietnamese_accuracy', 'disputes_and_gaps', 'unsupported_assertions', 'provenance_and_rights_constraints']);
+    assert.equal(AI_RUBRIC_VERSION, 'b3-ai-editorial-rubric/1');
+    assert.equal(clone(STAR_IDS).length, 14);
+});
