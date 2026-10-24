@@ -7,9 +7,9 @@
     "contextual": {
       "profileId": "b3-contextual-stars",
       "version": "v2",
-      "entries": 160,
+      "entries": 162,
       "overridden": false,
-      "profileSha256": "9b7bd000234d07f4550e5ad7092645a5005ffb23184f32376f294376295ee040",
+      "profileSha256": "cf26c0ebdd87b78505f9e87cf1012e1bd99bd04507670c18e900f95bbb97c482",
       "matchesCommitted": true
     },
     "claims": {
@@ -177,10 +177,12 @@
       "counts": {
         "MATCH": 0,
         "NO_MATCH": 1144,
-        "EXCLUDED": 8,
-        "UNRESOLVED": 0
+        "EXCLUDED": 5,
+        "UNRESOLVED": 3
       },
-      "unresolvedRequirements": {}
+      "unresolvedRequirements": {
+        "FORMATION_PLACEHOLDER": 3
+      }
     },
     {
       "id": "CSI-v1-thien_phu-menh-02",
@@ -193,10 +195,12 @@
       "counts": {
         "MATCH": 2,
         "NO_MATCH": 1148,
-        "EXCLUDED": 2,
-        "UNRESOLVED": 0
+        "EXCLUDED": 0,
+        "UNRESOLVED": 2
       },
-      "unresolvedRequirements": {}
+      "unresolvedRequirements": {
+        "FORMATION_PLACEHOLDER": 2
+      }
     },
     {
       "id": "CSI-v1-thien_phu-menh-03",
@@ -225,10 +229,12 @@
       "counts": {
         "MATCH": 0,
         "NO_MATCH": 1150,
-        "EXCLUDED": 2,
-        "UNRESOLVED": 0
+        "EXCLUDED": 0,
+        "UNRESOLVED": 2
       },
-      "unresolvedRequirements": {}
+      "unresolvedRequirements": {
+        "FORMATION_PLACEHOLDER": 2
+      }
     },
     {
       "id": "CSI-v1-thien_phu-menh-05",
@@ -241,10 +247,12 @@
       "counts": {
         "MATCH": 1,
         "NO_MATCH": 1148,
-        "EXCLUDED": 3,
-        "UNRESOLVED": 0
+        "EXCLUDED": 0,
+        "UNRESOLVED": 3
       },
-      "unresolvedRequirements": {}
+      "unresolvedRequirements": {
+        "FORMATION_PLACEHOLDER": 3
+      }
     },
     {
       "id": "CSI-v1-thien_phu-menh-06",
@@ -257,11 +265,11 @@
       "counts": {
         "MATCH": 0,
         "NO_MATCH": 1148,
-        "EXCLUDED": 3,
-        "UNRESOLVED": 1
+        "EXCLUDED": 2,
+        "UNRESOLVED": 2
       },
       "unresolvedRequirements": {
-        "FORMATION_PLACEHOLDER": 1
+        "FORMATION_PLACEHOLDER": 2
       }
     },
     {
@@ -275,10 +283,12 @@
       "counts": {
         "MATCH": 2,
         "NO_MATCH": 1146,
-        "EXCLUDED": 4,
-        "UNRESOLVED": 0
+        "EXCLUDED": 2,
+        "UNRESOLVED": 2
       },
-      "unresolvedRequirements": {}
+      "unresolvedRequirements": {
+        "FORMATION_PLACEHOLDER": 2
+      }
     },
     {
       "id": "CSI-v1-thien_phu-menh-08",
@@ -291,11 +301,11 @@
       "counts": {
         "MATCH": 4,
         "NO_MATCH": 1142,
-        "EXCLUDED": 5,
-        "UNRESOLVED": 1
+        "EXCLUDED": 3,
+        "UNRESOLVED": 3
       },
       "unresolvedRequirements": {
-        "FORMATION_PLACEHOLDER": 1
+        "FORMATION_PLACEHOLDER": 3
       }
     },
     {
@@ -1021,11 +1031,11 @@
       "counts": {
         "MATCH": 0,
         "NO_MATCH": 1148,
-        "EXCLUDED": 2,
-        "UNRESOLVED": 2
+        "EXCLUDED": 1,
+        "UNRESOLVED": 3
       },
       "unresolvedRequirements": {
-        "FORMATION_PLACEHOLDER": 2
+        "FORMATION_PLACEHOLDER": 3
       }
     },
     {
@@ -1039,11 +1049,11 @@
       "counts": {
         "MATCH": 2,
         "NO_MATCH": 1146,
-        "EXCLUDED": 3,
-        "UNRESOLVED": 1
+        "EXCLUDED": 2,
+        "UNRESOLVED": 2
       },
       "unresolvedRequirements": {
-        "FORMATION_PLACEHOLDER": 1
+        "FORMATION_PLACEHOLDER": 2
       }
     },
     {
@@ -1093,11 +1103,11 @@
       "counts": {
         "MATCH": 0,
         "NO_MATCH": 1140,
-        "EXCLUDED": 2,
-        "UNRESOLVED": 10
+        "EXCLUDED": 3,
+        "UNRESOLVED": 9
       },
       "unresolvedRequirements": {
-        "FORMATION_PLACEHOLDER": 10
+        "FORMATION_PLACEHOLDER": 9
       }
     },
     {
@@ -1979,6 +1989,22 @@
       }
     },
     {
+      "id": "CSI-v2-thien_dong-menh-03",
+      "source": "CONTEXTUAL",
+      "palace": "menh",
+      "starIds": [
+        "thien_dong"
+      ],
+      "committedEnabled": false,
+      "counts": {
+        "MATCH": 0,
+        "NO_MATCH": 1152,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
+    },
+    {
       "id": "CSI-v2-thien_dong-menh-05",
       "source": "CONTEXTUAL",
       "palace": "menh",
@@ -2012,6 +2038,22 @@
         "FORMATION_PLACEHOLDER": 2,
         "TU_HOA_SCHOOL_VARIANT": 2
       }
+    },
+    {
+      "id": "CSI-v2-thien_dong-menh-08",
+      "source": "CONTEXTUAL",
+      "palace": "menh",
+      "starIds": [
+        "thien_dong"
+      ],
+      "committedEnabled": false,
+      "counts": {
+        "MATCH": 11,
+        "NO_MATCH": 1141,
+        "EXCLUDED": 0,
+        "UNRESOLVED": 0
+      },
+      "unresolvedRequirements": {}
     },
     {
       "id": "CSI-v2-thien_dong-menh-10",
@@ -2712,11 +2754,11 @@
       "counts": {
         "MATCH": 13,
         "NO_MATCH": 1106,
-        "EXCLUDED": 28,
-        "UNRESOLVED": 5
+        "EXCLUDED": 14,
+        "UNRESOLVED": 19
       },
       "unresolvedRequirements": {
-        "FORMATION_PLACEHOLDER": 5
+        "FORMATION_PLACEHOLDER": 19
       }
     },
     {
@@ -3113,39 +3155,41 @@
     }
   ],
   "conflicts": {
-    "total": 84,
+    "total": 101,
     "byKind": {
-      "DECLARED_DISPUTE": 1,
+      "DECLARED_DISPUTE": 18,
       "MUTUAL_EXCLUSION": 44,
       "OPPOSITE_VALENCE": 39
     },
     "byMode": {
-      "REPORT_BOTH_WITH_CONFLICT": 84
+      "REPORT_BOTH_WITH_CONFLICT": 101
     },
     "unexplained": 0,
-    "chartsWithConflict": 72
+    "chartsWithConflict": 82
   },
   "duplicates": {
-    "total": 0,
-    "byScope": {},
-    "chartsWithDuplicate": 0
+    "total": 1,
+    "byScope": {
+      "THIEN_PHU_MENH_02": 1
+    },
+    "chartsWithDuplicate": 1
   },
   "pilot": {
     "profile": {
       "profileId": "b3-contextual-stars",
       "version": "v2",
       "status": "PROVISIONAL_INTERNAL_CONTEXTUAL",
-      "entries": 160,
+      "entries": 162,
       "enabledEntries": 0,
-      "fileLfSha256": "7a095773b3ec7ac00ce5625562f01f0a233027711eeaffb254ad44e0e62ad1f2",
+      "fileLfSha256": "95988c53d5154796bc76afcee07fe5f98049f9c3fc4e310105e57cedc806ff79",
       "generatedFrom": {
         "specs": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
-        "specsLfSha256": "e872b73b0e8053c2daafcae50b1aac0595d2c7fae7953d298638cf4081149976",
+        "specsLfSha256": "291cf0018361186b197977213d120b295feb8655592b42f4848254df855d5fea",
         "generator": "backend/scripts/buildContextualProfile.mjs"
       },
       "verdictProvenance": "AI_PROPOSAL",
       "boardRuling": null,
-      "dataNodes": 29308,
+      "dataNodes": 30410,
       "bounds": {
         "entries": 320,
         "nodes": 49152
@@ -3194,11 +3238,11 @@
         "candidates": 242,
         "candidatesByClassification": {
           "CONDITIONAL_CANDIDATE": 4,
-          "ELIGIBLE_CONTEXTUAL_CANDIDATE": 79,
-          "EVIDENCE_INSUFFICIENT": 13,
-          "OPERAND_BLOCKED": 69,
+          "ELIGIBLE_CONTEXTUAL_CANDIDATE": 77,
+          "EVIDENCE_INSUFFICIENT": 14,
+          "OPERAND_BLOCKED": 66,
           "POLICY_RESTRICTED_FROM_PUBLICATION": 26,
-          "SOURCE_DISPUTED": 51
+          "SOURCE_DISPUTED": 55
         },
         "candidatesByPolarity": {
           "MIXED": 15,
@@ -3212,16 +3256,16 @@
           "V1_READY": 88,
           "V2_NEW": 98
         },
-        "entries": 160,
+        "entries": 162,
         "entriesByClassification": {
           "CONDITIONAL_CANDIDATE": 4,
-          "ELIGIBLE_CONTEXTUAL_CANDIDATE": 79,
+          "ELIGIBLE_CONTEXTUAL_CANDIDATE": 77,
           "POLICY_RESTRICTED_FROM_PUBLICATION": 26,
-          "SOURCE_DISPUTED": 51
+          "SOURCE_DISPUTED": 55
         },
         "entriesByPolarity": {
-          "MIXED": 9,
-          "TRADITIONAL_FAVOURABLE": 107,
+          "MIXED": 10,
+          "TRADITIONAL_FAVOURABLE": 108,
           "TRADITIONAL_NEUTRAL": 5,
           "TRADITIONAL_UNFAVOURABLE": 39
         },
@@ -3229,19 +3273,19 @@
           "V1_EXCLUDED_CARRIED": 0,
           "V1_PROMOTED": 20,
           "V1_READY": 88,
-          "V2_NEW": 52
+          "V2_NEW": 54
         },
         "entriesByStar": {
-          "thien_dong": 47,
+          "thien_dong": 49,
           "thien_phu": 48,
           "tu_vi": 65
         }
       },
       "delta": {
-        "entries": 72,
+        "entries": 74,
         "keptFromV1": 88,
         "droppedFromV1": [],
-        "newIds": 72
+        "newIds": 74
       }
     },
     "publicationRestriction": {
@@ -3251,7 +3295,7 @@
         "HEALTH": 3,
         "KIN": 24,
         "LONGEVITY": 1,
-        "NONE": 132
+        "NONE": 134
       },
       "candidates": {
         "FERTILITY": 0,
@@ -3294,7 +3338,7 @@
     "classificationNotes": {
       "note": "Review notes, never validation errors: where an entry's trees and its research class may disagree (classificationNotes of contextualProfile.js). The class is the spec's judgement.",
       "counts": {
-        "ELIGIBLE_WITH_UNEVALUABLE_EXCLUSION": 42
+        "ELIGIBLE_WITH_UNEVALUABLE_EXCLUSION": 41
       },
       "entryIds": {
         "ELIGIBLE_WITH_UNEVALUABLE_EXCLUSION": [
@@ -3331,7 +3375,6 @@
           "CSI-v1-tu_vi-quan_loc-03",
           "CSI-v2-thien_dong-dien_trach-06",
           "CSI-v2-thien_dong-menh-10",
-          "CSI-v2-thien_dong-menh-12",
           "CSI-v2-thien_dong-menh-15",
           "CSI-v2-thien_dong-menh-24",
           "CSI-v2-thien_dong-no_boc-01",
@@ -3485,8 +3528,8 @@
           "status": "SOURCE_SUPPORTED",
           "baseStatus": "SOURCE_SUPPORTED",
           "policyBlocked": false,
-          "ready": 16,
-          "excluded": 17
+          "ready": 18,
+          "excluded": 15
         },
         {
           "cellId": "thien_dong:huynh_de",
@@ -3704,33 +3747,33 @@
     "cohort": {
       "note": "Contextual entries only, every entry as if enabled. Counts are charts of the fixed engineering cohort, not prevalence. unresolvedReasons counts (entry, chart) pairs per requirement code; one UNRESOLVED result can carry several codes.",
       "charts": 1152,
-      "entries": 160,
-      "evaluations": 184320,
+      "entries": 162,
+      "evaluations": 186624,
       "totals": {
-        "MATCH": 1380,
-        "NO_MATCH": 181474,
-        "EXCLUDED": 917,
-        "UNRESOLVED": 549
+        "MATCH": 1391,
+        "NO_MATCH": 183767,
+        "EXCLUDED": 887,
+        "UNRESOLVED": 579
       },
-      "unresolvedShare": 0.003,
+      "unresolvedShare": 0.0031,
       "matchShare": 0.0075,
       "unresolvedReasons": {
         "BRIGHTNESS_UNAPPROVED": 364,
-        "FORMATION_PLACEHOLDER": 376,
+        "FORMATION_PLACEHOLDER": 406,
         "TU_HOA_SCHOOL_VARIANT": 29
       },
       "totalsByPolarity": {
         "MIXED": {
-          "MATCH": 45,
-          "NO_MATCH": 10244,
-          "EXCLUDED": 61,
-          "UNRESOLVED": 18
+          "MATCH": 56,
+          "NO_MATCH": 11385,
+          "EXCLUDED": 60,
+          "UNRESOLVED": 19
         },
         "TRADITIONAL_FAVOURABLE": {
           "MATCH": 928,
-          "NO_MATCH": 121486,
-          "EXCLUDED": 710,
-          "UNRESOLVED": 140
+          "NO_MATCH": 122638,
+          "EXCLUDED": 681,
+          "UNRESOLVED": 169
         },
         "TRADITIONAL_NEUTRAL": {
           "MATCH": 65,
@@ -3747,16 +3790,16 @@
       },
       "totalsByClassification": {
         "CONDITIONAL_CANDIDATE": {
-          "MATCH": 39,
-          "NO_MATCH": 4506,
+          "MATCH": 38,
+          "NO_MATCH": 4508,
           "EXCLUDED": 0,
-          "UNRESOLVED": 63
+          "UNRESOLVED": 62
         },
         "ELIGIBLE_CONTEXTUAL_CANDIDATE": {
-          "MATCH": 717,
-          "NO_MATCH": 89585,
-          "EXCLUDED": 570,
-          "UNRESOLVED": 136
+          "MATCH": 660,
+          "NO_MATCH": 87341,
+          "EXCLUDED": 556,
+          "UNRESOLVED": 147
         },
         "POLICY_RESTRICTED_FROM_PUBLICATION": {
           "MATCH": 313,
@@ -3765,10 +3808,10 @@
           "UNRESOLVED": 73
         },
         "SOURCE_DISPUTED": {
-          "MATCH": 311,
-          "NO_MATCH": 57959,
-          "EXCLUDED": 205,
-          "UNRESOLVED": 277
+          "MATCH": 380,
+          "NO_MATCH": 62494,
+          "EXCLUDED": 189,
+          "UNRESOLVED": 297
         }
       },
       "totalsByPublicationRestriction": {
@@ -3781,8 +3824,8 @@
         "KIN": {
           "MATCH": 296,
           "NO_MATCH": 27109,
-          "EXCLUDED": 174,
-          "UNRESOLVED": 69
+          "EXCLUDED": 160,
+          "UNRESOLVED": 83
         },
         "LONGEVITY": {
           "MATCH": 30,
@@ -3791,10 +3834,10 @@
           "UNRESOLVED": 6
         },
         "NONE": {
-          "MATCH": 1048,
-          "NO_MATCH": 149812,
-          "EXCLUDED": 733,
-          "UNRESOLVED": 471
+          "MATCH": 1059,
+          "NO_MATCH": 152105,
+          "EXCLUDED": 717,
+          "UNRESOLVED": 487
         }
       },
       "chartsWithAnyContextualMatch": 761,
@@ -3811,6 +3854,7 @@
         "CSI-v1-tu_vi-menh-24",
         "CSI-v1-tu_vi-no_boc-07",
         "CSI-v1-tu_vi-quan_loc-03",
+        "CSI-v2-thien_dong-menh-03",
         "CSI-v2-thien_dong-menh-06",
         "CSI-v2-thien_dong-menh-24",
         "CSI-v2-thien_dong-menh-29",
@@ -3986,9 +4030,11 @@
           "mutualExclusionGroup": null,
           "MATCH": 0,
           "NO_MATCH": 1144,
-          "EXCLUDED": 8,
-          "UNRESOLVED": 0,
-          "unresolvedReasons": {}
+          "EXCLUDED": 5,
+          "UNRESOLVED": 3,
+          "unresolvedReasons": {
+            "FORMATION_PLACEHOLDER": 3
+          }
         },
         {
           "id": "CSI-v1-thien_phu-menh-02",
@@ -3999,9 +4045,11 @@
           "mutualExclusionGroup": null,
           "MATCH": 2,
           "NO_MATCH": 1148,
-          "EXCLUDED": 2,
-          "UNRESOLVED": 0,
-          "unresolvedReasons": {}
+          "EXCLUDED": 0,
+          "UNRESOLVED": 2,
+          "unresolvedReasons": {
+            "FORMATION_PLACEHOLDER": 2
+          }
         },
         {
           "id": "CSI-v1-thien_phu-menh-03",
@@ -4025,9 +4073,11 @@
           "mutualExclusionGroup": null,
           "MATCH": 0,
           "NO_MATCH": 1150,
-          "EXCLUDED": 2,
-          "UNRESOLVED": 0,
-          "unresolvedReasons": {}
+          "EXCLUDED": 0,
+          "UNRESOLVED": 2,
+          "unresolvedReasons": {
+            "FORMATION_PLACEHOLDER": 2
+          }
         },
         {
           "id": "CSI-v1-thien_phu-menh-05",
@@ -4038,9 +4088,11 @@
           "mutualExclusionGroup": null,
           "MATCH": 1,
           "NO_MATCH": 1148,
-          "EXCLUDED": 3,
-          "UNRESOLVED": 0,
-          "unresolvedReasons": {}
+          "EXCLUDED": 0,
+          "UNRESOLVED": 3,
+          "unresolvedReasons": {
+            "FORMATION_PLACEHOLDER": 3
+          }
         },
         {
           "id": "CSI-v1-thien_phu-menh-06",
@@ -4051,10 +4103,10 @@
           "mutualExclusionGroup": null,
           "MATCH": 0,
           "NO_MATCH": 1148,
-          "EXCLUDED": 3,
-          "UNRESOLVED": 1,
+          "EXCLUDED": 2,
+          "UNRESOLVED": 2,
           "unresolvedReasons": {
-            "FORMATION_PLACEHOLDER": 1
+            "FORMATION_PLACEHOLDER": 2
           }
         },
         {
@@ -4066,9 +4118,11 @@
           "mutualExclusionGroup": null,
           "MATCH": 2,
           "NO_MATCH": 1146,
-          "EXCLUDED": 4,
-          "UNRESOLVED": 0,
-          "unresolvedReasons": {}
+          "EXCLUDED": 2,
+          "UNRESOLVED": 2,
+          "unresolvedReasons": {
+            "FORMATION_PLACEHOLDER": 2
+          }
         },
         {
           "id": "CSI-v1-thien_phu-menh-08",
@@ -4079,10 +4133,10 @@
           "mutualExclusionGroup": null,
           "MATCH": 4,
           "NO_MATCH": 1142,
-          "EXCLUDED": 5,
-          "UNRESOLVED": 1,
+          "EXCLUDED": 3,
+          "UNRESOLVED": 3,
           "unresolvedReasons": {
-            "FORMATION_PLACEHOLDER": 1
+            "FORMATION_PLACEHOLDER": 3
           }
         },
         {
@@ -4680,10 +4734,10 @@
           "mutualExclusionGroup": "MX-01",
           "MATCH": 0,
           "NO_MATCH": 1148,
-          "EXCLUDED": 2,
-          "UNRESOLVED": 2,
+          "EXCLUDED": 1,
+          "UNRESOLVED": 3,
           "unresolvedReasons": {
-            "FORMATION_PLACEHOLDER": 2
+            "FORMATION_PLACEHOLDER": 3
           }
         },
         {
@@ -4695,10 +4749,10 @@
           "mutualExclusionGroup": null,
           "MATCH": 2,
           "NO_MATCH": 1146,
-          "EXCLUDED": 3,
-          "UNRESOLVED": 1,
+          "EXCLUDED": 2,
+          "UNRESOLVED": 2,
           "unresolvedReasons": {
-            "FORMATION_PLACEHOLDER": 1
+            "FORMATION_PLACEHOLDER": 2
           }
         },
         {
@@ -4740,10 +4794,10 @@
           "mutualExclusionGroup": null,
           "MATCH": 0,
           "NO_MATCH": 1140,
-          "EXCLUDED": 2,
-          "UNRESOLVED": 10,
+          "EXCLUDED": 3,
+          "UNRESOLVED": 9,
           "unresolvedReasons": {
-            "FORMATION_PLACEHOLDER": 10
+            "FORMATION_PLACEHOLDER": 9
           }
         },
         {
@@ -5459,7 +5513,7 @@
           "id": "CSI-v2-thien_dong-menh-02",
           "valence": "FAVOURABLE",
           "polarity": "TRADITIONAL_FAVOURABLE",
-          "classification": "CONDITIONAL_CANDIDATE",
+          "classification": "SOURCE_DISPUTED",
           "publicationRestriction": null,
           "mutualExclusionGroup": null,
           "MATCH": 1,
@@ -5470,6 +5524,19 @@
             "BRIGHTNESS_UNAPPROVED": 1,
             "FORMATION_PLACEHOLDER": 1
           }
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-03",
+          "valence": "FAVOURABLE",
+          "polarity": "TRADITIONAL_FAVOURABLE",
+          "classification": "CONDITIONAL_CANDIDATE",
+          "publicationRestriction": null,
+          "mutualExclusionGroup": null,
+          "MATCH": 0,
+          "NO_MATCH": 1152,
+          "EXCLUDED": 0,
+          "UNRESOLVED": 0,
+          "unresolvedReasons": {}
         },
         {
           "id": "CSI-v2-thien_dong-menh-05",
@@ -5499,6 +5566,19 @@
             "FORMATION_PLACEHOLDER": 2,
             "TU_HOA_SCHOOL_VARIANT": 2
           }
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-08",
+          "valence": "MIXED",
+          "polarity": "MIXED",
+          "classification": "SOURCE_DISPUTED",
+          "publicationRestriction": null,
+          "mutualExclusionGroup": null,
+          "MATCH": 11,
+          "NO_MATCH": 1141,
+          "EXCLUDED": 0,
+          "UNRESOLVED": 0,
+          "unresolvedReasons": {}
         },
         {
           "id": "CSI-v2-thien_dong-menh-10",
@@ -5536,7 +5616,7 @@
           "id": "CSI-v2-thien_dong-menh-12",
           "valence": "FAVOURABLE",
           "polarity": "TRADITIONAL_FAVOURABLE",
-          "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+          "classification": "SOURCE_DISPUTED",
           "publicationRestriction": null,
           "mutualExclusionGroup": null,
           "MATCH": 3,
@@ -5597,7 +5677,7 @@
           "id": "CSI-v2-thien_dong-menh-22",
           "valence": "FAVOURABLE",
           "polarity": "TRADITIONAL_FAVOURABLE",
-          "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE",
+          "classification": "SOURCE_DISPUTED",
           "publicationRestriction": null,
           "mutualExclusionGroup": null,
           "MATCH": 54,
@@ -6077,10 +6157,10 @@
           "mutualExclusionGroup": null,
           "MATCH": 13,
           "NO_MATCH": 1106,
-          "EXCLUDED": 28,
-          "UNRESOLVED": 5,
+          "EXCLUDED": 14,
+          "UNRESOLVED": 19,
           "unresolvedReasons": {
-            "FORMATION_PLACEHOLDER": 5
+            "FORMATION_PLACEHOLDER": 19
           }
         },
         {
@@ -6126,9 +6206,9 @@
         }
       ],
       "conflicts": {
-        "total": 84,
+        "total": 101,
         "byKind": {
-          "DECLARED_DISPUTE": 1,
+          "DECLARED_DISPUTE": 18,
           "MUTUAL_EXCLUSION": 44,
           "OPPOSITE_VALENCE": 39
         },
@@ -6479,28 +6559,109 @@
               "CSI-v1-tu_vi-menh-18"
             ],
             "charts": 1
+          },
+          {
+            "candidateIds": [
+              "CSI-v2-thien_dong-menh-08",
+              "CSI-v2-thien_dong-menh-12"
+            ],
+            "charts": 3
+          },
+          {
+            "candidateIds": [
+              "CSI-v2-thien_dong-menh-08",
+              "CSI-v2-thien_dong-menh-22"
+            ],
+            "charts": 11
+          },
+          {
+            "candidateIds": [
+              "CSI-v2-thien_dong-menh-08",
+              "CSI-v2-thien_dong-menh-33"
+            ],
+            "charts": 3
           }
         ]
       },
       "duplicates": {
-        "total": 0,
-        "byScope": {}
+        "total": 1,
+        "byScope": {
+          "THIEN_PHU_MENH_02": 1
+        }
       }
     },
     "lint": {
       "version": "contextual-quality/v2",
       "counts": {
+        "EDITORIAL_LABEL_MISMATCH": 3,
+        "EDITORIAL_TEXT_MISSING": 2,
         "FAVOURABLE_IGNORES_MALEFIC": 3,
-        "MISSING_QUALIFIER": 34,
+        "MISSING_QUALIFIER": 36,
         "TOPIC_TERM": 44
       },
       "bySeverity": {
-        "INFO": 44,
-        "WARNING": 37
+        "BLOCKER": 3,
+        "INFO": 46,
+        "WARNING": 39
       },
       "profileBlockers": 0,
-      "pendingBlockers": [],
-      "pendingTextMissing": [],
+      "pendingBlockers": [
+        {
+          "code": "EDITORIAL_LABEL_MISMATCH",
+          "entryIds": [
+            "CSI-v2-thien_dong-menh-02"
+          ],
+          "detail": {
+            "fields": [
+              "classification"
+            ],
+            "entry": {
+              "classification": "SOURCE_DISPUTED"
+            },
+            "editorial": {
+              "classification": "CONDITIONAL_CANDIDATE"
+            }
+          }
+        },
+        {
+          "code": "EDITORIAL_LABEL_MISMATCH",
+          "entryIds": [
+            "CSI-v2-thien_dong-menh-12"
+          ],
+          "detail": {
+            "fields": [
+              "classification"
+            ],
+            "entry": {
+              "classification": "SOURCE_DISPUTED"
+            },
+            "editorial": {
+              "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE"
+            }
+          }
+        },
+        {
+          "code": "EDITORIAL_LABEL_MISMATCH",
+          "entryIds": [
+            "CSI-v2-thien_dong-menh-22"
+          ],
+          "detail": {
+            "fields": [
+              "classification"
+            ],
+            "entry": {
+              "classification": "SOURCE_DISPUTED"
+            },
+            "editorial": {
+              "classification": "ELIGIBLE_CONTEXTUAL_CANDIDATE"
+            }
+          }
+        }
+      ],
+      "pendingTextMissing": [
+        "CSI-v2-thien_dong-menh-03",
+        "CSI-v2-thien_dong-menh-08"
+      ],
       "pendingExtra": [],
       "bothExcludedOnCohortSeparateTriggers": [
         {
@@ -6596,7 +6757,10 @@
         "secondReview": "pending",
         "entries": 160,
         "profileEntriesWithText": 160,
-        "missing": [],
+        "missing": [
+          "CSI-v2-thien_dong-menh-03",
+          "CSI-v2-thien_dong-menh-08"
+        ],
         "extra": []
       },
       "topicTerms": {
@@ -6617,7 +6781,7 @@
         "CROSS_TEXT_DISPUTE": 1,
         "NOT_FAVOURABLE": 10,
         "OTHER_CLAUSE": 16,
-        "SAME_LINE_OTHER_CLAUSE": 5
+        "SAME_LINE_OTHER_CLAUSE": 7
       },
       "note": "Run with the research qualifier catalog, the cohort conflicts, the claim strengths (spec statement.strength, when given) and the V2 editorial entries (inputs/editorial-vi.json, AI-authored, second review pending). Topic terms are informational (TOPIC_TERM, policy OD-INTERP-01); fidelity and certain personal predictions are blockers. A text finding is engineering evidence for the editorial review, not an approval."
     }

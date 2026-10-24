@@ -106,6 +106,9 @@ export const QUALIFIER_NOTES = Object.freeze({
     'CSI-v2-thien_dong-menh-23|malefic': note('NOT_FAVOURABLE', 'Unfavourable (J2:214 淫巧容). The cell names malefics at J2:201 clause 12 and the male J2:211 clause 1.'),
     'CSI-v2-thien_dong-menh-33|birth_stem': note('OTHER_CLAUSE', 'J2:213 (女命 verse, second line) names no stem; the stems are on the table lines J2:201 to J2:207.'),
     'CSI-v2-thien_dong-menh-33|malefic': note('CITED_DISPUTE', 'Female J2:213 second line. J2:211 clause 1 is male-scoped (DSP-58); J2:201 clause 12 is a cited SOURCE_CONFLICT entry dispute (revision 5).'),
+    // SPECS revision 6 (Reviewer D pass 2, N2: the J2:201 女命 若居巳亥 clause, DSP-66).
+    'CSI-v2-thien_dong-menh-08|birth_stem': note('SAME_LINE_OTHER_CLAUSE', 'Its J2:201 女命 clause (若居巳亥 雖美而淫) names no stem; the stems are J2:201 clauses 5, 10, 11 and the table lines J2:202 to J2:207.'),
+    'CSI-v2-thien_dong-menh-08|malefic': note('SAME_LINE_OTHER_CLAUSE', 'MIXED (雖美而淫), not favourable. Its J2:201 女命 clause names no malefic; the cell malefic clauses are J2:201 clause 12 (Hợi, Canh) and the male J2:211 clause 1.'),
     'CSI-v2-thien_phu-menh-01|birth_stem': note('SAME_LINE_OTHER_CLAUSE', 'Its J2:237 clause (會合 好詐) names no stem; the stems are J2:237 clauses 13, 15, 18 and the branch lines J2:238 to J2:242.'),
     'CSI-v2-thien_phu-menh-02|birth_stem': note('SAME_LINE_OTHER_CLAUSE', 'Its J2:237 female clause (旺夫益子) names no stem; the stems are J2:237 clauses 13, 15, 18 and J2:238 to J2:242.'),
     'CSI-v2-thien_phu-menh-03|birth_stem': note('SAME_LINE_OTHER_CLAUSE', 'Its J2:237 female clause (命婦) names no stem; the stems are J2:237 clauses 13, 15, 18 and J2:238 to J2:242.'),
@@ -132,12 +135,20 @@ export const QUALIFIER_NOTES = Object.freeze({
 export const PENDING_EXCLUSION_CYCLES = Object.freeze([]);
 
 /**
- * INTERIM (Reviewer D round), now EMPTY: Worker A's editorial round 3 (160 entries) cleared every finding listed
- * here (48 at revision 5). Former use: editorial findings keyed `${code}|${entryIds}` (EDITORIAL_TEXT_MISSING|id,
+ * INTERIM (Reviewer D round): Worker A's editorial round 3 (160 entries) cleared every finding listed here (48 at
+ * revision 5); SPECS revision 6 lists five new ones pending A. Former use: editorial findings keyed `${code}|${entryIds}` (EDITORIAL_TEXT_MISSING|id,
  * EDITORIAL_EXTRA|id, editorial BLOCKERs) pending A's fix. The report fails on a listed item that is gone, so the list
  * can only shrink, and it must stay empty at the PR (Lead ruling).
  */
-export const PENDING_EDITORIAL_FINDINGS = Object.freeze([]);
+export const PENDING_EDITORIAL_FINDINGS = Object.freeze([
+    // SPECS revision 6 (Reviewer D pass 2: H4d, N2), pending Worker A's editorial: two new drafts without text, and
+    // three entries now SOURCE_DISPUTED in the REPORT_BOTH group MX-29 whose editorial label still says otherwise.
+    'EDITORIAL_TEXT_MISSING|CSI-v2-thien_dong-menh-03',
+    'EDITORIAL_TEXT_MISSING|CSI-v2-thien_dong-menh-08',
+    'EDITORIAL_LABEL_MISMATCH|CSI-v2-thien_dong-menh-02',
+    'EDITORIAL_LABEL_MISMATCH|CSI-v2-thien_dong-menh-12',
+    'EDITORIAL_LABEL_MISMATCH|CSI-v2-thien_dong-menh-22'
+]);
 
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 const lf = (text) => text.replace(/\r\n?/g, '\n');
