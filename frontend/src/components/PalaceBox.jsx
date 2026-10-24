@@ -41,6 +41,7 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
         return (
             <button
                 key={star.key}
+                data-star-key={star.key}
                 type="button"
                 className={classes}
                 aria-pressed={selectedStar === star.key}

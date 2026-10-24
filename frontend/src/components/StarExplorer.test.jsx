@@ -109,7 +109,7 @@ it('browses real canonical main-star identities and placements without replacing
   await user.click(screen.getByRole('button', { name: 'Danh mục chính tinh' }));
   expect(screen.getByRole('button', { name: 'Danh mục chính tinh' })).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByText(/Danh mục trên lá số hiện tại/)).toHaveTextContent('2 / 14 chính tinh, 3 vị trí đã xác định');
-  expect(screen.getByText(/Dữ liệu hiện tại chưa có đủ/)).toHaveTextContent('Chọn “Xem ý nghĩa sao” để đọc khi nội dung có sẵn.');
+  expect(screen.getByText(/Dữ liệu hiện tại chưa có đủ/)).toHaveTextContent('Chọn tên sao để đọc khi nội dung có sẵn.');
   expect(within(screen.getByRole('list', { name: 'Kết quả tìm sao' })).getAllByRole('listitem')).toHaveLength(3);
   expect(screen.queryByRole('button', { name: 'Xem sao Thiên Cơ tại cung MỆNH' })).not.toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Xem sao Văn Xương tại cung MỆNH' })).not.toBeInTheDocument();
@@ -117,9 +117,9 @@ it('browses real canonical main-star identities and placements without replacing
   expect(document.body).not.toHaveTextContent('PRIVATE-PROSE'); expect(document.body).not.toHaveTextContent('PRIVATE-SOURCE');
 });
 
-it('keeps directory filters local and opens exact knowledge context without selecting it', async () => {
-  const user = userEvent.setup(); const onSelect = vi.fn(); const onOpenKnowledge = vi.fn();
-  render(<StarExplorer chart={directoryChart} onSelect={onSelect} onOpenKnowledge={onOpenKnowledge} />);
+it('keeps directory filters local and delegates exact chart instances to the shared selector', async () => {
+  const user = userEvent.setup(); const onSelect = vi.fn();
+  render(<StarExplorer chart={directoryChart} onSelect={onSelect} />);
   const input = await open(user);
   expect(screen.queryByRole('button', { name: /Xem ý nghĩa sao Tử Vi tại/ })).not.toBeInTheDocument();
   await user.type(input, 'tu vi');
@@ -128,13 +128,13 @@ it('keeps directory filters local and opens exact knowledge context without sele
   await openStarFilters(user);
   await user.click(screen.getByRole('button', { name: 'Danh mục chính tinh' }));
   expect(input).toHaveValue('tu vi'); expect(screen.getByRole('combobox', { name: 'Nhóm sao' })).toHaveValue('');
-  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi tại cung THIÊN DI' }));
-  expect(onOpenKnowledge).toHaveBeenCalledTimes(1); expect(onOpenKnowledge).toHaveBeenCalledWith(7, 'second-instance'); expect(onSelect).not.toHaveBeenCalled();
+  await user.click(screen.getByRole('button', { name: 'Xem sao Tử Vi tại cung THIÊN DI' }));
+  expect(onSelect).toHaveBeenCalledTimes(1); expect(onSelect).toHaveBeenCalledWith(7, 'second-instance');
   await user.click(screen.getByRole('button', { name: 'Xóa bộ lọc sao' })); expect(input).toHaveFocus();
   expect(screen.getByRole('button', { name: 'Danh mục chính tinh' })).toHaveAttribute('aria-pressed', 'true');
-  expect(onSelect).not.toHaveBeenCalled();
+  expect(onSelect).toHaveBeenCalledTimes(1);
   await user.click(screen.getByRole('button', { name: 'Xem sao Thiên Cơ tại cung THIÊN DI' }));
-  expect(onSelect).toHaveBeenCalledTimes(1); expect(onSelect).toHaveBeenCalledWith(7, 'legacy-name');
+  expect(onSelect).toHaveBeenCalledTimes(2); expect(onSelect).toHaveBeenCalledWith(7, 'legacy-name');
 });
 
 it('describes an empty directory as missing current-chart identities without manufacturing a global catalog', async () => {
@@ -147,14 +147,14 @@ it('describes an empty directory as missing current-chart identities without man
 });
 
 
-it('keeps pagination focus on the next placement when directory actions add extra buttons', async () => {
+it('keeps pagination focus on the next placement with one action per result', async () => {
   const user = userEvent.setup();
   const repeated = { palaces: { 1: { id: 1, functionLabel: 'MỆNH', stars: Array.from({ length: 30 }, (_, i) => star(`copy-${i}`, 'Tử Vi', 'chinh_tinh', { starId: 'tu_vi' })) } } };
-  render(<StarExplorer chart={repeated} onOpenKnowledge={() => {}} />); await open(user);
+  render(<StarExplorer chart={repeated} />); await open(user);
   await openStarFilters(user);
   await user.click(screen.getByRole('button', { name: 'Danh mục chính tinh' }));
   expect(screen.getByText(/Danh mục trên lá số hiện tại/)).toHaveTextContent('1 / 14 chính tinh, 30 vị trí đã xác định');
   await user.click(screen.getByRole('button', { name: 'Xem thêm vị trí sao' }));
   expect(screen.getAllByRole('button', { name: 'Xem sao Tử Vi tại cung MỆNH' })[24]).toHaveFocus();
-  expect(screen.getAllByRole('button', { name: 'Xem ý nghĩa sao Tử Vi tại cung MỆNH' })).toHaveLength(30);
+  expect(screen.getAllByRole('button', { name: 'Xem sao Tử Vi tại cung MỆNH' })).toHaveLength(30);
 });

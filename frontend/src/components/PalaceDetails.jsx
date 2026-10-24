@@ -3,7 +3,6 @@ import { CATEGORY_LABELS, listLabel, palaceTitle } from '../tuvi/chartModel';
 import { STATE_TEXT } from '../tuvi/vocabulary';
 import { formationMatchesSelection } from '../tuvi/formationModel';
 import { mapStarKnowledgeIdentity } from '../tuvi/starKnowledge';
-import StarMeaningDisclosure from './StarMeaningDisclosure';
 import './Explorer.css';
 
 const LISTS = ['major', 'good', 'bad', 'minor'];
@@ -45,11 +44,11 @@ function StarRow({ star, selected, hoa, onSelect }) {
 
 /**
  * Structural palace details: everything shown comes from the chart, analysis and
- * formation responses. General star knowledge uses its own public disclosure;
+ * formation responses. Star actions delegate to the shared chart inspector;
  * personalized palace interpretation remains unavailable.
  */
 export default function PalaceDetails({ chart, palaceId, starKey, analysis, analysisStatus, formations, formationsStatus = 'ready', showTimeState = false,
-    onNavigate, onSelectStar, onHighlightFormation, highlightedFormationId = null, knowledgeOpen, onKnowledgeOpenChange }) {
+    onNavigate, onSelectStar, onHighlightFormation, highlightedFormationId = null }) {
     const palace = chart.palaces[palaceId];
     if (!palace) return null;
     const relations = analysis?.relations?.[palaceId];
@@ -63,6 +62,7 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
 
     return (
         <div className="palace-details">
+            <p className="palace-location">{palace.canChi || palace.branchName}{tags.length ? ` · ${tags.join(' · ')}` : ''}</p>
             <details className="palace-extra-details"><summary>Thông tin cung</summary>
             <dl className="palace-detail-facts">
                 <div><dt>Địa chi</dt><dd>{palace.branchName || '—'}{palace.canChi ? ` · ${palace.canChi}` : ''}</dd></div>
@@ -88,9 +88,7 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                 {!palace.stars.some(star => star.list === 'major') && <p className="detail-muted">Không có chính tinh trong cung này.</p>}
             </section>
 
-            {selectedStar && <StarMeaningDisclosure star={selectedStar} palace={palace} chart={chart}
-                formations={formationsStatus === 'ready' ? formations : []} open={knowledgeOpen} onOpenChange={onKnowledgeOpenChange} />}
-
+            <details className="palace-relationships"><summary>Liên hệ và vị trí</summary>
             <section aria-labelledby="palace-detail-relations">
                 <h3 id="palace-detail-relations">Quan hệ cung</h3>
                 {relations ? <dl className="palace-detail-facts">
@@ -133,6 +131,7 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                 <p className="detail-muted">Chỉ là vị trí trên lá số, không có luận vận hạn.</p>
             </section>}
 
+            </details>
             <section className="interpretation-unavailable" aria-labelledby="palace-detail-interpretation">
                 <h3 id="palace-detail-interpretation">Luận giải cung</h3>
                 <p>Luận giải tổng hợp cho cung này chưa được phát hành.</p>

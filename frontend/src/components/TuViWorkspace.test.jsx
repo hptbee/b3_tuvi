@@ -64,6 +64,7 @@ it('feeds analysis relations and matched formations into the palace details', as
   await user.click(screen.getByRole('button', { name: /^MỆNH/ }));
   const dialog = screen.getByRole('dialog', { name: 'Cung MỆNH' });
   expect(within(dialog).getByText('Xung chiếu').nextSibling).toHaveTextContent('CUNG 8 (Chi 8)');
+  await user.click(within(dialog).getByText('Liên hệ và vị trí', { selector: 'summary' }));
   expect(within(dialog).getByText('Thiên Ất Củng Mệnh')).toBeVisible();
   expect(dialog.textContent).not.toMatch(/Formation identity|claim|thien_at_cung_menh/);
 });
@@ -75,7 +76,8 @@ it('joins selected-star formations, independent filters and anchor navigation th
   await screen.findByRole('button', { name: 'Xem trên lá số: Thiên Ất Củng Mệnh' });
   await user.click(container.querySelector('[data-position="2"] .minor-star'));
   const dialog = screen.getByRole('dialog');
-  expect(within(dialog).getByText('Đang lọc theo sao Thiên Khôi tại cung này.')).toBeVisible();
+  expect(dialog).toHaveAccessibleName('Thiên Khôi');
+  await user.click(within(dialog).getByText('Liên hệ trên lá số', { selector: 'summary' }));
   await user.click(within(dialog).getByRole('button', { name: 'Đánh dấu cách cục Thiên Ất Củng Mệnh' }));
   await user.click(within(dialog).getByRole('button', { name: 'Đóng thông tin' }));
   const context = screen.getByRole('button', { name: 'Chỉ hiện cách cục liên quan' });

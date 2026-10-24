@@ -9,7 +9,7 @@ const emptyFilters = chart => ({ chart, query: '', category: '', directory: fals
 
 // Search is presentation-only. Identity, placement, categories and facts all come
 // from the same mapped chart used to render the palace grid.
-function StarExplorer({ chart, selectedPalaceId = null, selectedStarKey = null, onSelect, onOpenKnowledge }) {
+function StarExplorer({ chart, selectedPalaceId = null, selectedStarKey = null, onSelect }) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -57,7 +57,7 @@ function StarExplorer({ chart, selectedPalaceId = null, selectedStarKey = null, 
         <button type="button" aria-pressed={!current.directory} onClick={() => change({ directory: false })}>Tất cả sao</button>
         <button type="button" aria-pressed={current.directory} onClick={() => change({ directory: true, category: '' })}>Danh mục chính tinh</button>
       </div>
-      {current.directory && <p className="star-explorer-directory-note">Danh mục trên lá số hiện tại: {identityCount} / 14 chính tinh, {directoryEntries.length} vị trí đã xác định. {identityCount < 14 ? 'Dữ liệu hiện tại chưa có đủ 14 chính tinh hợp lệ; không tạo sao hoặc vị trí còn thiếu. ' : ''}Chọn “Xem ý nghĩa sao” để đọc khi nội dung có sẵn.</p>}
+      {current.directory && <p className="star-explorer-directory-note">Danh mục trên lá số hiện tại: {identityCount} / 14 chính tinh, {directoryEntries.length} vị trí đã xác định. {identityCount < 14 ? 'Dữ liệu hiện tại chưa có đủ 14 chính tinh hợp lệ; không tạo sao hoặc vị trí còn thiếu. ' : ''}Chọn tên sao để đọc khi nội dung có sẵn.</p>}
         <label htmlFor={`${id}-category`}>Nhóm sao<select id={`${id}-category`} value={current.category} onChange={event => change({ category: event.target.value })}>
           <option value="">Tất cả nhóm sao</option>
           {categories.map(category => <option key={category} value={category}>{CATEGORY_LABELS[category] || 'Chưa có phân loại'}</option>)}
@@ -75,9 +75,6 @@ function StarExplorer({ chart, selectedPalaceId = null, selectedStarKey = null, 
               CATEGORY_LABELS[star.category] || 'Chưa có phân loại', star.element ? `Ngũ hành ${star.element}` : null, hoa ? `mang ${hoa}` : null,
               star.tuHoa ? `gắn với ${star.tuHoa.sourceName}` : null].filter(Boolean).join(' · ')}</span>
           </button>
-          {current.directory && onOpenKnowledge && <button type="button" className="star-explorer-knowledge"
-            aria-label={`Xem ý nghĩa sao ${star.name} tại cung ${palaceTitle(palace)}`}
-            onClick={() => onOpenKnowledge(palace.id, star.key)}>Xem ý nghĩa sao</button>}
         </li>)}
       </ul>
       {visible.length < matches.length && <button className="star-explorer-more" type="button" onClick={() => {

@@ -17,7 +17,7 @@ test('Gregorian guidance, clearing and validation remain keyboard accessible on 
     const clear = form.getByRole('button', { name: 'Xóa bản nhập', exact: true });
     await clear.focus();
     await page.keyboard.press('Enter');
-    await expect(form.getByRole('textbox', { name: /Họ và tên/ })).toBeFocused();
+    await expect(form.getByPlaceholder('Ngày dương')).toBeFocused();
     await expect(form.getByPlaceholder('Ngày dương')).toHaveValue('');
     await expect(form.getByRole('combobox', { name: 'Giờ sinh', exact: true })).toHaveValue('');
     await form.getByRole('button', { name: 'Lập Lá Số', exact: true }).focus();
