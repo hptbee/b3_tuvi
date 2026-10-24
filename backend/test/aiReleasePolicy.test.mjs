@@ -20,7 +20,7 @@ import path from 'node:path';
 import { createStarReleaseRuntime } from '../src/knowledge/stars/starReleaseV2.js';
 import { createSupportingStarReleaseRuntime } from '../src/knowledge/stars/supportingStarRelease.js';
 import { packetText as supportingPacketText, syntheticPacket, withDerived } from './fixtures/supportingStarFixtures.mjs';
-import { ADDED, AT, DELEGATED_AT, DELEGATED_PROFILE, DELEGATED_REVIEW_AT, FIXTURE_OWNER, FIXTURE_PROFILE, withRegistration, aiFixtureTexts, aiReviewersText, fixtureReview, humanReviewersText } from './fixtures/aiReleaseFixtures.mjs';
+import { ADDED, AT, assertCommittedRegistry, DELEGATED_AT, DELEGATED_PROFILE, DELEGATED_REVIEW_AT, FIXTURE_OWNER, FIXTURE_PROFILE, withRegistration, aiFixtureTexts, aiReviewersText, fixtureReview, humanReviewersText } from './fixtures/aiReleaseFixtures.mjs';
 
 const SUP = LIBRARIES.supportingStarsV1;
 const MAIN = LIBRARIES.starLibraryV2;
@@ -41,9 +41,10 @@ const reviewWith = ({ report, decision, profile, reviewedAt, keepReport = true }
     entry(STAR).aiVerification.push(d);
 };
 
-test('committed state: empty AI registry, no decision, every status UNRESOLVED, every record withheld with AI_NO_DECISION', () => {
+test('committed state: the two registered AI profiles, no decision, every status UNRESOLVED, every record withheld with AI_NO_DECISION', () => {
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
-        assert.deepEqual(JSON.parse(inputs.aiReviewers).profiles, [], 'ai-reviewers.json ships empty');
+        // Registration alone (reviewer activation) publishes nothing.
+        assertCommittedRegistry(assert, inputs.aiReviewers);
         assert.deepEqual(JSON.parse(inputs.reviewers).reviewers, [], 'authorized-reviewers.json stays empty');
         assert.deepEqual(inputs.reports, {}, 'no committed review report');
         const ledger = JSON.parse(inputs.aiLedger);
@@ -221,10 +222,8 @@ test('revision 3: registry shape, b3.ai-reviewers/1 rejected, malformed registra
         ['a profile id that is a human login', { ...DELEGATED_PROFILE, profileId: 'hptbee' }]
     ];
     for (const [label, profile] of malformed) assert.deepEqual(fileReasonOf(aiReviewersText([profile])), [REASONS.AI_REVIEWERS_MALFORMED], label);
-    // The shipped registry is /2 and empty.
-    const shipped = JSON.parse(readInputs().aiReviewers);
-    assert.equal(shipped.schema, 'b3.ai-reviewers/2');
-    assert.deepEqual(shipped.profiles, []);
+    // The committed registry is /2 and holds exactly the activated, delegated profiles.
+    assertCommittedRegistry(assert, readInputs().aiReviewers);
 });
 
 test('revision 3: an escalation-tier review must state its escalationReason', () => {

@@ -190,6 +190,7 @@ test('record (revision 3): an escalation-tier report needs escalationReason; the
 });
 
 test('record: refuses every invalid report and writes nothing', (t) => {
+    const registryBefore = readRepo(PATHS.aiReviewers);
     const { tmp, read, put } = scratch(t);
     const bundle = buildBundle('main', 'thien_co', { root: tmp });
     const snapshot = () => [read(PATHS.aiLedger), fs.existsSync(path.join(tmp, 'docs/knowledge/releases/star-library-v2/ai-reviews'))];
@@ -221,9 +222,9 @@ test('record: refuses every invalid report and writes nothing', (t) => {
     assert.throws(() => runRecord(['--library', 'main', path.join(tmp, 'bad.json')], { root: tmp, now: NOW }), /AI_REPORT_MALFORMED/);
     assert.throws(() => runRecord(['--library', 'main'], { root: tmp }), /Usage/);
     assert.throws(() => runRecord(['--library', 'main', path.join(tmp, 'missing.json')], { root: tmp }), /regular file/);
-    // An unregistered registry (the committed, empty one) refuses every report.
+    // A registry without the report's profile refuses every report.
     const good = writeReport(tmp, 'good.json', completed(bundle));
-    put(PATHS.aiReviewers, readRepo(PATHS.aiReviewers));
+    put(PATHS.aiReviewers, aiReviewersText([]));
     assert.throws(() => runRecord(['--library', 'main', good], { root: tmp, now: NOW }), /AI_PROFILE_UNKNOWN/);
     put(PATHS.aiReviewers, aiReviewersText([withRegistration(FIXTURE_PROFILE, { addedBy: 'stranger' })]));
     assert.throws(() => runRecord(['--library', 'main', good], { root: tmp, now: NOW }), /AI_PROFILE_NOT_AUTHORIZED/);
@@ -258,7 +259,7 @@ test('record: refuses every invalid report and writes nothing', (t) => {
     assert.equal(runRecord(['--library', 'main', rejection], { root: tmp, now: NOW }).status, 'recorded');
     assert.equal(JSON.parse(read(PATHS.aiLedger)).entries.find((e) => e.starId === 'thien_co').aiVerification[0].decision, 'rejected');
     // The repository files were never written by any of this.
-    assert.deepEqual(JSON.parse(readRepo(PATHS.aiReviewers)).profiles, []);
+    assert.equal(readRepo(PATHS.aiReviewers), registryBefore, 'the repository registry is unchanged');
     for (const rel of [PATHS.aiLedger, SUPPORTING_PATHS.aiLedger]) for (const e of JSON.parse(readRepo(rel)).entries) assert.deepEqual(e.aiVerification, []);
     assert.equal(fs.existsSync(path.join(ROOT, 'docs/knowledge/releases/star-library-v2/ai-reviews')), false);
     assert.equal(LIBRARIES.starLibraryV2.paths.aiLedger, PATHS.aiLedger);
