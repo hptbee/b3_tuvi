@@ -112,7 +112,7 @@ it('opens and closes star knowledge without re-rendering any of the twelve palac
   await user.click(container.querySelector('[data-position="2"] .major-star'));
   const before = palaceRenders.count;
   await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true }));
-  expect(await screen.findByText('Nội dung ý nghĩa sao này chưa được phát hành.')).toBeVisible();
+  expect(await screen.findByText('Ý nghĩa tổng quan của sao này chưa được phát hành.')).toBeVisible();
   await user.click(screen.getByRole('button', { name: 'Đóng ý nghĩa sao' }));
   expect(palaceRenders.count - before).toBe(0);
   expect(container.querySelectorAll('.tuvi-chart')).toHaveLength(1);

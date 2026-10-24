@@ -58,3 +58,20 @@ it('never loads disabled or unsupported identities', async () => {
   expect(view.result.current.knowledge.status).toBe('unsupported');
   expect(client.load).not.toHaveBeenCalled();
 });
+
+it('connects the default view client to the configured public detail endpoint', async () => {
+  const fetcher = vi.fn().mockResolvedValue({ status: 200, ok: true, text: async () => JSON.stringify({
+    schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi', scope: 'general',
+    publication: { audience: 'public', state: 'withheld' }
+  }) });
+  vi.stubGlobal('fetch', fetcher);
+  const view = renderHook(() => useStarKnowledge(starA, true));
+  try {
+    await flush();
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    const [url, options] = fetcher.mock.calls[0];
+    expect(url).toBe(`${(await import('../apiBase')).API_BASE}/api/stars/tu_vi`);
+    expect(options).toMatchObject({ method: 'GET', credentials: 'omit', cache: 'no-store', redirect: 'error' });
+    expect(view.result.current.knowledge).toEqual({ status: 'withheld' });
+  } finally { view.unmount(); vi.unstubAllGlobals(); }
+});

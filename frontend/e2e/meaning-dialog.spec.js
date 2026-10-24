@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 
 test('main-star directory opens the existing knowledge panel with native focus across reading modes', async ({ page }) => {
   const forbidden = [];
-  page.on('request', request => { if (/\/api\/(?:meanings|stars|star-knowledge)/.test(request.url())) forbidden.push(request.url()); });
+  page.on('request', request => { if (/\/api\/(?:meanings|star-knowledge)/.test(request.url())) forbidden.push(request.url()); });
   const artifactDir = path.resolve('..', '.b3', 'autodev', 'star-knowledge-explorer-v2');
   await mkdir(artifactDir, { recursive: true });
   for (const width of [320, 375, 390, 768, 1280]) {
@@ -34,11 +34,15 @@ test('main-star directory opens the existing knowledge panel with native focus a
     expect(await finder.evaluate(node => node.getBoundingClientRect().right <= innerWidth)).toBe(true);
     await finder.screenshot({ path: path.join(artifactDir, `directory-${width}.png`) });
     await source.focus();
+    const detailResponse = page.waitForResponse(response => /\/api\/stars\/tu_vi$/.test(response.url()));
     await page.keyboard.press('Enter');
+    const detail = await detailResponse;
+    expect(detail.status()).toBe(200);
+    expect((await detail.json()).publication.state).toBe('withheld');
     const panel = page.getByRole('region', { name: 'Ý nghĩa sao Tử Vi', exact: true });
     await expect(panel).toBeVisible();
     await expect(panel.getByRole('heading').first()).toBeFocused();
-    await expect(panel).toContainText('Nội dung ý nghĩa sao này chưa được phát hành.');
+    await expect(panel).toContainText('Ý nghĩa tổng quan của sao này chưa được phát hành.');
     await expect(page.getByRole('dialog')).toHaveCount(inline ? 0 : 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
@@ -59,7 +63,7 @@ test('main-star directory opens the existing knowledge panel with native focus a
 
 test('star knowledge consumes Escape before the native palace dialog and restores both focus levels', async ({ page }) => {
   const forbidden = [];
-  page.on('request', request => { if (/\/api\/(?:meanings|stars|public-star|star-knowledge)/.test(request.url())) forbidden.push(request.url()); });
+  page.on('request', request => { if (/\/api\/(?:meanings|public-star|star-knowledge)/.test(request.url())) forbidden.push(request.url()); });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(chartUrl);
   const origin = page.locator('.major-star:visible').first();
@@ -72,7 +76,7 @@ test('star knowledge consumes Escape before the native palace dialog and restore
   await page.keyboard.press('Enter');
   const panel = dialog.locator('.star-meaning-panel');
   await expect(panel.getByRole('heading').first()).toBeFocused();
-  await expect(panel).toContainText('Nội dung ý nghĩa sao này chưa được phát hành.');
+  await expect(panel).toContainText('Ý nghĩa tổng quan của sao này chưa được phát hành.');
   await expect(page.getByRole('dialog')).toHaveCount(1);
   await page.keyboard.press('Tab');
   expect(await dialog.evaluate(node => node.contains(document.activeElement))).toBe(true);
@@ -108,7 +112,7 @@ test('star knowledge fits reading widths, remains keyboard accessible at enlarge
     await page.keyboard.press('Enter');
     const panel = page.getByRole('region', { name: 'Ý nghĩa sao Tử Vi', exact: true });
     await expect(panel.getByRole('heading').first()).toBeFocused();
-    await expect(panel).toContainText('Nội dung ý nghĩa sao này chưa được phát hành.');
+    await expect(panel).toContainText('Ý nghĩa tổng quan của sao này chưa được phát hành.');
     await expect(panel.getByRole('heading', { name: 'Thuộc tính cấu trúc' })).toBeVisible();
     await expect(page.getByRole('dialog')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -202,7 +206,7 @@ test('palace details trap keyboard focus, never request meanings and restore the
   const close = dialog.getByRole('button', { name: 'Đóng thông tin' });
   await expect(close).toBeFocused();
   await expect(dialog.getByRole('heading', { name: 'Sao trong cung' })).toBeVisible();
-  await expect(dialog.getByRole('heading', { name: 'Lời luận' })).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Luận giải cung' })).toBeVisible();
   await expect(dialog.locator('[aria-current="true"]')).toHaveCount(1);
   await page.keyboard.press('Tab');
   await expect(dialog.getByRole('button', { name: 'Cung trước trong chi tiết', exact: true })).toBeFocused();
