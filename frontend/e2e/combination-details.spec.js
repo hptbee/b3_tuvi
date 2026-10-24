@@ -1,3 +1,4 @@
+import { openAdvancedTools } from './ux-controls.js';
 import { test, expect } from '@playwright/test';
 
 const chartUrl = '/la-so?day=15&month=6&year=1990&hour=8&gender=1';
@@ -28,6 +29,7 @@ test('selected-star formations and anchor navigation keep filters and highlights
     ] });
   });
   await page.goto(chartUrl);
+  await openAdvancedTools(page);
   await page.locator('.chart-star-explorer > summary').click();
   const search = page.getByRole('searchbox', { name: 'Tìm tên sao', exact: true });
   await search.fill('thien khoi');
@@ -65,6 +67,7 @@ test('formation filters combine and clear without leaving hidden highlights at 3
     { ...combination, _id: 'other-id', catalogId: 'other', name: 'Cách phụ', type: 'dac_biet_cach', placements: [{ star: 'Thiên Việt', starId: 'thien_viet', palaces: [4] }] },
   ] }));
   await page.goto(chartUrl);
+  await openAdvancedTools(page);
   const panel = page.locator('.cach-cuc-panel');
   await panel.getByRole('button', { name: 'Cách minh họa', exact: true }).click();
   await panel.getByRole('button', { name: 'Xem trên lá số: Cách minh họa', exact: true }).click();
@@ -90,6 +93,7 @@ test('keyboard opens and closes technical details at 320px with a valid disclosu
   await page.setViewportSize({ width: 320, height: 844 });
   await page.route('**/api/combinations/match', route => reply(route, matched()));
   await page.goto(chartUrl);
+  await openAdvancedTools(page);
   const toggle = page.getByRole('button', { name: 'Cách minh họa', exact: true });
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   const id = await toggle.getAttribute('aria-controls');
@@ -126,6 +130,7 @@ test('failed match retries the committed chart without another chart generation'
     return reply(route, recovering ? matched() : { error: 'Private server detail' }, recovering ? 200 : 503);
   });
   await page.goto(chartUrl);
+  await openAdvancedTools(page);
   await expect(page.locator('.center-info')).toContainText('8:00 · Thìn');
   await expect(page.locator('.cach-cuc-panel').getByRole('alert')).toContainText('Chưa tải được thông tin. Vui lòng thử lại.');
   await expect(page.locator('.cach-cuc-panel')).not.toContainText('Private');
@@ -146,6 +151,7 @@ test('malformed successful match data is recoverable and does not replace the ch
   let recovering = false;
   await page.route('**/api/combinations/match', route => reply(route, recovering ? matched() : { combinations: [{ ...combination, name: '' }] }));
   await page.goto(chartUrl);
+  await openAdvancedTools(page);
   await expect(page.locator('.cach-cuc-panel').getByRole('alert')).toContainText('Chưa tải được thông tin. Vui lòng thử lại.');
   await expect(page.locator('.palace-box')).toHaveCount(12);
   await expect(page.getByText('Không phát hiện cách cục đặc biệt nào trong lá số này.')).toHaveCount(0);
@@ -169,6 +175,7 @@ test('changing charts closes existing expansion and ignores delayed matcher resu
     await reply(route, matched());
   });
   await page.goto(chartUrl);
+  await openAdvancedTools(page);
   const toggle = page.getByRole('button', { name: 'Cách minh họa', exact: true });
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
@@ -183,6 +190,7 @@ test('changing charts closes existing expansion and ignores delayed matcher resu
   await page.getByRole('combobox', { name: 'Giờ sinh', exact: true }).selectOption('10');
   await page.getByRole('button', { name: 'Lập Lá Số' }).click();
   await expect(page.locator('.center-info')).toContainText('10:00 · Tị');
+  await openAdvancedTools(page);
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   for (const pending of held) pending.release();
   await Promise.all(held.map(pending => pending.finished));

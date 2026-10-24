@@ -1,3 +1,4 @@
+import { openViewOptions, openAdvancedTools } from './ux-controls.js';
 import { test, expect } from '@playwright/test';
 
 test('generates a chart, evidence, and export controls', async ({ page }) => {
@@ -9,10 +10,12 @@ test('generates a chart, evidence, and export controls', async ({ page }) => {
   await page.getByRole('button', { name: 'Lập Lá Số' }).click();
   await expect(page.getByRole('heading', { name: 'Lá số Tử Vi' })).toBeVisible();
   await expect(page.locator('.palace-box').filter({ hasText: 'MỆNH' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Cấu trúc theo từng cung' })).toBeVisible();
-  await expect(page.getByRole('button', { name: /Mệnh:/ })).toBeVisible();
-  await page.getByRole('button', { name: /Mệnh:/ }).click();
-  await expect(page.getByText(/Công thức chưa được duyệt nguồn/)).toBeVisible();
+  await page.locator('.palace-box').filter({ hasText: 'MỆNH' }).locator('.cung-name-group').click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.getByText('Luận giải tổng hợp cho cung này chưa được phát hành.')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.chart-more-tools')).not.toHaveAttribute('open');
+  await page.locator('.chart-more-tools > summary').click();
   await expect(page.getByRole('heading', { name: /Cách cục/ })).toBeVisible();
   await expect(page.getByText('Luận giải:')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'In lá số' })).toBeVisible();
@@ -32,7 +35,9 @@ test('keeps the newer hour when the first analysis is slow', async ({ page }) =>
   await page.getByRole('combobox', { name: 'Giờ sinh', exact: true }).selectOption('10');
   await page.getByRole('button', { name: 'Lập Lá Số' }).click();
   await expect(page).toHaveURL(/hour=10/);
-  await expect(page.getByRole('button', { name: /Mệnh:/ })).toBeVisible();
+  await openAdvancedTools(page);
+  await expect(page.getByRole('heading', { name: 'Vị trí sao theo chi năm xem' })).toBeVisible();
+  await expect(page.locator('.center-info')).toContainText('10:00 · Tị');
 });
 
 test('shows a safe message when analysis fails', async ({ page }) => {
@@ -42,6 +47,7 @@ test('shows a safe message when analysis fails', async ({ page }) => {
     body: JSON.stringify({ error: 'PRIVATE-SERVER-ERROR' })
   }));
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
+  await openAdvancedTools(page);
   // The UI shows its own message and never echoes server error text.
   await expect(page.getByRole('alert')).toContainText('Chưa tải được thông tin');
   await expect(page.locator('body')).not.toContainText('PRIVATE-SERVER-ERROR');
@@ -107,17 +113,19 @@ test('mobile navigation separates the disciplines without page overflow', async 
   await expect(page.getByRole('heading', { name: 'Tính chỉ số của bạn', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
+  await openViewOptions(page);
   await expect(page.getByRole('button', { name: 'Đọc từng cung', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.palace-box.is-focused')).toBeVisible();
   // Single-palace reading keeps the chart summary, placed below the focused palace.
   expect(await page.evaluate(() => document.querySelector('.center-info').getBoundingClientRect().top >= document.querySelector('.palace-box.is-focused').getBoundingClientRect().bottom)).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await openViewOptions(page);
   await page.getByRole('button', { name: 'Toàn bộ 12 cung', exact: true }).click();
   await expect(page.locator('.center-info')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('skip link appears on keyboard focus and jumps past the chart to Cách cục', async ({ page }) => {
+test('skip link appears on keyboard focus and jumps past the chart to optional tools', async ({ page }) => {
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
   await page.getByRole('button', { name: 'Tải JSON' }).focus();
   await page.keyboard.press('Tab');
@@ -125,5 +133,5 @@ test('skip link appears on keyboard focus and jumps past the chart to Cách cụ
   await expect(skip).toBeFocused();
   expect(await skip.evaluate(link => link.getBoundingClientRect().width)).toBeGreaterThan(40);
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'Cách cục' })).toBeFocused();
+  await expect(page.locator('.chart-more-tools > summary')).toBeFocused();
 });

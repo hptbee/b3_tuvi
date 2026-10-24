@@ -1,0 +1,9 @@
+/* Screen-only progressive disclosure. Print layout and export actions are unchanged. */
+@media screen {
+  .chart-more-tools { margin: 1.5rem 0; border: 1px solid var(--line); border-radius: var(--radius-sm, .5rem); padding: .75rem; }
+  .chart-more-tools > summary, .chart-view-options > summary, .palace-extra-details > summary { min-height: 44px; padding: .5rem; cursor: pointer; font-weight: 600; }
+  .chart-more-tools > summary:focus-visible, .chart-view-options > summary:focus-visible, .palace-extra-details > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .chart-view-options { flex: 1 1 100%; }
+  .chart-view-options .chart-mode-switch { margin-top: .5rem; }
+  .palace-extra-details { margin-bottom: .75rem; }
+}

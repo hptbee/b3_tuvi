@@ -1,3 +1,4 @@
+import './UxSimplification.css';
 import CalendarNotice from './CalendarNotice';
 import React, { memo, useCallback, useMemo, useState } from 'react';
 import TuViChart from './TuViChart';
@@ -45,16 +46,20 @@ function TuViWorkspace({ chartData, userInfo }) {
     <div className="chart-view">
       <ChartActions chartData={chartData} />
       <CalendarNotice calendar={chartData.calendar} />
-      <ChartScroll skipTargetId="cach-cuc-heading">
+      <ChartScroll skipTargetId="chart-more-tools">
         <TuViChart lunarInfo={chartData.lunarInfo} tuviInfo={chartData.tuviInfo} normalizedChart={chartData.normalizedChart} userInfo={userInfo} calendar={chartData.calendar}
           analysis={analysis} analysisStatus={current.status} formations={formations} formationsStatus={formationsStatus} formation={formation} onClearFormation={() => onHighlight(null)}
           timeFocus={timeFocus} onClearTimeFocus={() => onTimeFocus(null)} onSelectionChange={onSelectionChange}
           onHighlightFormation={onHighlight} navigation={navigation?.chart === chartData ? navigation : null} />
       </ChartScroll>
     </div>
+    <details className="chart-more-tools evidence-panel">
+      <summary id="chart-more-tools">Khám phá thêm</summary>
+      <p>Cách cục, vị trí theo thời gian và thông tin đối chiếu.</p>
     <CachCucPanel chartData={chartData} userInfo={userInfo} onFormations={onFormations} highlightedId={highlightedId} onHighlight={onHighlight}
       selection={selectionContext?.chart === chartData ? selectionContext.selection : null} onNavigateAnchor={onNavigateAnchor} />
-    <StructuredAnalysis userInfo={userInfo} onAnalysis={onAnalysis} onTimeFocus={onTimeFocus} />
+    <StructuredAnalysis userInfo={userInfo} onAnalysis={onAnalysis} onTimeFocus={onTimeFocus} showPalaces={false} />
+    </details>
   </>;
 }
 

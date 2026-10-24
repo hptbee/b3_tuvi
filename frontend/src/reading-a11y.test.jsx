@@ -1,3 +1,4 @@
+import { openViewOptions } from './test/uxControls';
 import axe from 'axe-core';
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -18,6 +19,7 @@ it('continuous reading retains heading focus and unique structural labels withou
   const { container } = render(<TuViChart tuviInfo={{ menh: 2, than: 12, boxes }}
     lunarInfo={{ lunarDay: 1, lunarMonth: 1, lunarYear: 1990 }}
     userInfo={{ day: 15, month: 6, year: 1990, hour: 8, gender: 1 }} />);
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc liên tục', exact: true }));
   const reading = screen.getByRole('region', { name: 'Đọc cấu trúc lá số' });
   expect(reading.querySelector('h2')).toHaveFocus();

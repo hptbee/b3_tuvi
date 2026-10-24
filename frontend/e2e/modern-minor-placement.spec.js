@@ -1,3 +1,4 @@
+import { openAdvancedTools } from './ux-controls.js';
 import { test, expect } from '@playwright/test';
 
 const profile = 'iztro-pinned-age1-sex-triad';
@@ -20,6 +21,7 @@ function assertClosed(capability) {
 
 test('explicit male age1, age2 and age120 map source positions, then clear', async ({ page }) => {
   await page.goto(`${chartUrl}1`);
+  await openAdvancedTools(page);
   const panel = panelFor(page);
   await expect(panel).toContainText('Chọn hồ sơ và nhập tuổi mụ');
   await expect(page.getByLabel('Hồ sơ Tiểu hạn', { exact: true })).toHaveValue('');
@@ -51,6 +53,7 @@ test('explicit male age1, age2 and age120 map source positions, then clear', asy
 
 test('female explicit ages use the reviewed reverse direction', async ({ page }) => {
   await page.goto(`${chartUrl}-1`);
+  await openAdvancedTools(page);
   for (const [age, branch] of [[1, 'Thìn'], [2, 'Mão'], [120, 'Tị']]) {
     const body = await apply(page, age);
     assertClosed(body.time.capabilities.tieu_han_modern);
@@ -61,6 +64,7 @@ test('female explicit ages use the reviewed reverse direction', async ({ page })
 
 test('annual selector and explicit minor age remain independent', async ({ page }) => {
   await page.goto(`${chartUrl}1`);
+  await openAdvancedTools(page);
   const year = page.getByRole('combobox', { name: 'Chi năm xem', exact: true });
   await year.selectOption('Tí');
   await expect(page.getByRole('region', { name: 'Vị trí sao theo chi năm xem' })).toContainText('Thiên Đức: chi Dậu');
@@ -78,6 +82,7 @@ test('annual selector and explicit minor age remain independent', async ({ page 
 test('invalid draft age preserves the natal analysis and fits mobile controls', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${chartUrl}1`);
+  await openAdvancedTools(page);
   await apply(page, 1);
   const panel = panelFor(page);
   await page.getByLabel('Tuổi mụ nhập trực tiếp', { exact: true }).fill('121');
@@ -88,7 +93,8 @@ test('invalid draft age preserves the natal analysis and fits mobile controls', 
   });
   await page.getByRole('button', { name: 'Áp dụng tuổi mụ', exact: true }).click();
   await expect(panel.getByRole('alert')).toContainText('số nguyên từ 1 đến 120');
-  await expect(page.getByRole('button', { name: 'Mệnh: lời luận chưa được phát hành' })).toBeVisible();
+  await expect(page.locator('.palace-box')).toHaveCount(12);
+  await expect(page.getByRole('combobox', { name: 'Cung đang xem' })).toBeVisible();
   expect(invalidRequests).toBe(0);
   for (const control of await panel.locator('input, select, button').all()) {
     const bounds = await control.boundingBox();

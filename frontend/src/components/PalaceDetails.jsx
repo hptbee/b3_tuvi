@@ -63,6 +63,7 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
 
     return (
         <div className="palace-details">
+            <details className="palace-extra-details"><summary>Thông tin cung</summary>
             <dl className="palace-detail-facts">
                 <div><dt>Địa chi</dt><dd>{palace.branchName || '—'}{palace.canChi ? ` · ${palace.canChi}` : ''}</dd></div>
                 <div><dt>Nhãn Đại hạn nguyên cục</dt><dd>{palace.daiHan ?? '—'}</dd></div>
@@ -70,6 +71,7 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                 <div><dt>Tháng</dt><dd>{palace.thang ?? '—'}</dd></div>
             </dl>
             {tags.length > 0 && <ul className="palace-detail-tags" aria-label="Đánh dấu cấu trúc">{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>}
+            </details>
 
             <section aria-labelledby="palace-detail-stars">
                 <h3 id="palace-detail-stars">Sao trong cung</h3>
