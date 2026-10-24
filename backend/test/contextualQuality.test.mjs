@@ -282,14 +282,28 @@ test('co-match by exclusion: synthetic rule (a required star, or every star of a
 // SPECS v2 section 11.6 (DSP-60) removed the exclusion of these three V1-annotated pairs (exclusion cycles): both may MATCH
 // and are reported through declared SOURCE_CONFLICT disputes on both sides (MX-28, MX-27, Phúc Đức).
 const DSP60_UNEXCLUDED = ['CSI-v1-tu_vi-thien_di-06|CSI-v1-tu_vi-thien_di-07', 'CSI-v1-thien_phu-no_boc-04|CSI-v1-thien_phu-no_boc-05', 'CSI-v1-thien_phu-phuc_duc-04|CSI-v1-thien_phu-phuc_duc-06'];
+// SPECS v2 revision 7 (DSP-65 revised) made thien_phu-tai_bach-05 EVIDENCE_INSUFFICIENT (STRUCTURALLY_UNSATISFIABLE): it
+// left the profile, so its V1 pair with tai_bach-02 has no profile side. Asserted below; any other missing member fails.
+const SPECS_V2 = JSON.parse(readFileSync(path.join(ROOT, 'docs', 'knowledge', 'research', 'contextual-stars-v2', 'SPECS.json'), 'utf8'));
+const LEFT_PROFILE = Object.freeze({ 'CSI-v1-thien_phu-tai_bach-05': 'STRUCTURALLY_UNSATISFIABLE' });
 
-test('co-match by exclusion: the 22 pairs the V1 specs annotate NEVER_BY_EXCLUSION are non-co-matchable, except the 3 DSP-60 pairs; no POSSIBLE pair is', () => {
+test('co-match by exclusion: the 22 pairs the V1 specs annotate NEVER_BY_EXCLUSION are non-co-matchable, except the 3 DSP-60 pairs and the one whose member left the profile; no POSSIBLE pair is', () => {
     const byId = new Map(PROFILE_FILE.entries.map((e) => [e.entryId, e]));
     const annotated = (kind) => SPECS.candidates.flatMap((c) => (c.conflictDisputes || []).filter((d) => d.coMatch === kind).map((d) => [c.id, d.against]));
     const never = annotated('NEVER_BY_EXCLUSION');
     assert.equal(never.length, 22);
+    const gone = new Set();
     for (const [a, b] of never) {
-        assert.ok(byId.has(a) && byId.has(b), `${a} / ${b} in the profile`);
+        const left = [a, b].filter((id) => !byId.has(id));
+        if (left.length) {
+            for (const id of left) {
+                assert.ok(Object.hasOwn(LEFT_PROFILE, id), `${a} / ${b}: ${id} missing from the profile`);
+                const c = SPECS_V2.candidates.find((x) => x.id === id);
+                assert.deepEqual([c.classification, c.classificationReason?.code, Object.hasOwn(c, 'entryDraft')], ['EVIDENCE_INSUFFICIENT', LEFT_PROFILE[id], false], id);
+                gone.add(id);
+            }
+            continue;
+        }
         if (DSP60_UNEXCLUDED.includes(`${a}|${b}`)) {
             assert.equal(cannotCoMatch(byId.get(a), byId.get(b)), false, `${a} / ${b}: DSP-60 removed the exclusion`);
             for (const [x, y] of [[a, b], [b, a]]) assert.ok(byId.get(x).disputes.some((d) => d.code === 'SOURCE_CONFLICT' && d.against === y), `${x} declares ${y}`);
@@ -298,6 +312,7 @@ test('co-match by exclusion: the 22 pairs the V1 specs annotate NEVER_BY_EXCLUSI
         assert.equal(cannotCoMatch(byId.get(a), byId.get(b)), true, `${a} / ${b}`);
         assert.ok(excludedByExclusion(byId.get(a), byId.get(b)) || excludedByExclusion(byId.get(b), byId.get(a)), `${a} / ${b}: by exclusion`);
     }
+    assert.deepEqual([...gone].sort(), Object.keys(LEFT_PROFILE).sort(), 'every listed departure is a V1 NEVER_BY_EXCLUSION member');
     for (const [a, b] of annotated('POSSIBLE')) {
         if (!byId.has(a) || !byId.has(b)) continue;
         assert.equal(excludedByExclusion(byId.get(a), byId.get(b)) || excludedByExclusion(byId.get(b), byId.get(a)), false, `${a} / ${b} is annotated POSSIBLE`);
