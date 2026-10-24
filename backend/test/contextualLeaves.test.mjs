@@ -233,6 +233,41 @@ test('malformed leaves: validators reject them and the resolvers answer UNRESOLV
     assert.equal(isValidContextualLeaf({ op: 'brightness', target: 'menh', star: 'tu_vi', grades: [...BRIGHTNESS_GRADES, 'M'] }), false);
 });
 
+test('native_sex: input.gender (1 nam, -1 nữ) first, amDuong when the input has none; missing or conflicting is UNRESOLVED', () => {
+    const sex = (chart) => { const c = chartContextOf(chart); return [c.sexStatus, c.sex, c.sexSource]; };
+    const leaf = (s, chart) => { const r = run({ op: 'native_sex', sex: s }, chartContextOf(chart)); return [r.status, r.details[0].code]; };
+    // The chart builder's two records of the gender.
+    assert.deepEqual(sex({ input: { gender: 1 } }), ['KNOWN', 'male', 'input.gender']);
+    assert.deepEqual(sex({ input: { gender: -1 }, amDuong: 'Dương Nữ' }), ['KNOWN', 'female', 'input.gender']);
+    assert.deepEqual(sex({ input: { gender: null }, amDuong: 'Âm Nam' }), ['KNOWN', 'male', 'amDuong']);
+    assert.deepEqual(sex({ input: {}, amDuong: 'Dương Nữ' }), ['KNOWN', 'female', 'amDuong']);
+    // Missing, unrecognised or conflicting: never guessed.
+    for (const chart of [null, {}, { input: {} }, { input: { gender: 0 } }, { input: { gender: '1' } }, { input: { gender: 'male' }, amDuong: 'Dương Nam' }, { amDuong: 'Dương' }, { amDuong: 'Nam' }, { amDuong: 7 }]) {
+        assert.equal(chartContextOf(chart).sexStatus, 'MISSING', JSON.stringify(chart));
+        assert.deepEqual(leaf('male', chart), ['UNRESOLVED', 'NATIVE_SEX_MISSING'], JSON.stringify(chart));
+    }
+    assert.deepEqual(sex({ input: { gender: 1 }, amDuong: 'Âm Nữ' }), ['INCONSISTENT', null, null]);
+    assert.deepEqual(leaf('female', { input: { gender: 1 }, amDuong: 'Âm Nữ' }), ['UNRESOLVED', 'NATIVE_SEX_INCONSISTENT']);
+    // MATCH for the native's own sex, NO_MATCH for the other.
+    assert.deepEqual(leaf('male', { input: { gender: 1 } }), ['MATCH', 'NATIVE_SEX_MATCH']);
+    assert.deepEqual(leaf('female', { input: { gender: 1 } }), ['NO_MATCH', 'NATIVE_SEX_OTHER']);
+    // Real charts: the cohort path passes the gender to calculateTuVi only (input {}), so amDuong carries it.
+    for (const gender of [1, -1]) {
+        const chart = castChart({ year: 1990, month: 3, day: 15, hour: 6, gender });
+        assert.equal(chart.input.gender, null);
+        assert.deepEqual(sex(chart), ['KNOWN', gender === 1 ? 'male' : 'female', 'amDuong']);
+        assert.equal(run({ op: 'native_sex', sex: gender === 1 ? 'male' : 'female' }, chartContextOf(chart)).status, 'MATCH');
+    }
+    // Strict grammar; a hostile chart never invokes a getter.
+    for (const n of [{ op: 'native_sex', sex: 'Nam' }, { op: 'native_sex', sex: 1 }, { op: 'native_sex' }, { op: 'native_sex', sex: 'male', extra: 1 }]) assert.equal(isValidContextualLeaf(n), false, JSON.stringify(n));
+    assert.equal(isValidContextualLeaf({ op: 'native_sex', sex: 'female' }), true);
+    assert.equal(chartContextOf({ get input() { throw new Error('getter invoked'); } }).sexStatus, 'MISSING');
+    // Kleene: a missing sex in an `and` with a failing branch is still NO_MATCH (a determinate conjunct decides).
+    assert.equal(run({ op: 'and', items: [{ op: 'native_sex', sex: 'male' }, { op: 'birth_stem', stems: ['Ất'] }] }, chartContextOf({ lunar: { canIndex: 0, canName: 'Giáp' } })).status, 'NO_MATCH');
+    // Without the contextual resolvers the engine rejects the leaf (the domain grammar is unchanged).
+    assert.notEqual(evaluateSemanticCondition({ op: 'native_sex', sex: 'male' }, FACTS).status, 'MATCH');
+});
+
 test('school tables validator: strict and fail closed', () => {
     assert.equal(validateSchoolTables(TABLES_FILE).ok, true);
     const bad = [];

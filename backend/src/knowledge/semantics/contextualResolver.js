@@ -390,7 +390,7 @@ export function resolveContextualInterpretation(normalizedChart, options = {}) {
     const factsOf = chart === UNREADABLE ? () => UNREADABLE : chartFactsReader(chart);
     const facts = factsOf();
     const context = chart === UNREADABLE ? chartContextOf(null) : chartContextOf(chart);
-    out.chart = { readable: chart !== UNREADABLE, factsOk: facts !== UNREADABLE && facts.ok === true, birthStemStatus: context.stemStatus };
+    out.chart = { readable: chart !== UNREADABLE, factsOk: facts !== UNREADABLE && facts.ok === true, birthStemStatus: context.stemStatus, nativeSexStatus: context.sexStatus };
 
     const contextualProfile = opts.asIfEnabled ? withEnabledContextualEntries(opts.contextual, opts.contextual.entries.map((e) => e.entryId)) : opts.contextual;
     const domainProfile = opts.asIfEnabled ? DOMAIN_SOURCE.withEnabled(opts.domain, opts.domain.entries.map((e) => e.entryId)) : opts.domain;

@@ -42,7 +42,7 @@ import { fileURLToPath } from 'node:url';
 import { CONTEXTUAL_GATE, CONTEXTUAL_RESOLVER_VERSION, CONTEXTUAL_SOURCES, resolveContextualInterpretation } from '../src/knowledge/semantics/contextualResolver.js';
 import { CLASSIFICATIONS, ENCODABLE_CLASSIFICATIONS, POLARITIES, POLARITY_OF_VALENCE, PUBLICATION_RESTRICTION_CODES, classificationNotes } from '../src/knowledge/semantics/contextualProfile.js';
 import { EDITORIAL_CODES as EDITORIAL_CODE_LIST, lintContextualProfile } from '../src/knowledge/semantics/contextualQuality.js';
-import { ORIGINS, PROFILE_PATH, QUALIFIER_FIXES, QUALIFIER_NOTES, V1_SPECS_PATH, buildContextualProfile, strengthsOf } from './buildContextualProfile.mjs';
+import { ORIGINS, PENDING_EDITORIAL_FINDINGS, PENDING_EXCLUSION_CYCLES, PROFILE_PATH, QUALIFIER_FIXES, QUALIFIER_NOTES, V1_SPECS_PATH, buildContextualProfile, strengthsOf } from './buildContextualProfile.mjs';
 import { EDITORIAL_PATH, editorialEntriesFromDocument, readEditorialDocument } from './contextualPreview.mjs';
 import { fixedCoverageInputs, interpretationApplicabilityReport } from './interpretationApplicability.mjs';
 import { castChart } from './semanticDiagnosticsReport.mjs';
@@ -172,6 +172,7 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
     const conflicts = { total: 0, byKind: {}, byMode: {}, unexplained: 0, chartsWithConflict: 0 };
     const duplicates = { total: 0, byScope: {}, chartsWithDuplicate: 0 };
     const conflictKeys = new Map();
+    const bothExcluded = new Map();
     let chartsWithAnyMatch = 0;
     let chartsWithContextualMatch = 0;
     let first = null;
@@ -199,6 +200,14 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
                 else row.counts[cand.result]++;
                 if (cand.result === 'MATCH') { anyMatch = true; if (cand.source === 'CONTEXTUAL') anyContextual = true; }
                 for (const code of new Set(cand.unresolvedRequirements.map((r) => r.code))) bump(row.unresolvedRequirements, code);
+            }
+            // Opposite-valence contextual pairs EXCLUDED together on this chart (cohort evidence for EXCLUSION_CYCLE_HIDES_BOTH).
+            const excludedHere = ctx.candidates.filter((x) => x.source === 'CONTEXTUAL' && x.result === 'EXCLUDED');
+            for (let i = 0; i < excludedHere.length; i++) for (let j = i + 1; j < excludedHere.length; j++) {
+                const [a, b] = [excludedHere[i], excludedHere[j]];
+                if (!((a.valence === 'FAVOURABLE' && b.valence === 'UNFAVOURABLE') || (a.valence === 'UNFAVOURABLE' && b.valence === 'FAVOURABLE'))) continue;
+                const key = [a.id, b.id].sort().join('|');
+                bothExcluded.set(key, (bothExcluded.get(key) || 0) + 1);
             }
             for (const k of ctx.conflicts) {
                 conflicts.total++; anyConflict = true;
@@ -307,13 +316,22 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
 
     // Lint on the committed profile with the research catalog, the cohort conflicts, the claim strengths and the editorial.
     const lint = lintContextualProfile(profile, { qualifierCatalog: built.catalog.rows, qualifierClauses: built.catalog.clauses, conflicts: contextualConflicts.map((k) => ({ kind: k.kind, candidateIds: k.candidateIds, explained: k.explained })),
-        strengths: strengthsOf(specs, built.claims), ...(edEntries.entries ? { editorial: edEntries.entries } : {}) });
+        strengths: strengthsOf(specs, built.claims), bothExcluded: [...bothExcluded.entries()].sort(([a], [b]) => cmp(a, b)).map(([k, charts]) => ({ candidateIds: k.split('|'), charts })),
+        ...(edEntries.entries ? { editorial: edEntries.entries } : {}) });
     if (!lint.ok) problems.push(...lint.errors.map((e) => `lint: ${e}`));
     const bySeverity = {};
     for (const f of lint.findings) bump(bySeverity, f.severity);
-    const profileBlockers = lint.findings.filter((f) => f.severity === 'BLOCKER' && !EDITORIAL_CODES.has(f.code));
+    // INTERIM self-expiring allowlists (Lead ruling): listed blockers are reported (pendingBlockers) but do not fail the
+    // cross-checks; a listed blocker that is gone fails them, so each list can only shrink and must be empty at the PR.
+    const pendingKey = (f) => (f.code === 'EXCLUSION_CYCLE_HIDES_BOTH' ? f.entryIds.join('|') : `${f.code}|${f.entryIds.join(',')}`);
+    const pendingList = [...PENDING_EXCLUSION_CYCLES, ...PENDING_EDITORIAL_FINDINGS];
+    const isPending = (f) => pendingList.includes(pendingKey(f));
+    const blockers = lint.findings.filter((f) => f.severity === 'BLOCKER');
+    const pendingBlockers = blockers.filter(isPending);
+    for (const k of pendingList) if (!blockers.some((f) => pendingKey(f) === k)) problems.push(`pending allowlist ${k}: no longer a blocker (remove it)`);
+    const profileBlockers = blockers.filter((f) => !EDITORIAL_CODES.has(f.code) && !isPending(f));
     for (const f of profileBlockers) problems.push(`lint BLOCKER ${f.code} ${f.entryIds.join(',')}`);
-    const textBlockers = lint.findings.filter((f) => f.severity === 'BLOCKER' && EDITORIAL_CODES.has(f.code));
+    const textBlockers = blockers.filter((f) => EDITORIAL_CODES.has(f.code) && !isPending(f));
     for (const f of textBlockers) problems.push(`lint editorial BLOCKER ${f.code} ${f.entryIds.join(',')}`);
     if (editorial.present && editorial.missing.length) problems.push(`${EDITORIAL_PATH}: no text for ${editorial.missing.join(', ')}`);
     const classified = {};
@@ -368,6 +386,8 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
         },
         lint: {
             version: lint.version, counts: sortKeys(lint.counts), bySeverity: sortKeys(bySeverity), profileBlockers: profileBlockers.length,
+            pendingBlockers: pendingBlockers.map((f) => ({ code: f.code, entryIds: f.entryIds, detail: f.detail })),
+            exclusionCyclesOnCohort: [...bothExcluded.entries()].sort(([a], [b]) => cmp(a, b)).map(([k, charts]) => ({ candidateIds: k.split('|'), charts })),
             editorial,
             topicTerms: sortKeys(lint.findings.filter((f) => f.code === 'TOPIC_TERM').reduce((o, f) => (bump(o, f.detail.category), o), {})),
             strengthsGiven: Object.keys(strengthsOf(specs, built.claims)).length,

@@ -106,6 +106,26 @@ export const QUALIFIER_NOTES = Object.freeze({
     'CSI-v1-tu_vi-menh-23|birth_stem': note('OTHER_CLAUSE', 'The Thiên Tướng line J2:316 names no stem; the Tử Vi stems are on the branch lines J2:128 to J2:134.')
 });
 
+/**
+ * INTERIM (Reviewer D M1): exclusion cycles the linter proves in SPECS revision 2, reported to the Lead and pending
+ * Worker B's SPECS fix. The linter still reports each as a BLOCKER (and the report lists them); only the generator
+ * lets these exact pairs through, so the committed profile stays the SPECS encoding. Any other cycle refuses, and a
+ * listed pair that no longer cycles must be removed (stale entry), so the list can only shrink.
+ */
+export const PENDING_EXCLUSION_CYCLES = Object.freeze([
+    'CSI-v1-thien_phu-no_boc-03|CSI-v1-thien_phu-no_boc-05', 'CSI-v1-thien_phu-no_boc-04|CSI-v1-thien_phu-no_boc-05', 'CSI-v1-thien_phu-phuc_duc-04|CSI-v1-thien_phu-phuc_duc-06',
+    'CSI-v1-tu_vi-thien_di-02|CSI-v1-tu_vi-thien_di-07', 'CSI-v1-tu_vi-thien_di-03|CSI-v1-tu_vi-thien_di-07', 'CSI-v1-tu_vi-thien_di-06|CSI-v1-tu_vi-thien_di-07',
+    'CSI-v2-thien_dong-no_boc-04|CSI-v2-thien_dong-no_boc-05', 'CSI-v2-thien_dong-no_boc-04|CSI-v2-thien_dong-no_boc-06', 'CSI-v2-thien_dong-no_boc-05|CSI-v2-thien_dong-no_boc-09',
+    'CSI-v2-thien_dong-no_boc-05|CSI-v2-thien_dong-no_boc-10', 'CSI-v2-thien_dong-no_boc-06|CSI-v2-thien_dong-no_boc-09', 'CSI-v2-thien_dong-no_boc-06|CSI-v2-thien_dong-no_boc-10',
+    'CSI-v2-thien_dong-thien_di-04|CSI-v2-thien_dong-thien_di-05', 'CSI-v2-thien_dong-thien_di-05|CSI-v2-thien_dong-thien_di-07'
+]);
+
+/**
+ * INTERIM, same rule: editorial BLOCKERs of the V2 editorial (Worker A) reported to the Lead and pending A's fix,
+ * keyed `${code}|${entryIds}`. The report lists them; a listed finding that is gone fails the report's cross-checks.
+ */
+export const PENDING_EDITORIAL_FINDINGS = Object.freeze(['RAW_ID_IN_TEXT|CSI-v2-thien_dong-menh-32']);
+
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 const lf = (text) => text.replace(/\r\n?/g, '\n');
 const readJson = (root, rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
@@ -242,7 +262,13 @@ export function buildFromSpecs(specsText, { v1Specs, qualifiers, claims = null, 
     if (!catalog.ok) problems.push(...catalog.errors.map((e) => `${QUALIFIERS_PATH}: ${e}`));
     const lint = v.ok && catalog.ok ? lintContextualProfile(profile, { qualifierCatalog: catalog.rows, qualifierClauses: catalog.clauses, strengths: strengthsOf(specs, claims) }) : { ok: false, errors: ['not run'], findings: [], counts: {} };
     if (!lint.ok) problems.push(...lint.errors.map((e) => `lint: ${e}`));
-    for (const f of lint.findings) if (f.severity === 'BLOCKER') problems.push(`lint BLOCKER ${f.code} ${f.entryIds.join(',')}`);
+    const cycles = lint.findings.filter((f) => f.code === 'EXCLUSION_CYCLE_HIDES_BOTH').map((f) => f.entryIds.join('|'));
+    for (const f of lint.findings) {
+        if (f.severity !== 'BLOCKER') continue;
+        if (f.code === 'EXCLUSION_CYCLE_HIDES_BOTH' && PENDING_EXCLUSION_CYCLES.includes(f.entryIds.join('|'))) continue;
+        problems.push(`lint BLOCKER ${f.code} ${f.entryIds.join(',')}`);
+    }
+    for (const k of PENDING_EXCLUSION_CYCLES) if (!cycles.includes(k)) problems.push(`PENDING_EXCLUSION_CYCLES ${k}: no longer a cycle (remove it)`);
     const warned = new Set(lint.findings.filter((f) => f.code === 'MISSING_QUALIFIER').map((f) => `${f.entryIds[0]}|${f.detail.qualifier}`));
     for (const k of warned) if (!QUALIFIER_NOTES[k]) problems.push(`lint MISSING_QUALIFIER ${k}: no classification in QUALIFIER_NOTES`);
     for (const k of Object.keys(QUALIFIER_NOTES)) if (!warned.has(k)) problems.push(`QUALIFIER_NOTES ${k}: no longer matches a warning (stale note)`);

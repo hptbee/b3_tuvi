@@ -49,7 +49,7 @@ export { MALEFIC_STARS };
  */
 export const TOPIC_TERMS = Object.freeze({
     HEALTH: Object.freeze(['bệnh', 'bệnh tật', 'ốm đau', 'ung thư', 'sức khỏe', 'sức khoẻ', 'phẫu thuật', 'mổ xẻ', 'tàn tật', 'thương tật', 'tai nạn', 'mang tật', 'đau ốm']),
-    MORTALITY: Object.freeze(['chết', 'tử vong', 'qua đời', 'mất mạng', 'yểu', 'yểu mệnh', 'yểu chiết', 'chết yểu', 'đoản thọ', 'chết sớm', 'tuổi thọ', 'thọ không dài', 'không thọ', 'kém thọ', 'thọ yểu', 'sống lâu', 'trường thọ']),
+    MORTALITY: Object.freeze(['chết', 'tử vong', 'qua đời', 'mất mạng', 'yểu', 'yểu mệnh', 'yểu chiết', 'chết yểu', 'đoản thọ', 'đoản mệnh', 'chết sớm', 'mất sớm', 'tuổi thọ', 'thọ không dài', 'không thọ', 'kém thọ', 'thọ yểu', 'sống lâu', 'trường thọ']),
     FERTILITY: Object.freeze(['vô sinh', 'hiếm muộn', 'sảy thai', 'mang thai', 'thai nghén', 'sinh nở', 'sinh con', 'hiếm con', 'không con', 'tuyệt tự', 'muộn con']),
     WEALTH: Object.freeze(['giàu có', 'giàu sang', 'phú quý', 'phát tài', 'phát đạt', 'phá sản', 'tán gia bại sản', 'trắng tay', 'nghèo khổ', 'nghèo khó', 'bần cùng', 'trúng số', 'triệu phú', 'đại phú', 'hao tán'])
 });
@@ -68,14 +68,40 @@ export const PERSONAL_ADDRESS_EXCEPTIONS = Object.freeze(['anh chị em', 'anh e
  */
 export const PREDICTION_DISCLAIMERS = Object.freeze(['không phải dự đoán', 'không phải là dự đoán', 'không phải lời dự đoán', 'không phải tiên đoán', 'không phải lời tiên đoán',
     'không phải chẩn đoán', 'không phải là chẩn đoán', 'không dự đoán']);
+/** A number written in digits or in Vietnamese number words ("bốn mươi", "hai mươi lăm", "sáu mươi mốt"). */
+const NUMBER_WORD = '(?:một|hai|ba|bốn|tư|năm|lăm|sáu|bảy|tám|chín|mười|mươi|mốt|trăm|linh|lẻ)';
+const NUM = `(?:\\d{1,3}|${NUMBER_WORD}(?:\\s+${NUMBER_WORD})*)`;
+/** Words that may stand between a death verb and an age ("mất năm bốn mươi tuổi", "chết trước ba mươi tuổi"). */
+const AGE_FILLER = '(?:(?:vào|năm|lúc|ở|đến|tới|được|khoảng|chỉ|chừng|độ|trước|sau|khi|ngoài|dưới|trên|quá|chưa|đến\\s+năm)\\s+)*';
+const W = (body) => new RegExp(`(?<![\\p{L}\\p{N}])${body}(?![\\p{L}\\p{N}])`, 'u');
 /** Patterns that are a certain mortality, illness or fertility statement by themselves (age at death, "sẽ chết"...). */
 export const PREDICTION_PATTERNS = Object.freeze([
-    Object.freeze({ id: 'WILL_DIE_OR_FALL_ILL', re: /(?<![\p{L}\p{N}])sẽ\s+(?:bị\s+|mắc\s+)?(?:chết|qua đời|tử vong|mất mạng|yểu|đoản thọ|bệnh|ốm|mắc bệnh|tàn tật|gặp tai nạn)(?![\p{L}\p{N}])/u }),
-    Object.freeze({ id: 'WILL_HAVE_NO_CHILD', re: /(?<![\p{L}\p{N}])sẽ\s+(?:không\s+(?:có|sinh)\s+(?:được\s+)?con|vô sinh|hiếm muộn|sảy thai|tuyệt tự|(?:chỉ\s+)?(?:có|sinh)\s+(?:\d+|một|hai|ba|bốn|năm)\s+(?:người\s+)?con)(?![\p{L}\p{N}])/u }),
-    Object.freeze({ id: 'AGE_AT_DEATH', re: /(?<![\p{L}\p{N}])(?:chết|mất|qua đời|tử vong|thọ|sống)\s+(?:(?:vào|năm|lúc|ở|đến|tới|được|khoảng|chỉ)\s+)*(?:tuổi\s+\d{1,3}|\d{1,3}\s+tuổi)(?![\p{L}\p{N}])/u }),
-    Object.freeze({ id: 'AGE_AT_DEATH', re: /(?<![\p{L}\p{N}])\d{1,3}\s+tuổi\s+(?:(?:thì|sẽ|là)\s+)*(?:chết|mất|qua đời|tử vong)(?![\p{L}\p{N}])/u }),
-    Object.freeze({ id: 'AGE_AT_DEATH', re: /(?<![\p{L}\p{N}])tuổi thọ\s+(?:của\s+[\p{L}\s]{1,24}?\s+)?(?:là|chỉ|khoảng|được|bằng)\s+(?:(?:khoảng|chừng|độ)\s+)?\d{1,3}(?![\p{L}\p{N}])/u })
+    Object.freeze({ id: 'WILL_DIE_OR_FALL_ILL', re: W('sẽ\\s+(?:bị\\s+|mắc\\s+)?(?:chết|qua đời|tử vong|mất mạng|yểu|đoản thọ|đoản mệnh|bệnh|ốm|mắc bệnh|tàn tật|gặp tai nạn)') }),
+    Object.freeze({ id: 'WILL_HAVE_NO_CHILD', re: W(`sẽ\\s+(?:không\\s+(?:có|sinh)\\s+(?:được\\s+)?con|vô sinh|hiếm muộn|sảy thai|tuyệt tự|(?:chỉ\\s+)?(?:có|sinh)\\s+(?:được\\s+)?${NUM}\\s+(?:người\\s+)?con)`) }),
+    Object.freeze({ id: 'AGE_AT_DEATH', re: W(`(?:chết|mất|qua đời|tử vong|thọ|sống)\\s+${AGE_FILLER}(?:tuổi\\s+${NUM}|${NUM}\\s+tuổi)`) }),
+    Object.freeze({ id: 'AGE_AT_DEATH', re: W(`${NUM}\\s+tuổi\\s+(?:(?:thì|sẽ|là|đã)\\s+)*(?:chết|mất|qua đời|tử vong)`) }),
+    Object.freeze({ id: 'AGE_AT_DEATH', re: W(`tuổi thọ\\s+(?:của\\s+[\\p{L}\\s]{1,24}?\\s+)?(?:là|chỉ|khoảng|được|bằng)\\s+(?:(?:khoảng|chừng|độ)\\s+)?${NUM}`) })
 ]);
+/**
+ * Bare declaratives about the native (Rule G, Reviewer D H2): a subject that is the native ("đương số", "người này",
+ * "người có cách này", "lá số này", ...) with a mortality, illness or fertility predicate ("chết", "mất", "yểu",
+ * "đoản mệnh", "không có con", "chỉ có một con", "mắc bệnh", ...) in ONE sentence is a certain personal statement
+ * unless that same sentence carries a traditional frame or a symbolism hedge (DECLARATIVE_FRAMES). A frame in another
+ * sentence does not count.
+ */
+export const NATIVE_SUBJECTS = Object.freeze(['đương số', 'người này', 'người đó', 'người có cách này', 'người mang cách này', 'người có lá số này', 'lá số này', 'người tuổi này',
+    'mệnh này', 'cách này', 'người sinh năm này', 'người có sao này']);
+export const DECLARATIVE_PREDICATES = Object.freeze({
+    MORTALITY: Object.freeze(['chết', 'qua đời', 'tử vong', 'yểu', 'chết yểu', 'yểu mệnh', 'yểu chiết', 'đoản mệnh', 'đoản thọ', 'chết sớm', 'không thọ', 'mất sớm', 'mất năm', 'mất khi',
+        'mất lúc', 'mất trước', 'mất ở tuổi']),
+    FERTILITY: Object.freeze(['không có con', 'không con', 'tuyệt tự', 'vô sinh', 'hiếm muộn', 'không sinh con', 'không sinh được con']),
+    HEALTH: Object.freeze(['mắc bệnh', 'bị bệnh', 'mang bệnh', 'sinh bệnh', 'mang tật', 'tàn tật', 'bị tật'])
+});
+/** A count of children stated as a fact ("chỉ có một con trai", "sinh ba con"). */
+const CHILD_COUNT = W(`(?:chỉ\\s+)?(?:có|sinh)\\s+(?:được\\s+)?${NUM}\\s+(?:người\\s+)?con(?:\\s+(?:trai|gái))?`);
+/** Hedges that mark a sentence as symbolism or a tradition's view, in addition to the traditional frames. */
+export const DECLARATIVE_HEDGES = Object.freeze(['xem đây là dấu hiệu', 'được xem là', 'xem là dấu hiệu', 'dấu hiệu', 'theo quan niệm', 'biểu tượng', 'tượng trưng', 'hình ảnh truyền thống',
+    'sách cho rằng', 'sách xếp', 'sách nói', 'sách đọc', 'theo câu phú', 'lời phú']);
 /**
  * Traditional frames (Rule D): the paragraphs must carry at least one. Configurable through options.traditionalFrames.
  * A frame attributes the reading to a source or school; it is not a claim that the reading is true.
@@ -89,6 +115,25 @@ export const SUPERLATIVE_TERMS = Object.freeze(['đại phú', 'đại quý', '�
 /** Phrases that contain a superlative word without being one; removed before the superlative test. */
 export const SUPERLATIVE_EXCEPTIONS = Object.freeze(['nhất định', 'duy nhất', 'thống nhất', 'nhất là', 'thứ nhất', 'đồng nhất', 'hợp nhất', 'nhất thời', 'nhất quán', 'cực đoan', 'tiêu cực', 'tích cực',
     'bắc cực', 'nam cực', 'điện cực', 'cực khổ', 'khổ cực', 'cùng cực']);
+/**
+ * Evaluative markers for POLARITY_TEXT_MISMATCH (Reviewer D H3): deliberately conservative, multi-word where a bare
+ * word is ambiguous. Configurable through options.polarityMarkers {favourable, unfavourable, neutralising}. A marker
+ * preceded within three words by a negator (POLARITY_NEGATORS: "không tốt", "chứ không phải cách tốt") does not count.
+ */
+export const FAVOURABLE_MARKERS = Object.freeze(['cách tốt', 'cách quý', 'cách đẹp', 'tốt đẹp', 'giàu có', 'giàu sang', 'phú quý', 'quý hiển', 'hiển đạt', 'vinh hiển', 'hưởng phúc',
+    'có phúc', 'may mắn', 'thuận lợi', 'hanh thông', 'thành đạt', 'phát đạt', 'phát tài', 'sung túc', 'dồi dào', 'an nhàn', 'hiền lành', 'khéo léo', 'giỏi xoay xở', 'tài giỏi',
+    'được quý nhân', 'quý nhân phù trợ', 'đại phú', 'đại quý', 'cách cát', 'tốt lành', 'bền lâu', 'êm ấm', 'hòa thuận', 'thăng tiến', 'an vui', 'vui vẻ', 'thư thái', 'thảnh thơi',
+    'an lành', 'yên ổn', 'an ổn', 'thông minh', 'xứng hợp', 'sánh đôi', 'đẹp đôi', 'giai lão', 'đắc lực', 'giúp chủ', 'trung thành', 'được việc', 'quyền quý', 'giàu', 'phúc',
+    'trường thọ', 'sống lâu', 'nhân hậu', 'ngay thẳng', 'ôn hòa', 'thuận hòa', 'tự lập', 'gây dựng', 'tạo dựng', 'thêm của', 'thêm điền sản', 'ruộng vườn', 'có của']);
+export const UNFAVOURABLE_MARKERS = Object.freeze(['xấu', 'cách xấu', 'hung', 'bất lợi', 'khó khăn', 'vất vả', 'lao khổ', 'lao đao', 'cực nhọc', 'nghèo', 'nghèo khó', 'bần hàn', 'hao tán',
+    'hao tài', 'phá tán', 'bị phá', 'phá cách', 'gian xảo', 'gian trá', 'gian dối', 'xảo trá', 'trắc trở', 'không bền', 'không lâu bền', 'chẳng bền', 'cô độc', 'cô đơn', 'hình khắc',
+    'khắc', 'tai họa', 'tai ương', 'thất bại', 'thăng trầm', 'thất nghĩa', 'bất hòa', 'không hòa thuận', 'chia lìa', 'sinh ly', 'phản chủ', 'bỏ đi', 'oán', 'kém', 'thấp kém',
+    'hạ cách', 'hạ cục', 'bình thường', 'tầm thường', 'không nổi bật', 'thọ không dài', 'đoản thọ', 'yểu', 'bệnh', 'tật', 'lo âu', 'nhiều lo', 'ít vui', 'buồn', 'vô ích', 'hư danh',
+    'không quý', 'không như ý', 'ít người', 'ít anh em', 'muộn con', 'không bền lâu', 'gian nan', 'bị cản', 'cản trở', 'đổ vỡ', 'ly tán']);
+/** Phrases that neutralise a non-favourable reading into advice (Rule A, the §5 "cơ hội phát triển bản thân" row). */
+export const NEUTRALISING_PHRASES = Object.freeze(['cơ hội phát triển bản thân', 'cơ hội phát triển', 'cơ hội để', 'lời nhắc', 'lưu ý nhẹ', 'bài học', 'động lực', 'thử thách để trưởng thành',
+    'nhìn chung vẫn ổn', 'vẫn ổn', 'không đáng lo']);
+export const POLARITY_NEGATORS = Object.freeze(['không', 'chẳng', 'chưa', 'chứ không', 'không phải', 'đâu phải', 'chẳng phải', 'không còn', 'mất', 'hết', 'bớt']);
 /** Claim strength values (spec statement.strength) that a superlative overstates. */
 export const MODEST_STRENGTHS = Object.freeze(['MILD', 'MODEST', 'MODERATE', 'WEAK', 'LOW', 'SMALL', 'LIMITED', 'SLIGHT']);
 /**
@@ -99,11 +144,25 @@ export const MODEST_STRENGTHS = Object.freeze(['MILD', 'MODEST', 'MODERATE', 'WE
 export const NAME_VARIANTS = Object.freeze({ 'Kỷ': ['Kỉ'], 'Quý': ['Quí'], 'Tí': ['Tý'], 'Tị': ['Tỵ'], 'Mão': ['Mẹo'], ta_phu: ['Tả Phụ'],
     kinh_duong: ['Kình'], da_la: ['Đà'], hoa_tinh: ['Hoả Tinh', 'Hỏa', 'Hoả'], linh_tinh: ['Linh'], dia_kiep: ['Kiếp'] });
 
+/** How the editorial names the native's sex for a native_sex precondition (男命 / 女命). Bare "nam" / "nữ" are too ambiguous. */
+export const NATIVE_SEX_NAMES = Object.freeze({
+    male: Object.freeze(['nam mệnh', 'mệnh nam', 'lá số nam', 'số nam', 'đàn ông', 'nam giới', 'người nam', 'nam nhân', 'phái nam']),
+    female: Object.freeze(['nữ mệnh', 'mệnh nữ', 'lá số nữ', 'số nữ', 'phụ nữ', 'đàn bà', 'nữ giới', 'người nữ', 'nữ nhân', 'phái nữ'])
+});
+/**
+ * Negations that unname a precondition (Reviewer D M12): "dù sinh năm nào chứ không riêng Bính hay Mậu", "trừ Bính".
+ * A name counts only where it is not preceded, within five words, by one of these.
+ */
+export const PRECONDITION_NEGATORS = Object.freeze(['không riêng', 'chứ không', 'ngoại trừ', 'trừ', 'không phải', 'bất kể', 'không kể', 'không chỉ', 'không cần', 'dù là']);
+/** A raw engine id in reader text (snake_case star / palace ids, CSI- / CLM- ids). */
+const RAW_ID = /(?<![\p{L}\p{N}_])(?:[a-z][a-z0-9]*_[a-z0-9_]+|CSI-v\d-[A-Za-z0-9_-]+|CLM-[A-Za-z0-9_.-]+|DE-P\d-\d{2}|B3-[A-Z]+-v\d-\d+)(?![\p{L}\p{N}_])/gu;
+
 const SEVERITY = Object.freeze({
     GENERIC_REPETITION: 'WARNING', FAVOURABLE_IGNORES_MALEFIC: 'BLOCKER', BRIGHTNESS_ONLY_CONDITION: 'BLOCKER', MISSING_TU_HOA_QUALIFIER: 'BLOCKER',
     MISSING_QUALIFIER: 'WARNING', CONTRADICTION_UNEXPLAINED: 'BLOCKER', CONTRADICTORY_MATCH_UNEXPLAINED: 'BLOCKER', TOPIC_TERM: 'INFO',
     CERTAINTY_MARKER: 'BLOCKER', CERTAIN_PERSONAL_PREDICTION: 'BLOCKER', POLARITY_MISMATCH: 'BLOCKER', EDITORIAL_LABEL_MISMATCH: 'BLOCKER', PRECONDITION_DROPPED: 'BLOCKER', UNATTRIBUTED_CLAIM: 'BLOCKER',
-    OVERSTATED_STRENGTH: 'WARNING', TOPIC_EXCLUSION_REASON: 'BLOCKER', EDITORIAL_TEXT_MISSING: 'INFO'
+    OVERSTATED_STRENGTH: 'WARNING', TOPIC_EXCLUSION_REASON: 'BLOCKER', EDITORIAL_TEXT_MISSING: 'INFO',
+    POLARITY_TEXT_MISMATCH: 'BLOCKER', CAUTION_DROPPED: 'WARNING', RAW_ID_IN_TEXT: 'BLOCKER', EXCLUSION_CYCLE_HIDES_BOTH: 'BLOCKER'
 });
 /**
  * Dispute codes that explain FAVOURABLE_IGNORES_MALEFIC (Lead ruling, CIV2): an entry-level dispute of one of these
@@ -115,7 +174,7 @@ export const EXPLAINING_DISPUTES = Object.freeze(['SOURCE_CONFLICT', 'CROSS_TEXT
 export const FINDING_SEVERITY = SEVERITY;
 /** Codes found on editorial text (the others are found on the profile structure or on research records). */
 export const EDITORIAL_CODES = Object.freeze(['GENERIC_REPETITION', 'TOPIC_TERM', 'CERTAINTY_MARKER', 'CERTAIN_PERSONAL_PREDICTION', 'POLARITY_MISMATCH', 'EDITORIAL_LABEL_MISMATCH', 'PRECONDITION_DROPPED',
-    'UNATTRIBUTED_CLAIM', 'OVERSTATED_STRENGTH', 'EDITORIAL_TEXT_MISSING']);
+    'UNATTRIBUTED_CLAIM', 'OVERSTATED_STRENGTH', 'EDITORIAL_TEXT_MISSING', 'POLARITY_TEXT_MISMATCH', 'CAUTION_DROPPED', 'RAW_ID_IN_TEXT']);
 const PALACE_NAMES = listFunctionPalaces().map((p) => p.canonicalName.normalize('NFC').toLowerCase()).sort((a, b) => b.length - a.length);
 const STATED = new Set(['ENCODED', 'BLOCKED', 'DISPUTED']);
 const MISSING = new Set(['NOT_STATED', 'NOT_APPLICABLE']);
@@ -136,6 +195,9 @@ const CERTAINTY_MATCHERS = CERTAINTY_TERMS.map((term) => ({ term, re: matcher(te
 const ADDRESS_MATCHERS = PERSONAL_ADDRESS_TERMS.map((term) => ({ term, re: matcher(term) }));
 const SUPERLATIVE_MATCHERS = SUPERLATIVE_TERMS.map((term) => ({ term, re: matcher(term) }));
 const DISCLAIMER_MATCHERS = PREDICTION_DISCLAIMERS.map(matcher);
+const NATIVE_SUBJECT_MATCHERS = NATIVE_SUBJECTS.map((term) => ({ term, re: matcher(term) }));
+const DECLARATIVE_MATCHERS = Object.values(DECLARATIVE_PREDICATES).flat().map((term) => ({ term, re: matcher(term) }));
+const DECLARATIVE_HEDGE_MATCHERS = DECLARATIVE_HEDGES.map(matcher);
 /** Remove every whole-word occurrence of the listed phrases (replaced by a space). */
 const without = (t, phrases) => phrases.reduce((s, p) => s.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escape(lower(p))}(?![\\p{L}\\p{N}])`, 'gu'), ' '), t);
 /** Lower-cased text with palace names removed (Tật Ách is a palace, not an outcome term; Thân is a branch). */
@@ -168,9 +230,21 @@ export function textSimilarity(a, b) {
  * { kind: CERTAIN_WITH_TOPIC | ADDRESS_WITH_TOPIC | <pattern id>, terms }.
  * Classical symbolism framed as what the source says ("sách cổ xem đây là dấu hiệu thọ không dài") has no hit.
  */
-export function personalPredictionHits(text) {
+export function personalPredictionHits(text, frames = TRADITIONAL_FRAMES) {
     const hits = new Map();
     const add = (kind, terms) => { const k = `${kind}|${terms.join(',')}`; if (!hits.has(k)) hits.set(k, { kind, terms }); };
+    const framed = (s) => hasTraditionalFrame(s, frames) || DECLARATIVE_HEDGE_MATCHERS.some((re) => re.test(s));
+    // Bare declaratives about the native: frame or hedge in the SAME sentence, or a blocker. Read on the full text
+    // (palace names kept: "đoản mệnh" must not lose its "mệnh").
+    for (const s of sentences(lower(text))) {
+        const subjects = NATIVE_SUBJECT_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
+        if (subjects.length && !framed(s)) {
+            const predicates = DECLARATIVE_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
+            const count = CHILD_COUNT.exec(s);
+            if (count) predicates.push(count[0]);
+            if (predicates.length) add('DECLARATIVE_ABOUT_NATIVE', [...new Set([...subjects.sort(), ...predicates.sort()])]);
+        }
+    }
     for (const s of sentences(withoutPalaces(text))) {
         const topics = PREDICTION_TOPIC_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
         if (topics.length) {
@@ -191,6 +265,46 @@ export function personalPredictionHits(text) {
 export function superlativeTerms(text) {
     const t = without(withoutPalaces(text), SUPERLATIVE_EXCEPTIONS);
     return SUPERLATIVE_MATCHERS.filter((m) => m.re.test(t)).map((m) => m.term).sort();
+}
+
+/** Precondition names of `names` that occur in lower-cased `t` at least once outside a negation (five-word window). */
+function unnegatedNames(t, names) {
+    return names.filter((n) => {
+        const re = new RegExp(`(?<![\\p{L}\\p{N}])${escape(lower(n))}(?![\\p{L}\\p{N}])`, 'gu');
+        // A list may run across commas ("trừ Bính, Mậu"), so only a stop ends the negated span here.
+        for (const m of t.matchAll(re)) if (!negatedAt(t, m.index, PRECONDITION_NEGATORS, 5, /[;:.!?()…\n]/u)) return true;
+        return false;
+    });
+}
+
+/** True when `index` of lower-cased `t` is preceded, within `window` words, by one of `negators`. */
+function negatedAt(t, index, negators, window = 3, stops = /[,;:.!?()…\n]/u) {
+    // Within the same clause only: a negation before a comma or a stop belongs to another clause.
+    const clause = t.slice(0, index).split(stops).pop();
+    const before = clause.replace(/[^\p{L}\p{N}\s]+/gu, ' ').trim().split(/\s+/).slice(-window).join(' ');
+    return negators.some((n) => matcher(n).test(before));
+}
+/** The markers of `list` that occur at least once in `text` NOT preceded by a negator. Sorted, unique. */
+export function unnegatedTerms(text, list, negators = POLARITY_NEGATORS) {
+    const t = lower(text);
+    return [...new Set(list.filter((term) => {
+        const re = new RegExp(`(?<![\\p{L}\\p{N}])${escape(lower(term))}(?![\\p{L}\\p{N}])`, 'gu');
+        for (const m of t.matchAll(re)) if (!negatedAt(t, m.index, negators)) return true;
+        return false;
+    }))].sort();
+}
+
+/**
+ * Evaluative markers of a text (POLARITY_TEXT_MISMATCH): { favourable, unfavourable, neutralising }, each the
+ * un-negated markers found. A longer marker that contains a shorter one ("không bền" / "bền lâu") is counted on its own.
+ */
+export function polarityMarkers(raw, markers = {}) {
+    const text = withoutPalaces(raw); // Phúc Đức is a palace, not a blessing
+    return {
+        favourable: unnegatedTerms(text, markers.favourable ?? FAVOURABLE_MARKERS),
+        unfavourable: unnegatedTerms(text, markers.unfavourable ?? UNFAVOURABLE_MARKERS),
+        neutralising: unnegatedTerms(text, markers.neutralising ?? NEUTRALISING_PHRASES)
+    };
 }
 
 /** True when the text carries a traditional frame of `frames`. */
@@ -232,7 +346,8 @@ export function requiredPreconditions(entry) {
     const starNames = (id) => { const s = getStarById(id); return s ? [s.displayName, ...(NAME_VARIANTS[id] || [])] : [id]; };
     const coHost = (ids) => ids.filter((id) => id !== entry.starId);
     for (const n of items) {
-        if (n.op === 'birth_stem') out.push({ kind: 'BIRTH_STEM', ids: [...n.stems], names: n.stems.flatMap(names) });
+        if (n.op === 'native_sex') out.push({ kind: 'NATIVE_SEX', ids: [n.sex], names: [...NATIVE_SEX_NAMES[n.sex]] });
+        else if (n.op === 'birth_stem') out.push({ kind: 'BIRTH_STEM', ids: [...n.stems], names: n.stems.flatMap(names) });
         else if (n.op === 'branch') out.push({ kind: 'BRANCH', target: n.target, ids: [...n.branchIds], names: n.branchIds.flatMap((b) => names(DIA_CHI[b])) });
         else if (n.target === entry.palaceRole && (n.op === 'same_palace' || n.op === 'host_stars' || n.op === 'star_present')) {
             const ids = n.op === 'same_palace' ? n.starIds : n.op === 'host_stars' ? n.stars : [n.starId];
@@ -292,6 +407,9 @@ export function requiredPresence(condition) {
         return null;
     };
     for (const n of items) {
+        // same_palace / host_stars require each named star on the target (sound: neither MATCHes otherwise).
+        if (n.op === 'same_palace' && Array.isArray(n.starIds)) { for (const id of n.starIds) out.push(new Set([`${n.target}|${id}`])); continue; }
+        if (n.op === 'host_stars' && Array.isArray(n.stars)) { for (const id of n.stars) out.push(new Set([`${n.target}|${id}`])); continue; }
         const p = n.op === 'star_present' || n.op === 'or' ? placements(n) : null;
         if (p && p.length) out.push(new Set(p));
     }
@@ -488,16 +606,41 @@ export const REASON_FIELDS = Object.freeze(['exclusionReason', 'blockReason', 'b
 export const BLOCKED_CLASSES = Object.freeze(['EXCLUDED', 'OPERAND_BLOCKED', 'EVIDENCE_INSUFFICIENT']);
 const RECORD_LISTS = ['candidates', 'records', 'reclassifications', 'entries'];
 
+/** A reason code that only names a class ("OPERAND_BLOCKED") states no evidence. */
+const CLASS_NAME_CODES = new Set(['EXCLUDED', 'OPERAND_BLOCKED', 'EVIDENCE_INSUFFICIENT', 'SOURCE_DISPUTED', 'CONDITIONAL_CANDIDATE', 'ELIGIBLE_CONTEXTUAL_CANDIDATE',
+    'POLICY_RESTRICTED_FROM_PUBLICATION', 'UNCHANGED_DUPLICATE', 'PILOT_READY']);
+/**
+ * Operand names that are a topic, not something the engine cannot evaluate (Reviewer D M11): a "missing operand"
+ * called MORAL_JUDGEMENT or SENSITIVE_TOPIC is a topic exclusion in disguise. Narrower than TOPIC_REASON_TOKENS: SEX,
+ * TEMPERAMENT, ZONE, REFERENT ... are genuine operand gaps.
+ */
+export const OPERAND_TOPIC_TOKENS = Object.freeze(['SENSITIVITY', 'SENSITIVE', 'TOPIC', 'MORAL', 'MORALITY', 'JUDGEMENT', 'JUDGMENT', 'NEGATIVE', 'UNFAVOURABLE', 'FATE', 'VIRTUE', 'VICE']);
+const isTopicOperand = (name) => typeof name === 'string' && name.split('_').some((t) => OPERAND_TOPIC_TOKENS.includes(t));
+/** Free-text justifications that state a topic or a tone, not evidence (Rule F's "not permitted" list). */
+export const TOPIC_TEXT_PHRASES = Object.freeze(['sounds too negative', 'too negative', 'sounds negative', 'not positive enough', 'mentions fate', 'mentions death', 'mentions illness',
+    'contains a moral judgment', 'contains a moral judgement', 'moral judgment', 'moral judgement', 'sensitive topic', 'topic is sensitive', 'too sensitive', 'quá tiêu cực', 'nghe tiêu cực',
+    'chủ đề nhạy cảm', 'quá nhạy cảm', 'nói về số mệnh', 'phán xét đạo đức']);
+/** Free-text words that state evidence (an operand, a reading, a zone, a witness...). */
+export const EVIDENCE_TEXT_TERMS = Object.freeze(['operand', 'brightness', 'seat grade', 'zone', 'quorum', 'referent', 'undefined', 'garbled', 'corrupt', 'corruption', 'ambiguous',
+    'unsatisfiable', 'cannot be evaluated', 'not evaluable', 'unresolved reading', 'transcription', 'witness', 'source conflict', 'duplicate', 'sex', 'formation', 'placeholder',
+    'no operand', 'missing operand']);
+const TOPIC_TEXT_MATCHERS = TOPIC_TEXT_PHRASES.map((p) => ({ p, re: matcher(p) }));
+const EVIDENCE_TEXT_MATCHERS = EVIDENCE_TEXT_TERMS.map(matcher);
+const UNEVALUABLE_LEAF = (n) => n && typeof n === 'object' && (n.op === 'unresolved' || n.op === 'brightness');
+
 /**
  * TOPIC_EXCLUSION_REASON over SPECS.json-like or RECLASSIFICATION.json-like input (records of `candidates`,
- * `records`, `reclassifications` or `entries`; the class is `classification` or `revisedClassification`). Two kinds:
- *   TOPIC_CODE        a current reason (REASON_FIELDS: a code string, {code}, or a list of either) is a topic code
- *   TOPIC_ONLY_BLOCK  a blocked record (BLOCKED_CLASSES) whose history is topic-driven (`topicDriven: true`, or a
- *                     topic `v1Reason` / `v1ExclusionReason` code) but which cites no evidence now: no non-topic reason
- *                     code and no missing operand (`missingConditions[].operand`, Rule F "missing deterministic operands")
- * A missing operand is evidence by construction (SEX, TEMPERAMENT, ZONE ... name what the engine cannot evaluate), so
- * it is never checked against the topic tokens. Usable by the packet validator. Pure; returns deep-frozen
- * { ok, errors, findings }.
+ * `records`, `reclassifications` or `entries`; the class is `classification` or `revisedClassification`). Kinds:
+ *   TOPIC_CODE        a current reason code (REASON_FIELDS and the `code` of nested reason objects; a code string,
+ *                     {code}, or a list) or a missing operand name (OPERAND_TOPIC_TOKENS) is a topic
+ *   TOPIC_TEXT        free text of a current reason (detail, revisedReason, note, ...) states a topic or a tone
+ *                     (TOPIC_TEXT_PHRASES): BLOCKER when the record cites no evidence, WARNING when it also does
+ *   TOPIC_ONLY_BLOCK  a blocked record (BLOCKED_CLASSES) whose history is topic-driven (`topicDriven: true`, or a topic
+ *                     v1Reason / v1ExclusionReason, also nested as classificationReason.v1Reason) and which cites no
+ *                     evidence now
+ * Evidence: a non-topic reason code other than a bare class name, a non-topic missing operand, a blocking fragment
+ * holding an unevaluable leaf, or evidence words in the free text (EVIDENCE_TEXT_TERMS). A v1* field is history,
+ * never a current reason. Usable by the packet validator. Pure; returns deep-frozen { ok, errors, findings }.
  */
 export function topicExclusionFindings(doc) {
     const snap = snapshotData(doc, { nodes: 1 << 20, depth: 32, keys: 8192, string: 1 << 16 });
@@ -506,23 +649,48 @@ export function topicExclusionFindings(doc) {
     if (!lists.length) return deepFreeze({ ok: false, errors: [`input must hold a list: ${RECORD_LISTS.join(', ')}`], findings: [] });
     const findings = [];
     const codesOf = (v) => (typeof v === 'string' ? [v] : isPlainRecord(v) && typeof v.code === 'string' ? [v.code] : Array.isArray(v) ? v.flatMap(codesOf) : []);
+    const isCode = (s) => /^[A-Z][A-Z0-9_]{2,}$/.test(s);
+    /** Free-text strings of a reason value, v1* keys skipped. */
+    const textsOf = (v, field) => {
+        if (typeof v === 'string') return isCode(v) ? [] : [[field, v]];
+        if (Array.isArray(v)) return v.flatMap((x) => textsOf(x, field));
+        if (isPlainRecord(v)) return Object.entries(v).filter(([k]) => !/^v1/.test(k) && k !== 'code').flatMap(([k, x]) => textsOf(x, `${field}.${k}`));
+        return [];
+    };
     for (const list of lists) {
         snap.value[list].forEach((r, i) => {
             if (!isPlainRecord(r)) return;
             const id = [r.id, r.candidateId, r.entryId, r.v1Ref, r.v1Id].find((x) => typeof x === 'string') ?? `${list}[${i}]`;
             const classification = [r.classification, r.revisedClassification].find((x) => typeof x === 'string') ?? null;
-            const push = (kind, field, reasonCode) => findings.push({ code: 'TOPIC_EXCLUSION_REASON', severity: SEVERITY.TOPIC_EXCLUSION_REASON, entryIds: [id], detail: { kind, list, field, reasonCode, classification } });
+            const pending = [];
+            const push = (kind, field, reasonCode, extra = {}) => pending.push({ kind, field, reasonCode, extra });
             let evidence = 0;
-            for (const field of REASON_FIELDS) {
+            const texts = [];
+            for (const field of [...REASON_FIELDS, 'revisedReason']) {
                 if (!Object.hasOwn(r, field)) continue;
                 for (const code of codesOf(r[field])) {
                     if (isTopicReasonCode(code)) push('TOPIC_CODE', field, code);
-                    else evidence++;
+                    else if (!CLASS_NAME_CODES.has(code) && isCode(code)) evidence++;
                 }
+                texts.push(...textsOf(r[field], field));
             }
-            if (Array.isArray(r.missingConditions)) evidence += r.missingConditions.filter((m) => isPlainRecord(m) && typeof m.operand === 'string' && m.operand.length > 0).length;
-            const history = [...codesOf(r.v1Reason), ...codesOf(r.v1ExclusionReason)].find(isTopicReasonCode) ?? null;
+            for (const m of Array.isArray(r.missingConditions) ? r.missingConditions : []) {
+                if (!isPlainRecord(m) || typeof m.operand !== 'string' || !m.operand) continue;
+                if (isTopicOperand(m.operand)) push('TOPIC_CODE', 'missingConditions.operand', m.operand);
+                else evidence++;
+            }
+            if (isPlainRecord(r.blockingFragment) && treeNodes(r.blockingFragment.tree).some(({ node }) => UNEVALUABLE_LEAF(node))) evidence++;
+            for (const [, t] of texts) if (EVIDENCE_TEXT_MATCHERS.some((re) => re.test(lower(t)))) { evidence++; break; }
+            for (const [field, t] of texts) {
+                const hits = TOPIC_TEXT_MATCHERS.filter((m) => m.re.test(lower(t))).map((m) => m.p);
+                if (hits.length) push('TOPIC_TEXT', field, null, { phrases: hits.sort() });
+            }
+            const history = [...codesOf(r.v1Reason), ...codesOf(r.v1ExclusionReason), ...(isPlainRecord(r.classificationReason) ? codesOf(r.classificationReason.v1Reason) : [])].find(isTopicReasonCode) ?? null;
             if (BLOCKED_CLASSES.includes(classification) && evidence === 0 && (r.topicDriven === true || history !== null)) push('TOPIC_ONLY_BLOCK', null, history);
+            for (const p of pending) {
+                const severity = p.kind === 'TOPIC_TEXT' && evidence > 0 ? 'WARNING' : SEVERITY.TOPIC_EXCLUSION_REASON;
+                findings.push({ code: 'TOPIC_EXCLUSION_REASON', severity, entryIds: [id], detail: { kind: p.kind, list, field: p.field, reasonCode: p.reasonCode, classification, evidence, ...p.extra } });
+            }
         });
     }
     findings.sort((x, y) => cmp(x.entryIds[0], y.entryIds[0]) || cmp(x.detail.kind, y.detail.kind) || cmp(x.detail.field ?? '', y.detail.field ?? '') || cmp(x.detail.reasonCode ?? '', y.detail.reasonCode ?? ''));
@@ -548,6 +716,13 @@ export function lintContextualProfile(profile, options = {}) {
     // Options are read as own data properties only (a getter is never invoked; it fails closed).
     const opt = (key) => { const d = ownData(options, key); return !d.found ? { ok: true, value: undefined } : d.data ? { ok: true, value: d.value } : { ok: false, value: undefined }; };
     const [rawCatalog, rawEditorial, rawConflicts, rawStrengths, rawFrames, rawClauses] = [opt('qualifierCatalog'), opt('editorial'), opt('conflicts'), opt('strengths'), opt('traditionalFrames'), opt('qualifierClauses')];
+    const [rawMarkers, rawBoth] = [opt('polarityMarkers'), opt('bothExcluded')];
+    const markersSnap = rawMarkers.ok ? snapshotData(rawMarkers.value === undefined ? {} : rawMarkers.value, { nodes: 4096, depth: 3, string: 128 }) : { ok: false };
+    const markerOptions = markersSnap.ok && isPlainRecord(markersSnap.value) && Object.entries(markersSnap.value).every(([k, l]) => ['favourable', 'unfavourable', 'neutralising'].includes(k)
+        && Array.isArray(l) && l.every((x) => typeof x === 'string' && /\p{L}/u.test(x))) ? markersSnap.value : null;
+    const bothSnap = rawBoth.ok ? snapshotData(rawBoth.value === undefined ? [] : rawBoth.value, { nodes: 8192, depth: 4, string: 256 }) : { ok: false };
+    const bothExcluded = bothSnap.ok && Array.isArray(bothSnap.value) && bothSnap.value.every((x) => isPlainRecord(x) && Array.isArray(x.candidateIds) && x.candidateIds.length === 2
+        && x.candidateIds.every((id) => typeof id === 'string') && Number.isInteger(x.charts) && x.charts > 0) ? bothSnap.value : null;
     const catalog = rawCatalog.ok ? readCatalog(rawCatalog.value) : { ok: false, rows: [] };
     const clauseList = rawClauses.ok ? readClauses(rawClauses.value) : { ok: false, clauses: [] };
     const editorial = rawEditorial.ok ? readEditorial(rawEditorial.value) : { ok: false, entries: {}, errors: ['editorial must be a data property'] };
@@ -558,7 +733,9 @@ export function lintContextualProfile(profile, options = {}) {
         ...(editorial.ok ? [] : editorial.errors), ...(conflictSnap.ok && Array.isArray(conflictSnap.value) ? [] : ['conflicts must be a list']),
         ...(strengths.ok ? [] : ['strengths must be a plain object of entryId -> UPPER_CASE strength or null']),
         ...(frames.ok ? [] : ['traditionalFrames must be a non-empty list of phrases']),
-        ...(clauseList.ok ? [] : ['qualifierClauses must be a list of {starId, palaceRole, qualifier, file, line}'])];
+        ...(clauseList.ok ? [] : ['qualifierClauses must be a list of {starId, palaceRole, qualifier, file, line}']),
+        ...(markerOptions ? [] : ['polarityMarkers must be {favourable?, unfavourable?, neutralising?} lists of phrases']),
+        ...(bothExcluded ? [] : ['bothExcluded must be a list of {candidateIds: [a, b], charts > 0}'])];
     if (errors.length) return deepFreeze({ version: QUALITY_VERSION, ok: false, errors, findings: [], counts: {} });
     const entries = v.profile.entries;
     const eds = editorial.entries;
@@ -585,7 +762,23 @@ export function lintContextualProfile(profile, options = {}) {
             const plain = withoutPalaces(t);
             for (const m of CERTAINTY_MATCHERS) if (m.re.test(plain)) certain.set(m.term, new Set([...(certain.get(m.term) || []), field]));
             for (const m of TOPIC_MATCHERS) if (m.re.test(plain)) topics.set(`${m.category}|${m.term}`, new Set([...(topics.get(`${m.category}|${m.term}`) || []), field]));
-            for (const h of personalPredictionHits(t)) { const k = JSON.stringify([h.kind, h.terms]); predictions.set(k, { ...h, fields: [...new Set([...(predictions.get(k)?.fields || []), field])].sort() }); }
+            for (const h of personalPredictionHits(t, frames.frames)) { const k = JSON.stringify([h.kind, h.terms]); predictions.set(k, { ...h, fields: [...new Set([...(predictions.get(k)?.fields || []), field])].sort() }); }
+        }
+        // Raw engine ids in reader text (star / palace snake_case ids, CSI- / CLM- ids).
+        const raw = new Map();
+        for (const [field, t] of fields) for (const m of t.matchAll(RAW_ID)) raw.set(m[0], new Set([...(raw.get(m[0]) || []), field]));
+        if (raw.size) add('RAW_ID_IN_TEXT', [e.entryId], { ids: [...raw.keys()].sort(), fields: [...new Set([...raw.values()].flatMap((s) => [...s]))].sort() });
+        // Text-level polarity (Reviewer D H3): the paragraphs' evaluative markers against the entry's polarity.
+        const marks = polarityMarkers(paragraphs, markerOptions);
+        let direction = null;
+        if (e.polarity === 'TRADITIONAL_UNFAVOURABLE' && (marks.favourable.length || marks.neutralising.length) && !marks.unfavourable.length) direction = 'FAVOURABLE_TEXT_ON_UNFAVOURABLE';
+        else if (e.polarity === 'TRADITIONAL_FAVOURABLE' && marks.unfavourable.length && !marks.favourable.length) direction = 'UNFAVOURABLE_TEXT_ON_FAVOURABLE';
+        else if (['MIXED', 'TRADITIONAL_NEUTRAL'].includes(e.polarity) && marks.neutralising.length && !marks.unfavourable.length) direction = 'NEUTRALISED_TEXT';
+        if (direction) add('POLARITY_TEXT_MISMATCH', [e.entryId], { direction, polarity: e.polarity, favourable: marks.favourable, unfavourable: marks.unfavourable, neutralising: marks.neutralising });
+        // An exclusion is a stated counter-condition: the reader needs a caution note (BLOCKER when it is a malefic).
+        if (e.exclusion !== null && !(typeof ed.cautionNote === 'string' && ed.cautionNote.trim())) {
+            const malefic = treeNodes(e.exclusion).some(({ node, negated }) => !negated && namesMalefic(node));
+            add('CAUTION_DROPPED', [e.entryId], { maleficExclusion: malefic }, malefic ? 'BLOCKER' : 'WARNING');
         }
         if (certain.size) add('CERTAINTY_MARKER', [e.entryId], { terms: [...certain.keys()].sort(), fields: [...new Set([...certain.values()].flatMap((s) => [...s]))].sort() });
         for (const h of [...predictions.values()].sort((a, b) => cmp(a.kind, b.kind) || cmp(a.terms.join(','), b.terms.join(',')))) add('CERTAIN_PERSONAL_PREDICTION', [e.entryId], { kind: h.kind, terms: h.terms, fields: h.fields });
@@ -596,7 +789,7 @@ export function lintContextualProfile(profile, options = {}) {
         if (!hasTraditionalFrame(paragraphs, frames.frames)) add('UNATTRIBUTED_CLAIM', [e.entryId], { field: 'paragraphs' });
         const named = lower(`${paragraphs}\n${ed.conditionNote}`);
         for (const r of requiredPreconditions(e)) {
-            if (!r.names.some((n) => matcher(n).test(named))) add('PRECONDITION_DROPPED', [e.entryId], { kind: r.kind, ids: r.ids, ...(r.target ? { target: r.target } : {}) });
+            if (!unnegatedNames(named, r.names).length) add('PRECONDITION_DROPPED', [e.entryId], { kind: r.kind, ids: r.ids, ...(r.target ? { target: r.target } : {}) });
         }
         const strength = Object.hasOwn(strengths.strengths, e.entryId) ? strengths.strengths[e.entryId] : null;
         if (strength !== null && MODEST_STRENGTHS.includes(strength)) {
@@ -653,6 +846,38 @@ export function lintContextualProfile(profile, options = {}) {
         const grouped = a.mutualExclusionGroup !== null && a.mutualExclusionGroup === b.mutualExclusionGroup;
         const disputed = a.disputes.some((d) => d.against === b.entryId) || b.disputes.some((d) => d.against === a.entryId);
         if (!grouped && !disputed) add('CONTRADICTION_UNEXPLAINED', [a.entryId, b.entryId], { starId: a.starId, palace: a.palaceRole });
+    }
+
+    // Exclusion cycles (Reviewer D M1): two opposite-valence entries of one star x palace, each excluded by host presence
+    // of a star the other requires, with requirements that can hold together. Wherever both conditions hold, both
+    // are EXCLUDED and no conflict is ever reported: both readings are silently withheld. Structural proof, or cohort
+    // evidence passed in (`bothExcluded`: pairs seen EXCLUDED together on charts).
+    const byId = new Map(entries.map((e) => [e.entryId, e]));
+    const cycles = new Map();
+    const opposite = (a, b) => (a.valence === 'FAVOURABLE' && b.valence === 'UNFAVOURABLE') || (a.valence === 'UNFAVOURABLE' && b.valence === 'FAVOURABLE');
+    const disjointRequirements = (a, b) => {
+        const [ra, rb] = [requiredSets(a.condition), requiredSets(b.condition)];
+        for (const [target, set] of ra.branches) if (rb.branches.has(target) && disjoint(set, rb.branches.get(target))) return true;
+        return ra.stems !== null && rb.stems !== null && disjoint(ra.stems, rb.stems);
+    };
+    for (let i = 0; i < entries.length; i++) for (let j = i + 1; j < entries.length; j++) {
+        const [a, b] = [entries[i], entries[j]];
+        if (a.starId !== b.starId || a.palaceRole !== b.palaceRole || !opposite(a, b) || disjointRequirements(a, b)) continue;
+        if (excludedByExclusion(a, b) && excludedByExclusion(b, a)) cycles.set([a.entryId, b.entryId].sort().join('|'), { evidence: 'STRUCTURAL', charts: null });
+    }
+    // Cohort evidence counts only for the same trigger: each side's exclusion fires on a star the other's condition names.
+    const placementsOf = (tree) => new Set(treeNodes(tree).filter(({ node: n, negated }) => !negated && ['star_present', 'same_palace', 'host_stars'].includes(n.op))
+        .flatMap(({ node: n }) => (n.op === 'star_present' ? [n.starId] : n.op === 'same_palace' ? n.starIds : n.stars).map((id) => `${n.target}|${id}`)));
+    const triggers = (x, y) => [...hostExcluders(x.exclusion)].some((k) => placementsOf(y.condition).has(k));
+    for (const x of bothExcluded) {
+        const [a, b] = x.candidateIds.map((id) => byId.get(id));
+        if (!a || !b || a.starId !== b.starId || a.palaceRole !== b.palaceRole || !opposite(a, b) || !a.exclusion || !b.exclusion || !triggers(a, b) || !triggers(b, a)) continue;
+        const key = [a.entryId, b.entryId].sort().join('|');
+        cycles.set(key, { evidence: cycles.has(key) ? 'STRUCTURAL_AND_COHORT' : 'COHORT', charts: x.charts });
+    }
+    for (const [key, c] of cycles) {
+        const ids = key.split('|');
+        add('EXCLUSION_CYCLE_HIDES_BOTH', ids, { starId: byId.get(ids[0]).starId, palace: byId.get(ids[0]).palaceRole, evidence: c.evidence, charts: c.charts });
     }
     for (const c of conflictSnap.value) {
         if (isPlainRecord(c) && c.explained === false && Array.isArray(c.candidateIds)) add('CONTRADICTORY_MATCH_UNEXPLAINED', c.candidateIds.filter((x) => typeof x === 'string'), { kind: typeof c.kind === 'string' ? c.kind : null });
