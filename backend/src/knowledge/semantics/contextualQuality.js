@@ -96,12 +96,59 @@ function requiredSets(tree) {
 }
 const disjoint = (a, b) => [...a].every((x) => !b.has(x));
 
-/** True when two conditions provably cannot both MATCH on one chart (disjoint required branches or stems). */
-function cannotCoMatch(a, b) {
+const presenceKey = (n) => `${n.target}|${n.starId}`;
+
+/**
+ * Star placements whose presence alone fires the exclusion: the root `star_present`, or the `star_present` leaves among
+ * its top-level disjuncts (nested `or` flattened, nothing under `and` / `not`). When the entry MATCHes, its exclusion is
+ * NO_MATCH, so none of these stars is present.
+ */
+export function hostExcluders(exclusion) {
+    const out = new Set();
+    const walk = (n) => {
+        if (!n) return;
+        if (n.op === 'or') n.items.forEach(walk);
+        else if (n.op === 'star_present') out.add(presenceKey(n));
+    };
+    walk(exclusion);
+    return out;
+}
+
+/**
+ * Presence requirements of a condition: for each direct conjunct of the root `and` (or the root) that is a
+ * `star_present`, or an `or` of `star_present` leaves only, the set of placements one of which must hold.
+ */
+export function requiredPresence(condition) {
+    const items = condition.op === 'and' ? condition.items : [condition];
+    const out = [];
+    for (const n of items) {
+        if (n.op === 'star_present') out.push(new Set([presenceKey(n)]));
+        else if (n.op === 'or' && n.items.every((x) => x.op === 'star_present')) out.push(new Set(n.items.map(presenceKey)));
+    }
+    return out;
+}
+
+/**
+ * Co-match by exclusion: `x` can never MATCH together with `y` when x's exclusion fires on host presence of EVERY
+ * placement of one of y's presence requirements (a required star, or every star of a required `or`). If x matches,
+ * none of those stars is present, so y's condition fails.
+ */
+export function excludedByExclusion(x, y) {
+    if (!x.exclusion) return false;
+    const fires = hostExcluders(x.exclusion);
+    return requiredPresence(y.condition).some((set) => [...set].every((k) => fires.has(k)));
+}
+
+/**
+ * True when two entries provably cannot both MATCH on one chart: disjoint required branches or stems, or one side's
+ * exclusion removes every star one of the other side's presence requirements needs (excludedByExclusion).
+ */
+export function cannotCoMatch(a, b) {
     const ra = requiredSets(a.condition);
     const rb = requiredSets(b.condition);
     for (const [target, set] of ra.branches) if (rb.branches.has(target) && disjoint(set, rb.branches.get(target))) return true;
-    return ra.stems !== null && rb.stems !== null && disjoint(ra.stems, rb.stems);
+    if (ra.stems !== null && rb.stems !== null && disjoint(ra.stems, rb.stems)) return true;
+    return excludedByExclusion(a, b) || excludedByExclusion(b, a);
 }
 
 function readCatalog(raw) {

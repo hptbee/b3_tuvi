@@ -578,10 +578,13 @@ test('real profile: one hand-built MATCH and NO_MATCH per star (Tử Vi J2:128, 
     // names the six sát. Điền Trạch at Sửu (Mệnh at Tuất) holding only Thiên Phủ: MATCH.
     const id2 = 'CSI-v1-thien_phu-dien_trach-01';
     assert.equal(realOf(resolveReal(handChart({ menh: 11, stem: 'Giáp', stars: { dien_trach: ['Thiên Phủ'] } })), id2).result, 'MATCH');
-    // With Tử Vi as a second main star the solo clause does not apply: NO_MATCH, and the pair clause matches instead.
-    const pair = resolveReal(handChart({ menh: 11, stem: 'Giáp', stars: { dien_trach: ['Thiên Phủ', 'Tử Vi'] } }));
+    // Tử Vi and Thiên Phủ share a palace only at Dần or Thân. Điền Trạch at Dần (Mệnh at Hợi) holding both: the solo
+    // clause does not apply (NO_MATCH), and the pair clause (J2:773 sub-clause, Dần/Thân) matches instead.
+    const pair = resolveReal(handChart({ menh: 12, stem: 'Giáp', stars: { dien_trach: ['Thiên Phủ', 'Tử Vi'] } }));
     assert.equal(realOf(pair, id2).result, 'NO_MATCH');
     assert.equal(realOf(pair, 'CSI-v1-thien_phu-dien_trach-02').result, 'MATCH');
+    // Revision 3 (rule SI-1) states the implied branches: Thiên Phủ alone at Dần cannot occur, so the solo clause is NO_MATCH there.
+    assert.equal(realOf(resolveReal(handChart({ menh: 12, stem: 'Giáp', stars: { dien_trach: ['Thiên Phủ'] } })), id2).result, 'NO_MATCH');
 });
 
 test('real profile: each REPORT_BOTH_WITH_CONFLICT group yields a mutual-exclusion conflict when two members match', () => {
