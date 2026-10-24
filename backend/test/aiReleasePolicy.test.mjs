@@ -10,8 +10,8 @@ import { fileURLToPath } from 'node:url';
 import { STAR_IDS, PROVENANCE_NOTE_VI, buildPublicContent, contentDigestOf } from '../src/knowledge/stars/starContent.js';
 import { SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
 import {
-    AI_RUBRIC_VERSION, DIMENSIONS, REASONS, aiReportPath, decisionFromReport, isOwnerAt, mainAiReleaseEvaluator, readReport,
-    regressionReasons, releasePredictionFindings, reportSha256Of, statusProblem, supportingAiReleaseEvaluator, supportingServedTexts, mainServedTexts, textRegressionReasons
+    AI_RUBRIC_VERSION, DIMENSIONS, REASONS, aiReportPath, decisionFromReport, decisionProblem, isOwnerAt, mainAiReleaseEvaluator, readReport,
+    readerAddressedTriple, regressionReasons, releasePredictionFindings, reportSha256Of, stripDiacritics, statusProblem, supportingAiReleaseEvaluator, supportingServedTexts, mainServedTexts, textRegressionReasons
 } from '../src/knowledge/stars/aiReleasePolicy.js';
 import { LIBRARIES, deriveRelease, readInputs, readReports, readSupportingInputs, serialize, symlinkedInputs } from '../scripts/buildStarRelease.mjs';
 import fs from 'node:fs';
@@ -302,8 +302,8 @@ test('regression (review MEDIUM-2): reader-addressed longevity under a frame, un
         'Địa chi Tý thuộc Thủy.'
     ];
     for (const t of allowed) assert.deepEqual(textRegressionReasons(t), [], t);
-    assert.deepEqual(releasePredictionFindings('Sách cổ nói bạn sống không quá 30 tuổi.').map((f) => f.kind), ['READER_ADDRESSED_LIFE_PREDICTION']);
-    assert.deepEqual(releasePredictionFindings('Ban se chet som.').map((f) => f.kind), ['UNACCENTED_PREDICTION']);
+    assert(releasePredictionFindings('Sách cổ nói bạn sống không quá 30 tuổi.').map((f) => f.kind).includes('READER_ADDRESSED_LIFE_PREDICTION'));
+    assert(releasePredictionFindings('Ban se chet som.').map((f) => f.kind).includes('UNACCENTED_PREDICTION'));
     // LOW-6: upper-case codes and every format / separator character.
     assert.deepEqual(textRegressionReasons('Mã nội bộ TU_VI_01 còn sót.'), [REASONS.REGRESSION_RAW_ID]);
     assert.deepEqual(textRegressionReasons('Sao TỬ VI (Tử Vi) chủ quý.'), [], 'upper-case Vietnamese words are not codes');
@@ -316,6 +316,55 @@ test('regression (review MEDIUM-2): reader-addressed longevity under a frame, un
         for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), [], `${r.starId}: ${t.slice(0, 60)}`); }
     }
     assert.equal(served, 561);
+});
+
+test('regression (review pass 2): the reader-addressed triple, framed or not, in any spelling; non-addressed tradition stays allowed', () => {
+    const blocked = [
+        // unframed
+        'Bạn sẽ không thể có con.', 'Bạn không thể có con.', 'Bạn sẽ không sống thọ.', 'Bạn mất năm bốn mươi.', 'Bạn khó qua tuổi bốn mươi.',
+        // framed
+        'Theo sách cổ, bạn sẽ không thể có con.', 'Theo sách cổ, bạn tuyệt đường con cái.', 'Theo sách cổ, bạn sống chẳng bao lâu.',
+        // address terms that were missing
+        'Sách cổ nói em sống không quá 30 tuổi.', 'Theo sách cổ, quý khách không có con.', 'Theo sách cổ, người đọc khó sống thọ.',
+        // mixed diacritics
+        'Bạn chet som.', 'Ban chết sớm.', 'Theo sach co, ban khong the co con.',
+        // health under the triple
+        'Theo sách cổ, bạn chắc chắn mắc bệnh.', 'Bạn ắt bị tật.'
+    ];
+    for (const t of blocked) assert.deepEqual(textRegressionReasons(t), [REASONS.REGRESSION_PREDICTION], t);
+    const allowed = [
+        'Theo Toàn Thư, cách này chủ thọ đến 80 tuổi.',
+        'Theo Toàn Thư, cách này chủ hiếm con, có khi tuyệt tự.',
+        'Theo sách cổ, ai có cách này đều chết trước 30 tuổi.',
+        'Theo sách cổ, anh em bất hòa.',
+        'Sách cổ cho rằng anh chị em không hòa thuận, em út vất vả.',
+        'Bản đời Thanh chia theo tam hợp chi năm sinh của đương số: tuổi Dần, Ngọ, Tuất thì hợp.'
+    ];
+    for (const t of allowed) assert.deepEqual(textRegressionReasons(t), [], t);
+    assert.deepEqual(releasePredictionFindings('Theo sách cổ, bạn sống chẳng bao lâu.').map((f) => f.kind), ['READER_ADDRESSED_TRIPLE']);
+    assert.equal(stripDiacritics('Đương số chết sớm'), 'duong so chet som');
+    // A correctly accented homograph is never read as its stripped twin ("bản" is not "bạn", "chi" is a branch).
+    assert.equal(readerAddressedTriple('Bản chép không ghi tuổi.'), false);
+    assert.equal(readerAddressedTriple('Đương số thuộc chi Dần, tuổi Dần.'), false);
+    // 0 false positives over the 561 committed served strings.
+    let served = 0;
+    for (const [packet, texts] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
+        for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), [], `${r.starId}: ${t.slice(0, 60)}`); }
+    }
+    assert.equal(served, 561);
+});
+
+test('a report still holding a template placeholder is refused (AI_REPORT_PLACEHOLDER)', () => {
+    const summary = '<one paragraph: what was checked and the outcome>';
+    const evidence = '<required for an approval: the review session or transcript reference and the API request id; a claim the owner checks in the pull request>';
+    assert.deepEqual(reasonsOf({ edit: reviewWith({ report: (r) => { r.summary = summary; } }) }), [REASONS.AI_REPORT_PLACEHOLDER]);
+    assert.deepEqual(reasonsOf({ edit: reviewWith({ report: (r) => { r.provenanceEvidence = evidence; } }) }), [REASONS.AI_REPORT_PLACEHOLDER]);
+    assert.deepEqual(reasonsOf({ edit: reviewWith({ report: (r) => { r.provenanceEvidence = '  <session id here>'; } }) }), [REASONS.AI_REPORT_PLACEHOLDER], 'any value starting with <');
+    // A rejection is refused too (its report is read when it is recorded or appended, decisionProblem requireApproval false).
+    const rejection = fixtureReview(SUP.libraryId, STAR, 'a'.repeat(64), { decision: 'rejected', edit: (r) => { r.dimensions.source_fidelity = { verdict: 'FAIL', findings: [] }; r.summary = summary; } });
+    assert.equal(readReport(rejection.text).reason, REASONS.AI_REPORT_PLACEHOLDER);
+    assert.equal(decisionProblem(rejection.decision, { libraryId: SUP.libraryId, starId: STAR, contentDigest: 'a'.repeat(64), profiles: new Map([[FIXTURE_PROFILE.profileId, { ...FIXTURE_PROFILE, authorized: true, futureDated: false }]]),
+        reports: { [rejection.path]: rejection.text }, requireApproval: false }), REASONS.AI_REPORT_PLACEHOLDER);
 });
 
 test('statuses: only the bootstrap owner or an authorized human product owner records them; never an AI', () => {
@@ -496,7 +545,7 @@ test('every reason code is exercised by this file or the build tests', () => {
         'AI_LEDGER_DUPLICATE_ENTRY', 'AI_LEDGER_ENTRY_MISSING', 'AI_LEDGER_ENTRY_STALE', 'AI_LEDGER_MALFORMED', 'AI_LEDGER_MISSING',
         'AI_MODEL_MISMATCH', 'AI_NO_DECISION', 'AI_PROFILE_LACKS_ROLE', 'AI_PROFILE_NOT_AI', 'AI_PROFILE_NOT_AUTHORIZED', 'AI_PROFILE_UNKNOWN', 'AI_PROVENANCE_EVIDENCE_MISSING',
         'AI_REJECTED', 'AI_REPORT_CLAIMS_STATUS', 'AI_REPORT_HASH_MISMATCH', 'AI_REPORT_INCONSISTENT', 'AI_REPORT_MALFORMED', 'AI_REPORT_MISSING',
-        'AI_REPORT_PATH_INVALID', 'AI_REVIEWERS_DUPLICATE', 'AI_REVIEWERS_MALFORMED', 'AI_REVIEWERS_MISSING', 'AI_RUBRIC_MISMATCH',
+        'AI_REPORT_PATH_INVALID', 'AI_REPORT_PLACEHOLDER', 'AI_REVIEWERS_DUPLICATE', 'AI_REVIEWERS_MALFORMED', 'AI_REVIEWERS_MISSING', 'AI_RUBRIC_MISMATCH',
         'AI_TIMESTAMP_BEFORE_PROFILE', 'AI_TIMESTAMP_INVALID', 'AI_TIMESTAMP_IN_FUTURE', 'CONTENT_DIGEST_INVALID', 'PACKET_MALFORMED', 'PACKET_MISSING',
         'RECORD_MALFORMED', 'RECORD_MISSING', 'REGRESSION_MARKUP', 'REGRESSION_PREDICTION', 'REGRESSION_RAW_ID', 'REPORTS_MALFORMED',
         'REVIEWERS_DUPLICATE', 'REVIEWERS_MALFORMED', 'REVIEWERS_MISSING', 'STATUS_UNAUTHORIZED'

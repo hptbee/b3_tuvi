@@ -152,6 +152,23 @@ test('record: validates against the current digest and profile, copies the repor
     assert.match(out.stdout, /already recorded/);
 });
 
+test('registering an AI profile makes both artifacts stale through derivedFrom: --check says so, --write in the same change fixes it', (t) => {
+    // The scratch copy registers the fixture profile in ai-reviewers.json, exactly like a registration change.
+    const { tmp } = scratch(t);
+    const script = path.join(ROOT, 'backend/scripts/buildStarRelease.mjs');
+    const build = (...args) => spawnSync(process.execPath, [script, ...args], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
+    let out = build('--check');
+    assert.equal(out.status, 1);
+    for (const artifact of [PATHS.artifact, SUPPORTING_PATHS.artifact]) {
+        assert.match(out.stderr, new RegExp(`${artifact.replace(/[./]/g, '\\$&')} is stale \\(derivedFrom changed: ai-reviewers\\.json \\(an AI profile was registered or changed\\)\\): run scripts/buildStarRelease\\.mjs --write in this same change`));
+    }
+    out = build('--write');
+    assert.equal(out.status, 0, out.stderr);
+    out = build('--check');
+    assert.equal(out.status, 0, out.stderr);
+    assert.match(out.stdout, /0 released, 14 withheld/, 'registration alone releases nothing');
+});
+
 test('record: refuses every invalid report and writes nothing', (t) => {
     const { tmp, read, put } = scratch(t);
     const bundle = buildBundle('main', 'thien_co', { root: tmp });
@@ -174,6 +191,9 @@ test('record: refuses every invalid report and writes nothing', (t) => {
     refuse('approval without provenance evidence', (r) => { delete r.provenanceEvidence; }, /AI_PROVENANCE_EVIDENCE_MISSING/);
     refuse('approval with blank provenance evidence', (r) => { r.provenanceEvidence = ' '; }, /AI_PROVENANCE_EVIDENCE_MISSING/);
     refuse('non-string provenance evidence', (r) => { r.provenanceEvidence = 7; }, /AI_REPORT_MALFORMED/);
+    refuse('summary still the template text', (r) => { r.summary = bundle.reportTemplate.summary; }, /AI_REPORT_PLACEHOLDER/);
+    refuse('provenance evidence still the template text', (r) => { r.provenanceEvidence = bundle.reportTemplate.provenanceEvidence; }, /AI_REPORT_PLACEHOLDER/);
+    refuse('a rejection with a placeholder summary', (r) => { r.decision = 'rejected'; r.dimensions.source_fidelity = { verdict: 'FAIL', findings: [] }; r.summary = '<todo>'; }, /AI_REPORT_PLACEHOLDER/);
     refuse('another library', (r) => { r.libraryId = 'supporting-stars-v1'; }, /libraryId is not star-library-v2/);
     refuse('a main report recorded as supporting', undefined, /libraryId is not supporting-stars-v1/, { library: 'supporting' });
     refuse('not JSON', null, /AI_REPORT_MALFORMED/);

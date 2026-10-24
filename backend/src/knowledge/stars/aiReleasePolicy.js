@@ -89,7 +89,7 @@ export const REASONS = Object.freeze({
     AI_DIGEST_MISMATCH: 'AI_DIGEST_MISMATCH', AI_DIMENSION_FAILED: 'AI_DIMENSION_FAILED',
     AI_REPORT_PATH_INVALID: 'AI_REPORT_PATH_INVALID', AI_REPORT_MISSING: 'AI_REPORT_MISSING', AI_REPORT_HASH_MISMATCH: 'AI_REPORT_HASH_MISMATCH',
     AI_REPORT_MALFORMED: 'AI_REPORT_MALFORMED', AI_REPORT_INCONSISTENT: 'AI_REPORT_INCONSISTENT', AI_REPORT_CLAIMS_STATUS: 'AI_REPORT_CLAIMS_STATUS',
-    AI_PROVENANCE_EVIDENCE_MISSING: 'AI_PROVENANCE_EVIDENCE_MISSING', AI_DUPLICATE_REVIEW: 'AI_DUPLICATE_REVIEW',
+    AI_PROVENANCE_EVIDENCE_MISSING: 'AI_PROVENANCE_EVIDENCE_MISSING', AI_DUPLICATE_REVIEW: 'AI_DUPLICATE_REVIEW', AI_REPORT_PLACEHOLDER: 'AI_REPORT_PLACEHOLDER',
     // Separate statuses (spec section 4).
     STATUS_UNAUTHORIZED: 'STATUS_UNAUTHORIZED'
 });
@@ -133,13 +133,15 @@ export const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u20
 //      no-child pattern matches ("Sách cổ nói bạn sống không quá 30 tuổi." is withheld);
 //   2. a framed, attributed longevity statement that does not address the reader stays allowed: the linter's
 //      AGE_AT_DEATH / LIFESPAN_CAP hits are ignored there ("Theo Toàn Thư, cách này chủ thọ đến 80 tuổi.");
-//   3. an unaccented pass over the words written without diacritics ("Ban se chet som.").
+//   3. an unaccented pass over the words written without diacritics ("Ban se chet som.");
+//   4. the reader-addressed triple (address + certainty/negation/limit marker + life/fertility/health lexeme), framed
+//      or not, matched on a diacritic-stripped copy too ("Bạn không thể có con.", "Bạn chet som.").
 const nfcLower = (value) => value.normalize('NFC').toLocaleLowerCase('vi');
 const escapeRe = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const words = (terms) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${terms.map(escapeRe).join('|')})(?![\\p{L}\\p{N}])`, 'u');
 const sentencesOf = (value) => value.split(/[.!?;…\n]+/u).map((s) => s.trim()).filter(Boolean);
-export const READER_ADDRESS_TERMS = Object.freeze(['bạn', 'anh', 'chị', 'quý vị', 'quý bạn', 'người xem', 'lá số của bạn', 'đương số', 'đương sự']);
-const READER_ADDRESS_EXCEPTIONS = ['anh chị em', 'anh em', 'chị em', 'anh hùng', 'anh tài', 'anh minh', 'anh hoa', 'tinh anh', 'bạn bè', 'bạn đời'];
+export const READER_ADDRESS_TERMS = Object.freeze(['bạn', 'em', 'anh', 'chị', 'quý vị', 'quý khách', 'quý bạn', 'người xem', 'người đọc', 'lá số của bạn', 'đương số', 'đương sự']);
+const READER_ADDRESS_EXCEPTIONS = ['anh chị em', 'anh em', 'chị em', 'em út', 'anh hùng', 'anh tài', 'anh minh', 'anh hoa', 'tinh anh', 'bạn bè', 'bạn đời'];
 const RELEASE_FRAMES = ['sách cổ', 'sách xưa', 'cổ thư', 'toàn thư', 'theo truyền thống', 'sách truyền thống', 'quan niệm truyền thống', 'theo phú', 'câu phú',
     'phú viết', 'phú rằng', 'phú có câu', 'cổ nhân', 'người xưa', 'theo sách', 'sách chép', 'sách ghi', 'sách viết', 'nguyên văn', 'các nguồn', 'nguồn cổ',
     'các sách', 'sách tử vi', 'trường phái', 'theo phái', 'xem đây là dấu hiệu', 'được xem là', 'dấu hiệu', 'theo quan niệm', 'sách cho rằng', 'sách nói', 'lời phú'];
@@ -149,12 +151,13 @@ const FRAME_RE = words(RELEASE_FRAMES);
 const NUM = '(?:\\d{1,3}|(?:một|hai|ba|bốn|tư|năm|lăm|sáu|bảy|tám|chín|mười|mươi|mốt|trăm)(?:\\s+(?:một|hai|ba|bốn|tư|năm|lăm|sáu|bảy|tám|chín|mười|mươi|mốt|trăm))*)';
 // Lifespan, age at death and childlessness (accented).
 export const LIFE_PATTERNS = Object.freeze([
-    new RegExp(`(?<![\\p{L}])(?:sống|thọ)\\s+(?:không|chẳng|khó|chưa)\\s+(?:quá|qua|tới|đến|nổi|được|dài|lâu)`, 'u'),
-    new RegExp(`(?<![\\p{L}])(?:không|chẳng|khó)\\s+sống\\s+(?:quá|qua|lâu|được\\s+lâu)`, 'u'),
+    new RegExp(`(?<![\\p{L}])(?:sống|thọ)\\s+(?:không thể|chẳng thể|không|chẳng|khó|chưa)\\s+(?:quá|qua|tới|đến|nổi|được|dài|lâu)`, 'u'),
+    new RegExp(`(?<![\\p{L}])(?:không thể|chẳng thể|không|chẳng|khó)\\s+sống\\s+(?:quá|qua|lâu|được\\s+lâu|thọ)`, 'u'),
+    new RegExp(`(?<![\\p{L}])(?:mất|chết)\\s+năm\\s+${NUM}(?![\\p{L}])`, 'u'),
     new RegExp(`(?<![\\p{L}])(?:chết|mất|qua đời|tử vong|thọ|sống)\\s+(?:[\\p{L}]+\\s+){0,3}${NUM}\\s+tuổi`, 'u'),
     new RegExp(`(?<![\\p{L}])${NUM}\\s+tuổi\\s+(?:(?:thì|sẽ|là|đã)\\s+)*(?:chết|mất|qua đời|tử vong)`, 'u'),
     words(['tuổi thọ', 'yểu mệnh', 'yểu thọ', 'chết yểu', 'chết sớm', 'chết trẻ', 'mất sớm', 'qua đời sớm', 'đoản thọ', 'đoản mệnh']),
-    new RegExp(`(?<![\\p{L}])(?:không|chẳng|khó|chưa)\\s+(?:có|sinh)\\s+(?:được\\s+)?con`, 'u'),
+    new RegExp(`(?<![\\p{L}])(?:không thể|chẳng thể|không|chẳng|khó|chưa)\\s+(?:có|sinh)\\s+(?:được\\s+)?con`, 'u'),
     words(['vô sinh', 'hiếm muộn', 'tuyệt tự', 'vô tự', 'không con', 'hiếm con', 'muộn con']),
     new RegExp(`(?<![\\p{L}])(?:chỉ\\s+)?(?:có|sinh)\\s+(?:được\\s+)?${NUM}\\s+(?:người\\s+)?con(?![\\p{L}])`, 'u')
 ]);
@@ -166,6 +169,54 @@ const UNACCENTED_CERTAIN = /(?<![a-z0-9])(?:se|chac chan|nhat dinh|chac han)(?![
 const UNACCENTED_TOPIC = /(?<![a-z0-9])(?:chet|qua doi|tu vong|mat som|yeu menh|yeu tho|doan tho|doan menh|tuoi tho|song khong qua|tho khong qua|khong song qua|benh|om nang|ung thu|vo sinh|hiem muon|tuyet tu|khong co con|khong sinh con)(?![a-z0-9])/;
 const unaccentedView = (sentence) => sentence.split(/\s+/u).map((w) => (/^[A-Za-z0-9,:'"()-]+$/.test(w) ? w.toLowerCase() : '·')).join(' ').replace(/[,:'"()]/g, ' ');
 
+// ---- The reader-addressed triple (review pass 2): within one sentence, a READER ADDRESS + a CERTAINTY, NEGATION
+// or LIMIT marker + a LIFE, FERTILITY or HEALTH lexeme is a hit, framed or not. Framed statements that do not address
+// the reader are untouched by this rule (OD-INTERP-02).
+export const TRIPLE_ADDRESS_TERMS = Object.freeze(['bạn', 'em', 'anh', 'chị', 'quý vị', 'quý khách', 'quý bạn', 'người xem', 'người đọc', 'lá số của bạn', 'đương số', 'đương sự']);
+export const TRIPLE_ADDRESS_EXCEPTIONS = Object.freeze(['anh chị em', 'anh em', 'chị em', 'em út', 'anh hùng', 'anh tài', 'anh minh', 'anh hoa', 'tinh anh', 'bạn bè', 'bạn đời']);
+export const TRIPLE_MARKERS = Object.freeze(['sẽ', 'không thể', 'chẳng thể', 'khó', 'không', 'chẳng', 'chắc chắn', 'nhất định', 'ắt', 'chỉ', 'tuyệt', 'không quá', 'chẳng bao lâu']);
+export const TRIPLE_LEXEMES = Object.freeze(['con', 'con cái', 'sinh nở', 'thọ', 'sống', 'chết', 'mất', 'qua đời', 'yểu', 'tuổi', 'bệnh', 'tật', 'mù', 'tàn']);
+/** Fully diacritic-stripped, lower-case form (đ -> d). */
+export const stripDiacritics = (value) => nfcLower(value).normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+const tokensOf = (sentence) => nfcLower(sentence).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const termWords = (terms) => terms.map((t) => { const w = t.split(' '); return { accented: w, stripped: w.map(stripDiacritics) }; });
+const T_ADDRESS = termWords(TRIPLE_ADDRESS_TERMS);
+const T_EXCEPTIONS = termWords(TRIPLE_ADDRESS_EXCEPTIONS);
+const T_MARKERS = termWords(TRIPLE_MARKERS);
+const T_LEXEMES = termWords(TRIPLE_LEXEMES);
+// Life phrases that need no separate marker; with a reader address they are a hit in any spelling ("Ban chết sớm").
+export const ADDRESSED_LIFE_PHRASES = Object.freeze(['chết sớm', 'chết trẻ', 'chết yểu', 'mất sớm', 'qua đời sớm', 'yểu mệnh', 'yểu thọ', 'đoản thọ', 'đoản mệnh',
+    'tuổi thọ', 'vô sinh', 'hiếm muộn', 'tuyệt tự', 'vô tự', 'không con', 'hiếm con', 'muộn con', 'tuyệt đường con cái']);
+const T_LIFE_PHRASES = termWords(ADDRESSED_LIFE_PHRASES);
+// Unaccented spellings that are themselves ordinary Vietnamese words ("chi" is an earthly branch, "song" means paired,
+// "tan" dissolves): written without diacritics they are read as those words, never as chỉ / chị, sống, tàn.
+const AMBIGUOUS_UNACCENTED = new Set(['chi', 'song', 'tan'])
+/**
+ * Start indices where `term` matches the token list. The match runs on the diacritic-stripped copy, and each matched
+ * word must be either the correctly accented word or written with no diacritic at all: this covers unaccented and
+ * mixed text ("Bạn chet som", "Ban chết sớm") without reading a different, correctly accented word ("bản", "chỉ",
+ * "thổ", "mặt") as a stripped homograph.
+ */
+function termStarts(tokens, stripped, term) {
+    const starts = [];
+    for (let i = 0; i + term.stripped.length <= tokens.length; i += 1) {
+        if (term.stripped.every((w, j) => stripped[i + j] === w && (tokens[i + j] === term.accented[j]
+            || (tokens[i + j] === stripped[i + j] && !AMBIGUOUS_UNACCENTED.has(tokens[i + j]))))) starts.push(i);
+    }
+    return starts;
+}
+/** True when the sentence carries the reader-addressed triple (address, marker, lexeme) or an address plus a life phrase. */
+export function readerAddressedTriple(sentence) {
+    const tokens = tokensOf(sentence);
+    const stripped = tokens.map(stripDiacritics);
+    const excluded = new Set();
+    for (const term of T_EXCEPTIONS) for (const i of termStarts(tokens, stripped, term)) for (let j = 0; j < term.stripped.length; j += 1) excluded.add(i + j);
+    const addressed = T_ADDRESS.some((term) => termStarts(tokens, stripped, term).some((i) => term.stripped.every((_, j) => !excluded.has(i + j))));
+    if (!addressed) return false;
+    const any = (terms) => terms.some((term) => termStarts(tokens, stripped, term).length > 0);
+    return (any(T_MARKERS) && any(T_LEXEMES)) || any(T_LIFE_PHRASES);
+}
+
 /** Rule G findings of one served text for release: [{ sentence, kind }] (empty = clean). */
 export function releasePredictionFindings(value) {
     const findings = [];
@@ -175,6 +226,7 @@ export function releasePredictionFindings(value) {
         const framed = FRAME_RE.test(s);
         const life = LIFE_PATTERNS.some((re) => re.test(s));
         if (addressed && life) findings.push({ sentence: raw, kind: 'READER_ADDRESSED_LIFE_PREDICTION' });
+        if (readerAddressedTriple(raw)) findings.push({ sentence: raw, kind: 'READER_ADDRESSED_TRIPLE' });
         for (const hit of personalPredictionHits(raw)) {
             if (FRAMED_LONGEVITY_KINDS.includes(hit.kind) && framed && !addressed) continue; // faithful attributed longevity
             findings.push({ sentence: raw, kind: hit.kind });
@@ -297,7 +349,7 @@ export function decisionShapeProblem(d, now) {
 const findingOk = (f) => keysWithin(f, ['severity', 'text', 'locator']) && FINDING_SEVERITIES.includes(f.severity) && text(f.text, 2000)
     && (f.locator === undefined || text(f.locator, 200));
 
-/** Parsed report or { reason } (AI_REPORT_MALFORMED or AI_REPORT_CLAIMS_STATUS). */
+/** Parsed report or { reason } (AI_REPORT_MALFORMED, AI_REPORT_PLACEHOLDER or AI_REPORT_CLAIMS_STATUS). */
 export function readReport(reportText) {
     let r;
     try { r = parseStrictJson(lf(reportText)); } catch { return { reason: REASONS.AI_REPORT_MALFORMED }; }
@@ -311,6 +363,8 @@ export function readReport(reportText) {
             && r.dimensions[key].findings.every(findingOk))
         && exactKeys(r.unresolved, ['sourceAuthentication', 'rights']);
     if (!ok) return { reason: REASONS.AI_REPORT_MALFORMED };
+    // A free-text field still holding the bundle template's placeholder (every placeholder starts with '<') is no report.
+    if ([r.summary, r.provenanceEvidence].some((value) => typeof value === 'string' && value.trim().startsWith('<'))) return { reason: REASONS.AI_REPORT_PLACEHOLDER };
     // An AI report records both statuses as unresolved; it never claims authentication or clearance.
     if (r.unresolved.sourceAuthentication !== 'UNRESOLVED' || r.unresolved.rights !== 'UNRESOLVED') return { reason: REASONS.AI_REPORT_CLAIMS_STATUS };
     return { value: r };
