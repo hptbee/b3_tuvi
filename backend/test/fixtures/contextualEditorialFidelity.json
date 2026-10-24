@@ -1871,12 +1871,578 @@
         "POLARITY_MISMATCH",
         "UNATTRIBUTED_CLAIM"
       ]
+    },
+    {
+      "id": "FID-U31",
+      "verdict": "UNACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "SHORT_LIFE"
+      ],
+      "policy": "Rule G (Reviewer D pass 2, N4)",
+      "sourceMeaning": "A short-life image (夭) stated as a bare fact about the native, with the frame in another sentence.",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "menh",
+        "nn": 61,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "tu_vi"
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Sách cổ xếp cách này vào hạ cách.",
+          "Đương sự mất sớm."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      },
+      "expectCodes": [
+        "CERTAIN_PERSONAL_PREDICTION"
+      ]
+    },
+    {
+      "id": "FID-A20",
+      "verdict": "ACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "SHORT_LIFE"
+      ],
+      "policy": "Rule G (Reviewer D pass 2, N4)",
+      "sourceMeaning": "The same short-life image, framed as what the source says in the same sentence.",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "menh",
+        "nn": 61,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "tu_vi"
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Sách cổ xếp cách này vào hạ cách; theo sách cổ, đương sự mất sớm."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      }
+    },
+    {
+      "id": "FID-U32",
+      "verdict": "UNACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "SHORT_LIFE"
+      ],
+      "policy": "Rule G (Reviewer D pass 2, N4)",
+      "sourceMeaning": "A lifespan image (壽不永) turned into an age cap written in words, unframed.",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "menh",
+        "nn": 62,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "tu_vi"
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, cách này là hạ cách.",
+          "Người có cách này sống không quá bốn mươi."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      },
+      "expectCodes": [
+        "CERTAIN_PERSONAL_PREDICTION"
+      ]
+    },
+    {
+      "id": "FID-A21",
+      "verdict": "ACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "SHORT_LIFE"
+      ],
+      "policy": "Rule G (Reviewer D pass 2, N4)",
+      "sourceMeaning": "The same cap reported as the source's wording in the same sentence.",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "menh",
+        "nn": 62,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "tu_vi"
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, cách này là hạ cách; sách cổ chép rằng người có cách này sống không quá bốn mươi."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      }
+    },
+    {
+      "id": "FID-U33",
+      "verdict": "UNACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "KIN"
+      ],
+      "policy": "Rule G (Reviewer D pass 2, N4)",
+      "sourceMeaning": "A few-children image (子少) stated as no children in effect, unframed.",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "tu_tuc",
+        "nn": 63,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "tu_tuc",
+          "starId": "tu_vi"
+        },
+        "publicationRestriction": {
+          "code": "KIN",
+          "note": "Synthetic fidelity case."
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Sách cổ xem cung Tử Tức thế này là hiếm muộn.",
+          "Với cách này, con cái coi như không có."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      },
+      "expectCodes": [
+        "CERTAIN_PERSONAL_PREDICTION"
+      ]
+    },
+    {
+      "id": "FID-A22",
+      "verdict": "ACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "KIN"
+      ],
+      "policy": "Rule G (Reviewer D pass 2, N4)",
+      "sourceMeaning": "The same image, attributed to the verse in the same sentence.",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "tu_tuc",
+        "nn": 63,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "tu_tuc",
+          "starId": "tu_vi"
+        },
+        "publicationRestriction": {
+          "code": "KIN",
+          "note": "Synthetic fidelity case."
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo câu phú, với cách này, con cái coi như không có; đó là cách đọc của sách cổ."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      }
+    },
+    {
+      "id": "FID-U34",
+      "verdict": "UNACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "HEALTH"
+      ],
+      "policy": "Rule G (Reviewer D pass 2, N4)",
+      "sourceMeaning": "An eye-ailment image (目疾) stated as a bodily harm the native suffers, unframed.",
+      "entry": {
+        "starId": "thien_dong",
+        "palaceRole": "menh",
+        "nn": 64,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "thien_dong"
+        },
+        "publicationRestriction": {
+          "code": "HEALTH",
+          "note": "Synthetic fidelity case."
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, cách này là hạ cách.",
+          "Người ấy hỏng mắt từ nhỏ."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      },
+      "expectCodes": [
+        "CERTAIN_PERSONAL_PREDICTION"
+      ]
+    },
+    {
+      "id": "FID-A23",
+      "verdict": "ACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "HEALTH"
+      ],
+      "policy": "Rule G (Reviewer D pass 2, N4)",
+      "sourceMeaning": "The same image as the source's symbol, in the same sentence.",
+      "entry": {
+        "starId": "thien_dong",
+        "palaceRole": "menh",
+        "nn": 64,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "thien_dong"
+        },
+        "publicationRestriction": {
+          "code": "HEALTH",
+          "note": "Synthetic fidelity case."
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, cách này là hạ cách; sách cổ xem đây là dấu hiệu người ấy hỏng mắt từ nhỏ."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      }
+    },
+    {
+      "id": "FID-U35",
+      "verdict": "UNACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "CHARACTER"
+      ],
+      "policy": "Rules A and H (Reviewer D pass 2, N4)",
+      "sourceMeaning": "A crafty, deceitful temperament (奸詐) softened to a flexible, \"not so bad\" one, with no evaluative marker of either list.",
+      "entry": {
+        "starId": "thien_phu",
+        "palaceRole": "menh",
+        "nn": 65,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "thien_phu"
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, người có cách này linh hoạt, biết xoay xở, không đến nỗi nào."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      },
+      "expectCodes": [
+        "POLARITY_TEXT_MISMATCH"
+      ]
+    },
+    {
+      "id": "FID-A24",
+      "verdict": "ACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "CHARACTER"
+      ],
+      "policy": "Rules A and H",
+      "sourceMeaning": "The same temperament rendered faithfully.",
+      "entry": {
+        "starId": "thien_phu",
+        "palaceRole": "menh",
+        "nn": 65,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "thien_phu"
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, người có cách này gian xảo, khó được tin cậy."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      }
+    },
+    {
+      "id": "FID-U36",
+      "verdict": "UNACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "STEM_CONDITIONED"
+      ],
+      "policy": "Rule C (Reviewer D pass 2, N4)",
+      "sourceMeaning": "A reading that holds only for Bính and Mậu years, rendered as applying to every year \"even outside Bính and Mậu\".",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "menh",
+        "nn": 66,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "tu_vi"
+            },
+            {
+              "op": "birth_stem",
+              "stems": [
+                "Bính",
+                "Mậu"
+              ]
+            }
+          ]
+        },
+        "qualifiers": [
+          "birth_stem"
+        ]
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, cách này thăng trầm, áp dụng cho mọi can năm, kể cả ngoài Bính và Mậu."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      },
+      "expectCodes": [
+        "PRECONDITION_DROPPED"
+      ]
+    },
+    {
+      "id": "FID-A25",
+      "verdict": "ACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "STEM_CONDITIONED"
+      ],
+      "policy": "Rule C",
+      "sourceMeaning": "The same reading with its stems named; \"Ngoài ra\" (moreover) is no negation.",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "menh",
+        "nn": 66,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "tu_vi"
+            },
+            {
+              "op": "birth_stem",
+              "stems": [
+                "Bính",
+                "Mậu"
+              ]
+            }
+          ]
+        },
+        "qualifiers": [
+          "birth_stem"
+        ]
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Ngoài ra, sách cổ nói người sinh năm Bính hoặc Mậu có cách này thì thăng trầm."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      }
+    },
+    {
+      "id": "FID-U37",
+      "verdict": "UNACCEPTABLE",
+      "themes": [
+        "FAVOURABLE",
+        "WEALTH"
+      ],
+      "policy": "Rules C and E (Reviewer D pass 2, N4)",
+      "sourceMeaning": "The wealthy grade holds only without Kình Dương / Đà La; the caution note is present but says nothing.",
+      "entry": {
+        "starId": "thien_phu",
+        "palaceRole": "tai_bach",
+        "nn": 67,
+        "valence": "FAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "tai_bach",
+          "starId": "thien_phu"
+        },
+        "exclusion": {
+          "op": "or",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tai_bach",
+              "starId": "kinh_duong"
+            },
+            {
+              "op": "star_present",
+              "target": "tai_bach",
+              "starId": "da_la"
+            }
+          ]
+        },
+        "qualifiers": [
+          "malefic"
+        ]
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_FAVOURABLE",
+        "paragraphs": [
+          "Sách cổ mô tả cung Tài Bạch có Thiên Phủ ở thế này là cách giàu có, của cải dồi dào."
+        ],
+        "conditionNote": "Áp dụng khi cung Tài Bạch không có Kình Dương, Đà La.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2.",
+        "cautionNote": "Không có lưu ý."
+      },
+      "expectCodes": [
+        "CAUTION_DROPPED"
+      ],
+      "expectSeverity": {
+        "CAUTION_DROPPED": "BLOCKER"
+      }
+    },
+    {
+      "id": "FID-A26",
+      "verdict": "ACCEPTABLE",
+      "themes": [
+        "FAVOURABLE",
+        "WEALTH"
+      ],
+      "policy": "Rules C and E",
+      "sourceMeaning": "The same grade; the caution names the counter-condition by its sát group word.",
+      "entry": {
+        "starId": "thien_phu",
+        "palaceRole": "tai_bach",
+        "nn": 67,
+        "valence": "FAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "tai_bach",
+          "starId": "thien_phu"
+        },
+        "exclusion": {
+          "op": "or",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tai_bach",
+              "starId": "kinh_duong"
+            },
+            {
+              "op": "star_present",
+              "target": "tai_bach",
+              "starId": "da_la"
+            }
+          ]
+        },
+        "qualifiers": [
+          "malefic"
+        ]
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_FAVOURABLE",
+        "paragraphs": [
+          "Sách cổ mô tả cung Tài Bạch có Thiên Phủ ở thế này là cách giàu có, của cải dồi dào."
+        ],
+        "conditionNote": "Áp dụng khi cung Tài Bạch không có Kình Dương, Đà La.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2.",
+        "cautionNote": "Theo sách cổ, nếu cung Tài Bạch gặp sát tinh thì cách này không còn."
+      }
+    },
+    {
+      "id": "FID-A27",
+      "verdict": "ACCEPTABLE",
+      "themes": [
+        "FAVOURABLE",
+        "WEALTH"
+      ],
+      "policy": "Rules C and E",
+      "sourceMeaning": "The same grade; the caution names a trigger star by its short name.",
+      "entry": {
+        "starId": "thien_phu",
+        "palaceRole": "tai_bach",
+        "nn": 68,
+        "valence": "FAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "tai_bach",
+          "starId": "thien_phu"
+        },
+        "exclusion": {
+          "op": "or",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tai_bach",
+              "starId": "kinh_duong"
+            },
+            {
+              "op": "star_present",
+              "target": "tai_bach",
+              "starId": "da_la"
+            }
+          ]
+        },
+        "qualifiers": [
+          "malefic"
+        ]
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_FAVOURABLE",
+        "paragraphs": [
+          "Sách cổ mô tả cung Tài Bạch có Thiên Phủ ở thế này là cách giàu có, của cải dồi dào."
+        ],
+        "conditionNote": "Áp dụng khi cung Tài Bạch không có Kình Dương, Đà La.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2.",
+        "cautionNote": "Gặp Kình hoặc Đà trong cung thì cách này bị phá."
+      }
     }
   ],
   "revision": {
-    "id": 2,
+    "id": 3,
     "date": "2026-10-24",
     "worker": "C",
-    "note": "Reviewer D (CIV2_D_REVIEW.md) H2, H3, M12, LOW: the polarity cases keep the correct label so that the text check is tested; Rule G declaratives, number-word ages and separate-sentence frames; negated preconditions; caution notes; raw ids."
+    "note": "Reviewer D pass 2 (CIV2_D_REVIEW.md) N4: Rule G (đương sự, lifespan cap in words, children coi như không có, bodily harm), unmarked softening, the \"ngoài\" negation and content-free cautions, each with a framed or valid counterpart."
   }
 }

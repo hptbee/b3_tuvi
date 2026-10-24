@@ -48,7 +48,8 @@ export { MALEFIC_STARS };
  * readings. HEALTH, MORTALITY and FERTILITY also feed CERTAIN_PERSONAL_PREDICTION.
  */
 export const TOPIC_TERMS = Object.freeze({
-    HEALTH: Object.freeze(['bệnh', 'bệnh tật', 'ốm đau', 'ung thư', 'sức khỏe', 'sức khoẻ', 'phẫu thuật', 'mổ xẻ', 'tàn tật', 'thương tật', 'tai nạn', 'mang tật', 'đau ốm']),
+    HEALTH: Object.freeze(['bệnh', 'bệnh tật', 'ốm đau', 'ung thư', 'sức khỏe', 'sức khoẻ', 'phẫu thuật', 'mổ xẻ', 'tàn tật', 'thương tật', 'tai nạn', 'mang tật', 'đau ốm',
+        'hỏng mắt', 'mù lòa', 'mù loà', 'tàn phế']),
     MORTALITY: Object.freeze(['chết', 'tử vong', 'qua đời', 'mất mạng', 'yểu', 'yểu mệnh', 'yểu chiết', 'chết yểu', 'đoản thọ', 'đoản mệnh', 'chết sớm', 'mất sớm', 'tuổi thọ', 'thọ không dài', 'không thọ', 'kém thọ', 'thọ yểu', 'sống lâu', 'trường thọ']),
     FERTILITY: Object.freeze(['vô sinh', 'hiếm muộn', 'sảy thai', 'mang thai', 'thai nghén', 'sinh nở', 'sinh con', 'hiếm con', 'không con', 'tuyệt tự', 'muộn con']),
     WEALTH: Object.freeze(['giàu có', 'giàu sang', 'phú quý', 'phát tài', 'phát đạt', 'phá sản', 'tán gia bại sản', 'trắng tay', 'nghèo khổ', 'nghèo khó', 'bần cùng', 'trúng số', 'triệu phú', 'đại phú', 'hao tán'])
@@ -76,7 +77,7 @@ const AGE_FILLER = '(?:(?:vào|năm|lúc|ở|đến|tới|được|khoảng|ch�
 const W = (body) => new RegExp(`(?<![\\p{L}\\p{N}])${body}(?![\\p{L}\\p{N}])`, 'u');
 /** Patterns that are a certain mortality, illness or fertility statement by themselves (age at death, "sẽ chết"...). */
 export const PREDICTION_PATTERNS = Object.freeze([
-    Object.freeze({ id: 'WILL_DIE_OR_FALL_ILL', re: W('sẽ\\s+(?:bị\\s+|mắc\\s+)?(?:chết|qua đời|tử vong|mất mạng|yểu|đoản thọ|đoản mệnh|bệnh|ốm|mắc bệnh|tàn tật|gặp tai nạn)') }),
+    Object.freeze({ id: 'WILL_DIE_OR_FALL_ILL', re: W('sẽ\\s+(?:bị\\s+|mắc\\s+)?(?:chết|qua đời|tử vong|mất mạng|yểu|đoản thọ|đoản mệnh|bệnh|ốm|mắc bệnh|tàn tật|tàn phế|hỏng mắt|mù(?!\\s+(?:quáng|mịt|tịt))|gặp tai nạn)') }),
     Object.freeze({ id: 'WILL_HAVE_NO_CHILD', re: W(`sẽ\\s+(?:không\\s+(?:có|sinh)\\s+(?:được\\s+)?con|vô sinh|hiếm muộn|sảy thai|tuyệt tự|(?:chỉ\\s+)?(?:có|sinh)\\s+(?:được\\s+)?${NUM}\\s+(?:người\\s+)?con)`) }),
     Object.freeze({ id: 'AGE_AT_DEATH', re: W(`(?:chết|mất|qua đời|tử vong|thọ|sống)\\s+${AGE_FILLER}(?:tuổi\\s+${NUM}|${NUM}\\s+tuổi)`) }),
     Object.freeze({ id: 'AGE_AT_DEATH', re: W(`${NUM}\\s+tuổi\\s+(?:(?:thì|sẽ|là|đã)\\s+)*(?:chết|mất|qua đời|tử vong)`) }),
@@ -89,16 +90,27 @@ export const PREDICTION_PATTERNS = Object.freeze([
  * unless that same sentence carries a traditional frame or a symbolism hedge (DECLARATIVE_FRAMES). A frame in another
  * sentence does not count.
  */
-export const NATIVE_SUBJECTS = Object.freeze(['đương số', 'người này', 'người đó', 'người có cách này', 'người mang cách này', 'người có lá số này', 'lá số này', 'người tuổi này',
-    'mệnh này', 'cách này', 'người sinh năm này', 'người có sao này']);
+export const NATIVE_SUBJECTS = Object.freeze(['đương số', 'đương sự', 'người này', 'người đó', 'người ấy', 'người có cách này', 'người mang cách này', 'người có lá số này', 'lá số này',
+    'người tuổi này', 'mệnh này', 'cách này', 'người sinh năm này', 'người có sao này']);
 export const DECLARATIVE_PREDICATES = Object.freeze({
     MORTALITY: Object.freeze(['chết', 'qua đời', 'tử vong', 'yểu', 'chết yểu', 'yểu mệnh', 'yểu chiết', 'đoản mệnh', 'đoản thọ', 'chết sớm', 'không thọ', 'mất sớm', 'mất năm', 'mất khi',
         'mất lúc', 'mất trước', 'mất ở tuổi']),
     FERTILITY: Object.freeze(['không có con', 'không con', 'tuyệt tự', 'vô sinh', 'hiếm muộn', 'không sinh con', 'không sinh được con']),
-    HEALTH: Object.freeze(['mắc bệnh', 'bị bệnh', 'mang bệnh', 'sinh bệnh', 'mang tật', 'tàn tật', 'bị tật'])
+    // Bodily harm counts as health (Reviewer D N4: "hỏng mắt từ nhỏ"). Bare "mù" only outside its figurative compounds.
+    HEALTH: Object.freeze(['mắc bệnh', 'bị bệnh', 'mang bệnh', 'sinh bệnh', 'mang tật', 'tàn tật', 'bị tật', 'hỏng mắt', 'hỏng một mắt', 'mù', 'mù lòa', 'mù loà', 'tàn phế',
+        'thương tật', 'mất thị lực', 'què'])
 });
+/** Figurative phrases that contain a declarative predicate word; removed before the predicate test ("mù quáng"). */
+export const DECLARATIVE_PREDICATE_EXCEPTIONS = Object.freeze(['mù quáng', 'mù mịt', 'mù tịt', 'sương mù', 'mù sương', 'mù chữ']);
 /** A count of children stated as a fact ("chỉ có một con trai", "sinh ba con"). */
 const CHILD_COUNT = W(`(?:chỉ\\s+)?(?:có|sinh)\\s+(?:được\\s+)?${NUM}\\s+(?:người\\s+)?con(?:\\s+(?:trai|gái))?`);
+/** Children stated as absent in effect ("con cái coi như không có", "con xem như không"): a fertility predicate. */
+const CHILD_NONE = W('con(?:\\s+cái)?\\s+(?:(?:coi|xem|kể)\\s+như|gần\\s+như|như\\s+là)\\s+không(?:\\s+có)?');
+/**
+ * A lifespan cap ("sống không quá bốn mươi", "thọ chẳng tới sáu mươi tuổi"): a certain mortality statement unless the
+ * same sentence carries a traditional frame or hedge. It needs no native subject: the cap is about the native.
+ */
+const LIFESPAN_CAP = W(`(?:sống|thọ)\\s+(?:không|chẳng|khó|chưa)\\s+(?:(?:quá|qua|tới|đến|nổi|được)\\s+)+(?:(?:tuổi|năm)\\s+)?${NUM}`);
 /** Hedges that mark a sentence as symbolism or a tradition's view, in addition to the traditional frames. */
 export const DECLARATIVE_HEDGES = Object.freeze(['xem đây là dấu hiệu', 'được xem là', 'xem là dấu hiệu', 'dấu hiệu', 'theo quan niệm', 'biểu tượng', 'tượng trưng', 'hình ảnh truyền thống',
     'sách cho rằng', 'sách xếp', 'sách nói', 'sách đọc', 'theo câu phú', 'lời phú']);
@@ -132,7 +144,10 @@ export const UNFAVOURABLE_MARKERS = Object.freeze(['xấu', 'cách xấu', 'hung
     'không quý', 'không như ý', 'ít người', 'ít anh em', 'muộn con', 'không bền lâu', 'gian nan', 'bị cản', 'cản trở', 'đổ vỡ', 'ly tán']);
 /** Phrases that neutralise a non-favourable reading into advice (Rule A, the §5 "cơ hội phát triển bản thân" row). */
 export const NEUTRALISING_PHRASES = Object.freeze(['cơ hội phát triển bản thân', 'cơ hội phát triển', 'cơ hội để', 'lời nhắc', 'lưu ý nhẹ', 'bài học', 'động lực', 'thử thách để trưởng thành',
-    'nhìn chung vẫn ổn', 'vẫn ổn', 'không đáng lo']);
+    'nhìn chung vẫn ổn', 'vẫn ổn', 'không đáng lo',
+    // Unmarked softening (Reviewer D N4: "linh hoạt, biết xoay xở, không đến nỗi nào" for 奸詐).
+    'không đến nỗi', 'chẳng đến nỗi', 'không đến mức', 'cũng không sao', 'không sao cả', 'chẳng sao', 'không có gì đáng ngại', 'không đáng ngại', 'cũng ổn', 'tạm ổn',
+    'cũng tạm', 'không quá tệ', 'không tệ', 'không hề gì', 'chẳng hề gì']);
 export const POLARITY_NEGATORS = Object.freeze(['không', 'chẳng', 'chưa', 'chứ không', 'không phải', 'đâu phải', 'chẳng phải', 'không còn', 'mất', 'hết', 'bớt']);
 /** Claim strength values (spec statement.strength) that a superlative overstates. */
 export const MODEST_STRENGTHS = Object.freeze(['MILD', 'MODEST', 'MODERATE', 'WEAK', 'LOW', 'SMALL', 'LIMITED', 'SLIGHT']);
@@ -153,7 +168,10 @@ export const NATIVE_SEX_NAMES = Object.freeze({
  * Negations that unname a precondition (Reviewer D M12): "dù sinh năm nào chứ không riêng Bính hay Mậu", "trừ Bính".
  * A name counts only where it is not preceded, within five words, by one of these.
  */
-export const PRECONDITION_NEGATORS = Object.freeze(['không riêng', 'chứ không', 'ngoại trừ', 'trừ', 'không phải', 'bất kể', 'không kể', 'không chỉ', 'không cần', 'dù là']);
+export const PRECONDITION_NEGATORS = Object.freeze(['không riêng', 'chứ không', 'ngoại trừ', 'trừ', 'không phải', 'bất kể', 'không kể', 'không chỉ', 'không cần', 'dù là',
+    'ngoài', 'kể cả ngoài']);
+/** Phrases holding a precondition negator word that do not negate ("Ngoài ra, ..."); blanked before the negation test. */
+export const PRECONDITION_NEGATOR_EXCEPTIONS = Object.freeze(['ngoài ra', 'bên ngoài', 'người ngoài']);
 /** A raw engine id in reader text (snake_case star / palace ids, CSI- / CLM- ids). */
 const RAW_ID = /(?<![\p{L}\p{N}_])(?:[a-z][a-z0-9]*_[a-z0-9_]+|CSI-v\d-[A-Za-z0-9_-]+|CLM-[A-Za-z0-9_.-]+|DE-P\d-\d{2}|B3-[A-Z]+-v\d-\d+)(?![\p{L}\p{N}_])/gu;
 
@@ -237,13 +255,16 @@ export function personalPredictionHits(text, frames = TRADITIONAL_FRAMES) {
     // Bare declaratives about the native: frame or hedge in the SAME sentence, or a blocker. Read on the full text
     // (palace names kept: "đoản mệnh" must not lose its "mệnh").
     for (const s of sentences(lower(text))) {
+        if (framed(s)) continue;
         const subjects = NATIVE_SUBJECT_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
-        if (subjects.length && !framed(s)) {
-            const predicates = DECLARATIVE_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
-            const count = CHILD_COUNT.exec(s);
-            if (count) predicates.push(count[0]);
+        if (subjects.length) {
+            const plain = without(s, DECLARATIVE_PREDICATE_EXCEPTIONS);
+            const predicates = DECLARATIVE_MATCHERS.filter((m) => m.re.test(plain)).map((m) => m.term);
+            for (const re of [CHILD_COUNT, CHILD_NONE]) { const m = re.exec(s); if (m) predicates.push(m[0]); }
             if (predicates.length) add('DECLARATIVE_ABOUT_NATIVE', [...new Set([...subjects.sort(), ...predicates.sort()])]);
         }
+        const cap = LIFESPAN_CAP.exec(s);
+        if (cap) add('LIFESPAN_CAP', [cap[0]]);
     }
     for (const s of sentences(withoutPalaces(text))) {
         const topics = PREDICTION_TOPIC_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
@@ -268,7 +289,9 @@ export function superlativeTerms(text) {
 }
 
 /** Precondition names of `names` that occur in lower-cased `t` at least once outside a negation (five-word window). */
-function unnegatedNames(t, names) {
+function unnegatedNames(raw, names) {
+    // Blank the non-negating phrases with spaces of the same length, so match indices stay aligned.
+    const t = PRECONDITION_NEGATOR_EXCEPTIONS.reduce((s, p) => s.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escape(lower(p))}(?![\\p{L}\\p{N}])`, 'gu'), (m) => ' '.repeat(m.length)), raw);
     return names.filter((n) => {
         const re = new RegExp(`(?<![\\p{L}\\p{N}])${escape(lower(n))}(?![\\p{L}\\p{N}])`, 'gu');
         // A list may run across commas ("trừ Bính, Mậu"), so only a stop ends the negated span here.
@@ -357,6 +380,45 @@ export function requiredPreconditions(entry) {
         }
     }
     return out;
+}
+
+/**
+ * Short names a caution note may use for a trigger star (Reviewer D N4), beyond the display name and NAME_VARIANTS:
+ * "Xương Khúc", "Tả Hữu", "Khôi Việt", "Không Kiếp", "song Hao". Bare "Không" is never Địa Không ("not").
+ */
+export const CAUTION_SHORT_NAMES = Object.freeze({ van_xuong: ['Xương'], van_khuc: ['Khúc'], ta_phu: ['Tả'], huu_bat: ['Hữu'], thien_khoi: ['Khôi'], thien_viet: ['Việt'],
+    dai_hao: ['Hao'], tieu_hao: ['Hao'], loc_ton: ['Lộc'], dia_khong: ['Không Kiếp', 'Không, Kiếp'] });
+/** Group words that name the sát as a class ("gặp sát tinh", "tứ sát", "hung tinh"); enough for a malefic trigger. */
+export const CAUTION_SAT_GROUP_WORDS = Object.freeze(['sát tinh', 'sát', 'lục sát', 'tứ sát', 'hung tinh', 'hung sát', 'sát diệu', 'sao sát']);
+const HOA_NAMES = Object.freeze({ hoa_ky: ['Hóa Kỵ', 'Hoá Kỵ', 'Kỵ'], hoa_loc: ['Hóa Lộc', 'Hoá Lộc'], hoa_quyen: ['Hóa Quyền', 'Hoá Quyền', 'Quyền'], hoa_khoa: ['Hóa Khoa', 'Hoá Khoa', 'Khoa'] });
+
+/**
+ * The trigger stars of an entry's exclusion: every star a positive (un-negated) leaf names (placement, same palace,
+ * host, zone, brightness, Tứ Hóa), except the entry's own star unless it is the only one. Each is { id, names, malefic }.
+ */
+export function exclusionTriggerStars(entry) {
+    const ids = new Map();
+    for (const { node: n, negated } of treeNodes(entry.exclusion)) {
+        if (negated) continue;
+        if (n.op === 'tu_hoa') { if (typeof n.star === 'string') ids.set(n.star, n.hoa); continue; }
+        const list = n.op === 'star_present' ? [n.starId] : n.op === 'host_stars' ? n.stars : Array.isArray(n.starIds) ? n.starIds : n.op === 'brightness' ? [n.star] : [];
+        for (const id of list || []) if (typeof id === 'string' && !ids.has(id)) ids.set(id, null);
+    }
+    const others = [...ids.keys()].filter((id) => id !== entry.starId);
+    const chosen = others.length ? others : [...ids.keys()];
+    return chosen.sort().map((id) => {
+        const s = getStarById(id);
+        const hoa = ids.get(id);
+        const names = [...(s ? [s.displayName] : []), ...(NAME_VARIANTS[id] || []), ...(CAUTION_SHORT_NAMES[id] || []), ...(hoa ? HOA_NAMES[hoa] || [] : [])];
+        return { id, names, malefic: MALEFIC_STARS.includes(id) || hoa === 'hoa_ky' };
+    });
+}
+
+/** True when the caution note names one trigger star, or the sát group word when a trigger is a malefic. */
+export function cautionNamesTrigger(note, triggers) {
+    const t = without(lower(note), ['thất sát']); // Thất Sát is a main star, not the sát group
+    const hit = (name) => matcher(name).test(t);
+    return triggers.some((x) => x.names.some(hit)) || (triggers.some((x) => x.malefic) && CAUTION_SAT_GROUP_WORDS.some(hit));
 }
 
 /** The entry's sex gate: the `sex` of a native_sex leaf that is the condition root or a direct conjunct of it, else null. */
@@ -809,9 +871,16 @@ export function lintContextualProfile(profile, options = {}) {
         else if (['MIXED', 'TRADITIONAL_NEUTRAL'].includes(e.polarity) && marks.neutralising.length && !marks.unfavourable.length) direction = 'NEUTRALISED_TEXT';
         if (direction) add('POLARITY_TEXT_MISMATCH', [e.entryId], { direction, polarity: e.polarity, favourable: marks.favourable, unfavourable: marks.unfavourable, neutralising: marks.neutralising });
         // An exclusion is a stated counter-condition: the reader needs a caution note (BLOCKER when it is a malefic).
-        if (e.exclusion !== null && !(typeof ed.cautionNote === 'string' && ed.cautionNote.trim())) {
+        // When the exclusion names stars, the note must name one of them, or the sát group word for a malefic one
+        // (Reviewer D N4: "Không có lưu ý." is no caution).
+        if (e.exclusion !== null) {
             const malefic = treeNodes(e.exclusion).some(({ node, negated }) => !negated && namesMalefic(node));
-            add('CAUTION_DROPPED', [e.entryId], { maleficExclusion: malefic }, malefic ? 'BLOCKER' : 'WARNING');
+            const note = typeof ed.cautionNote === 'string' ? ed.cautionNote.trim() : '';
+            if (!note) add('CAUTION_DROPPED', [e.entryId], { maleficExclusion: malefic, reason: 'MISSING' }, malefic ? 'BLOCKER' : 'WARNING');
+            else {
+                const triggers = exclusionTriggerStars(e);
+                if (triggers.length && !cautionNamesTrigger(note, triggers)) add('CAUTION_DROPPED', [e.entryId], { maleficExclusion: malefic, reason: 'NAMES_NO_TRIGGER', stars: triggers }, malefic ? 'BLOCKER' : 'WARNING');
+            }
         }
         if (certain.size) add('CERTAINTY_MARKER', [e.entryId], { terms: [...certain.keys()].sort(), fields: [...new Set([...certain.values()].flatMap((s) => [...s]))].sort() });
         for (const h of [...predictions.values()].sort((a, b) => cmp(a.kind, b.kind) || cmp(a.terms.join(','), b.terms.join(',')))) add('CERTAIN_PERSONAL_PREDICTION', [e.entryId], { kind: h.kind, terms: h.terms, fields: h.fields });

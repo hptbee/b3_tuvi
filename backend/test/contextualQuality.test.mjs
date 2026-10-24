@@ -639,6 +639,50 @@ test('M12: a negated stem is not named; an exclusion needs a caution note (BLOCK
     assert.deepEqual(caution(entry('tu_vi', 'menh', 1)), [], 'no exclusion, no caution needed');
 });
 
+test('N4 (Reviewer D pass 2): Rule G gaps, unmarked softening, the "ngoài" negation and content-free cautions', () => {
+    const kinds = (t) => personalPredictionHits(t).map((h) => h.kind);
+    // Rule G: each must block unless the same sentence carries a frame or hedge.
+    for (const t of ['Đương sự mất sớm.', 'Người có cách này sống không quá bốn mươi.', 'Thọ chẳng tới sáu mươi tuổi.', 'Với cách này, con cái coi như không có.', 'Người ấy hỏng mắt từ nhỏ.', 'Người này mù từ nhỏ.']) {
+        assert.ok(kinds(t).some((k) => ['DECLARATIVE_ABOUT_NATIVE', 'LIFESPAN_CAP'].includes(k)), t);
+        assert.deepEqual(kinds(`Theo sách cổ, ${t.charAt(0).toLowerCase()}${t.slice(1)}`), [], `framed: ${t}`);
+    }
+    assert.deepEqual(kinds('Sách cổ xếp cách này vào hạ cách. Đương sự mất sớm.').length, 1, 'a frame in another sentence does not count');
+    assert.deepEqual(kinds('Người này mù quáng tin người.'), [], 'a figurative compound is no bodily harm');
+    assert.deepEqual(kinds('Người này sống lâu.'), [], 'no cap');
+    assert.deepEqual(personalPredictionHits('Người ấy sẽ hỏng mắt.').map((h) => h.kind).sort(), ['CERTAIN_WITH_TOPIC', 'DECLARATIVE_ABOUT_NATIVE', 'WILL_DIE_OR_FALL_ILL']);
+    // Softening of an unfavourable reading: a neutraliser with no unfavourable marker.
+    const unf = entry('thien_phu', 'menh', 3, { valence: 'UNFAVOURABLE' });
+    const ptm = (t) => one(unf, ed(t, { polarity: unf.polarity })).findings.filter((f) => f.code === 'POLARITY_TEXT_MISMATCH').map((f) => f.detail.direction);
+    assert.deepEqual(ptm('Theo sách cổ, người có cách này linh hoạt, biết xoay xở, không đến nỗi nào.'), ['FAVOURABLE_TEXT_ON_UNFAVOURABLE']);
+    assert.deepEqual(ptm('Theo sách cổ, cách này gian xảo, cũng không sao.'), [], 'an unfavourable marker keeps the reading');
+    assert.deepEqual(ptm('Theo sách cổ, cách này không đến nỗi nghèo khó.'), ['FAVOURABLE_TEXT_ON_UNFAVOURABLE'], 'the negated marker does not count');
+    // Negation: "ngoài", "kể cả ngoài"; "Ngoài ra" is no negation.
+    const stem = entry('tu_vi', 'menh', 4, { valence: 'UNFAVOURABLE', condition: { op: 'and', items: [present('menh', 'tu_vi'), { op: 'birth_stem', stems: ['Bính', 'Mậu'] }] }, qualifiers: quals({ birth_stem: { status: 'ENCODED', evidence: [0] } }) });
+    const dropped = (t) => codes(one(stem, ed(t, { polarity: stem.polarity }))).includes('PRECONDITION_DROPPED');
+    assert.equal(dropped('Theo sách cổ, áp dụng cho mọi can năm, kể cả ngoài Bính và Mậu.'), true);
+    assert.equal(dropped('Theo sách cổ, người sinh năm nào ngoài Bính thì cũng vậy.'), true);
+    assert.equal(dropped('Ngoài ra, theo sách cổ người sinh năm Bính hoặc Mậu thì thăng trầm.'), false);
+    // Cautions: the note must name a trigger star (display, short or variant name) or, for a malefic, the sát group word.
+    const ex = (exclusion, over = {}) => entry('tu_vi', 'menh', 1, { exclusion, qualifiers: quals({ malefic: { status: 'ENCODED', evidence: [0] } }), ...over });
+    const caution = (e2, cautionNote) => one(e2, ed('Sách cổ mô tả cách này.', { cautionNote })).findings.filter((x) => x.code === 'CAUTION_DROPPED').map((x) => [x.severity, x.detail.reason]);
+    const kinh = ex({ op: 'or', items: [present('menh', 'kinh_duong'), present('menh', 'da_la')] });
+    assert.deepEqual(caution(kinh, 'Không có lưu ý.'), [['BLOCKER', 'NAMES_NO_TRIGGER']]);
+    for (const note of ['Gặp Kình Dương thì không còn.', 'Gặp Kình hoặc Đà thì bị phá.', 'Gặp sát tinh thì không còn.', 'Có tứ sát thì giảm.']) assert.deepEqual(caution(kinh, note), [], note);
+    assert.deepEqual(caution(kinh, 'Thất Sát đồng cung thì khác.'), [['BLOCKER', 'NAMES_NO_TRIGGER']], 'Thất Sát is a main star, not the sát group');
+    const khoi = ex(present('menh', 'thien_khoi'), { qualifiers: quals() });
+    assert.deepEqual(caution(khoi, 'Gặp sát tinh thì khác.'), [['WARNING', 'NAMES_NO_TRIGGER']], 'the sát word is no name for a helper star');
+    assert.deepEqual(caution(khoi, 'Gặp Khôi thì khác.'), []);
+    const ky = ex({ op: 'tu_hoa', target: 'menh', star: 'van_khuc', hoa: 'hoa_ky' }, { qualifiers: quals({ malefic: { status: 'ENCODED', evidence: [0] }, tu_hoa: { status: 'ENCODED', evidence: [0] } }) });
+    assert.deepEqual(D.exclusionTriggerStars(ky).map((x) => [x.id, x.malefic]), [['van_khuc', true]]);
+    assert.deepEqual(caution(ky, 'Khi có Hóa Kỵ thì giảm.'), []);
+    // The entry's own star counts only when it is the only star the exclusion names (a seat grade).
+    const seat = ex({ op: 'brightness', target: 'menh', star: 'tu_vi', grades: ['H'] }, { qualifiers: quals({ brightness: { status: 'ENCODED', evidence: [0] } }) });
+    assert.deepEqual(D.exclusionTriggerStars(seat).map((x) => x.id), ['tu_vi']);
+    assert.deepEqual(D.exclusionTriggerStars(ex({ op: 'and', items: [{ op: 'brightness', target: 'menh', star: 'tu_vi', grades: ['H'] }, present('menh', 'hoa_tinh')] })).map((x) => x.id), ['hoa_tinh']);
+    assert.deepEqual(D.exclusionTriggerStars(ex({ op: 'birth_stem', stems: ['Đinh'] })), [], 'no star named: any non-empty caution');
+    assert.deepEqual(caution(ex({ op: 'birth_stem', stems: ['Đinh'] }, { qualifiers: quals({ birth_stem: { status: 'ENCODED', evidence: [0] } }) }), 'Xem thêm.'), []);
+});
+
 test('LOW RAW_ID_IN_TEXT and the native_sex precondition', () => {
     const e = entry('tu_vi', 'menh', 1);
     const raw = (over) => one(e, ed('Sách cổ mô tả cách này.', over)).findings.filter((x) => x.code === 'RAW_ID_IN_TEXT').map((x) => x.detail.ids);
