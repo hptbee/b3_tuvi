@@ -1,6 +1,6 @@
 # Progress report: Contextual Star Interpretation V1 (2026-10-24)
 
-**Base and branch.** `main` at `f85426b`, re-merged with `3d29405` (#175, #176). Branch `claude/contextual-star-v1`, Draft PR to `main`. Plan: [CONTEXTUAL_STAR_V1_PLAN](../CONTEXTUAL_STAR_V1_PLAN.md).
+**Base and branch.** `main` at `f85426b`, re-merged with `3d29405` (#175, #176). Branch `claude/contextual-star-v1`, PR #177 to `main`. Plan: [CONTEXTUAL_STAR_V1_PLAN](../CONTEXTUAL_STAR_V1_PLAN.md).
 
 **Release state: internal only, everything WITHHELD.**
 - The 88 contextual entries are disabled, and every resolver candidate reports eligibility `WITHHELD`.
