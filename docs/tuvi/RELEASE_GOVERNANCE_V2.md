@@ -115,9 +115,11 @@ The release artifacts (`backend/src/knowledge/stars/*.json`) record `policy: "b3
   - **Review shopping.** A trivial edit produces a new digest and so a fresh review; a rejected record can be resubmitted with cosmetic changes until a review passes. Every decision stays in the append-only history, and the owner sees each review in its own pull request.
   - **Backdated timestamps.** `addedAt`, `reviewedAt` and `recordedAt` are only checked for validity, ordering and not being in the future. A backdated value is undetectable; the pull request history is the real time record.
 
-## 8. Not covered yet
+## 8. Contextual interpretations
 
-Contextual interpretations (`b3-contextual-stars/v2`) have no public endpoint. Their publication path, which adopts this policy plus the DTO in [CONTEXTUAL_DTO_PROPOSAL](../engineering/semantic-engine/CONTEXTUAL_DTO_PROPOSAL.md), is a separate follow-up.
+Contextual interpretations (`b3-contextual-stars/v2`) follow this policy unchanged, as a third library `contextual-stars-v2`. The release unit is one profile entry plus its Vietnamese editorial entry, bound to one digest. The AI ledger is `docs/knowledge/releases/contextual-stars-v2/ai-release-ledger.json`. The derived artifact is `backend/src/knowledge/contextualRelease/contextual-release.v1.json`. The chart-scoped public endpoint is `POST /api/contextual-interpretations`. See [CONTEXTUAL_PUBLICATION_V1](CONTEXTUAL_PUBLICATION_V1.md).
+
+Nothing is released. Registering an AI profile (§6 step 0) also makes the contextual artifact stale: run `node backend/scripts/buildContextualRelease.mjs --write` in the same change.
 
 ## 9. Implementation reference
 

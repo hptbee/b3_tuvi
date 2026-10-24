@@ -288,13 +288,13 @@ test('locators: every committed entry locator matches the referenced file line',
 });
 
 // ---------------------------------------------------------------- isolation
-function reachableFiles(entryFile) {
+function reachableFiles(entryFile, { skip = new Set() } = {}) {
     const seen = new Set();
     const stack = [entryFile];
     const spec = /(?:\bimport|\bexport)\b[^'";]*?\bfrom\s*['"]([^'"]+)['"]|\bimport\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/g;
     while (stack.length) {
         const file = stack.pop();
-        if (seen.has(file)) continue;
+        if (seen.has(file) || skip.has(file)) continue;
         seen.add(file);
         if (!/\.(m?js)$/.test(file)) continue;
         for (const m of readFileSync(file, 'utf8').matchAll(spec)) {
@@ -311,11 +311,17 @@ const scan = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (
 
 test('isolation: unreachable from server.js and app.js; no production module refers to the candidate profile', () => {
     const MARK = /candidateProfile|b3-domain-candidates|PROVISIONAL_INTERNAL_CANDIDATE|internal-domain-candidates/;
+    // Contextual publication V1 (docs/tuvi/CONTEXTUAL_PUBLICATION_V1.md): the served contextual runtime evaluates entries
+    // with the shared core CANDIDATE_CORE, so candidateProfile.js (and the domain profile it loads at import) is reached
+    // through it, and ONLY through it. The runtime never evaluates or names a domain candidate.
+    const RUNTIME = path.join(BACKEND, 'src', 'knowledge', 'contextualRelease', 'contextualReleaseRuntime.js');
     for (const entryFile of ['server.js', path.join('src', 'app.js')]) {
-        const reached = reachableFiles(path.join(BACKEND, entryFile));
+        const reached = reachableFiles(path.join(BACKEND, entryFile), { skip: new Set([RUNTIME]) });
         assert.ok(reached.size > 20, 'the walk sees the real graph');
-        for (const f of reached) assert.ok(!MARK.test(f), `${f} is reachable from ${entryFile}`);
+        for (const f of reached) assert.ok(!MARK.test(f), `${f} is reachable from ${entryFile} other than through the contextual runtime`);
     }
+    assert.deepEqual([...reachableFiles(RUNTIME)].filter((f) => MARK.test(f)).map((f) => path.basename(f)).sort(), ['b3-domain-candidates.v1.json', 'candidateProfile.js']);
+    assert.doesNotMatch(readFileSync(RUNTIME, 'utf8'), /DOMAIN|domain|interpretChart|pipeline/, 'the runtime uses no domain candidate and no claim pipeline');
     for (const name of ['pipeline.js', 'eligibility.js', 'publicAnalysis.js']) {
         const file = scan(path.join(BACKEND, 'src')).find((f) => path.basename(f) === name);
         assert.ok(file, name);

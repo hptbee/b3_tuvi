@@ -491,7 +491,12 @@ function scan(dir) {
 test('isolation: unreachable from server.js; no production module refers to the profile', () => {
     const reached = reachableFiles(path.join(BACKEND, 'server.js'));
     assert.ok(reached.size > 20 && [...reached].some((f) => f.endsWith(path.join('src', 'app.js'))), 'the walk sees the real server graph');
-    for (const f of reached) assert.ok(!/provisionalProfile|b3-provisional-editorial|[\\/]profiles[\\/]/.test(f), `${f} is reachable from server.js`);
+    for (const f of reached) assert.ok(!/provisionalProfile|b3-provisional-editorial/.test(f), `${f} is reachable from server.js`);
+    // Contextual publication V1 (docs/tuvi/CONTEXTUAL_PUBLICATION_V1.md): the only profile files the server reaches are
+    // the committed contextual profile, its school tables and the domain profile loaded by the shared core, all through
+    // the contextual runtime; never the provisional profile.
+    const PROFILES = /[\\/]semantics[\\/]profiles[\\/]/;
+    assert.deepEqual([...reached].filter((f) => PROFILES.test(f)).map((f) => path.basename(f)).sort(), ['b3-contextual-stars.v2.json', 'b3-domain-candidates.v1.json', 'tu-hoa-school-tables.v1.json']);
     const allowed = new Set([path.join(BACKEND, 'src', 'knowledge', 'semantics', 'provisionalProfile.js'), path.join(BACKEND, 'scripts', 'provisionalProfileReport.mjs'),
         // Read-only independent audit script (docs/engineering/quality/PROVISIONAL_PROFILE_AUDIT.md); not runtime code.
         path.join(BACKEND, 'scripts', 'provisionalProfileAudit.mjs'),

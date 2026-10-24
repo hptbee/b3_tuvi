@@ -1,0 +1,660 @@
+{
+  "schema": "b3.contextual-release/1",
+  "policy": "b3-release-policy/2",
+  "libraryId": "contextual-stars-v2",
+  "contentVersion": "contextual-stars-v2",
+  "derivedFrom": {
+    "profileSha256": "1b690f0386e59a9a7d182be124ae3e238c95e20628be21fad524bbb8dad3a204",
+    "editorialSha256": "66f9ac7016fcc0abd0755927e7010133c6e436aac514f2153b6cbe0821b1cec9",
+    "aiLedgerSha256": "d6119cb266f5984ce31d42932f2d6a1e81b0a5baa6858f20c59d936e85fbac0c",
+    "aiReviewersSha256": "d93c798baf00d576cace43a43e21eb5d746c92666ad565ecb0d9ab6543daa040",
+    "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
+    "reportsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidates": [
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-06",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-07",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-08",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-09",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-10",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-11",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-16",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-18",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-19",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-20",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-21",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-22",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-23",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-24",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-menh-25",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-tu_vi-menh-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-huynh_de-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-huynh_de-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-huynh_de-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-huynh_de-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-huynh_de-07",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-phu_the-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-phu_the-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-phu_the-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-phu_the-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-phu_the-06",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-phu_the-08",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-tai_bach-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-tai_bach-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-tai_bach-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-tai_bach-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-tai_bach-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-thien_di-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-thien_di-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-thien_di-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-thien_di-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-thien_di-06",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-thien_di-07",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-no_boc-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-no_boc-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-no_boc-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-no_boc-07",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-no_boc-08",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-quan_loc-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-quan_loc-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-quan_loc-06",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-quan_loc-07",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-dien_trach-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-dien_trach-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-dien_trach-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-dien_trach-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-dien_trach-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-phuc_duc-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-phuc_duc-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-phuc_duc-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-phuc_duc-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-phuc_duc-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-phuc_duc-07",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-phuc_duc-08",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-tu_vi-phuc_duc-09",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-menh-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-menh-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-menh-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-menh-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-menh-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-menh-06",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-menh-07",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-menh-08",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-menh-10",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-menh-11",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-menh-12",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-menh-13",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_phu-menh-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_phu-menh-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_phu-menh-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_phu-menh-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-huynh_de-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-huynh_de-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-phu_the-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-phu_the-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-tai_bach-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-tai_bach-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-tai_bach-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-thien_di-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-thien_di-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-thien_di-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-thien_di-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-no_boc-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-no_boc-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-no_boc-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-no_boc-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-no_boc-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-quan_loc-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-quan_loc-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-quan_loc-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-dien_trach-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-dien_trach-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-dien_trach-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-dien_trach-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-dien_trach-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-dien_trach-06",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-phuc_duc-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-phuc_duc-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-phuc_duc-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-phuc_duc-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-phuc_duc-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v1-thien_phu-phuc_duc-06",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-06",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-08",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-10",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-11",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-12",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-13",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-14",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-15",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-22",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-23",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-24",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-28",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-29",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-32",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-menh-33",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-huynh_de-06",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-phu_the-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-phu_the-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-phu_the-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-phu_the-07",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-phu_the-08",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-tai_bach-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-tai_bach-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-tai_bach-06",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-thien_di-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-thien_di-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-thien_di-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-thien_di-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-thien_di-07",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-no_boc-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-no_boc-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-no_boc-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-no_boc-06",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-no_boc-09",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-no_boc-10",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-quan_loc-07",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-dien_trach-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-dien_trach-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-dien_trach-06",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-dien_trach-07",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-phuc_duc-01",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-phuc_duc-02",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-phuc_duc-03",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-phuc_duc-04",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-phuc_duc-05",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "CSI-v2-thien_dong-phuc_duc-06",
+      "publication": "withheld"
+    }
+  ]
+}

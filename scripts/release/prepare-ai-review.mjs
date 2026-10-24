@@ -1,16 +1,20 @@
 #!/usr/bin/env node
 // Release policy V2 (docs/tuvi/RELEASE_GOVERNANCE_V2.md section 6, step 1): writes the review bundle of ONE record for an
 // independent AI editorial review session.
-//   node scripts/release/prepare-ai-review.mjs --library main|supporting --star <starId>
+//   node scripts/release/prepare-ai-review.mjs --library main|supporting|contextual --star <starId or candidate id>
 // Output: the Git-ignored local file .b3/ai-review/<library>/<starId>.json, nothing else. The bundle carries the exact
 // publicContent and contentDigest, the cited locators with their source line text (read from the packet's sourceFiles,
 // as scripts/review does), the claims and disputes, rubric b3-ai-editorial-rubric/1 and a b3.ai-review-report/1
 // template. It grants nothing, records nothing and publishes nothing. Symlinked or non-regular output paths are
 // refused (no write happens). STAR_RELEASE_ROOT points it at another checkout (tests use a temporary copy).
+// `--library contextual` (docs/tuvi/CONTEXTUAL_PUBLICATION_V1.md) bundles one contextual RELEASE UNIT instead: the
+// profile entry (trees, labels, locators, disputes), the full editorial entry, the exact publicContent and unit digest,
+// the cited source lines (checked against each locator's lfLineSha256) and the public serving rules.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { LIBRARIES, REPO_ROOT, readLibraryInputs, serialize } from '../../backend/scripts/buildStarRelease.mjs';
+import { CONTEXTUAL_LIBRARY } from '../../backend/scripts/buildContextualRelease.mjs';
 import { sha256Hex } from '../../backend/src/knowledge/stars/starContent.js';
 import { parseStrictJson } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import {
@@ -20,7 +24,10 @@ import {
 export const OUTPUT_DIRECTORY = '.b3/ai-review';
 export const BUNDLE_SCHEMA = 'b3.ai-review-bundle/1';
 /** CLI library names -> buildStarRelease LIBRARIES entries. */
-export const REVIEW_LIBRARIES = Object.freeze({ main: LIBRARIES.starLibraryV2, supporting: LIBRARIES.supportingStarsV1 });
+export const REVIEW_LIBRARIES = Object.freeze({ main: LIBRARIES.starLibraryV2, supporting: LIBRARIES.supportingStarsV1, contextual: CONTEXTUAL_LIBRARY });
+export const LIBRARY_USAGE = 'main|supporting|contextual';
+/** The raw inputs of a review library (the contextual library derives its packet; the star libraries read a file). */
+export const inputsOf = (library, root) => (library.readInputs ? library.readInputs(library, root) : readLibraryInputs(library, root));
 
 // Rubric b3-ai-editorial-rubric/1 (RELEASE_GOVERNANCE_V2.md section 3), verbatim meaning of PASS per dimension.
 export const RUBRIC = Object.freeze({
@@ -81,9 +88,10 @@ function citation(locator, sourceFiles, root, cache) {
 
 /** The review bundle of one record (pure apart from reading the cited source files under `root`). */
 export function buildBundle(libraryName, starId, { root = REPO_ROOT } = {}) {
-    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName)) throw new Error('Unknown library (main or supporting)');
+    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName)) throw new Error(`Unknown library (${LIBRARY_USAGE})`);
     const library = REVIEW_LIBRARIES[libraryName];
     if (!library.starIds.includes(starId)) throw new Error(`Unknown star for ${libraryName}`);
+    if (library === CONTEXTUAL_LIBRARY) return buildContextualBundle(starId, { root });
     const inputs = readLibraryInputs(library, root);
     let packet;
     try { packet = parseStrictJson(inputs.packet); } catch { throw new Error('Packet missing or malformed'); }
@@ -133,6 +141,78 @@ export function buildBundle(libraryName, starId, { root = REPO_ROOT } = {}) {
     };
 }
 
+/** Source line of one contextual locator { file, entry, line, lfLineSha256, role }, read under the root (regular files only). */
+function contextualCitation(locator, root, cache) {
+    const base = { file: locator?.file ?? null, entry: locator?.entry ?? null, line: locator?.line ?? null, role: locator?.role ?? null, lfLineSha256: locator?.lfLineSha256 ?? null };
+    const relative = locator?.file;
+    const resolved = typeof relative === 'string' && !path.isAbsolute(relative) ? path.resolve(root, relative) : null;
+    const inside = resolved && path.relative(path.resolve(root), resolved);
+    if (!resolved || !inside || inside.startsWith('..') || path.isAbsolute(inside) || !Number.isInteger(locator.line)) return { ...base, text: null, unavailable: 'missing or unsafe source path or line' };
+    if (!cache.has(resolved)) {
+        let text = null;
+        try { const stat = fs.lstatSync(resolved); if (stat.isFile() && !stat.isSymbolicLink()) text = fs.readFileSync(resolved, 'utf8').replace(/\r\n/g, '\n'); } catch { /* unavailable */ }
+        cache.set(resolved, text);
+    }
+    const all = cache.get(resolved)?.split('\n') ?? null;
+    if (all === null) return { ...base, text: null, unavailable: 'source file missing or not a regular file' };
+    if (locator.line < 1 || locator.line > all.length) return { ...base, text: null, unavailable: 'line outside the source file' };
+    const text = all[locator.line - 1];
+    return { ...base, text, lfLineSha256Matches: typeof locator.lfLineSha256 === 'string' ? sha256Hex(`${text}\n`) === locator.lfLineSha256 : null };
+}
+
+// How a released contextual unit is served (CONTEXTUAL_PUBLICATION_V1.md section 4); the reviewer judges the text against it.
+export const CONTEXTUAL_SERVING_RULES = Object.freeze([
+    'Only publicContent is served: starId, palace, polarity, paragraphs, conditionVi (the editorial conditionNote) and cautionVi (the editorial cautionNote). The attribution, conflictNote, ids, locators and labels are reviewed through the digest but never served.',
+    'publicContent is served only for a chart on which the entry condition MATCHES, its exclusion does not fire and the star is present in its palace, and only when no related candidate of the same palace and star (same mutual-exclusion group, opposite valence, a declared dispute either way, or the same scope) MATCHES or is UNRESOLVED, unless this candidate wins by a strictly lower explicit precedence. UNRESOLVED is never served.',
+    'Judge the text against the entry trees as they are: conditional_applicability fails if the text states a condition the trees do not encode, or omits one they do.',
+    'While source authentication is UNRESOLVED the server adds the fixed provenance disclosure sentence; do not expect it in the text.'
+]);
+
+/** The review bundle of one contextual release unit (pure apart from reading the cited source files under `root`). */
+export function buildContextualBundle(candidateId, { root = REPO_ROOT } = {}) {
+    const library = CONTEXTUAL_LIBRARY;
+    if (!library.starIds.includes(candidateId)) throw new Error('Unknown contextual candidate');
+    const inputs = library.readInputs(library, root);
+    if (inputs.derivation.fileProblem) throw new Error(`Release units not derivable (${inputs.derivation.fileProblem})`);
+    const record = inputs.derivation.packet.records.find((r) => r.starId === candidateId);
+    if (!record) throw new Error(`No release unit for this candidate (${inputs.derivation.problems.find((p) => p.candidateId === candidateId)?.problem ?? 'not derived'})`);
+    const evaluation = library.evaluator.evaluate({ ...inputs, now: Date.now() });
+    const result = evaluation.records.find((r) => r.starId === candidateId);
+    if (evaluation.fileReasons.length || !result.checks.integrity) throw new Error(`Record is not intact (${result.reasons.join(', ')}); nothing to review`);
+    const { enabled, ...entry } = parseStrictJson(inputs.profile).entries.find((e) => e.entryId === candidateId);
+    const editorial = parseStrictJson(inputs.editorial).entries[candidateId];
+    const cache = new Map();
+    return {
+        schema: BUNDLE_SCHEMA,
+        notice: 'INTERNAL REVIEW MATERIAL - NOT PUBLICLY RELEASED. Review input only: it grants nothing, records nothing and publishes nothing. Do not commit or serve this file.',
+        policy: RELEASE_POLICY,
+        libraryId: library.libraryId,
+        starId: candidateId,
+        recordId: record.recordId,
+        contentDigest: record.contentDigest,
+        entrySha256: record.entrySha256,
+        editorialSha256: record.editorialSha256,
+        currentEvaluation: { reasons: result.reasons, checks: result.checks },
+        publicContent: record.publicContent,
+        releaseUnit: { entry, editorial },
+        citations: list(entry.locators).map((locator, index) => ({ index, ...contextualCitation(locator, root, cache) })),
+        servingRules: CONTEXTUAL_SERVING_RULES,
+        rubric: RUBRIC,
+        reportPath: aiReportPath(library.libraryId, candidateId, record.contentDigest),
+        reportTemplate: {
+            schema: AI_REVIEW_REPORT_SCHEMA, libraryId: library.libraryId, starId: candidateId, reviewedDigest: record.contentDigest,
+            profileId: '<registered profileId from docs/knowledge/releases/ai-reviewers.json>', model: '<the exact model id of that profile>',
+            rubricVersion: AI_RUBRIC_VERSION, reviewedAt: '<UTC ISO-8601 time of the review, e.g. 2026-10-24T12:00:00Z>', decision: '<approved|rejected>',
+            dimensions: Object.fromEntries(DIMENSIONS.map((key) => [key, { verdict: '<PASS|FAIL|NOT_APPLICABLE>', findings: [] }])),
+            summary: '<one paragraph: what was checked and the outcome>',
+            provenanceEvidence: '<required for an approval: the review session or transcript reference and the API request id; a claim the owner checks in the pull request>',
+            unresolved: { sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' }
+        },
+        findingShape: { severity: '<HIGH|MEDIUM|LOW|INFO>', text: '<the finding>', locator: '<optional: e.g. locator 2, paragraphs[1] or conditionVi>' },
+        next: 'Return the completed report as JSON; record it with node scripts/release/record-ai-review.mjs --library contextual <report.json>.'
+    };
+}
+
 function statIfPresent(target) {
     try { return fs.lstatSync(target); } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
 }
@@ -169,12 +249,12 @@ function selection(args) {
     let starId = null;
     for (let i = 0; i < args.length; i += 1) {
         const flag = args[i];
-        if (!['--library', '--star'].includes(flag) || seen.has(flag) || i + 1 >= args.length) throw new Error('Usage: prepare-ai-review.mjs --library main|supporting --star <starId>');
+        if (!['--library', '--star'].includes(flag) || seen.has(flag) || i + 1 >= args.length) throw new Error(`Usage: prepare-ai-review.mjs --library ${LIBRARY_USAGE} --star <starId>`);
         seen.add(flag);
         if (flag === '--library') libraryName = args[++i]; else starId = args[++i];
     }
     if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName ?? '') || typeof starId !== 'string' || !REVIEW_LIBRARIES[libraryName].starIds.includes(starId)) {
-        throw new Error('Invalid selection: --library main|supporting and a star of that library');
+        throw new Error(`Invalid selection: --library ${LIBRARY_USAGE} and a star (or contextual candidate) of that library`);
     }
     return { libraryName, starId };
 }

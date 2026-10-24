@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Release policy V2 (docs/tuvi/RELEASE_GOVERNANCE_V2.md section 6, step 3): records ONE AI editorial review report.
-//   node scripts/release/record-ai-review.mjs --library main|supporting <report.json>
+//   node scripts/release/record-ai-review.mjs --library main|supporting|contextual <report.json>
 // It validates the b3.ai-review-report/1 report against the CURRENT record digest, the registered AI profile
 // (docs/knowledge/releases/ai-reviewers.json, authorized by the owner chain) and the report rules, then copies the report
 // (LF text) to docs/knowledge/releases/<libraryId>/ai-reviews/<starId>-<digest12>.json and appends the decision to that
@@ -16,10 +16,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { REPO_ROOT, aiLedgerDrift, readLibraryInputs, serialize } from '../../backend/scripts/buildStarRelease.mjs';
+import { REPO_ROOT, aiLedgerDrift, serialize } from '../../backend/scripts/buildStarRelease.mjs';
 import { parseStrictJson } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import { decisionFromReport, decisionProblem, lf, readReport } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
-import { REVIEW_LIBRARIES } from './prepare-ai-review.mjs';
+import { LIBRARY_USAGE, REVIEW_LIBRARIES, inputsOf } from './prepare-ai-review.mjs';
 
 function statIfPresent(target) {
     try { return fs.lstatSync(target); } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
@@ -43,9 +43,9 @@ function args(argv) {
     for (let i = 0; i < argv.length; i += 1) {
         if (argv[i] === '--library' && libraryName === null && i + 1 < argv.length) libraryName = argv[++i];
         else if (!argv[i].startsWith('--') && file === null) file = argv[i];
-        else throw new Error('Usage: record-ai-review.mjs --library main|supporting <report.json>');
+        else throw new Error(`Usage: record-ai-review.mjs --library ${LIBRARY_USAGE} <report.json>`);
     }
-    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName ?? '') || !file) throw new Error('Usage: record-ai-review.mjs --library main|supporting <report.json>');
+    if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName ?? '') || !file) throw new Error(`Usage: record-ai-review.mjs --library ${LIBRARY_USAGE} <report.json>`);
     return { library: REVIEW_LIBRARIES[libraryName], file };
 }
 
@@ -62,7 +62,7 @@ export function recordReview(library, reportFile, { root = REPO_ROOT, now = Date
     const report = parsed.value;
     if (report.libraryId !== library.libraryId) throw new Error(`Report refused: libraryId is not ${library.libraryId}`);
     if (!library.starIds.includes(report.starId)) throw new Error('Report refused: unknown star for this library');
-    const inputs = readLibraryInputs(library, root);
+    const inputs = inputsOf(library, root);
     const drift = aiLedgerDrift(library, inputs.packet, inputs.aiLedger);
     if (drift.length) throw new Error(`AI ledger refused: ${drift.join('; ')}`);
     const evaluation = library.evaluator.evaluate({ ...inputs, now });
@@ -114,8 +114,9 @@ export function runRecord(argv, options = {}) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     try {
         const { status, reportPath, starId } = runRecord(process.argv.slice(2));
+        const build = args(process.argv.slice(2)).library.readInputs ? 'buildContextualRelease.mjs' : 'buildStarRelease.mjs';
         console.log(status === 'recorded'
-            ? `recorded ${starId}: ${reportPath} and one appended decision. Next: node backend/scripts/buildStarRelease.mjs --write, then --check.`
+            ? `recorded ${starId}: ${reportPath} and one appended decision. Next: node backend/scripts/${build} --write, then --check.`
             : `${starId}: this report is already recorded (${reportPath}); nothing changed.`);
     } catch (error) {
         console.error(`FAIL ${error.message}`);

@@ -93,7 +93,7 @@ Publication eligibility is a separate field and is `WITHHELD` until §4 is satis
   - Unresolved source authentication is disclosed to users in one short sentence (OD-REL-04).
   - Unresolved rights are recorded internally (OD-REL-03).
 - **Kin, health, longevity and fertility content (OD-INTERP-02).** It is published faithfully like any other reading, under Rule G: traditional symbolism, attributed, never a certain medical, mortality or fertility prediction about the reader. The `publicationRestriction` flag on existing contextual entries is now a historical label only. It restricts nothing, and new work does not add it for a topic.
-- **Contextual interpretations.** Every contextual candidate is still a disabled internal entry reported as `WITHHELD`. Their publication path (a public endpoint plus the DTO proposal) is a separate follow-up that adopts this policy.
+- **Contextual interpretations.** Every contextual candidate is still a disabled internal entry, and every one is `WITHHELD`. Their publication path adopts this policy unchanged: [CONTEXTUAL_PUBLICATION_V1](CONTEXTUAL_PUBLICATION_V1.md). A candidate is served for a chart only once it is released and MATCHES. It is not served when a related reading of the same palace and star applies, or may apply (Rule E). Nothing is released.
 - **Superseded process.** The earlier human-gate process ([STAR_KNOWLEDGE_V2](STAR_KNOWLEDGE_V2.md) §5–7) and its ledgers are kept as history and are no longer consulted.
 
 ## 5. Editorial examples
