@@ -370,7 +370,13 @@ The V1 specs annotate 22 SOURCE_CONFLICT disputes `coMatch: NEVER_BY_EXCLUSION`.
 
 ## 7. Isolation
 
-- No contextual module, profile or table is reachable from `server.js`, `app.js`, `pipeline.js`, `eligibility.js`, `publicAnalysis.js` or any file under `src/routes` (import-graph walk).
+> **Contextual publication V1 (2026-10-24).** [CONTEXTUAL_PUBLICATION_V1](../../tuvi/CONTEXTUAL_PUBLICATION_V1.md) adds one served path. `backend/src/knowledge/contextualRelease/contextualReleaseRuntime.js` (`POST /api/contextual-interpretations`) imports `contextualProfile.js` (the entry evaluator and the committed profile), `contextualLeaves.js`, `condition.js` and `plainSnapshot.js`. It serves only released, digest-verified candidates that MATCH. The resolver, the linter, the preview, the generator and the release evaluators stay unreachable from every served entry. The import-graph test now walks the served graph twice:
+> - skipping the runtime, no contextual module is reached;
+> - through it, exactly the four listed files are reached.
+>
+> The bullets below describe the resolver itself and hold except for that one path.
+
+- No contextual module, profile or table is reachable from `server.js`, `app.js`, `pipeline.js`, `eligibility.js`, `publicAnalysis.js` or any file under `src/routes` (import-graph walk), except through the contextual publication runtime above.
 - No other file under `backend/src` or `backend/scripts` names them, apart from `contextualReport.mjs`, `buildContextualProfile.mjs`, `contextualPreview.mjs` and `runTests.mjs` (text scan).
 - These three scripts use no fetch, http, net, child process, server (`listen`, `createServer`, express), `process.env` or model SDK. The preview's imports are pinned, and it writes no file.
 - The imports of the four modules are pinned, and none uses fetch, http, net, `process.env` or a file write.

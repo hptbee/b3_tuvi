@@ -13,6 +13,7 @@ import { LIBRARIES, PATHS, SUPPORTING_PATHS, serialize } from '../../backend/scr
 import { DIMENSIONS, aiReportPath, decisionFromReport } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
 import { PROVENANCE_NOTE_VI } from '../../backend/src/knowledge/stars/starContent.js';
 import { FIXTURE_PROFILE, aiReviewersText } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
+import { CONTEXTUAL_LIBRARY, CONTEXTUAL_PATHS } from '../../backend/scripts/buildContextualRelease.mjs';
 import { OUTPUT_DIRECTORY, buildBundle, runPrepare } from './prepare-ai-review.mjs';
 import { runRecord } from './record-ai-review.mjs';
 
@@ -242,4 +243,66 @@ test('record: refuses every invalid report and writes nothing', (t) => {
     for (const rel of [PATHS.aiLedger, SUPPORTING_PATHS.aiLedger]) for (const e of JSON.parse(readRepo(rel)).entries) assert.deepEqual(e.aiVerification, []);
     assert.equal(fs.existsSync(path.join(ROOT, 'docs/knowledge/releases/star-library-v2/ai-reviews')), false);
     assert.equal(LIBRARIES.starLibraryV2.paths.aiLedger, PATHS.aiLedger);
+});
+
+// ---------------------------------------------------------------- contextual publication V1 (--library contextual)
+
+/** A temporary copy with the contextual release inputs, the files their locators cite and the fixture profile. */
+function contextualScratch(t) {
+    const s = scratch(t);
+    for (const key of ['profile', 'editorial', 'aiLedger', 'artifact']) s.put(CONTEXTUAL_PATHS[key], readRepo(CONTEXTUAL_PATHS[key]));
+    for (const e of JSON.parse(readRepo(CONTEXTUAL_PATHS.profile)).entries) for (const l of e.locators) if (!s.exists(l.file)) s.put(l.file, readRepo(l.file));
+    return s;
+}
+
+test('contextual: prepare bundles the release unit, record appends one decision, the build releases it with the disclosure; nothing in the repository is written', (t) => {
+    const { tmp, read, exists } = contextualScratch(t);
+    const ID = 'CSI-v1-tu_vi-menh-01';
+    const before = tree(tmp);
+    assert.equal(runPrepare(['--library', 'contextual', '--star', ID], { root: tmp }), `${OUTPUT_DIRECTORY}/contextual/${ID}.json`);
+    assert.deepEqual(tree(tmp), before, 'nothing outside .b3/ai-review is written');
+    const bundle = JSON.parse(read(`${OUTPUT_DIRECTORY}/contextual/${ID}.json`));
+    const record = CONTEXTUAL_LIBRARY.readInputs(CONTEXTUAL_LIBRARY, tmp).derivation.packet.records.find((r) => r.starId === ID);
+    assert.equal(bundle.libraryId, 'contextual-stars-v2');
+    assert.equal(bundle.contentDigest, record.contentDigest);
+    assert.deepEqual(bundle.publicContent, record.publicContent);
+    assert.equal(bundle.releaseUnit.entry.entryId, ID);
+    assert.equal(Object.hasOwn(bundle.releaseUnit.entry, 'enabled'), false, 'the unit is the definition without the enabled default');
+    assert.equal(bundle.releaseUnit.editorial.candidateId, ID);
+    assert.ok(bundle.citations.length > 0 && bundle.citations.every((c) => c.lfLineSha256Matches === true && typeof c.text === 'string'), 'every cited line hashes as the locator records');
+    assert.ok(bundle.servingRules.length > 0);
+    assert.equal(bundle.reportPath, aiReportPath('contextual-stars-v2', ID, record.contentDigest));
+    assert.match(bundle.next, /--library contextual/);
+    assert.throws(() => buildBundle('contextual', 'tu_vi', { root: tmp }), /Unknown star/);
+    assert.throws(() => runPrepare(['--library', 'contextual', '--star', '../x'], { root: tmp }), /Invalid selection/);
+
+    const report = completed(bundle);
+    const file = writeReport(tmp, 'contextual-report.json', report);
+    assert.deepEqual(runRecord(['--library', 'contextual', file], { root: tmp, now: NOW }), { status: 'recorded', reportPath: bundle.reportPath, starId: ID });
+    const entry = JSON.parse(read(CONTEXTUAL_PATHS.aiLedger)).entries.find((e) => e.starId === ID);
+    assert.deepEqual(entry.aiVerification, [decisionFromReport(report, serialize(report), { libraryId: 'contextual-stars-v2' })]);
+    assert.deepEqual([entry.sourceAuthentication, entry.rights], [{ status: 'UNRESOLVED' }, { status: 'UNRESOLVED' }]);
+    // A main-star report is refused by the contextual library and the reverse.
+    assert.throws(() => runRecord(['--library', 'main', file], { root: tmp, now: NOW }), /libraryId is not star-library-v2/);
+
+    const script = path.join(ROOT, 'backend/scripts/buildContextualRelease.mjs');
+    const build = (...args) => spawnSync(process.execPath, [script, ...args], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
+    let out = build('--check');
+    assert.equal(out.status, 1, 'the artifact is stale after a recorded review');
+    assert.match(out.stderr, /contextual-release\.v1\.json is stale \(derivedFrom changed: .*the AI release ledger.*: run scripts\/buildContextualRelease\.mjs --write/);
+    out = build('--write');
+    assert.equal(out.status, 0, out.stderr);
+    assert.match(out.stdout, new RegExp(`${ID}\\s+RELEASED\\s+provenance=unverified`));
+    assert.match(out.stderr, new RegExp(`WARNING contextual-stars-v2\\.${ID} is RELEASED \\(public\\) on the AI approval of profile fixture-ai-reviewer`));
+    const artifact = JSON.parse(read(CONTEXTUAL_PATHS.artifact));
+    assert.deepEqual(artifact.candidates.filter((c) => c.publication === 'released').map((c) => c.candidateId), [ID]);
+    assert.deepEqual(artifact.candidates.find((c) => c.candidateId === ID).provenance, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI });
+    out = build('--check');
+    assert.equal(out.status, 0, out.stderr);
+    assert.match(out.stdout, /1 released, 160 withheld/);
+    assert(exists(bundle.reportPath));
+    // The repository's own contextual files were never written.
+    for (const e of JSON.parse(readRepo(CONTEXTUAL_PATHS.aiLedger)).entries) assert.deepEqual(e.aiVerification, []);
+    assert.equal(fs.existsSync(path.join(ROOT, CONTEXTUAL_LIBRARY.reviewsDir)), false);
+    assert.ok(JSON.parse(readRepo(CONTEXTUAL_PATHS.artifact)).candidates.every((c) => c.publication === 'withheld'));
 });

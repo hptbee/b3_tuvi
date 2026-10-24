@@ -143,6 +143,8 @@ jobs:
       - run: node scripts/calendarV4Compatibility.mjs --check
       # Star Knowledge V2 release artifact re-derived from the packet, review ledger and reviewers; ledger in sync.
       - run: node scripts/buildStarRelease.mjs --check
+      # Contextual publication V1: release artifact re-derived from the contextual profile, editorial, AI ledger and reviewers.
+      - run: node scripts/buildContextualRelease.mjs --check
 
   frontend:
     needs: scope

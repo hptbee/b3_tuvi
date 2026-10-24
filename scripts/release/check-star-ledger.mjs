@@ -23,6 +23,9 @@
 //     an AI decision (no orphan); a symlinked ai-reviews/ directory is refused.
 //   - every head file passes the evaluators' file validation (no duplicate key, duplicate entry or malformed entry), and
 //     no record carries an unauthorized status.
+//   Contextual publication V1 (docs/tuvi/CONTEXTUAL_PUBLICATION_V1.md): the contextual AI ledger
+//   (docs/knowledge/releases/contextual-stars-v2/) and its ai-reviews/ follow exactly the same V2 rules; its release
+//   units are derived from the head contextual profile and editorial, as backend/scripts/buildContextualRelease.mjs does.
 // CI fails closed without a trusted base; a local run without origin/main needs STAR_LEDGER_LOCAL_UNTRUSTED=1.
 // There is no signing: authenticity rests on the reviewed pull request (CODEOWNERS and the owner's branch ruleset).
 import fs from 'node:fs';
@@ -34,6 +37,7 @@ import {
     AI_REVIEWERS_PATH, PROFILE_KEYS, REASONS as AI_REASONS, aiLedgerPath, aiReviewsDir, decisionProblem, mainAiReleaseEvaluator, readAiReviewers,
     statusProblem, supportingAiReleaseEvaluator
 } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
+import { contextualAiReleaseEvaluator, deriveContextualPacket } from '../../backend/src/knowledge/contextualRelease/contextualReleasePolicy.js';
 
 export const LEDGER_PATH = 'docs/knowledge/releases/star-library-v2/review-ledger.json';
 export const REVIEWERS_PATH = 'docs/knowledge/releases/authorized-reviewers.json';
@@ -45,9 +49,13 @@ export const SUPPORTING_PACKET_PATH = 'docs/knowledge/research/supporting-stars-
 export { AI_REVIEWERS_PATH };
 export const AI_LEDGER_PATH = aiLedgerPath(mainAiReleaseEvaluator.libraryId);
 export const SUPPORTING_AI_LEDGER_PATH = aiLedgerPath(supportingAiReleaseEvaluator.libraryId);
+export const CONTEXTUAL_AI_LEDGER_PATH = aiLedgerPath(contextualAiReleaseEvaluator.libraryId);
+export const CONTEXTUAL_PROFILE_PATH = 'backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json';
+export const CONTEXTUAL_EDITORIAL_PATH = 'docs/knowledge/research/contextual-stars-v2/inputs/editorial-vi.json';
 export const AI_LIBRARIES = Object.freeze([
     Object.freeze({ evaluator: mainAiReleaseEvaluator, packetKey: 'packet', ledgerKey: 'aiLedger', ledgerPath: AI_LEDGER_PATH, reviewsDir: aiReviewsDir(mainAiReleaseEvaluator.libraryId) }),
-    Object.freeze({ evaluator: supportingAiReleaseEvaluator, packetKey: 'supportingPacket', ledgerKey: 'supportingAiLedger', ledgerPath: SUPPORTING_AI_LEDGER_PATH, reviewsDir: aiReviewsDir(supportingAiReleaseEvaluator.libraryId) })
+    Object.freeze({ evaluator: supportingAiReleaseEvaluator, packetKey: 'supportingPacket', ledgerKey: 'supportingAiLedger', ledgerPath: SUPPORTING_AI_LEDGER_PATH, reviewsDir: aiReviewsDir(supportingAiReleaseEvaluator.libraryId) }),
+    Object.freeze({ evaluator: contextualAiReleaseEvaluator, packetKey: 'contextualPacket', ledgerKey: 'contextualAiLedger', ledgerPath: CONTEXTUAL_AI_LEDGER_PATH, reviewsDir: aiReviewsDir(contextualAiReleaseEvaluator.libraryId) })
 ]);
 const STATUS_FIELDS = ['sourceAuthentication', 'rights'];
 
@@ -204,7 +212,10 @@ export function compareReports(baseReports = {}, headReports = {}) {
  * checked). V2: for each library whose AI ledger is given, the policy V2 evaluator's file reasons and any record with
  * an unauthorized status.
  */
-export function headFileProblems({ packet, ledger, reviewers, supportingLedger = null, supportingPacket = null, aiReviewers = null, aiLedger = null, supportingAiLedger = null, reports = {}, now } = {}) {
+export function headFileProblems({
+    packet, ledger, reviewers, supportingLedger = null, supportingPacket = null, aiReviewers = null, aiLedger = null, supportingAiLedger = null,
+    contextualPacket = null, contextualAiLedger = null, reports = {}, now
+} = {}) {
     const problems = [];
     for (const [text, read, label] of [[ledger, readLedger, LEDGER_PATH], [supportingLedger, supportingStarEvaluator.readLedger, SUPPORTING_LEDGER_PATH]]) {
         if (text === null || text === undefined) continue;
@@ -215,7 +226,7 @@ export function headFileProblems({ packet, ledger, reviewers, supportingLedger =
         const { fileReasons } = evaluateStarRelease({ packet, ledger, reviewers });
         for (const reason of fileReasons.filter((r) => r.startsWith('REVIEWERS_'))) problems.push(`${REVIEWERS_PATH}: ${reason}`);
     }
-    const texts = { packet, supportingPacket, aiLedger, supportingAiLedger };
+    const texts = { packet, supportingPacket, aiLedger, supportingAiLedger, contextualPacket, contextualAiLedger };
     for (const lib of AI_LIBRARIES) {
         if (texts[lib.ledgerKey] === null || texts[lib.ledgerKey] === undefined) continue;
         const evaluation = lib.evaluator.evaluate({ packet: texts[lib.packetKey] ?? null, aiLedger: texts[lib.ledgerKey], aiReviewers, reviewers, reports, now });
@@ -262,7 +273,8 @@ export function checkStarLedger({
     for (const p of baseReportPaths) if (!Object.hasOwn(headReports, p)) headReports[p] = null;
     const head = {
         packet: lf(read(PACKET_PATH)), ledger: lf(read(LEDGER_PATH)), reviewers: lf(read(REVIEWERS_PATH)), supportingLedger: lf(read(SUPPORTING_LEDGER_PATH)),
-        supportingPacket: lf(read(SUPPORTING_PACKET_PATH)), aiReviewers: lf(read(AI_REVIEWERS_PATH)), aiLedger: lf(read(AI_LEDGER_PATH)), supportingAiLedger: lf(read(SUPPORTING_AI_LEDGER_PATH))
+        supportingPacket: lf(read(SUPPORTING_PACKET_PATH)), aiReviewers: lf(read(AI_REVIEWERS_PATH)), aiLedger: lf(read(AI_LEDGER_PATH)), supportingAiLedger: lf(read(SUPPORTING_AI_LEDGER_PATH)),
+        contextualPacket: deriveContextualPacket(lf(read(CONTEXTUAL_PROFILE_PATH)), lf(read(CONTEXTUAL_EDITORIAL_PATH))).packetText, contextualAiLedger: lf(read(CONTEXTUAL_AI_LEDGER_PATH))
     };
     const reports = Object.fromEntries(Object.entries(headReports).filter(([, text]) => text !== null));
     const registries = headRegistries(head, now);

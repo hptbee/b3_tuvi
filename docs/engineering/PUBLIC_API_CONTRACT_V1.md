@@ -322,3 +322,30 @@ On each of these dates the lunar day shifts by one, and the month (and on 1965-0
 **Envelope.** Exact keys `schema`, `starId`, `displayName` (engine catalog), `scope` (`general`), `publication { state, audience: "public" }`. A released envelope adds exactly `content { sections, facts }`, `contentVersion: "supporting-stars-v1"` and the additive `provenance` of section 12. The merged frontend adapter `normalizeSupportingStarKnowledge` still rejects unknown envelope keys, so it must accept `provenance` before the first supporting star is released ([RELEASE_GOVERNANCE_V2.md](../tuvi/RELEASE_GOVERNANCE_V2.md), Codex handoff); nothing is released today, so no response changes. `sections`: in the fixed order `overview`, `favourable`, `unfavourable`, `conditions`, `disputes` (only when the record has disputes), `limitations`, each `{ key, titleVi, paragraphs }` with 1–8 plain-text paragraphs (each ≤ 4000 characters, ≤ 24000 in total, no `<>` or control characters). `facts`: `classification { value: cat_tinh|sat_tinh|trung_tinh|unclassified, groupVi|null, disputed }`, `aliases [string]` (0–8), `attributes` with only the keys the source records (`element { valuesVi, disputed }`, `dipper { value, disputed }`, `transformation { termVi, disputed }`), `themes [{ key, labelVi, polarity: favourable|unfavourable|neutral, conditional, disputed }]` (1–16).
 
 **Withheld fields.** As in section 12: no locator, path, record id, digest, review data, reviewer id, confidence, Han source text, draft text of a withheld star, birth data or legacy-meanings fallback. Shared headers, `no-store`, CORS and rate budget of section 1.
+
+## 14. Contextual interpretations (`POST /api/contextual-interpretations`)
+
+**Status:** mounted (Contextual publication V1). Full contract and policy: [CONTEXTUAL_PUBLICATION_V1.md](../tuvi/CONTEXTUAL_PUBLICATION_V1.md). Release follows [RELEASE_GOVERNANCE_V2.md](../tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/2`), library `contextual-stars-v2`, artifact `backend/src/knowledge/contextualRelease/contextual-release.v1.json` (schema `b3.contextual-release/1`). A candidate is served only once its exact unit digest has passed AI editorial verification and regression validation. Today none has, so every response is `none_released`.
+
+| Request | Response |
+| --- | --- |
+| `POST` with a valid birth input `{ name, day, month, year, hour, gender }` (the validator of `POST /api/charts/generate`) | 200 `{ schema: "b3.public-contextual/1", availability, interpretations }` |
+| Invalid birth input | 400 with the same body as `POST /api/charts/generate`; nothing is echoed |
+| `GET`, `PUT`, `DELETE`, any sub-path | 404 E2 `NOT_FOUND` (the `/api` convention) |
+| Query string, headers, extra body keys, a client-supplied chart | Ignored; the server casts the chart from the birth input |
+| Malformed JSON body | 400 E1 from the shared `/api` JSON parser |
+| Evaluation failure | 500 `{ error, code: "CONTEXTUAL_EVALUATION_FAILED" }` (safe log line, no input) |
+
+**Body.**
+- `availability` is `none_released` (nothing is released: `interpretations` is `[]` and no chart is cast) or `released`.
+- `interpretations` lists the released candidates that MATCH the chart and have no related candidate of the same palace and star that MATCHES or is UNRESOLVED (spec §4.3). They are ordered by function-palace order, then star id.
+- Each item has exactly these keys:
+  - `starId`: a catalog id;
+  - `palace`: a function-palace id;
+  - `polarity`: `favourable`, `unfavourable`, `mixed` or `neutral`;
+  - `paragraphs`: 1–8 plain-text strings, each ≤ 4096 characters, no `<>` or control characters;
+  - `conditionVi`: a string;
+  - `cautionVi`: a string or `null`;
+  - `provenance`: as in section 12.
+
+**Withheld fields.** No trace, reason code, candidate, entry or claim id, locator, source or edition id, attribution, conflict note, digest, reviewer, model, rights status, unreleased text or birth data appears in any response. The route shares the headers, `no-store`, CORS, JSON body limit and rate budget of section 1. Tests: `contextualRoutes.integration.test.mjs` (status matrix, headers, exact keys, leak scan of responses and logs, request-channel isolation) and `contextualRelease.test.mjs` (runtime, artifact, differential check against the internal resolver).

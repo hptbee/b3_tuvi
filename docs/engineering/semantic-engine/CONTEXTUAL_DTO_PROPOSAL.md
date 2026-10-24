@@ -1,5 +1,7 @@
 # Proposal: public-safe contextual interpretation DTO (not implemented)
 
+> **Successor (2026-10-24).** A narrower public shape is now implemented: [CONTEXTUAL_PUBLICATION_V1](../../tuvi/CONTEXTUAL_PUBLICATION_V1.md), `POST /api/contextual-interpretations`. It returns only released candidates that MATCH a server-cast chart, under release policy V2. It keeps this proposal's principles: no internals, a separate release gate, REPORT_BOTH conflicts never resolved in public, and an isolated serializer. It does not implement the `evaluation` / `knowledge.unresolvedFactors` layers, which remain this proposal's follow-up. The text below is kept as the original proposal.
+
 **Status:** PROPOSAL ONLY. No endpoint, route, serializer or response field is added, and nothing here changes [PUBLIC_API_CONTRACT_V1](../PUBLIC_API_CONTRACT_V1.md), `/api/stars` or `/analyze`. AI engineering draft (Worker C, model `claude-opus-5-5`), for review by the Lead, the owner and the release reviewers.
 
 **Purpose.** This proposal describes the shape a *future* public response could take when contextual star knowledge is released. It is built so that the internal resolver ([L_CONTEXTUAL_RESOLVER](L_CONTEXTUAL_RESOLVER.md)) can never leak through it. The resolver output is internal: it carries traces, entry ids, locator ids, reason codes and withheld candidates. This DTO carries none of them.

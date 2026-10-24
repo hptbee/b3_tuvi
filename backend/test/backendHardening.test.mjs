@@ -172,7 +172,7 @@ try {
     await test('no request channel can enable shadow / provisional / diagnostics / semantic output', quiet(async () => {
         const norm = o => JSON.stringify(o);
         const baseline = {};
-        for (const route of ['/api/interpretations/analyze', '/api/interpretations/ask', '/api/charts/generate']) {
+        for (const route of ['/api/interpretations/analyze', '/api/interpretations/ask', '/api/charts/generate', '/api/contextual-interpretations']) {
             const extra = route.endsWith('ask') ? { questionId: 'why_menh', topic: 'menh' } : {};
             baseline[route] = norm(await (await post(route, { ...BIRTH, ...extra })).json());
         }
@@ -221,7 +221,7 @@ try {
             ['/api/interpretations/ask', { ...BIRTH, questionId: 'why_menh', topic: 'menh' }],
             ['/api/interpretations/ask', { ...BIRTH, questionId: 'where_is_source', topic: 'menh' }],
             ['/api/interpretations/ask', { ...BIRTH, questionId: 'why_contradiction', topic: 'tai_bach' }],
-            ['/api/charts/generate', BIRTH], ['/api/combinations/match', BIRTH]
+            ['/api/charts/generate', BIRTH], ['/api/combinations/match', BIRTH], ['/api/contextual-interpretations', BIRTH]
         ];
         for (const [route, body] of cases) {
             const res = await post(route, body);
@@ -246,12 +246,27 @@ try {
         // Release policy V2 (knowledge/stars/aiReleasePolicy.js) imports only the pure text helper personalPredictionHits
         // for build-time regression validation. It is not loaded by the server: contextualResolver.test.mjs (static
         // reachability from server, app and routes) and aiReleasePolicy.test.mjs (runtime import trace) prove it.
-        const BUILD_ONLY = ['knowledge/stars/aiReleasePolicy.js'];
+        // Contextual publication V1 (docs/tuvi/CONTEXTUAL_PUBLICATION_V1.md): contextualReleasePolicy.js is build-time only
+        // (it names semantics/ only for the committed profile's candidate ids); contextualReleaseRuntime.js is the ONE
+        // served module that evaluates contextual entries, and its semantics imports are pinned below (never the
+        // resolver, the quality linter, the preview or any shadow, provisional or diagnostics module).
+        const BUILD_ONLY = ['knowledge/stars/aiReleasePolicy.js', 'knowledge/contextualRelease/contextualReleasePolicy.js'];
+        const SERVED_CONTEXTUAL = 'knowledge/contextualRelease/contextualReleaseRuntime.js';
+        const semanticsLines = (rel) => (readFileSync(path.join(srcRoot, rel), 'utf8').replace(/\r\n/g, '\n').match(/^[^\n]*\bsemantics\/[^\n]*$/gm) ?? [])
+            .filter((line) => /\bimport\b|\bexport\b|\bfrom\b|\brequire\(/.test(line));
+        assert.deepEqual(semanticsLines('knowledge/contextualRelease/contextualReleasePolicy.js'),
+            ["import committedProfile from '../semantics/profiles/b3-contextual-stars.v2.json' with { type: 'json' };"], 'contextualReleasePolicy.js reads only the committed profile from semantics');
+        assert.deepEqual(semanticsLines(SERVED_CONTEXTUAL), [
+            "import { evaluateSemanticCondition } from '../semantics/condition.js';",
+            "import { CANDIDATE_CORE, DEFAULT_CONTEXTUAL_PROFILE, evaluateContextualEntry } from '../semantics/contextualProfile.js';",
+            "import { chartContextOf } from '../semantics/contextualLeaves.js';",
+            "import { isPlainRecord, snapshotData } from '../semantics/plainSnapshot.js';"
+        ], 'the contextual runtime imports exactly the entry evaluator, its leaves, the condition engine and the snapshot helper');
         // Import-scoped exemption: its only statement naming semantics/ is the single personalPredictionHits import.
         const policyText = readFileSync(path.join(srcRoot, 'knowledge/stars/aiReleasePolicy.js'), 'utf8').replace(/\r\n/g, '\n');
         assert.deepEqual((policyText.match(/^[^\n]*\bsemantics\/[^\n]*$/gm) ?? []).filter((line) => /\bimport\b|\bexport\b|\bfrom\b|\brequire\(/.test(line)),
             ["import { personalPredictionHits } from '../semantics/contextualQuality.js';"], 'aiReleasePolicy.js imports exactly personalPredictionHits from semantics');
-        assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !BUILD_ONLY.includes(f)), [], 'semantic-engine modules are not wired into any served path');
+        assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !BUILD_ONLY.includes(f) && f !== SERVED_CONTEXTUAL), [], 'semantic-engine modules are not wired into any served path');
         const rel = f => path.relative(srcRoot, f).replaceAll('\\', '/');
         const envReaders = files.filter(f => /process\.env/.test(readFileSync(f, 'utf8'))).map(rel).sort();
         assert.deepEqual(envReaders, ['db/sqlite.js', 'http/numerologyRateLimit.js', 'http/publicRateConfig.js', 'knowledge/projection/buildProjection.js'],

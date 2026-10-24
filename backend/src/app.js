@@ -6,15 +6,16 @@ import combinationRoutes from './routes/combinationRoutes.js';
 import interpretationRoutes from './routes/interpretationRoutes.js';
 import numerologyRoutes, { numerologyNoStore, numerologyErrorHandler } from './routes/numerologyRoutes.js';
 import { createStarRoutes, createSupportingStarRoutes } from './routes/starRoutes.js';
+import { createContextualRoutes } from './routes/contextualRoutes.js';
 import { requestLogLine } from './http/requestLog.js';
 import { createNumerologyRateLimit } from './http/numerologyRateLimit.js';
 import { publicRateConfig } from './http/publicRateConfig.js';
 import { apiErrorHandler } from './http/apiErrors.js';
 import { securityHeaders, notFoundHandler } from './http/hardening.js';
 
-// starRelease / supportingStarRelease: test seams for isolated release runtimes (server.js never passes them; the
-// defaults serve the committed artifacts).
-export function createApp({ publicRateLimit = {}, starRelease, supportingStarRelease } = {}) {
+// starRelease / supportingStarRelease / contextualRelease: test seams for isolated release runtimes (server.js never
+// passes them; the defaults serve the committed artifacts).
+export function createApp({ publicRateLimit = {}, starRelease, supportingStarRelease, contextualRelease } = {}) {
     const app = express();
     app.disable('x-powered-by');
     // First: every response (rate-limit 429, parser errors, 404s) carries the same headers.
@@ -52,6 +53,8 @@ export function createApp({ publicRateLimit = {}, starRelease, supportingStarRel
     app.use('/api/stars', createStarRoutes(starRelease));
     // Supporting Star Knowledge V1: same gates and route rules, its own cohort and artifact.
     app.use('/api/supporting-stars', createSupportingStarRoutes(supportingStarRelease));
+    // Contextual publication V1: released contextual candidates that MATCH a server-cast chart (release policy V2).
+    app.use('/api/contextual-interpretations', createContextualRoutes(contextualRelease));
     app.use('/api/interpretations', interpretationRoutes);
     app.use('/api/numerology', numerologyRoutes);
     app.get('/api/health', (req, res) => res.json({

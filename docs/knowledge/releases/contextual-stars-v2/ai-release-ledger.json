@@ -1,0 +1,2261 @@
+{
+  "schema": "b3.ai-release-ledger/1",
+  "libraryId": "contextual-stars-v2",
+  "policy": "Release policy V2 (b3-release-policy/2, docs/tuvi/RELEASE_GOVERNANCE_V2.md) applied to contextual release units (docs/tuvi/CONTEXTUAL_PUBLICATION_V1.md). One entry per candidate; starId holds the candidate id. Identity fields are kept in sync with the derived release units by backend/scripts/buildContextualRelease.mjs --sync-ledger (which never touches a decision or a status): contentDigest is the unit digest, sourceRevision the entry sha256 and editorialVersion the editorial sha256. aiVerification is an append-only list of AI editorial decisions, each bound to the contentDigest it reviewed and to its committed report under ai-reviews/, appended only by scripts/release/record-ai-review.mjs --library contextual from a report produced in a separate review session by a profile registered in ../ai-reviewers.json (an AI review is never a human approval). sourceAuthentication and rights start UNRESOLVED and change only with a basis recorded by the bootstrap owner or an authorized human product owner, never by an AI. Rights stay internal.",
+  "entries": [
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-01",
+      "starId": "CSI-v1-tu_vi-menh-01",
+      "contentDigest": "415bb6de726fedb8a06399654ee2cbf4139a60924efacace235709c7b08205f1",
+      "sourceRevision": "917aec99bf207fd74fe300032063cb45b5ef686dbc3717a30cf80927fa6cd400",
+      "editorialVersion": "b92a59c4c0cd1baa5312bdb415f5de38241ba85b2e839eb6a77b2161f49cecef",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-02",
+      "starId": "CSI-v1-tu_vi-menh-02",
+      "contentDigest": "b2d6f8e9c8e55fc7f9d674be9f91b882a1f2fbbedb1ec4a6b8f2bab419c24f82",
+      "sourceRevision": "de50f2d090e3ff30816723f6e1009968727ef8c1a412e8b453a5f983a0d74ed0",
+      "editorialVersion": "52f9a9dc731376dfc081c614f77ac05b36aa26e6d5d9a4eae2d9dc0c1bd3dea7",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-03",
+      "starId": "CSI-v1-tu_vi-menh-03",
+      "contentDigest": "f0da3d98385211dc6ec6b2f8b95e48335c3cb2d5bf2cfeb48d9edff24b9273d4",
+      "sourceRevision": "c4e3f2d716edaf2109e7e5ced94fa84ff3ef26e59d4c41d0b877d77c5cc2068a",
+      "editorialVersion": "3fac168b12319bb2d13a42049e0e1c0076da9b8efe6c2b5da9924fd9499e38ff",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-04",
+      "starId": "CSI-v1-tu_vi-menh-04",
+      "contentDigest": "95ccee2513e9ee695c72e014131dbb2897410400135c942a855db143d1423a7d",
+      "sourceRevision": "3aec4eec18c21edbe25b8342e58cff64ec5d52b9e1e8f019fd134221167b8d4b",
+      "editorialVersion": "83fec8ac100614d524a0068e861949362f085b05205a5b806e847464770083c6",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-05",
+      "starId": "CSI-v1-tu_vi-menh-05",
+      "contentDigest": "511d87e0b5dc015654da1f84e83972b8f66695c73b4d1a02ba7f9ab240a5eb84",
+      "sourceRevision": "c78868ef04ff1daa0a993ee148936050cf11f1ebba3317fa79c73c6184fcafc6",
+      "editorialVersion": "b7360bfe9e414b43b8c942284b2c872c9de7e261ba5605fa1f98594f6eedbe9a",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-06",
+      "starId": "CSI-v1-tu_vi-menh-06",
+      "contentDigest": "14f9923147d250038afd63b43bd16961f23f75214b0698f0584d99e7a67387fd",
+      "sourceRevision": "0b53793df50fc044e853c7abb02980f41f282473fce360df36ff460af97946c1",
+      "editorialVersion": "f40901b5a56b53b03a1bc04ab2585e7a73cc09b14bb395782f63e4eba9c3bd5e",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-07",
+      "starId": "CSI-v1-tu_vi-menh-07",
+      "contentDigest": "dcc9ec3821f35e2cf20ed0b4e92011d0530b32ef63caaf8fa87aed2f4f84d2ef",
+      "sourceRevision": "c48371186d05bc8bba9d2b1b5e8785f9ab7fd4abd9c34162cbb9ed88e62c089f",
+      "editorialVersion": "34e53b2918395f7187cd70a25bf637c6520cdbeff2587feb683158908e67ba2c",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-08",
+      "starId": "CSI-v1-tu_vi-menh-08",
+      "contentDigest": "3ff9d7751bb34deeccadc13bd8afcfc87b2de8bed2a75b79bb1790bfa32abd8c",
+      "sourceRevision": "c6953ec6d44d7b3f8f5daf04e5f6238750aae970770e37a7d3f4756728a20dd0",
+      "editorialVersion": "9416dad0ea3a4cd14ac0795d630b5cc033f3aa593b4700baccb0276aea22de02",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-09",
+      "starId": "CSI-v1-tu_vi-menh-09",
+      "contentDigest": "8b4e7c15376b28486517272edfac5f5f15474b28e927f9c2a2811fa5118a3cca",
+      "sourceRevision": "04015754fc2f0b3e5f34ba413da63c8298364f7f5f1dc39348c651e0c943bde5",
+      "editorialVersion": "5ad165eebf5c10874c91c09bc8cfee76efe1961b6affb756f89580ff5bed53be",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-10",
+      "starId": "CSI-v1-tu_vi-menh-10",
+      "contentDigest": "c225aa1801566d622b05dce25c9edd1e19b73d638887ea3778bc28cbe6d98e85",
+      "sourceRevision": "ba02693526d355d32bef9fff656c89ba530463a8c01571fb3596e5389ca202e6",
+      "editorialVersion": "b7b0805c163a1c389768bb6a29c075db0d685a20564a7ad957cd4786d42f0e14",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-11",
+      "starId": "CSI-v1-tu_vi-menh-11",
+      "contentDigest": "73de99620a59d4a0366db00271436952454e21df1ed280b6c8432060b1f970f6",
+      "sourceRevision": "3cfe7f548b3e13016ad9de268c47b9b50961016333875c1d2bd69d7b6c2cf8b4",
+      "editorialVersion": "5b51876e7f7641e74afd059284e6032293f9aa4bf5931f6f6f45b60310d180be",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-16",
+      "starId": "CSI-v1-tu_vi-menh-16",
+      "contentDigest": "5372a2b58ca5f0906da3471e3981725b8ec9eec93b29dfe331b5e5fac7db726d",
+      "sourceRevision": "5b1a6672fabe958a32d8f1064236d3428ab242219d299bcb4794234f32ea499f",
+      "editorialVersion": "23ad06295a6fe6a5638d1060f384ec93f12b99d5e3037de5c4daa93c78f9effc",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-18",
+      "starId": "CSI-v1-tu_vi-menh-18",
+      "contentDigest": "8e56801d91c23249c5858a3910940b12c8f2ab8f42fbbacd8e801b763d44c9ac",
+      "sourceRevision": "cb0dfc4bfdaa9dbdfcd648214c9e7c0c461788aacf25fcf891eea653574209c0",
+      "editorialVersion": "9edd0dcdfc461378b1c3f2318b235d5ee6040891737befea9bf99a6e60dd1ff3",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-19",
+      "starId": "CSI-v1-tu_vi-menh-19",
+      "contentDigest": "681249ed04e7f5a1b048633a539347f1e59141ac26a6ece3f73bbd547fc64b28",
+      "sourceRevision": "ada873f73ea38f9c4437b4f012e7314424d552eb0e7c06fd67a4982b41505935",
+      "editorialVersion": "a49670286e8b5c0e7900b09c5f5c50a5cb05c90e285de5d326947cf28e255c0d",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-20",
+      "starId": "CSI-v1-tu_vi-menh-20",
+      "contentDigest": "4eb3f354a4bfb5fcefe7fd279d68b491155761810c6941cfecf592d3a8701fa7",
+      "sourceRevision": "5861879f0519c97a29ae388d32f6ee1b4e74420099c70bb3a5026559050df99e",
+      "editorialVersion": "0ab1d91d510030aa88fc8d67f3a397c8200a134f95d3ed716005362da596f31a",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-21",
+      "starId": "CSI-v1-tu_vi-menh-21",
+      "contentDigest": "c07adfc85d5e1fc8692c4fdea28800299e852a406a19affb13c998d57cdb1e55",
+      "sourceRevision": "25108ca09b6352de2995fe834dd450965a311f2e157748a0f876f58d709bc8fe",
+      "editorialVersion": "f091101a5ab0c9e3bde2dfc17c67967bfdace2cf410db740d9177e225aaabea8",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-22",
+      "starId": "CSI-v1-tu_vi-menh-22",
+      "contentDigest": "7e6370571bdd76f4c20fc9b0e4c718053783bcb8ef7db067bc2cd718c0855906",
+      "sourceRevision": "7b0df60c5f92e2b356f5a573534df2dc4e5170900959d53d35068b909e4f66d9",
+      "editorialVersion": "c3d54c5f9530725575fb0eca69de2054fa68eb88aa14bf48c26bf8d7e5d7065d",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-23",
+      "starId": "CSI-v1-tu_vi-menh-23",
+      "contentDigest": "9462f6367c937f3cac23f55d7a9bef226a3f54e42ad6010edd84279229c3bea4",
+      "sourceRevision": "a98941a3996cbff7878c3ef160ff7e139153d5b265331c8aba2b1794b34e8741",
+      "editorialVersion": "70880bedc10e770f5c0d3725e62721738bb084e738eec1afd584f21dd40d1bb9",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-24",
+      "starId": "CSI-v1-tu_vi-menh-24",
+      "contentDigest": "fbb6aaaa773095a991abc9acf4e94b49aa38595760332524c29b2393734109aa",
+      "sourceRevision": "35a3e2391e4dc62a41377100420c66e983fc78a6e227e0d97ff1fccef2f80ebb",
+      "editorialVersion": "13221e93563eb02b7f100406053cac3394047153b3df0f288a4d6c7491ee008d",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-25",
+      "starId": "CSI-v1-tu_vi-menh-25",
+      "contentDigest": "c25942bf413a8e8376e5503677ff39354d59bc0fbf024b8762b6a6a192a94164",
+      "sourceRevision": "584439ee28471f95a3cbaa91750558052f15d7809767a5ef85c00bb6dd4dd814",
+      "editorialVersion": "61c5d7c92ecf29e4289e181df660e3aaec67a88a431849fd8554e0900b5c04a9",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-tu_vi-menh-01",
+      "starId": "CSI-v2-tu_vi-menh-01",
+      "contentDigest": "6666a3e4f0e9d830c10935389b2abc85e26097a35b749996ecbed77d003a9ef9",
+      "sourceRevision": "ed7899d3f84cee524a9c87b56534797f0b041981e35ada36775a8c41790d0697",
+      "editorialVersion": "e935c344c8ab4f442754ae6f2c0ed0a4ee510ce579a1fbeae4a183593566c62c",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-huynh_de-02",
+      "starId": "CSI-v1-tu_vi-huynh_de-02",
+      "contentDigest": "c189830c30d857171a922a25c3c62a6485f46432638dcf275147c6677c4f7153",
+      "sourceRevision": "932389848a162c270fad7cd306d995dd536b41433338799fbe48d4e1a13a7a36",
+      "editorialVersion": "74d50e91ec4cda8e1c6da6720e3a840b9ddb25b485372cfb28aee684d519685b",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-huynh_de-03",
+      "starId": "CSI-v1-tu_vi-huynh_de-03",
+      "contentDigest": "fd20ea74f90299f23713dfda387f2134de8a8e8d0245adc3cb67aa2f23368ee3",
+      "sourceRevision": "c59bbb298728c74e0e1e1884a9a6970db43e450d5611921844d834e69559ffa8",
+      "editorialVersion": "282e6664d8c87200ff6c29ee5d32af261f0f048b899ab4e78e5e34d0eefe63c8",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-huynh_de-04",
+      "starId": "CSI-v1-tu_vi-huynh_de-04",
+      "contentDigest": "f0eae540e281f9e6a99f6ea0aa2281a14a9afb9d63e71de8632c23eb7ec6a04b",
+      "sourceRevision": "ad24add2ee7017132e76034762687ee0674a9d41f9d8de1832706bf4262ab5f0",
+      "editorialVersion": "021138ce09409192cd71b58f66ae9dc81670a2a2286b74015ed4df4238959834",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-huynh_de-05",
+      "starId": "CSI-v1-tu_vi-huynh_de-05",
+      "contentDigest": "0c0dcded1153beed3bfb2657ae1f9f77a571de0d76dd1f09dce049c235e130bd",
+      "sourceRevision": "9fc2bda3614a46132ea1bd787c6af3bb27b29c1813064052815a10938a4bc682",
+      "editorialVersion": "f5d821cb44b07c4d833bc916b9baa4a47d2aed1b63356c66d337f7bfc56451cb",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-huynh_de-07",
+      "starId": "CSI-v1-tu_vi-huynh_de-07",
+      "contentDigest": "cb9d7d0311f6bf7857f70f2e7f03c98df52609032cb1371c6b57c96f2bd00a59",
+      "sourceRevision": "86d6bc96402320c5d1179809a086c45c81fca95f9eccc1e2f404a363ec0b2a16",
+      "editorialVersion": "6219c5f67bc52f6801187f0390210a1e3ef4caec77d1c5a7dd7556a932b009a5",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phu_the-01",
+      "starId": "CSI-v1-tu_vi-phu_the-01",
+      "contentDigest": "1528afe6b00d41be80d72089d9d7651f5f5ff8a4d75200b1d1589ab05a3c83d4",
+      "sourceRevision": "b54fe8f209573169e7f03e6ad0e1773333e4cd25e2022c77e9f5e09fc9315341",
+      "editorialVersion": "4bc9eb02d48fd67cd10a7e10303df77e5f19e43bdedee4382344b932aaef4df7",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phu_the-02",
+      "starId": "CSI-v1-tu_vi-phu_the-02",
+      "contentDigest": "63a44b54ed120bc1ee311fd08b5d894d77a268f21ad8c1bfc0f40488e2c8d3e2",
+      "sourceRevision": "6f031a9d972061d5c9d927cd66fd0fc38eb2398c5456b2dd842c8cb329b903a2",
+      "editorialVersion": "e3311fdddeef31bed7b8842174eea171343fc92bfedc8a295daac4fdaa8985ef",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phu_the-04",
+      "starId": "CSI-v1-tu_vi-phu_the-04",
+      "contentDigest": "45c1e6a945221445c53bc6f9bce469fe3d2274ca3484993358a2f87931f027c1",
+      "sourceRevision": "3cf9336eaac12e6913d8b53e9c3feb72143c001a2ca3f225e1c9ce023976690c",
+      "editorialVersion": "6bc570559ba43a8ac68bf33c56ab258f920ced787d5a8d133a66b78dfd1abdd1",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phu_the-05",
+      "starId": "CSI-v1-tu_vi-phu_the-05",
+      "contentDigest": "fc727dd40cd9bfad885abc135a5c7766bc81aac28ba2b8b2d514154250d99b02",
+      "sourceRevision": "e0885b689089dd64ecd462b9174364fd7924d53d7cf77e913cf50bc7e406d6c2",
+      "editorialVersion": "2eda7370d7206d3ea39bc01e925ddb5c289adc91c1065af0db11758d6d80e55b",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phu_the-06",
+      "starId": "CSI-v1-tu_vi-phu_the-06",
+      "contentDigest": "d89df0653cd7f92797754debe22952173dd4b01d889fa5e7f7374edf241ea714",
+      "sourceRevision": "630a2c0e95b3536b6dc55d49231f23e53c6b08df8d350f36da8a198de256b2f4",
+      "editorialVersion": "e9df2e5d476576da69252db7ada53fb546886260a21f94ab70c5e69698f0536d",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phu_the-08",
+      "starId": "CSI-v1-tu_vi-phu_the-08",
+      "contentDigest": "5e965c24abae9b07682db0405c6b5ef161a5c1b8c8a9ee3d18c42128f7964f9c",
+      "sourceRevision": "fe820e946c0e63ec5671c8895894ae1b06e2ee4d854c89515eadda8e5743d6fc",
+      "editorialVersion": "48fcb2a96f087a0f0daae30699e183272cfcaaa001c368aea1a2c5e9e11f7376",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-tai_bach-01",
+      "starId": "CSI-v1-tu_vi-tai_bach-01",
+      "contentDigest": "7411567a726bd74f6c3f2ffc0b7a1bef34beed1765295535de5490acfa03c86f",
+      "sourceRevision": "cb0dc1141e7eb2525e5cdb3deaef3880dd226f1ed99e14881b51ca37470bc1d5",
+      "editorialVersion": "64c134a584464479b125ef3fb106c625610d0e87978fc5983bb1468fbc620a5d",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-tai_bach-02",
+      "starId": "CSI-v1-tu_vi-tai_bach-02",
+      "contentDigest": "11b386acccd83971ddda4a70ba00b8faa280c85d3b130dabda9c8cde684025f3",
+      "sourceRevision": "741460baef1f621079e2b9c97908caf904170d69dae62f08041f3b10a56798be",
+      "editorialVersion": "6022c9288a595f96e2c319fd697156f8dce2277c2d786feba7896ba4bf66ad6b",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-tai_bach-03",
+      "starId": "CSI-v1-tu_vi-tai_bach-03",
+      "contentDigest": "128a631b674e4c84fd0dba44d3ca181168f1e602919b87238e9e72812cb064cb",
+      "sourceRevision": "5b1168d6d91f04d2b754db6ed0b5ece0c5e45a5bba23e8caaa1261428816644f",
+      "editorialVersion": "14d41fe4df461f4d9600f49db6bcb0e042c6b99d4666a7071e5fbe5dea8cc94e",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-tai_bach-04",
+      "starId": "CSI-v1-tu_vi-tai_bach-04",
+      "contentDigest": "b8732bd1ec31091e07d72c2edebe89d4555d1a50ae15ebe4a17c477e2f99034d",
+      "sourceRevision": "862afd3bb039ee5ead62cb21347770623505a189e51fe8c3ce080ec1f7866650",
+      "editorialVersion": "c0ca01c9e6373ba7a24449cd03a039f72cd22f7e3b4278d9c5892a1aa1144483",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-tai_bach-05",
+      "starId": "CSI-v1-tu_vi-tai_bach-05",
+      "contentDigest": "5e976a6a9c34ff12885fa192ba1689b8a176819ec0eb4c90ef354645375b097b",
+      "sourceRevision": "42001f87dcd31c1f58f401693e53f60107df73cca46bcf6cac9617d665b55bff",
+      "editorialVersion": "40cbbb4fe5f00e8db8a59db3e31b29102af3078ff4221f5b0d2bcb6664f04cc5",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-thien_di-01",
+      "starId": "CSI-v1-tu_vi-thien_di-01",
+      "contentDigest": "ac7fc28b22072586ff4f3bd8b5eb2f921afaa6c7e08f7b2600345daa41f5e416",
+      "sourceRevision": "9df323124e92320093f3aff7c1355f9e888d93d4e571754594f73e7544f4f90c",
+      "editorialVersion": "59eefdae99a7d7114d0df7b432b7d47fb5d95bd683bff5ffdd37cec93066c242",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-thien_di-02",
+      "starId": "CSI-v1-tu_vi-thien_di-02",
+      "contentDigest": "83e5df65f672f28577c196000a94653c78a4179edcabeb3dba1f8aecfb69a98a",
+      "sourceRevision": "1101a1fcf850a84cb5d360ebe857c2aaa623f10f5e745144613989e1374ca6f5",
+      "editorialVersion": "d0a87b9f6a3b4b62828ef0b003571103ad87bea03363807b033800f5c0f28903",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-thien_di-03",
+      "starId": "CSI-v1-tu_vi-thien_di-03",
+      "contentDigest": "c066fa6cc226d41d99a7b59e704629803b569b2af026cc377d5d55835e5993ea",
+      "sourceRevision": "21644c845acf98055b1dd39906e34f62600f5d34a22d396c6801d496b4d72a6e",
+      "editorialVersion": "f43332932b21de5a8ed3507c81926583d6e4b5bbbd2a5d3ce1c2acfe3dc29c55",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-thien_di-05",
+      "starId": "CSI-v1-tu_vi-thien_di-05",
+      "contentDigest": "4baffe5c3b8c15fc0c7f9be3139d4a842a7e7c93d1de2c5f3907896af5e136b3",
+      "sourceRevision": "4dd52b340d199d8630c1625df51de4bbe6531ddd74782f928e133f918497d2fc",
+      "editorialVersion": "aa6ccafbb6ef9ac2c1d37741955e567f48a3416a22a0f70a6680a24dcbd59b19",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-thien_di-06",
+      "starId": "CSI-v1-tu_vi-thien_di-06",
+      "contentDigest": "2ea709cffed55c8f7e0b1ec800af3110739f40bb626b1542738e17b9f257ff25",
+      "sourceRevision": "52da166bc8fc7d98ab2b4fe78e0924fa880f6ed37e1234d45660c180d6721a99",
+      "editorialVersion": "f9c0dc813271c2621a5fea11afe772c08e67fbde9daee237d94c6c1dd06a74f0",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-thien_di-07",
+      "starId": "CSI-v1-tu_vi-thien_di-07",
+      "contentDigest": "01684ef36207e436b3201654c02f0eaa22fca8afd185274b4e59e3a733b965b8",
+      "sourceRevision": "1651d4eaf64ff316e73c1b16e4a3fb2c486483d84d04808149f3b94ed6ada7d9",
+      "editorialVersion": "e9fb40de2690ff05088597adc95dc8d05a130fdbaa6b7cdba1af6ef771d7ee30",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-no_boc-01",
+      "starId": "CSI-v1-tu_vi-no_boc-01",
+      "contentDigest": "11e68c5b07c972cfbc70685254af608e2f07db6c24b4e31aa684614f91f9d6a6",
+      "sourceRevision": "d1adad4891c4eab5cf2fe2fac15d1edc7f12e9dac55476ee264194e6903e4818",
+      "editorialVersion": "40c9452c606d129c83b0a430992b0638091c3e85ce45579ccaad8be4334304c9",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-no_boc-03",
+      "starId": "CSI-v1-tu_vi-no_boc-03",
+      "contentDigest": "b5ef39ea93694d1637242a42330d12c40732537fba9867a873abb1991a175b63",
+      "sourceRevision": "04ee6a39c6100b8ace4b02aad72ea05344312b8a760becfaf14417a342702820",
+      "editorialVersion": "990ad60cfc3ba960d2742477d6a474693f2c9613fa428b31a7394df059274a92",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-no_boc-05",
+      "starId": "CSI-v1-tu_vi-no_boc-05",
+      "contentDigest": "1dc5685aa02fdb9f08438fc90a6b7bb9d4e3339b25c8f6da6488ed52f439a242",
+      "sourceRevision": "d36fd946e492a0b94facc6de80828566f600ae7daf68094bc8274e65c5957773",
+      "editorialVersion": "158105e9f6233ab5c9a7b17e57f8892520246f89e1b6442ca8db3ba0ad49701b",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-no_boc-07",
+      "starId": "CSI-v1-tu_vi-no_boc-07",
+      "contentDigest": "a8ec1d374017e6ee11417428256a7f5596dad37c065b03707a587b6e75e580f9",
+      "sourceRevision": "d9d07a096a15a9310476f72d7aa4442533cf459ba2b9a83f68508b449f9fe0df",
+      "editorialVersion": "b8b855b2e88999ef2c24fb888fe60965310ec66dc67781b0cdb8009b21302e70",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-no_boc-08",
+      "starId": "CSI-v1-tu_vi-no_boc-08",
+      "contentDigest": "cdc2001c0b0e8b5a29215c7aa11362e1fd27b2fc04625d007091745b6962d670",
+      "sourceRevision": "2724de31a773c08240372fbd17e0c188a9b248272f9c44b99e0cdc715363dea5",
+      "editorialVersion": "7e384f37c11206d74e73439018b2a478093bf08f5a4bd98ebf786e1e11c4f73f",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-quan_loc-02",
+      "starId": "CSI-v1-tu_vi-quan_loc-02",
+      "contentDigest": "1fd5d178ffb2cf01ace17b8a47375d68a52f5bb138bf0236cf4eafc1973e76f8",
+      "sourceRevision": "f0f46085e03f7a5776d0e8979eed10ced5481a3ef70326aa8f564951a3e25f4d",
+      "editorialVersion": "517e6c88d1c229269546368091854a41f3d22f40ec7541fb3eac22915d27e367",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-quan_loc-03",
+      "starId": "CSI-v1-tu_vi-quan_loc-03",
+      "contentDigest": "1d8e1f4fec01d0351b00d620106027658aad1a87bb937bf5dc3099608c28d14c",
+      "sourceRevision": "35812c6b667c6bfa508953f8e10c3df1f2053a9d69ff041309beae08c463d4c3",
+      "editorialVersion": "41bc154ae9edc25b9ba3c9a7458297605bf245fb2e9612e2b2373cf2c93f2586",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-quan_loc-06",
+      "starId": "CSI-v1-tu_vi-quan_loc-06",
+      "contentDigest": "f9faa90dd034f57299513e16dec0f03c6bf7f3c04eefd29173f7aa818899e8a8",
+      "sourceRevision": "c80bd3f7f5961d496650d8a0c529cdb757049b39bff88366ac1841ffc6dd7ddd",
+      "editorialVersion": "9af0622d13ee4410816db1d74cfb37842900af1903dcd8282301382872a98307",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-quan_loc-07",
+      "starId": "CSI-v1-tu_vi-quan_loc-07",
+      "contentDigest": "3854f06fe297259e22204550c925cec016092d8fa89f1f9f5f01da2a9bdd5da4",
+      "sourceRevision": "265584ea1b6fcafc7417f5c1a595f6fe45594c49b97af17eb83bf76ed8d107d7",
+      "editorialVersion": "a4987c44d662e80de5287ba3438be56db485f74775d6b5772a54ee8cd794ab99",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-dien_trach-01",
+      "starId": "CSI-v1-tu_vi-dien_trach-01",
+      "contentDigest": "5158c080d32863adf5ca7ec9f04b88c6473644f07b52ee5691942436dda5c610",
+      "sourceRevision": "83cd229778fd2e32f0780cf86ae27d2880ae13d2712fbfb46681cc6211d0800a",
+      "editorialVersion": "9f2cea54d54a8b45305ad55fa4dc7931cae2937215781cb2e6fbc5e458a95c9e",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-dien_trach-02",
+      "starId": "CSI-v1-tu_vi-dien_trach-02",
+      "contentDigest": "b90b838e3a3666c86fd4a503ce52c8fa33a4aae0bfb9fa845b86f3441cc4daa5",
+      "sourceRevision": "d27ae34343280547a1eb6f487c6cc99dd27be5639d3b9b2ce7fdbc089764bdf2",
+      "editorialVersion": "09298b0e5cba1f15b04ba3caa39b090a5064e75c19bc5b5e0e04655a526d3d2d",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-dien_trach-03",
+      "starId": "CSI-v1-tu_vi-dien_trach-03",
+      "contentDigest": "5eaec7249086ea44ddbaf32a1df24fbcbf41625f4c6032a810bf0d7a0dea8243",
+      "sourceRevision": "6670590dc7983f4bb390129a489e166f5ffb22dfdc62922502dfa0bbd19dd28b",
+      "editorialVersion": "fe4f483d87cc892a900e5e23dc217aa851788263584eefeceb0acabdaebe7bef",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-dien_trach-04",
+      "starId": "CSI-v1-tu_vi-dien_trach-04",
+      "contentDigest": "5e2cba5ebac1a8710ffb3a2f63d2e8fcac2e3dc75e490dc5463dbe1535108753",
+      "sourceRevision": "a34acafb4bae545176c7854df5dd41dcfa52308e4243f3af3982c3b81adf72e9",
+      "editorialVersion": "8d2db88553f31676a2e222268ab71e9133136b70efbedc3a10f7478d8bcfce2d",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-dien_trach-05",
+      "starId": "CSI-v1-tu_vi-dien_trach-05",
+      "contentDigest": "52d419bf5e999a5c9b2823c3a63a79e9329f2320a000f64a923f5e1c2e1fc49a",
+      "sourceRevision": "3ba46a6af5a908567e5c74974ce79e1db8a4917477e3e5991f5e5f09b045d22b",
+      "editorialVersion": "34cf8268b44cc4e9587984710c70c2f6332a6be3b48a3a8ae39fb438c3a61109",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-01",
+      "starId": "CSI-v1-tu_vi-phuc_duc-01",
+      "contentDigest": "d2143b734af8530e9818e0d57a63b46a7d9023ffa0a604dd96f96701173856b6",
+      "sourceRevision": "10512e69dfbc67e7c5cb7be8bed969493b690d922f66dc303bad53e76e4fddf0",
+      "editorialVersion": "d021f7208c2486fb4ed9f9d296535ea7d0823c475faa22cc1a1aeb6baba11f2d",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-02",
+      "starId": "CSI-v1-tu_vi-phuc_duc-02",
+      "contentDigest": "377e8b7e5ff98ce6b274cac018ffb1ae3da8f249c7f306bfb33f1dbeb805524f",
+      "sourceRevision": "9cd15e01dd1e583d1c0ca4a56971c04cedb282cbb4858985379b0253441f307c",
+      "editorialVersion": "d58fb26cbb8df9107ed32cde196492c39890583d01cce68c9b4f5c904622325b",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-03",
+      "starId": "CSI-v1-tu_vi-phuc_duc-03",
+      "contentDigest": "c527fe52b70aa6695f09e37b31932bb22358560e0f06e247b3dfce6e791c4641",
+      "sourceRevision": "7b2642fa14de61c7d161e53d12d92cd344f2f27f51a7f772a51f992b9e02ea4b",
+      "editorialVersion": "33f3dbca4170f3fb65b075f9cea871422df98629781d157c5c3ce1faef967c82",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-04",
+      "starId": "CSI-v1-tu_vi-phuc_duc-04",
+      "contentDigest": "6d2676bffca44146d00dcbc44357a06f88785da67e61b596f0b0916d17f878e9",
+      "sourceRevision": "79294f9c81030aaa8a29154335d1ba0da7b4348c09c2fccdf5e9eebde2b87dd5",
+      "editorialVersion": "a76cb2ed42eb3817713dba6a13d99cac6c542b44d7c48d69af9278f6e3c629cf",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-05",
+      "starId": "CSI-v1-tu_vi-phuc_duc-05",
+      "contentDigest": "d249515041dc48f125b49c5e687ae8b14ced7e93911ee7c05b43c472c4daa112",
+      "sourceRevision": "a576511e9a3e38bbd2c11607582aa7b1e1ba32b364c9f1bfe21756d526e5fa69",
+      "editorialVersion": "5c7b6be97dc608f90310f066dfa08fc71dcaecedeec1f0968fa82264755ea781",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-07",
+      "starId": "CSI-v1-tu_vi-phuc_duc-07",
+      "contentDigest": "12c3ffc8e5de43d8cb0c792bb56408719a0d3715bb8e83b68d9e31052e87ba68",
+      "sourceRevision": "6690e9da2d57692d43ee83825900fa3df8d09b84305368397a60a65c7e483d99",
+      "editorialVersion": "3d9e7c9f1987078e3d68574257ab1ceab81fb41b78cb5217bd6e8fe15368b85a",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-08",
+      "starId": "CSI-v1-tu_vi-phuc_duc-08",
+      "contentDigest": "e2f0595c0a1634d1bf04e5361c8454f4d1a419c0767a8ce0a3b7d5b6bba1738e",
+      "sourceRevision": "f163f95dc6774058ee1a22bcc584b6ffc46083ab76a0c74a66dfe298dd855583",
+      "editorialVersion": "e9fc6135277cca30818f03d91764f01ca9d9ace1d17c74fc8f18626b32953a4f",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-09",
+      "starId": "CSI-v1-tu_vi-phuc_duc-09",
+      "contentDigest": "b950fda06721afab31ff82693c9b82c83633c0478fb26e2f4a3a5234a4487eb9",
+      "sourceRevision": "9c2baf33cd5f557f7aaca74dc3070f8183cbecc579c20c0c07c7919bca8cd7c2",
+      "editorialVersion": "b0a555f550925ae1178771fbe839c391fec4f1bd597d9174de32664b57d01d5d",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-01",
+      "starId": "CSI-v1-thien_phu-menh-01",
+      "contentDigest": "de3fd0ca749cdb8f28cce03d7604752f6b480367e71dd2b4d3d447ca08428f14",
+      "sourceRevision": "1b6db16c4d71a5325893fcc0bf5ce1c5e9c68f699996b4d5210bd8c5af073787",
+      "editorialVersion": "40eed1f31c8f26c9244b790928a5e36323cff56e0722b39a4ad719d0510b3815",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-02",
+      "starId": "CSI-v1-thien_phu-menh-02",
+      "contentDigest": "47f1008953cde1c63b3007f8f05903cce29419b681f9c07c5733cbfeec3fe5fe",
+      "sourceRevision": "4780ed7fb3e0f81e88916cf7887ee6b17e9232aefa890fe28ce82c7b26c18f0d",
+      "editorialVersion": "9ac10ac945f94d2acf5939b15c1e95d451c0a2b26e7eb9160f86013cd354fe37",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-03",
+      "starId": "CSI-v1-thien_phu-menh-03",
+      "contentDigest": "9a8bf931c915e06c5688662b0accafd4ee0a1d969848280f70edd8571c7424ac",
+      "sourceRevision": "fde980ad609a2980ebc6afa3e69f23ab81fa79e1a6268e086a834f46beb58d98",
+      "editorialVersion": "19f63729e8fbdfe154da2b5ac7506025ade25ae8024f5b4f846e924c57a97f69",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-04",
+      "starId": "CSI-v1-thien_phu-menh-04",
+      "contentDigest": "c726474da4539e9b4f478f84501ee6b65bad7129ed767114207526367bf82e6a",
+      "sourceRevision": "c08d53130739820f7fb42a3c4bf4e8bb51fdd061ceba59ecfd77ee26984c30cd",
+      "editorialVersion": "2a0b578aca29a8aeab548647161091ff3e3759164c0815ac7f52e6aaeed57a76",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-05",
+      "starId": "CSI-v1-thien_phu-menh-05",
+      "contentDigest": "4a662ac48c4f7e125c0458578e11bda6c857224072441a8fa6a40752b9f546cf",
+      "sourceRevision": "1838bcb59c677d480dcb641d4ecfa74fb1571d60b803d31cb2f4802e220ce286",
+      "editorialVersion": "66b115f137cf890a9ff7875441370f2601240dbcfd6981f8d6db49a2f583550a",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-06",
+      "starId": "CSI-v1-thien_phu-menh-06",
+      "contentDigest": "1f99cb60b547c07809589411d35b955cb29dac90911d07727b8813e8420fe6f0",
+      "sourceRevision": "3d7d562cf58223eea85335014e5e665c2dceed9a5e1dee33ea95ff78c8a54098",
+      "editorialVersion": "41a346745c64702c42aebc8754e7f695939df6a4e7c4e284162a36991c742a9f",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-07",
+      "starId": "CSI-v1-thien_phu-menh-07",
+      "contentDigest": "232b6bddb07e23fbbda15e6efb7df638fdd5c2697c26079bfbc11a46ba418469",
+      "sourceRevision": "aa1eea163706c4dd10589c2101e99096ad49c13e088327736ddc38a7ce6e76df",
+      "editorialVersion": "3f836fd5e98008e7dbd9cf5c935ccbec3240a44978a0f09a0878cb142ab14683",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-08",
+      "starId": "CSI-v1-thien_phu-menh-08",
+      "contentDigest": "e16579185c6e4d0ea905f6db03931e7c69536ad410416acb954d2af446a7ab9f",
+      "sourceRevision": "b58499341e84e89397c265a539551b55cdb351f1c11e64dabdcffe02f7d6fbcc",
+      "editorialVersion": "6dc14120de7bd17c909c602a708208fdad53b91bb1e1d3929ebf2cc8ad68b60d",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-10",
+      "starId": "CSI-v1-thien_phu-menh-10",
+      "contentDigest": "79337ef093fcddae2f28b659a6c3cda550f3d11471405fd1cc1832fa99f7990d",
+      "sourceRevision": "5df5ba6a7bb7038cc500a32d7a8ada93c12b3000964e261a52cb88bb2ce4f126",
+      "editorialVersion": "447db009f6d0acde592134bbe81a88e4932a7c757de658e49e50bec23182f0a0",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-11",
+      "starId": "CSI-v1-thien_phu-menh-11",
+      "contentDigest": "112dafa7d6fbe6d659cb98d8c6d3ab3ac0d2ea89f082b01f90956ab6635a21eb",
+      "sourceRevision": "485d8b2758f89343e99788b97dc93da3f71e9534a49cef6533c5db4e1f488d22",
+      "editorialVersion": "0aeab283aabd7be3830c949cb004cc716d67e78992e46ab922ab203073dcf04a",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-12",
+      "starId": "CSI-v1-thien_phu-menh-12",
+      "contentDigest": "97ce696d5a4aa55731d8a9e012b632f81f725187f583379607c60fc04b5bf005",
+      "sourceRevision": "42d62520988fb70b0c6f0f4b798dd43ced64b3a7d2128e2d5dec85a51b258df1",
+      "editorialVersion": "5fcbd18ccd24b970a388ff234cb2836c91248866e0a54d070f61a5c1d45aa036",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-13",
+      "starId": "CSI-v1-thien_phu-menh-13",
+      "contentDigest": "681676c0a4daea6c10114fcba943d79973a12ea293a1464ac2abb4890dae34c0",
+      "sourceRevision": "7e469b368a04220acaf8e81300552b54ab0e76e4054df667168f81b528fdac46",
+      "editorialVersion": "8cd0df2d415cc80c971fd4ca25a30995c861c7534871b0cbe1862bc50f0a1f24",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_phu-menh-01",
+      "starId": "CSI-v2-thien_phu-menh-01",
+      "contentDigest": "84356cc8f598159539350e11937a8baa5a1247d204c3c310a1c8473d05583c6e",
+      "sourceRevision": "a4c0a373b4e8cb30c09a9d5ed0e01f1304b35dc5fb5ffe5db642bb7ef67ec20c",
+      "editorialVersion": "d06896cc573ab4c526004c52558f634480cd67d91acb3f20d18729beb91b024a",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_phu-menh-02",
+      "starId": "CSI-v2-thien_phu-menh-02",
+      "contentDigest": "912465926affe56a7a76f80acf1764730bfd3223a1dae39f3dcee9b6203a5a55",
+      "sourceRevision": "91cfa8ba05a26ef18d5cba29e5b0a4dd76181fe487f279f07e57bda62a29470b",
+      "editorialVersion": "fbe315a21a0b738213495b7b4e921ec967d727f0510f6b173a8e9529ed7682be",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_phu-menh-03",
+      "starId": "CSI-v2-thien_phu-menh-03",
+      "contentDigest": "ed462f38b475eb1e1b07e8a93dbd9804b16c320b9772cb18e6adaf4a5037c63b",
+      "sourceRevision": "0a5c0428b2cf0842893a02b5055336a117facaafbbee1f77610f8d85c4d8a763",
+      "editorialVersion": "a70b30e0faf7825375e5a0c77bcd92d921cec5d993ee1416fbf7f6be8ceb29b6",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_phu-menh-04",
+      "starId": "CSI-v2-thien_phu-menh-04",
+      "contentDigest": "968e3e407e01116e8613255c645adaba7837a6ce967db6cca27608e23b186d75",
+      "sourceRevision": "fc213e6be295b0d32d045dd3d952f575ebd52a4a8cdf3f72f81180294b9d2946",
+      "editorialVersion": "a0be0bcb034e905a569f72e22ce7810a5c2d124e83c97d8b41d443f631dfd15c",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-huynh_de-01",
+      "starId": "CSI-v1-thien_phu-huynh_de-01",
+      "contentDigest": "e109351a92979a20d53fc3a820024474ce596dd7c8cd3a97c7f8daf84cbcfa47",
+      "sourceRevision": "0dd4378b86625353095143e8b2d56f61b5f10c76e2c12dd8d0c8bf2e2b185dc9",
+      "editorialVersion": "31cf9f5ea03148b5347a7ebc93f5005553f77dc1ea383ca067014d8043da57ee",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-huynh_de-04",
+      "starId": "CSI-v1-thien_phu-huynh_de-04",
+      "contentDigest": "b960d6041ace9a3a15492d04b36b80a4c737ab5b08aa37fe53549b5b43eecf22",
+      "sourceRevision": "e128f67a7c5d59aa8fea2918cdbb1b09f53a4a7a89a9c2d9febe464d38633867",
+      "editorialVersion": "2aa53d3235ec487bb50b6d6dbfe6e21461280246a972ba220533868dc9d3e44f",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phu_the-02",
+      "starId": "CSI-v1-thien_phu-phu_the-02",
+      "contentDigest": "2f8d5c5098c8e0524a6df6982fb280a32e8580a7fadd9190a974a7816b2d2ab7",
+      "sourceRevision": "b2cf7d6baec5d1e8bf460e97cf1d4749e6b40b670db08ef74131a4cfe961a412",
+      "editorialVersion": "c57740c72c300c15e4653161aced474b04f67d71401a79b2f8f98a7b82e0b509",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phu_the-03",
+      "starId": "CSI-v1-thien_phu-phu_the-03",
+      "contentDigest": "c48a16742f8e9226c7c15fba64d9173117382adb7fd67fee555b42581a89bc01",
+      "sourceRevision": "715f13da160aa185335bf95850d7bbe5852ca356924a25d1109ef2e41ccd3823",
+      "editorialVersion": "44e12122a836c0db155cdbbe1ecbdab6ff28a9b0c287d82ec5521c7f471cd651",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-tai_bach-01",
+      "starId": "CSI-v1-thien_phu-tai_bach-01",
+      "contentDigest": "1dfe0af5afb3cec09fdd47ff6eeef366d776e78fddbb2ed7ed27a5f521a8cf91",
+      "sourceRevision": "4b1b39d381b4279bc4d42f57ba0436b17876cb248337fe163936fffbb92974cc",
+      "editorialVersion": "30ce4521daf0fcc307ca442d9f81abc006ab14390c0ae7e3f8e6580f0d66348e",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-tai_bach-02",
+      "starId": "CSI-v1-thien_phu-tai_bach-02",
+      "contentDigest": "ba881e70255c9958df952e99aa1b3bc0c3314ad12bb294bd8bbe50d87ee8d625",
+      "sourceRevision": "b70d82dfcb978e8b784cc02e6d33644ce11f0954a43ef78e1930447accbd2ecc",
+      "editorialVersion": "67b104d0f4f4cbac897ea8a0fdf22b4c500f3551725282668afd664b6119723b",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-tai_bach-03",
+      "starId": "CSI-v1-thien_phu-tai_bach-03",
+      "contentDigest": "e41eeb112b24623ba0d2fefc15c9421219059a09ab5f1e3d2fddf3aac47d8f18",
+      "sourceRevision": "808a4590bba5d13e08ac56e7a57c136ea518d7ee26066147721727d3ef7cbf79",
+      "editorialVersion": "de728228df41554d39e761eb2ec7ae926f3a4ab0f60312f046320adae6c670ac",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-thien_di-01",
+      "starId": "CSI-v1-thien_phu-thien_di-01",
+      "contentDigest": "25565d5e4d2d1d7d9e2579016c78213bbcbae2f5fdaf33b4a51860e49be39830",
+      "sourceRevision": "9e430455c436c0940bde6fd4c3a81482b10a92a5a49c908c5a2bbeccbe193c4d",
+      "editorialVersion": "1a121a7270942564bf7d038f50b259c5eaca68983a8d34fd830e74a8e55ba4bc",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-thien_di-02",
+      "starId": "CSI-v1-thien_phu-thien_di-02",
+      "contentDigest": "88c6c1953e9d69caffbf65310b2376d2a64788951d3d90756f590b6e25a6dcc1",
+      "sourceRevision": "758e9d990d7edbbc4120f49bf343825650e035575aa92dfb788bbf273f85ec5d",
+      "editorialVersion": "732fd94fbfd39eef7c8dc017ad545fa7c467bdf01f1ddf66744d3ffba7724d73",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-thien_di-03",
+      "starId": "CSI-v1-thien_phu-thien_di-03",
+      "contentDigest": "73034dd16dd7e4fbfec66f3bda3c7653f956c3d4c681cefaf224619f3f7da17a",
+      "sourceRevision": "e728e6ccb5c5cfe1c0347d9642a022c0bd407e12b28505445194a9e95e236ef4",
+      "editorialVersion": "6104722144a5536dbd519e61115b815704f5e4624d8a1924a87a30b5b1e27990",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-thien_di-04",
+      "starId": "CSI-v1-thien_phu-thien_di-04",
+      "contentDigest": "9f82f126181a33274b44481f5589a88e9c39b2ed8f3ba86922b996099f43a653",
+      "sourceRevision": "b49145397116d30a71e69aa4a5a9f58e36a590cea2b7e12d14c85d717601bafd",
+      "editorialVersion": "edd543beefdf1126099aa3e614a46823a05ab457181fb0394cf7a46c7edd42ff",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-no_boc-01",
+      "starId": "CSI-v1-thien_phu-no_boc-01",
+      "contentDigest": "6cf49044e949803e5d013d454d9cf5691f7af054c973bf53b9fbd37d621eac85",
+      "sourceRevision": "e57dfa9f764b7947ff725bc9a4dfc0f9d3d157bbf5587b991a67261b3e0120c1",
+      "editorialVersion": "d6a2420881c81325106e5d1d24cb64615b146b6066691e7fb5fb759879a6f714",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-no_boc-02",
+      "starId": "CSI-v1-thien_phu-no_boc-02",
+      "contentDigest": "f2f0f7f8223b13e7fc0acd8068967cda215e068833ce989a34f00dde4b60c8ce",
+      "sourceRevision": "0a695752a1312c169b7bdb96c90b88094d416830845df2daa529ba4865cf433c",
+      "editorialVersion": "42557d8ddc89f7ecff7cae29f38cee34f382b02a4c0111dc8cb55f4c595815f9",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-no_boc-03",
+      "starId": "CSI-v1-thien_phu-no_boc-03",
+      "contentDigest": "ff390f6c82f10bc58337268d3a53c9bfbbff03f4090bbbb3f0035495525165d4",
+      "sourceRevision": "4e2319093eb5a801a20dc64e288dcfaa84dd33adb9ec583b6988cff380d6c2ef",
+      "editorialVersion": "14dacc6bc74a94ffb53682e6ecef5a381cdc9aa25b6c0c605e73a48c5e112cce",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-no_boc-04",
+      "starId": "CSI-v1-thien_phu-no_boc-04",
+      "contentDigest": "b872a9379c467e2c1f901539503d26c6d38dbcd0e83e5b4814a192d567c96dac",
+      "sourceRevision": "0958a26b16964b8b6ff33031db7cf1729495472960dc3e42f201d13cc9c3d03c",
+      "editorialVersion": "d60eaf1007018b053525476cb39c1ed8b5e5e29036b124904585923dfef57005",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-no_boc-05",
+      "starId": "CSI-v1-thien_phu-no_boc-05",
+      "contentDigest": "aa1e3e7e326f981c3b4a50f5b107578a72892200c1ca4f33e0428c122d1fd86f",
+      "sourceRevision": "36d82ce2ef9ee9da5a35907879db7ad945360cc36c8c3350a2f33c3a54a64faa",
+      "editorialVersion": "3b6507b41662bc57ef6cc031719bc176579c284abb44b43caf4fc2ccf66a77ca",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-quan_loc-02",
+      "starId": "CSI-v1-thien_phu-quan_loc-02",
+      "contentDigest": "91501bebc6702540f5a85c8967106ff29e8bd3e1a8e0fc3608acb51fe18b442a",
+      "sourceRevision": "de4c53077ed868cc762ffc792a55cedfe8b9a813132b31bb768eddff528d7227",
+      "editorialVersion": "4af41b87aadfb8d3f81d178763c5f980015ce37e780f2e505d9a0ba89bc5a815",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-quan_loc-03",
+      "starId": "CSI-v1-thien_phu-quan_loc-03",
+      "contentDigest": "13da598a641c1054fe4747f947256e6fd2e7e3757fb95de822f50c3c40f2883c",
+      "sourceRevision": "185ff5c74380d7a5109b9c6e1ce004d6fd8c1bc89691d461ac78a0bfae350b1e",
+      "editorialVersion": "d61482995c287684ed3d84e8a029dcf1645fa7017a1a38891581a8524c7dd00b",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-quan_loc-04",
+      "starId": "CSI-v1-thien_phu-quan_loc-04",
+      "contentDigest": "cccf6cf91908243b8ec55d9dec9f94f7b8552ad07873cb5a3e8234b8c612bbd1",
+      "sourceRevision": "319d3e9800a51b4489c3d4efe0fcaeeb2959b544ecf0e0b07a98e31996fa5570",
+      "editorialVersion": "20ef764533e3e5c7dbe5652046ac7a2364fbde365282ac4cf169930502261af8",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-dien_trach-01",
+      "starId": "CSI-v1-thien_phu-dien_trach-01",
+      "contentDigest": "7b0e6d1d573b1299417e8fefcbd1003f622fa6e775bd14f7ff17c928ae515a9b",
+      "sourceRevision": "3365656dd928d9ae13fbbb2f89ea2297e6fd8182f5a745724e110eeb1d99a1e9",
+      "editorialVersion": "358606dce51f6c7908c5c1e19abd42b6d63274d45025a511fee2cf8e237989c6",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-dien_trach-02",
+      "starId": "CSI-v1-thien_phu-dien_trach-02",
+      "contentDigest": "aa4ece360a346499a546167087a1221f242fd884e4baea63310241012f222411",
+      "sourceRevision": "846d2e5b57b810661bbac91ac97c3f15cfe6422d06659f15caffc7e4179f1a06",
+      "editorialVersion": "f2fe8573be0cf20909acebcdeca817bf3d5cc467bcac2ff8a0ddc02489482072",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-dien_trach-03",
+      "starId": "CSI-v1-thien_phu-dien_trach-03",
+      "contentDigest": "c4906bce4e71fa11f9d9b9d0e32e9c1e298840666b44e9f4c48231964a5676da",
+      "sourceRevision": "cfb1bf9e0d27c34c8849cce9ec71dad5094d35e6ac23d46a6c932a498a09307b",
+      "editorialVersion": "30a2baaf51fe176db5dd40cd829e6f424305dd4f8a30bbc720e31173ea02af62",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-dien_trach-04",
+      "starId": "CSI-v1-thien_phu-dien_trach-04",
+      "contentDigest": "0cbddc38000565274e67ca919687fc3aad9e54244725cf85d5df910ffecdcb5a",
+      "sourceRevision": "9031c51a0618af3ca26481353cf721c4e88f5d2870f33276c836382aa47ea8c9",
+      "editorialVersion": "3bdf2f6f9832b0f699b37386190dff4342aa4007b565b73cd9fcf8e123d2823c",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-dien_trach-05",
+      "starId": "CSI-v1-thien_phu-dien_trach-05",
+      "contentDigest": "3815ba6acab86e13ab20eee899b08c5e27b39f36b38a3ff739040d9b4a556039",
+      "sourceRevision": "1f15a833347da5fd2dee1ab06eb77b17f47cfffa33aa5bf05685e8083dc557c7",
+      "editorialVersion": "7d63bd23b250b5a995e2093f3bbc47a53b8dacfe39ec09edc65374a312e68804",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-dien_trach-06",
+      "starId": "CSI-v1-thien_phu-dien_trach-06",
+      "contentDigest": "177f47a8920a605d8725545b7fa9ce497a483cac08c0260f8d07133aa0781432",
+      "sourceRevision": "0d5288dd60f8552b77a87053906aafcf3a6c9cc6d1100b34f1b49d510ede1169",
+      "editorialVersion": "1cedbeaaf5aea03d89b14e1c14a3fa0ca2cb8689270933fa653bd3f02334216b",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phuc_duc-01",
+      "starId": "CSI-v1-thien_phu-phuc_duc-01",
+      "contentDigest": "0947539d6b53bcf60592d86295d2f1e04523d8d2271a1af2d8cf9558324bcf24",
+      "sourceRevision": "6a8e760a9251074d77e866535d1f2212d7cf77abc18031fd63b7caa4adba3dd6",
+      "editorialVersion": "af7fb077f05809ef2c8c284056ee48069a27cd32de4d314d96b47b8ec51d3926",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phuc_duc-02",
+      "starId": "CSI-v1-thien_phu-phuc_duc-02",
+      "contentDigest": "335046cd8bdf43c519b747f3db936be63a426223707dcf921fcb6c602dad52ee",
+      "sourceRevision": "a030f88eb53f6f7d08185f87394dbaac2a9b07871e19c471b0dac6bc3f81e3eb",
+      "editorialVersion": "634316a6bac3c6024ff8f30fbc79184e8ba476ea1b656392192d0bfd64311eaf",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phuc_duc-03",
+      "starId": "CSI-v1-thien_phu-phuc_duc-03",
+      "contentDigest": "44d3db8638405f50d3f15ca18798b71797d683ac554cb2e706dddbdb45b16f02",
+      "sourceRevision": "9e694e09279131bc7b1c5cd65fa1a0ae46b3c3964d8d070e6bab0783c3bb8fc6",
+      "editorialVersion": "0e1b9c759cb70e082ffe499bea7c43850c084cd771ff7777bd935180d181bf6a",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phuc_duc-04",
+      "starId": "CSI-v1-thien_phu-phuc_duc-04",
+      "contentDigest": "14b7f77c6d8ed66a0736578a20cc98b425d98159d27b46961ee3e7f37cf151ab",
+      "sourceRevision": "ac2efd1641af31eab40d563aa0352c516f86b4db1ed9eb0957be7be7aacbaa35",
+      "editorialVersion": "a43e928350ea2a58382b994bc09c883e698e5a5c54e9a82f3de71c21ee90b4aa",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phuc_duc-05",
+      "starId": "CSI-v1-thien_phu-phuc_duc-05",
+      "contentDigest": "d9aa604f0c88566f7b3833e1068f74533e0a2f50eb660e26be2357ac22c53255",
+      "sourceRevision": "ba1eb7926690ff5a9ee55e22e94499ed2001e40ad6b3748eaebb0dd23fee6b14",
+      "editorialVersion": "baa6ebef0513f94b502d4a13db9a48c012757f03c0b387cb059b777a48c1d9c7",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phuc_duc-06",
+      "starId": "CSI-v1-thien_phu-phuc_duc-06",
+      "contentDigest": "1abbeb7833cf51d27860ce00e338f164238090358c050f27c6d8fa2aa344f1fa",
+      "sourceRevision": "4140ead54ce1d7ab818a3571cf98294e7617d8b19a3b05d97e4f9abc8a92abf7",
+      "editorialVersion": "984ea0af3faaab1f4c45ca7e7d7298408b185e77ce922f96072e3ea046e97206",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-02",
+      "starId": "CSI-v2-thien_dong-menh-02",
+      "contentDigest": "e751ab91d4c49fdb58630b231f5cb43301897e35df44fb433ee8e34eb85faf10",
+      "sourceRevision": "77e59f79c5d2492810fb45065b65d14c12c429fbc05db0199b70fe17464a13c3",
+      "editorialVersion": "59447799b906a77e8f4f50d5d69bf145a52fc7b66d9e63852b71bc4d0c5c120c",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-03",
+      "starId": "CSI-v2-thien_dong-menh-03",
+      "contentDigest": "b82912e840c40c947bb8b5a1d4a0f4c275482a3c12da4460e7c86a6a7c8a19ff",
+      "sourceRevision": "23eca428d78a052d4c706e4ea620c490655aeb72834c93ea2c358c67c5b084d7",
+      "editorialVersion": "eacf38d8d432f4dd43487fcc55b47e7584ffc466de4976ffda2ddd45a1a8d580",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-05",
+      "starId": "CSI-v2-thien_dong-menh-05",
+      "contentDigest": "360dde6bd0083f7dfeb6e0c10d35adfe59aa9037500277b933eff1a41d839855",
+      "sourceRevision": "9c0b09e26308f3de4b7a12863ae429ed7ac9bcf2b9fdbd5728d6c9ad9939c22b",
+      "editorialVersion": "b8efc81e8fbe11f33775a8d67202a012226003df329c5be442a2583fd00809a7",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-06",
+      "starId": "CSI-v2-thien_dong-menh-06",
+      "contentDigest": "be753157b650bfeaf7fb1a0d2d053ef9c01a746636a74398ac4a22c7552832d3",
+      "sourceRevision": "4d792746b1e36e21f2ad70cc1488cb9be2f2ecf208de28aeafd962ef808a99f8",
+      "editorialVersion": "48ac09fd6fc456373b1bb052328e5992106cd3dd617310c5f5f64ce72045920c",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-08",
+      "starId": "CSI-v2-thien_dong-menh-08",
+      "contentDigest": "01a45b9eceb11fba78ae70a79f9274670de4b7199b837d50b8fa6d57276cbe51",
+      "sourceRevision": "5eb74f2766bd9ae67edc1008e46e4c6786ea40f74868baf9f752938f240635ad",
+      "editorialVersion": "bb80faf930984369f9df4985687caf50269af501a7ead9214f603997fe694ebc",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-10",
+      "starId": "CSI-v2-thien_dong-menh-10",
+      "contentDigest": "f4e2bd2bc54d2193c7467a9a1cbe788c706bd969a19bdb27bbac90c09b0aa83d",
+      "sourceRevision": "a340565b8da7b5dda36629206d81f4f3b76c86c8b060abb82dcab3a2d526bbad",
+      "editorialVersion": "052d06f06b7a79e62dd1ce30481763a932af15a7045539d8f94e2529bebad577",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-11",
+      "starId": "CSI-v2-thien_dong-menh-11",
+      "contentDigest": "5bcf3a2a51809092578f60cceca6f0546ffe033fa85b33c18fbb83c302ff11fe",
+      "sourceRevision": "acab109d2de91276f4e53527dfdf693750d7819da83658580b59bffa84e01445",
+      "editorialVersion": "13c6b73436ef222d2d4bf6f9c9eae44229f014ee9437a34c3d774143b6aade62",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-12",
+      "starId": "CSI-v2-thien_dong-menh-12",
+      "contentDigest": "fefd0327beab01ad3dda907e021e88885dc0f8863ed20c06481c0ae490300312",
+      "sourceRevision": "a6e82a3d6f792adcc25dbae05296e755a28984eb3b1d70825ac79d0b2b785ac3",
+      "editorialVersion": "be37a1e65f6c5b94ec49b0a5a8e07258d56f7af040e50ea5522e02783c78954b",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-13",
+      "starId": "CSI-v2-thien_dong-menh-13",
+      "contentDigest": "76b5f712ffda43e8a1f06264270ffccfa956f27c7d5294bb592f20457d9e7062",
+      "sourceRevision": "c9489d5a92528798ee342ecfc7cc3c4f9fd854c794f8fe51993fe5a4b84d385c",
+      "editorialVersion": "8f8bd24131fa20b4f4ae8f199643118a44fe61c1d91842797209a4c798cddb02",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-14",
+      "starId": "CSI-v2-thien_dong-menh-14",
+      "contentDigest": "58364bb5aa7d90ad07d6fd78a0a065e8b3d28783d278b11469155cdb6f8380a4",
+      "sourceRevision": "f06d1d76f5aae81b0a0d990dfd65d9c47cbee6e57fc7865097467538df5de0c7",
+      "editorialVersion": "911b7b511197d78536d34cbe436b36a02d98c7efb704a4e44e0e43c2567ad2d6",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-15",
+      "starId": "CSI-v2-thien_dong-menh-15",
+      "contentDigest": "941ddb131075cb581a1456be7f67432fd7471f3acfe23ea21cf90d09dc18b8d8",
+      "sourceRevision": "94dce7c6e273142188adbcb90aa13dd4e7aaa50d97a9772736bd5c629a056b3a",
+      "editorialVersion": "82e64575dc84322751425aa6af341c76858dd8ab544171e12db52ad75eeb5e83",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-22",
+      "starId": "CSI-v2-thien_dong-menh-22",
+      "contentDigest": "c2d2412859f8e43f888d704010bb373a93701fbccc4a7d1929f7c3b0f0bebd37",
+      "sourceRevision": "1e6e890eba16091500520e9309fffd68a88c692ec20c20cad3fe9bcad3c94c22",
+      "editorialVersion": "0703806e49120bee1871b4c63cde1eb87fc6e3926248fd2a4915e614bd4a1d21",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-23",
+      "starId": "CSI-v2-thien_dong-menh-23",
+      "contentDigest": "21857b56711f141941aa587ce993c6fcb3e0f07fae75da15f067ada4cbca3ce8",
+      "sourceRevision": "664c8e7c8f0782d4c10f4e1efc2fdba093cd6adf35b5bfadd20570cd031f63ea",
+      "editorialVersion": "29429a3491b3fcc44aa66115f216099ddf006c95c7055ed5c7effd225df8c458",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-24",
+      "starId": "CSI-v2-thien_dong-menh-24",
+      "contentDigest": "4610dfa4617677c3532bf8c224e750f23a1055d8dcb8cc035d0a1da90454a23f",
+      "sourceRevision": "661c8858b653cd5cc38aa48b4cd08018408ff6f6e1c3ea528bcc2e6ee18f39f5",
+      "editorialVersion": "ad3118ea19b4d5ce4f2ca5760edf53250828b7db17de8fc0593737b7a8100124",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-28",
+      "starId": "CSI-v2-thien_dong-menh-28",
+      "contentDigest": "2e2e423b911b496f11137e274e6a607be6ac1e176dd8bb167fdb346454378f15",
+      "sourceRevision": "9a932b3a9c753f063a0b91a45a2e1676cca8f2f49af275947ec5b1fd1e8931b0",
+      "editorialVersion": "cef28782a1b801dac3a451b76e5e0fe20811f3e4c135873fb02f8b3d804c18a8",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-29",
+      "starId": "CSI-v2-thien_dong-menh-29",
+      "contentDigest": "75f60ed6a379f33154e6173833b0db354584959f75a5b243543e11fbdf5fdbc1",
+      "sourceRevision": "bab24308112d4b82cd79bf2c82a022dc53e637a2dc78ff8f3add26751cced7d0",
+      "editorialVersion": "8765295158e711208f595f2c3ebae6cd3513ed9c0f81ef03126e70c13c142532",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-32",
+      "starId": "CSI-v2-thien_dong-menh-32",
+      "contentDigest": "e6bbc503934ec33d20f4cb3d56afcf0af943f2e8245ca09dd6f705c19e8abc47",
+      "sourceRevision": "537b3d6dc0d4e54b46c775bb77949299d9a4bbd1bfeb7356ae8da46b85fef664",
+      "editorialVersion": "5d96a810a15cc9ffc41404db1b418bc7409a86f4d26eca4449673a5449f2b3bf",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-33",
+      "starId": "CSI-v2-thien_dong-menh-33",
+      "contentDigest": "ae7b9406402b17573501414b914a7ad1f4bfaf122bbc403730ea1ac86968bc76",
+      "sourceRevision": "2884d46dc7139187423748a57cb81ec9342213bf54c67ebaf73931e0002b35f8",
+      "editorialVersion": "c5f08cccdcd8058d5d0dad88be1d1c88d13cf6b4d4a30cd4be872bc9068e53db",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-huynh_de-06",
+      "starId": "CSI-v2-thien_dong-huynh_de-06",
+      "contentDigest": "d7c2df7fe3db9b5378fac1ed4f694c576b64796fc903b715e26fc398793cdabc",
+      "sourceRevision": "3232148a8e19db29d8fdaf5b740ebcf955c32a51ffdc8c876b5b77112723ee33",
+      "editorialVersion": "1b4f9daa927c44d14c360fb3693d9055161934121e3dd4d9c2f44ea117e3edc1",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phu_the-01",
+      "starId": "CSI-v2-thien_dong-phu_the-01",
+      "contentDigest": "7d698e796254acc4ed0686f00af0d09c08f3e576c3b7bd9b36d9a5d62ba9bf69",
+      "sourceRevision": "94f16af022038014563040da70d5e361d2011ab4409a2f0a16b49383e0ac6eb6",
+      "editorialVersion": "3ee44fb76f2d89c0395635bafe857cf33bb408fd53f2068fdf708d0944d7363c",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phu_the-04",
+      "starId": "CSI-v2-thien_dong-phu_the-04",
+      "contentDigest": "6a53cccfaad94be8afd3c60cc247c34e494ae7ea8e512aa4aadc66fa7ea08a1a",
+      "sourceRevision": "e712dad5cebd2008ed953a1112486bd778c0e0a35854e823b4f1c0e70273cf39",
+      "editorialVersion": "c5dba16c0319fd2e7952523e7bfdf9a9b7ca53964fcf0e2f207342189f5a02d6",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phu_the-05",
+      "starId": "CSI-v2-thien_dong-phu_the-05",
+      "contentDigest": "4d7d5f4cb9dadd7684f12243abf8e35beed5d85c0c2fbcbb9631200c83a631b3",
+      "sourceRevision": "33b75e9d22f77ac3f12d9c6fe4d95f4139dddf0fab7bcee6b006f5d1b87173d1",
+      "editorialVersion": "e56bfc11b0d80b642f79dc38f60d456a279bcd15b27b610f0a6c8d60fd0cb637",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phu_the-07",
+      "starId": "CSI-v2-thien_dong-phu_the-07",
+      "contentDigest": "474c85d10af37b6f410bf7a4b5c077ee9c91c3b6e1a5abd09d2987aaaa923e02",
+      "sourceRevision": "afd00ab45b59a28201db17c3d0711cc6579cb7bf146d46b973b860403489ebf3",
+      "editorialVersion": "90393375910f2be02644b5c59e022981d7df2b00c5b6416e774201d23007b350",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phu_the-08",
+      "starId": "CSI-v2-thien_dong-phu_the-08",
+      "contentDigest": "e628686114896077d85ed920ab86776fa0656e73a68d564488f07162dc98a281",
+      "sourceRevision": "04b427ad143fcd8631fa7aff08c76118d2c6dcf9dcfd7c197dcb9e39faf01836",
+      "editorialVersion": "6288a6c44c4ccb510af7c4aa50a0f05798ff578ded8dc450c6c847609534573e",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-tai_bach-01",
+      "starId": "CSI-v2-thien_dong-tai_bach-01",
+      "contentDigest": "4f88044e9befa9d56f5b9702d7115b500962bd1c9b8340e6630b9e9716f12d87",
+      "sourceRevision": "188259eaffe7058a54bc20ed793d31ea2c3d38b0da4c0959cb7c4315edadfeb1",
+      "editorialVersion": "453e91961e2a681e87384ff2b504b05cb597ab59da3e261b32f0c0f0f9cecd2e",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-tai_bach-02",
+      "starId": "CSI-v2-thien_dong-tai_bach-02",
+      "contentDigest": "a110365dd6f84d774430d2a665d2a38b06e18723ac217dca6ae9a4d063483dc4",
+      "sourceRevision": "42bf63c6842a594a357ee04753c21cc25169918fd6a91bb7cf38c2274a9d85b8",
+      "editorialVersion": "69a0d89e6633162bda1dc3a46acb50be30dfc2f7b6305bf027d3e82aa12d88bb",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-tai_bach-06",
+      "starId": "CSI-v2-thien_dong-tai_bach-06",
+      "contentDigest": "b71cdb439d86e607fdc5676c84135ec8a5708b82636493d78cadd301d31ea938",
+      "sourceRevision": "6f5689095b33777aabdb1e9e798e434be6f14149f330e7c6a27d73e1f4e5aa4c",
+      "editorialVersion": "f494b780abea6d6a5400a333c145ab68ff19e9bed004c2f6b356f2c43b8982e5",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-thien_di-01",
+      "starId": "CSI-v2-thien_dong-thien_di-01",
+      "contentDigest": "d5036efd3ebd8cfb850841108c7dd5d561dc11cfd6613261dc0a226b643bd844",
+      "sourceRevision": "4fbf6fe7457615709d98df650a938d77b85101cc9c23d5640881ba8407bdf91b",
+      "editorialVersion": "29e37614e42545577278baec9c31f8660cee3ccbba1f050dc0c70300d176765f",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-thien_di-02",
+      "starId": "CSI-v2-thien_dong-thien_di-02",
+      "contentDigest": "038b498eb6e2dd19f69a5d38dd75f8e058bc7da5084c0b3ed7a12399e4a61198",
+      "sourceRevision": "c89e515447a5e5c0e629fe6dc91bf042d46604851dcf7d4d932e0d193436e267",
+      "editorialVersion": "f523368940188357b681b59e6be1270c2bd8426dd5adbe46b7927705bd07b3b7",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-thien_di-04",
+      "starId": "CSI-v2-thien_dong-thien_di-04",
+      "contentDigest": "586ac9a69860efc9075372f23d77c32765666340850740d6fb5b411e7e840429",
+      "sourceRevision": "46e69fb8a58cbaaa924e6ed826a3d83e72a037c043ac43a6748c77912cdea47d",
+      "editorialVersion": "bae8a0811daba738bc2966d4f7e0ad2b5273d6ab4eaa00690a8e72d993d9d92e",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-thien_di-05",
+      "starId": "CSI-v2-thien_dong-thien_di-05",
+      "contentDigest": "8e5e2bb2c24fde532f616f91e1b0f4faa28932bb364ec0bb7ce8283e460dad10",
+      "sourceRevision": "30ef09e0fcfb27d3b8afea4c537647a95bac32c311ee2588254c6d1b382cc3cb",
+      "editorialVersion": "3b63cbdd284cb8937afa9e8614826ea4b07d0d183737e4e74be92842c98cddfa",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-thien_di-07",
+      "starId": "CSI-v2-thien_dong-thien_di-07",
+      "contentDigest": "02291dfea38270dbc52515d7769464f9c797638f8d30e63c08117d8b1c2a2625",
+      "sourceRevision": "03b27043c438418fc7abfd4aa7fd47e9f67046c4d93b98de4f6816290a0c3328",
+      "editorialVersion": "94e019171259f02a1e148eff82742b39efebb34e3464d6bb5b203e7910b369c7",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-no_boc-01",
+      "starId": "CSI-v2-thien_dong-no_boc-01",
+      "contentDigest": "bd32014962d66da74e6efcf4ca77c9118e25e8732cc90e27c6c633207b424a8b",
+      "sourceRevision": "0f23591e4ba1eddb0c404295ed48cc1044012dc67862c59269624ea0ba74238f",
+      "editorialVersion": "b18964f928cc47bb422e085669dc3cb880cf3120f74e1369e89649d019c4e45f",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-no_boc-04",
+      "starId": "CSI-v2-thien_dong-no_boc-04",
+      "contentDigest": "9330dd13543731fefdf6bd951f2fcc08787afb29ae16beb75c61df6f2d1fc041",
+      "sourceRevision": "7388290be8b5e4236f22422f2f97c2653e3c1ef9d100f76373c12d32c9dabb5c",
+      "editorialVersion": "a215401cbeb5c82abcdd5ec91ae485630b816772c637b3a0b9cd9ab4fa4a683a",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-no_boc-05",
+      "starId": "CSI-v2-thien_dong-no_boc-05",
+      "contentDigest": "9012f39e1e7e1b0163593548effee3b890406869ced5b5a006b6334cb176e250",
+      "sourceRevision": "5ee7fb050a9d3d0095aaf410b77cfeb28227891720b243c158ea2c0a8fa64ae6",
+      "editorialVersion": "20be202d12cfce6fc3a46a3db32dd63b70233d6249a5dd1d13036838087c5f38",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-no_boc-06",
+      "starId": "CSI-v2-thien_dong-no_boc-06",
+      "contentDigest": "31cfb324cb996d021b39efba68afe05323328e677f63cff70b058189998be2c0",
+      "sourceRevision": "7491e13f75018854d199d2790c92fdec1ffe4fa98ac0b84783416d333691a3de",
+      "editorialVersion": "e2c8779df68d15b8e00a2f9520b29cb92eee074ebf8ffe8f0ab1b004ab16b210",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-no_boc-09",
+      "starId": "CSI-v2-thien_dong-no_boc-09",
+      "contentDigest": "8ef7637a2e8172850bf9ddaa6f97d4d63d275c918e93c4c8faa9652148e93954",
+      "sourceRevision": "709cefa02c7ad98eefe1b6cda280192641120556e2931a2a760412e1e00d788c",
+      "editorialVersion": "49767f23be9b1a0316f4dfa43153f0794f47e70662a2d6248e96fa032302db59",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-no_boc-10",
+      "starId": "CSI-v2-thien_dong-no_boc-10",
+      "contentDigest": "a2b9599e9afbe115b4d9edcd0d9d43aab4f57cef9b29412e8088c51c23300f16",
+      "sourceRevision": "de04a1cc11b9bd8dbf59d836452fae12cab17ac3e538563299ae857e83b96080",
+      "editorialVersion": "7f443d2f24ef8671cb779184e4c16947cf47c7bac192ef8ada248aec77b9911f",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-quan_loc-07",
+      "starId": "CSI-v2-thien_dong-quan_loc-07",
+      "contentDigest": "7732e4d1edfe8f56abf78bc83bc1a756ca1263c397b3ae5a38a7042ce16bb1a6",
+      "sourceRevision": "09492da656e227d9632d0fda6aee22637a57fc25f560deea29558a8e333bc37c",
+      "editorialVersion": "be9500251dbfe5fc1dd7067b9cbc097aaf2a8b733e6418722261530b50302e6e",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-dien_trach-01",
+      "starId": "CSI-v2-thien_dong-dien_trach-01",
+      "contentDigest": "94fa52bee5443eb7da50cbedae4bd42987e644ecc84438cdc58e8922e37d97e4",
+      "sourceRevision": "6cd812f269647c004035cdda3d9812acd327950b817d75de48284d1a7ea68183",
+      "editorialVersion": "52379e34352be5f1134a51679803af893ffcf48c39596ea9f50d69b651fa74d9",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-dien_trach-05",
+      "starId": "CSI-v2-thien_dong-dien_trach-05",
+      "contentDigest": "fd64faa143d774d3b1e845a7634918dc7ea5cb5bc2c0e88e89f7600ea09314c1",
+      "sourceRevision": "a4f70ee4b3ea4722f144905ac2ffbfc44c3db0bc72830692d0028aacec4560b0",
+      "editorialVersion": "2e51b7284ad0c70f137ec21a7b054f2e679daec2828622c9f82d4e665883a054",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-dien_trach-06",
+      "starId": "CSI-v2-thien_dong-dien_trach-06",
+      "contentDigest": "b15df15c8da4680e9bcfcd7ed438043174339d30af2770e6a7883d589771c591",
+      "sourceRevision": "7be8d02baa19888263d5303d946290d8781c05d147a03e973f45a7f5810586f3",
+      "editorialVersion": "edd0f5eca14d1cd191af5de535378b82f6f091a57df9f48dabe18c9c4920b4b8",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-dien_trach-07",
+      "starId": "CSI-v2-thien_dong-dien_trach-07",
+      "contentDigest": "fedbc1f2bdee11dacb8524fc84df597fd0321a5db87fdb0d92299b302ef98bd9",
+      "sourceRevision": "ef1ea35f055b3443b57478b88dbcdda7c1aee3d3eeb730ce8fa5d4dcb425fc20",
+      "editorialVersion": "a7a296d749c99bfef833a4dfbea66ab65561f5f9816c31035acb347fe2072359",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phuc_duc-01",
+      "starId": "CSI-v2-thien_dong-phuc_duc-01",
+      "contentDigest": "393475dedeb5c92de1ac295c234f87173739e3b4dbcdd82f49b8820c22950866",
+      "sourceRevision": "1dd7182d563e8e944780c494e891ffb2e191b1290fff4379e1bc3aed85cfdb95",
+      "editorialVersion": "dfe6b98af7211801178d9c5fffe12df23dc9b29ed215460178c1608267650eb5",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phuc_duc-02",
+      "starId": "CSI-v2-thien_dong-phuc_duc-02",
+      "contentDigest": "4652cd83f5b6a3169229c56e8b9eef36c20b64552036197439eb4652508d5d80",
+      "sourceRevision": "2efa854a1bc549a960e66ecada49854b137de1605ffe9ebc04c2a66d8ec4b8a7",
+      "editorialVersion": "6144461ba37f80e10a5a5dd110043140c632b80ea7f7b937170e87b93a3652a2",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phuc_duc-03",
+      "starId": "CSI-v2-thien_dong-phuc_duc-03",
+      "contentDigest": "732d8fe406c7504e8dbfc6c61a6a447198125386f84124eea3f4ea37bb4a1f08",
+      "sourceRevision": "d93e59e8d03ad04203ff80f521fdb8498d0df0116850d6b801e0e22dbb6637be",
+      "editorialVersion": "a69ff2e9ce83d8212722e2634d9914ebe10127421ca372c87ac4861986a6cbc0",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phuc_duc-04",
+      "starId": "CSI-v2-thien_dong-phuc_duc-04",
+      "contentDigest": "a56c1db4a6a9c047a0a468cda096db95b299b11a569575ae7bfb9c06331d8dae",
+      "sourceRevision": "65675c203ad27ccb186cbe6fe7d4d08ad2ed6090e4a55830647edae1cc09d17b",
+      "editorialVersion": "8d8278437ee100384257cf9f4d70ac12df8e928a8e47f39a62141ae5d62207a1",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phuc_duc-05",
+      "starId": "CSI-v2-thien_dong-phuc_duc-05",
+      "contentDigest": "cada888ac59379f1a99e4f355568e80e99350a9aa1289517b692ca7714980916",
+      "sourceRevision": "7bfdcd3bc4d8f86b8832ecf21a44ba0c6807c04dfed971870f9eb2013c92be16",
+      "editorialVersion": "b97fd5363380d185e62f2adcb833bc6e4f66810a7b4438b5dd76cf83db544cc2",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phuc_duc-06",
+      "starId": "CSI-v2-thien_dong-phuc_duc-06",
+      "contentDigest": "18be496333cd8b3e4f19a587428900a9a04271f613beb3e389d9f2544fa23c6e",
+      "sourceRevision": "582b7820ee8b293bdf88ead2e520834e5c310a6597a3fff4099ad8aa0572ba3c",
+      "editorialVersion": "e3d97d50e3b135e414924431571bd5e713915a7f0caf8075724d4ea72057b311",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    }
+  ]
+}

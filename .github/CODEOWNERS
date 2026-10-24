@@ -11,6 +11,14 @@
 /scripts/release/                                  @hptbee
 /backend/src/routes/starRoutes.js                  @hptbee
 
+# Contextual publication V1 (docs/tuvi/CONTEXTUAL_PUBLICATION_V1.md): its ledger is under docs/knowledge/releases/
+# (above); its release modules, artifact, build script and route, and the two inputs bound into every release unit.
+/backend/src/knowledge/contextualRelease/          @hptbee
+/backend/scripts/buildContextualRelease.mjs        @hptbee
+/backend/src/routes/contextualRoutes.js            @hptbee
+/backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json  @hptbee
+/docs/knowledge/research/contextual-stars-v2/inputs/editorial-vi.json  @hptbee
+
 # Supporting Star Knowledge V1 shares those paths: its ledger (docs/knowledge/releases/supporting-stars-v1/), runtime
 # and artifact (backend/src/knowledge/stars/supportingStar*.js, supporting-star-release.v1.json) are covered above.
 

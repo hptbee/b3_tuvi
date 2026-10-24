@@ -6,10 +6,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
-    AI_LEDGER_PATH, AI_REVIEWERS_PATH, LEDGER_PATH, PACKET_PATH, REVIEWERS_PATH, SUPPORTING_AI_LEDGER_PATH, SUPPORTING_LEDGER_PATH, SUPPORTING_PACKET_PATH,
+    AI_LEDGER_PATH, AI_LIBRARIES, AI_REVIEWERS_PATH, CONTEXTUAL_AI_LEDGER_PATH, LEDGER_PATH, PACKET_PATH, REVIEWERS_PATH, SUPPORTING_AI_LEDGER_PATH, SUPPORTING_LEDGER_PATH, SUPPORTING_PACKET_PATH,
     checkStarLedger, compareAiLedgers, compareAiReviewers, compareLedgers, compareReports, compareReviewers, headFileProblems, headRegistries, listReportFiles
 } from './check-star-ledger.mjs';
 import { LIBRARIES } from '../../backend/scripts/buildStarRelease.mjs';
+import { CONTEXTUAL_LIBRARY } from '../../backend/scripts/buildContextualRelease.mjs';
 import { FIXTURE_OWNER, FIXTURE_PROFILE, aiFixtureTexts, aiReviewersText, fixtureReview, humanReviewersText } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
 import { packetText as supportingPacketText } from '../../backend/test/fixtures/supportingStarFixtures.mjs';
 
@@ -325,4 +326,27 @@ test('HIGH-1: one change cannot register a profile and use it, nor change a stat
 test('the committed governance files pass against the real merge-base', () => {
     const { problems } = checkStarLedger({ env: { STAR_LEDGER_LOCAL_UNTRUSTED: '1' } });
     assert.deepEqual(problems, []);
+});
+
+// ---- Contextual publication V1 (docs/tuvi/CONTEXTUAL_PUBLICATION_V1.md): the contextual AI ledger is one more V2 library.
+test('contextual AI ledger: covered by the base-anchored check with exactly the same V2 rules', () => {
+    assert.deepEqual(AI_LIBRARIES.map((lib) => lib.evaluator.libraryId), ['star-library-v2', 'supporting-stars-v1', 'contextual-stars-v2']);
+    assert.equal(CONTEXTUAL_AI_LEDGER_PATH, 'docs/knowledge/releases/contextual-stars-v2/ai-release-ledger.json');
+    const packet = CONTEXTUAL_LIBRARY.readInputs(CONTEXTUAL_LIBRARY).packet;
+    const ID = 'CSI-v1-tu_vi-menh-01';
+    const empty = aiFixtureTexts(CONTEXTUAL_LIBRARY, packet);
+    const one = aiFixtureTexts(CONTEXTUAL_LIBRARY, packet, { approve: [ID] });
+    const ctx = (texts, base = texts) => {
+        const evaluation = CONTEXTUAL_LIBRARY.evaluator.evaluate(texts);
+        return { libraryId: CONTEXTUAL_LIBRARY.libraryId, records: new Map(evaluation.records.map((r) => [r.starId, r.contentDigest])), registries: headRegistries(texts), baseRegistries: headRegistries(base), reports: texts.reports };
+    };
+    assert.deepEqual(compareAiLedgers(empty.aiLedger, one.aiLedger, CONTEXTUAL_AI_LEDGER_PATH, ctx(one)), [], 'a valid appended decision by a profile registered at base passes');
+    const unregisteredAtBase = { ...one, aiReviewers: aiReviewersText([]) };
+    assert.match(compareAiLedgers(empty.aiLedger, one.aiLedger, CONTEXTUAL_AI_LEDGER_PATH, ctx(one, unregisteredAtBase)).join('\n'), /CSI-v1-tu_vi-menh-01\.aiVerification\[0\]: appended decision refused \(profile fixture-ai-reviewer is not a registered, owner-authorized AI profile at base/);
+    assert.match(compareAiLedgers(one.aiLedger, empty.aiLedger, CONTEXTUAL_AI_LEDGER_PATH, ctx(empty)).join('\n'), /CSI-v1-tu_vi-menh-01\.aiVerification: a decision was removed/);
+    const stale = editLedger(one.aiLedger, (l, e) => { e(ID).aiVerification[0].reviewedDigest = 'f'.repeat(64); });
+    assert.match(compareAiLedgers(empty.aiLedger, stale, CONTEXTUAL_AI_LEDGER_PATH, ctx({ ...one, aiLedger: stale })).join('\n'), /appended decision refused/);
+    // Head validation: a malformed contextual ledger fails the check.
+    assert.match(headFileProblems({ contextualPacket: packet, contextualAiLedger: '{"schema":"b3.ai-release-ledger/1","libraryId":"contextual-stars-v2","entries":[{}]}', aiReviewers: empty.aiReviewers, reviewers: empty.reviewers }).join('\n'), /contextual-stars-v2\/ai-release-ledger\.json: AI_LEDGER_MALFORMED/);
+    assert.deepEqual(headFileProblems({ contextualPacket: packet, contextualAiLedger: empty.aiLedger, aiReviewers: empty.aiReviewers, reviewers: empty.reviewers }), []);
 });

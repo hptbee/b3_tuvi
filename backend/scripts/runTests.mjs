@@ -149,6 +149,7 @@ export const unitTests = [
     'test/starLibraryV2.test.mjs',
     'test/starReleaseGates.test.mjs',
     'test/aiReleasePolicy.test.mjs',
+    'test/contextualRelease.test.mjs',
     'test/starReleaseRuntime.test.mjs',
     'test/starRuntimePackaging.test.mjs',
     'test/supportingStarContent.test.mjs',
@@ -166,6 +167,7 @@ export const serialTests = [
 
 export const integrationTests = [
     'test/semanticShadowIsolation.integration.test.mjs',
+    'test/contextualRoutes.integration.test.mjs',
     'test/publicApiSecurity.integration.test.mjs',
     'test/numerologyRateCapacity.integration.test.mjs',
     'test/apiPrivacy.integration.test.mjs',
