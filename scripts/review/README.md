@@ -1,35 +1,113 @@
-# Local Star Knowledge V2 review workbench
+# Local multi-library Star Review Workbench V2
 
-A read-only presentation for authorized human reviewers. Every generated page is labelled **INTERNAL REVIEW MATERIAL — NOT PUBLICLY RELEASED.** The current 14 records are withheld. The workbench cannot approve a gate, edit a ledger, change a digest, rebuild a release artifact or publish content.
+A read-only local presentation for authorized human reviewers. Every generated page is labelled **INTERNAL REVIEW MATERIAL — NOT PUBLICLY RELEASED.** No operation authorizes a reviewer, writes a decision, changes a digest, rebuilds a release artifact or publishes content.
 
-From the repository root, using Node.js:
+## Commands
+
+Run from the repository root with Node.js; no installation or new dependency is required:
 
 ```sh
+# Legacy defaults: main library, unchanged IDs and output paths
 node scripts/review/generate-star-review.mjs --all
 node scripts/review/generate-star-review.mjs --star tu_vi
+
+# Explicit main library: 14 records, libraryId star-library-v2
+node scripts/review/generate-star-review.mjs --library main --all
+node scripts/review/generate-star-review.mjs --library main --star thien_phu
+
+# Supporting library: 12 records, libraryId supporting-stars-v1
+node scripts/review/generate-star-review.mjs --library supporting --all
+node scripts/review/generate-star-review.mjs --library supporting --star loc_ton
+node scripts/review/generate-star-review.mjs --library supporting --star van_xuong
+
+# Combined: 26 records, grouped by library
+node scripts/review/generate-star-review.mjs --library all --all
+
+# Existing npm/CI test entrypoint includes both libraries
 node --test scripts/review/generate-star-review.test.mjs
 ```
 
-`--all` writes 14 Markdown packets and `index.md` to the fixed ignored directory `.b3/star-review/`. Open `.b3/star-review/index.md` locally in a Markdown viewer and select a star. `--star` refreshes only that star's packet and includes the command for generating the complete index. Neither form prints source text. Unknown IDs, extra arguments and output-path overrides are rejected. The generator resolves its own checkout, independently of the shell's working directory and `STAR_RELEASE_ROOT`.
+Flags may be reordered. Exactly one selection (`--all` or `--star <id>`) is required. Duplicate/conflicting flags, unknown flags/libraries/IDs, wrong-library IDs, output overrides and `--library all --star ...` are rejected before writing. Individual-star selection never falls back to another library or matches a display name. The CLI resolves its own checkout, independently of shell working directory and `STAR_RELEASE_ROOT`.
 
-Do not commit, upload, serve or add generated packets to an application bundle. The existing `.b3/` Git and Docker exclusions keep these files local. No server, public route, frontend import or backend runtime import is added. Existing output and ancestor symlinks, non-regular output files and hardlinked output files are rejected before any output is written. The local checkout and its parent directories must remain under the reviewer's control while generation runs; this is not an isolation boundary against a process concurrently replacing directories.
+## Local output
 
-Each packet consolidates:
+Output is fixed to the Git-ignored `.b3/star-review/`:
 
-- Identity, content version, the recorded and recomputed canonical content digest, and whether the public content still matches its canonical derivation.
-- Every proposed Vietnamese paragraph and qualification, structured facts, all original favorable, cautionary and neutral themes, disputes and source corrections.
-- Original evidence locators and hashes, packet witness definitions, current source registry and edition metadata, witness independence definitions, verification gaps and existing human image checks. Local source-file existence is observed without reading or redistributing source files; this is not a source hash or authenticity check. Missing records are labelled unavailable, never invented.
-- Unanswered editorial and rights review questions, existing editorial provenance, and current registry copyright notes. Originality declarations, public availability and absent restrictions are not rights clearance.
-- The four gates, recorded decision history, latest decision, valid-approval status and blocker reasons from the existing canonical release evaluator. Committed artifact publication and evaluated release eligibility are displayed separately; neither is a statement about a deployed HTTP service.
+```text
+.b3/star-review/
+  index.md                  # main index, or unified index in all-library mode
+  tu_vi.md                  # legacy main-star paths preserved
+  ...                       # 14 main packets
+  supporting/
+    index.md                # supporting-only index
+    loc_ton.md
+    van_xuong.md
+    ...                     # 12 supporting packets
+```
 
-The source packet, ledgers, authorized reviewers, artifact and provenance contracts are read without modification. Raw editorial paragraphs are displayed verbatim in fenced plain text; structured evidence is presented as Unicode JSON. Source strings do not become active Markdown links or HTML. Generated content includes private draft material and is intended only for authorized reviewers.
+Main `--all` generates 15 files (14 packets + index); supporting `--all` generates 13; all-library mode generates 28 (26 packets + two indexes). The root index explicitly groups all-library output into Main Stars V2 and Supporting Stars V1, in their canonical order. Entries show name, ID, library, recorded artifact status, canonical eligibility, gate count, digest and artifact consistency. Names are inert fenced text, not executable links or HTML.
 
-Follow [Star Knowledge V2 governance and manual review](../../docs/tuvi/STAR_KNOWLEDGE_V2.md), sections 5–7. A human must assess the exact digest, evidence, wording and rights, then follow the established reviewed change procedure. An AI-generated packet or passing test grants nothing. All decisions remain exclusively in the existing human governance process.
+A single-star command refreshes only its packet and supplies the command to generate that library's index. A library-specific command does not delete another library's output. `index.md` reflects the most recent mode that generated it: run `--library all --all` to refresh a unified view after individual/library updates. Open local Markdown files in an authorized local viewer; never upload, serve or commit them.
 
-## Reproducibility and testing boundary
+## What each packet preserves
 
-`buildReviewPackets(inputs, { now })` is pure and returns a `Map` of the 15 canonical filenames to Markdown. `readReviewInputs(root)` loads raw canonical files plus local source-file availability observations; `writeReviewPackets(root, packets)` writes only fixed canonical output names beneath `.b3/star-review/`. `runCli(args, { root, now })` composes these operations. The CLI does not expose a root or output override.
+The shared A–F review structure covers identity/integrity, proposed Vietnamese content, research evidence, unanswered editorial questions, rights questions and the four canonical human gates. Main-star derivation and paragraph/fact shape remain unchanged. Supporting-star content retains its own ordered sections: overview, favourable meanings, unfavourable meanings, conditions/interactions, source differences and limitations. Disputes are optional in the canonical schema: an absent section is explicitly unavailable rather than invented. Currently eleven supporting records have all six sections; Thiên Mã has five.
 
-For identical input texts, availability observations and evaluation time, output bytes are deterministic: there is no generation timestamp or environment-dependent path in a packet. The CLI uses the current time for the canonical evaluator's future-decision rejection; decisions can correctly become valid as time advances. Tests fix `now` where necessary. The canonical digest function and release evaluator are imported, not reimplemented. These tests establish presentation fidelity and engineering safeguards; they do not authenticate classical sources, prove copyright clearance or confer publication permissions.
+Supporting classification and aliases retain evidence, notes and uncertainty. Source-backed attributes, theme polarity, raw contextual conditions, source families, disputes, exclusions, not-recorded attributes, gaps, editorial provenance and all remaining record fields are retained. Every packet includes the complete canonical record as fenced JSON so library-specific evidence cannot disappear during presentation. Library witness catalogs include uncited witnesses and do **not** imply independent corroboration. Cited source definitions, registry/edition/rights metadata and recorded verification caveats remain distinct.
 
-Implementation validation and independent review: [delivery report](../../docs/archive/sprints/tuvi/STAR_REVIEW_WORKBENCH_V1_REPORT.md).
+Original paragraphs are fenced verbatim; adaptive fences prevent embedded code fences, Markdown links or HTML in input text from becoming active content. No source prose is printed to stdout. Local source-file existence is only an observation; the tool does not read or authenticate source images or establish historical transcription fidelity. Recomputed content hashes prove integrity of bytes, not authenticity of a classical witness. Related transcriptions remain related; missing rights records, public availability and software licenses never clear underlying books, transcriptions or images.
+
+## Gates, artifacts and readiness documents
+
+The workbench imports each library's configuration and evaluator from the canonical [release builder](../../backend/scripts/buildStarRelease.mjs), with the existing per-library content deriver. It does not implement another approval policy. Each library uses its own packet, ledger, content version and artifact; only authorized reviewers and gate rules are shared.
+
+Read these observations separately:
+
+- **Committed artifact publication:** what the corresponding checked-in artifact records. A mismatched/invalid artifact is explicitly marked UNKNOWN or CONFLICT, retaining any recorded state as untrusted evidence.
+- **Canonical evaluated eligibility:** the real evaluator's result for that library's current inputs. Every gate shows recorded history, latest decision, canonical evaluation and blocker reason.
+- **Artifact consistency:** whether the committed artifact exactly matches canonical derivation, including library/version, source hashes, membership and public content.
+- **Publication readiness:** withheld if eligibility fails or artifact consistency fails. This presentation field is not another gate or a publication operation.
+- **Actual deployment:** never attested by this local tool. Even an eligible record and matching artifact do not establish that a live service has deployed it.
+
+All 26 current artifacts are withheld and the shared reviewer registry is empty at baseline `401b120`. That is an observed repository state, not a permanent product rule. Synthetic approved fixtures in tests pass only through the real evaluator and never alter real ledgers/artifacts. Follow [main-star governance](../../docs/tuvi/STAR_KNOWLEDGE_V2.md) or the [supporting-star contract](../../docs/tuvi/SUPPORTING_STAR_KNOWLEDGE_V1.md) for actual human review. An AI-generated packet, automated review or passing test grants nothing.
+
+PR #183 provides advisory handoffs for four stars. Read its existing [overview](../../docs/knowledge/release-readiness/first-four-v1/README.md), [readiness matrix](../../docs/knowledge/release-readiness/first-four-v1/READINESS_MATRIX.md), [source/editorial gaps](../../docs/knowledge/release-readiness/first-four-v1/SOURCE_GAPS.md) and [human handoff](../../docs/knowledge/release-readiness/first-four-v1/RELEASE_HANDOFF.md) beside the local packets. These reports are not imported into gate evaluation. Tử Vi is ready to enter human review; Thiên Phủ and Lộc Tồn need source verification; Văn Xương needs content revision and further verification. None is authorized for release. Existing image/collation, wording, attribution and rights blockers still require genuine human judgment; the guide adds no substitute assessment or automatic navigation dependency.
+
+## Safety and reproducibility
+
+Only fixed canonical Markdown paths beneath the ignored root can be written. Every target and its ancestors are preflighted before modifications; symlinks/junctions, nonregular targets and hardlinked output files are rejected. Both libraries are fully built/validated before combined output writes begin. Existing selected indexes are invalidated after preflight, packets are refreshed using exclusive file creation, and indexes are installed last (root index last of all). I/O failure removes selected success indexes; partial packet files can remain and should be regenerated after fixing the failure. This is not an all-files rollback transaction. Input validation/preflight failures do not change existing output.
+
+The local checkout and parent directories must stay under the reviewer's control during generation: this is not a sandbox against simultaneous malicious replacement of directories. Existing `.b3/` Git/Docker exclusions keep generated material out of production contexts. No frontend/backend runtime import, route, reviewer/decision writer, browser UI or CI workflow is introduced.
+
+`readReviewInputs(root, library = 'main')` loads one library's canonical inputs and source-availability observations. `buildReviewPackets(inputs, { now, library = 'main' })` is pure; `buildUnifiedReviewPackets({ main, supporting }, { now })` composes both libraries. `writeReviewPackets(root, packets)` accepts only the fixed output allowlist. The CLI exposes no root/output override. For identical input texts, availability and evaluation time, packet bytes are deterministic; no generation timestamp or machine path is added. The real evaluator still uses current time to reject future decisions, so gate results can legitimately change as time advances. Tests fix `now` where needed.
+
+## Validation at this sprint baseline
+
+Executed on Windows against latest main `401b120b881c8002cb7b6bb9a13754d7571ba73c` on 2026-10-24:
+
+- Workbench entrypoint: **42/42 passed**, no skips (20 legacy + 22 multi-library/security tests), including cross-library substitutions, synthetic releases through the real evaluator and injected disk failure. Both independent reviewers found no unresolved HIGH/MEDIUM engineering issue. LOW DF-01 (duplicate missing-limitations message) was fixed and freshly verified.
+- Both-library content/gates/runtime/packaging plus append-only ledger suites: **57/57 passed**, no skips.
+- Existing research CI regression suites: **84 passed, 0 failed, 1 skipped** out of 85. The existing citation-remediation symlink test is explicitly skipped by its unchanged Windows platform guard; it was **NOT RUN**, not a pass. New workbench nested-junction/hardlink tests did execute and pass.
+- Base-anchored research integrity: **2,205 frozen files**, zero problems/policy changes. Frozen check: zero additions/changed entries. Append-only reviewer/ledger check passed. Both release artifacts match canonical inputs: main 0 released / 14 withheld; supporting 0 released / 12 withheld.
+- Real CLI smoke commands above generated main **14/14**, supporting **12/12**, combined **26/26** review packets. All **26** digests were independently recomputed with a test-side canonical JSON + SHA-256 oracle; all **104** gate results matched current canonical withholding, and all **26** artifacts matched canonical inputs. Two complete CLI runs produced byte-identical **28-file** sets, with every local index link resolving and canonical input texts unchanged.
+- Independent fidelity probes additionally verified every complete canonical record, all 126 supporting paragraphs and all 136 per-record referenced witness/registry/edition presentations. Supporting research retained 71 actual sections, 84 themes, 119 conditions, 25 disputes, 200 exclusions and two aliases. These are repository-data preservation observations, not new research judgments.
+- All required individual commands (including Lộc Tồn and Văn Xương) and legacy defaults were exercised. Git tracks zero generated packets; both sample main/supporting paths are ignored. Documentation links (977 files), checker regression tests, Node syntax and whitespace checks passed.
+
+Primary reproduction commands:
+
+```sh
+node --test scripts/review/generate-star-review.test.mjs
+node --test backend/test/starLibraryV2.test.mjs backend/test/starReleaseGates.test.mjs backend/test/starReleaseRuntime.test.mjs backend/test/starRuntimePackaging.test.mjs backend/test/supportingStarContent.test.mjs backend/test/supportingStarRelease.test.mjs scripts/release/check-star-ledger.test.mjs
+node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs scripts/research/wave2-integrity.test.mjs scripts/research/citation-remediation/planner.test.mjs scripts/research/citation-remediation/plan.integration.test.mjs
+node scripts/research/validate-research.mjs
+node scripts/research/freeze-research.mjs --check
+node scripts/release/check-star-ledger.mjs
+node backend/scripts/buildStarRelease.mjs --check
+node scripts/check-doc-links.mjs
+node scripts/check-doc-links.test.mjs
+git diff --check
+```
+
+Integrity checks resolve the trusted `origin/main` merge-base by default. For the exact sprint receipt, set `RESEARCH_CI_BASE=401b120b881c8002cb7b6bb9a13754d7571ba73c` before running them. Do not use a non-authoritative local fallback to claim a base-anchored pass. No `--write`, ledger sync or research-manifest write command is needed.
+
+These are engineering regressions and synthetic security checks, not expert source authentication, copyright clearance or publication approval. Hosted CI is separate; repository policy skips Draft PR jobs until ready for review. No Playwright run is needed for this local CLI tool. No backend runtime, research, release ledger/artifact, reviewer registry, frontend, CI workflow or `backend/scripts/runTests.mjs` changes are included.
