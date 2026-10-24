@@ -187,7 +187,7 @@
   },
   "counts": {
     "candidates": 242,
-    "entryDrafts": 162,
+    "entryDrafts": 161,
     "byOrigin": {
       "V1_READY": 88,
       "V1_PROMOTED": 26,
@@ -199,8 +199,8 @@
       "SOURCE_DISPUTED": 55,
       "POLICY_RESTRICTED_FROM_PUBLICATION": 26,
       "OPERAND_BLOCKED": 66,
-      "EVIDENCE_INSUFFICIENT": 14,
-      "CONDITIONAL_CANDIDATE": 4
+      "EVIDENCE_INSUFFICIENT": 15,
+      "CONDITIONAL_CANDIDATE": 3
     },
     "byStarOriginClassification": {
       "tu_vi|V1_READY|ELIGIBLE_CONTEXTUAL_CANDIDATE": 29,
@@ -226,7 +226,7 @@
       "thien_phu|V1_PROMOTED|POLICY_RESTRICTED_FROM_PUBLICATION": 3,
       "thien_phu|V1_PROMOTED|OPERAND_BLOCKED": 3,
       "thien_phu|V1_READY|POLICY_RESTRICTED_FROM_PUBLICATION": 1,
-      "thien_phu|V1_READY|CONDITIONAL_CANDIDATE": 1,
+      "thien_phu|V1_READY|EVIDENCE_INSUFFICIENT": 1,
       "thien_dong|V2_NEW|OPERAND_BLOCKED": 37,
       "thien_dong|V2_NEW|SOURCE_DISPUTED": 24,
       "thien_dong|V2_NEW|CONDITIONAL_CANDIDATE": 1,
@@ -284,8 +284,8 @@
       "thien_phu/phuc_duc|SOURCE_DISPUTED": 3,
       "thien_phu/quan_loc|ELIGIBLE_CONTEXTUAL_CANDIDATE": 3,
       "thien_phu/quan_loc|OPERAND_BLOCKED": 2,
-      "thien_phu/tai_bach|CONDITIONAL_CANDIDATE": 1,
       "thien_phu/tai_bach|ELIGIBLE_CONTEXTUAL_CANDIDATE": 3,
+      "thien_phu/tai_bach|EVIDENCE_INSUFFICIENT": 1,
       "thien_phu/tai_bach|OPERAND_BLOCKED": 1,
       "thien_phu/thien_di|ELIGIBLE_CONTEXTUAL_CANDIDATE": 4,
       "tu_vi/dien_trach|ELIGIBLE_CONTEXTUAL_CANDIDATE": 3,
@@ -350,8 +350,8 @@
       },
       {
         "id": "CSI-v1-thien_phu-tai_bach-05",
-        "fix": "CANH_QUYEN_ALONE_UNRESOLVED",
-        "detail": "the Hóa Quyền-only branch is CONDITIONAL (formation placeholder)"
+        "fix": "QUYEN_LOC_CONVENTION",
+        "detail": "DSP-65 revised: 權 and 祿 together, 祿 under both readings; never satisfiable here, EVIDENCE_INSUFFICIENT"
       },
       {
         "id": "CSI-v1-tu_vi-thien_di-01",
@@ -1227,8 +1227,8 @@
     "engineCheck": {
       "validateContextualProfile": true,
       "errors": [],
-      "wholeProfileEntries": 162,
-      "dataNodesTotal": 30392,
+      "wholeProfileEntries": 161,
+      "dataNodesTotal": 30145,
       "contextualBounds": {
         "entries": 320,
         "nodes": 49152
@@ -1241,7 +1241,7 @@
           "lint": {}
         },
         "thien_phu": {
-          "entries": 48,
+          "entries": 47,
           "validate": true,
           "lint": {}
         },
@@ -80124,6 +80124,13 @@
                         "hoa": "hoa_loc"
                       }
                     ]
+                  },
+                  {
+                    "op": "tam_phuong_tu_chinh",
+                    "target": "menh",
+                    "starIds": [
+                      "loc_ton"
+                    ]
                   }
                 ]
               },
@@ -80237,6 +80244,13 @@
                             "star": "vu_khuc",
                             "hoa": "hoa_loc"
                           }
+                        ]
+                      },
+                      {
+                        "op": "tam_phuong_tu_chinh",
+                        "target": "menh",
+                        "starIds": [
+                          "loc_ton"
                         ]
                       }
                     ]
@@ -80385,7 +80399,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0]",
@@ -80393,7 +80407,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[0]",
@@ -80401,7 +80415,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[0].items[0]",
@@ -80409,7 +80423,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[0].items[1]",
@@ -80417,7 +80431,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[0].items[2]",
@@ -80425,7 +80439,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[0].items[3]",
@@ -80433,7 +80447,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[0].items[4]",
@@ -80441,7 +80455,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[0].items[5]",
@@ -80449,7 +80463,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[0].items[6]",
@@ -80457,7 +80471,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[0].items[7]",
@@ -80465,7 +80479,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[1]",
@@ -80473,7 +80487,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[1].items[0]",
@@ -80481,7 +80495,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[1].items[1]",
@@ -80489,7 +80503,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[1].items[2]",
@@ -80497,7 +80511,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[1].items[3]",
@@ -80505,7 +80519,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[1].items[4]",
@@ -80513,7 +80527,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[1].items[5]",
@@ -80521,7 +80535,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[1].items[6]",
@@ -80529,7 +80543,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[0].items[1].items[7]",
@@ -80537,7 +80551,15 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+          },
+          {
+            "path": "$.items[2].items[0].items[2]",
+            "op": "tam_phuong_tu_chinh",
+            "evidence": [
+              "J2:245"
+            ],
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1]",
@@ -80545,7 +80567,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0]",
@@ -80553,7 +80575,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[0]",
@@ -80561,7 +80583,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[0].items[0]",
@@ -80569,7 +80591,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[0].items[1]",
@@ -80577,7 +80599,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[0].items[2]",
@@ -80585,7 +80607,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[0].items[3]",
@@ -80593,7 +80615,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[0].items[4]",
@@ -80601,7 +80623,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[0].items[5]",
@@ -80609,7 +80631,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[0].items[6]",
@@ -80617,7 +80639,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[0].items[7]",
@@ -80625,7 +80647,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[1]",
@@ -80633,7 +80655,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[1].items[0]",
@@ -80641,7 +80663,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[1].items[1]",
@@ -80649,7 +80671,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[1].items[2]",
@@ -80657,7 +80679,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[1].items[3]",
@@ -80665,7 +80687,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[1].items[4]",
@@ -80673,7 +80695,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[1].items[5]",
@@ -80681,7 +80703,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[1].items[6]",
@@ -80689,7 +80711,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[0].items[1].items[7]",
@@ -80697,7 +80719,15 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+          },
+          {
+            "path": "$.items[2].items[1].items[0].items[2]",
+            "op": "tam_phuong_tu_chinh",
+            "evidence": [
+              "J2:245"
+            ],
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[2].items[1].items[1]",
@@ -80705,7 +80735,7 @@
             "evidence": [
               "J2:245"
             ],
-            "rule": "ML-1 meeting quorum on 權祿 喜相逢 (zone unstated: tam phương tứ chính): Hóa Quyền and Hóa Lộc both there MATCH, one UNRESOLVED. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
+            "rule": "DSP-65 (revised, Lead ruling): 權祿 喜相逢 needs a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính (meeting verb, zone unstated: ML-1b). 祿 is read both as Hóa Lộc and as Lộc Tồn, and the intersection principle (PILOT §2.4) MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc and with Lộc Tồn. One reading only, or only 權, or only 祿, is UNRESOLVED; neither is NO_MATCH. Carriers listed are the only ones that occur in that zone with Thiên Phủ in Mệnh (grid: Hóa Quyền on Tử Vi or Vũ Khúc, Hóa Lộc on Liêm Trinh or Vũ Khúc)"
           },
           {
             "path": "$.items[3]",
@@ -80836,7 +80866,7 @@
       },
       "treeStats": {
         "condition": {
-          "nodes": 59,
+          "nodes": 61,
           "depth": 6,
           "maxChildren": 8
         },
@@ -80900,16 +80930,17 @@
         ],
         "negative": [],
         "gridHint": {
+          "grid": "csi-pilot-grid",
           "counts": {
-            "MATCH": 0,
-            "EXCLUDED": 0,
-            "UNRESOLVED": 1192
+            "UNRESOLVED": 181
           },
-          "unresolvedCodes": {},
+          "unresolvedCodes": {
+            "FORMATION_OR_PLACEHOLDER": 362
+          },
           "examples": {
-            "UNRESOLVED": "1984-01-15 h10 g-1"
+            "UNRESOLVED": "1984-02-08 h4 g1"
           },
-          "note": "Engineering search (see gridHintDefinition). Worker D must re-derive every expectation; tuples are hints, not golden cases."
+          "note": "Revision 7 (DSP-65 revised): recomputed on the condition and exclusion recorded here; the candidate carries no draft. Engineering search; not golden cases."
         }
       },
       "unresolvedBehaviour": "FAIL_CLOSED",
@@ -80922,9 +80953,9 @@
       "classification": "EVIDENCE_INSUFFICIENT",
       "encodingStatus": "INSUFFICIENT",
       "classificationReason": {
-        "code": "STRUCTURALLY_UNSATISFIABLE",
-        "detail": "Revision 6 (Reviewer D pass 2, H4d): ML-1 now defines the zone and quorum of both meeting lists, so every operand resolves: 魁昌左右 來相會 (two of four in tam phương tứ chính) and 權祿 喜相逢 (Hóa Quyền and Hóa Lộc both there). But natal Tứ Hóa never puts both in that zone with Thiên Phủ in Mệnh: the only carriers there are Tử Vi or Vũ Khúc for Quyền (Nhâm, Canh) and Liêm Trinh or Vũ Khúc for Lộc (Giáp, Kỷ), never one stem. The condition can be UNRESOLVED (one of the two) but never MATCH (grid check below). Encodable only under the disjunctive reading of 權祿 (DSP-12 practice), which is a B3 reading choice and is not adopted for a meeting verb (DSP-65).",
-        "unblockPath": "Lead or owner ruling on 權祿 喜相逢 (both, or either; DSP-65).",
+        "code": "UNRESOLVED_READING",
+        "detail": "Unresolved reading of 祿 (Hóa Lộc vs Lộc Tồn). Revision 7 (Lead ruling DSP-65 revised; Reviewer D pass 3, P3-1): 權祿 needs a Quyền carrier and a 祿 star; 祿 is read as Hóa Lộc and as Lộc Tồn, and the intersection principle MATCHes only where both readings hold. With Thiên Phủ in Mệnh, natal Hóa Quyền (Tử Vi for Nhâm, Vũ Khúc for Canh) and Hóa Lộc (Liêm Trinh for Giáp, Vũ Khúc for Kỷ) never share tam phương tứ chính, so the Hóa Lộc reading never holds; the Lộc Tồn reading can (Reviewer D: Nhâm, Thiên Phủ in Mệnh at Tị, Tử Vi with Hóa Quyền and Lộc Tồn at Hợi). Every positive case is therefore UNRESOLVED on the reading of 祿, never MATCH (grid check in SPECS §16). Revision 6 had called it structurally unsatisfiable, reading 祿 as Hóa Lộc only.",
+        "unblockPath": "Lead or owner ruling on the identity of 祿 in 權祿 (Hóa Lộc or Lộc Tồn; DSP-65).",
         "v1Reason": "INSUFFICIENT_FORMATION",
         "aClassification": "OPERAND_BLOCKED"
       },
@@ -81061,6 +81092,13 @@
                         "hoa": "hoa_loc"
                       }
                     ]
+                  },
+                  {
+                    "op": "tam_phuong_tu_chinh",
+                    "target": "menh",
+                    "starIds": [
+                      "loc_ton"
+                    ]
                   }
                 ]
               },
@@ -81174,6 +81212,13 @@
                             "star": "vu_khuc",
                             "hoa": "hoa_loc"
                           }
+                        ]
+                      },
+                      {
+                        "op": "tam_phuong_tu_chinh",
+                        "target": "menh",
+                        "starIds": [
+                          "loc_ton"
                         ]
                       }
                     ]
@@ -93759,7 +93804,7 @@
         "valence": "FAVOURABLE",
         "timing": "IMMEDIATE",
         "domain": "WEALTH",
-        "meaningSummary": "Sub-clause: Thiên Phủ with Vũ Khúc in Tài Bạch, Quyền/Lộc added: a wealthy, lavish household head. Hóa Quyền on Vũ Khúc (Canh) supplies 權; 祿 is read as Hóa Lộc on Vũ Khúc (Kỷ) only when Lộc Tồn is also present, since 祿 may name either (DSP-35). The Vũ Khúc entry agrees (化吉, great family wealth). Revision 3 (Reviewer D M10): reaching 富奢翁 on Hóa Quyền alone (Canh) depends on B3's disjunctive reading of 權祿 (DSP-12), so that case is UNRESOLVED; the Kỷ case satisfies 祿 under both readings of 祿."
+        "meaningSummary": "Sub-clause: Thiên Phủ with Vũ Khúc in Tài Bạch, Quyền/Lộc added: a wealthy, lavish household head. Hóa Quyền on Vũ Khúc (Canh) supplies 權; 祿 is read as Hóa Lộc on Vũ Khúc (Kỷ) only when Lộc Tồn is also present, since 祿 may name either (DSP-35). The Vũ Khúc entry agrees (化吉, great family wealth). Revision 7 (DSP-65 revised): one 權祿 convention for every line. 加權祿 needs Hóa Quyền on Vũ Khúc (Canh) together with 祿, read both as Hóa Lộc on Vũ Khúc (Kỷ) and as Lộc Tồn; Canh never meets either in Tài Bạch at Tí/Ngọ (Lộc Tồn sits at Ngọ for Đinh and Kỷ, at Tí for Quý), so no chart satisfies either reading and every positive is UNRESOLVED. The revision 3 to 6 coding MATCHed on 祿 alone."
       },
       "condition": {
         "op": "and",
@@ -93785,15 +93830,6 @@
                     "hoa": "hoa_quyen"
                   },
                   {
-                    "op": "unresolved",
-                    "operand": "formation"
-                  }
-                ]
-              },
-              {
-                "op": "and",
-                "items": [
-                  {
                     "op": "tu_hoa",
                     "target": "tai_bach",
                     "star": "vu_khuc",
@@ -93803,6 +93839,37 @@
                     "op": "star_present",
                     "target": "tai_bach",
                     "starId": "loc_ton"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "tu_hoa",
+                        "target": "tai_bach",
+                        "star": "vu_khuc",
+                        "hoa": "hoa_quyen"
+                      },
+                      {
+                        "op": "tu_hoa",
+                        "target": "tai_bach",
+                        "star": "vu_khuc",
+                        "hoa": "hoa_loc"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "starId": "loc_ton"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
                   }
                 ]
               }
@@ -93961,7 +94028,7 @@
             "evidence": [
               "J2:643"
             ],
-            "rule": "權 or 祿 (disjunctive); 祿 must satisfy both readings"
+            "rule": "DSP-65 (revised): 加權祿 (bare 加: the host palace) needs a Quyền carrier and a 祿 star together; 祿 is read as Hóa Lộc and as Lộc Tồn, and only both readings together MATCH (intersection, PILOT §2.4); one reading, only 權 or only 祿 is UNRESOLVED"
           },
           {
             "path": "$.items[1].items[0]",
@@ -93969,7 +94036,7 @@
             "evidence": [
               "J2:643"
             ],
-            "rule": "M10: 權 alone (Canh, Hóa Quyền on Vũ Khúc) satisfies 加權祿 only under B3's disjunctive reading (DSP-12, DSP-62), so the Canh case is UNRESOLVED"
+            "rule": "DSP-65 (revised): 加權祿 (bare 加: the host palace) needs a Quyền carrier and a 祿 star together; 祿 is read as Hóa Lộc and as Lộc Tồn, and only both readings together MATCH (intersection, PILOT §2.4); one reading, only 權 or only 祿 is UNRESOLVED"
           },
           {
             "path": "$.items[1].items[0].items[0]",
@@ -93977,15 +94044,23 @@
             "evidence": [
               "J2:643"
             ],
-            "rule": "TU_HOA"
+            "rule": "DSP-65 (revised): 加權祿 (bare 加: the host palace) needs a Quyền carrier and a 祿 star together; 祿 is read as Hóa Lộc and as Lộc Tồn, and only both readings together MATCH (intersection, PILOT §2.4); one reading, only 權 or only 祿 is UNRESOLVED"
           },
           {
             "path": "$.items[1].items[0].items[1]",
-            "op": "unresolved",
+            "op": "tu_hoa",
             "evidence": [
               "J2:643"
             ],
-            "rule": "B3 reading choice (權祿 list) left open"
+            "rule": "DSP-65 (revised): 加權祿 (bare 加: the host palace) needs a Quyền carrier and a 祿 star together; 祿 is read as Hóa Lộc and as Lộc Tồn, and only both readings together MATCH (intersection, PILOT §2.4); one reading, only 權 or only 祿 is UNRESOLVED"
+          },
+          {
+            "path": "$.items[1].items[0].items[2]",
+            "op": "star_present",
+            "evidence": [
+              "J2:643"
+            ],
+            "rule": "DSP-65 (revised): 加權祿 (bare 加: the host palace) needs a Quyền carrier and a 祿 star together; 祿 is read as Hóa Lộc and as Lộc Tồn, and only both readings together MATCH (intersection, PILOT §2.4); one reading, only 權 or only 祿 is UNRESOLVED"
           },
           {
             "path": "$.items[1].items[1]",
@@ -93993,23 +94068,47 @@
             "evidence": [
               "J2:643"
             ],
-            "rule": "intersection of the two readings of 祿"
+            "rule": "DSP-65 (revised): 加權祿 (bare 加: the host palace) needs a Quyền carrier and a 祿 star together; 祿 is read as Hóa Lộc and as Lộc Tồn, and only both readings together MATCH (intersection, PILOT §2.4); one reading, only 權 or only 祿 is UNRESOLVED"
           },
           {
             "path": "$.items[1].items[1].items[0]",
+            "op": "or",
+            "evidence": [
+              "J2:643"
+            ],
+            "rule": "DSP-65 (revised): 加權祿 (bare 加: the host palace) needs a Quyền carrier and a 祿 star together; 祿 is read as Hóa Lộc and as Lộc Tồn, and only both readings together MATCH (intersection, PILOT §2.4); one reading, only 權 or only 祿 is UNRESOLVED"
+          },
+          {
+            "path": "$.items[1].items[1].items[0].items[0]",
             "op": "tu_hoa",
             "evidence": [
               "J2:643"
             ],
-            "rule": "TU_HOA"
+            "rule": "DSP-65 (revised): 加權祿 (bare 加: the host palace) needs a Quyền carrier and a 祿 star together; 祿 is read as Hóa Lộc and as Lộc Tồn, and only both readings together MATCH (intersection, PILOT §2.4); one reading, only 權 or only 祿 is UNRESOLVED"
           },
           {
-            "path": "$.items[1].items[1].items[1]",
+            "path": "$.items[1].items[1].items[0].items[1]",
+            "op": "tu_hoa",
+            "evidence": [
+              "J2:643"
+            ],
+            "rule": "DSP-65 (revised): 加權祿 (bare 加: the host palace) needs a Quyền carrier and a 祿 star together; 祿 is read as Hóa Lộc and as Lộc Tồn, and only both readings together MATCH (intersection, PILOT §2.4); one reading, only 權 or only 祿 is UNRESOLVED"
+          },
+          {
+            "path": "$.items[1].items[1].items[0].items[2]",
             "op": "star_present",
             "evidence": [
               "J2:643"
             ],
-            "rule": "祿 read as Lộc Tồn (alternative reading)"
+            "rule": "DSP-65 (revised): 加權祿 (bare 加: the host palace) needs a Quyền carrier and a 祿 star together; 祿 is read as Hóa Lộc and as Lộc Tồn, and only both readings together MATCH (intersection, PILOT §2.4); one reading, only 權 or only 祿 is UNRESOLVED"
+          },
+          {
+            "path": "$.items[1].items[1].items[1]",
+            "op": "unresolved",
+            "evidence": [
+              "J2:643"
+            ],
+            "rule": "DSP-65 (revised): 加權祿 (bare 加: the host palace) needs a Quyền carrier and a 祿 star together; 祿 is read as Hóa Lộc and as Lộc Tồn, and only both readings together MATCH (intersection, PILOT §2.4); one reading, only 權 or only 祿 is UNRESOLVED"
           },
           {
             "path": "$.items[2]",
@@ -94473,8 +94572,8 @@
       },
       "treeStats": {
         "condition": {
-          "nodes": 8,
-          "depth": 4,
+          "nodes": 14,
+          "depth": 5,
           "maxChildren": 3
         },
         "exclusion": {
@@ -94551,7 +94650,8 @@
         "DSP-25",
         "DSP-12",
         "DSP-35",
-        "DSP-62"
+        "DSP-62",
+        "DSP-65"
       ],
       "matrixDisputeRefs": [],
       "conflictDisputes": [],
@@ -94583,17 +94683,17 @@
           }
         ],
         "gridHint": {
+          "grid": "csi-pilot-grid",
           "counts": {
-            "MATCH": 7,
-            "EXCLUDED": 7,
-            "UNRESOLVED": 0
+            "UNRESOLVED": 42
           },
-          "unresolvedCodes": {},
+          "unresolvedCodes": {
+            "FORMATION_OR_PLACEHOLDER": 42
+          },
           "examples": {
-            "MATCH": "1989-05-01 h12 g-1",
-            "EXCLUDED": "1990-01-22 h6 g-1"
+            "UNRESOLVED": "1988-01-15 h4 g1"
           },
-          "note": "Engineering search (see gridHintDefinition). Worker D must re-derive every expectation; tuples are hints, not golden cases."
+          "note": "Revision 7 (DSP-65 revised): recomputed on the condition and exclusion recorded here; the candidate carries no draft. Engineering search; not golden cases."
         }
       },
       "impliedBranchLeaf": {
@@ -94622,334 +94722,19 @@
       "claimRef": "CLM-CSI-v1-thien_phu-tai_bach-05",
       "polarity": "TRADITIONAL_FAVOURABLE",
       "publicationRestriction": null,
-      "encodingStatus": "CONDITIONAL",
-      "classification": "CONDITIONAL_CANDIDATE",
+      "classification": "EVIDENCE_INSUFFICIENT",
+      "encodingStatus": "INSUFFICIENT",
+      "classificationReason": {
+        "code": "STRUCTURALLY_UNSATISFIABLE",
+        "detail": "Revision 7 (Lead ruling DSP-65 revised; Reviewer D pass 3, P3-1): J2:643 加權祿 states no disjunction, so it is conformed to the one 權祿 convention: a Quyền carrier and a 祿 star together, 祿 read as Hóa Lộc and as Lộc Tồn, MATCH only where both readings hold. In Tài Bạch with Thiên Phủ and Vũ Khúc (Tí/Ngọ) the only Quyền carrier is Vũ Khúc (Canh); natal Hóa Lộc on Vũ Khúc needs Kỷ, and Lộc Tồn is at Ngọ only for Đinh or Kỷ and at Tí only for Quý. Neither reading of 權祿 can hold, so every positive is UNRESOLVED and the line can never MATCH (grid check in SPECS §16). Under the earlier disjunctive coding (DSP-12, DSP-35) it MATCHed on 祿 alone.",
+        "unblockPath": "A ruling that 權祿 may be read disjunctively for this line (DSP-65).",
+        "v1Reason": null
+      },
       "unresolvedExposure": {
         "condition": [
           "FORMATION"
         ],
         "exclusion": []
-      },
-      "entryDraft": {
-        "entryId": "CSI-v1-thien_phu-tai_bach-05",
-        "starId": "thien_phu",
-        "palaceRole": "tai_bach",
-        "scope": "THIEN_PHU_TAI_BACH_05",
-        "valence": "FAVOURABLE",
-        "locators": [
-          {
-            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-            "entry": "juan2/財帛宮/天府",
-            "line": 643,
-            "lfLineSha256": "d05a508bc984118f1145d5dde92e09bb5df167390909eab7048882bd38654585",
-            "lineChars": 35,
-            "role": "primary"
-          },
-          {
-            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-            "entry": "juan2/財帛宮/武曲",
-            "line": 638,
-            "lfLineSha256": "49d8a6b76c7c0a6dbf56257e31b7bd921220582571189c7d640523bccd31f83f",
-            "lineChars": 47,
-            "role": "related"
-          },
-          {
-            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-            "entry": "juan2/財帛宮/七殺",
-            "line": 639,
-            "lfLineSha256": "110f9f07d524d367851458419eb9ffc63dcb39e6e9e96456445696e8b8d042ac",
-            "lineChars": 33,
-            "role": "exclusion"
-          },
-          {
-            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-            "entry": "juan2/財帛宮/文曲",
-            "line": 654,
-            "lfLineSha256": "ed00962de837d7fce8e10678094c92ac4a0f9129382db6b702c40f96446a74f2",
-            "lineChars": 34,
-            "role": "exclusion"
-          },
-          {
-            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-            "entry": "juan2/財帛宮/左輔右弼",
-            "line": 655,
-            "lfLineSha256": "a1eabd9931d74f3d8a479ce0adbec314a9907574ef17044cc390fd5ad6ce5fea",
-            "lineChars": 36,
-            "role": "exclusion"
-          },
-          {
-            "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-            "entry": "juan2/財帛宮/祿存",
-            "line": 656,
-            "lfLineSha256": "aab191716cda1818188f56a3c117428dadbdf462fd5a50f3a8b412387c0bdb02",
-            "lineChars": 35,
-            "role": "exclusion"
-          },
-          {
-            "file": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
-            "entry": "ws2/四化",
-            "line": 27,
-            "lfLineSha256": "28b81ea777cd2b63f1d7bb58750e3bae374558a5bb1069a944698a154704e211",
-            "lineChars": 16,
-            "role": "related"
-          }
-        ],
-        "sourceEdition": {
-          "sourceId": "ziwei-quanshu-iztro-transcription",
-          "editionId": "iztro-juan2-2f00e2ab0c80"
-        },
-        "sourceProfile": "quanshu-iztro-2f00e2ab",
-        "schoolProfile": "csi-v1-tuhoa-agreement",
-        "confidence": "LOW-MEDIUM",
-        "boardVerdict": "PROVISIONAL_SUPPORTED_WITH_LIMITATIONS",
-        "sensitivity": {
-          "level": "MEDIUM",
-          "codes": [
-            "FINANCE"
-          ]
-        },
-        "condition": {
-          "op": "and",
-          "items": [
-            {
-              "op": "same_palace",
-              "target": "tai_bach",
-              "starIds": [
-                "thien_phu",
-                "vu_khuc"
-              ]
-            },
-            {
-              "op": "or",
-              "items": [
-                {
-                  "op": "and",
-                  "items": [
-                    {
-                      "op": "tu_hoa",
-                      "target": "tai_bach",
-                      "star": "vu_khuc",
-                      "hoa": "hoa_quyen"
-                    },
-                    {
-                      "op": "unresolved",
-                      "operand": "formation"
-                    }
-                  ]
-                },
-                {
-                  "op": "and",
-                  "items": [
-                    {
-                      "op": "tu_hoa",
-                      "target": "tai_bach",
-                      "star": "vu_khuc",
-                      "hoa": "hoa_loc"
-                    },
-                    {
-                      "op": "star_present",
-                      "target": "tai_bach",
-                      "starId": "loc_ton"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "op": "branch",
-              "target": "tai_bach",
-              "branchIds": [
-                1,
-                7
-              ]
-            }
-          ]
-        },
-        "exclusion": {
-          "op": "or",
-          "items": [
-            {
-              "op": "or",
-              "items": [
-                {
-                  "op": "star_present",
-                  "target": "tai_bach",
-                  "starId": "kinh_duong"
-                },
-                {
-                  "op": "star_present",
-                  "target": "tai_bach",
-                  "starId": "da_la"
-                },
-                {
-                  "op": "star_present",
-                  "target": "tai_bach",
-                  "starId": "hoa_tinh"
-                },
-                {
-                  "op": "star_present",
-                  "target": "tai_bach",
-                  "starId": "linh_tinh"
-                },
-                {
-                  "op": "star_present",
-                  "target": "tai_bach",
-                  "starId": "dia_khong"
-                },
-                {
-                  "op": "star_present",
-                  "target": "tai_bach",
-                  "starId": "dia_kiep"
-                }
-              ]
-            },
-            {
-              "op": "and",
-              "items": [
-                {
-                  "op": "star_present",
-                  "target": "tai_bach",
-                  "starId": "van_khuc"
-                },
-                {
-                  "op": "or",
-                  "items": [
-                    {
-                      "op": "tu_hoa",
-                      "target": "tai_bach",
-                      "star": "van_xuong",
-                      "hoa": "hoa_ky"
-                    },
-                    {
-                      "op": "tu_hoa",
-                      "target": "tai_bach",
-                      "star": "van_khuc",
-                      "hoa": "hoa_ky"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "op": "and",
-              "items": [
-                {
-                  "op": "or",
-                  "items": [
-                    {
-                      "op": "star_present",
-                      "target": "tai_bach",
-                      "starId": "ta_phu"
-                    },
-                    {
-                      "op": "star_present",
-                      "target": "tai_bach",
-                      "starId": "huu_bat"
-                    },
-                    {
-                      "op": "star_present",
-                      "target": "tai_bach",
-                      "starId": "loc_ton"
-                    }
-                  ]
-                },
-                {
-                  "op": "or",
-                  "items": [
-                    {
-                      "op": "star_present",
-                      "target": "tai_bach",
-                      "starId": "dai_hao"
-                    },
-                    {
-                      "op": "star_present",
-                      "target": "tai_bach",
-                      "starId": "tieu_hao"
-                    },
-                    {
-                      "op": "tu_hoa",
-                      "target": "tai_bach",
-                      "star": "van_xuong",
-                      "hoa": "hoa_ky"
-                    },
-                    {
-                      "op": "tu_hoa",
-                      "target": "tai_bach",
-                      "star": "van_khuc",
-                      "hoa": "hoa_ky"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        "qualifiers": {
-          "brightness": {
-            "status": "NOT_STATED"
-          },
-          "tu_hoa": {
-            "status": "ENCODED",
-            "evidence": [
-              0,
-              3,
-              4,
-              5
-            ]
-          },
-          "birth_stem": {
-            "status": "NOT_STATED"
-          },
-          "coHost": {
-            "status": "ENCODED",
-            "evidence": [
-              0
-            ]
-          },
-          "malefic": {
-            "status": "ENCODED",
-            "evidence": [
-              0,
-              2,
-              3,
-              4,
-              5
-            ]
-          }
-        },
-        "mutualExclusionGroup": null,
-        "precedence": null,
-        "disputes": [
-          {
-            "code": "SCHOOL_VARIANT",
-            "against": null,
-            "evidence": [
-              6
-            ]
-          },
-          {
-            "code": "READING_DISPUTE",
-            "against": null,
-            "evidence": [
-              2
-            ]
-          },
-          {
-            "code": "READING_DISPUTE",
-            "against": null,
-            "evidence": [
-              0
-            ]
-          }
-        ],
-        "editorialRef": null,
-        "unresolvedBehaviour": "FAIL_CLOSED",
-        "rollback": "Set enabled to false or delete the entry; no other entry, claim or module depends on it.",
-        "enabled": false,
-        "classification": "CONDITIONAL_CANDIDATE",
-        "polarity": "TRADITIONAL_FAVOURABLE",
-        "publicationRestriction": null,
-        "claimRef": "CLM-CSI-v1-thien_phu-tai_bach-05"
       }
     },
     {
@@ -175849,9 +175634,9 @@
       "id": "DSP-65",
       "kind": "READING",
       "state": "OPEN",
-      "topic": "J2:245 加之權祿 喜相逢 (thien_phu-menh-15): does the meeting list 權祿 need both Hóa Quyền and Hóa Lộc (ML-1 quorum), or either (the disjunctive reading DSP-12 uses for 加權祿)?",
-      "chosenForm": "ML-1 (both), as for every meeting verb. Natal Tứ Hóa never puts both in tam phương tứ chính of a Thiên Phủ Mệnh (Quyền only on Tử Vi or Vũ Khúc, Lộc only on Liêm Trinh or Vũ Khúc there, never one stem), so the line cannot MATCH: EVIDENCE_INSUFFICIENT (STRUCTURALLY_UNSATISFIABLE), with the ML-1 tree recorded.",
-      "alternative": "Either one (DSP-12 practice): the line becomes encodable, male-scoped, with the 魁昌左右 quorum.",
+      "topic": "One 權祿 convention for every line (Reviewer D pass 3, P3-1): J2:245 加之權祿 喜相逢 (thien_phu-menh-15) and J2:643 加權祿 (thien_phu-tai_bach-05) were read differently (both against either), and 祿 was read as Hóa Lộc only for menh-15 but as Hóa Lộc or Lộc Tồn for tai_bach-05.",
+      "chosenForm": "Lead ruling (revised, revision 7): 權祿 together means a Quyền carrier and a 祿 star. 祿 may be Hóa Lộc or Lộc Tồn; both readings are recorded, and the intersection principle (PILOT §2.4) MATCHes only where both hold (Quyền with Hóa Lộc and with Lộc Tồn). A chart satisfying one reading only, or holding only 權 or only 祿, is UNRESOLVED; neither is NO_MATCH. A line that states 權 or 祿 disjunctively would be kept as stated; neither line does. Effect: thien_phu-menh-15 is EVIDENCE_INSUFFICIENT on the unresolved reading of 祿 (the Lộc Tồn reading can hold, the Hóa Lộc one never does); thien_phu-tai_bach-05 is EVIDENCE_INSUFFICIENT, because neither reading can hold in its seat. This supersedes DSP-12 for 權祿 and the DSP-35 / DSP-62 coding of J2:643.",
+      "alternative": "Disjunctive (權 or 祿; DSP-12 practice): both lines encodable (menh-15: 76 MATCH on the grid; tai_bach-05 MATCHed on 祿 alone).",
       "evidence": [
         {
           "source": "J2",
@@ -175861,12 +175646,19 @@
         },
         {
           "source": "J2",
+          "startLine": 643,
+          "endLine": 643,
+          "lfSha256": "887e7a0246d3379d9ba85cc1441f00ee3450a16089d16bab0996005ffd546060"
+        },
+        {
+          "source": "J2",
           "startLine": 237,
           "endLine": 237,
           "lfSha256": "97272c0d484337e91dd1e134b3654584be350e3cf6cc11a278f8714de382f27a"
         }
       ],
       "affects": [
+        "CSI-v1-thien_phu-tai_bach-05",
         "CSI-v1-thien_phu-menh-15"
       ],
       "origin": "V2"
@@ -176058,7 +175850,7 @@
       "kind": "READING",
       "state": "OPEN",
       "topic": "J2:643 加權祿 on Vũ Phủ in Tài Bạch (Reviewer D M10): Hóa Quyền alone (Canh) satisfies the list only on B3's disjunctive reading (DSP-12).",
-      "chosenForm": "The Canh case is UNRESOLVED (formation placeholder); the Kỷ case satisfies 祿 under both identity readings (DSP-35) and keeps MATCH.",
+      "chosenForm": "Superseded (revision 7) by the revised DSP-65: one 權祿 convention, 權 and 祿 together with 祿 under both readings; no chart satisfies it in this seat, so thien_phu-tai_bach-05 is EVIDENCE_INSUFFICIENT. Revision 3 to 6 coding: the Canh case was UNRESOLVED (formation placeholder) and the Kỷ case, satisfying 祿 under both identity readings (DSP-35), MATCHed.",
       "alternative": "Disjunctive (V1): Canh MATCH on 權 alone.",
       "evidence": [
         {

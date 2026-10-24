@@ -1,6 +1,6 @@
 # Contextual Interpretation V2: Layer B specs (Tử Vi, Thiên Phủ, Thiên Đồng)
 
-**Revision 6** (branch `claude/civ2-specs-fix5` from `3b2fc8d`) applies Reviewer D's verification pass 2: ML-1b (one meeting zone for both sides), H4d, N2 and N6 (§14). Where §14 and earlier sections differ, §14 is current. **Revision 5** (branch `claude/civ2-specs-fix4` from `ab84b87`) recorded L201 clause 12 as an entry dispute on Thiên Đồng `menh-22` and `menh-33` (§13). **Revision 4** (branch `claude/civ2-specs-fix3` from `414b5d1`) applied the Lead's ruling DSP-58 on the sex scope of counter-verses (§12). Where §12 and earlier sections differ, §12 is current. **Revision 3** (branch `claude/civ2-specs-fix2` from `83cc9cd`, with Worker C's `native_sex` leaf merged at `81d00de`) applied Reviewer D's findings ([CIV2_D_REVIEW](../../../planning/progress/reviews/CIV2_D_REVIEW.md)) and the Lead's exclusion-cycle addendum (§11). **Revision 2** (`claude/civ2-specs-fix`) applied the CIV2 catalog-lint rulings (§10).
+**Revision 7** (branch `claude/civ2-specs-fix6` from `b04716e`) applies the revised DSP-65: one 權祿 convention (§16). Where §16 and earlier sections differ, §16 is current. **Revision 6** (branch `claude/civ2-specs-fix5` from `3b2fc8d`) applied Reviewer D's verification pass 2: ML-1b (one meeting zone for both sides), H4d, N2 and N6 (§14). Where §14 and earlier sections differ, §14 is current. **Revision 5** (branch `claude/civ2-specs-fix4` from `ab84b87`) recorded L201 clause 12 as an entry dispute on Thiên Đồng `menh-22` and `menh-33` (§13). **Revision 4** (branch `claude/civ2-specs-fix3` from `414b5d1`) applied the Lead's ruling DSP-58 on the sex scope of counter-verses (§12). Where §12 and earlier sections differ, §12 is current. **Revision 3** (branch `claude/civ2-specs-fix2` from `83cc9cd`, with Worker C's `native_sex` leaf merged at `81d00de`) applied Reviewer D's findings ([CIV2_D_REVIEW](../../../planning/progress/reviews/CIV2_D_REVIEW.md)) and the Lead's exclusion-cycle addendum (§11). **Revision 2** (`claude/civ2-specs-fix`) applied the CIV2 catalog-lint rulings (§10).
 
 **Status:** PROVISIONAL INTERNAL research specification. AI work (Worker B, model `claude-opus-5-5`, 2026-10-24, branch `claude/civ2-specs` from `origin/claude/contextual-interpretation-v2` @ `b9a5aeb`, with Worker A's packet merged at `d6a18a5` and the packet validator at `19d49b1`). It is not a human, classical-expert, board or owner approval and not a publication grant. Every candidate is disabled and WITHHELD.
 
@@ -8,16 +8,16 @@
 
 ## 1. Result
 
-**242 candidates and 3 recorded duplicates; 162 disabled entry drafts** (revision 6).
+**242 candidates and 3 recorded duplicates; 161 disabled entry drafts** (revision 7).
 
 | Origin | Candidates | Eligible | Conditional | Disputed | Restricted | Blocked | Insufficient | Drafts |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| V1 PILOT_READY, carried (`V1_READY`) | 88 | 57 | 1 | 26 | 4 | 0 | 0 | 88 |
+| V1 PILOT_READY, carried (`V1_READY`) | 88 | 57 | 0 | 26 | 4 | 0 | 1 | 87 |
 | V1 exclusions promoted (`V1_PROMOTED`: Worker A's 23, 2 by Lead ruling DSP-55, `tu_vi-phu_the-06` by the sex leaf) | 26 | 4 | 1 | 3 | 12 | 6 | 0 | 20 |
 | V1 exclusions still blocked (`V1_EXCLUDED_CARRIED`) | 30 | 0 | 0 | 0 | 0 | 23 | 7 | 0 |
 | Thiên Đồng pilot (`V2_NEW`) | 93 | 15 | 1 | 24 | 9 | 37 | 7 | 49 |
 | New Tử Vi / Thiên Phủ candidates (`V2_NEW`: J2:367, the L237/L249 splits) | 5 | 1 | 1 | 2 | 1 | 0 | 0 | 5 |
-| **Total** | **242** | **77** | **4** | **55** | **26** | **66** | **14** | **162** |
+| **Total** | **242** | **77** | **3** | **55** | **26** | **66** | **15** | **161** |
 
 The three V1 duplicates of shipped claims (`tu_vi-huynh_de-01`, `tu_vi-tai_bach-07`, `tu_vi-tai_bach-10`; Worker A `UNCHANGED_DUPLICATE`) are listed under `duplicates[]`, not as candidates, because the packet validator admits only the six policy classes.
 
@@ -572,12 +572,6 @@ On a male chart they leave every favourable line UNRESOLVED (brightness). On a f
 
 **Unchanged.** Every other candidate is unchanged. Editorial staleness is as in §12.5, and the profile is not regenerated.
 
-## 14. Lead integration notes (after revision 5)
-
-- **Scope id.** `CSI-v2-thien_phu-menh-02` carried the same scope code as `CSI-v1-thien_phu-menh-02` (`THIEN_PHU_MENH_02`). The resolver counted that as a duplicate on the cohort. Every V2 candidate whose scope code collided with a V1 code now carries a `V2` infix, in both the candidate and the entry draft: `TU_VI_MENH_V2_01` and `THIEN_PHU_MENH_V2_01` through `THIEN_PHU_MENH_V2_04`. This was re-applied after revision 6. Text only; no tree changed.
-- **MX-04 is currently unreachable.** Under ML-1, `tu_vi-menh-16` needs two of Kình Dương, Đà La, Hỏa Tinh and Linh Tinh in the Mệnh zone. Any Kình Dương, Đà La or Linh Tinh in that zone leaves `tu_vi-menh-22` UNRESOLVED through its L127 item. So the two never MATCH on the same chart, and the "reported both ways with `-16`" wording above (§5, §10) describes the group's intent, not an observed result. The group is kept, because the opposition is real. The resolver test asserts that it is unreachable on the cohort, and fails with a request for a golden case if a chart ever reaches both.
-- **Co-matching V1 pairs.** The §11.6 cycle removals made `tu_vi-thien_di-06`/`-07`, `thien_phu-no_boc-04`/`-05` and `thien_phu-phuc_duc-04`/`-06` co-matchable. Each carries a declared `SOURCE_CONFLICT` on both sides, and the resolver reports them.
-
 ## 14. Revision 6: Reviewer D verification pass 2 (ML-1b, H4d, N2, N6)
 
 Source: [CIV2_D_REVIEW](../../../planning/progress/reviews/CIV2_D_REVIEW.md), "Verification pass 2".
@@ -756,3 +750,105 @@ Other failing tests:
 - **Conflict note to add.** `menh-33` needs a conflictNote against `menh-08`.
 - **New drafts without text:** Thiên Đồng `menh-03`, `-08`.
 - **Wording.** The caution notes of the Tử Vi and Thiên Phủ Mệnh lines should say that one sát leaves the reading open, and that two in the three directions and the opposite palace withhold it.
+
+## 15. Lead integration notes (after revision 5; renumbered from a second §14 in revision 7, Reviewer D P3-3)
+
+- **Scope id.** `CSI-v2-thien_phu-menh-02` carried the same scope code as `CSI-v1-thien_phu-menh-02` (`THIEN_PHU_MENH_02`). The resolver counted that as a duplicate on the cohort. Every V2 candidate whose scope code collided with a V1 code now carries a `V2` infix, in both the candidate and the entry draft: `TU_VI_MENH_V2_01` and `THIEN_PHU_MENH_V2_01` through `THIEN_PHU_MENH_V2_04`. This was re-applied after revision 6. Text only; no tree changed.
+- **MX-04 is currently unreachable.** Under ML-1, `tu_vi-menh-16` needs two of Kình Dương, Đà La, Hỏa Tinh and Linh Tinh in the Mệnh zone. Any Kình Dương, Đà La or Linh Tinh in that zone leaves `tu_vi-menh-22` UNRESOLVED through its L127 item. So the two never MATCH on the same chart, and the "reported both ways with `-16`" wording above (§5, §10) describes the group's intent, not an observed result. The group is kept, because the opposition is real. The resolver test asserts that it is unreachable on the cohort, and fails with a request for a golden case if a chart ever reaches both.
+- **Co-matching V1 pairs.** The §11.6 cycle removals made `tu_vi-thien_di-06`/`-07`, `thien_phu-no_boc-04`/`-05` and `thien_phu-phuc_duc-04`/`-06` co-matchable. Each carries a declared `SOURCE_CONFLICT` on both sides, and the resolver reports them.
+
+## 16. Revision 7: one 權祿 convention (Lead ruling DSP-65 revised; Reviewer D pass 3, P3-1)
+
+**Finding.** Two lines read 權祿 differently:
+- **J2:245 (`thien_phu-menh-15`).** Revision 6 required both Hóa Quyền and Hóa Lộc, and read 祿 as Hóa Lộc only.
+- **J2:643 (`thien_phu-tai_bach-05`).** It MATCHed on 祿 alone, with 祿 read as Hóa Lộc or Lộc Tồn (DSP-35, DSP-62).
+
+### 16.1 The ruling
+
+**DSP-65, revised.** 權祿 together means a Quyền carrier and a 祿 star.
+- **Readings of 祿.** 祿 may be read as Hóa Lộc or as Lộc Tồn, and both readings are recorded.
+- **Intersection principle (PILOT §2.4).** The line MATCHes only where both readings hold: Hóa Quyền with Hóa Lộc, and Hóa Quyền with Lộc Tồn. The stars must be in the zone each line's text requires.
+- **UNRESOLVED.** A chart that satisfies one reading only is UNRESOLVED, and so is a chart with only 權 or only 祿.
+- **NO_MATCH.** A chart with neither.
+- **Source-stated disjunctions.** A line that states "權 or 祿" disjunctively would be kept as stated. Neither line does.
+- **What it supersedes.** The disjunctive pair-list reading of DSP-12 for 權祿, and the DSP-35 / DSP-62 coding of J2:643.
+
+Tree: `or(and(Quyền, Hóa Lộc, Lộc Tồn), and(or(Quyền, Hóa Lộc, Lộc Tồn), formation))`.
+
+### 16.2 `thien_phu-tai_bach-05` (J2:643 廉貞武曲 同加權祿 為富奢翁)
+
+**The text.** 加權祿 is a bare 加 (the host palace) and states no disjunction, so the line is conformed.
+
+**Why it cannot MATCH.** In Tài Bạch with Thiên Phủ and Vũ Khúc (Tí/Ngọ), the only Quyền carrier is Vũ Khúc, which needs a Canh birth.
+- **Hóa Lộc reading.** Hóa Lộc on Vũ Khúc needs a Kỷ birth, so it never meets Canh.
+- **Lộc Tồn reading.** Lộc Tồn sits at Ngọ only for Đinh or Kỷ births and at Tí only for Quý, so it never meets Canh either.
+
+Since neither reading of 權祿 can hold, every positive is UNRESOLVED.
+
+**Class.** EVIDENCE_INSUFFICIENT (`STRUCTURALLY_UNSATISFIABLE`). It has no draft and has left the profile, which now holds 161 entries.
+
+**Grid (full 13,824 charts).**
+
+| Reading | MATCH | EXCLUDED | UNRESOLVED |
+| --- | ---: | ---: | ---: |
+| Revision 7 tree | 0 | 0 | 42 |
+| Revision 6 tree, recomputed | 3 | 1 | 10 |
+
+The revision 6 hint stored in the spec was still the V1 hint (7 MATCH, 7 EXCLUDED).
+
+### 16.3 `thien_phu-menh-15` (J2:245, male)
+
+**Encoding.** The 權祿 item puts Hóa Quyền (Tử Vi or Vũ Khúc), Hóa Lộc (Liêm Trinh or Vũ Khúc) and Lộc Tồn in tam phương tứ chính, under ML-1b (喜相逢 is a meeting verb). The 魁昌左右 quorum is unchanged.
+
+**Why every positive is still UNRESOLVED.**
+- **Hóa Lộc reading.** It never holds: natal Hóa Quyền and Hóa Lộc never share that zone with Thiên Phủ in Mệnh.
+- **Lộc Tồn reading.** It can hold.
+
+So every positive is UNRESOLVED on the reading of 祿.
+
+**Class.** EVIDENCE_INSUFFICIENT, reason `UNRESOLVED_READING`: "unresolved reading of 祿 (Hóa Lộc vs Lộc Tồn)". It is no longer recorded as structurally unsatisfiable.
+
+**Grid (full 13,824 charts).**
+
+| Reading | MATCH | UNRESOLVED |
+| --- | ---: | ---: |
+| Revision 7 tree | 0 | 181 |
+| Lộc Tồn reading alone, for the record | 14 | 3 |
+
+The 1,192 UNRESOLVED stored before was again the V1 hint. The grid hints of both lines are now recomputed on the recorded trees.
+
+**Reviewer D's example: 1992-04-15 h22, male, Nhâm.**
+- **Chart.** Thiên Phủ in Mệnh at Tị; Tử Vi with Hóa Quyền and Lộc Tồn at Hợi (Thiên Di).
+- **Result.** UNRESOLVED. The Lộc Tồn reading holds, but the Hóa Lộc reading does not.
+- **The supports.** On this chart the 魁昌左右 quorum is also open: Văn Xương is the only one in the zone, since Thiên Việt is not 魁. So even the Lộc Tồn reading alone would give UNRESOLVED here.
+
+### 16.4 Checks (revision 7)
+
+| Check | Result |
+| --- | --- |
+| Generator reproduces the committed revision 6 SPECS.json, before the change | byte-identical (after adding the V2 scope-code infix of the Lead's integration commit) |
+| `validateContextualProfile`, 161 drafts (real engine) | ok |
+| Catalog lint with `qualifierClauses` | 0 BLOCKERs; 3 explained `FAVOURABLE_IGNORES_MALEFIC` WARNINGs (`menh-22`, `-29`, `-33`); 36 MISSING_QUALIFIER, all classified |
+| Cycle check | `EXCLUSION_CYCLE_HIDES_BOTH` 0; no structural mutual-exclusion pair |
+| Unknown sex | 0 violations |
+| Packet validator and its tests | OK; 6/6 |
+| `buildContextualProfile`, `contextualReport` | `--write` and `--check`: OK (161 entries, 0 enabled, profile and editorial blockers 0) |
+
+**Generator table.** `PENDING_EDITORIAL_FINDINGS` lists `EDITORIAL_EXTRA|CSI-v1-thien_phu-tai_bach-05`, pending Worker A. Its editorial entry no longer has a profile entry. The list must be empty again at the PR.
+
+**Golden cases that change** (fixture not edited). The entry is no longer in the profile. The output its revision 7 tree would give, if it were encoded, is shown for reference:
+
+| Case | Expected | Revision 7 |
+| --- | --- | --- |
+| H-TP05-CANH (Canh, Hóa Quyền) | UNRESOLVED | entry absent (as encoded: UNRESOLVED, unchanged) |
+| H-TP05-KY-NOLOC (Kỷ, Hóa Lộc, no Lộc Tồn) | NO_MATCH | entry absent (as encoded: UNRESOLVED, only 祿) |
+| H-TP05-KY-LOC (Kỷ, Hóa Lộc and Lộc Tồn at Ngọ) | MATCH | entry absent (as encoded: UNRESOLVED, no 權) |
+| H-TP05-KY-LOC-VK (Kỷ, Lộc Tồn, Văn Khúc with Kỵ) | EXCLUDED | entry absent (as encoded: UNRESOLVED, the condition is not met so the exclusion is not reached) |
+
+**Other failing tests** (452 tests, 442 pass, 10 fail). All of them follow from the entry leaving the profile:
+- **Golden entry-source tests.** "golden entries exist in the entry source" and "every golden sub-profile validates".
+- **The aggregate test.** "golden expectations hold against the full committed profile".
+- **The co-match test.** It expects the V1 pair `tai_bach-05` / `tai_bach-02` (NEVER_BY_EXCLUSION) to be in the profile.
+- **Two editorial tests.** The report's editorial cross-check and the preview list: `tai_bach-05` keeps an editorial entry without a profile entry.
+
+**Editorial (Layer C).** `thien_phu-tai_bach-05` is now an orphan: its entry should be withdrawn. No other entry changes. `thien_phu-menh-15` has no editorial entry.
