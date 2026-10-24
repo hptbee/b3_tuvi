@@ -23,7 +23,7 @@ import { CONTEXTUAL_CANDIDATE_IDS, contextualAiReleaseEvaluator, deriveContextua
 import { createContextualReleaseRuntime, defaultContextualRelease, loadContextualReleaseArtifact, related } from '../src/knowledge/contextualRelease/contextualReleaseRuntime.js';
 import { CONTEXTUAL_LIBRARY, CONTEXTUAL_PATHS, contextualCheckProblems, deriveContextualRelease, readContextualInputs } from '../scripts/buildContextualRelease.mjs';
 import { serialize } from '../scripts/buildStarRelease.mjs';
-import { FIXTURE_OWNER, FIXTURE_PROFILE, aiFixtureTexts } from './fixtures/aiReleaseFixtures.mjs';
+import { FIXTURE_OWNER, FIXTURE_PROFILE, aiFixtureTexts, assertCommittedRegistry } from './fixtures/aiReleaseFixtures.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n');
@@ -58,8 +58,9 @@ for (let year = 1961; year <= 1996; year += 7) for (const month of [1, 4, 7, 10]
 
 // ---------------------------------------------------------------- committed state (fail-closed, nothing fabricated)
 
-test('committed state: no AI profile, no decision, no report; every one of the 161 candidates withheld; artifact up to date', () => {
-    assert.deepEqual(JSON.parse(committed.aiReviewers).profiles, [], 'no AI reviewer profile is registered');
+test('committed state: the registered AI profiles, no decision, no report; every one of the 161 candidates withheld; artifact up to date', () => {
+    // The shared registry serves this library too; registration alone publishes nothing.
+    assertCommittedRegistry(assert, committed.aiReviewers);
     const ledger = JSON.parse(committed.aiLedger);
     assert.equal(ledger.schema, 'b3.ai-release-ledger/1');
     assert.equal(ledger.libraryId, 'contextual-stars-v2');
@@ -72,12 +73,14 @@ test('committed state: no AI profile, no decision, no report; every one of the 1
     assert.equal(fs.existsSync(path.join(ROOT, CONTEXTUAL_LIBRARY.reviewsDir)), false);
     const artifact = loadContextualReleaseArtifact();
     assert.deepEqual(Object.keys(artifact), CONTEXTUAL_ARTIFACT_KEYS);
-    assert.equal(artifact.policy, 'b3-release-policy/2');
+    assert.equal(artifact.policy, 'b3-release-policy/3');
     assert.equal(artifact.candidates.length, 161);
     assert.ok(artifact.candidates.every((c) => Object.keys(c).join() === 'candidateId,publication' && c.publication === 'withheld'));
-    const { artifact: derived, evaluation } = deriveContextualRelease(committed, { now: NOW });
+    // The committed state is checked at the real build time, as CI does (the registered profiles are dated today).
+    const buildNow = Date.now();
+    const { artifact: derived, evaluation } = deriveContextualRelease(committed, { now: buildNow });
     assert.equal(read(CONTEXTUAL_PATHS.artifact), serialize(derived));
-    assert.deepEqual(contextualCheckProblems(committed, derived, read(CONTEXTUAL_PATHS.artifact), { now: NOW }), []);
+    assert.deepEqual(contextualCheckProblems(committed, derived, read(CONTEXTUAL_PATHS.artifact), { now: buildNow }), []);
     assert.ok(evaluation.records.every((r) => !r.eligible && r.reasons.join() === 'AI_NO_DECISION' && r.checks.integrity && r.checks.regression));
     assert.equal(defaultContextualRelease.artifactValid, true);
     assert.equal(defaultContextualRelease.releasedCount(), 0);
@@ -228,6 +231,7 @@ test('runtime fails closed: invalid artifact, tampered content, changed entry de
         'null artifact': () => createContextualReleaseRuntime(null),
         'wrong schema': () => mutate((a) => { a.schema = 'b3.contextual-release/0'; }),
         'wrong policy': () => mutate((a) => { a.policy = 'b3-release-policy/1'; }),
+        'previous policy revision': () => mutate((a) => { a.policy = 'b3-release-policy/2'; }),
         'extra top-level key': () => mutate((a) => { a.extra = 1; }),
         'paragraph edited': () => mutate((a, c) => { c.publicContent.paragraphs[0] += ' x'; }),
         'condition note edited': () => mutate((a, c) => { c.publicContent.conditionVi += ' x'; }),

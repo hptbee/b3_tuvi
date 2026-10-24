@@ -48,7 +48,9 @@ export const RUBRIC = Object.freeze({
         `A dimension marked PASS or NOT_APPLICABLE may not keep a ${BLOCKING_SEVERITIES.join(' or ')} finding; such a finding means FAIL.`,
         'decision is "approved" only when every dimension is PASS or NOT_APPLICABLE; otherwise "rejected".',
         'unresolved.sourceAuthentication and unresolved.rights are always "UNRESOLVED": an AI review never authenticates a source or clears rights.',
-        'Review only this bundle, in a session separate from the authoring of the content. Do not rewrite the content.'
+        'Review only this bundle, in a session separate from the authoring of the content. Do not rewrite the content.',
+        'Reviewer choice (revision 3, OD-P2-03): the default-tier profile reviews every record. Use an escalation-tier profile only on a documented criterion: ambiguous classical Chinese, conflicting traditions, important missing conditions, severe mistranslation, unresolved cát/hung polarity, a high-impact fidelity dispute, or an ordinary review that cannot reach a verdict. One targeted call per case, on the disputed spans where possible.',
+        'The template is for the default tier and has no escalationReason key. Only an escalation-tier review (profile tier escalation, model claude-fable-5-1) adds escalationReason: the criterion above and the disputed spans; without it the review is refused (AI_ESCALATION_REASON_MISSING).'
     ])
 });
 
@@ -129,7 +131,7 @@ export function buildBundle(libraryName, starId, { root = REPO_ROOT } = {}) {
         reportPath: aiReportPath(library.libraryId, starId, record.contentDigest),
         reportTemplate: {
             schema: AI_REVIEW_REPORT_SCHEMA, libraryId: library.libraryId, starId, reviewedDigest: record.contentDigest,
-            profileId: '<registered profileId from docs/knowledge/releases/ai-reviewers.json>', model: '<the exact model id of that profile>',
+            profileId: '<registered default-tier profileId from docs/knowledge/releases/ai-reviewers.json (tier default: claude-opus-5-5 or claude-sonnet-5-5)>', model: '<the exact model id of that profile>',
             rubricVersion: AI_RUBRIC_VERSION, reviewedAt: '<UTC ISO-8601 time of the review, e.g. 2026-10-24T12:00:00Z>', decision: '<approved|rejected>',
             dimensions: Object.fromEntries(DIMENSIONS.map((key) => [key, { verdict: '<PASS|FAIL|NOT_APPLICABLE>', findings: [] }])),
             summary: '<one paragraph: what was checked and the outcome>',
@@ -201,7 +203,7 @@ export function buildContextualBundle(candidateId, { root = REPO_ROOT } = {}) {
         reportPath: aiReportPath(library.libraryId, candidateId, record.contentDigest),
         reportTemplate: {
             schema: AI_REVIEW_REPORT_SCHEMA, libraryId: library.libraryId, starId: candidateId, reviewedDigest: record.contentDigest,
-            profileId: '<registered profileId from docs/knowledge/releases/ai-reviewers.json>', model: '<the exact model id of that profile>',
+            profileId: '<registered default-tier profileId from docs/knowledge/releases/ai-reviewers.json (tier default: claude-opus-5-5 or claude-sonnet-5-5)>', model: '<the exact model id of that profile>',
             rubricVersion: AI_RUBRIC_VERSION, reviewedAt: '<UTC ISO-8601 time of the review, e.g. 2026-10-24T12:00:00Z>', decision: '<approved|rejected>',
             dimensions: Object.fromEntries(DIMENSIONS.map((key) => [key, { verdict: '<PASS|FAIL|NOT_APPLICABLE>', findings: [] }])),
             summary: '<one paragraph: what was checked and the outcome>',

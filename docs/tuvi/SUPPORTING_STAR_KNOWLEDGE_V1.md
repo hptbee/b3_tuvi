@@ -57,7 +57,7 @@ Rules: sections in that fixed order; `overview`, `favourable`, `unfavourable`, `
 
 ## 4. Release (same gates as Star Knowledge V2)
 
-> **Superseded for publication:** release now follows [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/2`; AI ledger `docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json`, artifact schema `b3.star-release/2`). The human gates below are kept as history and are no longer consulted.
+> **Superseded for publication:** release now follows [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`; AI ledger `docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json`, artifact schema `b3.star-release/2`). The human gates below are kept as history and are no longer consulted.
 
 - Reviewers: the shared `docs/knowledge/releases/authorized-reviewers.json` (unchanged, empty).
 - Ledger: `docs/knowledge/releases/supporting-stars-v1/review-ledger.json`, schema `b3.star-release-ledger/1`, `libraryId: "supporting-stars-v1"`, one entry per record, four empty append-only gate lists.

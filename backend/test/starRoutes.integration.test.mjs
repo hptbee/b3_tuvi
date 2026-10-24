@@ -89,7 +89,7 @@ function assertNoLeak(body, label, { withheld }) {
     for (const id of [...committedReviewerIds, ...FIXTURE_REVIEWER_IDS]) assert(!text.includes(id), `${label}: reviewer id ${id}`);
     assert(!text.includes('star-library-v2.') && !text.includes('star-library-v1'), `${label}: record id`);
     assert(!/experimental|internalProse|test fixture/i.test(text), `${label}: internal metadata`);
-    assert(!/CLEARED|NOT_REQUIRED|UNRESOLVED|AUTHENTICATED|fixture-model|b3-ai-editorial-rubric/.test(text), `${label}: internal release status or reviewer model`);
+    assert(!/CLEARED|NOT_REQUIRED|UNRESOLVED|AUTHENTICATED|fixture-model|claude-opus|claude-fable|b3-ai-editorial-rubric/.test(text), `${label}: internal release status or reviewer model`);
     assert(!/[㐀-鿿]{5,}/.test(text), `${label}: Han source text`);
     for (const record of packet.records) {
         assert(!text.includes(record.contentDigest) && !text.includes(record.sourceRevision), `${label}: ${record.starId} digest`);

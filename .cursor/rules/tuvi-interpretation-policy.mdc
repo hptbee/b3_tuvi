@@ -1,5 +1,5 @@
 ---
-description: Product rule. Classical Tử Vi interpretation fidelity: no topic-based exclusion or hiding; AI-verified release under b3-release-policy/2.
+description: Product rule. Classical Tử Vi interpretation fidelity: no topic-based exclusion or hiding; AI-verified release under b3-release-policy/3.
 globs: docs/knowledge/research/**,docs/tuvi/**,backend/src/knowledge/**,backend/test/contextual*
 alwaysApply: false
 ---
@@ -14,5 +14,5 @@ When researching, encoding, rewriting or reviewing Tử Vi interpretations, foll
 - Never state a certain personal medical, mortality or fertility prediction.
 - Never hide, weaken or euphemise kin, family, health, longevity, fertility, morality, wealth or fate readings (OD-INTERP-02).
 - Research, rule eligibility, editorial verification and public release are separate gates.
-- Release follows `docs/tuvi/RELEASE_GOVERNANCE_V2.md`: automatic once AI editorial verification (digest-bound) and regression validation pass.
-- Never fabricate a human reviewer, approval or authorization record. Never claim that a source is authenticated or that rights are cleared.
+- Release follows `docs/tuvi/RELEASE_GOVERNANCE_V2.md` (revision 3): automatic once AI editorial verification by a registered AI reviewer (default Claude Opus; Fable on escalation; digest-bound) and regression validation pass.
+- Never fabricate a human reviewer, approval or authorization record; a delegated reviewer registration never names a human as its author. Never claim that a source is authenticated or that rights are cleared.

@@ -2,7 +2,7 @@
 
 **Status:** canonical. Implemented. **Nothing is released**: the AI reviewer registry is empty, the contextual AI ledger holds no decision, and all 161 candidates are `WITHHELD`. The public endpoint is mounted and returns `none_released` for every chart.
 
-**Policy:** [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/2`), applied unchanged to a new library, `contextual-stars-v2`, under the [interpretation and editorial policy](INTERPRETATION_EDITORIAL_POLICY.md). This document adds no gate and removes none. It defines:
+**Policy:** [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`), applied unchanged to a new library, `contextual-stars-v2`, under the [interpretation and editorial policy](INTERPRETATION_EDITORIAL_POLICY.md). This document adds no gate and removes none. It defines:
 - the release unit;
 - how the V2 evaluator reads it;
 - the derived artifact;
@@ -94,7 +94,7 @@ Everything else is `createAiReleaseEvaluator` of `aiReleasePolicy.js`, unchanged
 `backend/src/knowledge/contextualRelease/contextual-release.v1.json`, written by `node backend/scripts/buildContextualRelease.mjs --write`:
 
 ```json
-{ "schema": "b3.contextual-release/1", "policy": "b3-release-policy/2", "libraryId": "contextual-stars-v2",
+{ "schema": "b3.contextual-release/1", "policy": "b3-release-policy/3", "libraryId": "contextual-stars-v2",
   "contentVersion": "contextual-stars-v2",
   "derivedFrom": { "profileSha256", "editorialSha256", "aiLedgerSha256", "aiReviewersSha256", "reviewersSha256", "reportsSha256" },
   "candidates": [ { "candidateId", "publication": "withheld" }
@@ -156,11 +156,11 @@ The served list is sorted by function-palace order, then by star id. On the test
 
 While nothing is released the response is the constant `none_released` body with an empty list, and no chart is cast. Full status matrix: [PUBLIC_API_CONTRACT_V1 §14](../engineering/PUBLIC_API_CONTRACT_V1.md).
 
-## 5. Workflow (all steps after the branch ruleset of RELEASE_GOVERNANCE_V2 §6)
+## 5. Workflow (release policy V2, revision 3: no ruleset precondition, OD-P2-01)
 
-0. The owner enables the branch ruleset, then registers the Claude Fable profile in its own reviewed change. In that change, run `buildStarRelease.mjs --write` **and** `buildContextualRelease.mjs --write`. Registration alone releases nothing.
+0. A registered AI reviewer profile (default Claude Opus, tier `default`; RELEASE_GOVERNANCE_V2 "Revision 3") is added in its own change, as an owner record or a delegated registration under OD-P2-02. A branch ruleset is still recommended, but it is no longer a precondition. In that change, run `buildStarRelease.mjs --write` **and** `buildContextualRelease.mjs --write`. Registration alone releases nothing.
 1. `node scripts/release/prepare-ai-review.mjs --library contextual --star <candidateId>`.
-2. Claude Fable reviews the bundle in a separate session and returns a `b3.ai-review-report/1` report with `provenanceEvidence`.
+2. The registered AI reviewer (default Claude Opus; Fable on escalation) reviews the bundle in a separate session and returns a `b3.ai-review-report/1` report with `provenanceEvidence`. It adds `escalationReason` when an escalation-tier profile reviewed it.
 3. `node scripts/release/record-ai-review.mjs --library contextual <report.json>`, in its own pull request that names the review session.
 4. `node backend/scripts/buildContextualRelease.mjs --write`, then `--check`, then commit. A candidate that passes is released automatically (OD-REL-02), and both commands print a `WARNING … is RELEASED` line for it.
 5. The frontend renders it only after the Codex handoff is merged.

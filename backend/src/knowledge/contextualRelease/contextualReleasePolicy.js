@@ -1,5 +1,5 @@
 /**
- * Contextual publication V1 under release policy V2 (`b3-release-policy/2`, docs/tuvi/RELEASE_GOVERNANCE_V2.md;
+ * Contextual publication V1 under release policy V2, revision 3 (`b3-release-policy/3`, docs/tuvi/RELEASE_GOVERNANCE_V2.md;
  * docs/tuvi/CONTEXTUAL_PUBLICATION_V1.md). Pure: takes file TEXTS, reads nothing, writes nothing. Build-time only:
  * the public runtime (contextualReleaseRuntime.js, routes) never imports this module.
  *

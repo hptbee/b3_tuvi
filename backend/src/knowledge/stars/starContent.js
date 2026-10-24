@@ -16,7 +16,10 @@ export const CONTENT_VERSION = 'star-library-v2';
 // accept only this schema; the earlier `b3.star-release/1` (human four-gate policy) is history and fails closed.
 export const STAR_RELEASE_SCHEMA = 'b3.star-release/2';
 export const LEGACY_STAR_RELEASE_SCHEMA = 'b3.star-release/1';
-export const RELEASE_POLICY = 'b3-release-policy/2';
+// Revision 3 (OD-P2-01..04, docs/tuvi/RELEASE_GOVERNANCE_V2.md "Revision 3"): the release criteria of revision 2 are
+// unchanged; the AI reviewer registry is b3.ai-reviewers/2 (owner record or recorded owner delegation) and Fable is an
+// escalation reviewer. The runtimes accept only this policy id.
+export const RELEASE_POLICY = 'b3-release-policy/3';
 // Exact top-level keys of a b3.star-release/2 artifact (the runtimes refuse any other key set).
 export const RELEASE_ARTIFACT_KEYS = Object.freeze(['schema', 'policy', 'libraryId', 'contentVersion', 'derivedFrom', 'stars']);
 // OD-REL-04: the one disclosure sentence carried by a released entry whose source authentication is unresolved.

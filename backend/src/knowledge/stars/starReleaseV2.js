@@ -4,7 +4,7 @@
  * Reads only the derived artifact star-release.v2.json (built by backend/scripts/buildStarRelease.mjs under release
  * policy V2, docs/tuvi/RELEASE_GOVERNANCE_V2.md). It never reads the research packet, a ledger, a review report or the
  * legacy meanings, and never imports the release evaluator. Fail-closed: an unreadable or malformed artifact, a schema
- * other than `b3.star-release/2` or a policy other than `b3-release-policy/2`, a missing star, or released content whose
+ * other than `b3.star-release/2` or a policy other than `b3-release-policy/3`, a missing star, or released content whose
  * digest, shape or provenance does not verify all give `withheld`. A released envelope carries `provenance`
  * (`sourceAuthentication` unverified, with the fixed disclosure `noteVi`, or authenticated); the internal rights status
  * is never in the artifact. Identity (`displayName`) comes from the engine catalog. Envelopes match the merged frontend

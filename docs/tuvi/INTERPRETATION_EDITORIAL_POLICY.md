@@ -86,7 +86,7 @@ Publication eligibility is a separate field and is `WITHHELD` until §4 is satis
 
 ## 4. Release policy
 
-**Current policy:** [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/2`). A record is published automatically once it passes AI editorial verification and automated regression validation (OD-REL-01, OD-REL-02). The verification uses Claude Fable as the final AI reviewer, under rubric `b3-ai-editorial-rubric/1`, and is bound to the content digest.
+**Current policy:** [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`). A record is published automatically once it passes AI editorial verification and automated regression validation (OD-REL-01, OD-REL-02). The verification uses a registered AI reviewer (default Claude Opus; Fable on escalation, OD-P2-03), under rubric `b3-ai-editorial-rubric/1`, and is bound to the content digest. Classical fidelity is unchanged (OD-P2-04).
 
 - **No mandatory human gate.** An AI review is recorded as an AI review, with its model, and never as a human approval. No human reviewer, signature or authorization record is ever fabricated.
 - **Source authentication and rights are separate statuses, never claimed.** Both start `UNRESOLVED`, and only an authorized human product owner may set either, with a stated basis.

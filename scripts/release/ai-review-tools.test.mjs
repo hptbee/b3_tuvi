@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { LIBRARIES, PATHS, SUPPORTING_PATHS, serialize } from '../../backend/scripts/buildStarRelease.mjs';
 import { DIMENSIONS, aiReportPath, decisionFromReport } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
 import { PROVENANCE_NOTE_VI } from '../../backend/src/knowledge/stars/starContent.js';
-import { FIXTURE_PROFILE, aiReviewersText } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
+import { FIXTURE_PROFILE, aiReviewersText, withRegistration } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
 import { CONTEXTUAL_LIBRARY, CONTEXTUAL_PATHS } from '../../backend/scripts/buildContextualRelease.mjs';
 import { OUTPUT_DIRECTORY, buildBundle, runPrepare } from './prepare-ai-review.mjs';
 import { runRecord } from './record-ai-review.mjs';
@@ -40,6 +40,9 @@ function completed(bundle, edit) {
     Object.assign(report, { profileId: FIXTURE_PROFILE.profileId, model: FIXTURE_PROFILE.model, reviewedAt: '2026-09-01T00:00:00Z', decision: 'approved', summary: 'TEST FIXTURE: synthetic review, not a real review.',
         provenanceEvidence: 'TEST FIXTURE: no real session; a real report names its session or transcript and API request id.' });
     for (const key of DIMENSIONS) report.dimensions[key] = { verdict: 'PASS', findings: [] };
+    // The template is for the default tier: it names the tier and has no escalationReason key (L3).
+    assert.equal(Object.hasOwn(report, 'escalationReason'), false);
+    assert.match(bundle.reportTemplate.profileId, /default-tier profileId/);
     if (edit) edit(report);
     return report;
 }
@@ -55,7 +58,7 @@ test('prepare: writes only the local bundle, with exact content, digest, cited s
     const bundle = JSON.parse(read(written));
     const record = JSON.parse(read(PATHS.packet)).records.find((r) => r.starId === 'tu_vi');
     assert.equal(bundle.schema, 'b3.ai-review-bundle/1');
-    assert.equal(bundle.policy, 'b3-release-policy/2');
+    assert.equal(bundle.policy, 'b3-release-policy/3');
     assert.deepEqual(bundle.publicContent, record.publicContent);
     assert.equal(bundle.contentDigest, record.contentDigest);
     assert.equal(bundle.reportPath, aiReportPath('star-library-v2', 'tu_vi', record.contentDigest));
@@ -141,7 +144,7 @@ test('record: validates against the current digest and profile, copies the repor
     const item = artifact.stars.find((s) => s.starId === 'tu_vi');
     assert.deepEqual(item.provenance, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI });
     assert.deepEqual(artifact.stars.filter((s) => s.publication === 'released').map((s) => s.starId), ['tu_vi']);
-    const warning = new RegExp(`WARNING star-library-v2\\.tu_vi is RELEASED \\(public\\) on the AI approval of profile fixture-ai-reviewer \\(model fixture-model-1\\), report ${bundle.reportPath.replace(/[./]/g, '\\$&')}`);
+    const warning = new RegExp(`WARNING star-library-v2\\.tu_vi is RELEASED \\(public\\) on the AI approval of profile fixture-ai-reviewer \\(model claude-opus-5-5\\), report ${bundle.reportPath.replace(/[./]/g, '\\$&')}`);
     assert.match(out.stderr, warning, '--write warns about every released record');
     out = build('--check');
     assert.equal(out.status, 0, out.stderr);
@@ -170,7 +173,26 @@ test('registering an AI profile makes both artifacts stale through derivedFrom: 
     assert.match(out.stdout, /0 released, 14 withheld/, 'registration alone releases nothing');
 });
 
+test('record (revision 3): an escalation-tier report needs escalationReason; the reason is copied with the report', (t) => {
+    const { tmp, read, put } = scratch(t);
+    const escalation = { ...FIXTURE_PROFILE, profileId: 'fixture-escalation-reviewer', model: 'claude-fable-5-1', tier: 'escalation' };
+    put(PATHS.aiReviewers, aiReviewersText([FIXTURE_PROFILE, escalation]));
+    const bundle = buildBundle('main', 'thien_luong', { root: tmp });
+    assert.match(bundle.rubric.rules.join('\n'), /escalation-tier profile only on a documented criterion/);
+    assert.match(bundle.rubric.rules.join('\n'), /The template is for the default tier and has no escalationReason key/);
+    assert.equal(Object.hasOwn(bundle.reportTemplate, 'escalationReason'), false);
+    const report = (edit) => completed(bundle, (r) => { r.profileId = escalation.profileId; r.model = escalation.model; if (edit) edit(r); });
+    const before = read(PATHS.aiLedger);
+    assert.throws(() => runRecord(['--library', 'main', writeReport(tmp, 'esc.json', report())], { root: tmp, now: NOW }), /AI_ESCALATION_REASON_MISSING/);
+    assert.throws(() => runRecord(['--library', 'main', writeReport(tmp, 'esc.json', report((r) => { r.escalationReason = '<escalation criterion and disputed spans>'; }))], { root: tmp, now: NOW }), /AI_REPORT_PLACEHOLDER/);
+    assert.equal(read(PATHS.aiLedger), before, 'nothing written');
+    const good = report((r) => { r.escalationReason = 'TEST FIXTURE: conflicting traditions on the disputed span.'; });
+    assert.equal(runRecord(['--library', 'main', writeReport(tmp, 'esc.json', good)], { root: tmp, now: NOW }).status, 'recorded');
+    assert.equal(JSON.parse(read(bundle.reportPath)).escalationReason, good.escalationReason);
+});
+
 test('record: refuses every invalid report and writes nothing', (t) => {
+    const registryBefore = readRepo(PATHS.aiReviewers);
     const { tmp, read, put } = scratch(t);
     const bundle = buildBundle('main', 'thien_co', { root: tmp });
     const snapshot = () => [read(PATHS.aiLedger), fs.existsSync(path.join(tmp, 'docs/knowledge/releases/star-library-v2/ai-reviews'))];
@@ -202,11 +224,11 @@ test('record: refuses every invalid report and writes nothing', (t) => {
     assert.throws(() => runRecord(['--library', 'main', path.join(tmp, 'bad.json')], { root: tmp, now: NOW }), /AI_REPORT_MALFORMED/);
     assert.throws(() => runRecord(['--library', 'main'], { root: tmp }), /Usage/);
     assert.throws(() => runRecord(['--library', 'main', path.join(tmp, 'missing.json')], { root: tmp }), /regular file/);
-    // An unregistered registry (the committed, empty one) refuses every report.
+    // A registry without the report's profile refuses every report.
     const good = writeReport(tmp, 'good.json', completed(bundle));
-    put(PATHS.aiReviewers, readRepo(PATHS.aiReviewers));
+    put(PATHS.aiReviewers, aiReviewersText([]));
     assert.throws(() => runRecord(['--library', 'main', good], { root: tmp, now: NOW }), /AI_PROFILE_UNKNOWN/);
-    put(PATHS.aiReviewers, aiReviewersText([{ ...FIXTURE_PROFILE, addedBy: 'stranger' }]));
+    put(PATHS.aiReviewers, aiReviewersText([withRegistration(FIXTURE_PROFILE, { addedBy: 'stranger' })]));
     assert.throws(() => runRecord(['--library', 'main', good], { root: tmp, now: NOW }), /AI_PROFILE_NOT_AUTHORIZED/);
     put(PATHS.aiReviewers, aiReviewersText([FIXTURE_PROFILE]));
     // An AI ledger out of sync with the packet is refused until --sync-ledger.
@@ -239,7 +261,7 @@ test('record: refuses every invalid report and writes nothing', (t) => {
     assert.equal(runRecord(['--library', 'main', rejection], { root: tmp, now: NOW }).status, 'recorded');
     assert.equal(JSON.parse(read(PATHS.aiLedger)).entries.find((e) => e.starId === 'thien_co').aiVerification[0].decision, 'rejected');
     // The repository files were never written by any of this.
-    assert.deepEqual(JSON.parse(readRepo(PATHS.aiReviewers)).profiles, []);
+    assert.equal(readRepo(PATHS.aiReviewers), registryBefore, 'the repository registry is unchanged');
     for (const rel of [PATHS.aiLedger, SUPPORTING_PATHS.aiLedger]) for (const e of JSON.parse(readRepo(rel)).entries) assert.deepEqual(e.aiVerification, []);
     assert.equal(fs.existsSync(path.join(ROOT, 'docs/knowledge/releases/star-library-v2/ai-reviews')), false);
     assert.equal(LIBRARIES.starLibraryV2.paths.aiLedger, PATHS.aiLedger);

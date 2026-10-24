@@ -7,7 +7,8 @@
 // library's ai-release-ledger.json. It refuses (exit 1, nothing written) on any problem. It never rewrites or removes an
 // existing report or decision: recording the same report again is a no-op, a different report for the same digest is
 // refused. It never touches a status, a human reviewer, a profile or a legacy ledger. An approval must carry a
-// non-empty `provenanceEvidence` (session or transcript reference, API request id).
+// non-empty `provenanceEvidence` (session or transcript reference, API request id); a review by an escalation-tier
+// profile must carry a non-empty `escalationReason` (revision 3, OD-P2-03).
 // MODEL PROVENANCE IS NOT VERIFIABLE FROM THE REPOSITORY: the report is plain JSON that anyone can write, and
 // `provenanceEvidence`, `profileId` and `model` are claims, not proof. Merging the pull request that carries the report
 // is an act of trust by the owner, who must check the evidence in the pull request (RELEASE_GOVERNANCE_V2.md section 7).

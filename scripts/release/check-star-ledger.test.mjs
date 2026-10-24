@@ -11,7 +11,7 @@ import {
 } from './check-star-ledger.mjs';
 import { LIBRARIES } from '../../backend/scripts/buildStarRelease.mjs';
 import { CONTEXTUAL_LIBRARY } from '../../backend/scripts/buildContextualRelease.mjs';
-import { FIXTURE_OWNER, FIXTURE_PROFILE, aiFixtureTexts, aiReviewersText, fixtureReview, humanReviewersText } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
+import { DELEGATED_AT, DELEGATED_PROFILE, DELEGATED_REVIEW_AT, FIXTURE_OWNER, FIXTURE_PROFILE, withRegistration, aiFixtureTexts, aiReviewersText, fixtureReview, humanReviewersText } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
 import { packetText as supportingPacketText } from '../../backend/test/fixtures/supportingStarFixtures.mjs';
 
 const read = (p) => fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
@@ -137,11 +137,11 @@ test('AI ledger: valid appended decisions pass; removing or rewriting a decision
     // An appended decision must be valid against the head files, including a rejection.
     const refused = (texts, base = empty, registriesAtBase = one) => compareAiLedgers(base.aiLedger, texts.aiLedger, SUP_AI, ctxFor(texts, registriesAtBase)).join('\n');
     assert.match(refused({ ...one, aiReviewers: aiReviewersText([]) }), /da_la\.aiVerification\[0\]: appended decision refused \(AI_PROFILE_UNKNOWN\)/);
-    assert.match(refused({ ...one, aiReviewers: aiReviewersText([{ ...FIXTURE_PROFILE, addedBy: 'stranger' }]) }), /AI_PROFILE_NOT_AUTHORIZED/);
+    assert.match(refused({ ...one, aiReviewers: aiReviewersText([withRegistration(FIXTURE_PROFILE, { addedBy: 'stranger' })]) }), /AI_PROFILE_NOT_AUTHORIZED/);
     // HIGH-1: the profile must already be registered and owner-authorized AT BASE.
     const notAtBase = /da_la\.aiVerification\[0\]: appended decision refused \(profile fixture-ai-reviewer is not a registered, owner-authorized AI profile at base/;
     assert.match(refused(one, empty, { ...one, aiReviewers: aiReviewersText([]) }), notAtBase, 'profile added in the same change');
-    assert.match(refused(one, empty, { ...one, aiReviewers: aiReviewersText([{ ...FIXTURE_PROFILE, addedBy: 'stranger' }]) }), notAtBase, 'profile not owner-authorized at base');
+    assert.match(refused(one, empty, { ...one, aiReviewers: aiReviewersText([withRegistration(FIXTURE_PROFILE, { addedBy: 'stranger' })]) }), notAtBase, 'profile not owner-authorized at base');
     assert.match(compareAiLedgers(empty.aiLedger, one.aiLedger, SUP_AI, { ...ctxFor(one), baseRegistries: undefined }).join('\n'), notAtBase, 'no trusted base registries: nothing is accepted');
     // Provenance evidence is required for an approval.
     assert.match(refused(aiFixtureTexts(SUP, SPACKET, { edit: ({ review }) => { review('da_la', { edit: (r) => { delete r.provenanceEvidence; } }); } })), /AI_PROVENANCE_EVIDENCE_MISSING/);
@@ -198,11 +198,19 @@ test('ai-reviewers.json is add-only; review reports are immutable', () => {
     assert.deepEqual(compareAiReviewers(null, base), []);
     assert.deepEqual(compareAiReviewers(base, base), []);
     assert.match(compareAiReviewers(base, aiReviewersText([])).join('\n'), /profile fixture-ai-reviewer removed \(profiles are add-only\)/);
-    for (const [key, value] of [['model', 'fixture-model-9'], ['kind', 'human'], ['addedBy', 'someone'], ['addedAt', '2025-01-01T00:00:00Z'], ['rubricVersion', 'x'], ['roles', ['ai_editorial_verification', 'extra']], ['provider', 'other']]) {
+    for (const [key, value] of [['model', 'fixture-model-9'], ['kind', 'human'], ['tier', 'escalation'], ['registration', { ...FIXTURE_PROFILE.registration, addedBy: 'someone' }],
+        ['registration', { ...FIXTURE_PROFILE.registration, registeredAt: '2025-01-01T00:00:00Z' }], ['rubricVersion', 'x'], ['roles', ['ai_editorial_verification', 'extra']], ['provider', 'other']]) {
         assert.match(compareAiReviewers(base, aiReviewersText([{ ...FIXTURE_PROFILE, [key]: value }])).join('\n'), new RegExp(`${key} rewritten`), key);
     }
     assert.match(compareAiReviewers(base, null).join('\n'), /removed/);
-    assert.match(compareAiReviewers(base, base.replace('b3.ai-reviewers/1', 'b3.ai-reviewers/2')).join('\n'), /schema changed/);
+    assert.match(compareAiReviewers(base, base.replace('b3.ai-reviewers/2', 'b3.ai-reviewers/3')).join('\n'), /schema changed/);
+    // Revision 3 migration: /1 -> /2 passes only from an empty base registry.
+    const legacy = (profiles) => text({ schema: 'b3.ai-reviewers/1', policy: 'TEST FIXTURE ONLY', profiles });
+    assert.deepEqual(compareAiReviewers(legacy([]), aiReviewersText([])), [], '/1 empty -> /2 empty');
+    assert.deepEqual(compareAiReviewers(legacy([]), aiReviewersText([FIXTURE_PROFILE])), [], '/1 empty -> /2 with a new profile (its registration is validated separately)');
+    const oldProfile = { profileId: 'fixture-ai-reviewer', kind: 'ai', provider: 'fixture-provider', model: 'fixture-model-1', rubricVersion: 'b3-ai-editorial-rubric/1', roles: ['ai_editorial_verification'], addedBy: 'hptbee', addedAt: '2026-01-01T00:00:00Z' };
+    assert.match(compareAiReviewers(legacy([oldProfile]), aiReviewersText([FIXTURE_PROFILE])).join('\n'), /migration is allowed only from an empty registry/, '/1 with profiles -> /2');
+    assert.match(compareAiReviewers(aiReviewersText([]), legacy([])).join('\n'), /schema changed/, 'no migration backwards');
     const { path: p, text: t } = fixtureReview(SUP.libraryId, 'da_la', 'a'.repeat(64));
     assert.deepEqual(compareReports({ [p]: t }, { [p]: t, other: 'x' }), []);
     assert.deepEqual(compareReports({ [p]: t }, { [p]: t.replace(/\n/g, '\r\n') }), [], 'CRLF checkout');
@@ -248,7 +256,7 @@ test('base anchoring (V2): removing or editing a committed report, decision or p
     // A decision appended without its report, or by a profile added in the same change by a stranger, is refused.
     const { [Object.keys(after.reports).find((p) => p.includes('thien_co'))]: _missing, ...noNewReport } = headOf(after);
     assert.match(run(noNewReport), /thien_co\.aiVerification\[0\]: appended decision refused \(AI_REPORT_MISSING\)/);
-    const rogue = aiFixtureTexts(MAIN, packet, { approve: ['tu_vi'], profiles: [FIXTURE_PROFILE, { ...FIXTURE_PROFILE, profileId: 'fixture-rogue', addedBy: 'stranger' }],
+    const rogue = aiFixtureTexts(MAIN, packet, { approve: ['tu_vi'], profiles: [FIXTURE_PROFILE, withRegistration(FIXTURE_PROFILE, { addedBy: 'stranger' }, { profileId: 'fixture-rogue' })],
         edit: ({ review }) => { review('thien_co', { profile: { ...FIXTURE_PROFILE, profileId: 'fixture-rogue' } }); } });
     assert.match(run(headOf(rogue)), /thien_co\.aiVerification\[0\]: appended decision refused \(profile fixture-rogue is not a registered, owner-authorized AI profile at base/);
     // Orphan report: a committed report that no decision references.
@@ -321,6 +329,40 @@ test('HIGH-1: one change cannot register a profile and use it, nor change a stat
     // Once that owner is on base, the same record passes.
     const ownerOnBase = harness(aiFixtureTexts(MAIN, packet, { humans: [FIXTURE_OWNER] }));
     assert.equal(ownerOnBase(sameChangeOwner), '');
+});
+
+test('revision 3: an added profile must pass its registration rules; a delegated profile is used only in a later change', () => {
+    const MAIN = LIBRARIES.starLibraryV2;
+    const packet = read(PACKET_PATH);
+    const base = '9'.repeat(40);
+    const harness = (baseTexts) => {
+        const baseFiles = { [AI_LEDGER_PATH]: baseTexts.aiLedger, [AI_REVIEWERS_PATH]: baseTexts.aiReviewers, [REVIEWERS_PATH]: baseTexts.reviewers, ...baseTexts.reports };
+        const git = { diffNames: () => [], untracked: () => [], mergeBase: () => base, show: (sha, p) => (sha === base && baseFiles[p] ? Buffer.from(baseFiles[p]) : null),
+            lsTree: (sha, [prefix]) => Object.keys(baseFiles).filter((p) => p.startsWith(prefix)) };
+        return (t) => {
+            const headFiles = { [PACKET_PATH]: packet, [AI_LEDGER_PATH]: t.aiLedger, [AI_REVIEWERS_PATH]: t.aiReviewers, [REVIEWERS_PATH]: t.reviewers, ...t.reports };
+            return checkStarLedger({ env: { RESEARCH_CI_BASE: base }, git, read: (p) => headFiles[p] ?? null, list: (dir) => Object.keys(headFiles).filter((p) => p.startsWith(`${dir}/`)), now: Date.parse('2026-10-24T03:00:00Z') }).problems.join('\n');
+        };
+    };
+    // From the shipped state migrated to /2 (empty): registering a valid delegated profile alone passes.
+    const fromEmpty = harness(aiFixtureTexts(MAIN, packet, { profiles: [] }));
+    assert.equal(fromEmpty(aiFixtureTexts(MAIN, packet, { profiles: [DELEGATED_PROFILE] })), '', 'a valid delegated registration');
+    assert.equal(fromEmpty(aiFixtureTexts(MAIN, packet, { profiles: [FIXTURE_PROFILE] })), '', 'a valid owner record');
+    for (const [label, profile, message] of [
+        ['model off the allowlist', withRegistration(DELEGATED_PROFILE, {}, { model: 'claude-haiku-4-5' }), /added profile fixture-delegated-reviewer is not authorized \(model claude-haiku-4-5 is not on the allowlist/],
+        ['unknown decision', withRegistration(DELEGATED_PROFILE, { decisionId: 'OD-P9-99' }), /is not authorized \(unknown delegation OD-P9-99\)/],
+        ['before the delegation', withRegistration(DELEGATED_PROFILE, { registeredAt: '2026-10-01T00:00:00Z' }), /registered before delegation OD-P2-02 took effect/],
+        ['future-dated', withRegistration(DELEGATED_PROFILE, { registeredAt: '2026-12-01T00:00:00Z' }), /registeredAt 2026-12-01T00:00:00Z is later than the build time/],
+        ['falsely attributed owner record', withRegistration(FIXTURE_PROFILE, { addedBy: 'someone-else' }), /added profile fixture-ai-reviewer is not authorized \(owner record by someone-else/]
+    ]) assert.match(fromEmpty(aiFixtureTexts(MAIN, packet, { profiles: [profile] })), message, label);
+    // A malformed delegated registration (addedBy) fails head validation.
+    assert.match(fromEmpty(aiFixtureTexts(MAIN, packet, { profiles: [withRegistration(DELEGATED_PROFILE, { addedBy: 'hptbee' })] })), /ai-reviewers\.json: AI_REVIEWERS_MALFORMED/);
+    // The delegated profile cannot be used in the change that registers it, only in a later one.
+    const review = ({ review: r }) => { r('tu_vi', { profile: DELEGATED_PROFILE, reviewedAt: DELEGATED_REVIEW_AT }); };
+    const used = aiFixtureTexts(MAIN, packet, { profiles: [DELEGATED_PROFILE], edit: review });
+    assert.match(fromEmpty(used), /adds AI profile\(s\) fixture-delegated-reviewer and also appends AI decisions/);
+    assert.equal(harness(aiFixtureTexts(MAIN, packet, { profiles: [DELEGATED_PROFILE] }))(used), '', 'used in a later change');
+    assert.equal(DELEGATED_AT < DELEGATED_REVIEW_AT, true);
 });
 
 test('the committed governance files pass against the real merge-base', () => {

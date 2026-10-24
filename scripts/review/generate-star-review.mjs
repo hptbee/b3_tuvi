@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readLibraryInputs, LIBRARIES, deriveRelease } from '../../backend/scripts/buildStarRelease.mjs';
-import { STAR_LIBRARY_V2_SCHEMA, STAR_RELEASE_SCHEMA, buildPublicContent, canonicalJson, contentDigestOf } from '../../backend/src/knowledge/stars/starContent.js';
+import { RELEASE_POLICY, STAR_LIBRARY_V2_SCHEMA, STAR_RELEASE_SCHEMA, buildPublicContent, canonicalJson, contentDigestOf } from '../../backend/src/knowledge/stars/starContent.js';
 import { GATES, parseStrictJson } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 
 import { SUPPORTING_LIBRARY_SCHEMA, buildSupportingPublicContent, SECTION_KEYS, SECTION_TITLES } from '../../backend/src/knowledge/stars/supportingStarContent.js';
@@ -170,7 +170,7 @@ function renderPacket(record, context) {
         '## F. Release readiness — canonical gate evaluation\n',
         `Explicit evaluated release eligibility: **${result.eligible ? 'ELIGIBLE' : 'WITHHELD'}**. No publication operation is performed.\n`,
         `Committed artifact consistency: **${artifactConsistent ? 'MATCHES CANONICAL INPUTS' : 'INVALID / UNAVAILABLE / CONFLICT — never use as publication authority'}**.\n`,
-        '### Release policy V2 evaluation (b3-release-policy/2)\n', json({ reasons: result.reasons, checks: result.checks, provenance: result.provenance }),
+        `### Release policy V2 evaluation (${RELEASE_POLICY})\n`, json({ reasons: result.reasons, checks: result.checks, provenance: result.provenance }),
         '### Four legacy human gates (policy V1 history; no longer consulted by the build)\n'
     ];
     for (const gate of GATES) {

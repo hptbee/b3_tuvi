@@ -8,14 +8,49 @@ import { serialize, syncAiLedger } from '../../scripts/buildStarRelease.mjs';
 
 export const AT = '2026-06-01T00:00:00Z';
 export const ADDED = '2026-01-01T00:00:00Z';
+// An owner-record profile (b3.ai-reviewers/2): registration { basis: OWNER_RECORD, addedBy, registeredAt }.
 export const FIXTURE_PROFILE = Object.freeze({
-    profileId: 'fixture-ai-reviewer', kind: 'ai', provider: 'fixture-provider', model: 'fixture-model-1', rubricVersion: AI_RUBRIC_VERSION,
-    roles: Object.freeze(['ai_editorial_verification']), addedBy: 'hptbee', addedAt: ADDED
+    profileId: 'fixture-ai-reviewer', kind: 'ai', provider: 'anthropic', model: 'claude-opus-5-5', rubricVersion: AI_RUBRIC_VERSION,
+    roles: Object.freeze(['ai_editorial_verification']), tier: 'default',
+    registration: Object.freeze({ basis: 'OWNER_RECORD', addedBy: 'hptbee', registeredAt: ADDED })
 });
+// A delegated registration under the recorded owner delegation OD-P2-02 (provider and model on its allowlist,
+// registered by an AI agent, no addedBy). Decisions by it must be dated after DELEGATED_AT.
+export const DELEGATED_AT = '2026-10-24T01:00:00Z';
+export const DELEGATED_REVIEW_AT = '2026-10-24T02:00:00Z';
+export const DELEGATED_PROFILE = Object.freeze({
+    profileId: 'fixture-delegated-reviewer', kind: 'ai', provider: 'anthropic', model: 'claude-opus-5-5', rubricVersion: AI_RUBRIC_VERSION,
+    roles: Object.freeze(['ai_editorial_verification']), tier: 'default',
+    registration: Object.freeze({ basis: 'OWNER_DELEGATION', decisionId: 'OD-P2-02', registeredBy: Object.freeze({ kind: 'ai-agent', agent: 'claude-code', model: 'claude-opus-5-5' }), registeredAt: DELEGATED_AT })
+});
+/** `profile` with its registration patched (for example { addedBy: 'stranger' } or { registeredAt }). */
+export const withRegistration = (profile, patch, extra = {}) => ({ ...profile, ...extra, registration: { ...profile.registration, ...patch } });
 export const FIXTURE_OWNER = Object.freeze({
     reviewerId: 'fixture-owner', displayName: 'Fixture product owner', githubLogin: 'fixture-owner', roles: Object.freeze(['product_owner']), kind: 'human', addedBy: 'hptbee', addedAt: ADDED
 });
-export const aiReviewersText = (profiles = [FIXTURE_PROFILE]) => serialize({ schema: 'b3.ai-reviewers/1', policy: 'TEST FIXTURE ONLY', profiles });
+/**
+ * The AI reviewer profiles committed to docs/knowledge/releases/ai-reviewers.json (reviewer activation, OD-P2-02).
+ * Both are delegated registrations by an AI agent: never a human author, no addedBy, and no decision exists yet.
+ */
+export const COMMITTED_PROFILES = Object.freeze([
+    Object.freeze({ profileId: 'claude-opus-editorial', model: 'claude-opus-5-5', tier: 'default' }),
+    Object.freeze({ profileId: 'claude-fable-escalation', model: 'claude-fable-5-1', tier: 'escalation' })
+]);
+/** Asserts that the committed registry holds exactly COMMITTED_PROFILES, each a well-formed OD-P2-02 delegation. */
+export function assertCommittedRegistry(assert, registryText) {
+    const file = JSON.parse(registryText);
+    assert.equal(file.schema, 'b3.ai-reviewers/2');
+    assert.deepEqual(file.profiles.map(({ profileId, model, tier }) => ({ profileId, model, tier })), COMMITTED_PROFILES.map((p) => ({ ...p })));
+    for (const p of file.profiles) {
+        assert.equal(p.provider, 'anthropic', p.profileId);
+        assert.deepEqual(p.roles, ['ai_editorial_verification'], p.profileId);
+        assert.equal(p.registration.basis, 'OWNER_DELEGATION', p.profileId);
+        assert.equal(p.registration.decisionId, 'OD-P2-02', p.profileId);
+        assert.equal(p.registration.registeredBy.kind, 'ai-agent', p.profileId);
+        assert.equal(Object.hasOwn(p.registration, 'addedBy'), false, `${p.profileId}: a delegated registration names no human`);
+    }
+}
+export const aiReviewersText = (profiles = [FIXTURE_PROFILE]) => serialize({ schema: 'b3.ai-reviewers/2', policy: 'TEST FIXTURE ONLY', profiles });
 export const humanReviewersText = (reviewers = []) => serialize({ schema: 'b3.authorized-reviewers/1', policy: 'TEST FIXTURE ONLY', reviewers });
 
 const passing = () => Object.fromEntries(DIMENSIONS.map((key) => [key, { verdict: 'PASS', findings: [] }]));
@@ -28,6 +63,7 @@ export function fixtureReport(libraryId, starId, digest, { profile = FIXTURE_PRO
         summary: 'TEST FIXTURE: synthetic review report, not a real review.', unresolved: { sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
         provenanceEvidence: 'TEST FIXTURE: no real review session or API request'
     };
+    if (profile.tier === 'escalation') report.escalationReason = 'TEST FIXTURE: unresolved cát/hung polarity in the disputed span.';
     if (edit) edit(report);
     return report;
 }

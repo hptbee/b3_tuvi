@@ -18,7 +18,9 @@
 //     bootstrap owner or a human product owner ALREADY authorized AT BASE; an AI profile id never counts.
 //   - one change may not both add an AI profile and append a decision or change a status (HIGH-1: no single change
 //     can register a reviewer and use it).
-//   - ai-reviewers.json: add-only. No profile removed or rewritten (any field).
+//   - ai-reviewers.json (b3.ai-reviewers/2): add-only. No profile removed or rewritten (any field, registration and
+//     tier included); an added profile must pass its registration rules (owner record or recorded owner delegation);
+//     the /1 -> /2 schema migration is allowed only from an empty base registry.
 //   - ai-reviews/*.json: a report on the base can be neither modified nor deleted; every head report is referenced by
 //     an AI decision (no orphan); a symlinked ai-reviews/ directory is refused.
 //   - every head file passes the evaluators' file validation (no duplicate key, duplicate entry or malformed entry), and
@@ -34,7 +36,7 @@ import { makeGit, resolveRange } from '../research/validate-research.mjs';
 import { symlinkedUnder } from '../../backend/scripts/buildStarRelease.mjs';
 import { GATES, REVIEWER_KEYS, evaluateStarRelease, parseStrictJson, readLedger, readReviewers, supportingStarEvaluator } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import {
-    AI_REVIEWERS_PATH, PROFILE_KEYS, REASONS as AI_REASONS, aiLedgerPath, aiReviewsDir, decisionProblem, mainAiReleaseEvaluator, readAiReviewers,
+    AI_REVIEWERS_PATH, AI_REVIEWERS_SCHEMA, LEGACY_AI_REVIEWERS_SCHEMA, PROFILE_KEYS, REASONS as AI_REASONS, aiLedgerPath, aiReviewsDir, decisionProblem, mainAiReleaseEvaluator, readAiReviewers,
     statusProblem, supportingAiReleaseEvaluator
 } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
 import { contextualAiReleaseEvaluator, deriveContextualPacket } from '../../backend/src/knowledge/contextualRelease/contextualReleasePolicy.js';
@@ -125,9 +127,16 @@ export function compareAiReviewers(baseText, headText) {
     for (const p of list(base.profiles)) {
         const now = headById.get(p?.profileId);
         if (!now) { problems.push(`${AI_REVIEWERS_PATH}: profile ${p?.profileId} removed (profiles are add-only)`); continue; }
+        // Add-only over the b3.ai-reviewers/2 keys, registration and tier included.
         for (const key of PROFILE_KEYS) if (!same(p[key], now[key])) problems.push(`${AI_REVIEWERS_PATH}: profile ${p.profileId}: ${key} rewritten (profiles are add-only)`);
     }
-    if (base.schema !== head.schema) problems.push(`${AI_REVIEWERS_PATH}: schema changed`);
+    if (base.schema !== head.schema) {
+        // Revision 3 migration: b3.ai-reviewers/1 -> /2 is allowed only while the base registry has no profile, so no
+        // profile is ever re-registered or re-attributed by the migration.
+        const migration = base.schema === LEGACY_AI_REVIEWERS_SCHEMA && head.schema === AI_REVIEWERS_SCHEMA;
+        if (!migration) problems.push(`${AI_REVIEWERS_PATH}: schema changed`);
+        else if (list(base.profiles).length > 0) problems.push(`${AI_REVIEWERS_PATH}: the ${LEGACY_AI_REVIEWERS_SCHEMA} -> ${AI_REVIEWERS_SCHEMA} migration is allowed only from an empty registry`);
+    }
     return problems;
 }
 
@@ -286,6 +295,12 @@ export function checkStarLedger({
         return compareAiLedgers(atBase(lib.ledgerPath), head[lib.ledgerKey], lib.ledgerPath, { libraryId: lib.evaluator.libraryId, records, registries, baseRegistries, reports, now, stats });
     });
     const added = addedProfileIds(atBase(AI_REVIEWERS_PATH), head.aiReviewers);
+    // A profile added in this change must pass its registration rules (owner record by an authorized owner, or a
+    // recorded owner delegation: decision id, effective date, provider and model allowlist, AI-agent registrar).
+    for (const id of added) {
+        const profile = registries.profiles.get(id);
+        if (profile && !profile.authorized) aiProblems.push(`${AI_REVIEWERS_PATH}: added profile ${id} is not authorized (${profile.authorizationProblem})`);
+    }
     if (added.length && (stats.appended || stats.statusChanges)) {
         aiProblems.push(`${AI_REVIEWERS_PATH}: this change adds AI profile(s) ${added.join(', ')} and also appends AI decisions or changes a status; a profile must be registered in a separate, earlier change`);
     }

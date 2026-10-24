@@ -31,7 +31,7 @@ test('committed artifact: schema and policy V2, 14 withheld stars, no draft text
     assert.equal(artifactText, serialize(deriveStarRelease(committed).artifact), 'artifact is current (buildStarRelease --check)');
     assert.deepEqual(Object.keys(artifact), ['schema', 'policy', 'libraryId', 'contentVersion', 'derivedFrom', 'stars']);
     assert.equal(artifact.schema, 'b3.star-release/2');
-    assert.equal(artifact.policy, 'b3-release-policy/2');
+    assert.equal(artifact.policy, 'b3-release-policy/3');
     assert.deepEqual(Object.keys(artifact.derivedFrom), ['packetSha256', 'aiLedgerSha256', 'aiReviewersSha256', 'reviewersSha256', 'reportsSha256']);
     assert.deepEqual(artifact.stars, STAR_IDS.map((starId) => ({ starId, publication: 'withheld' })));
     assert.doesNotMatch(artifactText, /publicContent|contentDigest|paragraphs|summaryVi|labelVi/);
@@ -68,6 +68,7 @@ test('runtime fails closed: bad artifact, tampered digest or shape, duplicates a
     withheldAll({ ...clone(good), schema: 'b3.star-release/1' }, 'the V1 artifact schema');
     withheldAll((({ policy, ...rest }) => rest)(clone(good)), 'no policy');
     withheldAll({ ...clone(good), policy: 'b3-release-policy/1' }, 'another policy');
+    withheldAll({ ...clone(good), policy: 'b3-release-policy/2' }, 'the previous revision (b3-release-policy/2)');
     withheldAll({ ...clone(good), rights: { tu_vi: 'CLEARED' } }, 'an unknown top-level key (exact keys)');
     withheldAll((({ derivedFrom, ...rest }) => rest)(clone(good)), 'a missing top-level key');
     withheldAll({ ...clone(good), contentVersion: 'star-library-v1' }, 'wrong content version');

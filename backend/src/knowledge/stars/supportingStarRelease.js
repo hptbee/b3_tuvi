@@ -5,7 +5,7 @@
  * backend/scripts/buildStarRelease.mjs under release policy V2, docs/tuvi/RELEASE_GOVERNANCE_V2.md). It never reads the
  * research packet, a ledger, a review report or the legacy meanings, and never imports the release evaluator.
  * Fail-closed: an unreadable or malformed artifact, a schema other than `b3.star-release/2`, a policy other than
- * `b3-release-policy/2`, an unknown library or version, a missing or duplicated star, or released content whose digest,
+ * `b3-release-policy/3`, an unknown library or version, a missing or duplicated star, or released content whose digest,
  * shape or provenance does not verify all give `withheld`. A released envelope carries `provenance` (see
  * starReleaseV2.js); the internal rights status is never in the artifact. Identity (`displayName`) comes from the
  * engine catalog. Contract: docs/tuvi/SUPPORTING_STAR_KNOWLEDGE_V1.md section 5. The merged frontend adapter
