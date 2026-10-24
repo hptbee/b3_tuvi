@@ -1,0 +1,370 @@
+{
+  "schema": "tu-hoa-school-tables/v1",
+  "status": "RESEARCH_TABLES_NO_PROFILE_CHOSEN",
+  "authority": "Research data only, encoded from the wave-3 Tu Hoa variant matrix. Not a school decision, not an approval, and not a publication or release grant. The engine table stays the only runtime table.",
+  "matrixRef": {
+    "file": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "lfSha256": "e2732d56241176e51bafcfb7bdedb422c1ccb7178d3fe91a6ae142eb6169e225"
+  },
+  "slots": [
+    "hoa_loc",
+    "hoa_quyen",
+    "hoa_khoa",
+    "hoa_ky"
+  ],
+  "stems": [
+    "Giáp",
+    "Ất",
+    "Bính",
+    "Đinh",
+    "Mậu",
+    "Kỷ",
+    "Canh",
+    "Tân",
+    "Nhâm",
+    "Quý"
+  ],
+  "engineTable": {
+    "tableId": "RUNTIME_ENGINE",
+    "file": "backend/src/data/tuHoaMap.json",
+    "encoding": "keys 0-9 in THIEN_CAN order, display names; read live, never copied"
+  },
+  "tables": [
+    {
+      "tableId": "MING_W1_AI",
+      "provenance": {
+        "witness": "W1",
+        "description": "Ming print, the only Ming witness",
+        "verification": "AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED",
+        "humanVerificationRef": "HW-01",
+        "matrixProfile": "MING_W1_AI",
+        "locators": [
+          "W1 w1_juan3_K.txt:52 (AI)",
+          "W1 w1_juan3_K.txt:52 (AI)",
+          "W1 w1_juan3_K.txt:52 (AI)",
+          "W1 w1_juan3_K.txt:53 (AI)",
+          "W1 w1_juan3_K.txt:53 (AI)",
+          "W1 w1_juan3_K.txt:53 (AI)",
+          "W1 w1_juan3_K.txt:54 (AI)",
+          "W1 w1_juan3_K.txt:54 (AI)",
+          "W1 w1_juan3_K.txt:54 (AI)",
+          "W1 w1_juan3_K.txt:57 (AI)"
+        ]
+      },
+      "rows": {
+        "Giáp": [
+          "liem_trinh",
+          "pha_quan",
+          "vu_khuc",
+          "thai_duong"
+        ],
+        "Ất": [
+          "thien_co",
+          "thien_luong",
+          "tu_vi",
+          "thai_am"
+        ],
+        "Bính": [
+          "thien_dong",
+          "thien_co",
+          "van_xuong",
+          "liem_trinh"
+        ],
+        "Đinh": [
+          "thai_am",
+          "thien_dong",
+          "thien_co",
+          "cu_mon"
+        ],
+        "Mậu": [
+          "tham_lang",
+          "thai_am",
+          "huu_bat",
+          "thien_co"
+        ],
+        "Kỷ": [
+          "vu_khuc",
+          "tham_lang",
+          "thien_luong",
+          "van_khuc"
+        ],
+        "Canh": [
+          "thai_duong",
+          "vu_khuc",
+          "thien_dong",
+          "thien_tuong"
+        ],
+        "Tân": [
+          "cu_mon",
+          "thai_duong",
+          "van_khuc",
+          "van_xuong"
+        ],
+        "Nhâm": [
+          "thien_luong",
+          "tu_vi",
+          "thien_phu",
+          "vu_khuc"
+        ],
+        "Quý": [
+          "pha_quan",
+          "cu_mon",
+          "thai_am",
+          "tham_lang"
+        ]
+      }
+    },
+    {
+      "tableId": "QING_WS2",
+      "provenance": {
+        "witness": "WS2",
+        "description": "Qing Quanshu family, Wikisource juan 2",
+        "verification": "TRANSCRIBED_EDITION",
+        "humanVerificationRef": null,
+        "matrixProfile": "QING_WS2",
+        "locators": [
+          "WS2 L78",
+          "WS2 L78",
+          "WS2 L78",
+          "WS2 L78",
+          "WS2 L80",
+          "WS2 L80",
+          "WS2 L80",
+          "WS2 L80",
+          "WS2 L82",
+          "WS2 L82"
+        ]
+      },
+      "rows": {
+        "Giáp": [
+          "liem_trinh",
+          "pha_quan",
+          "vu_khuc",
+          "thai_duong"
+        ],
+        "Ất": [
+          "thien_co",
+          "thien_luong",
+          "tu_vi",
+          "thai_am"
+        ],
+        "Bính": [
+          "thien_dong",
+          "thien_co",
+          "van_xuong",
+          "liem_trinh"
+        ],
+        "Đinh": [
+          "thai_am",
+          "thien_dong",
+          "thien_co",
+          "cu_mon"
+        ],
+        "Mậu": [
+          "tham_lang",
+          "thai_am",
+          "huu_bat",
+          "thien_co"
+        ],
+        "Kỷ": [
+          "vu_khuc",
+          "tham_lang",
+          "thien_luong",
+          "van_khuc"
+        ],
+        "Canh": [
+          "thai_duong",
+          "vu_khuc",
+          "thai_am",
+          "thien_dong"
+        ],
+        "Tân": [
+          "cu_mon",
+          "thai_duong",
+          "van_khuc",
+          "van_xuong"
+        ],
+        "Nhâm": [
+          "thien_luong",
+          "tu_vi",
+          "thien_phu",
+          "vu_khuc"
+        ],
+        "Quý": [
+          "pha_quan",
+          "cu_mon",
+          "thai_am",
+          "tham_lang"
+        ]
+      }
+    },
+    {
+      "tableId": "T1_TANBIEN",
+      "provenance": {
+        "witness": "T1",
+        "description": "Vietnamese Tan Bien profile, pypdf text layer",
+        "verification": "TEXT_LAYER_PAGE_IMAGE_UNCHECKED",
+        "humanVerificationRef": "HW-09",
+        "matrixProfile": "T1_TANBIEN",
+        "locators": [
+          "T1 L438 (p.14)",
+          "T1 L439 (p.14)",
+          "T1 L440 (p.14)",
+          "T1 L441 (p.14)",
+          "T1 L442 (p.14)",
+          "T1 L443 (p.14)",
+          "T1 L444 (p.14)",
+          "T1 L445 (p.14)",
+          "T1 L446 (p.14)",
+          "T1 L447 (p.14)"
+        ]
+      },
+      "rows": {
+        "Giáp": [
+          "liem_trinh",
+          "pha_quan",
+          "vu_khuc",
+          "thai_duong"
+        ],
+        "Ất": [
+          "thien_co",
+          "thien_luong",
+          "tu_vi",
+          "thai_am"
+        ],
+        "Bính": [
+          "thien_dong",
+          "thien_co",
+          "van_xuong",
+          "liem_trinh"
+        ],
+        "Đinh": [
+          "thai_am",
+          "thien_dong",
+          "thien_co",
+          "cu_mon"
+        ],
+        "Mậu": [
+          "tham_lang",
+          "thai_am",
+          "huu_bat",
+          "thien_co"
+        ],
+        "Kỷ": [
+          "vu_khuc",
+          "tham_lang",
+          "thien_luong",
+          "van_khuc"
+        ],
+        "Canh": [
+          "thai_duong",
+          "vu_khuc",
+          "thai_am",
+          "thien_dong"
+        ],
+        "Tân": [
+          "cu_mon",
+          "thien_luong",
+          "van_khuc",
+          "van_xuong"
+        ],
+        "Nhâm": [
+          "thien_luong",
+          "tu_vi",
+          "ta_phu",
+          "vu_khuc"
+        ],
+        "Quý": [
+          "pha_quan",
+          "cu_mon",
+          "thai_am",
+          "tham_lang"
+        ]
+      }
+    },
+    {
+      "tableId": "IZTRO_DOC",
+      "provenance": {
+        "witness": "IZM",
+        "description": "iztro modern profile; its doc page and code arrays are one profile",
+        "verification": "MODERN_SOFTWARE_PROFILE",
+        "humanVerificationRef": null,
+        "matrixProfile": "IZTRO_DOC",
+        "locators": [
+          "IZM fortune/modern-minor/review-context.txt:2529",
+          "IZM fortune/modern-minor/review-context.txt:2529",
+          "IZM fortune/modern-minor/review-context.txt:2530",
+          "IZM fortune/modern-minor/review-context.txt:2530",
+          "IZM fortune/modern-minor/review-context.txt:2531",
+          "IZM fortune/modern-minor/review-context.txt:2531",
+          "IZM fortune/modern-minor/review-context.txt:2532",
+          "IZM fortune/modern-minor/review-context.txt:2532",
+          "IZM fortune/modern-minor/review-context.txt:2533",
+          "IZM fortune/modern-minor/review-context.txt:2533"
+        ]
+      },
+      "rows": {
+        "Giáp": [
+          "liem_trinh",
+          "pha_quan",
+          "vu_khuc",
+          "thai_duong"
+        ],
+        "Ất": [
+          "thien_co",
+          "thien_luong",
+          "tu_vi",
+          "thai_am"
+        ],
+        "Bính": [
+          "thien_dong",
+          "thien_co",
+          "van_xuong",
+          "liem_trinh"
+        ],
+        "Đinh": [
+          "thai_am",
+          "thien_dong",
+          "thien_co",
+          "cu_mon"
+        ],
+        "Mậu": [
+          "tham_lang",
+          "thai_am",
+          "huu_bat",
+          "thien_co"
+        ],
+        "Kỷ": [
+          "vu_khuc",
+          "tham_lang",
+          "thien_luong",
+          "van_khuc"
+        ],
+        "Canh": [
+          "thai_duong",
+          "vu_khuc",
+          "thai_am",
+          "thien_dong"
+        ],
+        "Tân": [
+          "cu_mon",
+          "thai_duong",
+          "van_khuc",
+          "van_xuong"
+        ],
+        "Nhâm": [
+          "thien_luong",
+          "tu_vi",
+          "ta_phu",
+          "vu_khuc"
+        ],
+        "Quý": [
+          "pha_quan",
+          "cu_mon",
+          "thai_am",
+          "tham_lang"
+        ]
+      }
+    }
+  ]
+}
