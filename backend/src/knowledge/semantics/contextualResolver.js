@@ -1,13 +1,16 @@
 // Contextual star resolver (internal only, not wired). Spec: docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md
 //
 // For one normalized chart it evaluates three candidate sources and groups them per palace x star:
-//   CONTEXTUAL        the contextual star profile b3-contextual-stars/v1 (contextualProfile.js, resolver leaves)
+//   CONTEXTUAL        the contextual star profile b3-contextual-stars/v2 (contextualProfile.js, resolver leaves)
 //   CLAIM             the 14 shipped claims; their gate is READ from the unchanged pipeline (interpretChart)
 //   DOMAIN_CANDIDATE  the domain candidate profile entries, on the same shared core (CANDIDATE_CORE)
 // Output per palace x star: matched / noMatch / excluded / unresolved / disabled ids; per candidate the per-leaf
 // trace, evidence ids, fired exclusions and unresolved requirements; conflicts (mutual exclusion, opposite valence;
 // explicit precedence only, otherwise REPORT_BOTH_WITH_CONFLICT); duplicates (same scope); eligibility, which is
-// always WITHHELD. An optional internal preview of editorial text is attached only when `preview: true`.
+// always WITHHELD. Each contextual candidate carries its research labels (classification, polarity,
+// publicationRestriction, claimRef; null for claims and domain candidates); a publication restriction adds the
+// eligibility reason PUBLICATION_RESTRICTED_<CODE>. The labels never change a result. An optional internal preview of
+// editorial text is attached only when `preview: true`.
 //
 // UNRESOLVED is never MATCH. Nothing invokes an LLM. Nothing here is imported by the pipeline, eligibility,
 // publicAnalysis, routes, app.js or server.js; there is no route. The gate is off unless `enabled` is an own
@@ -31,7 +34,7 @@ const { deepFreeze, ownValue, sortedUnique, evaluateCandidateEntry, chartFactsRe
 const DEFAULT_DOMAIN_PROFILE = DOMAIN_SOURCE.profile;
 
 export const CONTEXTUAL_GATE = 'internal-contextual-resolver/v1';
-export const CONTEXTUAL_RESOLVER_VERSION = 'contextual-resolver/v1';
+export const CONTEXTUAL_RESOLVER_VERSION = 'contextual-resolver/v2';
 export const SOURCES = Object.freeze(['CONTEXTUAL', 'CLAIM', 'DOMAIN_CANDIDATE']);
 export const ELIGIBILITY = 'WITHHELD';
 export const CONFLICT_MODES = Object.freeze(['EXPLICIT_PRECEDENCE', 'REPORT_BOTH_WITH_CONFLICT']);
@@ -139,6 +142,16 @@ function withheld(source, result, extra = []) {
 
 // ---------------------------------------------------------------- candidate records
 
+/** The v2 research labels of a contextual entry (null for a claim or a domain candidate, which carry none). */
+function labelsOf(entry) {
+    if (!entry) return { classification: null, polarity: null, publicationRestriction: null, claimRef: null };
+    const r = entry.publicationRestriction;
+    return { classification: entry.classification, polarity: entry.polarity, publicationRestriction: r === null ? null : { code: r.code, note: r.note }, claimRef: entry.claimRef };
+}
+
+/** A publication restriction is a release-gate flag: it adds a WITHHELD reason and never changes the result. */
+const restrictionReasons = (entry) => (entry && entry.publicationRestriction ? [`PUBLICATION_RESTRICTED_${entry.publicationRestriction.code}`] : []);
+
 function profileRecord(source, entry, committedEnabled, core, placement, preview, editorial) {
     const requirements = core.result === 'UNRESOLVED'
         ? (core.reasons.includes('CHART_UNREADABLE') ? [{ part: 'chart', path: null, operand: 'chart', code: 'CHART_UNREADABLE' }]
@@ -150,6 +163,7 @@ function profileRecord(source, entry, committedEnabled, core, placement, preview
         id: entry.entryId, source, palace: placement.palace, starIds: placement.starIds,
         scope: source === 'CONTEXTUAL' ? entry.scope : null,
         valence: source === 'CONTEXTUAL' ? entry.valence : 'UNSPECIFIED',
+        ...labelsOf(source === 'CONTEXTUAL' ? entry : null),
         mutualExclusionGroup: source === 'CONTEXTUAL' ? entry.mutualExclusionGroup : null,
         precedence: source === 'CONTEXTUAL' ? entry.precedence : null,
         disputes: source === 'CONTEXTUAL' ? entry.disputes.map((d) => ({ code: d.code, against: d.against })) : [],
@@ -162,7 +176,7 @@ function profileRecord(source, entry, committedEnabled, core, placement, preview
             locatorIds: entry.locators.map((_, k) => `${entry.entryId}#L${k}`)
         },
         unresolvedRequirements: requirements,
-        eligibility: withheld(source, core.result, committedEnabled ? [] : ['ENTRY_DISABLED_IN_PROFILE'])
+        eligibility: withheld(source, core.result, [...(committedEnabled ? [] : ['ENTRY_DISABLED_IN_PROFILE']), ...restrictionReasons(source === 'CONTEXTUAL' ? entry : null)])
     };
     if (preview && source === 'CONTEXTUAL') {
         const text = entry.editorialRef && Object.hasOwn(editorial, entry.editorialRef) ? editorial[entry.editorialRef] : null;
@@ -197,7 +211,7 @@ function claimRecord(claim, statements) {
         } else { result = NO_MATCH; reasons = g.reasons.map((r) => `CLAIM_${String(r).toUpperCase()}`); }
     } else requirements.push({ part: 'claim', path: null, operand: 'claim_gate', code: 'CLAIM_GATE_UNAVAILABLE' });
     return {
-        id: claim.claimId, source: 'CLAIM', palace: claim.palace, starIds: [...claim.anchors], scope: null, valence: 'UNSPECIFIED',
+        id: claim.claimId, source: 'CLAIM', palace: claim.palace, starIds: [...claim.anchors], scope: null, valence: 'UNSPECIFIED', ...labelsOf(null),
         mutualExclusionGroup: null, precedence: null, disputes: [], committedEnabled: true,
         result, reasons: sortedUnique(reasons),
         // The claim's gate comes from the unchanged pipeline; its trace is the gate result and the pipeline's layer states.

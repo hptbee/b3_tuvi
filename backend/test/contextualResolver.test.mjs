@@ -1,7 +1,8 @@
-// Contextual star resolver and profile b3-contextual-stars/v1 (internal, not wired). Spec:
+// Contextual star resolver and profile b3-contextual-stars/v2 (internal, not wired). Spec:
 // docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md. The first part uses SYNTHETIC entries through replacement
-// profiles; the last part ("real profile") runs the committed pilot profile (99 disabled entries generated from
-// PILOT_SPECS.json). Every result is engineering evidence and every candidate is WITHHELD.
+// profiles; the "real profile" part runs the committed profile (disabled entries generated from
+// contextual-stars-v2/SPECS.json); the "V2 behaviour" part covers the policy OD-INTERP-01 requirements. Every result is
+// engineering evidence and every candidate is WITHHELD.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -11,7 +12,8 @@ import { fileURLToPath } from 'node:url';
 import { interpretChart } from '../src/interpretation/pipeline.js';
 import { DEFAULT_CANDIDATE_PROFILE, evaluateDomainCandidates, validateCandidateProfile, withEnabledEntries } from '../src/knowledge/semantics/candidateProfile.js';
 import {
-    CANDIDATE_CORE, CONTEXTUAL_BOUNDS, CONTEXTUAL_STATUS, DEFAULT_CONTEXTUAL_PROFILE, assertCommittedContextualProfile, validateContextualProfile, withEnabledContextualEntries
+    CANDIDATE_CORE, CONTEXTUAL_BOUNDS, CONTEXTUAL_STATUS, DEFAULT_CONTEXTUAL_PROFILE, ENCODABLE_CLASSIFICATIONS, POLARITY_OF_VALENCE, assertCommittedContextualProfile, classificationNotes,
+    validateContextualProfile, withEnabledContextualEntries
 } from '../src/knowledge/semantics/contextualProfile.js';
 import { snapshotData } from '../src/knowledge/semantics/plainSnapshot.js';
 import { CONTEXTUAL_GATE, CONTEXTUAL_SOURCES, resolveContextualInterpretation } from '../src/knowledge/semantics/contextualResolver.js';
@@ -26,7 +28,7 @@ import { DIA_CHI, THIEN_CAN } from '../src/engine/constants.js';
 
 const BACKEND = fileURLToPath(new URL('../', import.meta.url));
 const ROOT = path.resolve(BACKEND, '..');
-const PROFILE_FILE = JSON.parse(readFileSync(path.join(BACKEND, 'src', 'knowledge', 'semantics', 'profiles', 'b3-contextual-stars.v1.json'), 'utf8'));
+const PROFILE_FILE = JSON.parse(readFileSync(path.join(BACKEND, 'src', 'knowledge', 'semantics', 'profiles', 'b3-contextual-stars.v2.json'), 'utf8'));
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 const isDeepFrozen = (v) => !v || typeof v !== 'object' || (Object.isFrozen(v) && Object.values(v).every(isDeepFrozen));
@@ -40,14 +42,26 @@ const LOC = { file: 'docs/knowledge/example.txt', entry: 'section', line: 1, lfL
 const NOT = { status: 'NOT_STATED' };
 const quals = (over = {}) => ({ brightness: NOT, tu_hoa: NOT, birth_stem: NOT, coHost: NOT, malefic: NOT, ...over });
 const present = (target, starId) => ({ op: 'star_present', target, starId });
+const nodesOf = (t) => (!t || typeof t !== 'object' ? [] : [t, ...(Array.isArray(t.items) ? t.items.flatMap(nodesOf) : []), ...(t.item ? nodesOf(t.item) : [])]);
+/**
+ * A synthetic v2 entry. Unless overridden, the labels follow the entry: polarity from valence, classification
+ * CONDITIONAL_CANDIDATE when a tree holds a placeholder, brightness or tu_hoa leaf (else ELIGIBLE_CONTEXTUAL_CANDIDATE).
+ */
 function entry(star, palace, nn, over = {}) {
-    return {
+    const e = {
         entryId: `CSI-v1-${star}-${palace}-${String(nn).padStart(2, '0')}`, starId: star, palaceRole: palace, scope: 'SYNTHETIC_SCOPE', valence: 'FAVOURABLE',
+        classification: null, polarity: null, publicationRestriction: null, claimRef: 'CLM-synthetic',
         locators: [clone(LOC)], sourceEdition: { sourceId: 'synthetic-source', editionId: 'synthetic-edition' }, sourceProfile: 'synthetic-profile', schoolProfile: 'vn-tam-hop-default',
         confidence: 'MEDIUM', boardVerdict: 'PROVISIONAL_SUPPORTED_WITH_LIMITATIONS', sensitivity: { level: 'LOW', codes: ['SYNTHETIC_ONLY'] },
         condition: present(palace, star), exclusion: null, qualifiers: quals(), mutualExclusionGroup: null, precedence: null, disputes: [], editorialRef: null,
         unresolvedBehaviour: 'FAIL_CLOSED', rollback: 'Set enabled to false or delete the entry; nothing else depends on it.', enabled: true, ...over
     };
+    if (!Object.hasOwn(over, 'polarity')) e.polarity = POLARITY_OF_VALENCE[e.valence] ?? 'TRADITIONAL_NEUTRAL';
+    if (!Object.hasOwn(over, 'classification')) {
+        const conditional = [...nodesOf(e.condition), ...nodesOf(e.exclusion)].some((n) => ['unresolved', 'brightness', 'tu_hoa'].includes(n.op));
+        e.classification = conditional ? 'CONDITIONAL_CANDIDATE' : 'ELIGIBLE_CONTEXTUAL_CANDIDATE';
+    }
+    return e;
 }
 const profileOf = (entries, over = {}) => ({ ...clone(PROFILE_FILE), entries, ...over });
 const COMMITTED_CANDIDATES = 14 + DEFAULT_CANDIDATE_PROFILE.entries.length + DEFAULT_CONTEXTUAL_PROFILE.entries.length;
@@ -102,7 +116,22 @@ test('profile validation: strict ids, keys, anchors, qualifiers and fields; whol
         'REJECTED enabled': entry('tu_vi', 'menh', 1, { boardVerdict: 'REJECTED' }),
         'extra key': { ...entry('tu_vi', 'menh', 1), intensifier: null },
         'locator path': entry('tu_vi', 'menh', 1, { locators: [{ ...LOC, file: '../x' }] }),
-        'schoolProfile': entry('tu_vi', 'menh', 1, { schoolProfile: 'VN Default' })
+        'schoolProfile': entry('tu_vi', 'menh', 1, { schoolProfile: 'VN Default' }),
+        // v2 labels: closed vocabularies, polarity agreeing with valence, encodable classes only, consistent classes.
+        'id version v3': entry('tu_vi', 'menh', 1, { entryId: 'CSI-v3-tu_vi-menh-01' }),
+        'classification unknown': entry('tu_vi', 'menh', 1, { classification: 'PILOT_READY' }),
+        'classification OPERAND_BLOCKED': entry('tu_vi', 'menh', 1, { classification: 'OPERAND_BLOCKED' }),
+        'classification EVIDENCE_INSUFFICIENT': entry('tu_vi', 'menh', 1, { classification: 'EVIDENCE_INSUFFICIENT' }),
+        'polarity unknown': entry('tu_vi', 'menh', 1, { polarity: 'FAVOURABLE' }),
+        'polarity disagrees with valence': entry('tu_vi', 'menh', 1, { valence: 'UNFAVOURABLE', polarity: 'TRADITIONAL_FAVOURABLE' }),
+        'polarity MIXED for a favourable entry': entry('tu_vi', 'menh', 1, { polarity: 'MIXED' }),
+        'restriction code outside the closed set': entry('tu_vi', 'menh', 1, { publicationRestriction: { code: 'CHARACTER', note: 'x' } }),
+        'restriction without note': entry('tu_vi', 'menh', 1, { publicationRestriction: { code: 'KIN' } }),
+        'restriction as a string': entry('tu_vi', 'menh', 1, { publicationRestriction: 'KIN' }),
+        'claimRef pattern': entry('tu_vi', 'menh', 1, { claimRef: 'claim-1' }),
+        'claimRef null': entry('tu_vi', 'menh', 1, { claimRef: null }),
+        'POLICY_RESTRICTED without a restriction': entry('tu_vi', 'menh', 1, { classification: 'POLICY_RESTRICTED_FROM_PUBLICATION' }),
+        'missing label key': (() => { const e = entry('tu_vi', 'menh', 1); delete e.claimRef; return e; })()
     };
     for (const [label, e] of Object.entries(bad)) assert.equal(validateContextualProfile(profileOf([e])).ok, false, label);
     // Valid variants of the same fields.
@@ -112,9 +141,14 @@ test('profile validation: strict ids, keys, anchors, qualifiers and fields; whol
         entry('tu_vi', 'menh', 1, { condition: { op: 'and', items: [present('menh', 'tu_vi'), { op: 'birth_stem', stems: ['Giáp', 'Ất'] }] }, qualifiers: quals({ birth_stem: { status: 'ENCODED', evidence: [0] } }) }),
         entry('tu_vi', 'menh', 1, { condition: { op: 'and', items: [present('menh', 'tu_vi'), { op: 'unresolved', operand: 'tu_hoa' }] }, qualifiers: quals({ tu_hoa: { status: 'BLOCKED', evidence: [0] } }) }),
         entry('tu_vi', 'menh', 1, { condition: { op: 'host_stars', target: 'menh', stars: ['tu_vi', 'thien_phu'], mode: 'exact' }, qualifiers: quals({ coHost: { status: 'ENCODED', evidence: [0] } }) }),
-        entry('tu_vi', 'menh', 1, { exclusion: present('menh', 'kinh_duong'), qualifiers: quals({ malefic: { status: 'ENCODED', evidence: [0] } }) })
+        entry('tu_vi', 'menh', 1, { exclusion: present('menh', 'kinh_duong'), qualifiers: quals({ malefic: { status: 'ENCODED', evidence: [0] } }) }),
+        entry('thien_dong', 'menh', 1, { entryId: 'CSI-v2-thien_dong-menh-01' }),
+        entry('tu_vi', 'tu_tuc', 1, { entryId: 'CSI-v2-tu_vi-tu_tuc-01', valence: 'UNFAVOURABLE', classification: 'POLICY_RESTRICTED_FROM_PUBLICATION', publicationRestriction: { code: 'KIN', note: 'Kin count reading (policy §4).' } }),
+        entry('tu_vi', 'menh', 1, { valence: 'MIXED', publicationRestriction: { code: 'LONGEVITY', note: 'Short-life symbolism.' } }),
+        entry('tu_vi', 'menh', 1, { valence: 'NEUTRAL', classification: 'SOURCE_DISPUTED', disputes: [{ code: 'READING_DISPUTE', against: null, evidence: [0] }] }),
+        entry('tu_vi', 'menh', 1, { condition: { op: 'and', items: [present('menh', 'tu_vi'), { op: 'tu_hoa', target: 'menh', star: 'tu_vi', hoa: 'hoa_quyen' }] }, classification: 'ELIGIBLE_CONTEXTUAL_CANDIDATE', qualifiers: quals({ tu_hoa: { status: 'ENCODED', evidence: [0] } }) })
     ];
-    for (const e of ok) assert.equal(validateContextualProfile(profileOf([e])).ok, true, JSON.stringify(e.qualifiers));
+    for (const e of ok) { const v = validateContextualProfile(profileOf([e])); assert.equal(v.ok, true, `${e.entryId} ${e.classification}: ${v.errors.join('; ')}`); }
     // Cross-entry: duplicates, retired ids, disputes between entries.
     assert.equal(validateContextualProfile(profileOf([entry('tu_vi', 'menh', 1), entry('tu_vi', 'menh', 1)])).ok, false);
     assert.equal(validateContextualProfile(profileOf([entry('tu_vi', 'menh', 1)], { retiredEntryIds: ['CSI-v1-tu_vi-menh-01'] })).ok, false);
@@ -405,9 +439,9 @@ test('isolation: unreachable from server, app, pipeline, eligibility, publicAnal
     // Pinned imports: catalogs, the unchanged pipeline (read only), the semantic engine and the shared core. No network, no model.
     const specs = (f) => [...readFileSync(f, 'utf8').matchAll(/^import [^;]*?from '([^']+)'/gm)].map((m) => m[1]).sort();
     assert.deepEqual(specs(OWN[0]), ['../../data/tuHoaMap.json', '../../engine/constants.js', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', '../conditional/chartFacts.js', './plainSnapshot.js', './profiles/tu-hoa-school-tables.v1.json']);
-    assert.deepEqual(specs(OWN[1]), ['../../../../docs/knowledge/interpretation-claims.json', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', './candidateProfile.js', './condition.js', './contextualLeaves.js', './profiles/b3-contextual-stars.v1.json']);
+    assert.deepEqual(specs(OWN[1]), ['../../../../docs/knowledge/interpretation-claims.json', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', './candidateProfile.js', './condition.js', './contextualLeaves.js', './profiles/b3-contextual-stars.v2.json']);
     assert.deepEqual(specs(OWN[2]), ['../../../../docs/knowledge/interpretation-claims.json', '../../data/rulesV2.json', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', '../../interpretation/pipeline.js', './condition.js', './contextualLeaves.js', './contextualProfile.js', './plainSnapshot.js', 'node:crypto', 'node:util']);
-    assert.deepEqual(specs(OWN[3]), ['../../engine/palaceCatalog.js', '../../engine/starCatalog.js', './contextualProfile.js', './plainSnapshot.js']);
+    assert.deepEqual(specs(OWN[3]), ['../../engine/constants.js', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', './contextualProfile.js', './plainSnapshot.js']);
     for (const f of OWN) {
         const text = readFileSync(f, 'utf8');
         for (const token of [/\bfetch\s*\(/, /node:https?/, /anthropic|openai|langchain|@ai-sdk|node:net|child_process/i, /process\.env/, /writeFileSync|appendFileSync/]) assert.ok(!token.test(text), `${path.basename(f)} matches ${token}`);
@@ -419,7 +453,11 @@ test('isolation: unreachable from server, app, pipeline, eligibility, publicAnal
         for (const token of [/\bfetch\s*\(/, /node:https?|node:net|node:dgram|child_process/, /\.listen\s*\(|express|createServer/, /anthropic|openai|langchain|@ai-sdk/i, /process\.env/]) assert.ok(!token.test(text), `${path.basename(f)} matches ${token}`);
     }
     assert.ok(!/writeFileSync|appendFileSync|createWriteStream/.test(readFileSync(SCRIPTS[2], 'utf8')), 'the preview writes no file');
-    assert.deepEqual(specs(SCRIPTS[2]), ['../src/engine/hourBranch.js', '../src/knowledge/semantics/contextualResolver.js', './semanticDiagnosticsReport.mjs', 'node:fs', 'node:path', 'node:url']);
+    assert.deepEqual(specs(SCRIPTS[2]), ['../src/engine/hourBranch.js', '../src/knowledge/semantics/contextualQuality.js', '../src/knowledge/semantics/contextualResolver.js', './semanticDiagnosticsReport.mjs', 'node:fs', 'node:path', 'node:url']);
+    // One committed contextual profile: the v2 file is the default; the v1 file is gone (its behaviour evidence is the
+    // golden suite, run against the frozen V1 drafts as well as the v2 profile).
+    const profiles = readdirSync(path.join(SEM, 'profiles')).filter((f) => f.startsWith('b3-contextual-stars.'));
+    assert.deepEqual(profiles, ['b3-contextual-stars.v2.json']);
 });
 
 // ---------------------------------------------------------------- report
@@ -437,15 +475,33 @@ test('report: a fresh computation equals the committed report; default totals un
     // Contextual figures are kept apart from the claim and domain figures; the default totals stay 647 / 770.
     assert.equal(report.pilot.profile.entries, DEFAULT_CONTEXTUAL_PROFILE.entries.length);
     assert.equal(report.pilot.profile.enabledEntries, 0);
-    assert.equal(report.pilot.profile.fileLfSha256, sha256(readFileSync(path.join(BACKEND, 'src', 'knowledge', 'semantics', 'profiles', 'b3-contextual-stars.v1.json'), 'utf8').replace(/\r\n?/g, '\n')));
+    assert.equal(report.pilot.profile.fileLfSha256, sha256(readFileSync(path.join(BACKEND, 'src', 'knowledge', 'semantics', 'profiles', 'b3-contextual-stars.v2.json'), 'utf8').replace(/\r\n?/g, '\n')));
+    assert.equal(report.pilot.profile.version, 'v2');
     assert.equal(report.pilot.cohort.evaluations, report.pilot.cohort.entries * 1152);
     assert.equal(Object.values(report.pilot.cohort.totals).reduce((a, b) => a + b, 0), report.pilot.cohort.evaluations);
     assert.equal(report.pilot.cohort.conflicts.unexplained, 0);
     assert.equal(report.pilot.lint.profileBlockers, 0);
-    // The editorial (Worker E) covers every entry and is linted: no text BLOCKER in the paragraphs or the notes.
-    assert.deepEqual([report.pilot.lint.editorial.present, report.pilot.lint.editorial.profileEntriesWithText, report.pilot.lint.editorial.missing, report.pilot.lint.editorial.extra], [true, DEFAULT_CONTEXTUAL_PROFILE.entries.length, [], []]);
+    // Before / after: the frozen V1 pilot (88 PILOT_READY entries) against the V2 profile, by classification and polarity.
+    const cov = report.pilot.coverage;
+    assert.deepEqual([cov.v1.candidates, cov.v1.entries, cov.v1.excluded], [147, 88, 59]);
+    assert.equal(Object.values(cov.v1.entriesByPolarity).reduce((a, b) => a + b, 0), 88);
+    assert.equal(cov.v2.entries, DEFAULT_CONTEXTUAL_PROFILE.entries.length);
+    for (const k of ['entriesByClassification', 'entriesByPolarity', 'entriesByOrigin']) assert.equal(Object.values(cov.v2[k]).reduce((a, b) => a + b, 0), cov.v2.entries, k);
+    assert.equal(Object.values(report.pilot.publicationRestriction.entries).reduce((a, b) => a + b, 0), cov.v2.entries);
+    assert.equal(report.pilot.publicationRestriction.restrictedEntryIds.length, cov.v2.entries - report.pilot.publicationRestriction.entries.NONE);
+    assert.equal(report.pilot.topicExclusion.specs, 0);
+    assert.equal(report.pilot.topicExclusion.reclassification, 0);
+    const notes = report.pilot.classificationNotes;
+    for (const [k, n] of Object.entries(notes.counts)) assert.equal(notes.entryIds[k].length, n, k);
+    assert.ok(notes.counts.SOURCE_DISPUTED_WITHOUT_ENTRY_DISPUTE > 0 && notes.counts.ELIGIBLE_WITH_UNEVALUABLE_EXCLUSION > 0, 'the review notes the Lead asked to keep reporting');
+    assert.equal(Object.values(report.pilot.cohort.totalsByPolarity).reduce((n, t) => n + Object.values(t).reduce((a, b) => a + b, 0), 0), report.pilot.cohort.evaluations);
+    // The V2 editorial, when present, covers every entry and is linted: no text BLOCKER in any field.
+    const ed = report.pilot.lint.editorial;
+    if (ed.present) {
+        assert.deepEqual([ed.profileEntriesWithText, ed.missing, ed.extra], [DEFAULT_CONTEXTUAL_PROFILE.entries.length, [], []]);
+        assert.equal(report.pilot.lint.counts.EDITORIAL_TEXT_MISSING, undefined);
+    } else assert.equal(report.pilot.lint.counts.EDITORIAL_TEXT_MISSING, DEFAULT_CONTEXTUAL_PROFILE.entries.length);
     assert.deepEqual(report.pilot.lint.textBlockers, []);
-    assert.equal(report.pilot.lint.counts.EDITORIAL_TEXT_MISSING, undefined);
     // A source-tail group is disjoint by construction: it never yields a conflict on the cohort.
     for (const g of report.pilot.cohort.conflicts.perGroup.filter((x) => x.specPrecedence === 'SOURCE_TAIL_EXCLUSION')) assert.equal(g.chartsWithConflict, 0, g.group);
     const claimCharts = report.candidates.filter((c) => c.source === 'CLAIM').length;
@@ -460,7 +516,7 @@ test('report: a fresh computation equals the committed report; default totals un
 // the spec clause and its source line, not read from engine output. Worker D owns the independent golden suite.
 
 const SPECS = JSON.parse(readFileSync(path.join(ROOT, SPECS_PATH), 'utf8'));
-const READY = SPECS.candidates.filter((c) => c.classification === 'PILOT_READY');
+const READY = SPECS.candidates.filter((c) => ENCODABLE_CLASSIFICATIONS.includes(c.classification));
 const REAL = DEFAULT_CONTEXTUAL_PROFILE;
 const realCandidates = (res) => res.contexts.flatMap((c) => c.candidates).filter((c, i, all) => all.findIndex((x) => x.id === c.id) === i);
 const realOf = (res, id) => realCandidates(res).find((c) => c.id === id);
@@ -506,12 +562,14 @@ test('real profile: committed file is valid, disabled, provenance-honest and equ
         assert.equal(validateContextualProfile({ ...clone(PROFILE_FILE), verdictProvenance: { ...PROFILE_FILE.verdictProvenance, ...bad } }).ok, false, JSON.stringify(bad));
     }
     assert.equal(validateContextualProfile({ ...clone(PROFILE_FILE), generatedFrom: { ...PROFILE_FILE.generatedFrom, specsLfSha256: 'x' } }).ok, false);
-    // Exactly one entry per PILOT_READY spec, in spec order; none for an EXCLUDED candidate.
-    assert.equal(READY.length, 88);
+    // Exactly one entry per encodable spec candidate, in spec order; none for OPERAND_BLOCKED or EVIDENCE_INSUFFICIENT.
+    assert.ok(READY.length >= 88, 'at least the V1 ready set');
     assert.deepEqual(REAL.entries.map((e) => e.entryId), READY.map((c) => c.id));
     for (const c of READY) {
         const e = REAL.entries.find((x) => x.entryId === c.id);
         assert.equal(e.enabled, false, c.id);
+        for (const k of ['classification', 'polarity', 'publicationRestriction', 'claimRef']) assert.deepEqual(e[k], c[k], `${c.id}: ${k} is the spec label`);
+        assert.equal(e.polarity, POLARITY_OF_VALENCE[e.valence], `${c.id}: polarity agrees with valence`);
         assert.equal(e.editorialRef, c.id, 'editorialRef is the candidate id (key of inputs/editorial-vi.json)');
         const { editorialRef, qualifiers, ...rest } = e;
         const { editorialRef: draftRef, qualifiers: draftQualifiers, ...draftRest } = c.entryDraft;
@@ -527,12 +585,16 @@ test('real profile: bounds raised for the contextual kind only; the per-tree bou
     const copies = (n) => Array.from({ length: n }, (_, i) => ({ ...clone(e0), entryId: `CSI-v1-tu_vi-${i < 100 ? 'menh' : 'quan_loc'}-${String(i % 100).padStart(2, '0')}`,
         palaceRole: i < 100 ? 'menh' : 'quan_loc', disputes: [] }));
     assert.equal(validateContextualProfile(profileOf(copies(99))).ok, true, 'more than the domain bound of 64');
-    const small = (n) => Array.from({ length: n }, (_, i) => entry('tu_vi', i < 100 ? 'menh' : 'quan_loc', i % 100, { enabled: false }));
-    assert.equal(validateContextualProfile(profileOf(small(160))).ok, true);
-    assert.match(validateContextualProfile(profileOf(small(161))).errors.join(';'), /entries must be an array of 0\.\.160/);
+    // 320 entries: four palaces x 80 (v1 and v2 ids of the same tail are distinct).
+    const palaces = ['menh', 'quan_loc', 'tai_bach', 'thien_di'];
+    const small = (n) => Array.from({ length: n }, (_, i) => entry('tu_vi', palaces[Math.floor(i / 80)], i % 80, { enabled: false }));
+    assert.deepEqual(CONTEXTUAL_BOUNDS, { entries: 320, nodes: 49152 });
+    assert.equal(validateContextualProfile(profileOf(small(320))).ok, true);
+    assert.match(validateContextualProfile(profileOf([...small(320), entry('tu_vi', 'phuc_duc', 1, { enabled: false })])).errors.join(';'), /entries must be an array of 0\.\.320/);
     const big = clone(PROFILE_FILE);
     for (const e of big.entries) e.locators = Array.from({ length: 32 }, () => clone(e.locators[0]));
-    assert.deepEqual(validateContextualProfile(big).errors, ['profile must be bounded plain data (no accessors, Proxies, holes, symbols or cycles)'], 'over 24,576 data nodes');
+    assert.deepEqual(validateContextualProfile(big).errors, ['profile must be bounded plain data (no accessors, Proxies, holes, symbols or cycles)'], 'over 49,152 data nodes');
+    assert.ok(snapshotData(PROFILE_FILE, { nodes: 24576, depth: 24, string: 4096 }).ok === false, 'the V2 profile no longer fits the V1 bound of 24,576 nodes');
     // Per-tree bound (contract LIMITS: 64 nodes per tree) is unchanged.
     const leaf = present('menh', 'thien_khoi');
     const wide = { op: 'and', items: [present('menh', 'tu_vi'), ...Array.from({ length: 7 }, () => ({ op: 'or', items: Array.from({ length: 8 }, () => clone(leaf)) }))] };
@@ -588,8 +650,15 @@ test('real profile: one hand-built MATCH and NO_MATCH per star (Tử Vi J2:128, 
 });
 
 test('real profile: each REPORT_BOTH_WITH_CONFLICT group yields a mutual-exclusion conflict when two members match', () => {
-    const groups = SPECS.groups.filter((g) => g.kind === 'MUTUAL_EXCLUSION' && g.precedence === 'REPORT_BOTH_WITH_CONFLICT').map((g) => g.id).sort();
-    assert.deepEqual(Object.keys(REPORT_BOTH_CHARTS).sort(), groups, 'every REPORT_BOTH group has a chart');
+    const all = SPECS.groups.filter((g) => g.kind === 'MUTUAL_EXCLUSION' && g.precedence === 'REPORT_BOTH_WITH_CONFLICT').map((g) => g.id).sort();
+    // The V1 groups have a cohort chart here; each V2 group with two encoded members has a hand-derived golden case
+    // asserting its MUTUAL_EXCLUSION conflict (contextualGolden.json: C-MX04, V2-TD-TB02-06-POS, V2-TD-PD03-06-POS).
+    const GOLDEN = JSON.parse(readFileSync(path.join(BACKEND, 'test', 'fixtures', 'contextualGolden.json'), 'utf8'));
+    const goldenGroups = new Set(GOLDEN.cases.flatMap((c) => [...(c.conflicts || []), ...(c.conflictsV2 || [])]).filter((k) => k.kind === 'MUTUAL_EXCLUSION').map((k) => k.group));
+    const encoded = (g) => REAL.entries.filter((e) => e.mutualExclusionGroup === g).length;
+    for (const g of all) if (!Object.hasOwn(REPORT_BOTH_CHARTS, g) && encoded(g) >= 2) assert.ok(goldenGroups.has(g), `${g}: a golden conflict case`);
+    const groups = Object.keys(REPORT_BOTH_CHARTS).sort();
+    assert.ok(groups.every((g) => all.includes(g)), 'the cohort charts name REPORT_BOTH groups');
     for (const group of groups) {
         const res = resolveReal(castChart(REPORT_BOTH_CHARTS[group]));
         const members = REAL.entries.filter((e) => e.mutualExclusionGroup === group).map((e) => e.entryId);
@@ -665,22 +734,28 @@ test('real profile: the preview needs an own data property preview: true AND edi
     assert.deepEqual(texts(on).sort(), [...matched].sort());
     for (const id of matched) assert.deepEqual(realOf(on, id).preview, { editorialRef: id, status: 'INTERNAL_PREVIEW_NOT_RELEASED', text: editorial[id] });
     assert.ok(realCandidates(on).filter((c) => c.source === 'CONTEXTUAL' && c.result !== 'MATCH').every((c) => c.preview.text === null));
-    // The dev CLI: the cohort chart path, and the editorial file shape b3.contextual-editorial-vi/1 keyed by candidate id.
-    const doc = { schema: 'b3.contextual-editorial-vi/1', entries: Object.fromEntries(matched.map((id) => [id, { paragraphs: [`Một ${id}.`, 'Hai.'] }])) };
+    // The dev CLI: the cohort chart path, and the editorial file shape b3.contextual-editorial-vi/2 keyed by candidate id.
+    const edEntry = (id) => ({ polarity: realOf(resolveReal(chart), id).polarity, paragraphs: [`Một ${id}.`, 'Hai.'], conditionNote: 'Điều kiện.', attribution: 'Toàn Thư (J2).' });
+    const doc = { schema: 'b3.contextual-editorial-vi/2', entries: Object.fromEntries(matched.map((id) => [id, edEntry(id)])) };
     const mapped = editorialFromDocument(doc);
     assert.equal(mapped.ok, true);
     assert.equal(mapped.editorial[matched[0]], `Một ${matched[0]}.\n\nHai.`);
-    for (const bad of [{ ...doc, schema: 'x' }, { schema: doc.schema, entries: { [matched[0]]: { paragraphs: [] } } }, null]) assert.equal(editorialFromDocument(bad).ok, false);
+    for (const bad of [{ ...doc, schema: 'b3.contextual-editorial-vi/1' }, { schema: doc.schema, entries: { [matched[0]]: { ...edEntry(matched[0]), paragraphs: [] } } },
+        { schema: doc.schema, entries: { [matched[0]]: { paragraphs: ['x'] } } }, { schema: doc.schema, entries: { [matched[0]]: { ...edEntry(matched[0]), polarity: 'GOOD' } } },
+        { schema: doc.schema, entries: { [matched[0]]: { ...edEntry(matched[0]), extra: 1 } } }, null]) assert.equal(editorialFromDocument(bad).ok, false);
     const cli = contextualPreview({ year: 1985, month: 7, day: 1, hourBranch: 4, gender: 1, preview: true }, { editorial: mapped.editorial });
     assert.equal(JSON.stringify(cli), JSON.stringify(resolveReal(chart, { preview: true, editorial: mapped.editorial })), 'clock hour 6 is hour-branch 4 (Mão)');
     const plain = contextualPreview({ year: 1985, month: 7, day: 1, hourBranch: 4, gender: 1, preview: false }, { editorial: mapped.editorial });
     assert.ok(!JSON.stringify(plain).includes('Một '), 'without --preview no text is passed');
-    // --preview loads the committed editorial file (inputs/editorial-vi.json): every MATCH entry shows its paragraphs.
+    // --preview loads the committed V2 editorial file (inputs/editorial-vi.json) when present: every MATCH entry shows
+    // its paragraphs; without the file every MATCH preview is EDITORIAL_UNAVAILABLE.
     const real = loadEditorial();
-    assert.equal(real.ok, true);
-    assert.deepEqual(Object.keys(real.editorial).sort(), REAL.entries.map((e) => e.editorialRef).sort());
+    assert.equal(real.ok, true, real.error);
     const filePreview = contextualPreview({ year: 1985, month: 7, day: 1, hourBranch: 4, gender: 1, preview: true });
-    for (const id of matched) assert.deepEqual(realOf(filePreview, id).preview, { editorialRef: id, status: 'INTERNAL_PREVIEW_NOT_RELEASED', text: real.editorial[id] });
+    if (real.editorial) {
+        assert.deepEqual(Object.keys(real.editorial).sort(), REAL.entries.map((e) => e.editorialRef).sort());
+        for (const id of matched) assert.deepEqual(realOf(filePreview, id).preview, { editorialRef: id, status: 'INTERNAL_PREVIEW_NOT_RELEASED', text: real.editorial[id] });
+    } else for (const id of matched) assert.deepEqual(realOf(filePreview, id).preview, { editorialRef: id, status: 'EDITORIAL_UNAVAILABLE', text: null });
     assert.ok(realCandidates(filePreview).every((c) => c.eligibility.status === 'WITHHELD'));
     assert.deepEqual(parseArgs(['--solar', '1985-07-01', '--hour', '4', '--gender', 'm']).args, { year: 1985, month: 7, day: 1, hourBranch: 4, gender: 1, preview: false });
     for (const argv of [['--solar', '1985-02-30', '--hour', '4', '--gender', 'm'], ['--solar', '1985-07-01', '--hour', '13', '--gender', 'm'], ['--solar', '1985-07-01', '--hour', '4', '--gender', 'x'], ['--solar', '1985-07-01', '--hour', '4', '--gender', 'm', '--listen']]) {
@@ -837,4 +912,185 @@ test('fix 7 (F-6): a declared SOURCE_CONFLICT dispute between two matched candid
     assert.deepEqual(run([base(1, { ...dispute(3), mutualExclusionGroup: 'MX-a' }), base(2, { mutualExclusionGroup: 'MX-a' }), base(3, { valence: 'MIXED', mutualExclusionGroup: 'MX-a' })]).map((k) => k.kind), ['MUTUAL_EXCLUSION']);
     // A non-matching side is no conflict.
     assert.deepEqual(run([base(1, dispute(2)), base(2, { valence: 'MIXED', condition: { op: 'and', items: [present(TV, 'tu_vi'), present(TV, 'that_sat')] } })]), []);
+});
+
+// ================================================================ V2 behaviour (policy OD-INTERP-01; SYNTHETIC entries)
+//
+// CHART (1990-03-15, clock hour 6, male; natal stem Canh): Mệnh at Tí holds Tử Vi and Linh Tinh; Tật Ách at Mùi holds
+// Cự Môn, Thiên Đồng, Đà La and Hóa Kỵ; Tài Bạch at Thân holds Vũ Khúc and Thiên Tướng; Quan Lộc at Thìn holds Thiên
+// Phủ and Liêm Trinh. Each expectation is reasoned from that layout and the entry's tree.
+
+const { topicExclusionFindings } = await import('../src/knowledge/semantics/contextualQuality.js');
+const and = (...items) => ({ op: 'and', items });
+const branch = (target, branchIds) => ({ op: 'branch', target, branchIds });
+const stem = (stems) => ({ op: 'birth_stem', stems });
+const STEM_Q = quals({ birth_stem: { status: 'ENCODED', evidence: [0] } });
+const labelsOfRecord = (c) => ({ classification: c.classification, polarity: c.polarity, publicationRestriction: c.publicationRestriction, claimRef: c.claimRef });
+
+test('V2 labels: every contextual record carries classification, polarity, publicationRestriction and claimRef; claims and domain candidates carry null', () => {
+    assert.equal(TV, 'menh');
+    const restricted = { code: 'KIN', note: 'Kin reading; the existing release restriction applies (policy §4).' };
+    const entries = [entry('tu_vi', TV, 1, { claimRef: 'CLM-tu_vi-menh-a' }), entry('tu_vi', TV, 2, { valence: 'UNFAVOURABLE', scope: 'SCOPE_2', classification: 'POLICY_RESTRICTED_FROM_PUBLICATION', publicationRestriction: restricted })];
+    const res = resolve(CHART, entries, { asIfEnabled: true });
+    assert.equal(res.ok, true, res.errors.join('; '));
+    assert.equal(res.version, 'contextual-resolver/v2');
+    assert.deepEqual(labelsOfRecord(candidateOf(res, entries[0].entryId)), { classification: 'ELIGIBLE_CONTEXTUAL_CANDIDATE', polarity: 'TRADITIONAL_FAVOURABLE', publicationRestriction: null, claimRef: 'CLM-tu_vi-menh-a' });
+    const r = candidateOf(res, entries[1].entryId);
+    assert.deepEqual(labelsOfRecord(r), { classification: 'POLICY_RESTRICTED_FROM_PUBLICATION', polarity: 'TRADITIONAL_UNFAVOURABLE', publicationRestriction: restricted, claimRef: 'CLM-synthetic' });
+    // The restriction is a release-gate flag: WITHHELD with its reason; the result is the same as without it.
+    assert.equal(r.result, 'MATCH');
+    assert.equal(r.eligibility.status, 'WITHHELD');
+    assert.ok(r.eligibility.reasons.includes('PUBLICATION_RESTRICTED_KIN'));
+    assert.deepEqual(r.eligibility.reasons, [...r.eligibility.reasons].sort());
+    assert.ok(!candidateOf(res, entries[0].entryId).eligibility.reasons.some((x) => x.startsWith('PUBLICATION_RESTRICTED_')));
+    const unrestricted = candidateOf(resolve(CHART, [entries[0], { ...clone(entries[1]), classification: 'ELIGIBLE_CONTEXTUAL_CANDIDATE', publicationRestriction: null }], { asIfEnabled: true }), entries[1].entryId);
+    assert.deepEqual([unrestricted.result, unrestricted.reasons, unrestricted.trace], [r.result, r.reasons, r.trace], 'labels never change evaluation');
+    for (const c of res.contexts.flatMap((x) => x.candidates).filter((x) => x.source !== 'CONTEXTUAL')) {
+        assert.deepEqual(labelsOfRecord(c), { classification: null, polarity: null, publicationRestriction: null, claimRef: null }, c.id);
+    }
+    // Every committed entry is reported with its committed labels (DISABLED without asIfEnabled, still labelled).
+    const committed = resolveContextualInterpretation(CHART, { enabled: true });
+    for (const e of DEFAULT_CONTEXTUAL_PROFILE.entries) {
+        const c = candidateOf(committed, e.entryId);
+        assert.deepEqual(labelsOfRecord(c), { classification: e.classification, polarity: e.polarity, publicationRestriction: e.publicationRestriction, claimRef: e.claimRef }, e.entryId);
+        if (e.publicationRestriction) assert.ok(c.eligibility.reasons.includes(`PUBLICATION_RESTRICTED_${e.publicationRestriction.code}`), e.entryId);
+    }
+    // Validation messages name the rule.
+    const msg = (e) => validateContextualProfile(profileOf([e])).errors.join(';');
+    assert.match(msg(entry('tu_vi', 'menh', 1, { valence: 'UNFAVOURABLE', polarity: 'TRADITIONAL_FAVOURABLE' })), /polarity TRADITIONAL_FAVOURABLE disagrees with valence UNFAVOURABLE/);
+    assert.match(msg(entry('tu_vi', 'menh', 1, { classification: 'OPERAND_BLOCKED' })), /carries no entry/);
+    assert.match(msg(entry('tu_vi', 'menh', 1, { publicationRestriction: { code: 'FATE', note: 'x' } })), /publicationRestriction must be null or \{code: KIN\|HEALTH\|LONGEVITY\|FERTILITY/);
+    assert.match(msg(entry('tu_vi', 'menh', 1, { classification: 'POLICY_RESTRICTED_FROM_PUBLICATION' })), /needs a publicationRestriction/);
+    // The research class is the spec's judgement: tree / class disagreements are review notes, never validation errors.
+    const notes = (over) => { const e = entry('tu_vi', 'menh', 1, over); assert.equal(validateContextualProfile(profileOf([e])).ok, true, JSON.stringify(over)); return classificationNotes(e); };
+    assert.deepEqual(notes({ classification: 'ELIGIBLE_CONTEXTUAL_CANDIDATE', condition: and(present('menh', 'tu_vi'), { op: 'unresolved', operand: 'formation' }) }), ['ELIGIBLE_WITH_UNEVALUABLE_CONDITION']);
+    assert.deepEqual(notes({ classification: 'ELIGIBLE_CONTEXTUAL_CANDIDATE', exclusion: { op: 'and', items: [present('menh', 'kinh_duong'), { op: 'unresolved', operand: 'formation' }] }, qualifiers: quals({ malefic: { status: 'ENCODED', evidence: [0] } }) }), ['ELIGIBLE_WITH_UNEVALUABLE_EXCLUSION']);
+    assert.deepEqual(notes({ classification: 'CONDITIONAL_CANDIDATE' }), ['CONDITIONAL_WITHOUT_UNRESOLVED_OPERAND']);
+    assert.deepEqual(notes({ classification: 'SOURCE_DISPUTED' }), ['SOURCE_DISPUTED_WITHOUT_ENTRY_DISPUTE']);
+    assert.deepEqual(notes({}), []);
+    // V1 and V2 ids, Thiên Đồng included.
+    assert.equal(validateContextualProfile(profileOf([entry('thien_dong', 'tat_ach', 1, { entryId: 'CSI-v2-thien_dong-tat_ach-01' }), entry('thien_dong', 'tat_ach', 1)])).ok, true, 'a v1 and a v2 id with the same tail are different ids');
+});
+
+test('V2: a strong favourable source reading is retained (MATCH, polarity intact, no topic suppression)', () => {
+    // A noble / wealthy grade valid only at Tí for the listed stems; the chart is Canh at Tí.
+    const e = entry('tu_vi', TV, 1, { scope: 'NOBLE_AND_WEALTHY_GRADE', sensitivity: { level: 'HIGH', codes: ['STATUS_RANK', 'WEALTH_GRADE'] }, condition: and(present(TV, 'tu_vi'), branch(TV, [1]), stem(['Đinh', 'Kỷ', 'Canh'])), qualifiers: STEM_Q });
+    const c = candidateOf(resolve(CHART, [e], { asIfEnabled: true }), e.entryId);
+    assert.deepEqual([c.result, c.valence, c.polarity, c.classification], ['MATCH', 'FAVOURABLE', 'TRADITIONAL_FAVOURABLE', 'ELIGIBLE_CONTEXTUAL_CANDIDATE']);
+    assert.deepEqual(c.eligibility, { status: 'WITHHELD', reasons: ['CONTEXTUAL_ENTRY_PROVISIONAL', 'ENTRY_DISABLED_IN_PROFILE', 'INTERNAL_RESOLVER_ONLY', 'NO_PUBLICATION_OR_RELEASE_GRANT'] }, 'withheld for the release gates only, not for its topic');
+});
+
+test('V2: a strong unfavourable source reading is retained (MATCH with its polarity; a short-life symbol carries LONGEVITY, not an exclusion)', () => {
+    // Tử Vi with a sát in Mệnh (Linh Tinh is in Mệnh): the unfavourable clause IS the malefic case.
+    const e = entry('tu_vi', TV, 1, { valence: 'UNFAVOURABLE', scope: 'SHORT_LIFE_SYMBOL', classification: 'POLICY_RESTRICTED_FROM_PUBLICATION', publicationRestriction: { code: 'LONGEVITY', note: '夭 symbolism; existing release restriction.' },
+        sensitivity: { level: 'HIGH', codes: ['LONGEVITY_SYMBOL'] }, condition: and(present(TV, 'tu_vi'), { op: 'or', items: [present(TV, 'linh_tinh'), present(TV, 'hoa_tinh')] }), qualifiers: quals({ malefic: { status: 'ENCODED', evidence: [0] } }) });
+    const res = resolve(CHART, [e], { asIfEnabled: true });
+    const c = candidateOf(res, e.entryId);
+    assert.deepEqual([c.result, c.polarity, c.publicationRestriction.code], ['MATCH', 'TRADITIONAL_UNFAVOURABLE', 'LONGEVITY']);
+    assert.ok(contextOf(res, TV, 'tu_vi').matched.includes(e.entryId));
+    assert.ok(c.eligibility.reasons.includes('PUBLICATION_RESTRICTED_LONGEVITY') && c.eligibility.status === 'WITHHELD');
+    // The linter: no profile blocker; FAVOURABLE_IGNORES_MALEFIC does not apply to an unfavourable reading.
+    assert.deepEqual(lintContextualProfile(profileOf([{ ...e, enabled: false }])).findings.filter((f) => f.severity === 'BLOCKER'), []);
+});
+
+test('V2: a moral description is not excluded for its topic; a topic exclusion reason is a blocker', () => {
+    const e = entry('tu_vi', TV, 1, { valence: 'UNFAVOURABLE', scope: 'CHARACTER_CRAFTY', sensitivity: { level: 'HIGH', codes: ['CHARACTER_JUDGEMENT'] }, condition: and(present(TV, 'tu_vi'), present(TV, 'linh_tinh')) });
+    assert.equal(validateContextualProfile(profileOf([e])).ok, true);
+    assert.equal(candidateOf(resolve(CHART, [e], { asIfEnabled: true }), e.entryId).result, 'MATCH');
+    // A spec excluded for a topic (the revoked V1 ruling) is TOPIC_EXCLUSION_REASON; an evidence reason is not; history is not read.
+    const doc = { candidates: [
+        { id: 'CSI-v1-tu_vi-menh-90', classification: 'EXCLUDED', exclusionReason: { code: 'SENSITIVITY_CHARACTER_OR_FATE_JUDGEMENT' } },
+        { id: 'CSI-v1-tu_vi-menh-91', classification: 'EVIDENCE_INSUFFICIENT', blockReason: { code: 'INSUFFICIENT_TEXT' } },
+        { id: 'CSI-v1-tu_vi-menh-92', classification: 'ELIGIBLE_CONTEXTUAL_CANDIDATE', v1ExclusionReason: { code: 'SENSITIVITY_KIN_COUNT' } },
+        { id: 'CSI-v1-tu_vi-menh-93', classification: 'OPERAND_BLOCKED', reasonCodes: ['BLOCKED_OPERAND_BRIGHTNESS', 'MORAL_JUDGEMENT'] }
+    ] };
+    const f = topicExclusionFindings(doc);
+    assert.equal(f.ok, true);
+    assert.deepEqual(f.findings.map((x) => [x.code, x.severity, x.entryIds[0], x.detail.reasonCode]), [
+        ['TOPIC_EXCLUSION_REASON', 'BLOCKER', 'CSI-v1-tu_vi-menh-90', 'SENSITIVITY_CHARACTER_OR_FATE_JUDGEMENT'], ['TOPIC_EXCLUSION_REASON', 'BLOCKER', 'CSI-v1-tu_vi-menh-93', 'MORAL_JUDGEMENT']]);
+});
+
+test('V2: a personality reading is eligible when sourced; fate imagery is not automatically suppressed', () => {
+    const temperament = entry('tu_vi', TV, 1, { valence: 'NEUTRAL', scope: 'TEMPERAMENT', sensitivity: { level: 'LOW', codes: ['PERSONALITY'] } });
+    const monastic = entry('tu_vi', TV, 2, { valence: 'MIXED', scope: 'MONASTIC_SOLITARY', sensitivity: { level: 'MEDIUM', codes: ['FATE_IMAGERY'] }, condition: and(present(TV, 'tu_vi'), present(TV, 'linh_tinh')) });
+    const res = resolve(CHART, [temperament, monastic], { asIfEnabled: true });
+    assert.equal(res.ok, true, res.errors.join('; '));
+    assert.deepEqual([candidateOf(res, temperament.entryId).result, candidateOf(res, temperament.entryId).classification], ['MATCH', 'ELIGIBLE_CONTEXTUAL_CANDIDATE']);
+    assert.deepEqual([candidateOf(res, monastic.entryId).result, candidateOf(res, monastic.entryId).polarity, candidateOf(res, monastic.entryId).publicationRestriction], ['MATCH', 'MIXED', null]);
+    // Fate is no publication restriction code (the closed set is KIN, HEALTH, LONGEVITY, FERTILITY).
+    assert.equal(validateContextualProfile(profileOf([{ ...monastic, publicationRestriction: { code: 'FATE', note: 'x' } }])).ok, false);
+});
+
+test('V2: conditions prevent over-broad matching; missing preconditions give UNRESOLVED, never a guess', () => {
+    const at = (nn, condition, over = {}) => entry('tu_vi', TV, nn, { scope: `SCOPE_${nn}`, condition, ...over });
+    const entries = [
+        at(1, and(present(TV, 'tu_vi'), stem(['Đinh', 'Kỷ'])), { qualifiers: STEM_Q }), // the chart is Canh
+        at(2, and(present(TV, 'tu_vi'), branch(TV, [7]))), // Mệnh is at Tí
+        at(3, { op: 'same_palace', target: TV, starIds: ['tu_vi', 'thien_phu'] }, { qualifiers: quals({ coHost: { status: 'ENCODED', evidence: [0] } }) }), // Thiên Phủ is in Quan Lộc
+        at(4, and(present(TV, 'tu_vi'), stem(['Canh'])), { qualifiers: STEM_Q }),
+        at(5, and(present(TV, 'tu_vi'), { op: 'unresolved', operand: 'formation' }))
+    ];
+    const res = resolve(CHART, entries, { asIfEnabled: true });
+    assert.deepEqual(entries.map((e) => candidateOf(res, e.entryId).result), ['NO_MATCH', 'NO_MATCH', 'NO_MATCH', 'MATCH', 'UNRESOLVED']);
+    assert.deepEqual(candidateOf(res, entries[4].entryId).unresolvedRequirements.map((r) => r.code), ['FORMATION_PLACEHOLDER']);
+    assert.equal(candidateOf(res, entries[4].entryId).classification, 'CONDITIONAL_CANDIDATE');
+    // No natal stem: the stem condition is UNRESOLVED (BIRTH_STEM_MISSING), not NO_MATCH and not MATCH.
+    const noLunar = clone(CHART);
+    delete noLunar.lunar;
+    const r2 = resolve(noLunar, entries, { asIfEnabled: true });
+    for (const e of [entries[0], entries[3]]) {
+        const c = candidateOf(r2, e.entryId);
+        assert.deepEqual([c.result, c.unresolvedRequirements.map((x) => x.code)], ['UNRESOLVED', ['BIRTH_STEM_MISSING']], e.entryId);
+    }
+    assert.equal(candidateOf(r2, entries[1].entryId).result, 'NO_MATCH', 'a determinate branch stays determinate');
+});
+
+test('V2: a source conflict stays visible; brightness and Tứ Hóa school disagreements are not silently resolved', () => {
+    const id = (nn) => `CSI-v1-tu_vi-${TV}-0${nn}`;
+    const a = entry('tu_vi', TV, 1, { scope: 'SCOPE_1', classification: 'SOURCE_DISPUTED', disputes: [{ code: 'SOURCE_CONFLICT', against: id(2), evidence: [0] }] });
+    const b = entry('tu_vi', TV, 2, { scope: 'SCOPE_2', valence: 'MIXED', classification: 'SOURCE_DISPUTED', disputes: [{ code: 'SOURCE_CONFLICT', against: id(1), evidence: [0] }] });
+    let res = resolve(CHART, [a, b], { asIfEnabled: true });
+    const ctx = contextOf(res, TV, 'tu_vi');
+    assert.deepEqual(ctx.matched, [id(1), id(2)], 'both sides are kept');
+    assert.deepEqual(ctx.conflicts.map((k) => [k.kind, k.candidateIds, k.resolution]), [['DECLARED_DISPUTE', [id(1), id(2)], { mode: 'REPORT_BOTH_WITH_CONFLICT', winner: null, suppressed: [] }]]);
+    assert.ok(ctx.candidates.filter((c) => c.source === 'CONTEXTUAL').every((c) => c.classification === 'SOURCE_DISPUTED' && c.disputes.length === 1));
+    // Brightness: never evaluated (no approved profile). Tứ Hóa: at Canh the Ming table gives Kỵ to Thiên Tướng and the
+    // other tables to Thiên Đồng, so "Thiên Đồng Hóa Kỵ in Tật Ách" is a school variant: UNRESOLVED with each table's outcome.
+    const bright = entry('thien_dong', 'tat_ach', 1, { entryId: 'CSI-v2-thien_dong-tat_ach-01', condition: and(present('tat_ach', 'thien_dong'), { op: 'brightness', target: 'tat_ach', star: 'thien_dong', grades: ['H'] }), qualifiers: quals({ brightness: { status: 'BLOCKED', evidence: [0] } }) });
+    const ky = entry('thien_dong', 'tat_ach', 2, { entryId: 'CSI-v2-thien_dong-tat_ach-02', valence: 'UNFAVOURABLE', condition: and(present('tat_ach', 'thien_dong'), { op: 'tu_hoa', target: 'tat_ach', star: 'thien_dong', hoa: 'hoa_ky' }), qualifiers: quals({ tu_hoa: { status: 'ENCODED', evidence: [0] } }) });
+    res = resolve(CHART, [bright, ky], { asIfEnabled: true });
+    const cb = candidateOf(res, bright.entryId);
+    assert.deepEqual([cb.result, cb.unresolvedRequirements.map((r) => r.code), cb.classification], ['UNRESOLVED', ['BRIGHTNESS_UNAPPROVED'], 'CONDITIONAL_CANDIDATE']);
+    const ck = candidateOf(res, ky.entryId);
+    assert.deepEqual([ck.result, ck.unresolvedRequirements.map((r) => r.code)], ['UNRESOLVED', ['TU_HOA_SCHOOL_VARIANT']]);
+    const outcomes = Object.values(ck.trace.condition.details.find((d) => d.op === 'tu_hoa').outcomes);
+    assert.ok(outcomes.includes('MATCH') && outcomes.includes('NO_MATCH'), 'the disagreeing tables are both reported');
+});
+
+test('V2: no MATCH when the star is absent; exclusions block wrong matches', () => {
+    const absent = entry('tu_vi', 'tai_bach', 1);
+    const excluded = entry('tu_vi', TV, 1, { exclusion: { op: 'or', items: [present(TV, 'kinh_duong'), present(TV, 'linh_tinh')] }, qualifiers: quals({ malefic: { status: 'ENCODED', evidence: [0] } }) });
+    const res = resolve(CHART, [absent, excluded], { asIfEnabled: true });
+    assert.equal(candidateOf(res, absent.entryId).result, 'NO_MATCH');
+    assert.equal(contextOf(res, 'tai_bach', 'tu_vi').starPresent, 'NO_MATCH');
+    const x = candidateOf(res, excluded.entryId);
+    assert.deepEqual([x.result, x.exclusionsFired], ['EXCLUDED', ['$.items[1]']]);
+    assert.ok(!contextOf(res, TV, 'tu_vi').matched.includes(excluded.entryId));
+});
+
+test('V2: no public leak; chart and calendar behaviour unchanged', () => {
+    // The public pipeline output names no contextual id, label or restriction (see also the isolation test).
+    const reading = JSON.stringify(interpretChart(CHART));
+    for (const token of ['CSI-v1-', 'CSI-v2-', 'CLM-', 'PUBLICATION_RESTRICTED', 'TRADITIONAL_FAVOURABLE', 'TRADITIONAL_UNFAVOURABLE', 'CONDITIONAL_CANDIDATE', 'internal-contextual-resolver']) {
+        assert.ok(!reading.includes(token), token);
+    }
+    // Running the resolver changes neither the chart nor the pipeline output.
+    const before = JSON.stringify(CHART);
+    resolveContextualInterpretation(CHART, { enabled: true, asIfEnabled: true, preview: true, editorial: Object.fromEntries(DEFAULT_CONTEXTUAL_PROFILE.entries.map((e) => [e.editorialRef, 'x'])) });
+    assert.equal(JSON.stringify(CHART), before);
+    assert.equal(JSON.stringify(interpretChart(CHART)), reading);
+    // Calendar and chart casting: fixed values from the unchanged engine (this sprint touches neither).
+    assert.deepEqual(CHART.lunar, { lunarDay: 19, lunarMonth: 2, lunarYear: 1990, canIndex: 6, chiIndex: 7, canName: 'Canh', chiName: 'Ngọ', isLeapMonth: false });
+    const shas = [{ year: 1990, month: 3, day: 15, hour: 6, gender: 1 }, { year: 1986, month: 7, day: 15, hour: 12, gender: -1 }, { year: 2024, month: 2, day: 10, hour: 0, gender: 1 }].map((i) => sha256(JSON.stringify(castChart(i))));
+    assert.deepEqual(shas, ['2a9b4f5785f5048ff3f537d4e90f321c06833c1c5ab09ee5a20d6268e2ff0716', 'e8524e8339d91d61fa4a5949a66b253960a814404080e4615b9846e2542ca5d9', 'b3a26cfdabcbf2326f00fc5369dfa04c37fe8ca527a5987d74b654c6f0714746']);
 });

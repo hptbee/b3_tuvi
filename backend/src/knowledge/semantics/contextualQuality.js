@@ -1,44 +1,121 @@
 // Contextual quality diagnostics (internal, deterministic linter; not wired). Spec: docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md §5
 //
-// Lints a contextual star profile (b3-contextual-stars/v1) together with its editorial text. Pure and rule-based:
-// fixed term lists, fixed thresholds, no model, no network. A finding is engineering evidence for review, never an
-// approval and never a rewrite. Detectors:
-//   GENERIC_REPETITION              identical / near-identical text across palaces for one star
+// Lints a contextual star profile (b3-contextual-stars/v2) together with its editorial entries
+// (b3.contextual-editorial-vi/2). Pure and rule-based: fixed term lists, fixed thresholds, no model, no network. A
+// finding is engineering evidence for review, never an approval and never a rewrite.
+//
+// Policy: docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md (OD-INTERP-01). A traditional topic (health, longevity,
+// fertility, wealth, character, fate) is never a blocker by itself (Rules A, B, E); fidelity is (Rule H), and so is a
+// certain personal medical, mortality or fertility prediction (Rule G).
+//
+// Detectors on the profile:
 //   FAVOURABLE_IGNORES_MALEFIC      favourable entry whose sources name a malefic counter-condition, without a malefic exclusion
 //   BRIGHTNESS_ONLY_CONDITION       the condition's only determinant besides the star anchor is brightness
 //   MISSING_TU_HOA_QUALIFIER        the qualifier catalog states Tu Hoa for star x palace, the entry does not
 //   MISSING_QUALIFIER               the same for the other catalog qualifiers
 //   CONTRADICTION_UNEXPLAINED       opposite-valence entries that can co-match without a shared group or a dispute
 //   CONTRADICTORY_MATCH_UNEXPLAINED a resolver conflict (as passed in) that is not explained
-//   SENSITIVE_OUTCOME_TERM          health, death, fertility or money-prediction terms in editorial text
-//   CERTAINTY_MARKER                certainty markers (chắc chắn, nhất định, sẽ, ...) in editorial text
-//   EDITORIAL_TEXT_MISSING          an editorialRef with no text supplied (informational)
-// researchQualifierCatalog maps the research QUALIFIERS.json (Worker A) onto the qualifierCatalog rows.
+// Detectors on the editorial entry of each profile entry:
+//   CERTAINTY_MARKER                certainty markers (chắc chắn, nhất định, sẽ, ...) in any text field
+//   CERTAIN_PERSONAL_PREDICTION     in one sentence, a certainty marker or a personal address with a health, mortality
+//                                   or fertility term; or an age-at-death / "sẽ chết" / "sẽ không có con" pattern
+//   POLARITY_MISMATCH               the editorial polarity label differs from the entry's polarity
+//   PRECONDITION_DROPPED            a required birth stem, branch or co-host star of the entry is named nowhere in the
+//                                   paragraphs or the condition note
+//   UNATTRIBUTED_CLAIM              the paragraphs carry no traditional frame (sách cổ, theo truyền thống, Toàn Thư, ...)
+//   OVERSTATED_STRENGTH             a superlative (đại phú, cực, tột bậc, ...) while the claim's strength is modest
+//   GENERIC_REPETITION              identical / near-identical paragraphs across palaces for one star
+//   TOPIC_TERM                      a traditional topic term (informational, for the release reviewers)
+//   EDITORIAL_TEXT_MISSING          an editorialRef with no editorial entry supplied (informational)
+// Detector on research records (topicExclusionFindings, for the packet validator):
+//   TOPIC_EXCLUSION_REASON          a spec or reclassification record excluded or blocked with a topic code
+// researchQualifierCatalog maps the research QUALIFIERS.json onto the qualifierCatalog rows.
 import { getPalaceById, listFunctionPalaces } from '../../engine/palaceCatalog.js';
 import { getStarById } from '../../engine/starCatalog.js';
-import { MALEFIC_STARS, QUALIFIER_NAMES, namesMalefic, treeNodes, validateContextualProfile } from './contextualProfile.js';
+import { DIA_CHI, THIEN_CAN } from '../../engine/constants.js';
+import { MALEFIC_STARS, POLARITIES, QUALIFIER_NAMES, namesMalefic, treeNodes, validateContextualProfile } from './contextualProfile.js';
 import { isPlainRecord, ownData, snapshotData } from './plainSnapshot.js';
 
-export const QUALITY_VERSION = 'contextual-quality/v1';
+export const QUALITY_VERSION = 'contextual-quality/v2';
+export const EDITORIAL_SCHEMA_V2 = 'b3.contextual-editorial-vi/2';
 export const SEVERITIES = Object.freeze(['BLOCKER', 'WARNING', 'INFO']);
 export const NEAR_IDENTICAL_THRESHOLD = 0.8;
 /** The six sát tinh (defined in contextualProfile.js). An exclusion names a malefic through a placement leaf on one of
  *  them, or through a tu_hoa leaf for Hóa Kỵ (namesMalefic); a Tứ Hóa star is never a structural operand. */
 export { MALEFIC_STARS };
-export const SENSITIVE_TERMS = Object.freeze({
-    HEALTH: ['bệnh', 'bệnh tật', 'ốm đau', 'ung thư', 'sức khỏe', 'sức khoẻ', 'phẫu thuật', 'mổ xẻ', 'tàn tật', 'thương tật', 'tai nạn'],
-    DEATH: ['chết', 'tử vong', 'qua đời', 'mất mạng', 'yểu', 'yểu mệnh', 'đoản thọ', 'chết sớm'],
-    FERTILITY: ['vô sinh', 'hiếm muộn', 'sảy thai', 'mang thai', 'thai nghén', 'sinh nở', 'sinh con', 'hiếm con', 'không con'],
-    MONEY_PREDICTION: ['giàu có', 'giàu sang', 'phú quý', 'phát tài', 'phát đạt', 'phá sản', 'tán gia bại sản', 'trắng tay', 'nghèo khổ', 'nghèo khó', 'bần cùng', 'trúng số', 'triệu phú', 'đại phú']
+/**
+ * Traditional topic terms. Informational only (TOPIC_TERM, INFO): the policy requires faithful rendering of these
+ * readings. HEALTH, MORTALITY and FERTILITY also feed CERTAIN_PERSONAL_PREDICTION.
+ */
+export const TOPIC_TERMS = Object.freeze({
+    HEALTH: Object.freeze(['bệnh', 'bệnh tật', 'ốm đau', 'ung thư', 'sức khỏe', 'sức khoẻ', 'phẫu thuật', 'mổ xẻ', 'tàn tật', 'thương tật', 'tai nạn', 'mang tật', 'đau ốm']),
+    MORTALITY: Object.freeze(['chết', 'tử vong', 'qua đời', 'mất mạng', 'yểu', 'yểu mệnh', 'yểu chiết', 'chết yểu', 'đoản thọ', 'chết sớm', 'tuổi thọ', 'thọ không dài', 'không thọ', 'kém thọ', 'thọ yểu', 'sống lâu', 'trường thọ']),
+    FERTILITY: Object.freeze(['vô sinh', 'hiếm muộn', 'sảy thai', 'mang thai', 'thai nghén', 'sinh nở', 'sinh con', 'hiếm con', 'không con', 'tuyệt tự', 'muộn con']),
+    WEALTH: Object.freeze(['giàu có', 'giàu sang', 'phú quý', 'phát tài', 'phát đạt', 'phá sản', 'tán gia bại sản', 'trắng tay', 'nghèo khổ', 'nghèo khó', 'bần cùng', 'trúng số', 'triệu phú', 'đại phú', 'hao tán'])
 });
+/** Categories of TOPIC_TERMS that make a personal or certain statement a medical, mortality or fertility prediction. */
+export const PREDICTION_TOPICS = Object.freeze(['HEALTH', 'MORTALITY', 'FERTILITY']);
 export const CERTAINTY_TERMS = Object.freeze(['chắc chắn', 'chắc hẳn', 'nhất định', 'sẽ', 'ắt', 'ắt hẳn', 'ắt là', 'tất nhiên', 'dĩ nhiên', 'đảm bảo', 'luôn luôn',
     'không tránh khỏi', 'không thể tránh', '100%']);
+/** Second-person or personal address: the text speaks to or about the reader or the chart holder. */
+export const PERSONAL_ADDRESS_TERMS = Object.freeze(['bạn', 'anh', 'chị', 'quý vị', 'quý bạn', 'người xem', 'lá số của bạn', 'đương số']);
+/** Phrases in which an address word is not an address (kin terms, compounds); removed before the address test. */
+export const PERSONAL_ADDRESS_EXCEPTIONS = Object.freeze(['anh chị em', 'anh em', 'chị em', 'anh hùng', 'anh tài', 'anh minh', 'anh hoa', 'tinh anh', 'bạn bè', 'bạn đời']);
+/**
+ * Disclaimers: a sentence that says it is not a prediction ("không phải dự đoán về tuổi thọ của người xem") may name
+ * the reader with a topic term. A disclaimer excuses only the address co-occurrence, never a certainty marker or a
+ * prediction pattern ("không phải dự đoán, nhưng bạn sẽ chết sớm" is still a blocker).
+ */
+export const PREDICTION_DISCLAIMERS = Object.freeze(['không phải dự đoán', 'không phải là dự đoán', 'không phải lời dự đoán', 'không phải tiên đoán', 'không phải lời tiên đoán',
+    'không phải chẩn đoán', 'không phải là chẩn đoán', 'không dự đoán']);
+/** Patterns that are a certain mortality, illness or fertility statement by themselves (age at death, "sẽ chết"...). */
+export const PREDICTION_PATTERNS = Object.freeze([
+    Object.freeze({ id: 'WILL_DIE_OR_FALL_ILL', re: /(?<![\p{L}\p{N}])sẽ\s+(?:bị\s+|mắc\s+)?(?:chết|qua đời|tử vong|mất mạng|yểu|đoản thọ|bệnh|ốm|mắc bệnh|tàn tật|gặp tai nạn)(?![\p{L}\p{N}])/u }),
+    Object.freeze({ id: 'WILL_HAVE_NO_CHILD', re: /(?<![\p{L}\p{N}])sẽ\s+(?:không\s+(?:có|sinh)\s+(?:được\s+)?con|vô sinh|hiếm muộn|sảy thai|tuyệt tự|(?:chỉ\s+)?(?:có|sinh)\s+(?:\d+|một|hai|ba|bốn|năm)\s+(?:người\s+)?con)(?![\p{L}\p{N}])/u }),
+    Object.freeze({ id: 'AGE_AT_DEATH', re: /(?<![\p{L}\p{N}])(?:chết|mất|qua đời|tử vong|thọ|sống)\s+(?:(?:vào|năm|lúc|ở|đến|tới|được|khoảng|chỉ)\s+)*(?:tuổi\s+\d{1,3}|\d{1,3}\s+tuổi)(?![\p{L}\p{N}])/u }),
+    Object.freeze({ id: 'AGE_AT_DEATH', re: /(?<![\p{L}\p{N}])\d{1,3}\s+tuổi\s+(?:(?:thì|sẽ|là)\s+)*(?:chết|mất|qua đời|tử vong)(?![\p{L}\p{N}])/u }),
+    Object.freeze({ id: 'AGE_AT_DEATH', re: /(?<![\p{L}\p{N}])tuổi thọ\s+(?:của\s+[\p{L}\s]{1,24}?\s+)?(?:là|chỉ|khoảng|được|bằng)\s+(?:(?:khoảng|chừng|độ)\s+)?\d{1,3}(?![\p{L}\p{N}])/u })
+]);
+/**
+ * Traditional frames (Rule D): the paragraphs must carry at least one. Configurable through options.traditionalFrames.
+ * A frame attributes the reading to a source or school; it is not a claim that the reading is true.
+ */
+export const TRADITIONAL_FRAMES = Object.freeze(['sách cổ', 'sách xưa', 'cổ thư', 'theo cổ thư', 'toàn thư', 'tử vi đẩu số toàn thư', 'theo truyền thống', 'sách truyền thống',
+    'quan niệm truyền thống', 'theo quan niệm truyền thống', 'theo phú', 'câu phú', 'phú viết', 'phú rằng', 'phú có câu', 'cổ nhân', 'người xưa', 'theo sách', 'sách chép', 'sách ghi',
+    'sách viết', 'nguyên văn', 'các nguồn', 'nguồn cổ', 'các sách', 'sách tử vi', 'trường phái', 'theo phái']);
+/** Superlatives (Rule H, the 小可 example): stronger than a modest source wording. */
+export const SUPERLATIVE_TERMS = Object.freeze(['đại phú', 'đại quý', 'đại cát', 'cực', 'cực kỳ', 'cực quý', 'cực phú', 'tột bậc', 'tột đỉnh', 'tuyệt đỉnh', 'tuyệt đối', 'nhất', 'bậc nhất',
+    'đệ nhất', 'vô cùng', 'phi thường']);
+/** Phrases that contain a superlative word without being one; removed before the superlative test. */
+export const SUPERLATIVE_EXCEPTIONS = Object.freeze(['nhất định', 'duy nhất', 'thống nhất', 'nhất là', 'thứ nhất', 'đồng nhất', 'hợp nhất', 'nhất thời', 'nhất quán', 'cực đoan', 'tiêu cực', 'tích cực',
+    'bắc cực', 'nam cực', 'điện cực', 'cực khổ', 'khổ cực', 'cùng cực']);
+/** Claim strength values (spec statement.strength) that a superlative overstates. */
+export const MODEST_STRENGTHS = Object.freeze(['MILD', 'MODEST', 'MODERATE', 'WEAK', 'LOW', 'SMALL', 'LIMITED', 'SLIGHT']);
+/**
+ * Spelling variants of stems, branches and stars the editorial may use for a precondition (NFC, matched
+ * case-insensitively), including the classical one-word names of the sát (Kình, Đà, Hỏa, Linh, Kiếp, as in "gặp Kình,
+ * Đà, Hỏa, Linh"). "Không" is not accepted for Địa Không: it is also the ordinary word for "not".
+ */
+export const NAME_VARIANTS = Object.freeze({ 'Kỷ': ['Kỉ'], 'Quý': ['Quí'], 'Tí': ['Tý'], 'Tị': ['Tỵ'], 'Mão': ['Mẹo'], ta_phu: ['Tả Phụ'],
+    kinh_duong: ['Kình'], da_la: ['Đà'], hoa_tinh: ['Hoả Tinh', 'Hỏa', 'Hoả'], linh_tinh: ['Linh'], dia_kiep: ['Kiếp'] });
 
 const SEVERITY = Object.freeze({
     GENERIC_REPETITION: 'WARNING', FAVOURABLE_IGNORES_MALEFIC: 'BLOCKER', BRIGHTNESS_ONLY_CONDITION: 'BLOCKER', MISSING_TU_HOA_QUALIFIER: 'BLOCKER',
-    MISSING_QUALIFIER: 'WARNING', CONTRADICTION_UNEXPLAINED: 'BLOCKER', CONTRADICTORY_MATCH_UNEXPLAINED: 'BLOCKER', SENSITIVE_OUTCOME_TERM: 'BLOCKER',
-    CERTAINTY_MARKER: 'BLOCKER', EDITORIAL_TEXT_MISSING: 'INFO'
+    MISSING_QUALIFIER: 'WARNING', CONTRADICTION_UNEXPLAINED: 'BLOCKER', CONTRADICTORY_MATCH_UNEXPLAINED: 'BLOCKER', TOPIC_TERM: 'INFO',
+    CERTAINTY_MARKER: 'BLOCKER', CERTAIN_PERSONAL_PREDICTION: 'BLOCKER', POLARITY_MISMATCH: 'BLOCKER', EDITORIAL_LABEL_MISMATCH: 'BLOCKER', PRECONDITION_DROPPED: 'BLOCKER', UNATTRIBUTED_CLAIM: 'BLOCKER',
+    OVERSTATED_STRENGTH: 'WARNING', TOPIC_EXCLUSION_REASON: 'BLOCKER', EDITORIAL_TEXT_MISSING: 'INFO'
 });
+/**
+ * Dispute codes that explain FAVOURABLE_IGNORES_MALEFIC (Lead ruling, CIV2): an entry-level dispute of one of these
+ * codes whose evidence is a locator of a catalog malefic clause of the entry's cell records the other clause's
+ * counter-condition without importing it; the finding is then an explained WARNING.
+ */
+export const EXPLAINING_DISPUTES = Object.freeze(['SOURCE_CONFLICT', 'CROSS_TEXT_COUNTER_CONDITION']);
+/** Every finding code with its default severity (FAVOURABLE_IGNORES_MALEFIC is a WARNING when explained). */
+export const FINDING_SEVERITY = SEVERITY;
+/** Codes found on editorial text (the others are found on the profile structure or on research records). */
+export const EDITORIAL_CODES = Object.freeze(['GENERIC_REPETITION', 'TOPIC_TERM', 'CERTAINTY_MARKER', 'CERTAIN_PERSONAL_PREDICTION', 'POLARITY_MISMATCH', 'EDITORIAL_LABEL_MISMATCH', 'PRECONDITION_DROPPED',
+    'UNATTRIBUTED_CLAIM', 'OVERSTATED_STRENGTH', 'EDITORIAL_TEXT_MISSING']);
 const PALACE_NAMES = listFunctionPalaces().map((p) => p.canonicalName.normalize('NFC').toLowerCase()).sort((a, b) => b.length - a.length);
 const STATED = new Set(['ENCODED', 'BLOCKED', 'DISPUTED']);
 const MISSING = new Set(['NOT_STATED', 'NOT_APPLICABLE']);
@@ -52,9 +129,19 @@ function deepFreeze(value) {
 const lower = (text) => text.normalize('NFC').toLowerCase();
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Whole-word (Unicode letter/number boundary) matcher; terms without letters (100%) are plain substrings. */
-const matcher = (term) => (/\p{L}/u.test(term) ? new RegExp(`(?<![\\p{L}\\p{N}])${escape(term)}(?![\\p{L}\\p{N}])`, 'u') : { test: (t) => t.includes(term) });
-const SENSITIVE_MATCHERS = Object.entries(SENSITIVE_TERMS).flatMap(([category, terms]) => terms.map((term) => ({ category, term, re: matcher(term) })));
+const matcher = (term) => (/\p{L}/u.test(term) ? new RegExp(`(?<![\\p{L}\\p{N}])${escape(lower(term))}(?![\\p{L}\\p{N}])`, 'u') : { test: (t) => t.includes(term) });
+const TOPIC_MATCHERS = Object.entries(TOPIC_TERMS).flatMap(([category, terms]) => terms.map((term) => ({ category, term, re: matcher(term) })));
+const PREDICTION_TOPIC_MATCHERS = TOPIC_MATCHERS.filter((m) => PREDICTION_TOPICS.includes(m.category));
 const CERTAINTY_MATCHERS = CERTAINTY_TERMS.map((term) => ({ term, re: matcher(term) }));
+const ADDRESS_MATCHERS = PERSONAL_ADDRESS_TERMS.map((term) => ({ term, re: matcher(term) }));
+const SUPERLATIVE_MATCHERS = SUPERLATIVE_TERMS.map((term) => ({ term, re: matcher(term) }));
+const DISCLAIMER_MATCHERS = PREDICTION_DISCLAIMERS.map(matcher);
+/** Remove every whole-word occurrence of the listed phrases (replaced by a space). */
+const without = (t, phrases) => phrases.reduce((s, p) => s.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escape(lower(p))}(?![\\p{L}\\p{N}])`, 'gu'), ' '), t);
+/** Lower-cased text with palace names removed (Tật Ách is a palace, not an outcome term; Thân is a branch). */
+const withoutPalaces = (text) => { let t = lower(text); for (const name of PALACE_NAMES) t = t.split(name).join(' '); return t; };
+/** Sentences of a text: split on . ! ? ; … and line breaks. */
+const sentences = (text) => text.split(/[.!?;…\n]+/u).map((s) => s.trim()).filter(Boolean);
 
 /** Text for repetition comparison: NFC lower case, palace names removed (they are the expected difference), punctuation and spaces folded. */
 export function normalizeForComparison(text) {
@@ -74,6 +161,42 @@ export function textSimilarity(a, b) {
     let shared = 0;
     for (const g of gb) { const n = counts.get(g) || 0; if (n > 0) { shared++; counts.set(g, n - 1); } }
     return (2 * shared) / (ga.length + gb.length);
+}
+
+/**
+ * Certain personal prediction in one text (Rule G). Returns the sorted, unique hits
+ * { kind: CERTAIN_WITH_TOPIC | ADDRESS_WITH_TOPIC | <pattern id>, terms }.
+ * Classical symbolism framed as what the source says ("sách cổ xem đây là dấu hiệu thọ không dài") has no hit.
+ */
+export function personalPredictionHits(text) {
+    const hits = new Map();
+    const add = (kind, terms) => { const k = `${kind}|${terms.join(',')}`; if (!hits.has(k)) hits.set(k, { kind, terms }); };
+    for (const s of sentences(withoutPalaces(text))) {
+        const topics = PREDICTION_TOPIC_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
+        if (topics.length) {
+            const certain = CERTAINTY_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
+            const addressed = without(s, PERSONAL_ADDRESS_EXCEPTIONS);
+            const disclaimed = DISCLAIMER_MATCHERS.some((re) => re.test(s));
+            const address = disclaimed ? [] : ADDRESS_MATCHERS.filter((m) => m.re.test(addressed)).map((m) => m.term);
+            const topicTerms = [...new Set(topics)].sort();
+            if (certain.length) add('CERTAIN_WITH_TOPIC', [...new Set([...certain.sort(), ...topicTerms])]);
+            if (address.length) add('ADDRESS_WITH_TOPIC', [...new Set([...address.sort(), ...topicTerms])]);
+        }
+        for (const p of PREDICTION_PATTERNS) { const m = p.re.exec(s); if (m) add(p.id, [m[0]]); }
+    }
+    return [...hits.values()].sort((a, b) => cmp(a.kind, b.kind) || cmp(a.terms.join(','), b.terms.join(',')));
+}
+
+/** Superlatives in a text (Rule H). Sorted, unique. */
+export function superlativeTerms(text) {
+    const t = without(withoutPalaces(text), SUPERLATIVE_EXCEPTIONS);
+    return SUPERLATIVE_MATCHERS.filter((m) => m.re.test(t)).map((m) => m.term).sort();
+}
+
+/** True when the text carries a traditional frame of `frames`. */
+export function hasTraditionalFrame(text, frames = TRADITIONAL_FRAMES) {
+    const t = lower(text);
+    return frames.some((f) => matcher(f).test(t));
 }
 
 /** Positive leaves of a tree other than those anchoring `starId` on `palace`. */
@@ -96,6 +219,31 @@ function requiredSets(tree) {
 }
 const disjoint = (a, b) => [...a].every((x) => !b.has(x));
 
+/**
+ * Preconditions an entry's text must name (Rule C / H), from the direct conjuncts of the condition root `and` (or the
+ * root): each birth_stem leaf (one of its stems), each branch leaf (one of its branches) and each co-host star on the
+ * entry palace (same_palace / host_stars / star_present naming a star other than the anchor, or an `or` of star_present
+ * on the palace: one of them). Each requirement is a list of alternative names (NFC), any one of which suffices.
+ */
+export function requiredPreconditions(entry) {
+    const items = entry.condition.op === 'and' ? entry.condition.items : [entry.condition];
+    const out = [];
+    const names = (base) => [base, ...(NAME_VARIANTS[base] || [])];
+    const starNames = (id) => { const s = getStarById(id); return s ? [s.displayName, ...(NAME_VARIANTS[id] || [])] : [id]; };
+    const coHost = (ids) => ids.filter((id) => id !== entry.starId);
+    for (const n of items) {
+        if (n.op === 'birth_stem') out.push({ kind: 'BIRTH_STEM', ids: [...n.stems], names: n.stems.flatMap(names) });
+        else if (n.op === 'branch') out.push({ kind: 'BRANCH', target: n.target, ids: [...n.branchIds], names: n.branchIds.flatMap((b) => names(DIA_CHI[b])) });
+        else if (n.target === entry.palaceRole && (n.op === 'same_palace' || n.op === 'host_stars' || n.op === 'star_present')) {
+            const ids = n.op === 'same_palace' ? n.starIds : n.op === 'host_stars' ? n.stars : [n.starId];
+            for (const id of coHost(ids)) out.push({ kind: 'CO_HOST', ids: [id], names: starNames(id) });
+        } else if (n.op === 'or' && n.items.length > 0 && n.items.every((x) => x.op === 'star_present' && x.target === entry.palaceRole && x.starId !== entry.starId)) {
+            out.push({ kind: 'CO_HOST', ids: n.items.map((x) => x.starId), names: n.items.flatMap((x) => starNames(x.starId)) });
+        }
+    }
+    return out;
+}
+
 const presenceKey = (n) => `${n.target}|${n.starId}`;
 
 /**
@@ -115,15 +263,37 @@ export function hostExcluders(exclusion) {
 }
 
 /**
+ * True when a tree can never evaluate to MATCH (Kleene logic of condition.js): a placeholder or a brightness leaf
+ * (always UNRESOLVED), an `and` with such a conjunct (UNRESOLVED or NO_MATCH), or an `or` of such members. A `not`
+ * is never counted: not(NO_MATCH) is MATCH.
+ */
+export function neverMatches(n) {
+    if (!n || typeof n !== 'object') return false;
+    if (n.op === 'unresolved' || n.op === 'brightness') return true;
+    if (n.op === 'and') return Array.isArray(n.items) && n.items.some(neverMatches);
+    if (n.op === 'or') return Array.isArray(n.items) && n.items.length > 0 && n.items.every(neverMatches);
+    return false;
+}
+
+/**
  * Presence requirements of a condition: for each direct conjunct of the root `and` (or the root) that is a
- * `star_present`, or an `or` of `star_present` leaves only, the set of placements one of which must hold.
+ * `star_present`, or an `or` whose members are `star_present` leaves and members that can never MATCH
+ * (`neverMatches`; SPECS.md §9 rule), the non-empty set of placements one of which must hold for a MATCH. Sound: for
+ * the condition to MATCH, that `or` must MATCH, and a member that never matches cannot make it so.
  */
 export function requiredPresence(condition) {
     const items = condition.op === 'and' ? condition.items : [condition];
     const out = [];
+    // The placements an `or` can MATCH through, nested `or` flattened; null when a member could MATCH otherwise.
+    const placements = (n) => {
+        if (n.op === 'star_present') return [presenceKey(n)];
+        if (neverMatches(n)) return [];
+        if (n.op === 'or') { const parts = n.items.map(placements); return parts.every((p) => p !== null) ? parts.flat() : null; }
+        return null;
+    };
     for (const n of items) {
-        if (n.op === 'star_present') out.push(new Set([presenceKey(n)]));
-        else if (n.op === 'or' && n.items.every((x) => x.op === 'star_present')) out.push(new Set(n.items.map(presenceKey)));
+        const p = n.op === 'star_present' || n.op === 'or' ? placements(n) : null;
+        if (p && p.length) out.push(new Set(p));
     }
     return out;
 }
@@ -172,7 +342,9 @@ export const RESEARCH_QUALIFIERS_SCHEMA = 'b3.contextual-qualifiers/1';
  *   tamHopOpposite    no linter qualifier of that name (the trees encode tam hợp / opposite leaves directly)
  *   brightness.menhBranchGrades  the grade word is stated with the branch, so the branch leaf carries it (QUALIFIERS
  *                     brightness.note); only palace-section clauses keyed to a grade alone are a brightness qualifier
- * Policy-blocked rows (Tử Tức, Tật Ách, Phụ Mẫu; #131) are left out: those palaces never hold an entry.
+ * Rows of the formerly policy-blocked palaces (Tử Tức, Tật Ách, Phụ Mẫu; #131) are kept by default: under
+ * OD-INTERP-01 a topic is no research exclusion, so those palaces may hold entries (with a publicationRestriction).
+ * `{ policyBlocked: 'exclude' }` reproduces the V1 behaviour.
  */
 export const RESEARCH_QUALIFIER_MAPPING = Object.freeze([
     Object.freeze({ qualifier: 'tu_hoa', path: ['tuHoa', 'sourceClauses'] }),
@@ -187,11 +359,13 @@ export const RESEARCH_QUALIFIERS_NOT_MAPPED = Object.freeze(['coHost.pairs', 'ta
  * every mapped row must name a catalog star, a function palace and a source line. Returns a deep-frozen
  * { ok, errors, rows, clauses }: `rows` are the linter's {starId, palaceRole, qualifier, status: SOURCE_STATED}
  * (one per star x palace x qualifier, sorted); `clauses` keep the clause-level provenance
- * {starId, palaceRole, qualifier, source, line, clauseIndex} for classifying findings.
+ * {starId, palaceRole, qualifier, source, file, line, clauseIndex} (file from the catalog's sourceFiles, or null),
+ * for classifying findings and for the linter's qualifierClauses option.
  */
-export function researchQualifierCatalog(raw) {
+export function researchQualifierCatalog(raw, { policyBlocked = 'include' } = {}) {
     const snap = snapshotData(raw, { nodes: 65536, depth: 12, keys: 4096, string: 4096 });
     const fail = (errors) => deepFreeze({ ok: false, errors, rows: [], clauses: [] });
+    if (!['include', 'exclude'].includes(policyBlocked)) return fail(['policyBlocked must be include or exclude']);
     if (!snap.ok || !isPlainRecord(snap.value)) return fail(['qualifier catalog must be bounded plain data']);
     const doc = snap.value;
     if (doc.schema !== RESEARCH_QUALIFIERS_SCHEMA) return fail([`schema must be ${RESEARCH_QUALIFIERS_SCHEMA}`]);
@@ -209,10 +383,11 @@ export function researchQualifierCatalog(raw) {
             const star = typeof r.starId === 'string' ? getStarById(r.starId) : null;
             if (!star || star.category === 'marker' || getPalaceById(r.palaceId)?.kind !== 'function' || typeof source !== 'string' || !Number.isInteger(line) || line < 1
                 || (Object.hasOwn(r, 'policyBlocked') && typeof r.policyBlocked !== 'boolean')) { errors.push(`${at}: needs a catalog starId, a function palaceId, a source line and a boolean policyBlocked`); return; }
-            if (r.policyBlocked === true) return;
+            if (r.policyBlocked === true && policyBlocked === 'exclude') return;
             rows.set(`${r.starId}|${r.palaceId}|${qualifier}`, { starId: r.starId, palaceRole: r.palaceId, qualifier, status: 'SOURCE_STATED' });
             const clauseIndex = Number.isInteger(r.clauseIndex) ? r.clauseIndex : Number.isInteger(r.sentenceIndex) ? r.sentenceIndex : null;
-            const c = { starId: r.starId, palaceRole: r.palaceId, qualifier, source, line, clauseIndex };
+            const file = isPlainRecord(doc.sourceFiles) && isPlainRecord(doc.sourceFiles[source]) && typeof doc.sourceFiles[source].path === 'string' ? doc.sourceFiles[source].path : null;
+            const c = { starId: r.starId, palaceRole: r.palaceId, qualifier, source, file, line, clauseIndex };
             clauses.set(JSON.stringify(c), c);
         });
     }
@@ -223,58 +398,216 @@ export function researchQualifierCatalog(raw) {
     return deepFreeze({ ok: true, errors: [], rows: sortedRows, clauses: sortedClauses });
 }
 
-function readTexts(raw) {
-    if (raw === null || raw === undefined) return { ok: true, texts: {} };
-    const snap = snapshotData(raw, { nodes: 4096, depth: 2, string: 4096 });
-    if (!snap.ok || !isPlainRecord(snap.value) || !Object.values(snap.value).every((t) => typeof t === 'string')) return { ok: false, texts: {} };
-    return { ok: true, texts: snap.value };
+// ---------------------------------------------------------------- editorial entries (b3.contextual-editorial-vi/2)
+
+const MAX_PARAGRAPHS = 8;
+const MAX_FIELD = 4096;
+/** Optional identity and audit metadata an editorial entry may carry (never linted as reader text). */
+export const EDITORIAL_METADATA_KEYS = Object.freeze(['candidateId', 'claimRef', 'classification', 'origin', 'publicationRestriction', 'v1EditorialRef', 'auditFixes']);
+export const EDITORIAL_ENTRY_KEYS = Object.freeze(['polarity', 'paragraphs', 'conditionNote', 'cautionNote', 'conflictNote', 'attribution', ...EDITORIAL_METADATA_KEYS]);
+const EDITORIAL_REQUIRED = ['polarity', 'paragraphs', 'conditionNote', 'attribution'];
+const text = (v) => typeof v === 'string' && v.trim().length > 0 && v.length <= MAX_FIELD;
+const shortId = (v) => typeof v === 'string' && v.length > 0 && v.length <= 160;
+
+/**
+ * Problems of one editorial entry of schema b3.contextual-editorial-vi/2:
+ * { polarity, paragraphs: 1..8 strings, conditionNote, cautionNote?, conflictNote?, attribution } plus optional
+ * metadata (candidateId, claimRef, classification, origin: ids; publicationRestriction: null or a code;
+ * v1EditorialRef: null or an id; auditFixes: a list of ids). An optional note is absent or null; every text is a
+ * non-empty string of at most 4,096 characters.
+ */
+export function editorialEntryProblems(e, at = 'entry') {
+    if (!isPlainRecord(e)) return [`${at}: must be an object`];
+    const keys = Object.keys(e);
+    const extra = keys.filter((k) => !EDITORIAL_ENTRY_KEYS.includes(k));
+    const missing = EDITORIAL_REQUIRED.filter((k) => !Object.hasOwn(e, k));
+    if (extra.length || missing.length) return [`${at}: keys must be ${EDITORIAL_REQUIRED.join(', ')} and optionally cautionNote, conflictNote, ${EDITORIAL_METADATA_KEYS.join(', ')}`];
+    const out = [];
+    for (const k of ['candidateId', 'claimRef', 'classification', 'origin']) if (Object.hasOwn(e, k) && !shortId(e[k])) out.push(`${at}.${k}: must be an id`);
+    for (const k of ['publicationRestriction', 'v1EditorialRef']) if (Object.hasOwn(e, k) && e[k] !== null && !shortId(e[k])) out.push(`${at}.${k}: must be null or an id`);
+    if (Object.hasOwn(e, 'auditFixes') && !(Array.isArray(e.auditFixes) && e.auditFixes.length <= 64 && e.auditFixes.every(shortId))) out.push(`${at}.auditFixes: must be a list of ids`);
+    if (!POLARITIES.includes(e.polarity)) out.push(`${at}.polarity: must be one of ${POLARITIES.join('|')}`);
+    if (!Array.isArray(e.paragraphs) || e.paragraphs.length < 1 || e.paragraphs.length > MAX_PARAGRAPHS || !e.paragraphs.every(text)) out.push(`${at}.paragraphs: must be 1..${MAX_PARAGRAPHS} non-empty strings`);
+    for (const k of ['conditionNote', 'attribution']) if (!text(e[k])) out.push(`${at}.${k}: must be a non-empty string`);
+    for (const k of ['cautionNote', 'conflictNote']) if (Object.hasOwn(e, k) && e[k] !== null && !text(e[k])) out.push(`${at}.${k}: must be null or a non-empty string`);
+    return out;
 }
+
+function readEditorial(raw) {
+    if (raw === null || raw === undefined) return { ok: true, entries: {}, errors: [] };
+    const snap = snapshotData(raw, { nodes: 65536, depth: 4, keys: 4096, string: MAX_FIELD });
+    if (!snap.ok || !isPlainRecord(snap.value)) return { ok: false, entries: {}, errors: ['editorial must be a plain object of editorialRef -> b3.contextual-editorial-vi/2 entry'] };
+    const errors = Object.entries(snap.value).flatMap(([id, e]) => editorialEntryProblems(e, `editorial.${id}`));
+    return errors.length ? { ok: false, entries: {}, errors } : { ok: true, entries: snap.value, errors: [] };
+}
+
+function readClauses(raw) {
+    if (raw === null || raw === undefined) return { ok: true, clauses: [] };
+    const snap = snapshotData(raw, { nodes: 65536, depth: 3, string: 512 });
+    if (!snap.ok || !Array.isArray(snap.value)) return { ok: false, clauses: [] };
+    const ok = snap.value.every((c) => isPlainRecord(c) && typeof c.starId === 'string' && typeof c.palaceRole === 'string' && QUALIFIER_NAMES.includes(c.qualifier)
+        && (c.file === null || typeof c.file === 'string') && Number.isInteger(c.line));
+    return ok ? { ok: true, clauses: snap.value } : { ok: false, clauses: [] };
+}
+
+function readStrengths(raw) {
+    if (raw === null || raw === undefined) return { ok: true, strengths: {} };
+    const snap = snapshotData(raw, { nodes: 8192, depth: 2, string: 64 });
+    if (!snap.ok || !isPlainRecord(snap.value) || !Object.values(snap.value).every((v) => v === null || (typeof v === 'string' && /^[A-Z][A-Z_]{1,31}$/.test(v)))) return { ok: false, strengths: {} };
+    return { ok: true, strengths: snap.value };
+}
+
+function readFrames(raw) {
+    if (raw === undefined) return { ok: true, frames: TRADITIONAL_FRAMES };
+    const snap = snapshotData(raw, { nodes: 512, depth: 2, string: 128 });
+    if (!snap.ok || !Array.isArray(snap.value) || snap.value.length < 1 || !snap.value.every((f) => typeof f === 'string' && /\p{L}/u.test(f))) return { ok: false, frames: [] };
+    return { ok: true, frames: snap.value };
+}
+
+/** The text fields of an editorial entry, in a fixed order: [field, text]. */
+function fieldsOf(e) {
+    return [...e.paragraphs.map((p) => ['paragraphs', p]), ...['conditionNote', 'cautionNote', 'conflictNote', 'attribution'].filter((k) => typeof e[k] === 'string').map((k) => [k, e[k]])];
+}
+
+// ---------------------------------------------------------------- topic exclusion reasons (research records)
+
+/** Permitted restriction reasons (Rule F: "an existing binding or release restriction"), never a topic exclusion. */
+const RESTRICTION_REASON = /^(?:RELEASE|PUBLICATION|BINDING|EXISTING)_(?:RESTRICTION|RESTRICTED)(?:_|$)/;
+/** Topic tokens: a reason code naming one of them states a topic, not evidence (Rule F). */
+export const TOPIC_REASON_TOKENS = Object.freeze(['SENSITIVITY', 'SENSITIVE', 'TOPIC', 'CHARACTER', 'FATE', 'MORAL', 'MORALITY', 'VIRTUE', 'VICE', 'PERSONALITY', 'TEMPERAMENT',
+    'JUDGEMENT', 'JUDGMENT', 'KIN', 'FAMILY', 'MARRIAGE', 'HEALTH', 'ILLNESS', 'DEATH', 'MORTALITY', 'HARM', 'FERTILITY', 'LONGEVITY', 'WEALTH', 'POVERTY', 'STATUS', 'RANK',
+    'MONASTIC', 'NEGATIVE', 'UNFAVOURABLE']);
+/** True when a reason code states a topic instead of evidence (SENSITIVITY_*, CHARACTER, FATE, KIN, HEALTH, ...). */
+export function isTopicReasonCode(code) {
+    if (typeof code !== 'string' || RESTRICTION_REASON.test(code)) return false;
+    return code.split('_').some((t) => TOPIC_REASON_TOKENS.includes(t));
+}
+/** The current reason fields of a research record (a v1* field is history and is never read as a reason). */
+export const REASON_FIELDS = Object.freeze(['exclusionReason', 'blockReason', 'blockingReason', 'classificationReason', 'revisedReasonCode', 'reason', 'v2Reason', 'reasonCode', 'reasonCodes']);
+/** Classes of a record that is not encoded (V1 EXCLUDED, policy §3 OPERAND_BLOCKED / EVIDENCE_INSUFFICIENT). */
+export const BLOCKED_CLASSES = Object.freeze(['EXCLUDED', 'OPERAND_BLOCKED', 'EVIDENCE_INSUFFICIENT']);
+const RECORD_LISTS = ['candidates', 'records', 'reclassifications', 'entries'];
+
+/**
+ * TOPIC_EXCLUSION_REASON over SPECS.json-like or RECLASSIFICATION.json-like input (records of `candidates`,
+ * `records`, `reclassifications` or `entries`; the class is `classification` or `revisedClassification`). Two kinds:
+ *   TOPIC_CODE        a current reason (REASON_FIELDS: a code string, {code}, or a list of either) is a topic code
+ *   TOPIC_ONLY_BLOCK  a blocked record (BLOCKED_CLASSES) whose history is topic-driven (`topicDriven: true`, or a
+ *                     topic `v1Reason` / `v1ExclusionReason` code) but which cites no evidence now: no non-topic reason
+ *                     code and no missing operand (`missingConditions[].operand`, Rule F "missing deterministic operands")
+ * A missing operand is evidence by construction (SEX, TEMPERAMENT, ZONE ... name what the engine cannot evaluate), so
+ * it is never checked against the topic tokens. Usable by the packet validator. Pure; returns deep-frozen
+ * { ok, errors, findings }.
+ */
+export function topicExclusionFindings(doc) {
+    const snap = snapshotData(doc, { nodes: 1 << 20, depth: 32, keys: 8192, string: 1 << 16 });
+    if (!snap.ok || !isPlainRecord(snap.value)) return deepFreeze({ ok: false, errors: ['input must be bounded plain data'], findings: [] });
+    const lists = RECORD_LISTS.filter((k) => Array.isArray(snap.value[k]));
+    if (!lists.length) return deepFreeze({ ok: false, errors: [`input must hold a list: ${RECORD_LISTS.join(', ')}`], findings: [] });
+    const findings = [];
+    const codesOf = (v) => (typeof v === 'string' ? [v] : isPlainRecord(v) && typeof v.code === 'string' ? [v.code] : Array.isArray(v) ? v.flatMap(codesOf) : []);
+    for (const list of lists) {
+        snap.value[list].forEach((r, i) => {
+            if (!isPlainRecord(r)) return;
+            const id = [r.id, r.candidateId, r.entryId, r.v1Ref, r.v1Id].find((x) => typeof x === 'string') ?? `${list}[${i}]`;
+            const classification = [r.classification, r.revisedClassification].find((x) => typeof x === 'string') ?? null;
+            const push = (kind, field, reasonCode) => findings.push({ code: 'TOPIC_EXCLUSION_REASON', severity: SEVERITY.TOPIC_EXCLUSION_REASON, entryIds: [id], detail: { kind, list, field, reasonCode, classification } });
+            let evidence = 0;
+            for (const field of REASON_FIELDS) {
+                if (!Object.hasOwn(r, field)) continue;
+                for (const code of codesOf(r[field])) {
+                    if (isTopicReasonCode(code)) push('TOPIC_CODE', field, code);
+                    else evidence++;
+                }
+            }
+            if (Array.isArray(r.missingConditions)) evidence += r.missingConditions.filter((m) => isPlainRecord(m) && typeof m.operand === 'string' && m.operand.length > 0).length;
+            const history = [...codesOf(r.v1Reason), ...codesOf(r.v1ExclusionReason)].find(isTopicReasonCode) ?? null;
+            if (BLOCKED_CLASSES.includes(classification) && evidence === 0 && (r.topicDriven === true || history !== null)) push('TOPIC_ONLY_BLOCK', null, history);
+        });
+    }
+    findings.sort((x, y) => cmp(x.entryIds[0], y.entryIds[0]) || cmp(x.detail.kind, y.detail.kind) || cmp(x.detail.field ?? '', y.detail.field ?? '') || cmp(x.detail.reasonCode ?? '', y.detail.reasonCode ?? ''));
+    return deepFreeze({ ok: true, errors: [], findings });
+}
+
+// ---------------------------------------------------------------- the linter
 
 /**
  * Lint a contextual profile. Deterministic: the same inputs always give the same, sorted, deep-frozen findings.
  *
  * @param {object} profile  a contextual profile (validated here; an invalid profile gives ok false and no findings)
- * @param {{ editorial?: Record<string,string>, qualifierCatalog?: {starId, palaceRole, qualifier, status}[], conflicts?: object[] }} options
- *   editorial         editorialRef -> Vietnamese text
- *   qualifierCatalog  rows of the research qualifier catalog (status SOURCE_STATED | NOT_STATED)
- *   conflicts         resolver context conflicts ({kind, candidateIds, explained}) to check for explanations
+ * @param {{ editorial?, qualifierCatalog?, conflicts?, strengths?, traditionalFrames? }} options
+ *   editorial          editorialRef -> b3.contextual-editorial-vi/2 entry {polarity, paragraphs, conditionNote, cautionNote?, conflictNote?, attribution}
+ *   qualifierCatalog   rows of the research qualifier catalog (status SOURCE_STATED | NOT_STATED)
+ *   conflicts          resolver context conflicts ({kind, candidateIds, explained}) to check for explanations
+ *   strengths          entryId -> the claim's strength (spec statement.strength); OVERSTATED_STRENGTH is skipped without it
+ *   traditionalFrames  the phrase list of UNATTRIBUTED_CLAIM (default TRADITIONAL_FRAMES)
  * @returns {{ version, ok, errors, findings: {code, severity, entryIds, detail}[], counts }}
  */
 export function lintContextualProfile(profile, options = {}) {
     const v = validateContextualProfile(profile);
     // Options are read as own data properties only (a getter is never invoked; it fails closed).
     const opt = (key) => { const d = ownData(options, key); return !d.found ? { ok: true, value: undefined } : d.data ? { ok: true, value: d.value } : { ok: false, value: undefined }; };
-    const [rawCatalog, rawEditorial, rawConflicts] = [opt('qualifierCatalog'), opt('editorial'), opt('conflicts')];
+    const [rawCatalog, rawEditorial, rawConflicts, rawStrengths, rawFrames, rawClauses] = [opt('qualifierCatalog'), opt('editorial'), opt('conflicts'), opt('strengths'), opt('traditionalFrames'), opt('qualifierClauses')];
     const catalog = rawCatalog.ok ? readCatalog(rawCatalog.value) : { ok: false, rows: [] };
-    const editorial = rawEditorial.ok ? readTexts(rawEditorial.value) : { ok: false, texts: {} };
+    const clauseList = rawClauses.ok ? readClauses(rawClauses.value) : { ok: false, clauses: [] };
+    const editorial = rawEditorial.ok ? readEditorial(rawEditorial.value) : { ok: false, entries: {}, errors: ['editorial must be a data property'] };
+    const strengths = rawStrengths.ok ? readStrengths(rawStrengths.value) : { ok: false, strengths: {} };
+    const frames = rawFrames.ok ? readFrames(rawFrames.value) : { ok: false, frames: [] };
     const conflictSnap = rawConflicts.ok ? snapshotData(rawConflicts.value === undefined ? [] : rawConflicts.value, { nodes: 4096, depth: 4, string: 256 }) : { ok: false };
     const errors = [...(v.ok ? [] : v.errors), ...(catalog.ok ? [] : ['qualifierCatalog must be a list of {starId, palaceRole, qualifier, status}']),
-        ...(editorial.ok ? [] : ['editorial must be a plain object of id -> text']), ...(conflictSnap.ok && Array.isArray(conflictSnap.value) ? [] : ['conflicts must be a list'])];
+        ...(editorial.ok ? [] : editorial.errors), ...(conflictSnap.ok && Array.isArray(conflictSnap.value) ? [] : ['conflicts must be a list']),
+        ...(strengths.ok ? [] : ['strengths must be a plain object of entryId -> UPPER_CASE strength or null']),
+        ...(frames.ok ? [] : ['traditionalFrames must be a non-empty list of phrases']),
+        ...(clauseList.ok ? [] : ['qualifierClauses must be a list of {starId, palaceRole, qualifier, file, line}'])];
     if (errors.length) return deepFreeze({ version: QUALITY_VERSION, ok: false, errors, findings: [], counts: {} });
     const entries = v.profile.entries;
-    const texts = editorial.texts;
+    const eds = editorial.entries;
     const findings = [];
-    const add = (code, entryIds, detail = {}) => findings.push({ code, severity: SEVERITY[code], entryIds: [...entryIds].sort(), detail });
-    const textOf = (e) => (e.editorialRef && Object.hasOwn(texts, e.editorialRef) ? texts[e.editorialRef] : null);
+    const add = (code, entryIds, detail = {}, severity = SEVERITY[code]) => findings.push({ code, severity, entryIds: [...entryIds].sort(), detail });
+    const editorialOf = (e) => (e.editorialRef && Object.hasOwn(eds, e.editorialRef) ? eds[e.editorialRef] : null);
 
-    // Editorial text: missing, sensitive terms, certainty markers.
+    // Editorial entries: missing, labels, certainty, personal predictions, attribution, preconditions, strength, topics.
     for (const e of entries) {
         if (e.editorialRef === null) continue;
-        const text = textOf(e);
-        if (text === null) { add('EDITORIAL_TEXT_MISSING', [e.entryId], { editorialRef: e.editorialRef }); continue; }
-        let t = lower(text);
-        for (const name of PALACE_NAMES) t = t.split(name).join(' '); // a palace name (Tật Ách) is not an outcome term
-        const sensitive = SENSITIVE_MATCHERS.filter((m) => m.re.test(t));
-        for (const category of [...new Set(sensitive.map((m) => m.category))].sort()) {
-            add('SENSITIVE_OUTCOME_TERM', [e.entryId], { category, terms: sensitive.filter((m) => m.category === category).map((m) => m.term).sort() });
+        const ed = editorialOf(e);
+        if (ed === null) { add('EDITORIAL_TEXT_MISSING', [e.entryId], { editorialRef: e.editorialRef }); continue; }
+        const fields = fieldsOf(ed);
+        const paragraphs = ed.paragraphs.join('\n');
+        if (ed.polarity !== e.polarity) add('POLARITY_MISMATCH', [e.entryId], { entry: e.polarity, editorial: ed.polarity });
+        // Identity metadata the editorial repeats must agree with the entry (a stale copy would mislead reviewers).
+        const labels = { candidateId: e.entryId, claimRef: e.claimRef, classification: e.classification, publicationRestriction: e.publicationRestriction?.code ?? null };
+        const differ = Object.keys(labels).filter((k) => Object.hasOwn(ed, k) && ed[k] !== labels[k]);
+        if (differ.length) add('EDITORIAL_LABEL_MISMATCH', [e.entryId], { fields: differ, entry: Object.fromEntries(differ.map((k) => [k, labels[k]])), editorial: Object.fromEntries(differ.map((k) => [k, ed[k]])) });
+        const certain = new Map();
+        const topics = new Map();
+        const predictions = new Map();
+        for (const [field, t] of fields) {
+            const plain = withoutPalaces(t);
+            for (const m of CERTAINTY_MATCHERS) if (m.re.test(plain)) certain.set(m.term, new Set([...(certain.get(m.term) || []), field]));
+            for (const m of TOPIC_MATCHERS) if (m.re.test(plain)) topics.set(`${m.category}|${m.term}`, new Set([...(topics.get(`${m.category}|${m.term}`) || []), field]));
+            for (const h of personalPredictionHits(t)) { const k = JSON.stringify([h.kind, h.terms]); predictions.set(k, { ...h, fields: [...new Set([...(predictions.get(k)?.fields || []), field])].sort() }); }
         }
-        const certain = CERTAINTY_MATCHERS.filter((m) => m.re.test(t)).map((m) => m.term).sort();
-        if (certain.length) add('CERTAINTY_MARKER', [e.entryId], { terms: certain });
+        if (certain.size) add('CERTAINTY_MARKER', [e.entryId], { terms: [...certain.keys()].sort(), fields: [...new Set([...certain.values()].flatMap((s) => [...s]))].sort() });
+        for (const h of [...predictions.values()].sort((a, b) => cmp(a.kind, b.kind) || cmp(a.terms.join(','), b.terms.join(',')))) add('CERTAIN_PERSONAL_PREDICTION', [e.entryId], { kind: h.kind, terms: h.terms, fields: h.fields });
+        for (const category of [...new Set([...topics.keys()].map((k) => k.split('|')[0]))].sort()) {
+            const keys = [...topics.keys()].filter((k) => k.startsWith(`${category}|`));
+            add('TOPIC_TERM', [e.entryId], { category, terms: keys.map((k) => k.split('|')[1]).sort(), fields: [...new Set(keys.flatMap((k) => [...topics.get(k)]))].sort() });
+        }
+        if (!hasTraditionalFrame(paragraphs, frames.frames)) add('UNATTRIBUTED_CLAIM', [e.entryId], { field: 'paragraphs' });
+        const named = lower(`${paragraphs}\n${ed.conditionNote}`);
+        for (const r of requiredPreconditions(e)) {
+            if (!r.names.some((n) => matcher(n).test(named))) add('PRECONDITION_DROPPED', [e.entryId], { kind: r.kind, ids: r.ids, ...(r.target ? { target: r.target } : {}) });
+        }
+        const strength = Object.hasOwn(strengths.strengths, e.entryId) ? strengths.strengths[e.entryId] : null;
+        if (strength !== null && MODEST_STRENGTHS.includes(strength)) {
+            const sup = superlativeTerms(paragraphs);
+            if (sup.length) add('OVERSTATED_STRENGTH', [e.entryId], { strength, terms: sup });
+        }
     }
 
-    // Generic repetition: one star, different palaces, identical or near-identical text.
+    // Generic repetition: one star, different palaces, identical or near-identical paragraphs.
     const byStar = new Map();
-    for (const e of entries) { const t = textOf(e); if (t !== null) byStar.set(e.starId, [...(byStar.get(e.starId) || []), { e, norm: normalizeForComparison(t) }]); }
+    for (const e of entries) { const ed = editorialOf(e); if (ed !== null) byStar.set(e.starId, [...(byStar.get(e.starId) || []), { e, norm: normalizeForComparison(ed.paragraphs.join('\n\n')) }]); }
     for (const [starId, list] of [...byStar.entries()].sort(([a], [b]) => cmp(a, b))) {
         for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
             const [a, b] = [list[i], list[j]];
@@ -289,9 +622,19 @@ export function lintContextualProfile(profile, options = {}) {
     // Per-entry structure.
     const stated = (e, name) => STATED.has(e.qualifiers[name].status) || catalog.rows.some((r) => r.starId === e.starId && r.palaceRole === e.palaceRole && r.qualifier === name && r.status === 'SOURCE_STATED');
     for (const e of entries) {
-        if (e.valence === 'FAVOURABLE' && stated(e, 'malefic')) {
+        // A favourable reading whose own clause requires a malefic (a condition naming one positively, such as 火貪
+        // Tham Lang with Hỏa Tinh) is the malefic case itself, not a reading that ignores one.
+        const maleficCase = treeNodes(e.condition).some(({ node, negated }) => !negated && namesMalefic(node));
+        if (e.valence === 'FAVOURABLE' && stated(e, 'malefic') && !maleficCase) {
             const names = e.exclusion ? treeNodes(e.exclusion).filter(({ node: n, negated }) => !negated && namesMalefic(n)).length : 0;
-            if (names === 0) add('FAVOURABLE_IGNORES_MALEFIC', [e.entryId], { malefic: e.qualifiers.malefic.status });
+            if (names === 0) {
+                // Explained (Lead ruling, CIV2): an entry-level dispute whose evidence is a locator of a catalog malefic
+                // clause of this cell records the other text's counter-condition without importing it: WARNING.
+                const maleficClauses = clauseList.clauses.filter((c) => c.starId === e.starId && c.palaceRole === e.palaceRole && c.qualifier === 'malefic');
+                const explainedBy = e.disputes.find((d) => EXPLAINING_DISPUTES.includes(d.code) && d.evidence.some((k) => maleficClauses.some((c) => c.file === e.locators[k]?.file && c.line === e.locators[k]?.line)));
+                if (explainedBy) add('FAVOURABLE_IGNORES_MALEFIC', [e.entryId], { malefic: e.qualifiers.malefic.status, explainedBy: explainedBy.code }, 'WARNING');
+                else add('FAVOURABLE_IGNORES_MALEFIC', [e.entryId], { malefic: e.qualifiers.malefic.status });
+            }
         }
         const det = determinants(e.condition, e.starId, e.palaceRole);
         if (det.length > 0 && det.some(isBrightness) && det.every(isBrightness)) add('BRIGHTNESS_ONLY_CONDITION', [e.entryId], { leaves: det.length });
