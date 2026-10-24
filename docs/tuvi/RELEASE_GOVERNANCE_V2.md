@@ -2,13 +2,67 @@
 
 **Status:** canonical. This file is the successor to the human four-gate release process in [STAR_KNOWLEDGE_V2](STAR_KNOWLEDGE_V2.md) §5–7. That process is kept as history and is no longer consulted by the build.
 
-**Policy id:** `b3-release-policy/2`.
+**Policy id:** `b3-release-policy/3` (revision 3 of release policy V2; the predecessor id `b3-release-policy/2` fails closed in the runtimes).
+
+## Revision 3 (b3-release-policy/3)
+
+**Owner decisions (2026-10-24, phase 2).** These supersede the parts of revision 2 below that conflict with them. Everything else in this file stands.
+
+| Id | Decision |
+| --- | --- |
+| OD-P2-01 | Branch protection or a ruleset on `main` is no longer a precondition for reviewer registration. Every repository-side protection is kept. |
+| OD-P2-02 | Claude owns the technical decisions (registry design, model selection) under the owner's delegation. Delegation never authorizes a fabricated identity: where a schema cannot truthfully record a delegated registration, the schema is revised. |
+| OD-P2-03 | Claude Fable is optional. The default reviewer is a capable available Claude model; Fable is used only on documented escalation. |
+| OD-P2-04 | Classical fidelity is unchanged: the interpretation policy, the rubric and every release criterion of section 2 apply as before. |
+
+**What changed in code.**
+
+- **Policy id.** It is now `b3-release-policy/3`, and the runtimes accept only that. The release criteria (section 2: integrity, regression validation and AI editorial verification) are unchanged.
+- **Registry.** The registry is now `b3.ai-reviewers/2` (section 9.2). A profile records its `tier` and a truthful `registration`, in one of two forms:
+  - An **owner record**, `{ basis: OWNER_RECORD, addedBy, registeredAt }`. It is authorized only when `addedBy` is the bootstrap owner or an authorized human product owner at `registeredAt`.
+  - A **delegated registration**, `{ basis: OWNER_DELEGATION, decisionId, registeredBy: { kind: "ai-agent", agent, model }, registeredAt }`. It is authorized only when all of the following hold:
+    - `decisionId` is a delegation recorded in code (`RECORDED_DELEGATIONS` in `aiReleasePolicy.js`; today only `OD-P2-02`, effective from 2026-10-24T00:00:00Z);
+    - `registeredAt` is on or after that date and not in the future;
+    - the profile's provider and model, and the registering agent's model, are on that delegation's allowlist (`anthropic`; `claude-opus-5-5`, `claude-fable-5-1`, `claude-sonnet-5-5`);
+    - `registeredBy.kind` is `ai-agent`.
+  - A delegated registration never names a human: it has no `addedBy`, and its agent may not be a human id or login.
+  - The allowlist is the compensating control for a registration made without an owner act. Changing it is a code change under CODEOWNERS.
+- **Escalation.** A review by an `escalation`-tier profile must state `escalationReason` in its report (`AI_ESCALATION_REASON_MISSING` otherwise). A placeholder is refused.
+- **Check.** `check-star-ledger.mjs` keeps every base-anchored rule (section 7). It also:
+  - allows the registry schema change `/1 -> /2` only from an empty base registry;
+  - compares profiles add-only over the `/2` keys (registration and tier included);
+  - requires every profile added in a change to pass its registration rules.
+
+**Model strategy (OD-P2-02, OD-P2-03).**
+
+- **Default reviewer.** `claude-opus-5-5`, tier `default`. It reviews every record.
+- **Escalation reviewer.** `claude-fable-5-1`, tier `escalation`. It is used only when a review meets one of these criteria:
+  - ambiguous classical Chinese;
+  - conflicting traditions or schools;
+  - an important missing condition;
+  - a severe mistranslation;
+  - an unresolved cát/hung polarity;
+  - a high-impact fidelity dispute;
+  - an ordinary review that cannot reach a verdict.
+
+  Each escalation is one targeted call per case, reviewing only the disputed spans where possible. The report's `escalationReason` names the criterion and the spans.
+- **Sonnet.** `claude-sonnet-5-5` is allowed by the delegation but not registered by default.
+- **No profile ships.** The shipped registry is empty. Registering a profile is a separate change (section 6, step 0).
+
+**Residual risk (stated plainly).** Repository checks cannot stop malicious direct commits to an unprotected `main`, and they are not equivalent to enforced branch protection.
+
+- **What a pusher can do.** Without protection on `main`, anyone with push access can commit a delegated profile and then, in a later commit, a forged report and decision.
+- **What the checks catch.** `check-star-ledger` catches a forgery made in one change, malformed records, a registration outside the delegation's allowlist, rewritten history and orphan reports. It cannot catch a deliberate two-commit forgery, and CI runs after the commit lands.
+- **What stays a claim.** Model provenance remains a claim. So do `addedBy`, `registeredBy`, `recordedBy` and `provenanceEvidence` (section 7).
+- **The main tripwire.** It is the build's `WARNING … is RELEASED` line, printed for every released record. A branch ruleset (pull request required, Code Owner review, `ci-gate`, dismiss stale approvals, most-recent-push approval, no bypass) remains strongly recommended. It is no longer a precondition (OD-P2-01).
+
+**Revision 2 policy id:** `b3-release-policy/2` (superseded by revision 3 above).
 
 **Owner decisions (2026-10-24, recorded from the owner's instruction in the governance sprint):**
 
 | Id | Decision |
 | --- | --- |
-| OD-REL-01 | Human review is no longer a mandatory release gate. Claude Fable may act as the final AI editorial reviewer. |
+| OD-REL-01 | Human review is no longer a mandatory release gate. Claude Fable may act as the final AI editorial reviewer (revision 3, OD-P2-03: the default reviewer is Claude Opus, Fable is the escalation reviewer). |
 | OD-REL-02 | A record is published **automatically** once it passes AI editorial verification and the automated regression validation. No per-record owner act is required. |
 | OD-REL-03 | Rights clearance cannot be decided by an AI. Where it is unknown it is recorded as `UNRESOLVED`. That status is internal: it does not block publication and is not shown to users. |
 | OD-REL-04 | Historical-source authentication is recorded separately and never claimed. When it is unresolved, the published entry carries one short, plain Vietnamese disclosure sentence. |
@@ -71,7 +125,7 @@ Each ledger entry carries two statuses. Both start as `UNRESOLVED`.
 
 | File | Schema | Role |
 | --- | --- | --- |
-| `docs/knowledge/releases/ai-reviewers.json` | `b3.ai-reviewers/1` | AI reviewer profiles: `profileId`, `kind: ai`, `provider`, `model`, `rubricVersion`, `roles`, `addedBy` (a GitHub login of the bootstrap owner or an authorized product owner), `addedAt`. It ships **empty**: the owner registers the Fable profile in a reviewed pull request. |
+| `docs/knowledge/releases/ai-reviewers.json` | `b3.ai-reviewers/2` (revision 3; was `/1`) | AI reviewer profiles: `profileId`, `kind: ai`, `provider`, `model`, `rubricVersion`, `roles`, `tier` and `registration` (an owner record or a delegated registration; section 9.2). It ships **empty**: a profile is registered in its own change. |
 | `docs/knowledge/releases/<libraryId>/ai-release-ledger.json` | `b3.ai-release-ledger/1` | One entry per record: identity fields, an append-only `aiVerification` decision list, `sourceAuthentication` and `rights`. |
 | `docs/knowledge/releases/<libraryId>/ai-reviews/<starId>-<digest12>.json` | `b3.ai-review-report/1` | The reviewer's full report: dimensions, verdicts and findings. Immutable once committed. |
 | `docs/knowledge/releases/<libraryId>/review-ledger.json` | `b3.star-release-ledger/1` | The legacy human ledger. It is kept, still append-only, and no longer consulted. |
@@ -80,7 +134,7 @@ The release artifacts (`backend/src/knowledge/stars/*.json`) record `policy: "b3
 
 ## 6. Workflow
 
-> **Hard precondition: the branch ruleset comes first.** Release is automatic once a record passes (OD-REL-02), so the reviewed pull request is the only human control. Before ANY AI reviewer profile is registered, the owner must enable a branch ruleset on `main` that requires:
+> **Superseded by OD-P2-01 (revision 3): the ruleset is no longer a precondition.** The paragraph below is kept as the revision 2 record. The ruleset is still strongly recommended, and the residual risk without it is stated in "Revision 3" above. Revision 2 text: release is automatic once a record passes (OD-REL-02), so the reviewed pull request is the only human control, and before any AI reviewer profile was registered the owner had to enable a branch ruleset on `main` that requires:
 >
 > - a pull request for every change, with no direct push;
 > - review by the Code Owners (`.github/CODEOWNERS` covers `docs/knowledge/releases/`, `backend/src/knowledge/stars/` and the release scripts);
@@ -88,11 +142,11 @@ The release artifacts (`backend/src/knowledge/stars/*.json`) record `policy: "b3
 > - dismissal of stale approvals when new commits are pushed, and approval of the most recent push;
 > - no bypass for anyone, including administrators.
 >
-> Until that ruleset is on, any merge to `main` can publish forged content: a hand-written report, an approval and a status change are only JSON files, and the checks in section 7 limit what one change can do but cannot tell a forged report from a real one. As of this writing the repository is public and `main` has no ruleset or branch protection. The `ai-reviewers.json` registry therefore stays empty until the owner confirms the ruleset.
+> Without that ruleset, any merge to `main` can publish forged content: a hand-written report, an approval and a status change are only JSON files, and the checks in section 7 limit what one change can do but cannot tell a forged report from a real one.
 
-0. **Register the profile (once, its own change, after the ruleset).** The owner adds the Fable profile to `ai-reviewers.json` in a reviewed pull request that changes nothing else apart from the regenerated artifacts. The hash of that file is part of each artifact's `derivedFrom`, so registering (or changing) a profile makes both artifacts stale: run `node backend/scripts/buildStarRelease.mjs --write` in the same change. `--check` names the changed input: "is stale (derivedFrom changed: ai-reviewers.json (an AI profile was registered or changed)): run scripts/buildStarRelease.mjs --write in this same change". Registration alone releases nothing.
+0. **Register the profile (once, its own change).** A profile (by default `claude-opus-5-5`, tier `default`) is added to `ai-reviewers.json` as an owner record or as a delegated registration under OD-P2-02 ("Revision 3"), in a change that changes nothing else apart from the regenerated artifacts. The hash of that file is part of each artifact's `derivedFrom`, so registering (or changing) a profile makes both artifacts stale: run `node backend/scripts/buildStarRelease.mjs --write` and `node backend/scripts/buildContextualRelease.mjs --write` in the same change. `--check` names the changed input: "is stale (derivedFrom changed: ai-reviewers.json (an AI profile was registered or changed)): run scripts/buildStarRelease.mjs --write in this same change". Registration alone releases nothing.
 1. **Prepare.** `node scripts/release/prepare-ai-review.mjs --library <main|supporting> --star <id>` writes a review bundle to the Git-ignored `.b3/ai-review/`. The bundle holds the exact public content and digest, the cited source lines, the claims and disputes, the rubric and the report schema.
-2. **Review.** Claude Fable reviews the bundle in a separate session and returns a `b3.ai-review-report/1` JSON report.
+2. **Review.** The registered default reviewer (Claude Opus) reviews the bundle in a separate session and returns a `b3.ai-review-report/1` JSON report. Only on a documented escalation criterion ("Revision 3") does an escalation-tier profile (Claude Fable) review it, and its report states `escalationReason`.
 3. **Record.** `node scripts/release/record-ai-review.mjs --library <id> <report.json>` validates the report against the current record and digest and the registered profile. It then copies the report under `ai-reviews/` and appends the decision. It refuses anything invalid. It cannot verify which model actually produced the report (section 7, "Provenance is a claim").
    - **Provenance evidence (policy rule).** The pull request that records a review must name the review session: the session or transcript reference and the API request id. An approval report must carry the same reference in its `provenanceEvidence` field; an approval without it is refused (`AI_PROVENANCE_EVIDENCE_MISSING`). The owner checks that evidence before merging.
    - **Separate changes.** The profile that made the review must already be on `main`: one change may not both register a profile and record a review or change a status (section 7).
@@ -108,9 +162,9 @@ The release artifacts (`backend/src/knowledge/stars/*.json`) record `policy: "b3
   - both adds an AI profile and appends a decision or changes a status, in the same change;
   - sets an authentication or rights status without a record whose `recordedBy` is the bootstrap owner or a human product owner already authorized **at base** (an owner added in the same change does not count);
   - reaches an `ai-reviews/` directory through a symlink.
-- **CODEOWNERS** covers `docs/knowledge/releases/`, `backend/src/knowledge/stars/` and the release scripts. It enforces nothing without the owner's branch ruleset (section 6, hard precondition).
+- **CODEOWNERS** covers `docs/knowledge/releases/`, `backend/src/knowledge/stars/` and the release scripts. It enforces nothing without a branch ruleset on `main`. Since OD-P2-01 the ruleset is no longer a precondition (it was in revision 2); see the residual risk in "Revision 3".
 - **Fail closed.** A missing, malformed or duplicate-key governance file withholds every record of its library. A missing or malformed review report withholds only the record whose decision references it. Governance inputs reached through a symlink are refused, so they read as missing.
-- **Provenance is a claim, not proof.** Model provenance is not verifiable from the repository. A report is plain JSON that anyone can write; its `profileId`, `model` and `provenanceEvidence` say what produced it but prove nothing. Likewise `addedBy` (registry entries) and `recordedBy` (statuses) are claims about who acted, not provenance, exactly as STAR_KNOWLEDGE_V2 states for the V1 reviewer file. Merging the pull request is an act of trust by the owner, which is why the ruleset (section 6) is a hard precondition.
+- **Provenance is a claim, not proof.** Model provenance is not verifiable from the repository. A report is plain JSON that anyone can write; its `profileId`, `model` and `provenanceEvidence` say what produced it but prove nothing. Likewise `addedBy` (registry entries) and `recordedBy` (statuses) are claims about who acted, not provenance, exactly as STAR_KNOWLEDGE_V2 states for the V1 reviewer file. Merging the pull request is an act of trust. A delegated registration's `registeredBy` and `decisionId` are claims as well; the delegation's provider and model allowlist limits what such a claim can register, not who wrote it.
 - **Known limits.**
   - **Review shopping.** A trivial edit produces a new digest and so a fresh review; a rejected record can be resubmitted with cosmetic changes until a review passes. Every decision stays in the append-only history, and the owner sees each review in its own pull request.
   - **Backdated timestamps.** `addedAt`, `reviewedAt` and `recordedAt` are only checked for validity, ordering and not being in the future. A backdated value is undetectable; the pull request history is the real time record.
@@ -143,11 +197,15 @@ The V1 human ledgers (`review-ledger.json`) are still validated by `--check` and
 
 Unknown keys, duplicate JSON keys and wrong types are malformed everywhere. Timestamps are UTC `YYYY-MM-DDTHH:MM:SS[.mmm]Z` naming a real instant, and no later than the build time.
 
-- **`ai-reviewers.json`** `{ schema: "b3.ai-reviewers/1", policy?, profiles: [...] }`. Each profile has exactly `profileId` (`[a-z0-9][a-z0-9._-]{2,63}`, never the bootstrap owner or a human reviewer id or login), `kind`, `provider`, `model`, `rubricVersion`, `roles` (non-empty, unique), `addedBy` (GitHub login) and `addedAt`. A profile counts only when `addedBy` is the bootstrap owner `hptbee` or the login of an authorized human `product_owner` of `authorized-reviewers.json` added no later than the profile.
+- **`ai-reviewers.json`** `{ schema: "b3.ai-reviewers/2", policy?, profiles: [...] }`. The revision 2 schema `b3.ai-reviewers/1` is no longer read: a /1 file is malformed.
+  - **Profile keys.** Each profile has exactly `profileId` (`[a-z0-9][a-z0-9._-]{2,63}`, never the bootstrap owner or a human reviewer id or login), `kind`, `provider`, `model`, `rubricVersion`, `roles` (non-empty, unique), `tier` (`default` or `escalation`) and `registration`.
+  - **Owner record.** `{ basis: "OWNER_RECORD", addedBy, registeredAt }`. It counts when `addedBy` is the bootstrap owner `hptbee` or the login of an authorized human `product_owner` of `authorized-reviewers.json` at `registeredAt`.
+  - **Delegated registration.** `{ basis: "OWNER_DELEGATION", decisionId, registeredBy: { kind, agent, model }, registeredAt }`, with no `addedBy`. It counts under the rules of "Revision 3".
+  - **Not authorized.** A well-formed profile that is not authorized is read, but every decision by it is withheld (`AI_PROFILE_NOT_AUTHORIZED`). A profile added in a change while not authorized fails the check.
 - **`<libraryId>/ai-release-ledger.json`** `{ schema: "b3.ai-release-ledger/1", libraryId, policy?, entries: [...] }`, one entry per record with exactly `recordId`, `starId`, `contentDigest`, `sourceRevision`, `editorialVersion`, `aiVerification`, `sourceAuthentication` and `rights`.
   - A decision has exactly `decision` (`approved` or `rejected`), `profileId`, `model`, `rubricVersion`, `reviewedAt`, `reviewedDigest`, `reportPath`, `reportSha256` and `dimensions` (the seven rubric keys, each `PASS`, `FAIL` or `NOT_APPLICABLE`), plus an optional `note` of up to 2000 characters. Decisions are in strictly increasing `reviewedAt` order.
   - A status is `{ status }` or `{ status, basis, recordedBy, recordedAt }`. `sourceAuthentication.status` is `UNRESOLVED` or `AUTHENTICATED`; `rights.status` is `UNRESOLVED`, `CLEARED` or `NOT_REQUIRED`. Anything other than the bare `{ status: "UNRESOLVED" }` must carry a basis and a `recordedBy` that is the bootstrap owner or an authorized human product owner at `recordedAt`. An AI profile id is never accepted.
-- **`<libraryId>/ai-reviews/<starId>-<first 12 hex of reviewedDigest>.json`** `b3.ai-review-report/1`, exactly `schema`, `libraryId`, `starId`, `reviewedDigest`, `profileId`, `model`, `rubricVersion`, `reviewedAt`, `decision`, `dimensions`, `summary` and `unresolved`, plus the optional `provenanceEvidence` (a string of up to 2000 characters, required and non-blank for an approval). A `summary` or `provenanceEvidence` that still holds a bundle-template placeholder (any value starting with `<`) is refused (`AI_REPORT_PLACEHOLDER`).
+- **`<libraryId>/ai-reviews/<starId>-<first 12 hex of reviewedDigest>.json`** `b3.ai-review-report/1`, exactly `schema`, `libraryId`, `starId`, `reviewedDigest`, `profileId`, `model`, `rubricVersion`, `reviewedAt`, `decision`, `dimensions`, `summary` and `unresolved`, plus the optional `provenanceEvidence` (a string of up to 2000 characters, required and non-blank for an approval) and the optional `escalationReason` (up to 2000 characters, required and non-blank for a review by an escalation-tier profile). A `summary`, `provenanceEvidence` or `escalationReason` that still holds a bundle-template placeholder (any value starting with `<`) is refused (`AI_REPORT_PLACEHOLDER`).
   - `dimensions` holds the seven keys, each `{ verdict, findings: [{ severity: HIGH|MEDIUM|LOW|INFO, text, locator? }] }`.
   - `unresolved` is exactly `{ sourceAuthentication: "UNRESOLVED", rights: "UNRESOLVED" }`.
   - `reportSha256` is the sha256 of the report text with CRLF normalised to LF. Every report field must equal the decision, including each dimension's verdict.
@@ -189,18 +247,18 @@ Each string is checked three ways:
 | File level (every record of the library withheld) | `PACKET_MISSING`, `PACKET_MALFORMED`, `AI_LEDGER_MISSING`, `AI_LEDGER_MALFORMED`, `AI_LEDGER_DUPLICATE_ENTRY`, `AI_REVIEWERS_MISSING`, `AI_REVIEWERS_MALFORMED`, `AI_REVIEWERS_DUPLICATE`, `REVIEWERS_MISSING`, `REVIEWERS_MALFORMED`, `REVIEWERS_DUPLICATE`, `REPORTS_MALFORMED` |
 | Integrity (2.1) | `RECORD_MISSING`, `RECORD_MALFORMED`, `CONTENT_DIGEST_INVALID`, `AI_LEDGER_ENTRY_MISSING`, `AI_LEDGER_ENTRY_STALE` |
 | Regression (2.2) | `REGRESSION_PREDICTION`, `REGRESSION_RAW_ID`, `REGRESSION_MARKUP` |
-| AI verification (2.3), latest decision | `AI_NO_DECISION`, `AI_REJECTED`, `AI_DIMENSION_FAILED`, `AI_DECISION_MALFORMED`, `AI_DECISION_UNKNOWN_KEY`, `AI_TIMESTAMP_INVALID`, `AI_TIMESTAMP_IN_FUTURE`, `AI_TIMESTAMP_BEFORE_PROFILE`, `AI_DECISION_ORDER_INVALID`, `AI_PROFILE_UNKNOWN`, `AI_PROFILE_NOT_AI`, `AI_PROFILE_NOT_AUTHORIZED`, `AI_PROFILE_LACKS_ROLE`, `AI_MODEL_MISMATCH`, `AI_RUBRIC_MISMATCH`, `AI_DIGEST_MISMATCH`, `AI_REPORT_PATH_INVALID`, `AI_REPORT_MISSING`, `AI_REPORT_HASH_MISMATCH`, `AI_REPORT_MALFORMED`, `AI_REPORT_INCONSISTENT` (a field differs from the decision, or a HIGH or MEDIUM finding is left under `PASS` or `NOT_APPLICABLE`), `AI_REPORT_CLAIMS_STATUS`, `AI_PROVENANCE_EVIDENCE_MISSING`, `AI_DUPLICATE_REVIEW`, `AI_REPORT_PLACEHOLDER` |
+| AI verification (2.3), latest decision | `AI_NO_DECISION`, `AI_REJECTED`, `AI_DIMENSION_FAILED`, `AI_DECISION_MALFORMED`, `AI_DECISION_UNKNOWN_KEY`, `AI_TIMESTAMP_INVALID`, `AI_TIMESTAMP_IN_FUTURE`, `AI_TIMESTAMP_BEFORE_PROFILE`, `AI_DECISION_ORDER_INVALID`, `AI_PROFILE_UNKNOWN`, `AI_PROFILE_NOT_AI`, `AI_PROFILE_NOT_AUTHORIZED`, `AI_PROFILE_LACKS_ROLE`, `AI_MODEL_MISMATCH`, `AI_RUBRIC_MISMATCH`, `AI_DIGEST_MISMATCH`, `AI_REPORT_PATH_INVALID`, `AI_REPORT_MISSING`, `AI_REPORT_HASH_MISMATCH`, `AI_REPORT_MALFORMED`, `AI_REPORT_INCONSISTENT` (a field differs from the decision, or a HIGH or MEDIUM finding is left under `PASS` or `NOT_APPLICABLE`), `AI_REPORT_CLAIMS_STATUS`, `AI_PROVENANCE_EVIDENCE_MISSING`, `AI_DUPLICATE_REVIEW`, `AI_REPORT_PLACEHOLDER`, `AI_ESCALATION_REASON_MISSING` |
 | Statuses (section 4) | `STATUS_UNAUTHORIZED` |
 
 The evaluation result per record is `{ starId, eligible, reasons, checks: { integrity, regression, aiVerification }, provenance: { sourceAuthentication }, rightsStatus, contentDigest }`. Only the build report reads `rightsStatus`.
 
 ### 9.5 State shipped with the implementation
 
-- `ai-reviewers.json` has `profiles: []`.
+- `ai-reviewers.json` is `b3.ai-reviewers/2` with `profiles: []` (revision 3 migration from an empty /1).
 - Both AI ledgers have every entry identity-synced, `aiVerification: []` and both statuses `UNRESOLVED`.
 - No report is committed, and both artifacts are all withheld.
-- Registering the Fable profile, every review and every status change are separate reviewed pull requests, and the check enforces that separation.
-- **Not before the ruleset.** No profile may be registered until the owner has enabled the branch ruleset of section 6. Until then a merge can publish forged content.
+- Registering a profile, every review and every status change are separate changes, and the check enforces that separation.
+- **Superseded (OD-P2-01):** "not before the ruleset". Registration no longer waits for a branch ruleset; the residual risk is stated in "Revision 3".
 
 ### 9.6 Codex handoff (frontend)
 

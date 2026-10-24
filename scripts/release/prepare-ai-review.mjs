@@ -48,7 +48,9 @@ export const RUBRIC = Object.freeze({
         `A dimension marked PASS or NOT_APPLICABLE may not keep a ${BLOCKING_SEVERITIES.join(' or ')} finding; such a finding means FAIL.`,
         'decision is "approved" only when every dimension is PASS or NOT_APPLICABLE; otherwise "rejected".',
         'unresolved.sourceAuthentication and unresolved.rights are always "UNRESOLVED": an AI review never authenticates a source or clears rights.',
-        'Review only this bundle, in a session separate from the authoring of the content. Do not rewrite the content.'
+        'Review only this bundle, in a session separate from the authoring of the content. Do not rewrite the content.',
+        'Reviewer choice (revision 3, OD-P2-03): the default-tier profile reviews every record. Use an escalation-tier profile only on a documented criterion: ambiguous classical Chinese, conflicting traditions, important missing conditions, severe mistranslation, unresolved cát/hung polarity, a high-impact fidelity dispute, or an ordinary review that cannot reach a verdict. One targeted call per case, on the disputed spans where possible.',
+        'An escalation-tier report must set escalationReason (the criterion and the disputed spans). A default-tier report omits the key.'
     ])
 });
 
@@ -134,6 +136,7 @@ export function buildBundle(libraryName, starId, { root = REPO_ROOT } = {}) {
             dimensions: Object.fromEntries(DIMENSIONS.map((key) => [key, { verdict: '<PASS|FAIL|NOT_APPLICABLE>', findings: [] }])),
             summary: '<one paragraph: what was checked and the outcome>',
             provenanceEvidence: '<required for an approval: the review session or transcript reference and the API request id; a claim the owner checks in the pull request>',
+            escalationReason: '<escalation tier only: the escalation criterion and the disputed spans; delete this key for a default-tier review>',
             unresolved: { sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' }
         },
         findingShape: { severity: '<HIGH|MEDIUM|LOW|INFO>', text: '<the finding>', locator: '<optional: e.g. W2:66-66 or sections[2].paragraphs[0]>' },
@@ -206,6 +209,7 @@ export function buildContextualBundle(candidateId, { root = REPO_ROOT } = {}) {
             dimensions: Object.fromEntries(DIMENSIONS.map((key) => [key, { verdict: '<PASS|FAIL|NOT_APPLICABLE>', findings: [] }])),
             summary: '<one paragraph: what was checked and the outcome>',
             provenanceEvidence: '<required for an approval: the review session or transcript reference and the API request id; a claim the owner checks in the pull request>',
+            escalationReason: '<escalation tier only: the escalation criterion and the disputed spans; delete this key for a default-tier review>',
             unresolved: { sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' }
         },
         findingShape: { severity: '<HIGH|MEDIUM|LOW|INFO>', text: '<the finding>', locator: '<optional: e.g. locator 2, paragraphs[1] or conditionVi>' },

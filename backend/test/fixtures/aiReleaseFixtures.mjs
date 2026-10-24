@@ -8,14 +8,27 @@ import { serialize, syncAiLedger } from '../../scripts/buildStarRelease.mjs';
 
 export const AT = '2026-06-01T00:00:00Z';
 export const ADDED = '2026-01-01T00:00:00Z';
+// An owner-record profile (b3.ai-reviewers/2): registration { basis: OWNER_RECORD, addedBy, registeredAt }.
 export const FIXTURE_PROFILE = Object.freeze({
     profileId: 'fixture-ai-reviewer', kind: 'ai', provider: 'fixture-provider', model: 'fixture-model-1', rubricVersion: AI_RUBRIC_VERSION,
-    roles: Object.freeze(['ai_editorial_verification']), addedBy: 'hptbee', addedAt: ADDED
+    roles: Object.freeze(['ai_editorial_verification']), tier: 'default',
+    registration: Object.freeze({ basis: 'OWNER_RECORD', addedBy: 'hptbee', registeredAt: ADDED })
 });
+// A delegated registration under the recorded owner delegation OD-P2-02 (provider and model on its allowlist,
+// registered by an AI agent, no addedBy). Decisions by it must be dated after DELEGATED_AT.
+export const DELEGATED_AT = '2026-10-24T01:00:00Z';
+export const DELEGATED_REVIEW_AT = '2026-10-24T02:00:00Z';
+export const DELEGATED_PROFILE = Object.freeze({
+    profileId: 'fixture-delegated-reviewer', kind: 'ai', provider: 'anthropic', model: 'claude-opus-5-5', rubricVersion: AI_RUBRIC_VERSION,
+    roles: Object.freeze(['ai_editorial_verification']), tier: 'default',
+    registration: Object.freeze({ basis: 'OWNER_DELEGATION', decisionId: 'OD-P2-02', registeredBy: Object.freeze({ kind: 'ai-agent', agent: 'claude-code', model: 'claude-opus-5-5' }), registeredAt: DELEGATED_AT })
+});
+/** `profile` with its registration patched (for example { addedBy: 'stranger' } or { registeredAt }). */
+export const withRegistration = (profile, patch, extra = {}) => ({ ...profile, ...extra, registration: { ...profile.registration, ...patch } });
 export const FIXTURE_OWNER = Object.freeze({
     reviewerId: 'fixture-owner', displayName: 'Fixture product owner', githubLogin: 'fixture-owner', roles: Object.freeze(['product_owner']), kind: 'human', addedBy: 'hptbee', addedAt: ADDED
 });
-export const aiReviewersText = (profiles = [FIXTURE_PROFILE]) => serialize({ schema: 'b3.ai-reviewers/1', policy: 'TEST FIXTURE ONLY', profiles });
+export const aiReviewersText = (profiles = [FIXTURE_PROFILE]) => serialize({ schema: 'b3.ai-reviewers/2', policy: 'TEST FIXTURE ONLY', profiles });
 export const humanReviewersText = (reviewers = []) => serialize({ schema: 'b3.authorized-reviewers/1', policy: 'TEST FIXTURE ONLY', reviewers });
 
 const passing = () => Object.fromEntries(DIMENSIONS.map((key) => [key, { verdict: 'PASS', findings: [] }]));
@@ -28,6 +41,7 @@ export function fixtureReport(libraryId, starId, digest, { profile = FIXTURE_PRO
         summary: 'TEST FIXTURE: synthetic review report, not a real review.', unresolved: { sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
         provenanceEvidence: 'TEST FIXTURE: no real review session or API request'
     };
+    if (profile.tier === 'escalation') report.escalationReason = 'TEST FIXTURE: unresolved cát/hung polarity in the disputed span.';
     if (edit) edit(report);
     return report;
 }

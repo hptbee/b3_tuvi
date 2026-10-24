@@ -101,7 +101,7 @@ A released item is `{ starId, publication: "released", contentDigest, publicCont
 
 ## 5. Governance and the release gates
 
-> **Superseded (2026-10-24).** Publication now follows [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/2`): AI-verified, digest-bound and automatic, with no mandatory human gate. Sections 5–7 are kept as the history of the human four-gate process. Its ledgers stay append-only, but the build no longer consults them.
+> **Superseded (2026-10-24).** Publication now follows [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`): AI-verified, digest-bound and automatic, with no mandatory human gate. Sections 5–7 are kept as the history of the human four-gate process. Its ledgers stay append-only, but the build no longer consults them.
 
 **Who can approve: the trust boundary.** There is no cryptographic signing. A decision is authentic because it arrives in a reviewed pull request, and three controls protect that path:
 - `.github/CODEOWNERS` assigns `@hptbee` (the repository owner) to the governance files: the reviewer list and ledger, `backend/src/knowledge/stars/**` (gates, runtime, artifact), the build script, `scripts/release/`, the packet, the frozen-research manifest and `.github/**`;

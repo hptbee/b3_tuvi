@@ -1,5 +1,8 @@
 /**
- * Release policy V2 (`b3-release-policy/2`, docs/tuvi/RELEASE_GOVERNANCE_V2.md): AI-verified publication. Pure: takes
+ * Release policy V2, revision 3 (`b3-release-policy/3`, docs/tuvi/RELEASE_GOVERNANCE_V2.md): AI-verified publication.
+ * Revision 3 keeps every release criterion below and changes only the reviewer registry (b3.ai-reviewers/2: a profile is
+ * authorized by an owner record OR by a recorded owner delegation, RECORDED_DELEGATIONS) and adds the escalation tier
+ * (an escalation-tier review must state its escalationReason). Pure: takes
  * file TEXTS, reads nothing, writes nothing, like starReleaseGates.js (the V1 human four-gate policy, kept as history).
  *
  * A record is RELEASED only when (spec section 2):
@@ -32,7 +35,10 @@ import { RELEASE_POLICY, sha256Hex } from './starContent.js';
 import { personalPredictionHits } from '../semantics/contextualQuality.js';
 
 export { RELEASE_POLICY };
-export const AI_REVIEWERS_SCHEMA = 'b3.ai-reviewers/1';
+export const AI_REVIEWERS_SCHEMA = 'b3.ai-reviewers/2';
+// The predecessor registry schema: no longer read (a /1 file is malformed). check-star-ledger allows the /1 -> /2
+// migration only while the base registry has no profile.
+export const LEGACY_AI_REVIEWERS_SCHEMA = 'b3.ai-reviewers/1';
 export const AI_RELEASE_LEDGER_SCHEMA = 'b3.ai-release-ledger/1';
 export const AI_REVIEW_REPORT_SCHEMA = 'b3.ai-review-report/1';
 export const AI_RUBRIC_VERSION = 'b3-ai-editorial-rubric/1';
@@ -55,7 +61,28 @@ export const BLOCKING_SEVERITIES = Object.freeze(['HIGH', 'MEDIUM']);
 export const AI_DECISION_VALUES = Object.freeze(['approved', 'rejected']);
 export const SOURCE_AUTHENTICATION_VALUES = Object.freeze(['UNRESOLVED', 'AUTHENTICATED']);
 export const RIGHTS_VALUES = Object.freeze(['UNRESOLVED', 'CLEARED', 'NOT_REQUIRED']);
-export const PROFILE_KEYS = Object.freeze(['profileId', 'kind', 'provider', 'model', 'rubricVersion', 'roles', 'addedBy', 'addedAt']);
+export const PROFILE_KEYS = Object.freeze(['profileId', 'kind', 'provider', 'model', 'rubricVersion', 'roles', 'tier', 'registration']);
+// default: the ordinary reviewer (default model claude-opus-5-5). escalation: used only on a documented escalation
+// criterion (default model claude-fable-5-1); its reports must carry escalationReason.
+export const PROFILE_TIERS = Object.freeze(['default', 'escalation']);
+export const REGISTRATION_BASES = Object.freeze(['OWNER_RECORD', 'OWNER_DELEGATION']);
+export const OWNER_RECORD_KEYS = Object.freeze(['basis', 'addedBy', 'registeredAt']);
+export const DELEGATION_KEYS = Object.freeze(['basis', 'decisionId', 'registeredBy', 'registeredAt']);
+export const REGISTERED_BY_KEYS = Object.freeze(['kind', 'agent', 'model']);
+/**
+ * Owner delegations recorded in the policy (OD-P2-02). A delegated registration (basis OWNER_DELEGATION) names one of
+ * these decision ids and is authorized only for the listed provider and models, on or after effectiveFrom. It never
+ * names a human as its author (no addedBy): the registering AI agent is recorded as such. This allowlist is the
+ * compensating control for registration without an owner act; changing it is a code change under CODEOWNERS.
+ */
+export const RECORDED_DELEGATIONS = Object.freeze({
+    'OD-P2-02': Object.freeze({
+        effectiveFrom: '2026-10-24T00:00:00Z',
+        provider: 'anthropic',
+        models: Object.freeze(['claude-opus-5-5', 'claude-fable-5-1', 'claude-sonnet-5-5']),
+        record: 'docs/tuvi/RELEASE_GOVERNANCE_V2.md#revision-3-b3-release-policy3'
+    })
+});
 export const AI_ENTRY_KEYS = Object.freeze(['recordId', 'starId', 'contentDigest', 'sourceRevision', 'editorialVersion', 'aiVerification', 'sourceAuthentication', 'rights']);
 export const AI_DECISION_REQUIRED = Object.freeze(['decision', 'profileId', 'model', 'rubricVersion', 'reviewedAt', 'reviewedDigest', 'reportPath', 'reportSha256', 'dimensions']);
 export const AI_DECISION_KEYS = Object.freeze([...AI_DECISION_REQUIRED, 'note']);
@@ -63,7 +90,9 @@ export const STATUS_KEYS = Object.freeze(['status', 'basis', 'recordedBy', 'reco
 export const REPORT_KEYS = Object.freeze(['schema', 'libraryId', 'starId', 'reviewedDigest', 'profileId', 'model', 'rubricVersion', 'reviewedAt', 'decision', 'dimensions', 'summary', 'unresolved']);
 // Optional report key: a reference to the review session (session or transcript reference, API request id). It is a
 // claim, not proof: the repository cannot verify which model produced a report. Required (non-empty) for an approval.
-export const REPORT_OPTIONAL_KEYS = Object.freeze(['provenanceEvidence']);
+// escalationReason: why an escalation-tier reviewer was used (the documented criterion and the disputed spans);
+// required, non-blank and not a placeholder for an escalation-tier profile, optional otherwise.
+export const REPORT_OPTIONAL_KEYS = Object.freeze(['provenanceEvidence', 'escalationReason']);
 export const UNRESOLVED_STATUS = Object.freeze({ status: 'UNRESOLVED' });
 
 /** Every WITHHELD reason code of policy V2. */
@@ -90,6 +119,7 @@ export const REASONS = Object.freeze({
     AI_REPORT_PATH_INVALID: 'AI_REPORT_PATH_INVALID', AI_REPORT_MISSING: 'AI_REPORT_MISSING', AI_REPORT_HASH_MISMATCH: 'AI_REPORT_HASH_MISMATCH',
     AI_REPORT_MALFORMED: 'AI_REPORT_MALFORMED', AI_REPORT_INCONSISTENT: 'AI_REPORT_INCONSISTENT', AI_REPORT_CLAIMS_STATUS: 'AI_REPORT_CLAIMS_STATUS',
     AI_PROVENANCE_EVIDENCE_MISSING: 'AI_PROVENANCE_EVIDENCE_MISSING', AI_DUPLICATE_REVIEW: 'AI_DUPLICATE_REVIEW', AI_REPORT_PLACEHOLDER: 'AI_REPORT_PLACEHOLDER',
+    AI_ESCALATION_REASON_MISSING: 'AI_ESCALATION_REASON_MISSING',
     // Separate statuses (spec section 4).
     STATUS_UNAUTHORIZED: 'STATUS_UNAUTHORIZED'
 });
@@ -282,10 +312,40 @@ export function isOwnerAt(login, at, humans) {
         && same(r.githubLogin, login) && Date.parse(r.addedAt) <= Date.parse(at));
 }
 
+/** Shape of a profile's `registration` (file level): an owner record or a delegated registration, nothing else. */
+function registrationShapeOk(r, humanNames) {
+    if (!isObject(r) || !REGISTRATION_BASES.includes(r.basis) || !isIsoTimestamp(r.registeredAt)) return false;
+    if (r.basis === 'OWNER_RECORD') return exactKeys(r, OWNER_RECORD_KEYS) && typeof r.addedBy === 'string' && GITHUB_LOGIN.test(r.addedBy);
+    // A delegated registration never names a human author: no addedBy, and the agent is never a human id or login.
+    return exactKeys(r, DELEGATION_KEYS) && typeof r.decisionId === 'string' && /^[A-Z0-9][A-Z0-9-]{2,31}$/.test(r.decisionId)
+        && exactKeys(r.registeredBy, REGISTERED_BY_KEYS) && typeof r.registeredBy.kind === 'string' && text(r.registeredBy.agent, 80)
+        && !humanNames.includes(r.registeredBy.agent.toLowerCase()) && typeof r.registeredBy.model === 'string' && MODEL.test(r.registeredBy.model);
+}
+
 /**
- * AI reviewer profiles keyed by profileId, or { reason }. Each value carries `authorized` (added by the bootstrap owner
- * or by an authorized human product owner added no later than the profile) and `futureDated` (addedAt after `now`).
- * A profileId may not equal the bootstrap owner or any human reviewer id or login, so it can never pose as a human.
+ * Why a well-formed profile is NOT authorized, or null when it is. OWNER_RECORD: addedBy is the bootstrap owner or an
+ * authorized human product owner at registeredAt. OWNER_DELEGATION: decisionId is a RECORDED_DELEGATIONS key,
+ * registeredAt is on or after its effectiveFrom, the profile's provider and model are on its lists, and the registering
+ * agent is recorded as an AI agent (registeredBy.kind 'ai-agent') running a listed model.
+ */
+export function registrationProblem(p, humans) {
+    const r = p.registration;
+    if (r.basis === 'OWNER_RECORD') return isOwnerAt(r.addedBy, r.registeredAt, humans) ? null : `owner record by ${r.addedBy}, who is not the bootstrap owner or an authorized human product owner at ${r.registeredAt}`;
+    const delegation = Object.hasOwn(RECORDED_DELEGATIONS, r.decisionId) ? RECORDED_DELEGATIONS[r.decisionId] : null;
+    if (!delegation) return `unknown delegation ${r.decisionId}`;
+    if (Date.parse(r.registeredAt) < Date.parse(delegation.effectiveFrom)) return `registered before delegation ${r.decisionId} took effect (${delegation.effectiveFrom})`;
+    if (p.provider !== delegation.provider) return `provider ${p.provider} is not covered by delegation ${r.decisionId}`;
+    if (!delegation.models.includes(p.model)) return `model ${p.model} is not on the allowlist of delegation ${r.decisionId}`;
+    if (r.registeredBy.kind !== 'ai-agent') return 'a delegated registration must be recorded as made by an AI agent (registeredBy.kind ai-agent)';
+    if (!delegation.models.includes(r.registeredBy.model)) return `registering agent model ${r.registeredBy.model} is not on the allowlist of delegation ${r.decisionId}`;
+    return null;
+}
+
+/**
+ * AI reviewer profiles (b3.ai-reviewers/2) keyed by profileId, or { reason }. Each value carries `registeredAt`,
+ * `authorized` (registrationProblem is null and the registration is not future-dated), `authorizationProblem` and
+ * `futureDated` (registeredAt after `now`). A profileId may not equal the bootstrap owner or any human reviewer id or
+ * login, so it can never pose as a human. A b3.ai-reviewers/1 file is malformed.
  */
 export function readAiReviewers(source, humans, now) {
     const parsed = parseFile(source, REASONS.AI_REVIEWERS_MISSING, REASONS.AI_REVIEWERS_MALFORMED);
@@ -299,11 +359,13 @@ export function readAiReviewers(source, humans, now) {
         const ok = exactKeys(p, PROFILE_KEYS) && typeof p.profileId === 'string' && PROFILE_ID.test(p.profileId) && typeof p.kind === 'string'
             && text(p.provider, 80) && typeof p.model === 'string' && MODEL.test(p.model) && typeof p.rubricVersion === 'string' && VERSION.test(p.rubricVersion)
             && Array.isArray(p.roles) && p.roles.length > 0 && new Set(p.roles).size === p.roles.length && p.roles.every((role) => typeof role === 'string' && ROLE.test(role))
-            && typeof p.addedBy === 'string' && GITHUB_LOGIN.test(p.addedBy) && isIsoTimestamp(p.addedAt);
+            && PROFILE_TIERS.includes(p.tier) && registrationShapeOk(p.registration, humanNames);
         if (!ok || humanNames.includes(p.profileId.toLowerCase())) return { reason: REASONS.AI_REVIEWERS_MALFORMED };
         if ([...map.keys()].some((id) => same(id, p.profileId))) return { reason: REASONS.AI_REVIEWERS_DUPLICATE };
-        const futureDated = now !== undefined && Date.parse(p.addedAt) > now;
-        map.set(p.profileId, { ...p, futureDated, authorized: !futureDated && isOwnerAt(p.addedBy, p.addedAt, humans) });
+        const registeredAt = p.registration.registeredAt;
+        const futureDated = now !== undefined && Date.parse(registeredAt) > now;
+        const authorizationProblem = futureDated ? `registeredAt ${registeredAt} is later than the build time` : registrationProblem(p, humans);
+        map.set(p.profileId, { ...p, registeredAt, futureDated, authorized: authorizationProblem === null, authorizationProblem });
     }
     return { value: map };
 }
@@ -355,6 +417,7 @@ export function readReport(reportText) {
     try { r = parseStrictJson(lf(reportText)); } catch { return { reason: REASONS.AI_REPORT_MALFORMED }; }
     const ok = keysWithin(r, [...REPORT_KEYS, ...REPORT_OPTIONAL_KEYS]) && REPORT_KEYS.every((key) => Object.hasOwn(r, key))
         && (r.provenanceEvidence === undefined || (typeof r.provenanceEvidence === 'string' && r.provenanceEvidence.length <= 2000))
+        && (r.escalationReason === undefined || (typeof r.escalationReason === 'string' && r.escalationReason.length <= 2000))
         && r.schema === AI_REVIEW_REPORT_SCHEMA && typeof r.libraryId === 'string' && typeof r.starId === 'string'
         && isDigest(r.reviewedDigest) && typeof r.profileId === 'string' && typeof r.model === 'string' && typeof r.rubricVersion === 'string'
         && isIsoTimestamp(r.reviewedAt) && AI_DECISION_VALUES.includes(r.decision) && text(r.summary, 4000)
@@ -364,7 +427,7 @@ export function readReport(reportText) {
         && exactKeys(r.unresolved, ['sourceAuthentication', 'rights']);
     if (!ok) return { reason: REASONS.AI_REPORT_MALFORMED };
     // A free-text field still holding the bundle template's placeholder (every placeholder starts with '<') is no report.
-    if ([r.summary, r.provenanceEvidence].some((value) => typeof value === 'string' && value.trim().startsWith('<'))) return { reason: REASONS.AI_REPORT_PLACEHOLDER };
+    if ([r.summary, r.provenanceEvidence, r.escalationReason].some((value) => typeof value === 'string' && value.trim().startsWith('<'))) return { reason: REASONS.AI_REPORT_PLACEHOLDER };
     // An AI report records both statuses as unresolved; it never claims authentication or clearance.
     if (r.unresolved.sourceAuthentication !== 'UNRESOLVED' || r.unresolved.rights !== 'UNRESOLVED') return { reason: REASONS.AI_REPORT_CLAIMS_STATUS };
     return { value: r };
@@ -400,7 +463,7 @@ export function decisionProblem(d, { libraryId, starId, contentDigest, profiles,
     if (profile.futureDated) return REASONS.AI_TIMESTAMP_IN_FUTURE;
     if (!profile.authorized) return REASONS.AI_PROFILE_NOT_AUTHORIZED;
     if (!profile.roles.includes(AI_ROLE)) return REASONS.AI_PROFILE_LACKS_ROLE;
-    if (Date.parse(d.reviewedAt) < Date.parse(profile.addedAt)) return REASONS.AI_TIMESTAMP_BEFORE_PROFILE;
+    if (Date.parse(d.reviewedAt) < Date.parse(profile.registeredAt)) return REASONS.AI_TIMESTAMP_BEFORE_PROFILE;
     if (d.model !== profile.model) return REASONS.AI_MODEL_MISMATCH;
     if (d.rubricVersion !== profile.rubricVersion || d.rubricVersion !== AI_RUBRIC_VERSION) return REASONS.AI_RUBRIC_MISMATCH;
     if (d.reviewedDigest !== contentDigest) return REASONS.AI_DIGEST_MISMATCH;
@@ -414,6 +477,8 @@ export function decisionProblem(d, { libraryId, starId, contentDigest, profiles,
     if (inconsistent) return inconsistent;
     // An approval names the review session it came from (policy rule; still a claim, see RELEASE_GOVERNANCE_V2 section 7).
     if (d.decision === 'approved' && !text(report.value.provenanceEvidence, 2000)) return REASONS.AI_PROVENANCE_EVIDENCE_MISSING;
+    // An escalation-tier review states why it was escalated (revision 3, OD-P2-03).
+    if (profile.tier === 'escalation' && !text(report.value.escalationReason, 2000)) return REASONS.AI_ESCALATION_REASON_MISSING;
     return null;
 }
 

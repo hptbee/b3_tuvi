@@ -2,7 +2,7 @@
 
 A read-only local presentation for authorized human reviewers. Every generated page is labelled **INTERNAL REVIEW MATERIAL — NOT PUBLICLY RELEASED.** No operation authorizes a reviewer, writes a decision, changes a digest, rebuilds a release artifact or publishes content.
 
-> **Release now follows [RELEASE_GOVERNANCE_V2](../../docs/tuvi/RELEASE_GOVERNANCE_V2.md)** (`b3-release-policy/2`). The pages show the V2 evaluation and eligibility (the same derivation as the build) and the four human gates as legacy V1 history, no longer consulted. The AI review bundle and recording tools are `scripts/release/prepare-ai-review.mjs` and `scripts/release/record-ai-review.mjs`.
+> **Release now follows [RELEASE_GOVERNANCE_V2](../../docs/tuvi/RELEASE_GOVERNANCE_V2.md)** (`b3-release-policy/3`). The pages show the V2 evaluation and eligibility (the same derivation as the build) and the four human gates as legacy V1 history, no longer consulted. The AI review bundle and recording tools are `scripts/release/prepare-ai-review.mjs` and `scripts/release/record-ai-review.mjs`.
 
 ## Commands
 

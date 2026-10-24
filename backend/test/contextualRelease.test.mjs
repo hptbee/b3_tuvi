@@ -72,7 +72,7 @@ test('committed state: no AI profile, no decision, no report; every one of the 1
     assert.equal(fs.existsSync(path.join(ROOT, CONTEXTUAL_LIBRARY.reviewsDir)), false);
     const artifact = loadContextualReleaseArtifact();
     assert.deepEqual(Object.keys(artifact), CONTEXTUAL_ARTIFACT_KEYS);
-    assert.equal(artifact.policy, 'b3-release-policy/2');
+    assert.equal(artifact.policy, 'b3-release-policy/3');
     assert.equal(artifact.candidates.length, 161);
     assert.ok(artifact.candidates.every((c) => Object.keys(c).join() === 'candidateId,publication' && c.publication === 'withheld'));
     const { artifact: derived, evaluation } = deriveContextualRelease(committed, { now: NOW });
@@ -228,6 +228,7 @@ test('runtime fails closed: invalid artifact, tampered content, changed entry de
         'null artifact': () => createContextualReleaseRuntime(null),
         'wrong schema': () => mutate((a) => { a.schema = 'b3.contextual-release/0'; }),
         'wrong policy': () => mutate((a) => { a.policy = 'b3-release-policy/1'; }),
+        'previous policy revision': () => mutate((a) => { a.policy = 'b3-release-policy/2'; }),
         'extra top-level key': () => mutate((a) => { a.extra = 1; }),
         'paragraph edited': () => mutate((a, c) => { c.publicContent.paragraphs[0] += ' x'; }),
         'condition note edited': () => mutate((a, c) => { c.publicContent.conditionVi += ' x'; }),

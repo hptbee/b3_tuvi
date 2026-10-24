@@ -292,7 +292,7 @@ On each of these dates the lunar day shifts by one, and the month (and on 1965-0
 
 ## 12. Star knowledge (`/api/stars`)
 
-**Status:** mounted (Star Knowledge V2; owner route decision of 2026-10-23). Full contract: [STAR_KNOWLEDGE_V2.md](../tuvi/STAR_KNOWLEDGE_V2.md). Release follows [RELEASE_GOVERNANCE_V2.md](../tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/2`): a star is `withheld` until its exact content digest passes AI editorial verification and regression validation; today none is verified, so every star is `withheld`.
+**Status:** mounted (Star Knowledge V2; owner route decision of 2026-10-23). Full contract: [STAR_KNOWLEDGE_V2.md](../tuvi/STAR_KNOWLEDGE_V2.md). Release follows [RELEASE_GOVERNANCE_V2.md](../tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`): a star is `withheld` until its exact content digest passes AI editorial verification and regression validation; today none is verified, so every star is `withheld`.
 
 | Request | Response |
 | --- | --- |
@@ -325,7 +325,7 @@ On each of these dates the lunar day shifts by one, and the month (and on 1965-0
 
 ## 14. Contextual interpretations (`POST /api/contextual-interpretations`)
 
-**Status:** mounted (Contextual publication V1). Full contract and policy: [CONTEXTUAL_PUBLICATION_V1.md](../tuvi/CONTEXTUAL_PUBLICATION_V1.md). Release follows [RELEASE_GOVERNANCE_V2.md](../tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/2`), library `contextual-stars-v2`, artifact `backend/src/knowledge/contextualRelease/contextual-release.v1.json` (schema `b3.contextual-release/1`). A candidate is served only once its exact unit digest has passed AI editorial verification and regression validation. Today none has, so every response is `none_released`.
+**Status:** mounted (Contextual publication V1). Full contract and policy: [CONTEXTUAL_PUBLICATION_V1.md](../tuvi/CONTEXTUAL_PUBLICATION_V1.md). Release follows [RELEASE_GOVERNANCE_V2.md](../tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`), library `contextual-stars-v2`, artifact `backend/src/knowledge/contextualRelease/contextual-release.v1.json` (schema `b3.contextual-release/1`). A candidate is served only once its exact unit digest has passed AI editorial verification and regression validation. Today none has, so every response is `none_released`.
 
 | Request | Response |
 | --- | --- |

@@ -62,7 +62,7 @@ test('committed state: packet and ledger in sync, no decision; the artifact is a
     const { artifact, evaluation } = deriveSupportingStarRelease(committed);
     assert.equal(artifactText, serialize(artifact), 'artifact is current (buildStarRelease --check)');
     assert.equal(artifact.schema, 'b3.star-release/2');
-    assert.equal(artifact.policy, 'b3-release-policy/2');
+    assert.equal(artifact.policy, 'b3-release-policy/3');
     assert.deepEqual(evaluation.eligibleStarIds, []);
     assert.deepEqual(aiLedgerDrift(LIBRARIES.supportingStarsV1, committed.packet, committed.aiLedger), [], 'the AI ledger is in sync');
     assert.deepEqual(artifact.stars, SUPPORTING_STAR_IDS.map((starId) => ({ starId, publication: 'withheld' })));
@@ -250,6 +250,7 @@ test('runtime fails closed: bad artifact, tampered digest or shape, duplicates, 
     withheldAll({ ...clone(good), schema: 'b3.star-release/9' }, 'schema');
     withheldAll({ ...clone(good), schema: 'b3.star-release/1' }, 'the V1 artifact schema');
     withheldAll({ ...clone(good), policy: 'b3-release-policy/1' }, 'policy');
+    withheldAll({ ...clone(good), policy: 'b3-release-policy/2' }, 'the previous revision (b3-release-policy/2)');
     withheldAll({ ...clone(good), approvedBy: 'x' }, 'an unknown top-level key (exact keys)');
     withheldAll((({ derivedFrom, ...rest }) => rest)(clone(good)), 'a missing top-level key');
     withheldAll((({ policy, ...rest }) => rest)(clone(good)), 'no policy');
@@ -327,7 +328,7 @@ test('CLI (policy V2): report, --write, --check and --sync-ledger cover both lib
         // Report: every supporting star withheld with PACKET_MISSING; the policy is named.
         result = run();
         assert.equal(result.status, 0, result.stderr);
-        assert.match(result.stdout, /\[supporting-stars-v1\] b3-release-policy\/2[\s\S]*loc_ton\s+WITHHELD\s+PACKET_MISSING/);
+        assert.match(result.stdout, /\[supporting-stars-v1\] b3-release-policy\/3[\s\S]*loc_ton\s+WITHHELD\s+PACKET_MISSING/);
         // --write without the packet writes an all-withheld artifact; --check then fails on the missing packet.
         result = run('--write');
         assert.equal(result.status, 0, result.stderr);
@@ -359,7 +360,7 @@ test('CLI (policy V2): report, --write, --check and --sync-ledger cover both lib
         assert.equal(run('--write').status, 0);
         result = run('--check');
         assert.equal(result.status, 0, result.stderr);
-        assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 12 withheld; b3-release-policy\/2\)/);
+        assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 12 withheld; b3-release-policy\/3\)/);
         // A valid fixture AI approval in the copy: --write releases it; the internal rights status appears in the report only.
         const texts = aiFixtureTexts(LIBRARIES.supportingStarsV1, PACKET, { approve: ['kinh_duong'], profiles: [FIXTURE_PROFILE] });
         put(SUPPORTING_PATHS.aiLedger, texts.aiLedger);

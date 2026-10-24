@@ -12,7 +12,7 @@ Contextual star interpretations need a public publication path under `b3-release
 - release per candidate, bound to a digest;
 - add no new gate and no bypass;
 - serve, per chart, only released candidates that MATCH, with no internals;
-- stay fail-closed and WITHHELD until a real Claude Fable review is recorded.
+- stay fail-closed and WITHHELD until a real review by a registered AI reviewer (default Claude Opus; Fable on escalation) is recorded.
 
 ## 2. Inputs read
 
@@ -102,8 +102,8 @@ The four guards are:
 ## 5. What remains before anything is published (not done here)
 
 1. The owner enables the `main` branch ruleset (RELEASE_GOVERNANCE_V2 §6, hard precondition).
-2. The owner registers the Claude Fable profile in a separate reviewed PR. That PR also regenerates both star artifacts and the contextual artifact.
-3. A real Claude Fable review per candidate, in its own session and recorded in its own PR with `provenanceEvidence`.
+2. A registered AI reviewer profile (default Claude Opus; RELEASE_GOVERNANCE_V2 revision 3) is added in a separate change. That PR also regenerates both star artifacts and the contextual artifact.
+3. A real review per candidate by the registered AI reviewer (default Claude Opus; Fable on escalation), in its own session and recorded in its own PR with `provenanceEvidence`.
 4. Codex implements the UI ([handoff](../engineering/CONTEXTUAL_PUBLICATION_CODEX_HANDOFF.md)). Its contract tests must pass before the first release merges.
 
 ## 6. Follow-ups (proposed, not started)

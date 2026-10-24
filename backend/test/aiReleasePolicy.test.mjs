@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { STAR_IDS, PROVENANCE_NOTE_VI, buildPublicContent, contentDigestOf } from '../src/knowledge/stars/starContent.js';
 import { SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
 import {
-    AI_RUBRIC_VERSION, DIMENSIONS, REASONS, aiReportPath, decisionFromReport, decisionProblem, isOwnerAt, mainAiReleaseEvaluator, readReport,
+    AI_RUBRIC_VERSION, DIMENSIONS, REASONS, RECORDED_DELEGATIONS, RELEASE_POLICY, aiReportPath, readAiReviewers, registrationProblem, decisionFromReport, decisionProblem, isOwnerAt, mainAiReleaseEvaluator, readReport,
     readerAddressedTriple, regressionReasons, releasePredictionFindings, reportSha256Of, stripDiacritics, statusProblem, supportingAiReleaseEvaluator, supportingServedTexts, mainServedTexts, textRegressionReasons
 } from '../src/knowledge/stars/aiReleasePolicy.js';
 import { LIBRARIES, deriveRelease, readInputs, readReports, readSupportingInputs, serialize, symlinkedInputs } from '../scripts/buildStarRelease.mjs';
@@ -20,7 +20,7 @@ import path from 'node:path';
 import { createStarReleaseRuntime } from '../src/knowledge/stars/starReleaseV2.js';
 import { createSupportingStarReleaseRuntime } from '../src/knowledge/stars/supportingStarRelease.js';
 import { packetText as supportingPacketText, syntheticPacket, withDerived } from './fixtures/supportingStarFixtures.mjs';
-import { ADDED, AT, FIXTURE_OWNER, FIXTURE_PROFILE, aiFixtureTexts, aiReviewersText, fixtureReview, humanReviewersText } from './fixtures/aiReleaseFixtures.mjs';
+import { ADDED, AT, DELEGATED_AT, DELEGATED_PROFILE, DELEGATED_REVIEW_AT, FIXTURE_OWNER, FIXTURE_PROFILE, withRegistration, aiFixtureTexts, aiReviewersText, fixtureReview, humanReviewersText } from './fixtures/aiReleaseFixtures.mjs';
 
 const SUP = LIBRARIES.supportingStarsV1;
 const MAIN = LIBRARIES.starLibraryV2;
@@ -133,13 +133,13 @@ test('profile defects: unknown, not AI, not authorized by the owner, lacking the
     const withProfile = (profile, humans = []) => reasonsOf({ approve: [STAR], profiles: [profile], humans });
     assert.deepEqual(reasonsOf({ approve: [STAR], profiles: [] }), [REASONS.AI_PROFILE_UNKNOWN], 'the committed (empty) registry');
     assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, kind: 'human' }), [REASONS.AI_PROFILE_NOT_AI]);
-    assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, addedBy: 'stranger' }), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'not added by the owner');
-    assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, addedBy: 'fixture-ai-reviewer' }), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'self-addition');
+    assert.deepEqual(withProfile(withRegistration(FIXTURE_PROFILE, { addedBy: 'stranger' })), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'not added by the owner');
+    assert.deepEqual(withProfile(withRegistration(FIXTURE_PROFILE, { addedBy: 'fixture-ai-reviewer' })), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'self-addition');
     const editor = { ...FIXTURE_OWNER, reviewerId: 'fixture-editor', githubLogin: 'fixture-editor', roles: ['vietnamese_editorial'] };
-    assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, addedBy: 'fixture-editor' }, [editor]), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'added by a human who is not a product owner');
-    assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, addedBy: 'fixture-owner' }, [FIXTURE_OWNER]), [], 'added by an authorized human product owner');
-    assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, addedBy: 'fixture-owner', addedAt: '2025-12-01T00:00:00Z' }, [FIXTURE_OWNER]), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'added before the owner was');
-    assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, addedBy: 'fixture-owner' }, [{ ...FIXTURE_OWNER, addedBy: 'stranger' }]), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'an unauthorized owner authorizes nobody');
+    assert.deepEqual(withProfile(withRegistration(FIXTURE_PROFILE, { addedBy: 'fixture-editor' }), [editor]), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'added by a human who is not a product owner');
+    assert.deepEqual(withProfile(withRegistration(FIXTURE_PROFILE, { addedBy: 'fixture-owner' }), [FIXTURE_OWNER]), [], 'added by an authorized human product owner');
+    assert.deepEqual(withProfile(withRegistration(FIXTURE_PROFILE, { addedBy: 'fixture-owner', registeredAt: '2025-12-01T00:00:00Z' }), [FIXTURE_OWNER]), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'added before the owner was');
+    assert.deepEqual(withProfile(withRegistration(FIXTURE_PROFILE, { addedBy: 'fixture-owner' }), [{ ...FIXTURE_OWNER, addedBy: 'stranger' }]), [REASONS.AI_PROFILE_NOT_AUTHORIZED], 'an unauthorized owner authorizes nobody');
     assert.deepEqual(withProfile({ ...FIXTURE_PROFILE, roles: ['ai_translation'] }), [REASONS.AI_PROFILE_LACKS_ROLE]);
     // The decision names the profile's rubric; a rubric other than b3-ai-editorial-rubric/1 is not this policy's.
     const other = { ...FIXTURE_PROFILE, rubricVersion: 'b3-ai-editorial-rubric/2' };
@@ -149,12 +149,120 @@ test('profile defects: unknown, not AI, not authorized by the owner, lacking the
     const texts = aiFixtureTexts(SUP, PACKET, { approve: [STAR] });
     assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate({ ...texts, now: Date.parse(AT) }), STAR).reasons, [], 'a decision at the build instant is fine');
     assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate({ ...texts, now: Date.parse(AT) - 1 }), STAR).reasons, [REASONS.AI_TIMESTAMP_IN_FUTURE]);
-    const late = { ...FIXTURE_PROFILE, addedAt: '2026-07-01T00:00:00Z' };
+    const late = withRegistration(FIXTURE_PROFILE, { registeredAt: '2026-07-01T00:00:00Z' });
     const lateTexts = aiFixtureTexts(SUP, PACKET, { profiles: [late], edit: reviewWith({ profile: late, reviewedAt: '2026-08-01T00:00:00Z' }) });
     assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate({ ...lateTexts, now: Date.parse('2026-08-01T00:00:00Z') }), STAR).reasons, []);
     assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate({ ...lateTexts, now: Date.parse('2026-06-15T00:00:00Z') }), STAR).reasons, [REASONS.AI_TIMESTAMP_IN_FUTURE]);
     assert.equal(isOwnerAt('HPTBEE', ADDED, new Map()), true, 'the bootstrap owner, any case');
     assert.equal(isOwnerAt('hptbee', 'yesterday', new Map()), false);
+});
+
+// ---- Revision 3 (b3-release-policy/3): registry b3.ai-reviewers/2, recorded owner delegation, escalation tier.
+const delegatedReview = (profile = DELEGATED_PROFILE, extra = {}) => reviewWith({ profile, reviewedAt: DELEGATED_REVIEW_AT, ...extra });
+const withDelegated = (profile, extra = {}) => reasonsOf({ profiles: [profile], edit: delegatedReview(profile, extra) });
+
+test('revision 3: a delegated registration under OD-P2-02 is authorized only within the recorded delegation', () => {
+    assert.equal(RELEASE_POLICY, 'b3-release-policy/3');
+    assert.deepEqual(Object.keys(RECORDED_DELEGATIONS), ['OD-P2-02']);
+    assert.deepEqual(RECORDED_DELEGATIONS['OD-P2-02'].models, ['claude-opus-5-5', 'claude-fable-5-1', 'claude-sonnet-5-5']);
+    assert(Object.isFrozen(RECORDED_DELEGATIONS) && Object.isFrozen(RECORDED_DELEGATIONS['OD-P2-02']) && Object.isFrozen(RECORDED_DELEGATIONS['OD-P2-02'].models));
+    // Valid: a delegated registration, and a valid owner record.
+    assert.deepEqual(withDelegated(DELEGATED_PROFILE), [], 'delegated registration');
+    assert.deepEqual(reasonsOf({ approve: [STAR] }), [], 'owner record by the bootstrap owner');
+    const registry = readAiReviewers(aiReviewersText([DELEGATED_PROFILE, FIXTURE_PROFILE]), new Map()).value;
+    assert.equal(registry.get(DELEGATED_PROFILE.profileId).authorized, true);
+    assert.equal(registry.get(DELEGATED_PROFILE.profileId).registeredAt, DELEGATED_AT);
+    // Not authorized (the profile reads, but any decision by it is withheld with AI_PROFILE_NOT_AUTHORIZED).
+    const notAuthorized = [
+        ['a model not on the allowlist', withRegistration(DELEGATED_PROFILE, {}, { model: 'claude-haiku-4-5' }), /model claude-haiku-4-5 is not on the allowlist/],
+        ['the wrong provider', withRegistration(DELEGATED_PROFILE, {}, { provider: 'openai' }), /provider openai is not covered/],
+        ['an unknown decision id', withRegistration(DELEGATED_PROFILE, { decisionId: 'OD-P9-99' }), /unknown delegation OD-P9-99/],
+        ['registered before the delegation took effect', withRegistration(DELEGATED_PROFILE, { registeredAt: '2026-10-23T23:59:59Z' }), /before delegation OD-P2-02 took effect/],
+        ['registered by something that is not an AI agent', withRegistration(DELEGATED_PROFILE, { registeredBy: { kind: 'human', agent: 'claude-code', model: 'claude-opus-5-5' } }), /recorded as made by an AI agent/],
+        ['a registering agent model not on the allowlist', withRegistration(DELEGATED_PROFILE, { registeredBy: { kind: 'ai-agent', agent: 'other-agent', model: 'gpt-x' } }), /registering agent model gpt-x/],
+        ['an owner record falsely attributed to a non-owner login', withRegistration(FIXTURE_PROFILE, { addedBy: 'someone-else' }), /owner record by someone-else, who is not the bootstrap owner/]
+    ];
+    for (const [label, profile, message] of notAuthorized) {
+        const read = readAiReviewers(aiReviewersText([profile]), new Map());
+        assert.equal(read.reason, undefined, label);
+        assert.equal(read.value.get(profile.profileId).authorized, false, label);
+        assert.match(read.value.get(profile.profileId).authorizationProblem, message, label);
+        assert.match(registrationProblem(profile, new Map()), message, label);
+        const reasons = profile.registration.basis === 'OWNER_DELEGATION' ? withDelegated(profile) : reasonsOf({ approve: [STAR], profiles: [profile] });
+        assert.deepEqual(reasons, [REASONS.AI_PROFILE_NOT_AUTHORIZED], label);
+    }
+    // registeredAt in the future (relative to the build time).
+    const texts = aiFixtureTexts(SUP, PACKET, { profiles: [DELEGATED_PROFILE], edit: delegatedReview() });
+    assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate({ ...texts, now: Date.parse('2026-10-24T03:00:00Z') }), STAR).reasons, []);
+    assert.deepEqual(resultFor(supportingAiReleaseEvaluator.evaluate({ ...texts, now: Date.parse('2026-10-24T00:30:00Z') }), STAR).reasons, [REASONS.AI_TIMESTAMP_IN_FUTURE]);
+    // A review dated before the registration.
+    assert.deepEqual(reasonsOf({ profiles: [DELEGATED_PROFILE], edit: reviewWith({ profile: DELEGATED_PROFILE, reviewedAt: '2026-10-24T00:30:00Z' }) }), [REASONS.AI_TIMESTAMP_BEFORE_PROFILE]);
+});
+
+test('revision 3: registry shape, b3.ai-reviewers/1 rejected, malformed registrations are file-level', () => {
+    const fileReasonOf = (aiReviewers) => supportingAiReleaseEvaluator.evaluate({ ...aiFixtureTexts(SUP, PACKET, { approve: [STAR] }), aiReviewers }).fileReasons;
+    const legacy = serialize({ schema: 'b3.ai-reviewers/1', policy: 'x', profiles: [{ profileId: 'fixture-old', kind: 'ai', provider: 'p', model: 'm', rubricVersion: AI_RUBRIC_VERSION, roles: ['ai_editorial_verification'], addedBy: 'hptbee', addedAt: ADDED }] });
+    assert.deepEqual(fileReasonOf(legacy), [REASONS.AI_REVIEWERS_MALFORMED], 'the /1 schema is no longer read');
+    assert.deepEqual(fileReasonOf(serialize({ schema: 'b3.ai-reviewers/1', policy: 'x', profiles: [] })), [REASONS.AI_REVIEWERS_MALFORMED], 'an empty /1 file too');
+    assert.deepEqual(fileReasonOf(null), [REASONS.AI_REVIEWERS_MISSING]);
+    assert.deepEqual(fileReasonOf('{'), [REASONS.AI_REVIEWERS_MALFORMED]);
+    assert.deepEqual(fileReasonOf(aiReviewersText([DELEGATED_PROFILE, DELEGATED_PROFILE])), [REASONS.AI_REVIEWERS_DUPLICATE]);
+    const malformed = [
+        ['a delegation carrying addedBy', withRegistration(DELEGATED_PROFILE, { addedBy: 'hptbee' })],
+        ['an owner record without addedBy', { ...FIXTURE_PROFILE, registration: { basis: 'OWNER_RECORD', registeredAt: ADDED } }],
+        ['an owner record carrying a decision id', withRegistration(FIXTURE_PROFILE, { decisionId: 'OD-P2-02' })],
+        ['an unknown basis', withRegistration(DELEGATED_PROFILE, { basis: 'SELF' })],
+        ['a registering agent named as a human', withRegistration(DELEGATED_PROFILE, { registeredBy: { kind: 'ai-agent', agent: 'hptbee', model: 'claude-opus-5-5' } })],
+        ['registeredBy with an extra key', withRegistration(DELEGATED_PROFILE, { registeredBy: { ...DELEGATED_PROFILE.registration.registeredBy, onBehalfOf: 'hptbee' } })],
+        ['an invalid registeredAt', withRegistration(DELEGATED_PROFILE, { registeredAt: '2026-02-30T00:00:00Z' })],
+        ['a missing tier', (({ tier, ...rest }) => rest)(DELEGATED_PROFILE)],
+        ['an unknown tier', { ...DELEGATED_PROFILE, tier: 'senior' }],
+        ['a legacy addedBy at the top level', { ...DELEGATED_PROFILE, addedBy: 'hptbee' }],
+        ['a profile id that is a human login', { ...DELEGATED_PROFILE, profileId: 'hptbee' }]
+    ];
+    for (const [label, profile] of malformed) assert.deepEqual(fileReasonOf(aiReviewersText([profile])), [REASONS.AI_REVIEWERS_MALFORMED], label);
+    // The shipped registry is /2 and empty.
+    const shipped = JSON.parse(readInputs().aiReviewers);
+    assert.equal(shipped.schema, 'b3.ai-reviewers/2');
+    assert.deepEqual(shipped.profiles, []);
+});
+
+test('revision 3: an escalation-tier review must state its escalationReason', () => {
+    const escalation = { ...DELEGATED_PROFILE, profileId: 'fixture-escalation-reviewer', model: 'claude-fable-5-1', tier: 'escalation' };
+    assert.deepEqual(withDelegated(escalation), [], 'with a reason (the fixture report states one)');
+    assert.deepEqual(withDelegated(escalation, { report: (r) => { delete r.escalationReason; } }), [REASONS.AI_ESCALATION_REASON_MISSING]);
+    assert.deepEqual(withDelegated(escalation, { report: (r) => { r.escalationReason = '   '; } }), [REASONS.AI_ESCALATION_REASON_MISSING]);
+    assert.deepEqual(withDelegated(escalation, { report: (r) => { r.escalationReason = '<escalation tier only: the criterion>'; } }), [REASONS.AI_REPORT_PLACEHOLDER]);
+    assert.deepEqual(withDelegated(escalation, { report: (r) => { r.escalationReason = 7; } }), [REASONS.AI_REPORT_MALFORMED]);
+    // Optional for a default-tier profile; when given it must still not be a placeholder.
+    assert.deepEqual(withDelegated(DELEGATED_PROFILE, { report: (r) => { r.escalationReason = 'Second opinion on a disputed span.'; } }), []);
+    assert.deepEqual(withDelegated(DELEGATED_PROFILE, { report: (r) => { r.escalationReason = '<todo>'; } }), [REASONS.AI_REPORT_PLACEHOLDER]);
+});
+
+test('revision 3: one profile serves all three libraries; registration alone releases nothing (14, 12, 161 withheld)', async () => {
+    const { contextualAiReleaseEvaluator } = await import('../src/knowledge/contextualRelease/contextualReleasePolicy.js');
+    const { CONTEXTUAL_LIBRARY, deriveContextualRelease, readContextualInputs } = await import('../scripts/buildContextualRelease.mjs');
+    const registered = aiReviewersText([DELEGATED_PROFILE]);
+    const now = Date.parse('2026-10-24T03:00:00Z');
+    const contextual = readContextualInputs();
+    // Registration alone: every record of every library withheld.
+    for (const [label, evaluator, texts, count] of [['main', MAIN.evaluator, readInputs(), 14], ['supporting', SUP.evaluator, readSupportingInputs(), 12], ['contextual', contextualAiReleaseEvaluator, contextual, 161]]) {
+        const evaluation = evaluator.evaluate({ ...texts, aiReviewers: registered, now });
+        assert.deepEqual(evaluation.fileReasons, [], label);
+        assert.deepEqual(evaluation.eligibleStarIds, [], label);
+        assert.equal(evaluation.records.length, count, label);
+        assert(evaluation.records.every((r) => r.reasons.join() === REASONS.AI_NO_DECISION), label);
+    }
+    assert.deepEqual(deriveContextualRelease({ ...contextual, aiReviewers: registered }, { now }).artifact.stars?.filter?.((s) => s.publication !== 'withheld') ?? [], []);
+    // The same delegated profile approves one record in each library.
+    const review = (id) => ({ review }) => { review(id, { profile: DELEGATED_PROFILE, reviewedAt: DELEGATED_REVIEW_AT }); };
+    const main = aiFixtureTexts(MAIN, readInputs().packet, { profiles: [DELEGATED_PROFILE], edit: review('tu_vi') });
+    assert.deepEqual(MAIN.evaluator.evaluate({ ...main, now }).eligibleStarIds, ['tu_vi']);
+    const sup = aiFixtureTexts(SUP, PACKET, { profiles: [DELEGATED_PROFILE], edit: review(STAR) });
+    assert.deepEqual(SUP.evaluator.evaluate({ ...sup, now }).eligibleStarIds, [STAR]);
+    const candidate = contextual.derivation.packet.records[0].starId;
+    const ctx = aiFixtureTexts(CONTEXTUAL_LIBRARY, contextual.derivation.packetText, { profiles: [DELEGATED_PROFILE], edit: review(candidate) });
+    assert.deepEqual(contextualAiReleaseEvaluator.evaluate({ ...ctx, now }).eligibleStarIds, [candidate]);
 });
 
 test('decision order: the latest decision rules; a tie, a reversal or a second review of the same digest is invalid', () => {
@@ -483,12 +591,12 @@ test('file-level failures withhold every record of the library', () => {
 test('build: --check passes on the committed state; both artifacts are b3.star-release/2 and all withheld', () => {
     const result = spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/buildStarRelease.mjs', import.meta.url)), '--check'], { encoding: 'utf8', env: { ...process.env, STAR_RELEASE_ROOT: '' } });
     assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /star-release\.v2\.json is up to date \(0 released, 14 withheld; b3-release-policy\/2\)/);
-    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 12 withheld; b3-release-policy\/2\)/);
+    assert.match(result.stdout, /star-release\.v2\.json is up to date \(0 released, 14 withheld; b3-release-policy\/3\)/);
+    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 12 withheld; b3-release-policy\/3\)/);
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
         const { artifact } = deriveRelease(library, inputs);
         assert.equal(artifact.schema, 'b3.star-release/2');
-        assert.equal(artifact.policy, 'b3-release-policy/2');
+        assert.equal(artifact.policy, 'b3-release-policy/3');
         assert.deepEqual(artifact.stars, library.starIds.map((starId) => ({ starId, publication: 'withheld' })));
     }
 });
@@ -541,7 +649,7 @@ test('import trace: the public runtime never loads the release evaluator, the V1
 test('every reason code is exercised by this file or the build tests', () => {
     // File-level and integrity codes are asserted above; this pins the closed list so a new code needs a new test.
     assert.deepEqual(Object.keys(REASONS).sort(), [
-        'AI_DECISION_MALFORMED', 'AI_DECISION_ORDER_INVALID', 'AI_DECISION_UNKNOWN_KEY', 'AI_DIGEST_MISMATCH', 'AI_DIMENSION_FAILED', 'AI_DUPLICATE_REVIEW',
+        'AI_DECISION_MALFORMED', 'AI_DECISION_ORDER_INVALID', 'AI_DECISION_UNKNOWN_KEY', 'AI_DIGEST_MISMATCH', 'AI_DIMENSION_FAILED', 'AI_DUPLICATE_REVIEW', 'AI_ESCALATION_REASON_MISSING',
         'AI_LEDGER_DUPLICATE_ENTRY', 'AI_LEDGER_ENTRY_MISSING', 'AI_LEDGER_ENTRY_STALE', 'AI_LEDGER_MALFORMED', 'AI_LEDGER_MISSING',
         'AI_MODEL_MISMATCH', 'AI_NO_DECISION', 'AI_PROFILE_LACKS_ROLE', 'AI_PROFILE_NOT_AI', 'AI_PROFILE_NOT_AUTHORIZED', 'AI_PROFILE_UNKNOWN', 'AI_PROVENANCE_EVIDENCE_MISSING',
         'AI_REJECTED', 'AI_REPORT_CLAIMS_STATUS', 'AI_REPORT_HASH_MISMATCH', 'AI_REPORT_INCONSISTENT', 'AI_REPORT_MALFORMED', 'AI_REPORT_MISSING',

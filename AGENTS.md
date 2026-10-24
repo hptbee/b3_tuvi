@@ -91,7 +91,7 @@ Any work that researches, encodes, rewrites or reviews Tử Vi interpretations f
 - Never hide, weaken or euphemise kin, family, health, longevity, fertility, morality, wealth or fate readings (OD-INTERP-02).
 - Research, rule eligibility, editorial verification and publication are separate gates.
 
-Release follows [Release governance V2](docs/tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/2`). Publication is automatic once a record passes AI editorial verification (Claude Fable, digest-bound) and regression validation. Never fabricate a human reviewer, approval or authorization record. Never claim that a source is authenticated or that rights are cleared.
+Release follows [Release governance V2](docs/tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`). Publication is automatic once a record passes AI editorial verification (registered AI reviewer: default Claude Opus, Fable on escalation; digest-bound) and regression validation. A delegated reviewer registration never names a human as its author. Never fabricate a human reviewer, approval or authorization record. Never claim that a source is authenticated or that rights are cleared.
 
 This is product policy; it does not change the portable `{B3_HOME}/rules/`.
 
