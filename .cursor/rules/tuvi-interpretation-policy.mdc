@@ -1,0 +1,15 @@
+---
+description: Product rule. Classical Tử Vi interpretation fidelity: no topic-based exclusion; release gates are separate.
+globs: docs/knowledge/research/**,docs/tuvi/**,backend/src/knowledge/**,backend/test/contextual*
+alwaysApply: false
+---
+
+When researching, encoding, rewriting or reviewing Tử Vi interpretations, follow the product policy in
+`docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md` (owner decision OD-INTERP-01). In short:
+
+- Preserve classical meaning and polarity, whether favourable or unfavourable.
+- Never exclude a reading because of its topic: character, morality, wealth, status, longevity, family or fate.
+- Encode only the conditions the source supports. Anything that cannot be evaluated is UNRESOLVED.
+- Attribute every statement to its source or school.
+- Never state a certain personal medical, mortality or fertility prediction.
+- Research, rule eligibility, editorial approval and public release are separate gates. Everything stays WITHHELD until the human gates pass.

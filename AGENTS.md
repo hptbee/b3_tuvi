@@ -79,6 +79,19 @@ For review-loop delegation, read canonical role files at
 
 Cursor also discovers `.agents/skills`. If this checkout is opened in Cursor, skills may appear twice unless other discovery roots for the same tree are removed.
 
+## Project interpretation policy
+
+Any work that researches, encodes, rewrites or reviews Tử Vi interpretations follows [Tử Vi interpretation and editorial policy](docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md) (owner decision OD-INTERP-01):
+
+- Preserve classical meaning and polarity, both favourable and unfavourable.
+- Do not exclude a statement because of its topic (character, morality, wealth, status, longevity, family or fate).
+- Encode only the conditions the source supports; anything else evaluates as UNRESOLVED.
+- Attribute statements to their source or school.
+- Never make a certain medical, mortality or fertility prediction.
+- Research, rule eligibility, editorial approval and publication are separate gates. This policy authorizes no publication.
+
+This is product policy; it does not change the portable `{B3_HOME}/rules/`.
+
 ## Project testing policy
 
 Follow [B3 Tử Vi testing policy](docs/engineering/quality/TEST_STRATEGY.md) when selecting tests: backend unit tests first, targeted integration next; browser E2E requires a specific browser-only risk. This project policy governs test selection alongside canonical B3 review/source gates.
