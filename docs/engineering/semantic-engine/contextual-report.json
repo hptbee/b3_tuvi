@@ -9,7 +9,7 @@
       "version": "v2",
       "entries": 160,
       "overridden": false,
-      "profileSha256": "0d56ca6584c7eb70d445d97af2e18d5b6cc246011d31132673a639aa3d9f68a1",
+      "profileSha256": "9b7bd000234d07f4550e5ad7092645a5005ffb23184f32376f294376295ee040",
       "matchesCommitted": true
     },
     "claims": {
@@ -3126,11 +3126,9 @@
     "chartsWithConflict": 72
   },
   "duplicates": {
-    "total": 1,
-    "byScope": {
-      "THIEN_PHU_MENH_02": 1
-    },
-    "chartsWithDuplicate": 1
+    "total": 0,
+    "byScope": {},
+    "chartsWithDuplicate": 0
   },
   "pilot": {
     "profile": {
@@ -3139,10 +3137,10 @@
       "status": "PROVISIONAL_INTERNAL_CONTEXTUAL",
       "entries": 160,
       "enabledEntries": 0,
-      "fileLfSha256": "dec8ff87bda0c8dd074d25558f62236bd006907fae9dcb140066c31abc9f309c",
+      "fileLfSha256": "7a095773b3ec7ac00ce5625562f01f0a233027711eeaffb254ad44e0e62ad1f2",
       "generatedFrom": {
         "specs": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
-        "specsLfSha256": "2c92dbaf2e57b9d27483b5036aa5717c248936dd3eb533afa47b431ab749b09e",
+        "specsLfSha256": "e872b73b0e8053c2daafcae50b1aac0595d2c7fae7953d298638cf4081149976",
         "generator": "backend/scripts/buildContextualProfile.mjs"
       },
       "verdictProvenance": "AI_PROPOSAL",
@@ -6485,10 +6483,8 @@
         ]
       },
       "duplicates": {
-        "total": 1,
-        "byScope": {
-          "THIEN_PHU_MENH_02": 1
-        }
+        "total": 0,
+        "byScope": {}
       }
     },
     "lint": {

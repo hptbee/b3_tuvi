@@ -5,7 +5,7 @@
   "authority": "PROVISIONAL INTERNAL contextual star candidates for engineering evaluation only. Not human, classical-expert, Source Review, board or owner approval, and not a publication or release grant. Every entry is disabled and withheld; nothing here is read by eligibility, the pipeline, public output or any route.",
   "researchRef": "docs/knowledge/research/contextual-stars-v2",
   "schoolTablesRef": "tu-hoa-school-tables/v1",
-  "generatedFrom": {"specs":"docs/knowledge/research/contextual-stars-v2/SPECS.json","specsLfSha256":"2c92dbaf2e57b9d27483b5036aa5717c248936dd3eb533afa47b431ab749b09e","generator":"backend/scripts/buildContextualProfile.mjs"},
+  "generatedFrom": {"specs":"docs/knowledge/research/contextual-stars-v2/SPECS.json","specsLfSha256":"e872b73b0e8053c2daafcae50b1aac0595d2c7fae7953d298638cf4081149976","generator":"backend/scripts/buildContextualProfile.mjs"},
   "verdictProvenance": {"boardVerdict":"AI_PROPOSAL","confidence":"AI_PROPOSAL","proposedBy":"Worker B (claude-opus-5-5, 2026-10-24, branch claude/civ2-specs)","boardRuling":null,"note":"boardVerdict and confidence are copied from the V2 specs, where they are AI proposals (Worker B). This is not a board ruling: no board, owner, Source Review or classical expert has ruled on any entry, and no entry is approved."},
   "retiredEntryIds": [],
   "entries": [
@@ -2197,7 +2197,7 @@
       "entryId": "CSI-v2-thien_phu-menh-02",
       "starId": "thien_phu",
       "palaceRole": "menh",
-      "scope": "THIEN_PHU_MENH_02",
+      "scope": "THIEN_PHU_MENH_V2_02",
       "valence": "FAVOURABLE",
       "classification": "SOURCE_DISPUTED",
       "polarity": "TRADITIONAL_FAVOURABLE",
