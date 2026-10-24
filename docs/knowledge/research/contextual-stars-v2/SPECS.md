@@ -574,7 +574,7 @@ On a male chart they leave every favourable line UNRESOLVED (brightness). On a f
 
 ## 14. Lead integration notes (after revision 5)
 
-- **Scope id.** `CSI-v2-thien_phu-menh-02` carried the same scope code as `CSI-v1-thien_phu-menh-02` (`THIEN_PHU_MENH_02`). The resolver counted that as a duplicate on the cohort. Its scope code is now `THIEN_PHU_MENH_V2_02` in both the candidate and the entry draft. Text only; no tree changed.
+- **Scope id.** `CSI-v2-thien_phu-menh-02` carried the same scope code as `CSI-v1-thien_phu-menh-02` (`THIEN_PHU_MENH_02`). The resolver counted that as a duplicate on the cohort. Every V2 candidate whose scope code collided with a V1 code now carries a `V2` infix, in both the candidate and the entry draft: `TU_VI_MENH_V2_01` and `THIEN_PHU_MENH_V2_01` through `THIEN_PHU_MENH_V2_04`. This was re-applied after revision 6. Text only; no tree changed.
 - **MX-04 is currently unreachable.** Under ML-1, `tu_vi-menh-16` needs two of Kình Dương, Đà La, Hỏa Tinh and Linh Tinh in the Mệnh zone. Any Kình Dương, Đà La or Linh Tinh in that zone leaves `tu_vi-menh-22` UNRESOLVED through its L127 item. So the two never MATCH on the same chart, and the "reported both ways with `-16`" wording above (§5, §10) describes the group's intent, not an observed result. The group is kept, because the opposition is real. The resolver test asserts that it is unreachable on the cohort, and fails with a request for a golden case if a chart ever reaches both.
 - **Co-matching V1 pairs.** The §11.6 cycle removals made `tu_vi-thien_di-06`/`-07`, `thien_phu-no_boc-04`/`-05` and `thien_phu-phuc_duc-04`/`-06` co-matchable. Each carries a declared `SOURCE_CONFLICT` on both sides, and the resolver reports them.
 
