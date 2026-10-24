@@ -63,7 +63,11 @@ export function recordReview(library, reportFile, { root = REPO_ROOT, now = Date
     const report = parsed.value;
     if (report.libraryId !== library.libraryId) throw new Error(`Report refused: libraryId is not ${library.libraryId}`);
     if (!library.starIds.includes(report.starId)) throw new Error('Report refused: unknown star for this library');
+    // Symlinked release paths are refused first, before anything is read through them.
+    checkInside(root, path.join(root, library.reviewsDir));
+    checkInside(root, path.join(root, library.paths.aiLedger));
     const inputs = inputsOf(library, root);
+    if (inputs.revisionProblem) throw new Error(`Per-record revisions refused: ${inputs.revisionProblem}`);
     const drift = aiLedgerDrift(library, inputs.packet, inputs.aiLedger);
     if (drift.length) throw new Error(`AI ledger refused: ${drift.join('; ')}`);
     const evaluation = library.evaluator.evaluate({ ...inputs, now });
