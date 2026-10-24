@@ -392,7 +392,7 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
             version: lint.version, counts: sortKeys(lint.counts), bySeverity: sortKeys(bySeverity), profileBlockers: profileBlockers.length,
             pendingBlockers: pendingBlockers.map((f) => ({ code: f.code, entryIds: f.entryIds, detail: f.detail })),
             pendingTextMissing: editorial.missing.filter((id) => !unlistedMissing.includes(id)), pendingExtra,
-            exclusionCyclesOnCohort: [...bothExcluded.entries()].sort(([a], [b]) => cmp(a, b)).map(([k, charts]) => ({ candidateIds: k.split('|'), charts })),
+            bothExcludedOnCohortSeparateTriggers: [...bothExcluded.entries()].sort(([a], [b]) => cmp(a, b)).map(([k, charts]) => ({ candidateIds: k.split('|'), charts })),
             editorial,
             topicTerms: sortKeys(lint.findings.filter((f) => f.code === 'TOPIC_TERM').reduce((o, f) => (bump(o, f.detail.category), o), {})),
             strengthsGiven: Object.keys(strengthsOf(specs, built.claims)).length,

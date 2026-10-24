@@ -412,7 +412,7 @@ Cohort figures today (184,320 entry x chart evaluations):
 - **UNRESOLVED share:** 0.30%. The requirement codes are FORMATION_PLACEHOLDER 376, BRIGHTNESS_UNAPPROVED 364 and TU_HOA_SCHOOL_VARIANT 29. The cohort casts carry both sexes (through amDuong), so the sex gates are decided on every chart.
 - **Charts with a contextual MATCH:** 761.
 - **Conflicts:** 84 instances, all explained: 44 mutual-exclusion, 39 opposite-valence and 1 declared-dispute.
-- **Duplicates:** 1, scope `THIEN_PHU_MENH_02`: the spec gives CSI-v2-thien_phu-menh-02 (女命 旺夫益子) the scope string of `CSI-v1-thien_phu-menh-02` (reported to the Lead). **No cohort match:** 18 entries. **Both EXCLUDED on some chart through separate triggers** (`lint.exclusionCyclesOnCohort`, not cycles): 12 pairs.
+- **Duplicates:** 0. CSI-v2-thien_phu-menh-02 (女命 旺夫益子) first shared the scope string of `CSI-v1-thien_phu-menh-02`; it now has its own scope, `THIEN_PHU_MENH_V2_02`. **No cohort match:** 18 entries. **Both EXCLUDED on some chart through separate triggers** (`lint.bothExcludedOnCohortSeparateTriggers`, not cycles): 12 pairs.
 
 ### 8.1 Developer preview CLI (internal)
 
