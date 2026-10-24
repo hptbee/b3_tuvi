@@ -1,19 +1,28 @@
 #!/usr/bin/env node
-// Builds the contextual star profile b3-contextual-stars/v1 from the pilot specs (internal; engineering only).
-// Spec: docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md §3.
+// Builds the contextual star profile b3-contextual-stars/v2 from the V2 specs (internal; engineering only).
+// Spec: docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md §3. Policy: docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.
 //
-// Input (read only): docs/knowledge/research/contextual-stars-v1/PILOT_SPECS.json (Worker B). Every PILOT_READY
-// candidate carries `entryDraft` in the b3-contextual-stars/v1 entry shape; it becomes exactly one entry, in spec order:
+// Input (read only): docs/knowledge/research/contextual-stars-v2/SPECS.json (schema b3.contextual-specs/2, Worker B).
+// Every candidate of an encodable class (ELIGIBLE_CONTEXTUAL_CANDIDATE, CONDITIONAL_CANDIDATE, SOURCE_DISPUTED,
+// POLICY_RESTRICTED_FROM_PUBLICATION) carries `entryDraft` in the b3-contextual-stars/v2 entry shape; it becomes exactly
+// one entry, in spec order, with its keys in the canonical order:
 //   - enabled stays false (assertCommittedContextualProfile refuses anything else);
-//   - editorialRef is set to the candidate id (the key of Worker E's inputs/editorial-vi.json);
+//   - editorialRef is set to the candidate id (the key of the V2 inputs/editorial-vi.json);
 //   - QUALIFIER_FIXES below are the only other changes, each justified by a field of the same spec candidate.
+// OPERAND_BLOCKED and EVIDENCE_INSUFFICIENT candidates carry no draft and give no entry.
+// Cross-checks against the specs: the candidate labels (classification, polarity, publicationRestriction, claimRef)
+// equal the draft's; origin (V1_READY | V1_PROMOTED | V2_NEW) agrees with the id generation and with the frozen V1
+// packet (contextual-stars-v1/PILOT_SPECS.json): V1_READY was PILOT_READY there, V1_PROMOTED was EXCLUDED, V2_NEW has
+// a CSI-v2 id and no v1Ref; the star is one of the pilot stars; every claimRef resolves in CLAIMS.json when that file
+// exists; no spec or reclassification record is blocked for a topic (TOPIC_EXCLUSION_REASON).
 // The profile records the LF sha256 of the specs (generatedFrom) and that boardVerdict / confidence are an AI
 // proposal with no board ruling (verdictProvenance). The output is deterministic, so the committed file can never
 // drift from the specs: --check fails when it does.
 //
 // The generator also runs the quality linter on the real profile with the real research qualifier catalog
-// (contextualQuality.researchQualifierCatalog over QUALIFIERS.json): no BLOCKER is allowed, and every
-// MISSING_QUALIFIER warning must carry a classification in QUALIFIER_NOTES (and every note must still match one).
+// (contextualQuality.researchQualifierCatalog over the V1 QUALIFIERS.json, which covers the 14 x 12 grid): no
+// BLOCKER is allowed, and every MISSING_QUALIFIER warning must carry a classification in QUALIFIER_NOTES (and every
+// note must still match one).
 //
 // Modes: (default) print a summary; --write write the profile (only when every check passes); --check exit 1 when
 // the committed profile differs from the generated one or a check fails.
@@ -21,18 +30,33 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CONTEXTUAL_BOUNDS, VERDICT_PROVENANCE_SOURCE, validateContextualProfile } from '../src/knowledge/semantics/contextualProfile.js';
-import { lintContextualProfile, researchQualifierCatalog } from '../src/knowledge/semantics/contextualQuality.js';
+import {
+    CONTEXTUAL_BOUNDS, CONTEXTUAL_ENTRY_KEYS, CONTEXTUAL_PROFILE_ID, CONTEXTUAL_PROFILE_VERSION, CONTEXTUAL_STATUS, ENCODABLE_CLASSIFICATIONS, CLASSIFICATIONS,
+    VERDICT_PROVENANCE_SOURCE, validateContextualProfile
+} from '../src/knowledge/semantics/contextualProfile.js';
+import { lintContextualProfile, researchQualifierCatalog, topicExclusionFindings } from '../src/knowledge/semantics/contextualQuality.js';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const PROFILE_PATH = 'backend/src/knowledge/semantics/profiles/b3-contextual-stars.v1.json';
-export const SPECS_PATH = 'docs/knowledge/research/contextual-stars-v1/PILOT_SPECS.json';
+export const PROFILE_PATH = 'backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json';
+export const RESEARCH_REF = 'docs/knowledge/research/contextual-stars-v2';
+export const SPECS_PATH = `${RESEARCH_REF}/SPECS.json`;
+export const CLAIMS_PATH = `${RESEARCH_REF}/CLAIMS.json`;
+export const RECLASSIFICATION_PATH = `${RESEARCH_REF}/RECLASSIFICATION.json`;
+export const V1_SPECS_PATH = 'docs/knowledge/research/contextual-stars-v1/PILOT_SPECS.json';
 export const QUALIFIERS_PATH = 'docs/knowledge/research/contextual-stars-v1/QUALIFIERS.json';
 export const GENERATOR_PATH = 'backend/scripts/buildContextualProfile.mjs';
-const SPECS_SCHEMA = 'b3.contextual-pilot-specs/1';
+export const SPECS_SCHEMA = 'b3.contextual-specs/2';
+/** The pilot stars of the contextual profile (V1: Tử Vi, Thiên Phủ; V2 adds Thiên Đồng). */
+export const CONTEXTUAL_PILOT_STARS = Object.freeze(['thien_dong', 'thien_phu', 'tu_vi']);
+/**
+ * V1_READY: a V1 PILOT_READY candidate carried over. V1_PROMOTED: a V1 exclusion reclassified into the V2 vocabulary
+ * (encodable or not). V1_EXCLUDED_CARRIED: a V1 exclusion still blocked (never encodable). V2_NEW: a new candidate.
+ */
+export const ORIGINS = Object.freeze(['V1_READY', 'V1_PROMOTED', 'V1_EXCLUDED_CARRIED', 'V2_NEW']);
+const LABELS = ['classification', 'polarity', 'publicationRestriction', 'claimRef'];
 
 const AUTHORITY = 'PROVISIONAL INTERNAL contextual star candidates for engineering evaluation only. Not human, classical-expert, Source Review, board or owner approval, and not a publication or release grant. Every entry is disabled and withheld; nothing here is read by eligibility, the pipeline, public output or any route.';
-const VERDICT_NOTE = 'boardVerdict and confidence are copied from the pilot specs, where they are AI proposals (Worker B). This is not a board ruling: no board, owner, Source Review or classical expert has ruled on any entry, and no entry is approved.';
+const VERDICT_NOTE = 'boardVerdict and confidence are copied from the V2 specs, where they are AI proposals (Worker B). This is not a board ruling: no board, owner, Source Review or classical expert has ruled on any entry, and no entry is approved.';
 
 /**
  * Qualifier corrections to B's drafts. Only a qualifier status whose evidence the same spec candidate already states
@@ -48,10 +72,31 @@ export const QUALIFIER_FIXES = Object.freeze({
  *   SAME_LINE_OTHER_CLAUSE the entry's primary line carries the qualifier, but in another clause of that line
  *   NOT_FAVOURABLE         a malefic counter-condition is applied only against a favourable reading (spec rule EX-5);
  *                          this entry's verdict is unfavourable, so a malefic cannot withhold it
+ *   MALEFIC_CASE           a favourable clause whose own condition requires the malefic (e.g. 火貪, Tham Lang with Hỏa
+ *                          Tinh): the malefic is the case itself, so no malefic counter-condition applies
+ *   CROSS_TEXT_DISPUTE     the cell's qualifier is stated by another text; the entry records it as a dispute citing that
+ *                          clause instead of importing it (Lead ruling, CIV2)
  *   OPEN_SPEC_QUESTION     not settled by the spec; reported to the Lead as a spec defect
+ * The research catalog (V1 QUALIFIERS.json) is J2 cell level; a J3 clause (unregistered edition) states its own
+ * qualifiers only, so a J2 cell qualifier is OTHER_CLAUSE for it.
  */
 const note = (category, text) => Object.freeze({ category, text });
 export const QUALIFIER_NOTES = Object.freeze({
+    // V2 (Contextual Interpretation V2): carried-over V1 exclusions now encoded, and the Thiên Đồng pilot.
+    'CSI-v1-thien_phu-menh-12|birth_stem': note('SAME_LINE_OTHER_CLAUSE', 'Its clauses are J2:246 and J2:237 clause 11 (four sát); the cell stems are J2:237 clauses 13, 15, 18 and the branch lines J2:238 to J2:242.'),
+    'CSI-v1-thien_phu-menh-13|birth_stem': note('OTHER_CLAUSE', 'J2:246 (Địa Không / Địa Kiếp clause) names no stem; the stems are on J2:237 and the branch lines J2:238 to J2:242.'),
+    'CSI-v1-tu_vi-menh-04|malefic': note('NOT_FAVOURABLE', 'Unfavourable (成敗帶疾, J2:129). The cell names malefics only at J2:127 clauses 7 and 14, J2:137, J2:139 and J2:142.'),
+    'CSI-v1-tu_vi-menh-16|birth_stem': note('OTHER_CLAUSE', 'J2:137 (counter-verse) names no stem; the stems are on the branch lines J2:128 to J2:134.'),
+    'CSI-v1-tu_vi-menh-19|birth_stem': note('OTHER_CLAUSE', 'J2:138 (verse) names no stem; the stems are on the branch lines J2:128 to J2:134.'),
+    'CSI-v1-tu_vi-menh-19|malefic': note('NOT_FAVOURABLE', 'Unfavourable (J2:138). The cell names malefics only at J2:127 clauses 7 and 14, J2:137, J2:139 and J2:142.'),
+    'CSI-v1-tu_vi-menh-20|birth_stem': note('OTHER_CLAUSE', 'J2:139 (counter-verse) names no stem; the stems are on the branch lines J2:128 to J2:134.'),
+    'CSI-v1-tu_vi-menh-22|birth_stem': note('OTHER_CLAUSE', 'The Tham Lang line J2:274 names no stem; the Tử Vi stems are on the branch lines J2:128 to J2:134.'),
+    'CSI-v2-thien_dong-menh-05|malefic': note('NOT_FAVOURABLE', 'Unfavourable (J2:201). The cell names malefics at J2:201 clause 12 and J2:211 clause 1.'),
+    'CSI-v2-thien_dong-menh-14|malefic': note('NOT_FAVOURABLE', 'Unfavourable (J2:206). The cell names malefics at J2:201 clause 12 and J2:211 clause 1.'),
+    'CSI-v2-thien_dong-menh-28|malefic': note('NOT_FAVOURABLE', 'Unfavourable (J3:305). The J2 cell names malefics at J2:201 clause 12 and J2:211 clause 1.'),
+    'CSI-v2-thien_dong-menh-29|malefic': note('CROSS_TEXT_DISPUTE', 'Favourable J3:305 (Đinh, Mệnh at Tuất); J3 states no malefic. The J2 counter-verses (J2:201 clause 12, J2:211 clause 1) are not imported (Lead ruling): an entry SOURCE_CONFLICT dispute cites them (DSP-57), so FAVOURABLE_IGNORES_MALEFIC is an explained WARNING.'),
+    'CSI-v2-thien_dong-menh-32|birth_stem': note('OTHER_CLAUSE', 'J3:313 states its own reading; the J2 cell stems are J2:201 clauses 5, 10, 11 and the branch lines J2:202 to J2:207.'),
+    // V1 pilot entries, unchanged.
     'CSI-v1-thien_phu-menh-03|malefic': note('NOT_FAVOURABLE', 'Unfavourable (有始無終). The four sát of J2:237 clause 11 are candidate thien_phu-menh-12; J2:246 and J2:249 are verses of other readings.'),
     'CSI-v1-tu_vi-menh-02|malefic': note('NOT_FAVOURABLE', 'Unfavourable (不耐久, J2:128). The cell names malefics only at J2:127 clauses 7 and 14, J2:137, J2:139 and J2:142.'),
     'CSI-v1-tu_vi-menh-11|malefic': note('NOT_FAVOURABLE', 'Unfavourable (胥吏, J2:127). J2:127 clauses 7 and 14 name the malefics; they are applied as counter-conditions to the favourable Tử Vi Mệnh entries (EX-4).'),
@@ -64,6 +109,8 @@ export const QUALIFIER_NOTES = Object.freeze({
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 const lf = (text) => text.replace(/\r\n?/g, '\n');
 const readJson = (root, rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
+const readOptionalJson = (root, rel) => (existsSync(join(root, rel)) ? readJson(root, rel) : null);
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 /**
  * Deterministic rendering: the profile header and each entry's top-level keys one per line, every deeper value
@@ -77,28 +124,82 @@ export function renderProfile(profile) {
 
 const dataNodes = (v) => (v && typeof v === 'object' ? 1 + Object.values(v).reduce((a, x) => a + dataNodes(x), 0) : 1);
 
-/** Build the profile and run every check. Returns { profile, text, problems, lint, catalog, stats } (plain data). */
-export function buildContextualProfile({ root = ROOT } = {}) {
-    const problems = [];
-    const specsText = lf(readFileSync(join(root, SPECS_PATH), 'utf8'));
-    const specs = JSON.parse(specsText);
-    if (specs.schema !== SPECS_SCHEMA) problems.push(`${SPECS_PATH}: schema must be ${SPECS_SCHEMA}`);
-    const j2File = specs.sources?.J2?.path;
-    const ready = (specs.candidates || []).filter((c) => c.classification === 'PILOT_READY');
-    const ids = new Set();
+/** Claim ids of a CLAIMS.json-like document (claims[].claimRef | id | claimId). */
+export function claimIdsOf(doc) {
+    const list = Array.isArray(doc?.claims) ? doc.claims : [];
+    return new Set(list.flatMap((c) => [c?.claimRef, c?.id, c?.claimId].filter((x) => typeof x === 'string')));
+}
+
+/**
+ * The claim strength per candidate, for OVERSTATED_STRENGTH: the spec's statement.strength when B gives it, otherwise
+ * the Layer A claim's strength (CLAIMS.json claims[].strength, by claimRef) when that file is present. A candidate with
+ * neither is left out (the check is skipped for it).
+ */
+export function strengthsOf(specs, claims = null) {
+    const byClaim = new Map([...(Array.isArray(claims?.claims) ? claims.claims : []), ...(Array.isArray(specs.claims) ? specs.claims : [])].flatMap((c) => [c?.claimRef, c?.id, c?.claimId].filter((x) => typeof x === 'string').map((id) => [id, c.strength])));
+    const out = {};
     for (const c of specs.candidates || []) {
+        const s = typeof c.statement?.strength === 'string' ? c.statement.strength : byClaim.get(c.claimRef);
+        if (typeof s === 'string' && /^[A-Z][A-Z_]{1,31}$/.test(s)) out[c.id] = s;
+    }
+    return out;
+}
+
+/**
+ * Check the V2 specs and build the profile. Pure over its inputs: `specsText` (LF), the frozen V1 specs, the research
+ * qualifier catalog document and the optional CLAIMS / RECLASSIFICATION documents. Returns
+ * { profile, text, problems, lint, catalog, topic, stats } (plain data).
+ */
+export function buildFromSpecs(specsText, { v1Specs, qualifiers, claims = null, reclassification = null, specsPath = SPECS_PATH } = {}) {
+    const problems = [];
+    let specs;
+    try { specs = JSON.parse(specsText); } catch { return { profile: null, text: '', problems: [`${specsPath}: not valid JSON`], lint: null, catalog: null, topic: null, stats: null }; }
+    if (specs.schema !== SPECS_SCHEMA) problems.push(`${specsPath}: schema must be ${SPECS_SCHEMA}`);
+    const j2File = specs.sources?.J2?.path;
+    const candidates = Array.isArray(specs.candidates) ? specs.candidates : [];
+    if (!candidates.length) problems.push(`${specsPath}: candidates must be a non-empty list`);
+    const v1 = new Map((v1Specs?.candidates || []).map((c) => [c.id, c]));
+    // Layer A claims: CLAIMS.json (Worker A, Tử Vi and Thiên Phủ) plus the specs' own `claims` (Worker B, Thiên Đồng).
+    const claimIds = claims || Array.isArray(specs.claims) ? new Set([...(claims ? claimIdsOf(claims) : []), ...claimIdsOf(specs)]) : null;
+    const ids = new Set();
+    for (const c of candidates) {
         if (ids.has(c.id)) problems.push(`${c.id}: duplicate candidate id`);
         ids.add(c.id);
-        if (c.classification === 'PILOT_READY' && !c.entryDraft) problems.push(`${c.id}: PILOT_READY without entryDraft`);
-        if (c.classification !== 'PILOT_READY' && Object.hasOwn(c, 'entryDraft')) problems.push(`${c.id}: ${c.classification} candidate carries an entryDraft`);
+        const m = /^CSI-(v[12])-([a-z][a-z0-9_]*)-([a-z][a-z0-9_]*)-\d{2}$/.exec(c.id ?? '');
+        if (!m || m[2] !== c.starId || m[3] !== c.palaceRole) problems.push(`${c.id}: id must be CSI-v1|v2-<starId>-<palaceRole>-<nn>`);
+        if (!CONTEXTUAL_PILOT_STARS.includes(c.starId)) problems.push(`${c.id}: star ${c.starId} is not a pilot star (${CONTEXTUAL_PILOT_STARS.join(', ')})`);
+        if (!CLASSIFICATIONS.includes(c.classification)) problems.push(`${c.id}: classification ${c.classification} is not in the policy §3 vocabulary`);
+        const encodable = ENCODABLE_CLASSIFICATIONS.includes(c.classification);
+        if (encodable && !c.entryDraft) problems.push(`${c.id}: ${c.classification} without entryDraft`);
+        if (!encodable && Object.hasOwn(c, 'entryDraft')) problems.push(`${c.id}: ${c.classification} candidate carries an entryDraft`);
+        if (!ORIGINS.includes(c.origin)) problems.push(`${c.id}: origin must be ${ORIGINS.join('|')}`);
+        else if (c.origin === 'V2_NEW') {
+            if (m && m[1] !== 'v2') problems.push(`${c.id}: a V2_NEW candidate has a CSI-v2 id`);
+            if (c.v1Ref !== null) problems.push(`${c.id}: a V2_NEW candidate has v1Ref null`);
+        } else {
+            if (m && m[1] !== 'v1') problems.push(`${c.id}: a ${c.origin} candidate keeps its CSI-v1 id`);
+            const old = typeof c.v1Ref === 'string' ? v1.get(c.v1Ref) : null;
+            if (!old) problems.push(`${c.id}: v1Ref must name a candidate of ${V1_SPECS_PATH}`);
+            else {
+                if (c.v1Ref !== c.id) problems.push(`${c.id}: v1Ref ${c.v1Ref} differs from the kept id`);
+                if (c.origin === 'V1_READY' && old.classification !== 'PILOT_READY') problems.push(`${c.id}: V1_READY but V1 classified it ${old.classification}`);
+                if (['V1_PROMOTED', 'V1_EXCLUDED_CARRIED'].includes(c.origin) && old.classification !== 'EXCLUDED') problems.push(`${c.id}: ${c.origin} but V1 classified it ${old.classification}`);
+                if (c.origin === 'V1_EXCLUDED_CARRIED' && ENCODABLE_CLASSIFICATIONS.includes(c.classification)) problems.push(`${c.id}: V1_EXCLUDED_CARRIED cannot be encodable (use V1_PROMOTED)`);
+            }
+        }
+        if (claimIds && typeof c.claimRef === 'string' && !claimIds.has(c.claimRef)) problems.push(`${c.id}: claimRef ${c.claimRef} is not in ${CLAIMS_PATH}`);
     }
-    const entries = ready.filter((c) => c.entryDraft).map((c) => {
+    const encodable = candidates.filter((c) => ENCODABLE_CLASSIFICATIONS.includes(c.classification) && c.entryDraft);
+    const entries = encodable.map((c) => {
         const d = c.entryDraft;
+        const extra = Object.keys(d).filter((k) => !CONTEXTUAL_ENTRY_KEYS.includes(k));
+        if (extra.length) problems.push(`${c.id}: entryDraft has unknown keys ${extra.join(', ')}`);
         if (d.entryId !== c.id || d.starId !== c.starId || d.palaceRole !== c.palaceRole) problems.push(`${c.id}: entryDraft identity differs from the candidate`);
         if (d.enabled !== false || c.enabled !== false) problems.push(`${c.id}: the spec must keep the entry disabled`);
-        if (JSON.stringify(d.condition) !== JSON.stringify(c.condition) || JSON.stringify(d.exclusion) !== JSON.stringify(c.exclusion)) problems.push(`${c.id}: entryDraft trees differ from the candidate trees`);
+        if (!same(d.condition, c.condition) || !same(d.exclusion, c.exclusion)) problems.push(`${c.id}: entryDraft trees differ from the candidate trees`);
         if (d.valence !== c.statement?.valence || d.scope !== c.scope?.code) problems.push(`${c.id}: entryDraft valence or scope differs from the candidate`);
-        const entry = structuredClone(d);
+        for (const k of LABELS) if (!same(d[k], c[k])) problems.push(`${c.id}: entryDraft ${k} differs from the candidate`);
+        const entry = Object.fromEntries(CONTEXTUAL_ENTRY_KEYS.map((k) => [k, structuredClone(d[k])]));
         entry.editorialRef = c.id;
         entry.enabled = false;
         const fix = QUALIFIER_FIXES[c.id];
@@ -110,28 +211,36 @@ export function buildContextualProfile({ root = ROOT } = {}) {
         }
         return entry;
     });
-    for (const id of Object.keys(QUALIFIER_FIXES)) if (!ready.some((c) => c.id === id)) problems.push(`${id}: QUALIFIER_FIXES names no PILOT_READY candidate`);
+    for (const id of Object.keys(QUALIFIER_FIXES)) if (!encodable.some((c) => c.id === id)) problems.push(`${id}: QUALIFIER_FIXES names no encodable candidate`);
     const by = specs.producedBy || {};
     const profile = {
-        profileId: 'b3-contextual-stars', version: 'v1', status: 'PROVISIONAL_INTERNAL_CONTEXTUAL', authority: AUTHORITY,
-        researchRef: 'docs/knowledge/research/contextual-stars-v1', schoolTablesRef: 'tu-hoa-school-tables/v1',
-        generatedFrom: { specs: SPECS_PATH, specsLfSha256: sha256(specsText), generator: GENERATOR_PATH },
+        profileId: CONTEXTUAL_PROFILE_ID, version: CONTEXTUAL_PROFILE_VERSION, status: CONTEXTUAL_STATUS, authority: AUTHORITY,
+        researchRef: RESEARCH_REF, schoolTablesRef: 'tu-hoa-school-tables/v1',
+        generatedFrom: { specs: specsPath, specsLfSha256: sha256(specsText), generator: GENERATOR_PATH },
         verdictProvenance: {
             boardVerdict: VERDICT_PROVENANCE_SOURCE, confidence: VERDICT_PROVENANCE_SOURCE,
             proposedBy: `Worker ${String(by.worker || 'B').split(' ')[0]} (${by.model || 'unknown model'}, ${by.date || 'undated'}, branch ${by.branch || 'unknown'})`,
             boardRuling: null, note: VERDICT_NOTE
         },
-        retiredEntryIds: [],
+        retiredEntryIds: Array.isArray(specs.retiredEntryIds) ? [...specs.retiredEntryIds] : [],
         entries
     };
     const v = validateContextualProfile(profile);
     if (!v.ok) problems.push(...v.errors.map((e) => `profile: ${e}`));
     if (entries.some((e) => e.enabled !== false)) problems.push('profile: every entry must be disabled');
 
+    // Topic exclusion reasons (Rule F) over the specs and the reclassification record.
+    const topic = { specs: topicExclusionFindings(specs), reclassification: reclassification ? topicExclusionFindings(reclassification) : null };
+    for (const [name, r] of [['specs', topic.specs], ['reclassification', topic.reclassification]]) {
+        if (!r) continue;
+        if (!r.ok) problems.push(...r.errors.map((e) => `${name}: ${e}`));
+        for (const f of r.findings) problems.push(`${name} BLOCKER TOPIC_EXCLUSION_REASON ${f.entryIds[0]} ${f.detail.field}=${f.detail.reasonCode}`);
+    }
+
     // Quality linter on the real profile with the real research catalog.
-    const catalog = researchQualifierCatalog(readJson(root, QUALIFIERS_PATH));
+    const catalog = researchQualifierCatalog(qualifiers);
     if (!catalog.ok) problems.push(...catalog.errors.map((e) => `${QUALIFIERS_PATH}: ${e}`));
-    const lint = v.ok && catalog.ok ? lintContextualProfile(profile, { qualifierCatalog: catalog.rows }) : { ok: false, errors: ['not run'], findings: [], counts: {} };
+    const lint = v.ok && catalog.ok ? lintContextualProfile(profile, { qualifierCatalog: catalog.rows, qualifierClauses: catalog.clauses, strengths: strengthsOf(specs, claims) }) : { ok: false, errors: ['not run'], findings: [], counts: {} };
     if (!lint.ok) problems.push(...lint.errors.map((e) => `lint: ${e}`));
     for (const f of lint.findings) if (f.severity === 'BLOCKER') problems.push(`lint BLOCKER ${f.code} ${f.entryIds.join(',')}`);
     const warned = new Set(lint.findings.filter((f) => f.code === 'MISSING_QUALIFIER').map((f) => `${f.entryIds[0]}|${f.detail.qualifier}`));
@@ -141,19 +250,48 @@ export function buildContextualProfile({ root = ROOT } = {}) {
         const e = entries.find((x) => x.entryId === k.split('|')[0]);
         if (n.category === 'NOT_FAVOURABLE' && e && e.valence !== 'UNFAVOURABLE') problems.push(`QUALIFIER_NOTES ${k}: NOT_FAVOURABLE needs an UNFAVOURABLE entry`);
     }
-    const stats = { entries: entries.length, dataNodes: dataNodes(profile), maxEntryDataNodes: Math.max(0, ...entries.map(dataNodes)), bounds: { ...CONTEXTUAL_BOUNDS } };
+    const stats = { candidates: candidates.length, entries: entries.length, dataNodes: dataNodes(profile), maxEntryDataNodes: Math.max(0, ...entries.map(dataNodes)), bounds: { ...CONTEXTUAL_BOUNDS } };
     if (stats.entries > CONTEXTUAL_BOUNDS.entries || stats.dataNodes > CONTEXTUAL_BOUNDS.nodes) problems.push('profile exceeds the contextual bounds');
-    return { profile, text: renderProfile(profile), problems, lint, catalog, stats };
+    return { profile, text: renderProfile(profile), problems, lint, catalog, topic, stats, claims };
 }
+
+/** Build the profile from the committed files under `root` and run every check. */
+export function buildContextualProfile({ root = ROOT } = {}) {
+    if (!existsSync(join(root, SPECS_PATH))) return { profile: null, text: '', problems: [`${SPECS_PATH}: missing`], lint: null, catalog: null, topic: null, stats: null };
+    return buildFromSpecs(lf(readFileSync(join(root, SPECS_PATH), 'utf8')), {
+        v1Specs: readJson(root, V1_SPECS_PATH), qualifiers: readJson(root, QUALIFIERS_PATH),
+        claims: readOptionalJson(root, CLAIMS_PATH), reclassification: readOptionalJson(root, RECLASSIFICATION_PATH)
+    });
+}
+
+/** The V2 editorial file (Layer C, Worker A): the key of each entry's editorialRef. */
+export const EDITORIAL_FILE = `${RESEARCH_REF}/inputs/editorial-vi.json`;
+
+/** Lint the built profile with the V2 editorial, when the file is present. Returns null without it. */
+export function editorialLint(built, { root = ROOT } = {}) {
+    const doc = readOptionalJson(root, EDITORIAL_FILE);
+    if (!doc || !built.profile) return null;
+    const specs = JSON.parse(lf(readFileSync(join(root, SPECS_PATH), 'utf8')));
+    const entries = isPlainEntries(doc) ? doc.entries : {};
+    const lint = lintContextualProfile(built.profile, { qualifierCatalog: built.catalog.rows, qualifierClauses: built.catalog.clauses, strengths: strengthsOf(specs, built.claims), editorial: entries });
+    return { entries: Object.keys(entries).length, ok: lint.ok, errors: lint.errors, counts: lint.counts, blockers: lint.findings.filter((f) => f.severity === 'BLOCKER').map((f) => `${f.code} ${f.entryIds.join(',')}`) };
+}
+const isPlainEntries = (doc) => doc && typeof doc.entries === 'object' && doc.entries !== null && !Array.isArray(doc.entries);
 
 function main(argv) {
     const write = argv.includes('--write');
     const check = argv.includes('--check');
     if (write && check) { console.error('Use either --write or --check, not both.'); return 2; }
-    const { text, problems, lint, stats } = buildContextualProfile();
-    console.log(`entries ${stats.entries}; data nodes ${stats.dataNodes} (max per entry ${stats.maxEntryDataNodes}); bounds ${stats.bounds.entries} entries / ${stats.bounds.nodes} nodes`);
-    console.log(`lint ${JSON.stringify(lint.counts)}; MISSING_QUALIFIER classified ${Object.keys(QUALIFIER_NOTES).length}; qualifier fixes ${Object.keys(QUALIFIER_FIXES).length}`);
+    const built = buildContextualProfile();
+    const { text, problems, lint, stats } = built;
+    if (stats) {
+        console.log(`candidates ${stats.candidates}; entries ${stats.entries}; data nodes ${stats.dataNodes} (max per entry ${stats.maxEntryDataNodes}); bounds ${stats.bounds.entries} entries / ${stats.bounds.nodes} nodes`);
+        console.log(`lint ${JSON.stringify(lint.counts)}; MISSING_QUALIFIER classified ${Object.keys(QUALIFIER_NOTES).length}; qualifier fixes ${Object.keys(QUALIFIER_FIXES).length}`);
+    }
     if (problems.length) console.error(`problems:\n${problems.join('\n')}`);
+    // The V2 editorial (informational here; the report's cross-checks fail on an editorial BLOCKER).
+    const ed = editorialLint(built);
+    if (ed) console.log(`editorial ${EDITORIAL_FILE}: ${ed.entries} entries; lint ${JSON.stringify(ed.counts)}; editorial blockers ${ed.blockers.length}${ed.blockers.length ? `\n  ${ed.blockers.join('\n  ')}` : ''}`);
     const file = join(ROOT, PROFILE_PATH);
     if (write) {
         if (problems.length) { console.error('not written'); return 1; }

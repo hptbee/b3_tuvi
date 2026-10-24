@@ -1,6 +1,8 @@
 # L: contextual star resolver (internal, not wired)
 
-**Gate:** `internal-contextual-resolver/v1`. **Profile:** `b3-contextual-stars` `v1`, status `PROVISIONAL_INTERNAL_CONTEXTUAL`. **Branches:** engine `claude/csi-engine` from `claude/contextual-star-v1` @`6f9e4eb`; pilot load `claude/csi-profile` from `claude/contextual-star-v1` @`ecf2ad7` (plan: [CONTEXTUAL_STAR_V1_PLAN §2](../../planning/CONTEXTUAL_STAR_V1_PLAN.md)). AI engineering work (Worker C, model `claude-opus-5-5`).
+**Gate:** `internal-contextual-resolver/v1`. **Resolver:** `contextual-resolver/v2`. **Profile:** `b3-contextual-stars` `v2`, status `PROVISIONAL_INTERNAL_CONTEXTUAL`. **Linter:** `contextual-quality/v2`. **Branches:** V1 engine `claude/csi-engine` from `claude/contextual-star-v1` @`6f9e4eb`; V1 pilot load `claude/csi-profile` @`ecf2ad7` ([CONTEXTUAL_STAR_V1_PLAN §2](../../planning/CONTEXTUAL_STAR_V1_PLAN.md)); V2 engine `claude/civ2-engine` from `claude/contextual-interpretation-v2` @`b9a5aeb` ([CONTEXTUAL_INTERPRETATION_V2_PLAN §2](../../planning/CONTEXTUAL_INTERPRETATION_V2_PLAN.md)). AI engineering work (Worker C, model `claude-opus-5-5`).
+
+**Policy.** Since V2 every research, rule, editorial and lint decision here follows [the interpretation and editorial policy](../../tuvi/INTERPRETATION_EDITORIAL_POLICY.md) (owner decision OD-INTERP-01): classical meaning and polarity are kept, a topic is never an exclusion reason, missing operands are UNRESOLVED, statements are attributed, and no certain medical, mortality or fertility prediction is made. Research, rule eligibility, editorial approval and publication stay four separate gates; nothing here passes any of them.
 
 **Authority.** This is engineering infrastructure. It is not a Source Review score, a human or classical-expert verification, an owner decision, or a publication or release grant. Every contextual entry is disabled in the committed file, and every candidate the resolver reports is `WITHHELD`. Nothing here changes star placement, the calendar, `interpretation-claims.json`, `eligibility.js`, `pipeline.js`, `publicAnalysis.js`, routes, `app.js`, `RECORD_GRANTS`, the release ledgers or the frontend. There is no route, and nothing calls an LLM.
 
@@ -15,17 +17,17 @@ Inputs:
 | File | Role |
 | --- | --- |
 | `backend/src/knowledge/semantics/candidateProfile.js` | Domain profile, unchanged in behaviour. It now exports the shared core `CANDIDATE_CORE`. |
-| `backend/src/knowledge/semantics/contextualProfile.js` | The `b3-contextual-stars/v1` kind on the shared core: validation, `withEnabledContextualEntries`, `evaluateContextualEntry`. It is the only contextual module that imports the domain profile module. |
+| `backend/src/knowledge/semantics/contextualProfile.js` | The `b3-contextual-stars/v2` kind on the shared core: validation, `withEnabledContextualEntries`, `evaluateContextualEntry`. It is the only contextual module that imports the domain profile module. |
 | `backend/src/knowledge/semantics/contextualLeaves.js` | The `birth_stem`, `tu_hoa` and `brightness` resolver leaves, the school-table validator and `chartContextOf`. |
 | `backend/src/knowledge/semantics/contextualResolver.js` | `resolveContextualInterpretation`, `CONTEXTUAL_SOURCES` |
-| `backend/src/knowledge/semantics/contextualQuality.js` | `lintContextualProfile`, the deterministic quality linter, and `researchQualifierCatalog`, the mapping of the research `QUALIFIERS.json` onto the linter's catalog rows |
-| `backend/src/knowledge/semantics/profiles/b3-contextual-stars.v1.json` | The profile: 88 pilot entries (Tử Vi and Thiên Phủ; spec revision 3), all `enabled: false`. Generated; never edited by hand. |
+| `backend/src/knowledge/semantics/contextualQuality.js` | `lintContextualProfile`, the deterministic quality and fidelity linter; `topicExclusionFindings`, the TOPIC_EXCLUSION_REASON validator over research records; `researchQualifierCatalog`, the mapping of the research `QUALIFIERS.json` onto the linter's catalog rows |
+| `backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json` | The one committed contextual profile, generated from `contextual-stars-v2/SPECS.json`, every entry `enabled: false`. Never edited by hand. The V1 file `b3-contextual-stars.v1.json` is retired (§3.3). |
 | `backend/src/knowledge/semantics/profiles/tu-hoa-school-tables.v1.json` | The four research Tứ Hóa tables, with provenance |
-| `backend/scripts/buildContextualProfile.mjs` | The profile generator (`--write` / `--check`), from `PILOT_SPECS.json` (§3.2) |
+| `backend/scripts/buildContextualProfile.mjs` | The profile generator (`--write` / `--check`), from the V2 `SPECS.json` (§3.2) |
 | `backend/scripts/contextualReport.mjs` | The cohort report (`--write` / `--check`) |
 | `backend/scripts/contextualPreview.mjs` | The internal developer preview CLI (§8.1) |
 | `docs/engineering/semantic-engine/contextual-report.json` | The committed report |
-| `backend/test/contextualLeaves.test.mjs`, `contextualResolver.test.mjs`, `contextualQuality.test.mjs` | Tests, including the isolation guard and the real-profile tests |
+| `backend/test/contextualLeaves.test.mjs`, `contextualResolver.test.mjs`, `contextualQuality.test.mjs`, `contextualGolden.test.mjs`, `contextualEditorialFidelity.test.mjs` | Tests, including the isolation guard, the real-profile tests, the V2 behaviour tests, the golden cases (`fixtures/contextualGolden.json`) and the editorial fidelity regression fixtures (`fixtures/contextualEditorialFidelity.json`) |
 
 ## 2. Generalisation (no second engine)
 
@@ -47,7 +49,7 @@ Evidence that nothing changed:
 
 **One guard edit.** The K isolation test lists the files allowed to name the domain profile. It now also lists `contextualProfile.js`, which is unavoidable once the domain candidates are a resolver source. The contextual guard (§7) proves that `contextualProfile.js` is itself unreachable from every runtime entry, so isolation holds transitively. The import-pin assertion on `candidateProfile.js` is unchanged.
 
-## 3. Profile `b3-contextual-stars/v1`
+## 3. Profile `b3-contextual-stars/v2`
 
 Profile keys are exactly `profileId`, `version`, `status`, `authority`, `researchRef`, `schoolTablesRef` (= `tu-hoa-school-tables/v1`), `generatedFrom`, `verdictProvenance`, `retiredEntryIds` and `entries`. The authority text must state PROVISIONAL INTERNAL, that it is not an approval, and that it is not a publication or release grant.
 
@@ -58,11 +60,15 @@ Profile keys are exactly `profileId`, `version`, `status`, `authority`, `researc
 
 | Entry field | Rule |
 | --- | --- |
-| `entryId` | `CSI-v1-<starId>-<palaceRole>-<nn>`. It must name the entry's own `starId` and `palaceRole`. Unique, and never a retired id. |
-| `starId` | A catalog star id, not a marker |
+| `entryId` | `CSI-v1-<starId>-<palaceRole>-<nn>` (a candidate carried over from the V1 pilot keeps its id) or `CSI-v2-<starId>-<palaceRole>-<nn>` (new in V2). It must name the entry's own `starId` and `palaceRole`. Unique, and never a retired id. |
+| `starId` | A catalog star id, not a marker. The generator restricts the specs to the pilot stars Tử Vi, Thiên Phủ and Thiên Đồng (`CONTEXTUAL_PILOT_STARS`); the validator itself takes any catalog star. |
 | `palaceRole` | A function palace id, not the Thân overlay |
 | `scope` | An UPPER_CASE code. Two matching candidates with the same scope are a duplicate (§5). |
 | `valence` | `FAVOURABLE`, `UNFAVOURABLE`, `MIXED` or `NEUTRAL`. It is used for opposite-valence conflicts and for the linter. |
+| `classification` | Policy §3: `ELIGIBLE_CONTEXTUAL_CANDIDATE`, `CONDITIONAL_CANDIDATE`, `SOURCE_DISPUTED` or `POLICY_RESTRICTED_FROM_PUBLICATION` (the encodable classes). `OPERAND_BLOCKED` and `EVIDENCE_INSUFFICIENT` are valid research classes but carry no entry, so an entry with one is invalid. Checked against the trees (below). |
+| `polarity` | `TRADITIONAL_FAVOURABLE`, `TRADITIONAL_UNFAVOURABLE`, `MIXED` or `TRADITIONAL_NEUTRAL`: the cát / hung label of the classical claim, in the vocabulary of Layer A `CLAIMS.json` (`TRADITIONAL_NEUTRAL` covers descriptive statements such as sibling counts and bare age statements). It must agree with `valence` (FAVOURABLE ↔ TRADITIONAL_FAVOURABLE, UNFAVOURABLE ↔ TRADITIONAL_UNFAVOURABLE, MIXED ↔ MIXED, NEUTRAL ↔ TRADITIONAL_NEUTRAL). |
+| `publicationRestriction` | `null` or `{code, note}` with `code` one of `KIN`, `HEALTH`, `LONGEVITY`, `FERTILITY` (a closed set; FATE or CHARACTER is not a restriction). It flags the existing release restriction of policy §4 for release reviewers. It is not a research exclusion and adds no gate. |
+| `claimRef` | `CLM-<id>`: the Layer A claim in `contextual-stars-v2/CLAIMS.json`. The generator checks that it resolves when that file is present. |
 | `locators`, `sourceEdition`, `sourceProfile`, `confidence`, `boardVerdict`, `sensitivity`, `unresolvedBehaviour`, `rollback`, `enabled` | As in K, through the same functions. `REJECTED` and `ABSTAIN_INSUFFICIENT_EVIDENCE` can never be enabled. |
 | `schoolProfile` | A lower-case profile id, for example `vn-tam-hop-default` |
 | `condition` | A required tree. It must place `starId` in `palaceRole` with an anchor (`star_present`, `same_palace` or `host_stars` naming it) that is the root, or a direct conjunct of a root `and`. An anchor under `or` or `not`, or deeper, is rejected, because it would let the entry MATCH while the star is absent. |
@@ -82,6 +88,12 @@ Profile keys are exactly `profileId`, `version`, `status`, `authority`, `researc
   - it is a placement leaf (`star_present`, `same_palace`, `host_stars`, `tam_hop`, `tam_phuong_tu_chinh`, `opposite`, `nhi_hop`, `flank_split`) on one of the six sát (`MALEFIC_STARS`);
   - it is a `tu_hoa` leaf with `hoa: "hoa_ky"`.
 
+**Classification consistency** is checked against the trees and the entry, and any mismatch invalidates the profile:
+- `ELIGIBLE_CONTEXTUAL_CANDIDATE` holds no operand the engine never evaluates: no placeholder (`{op: unresolved}`) and no `brightness` leaf. A `tu_hoa` leaf is allowed (it is determinate on every cell where the tables agree).
+- `CONDITIONAL_CANDIDATE` holds at least one operand that may stay UNRESOLVED: a placeholder, a `brightness` leaf or a `tu_hoa` leaf.
+- `SOURCE_DISPUTED` declares at least one dispute.
+- `POLICY_RESTRICTED_FROM_PUBLICATION` names a `publicationRestriction`. Any other class may name one too (for example a CONDITIONAL kin entry).
+
 **No Tứ Hóa star as a structural operand.** A star of category `tu_hoa` (Hóa Lộc, Quyền, Khoa or Kỵ) is rejected as an operand of `star_present`, `star_absent`, `same_palace`, `host_stars`, `tam_hop`, `tam_phuong_tu_chinh`, `opposite`, `nhi_hop`, `flank_split` or `brightness`. The `tu_hoa` leaf is required instead.
 
 The engine places those stars from its own table (`tuHoaMap.json`) only. So `star_present(<palace>, hoa_ky)` would be determinate on a school-variant cell where the `tu_hoa` leaf abstains (`TU_HOA_SCHOOL_VARIANT`): a silent choice of school. For the same reason Hóa Kỵ is no longer in `MALEFIC_STARS`. The committed profile has no such operand.
@@ -90,11 +102,11 @@ The engine places those stars from its own table (`tuHoaMap.json`) only. So `sta
 
 | Bound | Domain kind (unchanged) | Contextual kind |
 | --- | --- | --- |
-| Entries per profile | 64 | 160 |
-| Snapshot data nodes per profile | 8,192 | 24,576 |
+| Entries per profile | 64 | 320 (V1: 160) |
+| Snapshot data nodes per profile | 8,192 | 49,152 (V1: 24,576) |
 | Per tree (contract `LIMITS`) | 64 nodes, depth 8, 8 children | the same, unchanged |
 
-The pilot holds 88 entries and 15,046 data nodes (spec revision 3; the first load held 99 entries and 16,083 nodes); the largest entry has 381. The new bounds allow 82% more entries and 63% more nodes than the pilot uses.
+V2 holds 144 entries and 24,946 data nodes (the V1 pilot: 88 entries, 15,046 nodes); the largest entry has 391. That is over the V1 node bound, so V2 raises the contextual kind again, with the per-tree bound unchanged. 320 / 49,152 hold every one of the 236 V2 candidates as an entry (about 41,000 nodes at the V2 mean of 173 per entry), which is the most the profile can grow without a new candidate: a brightness decision could unlock most of the 81 OPERAND_BLOCKED candidates. A profile over the bound fails validation whole, and the test asserts that the V2 profile no longer fits the V1 bound.
 
 **Why raise the bounds rather than split.** The bounds exist so that untrusted input cannot make validation unbounded. The committed contextual profile is not that kind of input:
 - It is generated from the specs, which are pinned by `generatedFrom.specsLfSha256`.
@@ -105,19 +117,31 @@ The resolver's `profiles.contextual` option is an internal engineering hook, wit
 
 Splitting per star would need a registry of sha-pinned files. It would also cut the cross-entry checks (disputes `against` another entry, mutual-exclusion groups and the linter's contradiction pass), which today run over one profile. Neither split is needed while all pilot entries fit one bounded file. The per-tree bound is the one that limits evaluation cost per chart, and it is unchanged.
 
-### 3.2 Generation from the pilot specs
+### 3.2 Generation from the V2 specs
 
-`node backend/scripts/buildContextualProfile.mjs [--write | --check]` reads `docs/knowledge/research/contextual-stars-v1/PILOT_SPECS.json`, which is read only.
-- Each `PILOT_READY` candidate's `entryDraft` becomes exactly one entry, in spec order. An EXCLUDED candidate never becomes an entry.
-- `enabled` stays `false`.
-- `editorialRef` is set to the candidate id. That id is the key of Worker E's `inputs/editorial-vi.json` (`b3.contextual-editorial-vi/1`).
-- The only other change is a listed qualifier fix (`QUALIFIER_FIXES`). A fix is allowed only where the same spec candidate states the evidence, and the trees are never changed. Spec revision 3 (88 PILOT_READY, 59 EXCLUDED) needs no fix: the list is empty. The three earlier fixes (`malefic` ENCODED through the condition) named `thien_phu-menh-12`, `thien_phu-menh-13` and `tu_vi-menh-16`, which are now EXCLUDED.
+`node backend/scripts/buildContextualProfile.mjs [--write | --check]` reads `docs/knowledge/research/contextual-stars-v2/SPECS.json` (schema `b3.contextual-specs/2`, Worker B), which is read only. It also reads, read only, the frozen V1 `PILOT_SPECS.json` (origin cross-checks), the V1 `QUALIFIERS.json` (the qualifier catalog of the 14 x 12 grid) and, when present, the V2 `CLAIMS.json` and `RECLASSIFICATION.json`.
+- Each candidate of an encodable class carries an `entryDraft` and becomes exactly one entry, in spec order, with its keys in the canonical order (`CONTEXTUAL_ENTRY_KEYS`). An `OPERAND_BLOCKED` or `EVIDENCE_INSUFFICIENT` candidate carries no draft and never becomes an entry.
+- `enabled` stays `false`. `editorialRef` is set to the candidate id, the key of the V2 `inputs/editorial-vi.json` (`b3.contextual-editorial-vi/2`).
+- The only other change is a listed qualifier fix (`QUALIFIER_FIXES`). A fix is allowed only where the same spec candidate states the evidence, and the trees are never changed.
+- `generatedFrom` pins the profile to the LF sha256 of the specs.
 
 The generator refuses to write when any of these fail:
-- the specs drift (for example a draft whose trees differ from the candidate's, or a fix that no longer applies);
+- the specs drift: a draft whose identity, trees, valence, scope or labels (`classification`, `polarity`, `publicationRestriction`, `claimRef`) differ from the candidate's; a draft with an unknown key; a stale fix;
+- the candidate vocabulary: a class outside policy §3; an encodable class without a draft, or a draft on another class; a star outside the pilot stars;
+- the origin: `V1_READY`, `V1_PROMOTED` and `V1_EXCLUDED_CARRIED` keep their `CSI-v1` id and name it as `v1Ref`, which must be PILOT_READY (`V1_READY`) or EXCLUDED (the other two) in the frozen V1 specs; `V1_EXCLUDED_CARRIED` (still blocked) is never encodable; `V2_NEW` has a `CSI-v2` id and `v1Ref: null`;
+- a `claimRef` that resolves in neither `CLAIMS.json` (Worker A, Tử Vi and Thiên Phủ) nor the specs' own `claims` (Worker B, Thiên Đồng);
+- a `claimRef` that does not resolve in `CLAIMS.json` (when present);
+- a TOPIC_EXCLUSION_REASON finding over the specs or the reclassification record (§6);
 - profile validation;
 - the linter reports a BLOCKER;
 - a `MISSING_QUALIFIER` warning has no classification, or a classification no longer matches a warning.
+
+### 3.3 One committed profile; the V1 file is retired
+
+The default contextual profile of the resolver is the v2 file, and it is the only `b3-contextual-stars.*` file (the isolation test asserts this). The v1 file was removed rather than kept beside it, because two committed profiles would need two defaults, two generators and two report sections for the same 88 carried-over entries. The V1 behaviour stays evidenced:
+- the golden suite runs every V1 case against the committed v2 profile, **and** against the frozen V1 `PILOT_READY` drafts of `contextual-stars-v1/PILOT_SPECS.json`, lifted into the v2 shape (labels only, trees unchanged). Where V2 promoted a V1 withdrawal or changed a carried-over entry, the case records `expectedV2` / `conflictsV2` with a hand-derived `v2Note` (11 V1 cases, for example `tu_vi-menh-21` under fix HOA_TINH_REPORT_BOTH), and the V1 expectation stays the V1 evidence;
+- the golden fixture adds 91 V2 cases (236 in all): a positive and a negative case for each of the 36 Thiên Đồng entries, at least one for each of the 20 promoted entries, and polarity retention (unfavourable MATCHes assert `polarity`, restricted ones `PUBLICATION_RESTRICTED_<CODE>`);
+- the report's before / after block counts the V1 pilot from the frozen specs (§8).
 
 ## 4. Resolver leaves (`ctx.resolvers`; condition.js core unchanged)
 
@@ -204,6 +228,7 @@ Each `candidates[]` record holds:
 | Field | Content |
 | --- | --- |
 | `id`, `source`, `palace`, `starIds`, `scope`, `valence`, `mutualExclusionGroup`, `precedence`, `disputes`, `committedEnabled` | Identity, placement and the contextual fields |
+| `classification`, `polarity`, `publicationRestriction`, `claimRef` | The v2 research labels of a contextual entry, copied from the entry (`null` for a claim or a domain candidate). They never change a result, a trace or a conflict. |
 | `result`, `reasons` | The K reason codes. A claim has `CLAIM_<pipeline reason>`. |
 | `trace` | Per part `{status, leaves: [{path, op, status}], details}`. A claim's trace is its gate result plus the pipeline's `layers`. |
 | `exclusionsFired`, `exclusionsUnresolved` | Paths of the top-level exclusion items |
@@ -229,7 +254,7 @@ Each `candidates[]` record holds:
 | Anchor | `ANCHOR_NOT_PRESENT` (run-time invariant, §5) |
 | Claim | `CLAIM_BINDING_UNVERIFIED`, `CLAIM_CONDITIONS_NOT_EVALUATED`, `CLAIM_GATE_UNAVAILABLE` |
 
-**Eligibility** is always `WITHHELD`. The base reasons are `INTERNAL_RESOLVER_ONLY` and `NO_PUBLICATION_OR_RELEASE_GRANT`. Each source adds its own: `CONTEXTUAL_ENTRY_PROVISIONAL`, `CLAIM_RELEASE_WITHHELD` or `DOMAIN_CANDIDATE_PROVISIONAL`. A candidate that did not match adds `NOT_MATCHED`; an UNRESOLVED one adds `UNRESOLVED_FAIL_CLOSED`.
+**Eligibility** is always `WITHHELD`. The base reasons are `INTERNAL_RESOLVER_ONLY` and `NO_PUBLICATION_OR_RELEASE_GRANT`. Each source adds its own: `CONTEXTUAL_ENTRY_PROVISIONAL`, `CLAIM_RELEASE_WITHHELD` or `DOMAIN_CANDIDATE_PROVISIONAL`. A candidate that did not match adds `NOT_MATCHED`; an UNRESOLVED one adds `UNRESOLVED_FAIL_CLOSED`. A contextual candidate with a `publicationRestriction` adds `PUBLICATION_RESTRICTED_<CODE>` (for example `PUBLICATION_RESTRICTED_KIN`), whatever its result.
 
 **Preview** is off by default; without it the output carries no `preview` key and no text. With `preview: true`, each contextual candidate carries one of:
 - `INTERNAL_PREVIEW_NOT_RELEASED` and the text: a MATCH whose `editorialRef` is in `editorial`;
@@ -245,21 +270,40 @@ Claims and domain candidates never carry a preview. The resolver never reads a f
 
 ## 6. Quality diagnostics (`lintContextualProfile`)
 
-`lintContextualProfile(profile, { editorial?, qualifierCatalog?, conflicts? })` returns a deep-frozen `{version, ok, errors, findings: [{code, severity, entryIds, detail}], counts}`, sorted. It is pure: fixed term lists and thresholds, no model and no network. An invalid profile, catalog, editorial map or conflict list gives `ok: false`.
+`lintContextualProfile(profile, { editorial?, qualifierCatalog?, conflicts?, strengths?, traditionalFrames? })` returns a deep-frozen `{version: 'contextual-quality/v2', ok, errors, findings: [{code, severity, entryIds, detail}], counts}`, sorted. It is pure: fixed term lists and thresholds, no model and no network. An invalid profile, catalog, editorial map, conflict list, strength map or frame list gives `ok: false`.
+
+- `editorial`: editorialRef → an entry of schema **`b3.contextual-editorial-vi/2`**: exactly `polarity` (the policy polarity vocabulary), `paragraphs` (1..8 non-empty strings), `conditionNote`, `attribution` (non-empty strings) and optionally `cautionNote` and `conflictNote` (absent, `null` or a non-empty string); at most 4,096 characters per text. `editorialEntryProblems` is the shape check (also used by the preview CLI).
+- `strengths`: entryId → the claim's strength (`STRONG`, `MODERATE`, `MODEST`, ...). The generator and the report take the spec's `statement.strength` when B gives it, otherwise the Layer A claim's `strength` in `CLAIMS.json` (by `claimRef`); without either, OVERSTATED_STRENGTH is skipped for that entry.
+- `traditionalFrames`: the phrase list of UNATTRIBUTED_CLAIM (default `TRADITIONAL_FRAMES`: sách cổ, sách xưa, cổ thư, Toàn Thư, theo truyền thống, quan niệm truyền thống, theo phú, câu phú, cổ nhân, người xưa, các nguồn, trường phái, ...).
+
+**Policy change (OD-INTERP-01).** `SENSITIVE_OUTCOME_TERM` is no longer a finding. A health, mortality, fertility or wealth term is a faithful rendering of a classical reading (Rules A, B, E), so it is tagged `TOPIC_TERM` (INFO) for the release reviewers. Fidelity (Rule H) and certain personal predictions (Rule G) are the blockers.
 
 | Code | Severity | Detects |
 | --- | --- | --- |
-| `GENERIC_REPETITION` | WARNING | One star, two palaces, identical text (`IDENTICAL`) or a word-bigram Dice score of at least 0.8 (`NEAR_IDENTICAL`). The text is NFC-lowercased, with palace names and punctuation removed first. |
+| `CERTAIN_PERSONAL_PREDICTION` | BLOCKER | In one sentence (split on `. ! ? ; …` and line breaks) of any text field: a certainty marker with a health, mortality or fertility term (`CERTAIN_WITH_TOPIC`), or a personal address (bạn, anh, chị, quý vị, quý bạn, người xem, lá số của bạn, đương số; kin words such as *anh em* and *chị em* are not an address) with such a term (`ADDRESS_WITH_TOPIC`). Also, anywhere: "sẽ chết / sẽ bệnh / sẽ mắc bệnh ..." (`WILL_DIE_OR_FALL_ILL`), "sẽ không có con / sẽ vô sinh / sẽ có N con" (`WILL_HAVE_NO_CHILD`) and an age at death ("chết năm 45 tuổi", "60 tuổi thì mất", "thọ 80 tuổi", "tuổi thọ ... là 50"; `AGE_AT_DEATH`). A disclaimer sentence ("không phải dự đoán ...") excuses only the address co-occurrence, never a certainty marker or a pattern. |
+| `POLARITY_MISMATCH` | BLOCKER | The editorial entry's `polarity` differs from the profile entry's `polarity` |
+| `PRECONDITION_DROPPED` | BLOCKER | A required precondition of the entry is named nowhere in the paragraphs or the condition note (`requiredPreconditions`, over the direct conjuncts of the condition root): a `birth_stem` leaf (none of its stems named), a `branch` leaf (none of its branches named), or a co-host star on the entry palace (`same_palace`, `host_stars` or `star_present` naming a star other than the anchor; for an `or` of `star_present`, one of them). Names match whole-word, case-insensitively, with spelling variants (Tý/Tí, Tỵ/Tị, Kỉ/Kỷ, Quí/Quý, Tả Phụ/Tả Phù). |
+| `UNATTRIBUTED_CLAIM` | BLOCKER | The paragraphs carry no traditional frame (Rule D). The `attribution` field alone does not count: the reader sees the paragraphs. |
+| `OVERSTATED_STRENGTH` | WARNING | The paragraphs use a superlative (đại phú, đại quý, cực, tột bậc, tuyệt đỉnh, nhất, bậc nhất, vô cùng, ...; *nhất định*, *duy nhất*, *tích cực* and similar are not superlatives) while the claim's strength is modest (`MILD`, `MODEST`, `MODERATE`, `WEAK`, `LOW`, `SMALL`, `LIMITED`, `SLIGHT`) |
+| `TOPIC_TERM` | INFO | Whole-word health, mortality, fertility or wealth terms in any text field, one finding per category. Palace names such as Tật Ách are ignored. |
+| `GENERIC_REPETITION` | WARNING | One star, two palaces, identical paragraphs (`IDENTICAL`) or a word-bigram Dice score of at least 0.8 (`NEAR_IDENTICAL`). The text is NFC-lowercased, with palace names and punctuation removed first. |
 | `FAVOURABLE_IGNORES_MALEFIC` | BLOCKER | A FAVOURABLE entry whose sources name a malefic (`malefic` status `ENCODED`, `BLOCKED` or `DISPUTED`, or a catalog row), with no exclusion that names a malefic (`namesMalefic`). That means a placement leaf on Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không or Địa Kiếp, or a `tu_hoa` leaf for Hóa Kỵ. |
 | `BRIGHTNESS_ONLY_CONDITION` | BLOCKER | Every determinant of the condition other than the star anchor is a brightness leaf or placeholder |
 | `MISSING_TU_HOA_QUALIFIER` | BLOCKER | The qualifier catalog states Tứ Hóa for the star x palace, but the entry says `NOT_STATED` or `NOT_APPLICABLE`. Other qualifiers are reported as `MISSING_QUALIFIER` (WARNING). |
 | `CONTRADICTION_UNEXPLAINED` | BLOCKER | Opposite valence on one star x palace with no shared group and no dispute, unless the pair provably cannot co-match (`cannotCoMatch`): disjoint required branches or birth stems in the conjunction, or co-match by exclusion (below) |
 | `CONTRADICTORY_MATCH_UNEXPLAINED` | BLOCKER | A resolver conflict, passed in, with `explained: false` |
-| `SENSITIVE_OUTCOME_TERM` | BLOCKER | Whole-word health, death, fertility or money-prediction terms. Palace names such as Tật Ách are ignored. |
-| `CERTAINTY_MARKER` | BLOCKER | `chắc chắn`, `chắc hẳn`, `nhất định`, `sẽ`, `ắt`, `ắt hẳn`, `ắt là`, `tất nhiên`, `dĩ nhiên`, `đảm bảo`, `luôn luôn`, `không tránh khỏi`, `không thể tránh`, `100%` |
-| `EDITORIAL_TEXT_MISSING` | INFO | An `editorialRef` with no supplied text |
+| `CERTAINTY_MARKER` | BLOCKER | In any text field: `chắc chắn`, `chắc hẳn`, `nhất định`, `sẽ`, `ắt`, `ắt hẳn`, `ắt là`, `tất nhiên`, `dĩ nhiên`, `đảm bảo`, `luôn luôn`, `không tránh khỏi`, `không thể tránh`, `100%` |
+| `EDITORIAL_TEXT_MISSING` | INFO | An `editorialRef` with no supplied editorial entry |
 
 The catalog input is an internal row shape, `{starId, palaceRole, qualifier, status: SOURCE_STATED | NOT_STATED}`.
+
+**TOPIC_EXCLUSION_REASON (BLOCKER).** `topicExclusionFindings(doc)` is an exported validator over SPECS.json-like or RECLASSIFICATION.json-like input (records under `candidates`, `records`, `reclassifications` or `entries`; the class is `classification` or `revisedClassification`), for the generator and the packet validator. Two kinds:
+- `TOPIC_CODE`: a record's *current* reason (`exclusionReason`, `blockReason`, `blockingReason`, `classificationReason`, `revisedReasonCode`, `reason`, `v2Reason`, `reasonCode`, `reasonCodes`: a code string, `{code}`, or a list) is a topic code (`isTopicReasonCode`: `SENSITIVITY_*`, or a code token such as CHARACTER, FATE, MORAL, KIN, HEALTH, DEATH, FERTILITY, LONGEVITY, WEALTH, STATUS).
+- `TOPIC_ONLY_BLOCK`: a blocked record (`EXCLUDED`, `OPERAND_BLOCKED`, `EVIDENCE_INSUFFICIENT`) whose history is topic-driven (`topicDriven: true`, or a topic `v1Reason` / `v1ExclusionReason`) but which now cites no evidence: no non-topic reason code and no missing operand (`missingConditions[].operand`).
+
+A `v1*` field is history and is never read as a current reason. A missing operand is evidence whatever its name (`SEX`, `TEMPERAMENT`, `ZONE`). An existing release restriction (`RELEASE_RESTRICTION_*`, `PUBLICATION_RESTRICTED_*`) is a permitted reason (Rule F). Worker A's `RECLASSIFICATION.json` (59 records) gives 0 findings: each of its still-blocked topic-driven records names a missing operand (for example `SEX`, `REFERENT`). The frozen V1 packet carries 28 such records (the 27 topic-cited exclusions of the V2 plan plus the second `SENSITIVITY_KIN_FERTILITY_AND_NO_SEX_OPERAND` record, which the plan counts as an operand blocker).
+
+**Editorial fidelity fixtures.** `backend/test/fixtures/contextualEditorialFidelity.json` holds 14 ACCEPTABLE and 16 UNACCEPTABLE Vietnamese transformations, modelled on policy §5: favourable and unfavourable, wealth and poverty, character, monastic, short life, stem-, branch- and co-host-conditioned, disputed, mild and strong, kin, health and fertility. Every acceptable case gives zero blockers, including short-life and illness symbolism framed historically; every unacceptable case asserts its finding code.
 
 **Research catalog.** `researchQualifierCatalog(QUALIFIERS.json)` maps Worker A's catalog onto these rows. It is strict: it checks the schema, needs a catalog star, a function palace and a source line on every row, and fails closed. It also returns the clause-level provenance.
 
@@ -275,18 +319,24 @@ Three lists are not mapped:
 - `tamHopOpposite` has no linter qualifier.
 - `brightness.menhBranchGrades` states the grade together with the branch, so the branch leaf carries it.
 
-Policy-blocked rows are left out.
+Rows of the formerly policy-blocked palaces (Tử Tức, Tật Ách, Phụ Mẫu) are kept by default since V2: a topic is no research exclusion, so those palaces may hold entries, with a `publicationRestriction`. `{ policyBlocked: 'exclude' }` reproduces the V1 behaviour.
 
-**Real profile.** The real profile with the real catalog, the cohort conflicts and Worker E's editorial paragraphs (`inputs/editorial-vi.json`) gives 0 BLOCKERs, no text finding and 7 `MISSING_QUALIFIER` warnings (spec revision 3, 88 entries). The entry notes (`conditionNote`, `cautionNote`, `conflictNote`) are linted separately for outcome terms and certainty markers only, since they are templated by design, and give 0 findings. A text BLOCKER in either pass fails the report's cross-checks.
+**FAVOURABLE_IGNORES_MALEFIC refinements (V2).**
+- A favourable clause whose own condition names a malefic positively is the malefic case itself (火貪: Tham Lang with Hỏa Tinh), not a reading that ignores one: no finding.
+- **Explained (Lead ruling).** An entry-level dispute with code `SOURCE_CONFLICT` or `CROSS_TEXT_COUNTER_CONDITION` (`EXPLAINING_DISPUTES`) whose evidence is a locator of a catalog malefic clause of the entry's cell records the other text's counter-condition without importing it. The finding becomes an explained WARNING (`detail.explainedBy`). The check needs the clause provenance: `lintContextualProfile(..., { qualifierClauses: researchQualifierCatalog(...).clauses })`; without it, or with another dispute code, or with evidence that is not the malefic clause, it stays a BLOCKER. `thien_dong-menh-29` (J3:305, J2:201 / J2:211 cited, DSP-57) is the one such case.
 
-All 7 warnings are classified in `QUALIFIER_NOTES` of the generator, and none needs a fix (§3.2). The catalog is cell level (star x palace), but an entry is clause level:
+**Real profile.** The V2 profile (144 entries, SPECS revision 2) with the real catalog and clause provenance, the cohort conflicts, the claim strengths and Worker A's V2 editorial (`contextual-stars-v2/inputs/editorial-vi.json`, 144 entries, every field linted) gives **0 BLOCKERs**: 1 explained `FAVOURABLE_IGNORES_MALEFIC` WARNING, 20 `MISSING_QUALIFIER` WARNINGs and 45 `TOPIC_TERM` INFO tags (WEALTH 25, MORTALITY 16, HEALTH 4). The fidelity detectors (CERTAIN_PERSONAL_PREDICTION, POLARITY_MISMATCH, EDITORIAL_LABEL_MISMATCH, PRECONDITION_DROPPED, UNATTRIBUTED_CLAIM, OVERSTATED_STRENGTH) find nothing. The one PRECONDITION_DROPPED on the first pass (`thien_dong-quan_loc-07`, "gặp Kình, Đà, Hỏa, Linh, Không, Kiếp") was a linter false positive, fixed by accepting the classical one-word sát names. A text BLOCKER fails the report's cross-checks.
+
+The editorial entries may carry identity and audit metadata (`candidateId`, `claimRef`, `classification`, `origin`, `publicationRestriction`, `v1EditorialRef`, `auditFixes`). It is never linted as reader text, but `EDITORIAL_LABEL_MISMATCH` (BLOCKER) reports a repeated id, claim, class or restriction that disagrees with the entry.
+
+All 20 warnings are classified in `QUALIFIER_NOTES` of the generator, and none needs a fix (§3.2). The catalog is cell level (star x palace), but an entry is clause level:
 
 | Category | Count | Meaning |
 | --- | --- | --- |
-| `OTHER_CLAUSE` | 4 | `birth_stem` on `tu_vi-menh-10`, `-11`, `-18` and `-23`. The cell's stems are on the branch-table lines (J2:128 to J2:134). The entry's own clause (J2:127, 138, 316) names no stem. |
-| `NOT_FAVOURABLE` | 3 | `malefic` on an unfavourable entry (`thien_phu-menh-03`, `tu_vi-menh-02` and `-11`). A malefic counter-condition withholds only a favourable reading (spec rule EX-5). |
-
-The earlier `SAME_LINE_OTHER_CLAUSE` and `OPEN_SPEC_QUESTION` classes are empty. `thien_phu-menh-12` is now EXCLUDED, and revision 3 gives `tu_vi-menh-18` its counter-conditions.
+| `OTHER_CLAUSE` | 10 | `birth_stem` on an entry whose own clause names no stem (the stems are on the branch-table lines), or a J3 clause against the J2 cell |
+| `SAME_LINE_OTHER_CLAUSE` | 1 | `thien_phu-menh-12`: the stems are in other clauses of J2:237 |
+| `NOT_FAVOURABLE` | 8 | `malefic` on an unfavourable entry. A malefic counter-condition withholds only a favourable reading (spec rule EX-5). |
+| `CROSS_TEXT_DISPUTE` | 1 | `thien_dong-menh-29`: J3 states no malefic; the J2 counter-verses are a cited dispute (above) |
 
 **Co-match by exclusion.** `cannotCoMatch` also proves a pair non-co-matchable when one side's exclusion fires, on host presence, for every placement the other side requires.
 - *Fires on host presence:* `hostExcluders` collects the root `star_present`, or the `star_present` leaves among the top-level disjuncts, with nested `or` flattened and nothing taken from under `and` or `not`.
@@ -294,7 +344,9 @@ The earlier `SAME_LINE_OTHER_CLAUSE` and `OPEN_SPEC_QUESTION` classes are empty.
 
 It is sound because an entry that MATCHes has an exclusion that is NO_MATCH, so none of those stars is present, and the other side's condition fails.
 
-The specs annotate 22 SOURCE_CONFLICT disputes `coMatch: NEVER_BY_EXCLUSION`. The test proves all 22 pairs non-co-matchable, and proves that no `POSSIBLE` pair is. With those 22 disputes dropped, the linter raises no CONTRADICTION_UNEXPLAINED, so a later spec revision may drop them. The specs are not edited here.
+The V1 specs annotate 22 SOURCE_CONFLICT disputes `coMatch: NEVER_BY_EXCLUSION`. The test proves all 22 pairs non-co-matchable, and proves that no `POSSIBLE` pair is. The V2 specs dropped those disputes (fix `DROP_NEVER_BY_EXCLUSION_DISPUTES`), and the linter raises no CONTRADICTION_UNEXPLAINED.
+
+**SPECS.md §9 rule (V2).** A required `or` may also hold members that can never MATCH (`neverMatches`: a placeholder or a brightness leaf, an `and` with such a conjunct, or an `or` of such members; never a `not`, since not(NO_MATCH) is MATCH), and nested `or`s of `star_present` are flattened. Its `star_present` placements then form a presence requirement. This is sound: for the condition to MATCH, that `or` must MATCH, and a never-matching member cannot make it so. Of the 23 V2 disputes B annotated `NEVER_ON_GRID`, 13 are now proved; the other 10 (9 against `thien_phu-menh-12`, whose requirement is a `tam_hop` pair, and `tu_vi-menh-10` against `-04`, whose separation the linter does not model) stay declared disputes.
 
 ## 7. Isolation
 
@@ -317,30 +369,30 @@ The cross-checks below fail `--check`:
 - The committed profile equals the generator output. The linter reports no BLOCKER (profile or editorial text) and no unclassified `MISSING_QUALIFIER`.
 - When the editorial file is present, it has text for every entry and no id outside the profile.
 
-The report holds 108 candidates: the 88 contextual entries (spec revision 3), the 14 claims and the 6 domain candidates. 824 charts have any MATCH (it was 665 before the pilot: 647 claim charts plus the domain gain of 18). The default totals are unchanged at 647 / 770.
+The report holds 164 candidates: the 144 contextual entries (V2 SPECS revision 2), the 14 claims and the 6 domain candidates. 939 charts have any MATCH (665 without contextual entries: 647 claim charts plus the domain gain of 18; 824 with the V1 pilot). The default totals are unchanged at 647 / 770, and the applicability sha still starts `f6ba17c8`.
 
-**`pilot` section** (schema `contextual-report/v2`). It is kept apart from the claim and domain figures, and its knowledge coverage is not code coverage.
+**`pilot` section** (schema `contextual-report/v3`). It is kept apart from the claim and domain figures, and its knowledge coverage is not code coverage.
 
 | Block | Content | Today |
 | --- | --- | --- |
-| `profile` | Identity, entry count, enabled count, the LF sha256 of the committed file, `generatedFrom`, verdict provenance, data nodes and bounds | 88 entries, 0 enabled, `AI_PROPOSAL`, no board ruling; 15,046 data nodes |
-| `knowledgeCoverage.grid` | Cells of the 14 x 12 grid with at least one PILOT_READY entry, by `COVERAGE_MATRIX` status | 16 / 168: 8 SOURCE_SUPPORTED, 4 CONDITIONAL_SUPPORT, 4 SOURCE_CONFLICT |
-| `knowledgeCoverage.starPalace` | Per pilot star x palace: matrix status, base status, policy block, ready and excluded candidates | 24 rows |
-| `knowledgeCoverage.pilotNonBlocked` | Share of the pilot stars' non-blocked SOURCE_SUPPORTED and CONDITIONAL_SUPPORT cells that are covered | 12 / 13 by status (only `thien_phu:huynh_de` is uncovered, as all its candidates are kin-sensitivity exclusions); 16 / 18 by base status |
-| `cohort` | Contextual-only figures over 1,152 charts as if enabled: per-entry MATCH, NO_MATCH, EXCLUDED and UNRESOLVED with reasons; totals; UNRESOLVED share; charts with any contextual MATCH; top matches; entries without a cohort match; conflicts per group and per opposite-valence pair; duplicates | See below |
-| `lint` | Counts by detector and severity, profile and text blockers, the editorial's coverage (present, entries with text, missing, extra ids), the notes pass, repetition pairs, catalog rows, qualifier fixes, and the `MISSING_QUALIFIER` classification | `MISSING_QUALIFIER` 7; 0 blockers; no text finding; editorial 88 / 88 (Worker E, final pass for revision 3), AI-authored with second review pending |
+| `profile` | Identity, entry count, enabled count, the LF sha256 of the committed file, `generatedFrom`, verdict provenance, data nodes and bounds | v2, 144 entries, 0 enabled, `AI_PROPOSAL`, no board ruling; 24,946 data nodes |
+| `coverage` | Before / after: the frozen V1 pilot against the V2 specs and profile, by classification, polarity, origin and star | V1 88 entries (FAV 72, UNFAV 12, MIXED 4) of 147 candidates. V2 144 entries of 236 candidates: ELIGIBLE 91, POLICY_RESTRICTED 23, SOURCE_DISPUTED 26, CONDITIONAL 4; FAV 95, UNFAV 35, MIXED 8, NEUTRAL 6; V1_READY 88, V1_PROMOTED 20, V2_NEW 36; Tử Vi 63, Thiên Phủ 45, Thiên Đồng 36. All 88 V1 entries are kept; 56 are new. |
+| `publicationRestriction` | Entries and candidates per restriction code | Entries KIN 21, HEALTH 3, LONGEVITY 1, none 119 (candidates: KIN 45, HEALTH 4, LONGEVITY 4) |
+| `classificationNotes` | Review notes where the trees and the class may disagree (never errors) | ELIGIBLE_WITH_UNEVALUABLE_EXCLUSION 48, SOURCE_DISPUTED_WITHOUT_ENTRY_DISPUTE 13 |
+| `topicExclusion` | TOPIC_EXCLUSION_REASON findings over the specs and the reclassification record | 0 and 0 |
+| `knowledgeCoverage.grid` | Cells of the 14 x 12 grid with at least one entry, by `COVERAGE_MATRIX` status | 27 / 168: 15 SOURCE_SUPPORTED, 6 CONDITIONAL_SUPPORT, 6 SOURCE_CONFLICT |
+| `knowledgeCoverage.pilotNonBlocked` | Share of the pilot stars' non-blocked SOURCE_SUPPORTED and CONDITIONAL_SUPPORT cells that are covered | 21 / 21 by status |
+| `knowledgeCoverage.formerlyPolicyBlocked` | The pilot stars' Tử Tức / Tật Ách / Phụ Mẫu cells | 9 cells, 0 covered (the V2 specs keep those palaces out of scope, #131) |
+| `cohort` | Contextual-only figures over 1,152 charts as if enabled, with totals by polarity, class and restriction | See below |
+| `lint` | Counts by detector and severity, profile and text blockers, the editorial's coverage, topic tags, the number of claim strengths given, repetition pairs, catalog rows, qualifier fixes and the `MISSING_QUALIFIER` classification | 0 blockers; WARNING 21 (MISSING_QUALIFIER 20, one explained FAVOURABLE_IGNORES_MALEFIC); INFO 45 (TOPIC_TERM); editorial 144 / 144 (Worker A, AI-authored, second review pending); 236 strengths |
 
-Cohort figures today (spec revision 3: 101,376 entry x chart evaluations):
-- **Totals:** MATCH 607, NO_MATCH 99,914, EXCLUDED 610, UNRESOLVED 245.
-- **UNRESOLVED share:** 0.24%. Counted per entry and chart, the requirement codes are BRIGHTNESS_UNAPPROVED 209, FORMATION_PLACEHOLDER 165 and TU_HOA_SCHOOL_VARIANT 4. One result can carry several codes.
-- **Charts with a contextual MATCH:** 424.
-- **Top matches:** `thien_phu-thien_di-01` (38), `thien_phu-dien_trach-01` (29), `thien_phu-tai_bach-01` (27).
-- **Conflicts:** 37 conflict instances, all explained: 27 mutual-exclusion, 8 opposite-valence and 2 declared-dispute.
-  - The declared-dispute pair is `tu_vi-menh-08` (FAVOURABLE) with `tu_vi-menh-18` (MIXED), on 2 charts.
-  - Per group: MX-02 2, MX-11 2, MX-12 4, MX-14 8 and MX-15 11 charts. MX-01 does not fire on this cohort (the tests cover it on another chart). The source-tail groups MX-06 and MX-07 never fire.
-  - Revision 3 removed MX-04, MX-10 and MX-16.
-- **Duplicates:** 0.
-- **No cohort match:** 13 entries never match on the 1,152 charts. They do match on Worker B's larger search grid, and they are listed for Worker D.
+Cohort figures today (165,888 entry x chart evaluations):
+- **Totals:** MATCH 1,202, NO_MATCH 163,208, EXCLUDED 1,000, UNRESOLVED 478.
+- **By polarity:** unfavourable entries MATCH 301 times and favourable ones 791 times. Unfavourable readings are retained, not suppressed.
+- **UNRESOLVED share:** 0.29%. The requirement codes are FORMATION_PLACEHOLDER 323, BRIGHTNESS_UNAPPROVED 321 and TU_HOA_SCHOOL_VARIANT 32.
+- **Charts with a contextual MATCH:** 731.
+- **Conflicts:** 53 instances, all explained: 37 mutual-exclusion, 14 opposite-valence and 2 declared-dispute.
+- **Duplicates:** 0. **No cohort match:** 16 entries.
 
 ### 8.1 Developer preview CLI (internal)
 
@@ -350,12 +402,13 @@ node backend/scripts/contextualPreview.mjs --solar YYYY-MM-DD --hour <1..12> --g
 
 - `--hour` is the engine's hour-branch index (1 = Tí ... 12 = Hợi).
 - The chart is cast through the cohort path (`castChart`). The resolver runs with `enabled: true` and `asIfEnabled: true`, and the JSON result goes to stdout.
-- With `--preview`, the CLI loads `docs/knowledge/research/contextual-stars-v1/inputs/editorial-vi.json` if it is present. The file has schema `b3.contextual-editorial-vi/1`, with paragraphs joined by a blank line. The CLI passes it as `editorial`. Without the file, MATCH entries show `EDITORIAL_UNAVAILABLE`.
+- With `--preview`, the CLI loads `docs/knowledge/research/contextual-stars-v2/inputs/editorial-vi.json` if it is present. The file has schema `b3.contextual-editorial-vi/2` and every entry is shape-checked (`editorialEntryProblems`). The paragraphs, joined by a blank line, are passed as `editorial`. Without the file, MATCH entries show `EDITORIAL_UNAVAILABLE`.
 - The preview exists only for engineering. No runtime module imports it, and it opens no port, makes no network request and writes no file. Every candidate stays WITHHELD.
 
 ## 9. Limits and open items
 
-- **The pilot is loaded, but nothing is enabled or approved.** The 88 entries are disabled. `boardVerdict` and `confidence` are AI proposals with no board ruling (§3), and the editorial is AI-authored with its second review pending.
+- **The V2 profile is loaded, but nothing is enabled or approved.** The 144 entries are disabled and WITHHELD. `boardVerdict` and `confidence` are AI proposals with no board ruling (§3). The editorial is AI-authored, with its second review pending. A publication restriction is a reviewer flag, not a release decision.
+- **Thiên Đồng Mệnh.** The favourable J2 lines are OPERAND_BLOCKED on the L211 seat grade (落閑宮) and carry no entry. The golden suite runs each would-be entry (its condition, with the L211 fragment as the exclusion) over the 1,152-chart cohort: it is never MATCH, and it is UNRESOLVED (BRIGHTNESS_UNAPPROVED) wherever its condition holds.
 - Brightness never resolves until a profile is approved. A Tứ Hóa variant cell abstains until an owner chooses a table.
 - **No pilot clause keys on the Nhâm Khoa variant.** The variant (Thiên Phủ vs Tả Phù, DSP-01) is a context-only qualifier (`tu_hoa` DISPUTED, no leaf). A Nhâm-stem Thiên Phủ entry such as `thien_phu-menh-08` is therefore determinate at Nhâm. The real Tứ Hóa abstention in the pilot is the Canh Kỵ cell, on the Thiên Tướng 忌 exclusions of `tu_vi-tai_bach-02` and `-03`. The tests show that a leaf keyed on Thiên Phủ Khoa would abstain at Nhâm.
 - **Declared disputes are metadata.** Worker B declared 79 SOURCE_CONFLICT disputes between opposite-valence entries. In 49 of them the favourable side's exclusion removes, on host presence, every star the unfavourable side requires, so the pair can never co-match. The resolver reports conflicts only between candidates that actually MATCH on a chart: one such pair on the cohort, explained. A dispute only marks such a conflict as `explained`; it creates none.

@@ -1,32 +1,48 @@
-// Contextual quality diagnostics (deterministic linter). Spec: docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md §5.
+// Contextual quality diagnostics (deterministic linter, contextual-quality/v2). Spec:
+// docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md §5; policy docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.
 // Every detector has a positive and a negative SYNTHETIC fixture; the editorial strings are test inputs, not wording.
+// The editorial fidelity regression fixtures (policy §5) are in contextualEditorialFidelity.test.mjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RESEARCH_QUALIFIER_MAPPING, lintContextualProfile, normalizeForComparison, researchQualifierCatalog, textSimilarity } from '../src/knowledge/semantics/contextualQuality.js';
+import {
+    EDITORIAL_CODES, FINDING_SEVERITY, RESEARCH_QUALIFIER_MAPPING, TRADITIONAL_FRAMES, editorialEntryProblems, isTopicReasonCode, lintContextualProfile, normalizeForComparison,
+    personalPredictionHits, requiredPreconditions, researchQualifierCatalog, superlativeTerms, textSimilarity, topicExclusionFindings
+} from '../src/knowledge/semantics/contextualQuality.js';
+import { POLARITY_OF_VALENCE } from '../src/knowledge/semantics/contextualProfile.js';
 import { QUALIFIER_FIXES, QUALIFIER_NOTES, buildContextualProfile } from '../scripts/buildContextualProfile.mjs';
 
 const BACKEND = fileURLToPath(new URL('../', import.meta.url));
-const PROFILE_FILE = JSON.parse(readFileSync(path.join(BACKEND, 'src', 'knowledge', 'semantics', 'profiles', 'b3-contextual-stars.v1.json'), 'utf8'));
+const PROFILE_FILE = JSON.parse(readFileSync(path.join(BACKEND, 'src', 'knowledge', 'semantics', 'profiles', 'b3-contextual-stars.v2.json'), 'utf8'));
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const LOC = { file: 'docs/knowledge/example.txt', entry: 'section', line: 1, lfLineSha256: 'a'.repeat(64), lineChars: 10, role: 'primary' };
 const NOT = { status: 'NOT_STATED' };
 const quals = (over = {}) => ({ brightness: NOT, tu_hoa: NOT, birth_stem: NOT, coHost: NOT, malefic: NOT, ...over });
 const present = (target, starId) => ({ op: 'star_present', target, starId });
+const nodesOf = (t) => (!t || typeof t !== 'object' ? [] : [t, ...(Array.isArray(t.items) ? t.items.flatMap(nodesOf) : []), ...(t.item ? nodesOf(t.item) : [])]);
 function entry(star, palace, nn, over = {}) {
-    return {
+    const e = {
         entryId: `CSI-v1-${star}-${palace}-${String(nn).padStart(2, '0')}`, starId: star, palaceRole: palace, scope: `SCOPE_${nn}`, valence: 'NEUTRAL',
+        classification: null, polarity: null, publicationRestriction: null, claimRef: 'CLM-synthetic',
         locators: [clone(LOC)], sourceEdition: { sourceId: 'synthetic-source', editionId: 'synthetic-edition' }, sourceProfile: 'synthetic-profile', schoolProfile: 'vn-tam-hop-default',
         confidence: 'MEDIUM', boardVerdict: 'PROVISIONAL_SUPPORTED_WITH_LIMITATIONS', sensitivity: { level: 'LOW', codes: ['SYNTHETIC_ONLY'] },
         condition: present(palace, star), exclusion: null, qualifiers: quals(), mutualExclusionGroup: null, precedence: null, disputes: [], editorialRef: null,
         unresolvedBehaviour: 'FAIL_CLOSED', rollback: 'Set enabled to false or delete the entry.', enabled: false, ...over
     };
+    if (!Object.hasOwn(over, 'polarity')) e.polarity = POLARITY_OF_VALENCE[e.valence] ?? 'TRADITIONAL_NEUTRAL';
+    if (!Object.hasOwn(over, 'classification')) e.classification = [...nodesOf(e.condition), ...nodesOf(e.exclusion)].some((n) => ['unresolved', 'brightness', 'tu_hoa'].includes(n.op)) ? 'CONDITIONAL_CANDIDATE' : 'ELIGIBLE_CONTEXTUAL_CANDIDATE';
+    return e;
 }
+/** A b3.contextual-editorial-vi/2 entry with the given paragraph(s). */
+const ed = (paragraphs, over = {}) => ({ polarity: 'TRADITIONAL_NEUTRAL', paragraphs: Array.isArray(paragraphs) ? paragraphs : [paragraphs], conditionNote: 'Điều kiện theo nguồn.', attribution: 'Toàn Thư (J2).', ...over });
+/** editorial option: a string value is wrapped into an entry (TRADITIONAL_NEUTRAL polarity, the default entry valence here). */
+const edMap = (m) => Object.fromEntries(Object.entries(m).map(([k, v]) => [k, typeof v === 'string' ? ed(v) : v]));
 const profileOf = (entries) => ({ ...clone(PROFILE_FILE), entries });
 const lint = (entries, options) => {
-    const r = lintContextualProfile(profileOf(entries), options);
+    const o = options && Object.hasOwn(options, 'editorial') ? { ...options, editorial: edMap(options.editorial) } : options;
+    const r = lintContextualProfile(profileOf(entries), o);
     assert.equal(r.ok, true, r.errors.join('; '));
     return r;
 };
@@ -35,7 +51,7 @@ const has = (r, code, ids) => r.findings.some((f) => f.code === code && (!ids ||
 
 test('clean profile: no finding', () => {
     const r = lint([entry('tu_vi', 'menh', 1, { editorialRef: 'ED-1' }), entry('tu_vi', 'tai_bach', 1, { editorialRef: 'ED-2' })],
-        { editorial: { 'ED-1': 'Sao này thủ cung Mệnh, sách mô tả người có khí chất điềm tĩnh.', 'ED-2': 'Ở cung Tài Bạch, sách nói về cách xoay xở công việc theo nhịp riêng.' } });
+        { editorial: { 'ED-1': 'Sao này thủ cung Mệnh, sách cổ mô tả người có khí chất điềm tĩnh.', 'ED-2': 'Ở cung Tài Bạch, theo truyền thống sách nói về cách xoay xở công việc theo nhịp riêng.' } });
     assert.deepEqual(r.findings, []);
     assert.deepEqual(r.counts, {});
 });
@@ -123,18 +139,22 @@ test('CONTRADICTION_UNEXPLAINED: opposite valence on one star x palace that can 
     assert.deepEqual(r.findings.map((f) => [f.code, f.entryIds]), [['CONTRADICTORY_MATCH_UNEXPLAINED', ['x', 'y']]]);
 });
 
-test('SENSITIVE_OUTCOME_TERM: health, death, fertility and money predictions; palace names and look-alike words pass', () => {
+test('TOPIC_TERM (was SENSITIVE_OUTCOME_TERM): health, mortality, fertility and wealth terms are INFO only, never a blocker', () => {
     const text = (t) => lint([entry('tu_vi', 'menh', 1, { editorialRef: 'E' })], { editorial: { E: t } });
-    const cat = (r) => r.findings.filter((f) => f.code === 'SENSITIVE_OUTCOME_TERM').map((f) => f.detail.category);
-    assert.deepEqual(cat(text('Dễ mắc bệnh về đường tiêu hóa.')), ['HEALTH']);
-    assert.deepEqual(cat(text('Có thể yểu mệnh nếu gặp sát tinh.')), ['DEATH']);
-    assert.deepEqual(cat(text('Đường con cái hiếm muộn.')), ['FERTILITY']);
-    assert.deepEqual(cat(text('Về già giàu có, phát tài lớn.')), ['MONEY_PREDICTION']);
-    assert.deepEqual(cat(text('BỆNH tật và PHÁ SẢN.')), ['HEALTH', 'MONEY_PREDICTION'], 'case-insensitive; one finding per category');
+    const cat = (r) => r.findings.filter((f) => f.code === 'TOPIC_TERM').map((f) => f.detail.category);
+    assert.deepEqual(cat(text('Sách cổ nói dễ mắc bệnh về đường tiêu hóa.')), ['HEALTH']);
+    assert.deepEqual(cat(text('Sách cổ cho là có thể yểu mệnh nếu gặp sát tinh.')), ['MORTALITY']);
+    assert.deepEqual(cat(text('Sách cổ chép đường con cái hiếm muộn.')), ['FERTILITY']);
+    assert.deepEqual(cat(text('Sách cổ mô tả về già giàu có, phát tài lớn.')), ['WEALTH']);
+    assert.deepEqual(cat(text('Sách cổ: BỆNH tật và PHÁ SẢN.')), ['HEALTH', 'WEALTH'], 'case-insensitive; one finding per category');
+    const r = text('Theo sách cổ, cách này thọ không dài, của cải hao tán.');
+    assert.deepEqual(r.findings.map((f) => [f.code, f.severity]), [['TOPIC_TERM', 'INFO'], ['TOPIC_TERM', 'INFO']], 'faithful short-life and poverty symbolism is no blocker');
+    assert.equal(FINDING_SEVERITY.TOPIC_TERM, 'INFO');
+    assert.equal(Object.hasOwn(FINDING_SEVERITY, 'SENSITIVE_OUTCOME_TERM'), false, 'the topic blocker is removed');
     // Negatives.
-    assert.deepEqual(cat(text('Sao này nằm ở cung Tật Ách theo vòng an sao.')), [], 'the palace name Tật Ách is not an outcome term');
-    assert.deepEqual(cat(text('Người có tính cách điềm tĩnh, chừng mực.')), []);
-    assert.deepEqual(cat(text('Thích chơi cờ, chết mê âm nhạc')).length, 1, 'whole words only: chết is still flagged, by design');
+    assert.deepEqual(cat(text('Sao này nằm ở cung Tật Ách theo vòng an sao, sách cổ ghi.')), [], 'the palace name Tật Ách is not an outcome term');
+    assert.deepEqual(cat(text('Sách cổ: người có tính cách điềm tĩnh, chừng mực.')), []);
+    assert.deepEqual(cat(text('Thích chơi cờ, chết mê âm nhạc')).length, 1, 'whole words only: chết is still tagged, by design');
     assert.deepEqual(cat(text('Tính hay chếtch')), [], 'no partial-word match');
 });
 
@@ -173,13 +193,18 @@ test('EDITORIAL_TEXT_MISSING, determinism and fail-closed inputs', () => {
 const ROOT = path.resolve(BACKEND, '..');
 const QUALIFIERS = JSON.parse(readFileSync(path.join(ROOT, 'docs', 'knowledge', 'research', 'contextual-stars-v1', 'QUALIFIERS.json'), 'utf8'));
 
-test('research catalog: QUALIFIERS.json maps onto linter rows (strict, deterministic, policy-blocked rows left out)', () => {
+test('research catalog: QUALIFIERS.json maps onto linter rows (strict, deterministic; formerly policy-blocked rows kept by default)', () => {
     const c = researchQualifierCatalog(QUALIFIERS);
     assert.equal(c.ok, true, c.errors.join('; '));
     assert.deepEqual(researchQualifierCatalog(clone(QUALIFIERS)), c);
     assert.ok(c.rows.length > 0 && c.rows.every((r) => Object.keys(r).length === 4 && r.status === 'SOURCE_STATED'));
     assert.deepEqual([...new Set(c.rows.map((r) => r.qualifier))].sort(), RESEARCH_QUALIFIER_MAPPING.map((m) => m.qualifier).sort());
-    assert.ok(!c.rows.some((r) => ['tu_tuc', 'tat_ach', 'phu_mau'].includes(r.palaceRole)), 'policy-blocked palaces');
+    // OD-INTERP-01: a topic is no research exclusion, so the Tử Tức / Tật Ách / Phụ Mẫu rows are kept; the V1 behaviour on request.
+    const v1 = researchQualifierCatalog(QUALIFIERS, { policyBlocked: 'exclude' });
+    assert.ok(v1.ok && !v1.rows.some((r) => ['tu_tuc', 'tat_ach', 'phu_mau'].includes(r.palaceRole)), 'policy-blocked palaces left out on request');
+    assert.ok(c.rows.some((r) => ['tu_tuc', 'tat_ach', 'phu_mau'].includes(r.palaceRole)), 'kept by default');
+    assert.ok(v1.rows.every((r) => c.rows.some((x) => JSON.stringify(x) === JSON.stringify(r))), 'the default is a superset');
+    assert.equal(researchQualifierCatalog(QUALIFIERS, { policyBlocked: 'maybe' }).ok, false);
     // The pilot stars: Tứ Hóa is stated for Thiên Phủ in Mệnh (J2:237, J2:245) and Tài Bạch (J2:643) only.
     assert.deepEqual(c.rows.filter((r) => r.qualifier === 'tu_hoa' && ['tu_vi', 'thien_phu'].includes(r.starId)).map((r) => `${r.starId}:${r.palaceRole}`), ['thien_phu:menh', 'thien_phu:tai_bach']);
     assert.deepEqual(c.clauses.filter((r) => r.qualifier === 'tu_hoa' && r.starId === 'thien_phu').map((r) => r.line), [237, 245, 643]);
@@ -200,15 +225,17 @@ test('research catalog: QUALIFIERS.json maps onto linter rows (strict, determini
 test('real profile lint: no BLOCKER; every MISSING_QUALIFIER classified; listed qualifier fixes hold', () => {
     const built = buildContextualProfile();
     assert.deepEqual(built.problems, []);
-    const r = lintContextualProfile(PROFILE_FILE, { qualifierCatalog: built.catalog.rows });
+    const r = lintContextualProfile(PROFILE_FILE, { qualifierCatalog: built.catalog.rows, qualifierClauses: built.catalog.clauses });
     assert.equal(r.ok, true);
     assert.deepEqual(r.findings.filter((f) => f.severity === 'BLOCKER'), []);
-    assert.deepEqual(Object.keys(r.counts).sort(), ['EDITORIAL_TEXT_MISSING', 'MISSING_QUALIFIER']);
+    assert.deepEqual(Object.keys(r.counts).filter((k) => !['EDITORIAL_TEXT_MISSING', 'MISSING_QUALIFIER', 'FAVOURABLE_IGNORES_MALEFIC'].includes(k)), []);
+    // The one FAVOURABLE_IGNORES_MALEFIC is the explained cross-text case (Lead ruling): a WARNING, not a blocker.
+    assert.deepEqual(r.findings.filter((f) => f.code === 'FAVOURABLE_IGNORES_MALEFIC').map((f) => [f.entryIds[0], f.severity, f.detail.explainedBy]), [['CSI-v2-thien_dong-menh-29', 'WARNING', 'SOURCE_CONFLICT']]);
+    // Without the clause provenance the same finding cannot be explained: it blocks.
+    assert.ok(lintContextualProfile(PROFILE_FILE, { qualifierCatalog: built.catalog.rows }).findings.some((f) => f.code === 'FAVOURABLE_IGNORES_MALEFIC' && f.severity === 'BLOCKER'));
     assert.equal(r.counts.EDITORIAL_TEXT_MISSING, PROFILE_FILE.entries.length, 'no editorial text supplied here');
     const warned = r.findings.filter((f) => f.code === 'MISSING_QUALIFIER').map((f) => `${f.entryIds[0]}|${f.detail.qualifier}`).sort();
-    assert.deepEqual(warned, Object.keys(QUALIFIER_NOTES).sort());
-    // B's revision-3 drafts give 7 warnings, all classified; the three former fixes named candidates that are now EXCLUDED.
-    assert.equal(warned.length + Object.keys(QUALIFIER_FIXES).length, 7);
+    assert.deepEqual(warned, Object.keys(QUALIFIER_NOTES).sort(), 'every MISSING_QUALIFIER warning is classified, and every note still matches one');
     for (const [id, fix] of Object.entries(QUALIFIER_FIXES)) {
         const e = PROFILE_FILE.entries.find((x) => x.entryId === id);
         assert.equal(e.qualifiers[fix.qualifier].status, 'ENCODED', id);
@@ -269,8 +296,181 @@ test('co-match by exclusion: the 22 pairs the specs annotate NEVER_BY_EXCLUSION 
     const pairKeys = new Set(never.map(([a, b]) => `${a}|${b}`));
     const stripped = clone(PROFILE_FILE);
     for (const e of stripped.entries) e.disputes = e.disputes.filter((d) => !pairKeys.has(`${e.entryId}|${d.against}`) && !pairKeys.has(`${d.against}|${e.entryId}`));
-    assert.ok(stripped.entries.reduce((n, e) => n + e.disputes.length, 0) < PROFILE_FILE.entries.reduce((n, e) => n + e.disputes.length, 0));
+    // V2 (fix DROP_NEVER_BY_EXCLUSION_DISPUTES) already dropped them: stripping removes nothing more.
+    assert.equal(stripped.entries.reduce((n, e) => n + e.disputes.length, 0), PROFILE_FILE.entries.reduce((n, e) => n + e.disputes.length, 0));
     const r = lintContextualProfile(stripped);
     assert.equal(r.ok, true, r.errors.join('; '));
     assert.deepEqual(r.findings.filter((f) => f.code === 'CONTRADICTION_UNEXPLAINED'), []);
+});
+
+// ---------------------------------------------------------------- v2 fidelity detectors (policy OD-INTERP-01)
+
+const one = (e, edEntry, options = {}) => lint([{ ...e, editorialRef: 'E' }], { editorial: { E: edEntry }, ...options });
+const blockers = (r) => r.findings.filter((f) => f.severity === 'BLOCKER').map((f) => f.code);
+
+test('FAVOURABLE_IGNORES_MALEFIC: explained by an entry dispute citing the malefic clause (WARNING); undocumented still blocks', () => {
+    const J2 = 'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt';
+    const J3 = 'docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt';
+    const loc = (file, line, role) => ({ ...clone(LOC), file, line, role });
+    const clauses = [{ starId: 'thien_dong', palaceRole: 'menh', qualifier: 'malefic', source: 'J2', file: J2, line: 211, clauseIndex: 1 }];
+    const catalog = [{ starId: 'thien_dong', palaceRole: 'menh', qualifier: 'malefic', status: 'SOURCE_STATED' }];
+    const fav = (disputes, locators = [loc(J3, 305, 'primary'), loc(J2, 211, 'related')]) => entry('thien_dong', 'menh', 29, { entryId: 'CSI-v2-thien_dong-menh-29', valence: 'FAVOURABLE', locators, disputes });
+    const f = (e, opts = { qualifierCatalog: catalog, qualifierClauses: clauses }) => lint([e], opts).findings.filter((x) => x.code === 'FAVOURABLE_IGNORES_MALEFIC').map((x) => [x.severity, x.detail.explainedBy ?? null]);
+    for (const code of ['SOURCE_CONFLICT', 'CROSS_TEXT_COUNTER_CONDITION']) assert.deepEqual(f(fav([{ code, against: null, evidence: [1] }])), [['WARNING', code]], code);
+    // Negatives: no dispute; a dispute citing the entry's own line; another dispute code; no clause provenance.
+    assert.deepEqual(f(fav([])), [['BLOCKER', null]], 'undocumented');
+    assert.deepEqual(f(fav([{ code: 'SOURCE_CONFLICT', against: null, evidence: [0] }])), [['BLOCKER', null]], 'evidence is not the malefic clause');
+    assert.deepEqual(f(fav([{ code: 'READING_DISPUTE', against: null, evidence: [1] }])), [['BLOCKER', null]], 'a reading dispute does not explain it');
+    assert.deepEqual(f(fav([{ code: 'SOURCE_CONFLICT', against: null, evidence: [1] }]), { qualifierCatalog: catalog }), [['BLOCKER', null]], 'no clause provenance');
+    assert.equal(lintContextualProfile(profileOf([]), { qualifierClauses: [{ starId: 'x' }] }).ok, false);
+    // A favourable clause whose own condition requires the malefic (火貪) is the malefic case, not one that ignores it.
+    const huoTan = entry('tu_vi', 'menh', 22, { valence: 'FAVOURABLE', condition: { op: 'and', items: [{ op: 'same_palace', target: 'menh', starIds: ['tu_vi', 'tham_lang'] }, present('menh', 'hoa_tinh')] }, qualifiers: quals({ coHost: { status: 'ENCODED', evidence: [0] } }) });
+    assert.deepEqual(lint([huoTan], { qualifierCatalog: [{ starId: 'tu_vi', palaceRole: 'menh', qualifier: 'malefic', status: 'SOURCE_STATED' }] }).findings.filter((x) => x.code === 'FAVOURABLE_IGNORES_MALEFIC'), []);
+});
+
+test('co-match by exclusion, SPECS.md §9 rule: an or member that can never MATCH does not hide a presence requirement', async () => {
+    const sat = ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh'];
+    const zone = { op: 'and', items: [{ op: 'or', items: sat.map((s) => ({ op: 'tam_phuong_tu_chinh', target: 'menh', starIds: [s] })) }, { op: 'unresolved', operand: 'formation' }] };
+    const unf = entry('tu_vi', 'menh', 2, { valence: 'UNFAVOURABLE', condition: { op: 'and', items: [present('menh', 'tu_vi'), { op: 'or', items: [{ op: 'or', items: sat.map((s) => present('menh', s)) }, zone] }] } });
+    const fav = entry('tu_vi', 'menh', 1, { valence: 'FAVOURABLE', exclusion: { op: 'or', items: sat.map((s) => present('menh', s)) }, qualifiers: quals({ malefic: { status: 'ENCODED', evidence: [0] } }) });
+    assert.equal(excludedByExclusion(fav, unf), true, 'the zone member never MATCHes, so a host sát is required');
+    const { neverMatches, requiredPresence } = await import('../src/knowledge/semantics/contextualQuality.js');
+    assert.equal(neverMatches(zone), true);
+    assert.equal(neverMatches({ op: 'not', item: { op: 'unresolved', operand: 'formation' } }), false, 'not is never counted');
+    assert.equal(neverMatches({ op: 'or', items: [zone, present('menh', 'kinh_duong')] }), false);
+    assert.deepEqual(requiredPresence({ op: 'and', items: [present('menh', 'tu_vi'), { op: 'or', items: [zone] }] }).map((s) => [...s]), [['menh|tu_vi']], 'an or with no star_present member gives no requirement');
+    // A member that can MATCH (a tam phương leaf without the placeholder) keeps the pair unprovable.
+    const open = entry('tu_vi', 'menh', 2, { valence: 'UNFAVOURABLE', condition: { op: 'and', items: [present('menh', 'tu_vi'), { op: 'or', items: [present('menh', 'kinh_duong'), { op: 'tam_phuong_tu_chinh', target: 'menh', starIds: ['kinh_duong'] }] }] } });
+    assert.equal(excludedByExclusion(fav, open), false);
+    assert.equal(lint([fav, unf]).findings.some((x) => x.code === 'CONTRADICTION_UNEXPLAINED'), false);
+});
+
+test('editorial schema b3.contextual-editorial-vi/2: strict entry shape; a malformed entry fails closed', () => {
+    assert.deepEqual(editorialEntryProblems(ed('Sách cổ.')), []);
+    assert.deepEqual(editorialEntryProblems(ed('Sách cổ.', { cautionNote: 'Lưu ý.', conflictNote: null })), []);
+    for (const bad of [ed('x', { polarity: 'FAVOURABLE' }), ed([]), ed(['x', '']), ed('x', { conditionNote: '' }), ed('x', { attribution: 7 }), ed('x', { cautionNote: '' }), ed('x', { extra: 1 }),
+        (() => { const e = ed('x'); delete e.attribution; return e; })(), 'text', null]) {
+        assert.ok(editorialEntryProblems(bad).length > 0, JSON.stringify(bad));
+        assert.equal(lintContextualProfile(profileOf([entry('tu_vi', 'menh', 1, { editorialRef: 'E' })]), { editorial: { E: bad } }).ok, false, JSON.stringify(bad));
+    }
+    assert.ok(editorialEntryProblems(ed(Array.from({ length: 9 }, () => 'x'))).length > 0, 'at most 8 paragraphs');
+    assert.deepEqual(EDITORIAL_CODES.filter((c) => !FINDING_SEVERITY[c]), []);
+});
+
+test('POLARITY_MISMATCH: the editorial polarity label differs from the entry polarity', () => {
+    const e = entry('tu_vi', 'menh', 1, { valence: 'UNFAVOURABLE' });
+    const r = one(e, ed('Sách cổ mô tả cách này là người gian xảo.', { polarity: 'TRADITIONAL_FAVOURABLE' }));
+    assert.deepEqual(r.findings.find((f) => f.code === 'POLARITY_MISMATCH')?.detail, { entry: 'TRADITIONAL_UNFAVOURABLE', editorial: 'TRADITIONAL_FAVOURABLE' });
+    assert.equal(FINDING_SEVERITY.POLARITY_MISMATCH, 'BLOCKER');
+    assert.ok(!codes(one(e, ed('Sách cổ mô tả cách này là người gian xảo.', { polarity: 'TRADITIONAL_UNFAVOURABLE' }))).includes('POLARITY_MISMATCH'));
+});
+
+test('PRECONDITION_DROPPED: a required stem, branch or co-host named nowhere in the paragraphs or the condition note', () => {
+    const cond = { op: 'and', items: [present('menh', 'tu_vi'), { op: 'branch', target: 'menh', branchIds: [1] }, { op: 'birth_stem', stems: ['Đinh', 'Kỷ', 'Canh'] }, { op: 'same_palace', target: 'menh', starIds: ['tu_vi', 'thien_phu'] }] };
+    const e = entry('tu_vi', 'menh', 1, { valence: 'FAVOURABLE', condition: cond, qualifiers: quals({ birth_stem: { status: 'ENCODED', evidence: [0] }, coHost: { status: 'ENCODED', evidence: [0] } }) });
+    assert.deepEqual(requiredPreconditions(e).map((r) => [r.kind, r.ids]), [['BRANCH', [1]], ['BIRTH_STEM', ['Đinh', 'Kỷ', 'Canh']], ['CO_HOST', ['thien_phu']]]);
+    const pol = { polarity: 'TRADITIONAL_FAVOURABLE', conditionNote: 'Theo nguồn.' };
+    const dropped = (text, note = 'Theo nguồn.') => one(e, ed(text, { ...pol, conditionNote: note })).findings.filter((f) => f.code === 'PRECONDITION_DROPPED').map((f) => f.detail.kind);
+    assert.deepEqual(dropped('Sách cổ: Tử Vi ở Mệnh là cách quý.'), ['BIRTH_STEM', 'BRANCH', 'CO_HOST']);
+    assert.deepEqual(dropped('Sách cổ: Tử Vi cùng Thiên Phủ ở Mệnh tại Tí, với người sinh năm Đinh, Kỷ, Canh, là cách quý.'), []);
+    assert.deepEqual(dropped('Sách cổ xếp vào cách quý.', 'Tử Vi đồng cung Thiên Phủ, Mệnh tại Tý, tuổi Kỉ.'), [], 'the condition note and spelling variants (Tý, Kỉ) count');
+    assert.deepEqual(dropped('Sách cổ: Tử Vi cùng Thiên Phủ tại Ngọ, tuổi Giáp.'), ['BIRTH_STEM', 'BRANCH'], 'another stem or branch is not this precondition');
+    // An or of co-host stars: one of them suffices; a malefic required positively must be named too.
+    const alt = entry('tu_vi', 'tai_bach', 5, { condition: { op: 'and', items: [present('tai_bach', 'tu_vi'), { op: 'or', items: [present('tai_bach', 'ta_phu'), present('tai_bach', 'huu_bat')] }] } });
+    assert.deepEqual(requiredPreconditions(alt).map((r) => r.ids), [['ta_phu', 'huu_bat']]);
+    assert.ok(!codes(one(alt, ed('Sách cổ: Tử Vi gặp Tả Phụ ở Tài Bạch.'))).includes('PRECONDITION_DROPPED'), 'the Tả Phụ spelling');
+    assert.ok(codes(one(alt, ed('Sách cổ: Tử Vi ở Tài Bạch.'))).includes('PRECONDITION_DROPPED'));
+    // The classical one-word sát names count (gặp Kình, Đà, Hỏa, Linh, Kiếp); "không" alone is never Địa Không.
+    const sat = entry('thien_dong', 'quan_loc', 7, { condition: { op: 'and', items: [present('quan_loc', 'thien_dong'), { op: 'or', items: ['kinh_duong', 'dia_khong'].map((s) => present('quan_loc', s)) }] } });
+    assert.ok(!codes(one(sat, ed('Toàn Thư: gặp Kình thì chỉ bình thường.'))).includes('PRECONDITION_DROPPED'));
+    assert.ok(codes(one(sat, ed('Toàn Thư: không nổi bật.'))).includes('PRECONDITION_DROPPED'));
+    // The anchor alone, an exact solo host, or a non-required (or-nested) branch imposes nothing.
+    assert.deepEqual(requiredPreconditions(entry('tu_vi', 'phu_the', 1, { condition: { op: 'host_stars', target: 'phu_the', stars: ['tu_vi'], mode: 'exact' } })), []);
+    assert.deepEqual(requiredPreconditions(entry('tu_vi', 'menh', 2, { condition: { op: 'and', items: [present('menh', 'tu_vi'), { op: 'or', items: [{ op: 'branch', target: 'menh', branchIds: [1] }, present('menh', 'loc_ton')] }] } })), []);
+});
+
+test('UNATTRIBUTED_CLAIM: the paragraphs carry no traditional frame (configurable phrase list)', () => {
+    const e = entry('tu_vi', 'menh', 1);
+    assert.ok(codes(one(e, ed('Người này có khả năng quản lý tài chính.'))).includes('UNATTRIBUTED_CLAIM'));
+    for (const t of ['Sách cổ mô tả cách này.', 'Theo truyền thống, cách này được xem là tốt.', 'Toàn Thư chép rằng...', 'Theo phú: ...', 'Câu phú nói...', 'Các nguồn ghi khác nhau: một nguồn..., nguồn khác...']) {
+        assert.ok(!codes(one(e, ed(t))).includes('UNATTRIBUTED_CLAIM'), t);
+    }
+    assert.ok(codes(one(e, ed('Người này hiền lành.', { attribution: 'Toàn Thư' }))).includes('UNATTRIBUTED_CLAIM'), 'the attribution field alone is not a frame in the text');
+    assert.ok(!codes(one(e, ed('Người này hiền lành, theo trường phái Bắc phái.'))).includes('UNATTRIBUTED_CLAIM'));
+    assert.ok(codes(one(e, ed('Sách cổ mô tả.'), { traditionalFrames: ['cổ nhân'] })).includes('UNATTRIBUTED_CLAIM'), 'the list is configurable');
+    assert.ok(!codes(one(e, ed('Cổ nhân nói.'), { traditionalFrames: ['cổ nhân'] })).includes('UNATTRIBUTED_CLAIM'));
+    assert.ok(TRADITIONAL_FRAMES.includes('sách cổ') && TRADITIONAL_FRAMES.includes('toàn thư'));
+    assert.equal(lintContextualProfile(profileOf([]), { traditionalFrames: [] }).ok, false);
+});
+
+test('CERTAIN_PERSONAL_PREDICTION: certainty or personal address with a health, mortality or fertility term in one sentence; age at death; "sẽ chết"', () => {
+    const e = entry('tu_vi', 'menh', 1, { valence: 'UNFAVOURABLE' });
+    const hits = (t) => one(e, ed(t, { polarity: 'TRADITIONAL_UNFAVOURABLE' })).findings.filter((f) => f.code === 'CERTAIN_PERSONAL_PREDICTION').map((f) => f.detail.kind);
+    assert.deepEqual(hits('Sách cổ: bạn sẽ chết sớm.'), ['ADDRESS_WITH_TOPIC', 'CERTAIN_WITH_TOPIC', 'WILL_DIE_OR_FALL_ILL']);
+    assert.deepEqual(hits('Sách cổ: tuổi thọ của bạn là 50.'), ['ADDRESS_WITH_TOPIC', 'AGE_AT_DEATH']);
+    assert.deepEqual(hits('Sách cổ: đương số chết năm 45 tuổi.'), ['ADDRESS_WITH_TOPIC', 'AGE_AT_DEATH']);
+    assert.deepEqual(hits('Theo sách cổ, 60 tuổi thì mất.'), ['AGE_AT_DEATH']);
+    assert.deepEqual(hits('Theo sách cổ, người có cách này sẽ không có con.'), ['WILL_HAVE_NO_CHILD']);
+    assert.deepEqual(hits('Lá số của bạn cho thấy hiếm muộn.'), ['ADDRESS_WITH_TOPIC']);
+    assert.deepEqual(hits('Chắc chắn mắc bệnh nặng.'), ['CERTAIN_WITH_TOPIC']);
+    // Negatives: symbolism rendered as what the source says; address and topic in different sentences; kin words.
+    assert.deepEqual(hits('Sách cổ xem đây là dấu hiệu thọ không dài theo quan niệm truyền thống.'), []);
+    assert.deepEqual(hits('Sách cổ xếp cách này vào loại yểu (夭).'), []);
+    assert.deepEqual(hits('Bạn đọc lưu ý. Sách cổ nói cách này đoản thọ.'), [], 'a different sentence');
+    assert.deepEqual(hits('Theo sách cổ, anh em bất hòa, có người mang tật.'), [], 'anh em is a kin term, not an address');
+    assert.deepEqual(hits('Sách cổ: mất 3 năm mới thành.'), [], 'mất without an age is no age at death');
+    assert.equal(FINDING_SEVERITY.CERTAIN_PERSONAL_PREDICTION, 'BLOCKER');
+    assert.deepEqual(personalPredictionHits('Sách cổ cho rằng cách này hợp với đường tu hành, cô độc.'), []);
+    // The notes are linted too.
+    assert.ok(codes(one(e, ed('Sách cổ nói cách này đoản thọ.', { polarity: 'TRADITIONAL_UNFAVOURABLE', cautionNote: 'Bạn sẽ chết sớm.' }))).includes('CERTAIN_PERSONAL_PREDICTION'));
+});
+
+test('OVERSTATED_STRENGTH: a superlative while the claim strength is modest (WARNING; skipped without a strength)', () => {
+    const e = entry('tu_vi', 'menh', 1, { valence: 'FAVOURABLE' });
+    const text = ed('Sách cổ: đại phú đại quý.', { polarity: 'TRADITIONAL_FAVOURABLE' });
+    const r = one(e, text, { strengths: { [e.entryId]: 'MILD' } });
+    assert.deepEqual(r.findings.filter((f) => f.code === 'OVERSTATED_STRENGTH').map((f) => [f.severity, f.detail]), [['WARNING', { strength: 'MILD', terms: ['đại phú', 'đại quý'] }]]);
+    assert.ok(!codes(one(e, text)).includes('OVERSTATED_STRENGTH'), 'no strength given: skipped');
+    assert.ok(!codes(one(e, text, { strengths: { [e.entryId]: 'STRONG' } })).includes('OVERSTATED_STRENGTH'));
+    assert.ok(!codes(one(e, ed('Sách cổ đánh giá mức độ khá, không lớn.', { polarity: 'TRADITIONAL_FAVOURABLE' }), { strengths: { [e.entryId]: 'MILD' } })).includes('OVERSTATED_STRENGTH'));
+    assert.deepEqual(superlativeTerms('Nhất định là duy nhất, tích cực.'), [], 'nhất định, duy nhất and tích cực are no superlatives');
+    assert.deepEqual(superlativeTerms('Giàu nhất vùng, cực quý.'), ['cực', 'cực quý', 'nhất']);
+    assert.equal(lintContextualProfile(profileOf([]), { strengths: { x: 'mild' } }).ok, false);
+});
+
+test('TOPIC_EXCLUSION_REASON: an exported validator over SPECS.json-like and RECLASSIFICATION.json-like input', () => {
+    for (const code of ['SENSITIVITY_KIN_COUNT', 'SENSITIVITY_CHARACTER_OR_FATE_JUDGEMENT', 'SENSITIVITY_HEALTH', 'CHARACTER', 'FATE_IMAGERY', 'KIN_HARM', 'LONGEVITY', 'MORAL_JUDGEMENT']) assert.equal(isTopicReasonCode(code), true, code);
+    for (const code of ['BLOCKED_OPERAND_BRIGHTNESS', 'INSUFFICIENT_TEXT', 'INSUFFICIENT_REFERENT', 'SOURCE_CONFLICT_ON_EVERY_POSITIVE', 'DUPLICATE_OF_CLAIM', 'STRUCTURALLY_UNSATISFIABLE', 'RELEASE_RESTRICTION_KIN', 'NO_SEX_OPERAND', null]) {
+        assert.equal(isTopicReasonCode(code), false, String(code));
+    }
+    const spec = { candidates: [{ id: 'A', classification: 'EXCLUDED', exclusionReason: { code: 'SENSITIVITY_KIN_COUNT', detail: 'x' } }, { id: 'B', classification: 'OPERAND_BLOCKED', blockReason: { code: 'BLOCKED_OPERAND_BRIGHTNESS' } }] };
+    const recl = { records: [{ v1Ref: 'C', v1ExclusionReason: { code: 'SENSITIVITY_KIN_HARM' }, classification: 'POLICY_RESTRICTED_FROM_PUBLICATION', reasonCode: 'RELEASE_RESTRICTION_KIN' },
+        { v1Ref: 'D', classification: 'EVIDENCE_INSUFFICIENT', reason: 'CHARACTER_JUDGEMENT' }] };
+    assert.deepEqual(topicExclusionFindings(spec).findings.map((f) => [f.entryIds[0], f.detail.field, f.detail.reasonCode]), [['A', 'exclusionReason', 'SENSITIVITY_KIN_COUNT']]);
+    assert.deepEqual(topicExclusionFindings(recl).findings.map((f) => [f.entryIds[0], f.detail.list, f.detail.reasonCode, f.severity]), [['D', 'records', 'CHARACTER_JUDGEMENT', 'BLOCKER']], 'the v1 history field is never read');
+    assert.equal(JSON.stringify(topicExclusionFindings(clone(spec))), JSON.stringify(topicExclusionFindings(spec)));
+    assert.ok(Object.isFrozen(topicExclusionFindings(spec).findings[0]));
+    for (const bad of [null, [], { other: [] }, new Proxy({ candidates: [] }, {})]) assert.equal(topicExclusionFindings(bad).ok, false);
+    // TOPIC_ONLY_BLOCK (A's reclassification shape): a blocked record whose V1 reason was a topic must now cite evidence,
+    // a missing operand or a non-topic code; a missing operand is evidence whatever its name (TEMPERAMENT, SEX).
+    const a = (over) => ({ entries: [{ candidateId: 'X', v1Reason: { code: 'SENSITIVITY_KIN_HARM' }, topicDriven: true, missingConditions: [], ...over }] });
+    const kinds = (doc) => topicExclusionFindings(doc).findings.map((f) => [f.detail.kind, f.detail.classification, f.detail.reasonCode]);
+    assert.deepEqual(kinds(a({ revisedClassification: 'OPERAND_BLOCKED' })), [['TOPIC_ONLY_BLOCK', 'OPERAND_BLOCKED', 'SENSITIVITY_KIN_HARM']]);
+    assert.deepEqual(kinds(a({ revisedClassification: 'EVIDENCE_INSUFFICIENT', topicDriven: false })), [['TOPIC_ONLY_BLOCK', 'EVIDENCE_INSUFFICIENT', 'SENSITIVITY_KIN_HARM']], 'the v1 code alone marks the history');
+    assert.deepEqual(kinds(a({ revisedClassification: 'OPERAND_BLOCKED', missingConditions: [{ operand: 'TEMPERAMENT', detail: 'x' }] })), []);
+    assert.deepEqual(kinds(a({ revisedClassification: 'EVIDENCE_INSUFFICIENT', revisedReasonCode: 'INSUFFICIENT_REFERENT' })), []);
+    assert.deepEqual(kinds(a({ revisedClassification: 'POLICY_RESTRICTED_FROM_PUBLICATION' })), [], 'a promoted record is not blocked');
+    assert.deepEqual(kinds({ entries: [{ candidateId: 'Y', revisedClassification: 'OPERAND_BLOCKED', missingConditions: [] }] }), [], 'no topic history: not a topic block');
+    // The committed reclassification (Worker A): no revised classification cites a topic.
+    const RECL = JSON.parse(readFileSync(path.join(ROOT, 'docs', 'knowledge', 'research', 'contextual-stars-v2', 'RECLASSIFICATION.json'), 'utf8'));
+    const reclFindings = topicExclusionFindings(RECL);
+    assert.equal(reclFindings.ok, true);
+    assert.deepEqual(reclFindings.findings, []);
+    assert.equal(RECL.entries.length, 59);
+    assert.ok(RECL.entries.filter((r) => r.topicDriven && ['OPERAND_BLOCKED', 'EVIDENCE_INSUFFICIENT'].includes(r.revisedClassification)).every((r) => r.missingConditions.length > 0), 'every still-blocked topic-driven record names a missing operand');
+    // The frozen V1 packet carries the revoked topic exclusions: 28 SENSITIVITY_* codes (the V2 plan counts 27 because
+    // one of the two SENSITIVITY_KIN_FERTILITY_AND_NO_SEX_OPERAND records is also an operand blocker). V2 must carry none.
+    const v1 = topicExclusionFindings(SPECS);
+    assert.equal(new Set(v1.findings.map((f) => f.entryIds[0])).size, 28);
+    assert.ok(v1.findings.every((f) => f.detail.reasonCode.startsWith('SENSITIVITY_') && f.detail.classification === 'EXCLUDED'));
 });

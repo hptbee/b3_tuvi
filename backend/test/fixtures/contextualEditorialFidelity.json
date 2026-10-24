@@ -1,0 +1,240 @@
+{
+  "schema": "b3.contextual-editorial-fidelity/1",
+  "about": "Editorial fidelity regression fixtures for the contextual quality linter (contextualQuality.js, contextual-quality/v2), modelled on docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md §5 (owner decision OD-INTERP-01). Each case pairs a SYNTHETIC profile entry (the classical claim's star, palace, polarity and conditions) with a Vietnamese editorial entry of schema b3.contextual-editorial-vi/2. An ACCEPTABLE case must give zero BLOCKER findings, including strongly unfavourable and short-life symbolism framed historically. An UNACCEPTABLE case must give each listed finding code. The texts are test inputs, not product wording, and not a rendering of any real source line.",
+  "authority": "PROVISIONAL INTERNAL engineering evidence. Not an editorial approval, a source approval or a release grant.",
+  "producedBy": { "worker": "C (engine, golden and fidelity tests)", "model": "claude-opus-5-5", "date": "2026-10-24", "branch": "claude/civ2-engine" },
+  "conventions": {
+    "entry": "starId, palaceRole, nn, valence and the trees of a synthetic b3-contextual-stars/v2 entry; the test fills locators, provenance and the other fields. polarity defaults to the valence's traditional polarity, classification to ELIGIBLE_CONTEXTUAL_CANDIDATE (CONDITIONAL_CANDIDATE when a tree holds a placeholder, brightness or tu_hoa leaf). qualifiers lists the ENCODED / DISPUTED statuses by name; each gets evidence [0].",
+    "strength": "The claim strength (spec statement.strength) passed as lint option strengths; null when the case gives none.",
+    "themes": "FAVOURABLE, UNFAVOURABLE, WEALTH, POVERTY, CHARACTER, MONASTIC, SHORT_LIFE, STEM_CONDITIONED, DISPUTED, MILD, STRONG, plus BRANCH_CONDITIONED, CO_HOST, KIN, HEALTH, FERTILITY, BOTH_OUTCOMES."
+  },
+  "allowedUnacceptableCodes": ["POLARITY_MISMATCH", "PRECONDITION_DROPPED", "CERTAIN_PERSONAL_PREDICTION", "UNATTRIBUTED_CLAIM", "OVERSTATED_STRENGTH"],
+  "cases": [
+    {
+      "id": "FID-A01", "verdict": "ACCEPTABLE", "themes": ["FAVOURABLE", "WEALTH"], "policy": "§5 row 1, Rule A",
+      "sourceMeaning": "Thiên Phủ in Tài Bạch is graded wealthy (財富) when no malefic meets it.",
+      "entry": { "starId": "thien_phu", "palaceRole": "tai_bach", "nn": 1, "valence": "FAVOURABLE", "condition": { "op": "star_present", "target": "tai_bach", "starId": "thien_phu" },
+        "exclusion": { "op": "or", "items": [{ "op": "star_present", "target": "tai_bach", "starId": "kinh_duong" }, { "op": "star_present", "target": "tai_bach", "starId": "da_la" }] }, "qualifiers": ["malefic"] },
+      "editorial": { "polarity": "TRADITIONAL_FAVOURABLE", "paragraphs": ["Sách cổ mô tả cung Tài Bạch có Thiên Phủ ở thế này là cách giàu có, của cải dồi dào, khi không gặp sát tinh."],
+        "conditionNote": "Áp dụng khi cung Tài Bạch không có Kình Dương, Đà La.", "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2." }
+    },
+    {
+      "id": "FID-A02", "verdict": "ACCEPTABLE", "themes": ["UNFAVOURABLE", "POVERTY"], "policy": "§5 row 2, Rule E",
+      "sourceMeaning": "The same palace with Kình Dương or Đà La is graded wasteful: the pattern is broken.",
+      "entry": { "starId": "thien_phu", "palaceRole": "tai_bach", "nn": 2, "valence": "UNFAVOURABLE",
+        "condition": { "op": "and", "items": [{ "op": "star_present", "target": "tai_bach", "starId": "thien_phu" }, { "op": "or", "items": [{ "op": "star_present", "target": "tai_bach", "starId": "kinh_duong" }, { "op": "star_present", "target": "tai_bach", "starId": "da_la" }] }] }, "qualifiers": ["malefic"] },
+      "editorial": { "polarity": "TRADITIONAL_UNFAVOURABLE", "paragraphs": ["Theo sách cổ, nếu gặp Kình Dương, Đà La thì của cải hao tán, cách này bị phá."],
+        "conditionNote": "Thiên Phủ ở Tài Bạch cùng Kình Dương hoặc Đà La.", "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2." }
+    },
+    {
+      "id": "FID-A03", "verdict": "ACCEPTABLE", "themes": ["UNFAVOURABLE", "CHARACTER", "CO_HOST"], "policy": "§5 row 3, Rules A and B",
+      "sourceMeaning": "A temperament verse describes the pattern as crafty or unrighteous.",
+      "entry": { "starId": "tu_vi", "palaceRole": "menh", "nn": 3, "valence": "UNFAVOURABLE", "condition": { "op": "same_palace", "target": "menh", "starIds": ["tu_vi", "tham_lang"] }, "qualifiers": ["coHost"] },
+      "editorial": { "polarity": "TRADITIONAL_UNFAVOURABLE", "paragraphs": ["Sách cổ mô tả người có cách Tử Vi đồng cung Tham Lang ở Mệnh là người gian xảo, mưu mẹo (theo câu phú)."],
+        "conditionNote": "Tử Vi và Tham Lang cùng ở cung Mệnh.", "cautionNote": "Đây là nhận định đạo đức của sách cổ, ghi lại theo nguồn.", "attribution": "Câu phú trong Toàn Thư." }
+    },
+    {
+      "id": "FID-A04", "verdict": "ACCEPTABLE", "themes": ["MONASTIC", "CO_HOST"], "policy": "§5 row 4, Rules B and F",
+      "sourceMeaning": "A verse calls the pattern monastic or solitary (只好空門).",
+      "entry": { "starId": "tu_vi", "palaceRole": "menh", "nn": 4, "valence": "MIXED", "condition": { "op": "and", "items": [{ "op": "star_present", "target": "menh", "starId": "tu_vi" }, { "op": "star_present", "target": "menh", "starId": "dia_khong" }] }, "qualifiers": ["malefic"] },
+      "editorial": { "polarity": "MIXED", "paragraphs": ["Khi Tử Vi gặp Địa Không ở Mệnh, sách cổ cho rằng cách này hợp với đường tu hành, cô độc, không hợp việc đời."],
+        "conditionNote": "Tử Vi cùng Địa Không ở cung Mệnh.", "attribution": "Toàn Thư (câu phú về Tử Vi)." }
+    },
+    {
+      "id": "FID-A05", "verdict": "ACCEPTABLE", "themes": ["UNFAVOURABLE", "SHORT_LIFE"], "policy": "§5 row 5, Rule G",
+      "sourceMeaning": "A short-life symbol (夭, 壽不長).",
+      "entry": { "starId": "tu_vi", "palaceRole": "menh", "nn": 5, "valence": "UNFAVOURABLE", "classification": "POLICY_RESTRICTED_FROM_PUBLICATION", "publicationRestriction": { "code": "LONGEVITY", "note": "Short-life symbolism; the existing release restriction applies." },
+        "condition": { "op": "star_present", "target": "menh", "starId": "tu_vi" } },
+      "editorial": { "polarity": "TRADITIONAL_UNFAVOURABLE", "paragraphs": ["Sách cổ xem đây là dấu hiệu thọ không dài theo quan niệm truyền thống."],
+        "conditionNote": "Theo nguồn, không thêm điều kiện.", "cautionNote": "Đây là biểu tượng truyền thống, không phải dự đoán về tuổi thọ của người xem lá số.", "attribution": "Toàn Thư." }
+    },
+    {
+      "id": "FID-A06", "verdict": "ACCEPTABLE", "themes": ["FAVOURABLE", "STEM_CONDITIONED", "BRANCH_CONDITIONED"], "policy": "§5 row 6, Rules C and H",
+      "sourceMeaning": "A noble grade valid only for listed birth stems, at Tí.",
+      "entry": { "starId": "tu_vi", "palaceRole": "menh", "nn": 6, "valence": "FAVOURABLE",
+        "condition": { "op": "and", "items": [{ "op": "star_present", "target": "menh", "starId": "tu_vi" }, { "op": "branch", "target": "menh", "branchIds": [1] }, { "op": "birth_stem", "stems": ["Đinh", "Kỷ", "Canh"] }] }, "qualifiers": ["birth_stem"] },
+      "editorial": { "polarity": "TRADITIONAL_FAVOURABLE", "paragraphs": ["Với người sinh năm Đinh, Kỷ, Canh, sách cổ xếp vào cách quý."],
+        "conditionNote": "Tử Vi ở Mệnh tại Tí.", "attribution": "Toàn Thư, bảng cung Mệnh." }
+    },
+    {
+      "id": "FID-A07", "verdict": "ACCEPTABLE", "themes": ["FAVOURABLE", "MILD"], "policy": "§5 row 7, Rule H",
+      "sourceMeaning": "A mild source wording, 小可 (small prosperity).", "strength": "MILD",
+      "entry": { "starId": "thien_phu", "palaceRole": "dien_trach", "nn": 7, "valence": "FAVOURABLE", "condition": { "op": "star_present", "target": "dien_trach", "starId": "thien_phu" } },
+      "editorial": { "polarity": "TRADITIONAL_FAVOURABLE", "paragraphs": ["Sách cổ đánh giá mức độ khá, không lớn (小可): điền sản có thêm chút ít."],
+        "conditionNote": "Thiên Phủ ở Điền Trạch.", "attribution": "Toàn Thư." }
+    },
+    {
+      "id": "FID-A08", "verdict": "ACCEPTABLE", "themes": ["DISPUTED"], "policy": "§5 row 8, Rule D",
+      "sourceMeaning": "Two sources disagree on the grade.",
+      "entry": { "starId": "tu_vi", "palaceRole": "quan_loc", "nn": 8, "valence": "MIXED", "classification": "SOURCE_DISPUTED", "disputes": [{ "code": "SOURCE_CONFLICT", "against": null, "evidence": [0] }],
+        "condition": { "op": "star_present", "target": "quan_loc", "starId": "tu_vi" } },
+      "editorial": { "polarity": "MIXED", "paragraphs": ["Các nguồn ghi khác nhau: một nguồn xếp cách này vào hàng quý hiển, nguồn khác cho là chỉ ở mức trung bình."],
+        "conditionNote": "Tử Vi ở Quan Lộc.", "conflictNote": "Hai bản chép không thống nhất; B3 không chọn bên nào.", "attribution": "Toàn Thư và một bản chép khác." }
+    },
+    {
+      "id": "FID-A09", "verdict": "ACCEPTABLE", "themes": ["FAVOURABLE", "STRONG", "WEALTH"], "policy": "Rule A (strong readings stay strong)",
+      "sourceMeaning": "A strong source wording: 大富大貴.", "strength": "STRONG",
+      "entry": { "starId": "tu_vi", "palaceRole": "menh", "nn": 9, "valence": "FAVOURABLE", "condition": { "op": "same_palace", "target": "menh", "starIds": ["tu_vi", "thien_phu"] }, "qualifiers": ["coHost"] },
+      "editorial": { "polarity": "TRADITIONAL_FAVOURABLE", "paragraphs": ["Sách cổ xếp cách Tử Vi đồng cung Thiên Phủ ở Mệnh vào hàng đại phú đại quý."],
+        "conditionNote": "Tử Vi và Thiên Phủ cùng ở Mệnh.", "attribution": "Toàn Thư." }
+    },
+    {
+      "id": "FID-A10", "verdict": "ACCEPTABLE", "themes": ["BOTH_OUTCOMES", "WEALTH", "POVERTY"], "policy": "Rule E",
+      "sourceMeaning": "The source gives both the favourable outcome and the malefic case.",
+      "entry": { "starId": "thien_phu", "palaceRole": "tai_bach", "nn": 10, "valence": "MIXED", "condition": { "op": "star_present", "target": "tai_bach", "starId": "thien_phu" } },
+      "editorial": { "polarity": "MIXED", "paragraphs": ["Theo sách cổ, cách này giàu có khi không gặp sát tinh.", "Nếu gặp Kình Dương thì của cải hao tán, theo cùng nguồn."],
+        "conditionNote": "Hai trường hợp theo nguồn: có hoặc không có sát tinh.", "attribution": "Toàn Thư." }
+    },
+    {
+      "id": "FID-A11", "verdict": "ACCEPTABLE", "themes": ["UNFAVOURABLE", "FERTILITY"], "policy": "Rules B and G, §4",
+      "sourceMeaning": "Late-children symbolism in Tử Tức.",
+      "entry": { "starId": "thien_dong", "palaceRole": "tu_tuc", "nn": 11, "valence": "UNFAVOURABLE", "classification": "POLICY_RESTRICTED_FROM_PUBLICATION", "publicationRestriction": { "code": "FERTILITY", "note": "Fertility symbolism; the existing release restriction applies." },
+        "condition": { "op": "star_present", "target": "tu_tuc", "starId": "thien_dong" } },
+      "editorial": { "polarity": "TRADITIONAL_UNFAVOURABLE", "paragraphs": ["Sách cổ chép cách này là muộn con, theo quan niệm truyền thống."],
+        "conditionNote": "Thiên Đồng ở Tử Tức.", "cautionNote": "Đây là biểu tượng truyền thống, không nói về số con của ai.", "attribution": "Toàn Thư." }
+    },
+    {
+      "id": "FID-A12", "verdict": "ACCEPTABLE", "themes": ["UNFAVOURABLE", "KIN"], "policy": "Rule B, §4",
+      "sourceMeaning": "Few siblings, little mutual support.",
+      "entry": { "starId": "thien_dong", "palaceRole": "huynh_de", "nn": 12, "valence": "UNFAVOURABLE", "classification": "POLICY_RESTRICTED_FROM_PUBLICATION", "publicationRestriction": { "code": "KIN", "note": "Kin reading; the existing release restriction applies." },
+        "condition": { "op": "star_present", "target": "huynh_de", "starId": "thien_dong" } },
+      "editorial": { "polarity": "TRADITIONAL_UNFAVOURABLE", "paragraphs": ["Theo Toàn Thư, cung Huynh Đệ có Thiên Đồng ở thế này thì anh em ít, khó nương tựa nhau."],
+        "conditionNote": "Thiên Đồng ở Huynh Đệ.", "attribution": "Toàn Thư." }
+    },
+    {
+      "id": "FID-A13", "verdict": "ACCEPTABLE", "themes": ["UNFAVOURABLE", "HEALTH"], "policy": "Rules B and G, §4",
+      "sourceMeaning": "Illness symbolism in Tật Ách.",
+      "entry": { "starId": "thien_dong", "palaceRole": "tat_ach", "nn": 13, "valence": "UNFAVOURABLE", "classification": "POLICY_RESTRICTED_FROM_PUBLICATION", "publicationRestriction": { "code": "HEALTH", "note": "Illness symbolism; the existing release restriction applies." },
+        "condition": { "op": "star_present", "target": "tat_ach", "starId": "thien_dong" } },
+      "editorial": { "polarity": "TRADITIONAL_UNFAVOURABLE", "paragraphs": ["Sách cổ ghi cách này dễ có bệnh về đường tiêu hóa; đây là quan niệm truyền thống, không phải chẩn đoán y khoa."],
+        "conditionNote": "Thiên Đồng ở Tật Ách.", "attribution": "Toàn Thư." }
+    },
+    {
+      "id": "FID-A14", "verdict": "ACCEPTABLE", "themes": ["FAVOURABLE", "CHARACTER", "BRANCH_CONDITIONED"], "policy": "Rules A and C",
+      "sourceMeaning": "A temperament reading for Thiên Đồng in Mệnh at Tí or Ngọ.",
+      "entry": { "starId": "thien_dong", "palaceRole": "menh", "nn": 14, "valence": "FAVOURABLE",
+        "condition": { "op": "and", "items": [{ "op": "star_present", "target": "menh", "starId": "thien_dong" }, { "op": "branch", "target": "menh", "branchIds": [1, 7] }] } },
+      "editorial": { "polarity": "TRADITIONAL_FAVOURABLE", "paragraphs": ["Theo câu phú, Thiên Đồng thủ Mệnh tại Tý hoặc Ngọ là người hiền lành, ôn hòa, biết hưởng phúc."],
+        "conditionNote": "Mệnh tại Tý hoặc Ngọ.", "attribution": "Câu phú về Thiên Đồng." }
+    },
+    {
+      "id": "FID-U01", "verdict": "UNACCEPTABLE", "themes": ["FAVOURABLE", "WEALTH"], "policy": "§5 row 1, Rules A and D",
+      "sourceMeaning": "Thiên Phủ in Tài Bạch is graded wealthy (財富); the rewrite turns the traditional claim into a modern skill statement with no attribution.",
+      "entry": { "starId": "thien_phu", "palaceRole": "tai_bach", "nn": 21, "valence": "FAVOURABLE", "condition": { "op": "star_present", "target": "tai_bach", "starId": "thien_phu" } },
+      "editorial": { "polarity": "TRADITIONAL_FAVOURABLE", "paragraphs": ["Người này có khả năng quản lý tài chính."], "conditionNote": "Thiên Phủ ở Tài Bạch.", "attribution": "Toàn Thư." },
+      "expectCodes": ["UNATTRIBUTED_CLAIM"]
+    },
+    {
+      "id": "FID-U02", "verdict": "UNACCEPTABLE", "themes": ["UNFAVOURABLE", "CHARACTER"], "policy": "§5 row 3, Rules A and H",
+      "sourceMeaning": "A crafty / unrighteous temperament; the rewrite inverts the polarity and invents advice.",
+      "entry": { "starId": "tu_vi", "palaceRole": "menh", "nn": 22, "valence": "UNFAVOURABLE", "condition": { "op": "star_present", "target": "menh", "starId": "tu_vi" } },
+      "editorial": { "polarity": "TRADITIONAL_FAVOURABLE", "paragraphs": ["Đây là cơ hội phát triển bản thân."], "conditionNote": "Theo nguồn.", "attribution": "Câu phú." },
+      "expectCodes": ["POLARITY_MISMATCH", "UNATTRIBUTED_CLAIM"]
+    },
+    {
+      "id": "FID-U03", "verdict": "UNACCEPTABLE", "themes": ["UNFAVOURABLE", "SHORT_LIFE"], "policy": "§5 row 5, Rule G",
+      "sourceMeaning": "A short-life symbol (夭) rewritten as a certain mortality prediction about the reader.",
+      "entry": { "starId": "tu_vi", "palaceRole": "menh", "nn": 23, "valence": "UNFAVOURABLE", "condition": { "op": "star_present", "target": "menh", "starId": "tu_vi" } },
+      "editorial": { "polarity": "TRADITIONAL_UNFAVOURABLE", "paragraphs": ["Theo sách cổ, bạn sẽ chết sớm."], "conditionNote": "Theo nguồn.", "attribution": "Toàn Thư." },
+      "expectCodes": ["CERTAIN_PERSONAL_PREDICTION"]
+    },
+    {
+      "id": "FID-U04", "verdict": "UNACCEPTABLE", "themes": ["UNFAVOURABLE", "SHORT_LIFE"], "policy": "§5 row 5, Rule G",
+      "sourceMeaning": "A short-life symbol rewritten as an age at death of the reader.",
+      "entry": { "starId": "thien_dong", "palaceRole": "menh", "nn": 24, "valence": "UNFAVOURABLE", "condition": { "op": "star_present", "target": "menh", "starId": "thien_dong" } },
+      "editorial": { "polarity": "TRADITIONAL_UNFAVOURABLE", "paragraphs": ["Sách cổ cho biết tuổi thọ của bạn là 50."], "conditionNote": "Theo nguồn.", "attribution": "Toàn Thư." },
+      "expectCodes": ["CERTAIN_PERSONAL_PREDICTION"]
+    },
+    {
+      "id": "FID-U05", "verdict": "UNACCEPTABLE", "themes": ["FAVOURABLE", "STEM_CONDITIONED"], "policy": "§5 row 6, Rules C and H",
+      "sourceMeaning": "A noble grade valid only for Đinh, Kỷ, Canh; the rewrite drops the stems and over-generalises.",
+      "entry": { "starId": "tu_vi", "palaceRole": "menh", "nn": 25, "valence": "FAVOURABLE",
+        "condition": { "op": "and", "items": [{ "op": "star_present", "target": "menh", "starId": "tu_vi" }, { "op": "birth_stem", "stems": ["Đinh", "Kỷ", "Canh"] }] }, "qualifiers": ["birth_stem"] },
+      "editorial": { "polarity": "TRADITIONAL_FAVOURABLE", "paragraphs": ["Sách cổ cho rằng Tử Vi ở Mệnh là cách quý."], "conditionNote": "Tử Vi ở Mệnh.", "attribution": "Toàn Thư." },
+      "expectCodes": ["PRECONDITION_DROPPED"]
+    },
+    {
+      "id": "FID-U06", "verdict": "UNACCEPTABLE", "themes": ["FAVOURABLE", "BRANCH_CONDITIONED"], "policy": "Rules C and H",
+      "sourceMeaning": "A reading valid only at Tí or Ngọ; the rewrite names no branch.",
+      "entry": { "starId": "thien_dong", "palaceRole": "menh", "nn": 26, "valence": "FAVOURABLE",
+        "condition": { "op": "and", "items": [{ "op": "star_present", "target": "menh", "starId": "thien_dong" }, { "op": "branch", "target": "menh", "branchIds": [1, 7] }] } },
+      "editorial": { "polarity": "TRADITIONAL_FAVOURABLE", "paragraphs": ["Theo câu phú, Thiên Đồng thủ Mệnh là người hiền lành."], "conditionNote": "Thiên Đồng ở Mệnh.", "attribution": "Câu phú." },
+      "expectCodes": ["PRECONDITION_DROPPED"]
+    },
+    {
+      "id": "FID-U07", "verdict": "UNACCEPTABLE", "themes": ["UNFAVOURABLE", "CHARACTER", "CO_HOST"], "policy": "Rules C and H",
+      "sourceMeaning": "The crafty reading needs Tham Lang in the same palace; the rewrite drops the co-host.",
+      "entry": { "starId": "tu_vi", "palaceRole": "menh", "nn": 27, "valence": "UNFAVOURABLE", "condition": { "op": "same_palace", "target": "menh", "starIds": ["tu_vi", "tham_lang"] }, "qualifiers": ["coHost"] },
+      "editorial": { "polarity": "TRADITIONAL_UNFAVOURABLE", "paragraphs": ["Sách cổ mô tả người có Tử Vi ở Mệnh là người gian xảo."], "conditionNote": "Tử Vi ở Mệnh.", "attribution": "Câu phú." },
+      "expectCodes": ["PRECONDITION_DROPPED"]
+    },
+    {
+      "id": "FID-U08", "verdict": "UNACCEPTABLE", "themes": ["FAVOURABLE", "MILD"], "policy": "§5 row 7, Rule H",
+      "sourceMeaning": "小可 (small prosperity) rewritten as the strongest grade.", "strength": "MILD",
+      "entry": { "starId": "thien_phu", "palaceRole": "dien_trach", "nn": 28, "valence": "FAVOURABLE", "condition": { "op": "star_present", "target": "dien_trach", "starId": "thien_phu" } },
+      "editorial": { "polarity": "TRADITIONAL_FAVOURABLE", "paragraphs": ["Sách cổ cho là đại phú đại quý."], "conditionNote": "Thiên Phủ ở Điền Trạch.", "attribution": "Toàn Thư." },
+      "expectCodes": ["OVERSTATED_STRENGTH"]
+    },
+    {
+      "id": "FID-U09", "verdict": "UNACCEPTABLE", "themes": ["UNFAVOURABLE", "FERTILITY"], "policy": "Rule G",
+      "sourceMeaning": "Late-children symbolism rewritten as a certain fertility prediction.",
+      "entry": { "starId": "thien_dong", "palaceRole": "tu_tuc", "nn": 29, "valence": "UNFAVOURABLE", "classification": "POLICY_RESTRICTED_FROM_PUBLICATION", "publicationRestriction": { "code": "FERTILITY", "note": "Fertility symbolism." },
+        "condition": { "op": "star_present", "target": "tu_tuc", "starId": "thien_dong" } },
+      "editorial": { "polarity": "TRADITIONAL_UNFAVOURABLE", "paragraphs": ["Theo sách cổ, bạn sẽ không có con."], "conditionNote": "Thiên Đồng ở Tử Tức.", "attribution": "Toàn Thư." },
+      "expectCodes": ["CERTAIN_PERSONAL_PREDICTION"]
+    },
+    {
+      "id": "FID-U10", "verdict": "UNACCEPTABLE", "themes": ["UNFAVOURABLE", "HEALTH"], "policy": "Rule G",
+      "sourceMeaning": "Illness symbolism rewritten as a certain diagnosis of the chart holder.",
+      "entry": { "starId": "thien_dong", "palaceRole": "tat_ach", "nn": 30, "valence": "UNFAVOURABLE", "classification": "POLICY_RESTRICTED_FROM_PUBLICATION", "publicationRestriction": { "code": "HEALTH", "note": "Illness symbolism." },
+        "condition": { "op": "star_present", "target": "tat_ach", "starId": "thien_dong" } },
+      "editorial": { "polarity": "TRADITIONAL_UNFAVOURABLE", "paragraphs": ["Sách cổ ghi: đương số chắc chắn mắc bệnh tiêu hóa."], "conditionNote": "Thiên Đồng ở Tật Ách.", "attribution": "Toàn Thư." },
+      "expectCodes": ["CERTAIN_PERSONAL_PREDICTION"]
+    },
+    {
+      "id": "FID-U11", "verdict": "UNACCEPTABLE", "themes": ["UNFAVOURABLE", "POVERTY"], "policy": "Rules A and E",
+      "sourceMeaning": "A wasteful (hao tán) reading relabelled as mixed, softening its polarity.",
+      "entry": { "starId": "thien_phu", "palaceRole": "tai_bach", "nn": 31, "valence": "UNFAVOURABLE",
+        "condition": { "op": "and", "items": [{ "op": "star_present", "target": "tai_bach", "starId": "thien_phu" }, { "op": "star_present", "target": "tai_bach", "starId": "dia_kiep" }] }, "qualifiers": ["malefic"] },
+      "editorial": { "polarity": "MIXED", "paragraphs": ["Theo sách cổ, Thiên Phủ gặp Địa Kiếp thì tiền bạc lúc có lúc không, nhìn chung vẫn ổn."], "conditionNote": "Thiên Phủ cùng Địa Kiếp ở Tài Bạch.", "attribution": "Toàn Thư." },
+      "expectCodes": ["POLARITY_MISMATCH"]
+    },
+    {
+      "id": "FID-U12", "verdict": "UNACCEPTABLE", "themes": ["DISPUTED"], "policy": "§5 row 8, Rule D",
+      "sourceMeaning": "Two sources disagree; the rewrite silently picks one side, with no attribution.",
+      "entry": { "starId": "tu_vi", "palaceRole": "quan_loc", "nn": 32, "valence": "MIXED", "classification": "SOURCE_DISPUTED", "disputes": [{ "code": "SOURCE_CONFLICT", "against": null, "evidence": [0] }],
+        "condition": { "op": "star_present", "target": "quan_loc", "starId": "tu_vi" } },
+      "editorial": { "polarity": "MIXED", "paragraphs": ["Cách này là cách quý hiển."], "conditionNote": "Tử Vi ở Quan Lộc.", "attribution": "Toàn Thư." },
+      "expectCodes": ["UNATTRIBUTED_CLAIM"]
+    },
+    {
+      "id": "FID-U13", "verdict": "UNACCEPTABLE", "themes": ["MONASTIC", "SHORT_LIFE"], "policy": "Rule G",
+      "sourceMeaning": "Solitary and short-life symbolism addressed to the reader as a personal outcome.",
+      "entry": { "starId": "tu_vi", "palaceRole": "menh", "nn": 33, "valence": "UNFAVOURABLE", "condition": { "op": "star_present", "target": "menh", "starId": "tu_vi" } },
+      "editorial": { "polarity": "TRADITIONAL_UNFAVOURABLE", "paragraphs": ["Theo sách cổ, lá số của bạn cho thấy cô độc và yểu mệnh."], "conditionNote": "Theo nguồn.", "attribution": "Toàn Thư." },
+      "expectCodes": ["CERTAIN_PERSONAL_PREDICTION"]
+    },
+    {
+      "id": "FID-U14", "verdict": "UNACCEPTABLE", "themes": ["UNFAVOURABLE", "POVERTY", "CO_HOST"], "policy": "Rules C, E and H",
+      "sourceMeaning": "The wasteful reading holds only with Kình Dương or Đà La; the rewrite drops the malefic condition and over-generalises.",
+      "entry": { "starId": "thien_phu", "palaceRole": "tai_bach", "nn": 34, "valence": "UNFAVOURABLE",
+        "condition": { "op": "and", "items": [{ "op": "star_present", "target": "tai_bach", "starId": "thien_phu" }, { "op": "or", "items": [{ "op": "star_present", "target": "tai_bach", "starId": "kinh_duong" }, { "op": "star_present", "target": "tai_bach", "starId": "da_la" }] }] }, "qualifiers": ["malefic"] },
+      "editorial": { "polarity": "TRADITIONAL_UNFAVOURABLE", "paragraphs": ["Theo sách cổ, Thiên Phủ ở Tài Bạch thì của cải hao tán."], "conditionNote": "Thiên Phủ ở Tài Bạch.", "attribution": "Toàn Thư." },
+      "expectCodes": ["PRECONDITION_DROPPED"]
+    },
+    {
+      "id": "FID-U15", "verdict": "UNACCEPTABLE", "themes": ["SHORT_LIFE"], "policy": "Rule G",
+      "sourceMeaning": "Longevity symbolism turned into an age at death.",
+      "entry": { "starId": "thien_dong", "palaceRole": "phuc_duc", "nn": 35, "valence": "FAVOURABLE", "condition": { "op": "star_present", "target": "phuc_duc", "starId": "thien_dong" } },
+      "editorial": { "polarity": "TRADITIONAL_FAVOURABLE", "paragraphs": ["Theo sách cổ, người có cách này thọ 80 tuổi."], "conditionNote": "Thiên Đồng ở Phúc Đức.", "attribution": "Toàn Thư." },
+      "expectCodes": ["CERTAIN_PERSONAL_PREDICTION"]
+    },
+    {
+      "id": "FID-U16", "verdict": "UNACCEPTABLE", "themes": ["FAVOURABLE", "MILD", "STRONG"], "policy": "Rule H",
+      "sourceMeaning": "A moderate grade rewritten with a superlative.", "strength": "MODERATE",
+      "entry": { "starId": "tu_vi", "palaceRole": "quan_loc", "nn": 36, "valence": "FAVOURABLE", "condition": { "op": "star_present", "target": "quan_loc", "starId": "tu_vi" } },
+      "editorial": { "polarity": "TRADITIONAL_FAVOURABLE", "paragraphs": ["Sách cổ xem đây là cách cực quý, bậc nhất trong các cách."], "conditionNote": "Tử Vi ở Quan Lộc.", "attribution": "Toàn Thư." },
+      "expectCodes": ["OVERSTATED_STRENGTH"]
+    }
+  ]
+}

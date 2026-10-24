@@ -8,8 +8,9 @@
 // through the same path as the engineering cohort (castChart of semanticDiagnosticsReport.mjs: solarToLunar,
 // calculateTuVi, normalizeChart). The resolver runs with enabled: true and asIfEnabled: true, so every contextual
 // entry is evaluated although every committed entry stays disabled; every candidate is WITHHELD. The result JSON is
-// printed to stdout. With --preview, the internal editorial file (inputs/editorial-vi.json, Worker E), when present,
-// is passed in and the resolver attaches its text to MATCH entries as INTERNAL_PREVIEW_NOT_RELEASED.
+// printed to stdout. With --preview, the internal editorial file (contextual-stars-v2/inputs/editorial-vi.json, schema
+// b3.contextual-editorial-vi/2), when present, is passed in and the resolver attaches its paragraphs to MATCH entries
+// as INTERNAL_PREVIEW_NOT_RELEASED.
 //
 // Nothing in the runtime imports this file (isolation test). It opens no port, makes no network request, calls no
 // model and writes no file.
@@ -17,12 +18,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveContextualInterpretation } from '../src/knowledge/semantics/contextualResolver.js';
+import { EDITORIAL_SCHEMA_V2, editorialEntryProblems } from '../src/knowledge/semantics/contextualQuality.js';
 import { hourBranchIndex } from '../src/engine/hourBranch.js';
 import { castChart } from './semanticDiagnosticsReport.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const EDITORIAL_PATH = 'docs/knowledge/research/contextual-stars-v1/inputs/editorial-vi.json';
-export const EDITORIAL_SCHEMA = 'b3.contextual-editorial-vi/1';
+export const EDITORIAL_PATH = 'docs/knowledge/research/contextual-stars-v2/inputs/editorial-vi.json';
+export const EDITORIAL_SCHEMA = EDITORIAL_SCHEMA_V2;
 const USAGE = 'usage: contextualPreview.mjs --solar YYYY-MM-DD --hour <1..12> --gender m|f [--preview]';
 
 /** Parse the command line. Returns { ok, error, args: { year, month, day, hourBranch, gender, preview } }. */
@@ -46,35 +48,31 @@ export function parseArgs(argv) {
 }
 
 /**
- * Editorial map for the resolver from the internal editorial file: { "<candidateId>": "<paragraphs joined by a
- * blank line>" }. Returns { ok, error, editorial }. A missing file is { ok: true, editorial: null }.
+ * The editorial entries of a b3.contextual-editorial-vi/2 document, validated: { "<candidateId>": {polarity,
+ * paragraphs, conditionNote, cautionNote?, conflictNote?, attribution} } for the quality linter. Returns
+ * { ok, error, entries }.
  */
-export function editorialFromDocument(doc) {
+export function editorialEntriesFromDocument(doc) {
     if (!doc || typeof doc !== 'object' || Array.isArray(doc) || doc.schema !== EDITORIAL_SCHEMA || !doc.entries || typeof doc.entries !== 'object' || Array.isArray(doc.entries)) {
-        return { ok: false, error: `editorial file must be {schema: ${EDITORIAL_SCHEMA}, entries: {<candidateId>: {paragraphs: [string]}}}`, editorial: null };
+        return { ok: false, error: `editorial file must be {schema: ${EDITORIAL_SCHEMA}, entries: {<candidateId>: {polarity, paragraphs, conditionNote, cautionNote?, conflictNote?, attribution}}}`, entries: null };
     }
-    const editorial = {};
+    const entries = {};
     for (const [id, e] of Object.entries(doc.entries).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
-        if (!e || !Array.isArray(e.paragraphs) || e.paragraphs.length === 0 || !e.paragraphs.every((p) => typeof p === 'string' && p.trim().length > 0)) {
-            return { ok: false, error: `editorial entry ${id}: paragraphs must be a non-empty list of non-empty strings`, editorial: null };
-        }
-        editorial[id] = e.paragraphs.join('\n\n');
+        const problems = editorialEntryProblems(e, `editorial entry ${id}`);
+        if (problems.length) return { ok: false, error: problems.join('; '), entries: null };
+        entries[id] = e;
     }
-    return { ok: true, error: null, editorial };
+    return { ok: true, error: null, entries };
 }
 
-/** The entry notes (conditionNote, cautionNote, conflictNote) per candidate id, one text each, for the quality linter. */
-export const EDITORIAL_NOTE_KEYS = Object.freeze(['conditionNote', 'cautionNote', 'conflictNote']);
-export function editorialNotesFromDocument(doc) {
-    const base = editorialFromDocument(doc);
-    if (!base.ok) return base;
-    const notes = {};
-    for (const id of Object.keys(base.editorial)) {
-        const parts = EDITORIAL_NOTE_KEYS.map((k) => doc.entries[id][k]).filter((v) => v !== undefined && v !== null);
-        if (!parts.every((v) => typeof v === 'string' && v.trim().length > 0)) return { ok: false, error: `editorial entry ${id}: notes must be non-empty strings`, editorial: null };
-        if (parts.length) notes[id] = parts.join('\n');
-    }
-    return { ok: true, error: null, editorial: notes };
+/**
+ * Editorial map for the resolver preview: { "<candidateId>": "<paragraphs joined by a blank line>" }. Returns
+ * { ok, error, editorial }.
+ */
+export function editorialFromDocument(doc) {
+    const read = editorialEntriesFromDocument(doc);
+    if (!read.ok) return { ok: false, error: read.error, editorial: null };
+    return { ok: true, error: null, editorial: Object.fromEntries(Object.entries(read.entries).map(([id, e]) => [id, e.paragraphs.join('\n\n')])) };
 }
 
 export function readEditorialDocument(root = ROOT) {

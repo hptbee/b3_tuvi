@@ -7,14 +7,20 @@
 //   candidates        per candidate (contextual entries, the 14 claims, the domain candidates): MATCH, NO_MATCH,
 //                     EXCLUDED, UNRESOLVED counts and the unresolved-requirement codes
 //   conflicts, duplicates, defaultTotals (must stay 647 charts / 770 hits, applicability sha256 f6ba17c8...)
-//   pilot             the contextual pilot, kept apart from everything above:
+//   pilot             the contextual pilot (profile b3-contextual-stars/v2), kept apart from everything above:
 //     profile           identity, entry count, the committed file's LF sha256 and the specs sha it was generated from
-//     knowledgeCoverage KNOWLEDGE coverage of the 14 x 12 star x palace grid by PILOT_READY entries (COVERAGE_MATRIX
+//     coverage          before / after: the frozen V1 pilot (contextual-stars-v1/PILOT_SPECS.json, PILOT_READY entries)
+//                       against the V2 specs and profile, by classification, polarity, origin and star
+//     publicationRestriction  entries and candidates per restriction code (KIN, HEALTH, LONGEVITY, FERTILITY): the
+//                       release-gate flag of policy §4, not a research exclusion
+//     topicExclusion    TOPIC_EXCLUSION_REASON findings over the specs and the reclassification record (must be 0)
+//     knowledgeCoverage KNOWLEDGE coverage of the 14 x 12 star x palace grid by profile entries (COVERAGE_MATRIX
 //                       status); this is not code or test coverage
 //     cohort            contextual-only cohort figures: totals, UNRESOLVED share and reasons, charts with any
-//                       contextual MATCH, top matches, conflicts per group / pair, duplicates
-//     lint              lintContextualProfile on the committed profile with the research qualifier catalog, the editorial and the
-//                       cohort conflicts: counts by detector and severity, and the MISSING_QUALIFIER classification
+//                       contextual MATCH, top matches (with polarity), conflicts per group / pair, duplicates
+//     lint              lintContextualProfile on the committed profile with the research qualifier catalog, the V2
+//                       editorial entries (b3.contextual-editorial-vi/2), the claim strengths and the cohort conflicts:
+//                       counts by detector and severity, and the MISSING_QUALIFIER classification
 // No birth field, chart payload, wording or locator is stored.
 //
 // Cross-checks (any failure makes --write refuse and --check fail):
@@ -22,8 +28,10 @@
 //   - every claim's MATCH / NO_MATCH / UNRESOLVED equals the applicability report's positive / negative / unresolved
 //   - every domain candidate's MATCH / EXCLUDED / UNRESOLVED equals its committed cohortDelta net / exclusionHits / unresolved
 //   - every committed profile entry is disabled, and every candidate is WITHHELD on every chart
+//   - every contextual candidate with a publication restriction carries PUBLICATION_RESTRICTED_<CODE>
 //   - the committed contextual profile equals the generator output (buildContextualProfile.mjs); the linter
-//     reports no BLOCKER (profile or editorial text) and no unclassified MISSING_QUALIFIER; the editorial covers every entry
+//     reports no BLOCKER (profile or editorial text) and no unclassified MISSING_QUALIFIER; the editorial, when
+//     present, covers every entry
 //
 // Modes: (default) print the summary; --write write the report (only when every cross-check passes); --check exit 1
 // if the committed report is stale or a cross-check fails.
@@ -32,13 +40,14 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONTEXTUAL_GATE, CONTEXTUAL_RESOLVER_VERSION, CONTEXTUAL_SOURCES, resolveContextualInterpretation } from '../src/knowledge/semantics/contextualResolver.js';
-import { lintContextualProfile } from '../src/knowledge/semantics/contextualQuality.js';
-import { PROFILE_PATH, QUALIFIER_FIXES, QUALIFIER_NOTES, buildContextualProfile } from './buildContextualProfile.mjs';
-import { EDITORIAL_PATH, editorialFromDocument, editorialNotesFromDocument, readEditorialDocument } from './contextualPreview.mjs';
+import { CLASSIFICATIONS, ENCODABLE_CLASSIFICATIONS, POLARITIES, POLARITY_OF_VALENCE, PUBLICATION_RESTRICTION_CODES, classificationNotes } from '../src/knowledge/semantics/contextualProfile.js';
+import { EDITORIAL_CODES as EDITORIAL_CODE_LIST, lintContextualProfile } from '../src/knowledge/semantics/contextualQuality.js';
+import { ORIGINS, PROFILE_PATH, QUALIFIER_FIXES, QUALIFIER_NOTES, V1_SPECS_PATH, buildContextualProfile, strengthsOf } from './buildContextualProfile.mjs';
+import { EDITORIAL_PATH, editorialEntriesFromDocument, readEditorialDocument } from './contextualPreview.mjs';
 import { fixedCoverageInputs, interpretationApplicabilityReport } from './interpretationApplicability.mjs';
 import { castChart } from './semanticDiagnosticsReport.mjs';
 
-export const REPORT_SCHEMA = 'contextual-report/v2';
+export const REPORT_SCHEMA = 'contextual-report/v3';
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const REPORT_PATH = 'docs/engineering/semantic-engine/contextual-report.json';
 const PARITY_PATH = 'docs/engineering/semantic-engine/shadow-parity-report.json';
@@ -46,7 +55,7 @@ const MATRIX_PATH = 'docs/knowledge/research/contextual-stars-v1/COVERAGE_MATRIX
 export const EXPECTED_DEFAULT = Object.freeze({ chartsWithAnyClaim: 647, claimHits: 770 });
 const EXPECTED_SHA_PREFIX = 'f6ba17c8';
 const RESULTS = ['MATCH', 'NO_MATCH', 'EXCLUDED', 'UNRESOLVED'];
-const EDITORIAL_CODES = new Set(['SENSITIVE_OUTCOME_TERM', 'CERTAINTY_MARKER', 'GENERIC_REPETITION', 'EDITORIAL_TEXT_MISSING']);
+const EDITORIAL_CODES = new Set(EDITORIAL_CODE_LIST);
 const TOP = 10;
 
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
@@ -55,14 +64,65 @@ const sortKeys = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => 
 const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
 const ratio = (a, b) => (b === 0 ? null : Math.round((a / b) * 10000) / 10000);
 
-/** Knowledge coverage of the 14 x 12 grid by PILOT_READY entries, by COVERAGE_MATRIX status (not code coverage). */
+const countBy = (list, keyOf, keys = null) => {
+    const o = keys ? Object.fromEntries(keys.map((k) => [k, 0])) : {};
+    for (const x of list) bump(o, keyOf(x));
+    return sortKeys(o);
+};
+
+/**
+ * Before / after: the frozen V1 pilot (PILOT_READY entries, polarity read from their valence) against the V2 specs
+ * and the committed V2 profile. Counts only; no wording.
+ */
+function coverageBeforeAfter(v1Specs, specs, profile) {
+    const v1Ready = v1Specs.candidates.filter((c) => c.classification === 'PILOT_READY');
+    const v1Excluded = v1Specs.candidates.filter((c) => c.classification !== 'PILOT_READY');
+    const v1 = {
+        source: V1_SPECS_PATH, candidates: v1Specs.candidates.length, entries: v1Ready.length, excluded: v1Excluded.length,
+        entriesByPolarity: countBy(v1Ready, (c) => POLARITY_OF_VALENCE[c.statement.valence], POLARITIES),
+        entriesByStar: countBy(v1Ready, (c) => c.starId),
+        excludedByReason: countBy(v1Excluded, (c) => c.exclusionReason?.code ?? 'NONE')
+    };
+    const entries = profile.entries;
+    const v2 = {
+        source: profile.generatedFrom.specs, candidates: specs.candidates.length,
+        candidatesByClassification: countBy(specs.candidates, (c) => c.classification, CLASSIFICATIONS),
+        candidatesByPolarity: countBy(specs.candidates, (c) => c.polarity, POLARITIES),
+        candidatesByOrigin: countBy(specs.candidates, (c) => c.origin, ORIGINS),
+        entries: entries.length,
+        entriesByClassification: countBy(entries, (e) => e.classification, ENCODABLE_CLASSIFICATIONS),
+        entriesByPolarity: countBy(entries, (e) => e.polarity, POLARITIES),
+        entriesByOrigin: countBy(entries, (e) => specs.candidates.find((c) => c.id === e.entryId)?.origin ?? 'UNKNOWN', ORIGINS),
+        entriesByStar: countBy(entries, (e) => e.starId)
+    };
+    const v1Ids = new Set(v1Ready.map((c) => c.id));
+    const v2Ids = new Set(entries.map((e) => e.entryId));
+    return {
+        note: 'Before: the frozen V1 pilot (PILOT_READY entries). After: the V2 specs and the committed V2 profile. Counts of research candidates and disabled entries; not prevalence, quality or approval.',
+        v1, v2,
+        delta: { entries: v2.entries - v1.entries, keptFromV1: [...v1Ids].filter((id) => v2Ids.has(id)).length, droppedFromV1: [...v1Ids].filter((id) => !v2Ids.has(id)).sort(), newIds: [...v2Ids].filter((id) => !v1Ids.has(id)).length }
+    };
+}
+
+/** Publication restrictions (policy §4): the release-gate flag per code, over entries and candidates. */
+function restrictionCounts(specs, profile) {
+    const code = (x) => x.publicationRestriction?.code ?? 'NONE';
+    return {
+        note: 'publicationRestriction flags the existing release restriction for reviewers (policy §4). It is not a research exclusion and adds no gate; every entry is WITHHELD regardless.',
+        entries: countBy(profile.entries, code, [...PUBLICATION_RESTRICTION_CODES, 'NONE']),
+        candidates: countBy(specs.candidates, code, [...PUBLICATION_RESTRICTION_CODES, 'NONE']),
+        restrictedEntryIds: profile.entries.filter((e) => e.publicationRestriction).map((e) => e.entryId).sort()
+    };
+}
+
+/** Knowledge coverage of the 14 x 12 grid by profile entries (encodable candidates), by COVERAGE_MATRIX status (not code coverage). */
 function knowledgeCoverage(matrix, specs) {
     const ready = new Map();
     const perCell = new Map();
     for (const c of specs.candidates) {
         const key = `${c.starId}:${c.palaceRole}`;
         const row = perCell.get(key) || { ready: 0, excluded: 0 };
-        if (c.classification === 'PILOT_READY') { row.ready++; ready.set(key, (ready.get(key) || 0) + 1); } else row.excluded++;
+        if (ENCODABLE_CLASSIFICATIONS.includes(c.classification)) { row.ready++; ready.set(key, (ready.get(key) || 0) + 1); } else row.excluded++;
         perCell.set(key, row);
     }
     const byStatus = {};
@@ -84,8 +144,9 @@ function knowledgeCoverage(matrix, specs) {
         return { cells: cells.length, covered: covered.length, share: ratio(covered.length, cells.length), uncovered: cells.filter((c) => c.ready === 0).map((c) => c.cellId) };
     };
     const SUPPORTED = ['SOURCE_SUPPORTED', 'CONDITIONAL_SUPPORT'];
+    const formerlyBlocked = starPalace.filter((c) => c.policyBlocked);
     return {
-        note: 'Knowledge coverage: how many star x palace cells of the coverage matrix hold at least one PILOT_READY contextual entry. Not code or test coverage, and not a quality or approval measure.',
+        note: 'Knowledge coverage: how many star x palace cells of the coverage matrix hold at least one contextual entry (an encodable V2 candidate). Not code or test coverage, and not a quality or approval measure.',
         grid: { stars: matrix.stars.length, palaces: matrix.palaces.length, cells: matrix.cells.length, cellsWithReadyEntry: [...ready.keys()].length, byStatus: sortKeys(byStatus) },
         pilotStars,
         starPalace,
@@ -93,7 +154,11 @@ function knowledgeCoverage(matrix, specs) {
             byStatus: share((c) => SUPPORTED.includes(c.status)),
             byBaseStatus: share((c) => SUPPORTED.includes(c.baseStatus)),
             allNonBlocked: share(() => true),
-            rule: 'Cells of the pilot stars that are not policy-blocked, with matrix status (or baseStatus) SOURCE_SUPPORTED or CONDITIONAL_SUPPORT; covered = at least one PILOT_READY entry.'
+            rule: 'Cells of the pilot stars that are not policy-blocked in the V1 matrix, with matrix status (or baseStatus) SOURCE_SUPPORTED or CONDITIONAL_SUPPORT; covered = at least one entry.'
+        },
+        formerlyPolicyBlocked: {
+            cells: formerlyBlocked.length, covered: formerlyBlocked.filter((c) => c.ready > 0).length, coveredCells: formerlyBlocked.filter((c) => c.ready > 0).map((c) => c.cellId),
+            rule: 'Cells the V1 matrix marked policy-blocked (Tử Tức, Tật Ách, Phụ Mẫu). Under OD-INTERP-01 a topic is no research exclusion; such an entry carries a publicationRestriction.'
         }
     };
 }
@@ -124,6 +189,7 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
         for (const ctx of res.contexts) {
             for (const cand of ctx.candidates) {
                 if (cand.eligibility.status !== 'WITHHELD') problems.push(`${cand.id}: eligibility ${cand.eligibility.status}`);
+                if (cand.publicationRestriction && !cand.eligibility.reasons.includes(`PUBLICATION_RESTRICTED_${cand.publicationRestriction.code}`)) problems.push(`${cand.id}: restriction reason missing`);
                 if (seen.has(cand.id)) continue;
                 seen.add(cand.id);
                 if (!rows.has(cand.id)) rows.set(cand.id, { id: cand.id, source: cand.source, palace: cand.palace, starIds: cand.starIds, committedEnabled: cand.committedEnabled,
@@ -189,7 +255,8 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
     problems.push(...built.problems.map((p) => `profile generator: ${p}`));
     const committedText = readFileSync(join(root, PROFILE_PATH), 'utf8').replace(/\r\n?/g, '\n');
     if (committedText !== built.text) problems.push(`${PROFILE_PATH}: differs from the generator output`);
-    const specs = JSON.parse(readFileSync(join(root, built.profile.generatedFrom.specs), 'utf8'));
+    const specs = JSON.parse(readFileSync(join(root, CONTEXTUAL_SOURCES.contextual.generatedFrom.specs), 'utf8'));
+    const v1Specs = JSON.parse(readFileSync(join(root, V1_SPECS_PATH), 'utf8'));
     const matrix = JSON.parse(readFileSync(join(root, MATRIX_PATH), 'utf8'));
     const profile = CONTEXTUAL_SOURCES.contextual;
     const byEntry = new Map(profile.entries.map((e) => [e.entryId, e]));
@@ -201,9 +268,15 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
     for (const r of ctxRows) for (const [code, n] of Object.entries(r.unresolvedRequirements)) bump(unresolvedReasons, code, n);
     const perCandidate = ctxRows.map((r) => {
         const e = byEntry.get(r.id);
-        return { id: r.id, valence: e.valence, mutualExclusionGroup: e.mutualExclusionGroup, ...r.counts, unresolvedReasons: r.unresolvedRequirements };
+        return { id: r.id, valence: e.valence, polarity: e.polarity, classification: e.classification, publicationRestriction: e.publicationRestriction?.code ?? null,
+            mutualExclusionGroup: e.mutualExclusionGroup, ...r.counts, unresolvedReasons: r.unresolvedRequirements };
     });
-    const top = [...perCandidate].sort((a, b) => (b.MATCH - a.MATCH) || cmp(a.id, b.id)).slice(0, TOP).map((r) => ({ id: r.id, MATCH: r.MATCH }));
+    const top = [...perCandidate].sort((a, b) => (b.MATCH - a.MATCH) || cmp(a.id, b.id)).slice(0, TOP).map((r) => ({ id: r.id, polarity: r.polarity, MATCH: r.MATCH }));
+    const totalsBy = (keyOf) => {
+        const o = {};
+        for (const r of perCandidate) { const k = keyOf(r); o[k] = o[k] || Object.fromEntries(RESULTS.map((x) => [x, 0])); for (const x of RESULTS) o[k][x] += r[x]; }
+        return sortKeys(o);
+    };
     const conflictList = [...conflictKeys.values()].sort((a, b) => cmp(a.kind, b.kind) || cmp(a.group ?? '', b.group ?? '') || cmp(a.candidateIds.join(','), b.candidateIds.join(',')));
     const contextualConflicts = conflictList.filter((k) => k.candidateIds.some((id) => byEntry.has(id)));
     const groupIds = [...new Set(profile.entries.map((e) => e.mutualExclusionGroup).filter(Boolean))].sort();
@@ -216,47 +289,59 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
     const contextualScopes = new Set(profile.entries.map((e) => e.scope));
     const dupScopes = Object.fromEntries(Object.entries(duplicates.byScope).filter(([s]) => contextualScopes.has(s)));
 
-    // Editorial (Worker E, inputs/editorial-vi.json): the paragraphs are the text the preview shows; the notes
-    // (condition, caution, conflict) are linted separately for outcome terms and certainty markers only, since they are
-    // templated by design and would only add repetition noise.
+    // Editorial (V2 inputs/editorial-vi.json, schema b3.contextual-editorial-vi/2): every field of an entry is linted
+    // (paragraphs, condition / caution / conflict notes, attribution); repetition, attribution and strength read the
+    // paragraphs, preconditions the paragraphs and the condition note.
     const edRead = readEditorialDocument(root);
     if (!edRead.ok) problems.push(edRead.error);
-    const paragraphs = edRead.doc ? editorialFromDocument(edRead.doc) : { ok: true, editorial: null };
-    const notes = edRead.doc ? editorialNotesFromDocument(edRead.doc) : { ok: true, editorial: null };
-    if (!paragraphs.ok) problems.push(`${EDITORIAL_PATH}: ${paragraphs.error}`);
-    if (!notes.ok) problems.push(`${EDITORIAL_PATH}: ${notes.error}`);
-    const edIds = Object.keys(paragraphs.editorial ?? {});
+    const edEntries = edRead.doc ? editorialEntriesFromDocument(edRead.doc) : { ok: true, entries: null };
+    if (!edEntries.ok) problems.push(`${EDITORIAL_PATH}: ${edEntries.error}`);
+    const edIds = Object.keys(edEntries.entries ?? {});
     const editorial = {
         file: EDITORIAL_PATH, present: edRead.doc !== null, schema: edRead.doc?.schema ?? null, author: edRead.doc?.author ?? null, secondReview: edRead.doc?.secondReview ?? null,
         entries: edIds.length, profileEntriesWithText: profile.entries.filter((e) => edIds.includes(e.editorialRef)).length,
-        missing: profile.entries.filter((e) => !edIds.includes(e.editorialRef)).map((e) => e.entryId),
+        missing: edRead.doc ? profile.entries.filter((e) => !edIds.includes(e.editorialRef)).map((e) => e.entryId) : [],
         extra: edIds.filter((id) => !byEntry.has(id))
     };
     if (editorial.present && editorial.extra.length) problems.push(`${EDITORIAL_PATH}: ids not in the profile: ${editorial.extra.join(', ')}`);
 
-    // Lint on the committed profile with the research catalog, the cohort conflicts and the editorial paragraphs.
-    const lint = lintContextualProfile(profile, { qualifierCatalog: built.catalog.rows, conflicts: contextualConflicts.map((k) => ({ kind: k.kind, candidateIds: k.candidateIds, explained: k.explained })),
-        ...(paragraphs.editorial ? { editorial: paragraphs.editorial } : {}) });
+    // Lint on the committed profile with the research catalog, the cohort conflicts, the claim strengths and the editorial.
+    const lint = lintContextualProfile(profile, { qualifierCatalog: built.catalog.rows, qualifierClauses: built.catalog.clauses, conflicts: contextualConflicts.map((k) => ({ kind: k.kind, candidateIds: k.candidateIds, explained: k.explained })),
+        strengths: strengthsOf(specs, built.claims), ...(edEntries.entries ? { editorial: edEntries.entries } : {}) });
     if (!lint.ok) problems.push(...lint.errors.map((e) => `lint: ${e}`));
-    const notesLint = notes.editorial ? lintContextualProfile(profile, { editorial: notes.editorial }) : { ok: true, errors: [], findings: [] };
-    if (!notesLint.ok) problems.push(...notesLint.errors.map((e) => `notes lint: ${e}`));
-    const noteFindings = notesLint.findings.filter((f) => f.code === 'SENSITIVE_OUTCOME_TERM' || f.code === 'CERTAINTY_MARKER');
     const bySeverity = {};
     for (const f of lint.findings) bump(bySeverity, f.severity);
     const profileBlockers = lint.findings.filter((f) => f.severity === 'BLOCKER' && !EDITORIAL_CODES.has(f.code));
     for (const f of profileBlockers) problems.push(`lint BLOCKER ${f.code} ${f.entryIds.join(',')}`);
-    const textBlockers = [...lint.findings, ...noteFindings].filter((f) => f.severity === 'BLOCKER' && EDITORIAL_CODES.has(f.code));
+    const textBlockers = lint.findings.filter((f) => f.severity === 'BLOCKER' && EDITORIAL_CODES.has(f.code));
     for (const f of textBlockers) problems.push(`lint editorial BLOCKER ${f.code} ${f.entryIds.join(',')}`);
     if (editorial.present && editorial.missing.length) problems.push(`${EDITORIAL_PATH}: no text for ${editorial.missing.join(', ')}`);
     const classified = {};
     for (const n of Object.values(QUALIFIER_NOTES)) bump(classified, n.category);
+    const topic = built.topic ?? { specs: null, reclassification: null };
 
     const pilot = {
         profile: {
             profileId: profile.profileId, version: profile.version, status: profile.status, entries: profile.entries.length,
             enabledEntries: profile.entries.filter((e) => e.enabled).length, fileLfSha256: sha256(committedText),
             generatedFrom: { ...profile.generatedFrom }, verdictProvenance: profile.verdictProvenance.boardVerdict, boardRuling: profile.verdictProvenance.boardRuling,
-            dataNodes: built.stats.dataNodes, bounds: built.stats.bounds
+            dataNodes: built.stats?.dataNodes ?? null, bounds: built.stats?.bounds ?? null
+        },
+        coverage: coverageBeforeAfter(v1Specs, specs, profile),
+        publicationRestriction: restrictionCounts(specs, profile),
+        classificationNotes: (() => {
+            const byNote = {};
+            for (const e of profile.entries) for (const n of classificationNotes(e)) (byNote[n] = byNote[n] || []).push(e.entryId);
+            return {
+                note: 'Review notes, never validation errors: where an entry\'s trees and its research class may disagree (classificationNotes of contextualProfile.js). The class is the spec\'s judgement.',
+                counts: sortKeys(Object.fromEntries(Object.entries(byNote).map(([k, v]) => [k, v.length]))),
+                entryIds: sortKeys(Object.fromEntries(Object.entries(byNote).map(([k, v]) => [k, v.sort()])))
+            };
+        })(),
+        topicExclusion: {
+            specs: topic.specs ? topic.specs.findings.length : null,
+            reclassification: topic.reclassification ? topic.reclassification.findings.length : null,
+            note: 'TOPIC_EXCLUSION_REASON findings (Rule F): a record excluded or blocked for a topic instead of evidence. null: the file is absent.'
         },
         knowledgeCoverage: knowledgeCoverage(matrix, specs),
         cohort: {
@@ -264,6 +349,9 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
             charts: inputs.length, entries: ctxRows.length, evaluations, totals,
             unresolvedShare: ratio(totals.UNRESOLVED, evaluations), matchShare: ratio(totals.MATCH, evaluations),
             unresolvedReasons: sortKeys(unresolvedReasons),
+            totalsByPolarity: totalsBy((r) => r.polarity),
+            totalsByClassification: totalsBy((r) => r.classification),
+            totalsByPublicationRestriction: totalsBy((r) => r.publicationRestriction ?? 'NONE'),
             chartsWithAnyContextualMatch: chartsWithContextualMatch,
             entriesWithoutCohortMatch: perCandidate.filter((r) => r.MATCH === 0).map((r) => r.id),
             topMatches: top,
@@ -281,13 +369,14 @@ export function computeContextualReport({ root = ROOT, inputs = fixedCoverageInp
         lint: {
             version: lint.version, counts: sortKeys(lint.counts), bySeverity: sortKeys(bySeverity), profileBlockers: profileBlockers.length,
             editorial,
-            notesCounts: sortKeys(noteFindings.reduce((o, f) => (bump(o, f.code), o), {})),
+            topicTerms: sortKeys(lint.findings.filter((f) => f.code === 'TOPIC_TERM').reduce((o, f) => (bump(o, f.detail.category), o), {})),
+            strengthsGiven: Object.keys(strengthsOf(specs, built.claims)).length,
             textBlockers: textBlockers.map((f) => ({ code: f.code, entryIds: f.entryIds, detail: f.detail })),
             repetition: lint.findings.filter((f) => f.code === 'GENERIC_REPETITION').map((f) => ({ entryIds: f.entryIds, kind: f.detail.kind, similarity: f.detail.similarity })),
             catalog: { rows: built.catalog.rows.length, pilotRows: built.catalog.rows.filter((r) => built.profile.entries.some((e) => e.starId === r.starId && e.palaceRole === r.palaceRole)).length },
             qualifierFixes: Object.keys(QUALIFIER_FIXES).sort(),
             missingQualifierClassified: sortKeys(classified),
-            note: 'Run with the research qualifier catalog, the cohort conflicts and the editorial paragraphs (inputs/editorial-vi.json, AI-authored, second review pending). The entry notes are linted for outcome terms and certainty markers only (notesCounts). A text finding is engineering evidence for the editorial review, not an approval.'
+            note: 'Run with the research qualifier catalog, the cohort conflicts, the claim strengths (spec statement.strength, when given) and the V2 editorial entries (inputs/editorial-vi.json, AI-authored, second review pending). Topic terms are informational (TOPIC_TERM, policy OD-INTERP-01); fidelity and certain personal predictions are blockers. A text finding is engineering evidence for the editorial review, not an approval.'
         }
     };
 
@@ -317,7 +406,9 @@ function summary(report) {
     lines.push(`candidates ${report.candidates.length}; charts with any match ${report.chartsWithAnyMatch}; conflicts ${report.conflicts.total}; duplicates ${report.duplicates.total}`);
     lines.push(`default: charts with any claim ${report.defaultTotals.chartsWithAnyClaim}, claim hits ${report.defaultTotals.claimHits}`);
     lines.push(`cohort inputSha256 ${report.cohort.inputSha256}; applicability output sha256 ${report.cohort.applicabilityOutputSha256}`);
-    lines.push(`pilot: ${p.profile.entries} entries (enabled ${p.profile.enabledEntries}); profile sha256 ${p.profile.fileLfSha256}`);
+    lines.push(`pilot: ${p.profile.version} ${p.profile.entries} entries (enabled ${p.profile.enabledEntries}); profile sha256 ${p.profile.fileLfSha256}`);
+    lines.push(`pilot coverage before/after: V1 ${p.coverage.v1.entries} entries ${JSON.stringify(p.coverage.v1.entriesByPolarity)}; V2 ${p.coverage.v2.entries} entries ${JSON.stringify(p.coverage.v2.entriesByClassification)} ${JSON.stringify(p.coverage.v2.entriesByPolarity)} ${JSON.stringify(p.coverage.v2.entriesByOrigin)}`);
+    lines.push(`pilot publication restrictions: entries ${JSON.stringify(p.publicationRestriction.entries)}; topic exclusion findings specs ${p.topicExclusion.specs}, reclassification ${p.topicExclusion.reclassification}`);
     lines.push(`pilot coverage: grid cells with a ready entry ${p.knowledgeCoverage.grid.cellsWithReadyEntry}/${p.knowledgeCoverage.grid.cells}; pilot non-blocked supported/conditional ${p.knowledgeCoverage.pilotNonBlocked.byStatus.covered}/${p.knowledgeCoverage.pilotNonBlocked.byStatus.cells}`);
     lines.push(`pilot cohort: ${JSON.stringify(p.cohort.totals)}; unresolved share ${p.cohort.unresolvedShare}; charts with a contextual match ${p.cohort.chartsWithAnyContextualMatch}; conflicts ${p.cohort.conflicts.total} (unexplained ${p.cohort.conflicts.unexplained}); duplicates ${p.cohort.duplicates.total}`);
     lines.push(`pilot unresolved reasons ${JSON.stringify(p.cohort.unresolvedReasons)}`);

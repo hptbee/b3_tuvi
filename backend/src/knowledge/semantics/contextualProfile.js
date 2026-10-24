@@ -1,4 +1,4 @@
-// Contextual star profile b3-contextual-stars/v1 (internal only, not wired). Spec: docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md §2
+// Contextual star profile b3-contextual-stars/v2 (internal only, not wired). Spec: docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md §2
 //
 // A second profile kind on the SAME validation and evaluation machinery as the domain candidate profile
 // (CANDIDATE_CORE of candidateProfile.js): bounded snapshot, whole-profile fail-closed validation, the K §3 entry
@@ -6,8 +6,15 @@
 // role, scope, valence, qualifiers, school profile, mutual exclusion, precedence, disputes, editorial reference) and
 // three resolver leaves (contextualLeaves.js) passed through ctx.resolvers. Every committed entry is disabled.
 //
+// Version 2 (Contextual Interpretation V2; policy docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, OD-INTERP-01) adds the
+// research labels of each entry: classification (policy §3, encodable classes only), polarity (the traditional cát /
+// hung label; it must agree with valence), publicationRestriction (null, or the existing release restriction that
+// applies: KIN, HEALTH, LONGEVITY or FERTILITY; a flag for release reviewers, never a research exclusion) and claimRef
+// (the Layer A classical claim, CLM-<id>). Entry ids are CSI-v1-... for candidates carried over from the V1 pilot and
+// CSI-v2-... for new ones. The labels never change evaluation, and eligibility stays WITHHELD.
+//
 // Nothing here is imported by the pipeline, eligibility, publicAnalysis, routes, app.js or server.js.
-import committedProfile from './profiles/b3-contextual-stars.v1.json' with { type: 'json' };
+import committedProfile from './profiles/b3-contextual-stars.v2.json' with { type: 'json' };
 import interpretationClaims from '../../../../docs/knowledge/interpretation-claims.json' with { type: 'json' };
 import { getStarById } from '../../engine/starCatalog.js';
 import { getPalaceById } from '../../engine/palaceCatalog.js';
@@ -24,9 +31,20 @@ export { CANDIDATE_CORE };
 export const DOMAIN_SOURCE = Object.freeze({ profile: DEFAULT_CANDIDATE_PROFILE, validate: validateCandidateProfile, withEnabled: withEnabledEntries });
 
 export const CONTEXTUAL_PROFILE_ID = 'b3-contextual-stars';
-export const CONTEXTUAL_PROFILE_VERSION = 'v1';
+export const CONTEXTUAL_PROFILE_VERSION = 'v2';
 export const CONTEXTUAL_STATUS = 'PROVISIONAL_INTERNAL_CONTEXTUAL';
 export const VALENCES = Object.freeze(['FAVOURABLE', 'UNFAVOURABLE', 'MIXED', 'NEUTRAL']);
+/** Policy §3 classification vocabulary. The reason a candidate is not ready is always one of these, never a topic. */
+export const CLASSIFICATIONS = Object.freeze(['ELIGIBLE_CONTEXTUAL_CANDIDATE', 'CONDITIONAL_CANDIDATE', 'SOURCE_DISPUTED', 'OPERAND_BLOCKED', 'EVIDENCE_INSUFFICIENT', 'POLICY_RESTRICTED_FROM_PUBLICATION']);
+/** The classes that carry an entry. OPERAND_BLOCKED (nothing could ever MATCH) and EVIDENCE_INSUFFICIENT carry none. */
+export const ENCODABLE_CLASSIFICATIONS = Object.freeze(['ELIGIBLE_CONTEXTUAL_CANDIDATE', 'CONDITIONAL_CANDIDATE', 'SOURCE_DISPUTED', 'POLICY_RESTRICTED_FROM_PUBLICATION']);
+/** The traditional polarity (cát / hung) of the classical claim. It must agree with the entry valence. */
+export const POLARITIES = Object.freeze(['TRADITIONAL_FAVOURABLE', 'TRADITIONAL_UNFAVOURABLE', 'MIXED', 'TRADITIONAL_NEUTRAL']);
+export const POLARITY_OF_VALENCE = Object.freeze({ FAVOURABLE: 'TRADITIONAL_FAVOURABLE', UNFAVOURABLE: 'TRADITIONAL_UNFAVOURABLE', MIXED: 'MIXED', NEUTRAL: 'TRADITIONAL_NEUTRAL' });
+/** Closed set of publication restrictions (policy §4: the content the earlier no-deterministic-prediction contracts cover). */
+export const PUBLICATION_RESTRICTION_CODES = Object.freeze(['KIN', 'HEALTH', 'LONGEVITY', 'FERTILITY']);
+/** Layer A claim reference (contextual-stars-v2/CLAIMS.json). */
+export const CLAIM_REF = /^CLM-[A-Za-z0-9][A-Za-z0-9._-]{0,95}$/;
 export const QUALIFIER_NAMES = Object.freeze(['brightness', 'tu_hoa', 'birth_stem', 'coHost', 'malefic']);
 /**
  * The six sát tinh: the malefic stars a malefic qualifier, exclusion or condition names by star id. Hóa Kỵ is malefic
@@ -54,23 +72,34 @@ function starIdsOf(n) {
 /** ENCODED: the source states it and the trees encode it. BLOCKED: stated, but the operand cannot be evaluated (brightness,
  *  a tu_hoa placeholder). DISPUTED: sources disagree. NOT_STATED: the cited sources do not state it. NOT_APPLICABLE. */
 export const QUALIFIER_STATUSES = Object.freeze(['ENCODED', 'BLOCKED', 'DISPUTED', 'NOT_STATED', 'NOT_APPLICABLE']);
-export const DISPUTE_CODES = Object.freeze(['SOURCE_CONFLICT', 'SCHOOL_VARIANT', 'READING_DISPUTE', 'TRANSCRIPTION_UNCERTAIN']);
 /**
- * Bounds of the contextual kind only (L_CONTEXTUAL_RESOLVER.md §3.1): the pilot profile holds 99 entries and about
- * 16,100 data nodes, over the domain bounds (64 / 8,192, unchanged). The committed profile is generated from the
- * sha-pinned pilot specs (generatedFrom) and checked byte for byte; it is not caller input. The per-tree bounds
- * (contract LIMITS: 64 nodes, depth 8, 8 children) are unchanged.
+ * CROSS_TEXT_COUNTER_CONDITION (V2, Lead ruling): another text states a counter-condition the entry's own source does
+ * not; it is recorded as a dispute carrying that text's locators, never imported into the entry's trees.
  */
-export const CONTEXTUAL_BOUNDS = Object.freeze({ entries: 160, nodes: 24576 });
+export const DISPUTE_CODES = Object.freeze(['SOURCE_CONFLICT', 'SCHOOL_VARIANT', 'READING_DISPUTE', 'TRANSCRIPTION_UNCERTAIN', 'CROSS_TEXT_COUNTER_CONDITION']);
+/**
+ * Bounds of the contextual kind only (L_CONTEXTUAL_RESOLVER.md §3.1), over the domain bounds (64 / 8,192, unchanged).
+ * V2 holds 144 entries and 24,946 data nodes (V1: 88 / 15,046), over the V1 bound (160 / 24,576). 320 / 49,152 hold
+ * every one of the 236 V2 candidates as an entry (about 41,000 nodes at the V2 mean of 173 per entry), should the
+ * OPERAND_BLOCKED ones unlock after a brightness decision. The committed profile is
+ * generated from the sha-pinned specs (generatedFrom) and checked byte for byte; it is not caller input. The
+ * per-tree bounds (contract LIMITS: 64 nodes, depth 8, 8 children) are unchanged.
+ */
+export const CONTEXTUAL_BOUNDS = Object.freeze({ entries: 320, nodes: 49152 });
 /** Where boardVerdict and confidence come from: an AI proposal, never a board ruling (L_CONTEXTUAL_RESOLVER.md §3). */
 export const VERDICT_PROVENANCE_SOURCE = 'AI_PROPOSAL';
 
 const PROFILE_KEYS = ['profileId', 'version', 'status', 'authority', 'researchRef', 'schoolTablesRef', 'generatedFrom', 'verdictProvenance', 'retiredEntryIds', 'entries'];
 const GENERATED_FROM_KEYS = ['specs', 'specsLfSha256', 'generator'];
 const VERDICT_PROVENANCE_KEYS = ['boardVerdict', 'confidence', 'proposedBy', 'boardRuling', 'note'];
-const ENTRY_KEYS = ['entryId', 'starId', 'palaceRole', 'scope', 'valence', 'locators', 'sourceEdition', 'sourceProfile', 'schoolProfile', 'confidence', 'boardVerdict',
-    'sensitivity', 'condition', 'exclusion', 'qualifiers', 'mutualExclusionGroup', 'precedence', 'disputes', 'editorialRef', 'unresolvedBehaviour', 'rollback', 'enabled'];
-const ENTRY_ID = /^CSI-v1-([a-z][a-z0-9_]{1,47})-([a-z][a-z0-9_]{1,47})-(\d{2})$/;
+/** Entry keys in their canonical order (the generator renders every entry in this order). */
+export const CONTEXTUAL_ENTRY_KEYS = Object.freeze(['entryId', 'starId', 'palaceRole', 'scope', 'valence', 'classification', 'polarity', 'publicationRestriction', 'claimRef',
+    'locators', 'sourceEdition', 'sourceProfile', 'schoolProfile', 'confidence', 'boardVerdict', 'sensitivity', 'condition', 'exclusion', 'qualifiers', 'mutualExclusionGroup',
+    'precedence', 'disputes', 'editorialRef', 'unresolvedBehaviour', 'rollback', 'enabled']);
+const ENTRY_KEYS = CONTEXTUAL_ENTRY_KEYS;
+/** CSI-v1-<star>-<palace>-<nn> (carried over from the V1 pilot, id kept) or CSI-v2-<star>-<palace>-<nn> (new in V2). */
+export const CONTEXTUAL_ENTRY_ID = /^CSI-v[12]-([a-z][a-z0-9_]{1,47})-([a-z][a-z0-9_]{1,47})-(\d{2})$/;
+const ENTRY_ID = CONTEXTUAL_ENTRY_ID;
 const SCOPE = /^[A-Z][A-Z0-9_]{2,63}$/;
 const SCHOOL_PROFILE = /^[a-z0-9][a-z0-9._-]{1,63}$/;
 const GROUP = /^MX-[a-z0-9][a-z0-9_-]{0,47}$/;
@@ -78,6 +107,8 @@ const EDITORIAL_REF = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const DOMAIN_ID = /^DE-P\d-\d{2}$/;
 const CLAIM_IDS = new Set(interpretationClaims.claims.map((c) => c.claimId));
 const BRIGHTNESS_OPS = (n) => n.op === 'brightness' || (n.op === 'unresolved' && n.operand === 'brightness');
+/** Leaves whose operand the engine never evaluates: every placeholder, and brightness (no brightness profile is approved). */
+const UNEVALUABLE_OPS = (n) => n.op === 'unresolved' || n.op === 'brightness';
 const TU_HOA_OPS = (n) => n.op === 'tu_hoa' || (n.op === 'unresolved' && n.operand === 'tu_hoa');
 /**
  * A structural leaf (or a brightness leaf) that names a Tứ Hóa star (Hóa Lộc / Quyền / Khoa / Kỵ) as an operand. The
@@ -147,6 +178,49 @@ function qualifierProblems(q, e, at) {
     return out;
 }
 
+/** The v2 research labels: closed vocabularies, polarity agreeing with valence, a closed restriction code set. */
+function labelProblems(e, at) {
+    const out = [];
+    if (!CLASSIFICATIONS.includes(e.classification)) out.push(`${at}: classification must be one of ${CLASSIFICATIONS.join('|')}`);
+    else if (!ENCODABLE_CLASSIFICATIONS.includes(e.classification)) out.push(`${at}: classification ${e.classification} carries no entry (encodable: ${ENCODABLE_CLASSIFICATIONS.join('|')})`);
+    if (!POLARITIES.includes(e.polarity)) out.push(`${at}: polarity must be one of ${POLARITIES.join('|')}`);
+    else if (VALENCES.includes(e.valence) && POLARITY_OF_VALENCE[e.valence] !== e.polarity) out.push(`${at}: polarity ${e.polarity} disagrees with valence ${e.valence} (expected ${POLARITY_OF_VALENCE[e.valence]})`);
+    const r = e.publicationRestriction;
+    if (r !== null && (!exactKeys(r, ['code', 'note']) || !PUBLICATION_RESTRICTION_CODES.includes(r.code) || !isStr(r.note))) {
+        out.push(`${at}: publicationRestriction must be null or {code: ${PUBLICATION_RESTRICTION_CODES.join('|')}, note}`);
+    }
+    if (typeof e.claimRef !== 'string' || !CLAIM_REF.test(e.claimRef)) out.push(`${at}: claimRef must be CLM-<id>`);
+    return out;
+}
+
+/**
+ * The one structural classification rule: POLICY_RESTRICTED_FROM_PUBLICATION names a publicationRestriction (any other
+ * class may name one too). The research judgement of ELIGIBLE / CONDITIONAL / SOURCE_DISPUTED stays with the specs
+ * (an exclusion placeholder, or a dispute recorded at packet level, is the spec's call); `classificationNotes`
+ * reports where the trees and the class may disagree, for the reviewers, and never invalidates the profile.
+ */
+function classificationProblems(e, at) {
+    if (e.classification === 'POLICY_RESTRICTED_FROM_PUBLICATION' && e.publicationRestriction === null) return [`${at}: POLICY_RESTRICTED_FROM_PUBLICATION needs a publicationRestriction`];
+    return [];
+}
+
+/**
+ * Review notes on the classification of a validated entry (informational, never a validation error):
+ *   ELIGIBLE_WITH_UNEVALUABLE_CONDITION  an ELIGIBLE entry whose condition holds a placeholder or brightness leaf
+ *   ELIGIBLE_WITH_UNEVALUABLE_EXCLUSION  an ELIGIBLE entry whose exclusion holds one (it may be UNRESOLVED on some charts)
+ *   CONDITIONAL_WITHOUT_UNRESOLVED_OPERAND  a CONDITIONAL entry with no placeholder, brightness or tu_hoa leaf
+ *   SOURCE_DISPUTED_WITHOUT_ENTRY_DISPUTE   a SOURCE_DISPUTED entry that declares no dispute of its own
+ */
+export function classificationNotes(e) {
+    const ops = (tree) => (tree ? treeNodes(tree).map((x) => x.node) : []);
+    const out = [];
+    if (e.classification === 'ELIGIBLE_CONTEXTUAL_CANDIDATE' && ops(e.condition).some(UNEVALUABLE_OPS)) out.push('ELIGIBLE_WITH_UNEVALUABLE_CONDITION');
+    if (e.classification === 'ELIGIBLE_CONTEXTUAL_CANDIDATE' && ops(e.exclusion).some(UNEVALUABLE_OPS)) out.push('ELIGIBLE_WITH_UNEVALUABLE_EXCLUSION');
+    if (e.classification === 'CONDITIONAL_CANDIDATE' && ![...ops(e.condition), ...ops(e.exclusion)].some((n) => UNEVALUABLE_OPS(n) || n.op === 'tu_hoa')) out.push('CONDITIONAL_WITHOUT_UNRESOLVED_OPERAND');
+    if (e.classification === 'SOURCE_DISPUTED' && !(Array.isArray(e.disputes) && e.disputes.length > 0)) out.push('SOURCE_DISPUTED_WITHOUT_ENTRY_DISPUTE');
+    return out;
+}
+
 function disputeProblems(list, e, profile, at) {
     if (!Array.isArray(list) || list.length > 8) return [`${at}: disputes must be a list of 0..8`];
     const ids = new Set((Array.isArray(profile.entries) ? profile.entries : []).map((x) => x?.entryId));
@@ -167,7 +241,7 @@ function entryProblems(e, i, seen, retired, profile) {
     if (!exactKeys(e, ENTRY_KEYS)) return [`${at}: keys must be exactly ${ENTRY_KEYS.join(',')}`];
     const out = [];
     const m = typeof e.entryId === 'string' ? ENTRY_ID.exec(e.entryId) : null;
-    if (!m) out.push(`${at}: entryId must be CSI-v1-<star>-<palace>-<nn>`);
+    if (!m) out.push(`${at}: entryId must be CSI-v1-<star>-<palace>-<nn> or CSI-v2-<star>-<palace>-<nn>`);
     else if (m[1] !== e.starId || m[2] !== e.palaceRole) out.push(`${at}: entryId must name its starId and palaceRole`);
     else if (seen.has(e.entryId)) out.push(`${at}: duplicate entryId`);
     else if (retired.has(e.entryId)) out.push(`${at}: entryId is retired and can never be reused`);
@@ -177,6 +251,7 @@ function entryProblems(e, i, seen, retired, profile) {
     if (typeof e.palaceRole !== 'string' || getPalaceById(e.palaceRole)?.kind !== 'function') out.push(`${at}: palaceRole must be a function palace id`);
     if (typeof e.scope !== 'string' || !SCOPE.test(e.scope)) out.push(`${at}: scope must be an UPPER_CASE code`);
     if (!VALENCES.includes(e.valence)) out.push(`${at}: valence must be one of ${VALENCES.join('|')}`);
+    out.push(...labelProblems(e, at));
     if (!Array.isArray(e.locators) || e.locators.length < 1 || e.locators.length > MAX_LOCATORS) out.push(`${at}: locators must be 1..${MAX_LOCATORS}`);
     else e.locators.forEach((l, k) => out.push(...locatorProblems(l, `${at}.locators[${k}]`)));
     if (!exactKeys(e.sourceEdition, ['sourceId', 'editionId']) || !isStr(e.sourceEdition.sourceId) || !isStr(e.sourceEdition.editionId)) out.push(`${at}: sourceEdition must be {sourceId, editionId}`);
@@ -197,7 +272,7 @@ function entryProblems(e, i, seen, retired, profile) {
     if (!conditionProblems.length && !anchorsStar(e.condition, e.starId, e.palaceRole)) {
         out.push(`${at}.condition: must place starId in palaceRole as the root or a direct conjunct of a root and (star_present, same_palace or host_stars)`);
     }
-    if (!conditionProblems.length && !exclusionProblems.length) out.push(...qualifierProblems(e.qualifiers, e, `${at}.qualifiers`));
+    if (!conditionProblems.length && !exclusionProblems.length) out.push(...qualifierProblems(e.qualifiers, e, `${at}.qualifiers`), ...classificationProblems(e, at));
     if (e.mutualExclusionGroup !== null && (typeof e.mutualExclusionGroup !== 'string' || !GROUP.test(e.mutualExclusionGroup))) out.push(`${at}: mutualExclusionGroup must be null or MX-<id>`);
     if (e.precedence !== null && (!Number.isInteger(e.precedence) || e.precedence < 1 || e.precedence > 99)) out.push(`${at}: precedence must be null or an integer 1..99 (lower wins)`);
     out.push(...disputeProblems(e.disputes, e, profile, `${at}.disputes`));
@@ -227,7 +302,7 @@ function contextualProfileProblems(p) {
 
 const CONTEXTUAL_KIND = Object.freeze({
     profileKeys: PROFILE_KEYS, profileId: CONTEXTUAL_PROFILE_ID, version: CONTEXTUAL_PROFILE_VERSION, status: CONTEXTUAL_STATUS, noun: 'contextual',
-    entryId: ENTRY_ID, entryIdLabel: 'CSI-v1-<star>-<palace>-<nn>', entryProblems, bounds: CONTEXTUAL_BOUNDS, profileProblems: contextualProfileProblems
+    entryId: ENTRY_ID, entryIdLabel: 'CSI-v1-<star>-<palace>-<nn> or CSI-v2-<star>-<palace>-<nn>', entryProblems, bounds: CONTEXTUAL_BOUNDS, profileProblems: contextualProfileProblems
 });
 if (DEFAULT_BOUNDS.entries > CONTEXTUAL_BOUNDS.entries || DEFAULT_BOUNDS.nodes > CONTEXTUAL_BOUNDS.nodes) throw new Error('contextual bounds must not be below the domain bounds');
 
