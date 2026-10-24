@@ -14,6 +14,7 @@ import {
 import { checkPacket, sha256 } from '../../docs/knowledge/research/star-library-v1/validate-star-library.mjs';
 // Contract check against the merged Star Meaning UI adapter (pure ESM, no frontend dependencies).
 import { normalizeStarKnowledge } from '../../frontend/src/tuvi/starKnowledge.js';
+import { UNVERIFIED_SOURCE_NOTE } from '../../frontend/src/tuvi/publicProvenance.js';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const packetDir = path.join(root, path.dirname(STAR_LIBRARY_PATH));
@@ -97,7 +98,11 @@ for (const starId of MAIN_STAR_IDS) {
     for (const key of ['element', 'dipper', 'transformation', 'governs']) assert.equal(entry.content.facts[key].disputed, affected.has(key), `${starId}.${key}`);
     assertPublicSafe(entry, `released ${starId}`);
     // The merged Star Meaning UI adapter accepts the released envelope and keeps only the paragraphs.
-    const normalized = normalizeStarKnowledge(JSON.parse(JSON.stringify(entry)), starId);
+    // Synthetic release fixtures include the explicit provenance now required by the public adapter.
+    const normalized = normalizeStarKnowledge({
+        ...JSON.parse(JSON.stringify(entry)),
+        provenance: { sourceAuthentication: 'unverified', noteVi: UNVERIFIED_SOURCE_NOTE }
+    }, starId);
     assert.equal(normalized.status, 'available', starId);
     assert.deepEqual([...normalized.record.paragraphs], entry.content.paragraphs, starId);
     assert.equal(stateOf(publicStarEntry(reviewed, starId)), 'withheld', `${starId}: repository policy still withholds`);

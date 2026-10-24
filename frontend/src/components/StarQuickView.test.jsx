@@ -2,16 +2,30 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import StarQuickView from './StarQuickView';
 import { createStarKnowledgeClient } from '../tuvi/starKnowledge';
+import { UNVERIFIED_SOURCE_NOTE } from '../tuvi/publicProvenance';
 
 const star = { key: '1:tv', starId: 'tu_vi', name: 'Tử Vi', list: 'major', category: 'chinh_tinh', brightness: 'M', brightnessLabel: 'Miếu', element: 'Thổ' };
 const other = { ...star, key: '1:co', starId: 'thien_co', name: 'Thiên Cơ' };
 const palace = { id: 1, cungName: 'MỆNH', branchName: 'Tí' };
 const envelope = (state = 'released', paragraphs = ['SYN first paragraph; only under its stated condition.', 'SYN second paragraph and limits.'], selected = star) => ({
   schema: 'b3.public-star-knowledge/1', starId: selected.starId, displayName: selected.name, scope: 'general',
-  publication: { state, audience: 'public' }, content: { paragraphs }
+  publication: { state, audience: 'public' }, provenance: { sourceAuthentication: 'authenticated' }, content: { paragraphs }
 });
 const response = (body, status = 200) => new Response(JSON.stringify(body), { status });
 const setupClient = fetcher => createStarKnowledgeClient({ fetcher, endpointForStar: id => `/synthetic/${id}`, endpointForSupportingStar: id => `/synthetic-supporting/${id}` });
+
+it('shows the exact unverified disclosure once in preview and full reading, then clears it on star switch', async () => {
+  const user = userEvent.setup();
+  const client = setupClient(async () => response({ ...envelope(), provenance: { sourceAuthentication: 'unverified', noteVi: UNVERIFIED_SOURCE_NOTE } }));
+  const view = render(<StarQuickView star={star} palace={palace} client={client} />);
+  expect(await screen.findByText(UNVERIFIED_SOURCE_NOTE)).toBeVisible();
+  expect(screen.getAllByText(UNVERIFIED_SOURCE_NOTE)).toHaveLength(1);
+  await user.click(screen.getByRole('button', { name: /Đọc chi tiết/ }));
+  expect(screen.getAllByText(UNVERIFIED_SOURCE_NOTE)).toHaveLength(1);
+  envelope().content.paragraphs.forEach(text => expect(screen.getByText(text)).toBeVisible());
+  view.rerender(<StarQuickView star={other} palace={palace} client={client} />);
+  expect(screen.queryByText(UNVERIFIED_SOURCE_NOTE)).not.toBeInTheDocument();
+});
 
 it('fetches immediately and keeps an exact released paragraph compact until full reading is requested', async () => {
   const user = userEvent.setup();
@@ -114,7 +128,7 @@ it('keeps all supporting sections and qualified negative themes available in ful
   const keys = ['overview', 'favourable', 'unfavourable', 'conditions', 'disputes', 'limitations'];
   const titles = ['Tổng quan', 'Ý nghĩa cát', 'Ý nghĩa hung', 'Điều kiện và tương tác', 'Khác biệt nguồn', 'Giới hạn'];
   const supporting = { ...star, key: '1:kd', starId: 'kinh_duong', name: 'Kình Dương', category: 'phu_tinh', list: 'bad' };
-  const body = { schema: 'b3.public-supporting-star-knowledge/1', starId: 'kinh_duong', displayName: 'Kình Dương', scope: 'general', publication: { state: 'released', audience: 'public' }, contentVersion: 'supporting-stars-v1', content: {
+  const body = { schema: 'b3.public-supporting-star-knowledge/1', starId: 'kinh_duong', displayName: 'Kình Dương', scope: 'general', publication: { state: 'released', audience: 'public' }, provenance: { sourceAuthentication: 'authenticated' }, contentVersion: 'supporting-stars-v1', content: {
     sections: keys.map((key, index) => ({ key, titleVi: titles[index], paragraphs: [`SYN_${key} exact paragraph.`] })),
     facts: { classification: { value: 'sat_tinh', groupVi: null, disputed: true }, aliases: [], attributes: {}, themes: [{ key: 'negative', labelVi: 'SYN negative theme', polarity: 'unfavourable', conditional: true, disputed: true }] }
   } };

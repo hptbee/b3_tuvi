@@ -11,7 +11,7 @@ const privateMarker = 'SYNTHETIC_PRIVATE_DO_NOT_PUBLISH';
 const paragraphs = ['Đoạn giao diện tổng quan mẫu thứ nhất.', 'Đoạn giao diện mẫu thứ hai, không đánh giá cá nhân.'];
 const envelope = patch => ({
   schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi', scope: 'general',
-  publication: { state: 'released', audience: 'public' }, content: { paragraphs },
+  publication: { state: 'released', audience: 'public' }, provenance: { sourceAuthentication: 'authenticated' }, content: { paragraphs },
   claimIds: [privateMarker], sources: [{ locator: privateMarker }], semanticProfile: privateMarker,
   researchNotes: privateMarker, personalized: privateMarker, releasePermission: true,
   ...patch
@@ -41,7 +41,7 @@ describe('PROPOSED contract transport → normalization → public panel', () =>
     expect(document.body).not.toHaveTextContent(privateMarker);
     expect(JSON.stringify(knowledge)).not.toContain(privateMarker);
     if (expected === 'available') {
-      expect(Object.keys(knowledge.record).sort()).toEqual(['displayName', 'paragraphs', 'publiclyReleased', 'scope', 'starId']);
+      expect(Object.keys(knowledge.record).sort()).toEqual(['displayName', 'paragraphs', 'provenance', 'publiclyReleased', 'scope', 'starId']);
       paragraphs.forEach(text => expect(within(general).getByText(text)).toBeVisible());
       expect(general).toHaveTextContent(/không phải nhận định về người có lá số này/);
     } else {

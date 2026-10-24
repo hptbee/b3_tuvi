@@ -412,12 +412,12 @@ test('Codex handoff: the merged supporting adapter and the additive provenance k
     const entry = clone(createSupportingStarReleaseRuntime(fixtureArtifact(['loc_ton'])).entry('loc_ton'));
     const { provenance, ...withoutProvenance } = entry;
     assert.deepEqual(provenance, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI });
-    assert.equal(normalizeSupportingStarKnowledge(withoutProvenance, 'loc_ton').status, 'available', 'the released content itself is adapter-compatible');
-    // The merged adapter (exactKeys) refuses the unknown `provenance` key today ('invalid_response'). Before the FIRST
-    // supporting release it must accept it and surface the disclosure: this test is the release blocker
-    // (docs/tuvi/RELEASE_GOVERNANCE_V2.md section 9.6). While nothing is released it only records the adapter state.
-    const fixtureState = normalizeSupportingStarKnowledge(entry, 'loc_ton').status;
-    assert(['invalid_response', 'available'].includes(fixtureState));
+    assert.equal(normalizeSupportingStarKnowledge(withoutProvenance, 'loc_ton').status, 'invalid_response', 'released V2 content requires provenance');
+    // The first-release compatibility check is mandatory even while the
+    // committed artifact is withheld: use an isolated synthetic released entry.
+    const normalizedFixture = normalizeSupportingStarKnowledge(entry, 'loc_ton');
+    assert.equal(normalizedFixture.status, 'available');
+    assert.deepEqual(normalizedFixture.record.provenance, provenance);
     // Withheld envelopes are unchanged.
     assert.equal(normalizeSupportingStarKnowledge(clone(defaultSupportingStarRelease.entry('loc_ton')), 'loc_ton').status, 'withheld');
     // BLOCKER: every RELEASED entry of the committed artifact must be `available` through the merged adapter and must

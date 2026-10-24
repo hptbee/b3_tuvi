@@ -17,7 +17,7 @@ const palace = { id: 1, cungName: 'MỆNH', stars: [star] };
 const chart = { palaces: { 1: palace } };
 const released = {
   schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi', scope: 'general',
-  publication: { state: 'released', audience: 'public' },
+  publication: { state: 'released', audience: 'public' }, provenance: { sourceAuthentication: 'authenticated' },
   content: { paragraphs: ['Đoạn văn tổng quan giả lập chỉ dùng để kiểm thử.', 'Đoạn thứ hai giữ nguyên cấu trúc.'] }
 };
 const response = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -137,7 +137,7 @@ it('ignores late results across A to B to A selection, including a transport tha
   expect(pending.map(item => item.starId)).toEqual(['tu_vi', 'thien_co', 'tu_vi']);
   expect(pending.slice(0, 2).every(item => item.signal.aborted)).toBe(true);
   const result = text => ({ status: 'available', record: { starId: 'tu_vi', displayName: 'Tử Vi',
-    scope: 'general', publiclyReleased: true, paragraphs: [text] } });
+    scope: 'general', publiclyReleased: true, provenance: { sourceAuthentication: 'authenticated' }, paragraphs: [text] } });
   await act(async () => { pending[2].resolve(result('CURRENT_SYNTHETIC')); });
   expect(screen.getByText('CURRENT_SYNTHETIC')).toBeVisible();
   await act(async () => {

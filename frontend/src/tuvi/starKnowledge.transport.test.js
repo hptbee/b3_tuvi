@@ -6,7 +6,7 @@ const identities = { tu_vi: 'Tử Vi', thien_co: 'Thiên Cơ', thai_duong: 'Thá
   tham_lang: 'Tham Lang', cu_mon: 'Cự Môn', thien_tuong: 'Thiên Tướng', thien_luong: 'Thiên Lương',
   that_sat: 'Thất Sát', pha_quan: 'Phá Quân' };
 const released = (starId = 'tu_vi') => ({ schema: 'b3.public-star-knowledge/1', starId, displayName: identities[starId],
-  scope: 'general', publication: { state: 'released', audience: 'public' }, content: { paragraphs: ['Nội dung kiểm thử.'] } });
+  scope: 'general', publication: { state: 'released', audience: 'public' }, provenance: { sourceAuthentication: 'authenticated' }, content: { paragraphs: ['Nội dung kiểm thử.'] } });
 const response = body => ({ status: 200, ok: true, text: async () => JSON.stringify(body) });
 const client = fetcher => createStarKnowledgeClient({ fetcher, endpointForStar: id => `/fixture/${id}` });
 const deferred = () => { let resolve; const promise = new Promise(done => { resolve = done; }); return { promise, resolve }; };

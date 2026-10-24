@@ -203,7 +203,7 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, cale
                 {formation && <p>Đang đánh dấu cách cục <strong>{formation.name}</strong> trên lá số.{' '}
                     {onClearFormation && <button type="button" className="text-button" onClick={() => { onClearFormation(); const target = document.getElementById('cach-cuc-heading'); const tools = target?.closest('.chart-more-tools'); if (tools) tools.open = true; target?.focus(); }}>Bỏ đánh dấu</button>}</p>}
             </div>}
-            {isOpen && <ChartInspector title={current.starKey
+            {isOpen && <ChartInspector kind={current.starKey ? 'star' : 'palace'} title={current.starKey
                 ? selectedPalace.stars.find(star => star.key === current.starKey)?.name
                 : `Cung ${palaceTitle(selectedPalace)}`}
                 selection={`${current.palaceId}:${current.starKey || ''}`} onClose={closeInfo}>
