@@ -1,13 +1,20 @@
 import { API_BASE } from '../apiBase';
 import { useEffect, useState } from 'react';
-import { createStarKnowledgeClient, mapPublicStarIdentity } from './starKnowledge';
+import { createStarKnowledgeClient, mapStarKnowledgeIdentity } from './starKnowledge';
+
+// Configured public endpoints. Main stars and supporting stars are separate
+// routes; neither ever falls back to the legacy /api/meanings routes.
+export const STAR_KNOWLEDGE_ENDPOINTS = Object.freeze({
+  endpointForStar: id => `${API_BASE}/api/stars/${id}`,
+  endpointForSupportingStar: id => `${API_BASE}/api/supporting-stars/${id}`
+});
 
 // A client belongs to this detail view. No birth input or chart object crosses
 // the knowledge boundary. Publication remains exclusively server-controlled.
 export default function useStarKnowledge(star, enabled, suppliedClient) {
-  const [localClient] = useState(() => createStarKnowledgeClient({ endpointForStar: id => `${API_BASE}/api/stars/${id}` }));
+  const [localClient] = useState(() => createStarKnowledgeClient(STAR_KNOWLEDGE_ENDPOINTS));
   const client = suppliedClient || localClient;
-  const identity = mapPublicStarIdentity(star);
+  const identity = mapStarKnowledgeIdentity(star);
   const starId = identity?.starId;
   const [attempt, setAttempt] = useState(0);
   const [context, setContext] = useState(() => ({ client, starId, enabled, attempt }));

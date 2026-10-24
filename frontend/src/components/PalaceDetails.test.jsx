@@ -12,7 +12,7 @@ const formations = [
   { id: 'different-id', name: 'Sai định danh', palaceIds: [1], placements: [{ starId: 'wrong', star: 'Tử Vi', palaces: [1] }] },
   { id: 'different-palace', name: 'Sao ở cung khác', palaceIds: [1, 5], anchorPalaceId: 1, placements: [{ starId: 'tu_vi', star: 'Tử Vi', palaces: [5] }] }
 ];
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 it('navigates to public related palaces without deriving or offering absent palace targets', async () => {
   const user = userEvent.setup(); const onNavigate = vi.fn();
@@ -80,7 +80,7 @@ it('leads from the star list to its existing disclosure while keeping palace int
   const onSelectStar = vi.fn();
   const props = { chart, palaceId: 1, analysis, formations: [], onSelectStar };
   const view = render(<PalaceDetails {...props} />);
-  expect(screen.getByText('Chọn một chính tinh để xem ý nghĩa tổng quan.')).toBeVisible();
+  expect(screen.getByText('Chọn một chính tinh hoặc phụ tinh để xem ý nghĩa tổng quan.')).toBeVisible();
   expect(screen.queryByRole('button', { name: /^Xem ý nghĩa sao/ })).not.toBeInTheDocument();
   const interpretation = screen.getByRole('heading', { name: 'Luận giải cung' }).parentElement;
   expect(interpretation).toHaveTextContent('Luận giải tổng hợp cho cung này chưa được phát hành.');
@@ -91,7 +91,7 @@ it('leads from the star list to its existing disclosure while keeping palace int
   const disclosure = screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi' });
   expect(starButton).toHaveAttribute('aria-pressed', 'true');
   expect(starButton).toHaveFocus();
-  expect(screen.queryByText('Chọn một chính tinh để xem ý nghĩa tổng quan.')).not.toBeInTheDocument();
+  expect(screen.queryByText('Chọn một chính tinh hoặc phụ tinh để xem ý nghĩa tổng quan.')).not.toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Sao trong cung' }).compareDocumentPosition(disclosure) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(disclosure.compareDocumentPosition(screen.getByRole('heading', { name: 'Quan hệ cung' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(interpretation).toHaveTextContent('Luận giải tổng hợp cho cung này chưa được phát hành.');
@@ -99,17 +99,38 @@ it('leads from the star list to its existing disclosure while keeping palace int
 
 it('keeps auxiliary-star selection structural and reports unsupported coverage through the existing disclosure', async () => {
   const user = userEvent.setup();
-  const auxiliary = { key: 'aux', starId: 'van_xuong', name: 'Văn Xương', list: 'good' };
+  // Outside the supporting cohort: unsupported without any request.
+  const auxiliary = { key: 'aux', starId: 'thien_khoc', name: 'Thiên Khốc', list: 'bad' };
   const auxiliaryChart = { palaces: { 1: { ...chart.palaces[1], stars: [auxiliary] } } };
   const onSelectStar = vi.fn();
+  const fetcher = vi.fn();
+  vi.stubGlobal('fetch', fetcher);
   const props = { chart: auxiliaryChart, palaceId: 1, analysis, formations: [], onSelectStar };
   const view = render(<PalaceDetails {...props} />);
-  expect(screen.queryByText('Chọn một chính tinh để xem ý nghĩa tổng quan.')).not.toBeInTheDocument();
-  await user.click(screen.getByRole('button', { name: 'Văn Xương', exact: true }));
+  expect(screen.queryByText('Chọn một chính tinh hoặc phụ tinh để xem ý nghĩa tổng quan.')).not.toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: 'Thiên Khốc', exact: true }));
   expect(onSelectStar).toHaveBeenLastCalledWith(1, 'aux');
   view.rerender(<PalaceDetails {...props} starKey="aux" />);
-  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Văn Xương' }));
+  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Thiên Khốc' }));
   expect(screen.getByRole('heading', { name: 'Luận giải cung' }).parentElement)
     .toHaveTextContent('Luận giải tổng hợp cho cung này chưa được phát hành.');
   expect(screen.getByText('Thư viện ý nghĩa tổng quan chưa hỗ trợ sao này.')).toBeVisible();
+  expect(fetcher).not.toHaveBeenCalled();
+});
+
+it('offers the same knowledge action for a supporting cohort star through its own public route', async () => {
+  const user = userEvent.setup();
+  const supporting = { key: 'aux', starId: 'van_xuong', name: 'Văn Xương', list: 'good', category: 'phu_tinh' };
+  const supportingChart = { palaces: { 1: { ...chart.palaces[1], stars: [supporting] } } };
+  const fetcher = vi.fn(async () => new Response(JSON.stringify({ schema: 'b3.public-supporting-star-knowledge/1',
+    starId: 'van_xuong', displayName: 'Văn Xương', scope: 'general', publication: { state: 'withheld', audience: 'public' } })));
+  vi.stubGlobal('fetch', fetcher);
+  render(<PalaceDetails chart={supportingChart} palaceId={1} starKey="aux" analysis={analysis} formations={[]} onSelectStar={vi.fn()} />);
+  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Văn Xương', exact: true }));
+  const panel = screen.getByRole('region', { name: 'Ý nghĩa sao Văn Xương' });
+  expect(await within(panel).findByText('Ý nghĩa tổng quan của sao này chưa được phát hành.')).toBeVisible();
+  expect(within(panel).getByText('Phụ tinh')).toBeVisible();
+  expect(panel.querySelector('h3')).toHaveFocus();
+  expect(fetcher).toHaveBeenCalledTimes(1);
+  expect(fetcher.mock.calls[0][0]).toMatch(/\/api\/supporting-stars\/van_xuong$/);
 });

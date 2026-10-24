@@ -11,8 +11,12 @@
 /scripts/release/                                  @hptbee
 /backend/src/routes/starRoutes.js                  @hptbee
 
-# The star research packet and the frozen-research manifest that pins it.
+# Supporting Star Knowledge V1 shares those paths: its ledger (docs/knowledge/releases/supporting-stars-v1/), runtime
+# and artifact (backend/src/knowledge/stars/supportingStar*.js, supporting-star-release.v1.json) are covered above.
+
+# The star research packets and the frozen-research manifest that pins them.
 /docs/knowledge/research/star-library-v2/          @hptbee
+/docs/knowledge/research/supporting-stars-v1/      @hptbee
 /scripts/research/frozen-research-manifest.json    @hptbee
 
 # Code the release controls depend on: the base-anchoring used by the append-only ledger check, the app mount and
