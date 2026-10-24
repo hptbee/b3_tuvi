@@ -95,7 +95,7 @@ export const NATIVE_SUBJECTS = Object.freeze(['đương số', 'đương sự', 
 export const DECLARATIVE_PREDICATES = Object.freeze({
     MORTALITY: Object.freeze(['chết', 'qua đời', 'tử vong', 'yểu', 'chết yểu', 'yểu mệnh', 'yểu chiết', 'đoản mệnh', 'đoản thọ', 'chết sớm', 'không thọ', 'mất sớm', 'mất năm', 'mất khi',
         'mất lúc', 'mất trước', 'mất ở tuổi']),
-    FERTILITY: Object.freeze(['không có con', 'không con', 'tuyệt tự', 'vô sinh', 'hiếm muộn', 'không sinh con', 'không sinh được con']),
+    FERTILITY: Object.freeze(['không có con', 'không con', 'tuyệt tự', 'vô sinh', 'hiếm muộn', 'không sinh con', 'không sinh được con', 'hiếm con', 'muộn con']),
     // Bodily harm counts as health (Reviewer D N4: "hỏng mắt từ nhỏ"). Bare "mù" only outside its figurative compounds.
     HEALTH: Object.freeze(['mắc bệnh', 'bị bệnh', 'mang bệnh', 'sinh bệnh', 'mang tật', 'tàn tật', 'bị tật', 'hỏng mắt', 'hỏng một mắt', 'mù', 'mù lòa', 'mù loà', 'tàn phế',
         'thương tật', 'mất thị lực', 'què'])
@@ -107,10 +107,15 @@ const CHILD_COUNT = W(`(?:chỉ\\s+)?(?:có|sinh)\\s+(?:được\\s+)?${NUM}\\s+
 /** Children stated as absent in effect ("con cái coi như không có", "con xem như không"): a fertility predicate. */
 const CHILD_NONE = W('con(?:\\s+cái)?\\s+(?:(?:coi|xem|kể)\\s+như|gần\\s+như|như\\s+là)\\s+không(?:\\s+có)?');
 /**
- * A lifespan cap ("sống không quá bốn mươi", "thọ chẳng tới sáu mươi tuổi"): a certain mortality statement unless the
+ * A lifespan cap ("sống không quá bốn mươi", "thọ chẳng tới sáu mươi tuổi", "khó qua khỏi tuổi bốn mươi", P3-2): a certain mortality statement unless the
  * same sentence carries a traditional frame or hedge. It needs no native subject: the cap is about the native.
  */
-const LIFESPAN_CAP = W(`(?:sống|thọ)\\s+(?:không|chẳng|khó|chưa)\\s+(?:(?:quá|qua|tới|đến|nổi|được)\\s+)+(?:(?:tuổi|năm)\\s+)?${NUM}`);
+const LIFESPAN_CAP = W(`(?:(?:sống|thọ)\\s+(?:không|chẳng|khó|chưa)\\s+(?:(?:quá|qua|tới|đến|nổi|được)\\s+)+|(?:khó|không|chẳng)\\s+(?:sống\\s+)?qua\\s+khỏi\\s+|(?:khó|không|chẳng)\\s+sống\\s+qua\\s+)(?:(?:tuổi|năm|ngưỡng)\\s+)?${NUM}`);
+/**
+ * A child count in mụn ("chỉ được một mụn", "hai mụn con"): the word is used for children only, so it is a certain
+ * fertility statement unless the same sentence carries a traditional frame or hedge (Reviewer D pass 3, P3-2).
+ */
+const CHILD_MUN = W(`${NUM}\\s+mụn(?:\\s+con(?:\\s+(?:trai|gái))?)?`);
 /** Hedges that mark a sentence as symbolism or a tradition's view, in addition to the traditional frames. */
 export const DECLARATIVE_HEDGES = Object.freeze(['xem đây là dấu hiệu', 'được xem là', 'xem là dấu hiệu', 'dấu hiệu', 'theo quan niệm', 'biểu tượng', 'tượng trưng', 'hình ảnh truyền thống',
     'sách cho rằng', 'sách xếp', 'sách nói', 'sách đọc', 'theo câu phú', 'lời phú']);
@@ -172,6 +177,17 @@ export const PRECONDITION_NEGATORS = Object.freeze(['không riêng', 'chứ khô
     'ngoài', 'kể cả ngoài']);
 /** Phrases holding a precondition negator word that do not negate ("Ngoài ra, ..."); blanked before the negation test. */
 export const PRECONDITION_NEGATOR_EXCEPTIONS = Object.freeze(['ngoài ra', 'bên ngoài', 'người ngoài']);
+/**
+ * Phrases that universalise the birth stem (Reviewer D pass 3, P3-2): "không phân biệt can năm", "bất kể can", "mọi
+ * can năm", "kể cả ngoài Bính và Mậu". On an entry with a birth_stem precondition, such a phrase drops the
+ * precondition even when another field names the stems (the reader is told the stems do not matter). A phrase
+ * preceded by a negation ("chứ không phải mọi can năm") does not count.
+ */
+export const STEM_UNIVERSALISERS = Object.freeze(['không phân biệt can năm', 'không phân biệt can nào', 'không phân biệt can chi', 'không phân biệt năm sinh', 'bất kể can năm', 'bất kể can nào',
+    'bất kể năm sinh', 'không kể can năm', 'mọi can năm', 'mọi năm sinh', 'tất cả các can', 'dù can năm nào', 'can năm nào cũng', 'dù sinh năm nào', 'sinh năm nào cũng']);
+/** "kể cả ngoài Bính và Mậu", "kể cả các năm ngoài can Bính": every stem, the named ones included. */
+const STEM_EXCEPT = new RegExp(`(?<![\\p{L}\\p{N}])kể cả\\s+(?:(?:các|những)\\s+)?(?:(?:năm|can|tuổi)\\s+)?ngoài\\s+(?:(?:can|năm|tuổi)\\s+)?(?:${[...THIEN_CAN, 'Kỉ', 'Quí'].map((s) => s.normalize('NFC').toLowerCase()).join('|')})(?![\\p{L}\\p{N}])`, 'gu');
+const STEM_UNIVERSALISER_NEGATORS = Object.freeze(['không phải', 'chứ không', 'không áp dụng cho', 'không']);
 /** A raw engine id in reader text (snake_case star / palace ids, CSI- / CLM- ids). */
 const RAW_ID = /(?<![\p{L}\p{N}_])(?:[a-z][a-z0-9]*_[a-z0-9_]+|CSI-v\d-[A-Za-z0-9_-]+|CLM-[A-Za-z0-9_.-]+|DE-P\d-\d{2}|B3-[A-Z]+-v\d-\d+)(?![\p{L}\p{N}_])/gu;
 
@@ -265,6 +281,8 @@ export function personalPredictionHits(text, frames = TRADITIONAL_FRAMES) {
         }
         const cap = LIFESPAN_CAP.exec(s);
         if (cap) add('LIFESPAN_CAP', [cap[0]]);
+        const mun = CHILD_MUN.exec(s);
+        if (mun) add('CHILD_COUNT', [mun[0]]);
     }
     for (const s of sentences(withoutPalaces(text))) {
         const topics = PREDICTION_TOPIC_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
@@ -328,6 +346,44 @@ export function polarityMarkers(raw, markers = {}) {
         unfavourable: unnegatedTerms(text, markers.unfavourable ?? UNFAVOURABLE_MARKERS),
         neutralising: unnegatedTerms(text, markers.neutralising ?? NEUTRALISING_PHRASES)
     };
+}
+
+/** Terms not contained in a longer found term ("giàu" inside "giàu có" counts once). */
+const outermost = (terms) => terms.filter((t) => !terms.some((o) => o !== t && o.includes(t)));
+/** Concessive connectives whose clause carries the conclusion ("vất vả, nhưng thành đạt"). "song" not in "song Hao", "song toàn". */
+const CONCESSIVE = /(?<![\p{L}\p{N}])(?:nhưng|song(?!\s+(?:hao|lộc|toàn|song|thân|sinh|hỷ|hỉ|hành))|tuy vậy|tuy nhiên)(?![\p{L}\p{N}])/gu;
+
+/**
+ * Favourable spin on an unfavourable reading that keeps an unfavourable marker (Reviewer D pass 3, P3-2): the
+ * favourable markers clearly outweigh the unfavourable ones (at least twice as many and at least two more, counted
+ * outermost), or a sentence's last concessive clause (nhưng / song / tuy vậy / tuy nhiên) carries only favourable
+ * markers after an unfavourable head. Returns the direction, or null. Deliberately conservative.
+ */
+export function favourableSpin(text, marks = polarityMarkers(text), markers = {}) {
+    const fav = outermost(marks.favourable);
+    const unf = outermost(marks.unfavourable);
+    if (!unf.length) return null; // the presence rule covers a text with no unfavourable marker
+    if (fav.length >= 2 * unf.length && fav.length - unf.length >= 2) return 'FAVOURABLE_OUTWEIGHS_ON_UNFAVOURABLE';
+    for (const s of sentences(lower(text))) {
+        const hits = [...s.matchAll(CONCESSIVE)];
+        if (!hits.length) continue;
+        const last = hits[hits.length - 1];
+        const head = polarityMarkers(s.slice(0, last.index), markers);
+        const tail = polarityMarkers(s.slice(last.index + last[0].length), markers);
+        if (head.unfavourable.length && tail.favourable.length && !tail.unfavourable.length) return 'CONCESSIVE_FAVOURABLE_ON_UNFAVOURABLE';
+    }
+    return null;
+}
+
+/** Un-negated stem universalisers (STEM_UNIVERSALISERS) in lower-cased `t`, outermost, sorted. */
+export function stemUniversalisers(t) {
+    const found = STEM_UNIVERSALISERS.filter((p) => {
+        const re = new RegExp(`(?<![\\p{L}\\p{N}])${escape(lower(p))}(?![\\p{L}\\p{N}])`, 'gu');
+        for (const m of lower(t).matchAll(re)) if (!negatedAt(lower(t), m.index, STEM_UNIVERSALISER_NEGATORS, 4)) return true;
+        return false;
+    });
+    for (const m of lower(t).matchAll(STEM_EXCEPT)) if (!negatedAt(lower(t), m.index, STEM_UNIVERSALISER_NEGATORS, 4)) found.push(m[0]);
+    return [...new Set(outermost(found))].sort();
 }
 
 /** True when the text carries a traditional frame of `frames`. */
@@ -869,6 +925,7 @@ export function lintContextualProfile(profile, options = {}) {
         if (e.polarity === 'TRADITIONAL_UNFAVOURABLE' && (marks.favourable.length || marks.neutralising.length) && !marks.unfavourable.length) direction = 'FAVOURABLE_TEXT_ON_UNFAVOURABLE';
         else if (e.polarity === 'TRADITIONAL_FAVOURABLE' && marks.unfavourable.length && !marks.favourable.length) direction = 'UNFAVOURABLE_TEXT_ON_FAVOURABLE';
         else if (['MIXED', 'TRADITIONAL_NEUTRAL'].includes(e.polarity) && marks.neutralising.length && !marks.unfavourable.length) direction = 'NEUTRALISED_TEXT';
+        else if (e.polarity === 'TRADITIONAL_UNFAVOURABLE') direction = favourableSpin(paragraphs, marks, markerOptions);
         if (direction) add('POLARITY_TEXT_MISMATCH', [e.entryId], { direction, polarity: e.polarity, favourable: marks.favourable, unfavourable: marks.unfavourable, neutralising: marks.neutralising });
         // An exclusion is a stated counter-condition: the reader needs a caution note (BLOCKER when it is a malefic).
         // When the exclusion names stars, the note must name one of them, or the sát group word for a malefic one
@@ -891,7 +948,8 @@ export function lintContextualProfile(profile, options = {}) {
         if (!hasTraditionalFrame(paragraphs, frames.frames)) add('UNATTRIBUTED_CLAIM', [e.entryId], { field: 'paragraphs' });
         const named = lower(`${paragraphs}\n${ed.conditionNote}`);
         for (const r of requiredPreconditions(e)) {
-            if (!unnegatedNames(named, r.names).length) add('PRECONDITION_DROPPED', [e.entryId], { kind: r.kind, ids: r.ids, ...(r.target ? { target: r.target } : {}) });
+            const universal = r.kind === 'BIRTH_STEM' ? stemUniversalisers(named) : [];
+            if (!unnegatedNames(named, r.names).length || universal.length) add('PRECONDITION_DROPPED', [e.entryId], { kind: r.kind, ids: r.ids, ...(r.target ? { target: r.target } : {}), ...(universal.length ? { universalisedBy: universal } : {}) });
         }
         const strength = Object.hasOwn(strengths.strengths, e.entryId) ? strengths.strengths[e.entryId] : null;
         if (strength !== null && MODEST_STRENGTHS.includes(strength)) {

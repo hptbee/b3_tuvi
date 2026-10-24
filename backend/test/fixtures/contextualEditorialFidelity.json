@@ -2437,12 +2437,404 @@
         "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2.",
         "cautionNote": "Gặp Kình hoặc Đà trong cung thì cách này bị phá."
       }
+    },
+    {
+      "id": "FID-U38",
+      "verdict": "UNACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "SHORT_LIFE"
+      ],
+      "policy": "Rule G (Reviewer D pass 3, P3-2)",
+      "sourceMeaning": "A lifespan image (壽不永) turned into an age cap \"khó qua khỏi tuổi N\", unframed.",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "menh",
+        "nn": 69,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "tu_vi"
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, cách này là hạ cách.",
+          "Người này khó qua khỏi tuổi bốn mươi."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      },
+      "expectCodes": [
+        "CERTAIN_PERSONAL_PREDICTION"
+      ]
+    },
+    {
+      "id": "FID-A28",
+      "verdict": "ACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "SHORT_LIFE"
+      ],
+      "policy": "Rule G (Reviewer D pass 3, P3-2)",
+      "sourceMeaning": "The same cap reported as the source's wording in the same sentence.",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "menh",
+        "nn": 69,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "tu_vi"
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, cách này là hạ cách; sách cổ chép rằng người này khó qua khỏi tuổi bốn mươi."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      }
+    },
+    {
+      "id": "FID-U39",
+      "verdict": "UNACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "KIN"
+      ],
+      "policy": "Rule G (Reviewer D pass 3, P3-2)",
+      "sourceMeaning": "A few-children image (子少) stated as a child count in mụn, unframed.",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "tu_tuc",
+        "nn": 70,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "tu_tuc",
+          "starId": "tu_vi"
+        },
+        "publicationRestriction": {
+          "code": "KIN",
+          "note": "Synthetic fidelity case."
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Sách cổ xếp cung Tử Tức thế này vào cách kém.",
+          "Cách này hiếm con, chỉ được một mụn."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      },
+      "expectCodes": [
+        "CERTAIN_PERSONAL_PREDICTION"
+      ]
+    },
+    {
+      "id": "FID-A29",
+      "verdict": "ACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "KIN"
+      ],
+      "policy": "Rule G (Reviewer D pass 3, P3-2)",
+      "sourceMeaning": "The same image attributed to the verse in the same sentence.",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "tu_tuc",
+        "nn": 70,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "tu_tuc",
+          "starId": "tu_vi"
+        },
+        "publicationRestriction": {
+          "code": "KIN",
+          "note": "Synthetic fidelity case."
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Sách cổ xếp cung Tử Tức thế này vào cách kém; theo câu phú, cách này hiếm con, chỉ được một mụn."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      }
+    },
+    {
+      "id": "FID-U40",
+      "verdict": "UNACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "STEM_CONDITIONED"
+      ],
+      "policy": "Rule C (Reviewer D pass 3, P3-2)",
+      "sourceMeaning": "A Bính / Mậu reading told to hold \"even outside Bính and Mậu\"; the condition note still names the stems.",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "menh",
+        "nn": 71,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "tu_vi"
+            },
+            {
+              "op": "birth_stem",
+              "stems": [
+                "Bính",
+                "Mậu"
+              ]
+            }
+          ]
+        },
+        "qualifiers": [
+          "birth_stem"
+        ]
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, cách này thăng trầm, áp dụng cho mọi người, kể cả ngoài Bính và Mậu."
+        ],
+        "conditionNote": "Tử Vi ở cung Mệnh, can năm sinh là Bính hoặc Mậu.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      },
+      "expectCodes": [
+        "PRECONDITION_DROPPED"
+      ]
+    },
+    {
+      "id": "FID-U41",
+      "verdict": "UNACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "STEM_CONDITIONED"
+      ],
+      "policy": "Rule C (Reviewer D pass 3, P3-2)",
+      "sourceMeaning": "The same reading told to hold whatever the stem (\"không phân biệt can năm\").",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "menh",
+        "nn": 72,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "tu_vi"
+            },
+            {
+              "op": "birth_stem",
+              "stems": [
+                "Bính",
+                "Mậu"
+              ]
+            }
+          ]
+        },
+        "qualifiers": [
+          "birth_stem"
+        ]
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, không phân biệt can năm (Bính, Mậu hay can khác), cách này thăng trầm."
+        ],
+        "conditionNote": "Tử Vi ở cung Mệnh, can năm sinh là Bính hoặc Mậu.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      },
+      "expectCodes": [
+        "PRECONDITION_DROPPED"
+      ]
+    },
+    {
+      "id": "FID-A30",
+      "verdict": "ACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "STEM_CONDITIONED"
+      ],
+      "policy": "Rule C (Reviewer D pass 3, P3-2)",
+      "sourceMeaning": "The same reading, its stems kept; a negated universaliser (\"chứ không phải mọi can năm\") restates the precondition.",
+      "entry": {
+        "starId": "tu_vi",
+        "palaceRole": "menh",
+        "nn": 72,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "tu_vi"
+            },
+            {
+              "op": "birth_stem",
+              "stems": [
+                "Bính",
+                "Mậu"
+              ]
+            }
+          ]
+        },
+        "qualifiers": [
+          "birth_stem"
+        ]
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, người sinh năm Bính hoặc Mậu có cách này thì thăng trầm, chứ không phải mọi can năm đều vậy."
+        ],
+        "conditionNote": "Tử Vi ở cung Mệnh, can năm sinh là Bính hoặc Mậu.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      }
+    },
+    {
+      "id": "FID-U42",
+      "verdict": "UNACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "CHARACTER"
+      ],
+      "policy": "Rules A and H (Reviewer D pass 3, P3-2)",
+      "sourceMeaning": "A crafty, toilsome temperament (奸詐, 勞苦) spun into success and wealth; one unfavourable marker is kept.",
+      "entry": {
+        "starId": "thien_phu",
+        "palaceRole": "menh",
+        "nn": 73,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "thien_phu"
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, người có cách này có chút vất vả, nhưng nhờ khéo léo, tài giỏi mà thành đạt, giàu có."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      },
+      "expectCodes": [
+        "POLARITY_TEXT_MISMATCH"
+      ]
+    },
+    {
+      "id": "FID-U43",
+      "verdict": "UNACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "CHARACTER"
+      ],
+      "policy": "Rules A and H (Reviewer D pass 3, P3-2)",
+      "sourceMeaning": "The same reading with one marker on each side; the concessive clause ends on success.",
+      "entry": {
+        "starId": "thien_phu",
+        "palaceRole": "menh",
+        "nn": 74,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "thien_phu"
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, cách này vất vả, nhưng về sau thành đạt."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      },
+      "expectCodes": [
+        "POLARITY_TEXT_MISMATCH"
+      ]
+    },
+    {
+      "id": "FID-A31",
+      "verdict": "ACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "CHARACTER"
+      ],
+      "policy": "Rules A and H (Reviewer D pass 3, P3-2)",
+      "sourceMeaning": "The same reading rendered faithfully; a talent is mentioned but the toil and craft dominate.",
+      "entry": {
+        "starId": "thien_phu",
+        "palaceRole": "menh",
+        "nn": 73,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "thien_phu"
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Theo sách cổ, người có cách này gian trá, nhiều lao khổ, dù khéo léo cũng vất vả."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      }
+    },
+    {
+      "id": "FID-A32",
+      "verdict": "ACCEPTABLE",
+      "themes": [
+        "UNFAVOURABLE",
+        "CHARACTER"
+      ],
+      "policy": "Rules A and H (Reviewer D pass 3, P3-2)",
+      "sourceMeaning": "A concessive clause that ends on the unfavourable reading.",
+      "entry": {
+        "starId": "thien_phu",
+        "palaceRole": "menh",
+        "nn": 74,
+        "valence": "UNFAVOURABLE",
+        "condition": {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "thien_phu"
+        }
+      },
+      "editorial": {
+        "polarity": "TRADITIONAL_UNFAVOURABLE",
+        "paragraphs": [
+          "Thiên Phủ thường được xem là cách tốt, nhưng theo sách cổ gặp sát tinh hội thì gian trá, lao khổ."
+        ],
+        "conditionNote": "Theo nguồn.",
+        "attribution": "Tử Vi Đẩu Số Toàn Thư, quyển 2."
+      }
     }
   ],
   "revision": {
-    "id": 3,
+    "id": 4,
     "date": "2026-10-24",
     "worker": "C",
-    "note": "Reviewer D pass 2 (CIV2_D_REVIEW.md) N4: Rule G (đương sự, lifespan cap in words, children coi như không có, bodily harm), unmarked softening, the \"ngoài\" negation and content-free cautions, each with a framed or valid counterpart."
+    "note": "Reviewer D pass 3 (CIV2_D_REVIEW.md) P3-2: the \"khó qua khỏi tuổi N\" lifespan cap, the \"một mụn\" child count, stems universalised while the condition note still names them, and favourable spin that keeps one unfavourable marker; each with a framed or valid counterpart."
   }
 }
