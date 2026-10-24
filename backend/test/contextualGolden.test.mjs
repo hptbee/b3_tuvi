@@ -1,16 +1,20 @@
-// Golden cases for the contextual star resolver (internal, not wired): Tử Vi and Thiên Phủ pilot entries.
+// Golden cases for the contextual star resolver (internal, not wired): Tử Vi, Thiên Phủ and Thiên Đồng entries.
 // Fixture: backend/test/fixtures/contextualGolden.json (schema b3.contextual-golden/1). Spec:
-// docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md; entries: docs/knowledge/research/contextual-stars-v1/PILOT_SPECS.json.
+// docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md; entries: docs/knowledge/research/contextual-stars-v2/SPECS.json
+// (the V1 cases: docs/knowledge/research/contextual-stars-v1/PILOT_SPECS.json, frozen).
 //
 // Every expectation in the fixture was derived by hand from the cited J2 source line and the spec's stated semantics
-// (Worker D, independent of the engine output, the pilot witnesses / grid hints and the engine's own tests). Where the
-// source line and the spec encoding disagree, the case records the source reading and a finding id; the assertion
-// itself checks the engine against the spec encoding, so a spec issue is documented and an engine defect still fails.
+// (Worker D for the V1 cases, Worker C for the V2 cases; independent of the engine output, the pilot witnesses / grid
+// hints and the engine's own tests). Where the source line and the spec encoding disagree, the case records the source
+// reading and a finding id; the assertion itself checks the engine against the spec encoding, so a spec issue is
+// documented and an engine defect still fails.
 //
-// Entry source: the committed profile b3-contextual-stars.v1.json once it holds entries (every id the fixture names
-// must then exist there, or the suite fails loudly); until then the PILOT_READY entryDrafts of PILOT_SPECS.json.
+// Entry source: the committed profile b3-contextual-stars.v2.json (every id the fixture names must exist there, or the
+// suite fails loudly). V1 behaviour evidence: the v1 profile file is retired, so every case whose entries all come from
+// the V1 pilot is ALSO run against the frozen V1 PILOT_READY entryDrafts, lifted into the v2 entry shape (labels only;
+// the trees are unchanged), with `expectedV1` / `conflictsV1` where the V2 spec changed a carried-over entry.
 // Each case runs against a sub-profile: the named entries plus every entry their disputes reference (the profile
-// validator requires dispute targets to exist), so the default contextual bounds (64 entries, 8192 data nodes) hold.
+// validator requires dispute targets to exist), so the default contextual bounds hold.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -22,32 +26,53 @@ import { calculateTuVi } from '../src/engine/tuviRules.mjs';
 import { normalizeChart, toLegacyBoxes } from '../src/engine/normalizeChart.js';
 import { getStarById } from '../src/engine/starCatalog.js';
 import { THIEN_CAN } from '../src/engine/constants.js';
-import { DEFAULT_CONTEXTUAL_PROFILE, validateContextualProfile } from '../src/knowledge/semantics/contextualProfile.js';
+import { CANDIDATE_CORE, CONTEXTUAL_ENTRY_KEYS, DEFAULT_CONTEXTUAL_PROFILE, POLARITY_OF_VALENCE, evaluateContextualEntry, validateContextualProfile } from '../src/knowledge/semantics/contextualProfile.js';
+import { chartContextOf } from '../src/knowledge/semantics/contextualLeaves.js';
 import { CONTEXTUAL_GATE, resolveContextualInterpretation } from '../src/knowledge/semantics/contextualResolver.js';
 
 const BACKEND = fileURLToPath(new URL('../', import.meta.url));
 const ROOT = path.resolve(BACKEND, '..');
 const readJson = (...p) => JSON.parse(readFileSync(path.join(...p), 'utf8'));
 const GOLDEN = readJson(BACKEND, 'test', 'fixtures', 'contextualGolden.json');
-const PROFILE_FILE = readJson(BACKEND, 'src', 'knowledge', 'semantics', 'profiles', 'b3-contextual-stars.v1.json');
+const PROFILE_FILE = readJson(BACKEND, 'src', 'knowledge', 'semantics', 'profiles', 'b3-contextual-stars.v2.json');
 const SPECS = readJson(ROOT, 'docs', 'knowledge', 'research', 'contextual-stars-v1', 'PILOT_SPECS.json');
+const SPECS_V2 = readJson(ROOT, 'docs', 'knowledge', 'research', 'contextual-stars-v2', 'SPECS.json');
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const sorted = (a) => [...a].sort();
+const ENTRY_ID = /^CSI-v[12]-([a-z_]+?)-([a-z_]+)-\d{2}$/;
 
 // ---------------------------------------------------------------- entry source
 
-const COMMITTED_MODE = DEFAULT_CONTEXTUAL_PROFILE.entries.length > 0;
-const ENTRY_SOURCE = COMMITTED_MODE
-    ? new Map(DEFAULT_CONTEXTUAL_PROFILE.entries.map((e) => [e.entryId, e]))
-    : new Map(SPECS.candidates.filter((c) => c.classification === 'PILOT_READY').map((c) => [c.id, c.entryDraft]));
+const nodesOf = (t) => (!t || typeof t !== 'object' ? [] : [t, ...(Array.isArray(t.items) ? t.items.flatMap(nodesOf) : []), ...(t.item ? nodesOf(t.item) : [])]);
+/**
+ * A frozen V1 entryDraft in the v2 entry shape: the labels are added (polarity from valence; classification from the
+ * trees: CONDITIONAL_CANDIDATE when a placeholder, brightness or tu_hoa leaf is present, else ELIGIBLE; SOURCE_DISPUTED
+ * is never inferred), nothing else changes. Test-only: V1 behaviour evidence, not a V2 entry.
+ */
+function liftV1(draft) {
+    const conditional = [...nodesOf(draft.condition), ...nodesOf(draft.exclusion)].some((n) => ['unresolved', 'brightness', 'tu_hoa'].includes(n.op));
+    const e = { ...clone(draft), classification: conditional ? 'CONDITIONAL_CANDIDATE' : 'ELIGIBLE_CONTEXTUAL_CANDIDATE', polarity: POLARITY_OF_VALENCE[draft.valence], publicationRestriction: null, claimRef: `CLM-${draft.entryId}` };
+    return Object.fromEntries(CONTEXTUAL_ENTRY_KEYS.map((k) => [k, e[k]]));
+}
+const V2_SOURCE = new Map(DEFAULT_CONTEXTUAL_PROFILE.entries.map((e) => [e.entryId, e]));
+const V1_SOURCE = new Map(SPECS.candidates.filter((c) => c.classification === 'PILOT_READY').map((c) => [c.id, liftV1(c.entryDraft)]));
+/** The entry source the cases run against: the committed v2 profile, or (V1 behaviour evidence) the lifted V1 drafts. */
+let ENTRY_SOURCE = V2_SOURCE;
+let SOURCE_NAME = 'committed profile b3-contextual-stars.v2.json';
+const COMMITTED_MODE = true;
 const PROBES = new Map(GOLDEN.probeEntries.map((p) => [p.entryId, p]));
 
 function entryOf(id) {
     if (PROBES.has(id)) {
+        // A probe overrides a base entry; labels the override does not set follow the overridden fields (polarity from
+        // valence; ELIGIBLE / CONDITIONAL from the trees, as liftV1), so a probe stays a valid v2 entry.
         const p = PROBES.get(id);
-        return { ...clone(entryOf(p.base)), ...clone(p.override), entryId: id };
+        const e = { ...clone(entryOf(p.base)), ...clone(p.override), entryId: id };
+        if (!Object.hasOwn(p.override, 'polarity')) e.polarity = POLARITY_OF_VALENCE[e.valence];
+        if (!Object.hasOwn(p.override, 'classification') && ['ELIGIBLE_CONTEXTUAL_CANDIDATE', 'CONDITIONAL_CANDIDATE'].includes(e.classification)) e.classification = liftV1(e).classification;
+        return e;
     }
-    if (!ENTRY_SOURCE.has(id)) throw new Error(`golden: entry ${id} is missing from the ${COMMITTED_MODE ? 'committed profile b3-contextual-stars.v1.json' : 'PILOT_SPECS entryDrafts'}`);
+    if (!ENTRY_SOURCE.has(id)) throw new Error(`golden: entry ${id} is missing from the ${SOURCE_NAME}`);
     return clone(ENTRY_SOURCE.get(id));
 }
 
@@ -59,7 +84,7 @@ function closureOf(ids) {
         const id = queue.shift();
         if (out.has(id)) continue;
         out.add(id);
-        for (const d of entryOf(id).disputes) if (typeof d.against === 'string' && d.against.startsWith('CSI-v1-')) queue.push(d.against);
+        for (const d of entryOf(id).disputes) if (typeof d.against === 'string' && ENTRY_ID.test(d.against)) queue.push(d.against);
     }
     return sorted(out);
 }
@@ -117,7 +142,11 @@ function synthChart(spec) {
         assert.ok(s, `unknown star ${id}`);
         (s.category === 'chinh_tinh' ? boxes[branchOf[fn]].majorStars : boxes[branchOf[fn]].minorStars).push(s.displayName);
     }
-    const chart = normalizeChart({ input: {}, lunarInfo, tuviInfo: { boxes, menh: real.menhPalaceId, than: real.thanPalaceId } });
+    // The base chart is cast male (gender 1); the rebuild keeps that gender in input.gender (native_sex leaf). A case may
+    // state `sex: 'female'` or `sex: 'unknown'` (no input.gender and no amDuong: the leaf is UNRESOLVED).
+    const sex = spec.sex ?? 'male';
+    const input = sex === 'unknown' ? {} : { gender: sex === 'female' ? -1 : 1 };
+    const chart = normalizeChart({ input, lunarInfo, tuviInfo: { boxes, menh: real.menhPalaceId, than: real.thanPalaceId } });
     assert.equal(chart.ok, true);
     assert.deepEqual(chart.unknownStars, []);
     // Guard: the chart holds exactly the layout.
@@ -192,7 +221,7 @@ function assertInvariants(res, previewOn, label) {
 }
 
 function runCase(c) {
-    const ids = [...Object.keys(c.expected), ...(c.alsoInProfile || [])];
+    const ids = [...Object.keys(expectedOf(c)), ...(c.alsoInProfile || [])];
     const chart = buildChart(c.chart);
     const opts = optionsFor(c, ids);
     const res = resolveContextualInterpretation(chart, opts);
@@ -202,15 +231,33 @@ function runCase(c) {
     return { chart, opts, res };
 }
 
+/**
+ * The expectations of a case for the current entry source: `expected` holds for both; `expectedV2` / `conflictsV2`
+ * add or override for the committed v2 profile (an entry the V2 spec changed or promoted), `expectedV1` /
+ * `conflictsV1` for the frozen V1 drafts. Each override carries its own derivation (`v2Note` / `v1Note`).
+ */
+const isV1 = () => ENTRY_SOURCE === V1_SOURCE;
+const expectedOf = (c) => ({ ...c.expected, ...((isV1() ? c.expectedV1 : c.expectedV2) || {}) });
+const conflictsExpected = (c) => (isV1() ? c.conflictsV1 : c.conflictsV2) ?? c.conflicts ?? [];
+
 function checkCase(c) {
-    const { res } = runCase(c);
+    const { res, chart } = runCase(c);
     assertInvariants(res, c.options?.preview === true, c.id);
     if (c.chart.birthStemStatus) assert.equal(res.chart.birthStemStatus, c.chart.birthStemStatus, `${c.id} birth stem status`);
-    for (const [id, exp] of Object.entries(c.expected)) {
+    for (const [id, exp] of Object.entries(expectedOf(c))) {
         const got = candidateOf(res, id);
         assert.ok(got, `${c.id}: ${id} not reported`);
         const where = `${c.id} ${id} (reasons ${got.reasons.join(',')}; codes ${codesOf(got).join(',')})`;
         assert.equal(got.result, exp.result, where);
+        // Polarity retention: the candidate record carries the entry's own labels, whatever its result.
+        const e = entryOf(id);
+        assert.deepEqual([got.polarity, got.classification, got.claimRef], [e.polarity, e.classification, e.claimRef], `${where}: labels`);
+        if (exp.polarity) assert.equal(got.polarity, exp.polarity, `${where}: polarity`);
+        // A publication restriction is a WITHHELD reason on every result, never a block of the reading.
+        if (exp.restriction) {
+            assert.equal(got.publicationRestriction?.code, exp.restriction, `${where}: restriction`);
+            assert.ok(got.eligibility.reasons.includes(`PUBLICATION_RESTRICTED_${exp.restriction}`), `${where}: restriction reason`);
+        }
         for (const code of exp.codes || []) assert.ok(codesOf(got).includes(code), `${where}: requirement ${code} expected`);
         if (exp.result === 'UNRESOLVED') assert.ok(got.unresolvedRequirements.length > 0, `${where}: an UNRESOLVED candidate names its requirement`);
         for (const leaf of exp.traceLeaves || []) {
@@ -221,8 +268,11 @@ function checkCase(c) {
         if (exp.committedEnabled !== undefined) assert.equal(got.committedEnabled, exp.committedEnabled, where);
         if (exp.preview) assert.equal(got.preview?.status, exp.preview, `${where}: preview`);
     }
-    // Entries the spec withdrew: absent from the profile and from the output, excluded in PILOT_SPECS for the stated reason.
+    // Entries the spec withdrew: absent from the entry source and from the output, excluded in PILOT_SPECS (V1) for the
+    // stated reason; in V2 still absent (an id the V2 spec carries again must be moved from `absent` to `expected`).
     for (const [id, exp] of Object.entries(c.absent || {})) {
+        // A V1 withdrawal the V2 spec promoted: present in v2, with its own hand-derived expectation in expectedV2.
+        if (!isV1() && ENTRY_SOURCE.has(id)) { assert.ok(Object.hasOwn(c.expectedV2 || {}, id), `${c.id}: ${id} is promoted in V2 and needs an expectedV2`); continue; }
         assert.ok(!ENTRY_SOURCE.has(id), `${c.id}: ${id} should have left the entry source`);
         const spec = SPECS.candidates.find((x) => x.id === id);
         assert.ok(spec, `${c.id}: ${id} is still a PILOT_SPECS candidate`);
@@ -230,11 +280,33 @@ function checkCase(c) {
         assert.equal(spec.exclusionReason?.code, exp.code, `${c.id}: ${id} exclusion reason`);
         assert.equal(candidateOf(res, id), undefined, `${c.id}: ${id} must not be reported`);
     }
-    // No contextual MATCH that the hand derivation did not list (closure entries included).
-    for (const got of contextualCandidates(res)) {
-        if (!Object.hasOwn(c.expected, got.id)) assert.notEqual(got.result, 'MATCH', `${c.id}: unexpected MATCH of ${got.id}`);
+    // Entries the V2 spec withdrew (not encodable any more; V2 only): absent from the committed profile and the output,
+    // a V2 candidate of the stated class and reason with no draft. `wouldBe` is the hand-derived result its recorded
+    // trees would give if encoded (evidence for the reason, evaluated as a would-be entry on the same chart).
+    if (!isV1()) for (const [id, exp] of Object.entries(c.absentV2 || {})) {
+        assert.ok(!ENTRY_SOURCE.has(id), `${c.id}: ${id} should have left the committed profile`);
+        assert.equal(candidateOf(res, id), undefined, `${c.id}: ${id} must not be reported`);
+        const spec = SPECS_V2.candidates.find((x) => x.id === id);
+        assert.ok(spec, `${c.id}: ${id} is a V2 candidate`);
+        assert.deepEqual([spec.classification, spec.classificationReason?.code, Object.hasOwn(spec, 'entryDraft')], [exp.classification, exp.reason, false], `${c.id}: ${id} class and reason`);
+        if (exp.wouldBe) {
+            const base = [...V2_SOURCE.values()][0];
+            const e = { ...clone(base), entryId: id, starId: spec.starId, palaceRole: spec.palaceRole, valence: spec.statement.valence, condition: clone(spec.condition), exclusion: clone(spec.exclusion ?? null), enabled: true, disputes: [] };
+            const r = evaluateContextualEntry(e, CANDIDATE_CORE.chartFactsReader(chart), chartContextOf(chart));
+            assert.equal(r.result, exp.wouldBe.result, `${c.id}: ${id} as encoded`);
+            // The requirement codes, named as the resolver names them (a placeholder leaf: <OPERAND>_PLACEHOLDER; a resolver
+            // leaf: its detail code).
+            const nodeAt = (tree, p) => [...p.matchAll(/items\[(\d+)\]|\.item(?!s)/g)].reduce((n, m) => (m[1] !== undefined ? n?.items?.[Number(m[1])] : n?.item), tree);
+            const codes = ['condition', 'exclusion'].flatMap((part) => (r.parts[part]?.status === 'UNRESOLVED' ? r.parts[part].unresolved : []).map((u) => (u.reason === 'UNSUPPORTED_OPERAND' ? `${String(nodeAt(e[part], u.path)?.operand).toUpperCase()}_PLACEHOLDER` : (r.parts[part].details || []).find((d) => d.path === u.path)?.code ?? u.reason)));
+            for (const code of exp.wouldBe.codes || []) assert.ok(codes.includes(code), `${c.id}: ${id} as encoded names ${code} (${codes.join(',')})`);
+        }
     }
-    assert.deepEqual(conflictsOf(res), normConflicts(c.conflicts || []), `${c.id}: conflicts`);
+    // No contextual MATCH that the hand derivation did not list (closure entries included).
+    const expected = expectedOf(c);
+    for (const got of contextualCandidates(res)) {
+        if (!Object.hasOwn(expected, got.id)) assert.notEqual(got.result, 'MATCH', `${c.id}: unexpected MATCH of ${got.id}`);
+    }
+    assert.deepEqual(conflictsOf(res), normConflicts(conflictsExpected(c)), `${c.id}: conflicts`);
     for (const [key, status] of Object.entries(c.starPresent || {})) {
         const ctx = res.contexts.find((x) => `${x.palace}|${x.starId}` === key);
         assert.ok(ctx, `${c.id}: context ${key}`);
@@ -255,9 +327,16 @@ test('golden fixture: schema, ids, categories and finding references', () => {
         assert.ok(GOLDEN.categories.includes(c.category), `${c.id} category ${c.category}`);
         assert.ok(typeof c.derivation === 'string' && c.derivation.length > 20, `${c.id} derivation note`);
         assert.ok(Array.isArray(c.sourceLines), `${c.id} source lines`);
-        for (const exp of Object.values(c.expected || {})) {
+        if (c.expectedV2 || c.conflictsV2) assert.ok(typeof c.v2Note === 'string' && c.v2Note.length > 20, `${c.id}: expectedV2 needs a v2Note`);
+        for (const exp of [...Object.values(c.expected || {}), ...Object.values(c.expectedV1 || {}), ...Object.values(c.expectedV2 || {})]) {
             assert.ok(['MATCH', 'NO_MATCH', 'UNRESOLVED', 'EXCLUDED', 'DISABLED'].includes(exp.result), c.id);
             if (exp.finding) assert.ok(findings.has(exp.finding), `${c.id} finding ${exp.finding}`);
+            if (exp.polarity) assert.ok(['TRADITIONAL_FAVOURABLE', 'TRADITIONAL_UNFAVOURABLE', 'MIXED', 'TRADITIONAL_NEUTRAL'].includes(exp.polarity), c.id);
+        }
+        if (c.expectedV1) assert.ok(typeof c.v1Note === 'string' && c.v1Note.length > 20, `${c.id}: expectedV1 needs a v1Note`);
+        for (const [id, exp] of Object.entries(c.absentV2 || {})) {
+            assert.ok(typeof exp.classification === 'string' && typeof exp.reason === 'string' && !Object.hasOwn(c.expected || {}, id) && !Object.hasOwn(c.expectedV2 || {}, id), `${c.id} absentV2 ${id}`);
+            assert.ok(typeof c.v2Note === 'string' && c.v2Note.length > 20, `${c.id}: absentV2 needs a v2Note`);
         }
         for (const [id, exp] of Object.entries(c.absent || {})) {
             assert.ok(typeof exp.code === 'string' && !Object.hasOwn(c.expected || {}, id), `${c.id} absent ${id}`);
@@ -265,25 +344,57 @@ test('golden fixture: schema, ids, categories and finding references', () => {
         }
     }
     for (const f of GOLDEN.findings) assert.ok(['ENGINE_BUG', 'SPEC_ENCODING_ISSUE', 'SOURCE_AMBIGUITY'].includes(f.class), f.id);
-    // Both pilot stars, and every palace that has ready entries for them, have a positive case.
-    const positives = GOLDEN.cases.filter((c) => c.category === 'POSITIVE').flatMap((c) => Object.entries(c.expected).filter(([, e]) => e.result === 'MATCH').map(([id]) => id));
-    for (const id of ENTRY_SOURCE.keys()) {
-        const [, star, palace] = /^CSI-v1-([a-z_]+?)-([a-z_]+)-\d{2}$/.exec(id);
-        assert.ok(positives.some((p) => p.startsWith(`CSI-v1-${star}-${palace}-`)), `positive case for ${star} in ${palace}`);
-    }
+    // Every star, and every palace that has entries for it, has a positive case (the pilot stars of V1 and V2).
+    const positives = GOLDEN.cases.filter((c) => c.category === 'POSITIVE').flatMap((c) => Object.entries(expectedOf(c)).filter(([, e]) => e.result === 'MATCH').map(([id]) => id));
+    const cellOf = (id) => { const [, star, palace] = ENTRY_ID.exec(id); return `${star}|${palace}`; };
+    for (const id of V2_SOURCE.keys()) assert.ok(positives.some((p) => cellOf(p) === cellOf(id)), `positive case for ${cellOf(id)}`);
 });
 
 test('golden entries exist in the entry source (fails loudly when the committed profile lacks one)', () => {
-    const named = new Set(GOLDEN.cases.flatMap((c) => [...Object.keys(c.expected || {}), ...(c.alsoInProfile || [])]));
-    const missing = [...named].filter((id) => !PROBES.has(id) && !ENTRY_SOURCE.has(id)).sort();
-    assert.deepEqual(missing, [], `missing from the ${COMMITTED_MODE ? 'committed profile' : 'pilot drafts'}: ${missing.join(', ')}`);
-    for (const p of PROBES.values()) assert.ok(ENTRY_SOURCE.has(p.base), `probe base ${p.base}`);
-    if (COMMITTED_MODE) for (const e of DEFAULT_CONTEXTUAL_PROFILE.entries) assert.equal(e.enabled, false, `${e.entryId} committed disabled`);
+    const named = new Set(GOLDEN.cases.flatMap((c) => [...Object.keys(expectedOf(c)), ...(c.alsoInProfile || [])]));
+    const missing = [...named].filter((id) => !PROBES.has(id) && !V2_SOURCE.has(id)).sort();
+    assert.deepEqual(missing, [], `missing from the committed profile: ${missing.join(', ')}`);
+    for (const p of PROBES.values()) assert.ok(V2_SOURCE.has(p.base), `probe base ${p.base}`);
+    for (const e of DEFAULT_CONTEXTUAL_PROFILE.entries) assert.equal(e.enabled, false, `${e.entryId} committed disabled`);
+});
+
+// V2 coverage obligations (Contextual Interpretation V2 plan §2, task 6): every new Thiên Đồng entry has a positive and a
+// negative case, every promoted V1 exclusion has a case, and an unfavourable entry MATCHes with its polarity intact.
+test('golden V2 coverage: Thiên Đồng positives and negatives, promoted entries, polarity retention', () => {
+    const named = (pred) => GOLDEN.cases.flatMap((c) => Object.entries(expectedOf(c)).filter(([, e]) => pred(e, c)).map(([id]) => id));
+    const positive = new Set(named((e) => e.result === 'MATCH'));
+    const negative = new Set(named((e) => e.result === 'NO_MATCH' || e.result === 'EXCLUDED'));
+    const any = new Set(named(() => true));
+    const origin = new Map(SPECS_V2.candidates.map((c) => [c.id, c.origin]));
+    for (const e of DEFAULT_CONTEXTUAL_PROFILE.entries) {
+        if (e.starId === 'thien_dong') {
+            assert.ok(positive.has(e.entryId), `${e.entryId}: a positive case`);
+            assert.ok(negative.has(e.entryId), `${e.entryId}: a negative case`);
+        }
+        if (origin.get(e.entryId) === 'V1_PROMOTED') assert.ok(any.has(e.entryId), `${e.entryId}: a case for the promoted entry`);
+    }
+    const retained = GOLDEN.cases.flatMap((c) => Object.entries(expectedOf(c)).filter(([id, e]) => e.result === 'MATCH' && e.polarity === 'TRADITIONAL_UNFAVOURABLE' && V2_SOURCE.get(id)?.polarity === 'TRADITIONAL_UNFAVOURABLE'));
+    assert.ok(retained.length >= 1, 'an unfavourable entry MATCHes with its polarity label asserted');
+});
+
+// V1 behaviour evidence: the retired v1 profile was generated from these drafts, so the V1 cases must still hold on them.
+test('golden V1 behaviour evidence: every V1-only case also holds against the frozen V1 drafts (lifted to the v2 shape)', () => {
+    const v1Only = GOLDEN.cases.filter((c) => !c.kind && [...Object.keys(c.expected || {}), ...Object.keys(c.expectedV1 || {}), ...(c.alsoInProfile || [])]
+        .every((id) => (PROBES.has(id) ? V1_SOURCE.has(PROBES.get(id).base) : V1_SOURCE.has(id))));
+    assert.ok(v1Only.length >= 60, `the V1 cases (${v1Only.length})`);
+    ENTRY_SOURCE = V1_SOURCE;
+    SOURCE_NAME = 'frozen V1 drafts (contextual-stars-v1/PILOT_SPECS.json)';
+    try {
+        for (const c of v1Only) checkCase(c);
+    } finally {
+        ENTRY_SOURCE = V2_SOURCE;
+        SOURCE_NAME = 'committed profile b3-contextual-stars.v2.json';
+    }
 });
 
 test('every golden sub-profile validates under the default contextual bounds', () => {
     for (const c of GOLDEN.cases) {
-        const ids = [...Object.keys(c.expected || {}), ...(c.alsoInProfile || [])];
+        const ids = [...Object.keys(expectedOf(c)), ...(c.alsoInProfile || [])];
         if (!ids.length) continue;
         const v = validateContextualProfile(profileFor(ids));
         assert.equal(v.ok, true, `${c.id}: ${v.errors.slice(0, 3).join('; ')}`);
@@ -299,13 +410,13 @@ for (const c of GOLDEN.cases.filter((x) => !x.kind)) {
 // since the full profile can add matches in the same context that a case's sub-profile leaves out.
 test('golden expectations hold against the full committed profile (default profiles, asIfEnabled)', { skip: !COMMITTED_MODE && 'committed profile holds no entry yet' }, () => {
     for (const c of GOLDEN.cases.filter((x) => !x.kind && (x.options?.asIfEnabled ?? true) && !x.options?.preview)) {
-        const ids = Object.keys(c.expected).filter((id) => !PROBES.has(id));
+        const ids = Object.keys(expectedOf(c)).filter((id) => !PROBES.has(id));
         if (!ids.length) continue;
         const res = resolveContextualInterpretation(buildChart(c.chart), { enabled: true, asIfEnabled: true });
         assert.equal(res.ok, true, c.id);
         assert.equal(res.sources.contextual.entries, DEFAULT_CONTEXTUAL_PROFILE.entries.length, c.id);
         assertInvariants(res, false, `${c.id} (full profile)`);
-        for (const id of ids) assert.equal(candidateOf(res, id)?.result, c.expected[id].result, `${c.id} ${id} (full profile)`);
+        for (const id of ids) assert.equal(candidateOf(res, id)?.result, expectedOf(c)[id].result, `${c.id} ${id} (full profile)`);
     }
 });
 
@@ -327,7 +438,7 @@ for (const c of special('GATE_OFF')) {
 for (const c of special('DISABLED_WITHOUT_AS_IF')) {
     test(`golden ${c.id} [${c.category}] ${c.purpose}`, () => {
         const res = checkCase(c);
-        assert.deepEqual(res.contexts.flatMap((x) => x.matched).filter((id) => id.startsWith('CSI-v1-')), [], 'nothing contextual matches while disabled');
+        assert.deepEqual(res.contexts.flatMap((x) => x.matched).filter((id) => ENTRY_ID.test(id)), [], 'nothing contextual matches while disabled');
         for (const got of contextualCandidates(res)) {
             assert.equal(got.result, 'DISABLED', got.id);
             assert.ok(got.eligibility.reasons.includes('ENTRY_DISABLED_IN_PROFILE'), got.id);
@@ -375,4 +486,73 @@ test('golden findings: every source reading that differs from the spec encoding 
     const byFinding = new Map();
     for (const d of differing) byFinding.set(d.finding, [...(byFinding.get(d.finding) || []), d.caseId]);
     for (const f of GOLDEN.findings) for (const caseId of f.caseIds || []) assert.ok(GOLDEN.cases.some((c) => c.id === caseId), `${f.id} case ${caseId}`);
+});
+
+// ---------------------------------------------------------------- Thiên Đồng Mệnh: the L211 seat grade
+//
+// SPECS.md §3 and §12.3 (DSP-58): the J2 counter-verse L211 (落閑宮, a seat grade) sits under the 男命 header J2:208. Revision
+// 4 (and 6, for menh-03) encodes the favourable J2 table lines with two L211 exclusions, and(native_sex male, brightness B/H) and the same with
+// 火鈴殺湊. A brightness leaf is never MATCH, so on a male chart the lines are UNRESOLVED (BRIGHTNESS_UNAPPROVED) wherever
+// the condition holds and never MATCH; on a female chart L211 is silent; with the sex unknown they are never MATCH.
+// The male-only verses that carry their own L211 (L209: menh-16, -17) stay OPERAND_BLOCKED: their would-be entry (the
+// candidate condition with the blocking fragment as exclusion) is never MATCH either. Asserted on the fixed 1,152-chart
+// cohort (both sexes, cast through the engine), each chart also evaluated with the sex removed.
+const { castChart } = await import('../scripts/semanticDiagnosticsReport.mjs');
+const { fixedCoverageInputs } = await import('../scripts/interpretationApplicability.mjs');
+
+const nodesHaving = (t, pred) => nodesOf(t).filter(pred);
+const isL211Gate = (n) => n.op === 'and' && n.items.some((x) => x.op === 'native_sex' && x.sex === 'male') && n.items.some((x) => x.op === 'brightness' && x.star === 'thien_dong');
+
+test('golden V2: L211 (男命, DSP-58) on the favourable Thiên Đồng Mệnh lines: never MATCH on a male or unknown-sex chart, silent on a female chart', () => {
+    const encoded = [...V2_SOURCE.values()].filter((e) => e.starId === 'thien_dong' && e.palaceRole === 'menh' && e.polarity === 'TRADITIONAL_FAVOURABLE' && nodesHaving(e.exclusion, isL211Gate).length);
+    assert.deepEqual(encoded.map((e) => e.entryId).sort(), ['02', '03', '10', '11', '12', '13', '15', '24'].map((n) => `CSI-v2-thien_dong-menh-${n}`), 'the L211-gated table lines (SPECS §12.3; menh-03 since revision 6, §14.2)');
+    for (const e of encoded) assert.equal(nodesHaving(e.exclusion, isL211Gate).length, 2, `${e.entryId}: both L211 items are male-gated`);
+    const blocked = SPECS_V2.candidates.filter((c) => c.starId === 'thien_dong' && c.palaceRole === 'menh' && c.polarity === 'TRADITIONAL_FAVOURABLE' && c.blockingFragment?.tree);
+    assert.deepEqual(blocked.map((c) => c.id).sort(), ['CSI-v2-thien_dong-menh-16', 'CSI-v2-thien_dong-menh-17'], 'the still-blocked L209 verses');
+    const base = V2_SOURCE.get('CSI-v2-thien_dong-menh-29');
+    const wouldBe = blocked.map((c) => {
+        assert.equal(c.classification, 'OPERAND_BLOCKED', c.id);
+        assert.equal(Object.hasOwn(c, 'entryDraft'), false, `${c.id}: no draft`);
+        assert.ok(!V2_SOURCE.has(c.id), `${c.id}: not in the committed profile`);
+        const tree = c.blockingFragment.tree;
+        assert.equal((tree.op === 'and' ? tree.items[0] : tree).op, 'brightness', `${c.id}: the L211 fragment is (or opens with) the seat grade`);
+        return { ...clone(base), entryId: c.id, valence: 'FAVOURABLE', polarity: 'TRADITIONAL_FAVOURABLE', condition: clone(c.condition), exclusion: clone(c.blockingFragment.tree), enabled: true, disputes: [] };
+    });
+    const live = encoded.map((e) => ({ ...clone(e), enabled: true }));
+    const tally = { male: 0, female: 0, femaleMatch: 0, blocked: 0 };
+    for (const input of fixedCoverageInputs()) {
+        const chart = castChart(input);
+        const factsOf = CANDIDATE_CORE.chartFactsReader(chart);
+        const context = chartContextOf(chart);
+        assert.equal(context.sexStatus, 'KNOWN', 'the cohort casts carry amDuong');
+        const unknown = { ...context, sex: null, sexStatus: 'MISSING', sexSource: null };
+        for (const e of live) {
+            const r = evaluateContextualEntry(e, factsOf, context);
+            const u = evaluateContextualEntry(e, factsOf, unknown);
+            assert.notEqual(u.result, 'MATCH', `${e.entryId} on ${JSON.stringify(input)} with the sex unknown`);
+            if (r.parts.condition?.status !== 'MATCH') continue;
+            if (context.sex === 'male') {
+                tally.male++;
+                assert.equal(r.result, 'UNRESOLVED', `${e.entryId} on ${JSON.stringify(input)}: the male seat grade is unevaluable`);
+                assert.ok(r.parts.exclusion.details.some((d) => d.op === 'brightness' && d.code === 'BRIGHTNESS_UNAPPROVED'), e.entryId);
+            } else {
+                tally.female++;
+                // L211 is silent; only the ML-1 half-quorum of menh-02 can leave a female chart UNRESOLVED (its condition then is not MATCH).
+                assert.equal(r.result, 'MATCH', `${e.entryId} on ${JSON.stringify(input)}: female, L211 silent`);
+                tally.femaleMatch++;
+            }
+        }
+        for (const e of wouldBe) {
+            const r = evaluateContextualEntry(e, factsOf, context);
+            assert.notEqual(r.result, 'MATCH', `${e.entryId} on ${JSON.stringify(input)}`);
+            if (r.parts.condition?.status === 'MATCH') {
+                tally.blocked++;
+                assert.equal(r.result, 'UNRESOLVED', `${e.entryId} on ${JSON.stringify(input)}: the seat grade is unevaluable`);
+            }
+        }
+    }
+    assert.ok(tally.male > 0 && tally.female > 0 && tally.femaleMatch === tally.female, `the cohort reaches the gated lines on both sexes ${JSON.stringify(tally)}`);
+    // The committed profile reports none of the blocked verses on any chart.
+    const res = resolveContextualInterpretation(castChart(fixedCoverageInputs()[0]), { enabled: true, asIfEnabled: true });
+    for (const c of blocked) assert.equal(candidateOf(res, c.id), undefined, c.id);
 });

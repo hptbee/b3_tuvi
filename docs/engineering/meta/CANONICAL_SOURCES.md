@@ -25,6 +25,7 @@ Planning precedence updated 2026-10-17: Knowledge-First Research Strategy is the
 | Star and palace identity | `backend/src/engine/starCatalog.js`, `backend/src/engine/palaceCatalog.js` | Research `starId`/`palaceId` use the same IDs |
 | Research projection (research-only) | [engineering/KNOWLEDGE_PROJECTION_CONTRACT.md](../KNOWLEDGE_PROJECTION_CONTRACT.md) | Generated, gitignored; not a public data source |
 | Tử Vi domain terms | [tuvi/DOMAIN_KNOWLEDGE.md](../../tuvi/DOMAIN_KNOWLEDGE.md) | |
+| Tử Vi interpretation and editorial policy | [tuvi/INTERPRETATION_EDITORIAL_POLICY.md](../../tuvi/INTERPRETATION_EDITORIAL_POLICY.md) | Owner decision OD-INTERP-01. Classical fidelity, no topic-based exclusion, conditional applicability, separate research, rule, editorial and release gates. Product-specific; not a portable B3 rule |
 | Source / provenance policy | [tuvi/KNOWLEDGE_CLAIM_MODEL.md](../../tuvi/KNOWLEDGE_CLAIM_MODEL.md), [knowledge/provenance-contract.json](../../knowledge/provenance-contract.json) | |
 | Runtime knowledge registry | [knowledge/sources.json](../../knowledge/sources.json), [knowledge/combination-source-matrix.json](../../knowledge/combination-source-matrix.json) | Imported by backend |
 | Formula V1 (executable) | `backend/src/data/formulaV1.mjs` (called from `backend/src/engine/combinationMatch.js`) | Human spec: [archive sprint 9 spec](../../archive/sprints/tuvi/sprint-9/SPRINT_9_FINAL_FORMULA_SPEC.md). There is no `backend/src/engine/formulaV1.mjs`. |

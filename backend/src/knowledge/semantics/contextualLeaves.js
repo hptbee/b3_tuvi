@@ -1,12 +1,14 @@
 // Contextual resolver leaves (internal only, not wired). Spec: docs/engineering/semantic-engine/L_CONTEXTUAL_RESOLVER.md §3
 //
-// Three leaves that the contextual star profile registers through `ctx.resolvers` of the Semantic Engine
+// Four leaves that the contextual star profile registers through `ctx.resolvers` of the Semantic Engine
 // (condition.js core unchanged):
 //   birth_stem { stems: [THIEN_CAN names] }      natal year stem in the set
 //   tu_hoa     { target, star, hoa }             `star` carries `hoa` and sits in palace `target`, checked against
 //                                                every registered Tu Hoa school table for the natal stem
 //   brightness { target, star, grades }          always UNRESOLVED (no approved brightness profile, decision v1-018);
 //                                                the detail may name the engine's unapproved grade
+//   native_sex { sex: male | female }            the native's sex (男命 / 女命 verses); a missing or unrecognised
+//                                                gender is UNRESOLVED, never guessed (chartContextOf)
 // Every leaf is strict (exact keys, catalog ids, bounded lists) and fail-closed: a malformed leaf, a missing stem,
 // a missing star, forged facts or a school-table disagreement are UNRESOLVED, never MATCH. A leaf answers with a
 // status string only (the engine contract); its reason code and evidence go to a per-evaluation detail list.
@@ -22,14 +24,17 @@ import { getPalaceById } from '../../engine/palaceCatalog.js';
 import { normalizedFacts } from '../conditional/chartFacts.js';
 import { isPlainRecord, ownData, snapshotData } from './plainSnapshot.js';
 
-export const CONTEXTUAL_LEAF_VERSION = 'contextual-leaves/v1';
+export const CONTEXTUAL_LEAF_VERSION = 'contextual-leaves/v2';
 export const SCHOOL_TABLES_SCHEMA = 'tu-hoa-school-tables/v1';
-export const CONTEXTUAL_LEAF_OPS = Object.freeze(['birth_stem', 'tu_hoa', 'brightness']);
+export const CONTEXTUAL_LEAF_OPS = Object.freeze(['birth_stem', 'tu_hoa', 'brightness', 'native_sex']);
 export const HOA_SLOTS = Object.freeze(['hoa_loc', 'hoa_quyen', 'hoa_khoa', 'hoa_ky']);
 export const BRIGHTNESS_GRADES = Object.freeze(['M', 'V', 'Đ', 'B', 'H']);
+/** The native's sex as the 男命 / 女命 verses name it (native_sex leaf). */
+export const NATIVE_SEXES = Object.freeze(['male', 'female']);
 /** Leaf detail codes (the engine itself only sees MATCH / NO_MATCH / UNRESOLVED). */
 export const LEAF_CODES = Object.freeze(['BIRTH_STEM_MATCH', 'BIRTH_STEM_NOT_IN_SET', 'BIRTH_STEM_MISSING', 'BIRTH_STEM_INCONSISTENT',
-    'TU_HOA_ALL_TABLES_AGREE', 'TU_HOA_SCHOOL_VARIANT', 'STAR_MISSING', 'CHART_FACTS_MISSING', 'BRIGHTNESS_UNAPPROVED', 'INVALID_LEAF']);
+    'TU_HOA_ALL_TABLES_AGREE', 'TU_HOA_SCHOOL_VARIANT', 'STAR_MISSING', 'CHART_FACTS_MISSING', 'BRIGHTNESS_UNAPPROVED',
+    'NATIVE_SEX_MATCH', 'NATIVE_SEX_OTHER', 'NATIVE_SEX_MISSING', 'NATIVE_SEX_INCONSISTENT', 'INVALID_LEAF']);
 
 const MATCH = 'MATCH';
 const NO_MATCH = 'NO_MATCH';
@@ -120,7 +125,8 @@ const VALIDATORS = Object.freeze({
     birth_stem: (n) => exactKeys(n, ['op', 'stems']) && n.op === 'birth_stem' && uniqueList(n.stems, 1, 10, (s) => typeof s === 'string' && THIEN_CAN.includes(s)),
     tu_hoa: (n) => exactKeys(n, ['op', 'target', 'star', 'hoa']) && n.op === 'tu_hoa' && isFunctionPalace(n.target) && isStarId(n.star) && HOA_CAPABLE.has(n.star) && HOA_SLOTS.includes(n.hoa),
     brightness: (n) => exactKeys(n, ['op', 'target', 'star', 'grades']) && n.op === 'brightness' && isFunctionPalace(n.target) && isStarId(n.star)
-        && uniqueList(n.grades, 1, 5, (g) => BRIGHTNESS_GRADES.includes(g))
+        && uniqueList(n.grades, 1, 5, (g) => BRIGHTNESS_GRADES.includes(g)),
+    native_sex: (n) => exactKeys(n, ['op', 'sex']) && n.op === 'native_sex' && NATIVE_SEXES.includes(n.sex)
 });
 
 /** Map op -> validator(node) => boolean, for the shared tree validator (CANDIDATE_CORE.treeProblems). */
@@ -147,13 +153,39 @@ export function isValidContextualLeaf(node) {
  * MISSING, disagreement INCONSISTENT; neither is ever guessed.
  */
 export function chartContextOf(chart) {
+    return deepFreeze({ ...stemOf(chart), ...nativeSexOf(chart) });
+}
+
+function stemOf(chart) {
     const lunar = isPlainRecord(chart) ? ownData(chart, 'lunar').value : undefined;
-    if (!isPlainRecord(lunar)) return deepFreeze({ stem: null, stemStatus: 'MISSING' });
+    if (!isPlainRecord(lunar)) return { stem: null, stemStatus: 'MISSING' };
     const index = ownData(lunar, 'canIndex').value;
     const name = ownData(lunar, 'canName').value;
-    if (!Number.isInteger(index) || index < 0 || index > 9) return deepFreeze({ stem: null, stemStatus: 'MISSING' });
-    if (name !== undefined && name !== null && name !== THIEN_CAN[index]) return deepFreeze({ stem: null, stemStatus: 'INCONSISTENT' });
-    return deepFreeze({ stem: THIEN_CAN[index], stemStatus: 'KNOWN' });
+    if (!Number.isInteger(index) || index < 0 || index > 9) return { stem: null, stemStatus: 'MISSING' };
+    if (name !== undefined && name !== null && name !== THIEN_CAN[index]) return { stem: null, stemStatus: 'INCONSISTENT' };
+    return { stem: THIEN_CAN[index], stemStatus: 'KNOWN' };
+}
+
+/**
+ * The native's sex from a normalized chart (already snapshotted). The chart builder records it twice:
+ * `input.gender` (the request value: 1 nam, -1 nữ; chartInput.js) and `amDuong` ("Dương Nam" / "Âm Nữ", built by
+ * calculateTuVi from the same gender). `input.gender` is authoritative when present; a chart cast without it (the
+ * engineering cohort passes the gender to calculateTuVi only) falls back to `amDuong`. A value outside 1 / -1, an
+ * unreadable amDuong, or the two disagreeing gives MISSING or INCONSISTENT: never guessed.
+ */
+function nativeSexOf(chart) {
+    if (!isPlainRecord(chart)) return { sex: null, sexStatus: 'MISSING', sexSource: null };
+    const input = ownData(chart, 'input').value;
+    const gender = isPlainRecord(input) ? ownData(input, 'gender').value : undefined;
+    const amDuong = ownData(chart, 'amDuong').value;
+    const fromInput = gender === 1 ? 'male' : gender === -1 ? 'female' : null;
+    const m = typeof amDuong === 'string' ? /^(?:Dương|Âm) (Nam|Nữ)$/u.exec(amDuong.normalize('NFC').trim()) : null;
+    const fromAmDuong = m ? (m[1] === 'Nam' ? 'male' : 'female') : null;
+    if (gender !== undefined && gender !== null && fromInput === null) return { sex: null, sexStatus: 'MISSING', sexSource: null };
+    if (fromInput && fromAmDuong && fromInput !== fromAmDuong) return { sex: null, sexStatus: 'INCONSISTENT', sexSource: null };
+    if (fromInput) return { sex: fromInput, sexStatus: 'KNOWN', sexSource: 'input.gender' };
+    if (fromAmDuong) return { sex: fromAmDuong, sexStatus: 'KNOWN', sexSource: 'amDuong' };
+    return { sex: null, sexStatus: 'MISSING', sexSource: null };
 }
 
 // ---------------------------------------------------------------- resolvers
@@ -178,6 +210,9 @@ export function makeLeafContext(context, { tables = REGISTERED_TU_HOA_TABLES } =
     const details = [];
     const stem = context && context.stemStatus === 'KNOWN' ? context.stem : null;
     const stemStatus = context?.stemStatus === 'INCONSISTENT' ? 'INCONSISTENT' : stem ? 'KNOWN' : 'MISSING';
+    const sex = context && context.sexStatus === 'KNOWN' && NATIVE_SEXES.includes(context.sex) ? context.sex : null;
+    const sexStatus = context?.sexStatus === 'INCONSISTENT' ? 'INCONSISTENT' : sex ? 'KNOWN' : 'MISSING';
+    const sexSource = sex ? context.sexSource ?? null : null;
     const note = (info, status, code, extra = {}) => {
         const path = ownData(info, 'path').value;
         details.push({ path: typeof path === 'string' ? path : null, status, code, ...extra });
@@ -215,6 +250,11 @@ export function makeLeafContext(context, { tables = REGISTERED_TU_HOA_TABLES } =
             const grade = where.instance && where.functionId === node.target && typeof where.instance.brightness === 'string' ? where.instance.brightness : null;
             // Never evaluated: no brightness profile is approved. The engine grade is named as an unapproved fact only.
             return note(info, UNRESOLVED, 'BRIGHTNESS_UNAPPROVED', { op: 'brightness', unapprovedEngineGrade: grade });
+        }),
+        native_sex: guarded('native_sex', (node, facts, info) => {
+            if (sexStatus !== 'KNOWN') return note(info, UNRESOLVED, sexStatus === 'INCONSISTENT' ? 'NATIVE_SEX_INCONSISTENT' : 'NATIVE_SEX_MISSING', { op: 'native_sex' });
+            const hit = node.sex === sex;
+            return note(info, hit ? MATCH : NO_MATCH, hit ? 'NATIVE_SEX_MATCH' : 'NATIVE_SEX_OTHER', { op: 'native_sex', sex, source: sexSource });
         })
     };
     return { ctx: Object.freeze({ resolvers: Object.freeze(resolvers) }), details };
