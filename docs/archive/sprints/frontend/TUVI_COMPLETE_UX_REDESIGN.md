@@ -1,6 +1,6 @@
 # Tử Vi complete exploration redesign
 
-Baseline: `9b3a250039818baa3a27ee384a737686f4f207c4`. Branch: `codex/tuvi-complete-ux-redesign`. Scope: frontend product/interaction changes only. PR185 merged; PR182 remains the only open concurrent PR. No backend, research, release or calculation changes.
+Initial baseline: `9b3a250039818baa3a27ee384a737686f4f207c4`. Branch: `codex/tuvi-complete-ux-redesign`. Scope: frontend product/interaction changes only. PR182 merged during implementation; rebased cleanly onto latest main `dad25505241b972c4d78d80c841c7731ebd2b56f` before final validation. No backend, research, release or calculation changes in this PR.
 
 ## Audit and implementation plan (before component edits)
 
@@ -33,4 +33,55 @@ The primary problem is that star and palace clicks both enter a modal palace bro
 
 ## Implementation and receipts
 
-To be completed with actual changes, measurements, screenshots and review findings before delivery.
+Implemented 2026-10-24. Chart selection remains in the existing reducer. A single portal inspector avoids the chart container's clipping/containing-block rules. It uses a desktop side panel with reserved chart space, and a compact mobile sheet with one content scroll area. Direct chart selection keeps the selected instance above the sheet. The chart stays operable; no modal body lock or Tab trap remains.
+
+| Action | Before | After |
+|---|---|---|
+| Select a star | Opens a palace modal containing the star list | Opens Star Quick View immediately |
+| Read its meaning | A second disclosure inside palace details | Exact authorized first paragraph, or one state message; complete detail optional |
+| Select a palace | Same large modal used by star clicks | Separate overview; star row replaces its content in the same inspector |
+| Find a star | Directory has two equivalent actions per result | One action, exact chart instance and shared selection owner |
+| Explore formations | Technical content competes with core palace reading | Optional relevant matches; existing workspace filters/highlights/anchors retained |
+| Use mobile | Modal obscures the chart and traps interaction | Nonmodal compact sheet; selected star visible above it, Escape/Back and focus return |
+| Enter birth data | Optional name and calendar help precede required inputs | Date/hour/gender first; optional name and contextual help lower; reset focuses date |
+
+### Components and ownership
+
+- New `ChartInspector.jsx` / CSS: portal, responsive frame, selection-heading focus, scroll reset, Escape, Back session lifecycle and print exclusion. History entries preserve existing router state and URL, add only a random token, and serialize close/reopen traversal. Closed entries from route navigation are skipped on Back.
+- New `StarQuickView.jsx` / CSS: immediate existing public-client request, structural location/brightness/element/Tứ Hóa, concise distinct states, retry, complete released reading and optional matched formations.
+- `starKnowledgePresentation.js` extracts the existing final publication/identity/shape guards. `StarMeaningPanel.jsx` shares the complete text-only released renderer, including supporting sections, negative themes, conditions and disputes. No production fixture or drafted meaning was added.
+- `TuViChart.jsx`, `PalaceBox.jsx`, `PalaceDetails.jsx`, `StarExplorer.jsx`: one reducer-driven selection; palace versus star content; stable chart-instance focus fallback; optional relationships and one search action. The nested disclosure is no longer reachable from product palace views. Existing legacy standalone renderer/disclosure regressions remain as compatibility and release-boundary fixtures.
+- `BirthForm.jsx`, `App.jsx` and scoped styles: required-first form order and direct guidance. ChartActions, chart export, print summary, calculations and public API adapters are unchanged.
+
+### Verification receipts
+
+Final checks ran after rebasing onto `dad2550`:
+
+- `cd frontend && npm run test:ci -- --maxWorkers=2 --minWorkers=1`: **933/933 tests, 44 files**. V8 coverage: **98.41% statements/lines, 94.30% branches, 95.03% functions**. No coverage configuration or floors changed.
+- `cd frontend && npm run lint`: PASS. `npm run build`: PASS; JS 425.65 kB / 133.60 kB gzip, CSS 99.13 kB / 18.45 kB gzip. These are build sizes, not measured load-time claims.
+- `cd frontend && npx playwright test --config=playwright.ux.config.js --workers=2`: **47/47 PASS**, actual backend on 5093 and frontend on 5193, servers from this checkout. Justification: native browser focus/history/portal geometry, six target widths (360/390/430/768/1280/1440), 200% text, reduced motion, paint-dependent axe, A4/PDF and download behavior. Existing 320px and other responsive regressions also remain.
+- `cd backend && node --test test/starRoutes.integration.test.mjs test/supportingStarRoutes.integration.test.mjs`: **12/12 PASS** against mounted routes. Real main-star index and all 14 detail records are WITHHELD with no content; supporting routes retain their own release/identity boundary. Released cases are isolated synthetic fixtures only.
+- Root `npm run docs:links:test` and `npm run docs:links`: PASS (991 Markdown files scanned before this report's final update; checked again at delivery).
+- Render-count regressions: zero palace renders for search edits and knowledge loading/success/close; one selected palace render without relation changes. These are counted React renders, not timing or Core Web Vitals measurements.
+- Initial exploratory runs failed on replaced interaction expectations and concurrent resource timeouts. Expectations were updated to the intended direct flow; all domain, release, focus and render assertions retained. Final worker-bounded runs passed without raising timeouts or weakening assertions.
+
+### Independent review and fixes
+
+Two agents were used. Agent A implemented the quick-view/shared rendering unit and later independently reviewed parent-authored inspector/chart integration. Agent B adapted the chart tests and independently reviewed runtime/UX, excluding its own authored tests. The final fresh review covered architecture, correctness, security/publication, request isolation, performance, simplification, maintainability and visual UX; it found no remaining actionable HIGH/MEDIUM issues. Agent B independently ran 47 tests across five relevant files, all passing.
+
+| Finding | Evidence and correction | Final state |
+|---|---|---|
+| ENG-R1 / MEDIUM: inherited inspector scroll | Actual component probe retained scrollTop 300 on another selection. Selection effect now resets it to 0; keyed palace overviews reset disclosures. Added regression; independent probe verified. | CLOSED |
+| ENG-R2 / MEDIUM: time update steals return focus | Chart integration showed closing refocused an independent time palace. Consume each time-focus update once; original star focus preserved. | CLOSED |
+| UX-R1 / MEDIUM: undersized category select | Screenshot showed ~22px select outside old CSS selector. Restored scoped 44px rule; browser checks its actual bounds at six widths. | CLOSED |
+| ENG-R3 / MEDIUM: stale inspector history entries | Compiled React/JSDOM reproduced rapid close/reopen and app-route Back defects. Serialized history traversal and skip closed sessions; independent probes and real browser regression pass. | CLOSED |
+| A11Y-R1 / MEDIUM: duplicate portal landmarks | Browser axe reported header/footer landmarks in the portal. Presentation roles retain heading/buttons without duplicate page landmarks; six-width axe checks pass. | CLOSED |
+| UX-R2 / LOW: collapsed relationships look inert | Added native open-state +/− indicators; independently rechecked. | CLOSED |
+
+No new public route, claim/source metadata, HTML rendering, release grant, birth-input persistence or frontend interpretation logic was added. Public meaning remains controlled exclusively by backend publication data. Legacy screen modal CSS and duplicate directory action were retired; full chart, focused view, continuous reading, search filters, formation tools, uncertainty notices, print and export remain available.
+
+### Visual evidence and limits
+
+Screenshots are local, ignored evidence under `.b3/autodev/tuvi-complete-ux-redesign/`: birth desktop/mobile, chart at six widths, quick view at six widths, direct-chart mobile selection, palace overview, synthetic released detail, loading, temporary error and print. Actual images were inspected, including the final mobile selected-star geometry. Existing responsive tests also produced dense print evidence under `.b3/autodev/frontend-v6/` and Calendar V4 evidence under `.b3/autodev/frontend-calendar-v4/`. These screenshots/PDFs are not committed research or release artifacts.
+
+Remaining limits: Chromium automation only; no physical touch device, Safari/Firefox or live screen reader exercise. Long first paragraphs (>420 characters) receive a complete-detail action instead of a cropped preview, preserving qualifiers. All production records remain withheld, so released readability is demonstrated with explicitly synthetic fixtures. No hosted-CI success is inferred from local results; Draft PR jobs are skipped by repository policy until ready or manually dispatched. No merge or deployment authorized by this change.
