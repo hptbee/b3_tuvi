@@ -7,9 +7,9 @@
     "contextual": {
       "profileId": "b3-contextual-stars",
       "version": "v2",
-      "entries": 162,
+      "entries": 161,
       "overridden": false,
-      "profileSha256": "69dc7002da509e5fa3818bda09967ca91552054dfc917afb071224e571492e01",
+      "profileSha256": "392acf01fa96a4250812dea1411c228c343cd2473e87478ca9f07e7ca36be65c",
       "matchesCommitted": true
     },
     "claims": {
@@ -695,22 +695,6 @@
         "MATCH": 6,
         "NO_MATCH": 1140,
         "EXCLUDED": 6,
-        "UNRESOLVED": 0
-      },
-      "unresolvedRequirements": {}
-    },
-    {
-      "id": "CSI-v1-thien_phu-tai_bach-05",
-      "source": "CONTEXTUAL",
-      "palace": "tai_bach",
-      "starIds": [
-        "thien_phu"
-      ],
-      "committedEnabled": false,
-      "counts": {
-        "MATCH": 0,
-        "NO_MATCH": 1152,
-        "EXCLUDED": 0,
         "UNRESOLVED": 0
       },
       "unresolvedRequirements": {}
@@ -3177,17 +3161,17 @@
       "profileId": "b3-contextual-stars",
       "version": "v2",
       "status": "PROVISIONAL_INTERNAL_CONTEXTUAL",
-      "entries": 162,
+      "entries": 161,
       "enabledEntries": 0,
-      "fileLfSha256": "2a6b8f331038c2afe844b0bd9a4b38eb52ebb0b619fb51be30d8870921dfc52e",
+      "fileLfSha256": "1b690f0386e59a9a7d182be124ae3e238c95e20628be21fad524bbb8dad3a204",
       "generatedFrom": {
         "specs": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
-        "specsLfSha256": "b0cb0115cdb525c7569a54087065c9bbb6d127ad1753717b0036e4a1e3f10784",
+        "specsLfSha256": "6184a40ef71997fdb294ec1ee1e820f8f5677dec136f1de29edaa7842444ac0a",
         "generator": "backend/scripts/buildContextualProfile.mjs"
       },
       "verdictProvenance": "AI_PROPOSAL",
       "boardRuling": null,
-      "dataNodes": 30410,
+      "dataNodes": 30163,
       "bounds": {
         "entries": 320,
         "nodes": 49152
@@ -3235,9 +3219,9 @@
         "source": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
         "candidates": 242,
         "candidatesByClassification": {
-          "CONDITIONAL_CANDIDATE": 4,
+          "CONDITIONAL_CANDIDATE": 3,
           "ELIGIBLE_CONTEXTUAL_CANDIDATE": 77,
-          "EVIDENCE_INSUFFICIENT": 14,
+          "EVIDENCE_INSUFFICIENT": 15,
           "OPERAND_BLOCKED": 66,
           "POLICY_RESTRICTED_FROM_PUBLICATION": 26,
           "SOURCE_DISPUTED": 55
@@ -3254,35 +3238,37 @@
           "V1_READY": 88,
           "V2_NEW": 98
         },
-        "entries": 162,
+        "entries": 161,
         "entriesByClassification": {
-          "CONDITIONAL_CANDIDATE": 4,
+          "CONDITIONAL_CANDIDATE": 3,
           "ELIGIBLE_CONTEXTUAL_CANDIDATE": 77,
           "POLICY_RESTRICTED_FROM_PUBLICATION": 26,
           "SOURCE_DISPUTED": 55
         },
         "entriesByPolarity": {
           "MIXED": 10,
-          "TRADITIONAL_FAVOURABLE": 108,
+          "TRADITIONAL_FAVOURABLE": 107,
           "TRADITIONAL_NEUTRAL": 5,
           "TRADITIONAL_UNFAVOURABLE": 39
         },
         "entriesByOrigin": {
           "V1_EXCLUDED_CARRIED": 0,
           "V1_PROMOTED": 20,
-          "V1_READY": 88,
+          "V1_READY": 87,
           "V2_NEW": 54
         },
         "entriesByStar": {
           "thien_dong": 49,
-          "thien_phu": 48,
+          "thien_phu": 47,
           "tu_vi": 65
         }
       },
       "delta": {
-        "entries": 74,
-        "keptFromV1": 88,
-        "droppedFromV1": [],
+        "entries": 73,
+        "keptFromV1": 87,
+        "droppedFromV1": [
+          "CSI-v1-thien_phu-tai_bach-05"
+        ],
         "newIds": 74
       }
     },
@@ -3293,7 +3279,7 @@
         "HEALTH": 3,
         "KIN": 24,
         "LONGEVITY": 1,
-        "NONE": 134
+        "NONE": 133
       },
       "candidates": {
         "FERTILITY": 0,
@@ -3654,8 +3640,8 @@
           "status": "SOURCE_SUPPORTED",
           "baseStatus": "SOURCE_SUPPORTED",
           "policyBlocked": false,
-          "ready": 4,
-          "excluded": 1
+          "ready": 3,
+          "excluded": 2
         },
         {
           "cellId": "thien_phu:tat_ach",
@@ -3745,11 +3731,11 @@
     "cohort": {
       "note": "Contextual entries only, every entry as if enabled. Counts are charts of the fixed engineering cohort, not prevalence. unresolvedReasons counts (entry, chart) pairs per requirement code; one UNRESOLVED result can carry several codes.",
       "charts": 1152,
-      "entries": 162,
-      "evaluations": 186624,
+      "entries": 161,
+      "evaluations": 185472,
       "totals": {
         "MATCH": 1391,
-        "NO_MATCH": 183767,
+        "NO_MATCH": 182615,
         "EXCLUDED": 887,
         "UNRESOLVED": 579
       },
@@ -3769,7 +3755,7 @@
         },
         "TRADITIONAL_FAVOURABLE": {
           "MATCH": 928,
-          "NO_MATCH": 122638,
+          "NO_MATCH": 121486,
           "EXCLUDED": 681,
           "UNRESOLVED": 169
         },
@@ -3789,7 +3775,7 @@
       "totalsByClassification": {
         "CONDITIONAL_CANDIDATE": {
           "MATCH": 38,
-          "NO_MATCH": 4508,
+          "NO_MATCH": 3356,
           "EXCLUDED": 0,
           "UNRESOLVED": 62
         },
@@ -3833,7 +3819,7 @@
         },
         "NONE": {
           "MATCH": 1059,
-          "NO_MATCH": 152105,
+          "NO_MATCH": 150953,
           "EXCLUDED": 717,
           "UNRESOLVED": 487
         }
@@ -3844,7 +3830,6 @@
         "CSI-v1-thien_phu-menh-04",
         "CSI-v1-thien_phu-menh-06",
         "CSI-v1-thien_phu-quan_loc-02",
-        "CSI-v1-thien_phu-tai_bach-05",
         "CSI-v1-tu_vi-menh-01",
         "CSI-v1-tu_vi-menh-02",
         "CSI-v1-tu_vi-menh-05",
@@ -4456,19 +4441,6 @@
           "MATCH": 6,
           "NO_MATCH": 1140,
           "EXCLUDED": 6,
-          "UNRESOLVED": 0,
-          "unresolvedReasons": {}
-        },
-        {
-          "id": "CSI-v1-thien_phu-tai_bach-05",
-          "valence": "FAVOURABLE",
-          "polarity": "TRADITIONAL_FAVOURABLE",
-          "classification": "CONDITIONAL_CANDIDATE",
-          "publicationRestriction": null,
-          "mutualExclusionGroup": null,
-          "MATCH": 0,
-          "NO_MATCH": 1152,
-          "EXCLUDED": 0,
           "UNRESOLVED": 0,
           "unresolvedReasons": {}
         },
@@ -6591,16 +6563,18 @@
       "counts": {
         "FAVOURABLE_IGNORES_MALEFIC": 3,
         "MISSING_QUALIFIER": 36,
-        "TOPIC_TERM": 44
+        "TOPIC_TERM": 43
       },
       "bySeverity": {
-        "INFO": 44,
+        "INFO": 43,
         "WARNING": 39
       },
       "profileBlockers": 0,
       "pendingBlockers": [],
       "pendingTextMissing": [],
-      "pendingExtra": [],
+      "pendingExtra": [
+        "CSI-v1-thien_phu-tai_bach-05"
+      ],
       "bothExcludedOnCohortSeparateTriggers": [
         {
           "candidateIds": [
@@ -6694,14 +6668,16 @@
         "author": "AI (Worker A, model claude-opus-5-5), 2026-10-24; not human-reviewed",
         "secondReview": "pending",
         "entries": 162,
-        "profileEntriesWithText": 162,
+        "profileEntriesWithText": 161,
         "missing": [],
-        "extra": []
+        "extra": [
+          "CSI-v1-thien_phu-tai_bach-05"
+        ]
       },
       "topicTerms": {
         "HEALTH": 5,
         "MORTALITY": 15,
-        "WEALTH": 24
+        "WEALTH": 23
       },
       "strengthsGiven": 242,
       "textBlockers": [],
