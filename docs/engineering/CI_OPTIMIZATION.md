@@ -99,7 +99,7 @@ Changes:
   ephemeral ports), output is buffered per file so logs do not interleave, the first failure prints its file, kills the siblings and exits
   non-zero, and `c8` still sees every child. CI sets `TEST_JOBS: auto` on the `test:ci` step. Measured locally (20-core machine, `TEST_JOBS=4`
   to mimic a 4 vCPU runner): serial 460 s, concurrent 145 s for `runTests.mjs all`; `npm run test:ci` with coverage 156 s and the coverage
-  floor holds (lines 96.37 against a 76.06 floor). CI timings are not yet measured; see the PR for the first run.
+  floor holds (lines 96.37 against a 76.06 floor). Measured CI timings are recorded below.
 - **Playwright image instead of `install --with-deps`.** The `e2e` job runs in `mcr.microsoft.com/playwright:v1.55.0-noble`, which already
   contains Chromium and its OS libraries. `ci-workflow.test.mjs` fails if the image tag differs from the `@playwright/test` version in
   `frontend/package-lock.json`, and the job re-checks `npx playwright --version` and Node 22 at run time. Bump the tag together with the lock.
