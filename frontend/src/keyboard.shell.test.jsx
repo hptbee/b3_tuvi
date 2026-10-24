@@ -8,6 +8,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
+vi.mock('./tuvi/useContextualInterpretations', () => ({ default: () => ({}) }));
 
 vi.mock('./components/TuViChart', () => ({ default: () => <div data-testid="rendered-chart" /> }));
 vi.mock('./components/CachCucPanel', () => ({ default: () => null }));

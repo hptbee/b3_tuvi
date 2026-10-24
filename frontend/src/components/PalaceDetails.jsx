@@ -4,6 +4,8 @@ import { STATE_TEXT } from '../tuvi/vocabulary';
 import { formationMatchesSelection } from '../tuvi/formationModel';
 import { mapStarKnowledgeIdentity } from '../tuvi/starKnowledge';
 import './Explorer.css';
+import ContextualReadings from './ContextualReadings';
+import { functionPalaceId } from '../tuvi/contextualInterpretations';
 
 const LISTS = ['major', 'good', 'bad', 'minor'];
 // Distinct wording per analysis state: loading, temporary failure, withheld, missing.
@@ -45,12 +47,13 @@ function StarRow({ star, selected, hoa, onSelect }) {
 /**
  * Structural palace details: everything shown comes from the chart, analysis and
  * formation responses. Star actions delegate to the shared chart inspector;
- * personalized palace interpretation remains unavailable.
+ * released contextual readings have their own palace section.
  */
 export default function PalaceDetails({ chart, palaceId, starKey, analysis, analysisStatus, formations, formationsStatus = 'ready', showTimeState = false,
-    onNavigate, onSelectStar, onHighlightFormation, highlightedFormationId = null }) {
+    onNavigate, onSelectStar, onHighlightFormation, highlightedFormationId = null, contextualByPalace = {} }) {
     const palace = chart.palaces[palaceId];
     if (!palace) return null;
+    const interpretations = contextualByPalace[functionPalaceId(palace)] || [];
     const relations = analysis?.relations?.[palaceId];
     const overlays = (analysis?.overlays || []).filter(overlay => overlay.palaceId === palaceId);
     const hoaBySource = Object.fromEntries(palace.stars.filter(star => star.tuHoa).map(star => [star.tuHoa.sourceStarId || star.tuHoa.sourceName, star.name]));
@@ -88,6 +91,7 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                 {!palace.stars.some(star => star.list === 'major') && <p className="detail-muted">Không có chính tinh trong cung này.</p>}
             </section>
 
+            <ContextualReadings interpretations={interpretations} />
             <details className="palace-relationships"><summary>Liên hệ và vị trí</summary>
             <section aria-labelledby="palace-detail-relations">
                 <h3 id="palace-detail-relations">Quan hệ cung</h3>
@@ -132,10 +136,10 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
             </section>}
 
             </details>
-            <section className="interpretation-unavailable" aria-labelledby="palace-detail-interpretation">
+            {!interpretations.length && <section className="interpretation-unavailable" aria-labelledby="palace-detail-interpretation">
                 <h3 id="palace-detail-interpretation">Luận giải cung</h3>
                 <p>Luận giải tổng hợp cho cung này chưa được phát hành.</p>
-            </section>
+            </section>}
         </div>
     );
 }
