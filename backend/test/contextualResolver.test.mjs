@@ -443,7 +443,7 @@ test('report: a fresh computation equals the committed report; default totals un
     assert.equal(report.pilot.cohort.conflicts.unexplained, 0);
     assert.equal(report.pilot.lint.profileBlockers, 0);
     // The editorial (Worker E) covers every entry and is linted: no text BLOCKER in the paragraphs or the notes.
-    assert.deepEqual([report.pilot.lint.editorial.present, report.pilot.lint.editorial.profileEntriesWithText, report.pilot.lint.editorial.missing, report.pilot.lint.editorial.extra], [true, 99, [], []]);
+    assert.deepEqual([report.pilot.lint.editorial.present, report.pilot.lint.editorial.profileEntriesWithText, report.pilot.lint.editorial.missing, report.pilot.lint.editorial.extra], [true, DEFAULT_CONTEXTUAL_PROFILE.entries.length, [], []]);
     assert.deepEqual(report.pilot.lint.textBlockers, []);
     assert.equal(report.pilot.lint.counts.EDITORIAL_TEXT_MISSING, undefined);
     // A source-tail group is disjoint by construction: it never yields a conflict on the cohort.
