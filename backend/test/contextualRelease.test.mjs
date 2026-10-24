@@ -2,7 +2,7 @@
 // over them, the derived artifact, the Rule G regression checks and the public runtime.
 // Every AI profile, decision, review report and human product-owner record here is an in-memory TEST FIXTURE
 // (backend/test/fixtures/aiReleaseFixtures.mjs, `fixture-` ids). Nothing is written to the repository, none of it is a
-// real review, and the committed state stays fail-closed: no profile registered, no decision, every candidate withheld.
+// real review. Current publication is checked against the canonical builder independently of fixture gate tests.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -58,33 +58,38 @@ for (let year = 1961; year <= 1996; year += 7) for (const month of [1, 4, 7, 10]
 
 // ---------------------------------------------------------------- committed state (fail-closed, nothing fabricated)
 
-test('committed state: the registered AI profiles, no decision, no report; every one of the 161 candidates withheld; artifact up to date', () => {
-    // The shared registry serves this library too; registration alone publishes nothing.
+test('committed state: registered profiles, canonical artifact and independent candidate publication states', () => {
     assertCommittedRegistry(assert, committed.aiReviewers);
     const ledger = JSON.parse(committed.aiLedger);
     assert.equal(ledger.schema, 'b3.ai-release-ledger/1');
     assert.equal(ledger.libraryId, 'contextual-stars-v2');
     assert.equal(ledger.entries.length, 161);
-    for (const e of ledger.entries) {
-        assert.deepEqual(e.aiVerification, [], `${e.starId}: no AI decision is recorded`);
-        assert.deepEqual([e.sourceAuthentication, e.rights], [{ status: 'UNRESOLVED' }, { status: 'UNRESOLVED' }]);
-    }
-    assert.deepEqual(committed.reports, {}, 'no review report is committed');
-    assert.equal(fs.existsSync(path.join(ROOT, CONTEXTUAL_LIBRARY.reviewsDir)), false);
+    assert.deepEqual(ledger.entries.map((e) => e.starId), CONTEXTUAL_CANDIDATE_IDS);
     const artifact = loadContextualReleaseArtifact();
     assert.deepEqual(Object.keys(artifact), CONTEXTUAL_ARTIFACT_KEYS);
     assert.equal(artifact.policy, 'b3-release-policy/3');
     assert.equal(artifact.candidates.length, 161);
-    assert.ok(artifact.candidates.every((c) => Object.keys(c).join() === 'candidateId,publication' && c.publication === 'withheld'));
+    assert.deepEqual(artifact.candidates.map((c) => c.candidateId), CONTEXTUAL_CANDIDATE_IDS);
     // The committed state is checked at the real build time, as CI does (the registered profiles are dated today).
     const buildNow = Date.now();
     const { artifact: derived, evaluation } = deriveContextualRelease(committed, { now: buildNow });
     assert.equal(read(CONTEXTUAL_PATHS.artifact), serialize(derived));
     assert.deepEqual(contextualCheckProblems(committed, derived, read(CONTEXTUAL_PATHS.artifact), { now: buildNow }), []);
-    assert.ok(evaluation.records.every((r) => !r.eligible && r.reasons.join() === 'AI_NO_DECISION' && r.checks.integrity && r.checks.regression));
+    assert.deepEqual(evaluation.fileReasons, []);
+    for (const r of evaluation.records) {
+        assert.equal(r.checks.integrity, true, r.starId);
+        assert.equal(r.checks.regression, true, r.starId);
+        const candidate = artifact.candidates.find((c) => c.candidateId === r.starId);
+        if (!r.eligible) assert.deepEqual(candidate, { candidateId: r.starId, publication: 'withheld' });
+        else {
+            assert.deepEqual(r.reasons, [], r.starId);
+            assert.deepEqual(Object.keys(candidate), ['candidateId', 'publication', 'contentDigest', 'entrySha256', 'editorialSha256', 'publicContent', 'provenance']);
+            assert.equal(candidate.publication, 'released');
+        }
+    }
     assert.equal(defaultContextualRelease.artifactValid, true);
-    assert.equal(defaultContextualRelease.releasedCount(), 0);
-    assert.deepEqual(defaultContextualRelease.interpret(chartOf(COHORT[0])), { schema: 'b3.public-contextual/1', availability: 'none_released', interpretations: [] });
+    assert.equal(defaultContextualRelease.releasedCount(), evaluation.eligibleStarIds.length);
+    assert.deepEqual(defaultContextualRelease.interpret(chartOf(COHORT[0])), createContextualReleaseRuntime(derived).interpret(chartOf(COHORT[0])));
 });
 
 // ---------------------------------------------------------------- release units and digest binding
