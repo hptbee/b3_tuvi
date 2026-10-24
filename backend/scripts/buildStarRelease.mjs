@@ -304,6 +304,23 @@ export function releaseWarnings(library, texts, evaluation) {
     });
 }
 
+// derivedFrom key -> the input it hashes (for the --check message).
+const DERIVED_INPUTS = Object.freeze({
+    packetSha256: 'the packet', aiLedgerSha256: 'the AI release ledger', aiReviewersSha256: 'ai-reviewers.json (an AI profile was registered or changed)',
+    reviewersSha256: 'authorized-reviewers.json', reportsSha256: 'the ai-reviews/ reports'
+});
+/**
+ * The --check message for a stale artifact, naming every derivedFrom input that changed. Any change to these inputs,
+ * including registering an AI profile in ai-reviewers.json, makes both artifacts stale: run --write in that same change.
+ */
+export function staleArtifactMessage(library, committedText, artifact) {
+    let committed = null;
+    try { committed = JSON.parse(committedText); } catch { /* missing or unreadable artifact */ }
+    const changed = Object.keys(DERIVED_INPUTS).filter((key) => committed?.derivedFrom?.[key] !== artifact.derivedFrom[key]).map((key) => DERIVED_INPUTS[key]);
+    const why = committed ? (changed.length ? ` (derivedFrom changed: ${changed.join('; ')})` : ' (its content differs from the derivation)') : ' (missing or unreadable)';
+    return `${library.paths.artifact} is stale${why}: run scripts/buildStarRelease.mjs --write in this same change`;
+}
+
 /** True when the root carries no file of this library at all (no packet, ledger, AI ledger or artifact). */
 export const libraryAbsent = (library, root = REPO_ROOT) => ['packet', 'ledger', 'aiLedger', 'artifact'].every((key) => readText(root, library.paths[key]) === null);
 
@@ -350,7 +367,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         for (const { library, texts, artifact, evaluation } of builds) {
             if (library !== LIBRARIES.starLibraryV2 && libraryAbsent(library)) { summaries.push(`${library.libraryId}: not present in this root (skipped)`); continue; }
             problems.push(...aiLedgerDrift(library, texts.packet, texts.aiLedger), ...legacyLedgerProblems(library, texts.ledger));
-            if (readText(REPO_ROOT, library.paths.artifact) !== serialize(artifact)) problems.push(`${library.paths.artifact} is stale: run scripts/buildStarRelease.mjs --write`);
+            const committedText = readText(REPO_ROOT, library.paths.artifact);
+            if (committedText !== serialize(artifact)) problems.push(staleArtifactMessage(library, committedText, artifact));
             summaries.push(`${library.paths.artifact} is up to date (${evaluation.eligibleStarIds.length} released, ${library.starIds.length - evaluation.eligibleStarIds.length} withheld; ${RELEASE_POLICY})`);
         }
         if (problems.length) { for (const item of problems) console.error(`FAIL ${item}`); process.exit(1); }
