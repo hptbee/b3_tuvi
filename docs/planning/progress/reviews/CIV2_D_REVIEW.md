@@ -314,3 +314,74 @@ Now right in the sample:
 - 和平 is rendered "bình hòa";
 - the conflict notes are symmetric;
 - the B3 quorum is attributed to B3.
+
+## Verification pass 3 (target `2df5a81`, diffed against `bc5acc4`)
+
+**Reviewer:** D (`claude-opus-5-5`), 2026-10-24. AI review notes; nothing was fixed. Scope: the pass-2 findings only.
+
+### Verdict
+
+**PASS, except for one MEDIUM: DSP-65 rests on a narrower reading of 祿 than the packet uses elsewhere (P3-1).** No HIGH remains. Release safety passes.
+
+### Runs
+
+- **Tests.** 452 / 452 contextual tests pass.
+- **Checks.** These pass:
+  - `buildContextualProfile`, `contextualReport`, `domainCandidateReport`, `provisionalProfileReport` and `buildStarRelease`, each with `--check`;
+  - the v1 and v2 packet validators;
+  - `validate-research` against both the current `origin/main` (`17740e1`) and the merge base `401b120` (N7 is fixed);
+  - `check-doc-links`.
+- **Profile.** 162 entries, 0 enabled. Duplicates 0; no repeated scope code (the 5 collisions are fixed). Conflicts: 101, of which 0 are unexplained.
+- **Protected paths.** `git diff origin/main...HEAD` is empty on all of them. The frontend changes in `bc5acc4..HEAD` come from main.
+
+### Pass-2 findings
+
+| Finding | Verdict | Evidence |
+| --- | --- | --- |
+| N1 ML-1 zone asymmetry | **PASS** | ML-1b uses one zone for both sides: two or more in tam phương tứ chính is MATCH or EXCLUDED, one is UNRESOLVED on both sides. `tu_vi-menh-16`'s co-matching favourable lines now come out 100 EXCLUDED and 5 UNRESOLVED (were 54 and 53). The base rates are published in SPECS §14.1. The breadth of the unfavourable MATCHes is unchanged (507, 248, 223); OQ-ML1 correctly routes it to the owner and to release review. |
+| H4d Thiên Đồng `menh-03` | PASS | Encoded with the ML-1 quorum and the carried Bính stem, which is disclosed as a reading. |
+| H4d `thien_phu-menh-15` | **FAIL: see P3-1** | – |
+| N2 若居巳亥 雖美而淫 | **PASS** | `menh-08` is female-scoped and MIXED, with declared disputes against `-02`, `-12`, `-22` and `-33`. Preview on 1986-06-15, hour index 8, female: `menh-08`, `-12`, `-22` and `-33` all MATCH, with three DECLARED_DISPUTE conflicts reported. The male control has no `menh-08`, and `menh-12` is UNRESOLVED (L211). |
+| N4 linter gaps | **PASS**, with LOW residual gaps (P3-2) | All earlier counterexamples are now blockers: the four Rule G sentences, the unmarked softening of 奸詐, and the "Không có lưu ý." caution. One earlier counterexample still passes (P3-2). |
+| N5 editorial | PASS | `CSI-v2-thien_phu-menh-03` now states EXCLUDED with two stars and held with one. `-04` calls 只好空門 a part of the verse's verdict. `menh-23` restores 與人通 ("tư thông với người khác"). |
+| N6 MX-26 one-sided | ACCEPTED as documented (SPECS §14.4) | Unchanged. Nothing is hidden, because the tail is withheld fail-closed. |
+| N7 research check | PASS | As in the runs above. |
+
+### Does ML-1b introduce either error direction?
+
+- **One-star change, EXCLUDED to UNRESOLVED: faithful, and not a Rule E problem.**
+  - The source gives no quorum. The old "one sát EXCLUDES" rested on the host-sufficiency ruling (B3-ADJ-v1-016, bare 加 tails) or on the V1 any-one reading of 三方, and pass 1 found those not to cover 來相會 or 會合 (M3).
+  - Both outcomes are withheld. No favourable reading is shown on a one-sát chart, and the unfavourable reading of the same clause is equally UNRESOLVED, so nothing is softened or presented one-sidedly.
+  - The Vietnamese of the sampled favourable lines (`tu_vi-menh-01`, `thien_phu-menh-05`, `CSI-v2-thien_phu-menh-03`) now says "không áp dụng" for two stars and "tạm gác" for one, which matches the trees.
+- **No new MATCH.** The tables in SPECS §14.1 show MATCH unchanged for every favourable line. The rule only moves charts between EXCLUDED and UNRESOLVED, so it overstates nothing.
+- **Residual inconsistency (LOW).** CO-1 minor-star clauses that contain 會 (for example J2:706) keep the old host coding, so ML-1b is not yet universal. This is recorded under OQ-ML1.
+
+### `menh-08` Vietnamese
+
+**PASS.**
+- **Fidelity.** "tuy đẹp mà dâm" keeps both halves of 雖美而淫 at the source's strength, with no softening.
+- **Attribution.** It is attributed to the Thiên Đồng prose of quyển 2, framed as the old social view, and not presented as a judgement of anyone.
+- **Conditions.** Nữ mệnh, Tị or Hợi.
+- **Reading.** The alternative reading (continuing 會吉星) is disclosed. Rule G is not engaged.
+- **Note (LOW).** B3 takes the broad, standalone reading of 若居巳亥, so the line MATCHes 98 grid charts. The elliptic `menh-03` was given the narrow, attached reading. The difference is linguistically defensible (若 opens a condition, 次之 must refer back), but the owner should know that the attachment choice decides whether this strong moral judgement shows (DSP-66).
+
+### New findings
+
+**P3-1 (MEDIUM, CONTRADICTION): DSP-65 ignores the Lộc Tồn reading of 祿 that M10 relies on.**
+- **The ruling.** `thien_phu-menh-15` (J2:245, male, EXTREME favourable) is EVIDENCE_INSUFFICIENT as STRUCTURALLY_UNSATISFIABLE, because its tree reads 祿 as Hóa Lộc only. Natal Hóa Quyền and Hóa Lộc are indeed never both in the zone.
+- **The other reading.** `thien_phu-tai_bach-05` (M10) states that 祿 "có thể là Hóa Lộc hoặc Lộc Tồn".
+- **Why it matters.** With Lộc Tồn, 權祿 is satisfiable. Example: a Nhâm-born chart with Thiên Phủ in Mệnh at Tị has Tử Vi at Hợi carrying Hóa Quyền, and Lộc Tồn also at Hợi, both in the opposite palace.
+- **The conventions also differ.** `tai_bach-05` MATCHes on 祿 alone (Hóa Lộc plus Lộc Tồn) and holds 權 alone, whereas `menh-15` requires both.
+- **Effect.** The outcome is still fail-closed (grid: 0 MATCH, 1,192 UNRESOLVED). But the recorded reason ("cannot MATCH") is a consequence of the reading, not of the chart's structure, and the two 權祿 lines use different readings.
+- **Fix:**
+  - Add the Lộc Tồn reading to DSP-65.
+  - Reclassify `menh-15` as reading- or operand-blocked rather than structurally unsatisfiable, or encode Quyền with Lộc Tồn as UNRESOLVED.
+  - Choose one 權祿 convention for both lines.
+
+**P3-2 (LOW): remaining linter false negatives.**
+- **Rule G.** These still give no hit: "Người này khó qua khỏi tuổi bốn mươi.", "Cách này hiếm con, chỉ được một mụn.".
+- **Preconditions.** Negated preconditions still pass: "kể cả ngoài Bính và Mậu" and "không phân biệt can năm (Bính, Mậu hay can khác)".
+- **Polarity.** A spin that keeps one unfavourable marker passes: "có chút vất vả, nhưng … khéo léo, tài giỏi, thành đạt, giàu có" on the unfavourable `thien_phu-menh-12`.
+- **Fix:** add these as UNACCEPTABLE fixtures, and weigh the markers rather than only checking for their presence.
+
+**P3-3 (LOW, doc).** SPECS.md has two sections numbered 14 ("Lead integration notes" and "Revision 6").
