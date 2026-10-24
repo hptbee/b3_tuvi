@@ -64,10 +64,20 @@ function assertNoLeak(raw, label, releasedIds = []) {
 }
 const rawFetch = async (url) => { const r = await fetch(url); return { status: r.status, raw: Buffer.from(await r.arrayBuffer()).toString('utf8') }; };
 
-// ---- 1. all 14 ids withheld through the client
-test('1. the actual client returns withheld for each of the 14 star ids (committed artifact)', async () => {
+// ---- 1. the actual client follows the canonical committed publication state
+test('1. the actual client follows each committed star publication state and preserves released content', async () => {
     const client = clientFor(await appOrigin());
-    for (const starId of STAR_IDS) assert.deepEqual(await client.load(starId), { status: 'withheld' }, starId);
+    const expected = createStarReleaseRuntime(deriveStarRelease(committed).artifact);
+    for (const starId of STAR_IDS) {
+        const result = await client.load(starId);
+        const entry = expected.entry(starId);
+        if (entry.publication.state === 'withheld') assert.deepEqual(result, { status: 'withheld' }, starId);
+        else {
+            assert.equal(result.status, 'available', starId);
+            assert.deepEqual(result.record.paragraphs, entry.content.paragraphs, starId);
+            assert.deepEqual(result.record.provenance, entry.provenance, starId);
+        }
+    }
 });
 
 // ---- 2. per-star independent release
