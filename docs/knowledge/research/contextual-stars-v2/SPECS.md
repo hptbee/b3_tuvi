@@ -1,6 +1,6 @@
 # Contextual Interpretation V2: Layer B specs (Tử Vi, Thiên Phủ, Thiên Đồng)
 
-**Revision 4** (branch `claude/civ2-specs-fix3` from `414b5d1`) applies the Lead's ruling DSP-58 on the sex scope of counter-verses (§12). Where §12 and earlier sections differ, §12 is current. **Revision 3** (branch `claude/civ2-specs-fix2` from `83cc9cd`, with Worker C's `native_sex` leaf merged at `81d00de`) applied Reviewer D's findings ([CIV2_D_REVIEW](../../../planning/progress/reviews/CIV2_D_REVIEW.md)) and the Lead's exclusion-cycle addendum (§11). **Revision 2** (`claude/civ2-specs-fix`) applied the CIV2 catalog-lint rulings (§10).
+**Revision 5** (branch `claude/civ2-specs-fix4` from `ab84b87`) records L201 clause 12 as an entry dispute on Thiên Đồng `menh-22` and `menh-33` (§13). **Revision 4** (branch `claude/civ2-specs-fix3` from `414b5d1`) applied the Lead's ruling DSP-58 on the sex scope of counter-verses (§12). Where §12 and earlier sections differ, §12 is current. **Revision 3** (branch `claude/civ2-specs-fix2` from `83cc9cd`, with Worker C's `native_sex` leaf merged at `81d00de`) applied Reviewer D's findings ([CIV2_D_REVIEW](../../../planning/progress/reviews/CIV2_D_REVIEW.md)) and the Lead's exclusion-cycle addendum (§11). **Revision 2** (`claude/civ2-specs-fix`) applied the CIV2 catalog-lint rulings (§10).
 
 **Status:** PROVISIONAL INTERNAL research specification. AI work (Worker B, model `claude-opus-5-5`, 2026-10-24, branch `claude/civ2-specs` from `origin/claude/contextual-interpretation-v2` @ `b9a5aeb`, with Worker A's packet merged at `d6a18a5` and the packet validator at `19d49b1`). It is not a human, classical-expert, board or owner approval and not a publication grant. Every candidate is disabled and WITHHELD.
 
@@ -542,3 +542,32 @@ On a male chart they leave every favourable line UNRESOLVED (brightness). On a f
   - **New drafts without an editorial entry (17).** The 8 of revision 3, plus Thiên Đồng `menh-02`, `-10`, `-11`, `-12`, `-13`, `-15`, `-22`, `-24` and `-33`.
   - **Sex wording.** Where the text describes a male-gated counter-condition, it must say that it applies to nam mệnh only. The female-only entries must name nữ mệnh (PRECONDITION_DROPPED).
   - **Orphan.** `thien_phu-huynh_de-02` is still an orphan.
+
+## 13. Revision 5: L201 clause 12 on the 女命 verse (Lead ruling, DSP-63)
+
+**Ruling.** L201 clause 12 is a separate reading, not a counter-condition of the 女命 verse L213. It reads: Mệnh at Hợi, Canh-born, with Kình, Đà, Hỏa, Linh or Hóa Kỵ clashing or combining (孤單 破相目疾; candidate `menh-06`). It is not imported as an exclusion into Thiên Đồng `menh-22` or `menh-33`.
+
+**What changed:**
+- **Entry disputes.** Each entry, in the candidate and in its `entryDraft`, now declares a `SOURCE_CONFLICT` entry dispute with `against: null`, citing J2:201. J2:201 is added as a related locator. This follows `menh-29` (DSP-57).
+- **Dispute record.** The new DSP-63 (CROSS_READING) records the ruling. Each candidate also has a `crossReadingNote`.
+- **Malefic qualifier.** It stays NOT_STATED.
+- **L211.** The 男命 L211 does not apply to these entries (DSP-58). Worker C's linter rule for catalog clauses scoped to the opposite sex covers it.
+
+**Classes.** No class changes:
+- `menh-22` stays ELIGIBLE. A dispute with no `against` is not a co-matching pair under CL-1, and its pairs with the unfavourable readings are DIFFERENT_AXIS.
+- `menh-33` stays SOURCE_DISPUTED.
+
+**Checks.**
+
+| Check | Result |
+| --- | --- |
+| Catalog lint with clause locators | 0 BLOCKERs |
+| `FAVOURABLE_IGNORES_MALEFIC` on `menh-22`, `-29`, `-33` | each an explained WARNING (`explainedBy: SOURCE_CONFLICT`) |
+| Catalog rows only, without clause locators | the three findings stay BLOCKERs, because the explanation needs the clause locators |
+| Validator | 160 drafts, ok |
+| Lint without catalog | 0 findings |
+| Cycle check | 0 |
+| Unknown-sex check | 0 violations |
+| Packet validator | OK |
+
+**Unchanged.** Every other candidate is unchanged. Editorial staleness is as in §12.5, and the profile is not regenerated.
