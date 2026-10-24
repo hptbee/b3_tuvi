@@ -4,6 +4,7 @@ import { CATEGORY_LABELS, palaceTitle } from '../tuvi/chartModel';
 import { formationMatchesSelection } from '../tuvi/formationModel';
 import { ReleasedStarKnowledge } from './StarMeaningPanel';
 import { starKnowledgePresentation } from './starKnowledgePresentation';
+import PublicProvenanceNote from './PublicProvenanceNote';
 import './StarQuickView.css';
 
 const MESSAGES = Object.freeze({
@@ -59,6 +60,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
     </dl>}
     <section className="star-quick-meaning" aria-labelledby={`${id}-meaning`} aria-busy={status === 'loading'}>
       <h3 id={`${id}-meaning`} ref={heading} tabIndex={-1}>Ý nghĩa</h3>
+      {available && <PublicProvenanceNote provenance={knowledge.record.provenance} />}
       {!available && <p className="star-quick-status" role={retryable ? 'alert' : 'status'}>{MESSAGES[status]}</p>}
       {available && !expanded && <>
         {preview ? <p className="star-quick-preview">{preview}</p> : <p>Đã có nội dung. Mở phần chi tiết để đọc trọn vẹn.</p>}
@@ -70,7 +72,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
         {expanded ? 'Thu gọn ý nghĩa' : 'Đọc chi tiết'}<span aria-hidden="true"> {expanded ? '−' : '→'}</span>
       </button>}
       {available && expanded && <div id={`${id}-reading`} className="star-quick-reading">
-        <ReleasedStarKnowledge star={star} knowledge={knowledge} progressive />
+        <ReleasedStarKnowledge star={star} knowledge={knowledge} progressive showProvenance={false} />
       </div>}
     </section>
     {related.length > 0 && <details className="star-quick-relations" key={`${palace.id}:${star.key}`}>

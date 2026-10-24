@@ -14,7 +14,7 @@ const load = async paragraphs => createStarKnowledgeClient({
   endpointForStar: () => '/synthetic-proposed-contract/tu_vi',
   fetcher: async () => ({ ok: true, status: 200, text: async () => JSON.stringify({
     schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi', scope: 'general',
-    publication: { state: 'released', audience: 'public' }, content: { paragraphs },
+    publication: { state: 'released', audience: 'public' }, provenance: { sourceAuthentication: 'authenticated' }, content: { paragraphs },
     sections: [{ title: 'PRIVATE_UNSUPPORTED_SECTION', bullets: ['PRIVATE_UNSUPPORTED_BULLET'] }]
   }) })
 }).load('tu_vi');

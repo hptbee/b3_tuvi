@@ -1,6 +1,7 @@
 // Mounted public API contract. The view supplies the configured endpoint;
 // publication and content release remain exclusively server-controlled.
 import { SUPPORTING_CLASSIFICATION_TEXT, SUPPORTING_SECTION_TITLES } from './vocabulary.js';
+import { normalizePublicProvenance } from './publicProvenance.js';
 
 const SCHEMA = 'b3.public-star-knowledge/1';
 const MAX_BODY = 65536;
@@ -124,6 +125,8 @@ export function normalizeStarKnowledge(payload, requestedStarId) {
   const publication = payload.publication;
   if (['withheld', 'not_found', 'unsupported'].includes(publication.state)) return { status: publication.state };
   if (publication.state !== 'released') return failed();
+  const provenance = normalizePublicProvenance(payload.provenance);
+  if (!provenance) return failed();
   const paragraphs = payload.content?.paragraphs;
   if (!Array.isArray(paragraphs) || paragraphs.length < 1 || paragraphs.length > 24
     || !paragraphs.every(value => safeString(value, 4000))
@@ -133,7 +136,7 @@ export function normalizeStarKnowledge(payload, requestedStarId) {
   if (facts === null) return failed();
   return { status: 'available', record: Object.freeze({
     starId: requestedStarId, displayName: payload.displayName, scope: 'general', publiclyReleased: true,
-    paragraphs: Object.freeze([...paragraphs]),
+    paragraphs: Object.freeze([...paragraphs]), provenance,
     ...(facts === undefined ? {} : { facts }),
     ...(payload.contentVersion === undefined ? {} : { contentVersion: payload.contentVersion })
   }) };
@@ -240,7 +243,7 @@ function normalizeSupportingFacts(facts) {
  */
 export function normalizeSupportingStarKnowledge(payload, requestedStarId) {
   if (!supportingSupported(requestedStarId)) return { status: 'unsupported' };
-  if (!exactKeys(payload, ['schema', 'starId', 'displayName', 'scope', 'publication'], ['content', 'contentVersion'])
+  if (!exactKeys(payload, ['schema', 'starId', 'displayName', 'scope', 'publication'], ['content', 'contentVersion', 'provenance'])
     || payload.schema !== SUPPORTING_SCHEMA || payload.starId !== requestedStarId
     || payload.displayName !== SUPPORTING_STARS[requestedStarId] || payload.scope !== 'general'
     || !exactKeys(payload.publication, ['state', 'audience']) || payload.publication.audience !== 'public') return failed();
@@ -248,12 +251,14 @@ export function normalizeSupportingStarKnowledge(payload, requestedStarId) {
   if (['withheld', 'not_found', 'unsupported'].includes(state)) return { status: state };
   if (state !== 'released' || payload.contentVersion !== SUPPORTING_VERSION
     || !exactKeys(payload.content, ['sections', 'facts'])) return failed();
+  const provenance = normalizePublicProvenance(payload.provenance);
+  if (!provenance) return failed();
   const sections = normalizeSections(payload.content.sections);
   const facts = sections && normalizeSupportingFacts(payload.content.facts);
   if (!sections || !facts) return failed();
   return { status: 'available', record: Object.freeze({
     kind: 'supporting', starId: requestedStarId, displayName: payload.displayName, scope: 'general', publiclyReleased: true,
-    sections, ...facts, contentVersion: SUPPORTING_VERSION
+    sections, ...facts, contentVersion: SUPPORTING_VERSION, provenance
   }) };
 }
 

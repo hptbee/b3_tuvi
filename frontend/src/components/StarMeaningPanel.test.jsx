@@ -5,7 +5,7 @@ import StarMeaningPanel from './StarMeaningPanel';
 // Synthetic UI fixtures, not approved traditional knowledge or a publication grant.
 const star = { key: '1:tu_vi', starId: 'tu_vi', name: 'Tử Vi', list: 'major', category: 'chinh_tinh', element: 'Thổ', brightness: 'M', brightnessLabel: 'Miếu' };
 const palace = { id: 1, cungName: 'MỆNH', branchName: 'Tí', isMenh: true };
-const record = { starId: 'tu_vi', displayName: 'Tử Vi', publiclyReleased: true, scope: 'general', paragraphs: ['Đoạn thử nghiệm giao diện thứ nhất.', 'Đoạn thứ hai giữ nguyên cấu trúc.'] };
+const record = { starId: 'tu_vi', displayName: 'Tử Vi', publiclyReleased: true, provenance: { sourceAuthentication: 'authenticated' }, scope: 'general', paragraphs: ['Đoạn thử nghiệm giao diện thứ nhất.', 'Đoạn thứ hai giữ nguyên cấu trúc.'] };
 const show = (props = {}) => render(<StarMeaningPanel star={star} palace={palace} knowledge={{ status: 'withheld' }} {...props} />);
 
 it('shows mapped identity, structural facts and honest withheld content while focusing the heading', () => {

@@ -12,6 +12,8 @@
   @media (min-width: 768px) {
     .chart-inspector { width: min(360px, 42vw); }
     body:has(.chart-inspector) .tuvi-results-layout.has-chart { margin-right: min(390px, 45vw); }
+    .chart-inspector--star { left: 50%; top: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); max-height: min(80dvh, 720px); width: min(420px, calc(100vw - 2rem)); }
+    body:has(.chart-inspector--star) .tuvi-results-layout.has-chart { margin-right: 0; }
   }
   .chart-inspector .palace-details section { margin: 1rem 0; }
   .chart-inspector .detail-star-group ul { list-style: none; padding: 0; }

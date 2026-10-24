@@ -5,6 +5,7 @@ import StarMeaningPanel from './StarMeaningPanel';
 import StarMeaningDisclosure from './StarMeaningDisclosure';
 import TuViChart from './TuViChart';
 import { createStarKnowledgeClient, normalizeSupportingStarKnowledge } from '../tuvi/starKnowledge';
+import { UNVERIFIED_SOURCE_NOTE } from '../tuvi/publicProvenance';
 
 // Synthetic engineering fixtures: placeholder prose and labels only. They are
 // not research text, not traditional knowledge and not a release of any star.
@@ -17,7 +18,7 @@ const KEYS = ['overview', 'favourable', 'unfavourable', 'conditions', 'disputes'
 const envelope = (state = 'withheld', starId = 'kinh_duong', displayName = 'Kình Dương') => ({
   schema: SCHEMA, starId, displayName, scope: 'general', publication: { state, audience: 'public' } });
 const released = () => ({
-  ...envelope('released'), contentVersion: 'supporting-stars-v1',
+  ...envelope('released'), provenance: { sourceAuthentication: 'authenticated' }, contentVersion: 'supporting-stars-v1',
   content: {
     sections: KEYS.map((key, index) => ({ key, titleVi: TITLES[index], paragraphs: [`SYN_${key.toUpperCase()} đoạn giả lập.`] })),
     facts: {
@@ -36,6 +37,15 @@ const released = () => ({
 const record = () => normalizeSupportingStarKnowledge(released(), 'kinh_duong').record;
 const response = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 const show = (props = {}) => render(<StarMeaningPanel star={star} palace={palace} knowledge={{ status: 'withheld' }} {...props} />);
+
+it('shows unverified supporting provenance once and preserves favourable, adverse, conditional and disputed text', () => {
+  const body = { ...released(), provenance: { sourceAuthentication: 'unverified', noteVi: UNVERIFIED_SOURCE_NOTE } };
+  show({ knowledge: normalizeSupportingStarKnowledge(body, 'kinh_duong') });
+  expect(screen.getAllByText(UNVERIFIED_SOURCE_NOTE)).toHaveLength(1);
+  for (const section of body.content.sections) for (const paragraph of section.paragraphs) expect(screen.getByText(paragraph)).toBeVisible();
+  expect(screen.getByText('SYN_BAD_A (có điều kiện)')).toBeVisible();
+  expect(screen.getByText('SYN_BAD_B (các nguồn ghi khác nhau)')).toBeVisible();
+});
 
 beforeEach(() => {
   Object.defineProperties(HTMLDialogElement.prototype, {
@@ -86,7 +96,7 @@ it('renders markup-like normalized text as escaped text, never HTML', () => {
 });
 
 it.each([
-  ['a main-star record', () => ({ starId: 'kinh_duong', displayName: 'Kình Dương', scope: 'general', publiclyReleased: true, paragraphs: ['SYN_LEAK'] })],
+  ['a main-star record', () => ({ starId: 'kinh_duong', displayName: 'Kình Dương', scope: 'general', publiclyReleased: true, provenance: { sourceAuthentication: 'authenticated' }, paragraphs: ['SYN_LEAK'] })],
   ['another supporting star', () => ({ ...record(), starId: 'da_la', displayName: 'Đà La' })],
   ['an unreleased record', () => ({ ...record(), publiclyReleased: false })],
   ['a renamed section', () => ({ ...record(), sections: record().sections.map(section => ({ ...section, titleVi: 'SYN_LEAK' })) })],

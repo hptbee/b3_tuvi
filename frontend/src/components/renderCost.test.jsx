@@ -166,7 +166,7 @@ it('loads released knowledge inside the detail boundary without rerendering any 
   // Synthetic engineering fixture, never a real interpretation or release grant.
   await act(async () => finish(new Response(JSON.stringify({
     schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi',
-    scope: 'general', publication: { state: 'released', audience: 'public' },
+    scope: 'general', publication: { state: 'released', audience: 'public' }, provenance: { sourceAuthentication: 'authenticated' },
     content: { paragraphs: ['Đoạn kiểm thử ranh giới kết xuất.'] }
   }))));
   expect(await screen.findByText('Đoạn kiểm thử ranh giới kết xuất.')).toBeVisible();

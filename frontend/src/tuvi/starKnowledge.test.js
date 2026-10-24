@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createStarKnowledgeClient, mapPublicStarIdentity, normalizeStarKnowledge } from './starKnowledge';
+import { UNVERIFIED_SOURCE_NOTE } from './publicProvenance';
 
 // Synthetic transport/permission fixtures only, never traditional star content.
 const released = () => ({ schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi',
-  scope: 'general', publication: { state: 'released', audience: 'public' },
+  scope: 'general', publication: { state: 'released', audience: 'public' }, provenance: { sourceAuthentication: 'authenticated' },
   content: { paragraphs: ['Đoạn kiểm thử tổng quan thứ nhất.', 'Đoạn kiểm thử thứ hai.'] }, contentVersion: 'test-v1' });
 const response = (body, status = 200) => ({ ok: status >= 200 && status < 300, status, text: async () => JSON.stringify(body) });
 const client = fetcher => createStarKnowledgeClient({ fetcher, endpointForStar: id => `/fixture-public-star/${id}` });
@@ -27,12 +28,23 @@ describe('public identity', () => {
 });
 
 describe('proposed public contract', () => {
+  it.each([{ sourceAuthentication: 'authenticated' }, { sourceAuthentication: 'unverified', noteVi: UNVERIFIED_SOURCE_NOTE }])('preserves valid V2 provenance %j', provenance => {
+    const body = { ...released(), provenance };
+    const result = normalizeStarKnowledge(body, 'tu_vi');
+    expect(result.status).toBe('available');
+    expect(result.record.provenance).toEqual(provenance);
+    expect(result.record.paragraphs).toEqual(body.content.paragraphs);
+  });
+  it.each([undefined, null, {}, { sourceAuthentication: 'unverified' }, { sourceAuthentication: 'unverified', noteVi: 'Changed' },
+    { sourceAuthentication: 'authenticated', rights: 'PRIVATE' }])('rejects released provenance %j', provenance => {
+    expect(normalizeStarKnowledge({ ...released(), provenance }, 'tu_vi')).toEqual({ status: 'invalid_response' });
+  });
   it('normalizes explicit released general content and strips all private fields', () => {
     const body = { ...released(), claimIds: ['PRIVATE'], releasePermission: 'PRIVATE', sourceRef: 'PRIVATE',
       personalized: 'PRIVATE', semanticProfile: 'PRIVATE' };
     const result = normalizeStarKnowledge(body, 'tu_vi');
     expect(result).toEqual({ status: 'available', record: {
-      starId: 'tu_vi', displayName: 'Tử Vi', scope: 'general', publiclyReleased: true,
+      starId: 'tu_vi', displayName: 'Tử Vi', scope: 'general', publiclyReleased: true, provenance: { sourceAuthentication: 'authenticated' },
       paragraphs: body.content.paragraphs, contentVersion: 'test-v1' } });
     expect(JSON.stringify(result)).not.toContain('PRIVATE');
     expect(Object.isFrozen(result.record)).toBe(true);

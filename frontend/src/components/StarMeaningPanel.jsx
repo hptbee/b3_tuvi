@@ -4,6 +4,7 @@ import { formationMatchesSelection } from '../tuvi/formationModel';
 import { KNOWLEDGE_FLAG_TEXT, THEME_POLARITY_TEXT } from '../tuvi/vocabulary';
 import { STATUS_TEXT, POLARITY_ORDER, starKnowledgePresentation } from './starKnowledgePresentation';
 import './StarMeaningPanel.css';
+import PublicProvenanceNote from './PublicProvenanceNote';
 
 const disputedNote = <p className="star-meaning-note">{KNOWLEDGE_FLAG_TEXT.disputed[0].toUpperCase() + KNOWLEDGE_FLAG_TEXT.disputed.slice(1)}</p>;
 
@@ -52,13 +53,15 @@ function SupportingKnowledge({ id, record, star, progressive = false }) {
 
 
 /** Complete released prose only, shared by the legacy panel and the compact inspector's optional reading. */
-export function ReleasedStarKnowledge({ star, knowledge, progressive = false }) {
+export function ReleasedStarKnowledge({ star, knowledge, progressive = false, showProvenance = true }) {
   const id = useId();
   const { available, supporting } = starKnowledgePresentation(star, knowledge);
   if (!available) return null;
-  if (supporting) return <SupportingKnowledge id={id} record={knowledge.record} star={star} progressive={progressive} />;
+  if (supporting) return <>{showProvenance && <PublicProvenanceNote provenance={knowledge.record.provenance} />}
+    <SupportingKnowledge id={id} record={knowledge.record} star={star} progressive={progressive} /></>;
   const facts = (knowledge.record.facts || []).filter(fact => fact.key !== 'element' || !star.element);
   return <div className="star-meaning-prose">
+    {showProvenance && <PublicProvenanceNote provenance={knowledge.record.provenance} />}
     <p className="star-meaning-note">Kiến thức chung về sao theo truyền thống, không phải nhận định về người có lá số này.</p>
     {knowledge.record.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
     {star.element && knowledge.record.facts?.some(fact => fact.key === 'element' && fact.disputed) &&

@@ -14,7 +14,7 @@ function skipClosedSession() {
 }
 
 /** Nonmodal: the chart remains operable while this single inspector changes selection. */
-export default function ChartInspector({ title, selection, onClose, children }) {
+export default function ChartInspector({ title, selection, onClose, children, kind = 'palace' }) {
   const id = useId();
   const heading = useRef(null);
   const body = useRef(null);
@@ -66,7 +66,7 @@ export default function ChartInspector({ title, selection, onClose, children }) 
     window.addEventListener('keydown', escape);
     return () => window.removeEventListener('keydown', escape);
   }, []);
-  return createPortal(<section className="chart-inspector" role="dialog" aria-labelledby={id}>
+  return createPortal(<section className={`chart-inspector chart-inspector--${kind}`} role="dialog" aria-labelledby={id}>
     <header role="presentation" className="chart-inspector-header">
       <div><p>Khám phá lá số</p><h2 id={id} ref={heading} tabIndex={-1}>{title}</h2></div>
       <button type="button" aria-label="Đóng thông tin" onClick={onClose}>×</button>

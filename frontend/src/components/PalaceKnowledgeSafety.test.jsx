@@ -12,7 +12,7 @@ const star = { key: '1:tu_vi', starId: 'tu_vi', name: 'Tử Vi', list: 'major', 
 const palace = { id: 1, cungName: 'MỆNH', branchName: 'Tí', stars: [star], isMenh: true };
 const chart = { palaces: { 1: palace } };
 const released = () => ({ schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi',
-  scope: 'general', publication: { state: 'released', audience: 'public' }, content: { paragraphs }, contentVersion: 'synthetic-v9' });
+  scope: 'general', publication: { state: 'released', audience: 'public' }, provenance: { sourceAuthentication: 'authenticated' }, content: { paragraphs }, contentVersion: 'synthetic-v9' });
 const transport = body => vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, text: async () => JSON.stringify(body) })));
 afterEach(() => vi.unstubAllGlobals());
 

@@ -127,7 +127,7 @@ test('synthetic released detail preserves complete clauses and Escape collapses 
   const paragraphs = ['SYNTHETIC: Một đoạn thử nghiệm ngắn, có điều kiện cuối câu.', 'SYNTHETIC: Điều kiện và giới hạn phải còn nguyên.'];
   await page.route('**/api/stars/tu_vi', route => route.fulfill({ json: {
     schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi', scope: 'general',
-    publication: { state: 'released', audience: 'public' }, content: { paragraphs }
+    publication: { state: 'released', audience: 'public' }, provenance: { sourceAuthentication: 'authenticated' }, content: { paragraphs }
   } }));
   await page.goto(chartUrl);
   await (await search(page)).click();
@@ -181,7 +181,7 @@ test('direct chart selection retains chart context while a stale request is canc
   await page.route('**/api/stars/tu_vi', async route => {
     await gate;
     await route.fulfill({ json: { schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi', scope: 'general',
-      publication: { state: 'released', audience: 'public' }, content: { paragraphs: ['SYNTHETIC_STALE_PROSE'] } } }).catch(() => {});
+      publication: { state: 'released', audience: 'public' }, provenance: { sourceAuthentication: 'authenticated' }, content: { paragraphs: ['SYNTHETIC_STALE_PROSE'] } } }).catch(() => {});
   });
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto(chartUrl);

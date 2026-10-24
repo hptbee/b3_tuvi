@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { UNVERIFIED_SOURCE_NOTE } from './publicProvenance';
 import {
   SUPPORTING_STARS, createStarKnowledgeClient, mapPublicStarIdentity, mapStarKnowledgeIdentity,
   mapSupportingStarIdentity, normalizeStarKnowledge, normalizeSupportingStarKnowledge
@@ -30,12 +31,27 @@ const facts = () => ({
 });
 const withheld = (starId = 'kinh_duong') => ({ schema: SCHEMA, starId, displayName: COHORT[starId], scope: 'general',
   publication: { state: 'withheld', audience: 'public' } });
-const released = (starId = 'kinh_duong') => ({ ...withheld(starId), publication: { state: 'released', audience: 'public' },
+const released = (starId = 'kinh_duong') => ({ ...withheld(starId), publication: { state: 'released', audience: 'public' }, provenance: { sourceAuthentication: 'authenticated' },
   contentVersion: 'supporting-stars-v1', content: { sections: sections(), facts: facts() } });
 const response = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 const client = fetcher => createStarKnowledgeClient({ fetcher, endpointForStar: id => `/fixture-main/${id}`,
   endpointForSupportingStar: id => `/fixture-supporting/${id}` });
 const patched = mutate => { const body = structuredClone(released()); mutate(body); return body; };
+
+it.each([{ sourceAuthentication: 'authenticated' }, { sourceAuthentication: 'unverified', noteVi: UNVERIFIED_SOURCE_NOTE }])('accepts supporting V2 provenance without changing complete content %j', provenance => {
+  const body = { ...released(), provenance };
+  const result = normalizeSupportingStarKnowledge(body, 'kinh_duong');
+  expect(result.status).toBe('available');
+  expect(result.record.provenance).toEqual(provenance);
+  expect(result.record.sections).toEqual(body.content.sections);
+  expect(result.record.themes).toEqual(body.content.facts.themes);
+});
+it.each([undefined, null, {}, { sourceAuthentication: 'unverified' },
+  { sourceAuthentication: 'unverified', noteVi: 'Changed' },
+  { sourceAuthentication: 'authenticated', noteVi: UNVERIFIED_SOURCE_NOTE },
+  { sourceAuthentication: 'authenticated', reviewer: 'PRIVATE' }])('rejects released supporting provenance %j', provenance => {
+  expect(normalizeSupportingStarKnowledge({ ...released(), provenance }, 'kinh_duong')).toEqual({ status: 'invalid_response' });
+});
 
 describe('supporting star identity', () => {
   it('exports exactly the frozen pilot cohort with catalog display names', () => {
@@ -76,7 +92,7 @@ describe('supporting envelope normalization', () => {
     const { record } = result;
     expect(Object.isFrozen(record)).toBe(true);
     expect(record).toMatchObject({ kind: 'supporting', starId: 'kinh_duong', displayName: 'Kình Dương', scope: 'general',
-      publiclyReleased: true, contentVersion: 'supporting-stars-v1', aliases: ['Tên thử'],
+      publiclyReleased: true, provenance: { sourceAuthentication: 'authenticated' }, contentVersion: 'supporting-stars-v1', aliases: ['Tên thử'],
       classification: { value: 'sat_tinh', label: 'Sát tinh', groupVi: 'Nhóm thử', disputed: false } });
     expect(record.sections.map(item => item.titleVi)).toEqual(['Tổng quan', 'Ý nghĩa cát', 'Ý nghĩa hung', 'Điều kiện và tương tác', 'Khác biệt nguồn', 'Giới hạn']);
     expect(record.attributes).toEqual([
@@ -110,7 +126,7 @@ describe('supporting envelope normalization', () => {
   it('keeps main and supporting adapters from accepting each other’s envelope', () => {
     expect(normalizeStarKnowledge(released(), 'kinh_duong')).toEqual({ status: 'unsupported' });
     const main = { schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi', scope: 'general',
-      publication: { state: 'released', audience: 'public' }, content: { paragraphs: ['Đoạn giả lập.'] } };
+      publication: { state: 'released', audience: 'public' }, provenance: { sourceAuthentication: 'authenticated' }, content: { paragraphs: ['Đoạn giả lập.'] } };
     expect(normalizeStarKnowledge(main, 'tu_vi').status).toBe('available');
     expect(normalizeSupportingStarKnowledge({ ...released(), schema: main.schema }, 'kinh_duong')).toEqual({ status: 'invalid_response' });
   });

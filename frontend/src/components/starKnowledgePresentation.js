@@ -1,5 +1,6 @@
 import { mapStarKnowledgeIdentity } from '../tuvi/starKnowledge';
 import { SUPPORTING_SECTION_TITLES } from '../tuvi/vocabulary';
+import { normalizePublicProvenance } from '../tuvi/publicProvenance';
 
 export const STATUS_TEXT = Object.freeze({
   loading: 'Đang tải thông tin sao…',
@@ -18,6 +19,7 @@ const FACT_LABELS = Object.freeze({ element: 'Ngũ hành', dipper: 'Nam/Bắc đ
 // rejects empty/malformed records and a record belonging to a different star.
 export function readableRecord(record, star) {
   return record && record.publiclyReleased === true && record.scope === 'general'
+    && Boolean(normalizePublicProvenance(record.provenance))
     && typeof record.starId === 'string' && record.starId.length > 0
     && (star.starId ? record.starId === star.starId : record.displayName === star.name)
     && Array.isArray(record.paragraphs) && record.paragraphs.length > 0 && record.paragraphs.length <= 30
@@ -38,6 +40,7 @@ const text = (value, max) => typeof value === 'string' && value.trim().length > 
 export function readableSupportingRecord(record, identity) {
   return Boolean(record && identity?.set === 'supporting' && record.kind === 'supporting'
     && record.publiclyReleased === true && record.scope === 'general'
+    && Boolean(normalizePublicProvenance(record.provenance))
     && record.starId === identity.starId && record.displayName === identity.displayName
     && Array.isArray(record.sections) && record.sections.length >= 5 && record.sections.length <= 6
     && record.sections.every(section => section && SUPPORTING_SECTION_TITLES[section.key] === section.titleVi
