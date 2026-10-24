@@ -1,0 +1,163 @@
+{
+  "schema": "b3.star-release-ledger/1",
+  "libraryId": "supporting-stars-v1",
+  "policy": "Append-only human review decisions per record and gate. Only authorized human reviewers (authorized-reviewers.json) record decisions, each bound to the record contentDigest it reviewed; an AI agent never writes a decision. Identity fields are kept in sync with the packet by buildStarRelease.mjs --sync-ledger, which never touches decisions. See docs/tuvi/SUPPORTING_STAR_KNOWLEDGE_V1.md.",
+  "entries": [
+    {
+      "recordId": "supporting-stars-v1.loc_ton",
+      "starId": "loc_ton",
+      "contentDigest": "72b37fb7339d4da3cbfeda4c1753001063cf704cdd10919094b0a66be8c97361",
+      "sourceRevision": "16089c4f6ce147e61efaca5e6767aa9537c32574fa51d3410660f44d03889376",
+      "editorialVersion": "supporting-stars-v1.editorial.2",
+      "gates": {
+        "research_evidence": [],
+        "vietnamese_editorial": [],
+        "rights_clearance": [],
+        "owner_publication": []
+      }
+    },
+    {
+      "recordId": "supporting-stars-v1.kinh_duong",
+      "starId": "kinh_duong",
+      "contentDigest": "7a7a1974a5da9db5ed39427652f825e82346ea91d299e03c0909d93c30b79cd2",
+      "sourceRevision": "5a7c6d153d65cd9cbd33a311916443eae97f235b10eee3fef992da57d2e9db6a",
+      "editorialVersion": "supporting-stars-v1.editorial.2",
+      "gates": {
+        "research_evidence": [],
+        "vietnamese_editorial": [],
+        "rights_clearance": [],
+        "owner_publication": []
+      }
+    },
+    {
+      "recordId": "supporting-stars-v1.da_la",
+      "starId": "da_la",
+      "contentDigest": "abaeecd28b3dc67ad9a6d4799a6ab5dc9a751a9aae34ac66c3d6bfb780cc655b",
+      "sourceRevision": "b564f43b4866ef39d4c7beaa59c20c8bb1cd023d5ab4277ddc3ae88776ac8532",
+      "editorialVersion": "supporting-stars-v1.editorial.2",
+      "gates": {
+        "research_evidence": [],
+        "vietnamese_editorial": [],
+        "rights_clearance": [],
+        "owner_publication": []
+      }
+    },
+    {
+      "recordId": "supporting-stars-v1.hoa_tinh",
+      "starId": "hoa_tinh",
+      "contentDigest": "59da670ffa31503bf457b610f59ff47d1241c15df01090d828356818e040b86b",
+      "sourceRevision": "f323d9d89189ebe585e627e980ce5770377d1501ac61ba9a8b2110d6f87ff77e",
+      "editorialVersion": "supporting-stars-v1.editorial.2",
+      "gates": {
+        "research_evidence": [],
+        "vietnamese_editorial": [],
+        "rights_clearance": [],
+        "owner_publication": []
+      }
+    },
+    {
+      "recordId": "supporting-stars-v1.linh_tinh",
+      "starId": "linh_tinh",
+      "contentDigest": "c43449aaea7c53bd6b7c6060dec88e089baec710d38b6d6d142f0d3f051b5d04",
+      "sourceRevision": "af6bd8e9192e124aaa15896dc0434df2888487fa04ebfc3f8121076a35a89989",
+      "editorialVersion": "supporting-stars-v1.editorial.2",
+      "gates": {
+        "research_evidence": [],
+        "vietnamese_editorial": [],
+        "rights_clearance": [],
+        "owner_publication": []
+      }
+    },
+    {
+      "recordId": "supporting-stars-v1.dia_khong",
+      "starId": "dia_khong",
+      "contentDigest": "b4077f8174a44b9e36460c2b7e8b44aed13949d9ccbfd416c87a7a48831497fa",
+      "sourceRevision": "d78d4bf36f05d6852f7f92c268ab392a5da5cbd696cd603e06adb081bd611760",
+      "editorialVersion": "supporting-stars-v1.editorial.2",
+      "gates": {
+        "research_evidence": [],
+        "vietnamese_editorial": [],
+        "rights_clearance": [],
+        "owner_publication": []
+      }
+    },
+    {
+      "recordId": "supporting-stars-v1.dia_kiep",
+      "starId": "dia_kiep",
+      "contentDigest": "e0685b378f2b55b6923c4a340ee45be4f813dc69e59ec061d44aad73cf62c136",
+      "sourceRevision": "61d8fdfc62d6062a2a1b61ec18f3a0b2924dd877d2abacc481a224be30a71afa",
+      "editorialVersion": "supporting-stars-v1.editorial.2",
+      "gates": {
+        "research_evidence": [],
+        "vietnamese_editorial": [],
+        "rights_clearance": [],
+        "owner_publication": []
+      }
+    },
+    {
+      "recordId": "supporting-stars-v1.van_xuong",
+      "starId": "van_xuong",
+      "contentDigest": "3373bf190a4ef073fd17becb41ec1dd491e7ca3e54172cc09182ee7adf8910b3",
+      "sourceRevision": "eafa0040a6a6d0e2cd1d10f2615159645dd5948b0799a6b034b3078d50a4ed5d",
+      "editorialVersion": "supporting-stars-v1.editorial.2",
+      "gates": {
+        "research_evidence": [],
+        "vietnamese_editorial": [],
+        "rights_clearance": [],
+        "owner_publication": []
+      }
+    },
+    {
+      "recordId": "supporting-stars-v1.van_khuc",
+      "starId": "van_khuc",
+      "contentDigest": "bc69d9fa93e58425856e7fa46571b53ca8b536e1224e83d431021fd79b1a8263",
+      "sourceRevision": "86ec7d8b1960ea648357d31bee3a354135085120a03f6390a969c49d26e47992",
+      "editorialVersion": "supporting-stars-v1.editorial.2",
+      "gates": {
+        "research_evidence": [],
+        "vietnamese_editorial": [],
+        "rights_clearance": [],
+        "owner_publication": []
+      }
+    },
+    {
+      "recordId": "supporting-stars-v1.thien_ma",
+      "starId": "thien_ma",
+      "contentDigest": "92486ac0e6b168dec2502b224feae0664e5293076aca4fa1121aaa66a9a7d7b3",
+      "sourceRevision": "074969f3df184729946457fffc5a358a444300203197d8aefb5ca9c4cc9e3b2d",
+      "editorialVersion": "supporting-stars-v1.editorial.2",
+      "gates": {
+        "research_evidence": [],
+        "vietnamese_editorial": [],
+        "rights_clearance": [],
+        "owner_publication": []
+      }
+    },
+    {
+      "recordId": "supporting-stars-v1.ta_phu",
+      "starId": "ta_phu",
+      "contentDigest": "60ee5b1f000f174e5942646d1d181f373487022da8098f24721d3d1e1596ca23",
+      "sourceRevision": "4986dfffa1917d7510c7478ba8ebae1a8872e4284e83ba7af49a96ce31de2a48",
+      "editorialVersion": "supporting-stars-v1.editorial.2",
+      "gates": {
+        "research_evidence": [],
+        "vietnamese_editorial": [],
+        "rights_clearance": [],
+        "owner_publication": []
+      }
+    },
+    {
+      "recordId": "supporting-stars-v1.huu_bat",
+      "starId": "huu_bat",
+      "contentDigest": "85aa1fac4124a5d51b96b5d873ef6efd87988d24902641ee89406f2271f5f63d",
+      "sourceRevision": "d0c3b18b84902b94ecb94a7b86863783a0923e7b059ba97761a8b84156dfcd2c",
+      "editorialVersion": "supporting-stars-v1.editorial.2",
+      "gates": {
+        "research_evidence": [],
+        "vietnamese_editorial": [],
+        "rights_clearance": [],
+        "owner_publication": []
+      }
+    }
+  ]
+}

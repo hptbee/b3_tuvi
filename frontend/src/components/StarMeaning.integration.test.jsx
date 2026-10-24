@@ -1,3 +1,4 @@
+import { openStarFilters, openViewOptions } from '../test/uxControls';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, afterEach, it, expect, vi } from 'vitest';
@@ -59,7 +60,7 @@ it('opens from a chart star while preserving selected star, formation and indepe
 it('uses existing search and consumes Escape locally before closing palace details', async () => {
   const user = userEvent.setup();
   render(<TuViChart tuviInfo={info} />);
-  await user.click(screen.getByText('Tìm sao trên lá số', { selector: 'summary' }));
+  await user.click(screen.getByText('Tìm sao', { selector: 'summary' }));
   await user.type(await screen.findByRole('searchbox', { name: 'Tìm tên sao' }), 'tu vi');
   const result = screen.getByRole('button', { name: 'Xem sao Tử Vi tại cung MỆNH' });
   await user.click(result);
@@ -77,6 +78,7 @@ it('uses existing search and consumes Escape locally before closing palace detai
 it('opens inline in continuous reading without a second dialog and closes stale content on another selection', async () => {
   const user = userEvent.setup();
   const view = render(<TuViChart tuviInfo={info} />);
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc liên tục' }));
   const reading = screen.getByRole('region', { name: 'Đọc cấu trúc lá số' });
   await user.click(within(reading).getByRole('button', { name: 'Tử Vi', exact: true }));
@@ -153,7 +155,8 @@ it('opens knowledge directly from the chart-scoped directory without clearing fo
     formation: { id: 'fixture', name: 'Cấu trúc thử', palaceIds: [1] },
     timeFocus: { id: 'dai_han_modern', palaceId: 7, label: 'Đại hạn', detail: 'mẫu' } };
   const view = render(<TuViChart {...props} />);
-  await user.click(screen.getByText('Tìm sao trên lá số', { selector: 'summary' }));
+  await user.click(screen.getByText('Tìm sao', { selector: 'summary' }));
+  await openStarFilters(user);
   await user.click(screen.getByRole('button', { name: 'Danh mục chính tinh' }));
   expect(view.container.querySelector('.palace-box.is-selected')).toBeNull();
   const source = screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi tại cung MỆNH', exact: true });
@@ -177,8 +180,10 @@ it('opens knowledge directly from the chart-scoped directory without clearing fo
 it('uses the same direct knowledge action inline and discards it when changing charts', async () => {
   const user = userEvent.setup();
   const view = render(<TuViChart tuviInfo={info} />);
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc liên tục' }));
-  await user.click(screen.getByText('Tìm sao trên lá số', { selector: 'summary' }));
+  await user.click(screen.getByText('Tìm sao', { selector: 'summary' }));
+  await openStarFilters(user);
   await user.click(screen.getByRole('button', { name: 'Danh mục chính tinh' }));
   await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi tại cung MỆNH', exact: true }));
   const reading = screen.getByRole('region', { name: 'Đọc cấu trúc lá số' });

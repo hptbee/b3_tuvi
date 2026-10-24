@@ -1,8 +1,9 @@
 /**
- * Star Knowledge V2 — per-record release gates (pure: takes file TEXTS, reads nothing, writes nothing).
+ * Star Knowledge release gates (pure: takes file TEXTS, reads nothing, writes nothing), shared by every library profile:
+ * Star Knowledge V2 (main stars) and Supporting Star Knowledge V1 (createReleaseEvaluator).
  *
  * A record is eligible for public release only when, for each of the four gates, the LATEST decision in the
- * review ledger (docs/knowledge/releases/star-library-v2/review-ledger.json):
+ * library's review ledger (docs/knowledge/releases/<libraryId>/review-ledger.json):
  *   - is `approved`;
  *   - was made by a reviewer listed in docs/knowledge/releases/authorized-reviewers.json with `kind: human`,
  *     holding the gate's role (`product_owner` for owner_publication), authorized no later than the decision;
@@ -16,8 +17,14 @@
  * reviewed pull request (CODEOWNERS plus the owner's branch ruleset) and on the base-anchored append-only check
  * scripts/release/check-star-ledger.mjs. Passing tests, AI review or assembly never grant anything; an AI agent never
  * writes a decision. Any text change changes the digest and voids every earlier approval.
+ *
+ * Library profiles: the same gates, reasons, reviewer file, separation of duties and bootstrap rule serve every star
+ * library. createReleaseEvaluator(profile) binds the packet schema, libraryId, star ids and the public-content
+ * derivation of one library; evaluateStarRelease and readLedger are the Star Knowledge V2 profile, unchanged.
+ * Supporting Star Knowledge V1 (docs/tuvi/SUPPORTING_STAR_KNOWLEDGE_V1.md) is supportingStarEvaluator.
  */
 import { STAR_IDS, STAR_LIBRARY_V2_ID, STAR_LIBRARY_V2_SCHEMA, buildPublicContent, canonicalJson, contentDigestOf, publicContentProblems } from './starContent.js';
+import { SUPPORTING_STAR_PROFILE } from './supportingStarContent.js';
 
 export const AUTHORIZED_REVIEWERS_SCHEMA = 'b3.authorized-reviewers/1';
 export const RELEASE_LEDGER_SCHEMA = 'b3.star-release-ledger/1';
@@ -157,51 +164,7 @@ function readReviewers(source, now) {
     return { value: map };
 }
 
-/** Ledger entries keyed by starId, or { reason }. Exported for buildStarRelease --sync-ledger, which refuses on any reason. */
-export function readLedger(source) {
-    const parsed = parseFile(source, REASONS.LEDGER_MISSING, REASONS.LEDGER_MALFORMED);
-    if (parsed.reason) return parsed;
-    const file = parsed.value;
-    if (!keysWithin(file, ['schema', 'libraryId', 'policy', 'entries']) || file.schema !== RELEASE_LEDGER_SCHEMA
-        || file.libraryId !== STAR_LIBRARY_V2_ID || !Array.isArray(file.entries)) return { reason: REASONS.LEDGER_MALFORMED };
-    const map = new Map();
-    for (const e of file.entries) {
-        const ok = exactKeys(e, ENTRY_KEYS) && STAR_IDS.includes(e.starId) && e.recordId === `${STAR_LIBRARY_V2_ID}.${e.starId}`
-            && typeof e.contentDigest === 'string' && typeof e.sourceRevision === 'string' && typeof e.editorialVersion === 'string'
-            && exactKeys(e.gates, GATES) && GATES.every((gate) => Array.isArray(e.gates[gate]));
-        if (!ok) return { reason: REASONS.LEDGER_MALFORMED };
-        if (map.has(e.starId)) return { reason: REASONS.LEDGER_DUPLICATE_ENTRY, starId: e.starId };
-        map.set(e.starId, e);
-    }
-    return { value: map };
-}
-
-function readPacket(source) {
-    const parsed = parseFile(source, REASONS.PACKET_MISSING, REASONS.PACKET_MALFORMED);
-    if (parsed.reason) return parsed;
-    const lib = parsed.value;
-    if (!isObject(lib) || lib.schema !== STAR_LIBRARY_V2_SCHEMA || lib.libraryId !== STAR_LIBRARY_V2_ID || !Array.isArray(lib.records)) return { reason: REASONS.PACKET_MALFORMED };
-    const ids = lib.records.map((r) => r?.starId);
-    if (new Set(ids).size !== ids.length) return { reason: REASONS.PACKET_MALFORMED };
-    return { value: new Map(lib.records.map((r) => [r.starId, r])) };
-}
-
 const isDigest = (value) => typeof value === 'string' && DIGEST.test(value);
-
-/** Reason code for the record itself (identity, digest binding), or null. */
-function recordProblem(record) {
-    if (!record) return REASONS.RECORD_MISSING;
-    if (record.recordId !== `${STAR_LIBRARY_V2_ID}.${record.starId}` || !isDigest(record.contentDigest) || !isDigest(record.sourceRevision)
-        || typeof record.editorialVersion !== 'string' || !VERSION.test(record.editorialVersion) || !isObject(record.publicContent)) return REASONS.RECORD_MALFORMED;
-    try {
-        if (publicContentProblems(record.publicContent).length) return REASONS.RECORD_MALFORMED;
-        if (contentDigestOf(record.publicContent) !== record.contentDigest) return REASONS.CONTENT_DIGEST_INVALID;
-        if (canonicalJson(buildPublicContent(record)) !== canonicalJson(record.publicContent)) return REASONS.CONTENT_DIGEST_INVALID;
-    } catch {
-        return REASONS.RECORD_MALFORMED;
-    }
-    return null;
-}
 
 /** Shape reason for one decision, or null. */
 function decisionProblem(d, now) {
@@ -237,42 +200,130 @@ export function evaluateGate(gate, decisions, contentDigest, reviewers, { now } 
 }
 
 /**
+ * Release evaluator for one star library. `profile` = { libraryId, packetSchema, starIds, buildPublicContent,
+ * publicContentProblems }: the packet must carry that schema and libraryId, records are `${libraryId}.${starId}`,
+ * ledger entries are limited to `starIds` (evaluated in that order), and a record's publicContent must pass
+ * `publicContentProblems`, equal `buildPublicContent(record)` and hash to its contentDigest. Everything else (reviewer
+ * file, gates, reasons, separation of duties, bootstrap rule, timestamps) is shared by every library.
+ * @returns {{ libraryId: string, starIds: readonly string[], readLedger: Function, evaluate: Function }}
+ */
+export function createReleaseEvaluator(profile) {
+    const ok = isObject(profile) && typeof profile.libraryId === 'string' && VERSION.test(profile.libraryId) && typeof profile.packetSchema === 'string'
+        && Array.isArray(profile.starIds) && profile.starIds.length > 0 && profile.starIds.every((id) => typeof id === 'string' && /^[a-z_]{1,32}$/.test(id))
+        && new Set(profile.starIds).size === profile.starIds.length
+        && typeof profile.buildPublicContent === 'function' && typeof profile.publicContentProblems === 'function';
+    if (!ok) throw new TypeError('createReleaseEvaluator: invalid library profile');
+    const { libraryId, packetSchema, buildPublicContent: build, publicContentProblems: problems } = profile;
+    const starIds = Object.freeze([...profile.starIds]);
+
+    /** Ledger entries keyed by starId, or { reason }. Used by buildStarRelease --sync-ledger, which refuses on any reason. */
+    function readLedger(source) {
+        const parsed = parseFile(source, REASONS.LEDGER_MISSING, REASONS.LEDGER_MALFORMED);
+        if (parsed.reason) return parsed;
+        const file = parsed.value;
+        if (!keysWithin(file, ['schema', 'libraryId', 'policy', 'entries']) || file.schema !== RELEASE_LEDGER_SCHEMA
+            || file.libraryId !== libraryId || !Array.isArray(file.entries)) return { reason: REASONS.LEDGER_MALFORMED };
+        const map = new Map();
+        for (const e of file.entries) {
+            const valid = exactKeys(e, ENTRY_KEYS) && starIds.includes(e.starId) && e.recordId === `${libraryId}.${e.starId}`
+                && typeof e.contentDigest === 'string' && typeof e.sourceRevision === 'string' && typeof e.editorialVersion === 'string'
+                && exactKeys(e.gates, GATES) && GATES.every((gate) => Array.isArray(e.gates[gate]));
+            if (!valid) return { reason: REASONS.LEDGER_MALFORMED };
+            if (map.has(e.starId)) return { reason: REASONS.LEDGER_DUPLICATE_ENTRY, starId: e.starId };
+            map.set(e.starId, e);
+        }
+        return { value: map };
+    }
+
+    function readPacket(source) {
+        const parsed = parseFile(source, REASONS.PACKET_MISSING, REASONS.PACKET_MALFORMED);
+        if (parsed.reason) return parsed;
+        const lib = parsed.value;
+        if (!isObject(lib) || lib.schema !== packetSchema || lib.libraryId !== libraryId || !Array.isArray(lib.records)) return { reason: REASONS.PACKET_MALFORMED };
+        const ids = lib.records.map((r) => r?.starId);
+        if (new Set(ids).size !== ids.length) return { reason: REASONS.PACKET_MALFORMED };
+        return { value: new Map(lib.records.map((r) => [r.starId, r])) };
+    }
+
+    /** Reason code for the record itself (identity, digest binding), or null. */
+    function recordProblem(record) {
+        if (!record) return REASONS.RECORD_MISSING;
+        if (record.recordId !== `${libraryId}.${record.starId}` || !isDigest(record.contentDigest) || !isDigest(record.sourceRevision)
+            || typeof record.editorialVersion !== 'string' || !VERSION.test(record.editorialVersion) || !isObject(record.publicContent)) return REASONS.RECORD_MALFORMED;
+        try {
+            if (problems(record.publicContent).length) return REASONS.RECORD_MALFORMED;
+            if (contentDigestOf(record.publicContent) !== record.contentDigest) return REASONS.CONTENT_DIGEST_INVALID;
+            if (canonicalJson(build(record)) !== canonicalJson(record.publicContent)) return REASONS.CONTENT_DIGEST_INVALID;
+        } catch {
+            return REASONS.RECORD_MALFORMED;
+        }
+        return null;
+    }
+
+    /**
+     * @param {{ packet: string|null, ledger: string|null, reviewers: string|null, now?: number }} texts raw file contents
+     *   (null = missing); `now` (epoch ms, the build time) rejects reviewers and decisions dated later.
+     * @returns {{ fileReasons: string[], records: Array<{ starId, eligible, reasons, gates, contentDigest }>, eligibleStarIds: string[] }}
+     */
+    function evaluate({ packet = null, ledger = null, reviewers = null, now } = {}) {
+        const lib = readPacket(packet);
+        const led = readLedger(ledger);
+        const rev = readReviewers(reviewers, now);
+        const fileReasons = [lib.reason, led.reason, rev.reason].filter(Boolean);
+        const records = starIds.map((starId) => {
+            if (fileReasons.length) {
+                return { starId, eligible: false, contentDigest: null, reasons: [...fileReasons], gates: Object.fromEntries(GATES.map((gate) => [gate, { passed: false, reason: fileReasons[0] }])) };
+            }
+            const record = lib.value.get(starId);
+            const reasons = [];
+            const problem = recordProblem(record);
+            if (problem) reasons.push(problem);
+            const entry = led.value.get(starId);
+            if (!entry) reasons.push(REASONS.LEDGER_ENTRY_MISSING);
+            else if (!problem && (entry.contentDigest !== record.contentDigest || entry.sourceRevision !== record.sourceRevision || entry.editorialVersion !== record.editorialVersion)) {
+                reasons.push(REASONS.LEDGER_ENTRY_STALE);
+            }
+            const digest = problem ? null : record.contentDigest;
+            const results = Object.fromEntries(GATES.map((gate) => [gate, entry && digest
+                ? evaluateGate(gate, entry.gates[gate], digest, rev.value, { now })
+                : { passed: false, reason: reasons[0], reviewer: null }]));
+            for (const gate of GATES) if (!results[gate].passed) reasons.push(`${gate}:${results[gate].reason}`);
+            // Separation of duties: the publishing owner is not one of the people who approved the content.
+            if (GATES.every((gate) => results[gate].passed)) {
+                const owner = results.owner_publication.reviewer;
+                const others = GATES.filter((gate) => gate !== 'owner_publication').map((gate) => results[gate].reviewer);
+                if (others.some((r) => r.reviewerId === owner.reviewerId || r.githubLogin.toLowerCase() === owner.githubLogin.toLowerCase())) reasons.push(REASONS.SEPARATION_OF_DUTIES);
+            }
+            const gates = Object.fromEntries(GATES.map((gate) => [gate, { passed: results[gate].passed, reason: results[gate].reason }]));
+            const unique = [...new Set(reasons)];
+            return { starId, eligible: unique.length === 0, contentDigest: digest, reasons: unique, gates };
+        });
+        return { fileReasons, records, eligibleStarIds: records.filter((r) => r.eligible).map((r) => r.starId) };
+    }
+
+    return Object.freeze({ libraryId, starIds, readLedger, evaluate });
+}
+
+/** Star Knowledge V2 profile (the default library). */
+export const STAR_LIBRARY_V2_PROFILE = Object.freeze({
+    libraryId: STAR_LIBRARY_V2_ID, packetSchema: STAR_LIBRARY_V2_SCHEMA, starIds: STAR_IDS, buildPublicContent, publicContentProblems
+});
+export const starLibraryV2Evaluator = createReleaseEvaluator(STAR_LIBRARY_V2_PROFILE);
+// Supporting Star Knowledge V1: same gates, reviewers file and rules; its own packet, ledger and content shape.
+export const supportingStarEvaluator = createReleaseEvaluator(SUPPORTING_STAR_PROFILE);
+
+/** Star Knowledge V2 ledger entries keyed by starId, or { reason } (buildStarRelease --sync-ledger refuses on any reason). */
+export function readLedger(source) {
+    return starLibraryV2Evaluator.readLedger(source);
+}
+
+/**
+ * Star Knowledge V2 evaluation (unchanged behaviour; the V2 profile of createReleaseEvaluator).
  * @param {{ packet: string|null, ledger: string|null, reviewers: string|null, now?: number }} texts raw file contents
  *   (null = missing); `now` (epoch ms, the build time) rejects reviewers and decisions dated later.
  * @returns {{ fileReasons: string[], records: Array<{ starId, eligible, reasons, gates, contentDigest }>, eligibleStarIds: string[] }}
  */
-export function evaluateStarRelease({ packet = null, ledger = null, reviewers = null, now } = {}) {
-    const lib = readPacket(packet);
-    const led = readLedger(ledger);
-    const rev = readReviewers(reviewers, now);
-    const fileReasons = [lib.reason, led.reason, rev.reason].filter(Boolean);
-    const records = STAR_IDS.map((starId) => {
-        if (fileReasons.length) {
-            return { starId, eligible: false, contentDigest: null, reasons: [...fileReasons], gates: Object.fromEntries(GATES.map((gate) => [gate, { passed: false, reason: fileReasons[0] }])) };
-        }
-        const record = lib.value.get(starId);
-        const reasons = [];
-        const problem = recordProblem(record);
-        if (problem) reasons.push(problem);
-        const entry = led.value.get(starId);
-        if (!entry) reasons.push(REASONS.LEDGER_ENTRY_MISSING);
-        else if (!problem && (entry.contentDigest !== record.contentDigest || entry.sourceRevision !== record.sourceRevision || entry.editorialVersion !== record.editorialVersion)) {
-            reasons.push(REASONS.LEDGER_ENTRY_STALE);
-        }
-        const digest = problem ? null : record.contentDigest;
-        const results = Object.fromEntries(GATES.map((gate) => [gate, entry && digest
-            ? evaluateGate(gate, entry.gates[gate], digest, rev.value, { now })
-            : { passed: false, reason: reasons[0], reviewer: null }]));
-        for (const gate of GATES) if (!results[gate].passed) reasons.push(`${gate}:${results[gate].reason}`);
-        // Separation of duties: the publishing owner is not one of the people who approved the content.
-        if (GATES.every((gate) => results[gate].passed)) {
-            const owner = results.owner_publication.reviewer;
-            const others = GATES.filter((gate) => gate !== 'owner_publication').map((gate) => results[gate].reviewer);
-            if (others.some((r) => r.reviewerId === owner.reviewerId || r.githubLogin.toLowerCase() === owner.githubLogin.toLowerCase())) reasons.push(REASONS.SEPARATION_OF_DUTIES);
-        }
-        const gates = Object.fromEntries(GATES.map((gate) => [gate, { passed: results[gate].passed, reason: results[gate].reason }]));
-        const unique = [...new Set(reasons)];
-        return { starId, eligible: unique.length === 0, contentDigest: digest, reasons: unique, gates };
-    });
-    return { fileReasons, records, eligibleStarIds: records.filter((r) => r.eligible).map((r) => r.starId) };
+export function evaluateStarRelease(texts = {}) {
+    return starLibraryV2Evaluator.evaluate(texts);
 }
+

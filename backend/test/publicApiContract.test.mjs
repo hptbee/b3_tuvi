@@ -881,6 +881,43 @@ test('GET /api/stars and /api/stars/:starId: per-star envelopes, STAR_NOT_FOUND,
     assertCoded((await post('/api/stars/tu_vi', {})).json, 'NOT_FOUND', 'POST /api/stars/:starId');
 });
 
+// ---------------------------------------------------------------- /api/supporting-stars (section 13; full matrix in supportingStarRoutes.integration.test.mjs)
+
+test('GET /api/supporting-stars and /:starId: per-star envelopes, STAR_NOT_FOUND, no private metadata', async () => {
+    const index = await get('/api/supporting-stars');
+    assert.equal(index.status, 200);
+    assertNoStoreJson(index, 'supporting stars index');
+    sameKeys(index.json, ['schema', 'stars'], 'supporting stars index');
+    assert.equal(index.json.schema, 'b3.public-supporting-star-index/1');
+    assert.deepEqual(index.json.stars.map((e) => e.starId), ['loc_ton', 'kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'van_xuong', 'van_khuc', 'thien_ma', 'ta_phu', 'huu_bat']);
+    for (const entry of index.json.stars) {
+        const released = entry.publication.state === 'released';
+        sameKeys(entry, ['schema', 'starId', 'displayName', 'scope', 'publication', ...(released ? ['content', 'contentVersion'] : [])], `supporting star ${entry.starId}`);
+        assert.equal(entry.schema, 'b3.public-supporting-star-knowledge/1');
+        assert.equal(entry.scope, 'general');
+        sameKeys(entry.publication, ['state', 'audience'], 'publication');
+        assert(['withheld', 'released'].includes(entry.publication.state));
+        assert.equal(entry.publication.audience, 'public');
+        if (released) {
+            sameKeys(entry.content, ['sections', 'facts'], 'content');
+            sameKeys(entry.content.facts, ['classification', 'aliases', 'attributes', 'themes'], 'facts');
+            assert.equal(entry.contentVersion, 'supporting-stars-v1');
+        }
+        const one = await get(`/api/supporting-stars/${entry.starId}`);
+        assert.equal(one.status, 200);
+        assertNoStoreJson(one, entry.starId);
+        assert.deepEqual(one.json, entry);
+    }
+    assertNoPrivateMetadata(index.json, 'supporting stars index');
+    for (const route of ['/api/supporting-stars/tu_vi', '/api/supporting-stars/LOC_TON', `/api/supporting-stars/${'x'.repeat(200)}`, '/api/supporting-stars/loc_ton/extra', '/api/stars/loc_ton']) {
+        const missing = await get(route);
+        assert.equal(missing.status, 404, route);
+        assertNoStoreJson(missing, route);
+        assertCoded(missing.json, 'STAR_NOT_FOUND', route);
+    }
+    assertCoded((await post('/api/supporting-stars/loc_ton', {})).json, 'NOT_FOUND', 'POST /api/supporting-stars/:starId');
+});
+
 // ---------------------------------------------------------------- numerology (own contract; shape smoke only)
 
 test('Numerology routes keep their own envelope and share no-store', async () => {

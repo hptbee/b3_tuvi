@@ -297,3 +297,7 @@ Tử Vi và Thần Số Học là các hệ thống diễn giải mang tính tha
 | [Remaining Coverage Gaps](docs/engineering/quality/REMAINING_COVERAGE_GAPS.md) | Gaps của báo cáo Sprint 8; cần đối chiếu với tests mới |
 
 Roadmap giữ backlog A–Z và snapshot triển khai thực tế. MVP thử nghiệm đã có profile/spec và fixture tính tay độc lập; nguồn bên ngoài, nội dung diễn giải, V1 nâng cao và release gates còn riêng biệt, chưa được đánh dấu hoàn thành.
+
+## Local human review tooling
+
+The [Star Knowledge review workbench](scripts/review/README.md) generates ignored, internal-only Markdown review packets. It is read-only: it never records approvals, changes release eligibility or serves draft content publicly.

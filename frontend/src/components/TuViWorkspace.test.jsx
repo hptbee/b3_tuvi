@@ -1,3 +1,5 @@
+import { openAdvancedTools } from '../test/uxControls';
+import { openViewOptions } from '../test/uxControls';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach } from 'vitest';
@@ -40,6 +42,7 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 it('highlights a formation chosen in the panel on the chart and clears it from either side', async () => {
   const user = userEvent.setup();
   const { container } = render(<TuViWorkspace chartData={chartData} userInfo={userInfo} />);
+  await openAdvancedTools(user);
   const toggle = await screen.findByRole('button', { name: 'Xem trên lá số: Thiên Ất Củng Mệnh' });
   await user.click(toggle);
   expect(toggle).toHaveAttribute('aria-pressed', 'true');
@@ -54,8 +57,10 @@ it('highlights a formation chosen in the panel on the chart and clears it from e
 it('feeds analysis relations and matched formations into the palace details', async () => {
   const user = userEvent.setup();
   render(<TuViWorkspace chartData={chartData} userInfo={userInfo} />);
+  await openAdvancedTools(user);
   await screen.findByRole('button', { name: 'Xem trên lá số: Thiên Ất Củng Mệnh' });
-  await screen.findByRole('button', { name: /^Mệnh:/ });
+  await openAdvancedTools(user);
+  await screen.findByRole('heading', { name: 'Vị trí sao theo chi năm xem' });
   await user.click(screen.getByRole('button', { name: /^MỆNH/ }));
   const dialog = screen.getByRole('dialog', { name: 'Cung MỆNH' });
   expect(within(dialog).getByText('Xung chiếu').nextSibling).toHaveTextContent('CUNG 8 (Chi 8)');
@@ -66,6 +71,7 @@ it('feeds analysis relations and matched formations into the palace details', as
 it('joins selected-star formations, independent filters and anchor navigation through the same chart selection', async () => {
   const user = userEvent.setup();
   const { container } = render(<TuViWorkspace chartData={chartData} userInfo={userInfo} />);
+  await openAdvancedTools(user);
   await screen.findByRole('button', { name: 'Xem trên lá số: Thiên Ất Củng Mệnh' });
   await user.click(container.querySelector('[data-position="2"] .minor-star'));
   const dialog = screen.getByRole('dialog');
@@ -108,7 +114,8 @@ it('joins only an applied server placement to the chart, clears stale draft focu
   }));
   const user = userEvent.setup();
   const { container } = render(<TuViWorkspace chartData={chartData} userInfo={userInfo} />);
-  await screen.findByRole('button', { name: /^Mệnh:/ });
+  await openAdvancedTools(user);
+  await screen.findByRole('heading', { name: 'Vị trí sao theo chi năm xem' });
   await user.selectOptions(screen.getByLabelText('Hồ sơ Tiểu hạn'), 'iztro-pinned-age1-sex-triad');
   await user.type(screen.getByLabelText('Tuổi mụ nhập trực tiếp'), '1');
   expect(container.querySelector('.is-time-focused')).toBeNull();
@@ -122,6 +129,7 @@ it('joins only an applied server placement to the chart, clears stale draft focu
   expect(container.querySelector('.is-time-focused')).toBeNull();
   expect(document.getElementById('modern-minor-heading')).toHaveFocus();
   await user.click(show);
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
   await user.click(screen.getByRole('button', { name: 'Cung tiếp theo' }));
   expect(container.querySelector('.is-time-focused')).toBeNull();

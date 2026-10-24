@@ -2,7 +2,7 @@ import React from 'react';
 import { CATEGORY_LABELS, listLabel, palaceTitle } from '../tuvi/chartModel';
 import { STATE_TEXT } from '../tuvi/vocabulary';
 import { formationMatchesSelection } from '../tuvi/formationModel';
-import { mapPublicStarIdentity } from '../tuvi/starKnowledge';
+import { mapStarKnowledgeIdentity } from '../tuvi/starKnowledge';
 import StarMeaningDisclosure from './StarMeaningDisclosure';
 import './Explorer.css';
 
@@ -63,6 +63,7 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
 
     return (
         <div className="palace-details">
+            <details className="palace-extra-details"><summary>Thông tin cung</summary>
             <dl className="palace-detail-facts">
                 <div><dt>Địa chi</dt><dd>{palace.branchName || '—'}{palace.canChi ? ` · ${palace.canChi}` : ''}</dd></div>
                 <div><dt>Nhãn Đại hạn nguyên cục</dt><dd>{palace.daiHan ?? '—'}</dd></div>
@@ -70,11 +71,12 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                 <div><dt>Tháng</dt><dd>{palace.thang ?? '—'}</dd></div>
             </dl>
             {tags.length > 0 && <ul className="palace-detail-tags" aria-label="Đánh dấu cấu trúc">{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>}
+            </details>
 
             <section aria-labelledby="palace-detail-stars">
                 <h3 id="palace-detail-stars">Sao trong cung</h3>
-                {onSelectStar && !selectedStar && palace.stars.some(star => star.list === 'major' && mapPublicStarIdentity(star))
-                    && <p className="detail-muted">Chọn một chính tinh để xem ý nghĩa tổng quan.</p>}
+                {onSelectStar && !selectedStar && palace.stars.some(star => mapStarKnowledgeIdentity(star))
+                    && <p className="detail-muted">Chọn một chính tinh hoặc phụ tinh để xem ý nghĩa tổng quan.</p>}
                 {palace.stars.length === 0 && <p>Không có sao trong dữ liệu cung này.</p>}
                 {LISTS.map(list => {
                     const stars = palace.stars.filter(star => star.list === list);

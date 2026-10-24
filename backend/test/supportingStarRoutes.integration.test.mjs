@@ -1,0 +1,225 @@
+// GET /api/supporting-stars and /api/supporting-stars/:starId over real HTTP (createApp): contract of
+// docs/tuvi/SUPPORTING_STAR_KNOWLEDGE_V1.md section 5, the same 404 rules as /api/stars, headers, bounded bodies and a
+// leak scan. The "released" app uses an ISOLATED, IN-MEMORY runtime built from the SYNTHETIC packet and fixture
+// approvals of test/fixtures/supportingStarFixtures.mjs (createApp's supportingStarRelease seam); it is never written
+// to disk. The default app serves the committed artifact: every supporting star withheld.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { createApp } from '../src/app.js';
+import { getStarById } from '../src/engine/starCatalog.js';
+import { STAR_IDS } from '../src/knowledge/stars/starContent.js';
+import { SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
+import { createSupportingStarReleaseRuntime } from '../src/knowledge/stars/supportingStarRelease.js';
+import { deriveSupportingStarRelease, readSupportingInputs } from '../scripts/buildStarRelease.mjs';
+import { ROLE_HOLDER, approveAll, ledgerText, packetText, reviewersText } from './fixtures/supportingStarFixtures.mjs';
+
+const PACKET = packetText();
+const packet = JSON.parse(PACKET);
+const RELEASED = ['kinh_duong', 'thien_ma'];
+const releasedRuntime = createSupportingStarReleaseRuntime(deriveSupportingStarRelease({ packet: PACKET, ledger: ledgerText(PACKET, approveAll(RELEASED)), reviewers: reviewersText() }).artifact);
+const committedReviewerIds = JSON.parse(readSupportingInputs().reviewers).reviewers.map((r) => r.reviewerId);
+
+const logs = [];
+const realLog = console.log;
+console.log = (...items) => { logs.push(items.join(' ')); };
+const listen = (app) => new Promise((resolve) => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });
+const close = (s) => new Promise((resolve) => s.close(resolve));
+const limit = { publicRateLimit: { limit: 100000, windowMs: 60000 } };
+const server = await listen(createApp(limit));
+const releasedServer = await listen(createApp({ ...limit, supportingStarRelease: releasedRuntime }));
+const base = `http://127.0.0.1:${server.address().port}`;
+const releasedBase = `http://127.0.0.1:${releasedServer.address().port}`;
+test.after(async () => { await close(server); await close(releasedServer); console.log = realLog; });
+
+const rawGet = (rawPath, origin = server) => new Promise((resolve, reject) => {
+    const req = http.request({ host: '127.0.0.1', port: origin.address().port, path: rawPath, method: 'GET' }, (res) => {
+        let text = ''; res.setEncoding('utf8'); res.on('data', (chunk) => { text += chunk; }); res.on('end', () => resolve({ status: res.statusCode, text }));
+    });
+    req.on('error', reject); req.end();
+});
+async function call(route, { method = 'GET', origin = base, headers = {}, body } = {}) {
+    const response = await fetch(origin + route, { method, headers: body ? { 'content-type': 'application/json', ...headers } : headers, body });
+    const text = await response.text();
+    let json = null;
+    try { json = JSON.parse(text); } catch { /* asserted by callers */ }
+    return { status: response.status, headers: response.headers, text, json, bytes: Buffer.byteLength(text) };
+}
+
+const HARDENING = {
+    'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY',
+    'content-security-policy': "default-src 'none'; frame-ancestors 'none'", 'cross-origin-resource-policy': 'same-site', 'cache-control': 'no-store'
+};
+function assertHeaders(response, label) {
+    for (const [name, value] of Object.entries(HARDENING)) assert.equal(response.headers.get(name), value, `${label}: ${name}`);
+    assert.match(response.headers.get('content-type') || '', /^application\/json/, label);
+    assert.equal(response.headers.get('x-powered-by'), null, label);
+    assert.equal(response.headers.get('ratelimit-limit'), '100000', `${label}: shared public budget`);
+    assert.equal(response.headers.get('access-control-allow-origin'), '*', label);
+}
+
+// Leak scan: no locator, path, record id, digest, review data, internal key or Han source text.
+const FORBIDDEN_KEY = /locator|approval|approved|recordId|reviewer|evidence|lfSha256|confidence|secondReview|digest|revision|ledger|gates|decision|reviewed|startLine|endLine|sourceFile|sourceFamilies|derivedFrom|editorial|disputedReadings|excludedScopes|gaps|nameHan|status|method|summaryEn|conditions$/i;
+const draftOf = (r) => [...r.publicContent.sections.flatMap((s) => s.paragraphs), ...r.themes.map((t) => t.labelVi)];
+// Shared boilerplate (the common limitation paragraph) may legitimately appear in a released star.
+const withheldDraft = (withheld) => {
+    const served = new Set(packet.records.filter((r) => !withheld(r.starId)).flatMap(draftOf));
+    return packet.records.filter((r) => withheld(r.starId)).flatMap(draftOf).filter((text) => !served.has(text));
+};
+function assertNoLeak(body, label, { withheld = () => true } = {}) {
+    const walk = (value, at) => {
+        if (Array.isArray(value)) return value.forEach((item, i) => walk(item, `${at}[${i}]`));
+        if (value && typeof value === 'object') {
+            for (const [key, child] of Object.entries(value)) { assert(!FORBIDDEN_KEY.test(key), `${label}: forbidden key ${at}.${key}`); walk(child, `${at}.${key}`); }
+        } else if (typeof value === 'string') {
+            assert(!/(^|[\s"'(])(docs|backend|frontend)\/|\.(txt|md|json|mjs)\b/i.test(value), `${label}: repository locator at ${at}`);
+            assert(!/^[a-f0-9]{64}$/.test(value), `${label}: digest-like value at ${at}`);
+        }
+    };
+    walk(body, label);
+    const text = JSON.stringify(body);
+    assert(!text.includes('supporting-stars-v1.') && !text.includes('star-library-v2.'), `${label}: record id`);
+    for (const id of [...committedReviewerIds, ...Object.values(ROLE_HOLDER), 'fixture-bot', 'hptbee']) assert(!text.includes(id), `${label}: reviewer id ${id}`);
+    assert(!/test fixture|synthetic|fixture-source|fixture-editorial/i.test(text), `${label}: internal metadata`);
+    assert(!/[㐀-鿿]/.test(text), `${label}: Han source text`);
+    for (const record of packet.records) assert(!text.includes(record.contentDigest) && !text.includes(record.sourceRevision), `${label}: ${record.starId} digest`);
+    for (const draft of withheldDraft(withheld)) assert(!text.includes(draft), `${label}: withheld draft text`);
+}
+const identity = (starId) => ({ schema: 'b3.public-supporting-star-knowledge/1', starId, displayName: getStarById(starId).displayName, scope: 'general' });
+const withheldEnvelope = (starId) => ({ ...identity(starId), publication: { state: 'withheld', audience: 'public' } });
+
+test('GET /api/supporting-stars: index of withheld envelopes in cohort order, no content', async () => {
+    const response = await call('/api/supporting-stars');
+    assert.equal(response.status, 200);
+    assertHeaders(response, 'index');
+    assert.deepEqual(Object.keys(response.json), ['schema', 'stars']);
+    assert.equal(response.json.schema, 'b3.public-supporting-star-index/1');
+    assert.deepEqual(response.json.stars, SUPPORTING_STAR_IDS.map(withheldEnvelope));
+    assert(response.json.stars.every((e) => !Object.hasOwn(e, 'content') && !Object.hasOwn(e, 'contentVersion')));
+    assert(response.bytes < 8192, `bounded (${response.bytes} bytes)`);
+    assertNoLeak(response.json, 'index');
+    assert.equal((await call('/api/supporting-stars/')).text, response.text, 'trailing slash');
+    const head = await call('/api/supporting-stars', { method: 'HEAD' });
+    assert.equal(head.status, 200);
+    assert.equal(head.text, '');
+});
+
+test('GET /api/supporting-stars/:starId: 200 withheld for each cohort id, catalog identity, HEAD, trailing slash', async () => {
+    for (const starId of SUPPORTING_STAR_IDS) {
+        const response = await call(`/api/supporting-stars/${starId}`);
+        assert.equal(response.status, 200, starId);
+        assertHeaders(response, starId);
+        assert.deepEqual(response.json, withheldEnvelope(starId));
+        assert.deepEqual(Object.keys(response.json), ['schema', 'starId', 'displayName', 'scope', 'publication']);
+        assert(response.bytes < 1024, `${starId}: bounded body`);
+        assertNoLeak(response.json, starId);
+        assert.equal((await call(`/api/supporting-stars/${starId}/`)).text, response.text, `${starId}/`);
+        const head = await call(`/api/supporting-stars/${starId}`, { method: 'HEAD' });
+        assert.equal(head.status, 200);
+        assert.equal(head.text, '');
+        assertHeaders(head, `HEAD ${starId}`);
+    }
+});
+
+test('404 STAR_NOT_FOUND: same rules as /api/stars; main-star ids here and supporting ids there; nothing echoed', async () => {
+    const ids = ['tu_vi', 'pha_quan', 'thien_khoi', 'thien_viet', 'thien_khong', 'nope', 'LOC_TON', 'Loc_Ton', 'loc-ton', 'loc_ton1', 'loc%5Fton', '%6Coc_ton', 'a'.repeat(33), 'a'.repeat(5000),
+        '..%2F..%2Fetc%2Fpasswd', '%2e%2e%2fapp.js', '%E0%A4%A', '%00', 'loc_ton%00', 'loc_ton/extra', 'loc_ton/x/y', '__proto__', 'constructor', 'hasOwnProperty',
+        'lộc_tồn', '%C3%BD', 'loc_ton.json', 'loc_ton;x', '..%5C..%5Cwindows'];
+    const bodies = new Set();
+    for (const id of ids) {
+        const response = await call(`/api/supporting-stars/${id}`);
+        assert.equal(response.status, 404, id);
+        assertHeaders(response, id);
+        assert.deepEqual(Object.keys(response.json), ['error', 'code'], id);
+        assert.equal(response.json.code, 'STAR_NOT_FOUND', id);
+        bodies.add(response.text);
+        assert(!response.text.includes(id.slice(0, 8)) || id.length < 3, `${id}: echoed`);
+    }
+    for (const raw of ['/api/supporting-stars/loc_ton/..', '/api/supporting-stars/../supporting-stars/x', '/api/supporting-stars/./loc_ton/', '/api/supporting-stars/%2e%2e', '/api/supporting-stars/%2e%2e/%2e%2e/etc/passwd']) {
+        const response = await rawGet(raw);
+        assert.equal(response.status, 404, raw);
+        assert.equal(JSON.parse(response.text).code, 'STAR_NOT_FOUND', raw);
+        bodies.add(response.text);
+    }
+    // Every main star is 404 here; every supporting star is 404 on /api/stars, with the same constant body.
+    for (const starId of STAR_IDS) bodies.add((await call(`/api/supporting-stars/${starId}`)).text);
+    for (const starId of SUPPORTING_STAR_IDS) {
+        const response = await call(`/api/stars/${starId}`);
+        assert.equal(response.status, 404, `/api/stars/${starId}`);
+        bodies.add(response.text);
+    }
+    assert.equal(bodies.size, 1, 'one constant body');
+    assert.deepEqual(JSON.parse([...bodies][0]), { error: 'Không tìm thấy sao.', code: 'STAR_NOT_FOUND' });
+    const logged = logs.join('\n');
+    for (const marker of ['passwd', 'aaaaaaaa', 'windows']) assert(!logged.includes(marker), `${marker} written to logs`);
+});
+
+test('queries and headers are ignored; other methods follow the /api JSON 404 convention; preflight', async () => {
+    const plain = await call('/api/supporting-stars/loc_ton');
+    const index = (await call('/api/supporting-stars')).text;
+    for (const query of ['?state=released', '?includeDraft=1&audience=internal', '?approved=true&reviewer=owner', '?contentVersion=star-library-v2', '?starId=tu_vi', '?format=html', '?birth=1990-01-01']) {
+        assert.equal((await call(`/api/supporting-stars/loc_ton${query}`)).text, plain.text, query);
+        assert.equal((await call(`/api/supporting-stars${query}`)).text, index, query);
+    }
+    const forged = await call('/api/supporting-stars/loc_ton', { headers: { authorization: 'Bearer owner', 'x-role': 'product_owner', 'x-include-internal': '1' } });
+    assert.equal(forged.text, plain.text, 'headers cannot unlock content');
+    for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) {
+        for (const route of ['/api/supporting-stars', '/api/supporting-stars/loc_ton']) {
+            const response = await call(route, { method, body: method === 'DELETE' ? undefined : JSON.stringify({ state: 'released' }) });
+            assert.equal(response.status, 404, `${method} ${route}`);
+            assert.deepEqual(response.json, { error: response.json.error, code: 'NOT_FOUND' }, `${method} ${route}`);
+            assertHeaders(response, `${method} ${route}`);
+        }
+    }
+    const preflight = await call('/api/supporting-stars/loc_ton', { method: 'OPTIONS', headers: { origin: 'http://example.test', 'access-control-request-method': 'GET' } });
+    assert.equal(preflight.status, 204);
+    assert.equal(preflight.headers.get('cache-control'), 'no-store');
+    // The legacy meanings route stays blocked; there is no fallback.
+    assert.equal((await call('/api/meanings/star/loc_ton')).status, 403);
+});
+
+test('released (isolated synthetic runtime): content only for approved stars, disputes and unfavourable themes kept, no leak', async () => {
+    const releasedOnly = (starId) => !RELEASED.includes(starId);
+    const index = await call('/api/supporting-stars', { origin: releasedBase });
+    assert.equal(index.status, 200);
+    assertNoLeak(index.json, 'released index', { withheld: releasedOnly });
+    assert.deepEqual(index.json.stars.filter((e) => e.publication.state === 'released').map((e) => e.starId), RELEASED);
+    for (const starId of SUPPORTING_STAR_IDS) {
+        const response = await call(`/api/supporting-stars/${starId}`, { origin: releasedBase });
+        assert.equal(response.status, 200);
+        assertHeaders(response, `released ${starId}`);
+        assertNoLeak(response.json, `released ${starId}`, { withheld: releasedOnly });
+        assert(response.bytes < 65536, `${starId}: bounded`);
+        if (!RELEASED.includes(starId)) { assert.deepEqual(response.json, withheldEnvelope(starId)); continue; }
+        const record = packet.records.find((r) => r.starId === starId);
+        assert.deepEqual(Object.keys(response.json), ['schema', 'starId', 'displayName', 'scope', 'publication', 'content', 'contentVersion']);
+        assert.deepEqual(response.json.publication, { state: 'released', audience: 'public' });
+        assert.equal(response.json.contentVersion, 'supporting-stars-v1');
+        assert.deepEqual(response.json.content, record.publicContent);
+        assert.deepEqual(Object.keys(response.json.content), ['sections', 'facts']);
+        assert(response.json.content.facts.themes.some((t) => t.polarity === 'unfavourable'), 'unfavourable theme retained');
+        assert(response.json.content.sections.find((s) => s.key === 'unfavourable').paragraphs.length > 0);
+    }
+    const kd = (await call('/api/supporting-stars/kinh_duong', { origin: releasedBase })).json.content;
+    assert.equal(kd.sections.some((s) => s.key === 'disputes'), true);
+    assert.equal(kd.facts.classification.disputed, true);
+    assert.equal((await call('/api/supporting-stars/thien_ma', { origin: releasedBase })).json.content.sections.some((s) => s.key === 'disputes'), false);
+    // /api/stars and the default app are unaffected by the isolated supporting runtime.
+    assert.equal((await call('/api/supporting-stars/kinh_duong')).json.publication.state, 'withheld');
+    assert.equal((await call('/api/stars/kinh_duong', { origin: releasedBase })).status, 404);
+    assert.equal((await call('/api/stars', { origin: releasedBase })).text, (await call('/api/stars')).text);
+});
+
+test('rate limit: the supporting routes share the public /api budget', async () => {
+    const tight = await listen(createApp({ publicRateLimit: { limit: 2, windowMs: 60000 } }));
+    try {
+        const origin = `http://127.0.0.1:${tight.address().port}`;
+        const first = await call('/api/supporting-stars', { origin });
+        assert.equal(first.headers.get('ratelimit-limit'), '2');
+        assert.equal((await call('/api/stars', { origin })).status, 200);
+        const third = await call('/api/supporting-stars/loc_ton', { origin });
+        assert.equal(third.status, 429);
+        assert.equal(third.headers.get('cache-control'), 'no-store');
+        assert(!third.text.includes('Lộc Tồn'));
+    } finally { await close(tight); }
+});

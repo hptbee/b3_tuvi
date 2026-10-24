@@ -70,3 +70,31 @@ export function enumText(map, value) {
 export function palacePickText(palace) {
   return `${palace}: lời luận chưa được phát hành`;
 }
+
+// General supporting-star knowledge (Supporting Star Knowledge V1). Section
+// titles are the contract's fixed Vietnamese headings; a payload whose title
+// differs is rejected by the adapter, never displayed.
+export const SUPPORTING_SECTION_TITLES = Object.freeze({
+  overview: 'Tổng quan',
+  favourable: 'Ý nghĩa cát',
+  unfavourable: 'Ý nghĩa hung',
+  conditions: 'Điều kiện và tương tác',
+  disputes: 'Khác biệt nguồn',
+  limitations: 'Giới hạn'
+});
+export const SUPPORTING_CLASSIFICATION_TEXT = Object.freeze({
+  cat_tinh: 'Cát tinh',
+  sat_tinh: 'Sát tinh',
+  trung_tinh: 'Trung tinh',
+  unclassified: 'Chưa phân loại'
+});
+export const THEME_POLARITY_TEXT = Object.freeze({
+  favourable: 'Chủ đề cát',
+  unfavourable: 'Chủ đề hung',
+  neutral: 'Chủ đề trung tính'
+});
+export const KNOWLEDGE_FLAG_TEXT = Object.freeze({
+  disputed: 'các nguồn ghi khác nhau',
+  conditional: 'có điều kiện',
+  generalOnly: 'Kiến thức chung về sao theo truyền thống, không phải nhận định về người có lá số này.'
+});

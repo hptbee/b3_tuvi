@@ -1,3 +1,4 @@
+import { openViewOptions } from '../test/uxControls';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach } from 'vitest';
@@ -69,6 +70,7 @@ it('shows server brightness, category, element and Tứ Hóa links and marks the
   expect(chosen).toHaveAttribute('aria-current', 'true');
   expect(chosen).toHaveTextContent('mang Hóa Khoa · Miếu (M) · Chính tinh · hành Thổ');
   expect(within(dialog).getByText('Hóa Khoa gắn với sao gốc Tử Vi (cùng cung)')).toBeVisible();
+  await user.click(within(dialog).getByText('Thông tin cung', { selector: 'summary' }));
   expect(within(dialog).getByText('Cung Mệnh')).toBeVisible();
   expect(document.body.textContent).not.toContain('SECRET-LOCATOR');
   // In the grid the source star carries a decorative Tứ Hóa badge.
@@ -143,6 +145,7 @@ it('preserves traditional palace geometry and offers a single reusable focused v
   const { container } = show();
   expect([...container.querySelectorAll('[data-position]')].map(node => Number(node.dataset.position)))
     .toEqual([6, 7, 8, 9, 5, 10, 4, 11, 3, 2, 1, 12]);
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
   expect(container.querySelector('.chart-focused .is-focused')).toHaveAttribute('data-position', '1');
   await user.click(screen.getByRole('button', { name: 'Cung tiếp theo' }));
@@ -151,6 +154,7 @@ it('preserves traditional palace geometry and offers a single reusable focused v
   expect(screen.getByRole('combobox', { name: 'Cung đang xem' })).toHaveValue('6');
   await user.selectOptions(screen.getByRole('combobox', { name: 'Cung đang xem' }), '2');
   expect(container.querySelector('.chart-focused .is-focused')).toHaveAttribute('data-position', '2');
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Toàn bộ 12 cung' }));
   expect(container.querySelectorAll('.palace-box')).toHaveLength(12);
   expect(container.querySelector('.chart-focused')).toBeNull();
@@ -160,12 +164,12 @@ it('defaults small screens to focused reading and restores background scrolling 
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
   const user = userEvent.setup();
   const { container } = show();
-  expect(screen.getByRole('button', { name: 'Đọc từng cung' })).toHaveAttribute('aria-pressed', 'true');
+  expect(container.querySelector('.chart-mode-focused')).toBeInTheDocument();
   document.body.style.overflow = 'auto';
   await user.click(screen.getByRole('button', { name: 'Tử Vi' }));
   expect(document.body.style.overflow).toBe('hidden');
   expect(container.querySelector('[data-position="1"]')).toHaveClass('is-selected');
-  expect(screen.getByText(/Thông tin cấu trúc từ lá số/)).toBeVisible();
+  expect(screen.getByText('Chọn sao trong cung để xem ý nghĩa tổng quan.')).toBeVisible();
   await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
   expect(document.body.style.overflow).toBe('auto');
   document.body.style.overflow = '';
@@ -177,6 +181,7 @@ it('starts with the natal Mệnh even when it is also labeled Thân', async () =
   info.boxes[7].cungName = 'MỆNH / THÂN';
   const user = userEvent.setup();
   const { container } = render(<TuViChart tuviInfo={info} lunarInfo={null} userInfo={{ hour: 8 }} />);
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
   expect(container.querySelector('.chart-focused .is-focused')).toHaveAttribute('data-position', '7');
 });
@@ -186,6 +191,7 @@ it('falls back to an existing palace in focused view when the Mệnh box is miss
   delete info.boxes[1];
   const user = userEvent.setup();
   const { container } = render(<TuViChart tuviInfo={info} lunarInfo={null} userInfo={{ hour: 8 }} />);
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
   expect(container.querySelector('.chart-focused .is-focused')).toHaveAttribute('data-position', '6');
 });
@@ -206,6 +212,7 @@ it('offers a traditional 12-palace overview in single-palace reading that moves 
   const user = userEvent.setup();
   const { container } = show({ analysis: analysis(), analysisStatus: 'ready' });
   expect(screen.queryByRole('group', { name: 'Sơ đồ 12 cung' })).not.toBeInTheDocument();
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
   const overview = screen.getByRole('group', { name: 'Sơ đồ 12 cung' });
   const cells = within(overview).getAllByRole('button');
@@ -236,6 +243,7 @@ it('marks the selected palace with text, not only colour', async () => {
 it('navigates an API relation inside the dialog and restores the current visible palace on close', async () => {
   const user = userEvent.setup();
   const { container } = show({ analysis: analysis(), analysisStatus: 'ready' });
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
   await user.click(container.querySelector('[data-position="1"] .cung-name-group'));
   const relation = screen.getByRole('button', { name: 'Đi đến cung Cung 7 — Xung chiếu' });
@@ -315,12 +323,14 @@ it('keeps star, formation and independent time context when entering and leaving
   await user.click(screen.getByRole('button', { name: 'Tử Vi', exact: true }));
   await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
   view.rerender(<TuViChart {...props} timeFocus={{ id: 'dai_han_modern', palaceId: 7, label: 'Đại hạn', detail: 'tuổi mụ 24' }} />);
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc liên tục' }));
   const reading = screen.getByRole('region', { name: 'Đọc cấu trúc lá số' });
   expect(within(reading).getByRole('heading', { level: 2 })).toHaveFocus();
   expect(reading.querySelector('[aria-current="true"]')).not.toBeNull();
   expect(view.container.querySelector('[data-position="1"]')).toHaveClass('is-selected', 'is-formation');
   expect(view.container.querySelector('[data-position="7"]')).toHaveClass('is-time-focused');
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Toàn bộ 12 cung' }));
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(view.container.querySelector('[data-position="1"] .is-selected')).not.toBeNull();
@@ -329,6 +339,7 @@ it('keeps star, formation and independent time context when entering and leaving
 it('navigates continuous reading with one detail instance and distinguishes unavailable optional data', async () => {
   const user = userEvent.setup();
   const view = show({ analysisStatus: 'error', formationsStatus: 'error' });
+  await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc liên tục' }));
   await user.click(screen.getByRole('button', { name: 'Cung tiếp theo', exact: true }));
   const reading = screen.getByRole('region', { name: 'Đọc cấu trúc lá số' });

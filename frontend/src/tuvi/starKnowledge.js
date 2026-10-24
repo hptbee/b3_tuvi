@@ -1,7 +1,11 @@
 // Mounted public API contract. The view supplies the configured endpoint;
 // publication and content release remain exclusively server-controlled.
+import { SUPPORTING_CLASSIFICATION_TEXT, SUPPORTING_SECTION_TITLES } from './vocabulary.js';
+
 const SCHEMA = 'b3.public-star-knowledge/1';
 const MAX_BODY = 65536;
+// Supporting content may carry up to 24000 characters of Vietnamese prose plus facts.
+const MAX_SUPPORTING_BODY = 131072;
 const PUBLIC_STARS = Object.freeze({
   tu_vi: 'Tử Vi', thien_co: 'Thiên Cơ', thai_duong: 'Thái Dương', vu_khuc: 'Vũ Khúc',
   thien_dong: 'Thiên Đồng', liem_trinh: 'Liêm Trinh', thien_phu: 'Thiên Phủ', thai_am: 'Thái Âm',
@@ -26,6 +30,38 @@ export function mapPublicStarIdentity(star) {
   }
   const entry = Object.entries(PUBLIC_STARS).find(([, label]) => label === name);
   return entry ? { starId: entry[0], displayName: entry[1] } : null;
+}
+
+// Supporting Star Knowledge V1 cohort: engine catalog id → catalog display
+// name. The single list of supporting identities the UI may request; a later
+// cohort extends it here (ta_phu, huu_bat, thien_khoi, thien_viet).
+export const SUPPORTING_STARS = Object.freeze({
+  loc_ton: 'Lộc Tồn', kinh_duong: 'Kình Dương', da_la: 'Đà La', hoa_tinh: 'Hỏa Tinh', linh_tinh: 'Linh Tinh',
+  dia_khong: 'Địa Không', dia_kiep: 'Địa Kiếp', van_xuong: 'Văn Xương', van_khuc: 'Văn Khúc', thien_ma: 'Thiên Mã',
+  ta_phu: 'Tả Phù', huu_bat: 'Hữu Bật'
+});
+// The two identity sets must stay disjoint by id and by name.
+if (Object.keys(SUPPORTING_STARS).some(id => Object.hasOwn(PUBLIC_STARS, id))
+  || Object.values(SUPPORTING_STARS).some(name => Object.values(PUBLIC_STARS).includes(name))) {
+  throw new Error('Supporting and main star identities overlap');
+}
+const supportingSupported = id => typeof id === 'string' && Object.hasOwn(SUPPORTING_STARS, id);
+
+// Exact catalog id + exact display name only. There is no name-only fallback:
+// chart labels and aliases (e.g. legacy seed groups) are never identity.
+export function mapSupportingStarIdentity(star) {
+  if (!star || typeof star !== 'object' || !supportingSupported(star.starId)) return null;
+  const name = typeof star.name === 'string' ? star.name.normalize('NFC').trim() : '';
+  return name === SUPPORTING_STARS[star.starId] ? { starId: star.starId, displayName: name } : null;
+}
+
+// Which knowledge set (if any) a chart star belongs to. Main stars keep their
+// existing identity rules; a supporting identity never maps into the main set.
+export function mapStarKnowledgeIdentity(star) {
+  const main = mapPublicStarIdentity(star);
+  if (main) return { ...main, set: 'main' };
+  const supporting = mapSupportingStarIdentity(star);
+  return supporting ? { ...supporting, set: 'supporting' } : null;
 }
 
 // Validated public facts from the mounted V2 library contract.
@@ -103,6 +139,124 @@ export function normalizeStarKnowledge(payload, requestedStarId) {
   }) };
 }
 
+// Supporting Star Knowledge V1 public contract (`/api/supporting-stars/:id`).
+// Every level is a closed shape: an unknown key, a wrong title, a bad order or
+// an unsafe string rejects the whole payload (invalid_response, nothing shown).
+const SUPPORTING_SCHEMA = 'b3.public-supporting-star-knowledge/1';
+const SUPPORTING_VERSION = 'supporting-stars-v1';
+const SECTION_ORDER = Object.freeze(['overview', 'favourable', 'unfavourable', 'conditions', 'disputes', 'limitations']);
+const OPTIONAL_SECTIONS = Object.freeze(['disputes']);
+const POLARITIES = Object.freeze(['favourable', 'unfavourable', 'neutral']);
+// The server's safe-text rule (tab and line breaks allowed, other C0 and DEL
+// rejected), additionally rejecting C1 controls.
+const strictString = (value, max) => typeof value === 'string' && value.trim().length > 0
+  && value.length <= max && !/[<>]/u.test(value)
+  && !Array.from(value).some(char => {
+    const code = char.codePointAt(0);
+    return (code < 32 && ![9, 10, 13].includes(code)) || (code >= 0x7f && code <= 0x9f);
+  });
+const THEME_KEY = /^[a-z][a-z0-9_]{2,40}$/u;
+const exactKeys = (value, required, optional = []) => object(value)
+  && required.every(key => Object.hasOwn(value, key))
+  && Object.keys(value).every(key => required.includes(key) || optional.includes(key));
+
+function normalizeSections(sections) {
+  if (!Array.isArray(sections)) return null;
+  const keys = sections.map(section => section?.key);
+  const expected = SECTION_ORDER.filter(key => !OPTIONAL_SECTIONS.includes(key) || keys.includes(key));
+  if (keys.length !== expected.length || !keys.every((key, index) => key === expected[index])) return null;
+  let total = 0;
+  const result = [];
+  for (const section of sections) {
+    if (!exactKeys(section, ['key', 'titleVi', 'paragraphs']) || section.titleVi !== SUPPORTING_SECTION_TITLES[section.key]) return null;
+    const { paragraphs } = section;
+    if (!Array.isArray(paragraphs) || paragraphs.length < 1 || paragraphs.length > 8
+      || !paragraphs.every(value => strictString(value, 4000))) return null;
+    total += paragraphs.reduce((length, value) => length + value.length, 0);
+    if (total > 24000) return null;
+    result.push(Object.freeze({ key: section.key, titleVi: section.titleVi, paragraphs: Object.freeze([...paragraphs]) }));
+  }
+  return Object.freeze(result);
+}
+
+function normalizeSupportingFacts(facts) {
+  if (!exactKeys(facts, ['classification', 'aliases', 'attributes', 'themes'])) return null;
+  const { classification } = facts;
+  if (!exactKeys(classification, ['value', 'groupVi', 'disputed'])
+    || !Object.hasOwn(SUPPORTING_CLASSIFICATION_TEXT, classification.value)
+    || !(classification.groupVi === null || strictString(classification.groupVi, 80))
+    || typeof classification.disputed !== 'boolean') return null;
+
+  const { aliases } = facts;
+  if (!Array.isArray(aliases) || aliases.length > 8 || !aliases.every(alias => strictString(alias, 40))) return null;
+
+  // Present keys only: an absent attribute is never guessed or shown.
+  const attributes = [];
+  const source = facts.attributes;
+  if (!exactKeys(source, [], ['element', 'dipper', 'transformation'])) return null;
+  const add = (key, label, fields, valid, value) => {
+    if (!exactKeys(source[key], [...fields, 'disputed']) || typeof source[key].disputed !== 'boolean' || !valid) return false;
+    attributes.push(Object.freeze({ key, label, value, disputed: source[key].disputed }));
+    return true;
+  };
+  if (Object.hasOwn(source, 'element')) {
+    const values = source.element?.valuesVi;
+    const valid = Array.isArray(values) && values.length > 0 && values.length <= 4
+      && values.every(value => strictString(value, 20));
+    if (!add('element', 'Ngũ hành', ['valuesVi'], valid, valid ? values.join(', ') : '')) return null;
+  }
+  if (Object.hasOwn(source, 'dipper')) {
+    const value = source.dipper?.value;
+    const valid = typeof value === 'string' && Object.hasOwn(DIPPERS, value);
+    if (!add('dipper', 'Nam/Bắc đẩu', ['value'], valid, valid ? DIPPERS[value] : '')) return null;
+  }
+  if (Object.hasOwn(source, 'transformation')) {
+    const value = source.transformation?.termVi;
+    if (!add('transformation', 'Hóa khí', ['termVi'], strictString(value, 80), value)) return null;
+  }
+
+  const { themes } = facts;
+  if (!Array.isArray(themes) || themes.length < 1 || themes.length > 16
+    || !themes.every(theme => exactKeys(theme, ['key', 'labelVi', 'polarity', 'conditional', 'disputed'])
+      && typeof theme.key === 'string' && THEME_KEY.test(theme.key) && strictString(theme.labelVi, 200)
+      && POLARITIES.includes(theme.polarity) && typeof theme.conditional === 'boolean' && typeof theme.disputed === 'boolean')
+    || new Set(themes.map(theme => theme.key)).size !== themes.length) return null;
+
+  return {
+    classification: Object.freeze({ value: classification.value, label: SUPPORTING_CLASSIFICATION_TEXT[classification.value],
+      groupVi: classification.groupVi, disputed: classification.disputed }),
+    aliases: Object.freeze([...aliases]),
+    attributes: Object.freeze(attributes),
+    themes: Object.freeze(themes.map(({ key, labelVi, polarity, conditional, disputed }) =>
+      Object.freeze({ key, labelVi, polarity, conditional, disputed })))
+  };
+}
+
+/**
+ * Supporting-star envelope: the same publication rules as the main adapter
+ * (schema + exact identity + general scope + public audience; withheld and the
+ * other non-release states drop any content) with a closed released shape.
+ * Only released, fully valid content becomes `available`.
+ */
+export function normalizeSupportingStarKnowledge(payload, requestedStarId) {
+  if (!supportingSupported(requestedStarId)) return { status: 'unsupported' };
+  if (!exactKeys(payload, ['schema', 'starId', 'displayName', 'scope', 'publication'], ['content', 'contentVersion'])
+    || payload.schema !== SUPPORTING_SCHEMA || payload.starId !== requestedStarId
+    || payload.displayName !== SUPPORTING_STARS[requestedStarId] || payload.scope !== 'general'
+    || !exactKeys(payload.publication, ['state', 'audience']) || payload.publication.audience !== 'public') return failed();
+  const { state } = payload.publication;
+  if (['withheld', 'not_found', 'unsupported'].includes(state)) return { status: state };
+  if (state !== 'released' || payload.contentVersion !== SUPPORTING_VERSION
+    || !exactKeys(payload.content, ['sections', 'facts'])) return failed();
+  const sections = normalizeSections(payload.content.sections);
+  const facts = sections && normalizeSupportingFacts(payload.content.facts);
+  if (!sections || !facts) return failed();
+  return { status: 'available', record: Object.freeze({
+    kind: 'supporting', starId: requestedStarId, displayName: payload.displayName, scope: 'general', publiclyReleased: true,
+    sections, ...facts, contentVersion: SUPPORTING_VERSION
+  }) };
+}
+
 // Integration explicitly supplies the mounted public endpoint. Never use the
 // blocked legacy meanings routes, including encoded/case variants or query data.
 function safeEndpoint(value) {
@@ -115,9 +269,9 @@ function safeEndpoint(value) {
   } catch { return false; }
 }
 
-async function readBody(response) {
+async function readBody(response, limit = MAX_BODY) {
   const declared = response.headers?.get?.('content-length');
-  if (declared && Number(declared) > MAX_BODY) throw new Error('Response limit');
+  if (declared && Number(declared) > limit) throw new Error('Response limit');
   if (response.body?.getReader) {
     const reader = response.body.getReader();
     const chunks = [];
@@ -127,7 +281,7 @@ async function readBody(response) {
         const { done, value } = await reader.read();
         if (done) break;
         length += value.byteLength;
-        if (length > MAX_BODY) { await reader.cancel(); throw new Error('Response limit'); }
+        if (length > limit) { await reader.cancel(); throw new Error('Response limit'); }
         chunks.push(value);
       }
     } finally { reader.releaseLock(); }
@@ -137,12 +291,16 @@ async function readBody(response) {
     return JSON.parse(new TextDecoder().decode(bytes));
   }
   const text = await response.text();
-  if (new TextEncoder().encode(text).byteLength > MAX_BODY) throw new Error('Response limit');
+  if (new TextEncoder().encode(text).byteLength > limit) throw new Error('Response limit');
   return JSON.parse(text);
 }
 
-export function createStarKnowledgeClient({ fetcher, endpointForStar } = {}) {
-  // At most 14 canonical identities, scoped to this view. No persistent storage.
+// The id alone selects the set: main ids use `endpointForStar` and the main
+// adapter, supporting ids use `endpointForSupportingStar` and the supporting
+// adapter. The sets are disjoint, so a cache entry can never cross them.
+export function createStarKnowledgeClient({ fetcher, endpointForStar, endpointForSupportingStar } = {}) {
+  // At most the 14 main plus the supporting cohort identities, scoped to this
+  // view. No persistent storage.
   const cache = new Map();
   const pending = new Map();
   let generation = 0;
@@ -172,7 +330,10 @@ export function createStarKnowledgeClient({ fetcher, endpointForStar } = {}) {
       if (response.status === 429) return { status: 'rate_limited' };
       if (response.status >= 500 && response.status <= 599) return { status: 'server_error' };
       if (!response.ok) return failed();
-      try { return normalizeStarKnowledge(await readBody(response), starId); }
+      try {
+        return supported(starId) ? normalizeStarKnowledge(await readBody(response), starId)
+          : normalizeSupportingStarKnowledge(await readBody(response, MAX_SUPPORTING_BODY), starId);
+      }
       catch { return failed(); }
     })();
     try {
@@ -189,13 +350,17 @@ export function createStarKnowledgeClient({ fetcher, endpointForStar } = {}) {
     clear() { generation += 1; cache.clear(); },
     async load(starId, { signal } = {}) {
       if (signal?.aborted) throw aborted();
-      if (!supported(starId)) return { status: 'unsupported' };
-      if (typeof endpointForStar !== 'function') return { status: 'withheld' };
+      const main = supported(starId);
+      if (!main && !supportingSupported(starId)) return { status: 'unsupported' };
+      const endpointFor = main ? endpointForStar : endpointForSupportingStar;
+      // An unconfigured main endpoint keeps the historical withheld default; a
+      // client without a supporting endpoint does not support that set at all.
+      if (typeof endpointFor !== 'function') return { status: main ? 'withheld' : 'unsupported' };
       if (cache.has(starId)) return cache.get(starId);
       let entry = pending.get(starId);
       if (!entry) {
         let endpoint;
-        try { endpoint = endpointForStar(starId); } catch { return failed(); }
+        try { endpoint = endpointFor(starId); } catch { return failed(); }
         if (!safeEndpoint(endpoint)) return failed();
         entry = { controller: new AbortController(), users: 0, generation };
         pending.set(starId, entry);

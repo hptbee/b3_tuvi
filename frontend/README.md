@@ -26,3 +26,5 @@ Completed frontend [V4](../docs/archive/sprints/frontend/FRONTEND_V4_REPORT.md),
 [Star Knowledge V3 HTTP integration report](../docs/archive/sprints/frontend/STAR_KNOWLEDGE_V3_REPORT.md) records the real endpoint wiring, isolated HTTP/browser checks and independent review. Publication remains server-controlled.
 
 [Frontend V9 report](../docs/archive/sprints/frontend/FRONTEND_V9_REPORT.md) documents the palace/star reading hierarchy and release-safety regressions.
+
+[Frontend UX Simplification V1 report](../docs/archive/sprints/frontend/FRONTEND_UX_SIMPLIFICATION_V1_REPORT.md) records the default chart/palace/star flow, optional tools, independent review and preserved print/export behavior.

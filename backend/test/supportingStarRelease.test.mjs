@@ -1,0 +1,348 @@
+// Supporting Star Knowledge V1 release: the shared gate evaluator under the supporting library profile
+// (starReleaseGates.js createReleaseEvaluator), the artifact build (buildStarRelease.mjs) and the runtime
+// (supportingStarRelease.js). Packet, ledger and reviewers are SYNTHETIC, IN-MEMORY TEST FIXTURES
+// (test/fixtures/supportingStarFixtures.mjs); nothing here writes a decision, and the committed state is asserted to
+// hold no supporting decision, no supporting content and an all-withheld artifact.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { getStarById } from '../src/engine/starCatalog.js';
+import { STAR_IDS } from '../src/knowledge/stars/starContent.js';
+import { SUPPORTING_STAR_IDS, SUPPORTING_STAR_PROFILE, contentDigestOf, supportingPublicContentProblems } from '../src/knowledge/stars/supportingStarContent.js';
+import {
+    GATES, REASONS, STAR_LIBRARY_V2_PROFILE, createReleaseEvaluator, evaluateStarRelease, readLedger, starLibraryV2Evaluator, supportingStarEvaluator
+} from '../src/knowledge/stars/starReleaseGates.js';
+import {
+    SUPPORTING_ENTRY_SCHEMA, SUPPORTING_INDEX_SCHEMA, createSupportingStarReleaseRuntime, defaultSupportingStarRelease, loadSupportingStarReleaseArtifact
+} from '../src/knowledge/stars/supportingStarRelease.js';
+import {
+    LIBRARIES, PATHS, REPO_ROOT, SUPPORTING_PATHS, deriveSupportingStarRelease, futureTimestamps, readInputs, readSupportingInputs, serialize,
+    supportingLedgerDrift, syncSupportingLedger
+} from '../scripts/buildStarRelease.mjs';
+import { ADDED, FIXTURE_REVIEWERS, approval, approveAll, ledgerText, packetText, reviewersText, syntheticPacket, syntheticRecord, withDerived } from './fixtures/supportingStarFixtures.mjs';
+
+const root = fileURLToPath(new URL('../..', import.meta.url));
+const PACKET = packetText();
+const evaluate = (texts) => supportingStarEvaluator.evaluate({ packet: PACKET, reviewers: reviewersText(), ...texts });
+const resultFor = (evaluation, starId) => evaluation.records.find((r) => r.starId === starId);
+const clone = (value) => JSON.parse(JSON.stringify(value));
+const fixtureArtifact = (starIds, packet = PACKET) => deriveSupportingStarRelease({ packet, ledger: ledgerText(packet, approveAll(starIds)), reviewers: reviewersText() }).artifact;
+
+test('library profiles: one shared evaluator; the V2 exports keep their V2 behaviour', () => {
+    assert.equal(supportingStarEvaluator.libraryId, 'supporting-stars-v1');
+    assert.deepEqual(supportingStarEvaluator.starIds, SUPPORTING_STAR_IDS);
+    assert.deepEqual(starLibraryV2Evaluator.starIds, STAR_IDS);
+    const committed = readInputs();
+    assert.deepEqual(evaluateStarRelease(committed), starLibraryV2Evaluator.evaluate(committed));
+    assert.deepEqual(evaluateStarRelease(committed), createReleaseEvaluator(STAR_LIBRARY_V2_PROFILE).evaluate(committed));
+    assert.deepEqual(readLedger(committed.ledger).value.size, 14);
+    // A V2 ledger is not a supporting ledger and the reverse; a V2 packet is not a supporting packet.
+    assert.equal(supportingStarEvaluator.readLedger(committed.ledger).reason, REASONS.LEDGER_MALFORMED);
+    assert.equal(readLedger(ledgerText(PACKET)).reason, REASONS.LEDGER_MALFORMED);
+    assert(supportingStarEvaluator.evaluate({ ...committed }).fileReasons.includes(REASONS.PACKET_MALFORMED));
+    assert(evaluateStarRelease({ ...committed, packet: PACKET }).fileReasons.includes(REASONS.PACKET_MALFORMED));
+    for (const bad of [null, {}, { ...SUPPORTING_STAR_PROFILE, starIds: [] }, { ...SUPPORTING_STAR_PROFILE, starIds: ['A'] }, { ...SUPPORTING_STAR_PROFILE, starIds: ['x', 'x'] },
+        { ...SUPPORTING_STAR_PROFILE, buildPublicContent: null }, { ...SUPPORTING_STAR_PROFILE, libraryId: 'bad id' }]) {
+        assert.throws(() => createReleaseEvaluator(bad), /invalid library profile/);
+    }
+});
+
+test('committed state: packet and ledger in sync, no decision; the artifact is all withheld and carries no content', () => {
+    const committed = readSupportingInputs();
+    assert.deepEqual(JSON.parse(committed.reviewers).reviewers, [], 'the shared reviewer list stays empty');
+    const artifactText = fs.readFileSync(path.join(root, SUPPORTING_PATHS.artifact), 'utf8').replace(/\r\n/g, '\n');
+    const { artifact, evaluation } = deriveSupportingStarRelease(committed);
+    assert.equal(artifactText, serialize(artifact), 'artifact is current (buildStarRelease --check)');
+    assert.deepEqual(evaluation.eligibleStarIds, []);
+    assert.deepEqual(artifact.stars, SUPPORTING_STAR_IDS.map((starId) => ({ starId, publication: 'withheld' })));
+    assert.doesNotMatch(artifactText, /publicContent|contentDigest|sections|paragraphs|labelVi|reviewerId|decision|evidence|recordId|docs\//);
+    assert.notEqual(committed.packet, null, 'the supporting packet is committed');
+    {
+        // Once the packet and ledger exist: ledger in sync, no decision anywhere.
+        assert.deepEqual(supportingLedgerDrift(committed.packet, committed.ledger), []);
+        for (const entry of JSON.parse(committed.ledger).entries) for (const gate of GATES) assert.deepEqual(entry.gates[gate], [], `${entry.starId}.${gate}`);
+        for (const record of JSON.parse(committed.packet).records) assert(!artifactText.includes(record.contentDigest), `${record.starId}: digest in artifact`);
+    }
+    assert.equal(defaultSupportingStarRelease.artifactValid, true);
+    assert.deepEqual(defaultSupportingStarRelease.releasedStarIds(), []);
+});
+
+test('withheld by default: a synthetic packet with an unapproved ledger withholds every star', () => {
+    const evaluation = evaluate({ ledger: ledgerText(PACKET) });
+    assert.deepEqual(evaluation.fileReasons, []);
+    assert.deepEqual(evaluation.eligibleStarIds, []);
+    for (const result of evaluation.records) assert.deepEqual(result.reasons, GATES.map((gate) => `${gate}:${REASONS.GATE_NO_DECISION}`), result.starId);
+    assert.deepEqual(evaluation.records.map((r) => r.starId), SUPPORTING_STAR_IDS, 'cohort order');
+    // The committed (empty) reviewer list makes every fixture approval unknown.
+    const unknown = supportingStarEvaluator.evaluate({ packet: PACKET, ledger: ledgerText(PACKET, approveAll(SUPPORTING_STAR_IDS)), reviewers: readSupportingInputs().reviewers });
+    assert.deepEqual(unknown.eligibleStarIds, []);
+    assert(resultFor(unknown, 'loc_ton').reasons.includes(`research_evidence:${REASONS.REVIEWER_UNKNOWN}`));
+});
+
+test('a complete, legitimately shaped synthetic approval releases that star only, disputes and unfavourable themes intact', () => {
+    const evaluation = evaluate({ ledger: ledgerText(PACKET, approveAll(['kinh_duong'])) });
+    assert.deepEqual(evaluation.eligibleStarIds, ['kinh_duong']);
+    const { artifact } = deriveSupportingStarRelease({ packet: PACKET, ledger: ledgerText(PACKET, approveAll(['kinh_duong'])), reviewers: reviewersText() });
+    const item = artifact.stars.find((s) => s.starId === 'kinh_duong');
+    assert.deepEqual(Object.keys(item), ['starId', 'publication', 'contentDigest', 'publicContent']);
+    assert.equal(item.contentDigest, contentDigestOf(item.publicContent));
+    for (const other of artifact.stars.filter((s) => s.starId !== 'kinh_duong')) assert.deepEqual(other, { starId: other.starId, publication: 'withheld' });
+    const runtime = createSupportingStarReleaseRuntime(artifact);
+    const entry = runtime.entry('kinh_duong');
+    assert.deepEqual(Object.keys(entry), ['schema', 'starId', 'displayName', 'scope', 'publication', 'content', 'contentVersion']);
+    assert.deepEqual(entry.content.sections.map((s) => s.key), ['overview', 'favourable', 'unfavourable', 'conditions', 'disputes', 'limitations']);
+    assert.equal(entry.content.facts.classification.disputed, true);
+    assert.deepEqual(entry.content.facts.themes.map((t) => [t.polarity, t.disputed]), [['favourable', false], ['unfavourable', true]]);
+    assert(entry.content.sections.find((s) => s.key === 'unfavourable').paragraphs.length > 0);
+    assert.equal(entry.contentVersion, 'supporting-stars-v1');
+    // Every star approved: all twelve released.
+    assert.deepEqual(evaluate({ ledger: ledgerText(PACKET, approveAll(SUPPORTING_STAR_IDS)) }).eligibleStarIds, SUPPORTING_STAR_IDS);
+});
+
+test('each gate is required, every decision condition applies, separation of duties holds', () => {
+    for (const missing of GATES) {
+        const ledger = ledgerText(PACKET, ({ entry, digestOf }) => { for (const gate of GATES) if (gate !== missing) entry('da_la').gates[gate].push(approval(gate, digestOf('da_la'))); });
+        assert.deepEqual(resultFor(evaluate({ ledger }), 'da_la').reasons, [`${missing}:${REASONS.GATE_NO_DECISION}`], missing);
+    }
+    const one = (decision, gate = 'research_evidence') => {
+        const ledger = ledgerText(PACKET, ({ entry, digestOf }) => {
+            for (const g of GATES) entry('da_la').gates[g].push(g === gate ? decision(digestOf('da_la')) : approval(g, digestOf('da_la')));
+        });
+        return resultFor(evaluate({ ledger }), 'da_la').reasons;
+    };
+    assert.deepEqual(one((d) => approval('research_evidence', d, { reviewerId: 'fixture-bot' })), [`research_evidence:${REASONS.REVIEWER_NOT_HUMAN}`]);
+    assert.deepEqual(one((d) => approval('research_evidence', d, { reviewerId: 'fixture-editor' })), [`research_evidence:${REASONS.REVIEWER_LACKS_ROLE}`]);
+    assert.deepEqual(one((d) => approval('research_evidence', d, { reviewerId: 'nobody-known' })), [`research_evidence:${REASONS.REVIEWER_UNKNOWN}`]);
+    assert.deepEqual(one(() => approval('research_evidence', 'f'.repeat(64))), [`research_evidence:${REASONS.DIGEST_MISMATCH}`]);
+    assert.deepEqual(one((d) => approval('research_evidence', d, { decision: 'rejected' })), [`research_evidence:${REASONS.GATE_REJECTED}`]);
+    assert.deepEqual(one((d) => approval('research_evidence', d, { approvedBy: 'x' })), [`research_evidence:${REASONS.DECISION_UNKNOWN_KEY}`]);
+    assert.deepEqual(one((d) => approval('research_evidence', d, { reviewedAt: '2026-02-30T00:00:00Z' })), [`research_evidence:${REASONS.TIMESTAMP_INVALID}`]);
+    assert.deepEqual(one((d) => approval('research_evidence', d, { reviewedAt: '2025-12-31T00:00:00Z' })), [`research_evidence:${REASONS.REVIEWER_NOT_YET_AUTHORIZED}`]);
+    assert.deepEqual(one((d) => approval('owner_publication', d, { reviewerId: 'fixture-research' }), 'owner_publication'), [`owner_publication:${REASONS.REVIEWER_LACKS_ROLE}`]);
+    // One person holding every role cannot release; a stranger-added reviewer does not count.
+    const solo = [{ ...FIXTURE_REVIEWERS[0], reviewerId: 'solo', githubLogin: 'solo', roles: ['research_evidence', 'vietnamese_editorial', 'rights_clearance', 'product_owner'] }];
+    const soloLedger = ledgerText(PACKET, ({ entry, digestOf }) => { for (const gate of GATES) entry('da_la').gates[gate].push(approval(gate, digestOf('da_la'), { reviewerId: 'solo' })); });
+    assert.deepEqual(resultFor(evaluate({ ledger: soloLedger, reviewers: reviewersText(solo) }), 'da_la').reasons, [REASONS.SEPARATION_OF_DUTIES]);
+    const stranger = FIXTURE_REVIEWERS.map((r) => (r.reviewerId === 'fixture-rights' ? { ...r, addedBy: 'stranger' } : r));
+    const all = ledgerText(PACKET, approveAll(['da_la']));
+    assert(resultFor(evaluate({ ledger: all, reviewers: reviewersText(stranger) }), 'da_la').reasons.includes(`rights_clearance:${REASONS.REVIEWER_NOT_ADDED_BY_OWNER}`));
+    // Decisions later than the build time.
+    assert(resultFor(supportingStarEvaluator.evaluate({ packet: PACKET, ledger: all, reviewers: reviewersText(), now: Date.parse(ADDED) }), 'da_la').reasons.includes(`research_evidence:${REASONS.TIMESTAMP_IN_FUTURE}`));
+    assert.equal(futureTimestamps({ ledger: all, reviewers: null }, Date.parse(ADDED)).length, 4);
+});
+
+test('digest binding: a text change voids every approval until it is re-reviewed', () => {
+    const approved = ledgerText(PACKET, approveAll(['van_khuc', 'thien_ma']));
+    const packet = syntheticPacket();
+    const record = packet.records.find((r) => r.starId === 'van_khuc');
+    const oldDigest = record.contentDigest;
+    record.editorial.unfavourableVi = [`${record.editorial.unfavourableVi[0]} Câu bổ sung.`];
+    withDerived(record);
+    assert.notEqual(record.contentDigest, oldDigest);
+    const changed = serialize(packet);
+    assert(resultFor(evaluate({ packet: changed, ledger: approved }), 'van_khuc').reasons.includes(REASONS.LEDGER_ENTRY_STALE));
+    const synced = serialize(syncSupportingLedger(changed, approved));
+    assert.deepEqual(resultFor(evaluate({ packet: changed, ledger: synced }), 'van_khuc').reasons, GATES.map((gate) => `${gate}:${REASONS.DIGEST_MISMATCH}`));
+    assert.equal(resultFor(evaluate({ packet: changed, ledger: synced }), 'thien_ma').eligible, true, 'other stars keep their approvals');
+    const ledger = JSON.parse(synced);
+    for (const gate of GATES) ledger.entries.find((e) => e.starId === 'van_khuc').gates[gate].push(approval(gate, record.contentDigest, { reviewedAt: '2026-07-01T00:00:00Z' }));
+    assert.deepEqual(evaluate({ packet: changed, ledger: serialize(ledger) }).eligibleStarIds, ['van_khuc', 'thien_ma']);
+});
+
+test('fail closed: invalid metadata, wrong identity, malformed or oversized text and unknown keys withhold', () => {
+    const approved = ledgerText(PACKET, approveAll(SUPPORTING_STAR_IDS));
+    assert.equal(evaluate({ ledger: approved }).eligibleStarIds.length, SUPPORTING_STAR_IDS.length, 'baseline');
+    const tamper = (edit, { rederive = false, rehash = false } = {}) => {
+        const packet = syntheticPacket(); const r = packet.records[0]; edit(r);
+        if (rederive) withDerived(r);
+        if (rehash) r.contentDigest = contentDigestOf(r.publicContent);
+        return resultFor(evaluate({ packet: serialize(packet), ledger: approved }), 'loc_ton').reasons;
+    };
+    // Record metadata and identity.
+    assert(tamper((r) => { r.recordId = 'star-library-v2.loc_ton'; }).includes(REASONS.RECORD_MALFORMED), 'recordId of another library');
+    assert(tamper((r) => { r.recordId = 'supporting-stars-v1.da_la'; }).includes(REASONS.RECORD_MALFORMED), 'recordId of another star');
+    assert(tamper((r) => { r.sourceRevision = 'not-a-digest'; }).includes(REASONS.RECORD_MALFORMED));
+    assert(tamper((r) => { r.editorialVersion = 'bad version!'; }).includes(REASONS.RECORD_MALFORMED));
+    assert(tamper((r) => { r.contentDigest = 'E'.repeat(64); }).includes(REASONS.RECORD_MALFORMED));
+    // Content: edited text without rederivation, rehashed but not the derivation, oversized, unsafe, unknown keys.
+    assert(tamper((r) => { r.publicContent.sections[0].paragraphs[0] = 'Văn bản bị sửa trực tiếp.'; }).includes(REASONS.CONTENT_DIGEST_INVALID));
+    assert(tamper((r) => { r.publicContent.sections[0].paragraphs[0] = 'Văn bản bị sửa trực tiếp.'; }, { rehash: true }).includes(REASONS.CONTENT_DIGEST_INVALID));
+    assert(tamper((r) => { r.editorial.overviewVi = 'x'.repeat(4001); }, { rederive: true }).includes(REASONS.RECORD_MALFORMED));
+    assert(tamper((r) => { r.editorial.overviewVi = '<script>x</script>'; }, { rederive: true }).includes(REASONS.RECORD_MALFORMED));
+    assert(tamper((r) => { r.publicContent.facts.extra = true; }, { rehash: true }).includes(REASONS.RECORD_MALFORMED));
+    assert(tamper((r) => { r.publicContent.sections[0].note = 'x'; }, { rehash: true }).includes(REASONS.RECORD_MALFORMED));
+    assert(tamper((r) => { r.attributes.brightness = { value: 'mieu' }; }).includes(REASONS.RECORD_MALFORMED), 'a non-derivable record');
+    // Dropping the unfavourable section or the dispute flag after review is a content change, caught by the digest.
+    assert(tamper((r) => { r.publicContent.sections.splice(2, 1); }).includes(REASONS.RECORD_MALFORMED));
+    const pk = syntheticPacket(); const kd = pk.records.find((r) => r.starId === 'kinh_duong'); kd.publicContent.facts.classification.disputed = false; kd.contentDigest = contentDigestOf(kd.publicContent);
+    assert(resultFor(evaluate({ packet: serialize(pk), ledger: approved }), 'kinh_duong').reasons.includes(REASONS.CONTENT_DIGEST_INVALID), 'a softened dispute flag');
+    // A record missing from the packet withholds that star only.
+    const missing = syntheticPacket(); missing.records = missing.records.filter((r) => r.starId !== 'dia_kiep');
+    const partial = evaluate({ packet: serialize(missing), ledger: approved });
+    assert.equal(partial.eligibleStarIds.length, SUPPORTING_STAR_IDS.length - 1);
+    assert(resultFor(partial, 'dia_kiep').reasons.includes(REASONS.RECORD_MISSING));
+    // Files.
+    const edit = (fn) => { const l = JSON.parse(approved); fn(l); return serialize(l); };
+    const cases = [
+        [{ packet: null }, REASONS.PACKET_MISSING],
+        [{ packet: '{' }, REASONS.PACKET_MALFORMED],
+        [{ packet: serialize({ ...syntheticPacket(), schema: 'b3.star-library/2' }) }, REASONS.PACKET_MALFORMED],
+        [{ packet: serialize({ ...syntheticPacket(), libraryId: 'star-library-v2' }) }, REASONS.PACKET_MALFORMED],
+        [{ packet: serialize((() => { const p = syntheticPacket(); p.records.push(p.records[0]); return p; })()) }, REASONS.PACKET_MALFORMED],
+        [{ ledger: null }, REASONS.LEDGER_MISSING],
+        [{ ledger: edit((l) => { l.libraryId = 'star-library-v2'; }) }, REASONS.LEDGER_MALFORMED],
+        [{ ledger: edit((l) => { l.entries[0].recordId = 'supporting-stars-v1.da_la'; }) }, REASONS.LEDGER_MALFORMED],
+        [{ ledger: edit((l) => { l.entries[0].starId = 'tu_vi'; l.entries[0].recordId = 'supporting-stars-v1.tu_vi'; }) }, REASONS.LEDGER_MALFORMED],
+        [{ ledger: edit((l) => { l.entries[0].extra = 1; }) }, REASONS.LEDGER_MALFORMED],
+        [{ ledger: edit((l) => { l.entries.push(l.entries[0]); }) }, REASONS.LEDGER_DUPLICATE_ENTRY],
+        [{ ledger: approved.replace('"libraryId": "supporting-stars-v1",', '"libraryId": "supporting-stars-v1", "libraryId": "supporting-stars-v1",') }, REASONS.LEDGER_MALFORMED],
+        [{ ledger: approved, reviewers: null }, REASONS.REVIEWERS_MISSING],
+        [{ ledger: approved, reviewers: reviewersText([{ ...FIXTURE_REVIEWERS[0], trusted: true }]) }, REASONS.REVIEWERS_MALFORMED]
+    ];
+    for (const [texts, reason] of cases) {
+        const evaluation = evaluate({ ledger: approved, ...texts });
+        assert.deepEqual(evaluation.eligibleStarIds, [], reason);
+        assert(evaluation.fileReasons.includes(reason), `${reason}: got ${evaluation.fileReasons}`);
+        assert.deepEqual(deriveSupportingStarRelease({ packet: PACKET, ledger: approved, reviewers: reviewersText(), ...texts }).artifact.stars.filter((s) => s.publication !== 'withheld'), [], reason);
+    }
+});
+
+test('ledger sync: creates entries from the packet, never drops an entry or touches a decision', () => {
+    const fresh = syncSupportingLedger(PACKET, null);
+    assert.equal(fresh.libraryId, 'supporting-stars-v1');
+    assert.deepEqual(fresh.entries.map((e) => e.starId), SUPPORTING_STAR_IDS);
+    assert.deepEqual(fresh.entries.flatMap((e) => GATES.flatMap((gate) => e.gates[gate])), [], 'a fresh ledger has no decision');
+    assert.match(fresh.policy, /SUPPORTING_STAR_KNOWLEDGE_V1\.md/);
+    const approved = ledgerText(PACKET, approveAll(['loc_ton']));
+    assert.equal(serialize(syncSupportingLedger(PACKET, approved)), approved, 'idempotent');
+    const edit = (fn) => { const l = JSON.parse(approved); fn(l); return serialize(l); };
+    assert.throws(() => syncSupportingLedger(PACKET, edit((l) => { l.entries.push(l.entries[0]); })), /duplicate ledger entry for loc_ton/);
+    assert.throws(() => syncSupportingLedger(PACKET, edit((l) => { l.entries[0].extra = 1; })), /fails validation/);
+    const missingOne = edit((l) => { l.entries = l.entries.filter((e) => e.starId !== 'da_la'); });
+    assert.equal(syncSupportingLedger(PACKET, missingOne).entries.length, SUPPORTING_STAR_IDS.length);
+    const short = syntheticPacket(); short.records.pop();
+    assert.throws(() => syncSupportingLedger(serialize(short), approved), /packet has no record for huu_bat/);
+    assert.deepEqual(supportingLedgerDrift(PACKET, approved), []);
+    assert.match(supportingLedgerDrift(PACKET, edit((l) => { l.entries[1].contentDigest = 'f'.repeat(64); })).join('\n'), /out of sync/);
+    assert.match(supportingLedgerDrift(PACKET, null).join('\n'), /supporting-stars-v1: packet or ledger missing/);
+});
+
+test('runtime fails closed: bad artifact, tampered digest or shape, duplicates, unknown keys, wrong library', () => {
+    const good = fixtureArtifact(['loc_ton', 'kinh_duong']);
+    assert.deepEqual(createSupportingStarReleaseRuntime(clone(good)).releasedStarIds(), ['loc_ton', 'kinh_duong']);
+    const withheldAll = (artifact, label) => assert.deepEqual(createSupportingStarReleaseRuntime(artifact).releasedStarIds(), [], label);
+    withheldAll(null, 'null');
+    withheldAll(loadSupportingStarReleaseArtifact(new URL('file:///nonexistent/supporting.json')), 'unreadable');
+    withheldAll({ ...clone(good), schema: 'b3.star-release/9' }, 'schema');
+    withheldAll({ ...clone(good), libraryId: 'star-library-v2' }, 'library');
+    withheldAll({ ...clone(good), contentVersion: 'star-library-v2' }, 'version');
+    withheldAll({ ...clone(good), stars: 'all' }, 'stars');
+    const edit = (fn) => { const a = clone(good); fn(a.stars[0]); return createSupportingStarReleaseRuntime(a).releasedStarIds(); };
+    assert.deepEqual(edit((s) => { s.publicContent.sections[0].paragraphs[0] = 'Văn bản thay thế.'; }), ['kinh_duong']);
+    assert.deepEqual(edit((s) => { s.contentDigest = 'a'.repeat(64); }), ['kinh_duong']);
+    assert.deepEqual(edit((s) => { s.publicContent.sections[0].paragraphs[0] = '<b>x</b>'; s.contentDigest = contentDigestOf(s.publicContent); }), ['kinh_duong']);
+    assert.deepEqual(edit((s) => { s.publicContent.facts.extra = 1; s.contentDigest = contentDigestOf(s.publicContent); }), ['kinh_duong']);
+    assert.deepEqual(edit((s) => { s.reviewerId = 'x'; }), ['kinh_duong']);
+    assert.deepEqual(edit((s) => { s.publication = 'RELEASED'; }), ['kinh_duong']);
+    const dup = clone(good); dup.stars.push(clone(dup.stars[0]));
+    assert.deepEqual(createSupportingStarReleaseRuntime(dup).releasedStarIds(), ['kinh_duong']);
+    // A V2 artifact item for a main star is never served here.
+    const foreign = clone(good); foreign.stars.push({ ...clone(good.stars[0]), starId: 'tu_vi' });
+    assert.equal(createSupportingStarReleaseRuntime(foreign).entry('tu_vi'), null);
+    // Content verified against the supporting rules, not the V2 ones.
+    assert.deepEqual(supportingPublicContentProblems(good.stars[0].publicContent), []);
+});
+
+test('runtime envelopes: catalog identity, exact keys, deep freeze, ids outside the cohort are null', () => {
+    const runtime = createSupportingStarReleaseRuntime(fixtureArtifact(['loc_ton']));
+    const index = runtime.index();
+    assert.deepEqual(Object.keys(index), ['schema', 'stars']);
+    assert.equal(index.schema, SUPPORTING_INDEX_SCHEMA);
+    assert.deepEqual(index.stars.map((e) => e.starId), SUPPORTING_STAR_IDS);
+    for (const starId of SUPPORTING_STAR_IDS) {
+        const entry = runtime.entry(starId);
+        assert.equal(entry.schema, SUPPORTING_ENTRY_SCHEMA);
+        assert.equal(entry.displayName, getStarById(starId).displayName);
+        assert.equal(entry.scope, 'general');
+        if (starId !== 'loc_ton') assert.deepEqual(entry, { schema: SUPPORTING_ENTRY_SCHEMA, starId, displayName: getStarById(starId).displayName, scope: 'general', publication: { state: 'withheld', audience: 'public' } });
+    }
+    const entry = runtime.entry('loc_ton');
+    for (const value of [entry, entry.publication, entry.content, entry.content.sections, entry.content.sections[0], entry.content.sections[0].paragraphs,
+        entry.content.facts, entry.content.facts.classification, entry.content.facts.aliases, entry.content.facts.attributes, entry.content.facts.attributes.element,
+        entry.content.facts.themes, entry.content.facts.themes[0], index.stars]) assert(Object.isFrozen(value));
+    assert.throws(() => { entry.content.sections[0].paragraphs[0] = 'x'; }, TypeError);
+    for (const id of ['tu_vi', 'thien_khoi', 'thien_viet', 'thien_khong', '__proto__', 'constructor', 'LOC_TON', '', null, undefined, 42]) assert.equal(runtime.entry(id), null, String(id));
+});
+
+test('import boundary and packaging: the runtime reads only its artifact; the image carries no supporting packet or ledger', () => {
+    const src = path.join(root, 'backend/src');
+    const runtimeText = fs.readFileSync(path.join(src, 'knowledge/stars/supportingStarRelease.js'), 'utf8');
+    assert(runtimeText.includes("new URL('./supporting-star-release.v1.json', import.meta.url)"));
+    assert.doesNotMatch(runtimeText, /docs\/knowledge|review-ledger|authorized-reviewers|SUPPORTING_STARS\.json|starReleaseGates|starLibrary\.js/);
+    for (const file of ['supportingStarContent.js', 'supportingStarRelease.js']) {
+        assert.doesNotMatch(fs.readFileSync(path.join(src, 'knowledge/stars', file), 'utf8'), /legacy-stars|meaningLookup|meaningV2|readFileSync\([^)]*docs/, file);
+    }
+    assert.match(fs.readFileSync(path.join(src, 'routes/starRoutes.js'), 'utf8'), /from '\.\.\/knowledge\/stars\/supportingStarRelease\.js'/);
+    const dockerfile = fs.readFileSync(path.join(root, 'deploy/backend.Dockerfile'), 'utf8');
+    assert.doesNotMatch(dockerfile, /supporting-stars-v1|releases/);
+    assert.match(dockerfile, /COPY[^\n]*backend\/src/, 'the artifact ships through backend/src');
+    assert(fs.existsSync(path.join(root, SUPPORTING_PATHS.artifact)));
+    assert.deepEqual(Object.keys(LIBRARIES), ['starLibraryV2', 'supportingStarsV1']);
+    assert.equal(SUPPORTING_PATHS.reviewers, PATHS.reviewers, 'one shared reviewer list');
+});
+
+test('CLI: report, --write, --check and --sync-ledger cover both libraries (temporary copy)', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'supporting-star-release-'));
+    const script = path.join(REPO_ROOT, 'backend/scripts/buildStarRelease.mjs');
+    const run = (...args) => spawnSync(process.execPath, [script, ...args], { env: { ...process.env, STAR_RELEASE_ROOT: tmp }, encoding: 'utf8' });
+    const put = (rel, text) => { fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true }); fs.writeFileSync(path.join(tmp, rel), text); };
+    try {
+        for (const rel of Object.values(PATHS)) put(rel, fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8'));
+        // No supporting file at all: --check checks V2 and skips the supporting library.
+        let result = run('--check');
+        assert.equal(result.status, 0, result.stderr);
+        assert.match(result.stdout, /supporting-stars-v1: not present in this root \(skipped\)/);
+        // Report: every supporting star withheld with PACKET_MISSING.
+        result = run();
+        assert.equal(result.status, 0, result.stderr);
+        assert.match(result.stdout, /\[supporting-stars-v1\][\s\S]*loc_ton\s+WITHHELD\s+PACKET_MISSING/);
+        // --write without the packet writes an all-withheld artifact; --check then fails like V2 on a missing packet.
+        result = run('--write');
+        assert.equal(result.status, 0, result.stderr);
+        assert.deepEqual(JSON.parse(fs.readFileSync(path.join(tmp, SUPPORTING_PATHS.artifact), 'utf8')).stars.map((s) => s.publication), SUPPORTING_STAR_IDS.map(() => 'withheld'));
+        result = run('--check');
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, /supporting-stars-v1: packet or ledger missing/);
+        result = run('--sync-ledger');
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, /FAIL missing docs\/knowledge\/research\/supporting-stars-v1\/SUPPORTING_STARS\.json/);
+        assert.equal(fs.existsSync(path.join(tmp, SUPPORTING_PATHS.ledger)), false, 'nothing written');
+        // With a (synthetic) packet: --sync-ledger creates the ledger with no decision; --check flags the stale artifact.
+        put(SUPPORTING_PATHS.packet, PACKET);
+        result = run('--sync-ledger');
+        assert.equal(result.status, 0, result.stderr);
+        const ledger = JSON.parse(fs.readFileSync(path.join(tmp, SUPPORTING_PATHS.ledger), 'utf8'));
+        assert.deepEqual(ledger.entries.map((e) => e.starId), SUPPORTING_STAR_IDS);
+        assert.deepEqual(ledger.entries.flatMap((e) => GATES.flatMap((gate) => e.gates[gate])), []);
+        result = run('--check');
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, /supporting-star-release\.v1\.json is stale/);
+        assert.equal(run('--write').status, 0);
+        result = run('--check');
+        assert.equal(result.status, 0, result.stderr);
+        assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 12 withheld\)/);
+        // A duplicated supporting entry: --sync-ledger refuses and writes nothing, V2 included.
+        const dup = clone(ledger); dup.entries.push(dup.entries[0]);
+        put(SUPPORTING_PATHS.ledger, serialize(dup));
+        const v2Before = fs.readFileSync(path.join(tmp, PATHS.ledger), 'utf8');
+        result = run('--sync-ledger');
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, /--sync-ledger refused: duplicate ledger entry for loc_ton/);
+        assert.equal(fs.readFileSync(path.join(tmp, PATHS.ledger), 'utf8'), v2Before);
+        assert.match(run('--check').stderr, /duplicate entry for loc_ton/);
+    } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});

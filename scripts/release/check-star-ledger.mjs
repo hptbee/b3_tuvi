@@ -1,24 +1,28 @@
 #!/usr/bin/env node
-// Base-anchored append-only check for the Star Knowledge V2 release governance files (CI research job).
+// Base-anchored append-only check for the star release governance files (CI research job): the Star Knowledge V2
+// ledger, the Supporting Star Knowledge V1 ledger and the shared reviewer list.
 //   node scripts/release/check-star-ledger.mjs
 // Trust root: the merge-base of the change, resolved exactly as scripts/research/validate-research.mjs does
 // (RESEARCH_CI_BASE, or the GitHub pull_request/push event, or origin/main for a local run). Against that base:
-//   - review-ledger.json: no entry removed; in every gate list the base decisions are unchanged (same keys, values and
+//   - each review-ledger.json: no entry removed; in every gate list the base decisions are unchanged (same keys, values and
 //     key order) and new decisions are only appended. Identity fields may change (buildStarRelease --sync-ledger).
 //   - authorized-reviewers.json: no reviewer removed (removal is not supported: revoking a reviewer is a policy change
 //     to this check, reviewed by the code owner); an existing entry keeps every field, and its roles may only be
 //     appended to.
-//   - both head files pass the evaluator's file validation (no duplicate key, duplicate entry or malformed entry).
+//   - every head file passes the evaluator's file validation (no duplicate key, duplicate entry or malformed entry).
 // CI fails closed without a trusted base; a local run without origin/main needs STAR_LEDGER_LOCAL_UNTRUSTED=1.
 // There is no signing: authenticity rests on the reviewed pull request (CODEOWNERS and the owner's branch ruleset).
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { makeGit, resolveRange } from '../research/validate-research.mjs';
-import { GATES, REVIEWER_KEYS, evaluateStarRelease, parseStrictJson, readLedger } from '../../backend/src/knowledge/stars/starReleaseGates.js';
+import { GATES, REVIEWER_KEYS, evaluateStarRelease, parseStrictJson, readLedger, supportingStarEvaluator } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 
 export const LEDGER_PATH = 'docs/knowledge/releases/star-library-v2/review-ledger.json';
 export const REVIEWERS_PATH = 'docs/knowledge/releases/authorized-reviewers.json';
 export const PACKET_PATH = 'docs/knowledge/research/star-library-v2/STAR_LIBRARY.json';
+// Supporting Star Knowledge V1 (docs/tuvi/SUPPORTING_STAR_KNOWLEDGE_V1.md): same rules, its own ledger.
+export const SUPPORTING_LEDGER_PATH = 'docs/knowledge/releases/supporting-stars-v1/review-ledger.json';
+export const SUPPORTING_PACKET_PATH = 'docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json';
 
 const lf = (text) => (text === null || text === undefined ? null : text.replace(/\r\n/g, '\n'));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -28,25 +32,25 @@ function parse(text, label, problems) {
     try { return parseStrictJson(text); } catch { problems.push(`${label}: not valid JSON (or a duplicate key)`); return undefined; }
 }
 
-/** Append-only comparison of two ledger texts (null = file absent). */
-export function compareLedgers(baseText, headText) {
+/** Append-only comparison of two ledger texts (null = file absent); `ledgerPath` labels the problems. */
+export function compareLedgers(baseText, headText, ledgerPath = LEDGER_PATH) {
     const problems = [];
     if (baseText === null) return problems; // new file: nothing to preserve
-    if (headText === null) return [`${LEDGER_PATH}: removed (the ledger is append-only)`];
-    const base = parse(baseText, `${LEDGER_PATH} at base`, problems);
-    const head = parse(headText, LEDGER_PATH, problems);
+    if (headText === null) return [`${ledgerPath}: removed (the ledger is append-only)`];
+    const base = parse(baseText, `${ledgerPath} at base`, problems);
+    const head = parse(headText, ledgerPath, problems);
     if (!base || !head) return problems;
     const headEntries = new Map((Array.isArray(head.entries) ? head.entries : []).map((e) => [e?.starId, e]));
     for (const entry of Array.isArray(base.entries) ? base.entries : []) {
         const now = headEntries.get(entry?.starId);
-        if (!now) { problems.push(`${LEDGER_PATH}: entry ${entry?.starId} removed`); continue; }
+        if (!now) { problems.push(`${ledgerPath}: entry ${entry?.starId} removed`); continue; }
         for (const gate of GATES) {
             const before = Array.isArray(entry.gates?.[gate]) ? entry.gates[gate] : [];
             const after = Array.isArray(now.gates?.[gate]) ? now.gates[gate] : null;
-            if (!after) { problems.push(`${LEDGER_PATH}: ${entry.starId}.${gate} removed`); continue; }
-            if (after.length < before.length) problems.push(`${LEDGER_PATH}: ${entry.starId}.${gate}: a decision was removed`);
+            if (!after) { problems.push(`${ledgerPath}: ${entry.starId}.${gate} removed`); continue; }
+            if (after.length < before.length) problems.push(`${ledgerPath}: ${entry.starId}.${gate}: a decision was removed`);
             before.forEach((decision, i) => {
-                if (i < after.length && !same(decision, after[i])) problems.push(`${LEDGER_PATH}: ${entry.starId}.${gate}[${i}]: an earlier decision was rewritten`);
+                if (i < after.length && !same(decision, after[i])) problems.push(`${ledgerPath}: ${entry.starId}.${gate}[${i}]: an earlier decision was rewritten`);
             });
         }
     }
@@ -73,12 +77,13 @@ export function compareReviewers(baseText, headText) {
     return problems;
 }
 
-/** Head-file validation shared with the evaluator. */
-export function headFileProblems({ packet, ledger, reviewers }) {
+/** Head-file validation shared with the evaluator (`supportingLedger` absent or null = no supporting ledger). */
+export function headFileProblems({ packet, ledger, reviewers, supportingLedger = null }) {
     const problems = [];
-    if (ledger !== null) {
-        const checked = readLedger(ledger);
-        if (checked.reason) problems.push(`${LEDGER_PATH}: ${checked.reason}${checked.starId ? ` (${checked.starId})` : ''}`);
+    for (const [text, read, label] of [[ledger, readLedger, LEDGER_PATH], [supportingLedger, supportingStarEvaluator.readLedger, SUPPORTING_LEDGER_PATH]]) {
+        if (text === null) continue;
+        const checked = read(text);
+        if (checked.reason) problems.push(`${label}: ${checked.reason}${checked.starId ? ` (${checked.starId})` : ''}`);
     }
     if (reviewers !== null) {
         const { fileReasons } = evaluateStarRelease({ packet, ledger, reviewers });
@@ -92,9 +97,10 @@ export function checkStarLedger({ env = process.env, git = makeGit(), read = (p)
     const ci = env.CI === 'true' || env.GITHUB_ACTIONS === 'true' || Boolean(env.GITHUB_EVENT_NAME);
     if (!range.base && (ci || env.STAR_LEDGER_LOCAL_UNTRUSTED !== '1')) throw new Error('Trusted base unavailable; CI fails closed. Local non-authoritative mode requires STAR_LEDGER_LOCAL_UNTRUSTED=1.');
     const atBase = (p) => (range.base ? lf(git.show(range.base, p)?.toString('utf8') ?? null) : null);
-    const head = { packet: lf(read(PACKET_PATH)), ledger: lf(read(LEDGER_PATH)), reviewers: lf(read(REVIEWERS_PATH)) };
+    const head = { packet: lf(read(PACKET_PATH)), ledger: lf(read(LEDGER_PATH)), reviewers: lf(read(REVIEWERS_PATH)), supportingLedger: lf(read(SUPPORTING_LEDGER_PATH)) };
     const problems = [
         ...compareLedgers(atBase(LEDGER_PATH), head.ledger),
+        ...compareLedgers(atBase(SUPPORTING_LEDGER_PATH), head.supportingLedger, SUPPORTING_LEDGER_PATH),
         ...compareReviewers(atBase(REVIEWERS_PATH), head.reviewers),
         ...headFileProblems(head)
     ];

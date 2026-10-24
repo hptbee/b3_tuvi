@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
+import { openAdvancedTools } from './ux-controls.js';
 
 // Real server error shape plus non-JSON failures: never render backend content.
 for (const failure of [
@@ -26,7 +27,7 @@ for (const failure of [
 }
 
 for (const target of [
-  { endpoint: 'interpretations/analyze', panel: '.evidence-panel', retry: 'Tải lại cấu trúc cung' },
+  { endpoint: 'interpretations/analyze', panel: 'section.evidence-panel', retry: 'Tải lại cấu trúc cung' },
   { endpoint: 'combinations/match', panel: '.cach-cuc-panel', retry: 'Thử lại cách cục' },
 ]) {
   for (const failure of [
@@ -40,6 +41,7 @@ for (const target of [
         status: failure.status, contentType: failure.contentType, body: failure.body,
       }));
       await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
+      await openAdvancedTools(page);
       const panel = page.locator(target.panel);
       await expect(panel.getByRole('alert')).toContainText(failure.message);
       await expect(panel).not.toContainText('PRIVATE');
@@ -152,6 +154,7 @@ test('a combination API failure does not appear as an empty match result', async
     status: 500, contentType: 'application/json', body: JSON.stringify({ error: 'Lỗi đối chiếu cách cục' })
   }));
   await page.goto(chartUrl);
+  await openAdvancedTools(page);
   await expect(page.getByRole('alert')).toContainText('Chưa tải được thông tin. Vui lòng thử lại.');
   await expect(page.locator('.palace-box')).toHaveCount(12);
   await expect(page.locator('.cach-cuc-loading')).toHaveCount(0);

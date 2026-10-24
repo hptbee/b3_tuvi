@@ -1,3 +1,4 @@
+import { openAdvancedTools } from './ux-controls.js';
 import { test, expect } from '@playwright/test';
 
 const profile = 'iztro-pinned-menh-cuc-decadal';
@@ -20,6 +21,7 @@ function closedProse(cap) {
 
 test('explicit major ages cover first/next/final periods and both nonplacements', async ({ page }) => {
   await page.goto(`${chartUrl}1`);
+  await openAdvancedTools(page);
   const panel = panelFor(page);
   await expect(panel).toContainText('Chọn hồ sơ và nhập tuổi mụ');
   await expect(page.getByLabel('Hồ sơ Đại hạn', { exact: true })).toHaveValue('');
@@ -56,6 +58,7 @@ test('explicit major ages cover first/next/final periods and both nonplacements'
 
 test('female modern major direction is reversed with the same explicit age convention', async ({ page }) => {
   await page.goto(`${chartUrl}-1`);
+  await openAdvancedTools(page);
   const body = await apply(page, 15);
   closedProse(body.time.capabilities.dai_han_modern);
   expect(body.time.capabilities.dai_han_modern).toMatchObject({ branch: 'Sửu', decadeIndex: 1, decadeStartAge: 15, decadeEndAge: 24 });
@@ -64,6 +67,7 @@ test('female modern major direction is reversed with the same explicit age conve
 
 test('major and minor profiles coexist with viewing year and hide unapplied major edits', async ({ page }) => {
   await page.goto(`${chartUrl}1`);
+  await openAdvancedTools(page);
   await page.getByLabel('Hồ sơ Tiểu hạn', { exact: true }).selectOption('iztro-pinned-age1-sex-triad');
   await page.getByLabel('Tuổi mụ nhập trực tiếp', { exact: true }).fill('2');
   await page.getByRole('button', { name: 'Áp dụng tuổi mụ', exact: true }).click();
@@ -80,6 +84,7 @@ test('major and minor profiles coexist with viewing year and hide unapplied majo
 
 test('invalid major age never requests a placement and controls fit mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await page.goto(`${chartUrl}1`);
+  await openAdvancedTools(page);
   await apply(page, 5); const panel = panelFor(page);
   await page.getByLabel('Tuổi mụ cho Đại hạn', { exact: true }).fill('126');
   let invalidRequests = 0;

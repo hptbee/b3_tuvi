@@ -1,7 +1,9 @@
+import { openAdvancedTools } from './ux-controls.js';
 import { test, expect } from '@playwright/test';
 
 test('maps accepted annual stars on the calculated chart and resets the year', async ({ page }) => {
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
+  await openAdvancedTools(page);
   const placements = page.getByRole('region', { name: 'Vị trí sao theo chi năm xem' });
   await expect(placements).toContainText('Chọn chi năm xem');
   const year = page.getByRole('combobox', { name: 'Chi năm xem', exact: true });

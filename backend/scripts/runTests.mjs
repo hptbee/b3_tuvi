@@ -149,7 +149,9 @@ export const unitTests = [
     'test/starLibraryV2.test.mjs',
     'test/starReleaseGates.test.mjs',
     'test/starReleaseRuntime.test.mjs',
-    'test/starRuntimePackaging.test.mjs'
+    'test/starRuntimePackaging.test.mjs',
+    'test/supportingStarContent.test.mjs',
+    'test/supportingStarRelease.test.mjs'
 ];
 
 // Files that assert a wall-clock budget. Under TEST_JOBS>1 they run alone, after the concurrent phase, so CPU contention
@@ -199,7 +201,8 @@ export const integrationTests = [
     'test/lunarOutputGuard.test.mjs',
     'test/b3CalendarRoutes.integration.test.mjs',
     'test/starRoutes.integration.test.mjs',
-    'test/starKnowledgeAdapterMatrix.integration.test.mjs'
+    'test/starKnowledgeAdapterMatrix.integration.test.mjs',
+    'test/supportingStarRoutes.integration.test.mjs'
 ];
 
 const checks = [

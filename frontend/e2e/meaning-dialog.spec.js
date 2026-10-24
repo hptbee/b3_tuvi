@@ -1,3 +1,4 @@
+import { openStarFilters, openViewOptions } from './ux-controls.js';
 import { test, expect } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -17,9 +18,11 @@ test('main-star directory opens the existing knowledge panel with native focus a
     await page.setViewportSize({ width, height: 900 });
     await page.goto(chartUrl);
     const inline = width === 320 || width === 390;
+    if (inline) await openViewOptions(page);
     if (inline) await page.getByRole('button', { name: 'Đọc liên tục', exact: true }).click();
     await page.locator('.chart-star-explorer > summary').click();
     const beforeBrowse = await page.locator('.palace-box.is-selected').evaluateAll(nodes => nodes.map(node => node.dataset.position));
+    await openStarFilters(page);
     await page.getByRole('button', { name: 'Danh mục chính tinh', exact: true }).click();
     await expect(page.locator('.star-explorer-directory-note')).toContainText('14 / 14 chính tinh, 14 vị trí');
     await expect(page.getByRole('list', { name: 'Kết quả tìm sao' }).getByRole('listitem')).toHaveCount(14);
@@ -103,6 +106,7 @@ test('star knowledge fits reading widths, remains keyboard accessible at enlarge
   for (const width of [320, 375, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(chartUrl);
+    await openViewOptions(page);
     await page.getByRole('button', { name: 'Đọc liên tục', exact: true }).click();
     await page.locator('.chart-star-explorer > summary').click();
     await page.getByRole('searchbox', { name: 'Tìm tên sao' }).fill('tu vi');
@@ -145,6 +149,7 @@ test('continuous reading supports native keyboard navigation without a second di
   for (const width of [320, 375, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(chartUrl);
+    await openViewOptions(page);
     const enter = page.getByRole('button', { name: 'Đọc liên tục', exact: true });
     await enter.focus();
     await page.keyboard.press('Enter');
@@ -170,6 +175,7 @@ test('continuous reading supports native keyboard navigation without a second di
     await expect(reading.locator('.detail-star[aria-current="true"]')).toHaveCount(1);
     await expect(page.getByRole('dialog')).toHaveCount(0);
     const selected = await choice.inputValue();
+    await openViewOptions(page);
     await page.getByRole('button', { name: 'Đọc từng cung', exact: true }).click();
     await expect(reading).toHaveCount(0);
     await expect(choice).toHaveValue(selected);
@@ -227,7 +233,8 @@ test('star search and relation navigation preserve a single selected palace at p
   for (const width of [320, 375, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(chartUrl);
-    await expect(page.getByRole('button', { name: /Mệnh:/ })).toBeVisible();
+    await expect(page.locator('.palace-box')).toHaveCount(12);
+    await expect(page.locator('.chart-star-explorer > summary')).toBeVisible();
     await page.locator('.chart-star-explorer > summary').focus();
     await page.keyboard.press('Enter');
     const search = page.getByRole('searchbox', { name: 'Tìm tên sao', exact: true });
@@ -237,7 +244,7 @@ test('star search and relation navigation preserve a single selected palace at p
     const artifactDir = path.resolve('..', '.b3', 'autodev', 'frontend-v5');
     await mkdir(artifactDir, { recursive: true });
     await page.locator('.chart-star-explorer').screenshot({ path: path.join(artifactDir, `star-search-${width}.png`) });
-    for (const control of await page.locator('.chart-star-explorer input, .chart-star-explorer select, .chart-star-explorer button:visible').all()) {
+    for (const control of await page.locator('.chart-star-explorer input:visible, .chart-star-explorer select:visible, .chart-star-explorer button:visible').all()) {
       const bounds = await control.boundingBox();
       expect(bounds.height).toBeGreaterThanOrEqual(44);
       expect(bounds.x).toBeGreaterThanOrEqual(0);
