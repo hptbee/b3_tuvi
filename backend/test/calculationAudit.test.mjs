@@ -329,3 +329,31 @@ test('FIX E-08 L2 (Calendar V4): validateChartInput accepts exactly 1960-01-01..
     assert.equal(validateChartInput({ day: 31, month: 1, year: 1200, hour: 5, gender: 1 }, { legacyConverterRange: true }).ok, false);
     assert.equal(validateChartInput.length, 1);
 });
+
+// Engineering invariant from PUBLIC_API_CONTRACT_V1 §1 (stateless calculation), not a new placement oracle.
+// A later call or a caller editing an earlier mutable result must not alter another birth's chart.
+for (const [can, chi, day, month, hour, gender, leap] of [
+    [0, 1, 14, 2, 1, 1, true], [0, 1, 15, 2, 12, -1, true],
+    [1, 2, 30, 12, 1, -1, false], [9, 12, 1, 1, 12, 1, false]
+]) test(`calculation state isolation: stem ${can}, day ${day}, month ${month}, hour ${hour}, leap ${leap}`, () => {
+    const args = [can, chi, day, month, hour, gender, leap];
+    const a = calculateTuVi(...args);
+    const expected = JSON.stringify(a);
+    const b = calculateTuVi((can + 1) % 10, (chi % 12) + 1, 7, 8, 6, -gender, false);
+    assert.equal(JSON.stringify(a), expected, 'an intervening birth cannot change A');
+    // Mutate the caller-owned output at several depths, then make the same request again.
+    for (const box of Object.values(b.boxes)) {
+        box.majorStars.splice(0); box.goodStars.push('SYNTHETIC_CALLER_MUTATION');
+        box.cungName = 'SYNTHETIC_CALLER_MUTATION';
+    }
+    assert.equal(JSON.stringify(a), expected, 'birth B cannot share palace arrays with A');
+    const again = calculateTuVi(...args);
+    assert.equal(JSON.stringify(again), expected, 'A → B → A remains byte-identical');
+    assert.notEqual(again, a); assert.notEqual(again.boxes, a.boxes);
+    for (let branch = 1; branch <= 12; branch++) {
+        assert.notEqual(again.boxes[branch], a.boxes[branch]);
+        for (const list of ['majorStars', 'goodStars', 'badStars']) assert.notEqual(again.boxes[branch][list], a.boxes[branch][list]);
+    }
+    a.boxes[a.menh].majorStars.splice(0);
+    assert.equal(JSON.stringify(calculateTuVi(...args)), expected, 'editing A cannot poison subsequent A requests');
+});
