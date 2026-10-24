@@ -317,25 +317,28 @@ The cross-checks below fail `--check`:
 - The committed profile equals the generator output. The linter reports no BLOCKER (profile or editorial text) and no unclassified `MISSING_QUALIFIER`.
 - When the editorial file is present, it has text for every entry and no id outside the profile.
 
-The report holds 119 candidates: the 99 contextual entries, the 14 claims and the 6 domain candidates. 850 charts have any MATCH (it was 665 before the pilot: 647 claim charts plus the domain gain of 18). The default totals are unchanged at 647 / 770.
+The report holds 108 candidates: the 88 contextual entries (spec revision 3), the 14 claims and the 6 domain candidates. 824 charts have any MATCH (it was 665 before the pilot: 647 claim charts plus the domain gain of 18). The default totals are unchanged at 647 / 770.
 
 **`pilot` section** (schema `contextual-report/v2`). It is kept apart from the claim and domain figures, and its knowledge coverage is not code coverage.
 
 | Block | Content | Today |
 | --- | --- | --- |
-| `profile` | Identity, entry count, enabled count, the LF sha256 of the committed file, `generatedFrom`, verdict provenance, data nodes and bounds | 99 entries, 0 enabled, `AI_PROPOSAL`, no board ruling |
-| `knowledgeCoverage.grid` | Cells of the 14 x 12 grid with at least one PILOT_READY entry, by `COVERAGE_MATRIX` status | 16 / 168: 9 SOURCE_SUPPORTED, 3 CONDITIONAL_SUPPORT, 4 SOURCE_CONFLICT |
+| `profile` | Identity, entry count, enabled count, the LF sha256 of the committed file, `generatedFrom`, verdict provenance, data nodes and bounds | 88 entries, 0 enabled, `AI_PROPOSAL`, no board ruling; 15,046 data nodes |
+| `knowledgeCoverage.grid` | Cells of the 14 x 12 grid with at least one PILOT_READY entry, by `COVERAGE_MATRIX` status | 16 / 168: 8 SOURCE_SUPPORTED, 4 CONDITIONAL_SUPPORT, 4 SOURCE_CONFLICT |
 | `knowledgeCoverage.starPalace` | Per pilot star x palace: matrix status, base status, policy block, ready and excluded candidates | 24 rows |
 | `knowledgeCoverage.pilotNonBlocked` | Share of the pilot stars' non-blocked SOURCE_SUPPORTED and CONDITIONAL_SUPPORT cells that are covered | 12 / 13 by status (only `thien_phu:huynh_de` is uncovered, as all its candidates are kin-sensitivity exclusions); 16 / 18 by base status |
 | `cohort` | Contextual-only figures over 1,152 charts as if enabled: per-entry MATCH, NO_MATCH, EXCLUDED and UNRESOLVED with reasons; totals; UNRESOLVED share; charts with any contextual MATCH; top matches; entries without a cohort match; conflicts per group and per opposite-valence pair; duplicates | See below |
-| `lint` | Counts by detector and severity, profile and text blockers, the editorial's coverage (present, entries with text, missing, extra ids), the notes pass, repetition pairs, catalog rows, qualifier fixes, and the `MISSING_QUALIFIER` classification | `MISSING_QUALIFIER` 14; 0 blockers; editorial 99 / 99, AI-authored with second review pending |
+| `lint` | Counts by detector and severity, profile and text blockers, the editorial's coverage (present, entries with text, missing, extra ids), the notes pass, repetition pairs, catalog rows, qualifier fixes, and the `MISSING_QUALIFIER` classification | `MISSING_QUALIFIER` 7; 0 blockers; no text finding; editorial 88 / 88 (Worker E, final pass for revision 3), AI-authored with second review pending |
 
-Cohort figures today (114,048 entry x chart evaluations):
-- **Totals:** MATCH 777, NO_MATCH 112,368, EXCLUDED 663, UNRESOLVED 240.
-- **UNRESOLVED share:** 0.2%. Counted per entry and chart, the requirement codes are BRIGHTNESS_UNAPPROVED 205, FORMATION_PLACEHOLDER 160 and TU_HOA_SCHOOL_VARIANT 4. One result can carry several codes.
-- **Charts with a contextual MATCH:** 513.
-- **Top matches:** `thien_phu-menh-12` (61), `thien_phu-thien_di-01` (38), `thien_phu-dien_trach-01` (29).
-- **Conflicts:** 56 conflict instances, all explained: 44 mutual-exclusion, 10 opposite-valence and 2 declared-dispute. The declared-dispute pair is `tu_vi-menh-08` (FAVOURABLE) with `tu_vi-menh-18` (MIXED), on 2 charts that already had another conflict. Before the DECLARED_DISPUTE kind the count was 54. MX-01 does not fire on this cohort (the tests cover it on another chart). The two source-tail groups never fire.
+Cohort figures today (spec revision 3: 101,376 entry x chart evaluations):
+- **Totals:** MATCH 607, NO_MATCH 99,914, EXCLUDED 610, UNRESOLVED 245.
+- **UNRESOLVED share:** 0.24%. Counted per entry and chart, the requirement codes are BRIGHTNESS_UNAPPROVED 209, FORMATION_PLACEHOLDER 165 and TU_HOA_SCHOOL_VARIANT 4. One result can carry several codes.
+- **Charts with a contextual MATCH:** 424.
+- **Top matches:** `thien_phu-thien_di-01` (38), `thien_phu-dien_trach-01` (29), `thien_phu-tai_bach-01` (27).
+- **Conflicts:** 37 conflict instances, all explained: 27 mutual-exclusion, 8 opposite-valence and 2 declared-dispute.
+  - The declared-dispute pair is `tu_vi-menh-08` (FAVOURABLE) with `tu_vi-menh-18` (MIXED), on 2 charts.
+  - Per group: MX-02 2, MX-11 2, MX-12 4, MX-14 8 and MX-15 11 charts. MX-01 does not fire on this cohort (the tests cover it on another chart). The source-tail groups MX-06 and MX-07 never fire.
+  - Revision 3 removed MX-04, MX-10 and MX-16.
 - **Duplicates:** 0.
 - **No cohort match:** 13 entries never match on the 1,152 charts. They do match on Worker B's larger search grid, and they are listed for Worker D.
 
