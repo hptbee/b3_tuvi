@@ -1,3 +1,4 @@
+/* global __V3_LOCAL_PREVIEW__ */
 import './UxSimplification.css';
 import CalendarNotice from './CalendarNotice';
 import React, { memo, useCallback, useMemo, useState } from 'react';
@@ -49,7 +50,7 @@ function TuViWorkspace({ chartData, userInfo }) {
       <ChartActions chartData={chartData} />
       <CalendarNotice calendar={chartData.calendar} />
       <ChartScroll skipTargetId="chart-more-tools">
-        <TuViChart lunarInfo={chartData.lunarInfo} tuviInfo={chartData.tuviInfo} normalizedChart={chartData.normalizedChart} userInfo={userInfo} calendar={chartData.calendar}
+        <TuViChart internalPreviewContext={__V3_LOCAL_PREVIEW__ && import.meta.env.MODE === 'internal-preview' ? { chartData, userInfo } : undefined} lunarInfo={chartData.lunarInfo} tuviInfo={chartData.tuviInfo} normalizedChart={chartData.normalizedChart} userInfo={userInfo} calendar={chartData.calendar}
           contextualByPalace={contextualByPalace} analysis={analysis} analysisStatus={current.status} formations={formations} formationsStatus={formationsStatus} formation={formation} onClearFormation={() => onHighlight(null)}
           timeFocus={timeFocus} onClearTimeFocus={() => onTimeFocus(null)} onSelectionChange={onSelectionChange}
           onHighlightFormation={onHighlight} navigation={navigation?.chart === chartData ? navigation : null} />
