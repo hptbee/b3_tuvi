@@ -1,12 +1,15 @@
 import { CONTEXT_POLARITIES } from '../tuvi/contextualInterpretations';
 import './ContextualReadings.css';
 
-export default function ContextualReadings({ interpretations = [] }) {
+const DEFAULT_CONTEXT = 'Diễn giải theo điều kiện của cung trong lá số này, khác với kiến thức chung về từng sao.';
+
+/** Released contextual readings in server order. Callers pass only items already scoped to one palace (and star). */
+export default function ContextualReadings({ interpretations = [], title = 'Diễn giải theo sách cổ', context = DEFAULT_CONTEXT }) {
   if (!interpretations.length) return null;
   const disclosure = interpretations.find(item => item.provenance.sourceAuthentication === 'unverified')?.provenance.noteVi;
-  return <section className="contextual-readings" aria-label="Diễn giải theo sách cổ">
-    <h3>Diễn giải theo sách cổ</h3>
-    <p className="contextual-context">Diễn giải theo điều kiện của cung trong lá số này, khác với kiến thức chung về từng sao.</p>
+  return <section className="contextual-readings" aria-label={title}>
+    <h3>{title}</h3>
+    <p className="contextual-context">{context}</p>
     {disclosure && <p className="contextual-provenance">{disclosure}</p>}
     {interpretations.map((item, index) => <article key={index} className="contextual-reading">
       <h4>{item.starName} <span className="contextual-polarity">{CONTEXT_POLARITIES[item.polarity]}</span></h4>

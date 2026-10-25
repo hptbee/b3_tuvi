@@ -85,7 +85,7 @@ it('preserves mobile direct palace navigation without opening the optional view 
   expect(chooser).not.toHaveAttribute('open');
 });
 
-it('keeps star knowledge one direct action from palace selection and fails closed on withheld content', async () => {
+it('keeps the star inspector one direct action from palace selection, general knowledge on request, and fails closed on withheld content', async () => {
   const user = userEvent.setup();
   const { container } = show();
   const origin = screen.getByRole('button', { name: 'Tử Vi' });
@@ -95,7 +95,10 @@ it('keeps star knowledge one direct action from palace selection and fails close
   const heading = within(dialog).getByRole('heading', { name: 'Tử Vi' });
   expect(heading).toHaveFocus();
   expect(fireEvent.keyDown(heading, { key: 'Tab', code: 'Tab' })).toBe(true);
+  expect(fetch.mock.calls.filter(([url]) => url.endsWith('/api/stars/tu_vi'))).toHaveLength(0);
+  await user.click(within(dialog).getByRole('button', { name: /Kiến thức chung về sao/ }));
   expect(await within(dialog).findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
+  heading.focus();
   expect(document.body).not.toHaveTextContent('SECRET_UNRELEASED_TEST_CONTENT');
   expect(container.querySelector('[data-position="1"]')).toHaveClass('is-selected');
   expect(document.body.style.overflow).not.toBe('hidden');

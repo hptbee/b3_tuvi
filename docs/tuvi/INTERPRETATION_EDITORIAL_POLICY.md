@@ -1,7 +1,7 @@
 # Tử Vi interpretation and editorial policy
 
 **Status:** canonical, product-specific, binding on every research, rule, editorial and review task in this repository (Claude, Codex, Cursor and human contributors).
-**Owner decisions:** OD-INTERP-01, recorded 2026-10-24 by the product owner in the Contextual Interpretation V2 sprint instruction; OD-INTERP-02 and OD-REL-01..04, recorded 2026-10-24 in the classical-fidelity and AI-review instruction (see §4 and [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md)).
+**Owner decisions:** OD-INTERP-01, recorded 2026-10-24 by the product owner in the Contextual Interpretation V2 sprint instruction; OD-INTERP-02 and OD-REL-01..04, recorded 2026-10-24 in the classical-fidelity and AI-review instruction (see §4 and [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md)); OD-UX-01, recorded 2026-10-25 in the Context-Aware Star Reading UX instruction (see §7).
 **Scope:** this repository only. It is astrology-domain policy and does not belong in the portable B3 rules.
 
 **What it supersedes:**
@@ -115,3 +115,33 @@ Publication eligibility is a separate field and is `WITHHELD` until §4 is satis
 - **Linter.** `backend/src/knowledge/semantics/contextualQuality.js` checks fidelity: polarity, preconditions, certainty and over-generalization. It no longer treats a traditional topic term as a blocker by itself. Certain personal medical, mortality or fertility predictions remain blockers.
 - **Fixtures.** Editorial fidelity regression fixtures cover representative favourable and unfavourable cases.
 - **Agents.** `AGENTS.md`, [docs/README.md](../README.md) and [CANONICAL_SOURCES](../engineering/meta/CANONICAL_SOURCES.md) point here.
+- **Star inspector (§7).** `frontend/src/components/StarQuickView.jsx` with `contextualForStar` in `frontend/src/tuvi/contextualInterpretations.js`; tests in `StarQuickView.test.jsx` and `ContextualReadings.integration.test.jsx`.
+
+## 7. Reading a star in a chart (OD-UX-01)
+
+Selecting a star in a chart palace shows what the **released** knowledge says about **that star in that palace**. It is never an encyclopedia entry that covers unrelated situations.
+
+- **Identity, not prose.** A reading applies when both its `starId` and its **function** palace (Mệnh, Quan Lộc and so on, not the physical branch position) match the selection.
+  - Matching is by identity only.
+  - Free-form general prose is never searched or parsed to infer applicability.
+  - The backend's applicability filtering and server order are kept.
+- **Context first.** The star inspector shows, in this order:
+  1. the star and its palace;
+  2. the chart's own properties;
+  3. the released contextual readings for this star and palace;
+  4. their conditions and cautions.
+  Prose specific to another palace or another star never appears.
+- **No substitution.** When no released contextual reading matches, the inspector says so in one short, neutral sentence and keeps the chart properties.
+  - It never fills the gap with general star knowledge.
+  - It never fabricates a contextual conclusion.
+  - It never exposes withheld candidates.
+- **General knowledge is optional.** The full general star record stays available behind a clearly labelled, collapsed section "Kiến thức chung về sao".
+  - It is not displayed, or requested, by default.
+  - It is never presented as the reading of the selected placement.
+- **Fidelity is unchanged.** A released contextual reading is shown whole:
+  - every relevant paragraph, with its cát/hung polarity;
+  - its conditions and exclusions;
+  - its `cautionVi`, with equal prominence and not collapsed;
+  - the source-authentication disclosure.
+  Negative meanings are never summarised away (§2).
+- **One request per chart.** The inspector reuses the chart-scoped contextual response. Selecting another star or palace in the same chart sends no new contextual request.

@@ -177,6 +177,7 @@ it('loads released knowledge inside the detail boundary without rerendering any 
   const palaceNodes = [...container.querySelectorAll('.palace-box')];
   await user.click(container.querySelector('[data-position="2"] .major-star'));
   const before = palaceRenders.count;
+  await user.click(screen.getByRole('button', { name: /Kiến thức chung về sao/ }));
   expect(await screen.findByText('Đang tải ý nghĩa sao…')).toBeVisible();
   expect(palaceRenders.count - before).toBe(0);
   // Synthetic engineering fixture, never a real interpretation or release grant.

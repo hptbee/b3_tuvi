@@ -37,3 +37,27 @@ export function functionPalaceId(palace) {
   if (typeof label !== 'string') return null;
   return Object.keys(PALACE_LABELS).find(id => PALACE_LABELS[id].toLocaleUpperCase('vi') === label.normalize('NFC').trim().toLocaleUpperCase('vi')) || null;
 }
+
+const NONE = Object.freeze([]);
+
+/**
+ * Released contextual readings for exactly this star in this FUNCTION palace, in server order. Matching is by
+ * identity only (starId and function palace id); prose is never searched, and nothing else substitutes for a
+ * missing reading.
+ */
+export function contextualForStar(contextualByPalace, palace, star) {
+  const palaceId = functionPalaceId(palace);
+  const starId = contextualStarId(star);
+  if (!palaceId || !starId) return NONE;
+  return (contextualByPalace?.[palaceId] || NONE).filter(item => item.starId === starId && item.palace === palaceId);
+}
+
+// The engine starId when the chart carries one (its catalog name must agree); a legacy chart star (starId null) maps
+// through its exact catalog name, as mapPublicStarIdentity does for general knowledge.
+function contextualStarId(star) {
+  const name = typeof star?.name === 'string' ? star.name.normalize('NFC').trim() : '';
+  if (star?.starId !== null && star?.starId !== undefined) {
+    return Object.hasOwn(CONTEXT_STAR_NAMES, star.starId) && CONTEXT_STAR_NAMES[star.starId] === name ? star.starId : null;
+  }
+  return Object.keys(CONTEXT_STAR_NAMES).find(id => CONTEXT_STAR_NAMES[id] === name) || null;
+}
