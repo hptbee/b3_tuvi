@@ -42,7 +42,7 @@ function Group({ title, units, note }) {
   return units.length > 0 && <section aria-label={title}><h3>{title}</h3>{note && <p>{note}</p>}{units.map(unit => <Unit key={unit.id} unit={unit} />)}</section>;
 }
 
-/** Standalone internal presentation boundary, deliberately not mounted in public StarQuickView.
+/** Internal presentation boundary, mounted beside the unchanged public StarQuickView only in the local workflow.
  * selection must come from the committed chart, never draft form inputs. No transport or persistence.
  * resource: {state:'loading',selection} or {state:'response',response}; stale identities fail closed.
  */
