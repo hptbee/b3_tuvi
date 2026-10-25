@@ -1,0 +1,1819 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:b3:interpretation-v3:common:2",
+  "title": "B3 V3 reviewed domain compatibility /2",
+  "definitions": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "\\S"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "palaceId": {
+      "type": "string",
+      "enum": [
+        "menh",
+        "phu_mau",
+        "phuc_duc",
+        "dien_trach",
+        "quan_loc",
+        "no_boc",
+        "thien_di",
+        "tat_ach",
+        "tai_bach",
+        "tu_tuc",
+        "phu_the",
+        "huynh_de"
+      ]
+    },
+    "starId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,63}$"
+    },
+    "relation": {
+      "type": "string",
+      "enum": [
+        "tam_hop",
+        "xung_chieu",
+        "giap",
+        "nhi_hop",
+        "tam_phuong_tu_chinh"
+      ]
+    },
+    "sourceRef": {
+      "type": "object",
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "editionId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        }
+      },
+      "required": [
+        "sourceId",
+        "editionId"
+      ],
+      "additionalProperties": false
+    },
+    "locator": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 512,
+          "pattern": "^docs/knowledge/[^\\\\\\u0000-\\u001F:*?\"<>|%]+$"
+        },
+        "startLine": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "endLine": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "hashMethod": {
+          "type": "string",
+          "enum": [
+            "LF_LINE_SHA256",
+            "LF_SPAN_SHA256"
+          ]
+        }
+      },
+      "required": [
+        "file",
+        "startLine",
+        "endLine",
+        "hash",
+        "hashMethod"
+      ],
+      "additionalProperties": false
+    },
+    "schoolRef": {
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "profileId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        }
+      },
+      "required": [
+        "schoolId",
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "period": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "dai_han",
+            "tieu_han",
+            "luu_nien"
+          ]
+        },
+        "contextRef": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        }
+      },
+      "required": [
+        "kind",
+        "contextRef"
+      ],
+      "additionalProperties": false
+    },
+    "chartRef": {
+      "type": "object",
+      "properties": {
+        "engineVersion": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "schoolId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "calendarConvention": {
+          "const": "b3-vietnamese-utc7/v1"
+        },
+        "brightnessProfile": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            }
+          ]
+        },
+        "tuHoaTable": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "chuMenhBy": {
+          "type": "string",
+          "enum": [
+            "yearChi",
+            "menhChi"
+          ]
+        },
+        "hourBranch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        }
+      },
+      "required": [
+        "engineVersion",
+        "schoolId",
+        "calendarConvention",
+        "brightnessProfile",
+        "tuHoaTable",
+        "chuMenhBy",
+        "hourBranch"
+      ],
+      "additionalProperties": false
+    },
+    "unresolvedOperand": {
+      "type": "object",
+      "properties": {
+        "operand": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "reasonCode": {
+          "type": "string",
+          "enum": [
+            "BRIGHTNESS_UNAPPROVED",
+            "TU_HOA_SCHOOL_VARIANT",
+            "FORMATION_UNDEFINED",
+            "PREDICATE_UNSUPPORTED",
+            "SOURCE_SILENT",
+            "CONVENTION_OPEN",
+            "READING_OPEN"
+          ]
+        },
+        "blocker": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "additionalReasons": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "PREDICATE_UNSUPPORTED"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "operand",
+        "reasonCode",
+        "blocker",
+        "additionalReasons"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "editionId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "locator": {
+          "$ref": "urn:b3:interpretation-v3:common:2#/definitions/locator"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "restating",
+            "corroborating",
+            "counter",
+            "condition",
+            "exclusion",
+            "related",
+            "context",
+            "blocking"
+          ]
+        },
+        "witnessFamily": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        }
+      },
+      "required": [
+        "sourceId",
+        "editionId",
+        "locator",
+        "role",
+        "witnessFamily"
+      ],
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "school": {
+          "type": "object",
+          "properties": {
+            "schoolId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "schoolStatus": {
+              "type": "string",
+              "enum": [
+                "CALCULATING",
+                "RESEARCH_ONLY"
+              ]
+            }
+          },
+          "required": [
+            "schoolId",
+            "schoolStatus"
+          ],
+          "additionalProperties": false
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/source"
+          },
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "witnessIndependence": {
+          "type": "string",
+          "enum": [
+            "INDEPENDENT",
+            "SAME_FAMILY",
+            "DEPENDENT",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "school",
+        "sources",
+        "witnessIndependence"
+      ],
+      "additionalProperties": false
+    },
+    "anchors": {
+      "type": "object",
+      "properties": {
+        "stars": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "starId": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "host",
+                  "co_host",
+                  "meeting",
+                  "opposite",
+                  "flank",
+                  "tu_hoa_source",
+                  "named_in_condition"
+                ]
+              }
+            },
+            "required": [
+              "starId",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "palace": {
+          "type": "object",
+          "properties": {
+            "functionPalaceId": {
+              "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+            }
+          },
+          "required": [
+            "functionPalaceId"
+          ],
+          "additionalProperties": false
+        },
+        "relation": {
+          "$ref": "urn:b3:interpretation-v3:common:2#/definitions/relation"
+        }
+      },
+      "required": [
+        "stars"
+      ],
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "and",
+            "or",
+            "not",
+            "star_present",
+            "star_absent",
+            "branch",
+            "host_stars",
+            "birth_stem",
+            "native_sex",
+            "tu_hoa",
+            "brightness",
+            "unresolved",
+            "same_palace",
+            "opposite",
+            "tam_hop",
+            "tam_phuong_tu_chinh",
+            "nhi_hop",
+            "flank_split"
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "SOURCE_STATED",
+            "SCHOOL_RULE",
+            "PROJECT_CONVENTION",
+            "EDITORIAL_SPLIT",
+            "RESEARCH_UNRESOLVED"
+          ]
+        },
+        "ruleCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192,
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/locator"
+          },
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "decisionRef": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "schoolRef": {
+          "$ref": "urn:b3:interpretation-v3:common:2#/definitions/schoolRef"
+        },
+        "alternativeRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/node"
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "item": {
+          "$ref": "urn:b3:interpretation-v3:common:2#/definitions/node"
+        },
+        "target": {
+          "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+        },
+        "starId": {
+          "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+        },
+        "branchIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true
+        },
+        "stars": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+          },
+          "minItems": 0,
+          "maxItems": 14,
+          "uniqueItems": true
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "includes",
+            "exact"
+          ]
+        },
+        "stems": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Giáp",
+              "Ất",
+              "Bính",
+              "Đinh",
+              "Mậu",
+              "Kỷ",
+              "Canh",
+              "Tân",
+              "Nhâm",
+              "Quý"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 10,
+          "uniqueItems": true
+        },
+        "sex": {
+          "type": "string",
+          "enum": [
+            "male",
+            "female"
+          ]
+        },
+        "star": {
+          "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+        },
+        "hoa": {
+          "type": "string",
+          "enum": [
+            "hoa_loc",
+            "hoa_quyen",
+            "hoa_khoa",
+            "hoa_ky"
+          ]
+        },
+        "grades": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "M",
+              "V",
+              "Đ",
+              "B",
+              "H"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 5,
+          "uniqueItems": true
+        },
+        "operand": {
+          "$ref": "urn:b3:interpretation-v3:common:2#/definitions/unresolvedOperand"
+        },
+        "starIds": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "originRef": {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "$ref": "urn:b3:interpretation-v3:common:2#/definitions/id"
+            },
+            "side": {
+              "enum": [
+                "condition",
+                "exclusion"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^\\$(?:\\.items\\[(?:0|[1-9][0-9]*)\\]|\\.item)*$",
+              "maxLength": 1024
+            }
+          },
+          "required": [
+            "unit",
+            "side",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "conventions": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/id"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "withinConventions": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/id"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "op",
+        "origin",
+        "ruleCode",
+        "evidence",
+        "originRef",
+        "conventions",
+        "withinConventions"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "and"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "items"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "items",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:b3:interpretation-v3:common:2#/definitions/node"
+                },
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "or"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "items"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "items",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:b3:interpretation-v3:common:2#/definitions/node"
+                },
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "not"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "item"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "item",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "item": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/node"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "star_present"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "starId"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "starId",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "starId": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "star_absent"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "starId"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "starId",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "starId": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "branch"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "branchIds"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "branchIds",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "branchIds": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                },
+                "minItems": 1,
+                "maxItems": 12,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "host_stars"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "stars",
+              "mode"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "stars",
+                "mode",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "stars": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+                },
+                "minItems": 0,
+                "maxItems": 14,
+                "uniqueItems": true
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "includes",
+                  "exact"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "birth_stem"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "stems"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "stems",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "stems": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Giáp",
+                    "Ất",
+                    "Bính",
+                    "Đinh",
+                    "Mậu",
+                    "Kỷ",
+                    "Canh",
+                    "Tân",
+                    "Nhâm",
+                    "Quý"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "native_sex"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "sex"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "sex",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "sex": {
+                "type": "string",
+                "enum": [
+                  "male",
+                  "female"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "tu_hoa"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "star",
+              "hoa"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "star",
+                "hoa",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "star": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+              },
+              "hoa": {
+                "type": "string",
+                "enum": [
+                  "hoa_loc",
+                  "hoa_quyen",
+                  "hoa_khoa",
+                  "hoa_ky"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "brightness"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "star",
+              "grades"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "star",
+                "grades",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "star": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+              },
+              "grades": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "M",
+                    "V",
+                    "Đ",
+                    "B",
+                    "H"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 5,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "unresolved"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "operand"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "operand",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "operand": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/unresolvedOperand"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "same_palace"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "starIds"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "starIds",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "starIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+                },
+                "minItems": 1,
+                "maxItems": 8,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "opposite"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "starIds"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "starIds",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "starIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+                },
+                "minItems": 1,
+                "maxItems": 8,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "tam_hop"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "starIds"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "starIds",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "starIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+                },
+                "minItems": 1,
+                "maxItems": 8,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "tam_phuong_tu_chinh"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "starIds"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "starIds",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "starIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+                },
+                "minItems": 1,
+                "maxItems": 8,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "nhi_hop"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "starId"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "starId",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "starId": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "flank_split"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "starIds"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "starIds",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "starIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "uniqueItems": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "statement": {
+      "type": "object",
+      "properties": {
+        "valence": {
+          "type": "string",
+          "enum": [
+            "FAVOURABLE",
+            "UNFAVOURABLE",
+            "MIXED",
+            "NEUTRAL"
+          ]
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "CHARACTER",
+              "MORALITY",
+              "STATUS",
+              "OFFICE",
+              "VOCATION",
+              "WEALTH",
+              "PROPERTY",
+              "KIN",
+              "MARRIAGE",
+              "CHILDREN",
+              "SERVANTS",
+              "TRAVEL",
+              "PATRONS",
+              "HEALTH",
+              "LONGEVITY",
+              "DEATH",
+              "FORTUNE",
+              "FATE",
+              "WELLBEING",
+              "SEAT_GRADE"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "sourceStrength": {
+          "type": "object",
+          "properties": {
+            "wording": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "gloss": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "wording",
+            "gloss"
+          ],
+          "additionalProperties": false
+        },
+        "timing": {
+          "type": "string",
+          "enum": [
+            "IMMEDIATE",
+            "PERIOD_BOUND",
+            "UNSPECIFIED"
+          ]
+        },
+        "nature": {
+          "const": "TRADITIONAL_SYMBOLIC"
+        },
+        "editorialRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "minItems": 0,
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "onsetNote": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kinRole": {
+          "enum": [
+            "SIBLINGS",
+            "SPOUSE_KIN",
+            "KIN"
+          ]
+        }
+      },
+      "required": [
+        "valence",
+        "domains",
+        "sourceStrength",
+        "timing",
+        "nature",
+        "editorialRefs"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "sourceFidelity": {
+          "type": "string",
+          "enum": [
+            "NOT_REVIEWED",
+            "AI_REVIEW_PASS",
+            "AI_REVIEW_FAIL"
+          ]
+        },
+        "editorialRelease": {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": [
+                "WITHHELD",
+                "RELEASED"
+              ]
+            },
+            "contentDigest": {
+              "$ref": "urn:b3:interpretation-v3:common:2#/definitions/hash"
+            },
+            "releaseRef": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        "traditionalValidation": {
+          "anyOf": [
+            {
+              "const": "NONE"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "EXPERT_REVIEWED"
+                },
+                "reviewer": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+                },
+                "date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "scope": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096,
+                  "pattern": "\\S"
+                },
+                "recordRef": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+                }
+              },
+              "required": [
+                "state",
+                "reviewer",
+                "date",
+                "scope",
+                "recordRef"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "sourceAuthentication": {
+          "const": "UNRESOLVED"
+        },
+        "rights": {
+          "const": "UNRESOLVED"
+        }
+      },
+      "required": [
+        "sourceFidelity",
+        "editorialRelease",
+        "traditionalValidation",
+        "sourceAuthentication",
+        "rights"
+      ],
+      "additionalProperties": false
+    },
+    "dispute": {
+      "type": "object",
+      "properties": {
+        "disputeId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "SOURCE_CONFLICT",
+                "SCOPE",
+                "CODING",
+                "IDENTITY"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^SCHOOL_VARIANT_[A-Z][A-Z0-9_]{0,47}$"
+            }
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "DECIDED_BY_OWNER",
+            "DECIDED_BY_RESEARCH_AI"
+          ]
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "\\S"
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "unitId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+                  },
+                  "sourceRefs": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "urn:b3:interpretation-v3:common:2#/definitions/sourceRef"
+                    },
+                    "minItems": 1,
+                    "maxItems": 8,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "unitId",
+                  "sourceRefs"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "formText": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096,
+                    "pattern": "\\S"
+                  },
+                  "sourceRefs": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "urn:b3:interpretation-v3:common:2#/definitions/sourceRef"
+                    },
+                    "minItems": 1,
+                    "maxItems": 8,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "formText",
+                  "sourceRefs"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "chosenForm": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "\\S"
+        },
+        "decisionRef": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        }
+      },
+      "required": [
+        "disputeId",
+        "kind",
+        "state",
+        "topic",
+        "alternatives"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

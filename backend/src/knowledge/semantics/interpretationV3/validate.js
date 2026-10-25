@@ -5,13 +5,18 @@ import { createHash } from 'node:crypto';
 import { getStarById } from '../../../engine/starCatalog.js';
 import { validateInternalCondition, LIMITS } from '../../conditional/contract.js';
 import { snapshotData } from '../plainSnapshot.js';
+import { reviewedUnitChecks } from './reviewedV2.js';
 
 export const SCHEMA_VERSION = 'b3.interpretation-v3/1';
 const names = ['common', 'interpretation-unit', 'synthesis', 'natal-fact'];
 const schemas = names.map(name => JSON.parse(readFileSync(new URL(`./schemas/${name}.v1.schema.json`, import.meta.url), 'utf8')));
+export const REVIEWED_SCHEMA_VERSION = 'b3.interpretation-v3/2';
+const reviewedSchemas = ['common', 'interpretation-unit'].map(name => JSON.parse(readFileSync(new URL(`./schemas/${name}.v2.schema.json`, import.meta.url), 'utf8')));
 const ajv = new Ajv({ strict: true, allErrors: true, ownProperties: true });
-schemas.forEach(s => ajv.addSchema(s));
+[...schemas, ...reviewedSchemas].forEach(s => ajv.addSchema(s));
 const compiled = Object.fromEntries(names.slice(1).map((name, i) => [name, ajv.getSchema(schemas[i + 1].$id)]));
+compiled['interpretation-unit-v2'] = ajv.getSchema(reviewedSchemas[1].$id);
+export const REVIEWED_SCHEMA_IDS = Object.freeze(Object.fromEntries(['common', 'interpretation-unit'].map((name, i) => [name, reviewedSchemas[i].$id])));
 export const SCHEMA_IDS = Object.freeze(Object.fromEntries(names.map((name, i) => [name, schemas[i].$id])));
 const LIMIT = Object.freeze({ nodes: 65536, depth: 32, keys: 1024, string: 24000 });
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
@@ -26,8 +31,8 @@ const finish = errors => {
     if (unique.length > 255) bounded.push(error('/', 'VALIDATION_ERROR_LIMIT', 'Additional errors omitted.'));
     return Object.freeze({ valid: errors.length === 0, errors: Object.freeze(bounded.map(Object.freeze)) });
 };
-const safe = value => {
-    const snap = snapshotData(value, LIMIT);
+const safe = (value, reviewed = false) => {
+    const snap = snapshotData(value, reviewed ? { ...LIMIT, depth: 48 } : LIMIT);
     if (!snap.ok) return snap;
     let size = 0;
     const visit = v => {
@@ -40,13 +45,15 @@ const safe = value => {
     };
     try { visit(snap.value); return snap; } catch { return { ok: false }; }
 };
-function scoring(value, path, errors) {
+function scoring(value, path, errors, reviewed = false) {
+    // Exact schema-constrained provenance slots retain research values; never executable strength.
+    if (reviewed && ['/provenance/researchConfidence', '/provenance/evidenceExplicitness'].includes(path)) return;
     if (typeof value === 'string' && /^\s*\d+(?:\.\d+)?\s*(?:%|[:/]\s*\d+)\s*$/.test(value)) errors.push(error(path, 'FORBIDDEN_NUMERIC_SCORING', 'Numeric percentages and strength ratios are forbidden.'));
     if (!value || typeof value !== 'object') return;
     for (const [k, v] of Object.entries(value)) {
         const at = `${path}/${ptr(k)}`;
         if (banned.test(k.replaceAll('_', '').replaceAll('-', ''))) errors.push(error(at, 'FORBIDDEN_NUMERIC_SCORING', 'Evaluative scoring fields are forbidden.'));
-        scoring(v, at, errors);
+        scoring(v, at, errors, reviewed);
     }
 }
 function shape(kind, value, errors) {
@@ -68,10 +75,13 @@ function shape(kind, value, errors) {
     return false;
 }
 function begin(kind, value) {
-    const snap = safe(value), errors = [];
+    let snap = safe(value, kind === 'interpretation-unit');
+    const reviewed = kind === 'interpretation-unit' && snap.ok && snap.value?.schemaVersion === REVIEWED_SCHEMA_VERSION;
+    if (!reviewed && kind === 'interpretation-unit') snap = safe(value);
+    const errors = [];
     if (!snap.ok) return { errors: [error('/', 'INVALID_DATA', 'Expected bounded plain JSON data; no accessors, proxies, cycles or unsafe keys.')], value: null, shaped: false };
-    scoring(snap.value, '', errors);
-    return { errors, value: snap.value, shaped: shape(kind, snap.value, errors) };
+    scoring(snap.value, '', errors, reviewed);
+    return { errors, value: snap.value, shaped: shape(reviewed ? 'interpretation-unit-v2' : kind, snap.value, errors) };
 }
 function contextOf(input, errors) {
     const snap = safe(input);
@@ -148,7 +158,7 @@ function tree(node, at, binding, context, errors, state = { nodes: 0 }, depth = 
         if (!checked.ok || checked.unsupported.length) errors.push(error(at, 'INVALID_CONDITION', 'Leaf violates the existing structural predicate contract.'));
     }
 }
-function unitChecks(u, c, errors) {
+function unitChecks(u, c, errors, reviewed = false) {
     if (u.provenance.packetRef.split('/').some(p => ['', '.', '..'].includes(p))) errors.push(error('/provenance/packetRef', 'INVALID_SOURCE_LOCATOR', 'Packet provenance must remain a safe relative knowledge path.'));
     starsIn(u.anchors, '/anchors', errors);
     if (u.scope === 'STAR_IDENTITY') {
@@ -170,12 +180,15 @@ function unitChecks(u, c, errors) {
     const corroborating = u.binding.sources.filter(s => s.role === 'corroborating');
     if ((u.binding.witnessIndependence === 'INDEPENDENT' && families.size < 2) || (u.binding.witnessIndependence === 'SAME_FAMILY' && (families.size !== 1 || independent.length < 2))
         || (corroborating.length && (families.size < 2 || u.binding.witnessIndependence !== 'INDEPENDENT' || corroborating.some(s => primaryFamilies.has(s.witnessFamily))))) errors.push(error('/binding/witnessIndependence', 'INVALID_WITNESS_INDEPENDENCE', 'A corroborating witness must be independent of the primary family; unrelated counter-evidence cannot make it independent.'));
-    tree(u.condition, '/condition', u.binding, c, errors);
-    tree(u.exclusion, '/exclusion', u.binding, c, errors);
+    if (!reviewed) {
+        tree(u.condition, '/condition', u.binding, c, errors);
+        tree(u.exclusion, '/exclusion', u.binding, c, errors);
+    }
     const release = u.status.editorialRelease;
     if (release.state === 'RELEASED' && (u.status.sourceFidelity !== 'AI_REVIEW_PASS' || !release.releaseRef || release.contentDigest !== u.provenance.contentDigest)) errors.push(error('/status/editorialRelease', 'INVALID_STATUS', 'Released metadata requires AI fidelity pass, matching digest and existing release reference; validation grants nothing.'));
     if (release.state === 'WITHHELD' && (Object.hasOwn(release, 'releaseRef') || Object.hasOwn(release, 'contentDigest'))) errors.push(error('/status/editorialRelease', 'INVALID_STATUS', 'Withheld metadata cannot carry an asserted release grant.'));
     if (u.status.traditionalValidation !== 'NONE') errors.push(error('/status/traditionalValidation', 'UNSUPPORTED_DOMAIN_MAPPING', 'Human expert attestations require a separately reviewed verification adapter; P1 never fabricates one.'));
+    if (reviewed) return; // Reviewed trees, relations and dispute references are checked by reviewedUnitChecks.
     u.relations.forEach((r, i) => {
         if (r.targetUnitId === u.unitId || !c.unitIds.includes(r.targetUnitId) || !c.relations.some(x => x.fromUnitId === u.unitId && x.type === r.type && x.targetUnitId === r.targetUnitId && x.decisionRef === r.decisionRef)) errors.push(error(`/relations/${i}`, 'INVALID_RELATION_REFERENCE', 'Relation must name another known unit and match an explicit reviewed relation record (R-P1-2).'));
     });
@@ -196,12 +209,33 @@ function unitChecks(u, c, errors) {
 
 export function validateInterpretationUnit(input, context = {}) {
     const b = begin('interpretation-unit', input);
-    const c = contextOf(context, b.errors);
+    const reviewed = b.value?.schemaVersion === REVIEWED_SCHEMA_VERSION;
+    let registry = context, packet;
+    if (reviewed) {
+        const snap = safe(context, true);
+        if (!snap.ok || !snap.value || typeof snap.value !== 'object' || Array.isArray(snap.value)) {
+            b.errors.push(error('/context', 'INVALID_REGISTRY', 'Expected bounded plain reviewed registry data.'));
+            return finish(b.errors);
+        }
+        ({ reviewedPacket: packet, ...registry } = snap.value);
+    }
+    const c = contextOf(registry, b.errors);
     if (b.shaped && c) {
-        unitChecks(b.value, c, b.errors);
+        unitChecks(b.value, c, b.errors, reviewed);
+        if (reviewed) {
+            try { reviewedUnitChecks(b.value, packet, b.errors); }
+            catch { b.errors.push(error('/context/reviewedPacket', 'INVALID_REGISTRY', 'Malformed reviewed registry data.')); }
+        }
         if (Object.hasOwn(c, 'materials')) b.errors.push(...validateSourceIntegrity(b.value, c.materials).errors);
     }
     return finish(b.errors);
+}
+
+/** Explicit additive entry point; does not reinterpret an unversioned V1 unit. */
+export function validateInterpretationUnitV2(input, context = {}) {
+    const snap = safe(input, true);
+    if (!snap.ok || snap.value?.schemaVersion !== REVIEWED_SCHEMA_VERSION) return finish([error('/schemaVersion', 'SCHEMA_VIOLATION', 'Expected the reviewed /2 schema version.')]);
+    return validateInterpretationUnit(snap.value, context);
 }
 
 /** Pure integrity check over caller-supplied local file TEXT. File hashes never authenticate a source. */
@@ -289,9 +323,9 @@ export function validateNatalFact(input, context = {}) {
         chartReference(b.value.chartRef, c, b.errors);
         if (b.value.starId && (!getStarById(b.value.starId) || getStarById(b.value.starId).category === 'marker')) b.errors.push(error('/starId', 'INVALID_STAR_IDENTITY', 'Unknown catalog identity.'));
         if (['star_position', 'menh', 'than'].includes(b.value.property) && b.value.value !== b.value.branchId) b.errors.push(error('/value', 'INVALID_PALACE_ANCHOR', 'Position value must agree with the explicit branch coordinate.'));
-        if (b.value.property === 'menh' && b.value.functionPalaceId !== 'menh') b.errors.push(error('/functionPalaceId', 'INVALID_PALACE_ANCHOR', 'Mệnh fact must name the Mệnh function palace.'));
+        if (b.value.property === 'menh' && b.value.functionPalaceId !== 'menh') b.errors.push(error('/functionPalaceId', 'INVALID_PALACE_ANCHOR', 'MÃ¡Â»â€¡nh fact must name the MÃ¡Â»â€¡nh function palace.'));
         if (['tu_hoa', 'chu_menh', 'chu_than'].includes(b.value.property) && !getStarById(b.value.value)) b.errors.push(error('/value', 'INVALID_STAR_IDENTITY', 'Expected canonical star identity as the fact value.'));
-        if (b.value.property === 'tu_hoa' && !['hoa_loc', 'hoa_quyen', 'hoa_khoa', 'hoa_ky'].includes(b.value.starId)) b.errors.push(error('/starId', 'INVALID_STAR_IDENTITY', 'Tứ Hóa fact requires an explicit Hóa identity.'));
+        if (b.value.property === 'tu_hoa' && !['hoa_loc', 'hoa_quyen', 'hoa_khoa', 'hoa_ky'].includes(b.value.starId)) b.errors.push(error('/starId', 'INVALID_STAR_IDENTITY', 'TÃ¡Â»Â© HÃƒÂ³a fact requires an explicit HÃƒÂ³a identity.'));
         if (['brightness', 'tu_hoa', 'chu_menh'].includes(b.value.property) && b.value.factStatus === 'CALCULATED') b.errors.push(error('/factStatus', 'INVALID_STATUS', 'School-dependent or unsourced facts cannot be relabeled as undisputed calculations.'));
     }
     return finish(b.errors);
