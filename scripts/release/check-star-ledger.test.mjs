@@ -419,7 +419,10 @@ test('per-record revisions: base files immutable, orphan and invalid revisions r
     const revised = JSON.parse(applyRecordRevisions(packet, [r1], { reports: { [reportPath]: real[reportPath] } }).text).records.find((r) => r.starId === 'tu_vi');
     assert.notEqual(revised.contentDigest, tuVi.contentDigest);
     const baseWithProfile = harness({ ...real, [`${REVISIONS_DIR}/REVISIONS-1.json`]: r1, [AI_REVIEWERS_PATH]: aiReviewersText([FIXTURE_PROFILE]) });
-    const texts = aiFixtureTexts(LIBRARIES.starLibraryV2, applyRecordRevisions(packet, [r1], { reports: { [reportPath]: real[reportPath] } }).text, { edit: ({ review }) => { review('tu_vi', { reviewedAt: '2026-10-24T18:30:00Z' }); } }); // after every committed tu_vi decision
+    // Dated one minute after the latest committed tu_vi decision (the approval of the r2 digest, 2026-10-24T18:44:41Z).
+    const after = new Date(Date.parse(tuViDecisions.map((d) => d.reviewedAt).sort().at(-1)) + 60e3).toISOString().replace(/\.\d{3}Z$/, 'Z');
+    assert(after < new Date().toISOString(), 'premise: not a future timestamp');
+    const texts = aiFixtureTexts(LIBRARIES.starLibraryV2, applyRecordRevisions(packet, [r1], { reports: { [reportPath]: real[reportPath] } }).text, { edit: ({ review }) => { review('tu_vi', { reviewedAt: after }); } });
     const ledger = editLedger(realLedger, (l, e) => { e('tu_vi').aiVerification.push(JSON.parse(texts.aiLedger).entries.find((x) => x.starId === 'tu_vi').aiVerification[0]); });
     const head = { ...real, [`${REVISIONS_DIR}/REVISIONS-1.json`]: r1, [AI_REVIEWERS_PATH]: aiReviewersText([FIXTURE_PROFILE]), [AI_LEDGER_PATH]: ledger, ...texts.reports };
     assert.doesNotMatch(baseWithProfile(head), /appended decision refused/, 'an approval of the revised digest is valid');
@@ -428,7 +431,11 @@ test('per-record revisions: base files immutable, orphan and invalid revisions r
 });
 
 test('the committed governance files pass against the real merge-base', () => {
-    const { problems } = checkStarLedger({ env: { STAR_LEDGER_LOCAL_UNTRUSTED: '1' } });
+    // The base is resolved exactly as the check itself resolves it (resolveRange): RESEARCH_CI_BASE when set, else the
+    // GitHub pull_request/push event in CI, else the merge-base with origin/main. A stacked change is therefore checked
+    // against its actual base (RESEARCH_CI_BASE=<the base branch sha>); against origin/main before the changes below it
+    // merge, the decisions they append are checked against this head's digests and refused (stack order, never relaxed).
+    const { problems } = checkStarLedger({ env: { ...process.env, STAR_LEDGER_LOCAL_UNTRUSTED: '1' } });
     assert.deepEqual(problems, []);
 });
 

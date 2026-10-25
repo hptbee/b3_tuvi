@@ -12,18 +12,27 @@ import test from 'node:test';
 import { contentDigestOf, canonicalJson } from '../../backend/src/knowledge/stars/starContent.js';
 import { buildSupportingPublicContent } from '../../backend/src/knowledge/stars/supportingStarContent.js';
 import { GATES, starLibraryV2Evaluator, supportingStarEvaluator } from '../../backend/src/knowledge/stars/starReleaseGates.js';
-import { LIBRARIES, deriveRelease } from '../../backend/scripts/buildStarRelease.mjs';
+import { LIBRARIES, deriveRelease, serialize } from '../../backend/scripts/buildStarRelease.mjs';
 import { packetText, ledgerText, approveAll, approval, reviewersText } from '../../backend/test/fixtures/supportingStarFixtures.mjs';
-import { aiFixtureTexts } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
+import { aiFixtureTexts, withoutApprovals } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
 import { readReviewInputs, buildReviewPackets, buildUnifiedReviewPackets, writeReviewPackets, runCli } from './generate-star-review.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const NOW = Date.parse('2026-10-24T00:00:00Z');
+// After every committed AI decision (the latest, the approval of tu_vi at its r2 digest, is dated 2026-10-24T18:44:41Z),
+// so the evaluation at NOW derives exactly the committed artifact.
+const NOW = Date.parse('2026-10-24T19:00:00Z');
 const MAIN = ['tu_vi', 'thien_co', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thien_phu', 'thai_am', 'tham_lang', 'cu_mon', 'thien_tuong', 'thien_luong', 'that_sat', 'pha_quan'];
 const SUPPORTING = ['loc_ton', 'kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'van_xuong', 'van_khuc', 'thien_ma', 'ta_phu', 'huu_bat'];
 const INPUT = { main: readReviewInputs(ROOT), supporting: readReviewInputs(ROOT, 'supporting') };
 const LIBRARY = { main: JSON.parse(INPUT.main.packet), supporting: JSON.parse(INPUT.supporting.packet) };
 const CONFIG = { main: LIBRARIES.starLibraryV2, supporting: LIBRARIES.supportingStarsV1 };
+// The "nothing released" premise, built in memory from the committed inputs: the committed AI approval (tu_vi at its r2
+// digest) removed, and the artifact re-derived from the result so it matches. A substituted or malformed input must
+// never grant eligibility from this baseline. The committed inputs themselves release exactly tu_vi.
+const UNAPPROVED = Object.fromEntries(['main', 'supporting'].map(library => {
+    const inputs = withoutApprovals(INPUT[library]);
+    return [library, { ...inputs, artifact: serialize(deriveRelease(CONFIG[library], inputs, { now: NOW }).artifact) }];
+}));
 const jsonBlocks = markdown => [...markdown.matchAll(/^(`{3,})json\n([\s\S]*?)^\1\n/gm)].map(match => JSON.parse(match[2]));
 const identity = markdown => jsonBlocks(markdown).find(value => value?.starId && Object.hasOwn(value, 'recomputedContentDigest'));
 const output = (library, inputs = INPUT[library]) => buildReviewPackets(inputs, { library, now: NOW });
@@ -173,19 +182,22 @@ test('multi-library: unsupported packet schema, missing packet, duplicate IDs an
 test('multi-library: main/supporting packet and ledger substitution cannot grant eligibility', () => {
     for (const library of ['main', 'supporting']) {
         const other = library === 'main' ? 'supporting' : 'main';
-        for (const key of ['packet', 'ledger']) assertClosed(library, { ...INPUT[library], [key]: INPUT[other][key] });
+        for (const key of ['packet', 'ledger']) assertClosed(library, { ...UNAPPROVED[library], [key]: INPUT[other][key] });
+        // From the committed inputs, a substituted packet still fails closed.
+        assertClosed(library, { ...INPUT[library], packet: INPUT[other].packet });
     }
 });
 
 test('multi-library: malformed release metadata and changed digest remain explicit blockers', () => {
     for (const library of ['main', 'supporting']) {
-        for (const ledger of [null, '{bad', '{"entries":[],"entries":[]}']) assertClosed(library, { ...INPUT[library], ledger });
-        for (const artifact of [null, '{bad', '{"schema":"b3.star-release/1","stars":[]}']) {
-            let packets; try { packets = output(library, { ...INPUT[library], artifact }); } catch { continue; }
+        for (const ledger of [null, '{bad', '{"entries":[],"entries":[]}']) assertClosed(library, { ...UNAPPROVED[library], ledger });
+        for (const artifact of [null, '{bad', '{"schema":"b3.star-release/1","stars":[]}']) for (const inputs of [INPUT[library], UNAPPROVED[library]]) {
+            let packets; try { packets = output(library, { ...inputs, artifact }); } catch { continue; }
             assert.match(identity(packets.get(fileFor(library, library === 'main' ? 'tu_vi' : 'loc_ton'))).committedArtifactPublication, /UNKNOWN|INVALID|UNAVAILABLE|CONFLICT/i);
         }
         const packet = structuredClone(LIBRARY[library]); packet.records[0].contentDigest = 'a'.repeat(64);
         assertClosed(library, { ...INPUT[library], packet: JSON.stringify(packet) });
+        assertClosed(library, { ...UNAPPROVED[library], packet: JSON.stringify(packet) });
     }
 });
 
@@ -193,9 +205,9 @@ test('multi-library: artifact substitutions/conflicts never masquerade as the se
     for (const library of ['main', 'supporting']) {
         const other = library === 'main' ? 'supporting' : 'main';
         const id = library === 'main' ? 'tu_vi' : 'loc_ton';
-        const conflict = JSON.parse(INPUT[library].artifact); conflict.stars[0].publication = 'released';
+        const conflict = JSON.parse(UNAPPROVED[library].artifact); conflict.stars[0].publication = 'released';
         for (const artifact of [INPUT[other].artifact, JSON.stringify(conflict)]) {
-            let packets; try { packets = output(library, { ...INPUT[library], artifact }); } catch { continue; }
+            let packets; try { packets = output(library, { ...UNAPPROVED[library], artifact }); } catch { continue; }
             const header = identity(packets.get(fileFor(library, id)));
             // Recorded artifact status is deliberately separate from integrity/eligibility.
             // A corrupt same-library 'released' field may be displayed as recorded, never as readiness.
@@ -239,7 +251,7 @@ test('multi-library: isolated synthetic main approvals cannot authorize any supp
     const ledger = JSON.parse(INPUT.main.ledger);
     const entry = ledger.entries.find(value => value.starId === 'tu_vi');
     for (const gate of GATES) entry.gates[gate].push(approval(gate, entry.contentDigest));
-    const legacyTexts = { ...INPUT.main, ledger: JSON.stringify(ledger), reviewers: reviewersText() };
+    const legacyTexts = { ...UNAPPROVED.main, ledger: JSON.stringify(ledger), reviewers: reviewersText() };
     // The V1 gates evaluate against the RAW frozen packet (the V1 ledger is history; a revised record drifts from it).
     assert.equal(starLibraryV2Evaluator.evaluate({ ...legacyTexts, packet: INPUT.main.rawPacket, now: NOW }).eligibleStarIds.length, 1, 'the V1 gates evaluate as before');
     assert.deepEqual(deriveRelease(CONFIG.main, legacyTexts, { now: NOW }).evaluation.eligibleStarIds, [], 'but the V2 build does not consult them');

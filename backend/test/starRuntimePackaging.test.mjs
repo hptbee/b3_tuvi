@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { evaluateStarRelease } from '../src/knowledge/stars/starReleaseGates.js';
-import { readInputs } from '../scripts/buildStarRelease.mjs';
+import { deriveStarRelease, readInputs } from '../scripts/buildStarRelease.mjs';
+import { RELEASED_STAR_IDS, unreleasedTextIn } from './fixtures/aiReleaseFixtures.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const dockerfile = fs.readFileSync(path.join(root, 'deploy/backend.Dockerfile'), 'utf8').replace(/\r\n/g, '\n');
@@ -64,30 +64,32 @@ test('the image carries no star packet, release ledger, reviewer list or editori
     for (const source of docsSources) assert(/^docs\/knowledge(\/\*\.json|\/(decisions|interpretation-decisions|passages|reviews|research\/fortune|research\/juan2-palace))$/.test(source), `unexpected docs source ${source}`);
 });
 
-test('the runtime artifact contains no paragraph text while no record is eligible', () => {
+test('the runtime artifact contains paragraph text only for the released record (tu_vi); no other runtime file carries any', () => {
     const inputs = readInputs();
-    const evaluation = evaluateStarRelease(inputs);
-    const artifactText = fs.readFileSync(path.join(root, 'backend/src/knowledge/stars/star-release.v2.json'), 'utf8');
+    const eligible = new Set(deriveStarRelease(inputs).evaluation.eligibleStarIds);
+    assert.deepEqual([...eligible], RELEASED_STAR_IDS, 'policy V2 releases exactly tu_vi');
+    const artifactPath = path.join(root, 'backend/src/knowledge/stars/star-release.v2.json');
+    const artifactText = fs.readFileSync(artifactPath, 'utf8');
     const artifact = JSON.parse(artifactText);
-    const packet = JSON.parse(inputs.packet);
-    const eligible = new Set(evaluation.eligibleStarIds);
     assert.equal(artifact.stars.length, 14);
     for (const item of artifact.stars) {
-        if (eligible.has(item.starId)) continue;
+        if (eligible.has(item.starId)) {
+            assert.deepEqual(Object.keys(item), ['starId', 'publication', 'contentDigest', 'publicContent', 'provenance'], item.starId);
+            assert.equal(item.publication, 'released', item.starId);
+            continue;
+        }
         assert.deepEqual(Object.keys(item), ['starId', 'publication'], item.starId);
         assert.equal(item.publication, 'withheld', item.starId);
     }
-    for (const record of packet.records) if (!eligible.has(record.starId)) {
-        for (const paragraph of record.publicContent.paragraphs) assert(!artifactText.includes(paragraph.slice(0, 30)), `${record.starId}: paragraph text in artifact`);
-        assert(!artifactText.includes(record.contentDigest), `${record.starId}: digest in artifact`);
-    }
-    if (eligible.size === 0) {
-        assert(!/publicContent|paragraphs|contentDigest|summaryVi|explainerVi/.test(artifactText), 'no content keys at all');
-        const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
-        const prefixes = packet.records.flatMap((r) => r.publicContent.paragraphs.filter((p) => p.length > 60).map((p) => p.slice(0, 40)));
-        for (const file of walk(path.join(root, 'backend/src'))) {
-            const text = fs.readFileSync(file, 'utf8');
-            for (const prefix of prefixes) assert(!text.includes(prefix), `${path.relative(root, file)} carries draft text`);
-        }
+    // No paragraph, theme label or digest of a withheld record, no superseded tu_vi text (fixtures/aiReleaseFixtures.mjs).
+    assert.deepEqual(unreleasedTextIn(artifactText, inputs), []);
+    assert(!/summaryVi|explainerVi/.test(artifactText), 'no editorial source keys');
+    // Every other file of the runtime tree carries no paragraph text of any record (effective or raw).
+    const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
+    const prefixes = [inputs.packet, inputs.rawPacket].flatMap((p) => JSON.parse(p).records).flatMap((r) => r.publicContent.paragraphs.filter((p) => p.length > 60).map((p) => p.slice(0, 40)));
+    for (const file of walk(path.join(root, 'backend/src'))) {
+        if (file === artifactPath) continue;
+        const text = fs.readFileSync(file, 'utf8');
+        for (const prefix of prefixes) assert(!text.includes(prefix), `${path.relative(root, file)} carries draft text`);
     }
 });
