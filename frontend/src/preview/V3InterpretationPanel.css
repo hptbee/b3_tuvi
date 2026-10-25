@@ -1,0 +1,12 @@
+.v3-preview { color: var(--ink, #243e43); max-width: 70ch; min-width: 0; overflow-wrap: anywhere; line-height: 1.75; }
+.v3-preview h2, .v3-preview h3, .v3-preview h4, .v3-preview h5 { line-height: 1.4; margin-block: 1rem .5rem; }
+.v3-preview h5 { font-size: .95rem; }
+.v3-preview-unit { border-top: 1px solid var(--line, #d9d3c5); padding-block: .75rem; }
+.v3-preview-prose { white-space: pre-wrap; }
+.v3-preview dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.v3-preview dd { margin: 0; }
+.v3-preview dt { font-weight: 600; }
+.v3-preview summary { cursor: pointer; min-height: 44px; padding-block: .6rem; }
+.v3-preview summary:focus-visible { outline: 3px solid var(--focus, #236b69); outline-offset: 3px; }
+.v3-preview ul { padding-inline-start: 1.3rem; }
+@media print { .v3-preview { display: none; } }
