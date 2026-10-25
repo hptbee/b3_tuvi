@@ -1,0 +1,166 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:b3:interpretation-v3:synthesis:1",
+  "title": "B3 V3 synthesis foundation (no publication authority)",
+  "type": "object",
+  "properties": {
+    "synthesisId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "PALACE_SYNTHESIS",
+        "CHART_SYNTHESIS",
+        "TEMPORAL"
+      ]
+    },
+    "anchor": {
+      "type": "object",
+      "properties": {
+        "palace": {
+          "type": "object",
+          "properties": {
+            "functionPalaceId": {
+              "$ref": "urn:b3:interpretation-v3:common:1#/definitions/palaceId"
+            }
+          },
+          "required": [
+            "functionPalaceId"
+          ],
+          "additionalProperties": false
+        },
+        "period": {
+          "$ref": "urn:b3:interpretation-v3:common:1#/definitions/period"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "chartRef": {
+      "$ref": "urn:b3:interpretation-v3:common:1#/definitions/chartRef"
+    },
+    "method": {
+      "type": "object",
+      "properties": {
+        "methodId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:b3:interpretation-v3:common:1#/definitions/sourceRef"
+          },
+          "minItems": 0,
+          "maxItems": 16,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "methodId",
+        "sourceRefs"
+      ],
+      "additionalProperties": false
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "favourable",
+              "unfavourable",
+              "mixed",
+              "conditions",
+              "contested",
+              "unresolved",
+              "not_applicable",
+              "context"
+            ]
+          },
+          "citedUnits": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "minItems": 1,
+            "maxItems": 64,
+            "uniqueItems": true
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "kind",
+          "citedUnits"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "crossRefs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "palaceId": {
+            "$ref": "urn:b3:interpretation-v3:common:1#/definitions/palaceId"
+          },
+          "relation": {
+            "$ref": "urn:b3:interpretation-v3:common:1#/definitions/relation"
+          },
+          "citedUnits": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "minItems": 1,
+            "maxItems": 64,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "palaceId",
+          "relation",
+          "citedUnits"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:b3:interpretation-v3:common:1#/definitions/unresolvedOperand"
+      },
+      "minItems": 0,
+      "maxItems": 64,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "synthesisId",
+    "scope",
+    "anchor",
+    "chartRef",
+    "method",
+    "sections",
+    "crossRefs",
+    "gaps"
+  ],
+  "additionalProperties": false
+}

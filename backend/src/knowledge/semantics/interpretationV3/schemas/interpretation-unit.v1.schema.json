@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:b3:interpretation-v3:interpretation-unit:1",
+  "title": "B3 V3 interpretation-unit foundation (no publication authority)",
+  "type": "object",
+  "properties": {
+    "unitId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "STAR_IDENTITY",
+        "STAR_PLACEMENT",
+        "STAR_INTERACTION",
+        "FORMATION"
+      ]
+    },
+    "anchors": {
+      "$ref": "urn:b3:interpretation-v3:common:1#/definitions/anchors"
+    },
+    "binding": {
+      "$ref": "urn:b3:interpretation-v3:common:1#/definitions/binding"
+    },
+    "statement": {
+      "$ref": "urn:b3:interpretation-v3:common:1#/definitions/statement"
+    },
+    "condition": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "urn:b3:interpretation-v3:common:1#/definitions/node"
+        }
+      ]
+    },
+    "exclusion": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "urn:b3:interpretation-v3:common:1#/definitions/node"
+        }
+      ]
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "supports",
+              "contradicts",
+              "qualifies",
+              "variant_of",
+              "supersedes"
+            ]
+          },
+          "targetUnitId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "decisionRef": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "targetUnitId",
+          "decisionRef"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "disputes": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:b3:interpretation-v3:common:1#/definitions/dispute"
+      },
+      "minItems": 0,
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "status": {
+      "$ref": "urn:b3:interpretation-v3:common:1#/definitions/status"
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "packetRef": {
+          "type": "string",
+          "pattern": "^docs/knowledge/[^\\\\\\u0000-\\u001F:*?\"<>|%]+$",
+          "maxLength": 512
+        },
+        "recordId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "contentDigest": {
+          "$ref": "urn:b3:interpretation-v3:common:1#/definitions/hash"
+        }
+      },
+      "required": [
+        "packetRef",
+        "recordId",
+        "contentDigest"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "unitId",
+    "scope",
+    "anchors",
+    "binding",
+    "statement",
+    "condition",
+    "exclusion",
+    "relations",
+    "disputes",
+    "status",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,320 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:b3:interpretation-v3:natal-fact:1",
+  "title": "B3 V3 natal-fact foundation (no publication authority)",
+  "type": "object",
+  "properties": {
+    "factId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "scope": {
+      "const": "NATAL_FACT"
+    },
+    "chartRef": {
+      "$ref": "urn:b3:interpretation-v3:common:1#/definitions/chartRef"
+    },
+    "property": {
+      "type": "string",
+      "enum": [
+        "star_position",
+        "menh",
+        "than",
+        "cuc",
+        "brightness",
+        "tu_hoa",
+        "chu_menh",
+        "chu_than"
+      ]
+    },
+    "starId": {
+      "$ref": "urn:b3:interpretation-v3:common:1#/definitions/starId"
+    },
+    "functionPalaceId": {
+      "$ref": "urn:b3:interpretation-v3:common:1#/definitions/palaceId"
+    },
+    "branchId": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 4096
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "factStatus": {
+      "type": "string",
+      "enum": [
+        "CALCULATED",
+        "SCHOOL_SPECIFIC",
+        "UNSOURCED"
+      ]
+    }
+  },
+  "required": [
+    "factId",
+    "scope",
+    "chartRef",
+    "property",
+    "value",
+    "factStatus"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "property": {
+            "const": "star_position"
+          }
+        },
+        "required": [
+          "property"
+        ]
+      },
+      "then": {
+        "required": [
+          "functionPalaceId",
+          "branchId",
+          "starId"
+        ],
+        "properties": {
+          "functionPalaceId": {
+            "$ref": "urn:b3:interpretation-v3:common:1#/definitions/palaceId"
+          },
+          "branchId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "starId": {
+            "$ref": "urn:b3:interpretation-v3:common:1#/definitions/starId"
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "property": {
+            "const": "menh"
+          }
+        },
+        "required": [
+          "property"
+        ]
+      },
+      "then": {
+        "required": [
+          "functionPalaceId",
+          "branchId"
+        ],
+        "properties": {
+          "functionPalaceId": {
+            "$ref": "urn:b3:interpretation-v3:common:1#/definitions/palaceId"
+          },
+          "branchId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "property": {
+            "const": "than"
+          }
+        },
+        "required": [
+          "property"
+        ]
+      },
+      "then": {
+        "required": [
+          "functionPalaceId",
+          "branchId"
+        ],
+        "properties": {
+          "functionPalaceId": {
+            "$ref": "urn:b3:interpretation-v3:common:1#/definitions/palaceId"
+          },
+          "branchId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "property": {
+            "const": "brightness"
+          }
+        },
+        "required": [
+          "property"
+        ]
+      },
+      "then": {
+        "required": [
+          "starId",
+          "functionPalaceId",
+          "branchId"
+        ],
+        "properties": {
+          "starId": {
+            "$ref": "urn:b3:interpretation-v3:common:1#/definitions/starId"
+          },
+          "functionPalaceId": {
+            "$ref": "urn:b3:interpretation-v3:common:1#/definitions/palaceId"
+          },
+          "branchId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "value": {
+            "enum": [
+              "M",
+              "V",
+              "Đ",
+              "B",
+              "H",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "property": {
+            "const": "tu_hoa"
+          }
+        },
+        "required": [
+          "property"
+        ]
+      },
+      "then": {
+        "required": [
+          "starId",
+          "functionPalaceId",
+          "branchId"
+        ],
+        "properties": {
+          "starId": {
+            "$ref": "urn:b3:interpretation-v3:common:1#/definitions/starId"
+          },
+          "functionPalaceId": {
+            "$ref": "urn:b3:interpretation-v3:common:1#/definitions/palaceId"
+          },
+          "branchId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "value": {
+            "$ref": "urn:b3:interpretation-v3:common:1#/definitions/starId"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "property": {
+            "const": "cuc"
+          }
+        },
+        "required": [
+          "property"
+        ]
+      },
+      "then": {
+        "required": [],
+        "properties": {
+          "value": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 6
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "property": {
+            "const": "chu_menh"
+          }
+        },
+        "required": [
+          "property"
+        ]
+      },
+      "then": {
+        "required": [],
+        "properties": {
+          "value": {
+            "$ref": "urn:b3:interpretation-v3:common:1#/definitions/starId"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "property": {
+            "const": "chu_than"
+          }
+        },
+        "required": [
+          "property"
+        ]
+      },
+      "then": {
+        "required": [],
+        "properties": {
+          "value": {
+            "$ref": "urn:b3:interpretation-v3:common:1#/definitions/starId"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -4,6 +4,8 @@ Các file trong `backend/test` được xếp một lần. Regression fixture kh
 
 ## Independent domain reference
 
+- `interpretationV3PlacementAudit.test.mjs`: Reference Chart 001 hand-derived Mệnh/Thân, Cục, fourteen major positions, Quý Tứ Hóa and literal geometry under documented placement conventions, plus the existing DE441 UTC+7 calendar comparator and an internal Thiên Lương coverage counterexample. Full source independence remains PARTIAL for the absolute/mirror anchor; no expert verification or source authentication ([P0 verification](quality/INTERPRETATION_V3_P0_VERIFICATION.md)).
+
 - `adjudicationShadowOracle.test.mjs`: independent literal contracts against the shipped shadow comparator and legacy runtime over all fourteen claims/1,152 charts, with explicit adapted versus formula-delegated bases and exact empty release grants. Relative to observed placements; not source authenticity, expert approval or a second independent formula implementation.
 
 - `semanticShadowDifferential.test.mjs`: independent literal contracts against legacy eligibility and translated semantic trees over the fixed cohort; independently specified seven-claim selection oracles against diagnostic readings. Unmapped formulas, unrepresentable operands and unapproved brightness remain explicitly unresolved. Rule-derived selection evidence relative to observed placements, not source approval or expert chart truth.
@@ -106,6 +108,8 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 - `httpApi.test.mjs`
 
 ## Synthetic test case
+
+- `interpretationV3Contract.test.mjs`: manually authored V3 units/facts/syntheses and explicit synthetic registries, independent literal LF hash expectations, strict shape/identity/origin/evidence/status/reference failures, safe-object bounds and deterministic errors; a selected fourteen-deletion mutation sample. No real migration, adjudication, expert attestation, release grant, applicability evaluation or prediction ([foundation](INTERPRETATION_V3_P1_FOUNDATION.md)).
 
 - `adjudicationHardeningAudit.test.mjs`: independent approval/profile/relation/adapter shape and gate boundaries, malformed metadata and bounded execution; tests actual safe contracts without treating thrown getters or sparse approvals as proof of hardening. Synthetic fixtures and selected mutation detectors, not source adjudication.
 

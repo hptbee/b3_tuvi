@@ -371,15 +371,22 @@ test('resolver: W2 documented cells and gaps, inferred WQC cells need an approva
 });
 
 test('default chart brightness path is untouched', () => {
-    // Pinned LF sha256 of the files as on origin/main (0161af3). Asserted always: CI checkouts are shallow and have no ref.
+    // V3 H-P0-3 permits exactly one provenance-comment correction. Keep a whole-file
+    // pin AND reconstruct the original 0161af3 LF pin: no executable byte may change.
     const PINNED = {
-        'src/engine/tuviRules.mjs': '99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1',
+        'src/engine/tuviRules.mjs': 'd9f2fbcd3a3877eccfe10ce83485d9c50d1ab63b1bfdab93da4a6f6876c8b343',
         'src/data/starStatus.json': '2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f'
     };
     for (const [f, expected] of Object.entries(PINNED)) {
         const lf = readFileSync(path.join(backend, f), 'utf8').replace(/\r/g, '');
         assert.equal(createHash('sha256').update(lf).digest('hex'), expected, `${f} changed`);
     }
+    const oldComment = '// Vị trí 1 = Tí … 12 = Hợi. Bảng 14 chính tinh theo Tử Vi Đẩu Số Toàn Thư (tách Miếu và Vượng).';
+    const correctedComment = '// Vị trí 1 = Tí … 12 = Hợi. 14 chính tinh khớp Tân Biên (T1 §3), không phải bảng Toàn Thư; 8 hàng phụ không có cùng nguồn. Xem docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.md; chưa xác thực nguồn hoặc duyệt dùng độ sáng để luận.';
+    const engineLf = readFileSync(path.join(backend, 'src/engine/tuviRules.mjs'), 'utf8').replace(/\r/g, '');
+    assert.equal(engineLf.split(correctedComment).length - 1, 1, 'exactly the approved comment exists');
+    assert.equal(createHash('sha256').update(engineLf.replace(correctedComment, oldComment)).digest('hex'),
+        '99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1', 'all bytes outside the approved comment remain identical');
     // Import-graph reachability from the server entry: neither the profiles module nor the generator is reachable.
     const reached = reachableFiles(path.join(backend, 'server.js'));
     assert.ok(reached.size > 20 && [...reached].some((f) => f.endsWith(path.join('src', 'app.js'))) && [...reached].some((f) => f.endsWith('tuviRules.mjs')), 'the walk sees the real server graph');
