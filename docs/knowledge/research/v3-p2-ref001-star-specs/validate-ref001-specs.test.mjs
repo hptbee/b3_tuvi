@@ -20,7 +20,7 @@ test('a clause that is not a literal substring of its J2 line is refused', () =>
 
 test('an unresolved placeholder outside any convention is refused (never a default origin)', () => {
     const units = clone(UNITS); const u = units.find((x) => x.unitId === 'P2:thai_duong:tat_ach:3'); u.conventions = [];
-    assert.match(validate({ buildOptions: { units, sections: SECTIONS } }).join('\n'), /placeholder at condition \$\.items\[2\] outside any convention/);
+    assert.match(validate({ buildOptions: { units, sections: SECTIONS } }).join('\n'), /placeholder at condition \$\.items\[1\]\.items\[1\] outside any convention/);
 });
 
 test('an unknown convention id is refused', () => {
@@ -42,7 +42,9 @@ test('Reference Chart 001: the escalated and convention-dependent results the P1
     assert.deepEqual(v.get('P2:pha_quan:phu_the:1'), { result: 'UNRESOLVED', decisive: ['SCOPE-1'] });
     assert.deepEqual(v.get('P2:thien_tuong:quan_loc:1a'), { result: 'EXCLUDED', decisive: ['EX-1'] });
     assert.deepEqual(v.get('P2:that_sat:thien_di:2'), { result: 'APPLIES_UNDER_CONVENTION', decisive: ['B3-ADJ-v1-016'] });
-    assert.deepEqual(v.get('P2:liem_trinh:phuc_duc:2'), { result: 'APPLIES_UNDER_CONVENTION', decisive: ['EX-1'] });
+    assert.deepEqual(v.get('P2:liem_trinh:phuc_duc:2'), { result: 'DOES_NOT_APPLY', decisive: ['EX-1'] }); // pair-level 再加 (J2:606, 608, 612)
+    assert.deepEqual(v.get('P2S:thien_viet:tai_bach:1'), { result: 'APPLIES', decisive: [] }); // 魁鉞: either star (J2:598, 631)
+    assert.deepEqual(v.get('P2:thien_co:tu_tuc:4a'), { result: 'DOES_NOT_APPLY', decisive: [] }); // RB-607: unreachable as written
     assert.deepEqual(v.get('interp-quanshu-no-boc-thien-luong-host'), { result: 'APPLIES_UNDER_CONVENTION', decisive: ['SCOPE-1'] });
 });
 

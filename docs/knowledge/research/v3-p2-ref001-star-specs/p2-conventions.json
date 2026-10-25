@@ -6,7 +6,7 @@
       "id": "SOLO-DEF",
       "origin": "PROJECT_CONVENTION",
       "title": "獨守 / 單居 (alone in the palace)",
-      "chosen": "For a main star: no other main star in the palace (host_stars exact with that star). For a supporting star: no main star in the palace (host_stars exact, empty).",
+      "chosen": "For a supporting star: no main star in the palace (host_stars exact, empty), as J2:467 defines 獨守 for 陀羅 in Mệnh (若無正星而獨守命者). For a main star the same line makes it source-stated (no other main star), so this convention is not tagged there.",
       "alternatives": [
         { "id": "NO_OTHER_STAR", "rewrite": "NOT_COMPUTABLE_YET", "semantics": "No other star of any kind in the palace (no evaluator predicate yet).", "recordedIn": "H-P2-1 solo_host definition (F-06)" }
       ],
@@ -19,15 +19,15 @@
     {
       "id": "ZHAO-ZONE",
       "origin": "PROJECT_CONVENTION",
-      "title": "照 (a star shining on a palace) read as the tam phương tứ chính of that palace",
-      "chosen": "tam_phuong_tu_chinh of the target palace (the palace itself, its opposite and its two trines).",
+      "title": "照 (a star shining on a palace) in J2:604",
+      "chosen": "In the palace itself: the clause closes with 此星若在兒女宮 (if this star is in the children palace).",
       "alternatives": [
-        { "id": "OPPOSITE_ONLY", "rewrite": "HAND_TREE", "semantics": "Only the opposite palace (xung chiếu).", "recordedIn": "units.mjs alternative" }
+        { "id": "TAM_PHUONG", "rewrite": "HAND_TREE", "semantics": "Also from the opposite palace and the trines (照 elsewhere in the file: J2:164 守照, J2:664 守照, J2:436 沖照).", "recordedIn": "units.mjs alternative" }
       ],
       "evidence": { "disputes": [], "docs": [] },
-      "decisiveness": "Reference Chart 001 (J2:604, Thái Dương at Thìn vs Tử Tức at Ngọ): outside both zones, so not decisive.",
-      "verdict": "PROJECT_CONVENTION; no source definition located.",
-      "limitations": "AI reading of 照.",
+      "decisiveness": "Reference Chart 001 (J2:604, Thái Dương at Thìn vs Tử Tức at Ngọ): Thìn is neither the palace nor in its zone, so not decisive.",
+      "verdict": "PROJECT_CONVENTION; the minimal reading follows the clause itself; the wider reading is not ruled out.",
+      "limitations": "AI reading of 照 (cross-checked by an independent model, Fable, 2026-10-25: same minimal reading, zone OPEN).",
       "codex": "Zone leaf as given."
     }
   ]

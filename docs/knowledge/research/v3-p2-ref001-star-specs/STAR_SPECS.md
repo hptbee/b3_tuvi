@@ -6,7 +6,7 @@ This re-specifies [REFERENCE_CHART_001](../../../tuvi/REFERENCE_CHART_001.md) §
 
 Chart: 10/3/1993, hour 12 (Ngọ), male, b3-vietnamese-utc7/v1. Engine brightness is T1 and unapproved (D-1): it is never an operand, so every grade-keyed clause is UNRESOLVED.
 
-**Counts:** 119 units (P2_AUTHORED 79, CLAIM 1, SPECS 39); 69 witnesses. Results: UNRESOLVED 31, DOES_NOT_APPLY 68, EXCLUDED 4, APPLIES_UNDER_CONVENTION 7, APPLIES 7, CONTESTED 2.
+**Counts:** 119 units (P2_AUTHORED 79, CLAIM 1, SPECS 39); 77 witnesses. Results: UNRESOLVED 30, DOES_NOT_APPLY 69, EXCLUDED 4, APPLIES_UNDER_CONVENTION 6, APPLIES 8, CONTESTED 2.
 
 ## 4.1 Tử Vi @ Phu Thê (Mùi)
 
@@ -173,7 +173,7 @@ Chart: 10/3/1993, hour 12 (Ngọ), male, b3-vietnamese-utc7/v1. Engine brightnes
 | Unit | Locator and clause | Gloss | Valence | Result | Decisive | Coverage | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `P2:thai_duong:tat_ach:1` | J2:667 太陽頭風 | Head-wind ailment (a traditional image). | UNFAVOURABLE | **APPLIES** | — | RESEARCH_ONLY | Thái Dương has no main co-host, so SCOPE-1 cannot change it. Rule G: never a diagnosis (contract §12). The L664 preamble is method, not a condition (R-P2-3). |
-| `P2:thai_duong:tat_ach:3` | J2:667 太陰同加化忌，羊陀主眼目有傷 | With Thái Âm, adding Hóa Kỵ, Kình or Đà: injury to the eyes (a traditional image). | UNFAVOURABLE | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | Whether 加化忌 and 羊陀 are alternatives or both required is open (RU.READING_OPEN). Thái Âm is absent, so the pair fails first. |
+| `P2:thai_duong:tat_ach:3` | J2:667 太陰同加化忌，羊陀主眼目有傷 | With Thái Âm, adding Hóa Kỵ, Kình or Đà: injury to the eyes (a traditional image). | UNFAVOURABLE | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | Read as 太陽 with (加化忌 or 羊陀): the file treats each as sufficient for eye trouble with a luminary (J2:164 化忌目疾; J2:673 羊陀火鈴眼目疾). Whether 太陰同 is also required is open (placeholder). Ref001: no Hóa Kỵ, Kình or Đà in Thìn, so it fails on the trigger. Never a diagnosis. |
 | `P2:thai_duong:tat_ach:2` | J2:667 陷宮亦主目疾欠光明 | In a fallen palace, also eye trouble, lacking brightness (a traditional image). | UNFAVOURABLE | **UNRESOLVED** | — | RESEARCH_ONLY | D-1. T1: V at Thìn (not fallen), a would-be DOES_NOT_APPLY. |
 
 ## 4.11 Thiên Cơ @ Tử Tức (Ngọ)
@@ -186,8 +186,8 @@ Chart: 10/3/1993, hour 12 (Ngọ), male, b3-vietnamese-utc7/v1. Engine brightnes
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `P2:thien_co:tu_tuc:1` | J2:607 天機廟旺二人，或庶生多 | In a temple or strong seat, two children, or many born of a secondary consort. | FAVOURABLE | **UNRESOLVED** | — | RESEARCH_ONLY | Rule G: a traditional count, never a fertility prediction. D-1 (T1: Đ). CSI-D-032 concerns a Thiên Cơ pair clause, not this one. |
 | `P2:thien_co:tu_tuc:3` | J2:607 巨門一人 | (With) Cự Môn, one child. | NEUTRAL | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | Transmitted without 同 (cf. CSI-v2-thien_dong-no_boc-02); read as a co-host clause. The tail 全無子 runs against the count, so it is the exclusion (EX-1). Rule G. |
-| `P2:thien_co:tu_tuc:4a` | J2:607 天梁同在寅宮，有二三人 | With Thiên Lương, at Dần: two or three. | NEUTRAL | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | Source-stated branch (寅). The tail 全無子 is the exclusion (EX-1). Rule G. |
-| `P2:thien_co:tu_tuc:4b` | J2:607 在申宮女多男少，只可一子 | (With Thiên Lương,) at Thân: more daughters than sons, only one son. | NEUTRAL | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | Continues the 天梁同 clause (the pair is carried over from it). Source-stated branch (申). Rule G. |
+| `P2:thien_co:tu_tuc:4a` | J2:607 天梁同在寅宮，有二三人 | With Thiên Lương, at Dần: two or three. | NEUTRAL | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | Source-stated branch (寅). The tail 全無子 is the exclusion (EX-1). Rule G. **Research blocker RB-607:** in standard placement Thiên Cơ and Thiên Lương share a palace only at Thìn/Tuất (no engine-cast chart in a 9,600-chart sample reaches this condition), so 在寅宮 / 在申宮 cannot hold. J2:610-611 (Thiên Đồng entry) carries almost the same 天梁同…在申宮…在寅宮 text: a transmission or attachment problem. Encoded as written; it never applies. |
+| `P2:thien_co:tu_tuc:4b` | J2:607 在申宮女多男少，只可一子 | (With Thiên Lương,) at Thân: more daughters than sons, only one son. | NEUTRAL | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | Continues the 天梁同 clause (the pair is carried over from it). Source-stated branch (申). Rule G. Research blocker RB-607 (see :4a): unreachable as written. |
 | `P2:thien_co:tu_tuc:5` | J2:607 太陰同二三人 | With Thái Âm, two or three. | NEUTRAL | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | The tail 全無子 is the exclusion (EX-1). Rule G. |
 | `P2:thien_co:tu_tuc:6` | J2:607 加羊陀火鈴空劫全無子 | With the six malefics, no children at all (a traditional statement). | UNFAVOURABLE | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | Kept whole and never euphemised (OD-INTERP-02); never a fertility prediction (Rule G, contract §12). No malefic in Ngọ or Tí. |
 
@@ -229,11 +229,11 @@ Chart: 10/3/1993, hour 12 (Ngọ), male, b3-vietnamese-utc7/v1. Engine brightnes
 
 | Unit | Locator and clause | Gloss | Valence | Result | Decisive | Coverage | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `P2:liem_trinh:phuc_duc:1` | J2:797 廉貞獨守忙中生福 | Alone in the palace, finds blessing amid busyness. | FAVOURABLE | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | 獨守 is source-stated: not SCOPE-1 (its exact reading is SOLO-DEF, pending H-P2-1 solo_host; F-06). The entry tail 再加羊陀火鈴勞苦終身 is entry-level (ATT-04) and runs against this clause, so it is the exclusion (EX-1). The entry has no 貪狼同 clause; the pair reading is Tham Lang's L800. |
-| `P2:liem_trinh:phuc_duc:3` | J2:797 天相同有福有壽 | With Thiên Tướng, blessing and long life. | FAVOURABLE | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | The entry tail (ATT-04) is the exclusion (EX-1). Rule G: a traditional image, never a lifespan statement. |
-| `P2:liem_trinh:phuc_duc:4` | J2:797 天府同安樂無憂 | With Thiên Phủ, peace and joy without worry. | FAVOURABLE | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | The entry tail (ATT-04, entry level) is the exclusion (EX-1); SPECS gives the favourable Liêm–Phủ candidates a six-malefic exclusion too. DSP-36's chosen form says this sub-clause stands under the pair-level attachment: the EXCLUDED results here rest on EX-1 entry level, which is why EX-1 is decisive. CSI-D-066 (Liêm–Phủ) concerns this pair, not this chart. |
+| `P2:liem_trinh:phuc_duc:1` | J2:797 廉貞獨守忙中生福 | Alone in the palace, finds blessing amid busyness. | FAVOURABLE | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | 獨守 for a main star = no other main star in the palace: source-stated (J2:467 若無正星而獨守命者), not SCOPE-1; the built-in counterexample for solo_host (F-06). The tail 再加羊陀火鈴勞苦終身 binds to the 破軍同 clause it follows (再 escalates the immediately preceding condition: J2:606, 608, 612; DSP-36 pair level), so it does not exclude this clause; the entry-level reading is the recorded alternative. The entry has no 貪狼同 clause; the pair reading is Tham Lang's L800. |
+| `P2:liem_trinh:phuc_duc:3` | J2:797 天相同有福有壽 | With Thiên Tướng, blessing and long life. | FAVOURABLE | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | The 再加 tail binds to 破軍同 (J2:606, 608, 612), not to this clause; entry level is the recorded alternative. Rule G: a traditional image, never a lifespan statement. |
+| `P2:liem_trinh:phuc_duc:4` | J2:797 天府同安樂無憂 | With Thiên Phủ, peace and joy without worry. | FAVOURABLE | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | The 再加 tail binds to 破軍同 (J2:606, 608, 612; DSP-36: this sub-clause stands), so it does not exclude this clause; entry level is the recorded alternative. The Thiên Phủ entry's own tail (J2:798) excludes the Thiên Phủ-anchored Liêm–Phủ candidates in SPECS, not this Liêm Trinh unit. CSI-D-066 (Liêm–Phủ) concerns this pair, not this chart. |
 | `P2:liem_trinh:phuc_duc:5` | J2:797 破軍同不守靜，勞心費力 | With Phá Quân, never still; toil of mind and strength. | UNFAVOURABLE | **DOES_NOT_APPLY** | — | RESEARCH_ONLY |  |
-| `P2:liem_trinh:phuc_duc:2` | J2:797 再加羊陀火鈴勞苦終身，末年如意 | Further with Kình, Đà, Hỏa or Linh: toil all life, content in the last years. | MIXED | **APPLIES_UNDER_CONVENTION** | EX-1 | RESEARCH_ONLY | Entry-level attachment (EX-1, ATT-04): Đà La is in Phúc Đức. Under DSP-36's pair-level reading it needs Phá Quân. The DSP-36 dispute is recorded under EX-1 (one convention per ruling, A4). |
+| `P2:liem_trinh:phuc_duc:2` | J2:797 再加羊陀火鈴勞苦終身，末年如意 | Further with Kình, Đà, Hỏa or Linh: toil all life, content in the last years. | MIXED | **DOES_NOT_APPLY** | EX-1 | RESEARCH_ONLY | Pair level: 再加 ("further add") escalates the immediately preceding condition in this file (J2:606 若獨守再加空劫; 608 陷地…再加羊陀火鈴空劫; 612 若貪狼破軍七殺同主孤，再加…), so the tail needs Phá Quân with Liêm Trinh, as DSP-36 chose. Ref001: no Phá Quân in Hợi, so it does not apply. Under the entry-level reading Đà La would make it apply, so EX-1 is decisive. *Correction:* the P1 P2_RULINGS (4.14 unit 2, APPLIES_UNDER_CONVENTION) and the P1 attachment R-P1-1-ATT-04 (ENTRY_LEVEL) are superseded here on this source evidence. |
 
 ## Supporting-star clauses in these palaces (RESEARCH_ONLY)
 
@@ -259,8 +259,8 @@ No supporting placement units exist (`supporting-stars-v1` excludes placement sc
 | `P2S:van_khuc:phu_mau:2` | J2:837 加羊陀火鈴空劫父母俱不周全 | With the six malefics: neither parent complete (a traditional kin image). | UNFAVOURABLE | **DOES_NOT_APPLY** | B3-ADJ-v1-016 | RESEARCH_ONLY | Linh Tinh at Thìn, opposite. Rule G. |
 | `P2S:ta_phu:tai_bach:1` | J2:655 左輔右弼，諸宮富足 | Tả Phù, Hữu Bật: wealth in every palace. | FAVOURABLE | **EXCLUDED** | DSP-12, EX-1 | RESEARCH_ONLY | Tài Bạch is VCD (D-5: no borrowing stated for Tài Bạch). Địa Không and Địa Kiếp in the host fire the tail (加羊陀火鈴空劫耗忌，主成敗而不聚). Under the conjunctive 左右 reading the opening fails first (DOES_NOT_APPLY). |
 | `P2S:ta_phu:tai_bach:3` | J2:655 會諸吉星得貴人財 | Meeting the auspicious stars, wealth from patrons. | FAVOURABLE | **EXCLUDED** | DSP-12, EX-1 | RESEARCH_ONLY | 諸吉星 is undefined; the tail fires (Không, Kiếp). |
-| `P2S:ta_phu:tai_bach:2` | J2:655 加羊陀火鈴空劫耗忌，主成敗而不聚 | With the malefics, Đại Hao and Kỵ: rise and fall, wealth not gathered. | UNFAVOURABLE | **APPLIES_UNDER_CONVENTION** | DSP-12 | RESEARCH_ONLY | 忌 is encoded as Hóa Kỵ in the palace; 耗 (Đại Hao or Tiểu Hao) is an open reading kept as a placeholder, never dropped. Không and Kiếp are in the host. |
-| `P2S:thien_viet:tai_bach:1` | J2:661 魁鉞主清高中生財一生遂意 | Thiên Khôi, Thiên Việt: wealth made in honourable ways; wishes met all life. | FAVOURABLE | **UNRESOLVED** | — | RESEARCH_ONLY | 魁鉞 as either star or both is open: DSP-12 covers 左右 and 空劫 only. |
+| `P2S:ta_phu:tai_bach:2` | J2:655 加羊陀火鈴空劫耗忌，主成敗而不聚 | With the malefics, Đại Hao and Kỵ: rise and fall, wealth not gathered. | UNFAVOURABLE | **APPLIES_UNDER_CONVENTION** | DSP-12 | RESEARCH_ONLY | 忌 = Hóa Kỵ (J2:664 化忌; J2:667 加化忌). 耗 = Đại Hao (J2:769 破軍大耗同; J2:103); whether Tiểu Hao also counts is open and kept as a placeholder, never dropped. Không and Kiếp are in the host. |
+| `P2S:thien_viet:tai_bach:1` | J2:661 魁鉞主清高中生財一生遂意 | Thiên Khôi, Thiên Việt: wealth made in honourable ways; wishes met all life. | FAVOURABLE | **APPLIES** | — | RESEARCH_ONLY | 魁鉞 is a joint heading for either star: they never share a palace, and the file treats the pair heading as one star at a time (J2:598 天魁天鉞…坐妻宮; J2:631 魁鉞單守). *Correction:* the first version held this as an open reading. L661 has no tail. Tài Bạch is VCD (D-5 concerns the main-star reading only). |
 
 ## Section-wide units (R-P2-3)
 
@@ -268,14 +268,14 @@ No supporting placement units exist (`supporting-stars-v1` excludes placement sc
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `P2:tu_tuc:section:malefics` | J2:601 若加羊陀火玲空劫殺忌主生子女有刑克，次看對宮有沖刑否 | Malefics (or Kỵ) in Tử Tức: harm to children; next, look at the opposite palace for clashing harm. | UNFAVOURABLE | **UNRESOLVED** | — | RESEARCH_ONLY | 玲 is a transmission variant of 鈴. The opposite-palace step (次看對宮有沖刑否) is read as part of the condition. B3-ADJ-v1-016 read W2:601 as a second check; either way the result here is UNRESOLVED. 忌 is Hóa Kỵ (none in Ngọ or Tí); 殺 (Kiếp Sát, Thất Sát or malefics in general) is open and kept as a placeholder, so the clause is UNRESOLVED, not DOES_NOT_APPLY. *Correction to P1 P2_RULINGS R-P2-3 (DOES_NOT_APPLY).* Rule G. Triệt at Tí: the 空 alias is open. |
 | `P2:tu_tuc:section:dipper` | J2:603 又看三方四正得南鬥星多主生男，北鬥星多主生女 | More south-dipper stars in the four directions, sons; more north-dipper stars, daughters. | NEUTRAL | **UNRESOLVED** | — | RESEARCH_ONLY | The dipper sets and the counting rule need a source definition. Rule G. |
-| `P2:tu_tuc:section:no_descendants` | J2:604 專看刑殺守本宮無製化相生，必然絕祀 | Punishing malefics guarding the palace without mitigation (製化相生): no descendants. | UNFAVOURABLE | **UNRESOLVED** | — | RESEARCH_ONLY | Kept whole (OD-INTERP-02); never a fertility prediction (Rule G, contract §12). 刑殺 includes the six malefics, but which further stars count is open (a placeholder, as for 殺 in L601); 製化相生 is undefined. *Correction to the first draft (review N1): it read 刑殺 as exactly the six malefics and gave DOES_NOT_APPLY.* |
+| `P2:tu_tuc:section:no_descendants` | J2:604 專看刑殺守本宮無製化相生，必然絕祀 | Punishing malefics guarding the palace without mitigation (製化相生): no descendants. | UNFAVOURABLE | **UNRESOLVED** | — | RESEARCH_ONLY | Kept whole (OD-INTERP-02); never a fertility prediction (Rule G, contract §12). 刑殺 has no source definition: the file uses 殺 as an open class (四殺 = 羊陀火鈴 at J2:580; 破殺 for Phá Quân and Thất Sát at J2:623; 劫殺 at J2:459), and 刑 may be Kình Dương (化刑) or Thiên Hình. No star set is assumed, so a placeholder is used. 製化相生 is undefined. *Corrections:* the first draft read 刑殺 as the six malefics (DOES_NOT_APPLY); the second draft treated them as a subset. |
 | `P2:phu_mau:section:sun_moon` | J2:818 太陽在陷宮主先克父，太陰星在陷宮主先克母 | Sun fallen: harm to the father first; Moon fallen: to the mother first. | UNFAVOURABLE | **UNRESOLVED** | — | RESEARCH_ONLY | Chart-specific encoding: the clause concerns the Sun and Moon wherever they sit, so H-P2-1 needs a "wherever placed" brightness predicate. D-1 (T1: V and M, neither fallen). Rule G. |
 | `P2:tu_tuc:section:borrow` | J2:602 如本宮無星曜專看對宮有何星宿主有幾子 | If the palace has no stars, read the stars of the opposite palace for the number of children. | NEUTRAL | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | D-5 evidence (borrowing stated for Tử Tức). 無星曜 read as no main star (SOLO-DEF). Thiên Cơ is in Tử Tức. Rule G. |
 | `P2:tu_tuc:section:good_stars` | J2:602 若善星貴星守子女宮必主其人生子昌盛貴顯 | Benign or noble stars guarding Tử Tức: thriving, distinguished children. | FAVOURABLE | **UNRESOLVED** | — | RESEARCH_ONLY | 善星 / 貴星 are undefined. Rule G. |
-| `P2:tu_tuc:section:bad_stars` | J2:602 若惡星又同刑殺守子女宮，不是刑克，主生強橫破蕩之子 | Malign stars with punishing malefics guarding Tử Tức: if not harm, then overbearing, ruinous children. | UNFAVOURABLE | **UNRESOLVED** | — | RESEARCH_ONLY | 惡星 is undefined; 刑殺 beyond the six malefics is open (review N1). Rule G. |
+| `P2:tu_tuc:section:bad_stars` | J2:602 若惡星又同刑殺守子女宮，不是刑克，主生強橫破蕩之子 | Malign stars with punishing malefics guarding Tử Tức: if not harm, then overbearing, ruinous children. | UNFAVOURABLE | **UNRESOLVED** | — | RESEARCH_ONLY | 惡星 is undefined; 刑殺 has no source definition (as J2:604). Rule G. |
 | `P2:tu_tuc:section:sun_first_son` | J2:603 若太陽星落在陽宮主先生男 | Thái Dương in a yang palace: the first child a son. | NEUTRAL | **UNRESOLVED** | — | RESEARCH_ONLY | 陽宮 has no source definition. Thìn is a yang palace under the two common readings (yang branch; the daylight half), but other readings are not excluded, so it stays UNRESOLVED. Rule G: never a prediction about a child. |
 | `P2:tu_tuc:section:moon_first_daughter` | J2:603 太陰星落在陰宮主先生女 | Thái Âm in a yin palace: the first child a daughter. | NEUTRAL | **UNRESOLVED** | — | RESEARCH_ONLY | 陰宮 is open; Thái Âm sits at Tuất (a yang branch, but in the night half): the readings disagree. Rule G. |
-| `P2:tu_tuc:section:day_night_birth` | J2:604 日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒 | Born by day, most feared is Thái Âm arriving; born by night, Thái Dương shining: that star in the children palace, perhaps no children. | UNFAVOURABLE | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | Day or night birth has no evaluator predicate (open). This chart is a Ngọ-hour birth. Neither Thái Âm in Tử Tức nor Thái Dương shining on it (Thìn is outside the Ngọ zone) holds, so the clause fails whatever the birth time. Kept whole (OD-INTERP-02); never a fertility prediction (Rule G). |
+| `P2:tu_tuc:section:day_night_birth` | J2:604 日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒 | Born by day, most feared is Thái Âm arriving; born by night, Thái Dương shining: that star in the children palace, perhaps no children. | UNFAVOURABLE | **DOES_NOT_APPLY** | — | RESEARCH_ONLY | Day or night birth has no evaluator predicate (open). 照 is read minimally as in the palace, because the clause closes with 此星若在兒女宮; whether shining from the opposite palace or the zone also counts is the ZHAO-ZONE alternative. This chart is a Ngọ-hour birth. Neither Thái Âm nor Thái Dương is in Tử Tức, and Thìn is outside the Ngọ zone, so the clause fails under every reading. Kept whole (OD-INTERP-02); never a fertility prediction (Rule G). |
 | `P2:phu_mau:section:both_fallen` | J2:818 如二星具在陷地，只以人之本生時，日生者主父存，夜生者主母在 | If both are fallen, go by the birth time: born by day, the father remains; by night, the mother. | MIXED | **UNRESOLVED** | — | RESEARCH_ONLY | D-1; day or night birth has no predicate. Chart-specific placement (as sun_moon). Rule G. |
 | `P2:phu_mau:section:night_moon` | J2:818 若夜生者太陰星主母存，反背不明主母先克 | Born by night, Thái Âm: the mother remains; turned away and dim (反背不明), harm to the mother first. | MIXED | **UNRESOLVED** | — | RESEARCH_ONLY | 反背 is undefined; no day or night predicate. Rule G. |
 | `P2:phu_mau:section:day_sun` | J2:818 日生時者主父在，反背暗晦主父先克 | Born by day: the father remains; turned away and dark (反背暗晦), harm to the father first. | MIXED | **UNRESOLVED** | — | RESEARCH_ONLY | 反背 is undefined; no day or night predicate. Rule G. |
@@ -298,79 +298,123 @@ No supporting placement units exist (`supporting-stars-v1` excludes placement sc
 
 ## Witnesses
 
-Each witness moves stars on a copy of Reference Chart 001 and states the result the rule implies (and the decisive set, where one is stated). The verifier evaluates it on the engine.
+Two kinds:
+- **Synthetic** witnesses move stars on a copy of Reference Chart 001. They test rule behaviour, not a chart that can occur.
+- **Engine-cast** witnesses cast a chart from a birth input through the production path and check the required facts first. Placements come from the engine: not independently audited, and not source-verified expectations (F-01 is open).
 
-| Unit | Witness | Mutation | Expected | Decisive | Why |
+Each states the result the rule implies, and the decisive set wherever one is stated. The verifier evaluates it on the engine.
+
+**Counts:** SYNTHETIC_MUTATION 72, ENGINE_CAST 5.
+
+| Unit | Witness | Kind and chart | Expected | Decisive | Why |
 | --- | --- | --- | --- | --- | --- |
-| `P2:pha_quan:phu_the:1` | solo | tu_vi → huynh_de | APPLIES | not stated | Phá Quân alone in Phu Thê: the opening applies under every reading. |
-| `P2:pha_quan:phu_the:1` | absent | pha_quan → huynh_de | DOES_NOT_APPLY | not stated | No Phá Quân in Phu Thê. |
-| `P2:pha_quan:phu_the:2` | pair | vu_khuc → phu_the | APPLIES | not stated | Vũ Khúc joins Phá Quân. |
-| `P2:pha_quan:phu_the:3` | pair | liem_trinh → phu_the | APPLIES | not stated | Liêm Trinh joins Phá Quân. |
-| `P2:cu_mon:dien_trach:1` | tail | kinh_duong → dien_trach | EXCLUDED | not stated | A malefic in the host fires the tail exclusion; an exclusion MATCH wins over an UNRESOLVED condition (§7.1 row 3). |
-| `P2:cu_mon:dien_trach:2` | absent | cu_mon → huynh_de | DOES_NOT_APPLY | not stated | No Cự Môn in Điền Trạch. |
-| `P2:cu_mon:dien_trach:3` | pair | thai_duong → dien_trach | APPLIES | not stated | Thái Dương joins Cự Môn; no malefic in Tí or Ngọ. |
-| `P2:cu_mon:dien_trach:4` | host | kinh_duong → dien_trach | APPLIES | not stated | Kình Dương in the host. |
-| `P2:cu_mon:dien_trach:4` | opposite | kinh_duong → tu_tuc | DOES_NOT_APPLY | not stated | Only in the opposite palace: the host gate does not fire; the alternative would be UNRESOLVED. |
-| `P2:thien_tuong:quan_loc:1a` | no_malefic | kinh_duong → huynh_de | UNRESOLVED | not stated | Without the malefic only the unapproved brightness leaf remains (D-1). |
-| `P2:thien_tuong:quan_loc:1b` | absent | thien_tuong → huynh_de | DOES_NOT_APPLY | not stated | No Thiên Tướng in Quan Lộc. |
-| `P2:thien_tuong:quan_loc:3` | pair_with_tail | tu_vi → quan_loc | EXCLUDED | not stated | The pair holds, but Kình Dương in the host fires the entry tail. |
-| `P2:thien_tuong:quan_loc:4` | one_support | van_xuong → quan_loc | EXCLUDED | not stated | Văn Xương joins, but the entry tail fires (Kình Dương in the host). |
-| `P2:thien_tuong:quan_loc:5` | pair | vu_khuc → quan_loc | APPLIES | not stated | Vũ Khúc joins Thiên Tướng (MIXED: the unfavourable tail is not its exclusion). |
-| `P2:thien_tuong:quan_loc:6` | pair_with_tail | liem_trinh → quan_loc | EXCLUDED | not stated | The pair holds; the tail follows this clause directly and fires under either attachment. |
-| `P2:thien_tuong:quan_loc:2` | no_malefic | kinh_duong → huynh_de | DOES_NOT_APPLY | not stated | No listed star in the host or opposite. |
-| `P2:thien_luong:no_boc:2` | pair | thien_co → no_boc | APPLIES | not stated | Thiên Cơ joins (a three-main-star palace does not occur; the mutation tests the clause only). |
-| `P2:vu_khuc:thien_di:1` | solo | that_sat → huynh_de | APPLIES | not stated | Vũ Khúc alone. |
-| `P2:vu_khuc:thien_di:4` | pair | that_sat → huynh_de; tham_lang → thien_di | APPLIES_UNDER_CONVENTION | B3-ADJ-v1-016 | Tham Lang with Vũ Khúc, no malefic in Mão; Hỏa Tinh opposite makes B3-ADJ-v1-016 decisive. |
-| `P2:vu_khuc:thien_di:2` | no_cohost | that_sat → huynh_de | DOES_NOT_APPLY | not stated | Neither Thất Sát nor Phá Quân with Vũ Khúc. |
-| `P2:vu_khuc:thien_di:3` | host | hoa_tinh → thien_di | APPLIES | not stated | Hỏa Tinh in the host. |
-| `P2:that_sat:thien_di:1` | solo | vu_khuc → huynh_de | APPLIES | not stated | Thất Sát alone. |
-| `P2:that_sat:thien_di:2` | tail | hoa_tinh → thien_di | EXCLUDED | not stated | Hỏa Tinh in the host fires the tail exclusion. |
-| `P2:that_sat:thien_di:4` | pair | vu_khuc → huynh_de; liem_trinh → thien_di | APPLIES_UNDER_CONVENTION | B3-ADJ-v1-016 | Liêm Trinh with Thất Sát, no malefic in Mão; Hỏa Tinh opposite (B3-ADJ-v1-016 decisive). |
-| `P2:that_sat:thien_di:5` | pair | vu_khuc → huynh_de; tu_vi → thien_di | APPLIES_UNDER_CONVENTION | B3-ADJ-v1-016 | Tử Vi with Thất Sát, no malefic in Mão; Hỏa Tinh opposite (B3-ADJ-v1-016 decisive). |
-| `P2:that_sat:thien_di:3` | host | hoa_tinh → thien_di | APPLIES | not stated | Hỏa Tinh in the host. |
-| `P2:thai_duong:tat_ach:1` | cohost | thai_am → tat_ach | UNRESOLVED | not stated | With a main co-host the opening becomes a SCOPE-1 case. |
-| `P2:thai_duong:tat_ach:1` | absent | thai_duong → huynh_de | DOES_NOT_APPLY | not stated | No Thái Dương in Tật Ách. |
-| `P2:thai_duong:tat_ach:3` | pair | thai_am → tat_ach | UNRESOLVED | not stated | With the pair, the open trigger reading decides. |
-| `P2:thai_duong:tat_ach:2` | absent | thai_duong → huynh_de | DOES_NOT_APPLY | not stated | No Thái Dương in Tật Ách. |
-| `P2:thien_co:tu_tuc:1` | tail | kinh_duong → tu_tuc | EXCLUDED | not stated | A malefic in the host fires the tail exclusion. |
-| `P2:thien_co:tu_tuc:3` | pair | cu_mon → tu_tuc | APPLIES | not stated | Cự Môn with Thiên Cơ. |
-| `P2:thien_co:tu_tuc:4a` | pair_at_ngo | thien_luong → tu_tuc | DOES_NOT_APPLY | not stated | The pair holds, but Tử Tức is at Ngọ, not Dần. |
-| `P2:thien_co:tu_tuc:4b` | pair_at_ngo | thien_luong → tu_tuc | DOES_NOT_APPLY | not stated | Tử Tức is at Ngọ, not Thân. |
-| `P2:thien_co:tu_tuc:5` | pair | thai_am → tu_tuc | APPLIES | not stated | Thái Âm with Thiên Cơ. |
-| `P2:thien_co:tu_tuc:6` | host | kinh_duong → tu_tuc | APPLIES | not stated | Kình Dương in the host. |
-| `P2:thai_am:phu_mau:1` | tail | linh_tinh → phu_mau | EXCLUDED | not stated | Linh Tinh in the host fires the tail exclusion. |
-| `P2:thai_am:phu_mau:2` | host | linh_tinh → phu_mau | APPLIES | not stated | Linh Tinh in the host. |
-| `P2:thai_am:phu_mau:3` | pair | thai_duong → phu_mau | APPLIES_UNDER_CONVENTION | B3-ADJ-v1-016 | The pair holds and no malefic is in Tuất; Linh Tinh at Thìn stays opposite, so B3-ADJ-v1-016 is decisive. |
-| `P2:thai_am:phu_mau:4` | pair | thien_co → phu_mau | APPLIES_UNDER_CONVENTION | B3-ADJ-v1-016 | Thiên Cơ with Thái Âm, no malefic in Tuất; Linh Tinh opposite (B3-ADJ-v1-016 decisive). |
-| `P2:thai_am:phu_mau:5` | pair | thien_dong → phu_mau | APPLIES_UNDER_CONVENTION | B3-ADJ-v1-016 | Thiên Đồng with Thái Âm, no malefic in Tuất; Linh Tinh opposite (B3-ADJ-v1-016 decisive). |
-| `P2:tham_lang:phuc_duc:1` | solo | liem_trinh → huynh_de | APPLIES | not stated | Tham Lang alone. |
-| `P2:tham_lang:phuc_duc:2` | no_cohost | liem_trinh → huynh_de | DOES_NOT_APPLY | not stated | Liêm Trinh absent. |
-| `P2:tham_lang:phuc_duc:3` | pair | liem_trinh → huynh_de; tu_vi → phuc_duc | APPLIES | not stated | Tử Vi with Tham Lang. |
-| `P2:liem_trinh:phuc_duc:1` | solo | tham_lang → huynh_de | EXCLUDED | EX-1 | Liêm Trinh alone, but Đà La in Phúc Đức fires the entry tail. |
-| `P2:liem_trinh:phuc_duc:1` | solo_no_malefic | tham_lang → huynh_de; da_la → huynh_de | APPLIES | not stated | Alone, and no Kình, Đà, Hỏa or Linh in Hợi or Tị. |
-| `P2:liem_trinh:phuc_duc:3` | pair | tham_lang → huynh_de; thien_tuong → phuc_duc | EXCLUDED | EX-1 | The pair holds, but Đà La fires the entry tail. |
-| `P2:liem_trinh:phuc_duc:4` | pair | tham_lang → huynh_de; thien_phu → phuc_duc | EXCLUDED | EX-1 | The pair holds, but Đà La fires the entry tail. |
-| `P2:liem_trinh:phuc_duc:5` | pair | tham_lang → huynh_de; pha_quan → phuc_duc | APPLIES | not stated | Phá Quân with Liêm Trinh. |
-| `P2:liem_trinh:phuc_duc:2` | no_malefic | da_la → huynh_de | DOES_NOT_APPLY | not stated | No listed malefic in the host, and none of Kình, Đà, Hỏa, Linh opposite (Tị). |
-| `P2S:van_xuong:tat_ach:1` | alone | thai_duong → huynh_de; linh_tinh → huynh_de | APPLIES | not stated | Văn Xương with no main star and no malefic in Thìn or Tuất. |
-| `P2S:van_xuong:tat_ach:2` | no_malefic | linh_tinh → huynh_de | DOES_NOT_APPLY | not stated | No malefic in Thìn, and none opposite (Tuất). |
-| `P2S:van_xuong:tat_ach:3` | no_malefic | linh_tinh → huynh_de | UNRESOLVED | not stated | Without the malefic only the undefined set remains. |
-| `P2S:linh_tinh:tat_ach:1` | absent | linh_tinh → huynh_de | DOES_NOT_APPLY | not stated | No Linh Tinh in Tật Ách. |
-| `P2S:kinh_duong:quan_loc:1` | absent | kinh_duong → huynh_de | DOES_NOT_APPLY | not stated | No Kình Dương in Quan Lộc. |
-| `P2S:loc_ton:dien_trach:1` | tail | kinh_duong → dien_trach | EXCLUDED | EX-1 | A malefic in the host fires the tail. |
-| `P2S:loc_ton:dien_trach:2` | host | kinh_duong → dien_trach | APPLIES | not stated | A malefic in the host. |
-| `P2S:da_la:phuc_duc:1` | alone | tham_lang → huynh_de; liem_trinh → tu_tuc | APPLIES | not stated | No main star left in Phúc Đức. |
-| `P2S:van_khuc:phu_mau:1` | alone | thai_am → huynh_de | UNRESOLVED | not stated | Alone; the brightness leaf stays unresolved (D-1). |
-| `P2S:van_khuc:phu_mau:2` | host | linh_tinh → phu_mau | APPLIES | not stated | Linh Tinh in the host. |
-| `P2S:ta_phu:tai_bach:1` | no_malefic | dia_khong → huynh_de; dia_kiep → huynh_de | UNRESOLVED | not stated | No malefic or Hóa Kỵ in Tị, but 耗 (Đại Hao or Tiểu Hao: open) stays unresolved in the exclusion. |
-| `P2S:ta_phu:tai_bach:2` | no_malefic | dia_khong → huynh_de; dia_kiep → huynh_de | UNRESOLVED | not stated | No malefic or Hóa Kỵ in Tị; the open 耗 reading keeps it unresolved. |
-| `P2S:thien_viet:tai_bach:1` | absent | thien_viet → huynh_de | DOES_NOT_APPLY | not stated | No Thiên Việt in Tài Bạch. |
-| `P2:tu_tuc:section:malefics` | opposite | kinh_duong → dien_trach | APPLIES | not stated | A malefic in the opposite palace (Tí): the source states that step. |
-| `P2:tu_tuc:section:no_descendants` | host | kinh_duong → tu_tuc | UNRESOLVED | not stated | A malefic guards the palace; whether it is mitigated is undefined. |
-| `P2:tu_tuc:section:bad_stars` | host | kinh_duong → tu_tuc | UNRESOLVED | not stated | A malefic guards the palace; 惡星 is undefined. |
-| `P2:tu_tuc:section:day_night_birth` | moon_in | thai_am → tu_tuc | UNRESOLVED | not stated | Thái Âm in Tử Tức; day or night birth is not evaluable. |
-| `interp-quanshu-no-boc-thien-luong-host` | opposite_direction | thien_co → no_boc | EXCLUDED | not stated | With Thiên Cơ, the 9B reading withholds the opening. |
-| `interp-quanshu-no-boc-thien-luong-host` | solo | thien_dong → huynh_de | APPLIES | not stated | Thiên Lương alone: every reading applies. |
+| `P2:pha_quan:phu_the:1` | solo | synthetic: tu_vi → huynh_de | APPLIES | not stated | Phá Quân alone in Phu Thê: the opening applies under every reading. |
+| `P2:pha_quan:phu_the:1` | absent | synthetic: pha_quan → huynh_de | DOES_NOT_APPLY | not stated | No Phá Quân in Phu Thê. |
+| `P2:pha_quan:phu_the:2` | pair | synthetic: vu_khuc → phu_the | APPLIES | not stated | Vũ Khúc joins Phá Quân. |
+| `P2:pha_quan:phu_the:3` | pair | synthetic: liem_trinh → phu_the | APPLIES | not stated | Liêm Trinh joins Phá Quân. |
+| `P2:cu_mon:dien_trach:1` | tail | synthetic: kinh_duong → dien_trach | EXCLUDED | not stated | A malefic in the host fires the tail exclusion; an exclusion MATCH wins over an UNRESOLVED condition (§7.1 row 3). |
+| `P2:cu_mon:dien_trach:2` | absent | synthetic: cu_mon → huynh_de | DOES_NOT_APPLY | not stated | No Cự Môn in Điền Trạch. |
+| `P2:cu_mon:dien_trach:3` | pair | synthetic: thai_duong → dien_trach | APPLIES | not stated | Thái Dương joins Cự Môn; no malefic in Tí or Ngọ. |
+| `P2:cu_mon:dien_trach:4` | host | synthetic: kinh_duong → dien_trach | APPLIES | not stated | Kình Dương in the host. |
+| `P2:cu_mon:dien_trach:4` | opposite | synthetic: kinh_duong → tu_tuc | DOES_NOT_APPLY | not stated | Only in the opposite palace: the host gate does not fire; the alternative would be UNRESOLVED. |
+| `P2:thien_tuong:quan_loc:1a` | no_malefic | synthetic: kinh_duong → huynh_de | UNRESOLVED | not stated | Without the malefic only the unapproved brightness leaf remains (D-1). |
+| `P2:thien_tuong:quan_loc:1b` | absent | synthetic: thien_tuong → huynh_de | DOES_NOT_APPLY | not stated | No Thiên Tướng in Quan Lộc. |
+| `P2:thien_tuong:quan_loc:3` | pair_with_tail | synthetic: tu_vi → quan_loc | EXCLUDED | not stated | The pair holds, but Kình Dương in the host fires the entry tail. |
+| `P2:thien_tuong:quan_loc:4` | one_support | synthetic: van_xuong → quan_loc | EXCLUDED | not stated | Văn Xương joins, but the entry tail fires (Kình Dương in the host). |
+| `P2:thien_tuong:quan_loc:5` | pair | synthetic: vu_khuc → quan_loc | APPLIES | not stated | Vũ Khúc joins Thiên Tướng (MIXED: the unfavourable tail is not its exclusion). |
+| `P2:thien_tuong:quan_loc:6` | pair_with_tail | synthetic: liem_trinh → quan_loc | EXCLUDED | not stated | The pair holds; the tail follows this clause directly and fires under either attachment. |
+| `P2:thien_tuong:quan_loc:2` | no_malefic | synthetic: kinh_duong → huynh_de | DOES_NOT_APPLY | not stated | No listed star in the host or opposite. |
+| `P2:thien_luong:no_boc:2` | pair | synthetic: thien_co → no_boc | APPLIES | not stated | Thiên Cơ joins (a three-main-star palace does not occur; the mutation tests the clause only). |
+| `P2:vu_khuc:thien_di:1` | solo | synthetic: that_sat → huynh_de | APPLIES | not stated | Vũ Khúc alone. |
+| `P2:vu_khuc:thien_di:4` | pair | synthetic: that_sat → huynh_de; tham_lang → thien_di | APPLIES_UNDER_CONVENTION | B3-ADJ-v1-016 | Tham Lang with Vũ Khúc, no malefic in Mão; Hỏa Tinh opposite makes B3-ADJ-v1-016 decisive. |
+| `P2:vu_khuc:thien_di:2` | no_cohost | synthetic: that_sat → huynh_de | DOES_NOT_APPLY | not stated | Neither Thất Sát nor Phá Quân with Vũ Khúc. |
+| `P2:vu_khuc:thien_di:2` | cast_with_pha_quan | engine-cast 25/3/1960 h8 male (thien_di Tị vu_khuc+pha_quan) | APPLIES | not stated | A cast chart with the other listed pair (Vũ Khúc and Phá Quân, Tị). |
+| `P2:vu_khuc:thien_di:3` | host | synthetic: hoa_tinh → thien_di | APPLIES | not stated | Hỏa Tinh in the host. |
+| `P2:that_sat:thien_di:1` | solo | synthetic: vu_khuc → huynh_de | APPLIES | not stated | Thất Sát alone. |
+| `P2:that_sat:thien_di:2` | tail | synthetic: hoa_tinh → thien_di | EXCLUDED | not stated | Hỏa Tinh in the host fires the tail exclusion. |
+| `P2:that_sat:thien_di:4` | pair | synthetic: vu_khuc → huynh_de; liem_trinh → thien_di | APPLIES_UNDER_CONVENTION | B3-ADJ-v1-016 | Liêm Trinh with Thất Sát, no malefic in Mão; Hỏa Tinh opposite (B3-ADJ-v1-016 decisive). |
+| `P2:that_sat:thien_di:5` | pair | synthetic: vu_khuc → huynh_de; tu_vi → thien_di | APPLIES_UNDER_CONVENTION | B3-ADJ-v1-016 | Tử Vi with Thất Sát, no malefic in Mão; Hỏa Tinh opposite (B3-ADJ-v1-016 decisive). |
+| `P2:that_sat:thien_di:3` | host | synthetic: hoa_tinh → thien_di | APPLIES | not stated | Hỏa Tinh in the host. |
+| `P2:thai_duong:tat_ach:1` | cohost | synthetic: thai_am → tat_ach | UNRESOLVED | not stated | With a main co-host the opening becomes a SCOPE-1 case. |
+| `P2:thai_duong:tat_ach:1` | absent | synthetic: thai_duong → huynh_de | DOES_NOT_APPLY | not stated | No Thái Dương in Tật Ách. |
+| `P2:thai_duong:tat_ach:1` | cast_cohost | engine-cast 1/1/1960 h14 male (tat_ach Sửu thai_duong+thai_am) | UNRESOLVED | not stated | A cast chart with Thái Dương and Thái Âm in Tật Ách (Sửu): a SCOPE-1 case. |
+| `P2:thai_duong:tat_ach:3` | pair_no_trigger | synthetic: thai_am → tat_ach | DOES_NOT_APPLY | not stated | Thái Âm joins, but neither Hóa Kỵ nor Kình/Đà is in Thìn. |
+| `P2:thai_duong:tat_ach:3` | trigger_no_pair | synthetic: kinh_duong → tat_ach | UNRESOLVED | not stated | Kình Dương in Thìn; whether Thái Âm is required is open. |
+| `P2:thai_duong:tat_ach:3` | pair_and_trigger | synthetic: thai_am → tat_ach; kinh_duong → tat_ach | APPLIES | not stated | Every reading is met. |
+| `P2:thai_duong:tat_ach:2` | absent | synthetic: thai_duong → huynh_de | DOES_NOT_APPLY | not stated | No Thái Dương in Tật Ách. |
+| `P2:thien_co:tu_tuc:1` | tail | synthetic: kinh_duong → tu_tuc | EXCLUDED | not stated | A malefic in the host fires the tail exclusion. |
+| `P2:thien_co:tu_tuc:3` | pair | synthetic: cu_mon → tu_tuc | APPLIES | not stated | Cự Môn with Thiên Cơ. |
+| `P2:thien_co:tu_tuc:4a` | pair_at_ngo | synthetic: thien_luong → tu_tuc | DOES_NOT_APPLY | not stated | The pair holds, but Tử Tức is at Ngọ, not Dần. |
+| `P2:thien_co:tu_tuc:4b` | pair_at_ngo | synthetic: thien_luong → tu_tuc | DOES_NOT_APPLY | not stated | Tử Tức is at Ngọ, not Thân. |
+| `P2:thien_co:tu_tuc:5` | pair | synthetic: thai_am → tu_tuc | APPLIES | not stated | Thái Âm with Thiên Cơ. |
+| `P2:thien_co:tu_tuc:6` | host | synthetic: kinh_duong → tu_tuc | APPLIES | not stated | Kình Dương in the host. |
+| `P2:thai_am:phu_mau:1` | tail | synthetic: linh_tinh → phu_mau | EXCLUDED | not stated | Linh Tinh in the host fires the tail exclusion. |
+| `P2:thai_am:phu_mau:2` | host | synthetic: linh_tinh → phu_mau | APPLIES | not stated | Linh Tinh in the host. |
+| `P2:thai_am:phu_mau:3` | pair | synthetic: thai_duong → phu_mau | APPLIES_UNDER_CONVENTION | B3-ADJ-v1-016 | The pair holds and no malefic is in Tuất; Linh Tinh at Thìn stays opposite, so B3-ADJ-v1-016 is decisive. |
+| `P2:thai_am:phu_mau:4` | pair | synthetic: thien_co → phu_mau | APPLIES_UNDER_CONVENTION | B3-ADJ-v1-016 | Thiên Cơ with Thái Âm, no malefic in Tuất; Linh Tinh opposite (B3-ADJ-v1-016 decisive). |
+| `P2:thai_am:phu_mau:5` | pair | synthetic: thien_dong → phu_mau | APPLIES_UNDER_CONVENTION | B3-ADJ-v1-016 | Thiên Đồng with Thái Âm, no malefic in Tuất; Linh Tinh opposite (B3-ADJ-v1-016 decisive). |
+| `P2:tham_lang:phuc_duc:1` | solo | synthetic: liem_trinh → huynh_de | APPLIES | not stated | Tham Lang alone. |
+| `P2:tham_lang:phuc_duc:1` | cast_solo | engine-cast 9/1/1960 h22 male (phuc_duc Thìn tham_lang) | APPLIES | not stated | A cast chart with Tham Lang alone in Phúc Đức (Thìn). |
+| `P2:tham_lang:phuc_duc:2` | no_cohost | synthetic: liem_trinh → huynh_de | DOES_NOT_APPLY | not stated | Liêm Trinh absent. |
+| `P2:tham_lang:phuc_duc:3` | pair | synthetic: liem_trinh → huynh_de; tu_vi → phuc_duc | APPLIES | not stated | Tử Vi with Tham Lang. |
+| `P2:liem_trinh:phuc_duc:1` | solo | synthetic: tham_lang → huynh_de | APPLIES_UNDER_CONVENTION | EX-1 | Liêm Trinh alone with Đà La in Hợi: applies; under the entry-level reading of the tail it would be EXCLUDED. |
+| `P2:liem_trinh:phuc_duc:1` | solo_no_malefic | synthetic: tham_lang → huynh_de; da_la → huynh_de | APPLIES | not stated | Alone, and no Kình, Đà, Hỏa or Linh in Hợi. |
+| `P2:liem_trinh:phuc_duc:1` | cast_solo | engine-cast 1/1/1960 h14 female (phuc_duc Thân liem_trinh) | APPLIES | not stated | A cast chart with Liêm Trinh alone in Phúc Đức (Thân) and no Kình, Đà, Hỏa or Linh there. |
+| `P2:liem_trinh:phuc_duc:3` | pair | synthetic: tham_lang → huynh_de; thien_tuong → phuc_duc | APPLIES_UNDER_CONVENTION | EX-1 | The pair holds with Đà La in Hợi; the entry-level tail reading would exclude it. |
+| `P2:liem_trinh:phuc_duc:4` | pair | synthetic: tham_lang → huynh_de; thien_phu → phuc_duc | APPLIES_UNDER_CONVENTION | EX-1 | The pair holds with Đà La in Hợi; the entry-level tail reading would exclude it. |
+| `P2:liem_trinh:phuc_duc:5` | pair | synthetic: tham_lang → huynh_de; pha_quan → phuc_duc | APPLIES | not stated | Phá Quân with Liêm Trinh. |
+| `P2:liem_trinh:phuc_duc:2` | no_malefic | synthetic: da_la → huynh_de | DOES_NOT_APPLY | not stated | No listed malefic in the host. |
+| `P2:liem_trinh:phuc_duc:2` | pha_with_malefic | synthetic: tham_lang → huynh_de; pha_quan → phuc_duc | APPLIES | not stated | Phá Quân with Liêm Trinh and Đà La in Hợi: both readings apply. |
+| `P2S:van_xuong:tat_ach:1` | alone | synthetic: thai_duong → huynh_de; linh_tinh → huynh_de | APPLIES | not stated | Văn Xương with no main star and no malefic in Thìn or Tuất. |
+| `P2S:van_xuong:tat_ach:2` | no_malefic | synthetic: linh_tinh → huynh_de | DOES_NOT_APPLY | not stated | No malefic in Thìn, and none opposite (Tuất). |
+| `P2S:van_xuong:tat_ach:3` | no_malefic | synthetic: linh_tinh → huynh_de | UNRESOLVED | not stated | Without the malefic only the undefined set remains. |
+| `P2S:linh_tinh:tat_ach:1` | absent | synthetic: linh_tinh → huynh_de | DOES_NOT_APPLY | not stated | No Linh Tinh in Tật Ách. |
+| `P2S:kinh_duong:quan_loc:1` | absent | synthetic: kinh_duong → huynh_de | DOES_NOT_APPLY | not stated | No Kình Dương in Quan Lộc. |
+| `P2S:loc_ton:dien_trach:1` | tail | synthetic: kinh_duong → dien_trach | EXCLUDED | EX-1 | A malefic in the host fires the tail. |
+| `P2S:loc_ton:dien_trach:2` | host | synthetic: kinh_duong → dien_trach | APPLIES | not stated | A malefic in the host. |
+| `P2S:da_la:phuc_duc:1` | alone | synthetic: tham_lang → huynh_de; liem_trinh → tu_tuc | APPLIES | not stated | No main star left in Phúc Đức. |
+| `P2S:van_khuc:phu_mau:1` | alone | synthetic: thai_am → huynh_de | UNRESOLVED | not stated | Alone; the brightness leaf stays unresolved (D-1). |
+| `P2S:van_khuc:phu_mau:2` | host | synthetic: linh_tinh → phu_mau | APPLIES | not stated | Linh Tinh in the host. |
+| `P2S:ta_phu:tai_bach:1` | no_malefic | synthetic: dia_khong → huynh_de; dia_kiep → huynh_de | UNRESOLVED | not stated | No malefic, Hóa Kỵ or Đại Hao in Tị, but whether 耗 also covers Tiểu Hao is open, so the exclusion stays unresolved. |
+| `P2S:ta_phu:tai_bach:2` | no_malefic | synthetic: dia_khong → huynh_de; dia_kiep → huynh_de | UNRESOLVED | not stated | No malefic, Hóa Kỵ or Đại Hao in Tị; the open Tiểu Hao reading keeps it unresolved. |
+| `P2S:thien_viet:tai_bach:1` | absent | synthetic: thien_viet → huynh_de | DOES_NOT_APPLY | not stated | No Thiên Việt in Tài Bạch. |
+| `P2:tu_tuc:section:malefics` | opposite | synthetic: kinh_duong → dien_trach | APPLIES | not stated | A malefic in the opposite palace (Tí): the source states that step. |
+| `P2:tu_tuc:section:no_descendants` | host | synthetic: kinh_duong → tu_tuc | UNRESOLVED | not stated | With a malefic in the palace the clause still cannot be decided: 刑殺 and 製化 are undefined. |
+| `P2:tu_tuc:section:bad_stars` | host | synthetic: kinh_duong → tu_tuc | UNRESOLVED | not stated | With a malefic in the palace the clause still cannot be decided: 惡星 and 刑殺 are undefined. |
+| `P2:tu_tuc:section:day_night_birth` | moon_in | synthetic: thai_am → tu_tuc | UNRESOLVED | not stated | Thái Âm in Tử Tức; day or night birth is not evaluable. |
+| `interp-quanshu-no-boc-thien-luong-host` | opposite_direction | synthetic: thien_co → no_boc | EXCLUDED | not stated | With Thiên Cơ, the 9B reading withholds the opening. |
+| `interp-quanshu-no-boc-thien-luong-host` | solo | synthetic: thien_dong → huynh_de | APPLIES | not stated | Thiên Lương alone: every reading applies. |
+| `interp-quanshu-no-boc-thien-luong-host` | cast_co_luong | engine-cast 17/3/1960 h8 male (no_boc Thìn thien_co+thien_luong) | EXCLUDED | SCOPE-1 | A cast chart with Thiên Lương and Thiên Cơ in Nô Bộc (Thìn): the 9B reading withholds the opening; under REPLACE it would not apply at all. |
+
+## Codex handoff: encoding status
+
+For the authored units. SPECS units are already encoded or SPEC_ONLY in the existing profile.
+
+**Counts:** READY_PENDING_DECISION 17, READY 36, ENCODABLE_PENDING_RESEARCH 20, BLOCKED_RESEARCH 2, NEEDS_PREDICATE 5.
+
+| Status | Meaning | Units |
+| --- | --- | --- |
+| READY | Determinate today | `P2:pha_quan:phu_the:2`, `P2:pha_quan:phu_the:3`, `P2:cu_mon:dien_trach:3`, `P2:cu_mon:dien_trach:4`, `P2:thien_tuong:quan_loc:3`, `P2:thien_tuong:quan_loc:4`, `P2:thien_tuong:quan_loc:5`, `P2:thien_tuong:quan_loc:6`, `P2:thien_tuong:quan_loc:2`, `P2:thien_luong:no_boc:2`, `P2:vu_khuc:thien_di:4`, `P2:vu_khuc:thien_di:2`, `P2:vu_khuc:thien_di:3`, `P2:that_sat:thien_di:2`, `P2:that_sat:thien_di:4`, `P2:that_sat:thien_di:5`, `P2:that_sat:thien_di:3`, `P2:thien_co:tu_tuc:3`, `P2:thien_co:tu_tuc:5`, `P2:thien_co:tu_tuc:6`, `P2:thai_am:phu_mau:2`, `P2:thai_am:phu_mau:3`, `P2:thai_am:phu_mau:4`, `P2:thai_am:phu_mau:5`, `P2:tham_lang:phuc_duc:2`, `P2:tham_lang:phuc_duc:3`, `P2:liem_trinh:phuc_duc:1`, `P2:liem_trinh:phuc_duc:3`, `P2:liem_trinh:phuc_duc:4`, `P2:liem_trinh:phuc_duc:5`, `P2:liem_trinh:phuc_duc:2`, `P2S:van_xuong:tat_ach:2`, `P2S:loc_ton:dien_trach:1`, `P2S:loc_ton:dien_trach:2`, `P2S:van_khuc:phu_mau:2`, `P2S:thien_viet:tai_bach:1` |
+| READY_PENDING_DECISION | Encodable now; some outcomes stay fail-closed until D-1 / D-3 / D-8a | `P2:pha_quan:phu_the:1`, `P2:cu_mon:dien_trach:1`, `P2:cu_mon:dien_trach:2`, `P2:thien_tuong:quan_loc:1a`, `P2:thien_tuong:quan_loc:1b`, `P2:vu_khuc:thien_di:1`, `P2:that_sat:thien_di:1`, `P2:thai_duong:tat_ach:1`, `P2:thai_duong:tat_ach:2`, `P2:thien_co:tu_tuc:1`, `P2:thai_am:phu_mau:1`, `P2:tham_lang:phuc_duc:1`, `P2S:kinh_duong:quan_loc:1`, `P2S:kinh_duong:quan_loc:3`, `P2S:da_la:phuc_duc:2`, `P2S:da_la:phuc_duc:3`, `interp-quanshu-no-boc-thien-luong-host` |
+| ENCODABLE_PENDING_RESEARCH | Encodable now with a placeholder that stays UNRESOLVED until a source definition exists | `P2:thai_duong:tat_ach:3`, `P2S:van_xuong:tat_ach:1`, `P2S:van_xuong:tat_ach:3`, `P2S:linh_tinh:tat_ach:1`, `P2S:kinh_duong:quan_loc:2`, `P2S:loc_ton:dien_trach:3`, `P2S:da_la:phuc_duc:1`, `P2S:da_la:phuc_duc:4`, `P2S:van_khuc:phu_mau:1`, `P2S:ta_phu:tai_bach:1`, `P2S:ta_phu:tai_bach:3`, `P2S:ta_phu:tai_bach:2`, `P2:tu_tuc:section:malefics`, `P2:tu_tuc:section:dipper`, `P2:tu_tuc:section:no_descendants`, `P2:tu_tuc:section:borrow`, `P2:tu_tuc:section:good_stars`, `P2:tu_tuc:section:bad_stars`, `P2:tu_tuc:section:sun_first_son`, `P2:tu_tuc:section:moon_first_daughter` |
+| NEEDS_PREDICATE | Needs an H-P2-1 predicate first; the tree here is chart-specific | `P2:phu_mau:section:sun_moon`, `P2:tu_tuc:section:day_night_birth`, `P2:phu_mau:section:both_fallen`, `P2:phu_mau:section:night_moon`, `P2:phu_mau:section:day_sun` |
+| BLOCKED_RESEARCH | The condition as written cannot be met; a source question must be answered | `P2:thien_co:tu_tuc:4a`, `P2:thien_co:tu_tuc:4b` |
+
+## Research blockers
+
+- **RB-607** (`P2:thien_co:tu_tuc:4a`, `P2:thien_co:tu_tuc:4b`; runtime status DOES_NOT_APPLY (as written; unreachable)): J2:607 天梁同在寅宮…在申宮…: Thiên Cơ and Thiên Lương share a palace only at Thìn/Tuất, so the branch keys cannot hold. J2:610-611 (Thiên Đồng entry) has almost the same text. Transmission, attachment, or a different co-host? Evidence: Engine sample of 9,600 cast charts: the condition never holds; J2:610-611.
+
+## Real-chart fixtures needed (H-P2-4)
+
+| Id | Need | Units |
+| --- | --- | --- |
+| FX-DAY-NIGHT | A day/night birth predicate (H-P2-1) and charts born by day and by night, with Thái Âm (day) or Thái Dương (night) in Tử Tức; and with both luminaries fallen once D-1 is decided. | `P2:tu_tuc:section:day_night_birth`, `P2:phu_mau:section:both_fallen`, `P2:phu_mau:section:night_moon`, `P2:phu_mau:section:day_sun` |
+| FX-BRIGHTNESS | After D-1 only: for every GRADE unit, one chart with its star at a qualifying seat and one at a non-qualifying seat under the approved profile. Until then every grade leaf is UNRESOLVED (BRIGHTNESS_UNAPPROVED), so no positive real-chart witness exists. | every unit with kind GRADE, and P2:phu_mau:section:sun_moon |
+| FX-ANY-PALACE | A brightness predicate for a luminary wherever it sits (J2:818 concerns the Sun and Moon in any palace), with charts placing each in several palaces. | `P2:phu_mau:section:sun_moon`, `P2:phu_mau:section:both_fallen` |
+| FX-SOLO-MINOR | The solo_host definition for supporting stars (SOLO-DEF; NO_OTHER_STAR is not computable yet): a chart with the minor star alone and one with only other minor stars beside it. | `P2S:van_xuong:tat_ach:1`, `P2S:da_la:phuc_duc:1`, `P2S:van_khuc:phu_mau:1`, `P2:tu_tuc:section:borrow` |
+| FX-SPECS-BRANCH | SPECS branch- or stem-gated candidates need cast charts at the gated branch/stem (the SPECS grid covers them). Example found by the engine (not independently audited, F-01): 17/1/1960, hour 22, male puts Tử Vi alone in Phu Thê at Tí (CSI-v1-tu_vi-phu_the-01 positive case). | `CSI-v1-tu_vi-phu_the-01` |
+| FX-RB-607 | None can exist: Thiên Cơ and Thiên Lương never share a palace at Dần/Thân (research blocker RB-607). A source answer is needed, not a fixture. | `P2:thien_co:tu_tuc:4a`, `P2:thien_co:tu_tuc:4b` |
+
 
 ## SPECS data findings (frozen packet; disclosed, not corrected)
 

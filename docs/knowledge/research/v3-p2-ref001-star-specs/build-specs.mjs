@@ -134,7 +134,8 @@ export function build({ units: UNITS_IN = UNITS, sections: SECTIONS_IN = SECTION
         expected: { result: 'APPLIES_UNDER_CONVENTION', decisive: ['SCOPE-1'] },
         notes: 'Mirror of the encoded claim: a host gate (claims[].conditionTree star_present) with the 9B withholding by the opposite-direction Thiên Cơ clause (B3-ADJ-v1-003, DIRECTIONAL). The same-direction Thiên Đồng clause (天同同有衛家之奴, CSI-v2-thien_dong-no_boc-10) does not withhold it.',
         witnesses: [{ id: 'opposite_direction', mutation: [{ move: 'thien_co', to: 'no_boc' }], expected: 'EXCLUDED', why: 'With Thiên Cơ, the 9B reading withholds the opening.' },
-                    { id: 'solo', mutation: [{ move: 'thien_dong', to: 'huynh_de' }], expected: 'APPLIES', why: 'Thiên Lương alone: every reading applies.' }] });
+                    { id: 'solo', mutation: [{ move: 'thien_dong', to: 'huynh_de' }], expected: 'APPLIES', why: 'Thiên Lương alone: every reading applies.' },
+                    { id: 'cast_co_luong', kind: 'ENGINE_CAST', cast: { day: 17, month: 3, year: 1960, hour: 8, gender: 1 }, requiredFacts: [{ palace: 'no_boc', branch: 'Thìn', main: ['thien_co', 'thien_luong'] }], expected: 'EXCLUDED', decisive: ['SCOPE-1'], why: 'A cast chart with Thiên Lương and Thiên Cơ in Nô Bộc (Thìn): the 9B reading withholds the opening; under REPLACE it would not apply at all.' }] });
 
     const units = []; const specsFindings = [];
     for (const u of authored) {
@@ -154,6 +155,8 @@ export function build({ units: UNITS_IN = UNITS, sections: SECTIONS_IN = SECTION
         const T = { op: 'or', items: [sp(u.palace, anchorStar), { op: 'not', item: sp(u.palace, anchorStar) }] };
         const F = { op: 'and', items: [sp(u.palace, anchorStar), { op: 'not', item: sp(u.palace, anchorStar) }] };
         for (const c of u.conventions) {
+            let node; try { node = u[c.side] ? getAt(u[c.side], c.path) : undefined; } catch { node = undefined; }
+            if (!node) { errors.push(`${where}: convention ${c.id} names no node at ${c.side} ${c.path}`); continue; }
             if (c.id.startsWith('SCH.')) { notComputable.push(`${c.id} (profile or table not approved: D-1 / D-3)`); continue; }
             if (c.id.startsWith('RU.')) continue;
             for (const alt of convById.get(c.id)?.alternatives || []) {
@@ -214,7 +217,8 @@ export function build({ units: UNITS_IN = UNITS, sections: SECTIONS_IN = SECTION
         units.push({ unitId: u.unitId, source: u.source, coverage: u.coverage, starId: u.starId, palace: u.palace, supporting: Boolean(u.supporting), kind: u.kind,
             locator: { source: 'J2', path: J2_PATH, line: u.line, lfLineSha256: lineSha(u.line) }, clause: u.clause, gloss: u.gloss, valence: u.valence, domains: u.domains,
             ...(u.kinRole ? { kinRole: u.kinRole } : {}), ...(u.healthStatus ? { healthStatus: u.healthStatus } : {}), timing: u.timing ?? 'NATAL',
-            condition: u.condition, exclusion: u.exclusion ?? null, conventions: u.conventions, alternatives, notComputable, nodes, expected: u.expected, notes: u.notes ?? null, witnesses: u.witnesses ?? [] });
+            condition: u.condition, exclusion: u.exclusion ?? null, conventions: u.conventions, alternatives, notComputable, nodes, expected: u.expected, notes: u.notes ?? null, witnesses: u.witnesses ?? [],
+            ...encoding(u) });
     }
     // Existing SPECS candidates for the three SPECS-covered placements (engine-verified in P1 for decisiveness).
     for (const c of specs.candidates.filter((c) => SPECS_PLACEMENTS.some(([s, p]) => c.starId === s && c.palaceRole === p))) {
@@ -254,13 +258,52 @@ export function build({ units: UNITS_IN = UNITS, sections: SECTIONS_IN = SECTION
             crossRefs: units.filter((u) => u.palace === palace && u.starId !== s && !u.supporting && u.kind !== 'SECTION' && u.starId && (u.condition ? JSON.stringify(u.condition).includes(`"${s}"`) : false)).map((u) => u.unitId),
             gaps: GAPS.filter((g) => g.palace === palace).map((g) => g.topic) };
     });
-    const counts = { units: units.length, bySource: tally(units, (u) => u.source), byExpected: tally(units, (u) => u.expected.result), witnesses: units.reduce((a, u) => a + u.witnesses.length, 0) };
+    const counts = { units: units.length, bySource: tally(units, (u) => u.source), byExpected: tally(units, (u) => u.expected.result), witnesses: units.reduce((a, u) => a + u.witnesses.length, 0),
+        witnessesByKind: tally(units.flatMap((u) => u.witnesses), (w) => w.kind || 'SYNTHETIC_MUTATION'), byEncodeStatus: tally(units.filter((u) => u.encodeStatus), (u) => u.encodeStatus) };
     const doc = { schema: 'b3.v3-p2-ref001-star-specs/1',
         about: 'P2 STAR_PLACEMENT specification for the 14 main stars of Reference Chart 001 (AI domain research by Claude, V3 domain owner; not a human, expert or owner decision; not a release). Derived by build-specs.mjs from units.mjs, SPECS and the P1 rulings. Trees are proposed inputs to H-P2-3, not encodings. Verified on the engine by tools/verify-ref001.mjs (ref001-verification.json).',
         inputs: { j2: J2_PATH, specs: 'docs/knowledge/research/contextual-stars-v2/SPECS.json', p1: 'docs/knowledge/research/v3-domain-rulings-p1/' },
-        chart: CHART, counts, aliases: ALIASES, specsFindings, stars, units, gaps: GAPS };
+        chart: CHART, counts, aliases: ALIASES, specsFindings, researchBlockers: RESEARCH_BLOCKERS, realChartFixtures: REAL_CHART_FIXTURES, stars, units, gaps: GAPS };
     return { doc, errors };
 }
+// Codex handoff classification. Blockers come from the unit's own conventions and from named predicate or research needs.
+//  - READY: determinate today.
+//  - READY_PENDING_DECISION: encodable now; some outcomes stay fail-closed until an owner decision (D-1, D-3, D-8a).
+//  - ENCODABLE_PENDING_RESEARCH: encodable now with a placeholder that stays UNRESOLVED until a source definition exists.
+//  - NEEDS_PREDICATE: the proposed tree is chart-specific; H-P2-1 must supply a predicate first.
+//  - BLOCKED_RESEARCH: the condition as written cannot be met; a source question must be answered.
+const DECISION = { 'SCH.BRIGHTNESS': 'D-1', 'SCH.TU_HOA': 'D-3', 'SCOPE-1': 'D-8a' };
+const PREDICATE_NEEDS = {
+    'P2:tu_tuc:section:day_night_birth': ['H-P2-1 day_night_birth'], 'P2:phu_mau:section:both_fallen': ['H-P2-1 day_night_birth', 'H-P2-1 brightness_any_palace'],
+    'P2:phu_mau:section:night_moon': ['H-P2-1 day_night_birth'], 'P2:phu_mau:section:day_sun': ['H-P2-1 day_night_birth'], 'P2:phu_mau:section:sun_moon': ['H-P2-1 brightness_any_palace']
+};
+export function encoding(u) {
+    const blockers = new Set();
+    for (const c of u.conventions || []) {
+        if (DECISION[c.id]) blockers.add(DECISION[c.id]);
+        else if (c.id.startsWith('RU.')) blockers.add(`research ${c.id}`);
+        else if (c.id === 'SOLO-DEF') blockers.add('H-P2-1 solo_host definition');
+        else if (c.id === 'ZHAO-ZONE') blockers.add('definition of 照');
+    }
+    for (const p of PREDICATE_NEEDS[u.unitId] || []) blockers.add(p);
+    if (u.blocker) blockers.add(`research blocker ${u.blocker}`);
+    const b = [...blockers].sort();
+    const encodeStatus = u.blocker ? 'BLOCKED_RESEARCH' : PREDICATE_NEEDS[u.unitId] ? 'NEEDS_PREDICATE' : b.some((x) => x.startsWith('research') || x.startsWith('definition') || x.startsWith('H-P2-1')) ? 'ENCODABLE_PENDING_RESEARCH' : b.length ? 'READY_PENDING_DECISION' : 'READY';
+    return { encodeStatus, blockers: b, ...(u.blocker ? { researchBlocker: u.blocker } : {}) };
+}
+// Real-chart fixtures Codex needs (H-P2-4). No placement is fabricated: each names the chart facts required; an
+// engine-cast example input is given only where one was found and is checked by the verifier.
+export const REAL_CHART_FIXTURES = [
+    { id: 'FX-DAY-NIGHT', need: 'A day/night birth predicate (H-P2-1) and charts born by day and by night, with Thái Âm (day) or Thái Dương (night) in Tử Tức; and with both luminaries fallen once D-1 is decided.', units: ['P2:tu_tuc:section:day_night_birth', 'P2:phu_mau:section:both_fallen', 'P2:phu_mau:section:night_moon', 'P2:phu_mau:section:day_sun'] },
+    { id: 'FX-BRIGHTNESS', need: 'After D-1 only: for every GRADE unit, one chart with its star at a qualifying seat and one at a non-qualifying seat under the approved profile. Until then every grade leaf is UNRESOLVED (BRIGHTNESS_UNAPPROVED), so no positive real-chart witness exists.', units: 'every unit with kind GRADE, and P2:phu_mau:section:sun_moon' },
+    { id: 'FX-ANY-PALACE', need: 'A brightness predicate for a luminary wherever it sits (J2:818 concerns the Sun and Moon in any palace), with charts placing each in several palaces.', units: ['P2:phu_mau:section:sun_moon', 'P2:phu_mau:section:both_fallen'] },
+    { id: 'FX-SOLO-MINOR', need: 'The solo_host definition for supporting stars (SOLO-DEF; NO_OTHER_STAR is not computable yet): a chart with the minor star alone and one with only other minor stars beside it.', units: ['P2S:van_xuong:tat_ach:1', 'P2S:da_la:phuc_duc:1', 'P2S:van_khuc:phu_mau:1', 'P2:tu_tuc:section:borrow'] },
+    { id: 'FX-SPECS-BRANCH', need: 'SPECS branch- or stem-gated candidates need cast charts at the gated branch/stem (the SPECS grid covers them). Example found by the engine (not independently audited, F-01): 17/1/1960, hour 22, male puts Tử Vi alone in Phu Thê at Tí (CSI-v1-tu_vi-phu_the-01 positive case).', units: ['CSI-v1-tu_vi-phu_the-01'] },
+    { id: 'FX-RB-607', need: 'None can exist: Thiên Cơ and Thiên Lương never share a palace at Dần/Thân (research blocker RB-607). A source answer is needed, not a fixture.', units: ['P2:thien_co:tu_tuc:4a', 'P2:thien_co:tu_tuc:4b'] }
+];
+export const RESEARCH_BLOCKERS = [
+    { id: 'RB-607', units: ['P2:thien_co:tu_tuc:4a', 'P2:thien_co:tu_tuc:4b'], status: 'DOES_NOT_APPLY (as written; unreachable)', question: 'J2:607 天梁同在寅宮…在申宮…: Thiên Cơ and Thiên Lương share a palace only at Thìn/Tuất, so the branch keys cannot hold. J2:610-611 (Thiên Đồng entry) has almost the same text. Transmission, attachment, or a different co-host?', evidence: 'Engine sample of 9,600 cast charts: the condition never holds; J2:610-611.' }
+];
 const tally = (xs, f) => xs.reduce((a, x) => { const k = f(x); a[k] = (a[k] || 0) + 1; return a; }, {});
 export const serialize = (doc) => `${JSON.stringify(doc, null, 1)}\n`;
 
@@ -270,6 +313,7 @@ export function renderMarkdown(doc) {
     const by = new Map(doc.units.map((u) => [u.unitId, u]));
     const row = (u) => `| \`${u.unitId}\` | ${u.locator ? `J2:${u.locator.line}` : '—'} ${u.clause ? esc(u.clause) : ''} | ${esc(u.gloss)} | ${u.valence ?? '—'} | **${RESULT_SHORT[u.expected.result]}** | ${u.expected.decisive.length ? u.expected.decisive.join(', ') : '—'} | ${u.coverage} | ${esc(u.source === 'SPECS' ? [u.classification, u.disputes?.length ? `disputes ${u.disputes.join(', ')}` : '', u.p1NotComputable?.length ? `not computable: ${u.p1NotComputable.join(', ')}` : ''].filter(Boolean).join('; ') : (u.notes ?? ''))} |`;
     const head = '| Unit | Locator and clause | Gloss | Valence | Result | Decisive | Coverage | Notes |\n| --- | --- | --- | --- | --- | --- | --- | --- |';
+    const wdesc = (w) => (w.kind === 'ENGINE_CAST' ? `engine-cast ${w.cast.day}/${w.cast.month}/${w.cast.year} h${w.cast.hour} ${w.cast.gender === 1 ? 'male' : 'female'} (${w.requiredFacts.map((f) => `${f.palace} ${f.branch ?? ''} ${f.main ? f.main.join('+') : ''}`.trim()).join('; ')})` : `synthetic: ${w.mutation.map((m) => `${m.move} → ${m.to}`).join('; ')}`);
     const out = [`# Reference Chart 001: star specifications (P2)`, '',
         '> **Generated** by `build-specs.mjs` from `units.mjs`, SPECS and the P1 rulings. Do not edit by hand. AI domain research by Claude (V3 domain owner): not a human, expert or product-owner decision, and not a release. Each result is checked on the engine (`ref001-verification.json`). For the authored units, that covers the result and the decisive set, computed from the registry alternatives. For witnesses it covers the result, plus the decisive set wherever one is stated. SPECS units take their decisive sets from the P1 engine run.', '',
         'This re-specifies [REFERENCE_CHART_001](../../../tuvi/REFERENCE_CHART_001.md) §4 unit by unit. Where §4 differs, this file governs (H-P2-3, H-P2-4).', '',
@@ -288,8 +332,12 @@ export function renderMarkdown(doc) {
     out.push('## Supporting-star clauses in these palaces (RESEARCH_ONLY)', '', 'No supporting placement units exist (`supporting-stars-v1` excludes placement scopes). These clauses are specified so P2 does not lose them; they are not a release.', '', head, ...sup.map(row), '');
     out.push('## Section-wide units (R-P2-3)', '', head, ...sec.map(row), '');
     out.push('## Gaps', '', '| Palace | Topic | Status | Reason |', '| --- | --- | --- | --- |', ...doc.gaps.map((g) => `| ${PALACE_NAMES[g.palace]} | ${esc(g.topic)} | ${g.status} | ${esc(g.reason)} |`), '');
-    out.push('## Witnesses', '', 'Each witness moves stars on a copy of Reference Chart 001 and states the result the rule implies (and the decisive set, where one is stated). The verifier evaluates it on the engine.', '', '| Unit | Witness | Mutation | Expected | Decisive | Why |', '| --- | --- | --- | --- | --- | --- |');
-    for (const u of doc.units) for (const w of u.witnesses) out.push(`| \`${u.unitId}\` | ${w.id} | ${w.mutation.map((m) => `${m.move} → ${m.to}`).join('; ')} | ${w.expected} | ${w.decisive ? (w.decisive.join(', ') || '—') : 'not stated'} | ${esc(w.why)} |`);
+    out.push('## Witnesses', '', 'Two kinds:', '- **Synthetic** witnesses move stars on a copy of Reference Chart 001. They test rule behaviour, not a chart that can occur.', '- **Engine-cast** witnesses cast a chart from a birth input through the production path and check the required facts first. Placements come from the engine: not independently audited, and not source-verified expectations (F-01 is open).', '', 'Each states the result the rule implies, and the decisive set wherever one is stated. The verifier evaluates it on the engine.', '', `**Counts:** ${Object.entries(doc.counts.witnessesByKind).map(([k, v]) => `${k} ${v}`).join(', ')}.`, '', '| Unit | Witness | Kind and chart | Expected | Decisive | Why |', '| --- | --- | --- | --- | --- | --- |');
+    for (const u of doc.units) for (const w of u.witnesses) out.push(`| \`${u.unitId}\` | ${w.id} | ${esc(wdesc(w))} | ${w.expected} | ${w.decisive ? (w.decisive.join(', ') || '—') : 'not stated'} | ${esc(w.why)} |`);
+    out.push('', '## Codex handoff: encoding status', '', 'For the authored units. SPECS units are already encoded or SPEC_ONLY in the existing profile.', '', `**Counts:** ${Object.entries(doc.counts.byEncodeStatus).map(([k, v]) => `${k} ${v}`).join(', ')}.`, '', '| Status | Meaning | Units |', '| --- | --- | --- |',
+        ...[['READY', 'Determinate today'], ['READY_PENDING_DECISION', 'Encodable now; some outcomes stay fail-closed until D-1 / D-3 / D-8a'], ['ENCODABLE_PENDING_RESEARCH', 'Encodable now with a placeholder that stays UNRESOLVED until a source definition exists'], ['NEEDS_PREDICATE', 'Needs an H-P2-1 predicate first; the tree here is chart-specific'], ['BLOCKED_RESEARCH', 'The condition as written cannot be met; a source question must be answered']].map(([k, m]) => `| ${k} | ${m} | ${doc.units.filter((u) => u.encodeStatus === k).map((u) => `\`${u.unitId}\``).join(', ') || '—'} |`), '');
+    out.push('## Research blockers', '', ...doc.researchBlockers.map((b) => `- **${b.id}** (${b.units.map((x) => `\`${x}\``).join(', ')}; runtime status ${b.status}): ${b.question} Evidence: ${b.evidence}`), '');
+    out.push('## Real-chart fixtures needed (H-P2-4)', '', '| Id | Need | Units |', '| --- | --- | --- |', ...doc.realChartFixtures.map((x) => `| ${x.id} | ${esc(x.need)} | ${Array.isArray(x.units) ? x.units.map((y) => `\`${y}\``).join(', ') : esc(x.units)} |`), '');
     out.push('', '## SPECS data findings (frozen packet; disclosed, not corrected)', '', ...(doc.specsFindings.length ? doc.specsFindings.map((x) => `- \`${x.unitId}\`: ${x.finding}.`) : ['- none']), '- SPECS `statement.meaningSummary` values are shown as recorded; some begin with a stray "undefined" (e.g. `CSI-v1-tu_vi-phu_the-08`).', '');
     out.push('', '## Old ids', '', ...Object.entries(doc.aliases).map(([k, v]) => `- \`${k}\` → ${v.map((x) => `\`${x}\``).join(', ')}`), '');
     return out.join('\n');

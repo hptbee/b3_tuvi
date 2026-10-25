@@ -1,6 +1,6 @@
 {
- "schema": "b3.v3-p2-ref001-verification/1",
- "about": "Engine verification of star-specs.json on Reference Chart 001 and its witness mutations. Evidence for the P2 specification; not normative and not a release.",
+ "schema": "b3.v3-p2-ref001-verification/2",
+ "about": "Engine verification of star-specs.json on Reference Chart 001 and its witnesses (synthetic mutations and engine-cast charts). Evidence for the P2 specification; not normative and not a release.",
  "summary": {
   "input": {
    "day": 10,
@@ -13,10 +13,14 @@
   "chartDrift": [],
   "units": 119,
   "mismatches": 0,
-  "witnesses": 69,
+  "witnesses": 77,
+  "witnessesByKind": {
+   "SYNTHETIC_MUTATION": 72,
+   "ENGINE_CAST": 5
+  },
   "witnessFailures": 0,
-  "specsSha256": "658b84645fbe9e08e63ec0d568dd57946a4dc2c79fcee1ce05e41d9941884e5c",
-  "evaluatedWith": "evaluateContextualEntry per tree + contract §7.1 (incl. row 3) + anchor invariant + P1 relations.json live peers + recorded alternatives (§7.2)"
+  "specsSha256": "c1b5a2ddb51cecc8e043769ce61478e06c654b6be58536de76bbaae599686af6",
+  "evaluatedWith": "evaluateContextualEntry per tree + contract §7.1 (incl. row 3) + anchor invariant + P1 relations.json live peers + every recorded alternative (§7.2)"
  },
  "rows": [
   {
@@ -38,18 +42,22 @@
    "witnesses": [
     {
      "id": "solo",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     },
     {
      "id": "absent",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -69,10 +77,12 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -92,10 +102,12 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -115,12 +127,14 @@
    "witnesses": [
     {
      "id": "tail",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "EXCLUDED",
      "expectedDecisive": null,
      "observed": "EXCLUDED",
      "decisive": [
       "EX-1"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -140,10 +154,12 @@
    "witnesses": [
     {
      "id": "absent",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -163,10 +179,12 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -186,20 +204,24 @@
    "witnesses": [
     {
      "id": "host",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     },
     {
      "id": "opposite",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [
       "B3-ADJ-v1-016"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -223,10 +245,12 @@
    "witnesses": [
     {
      "id": "no_malefic",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "UNRESOLVED",
      "expectedDecisive": null,
      "observed": "UNRESOLVED",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -246,10 +270,12 @@
    "witnesses": [
     {
      "id": "absent",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -269,12 +295,14 @@
    "witnesses": [
     {
      "id": "pair_with_tail",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "EXCLUDED",
      "expectedDecisive": null,
      "observed": "EXCLUDED",
      "decisive": [
       "EX-1"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -294,12 +322,14 @@
    "witnesses": [
     {
      "id": "one_support",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "EXCLUDED",
      "expectedDecisive": null,
      "observed": "EXCLUDED",
      "decisive": [
       "EX-1"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -319,10 +349,12 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -342,12 +374,14 @@
    "witnesses": [
     {
      "id": "pair_with_tail",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "EXCLUDED",
      "expectedDecisive": null,
      "observed": "EXCLUDED",
      "decisive": [
       "EX-1"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -371,10 +405,12 @@
    "witnesses": [
     {
      "id": "no_malefic",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -394,10 +430,12 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -421,10 +459,12 @@
    "witnesses": [
     {
      "id": "solo",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -444,6 +484,7 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES_UNDER_CONVENTION",
      "expectedDecisive": [
       "B3-ADJ-v1-016"
@@ -452,6 +493,7 @@
      "decisive": [
       "B3-ADJ-v1-016"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -471,10 +513,22 @@
    "witnesses": [
     {
      "id": "no_cohost",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "cast_with_pha_quan",
+     "kind": "ENGINE_CAST",
+     "expected": "APPLIES",
+     "expectedDecisive": null,
+     "observed": "APPLIES",
+     "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -498,10 +552,12 @@
    "witnesses": [
     {
      "id": "host",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -525,10 +581,12 @@
    "witnesses": [
     {
      "id": "solo",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -552,12 +610,14 @@
    "witnesses": [
     {
      "id": "tail",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "EXCLUDED",
      "expectedDecisive": null,
      "observed": "EXCLUDED",
      "decisive": [
       "EX-1"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -577,6 +637,7 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES_UNDER_CONVENTION",
      "expectedDecisive": [
       "B3-ADJ-v1-016"
@@ -585,6 +646,7 @@
      "decisive": [
       "B3-ADJ-v1-016"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -604,6 +666,7 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES_UNDER_CONVENTION",
      "expectedDecisive": [
       "B3-ADJ-v1-016"
@@ -612,6 +675,7 @@
      "decisive": [
       "B3-ADJ-v1-016"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -635,10 +699,12 @@
    "witnesses": [
     {
      "id": "host",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -658,20 +724,36 @@
    "witnesses": [
     {
      "id": "cohost",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "UNRESOLVED",
      "expectedDecisive": null,
      "observed": "UNRESOLVED",
      "decisive": [
       "SCOPE-1"
      ],
+     "factProblems": [],
      "ok": true
     },
     {
      "id": "absent",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "cast_cohost",
+     "kind": "ENGINE_CAST",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": null,
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -690,11 +772,33 @@
    "ok": true,
    "witnesses": [
     {
-     "id": "pair",
+     "id": "pair_no_trigger",
+     "kind": "SYNTHETIC_MUTATION",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": null,
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "trigger_no_pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "UNRESOLVED",
      "expectedDecisive": null,
      "observed": "UNRESOLVED",
      "decisive": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "pair_and_trigger",
+     "kind": "SYNTHETIC_MUTATION",
+     "expected": "APPLIES",
+     "expectedDecisive": null,
+     "observed": "APPLIES",
+     "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -714,10 +818,12 @@
    "witnesses": [
     {
      "id": "absent",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -737,12 +843,14 @@
    "witnesses": [
     {
      "id": "tail",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "EXCLUDED",
      "expectedDecisive": null,
      "observed": "EXCLUDED",
      "decisive": [
       "EX-1"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -762,10 +870,12 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -785,10 +895,12 @@
    "witnesses": [
     {
      "id": "pair_at_ngo",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -808,10 +920,12 @@
    "witnesses": [
     {
      "id": "pair_at_ngo",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -831,10 +945,12 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -854,10 +970,12 @@
    "witnesses": [
     {
      "id": "host",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -877,12 +995,14 @@
    "witnesses": [
     {
      "id": "tail",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "EXCLUDED",
      "expectedDecisive": null,
      "observed": "EXCLUDED",
      "decisive": [
       "EX-1"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -906,10 +1026,12 @@
    "witnesses": [
     {
      "id": "host",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -929,6 +1051,7 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES_UNDER_CONVENTION",
      "expectedDecisive": [
       "B3-ADJ-v1-016"
@@ -937,6 +1060,7 @@
      "decisive": [
       "B3-ADJ-v1-016"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -956,6 +1080,7 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES_UNDER_CONVENTION",
      "expectedDecisive": [
       "B3-ADJ-v1-016"
@@ -964,6 +1089,7 @@
      "decisive": [
       "B3-ADJ-v1-016"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -983,6 +1109,7 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES_UNDER_CONVENTION",
      "expectedDecisive": [
       "B3-ADJ-v1-016"
@@ -991,6 +1118,7 @@
      "decisive": [
       "B3-ADJ-v1-016"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1014,10 +1142,22 @@
    "witnesses": [
     {
      "id": "solo",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "cast_solo",
+     "kind": "ENGINE_CAST",
+     "expected": "APPLIES",
+     "expectedDecisive": null,
+     "observed": "APPLIES",
+     "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1037,10 +1177,12 @@
    "witnesses": [
     {
      "id": "no_cohost",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1060,10 +1202,12 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1083,22 +1227,36 @@
    "witnesses": [
     {
      "id": "solo",
-     "expected": "EXCLUDED",
+     "kind": "SYNTHETIC_MUTATION",
+     "expected": "APPLIES_UNDER_CONVENTION",
      "expectedDecisive": [
       "EX-1"
      ],
-     "observed": "EXCLUDED",
+     "observed": "APPLIES_UNDER_CONVENTION",
      "decisive": [
       "EX-1"
      ],
+     "factProblems": [],
      "ok": true
     },
     {
      "id": "solo_no_malefic",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "cast_solo",
+     "kind": "ENGINE_CAST",
+     "expected": "APPLIES",
+     "expectedDecisive": null,
+     "observed": "APPLIES",
+     "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1118,14 +1276,16 @@
    "witnesses": [
     {
      "id": "pair",
-     "expected": "EXCLUDED",
+     "kind": "SYNTHETIC_MUTATION",
+     "expected": "APPLIES_UNDER_CONVENTION",
      "expectedDecisive": [
       "EX-1"
      ],
-     "observed": "EXCLUDED",
+     "observed": "APPLIES_UNDER_CONVENTION",
      "decisive": [
       "EX-1"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1145,14 +1305,16 @@
    "witnesses": [
     {
      "id": "pair",
-     "expected": "EXCLUDED",
+     "kind": "SYNTHETIC_MUTATION",
+     "expected": "APPLIES_UNDER_CONVENTION",
      "expectedDecisive": [
       "EX-1"
      ],
-     "observed": "EXCLUDED",
+     "observed": "APPLIES_UNDER_CONVENTION",
      "decisive": [
       "EX-1"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1172,10 +1334,12 @@
    "witnesses": [
     {
      "id": "pair",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1184,13 +1348,13 @@
    "unitId": "P2:liem_trinh:phuc_duc:2",
    "source": "P2_AUTHORED",
    "expected": {
-    "result": "APPLIES_UNDER_CONVENTION",
+    "result": "DOES_NOT_APPLY",
     "decisive": [
      "EX-1"
     ]
    },
    "observed": {
-    "result": "APPLIES_UNDER_CONVENTION",
+    "result": "DOES_NOT_APPLY",
     "decisive": [
      "EX-1"
     ]
@@ -1199,10 +1363,22 @@
    "witnesses": [
     {
      "id": "no_malefic",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "pha_with_malefic",
+     "kind": "SYNTHETIC_MUTATION",
+     "expected": "APPLIES",
+     "expectedDecisive": null,
+     "observed": "APPLIES",
+     "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1222,10 +1398,12 @@
    "witnesses": [
     {
      "id": "alone",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1245,10 +1423,12 @@
    "witnesses": [
     {
      "id": "no_malefic",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1272,10 +1452,12 @@
    "witnesses": [
     {
      "id": "no_malefic",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "UNRESOLVED",
      "expectedDecisive": null,
      "observed": "UNRESOLVED",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1295,10 +1477,12 @@
    "witnesses": [
     {
      "id": "absent",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1318,10 +1502,12 @@
    "witnesses": [
     {
      "id": "absent",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1369,6 +1555,7 @@
    "witnesses": [
     {
      "id": "tail",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "EXCLUDED",
      "expectedDecisive": [
       "EX-1"
@@ -1377,6 +1564,7 @@
      "decisive": [
       "EX-1"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1410,10 +1598,12 @@
    "witnesses": [
     {
      "id": "host",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1433,10 +1623,12 @@
    "witnesses": [
     {
      "id": "alone",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1498,10 +1690,12 @@
    "witnesses": [
     {
      "id": "alone",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "UNRESOLVED",
      "expectedDecisive": null,
      "observed": "UNRESOLVED",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1525,10 +1719,12 @@
    "witnesses": [
     {
      "id": "host",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1554,6 +1750,7 @@
    "witnesses": [
     {
      "id": "no_malefic",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "UNRESOLVED",
      "expectedDecisive": null,
      "observed": "UNRESOLVED",
@@ -1561,6 +1758,7 @@
       "DSP-12",
       "EX-1"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1604,12 +1802,14 @@
    "witnesses": [
     {
      "id": "no_malefic",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "UNRESOLVED",
      "expectedDecisive": null,
      "observed": "UNRESOLVED",
      "decisive": [
       "DSP-12"
      ],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1618,21 +1818,23 @@
    "unitId": "P2S:thien_viet:tai_bach:1",
    "source": "P2_AUTHORED",
    "expected": {
-    "result": "UNRESOLVED",
+    "result": "APPLIES",
     "decisive": []
    },
    "observed": {
-    "result": "UNRESOLVED",
+    "result": "APPLIES",
     "decisive": []
    },
    "ok": true,
    "witnesses": [
     {
      "id": "absent",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
      "expectedDecisive": null,
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1652,10 +1854,12 @@
    "witnesses": [
     {
      "id": "opposite",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1689,10 +1893,12 @@
    "witnesses": [
     {
      "id": "host",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "UNRESOLVED",
      "expectedDecisive": null,
      "observed": "UNRESOLVED",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1754,10 +1960,12 @@
    "witnesses": [
     {
      "id": "host",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "UNRESOLVED",
      "expectedDecisive": null,
      "observed": "UNRESOLVED",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1805,10 +2013,12 @@
    "witnesses": [
     {
      "id": "moon_in",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "UNRESOLVED",
      "expectedDecisive": null,
      "observed": "UNRESOLVED",
      "decisive": [],
+     "factProblems": [],
      "ok": true
     }
    ]
@@ -1874,20 +2084,38 @@
    "witnesses": [
     {
      "id": "opposite_direction",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "EXCLUDED",
      "expectedDecisive": null,
      "observed": "EXCLUDED",
      "decisive": [
       "SCOPE-1"
      ],
+     "factProblems": [],
      "ok": true
     },
     {
      "id": "solo",
+     "kind": "SYNTHETIC_MUTATION",
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
      "decisive": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "cast_co_luong",
+     "kind": "ENGINE_CAST",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "factProblems": [],
      "ok": true
     }
    ]
