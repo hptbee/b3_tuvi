@@ -124,7 +124,8 @@ test('malformed current AI governance cannot be excused as historical drift', as
 test('a legitimate-shaped synthetic tu_vi release remains compatible without any real approval or fixed counts', async (t) => {
     const root = fixture(t);
     const main = LIBRARIES.starLibraryV2;
-    const texts = aiFixtureTexts(main, read(root, main.paths.packet), { approve: ['tu_vi'] });
+    // The effective packet: committed per-record revisions (docs/knowledge/releases/<lib>/revisions) apply.
+    const texts = aiFixtureTexts(main, readLibraryInputs(main, root).packet, { approve: ['tu_vi'] });
     for (const key of ['aiLedger', 'aiReviewers', 'reviewers']) write(root, main.paths[key], texts[key]);
     for (const [file, text] of Object.entries(texts.reports)) write(root, file, text);
     for (const library of Object.values(LIBRARIES)) {

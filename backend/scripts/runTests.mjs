@@ -150,6 +150,7 @@ export const unitTests = [
     'test/starLibraryV2.test.mjs',
     'test/starReleaseGates.test.mjs',
     'test/aiReleasePolicy.test.mjs',
+    'test/recordRevisions.test.mjs',
     'test/contextualRelease.test.mjs',
     'test/starReleaseRuntime.test.mjs',
     'test/starRuntimePackaging.test.mjs',

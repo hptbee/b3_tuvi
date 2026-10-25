@@ -847,6 +847,12 @@ test('analysis time: the lưu niên Thái Tuế pointer stays internal (E-A9-04 
 
 // ---------------------------------------------------------------- /api/stars (section 12; full matrix in starRoutes.integration.test.mjs)
 
+/** The additive `provenance` of a released envelope (section 12): exactly one of the two documented public shapes. */
+function assertPublicProvenance(provenance, label) {
+    const unverified = { sourceAuthentication: 'unverified', noteVi: 'Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.' };
+    assert.deepEqual(provenance, provenance?.sourceAuthentication === 'authenticated' ? { sourceAuthentication: 'authenticated' } : unverified, `${label}: provenance`);
+}
+
 test('GET /api/stars and /api/stars/:starId: per-star envelopes, STAR_NOT_FOUND, no private metadata', async () => {
     const index = await get('/api/stars');
     assert.equal(index.status, 200);
@@ -856,7 +862,7 @@ test('GET /api/stars and /api/stars/:starId: per-star envelopes, STAR_NOT_FOUND,
     assert.equal(index.json.stars.length, 14);
     for (const entry of index.json.stars) {
         const released = entry.publication.state === 'released';
-        sameKeys(entry, ['schema', 'starId', 'displayName', 'scope', 'publication', ...(released ? ['content', 'contentVersion'] : [])], `star ${entry.starId}`);
+        sameKeys(entry, ['schema', 'starId', 'displayName', 'scope', 'publication', ...(released ? ['content', 'contentVersion', 'provenance'] : [])], `star ${entry.starId}`);
         assert.equal(entry.schema, 'b3.public-star-knowledge/1');
         assert.equal(entry.scope, 'general');
         assert(['withheld', 'released'].includes(entry.publication.state));
@@ -865,6 +871,7 @@ test('GET /api/stars and /api/stars/:starId: per-star envelopes, STAR_NOT_FOUND,
         if (released) {
             sameKeys(entry.content, ['paragraphs', 'facts'], 'content');
             assert.equal(entry.contentVersion, 'star-library-v2');
+            assertPublicProvenance(entry.provenance, `star ${entry.starId}`);
         }
         const one = await get(`/api/stars/${entry.starId}`);
         assert.equal(one.status, 200);
@@ -892,7 +899,7 @@ test('GET /api/supporting-stars and /:starId: per-star envelopes, STAR_NOT_FOUND
     assert.deepEqual(index.json.stars.map((e) => e.starId), ['loc_ton', 'kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'van_xuong', 'van_khuc', 'thien_ma', 'ta_phu', 'huu_bat']);
     for (const entry of index.json.stars) {
         const released = entry.publication.state === 'released';
-        sameKeys(entry, ['schema', 'starId', 'displayName', 'scope', 'publication', ...(released ? ['content', 'contentVersion'] : [])], `supporting star ${entry.starId}`);
+        sameKeys(entry, ['schema', 'starId', 'displayName', 'scope', 'publication', ...(released ? ['content', 'contentVersion', 'provenance'] : [])], `supporting star ${entry.starId}`);
         assert.equal(entry.schema, 'b3.public-supporting-star-knowledge/1');
         assert.equal(entry.scope, 'general');
         sameKeys(entry.publication, ['state', 'audience'], 'publication');
@@ -902,6 +909,7 @@ test('GET /api/supporting-stars and /:starId: per-star envelopes, STAR_NOT_FOUND
             sameKeys(entry.content, ['sections', 'facts'], 'content');
             sameKeys(entry.content.facts, ['classification', 'aliases', 'attributes', 'themes'], 'facts');
             assert.equal(entry.contentVersion, 'supporting-stars-v1');
+            assertPublicProvenance(entry.provenance, `supporting star ${entry.starId}`);
         }
         const one = await get(`/api/supporting-stars/${entry.starId}`);
         assert.equal(one.status, 200);

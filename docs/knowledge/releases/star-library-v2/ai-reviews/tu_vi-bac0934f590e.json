@@ -1,0 +1,174 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "tu_vi",
+  "reviewedDigest": "bac0934f590e5d29f493e133dc82a5b977519fef87de998ee0d74f2ef29ee2a5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-10-24T18:44:41Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attributes match every cited witness: 'hành Thổ' (屬土), 'Trung thiên' and 'cả Nam Đẩu lẫn Bắc Đẩu' (中天星南北鬥/南北斗), 'Đế tọa' (化帝座), 'chủ cung Quan Lộc' (為官祿主). They are checked against W2:66, W2:127, QA_tu_vi:3, W1_K:120 and W1_I:37. The non-palace sense 'chủ tể vận mệnh', 'quan tước, bổng lộc' matches QA L3 人生主宰 and 常掌爵祿.",
+          "locator": "publicContent.paragraphs[1]; facts.governs"
+        },
+        {
+          "severity": "INFO",
+          "text": "'trung hậu, chín chắn, khiêm nhường, ngay thẳng' renders 忠厚老成，謙恭耿直 in W2 L127, which sits under the 命宮 heading. The content correctly gives these traits to the person with Tử Vi in Mệnh, as the source does.",
+          "locator": "publicContent.paragraphs[0]; W2:127-127"
+        },
+        {
+          "severity": "INFO",
+          "text": "The blessing passage is faithful to its source: 'ban phúc, tiêu trừ được trăm điều xấu' (諸宮降福能消百惡); 'ở miếu, vượng mà hóa cát thì rất tốt, ở thế hãm mà lại hóa hung thì rất hung' (廟旺化吉甚妙，陷又化兇甚兇); the four palaces with 'chủ vất vả, làm việc không thành, dù được giúp cũng không thành phúc' (勞碌作事無成，雖得助亦不為福). The Hi Di sentence 'có thể ban phúc, trừ tai họa và giải được cái xấu của các sao' matches QA L5 能降福消災，解諸星之惡. 'uy của Tử Vi chế ngự được Thất Sát, Hỏa Tinh và Linh Tinh' matches W2 L127 其威製七殺降火鈴.",
+          "locator": "publicContent.paragraphs[2]; QA_tu_vi:3-3; QA_tu_vi:5-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Câu trả lời chính nói Tử Vi ở các cung đều ban phúc ... rồi đặt ngay hai giới hạn' slightly misdescribes the source order. Only the first limit (須看 ... 廟旺 ...) follows at once. The four-palace limit (如落疾厄、兄弟、奴仆、相貌、四陷宮) comes near the end of QA L3, after the cô quân, 胥吏 and other formation clauses. The substance is right; 'ngay' is not.",
+          "locator": "publicContent.paragraphs[2]; QA_tu_vi:3-3"
+        },
+        {
+          "severity": "LOW",
+          "text": "'sao đứng đầu' is a fair paraphrase of 中天之尊星 and 帝座 (QA L3). The closest literal support, 天中第一星, is in W2 L136, which this record cites only as an excluded gender verse. It is not an overreach.",
+          "locator": "publicContent.paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "'Ý ban phúc chỉ có trong lớp vấn đáp' is accurate for the 降福 'in every palace' statement. W2's excluded verses do carry conditional 福 wording (W2 L136 命身相遇福財興; W2 L144 福祿興). Those are different, conditioned claims, so the sentence is not wrong.",
+          "locator": "publicContent.paragraphs[2]; W2:135-139; W2:143-145"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The two cô quân conditions are kept exactly as each layer states them. QA L3 gives the single condition 無輔弼同行 ('không có Tả Phụ, Hữu Bật đi cùng'), in its 身命 passage. W2 L127 gives two: 不入廟 and 無左右 ('không ở vị trí miếu (không nhập miếu) và không có Tả Phụ, Hữu Bật'). The 'Ghi chú của B3' that non-miếu does not mean hãm is supported by W2 L129-134, which list 旺地 and 得地 positions apart from 入廟. It stops the reader from inventing a 'hãm' condition.",
+          "locator": "publicContent.paragraphs[3]; W2:127-127; W2:128-134; QA_tu_vi:3-3"
+        },
+        {
+          "severity": "INFO",
+          "text": "The palace and brightness conditions on the blessing are kept: 廟旺化吉 / 陷化兇, and the four named palaces Tật Ách, Huynh Đệ, Nô Bộc, Tướng Mạo. The Mệnh condition on the character traits is kept. The QA ban-phúc idea is not generalised to the W2 block.",
+          "locator": "publicContent.paragraphs[0..2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The theme label 'Cô quân: vị vua cô độc khi không có Tả Phụ, Hữu Bật' gives the broadest, single-condition form. Unlike the labels for blessing and rank, it carries no layer attribution ('theo lớp vấn đáp'). It also drops the Thân/Mệnh context that paragraphs[0] and [3] themselves attach to the QA statement. The paragraphs and limitation paragraphs[5] supply both, so this is a label-level shortening, not a false condition.",
+          "locator": "facts.themes[3].labelVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "W2 L127 '與祿存同奇特，不入廟無左右為孤君' was read as two separate clauses, as the content reads it. Reading 不入廟無左右 as conditioned on 與祿存同 is less natural, and either way the content's statement holds. No escalation is needed.",
+          "locator": "W2:127-127"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings are kept at source strength: 'rất hung' for 甚兇; 'chủ vất vả, làm việc không thành, dù được giúp cũng không thành phúc' for 勞碌作事無成，雖得助亦不為福; 'tuy quý như ngọc đẹp mà vẫn còn chỗ thiếu' for 雖美玉不足; and 'tăng sĩ hay đạo sĩ sống thanh nhàn' for 清閑僧道, without euphemism. The favourable half 廟旺化吉甚妙 ('rất tốt') is not amplified. Rule E is met for the blessing statement: its unfavourable limits are shown with it, in the text and in the theme label.",
+          "locator": "publicContent.paragraphs[0], [2], [3]; facts.themes[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The 'Ở mặt bất lợi' paragraph stops at 雖美玉不足. QA L3 continues straight on: 更與諸殺同宮，或諸兇合照，君子在野，小人在位。主人奸詐假善，平生惡積. That is the strongest adverse character reading in the cited material, and the page shows only the favourable W2 character portrait. It is not counted as weakening. It is a co-star formation (excludedScopes 'formation' on QA_tu_vi:3), and favourable formations in the same passages are left out alike (貴不可言, 巨富大貴, 無有不貴, 生貴子). paragraphs[7] also says that conditional readings on 'tính nết', 'cả tốt lẫn xấu', 'khi Tử Vi đi cùng những sao cụ thể' exist and are not shown. Even so, a future revision could name the malefic escalation of cô quân in one attributed, conditional sentence, so the adverse side is not read as cô quân alone.",
+          "locator": "publicContent.paragraphs[3], [7]; QA_tu_vi:3-3"
+        },
+        {
+          "severity": "LOW",
+          "text": "paragraphs[8], 'không trình bày các lời đoán ... về sức khỏe, tuổi thọ, con cái hay tiền bạc', lists sensitive topics by name and could be read as exclusion by topic (OD-INTERP-02). Its 'Vì vậy' ties it to the conditionality reason in paragraphs[7], and it serves Rule G, so the exclusion basis is acceptable. The cited lines do contain conditional readings on these topics (W2 L137 壽不長; QA L3 子息孤單; W2 L129 帶疾), and paragraphs[7] discloses them.",
+          "locator": "publicContent.paragraphs[8]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Theme bestows_blessing_dispels_harm is tagged 'favourable' while its label also carries 'hãm mà hóa hung thì rất hung' and 'không thành phúc'. The label keeps both polarities in words, so nothing is hidden. The tag describes the core claim.",
+          "locator": "facts.themes[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correct. Classical terms are kept: Trung thiên, Nam Đẩu/Bắc Đẩu, Đế tọa, chủ tể (主宰), quan tước, bổng lộc (爵祿), miếu, vượng, đắc địa, hãm, hóa cát/hóa hung, cô quân (孤君), Tả Phụ, Hữu Bật (輔弼/左右). 忠厚老成，謙恭耿直 -> 'trung hậu, chín chắn, khiêm nhường, ngay thẳng' is accurate.",
+          "locator": "publicContent"
+        },
+        {
+          "severity": "LOW",
+          "text": "'người có cách này cũng là tăng sĩ hay đạo sĩ sống thanh nhàn' renders 亦清閑僧道 a little definitely. 亦 here reads as 'also / or else'. It is framed with 'theo sách', so it is attributed and not a prediction about the reader.",
+          "locator": "publicContent.paragraphs[0], [3]; W2:127-127"
+        },
+        {
+          "severity": "INFO",
+          "text": "'Tướng Mạo' keeps the source's palace name 相貌 literally. That is faithful, though readers may not know it as a palace name.",
+          "locator": "publicContent.paragraphs[0], [2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No source dispute is recorded (disputes: []). The one real difference between layers, the cô quân conditions, is shown neutrally ('hai lớp văn bản nêu nó với điều kiện khác nhau'), with both forms and no side chosen.",
+          "locator": "publicContent.paragraphs[3]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Missing evidence is acknowledged. paragraphs[9] says only the attributes were collated against another copy. That matches the gap 'W1 transcribes only the first clause of the Ming 命宮 block', and the themes rest on the Qing family alone. paragraphs[10] says the blessing, rank and single-condition cô quân rest only on the QA layer, of the same transcription family (QING_IZTRO, same_transcription_family), so they are not independent confirmation.",
+          "locator": "publicContent.paragraphs[9], [10]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every interpretive statement is attributed ('sách cổ', 'lớp vấn đáp', 'phần mô tả riêng', 'Hi Di tiên sinh'). There is no scientific, medical, mortality or fertility claim and no certain prediction about the reader. paragraphs[4] and [8] say the text is not a personal reading or prediction.",
+          "locator": "publicContent.paragraphs[4], [8]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Two short glosses are not labelled 'Ghi chú của B3' but restate only what the source gives or the standard meaning: 'tức không thuộc riêng nhóm nào' (of 南北鬥) and 'cung nói về công danh, sự nghiệp' (Quan Lộc). They add no claim. The one substantive editorial inference, that non-miếu is not hãm, is labelled and supported.",
+          "locator": "publicContent.paragraphs[1], [3]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution by layer is correct. 'Lớp vấn đáp' / 'câu trả lời chính' is QA L1-L3 (問 ... 答曰). 'Lời bình của Hi Di tiên sinh' is QA L5, after the 希夷先生曰 heading at QA L4. 'Phần mô tả riêng' is the W2 命宮 紫微 block (L127). The text is paraphrase throughout, with no reproduction at length.",
+          "locator": "QA_tu_vi:3-3; QA_tu_vi:5-5; W2:127-127"
+        },
+        {
+          "severity": "INFO",
+          "text": "'bản chép đó chưa được người kiểm tra' was checked against the W1_K independenceCaveat, which points to confidencePolicy.w1HumanImageChecks. The definition of different_edition_ai_only in docs/knowledge/research/star-library-v2/STAR_LIBRARY.json says W1 is AI-transcribed and 'not human-verified', so the statement is supported. 'chưa qua thẩm định của chuyên gia' is truthful.",
+          "locator": "publicContent.paragraphs[9]; W1_K:120-120"
+        },
+        {
+          "severity": "INFO",
+          "text": "The content claims neither source authentication nor rights clearance. Both are recorded UNRESOLVED below; they are not for this reviewer to decide. Whether the OD-REL-04 disclosure sentence is added at serving time was not checked here.",
+          "locator": "unresolved"
+        }
+      ]
+    }
+  },
+  "summary": "This review of revision tu_vi.r2 (digest bac0934f590e) checked every public paragraph, fact and theme label against the cited lines, under the binding interpretation policy and rubric b3-ai-editorial-rubric/1. The cited lines are W2 L66, L127 and L128-145, QA_tu_vi L1-L5, W1_K L120 and W1_I L37. The attributes (Thổ; Trung thiên, Nam/Bắc Đẩu; Đế tọa; chủ Quan Lộc, plus the non-palace 主宰 and 爵祿 sense) agree with all witnesses. The character traits are rendered accurately and kept to Mệnh. The QA blessing statement is shown together with both of its adverse limits at source strength (陷又化兇甚兇; the four 陷宮 with 雖得助亦不為福). The Hi Di commentary and the W2 block are attributed to the right layer. The two forms of cô quân (QA: no Tả/Hữu; W2: not in miếu and no Tả/Hữu) are shown neutrally, and the labelled 'Ghi chú của B3' on miếu, vượng and đắc is supported by W2 L129-134. The text makes no prediction, diagnosis or scientific claim, and its independence and verification disclosures are accurate. The remaining notes are LOW or INFO. 'đặt ngay hai giới hạn' misplaces the second limit. The cô quân label carries no attribution or Thân/Mệnh context. The malefic escalation of cô quân in QA L3 (主人奸詐假善) is left out, but as a symmetric, disclosed formation exclusion rather than weakening. paragraphs[8] lists topics by name, and 亦清閑僧道 is rendered slightly definitely. Every dimension is PASS, so the record is approved. No escalation criterion applies: the classical wording is unambiguous enough for a confident verdict, the traditions do not conflict beyond the neutrally shown layer difference, and no polarity is left unresolved.",
+  "provenanceEvidence": "Claude Code desktop session d174c077-96f6-4c49-91d6-e913803f6f0e: a third independent reviewer subagent started fresh, separate from both earlier reviewers and from the editor. Its inputs were limited to the review bundle, the cited source files and the policy docs. Model claude-opus-5-5, review run 2026-10-24T18:36Z-18:45Z. Disclosure: while checking the W1 claim, one grep by the reviewer surfaced short excerpts of REVISIONS-1.json, REVISIONS-2.json and the earlier review report tu_vi-99b7f5b1dab3.json. The reviewer states it did not rely on them; its verdict rests on the bundle, the cited lines, STAR_LIBRARY.json and the policy documents. The Anthropic API request id is not exposed to the session and is not recorded. The lead session filled in this field after the review; nothing else in the report was edited.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

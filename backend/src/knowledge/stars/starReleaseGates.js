@@ -65,7 +65,8 @@ export const REASONS = Object.freeze({
 
 const DIGEST = /^[a-f0-9]{64}$/;
 const REVIEWER_ID = /^[a-z0-9][a-z0-9._-]{2,63}$/;
-const VERSION = /^[\w.:-]{1,80}$/;
+// '+' joins a per-record revision to its base version (recordRevisions.js: <base editorialVersion>+<revisionId>).
+const VERSION = /^[\w.:+-]{1,80}$/;
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/;
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const exactKeys = (value, keys) => isObject(value) && Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key));

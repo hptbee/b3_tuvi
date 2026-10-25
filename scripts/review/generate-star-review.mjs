@@ -207,7 +207,8 @@ function buildLibrary(inputs, { now, library }) {
     // The existing canonical builder evaluates the correct library profile and derives its expected artifact.
     // Comparing artifacts is an integrity observation, not another approval policy.
     const derived = deriveRelease(config.canonical, inputs, { now });
-    const legacy = config.canonical.legacyEvaluator.evaluate({ packet: inputs.packet, ledger: inputs.ledger, reviewers: inputs.reviewers, now });
+    // The legacy V1 ledger is history: it is compared with the RAW frozen packet, from which a revised record drifts.
+    const legacy = config.canonical.legacyEvaluator.evaluate({ packet: inputs.rawPacket ?? inputs.packet, ledger: inputs.ledger, reviewers: inputs.reviewers, now });
     const artifact = parse(inputs.artifact);
     const artifactConsistent = object(artifact) && canonicalJson(artifact) === canonicalJson(derived.artifact);
     const context = { library: packet, registry: parse(inputs.sources), provenance: parse(inputs.provenance), artifact,

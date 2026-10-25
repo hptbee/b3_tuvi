@@ -10,13 +10,24 @@ import test from 'node:test';
 import { STAR_IDS, buildPublicContent, contentDigestOf } from '../../backend/src/knowledge/stars/starContent.js';
 import { GATES } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import { readReviewInputs, buildReviewPackets, writeReviewPackets, runCli } from './generate-star-review.mjs';
+import { LIBRARIES, deriveRelease, serialize } from '../../backend/scripts/buildStarRelease.mjs';
+import { withoutApprovals } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
 
 // Repository-data presentation regressions, not independent source authentication or human approvals.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const NOW = Date.parse('2026-10-24T00:00:00Z');
+// After every committed AI decision (the latest, the approval of tu_vi at its r2 digest, is dated 2026-10-24T18:44:41Z),
+// so the evaluation at NOW derives exactly the committed artifact.
+const NOW = Date.parse('2026-10-24T19:00:00Z');
 const INPUTS = readReviewInputs(ROOT);
 const LIBRARY = JSON.parse(INPUTS.packet);
 const packets = (inputs = INPUTS) => buildReviewPackets(inputs, { now: NOW });
+// The "nothing released" premise, built in memory from the committed inputs: the committed AI approval (tu_vi at its r2
+// digest) removed and the artifact re-derived from the result. The committed inputs themselves release exactly tu_vi.
+const UNAPPROVED = (() => {
+    const inputs = withoutApprovals(INPUTS);
+    return { ...inputs, artifact: serialize(deriveRelease(LIBRARIES.starLibraryV2, inputs, { now: NOW }).artifact) };
+})();
+const headerOf = (markdown, starId) => jsonBlocks(markdown).find((value) => value?.starId === starId && Object.hasOwn(value, 'committedArtifactPublication'));
 const modifyPacket = (mutate) => {
     const packet = JSON.parse(INPUTS.packet);
     mutate(packet);
@@ -91,12 +102,22 @@ test('digest matches canonical content helper and editorial projection, without 
     }
 });
 
-test('current publication remains WITHHELD with all four empty human-review gates visible', () => {
+test('current publication: exactly tu_vi RELEASED (consistent with the canonical inputs), 13 WITHHELD, all four empty legacy human-review gates visible', () => {
     const output = packets();
-    assert.equal(JSON.parse(INPUTS.artifact).stars.filter((star) => star.publication === 'released').length, 0);
+    assert.deepEqual(JSON.parse(INPUTS.artifact).stars.filter((star) => star.publication === 'released').map((star) => star.starId), ['tu_vi']);
     for (const starId of EXPECTED_IDS) {
         const markdown = output.get(`${starId}.md`);
-        contains(markdown, 'WITHHELD', `${starId} publication`);
+        const header = jsonBlocks(markdown).find((value) => value?.starId === starId && Object.hasOwn(value, 'committedArtifactPublication'));
+        assert.equal(header.artifactConsistentWithCanonicalInputs, true, starId);
+        if (starId === 'tu_vi') {
+            assert.equal(header.committedArtifactPublication, 'RELEASED');
+            assert.equal(header.evaluatedReleaseEligibility, 'ELIGIBLE');
+        } else {
+            assert.equal(header.committedArtifactPublication, 'WITHHELD', starId);
+            assert.equal(header.evaluatedReleaseEligibility, 'WITHHELD', starId);
+            contains(markdown, 'WITHHELD', `${starId} publication`);
+        }
+        assert.doesNotMatch(markdown, /INVALID \/ CONFLICT with canonical inputs/, starId);
         contains(markdown, 'GATE_NO_DECISION', `${starId} blocker`);
         for (const gate of GATES) contains(markdown, gate, `${starId} gate`);
     }
@@ -133,11 +154,15 @@ test('missing source registry and source metadata are reported, never invented o
 
 test('missing ledger, missing entry and malformed/duplicate-key decisions cannot become approval', () => {
     for (const ledger of [null, '{bad', '{"schema":1,"schema":2}', JSON.stringify({ ...JSON.parse(INPUTS.ledger), entries: [] })]) {
-        const output = packets({ ...INPUTS, ledger });
+        const output = packets({ ...UNAPPROVED, ledger });
         for (const starId of EXPECTED_IDS) {
             contains(output.get(`${starId}.md`), 'WITHHELD', `${starId} fails closed`);
+            assert.equal(headerOf(output.get(`${starId}.md`), starId).evaluatedReleaseEligibility, 'WITHHELD', starId);
         }
         assert.match(output.get('tu_vi.md'), /LEDGER|DECISION/);
+        // From the committed inputs, a broken V1 ledger (history) changes nothing: only tu_vi, by its AI approval.
+        const committed = packets({ ...INPUTS, ledger });
+        for (const starId of EXPECTED_IDS) assert.equal(headerOf(committed.get(`${starId}.md`), starId).evaluatedReleaseEligibility, starId === 'tu_vi' ? 'ELIGIBLE' : 'WITHHELD', starId);
     }
 });
 
@@ -214,12 +239,16 @@ test('forged human approval never appears as a valid gate decision', () => {
         decision: 'approved', reviewerId: 'synthetic-ai-agent', reviewedAt: '2026-10-23T12:00:00Z',
         reviewedDigest: LIBRARY.records[0].contentDigest
     });
-    const markdown = packets({ ...INPUTS, ledger: JSON.stringify(ledger) }).get('tu_vi.md');
-    const gate = jsonBlocks(markdown).find((value) => value?.latestRecordedDecision?.reviewerId === 'synthetic-ai-agent');
-    assert.equal(gate.recordedDecisionCount, 1);
-    assert.equal(gate.recordedValidApproval, false);
-    contains(markdown, 'REVIEWER_UNKNOWN', 'unauthorized reviewer blocker');
-    contains(markdown, 'WITHHELD', 'unapproved publication');
+    for (const inputs of [UNAPPROVED, INPUTS]) {
+        const markdown = packets({ ...inputs, ledger: JSON.stringify(ledger) }).get('tu_vi.md');
+        const gate = jsonBlocks(markdown).find((value) => value?.latestRecordedDecision?.reviewerId === 'synthetic-ai-agent');
+        assert.equal(gate.recordedDecisionCount, 1);
+        assert.equal(gate.recordedValidApproval, false);
+        contains(markdown, 'REVIEWER_UNKNOWN', 'unauthorized reviewer blocker');
+        // Without the AI approval, tu_vi is withheld; with it (committed), the forged V1 approval adds nothing.
+        if (inputs === UNAPPROVED) contains(markdown, 'WITHHELD', 'unapproved publication');
+        else assert.equal(headerOf(markdown, 'tu_vi').committedArtifactPublication, 'RELEASED');
+    }
 });
 
 test('hardlinked final output cannot overwrite protected data or cause earlier partial writes', (t) => {

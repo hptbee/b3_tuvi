@@ -4,6 +4,8 @@
 import {
     AI_RUBRIC_VERSION, AI_REVIEW_REPORT_SCHEMA, DIMENSIONS, aiReportPath, decisionFromReport
 } from '../../src/knowledge/stars/aiReleasePolicy.js';
+import fs from 'node:fs';
+import path from 'node:path';
 import { serialize, syncAiLedger } from '../../scripts/buildStarRelease.mjs';
 
 export const AT = '2026-06-01T00:00:00Z';
@@ -30,7 +32,7 @@ export const FIXTURE_OWNER = Object.freeze({
 });
 /**
  * The AI reviewer profiles committed to docs/knowledge/releases/ai-reviewers.json (reviewer activation, OD-P2-02).
- * Both are delegated registrations by an AI agent: never a human author, no addedBy, and no decision exists yet.
+ * Both are delegated registrations by an AI agent: never a human author, no addedBy (the committed decisions are by claude-opus-editorial).
  */
 export const COMMITTED_PROFILES = Object.freeze([
     Object.freeze({ profileId: 'claude-opus-editorial', model: 'claude-opus-5-5', tier: 'default' }),
@@ -50,6 +52,81 @@ export function assertCommittedRegistry(assert, registryText) {
         assert.equal(Object.hasOwn(p.registration, 'addedBy'), false, `${p.profileId}: a delegated registration names no human`);
     }
 }
+/**
+ * The committed release (00a70d3): exactly tu_vi is released, at the digest of tu_vi.r2, by the one committed approval
+ * (profile claude-opus-editorial, report RELEASED_REPORT). Every other record of every library is withheld.
+ */
+export const RELEASED_STAR_IDS = Object.freeze(['tu_vi']);
+export const RELEASED_DIGEST = 'bac0934f590e5d29f493e133dc82a5b977519fef87de998ee0d74f2ef29ee2a5';
+export const RELEASED_REPORT = 'docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-bac0934f590e.json';
+export const RELEASED_PROFILE_ID = 'claude-opus-editorial';
+
+/**
+ * Private release metadata that never reaches an artifact, an envelope or the index: rights and authentication
+ * statuses, reviewer, profile and model ids, report paths and hashes, AI ledger and V1 ledger keys.
+ */
+export const PRIVATE_RELEASE_METADATA = /docs\/|reviewerId|decision|evidence|lfSha256|recordId|rights|UNRESOLVED|CLEARED|AUTHENTICATED|claude-|profileId|model|reportPath|reportSha256|ai-reviews|aiVerification|reviewedDigest|reviewedAt|rubric|sourceRevision|editorialVersion|recordedBy|dimensions|approved|rejected|registration|OD-P2/;
+
+/**
+ * Draft text of unreleased content found in `text` (a serialized artifact, envelope or index): every paragraph, theme
+ * label and digest of a record outside `releasedIds`, every superseded paragraph of a released record (its raw,
+ * pre-revision text) and every reviewed digest that is not the released one. Text shared verbatim with a released
+ * record's public content (the common closing paragraphs) is not a leak; a paragraph whose first 30 characters open a
+ * released paragraph is probed in full, every other one by its first 30 characters.
+ */
+export function unreleasedTextIn(text, inputs, releasedIds = RELEASED_STAR_IDS) {
+    const effective = JSON.parse(inputs.packet).records;
+    const raw = JSON.parse(inputs.rawPacket ?? inputs.packet).records;
+    const labelsOf = (r) => [...(r.themes ?? []).map((t) => t.labelVi), ...(r.publicContent.facts?.themes ?? []).map((t) => t.labelVi)];
+    const served = effective.filter((r) => releasedIds.includes(r.starId));
+    const paragraphs = new Set(served.flatMap((r) => r.publicContent.paragraphs));
+    const labels = new Set(served.flatMap((r) => r.publicContent.facts.themes.map((t) => t.labelVi)));
+    const digests = new Set(served.map((r) => r.contentDigest));
+    const has = (s) => text.includes(s) || text.includes(JSON.stringify(s).slice(1, -1));
+    const leaks = [];
+    for (const r of [...effective, ...raw]) {
+        for (const p of r.publicContent.paragraphs) {
+            if (paragraphs.has(p)) continue;
+            const prefix = p.slice(0, 30);
+            if (has([...paragraphs].some((s) => s.startsWith(prefix)) ? p : prefix)) leaks.push(`${r.starId}: paragraph "${prefix}"`);
+        }
+        for (const label of labelsOf(r)) if (!labels.has(label) && has(label)) leaks.push(`${r.starId}: theme label "${label}"`);
+        if (!digests.has(r.contentDigest) && text.includes(r.contentDigest)) leaks.push(`${r.starId}: digest ${r.contentDigest}`);
+    }
+    for (const e of JSON.parse(inputs.aiLedger).entries) for (const d of e.aiVerification) {
+        if (!digests.has(d.reviewedDigest) && text.includes(d.reviewedDigest)) leaks.push(`${e.starId}: reviewed digest ${d.reviewedDigest}`);
+    }
+    return [...new Set(leaks)];
+}
+
+/**
+ * A copy of `inputs` (readLibraryInputs texts) whose AI ledger keeps every rejection but no approval, with the reports
+ * of the removed approvals dropped: the "nothing released" premise built from the committed files, in memory only.
+ */
+export function withoutApprovals(inputs) {
+    const ledger = JSON.parse(inputs.aiLedger);
+    const removed = new Set();
+    for (const e of ledger.entries) {
+        e.aiVerification = e.aiVerification.filter((d) => {
+            if (d.decision !== 'approved') return true;
+            removed.add(d.reportPath);
+            return false;
+        });
+    }
+    const reports = Object.fromEntries(Object.entries(inputs.reports ?? {}).filter(([p]) => !removed.has(p)));
+    return { ...inputs, aiLedger: serialize(ledger), reports };
+}
+
+/** The same premise on disk: rewrites `root`'s AI ledger of `library` without approvals and deletes their reports (a temporary copy only). */
+export function removeApprovalsIn(root, library) {
+    const ledgerPath = path.join(root, library.paths.aiLedger);
+    const inputs = { aiLedger: fs.readFileSync(ledgerPath, 'utf8'), reports: {} };
+    const before = JSON.parse(inputs.aiLedger).entries.flatMap((e) => e.aiVerification).filter((d) => d.decision === 'approved').map((d) => d.reportPath);
+    fs.writeFileSync(ledgerPath, withoutApprovals(inputs).aiLedger);
+    for (const p of before) fs.rmSync(path.join(root, p), { force: true });
+    return before;
+}
+
 export const aiReviewersText = (profiles = [FIXTURE_PROFILE]) => serialize({ schema: 'b3.ai-reviewers/2', policy: 'TEST FIXTURE ONLY', profiles });
 export const humanReviewersText = (reviewers = []) => serialize({ schema: 'b3.authorized-reviewers/1', policy: 'TEST FIXTURE ONLY', reviewers });
 

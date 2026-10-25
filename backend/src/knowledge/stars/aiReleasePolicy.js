@@ -578,6 +578,9 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
         // One review per (record, digest): an earlier decision for the same digest or report path makes the latest one
         // ambiguous (the build-side form of the one-report-per-digest rule).
         const latest = decisions.at(-1);
+        // A rejection of an EARLIER digest is history: the content changed since (for example by a per-record
+        // revision), so the current digest has no decision yet. (A stale approval stays AI_DIGEST_MISMATCH below.)
+        if (latest.decision === 'rejected' && latest.reviewedDigest !== contentDigest) return { passed: false, reason: REASONS.AI_NO_DECISION };
         if (decisions.slice(0, -1).some((d) => d.reviewedDigest === latest.reviewedDigest || d.reportPath === latest.reportPath)) {
             return { passed: false, reason: REASONS.AI_DUPLICATE_REVIEW };
         }

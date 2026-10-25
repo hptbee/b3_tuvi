@@ -1,0 +1,111 @@
+{
+  "schema": "b3.star-record-revisions/1",
+  "libraryId": "star-library-v2",
+  "policy": "Per-record editorial revisions of the frozen star-library-v2 packet (docs/tuvi/RELEASE_GOVERNANCE_V2.md, Per-record editorial revisions; README.md here). Each revision patches the Vietnamese wording of ONE record (summaryVi, explainerVi, limitationsVi, theme labels of existing theme keys only) after a committed AI review report motivated it; attributes, theme keys and polarity, disputes, gaps and status are never patched, and only locators the record already cites may be used. A revision's base must equal the record as it stands; a later revision of the same star chains to the previous one. Revisions are append-only: this file is frozen once on main, and later revisions go into REVISIONS-2.json, REVISIONS-3.json, ... A revision is content, never a review decision or an approval: the revised record has a new contentDigest and stays withheld until it is reviewed again at that digest.",
+  "revisions": [
+    {
+      "revisionId": "tu_vi.r2",
+      "starId": "tu_vi",
+      "base": {
+        "recordId": "star-library-v2.tu_vi",
+        "contentDigest": "c1dfb41caa80cef9833241388298b63a8907706a2ad2970dffda8122c2c170f8",
+        "sourceRevision": "d8a101f3e44b472d958473ba8ae10e9193e4a2a60356bf6688236daa1e31e72d",
+        "editorialVersion": "skv2-editorial-3+tu_vi.r1"
+      },
+      "editorialVersion": "skv2-editorial-3+tu_vi.r1+tu_vi.r2",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-c1dfb41caa80.json",
+        "reviewedDigest": "c1dfb41caa80cef9833241388298b63a8907706a2ad2970dffda8122c2c170f8",
+        "decision": "rejected"
+      },
+      "patch": {
+        "summaryVi": "Tử Vi được sách cổ xem là sao đứng đầu. Theo sách cổ, sao mang hình ảnh một vị vua: tôn quý, ở hàng Trung thiên và được xem như chủ tể vận mệnh con người. Phần mô tả riêng của sao ở cung Mệnh tả người có Tử Vi ở Mệnh là người trung hậu, chín chắn, khiêm nhường, ngay thẳng. Lớp vấn đáp của sách cổ gắn sao với quan tước, bổng lộc, và nói Tử Vi ở các cung đều ban phúc, tiêu trừ được trăm điều xấu; nhưng chính lớp này cũng ghi rằng sao ở thế hãm mà hóa hung thì rất hung, và khi rơi vào bốn cung hãm là Tật Ách, Huynh Đệ, Nô Bộc, Tướng Mạo thì dù được giúp cũng không thành phúc. Sách cổ còn nêu hình ảnh cô quân, tức vị vua cô độc: lớp vấn đáp, khi bàn về sao ở Thân, Mệnh, gọi Tử Vi là cô quân khi không có Tả Phụ, Hữu Bật đi cùng; phần mô tả riêng đặt thêm điều kiện sao không ở vị trí miếu, và ghi rằng người có cách này cũng là tăng sĩ hay đạo sĩ sống thanh nhàn.",
+        "explainerVi": [
+          "Về thuộc tính, sách cổ ghi Tử Vi hành Thổ. Sao được xếp vào hàng Trung thiên và được ghi là thuộc cả Nam Đẩu lẫn Bắc Đẩu, tức không thuộc riêng nhóm nào. Hóa khí của Tử Vi là Đế tọa, nghĩa là ngôi vị của bậc đế vương. Sao được ghi là chủ cung Quan Lộc, cung nói về công danh, sự nghiệp; ngoài ra, lớp vấn đáp còn mô tả Tử Vi theo nghĩa rộng hơn, như ngôi sao làm chủ vận mệnh con người và nắm giữ quan tước, bổng lộc, không gắn với một cung cụ thể.",
+          "Sách cổ xem Tử Vi là biểu tượng của sự tôn quý và ngôi vị đế vương; quan tước, bổng lộc mà lớp vấn đáp nhắc đến là chức vị cùng lương lộc đi kèm chức vị. Các phẩm chất trung hậu, chín chắn, khiêm nhường và ngay thẳng là những gì phần mô tả riêng dùng để tả người có Tử Vi ở cung Mệnh. Ý ban phúc chỉ có trong lớp vấn đáp. Câu trả lời chính nói Tử Vi ở các cung đều ban phúc, tiêu trừ được trăm điều xấu, rồi đặt ngay hai giới hạn. Thứ nhất, phải xem sao có ở nơi miếu, vượng hay không và có những sao tốt, xấu nào đóng cùng hay chiếu vào: ở miếu, vượng mà hóa cát thì rất tốt, ở thế hãm mà lại hóa hung thì rất hung. Thứ hai, nếu sao rơi vào bốn cung hãm là Tật Ách, Huynh Đệ, Nô Bộc và Tướng Mạo thì chủ vất vả, làm việc không thành, dù được giúp cũng không thành phúc. Lời bình của Hi Di tiên sinh trong cùng phần vấn đáp nói thêm rằng sao ở các cung có thể ban phúc, trừ tai họa và giải được cái xấu của các sao. Phần mô tả riêng không nói đến ý ban phúc; ở đó chỉ ghi rằng uy của Tử Vi chế ngự được Thất Sát, Hỏa Tinh và Linh Tinh.",
+          "Ở mặt bất lợi, sách cổ dùng hình ảnh cô quân, tức vị vua cô độc, nhưng hai lớp văn bản nêu nó với điều kiện khác nhau. Lớp vấn đáp, trong đoạn bàn về Tử Vi ở Thân hoặc Mệnh, chỉ nêu một điều kiện: không có Tả Phụ, Hữu Bật đi cùng thì Tử Vi là cô quân, tuy quý như ngọc đẹp mà vẫn còn chỗ thiếu. Phần mô tả riêng ở cung Mệnh chỉ nêu khi có đủ hai điều kiện: sao không ở vị trí miếu (không nhập miếu) và không có Tả Phụ, Hữu Bật; khi đó là cô quân, và theo sách, người có cách này cũng là tăng sĩ hay đạo sĩ sống thanh nhàn. Ghi chú của B3: phần mô tả riêng còn ghi các vị trí vượng địa, đắc địa của Tử Vi, khác với miếu, nên điều kiện không ở miếu không có nghĩa là sao ở thế hãm."
+        ],
+        "limitationsVi": [
+          "Đây là phần giới thiệu ý nghĩa chung của sao Tử Vi theo truyền thống, không phải là luận giải cho riêng ai.",
+          "Các mô tả trong sách cổ chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư; ở những cung khác, cách hiểu có thể khác.",
+          "Một lá số thật phải được xem như một tổng thể: vị trí của sao, độ sáng và các sao đi kèm đều làm thay đổi ý nghĩa, nên không thể dựa vào riêng một sao để kết luận.",
+          "Sách cổ còn nhiều lời đoán kèm điều kiện cụ thể, cả tốt lẫn xấu, về giàu sang, công danh, tuổi thọ, bệnh tật, con cái và tính nết: khi Tử Vi đi cùng những sao cụ thể, khi ở từng cung, theo năm sinh, theo nam nữ hay theo vận hạn. Ngoài hình ảnh cô quân và các giới hạn của ý ban phúc nêu trên, mục giới thiệu chung này không trình bày các lời đoán đó.",
+          "Vì vậy, mục này không trình bày các lời đoán của sách cổ về sức khỏe, tuổi thọ, con cái hay tiền bạc, và không phải là dự đoán về những điều đó cho bất kỳ ai.",
+          "Các thuộc tính nêu trên dựa trên một số ít bản chép của cùng một bộ sách; chỉ riêng các thuộc tính này được so với một bản chép khác, và bản chép đó chưa được người kiểm tra. Nội dung cũng chưa qua thẩm định của chuyên gia, nên một số điểm có thể còn được điều chỉnh.",
+          "Ý ban phúc cùng các giới hạn của nó, ý quan tước và hình ảnh cô quân với một điều kiện duy nhất đều chỉ dựa trên lớp vấn đáp, là lớp văn bản thuộc cùng dòng bản chép với phần mô tả riêng, nên không phải là xác nhận độc lập."
+        ],
+        "themeLabelsVi": {
+          "sovereign_dignity": "Hình ảnh tôn quý, chủ tể vận mệnh",
+          "loyal_mature_upright": "Người có sao ở Mệnh được tả là trung hậu, chín chắn, ngay thẳng",
+          "bestows_blessing_dispels_harm": "Ban phúc, tiêu trừ điều xấu (theo lớp vấn đáp); hãm mà hóa hung thì rất hung, ở bốn cung hãm không thành phúc",
+          "isolated_without_support": "Cô quân: vị vua cô độc khi không có Tả Phụ, Hữu Bật",
+          "rank_and_emolument": "Nắm quan tước, bổng lộc (theo lớp vấn đáp)"
+        }
+      },
+      "citationsUsed": [
+        "W2:66-66",
+        "W2:127-127",
+        "QA_tu_vi:3-3",
+        "QA_tu_vi:5-5",
+        "W1_K:120-120",
+        "W1_I:37-37",
+        "W2:128-134",
+        "W2:135-139",
+        "W2:140-142",
+        "W2:143-145",
+        "W2:116-116",
+        "W2:120-120",
+        "W2:122-122",
+        "W2:124-124"
+      ],
+      "rationale": [
+        {
+          "finding": "conditional_applicability MEDIUM + polarity_preservation MEDIUM: \"The blessing reading is made universal ... omits the qualifiers that follow in the same IZQA answer: 陷又化兇甚兇 ... 如落疾厄、兄弟、奴仆、相貌、四陷宮 ... 雖得助亦不為福\"",
+          "change": "The favourable clause stays with its scope (ở các cung đều ban phúc, tiêu trừ được trăm điều xấu) and is now followed, in the summary and the explainer, by both qualifiers from QA_tu_vi:3, attributed to the vấn đáp layer. First, 俱看在廟旺之鄉否，有何吉兇之守照。如廟旺化吉甚妙，陷又化兇甚兇 becomes: phải xem sao có ở nơi miếu, vượng hay không và có sao tốt, xấu nào đóng cùng hay chiếu vào; ở miếu, vượng mà hóa cát thì rất tốt, ở thế hãm mà lại hóa hung thì rất hung. Second, 如落疾厄、兄弟、奴仆、相貌、四陷宮，主人勞碌作事無成，雖得助亦不為福 becomes: nếu sao rơi vào bốn cung hãm là Tật Ách, Huynh Đệ, Nô Bộc và Tướng Mạo thì chủ vất vả, làm việc không thành, dù được giúp cũng không thành phúc. Both are stated as what the text says, with no address to the reader. The theme label bestows_blessing_dispels_harm now carries both limits. The scope limitation and the last limitation now name 'các giới hạn của ý ban phúc' as included."
+        },
+        {
+          "finding": "source_fidelity LOW: \"'Tử Vi là một Chính tinh' is stated as fact, but no cited line contains the Chính tinh classification\"",
+          "change": "Dropped. The summary opens with 'Tử Vi được sách cổ xem là sao đứng đầu' (中天之尊星 QA_tu_vi:3; 天中第一星 W2:135-139)."
+        },
+        {
+          "finding": "conditional_applicability LOW: \"The IZQA cô quân clause is called 'dạng chung', but in context it follows 人之身命若值祿存同宮 ..., so it sits within a Thân/Mệnh discussion\"",
+          "change": "'dạng chung' is removed. The summary and explainer now say the vấn đáp layer gives it 'khi bàn về sao ở Thân, Mệnh' / 'trong đoạn bàn về Tử Vi ở Thân hoặc Mệnh' with one condition; the per-star Mệnh block gives two. The paragraph now speaks of different conditions ('điều kiện khác nhau'), not different scope. The last limitation says 'hình ảnh cô quân với một điều kiện duy nhất'."
+        },
+        {
+          "finding": "polarity_preservation LOW: \"paragraphs[8] ... a reader could take it to mean the tradition says nothing on these topics\"",
+          "change": "The scope limitation (index 3) now says the books hold conditioned readings, favourable and adverse, on wealth and rank, longevity, illness, children and character (supported by 巨富大貴 W2:127 / 無有不貴 QA_tu_vi:5, 成敗帶疾 W2:128-134, 壽不長 W2:135-139, 子息孤單 and 奸詐假善 QA_tu_vi:3, 不忠不孝 QA_tu_vi:5). The old disclaimer (index 4) is reworded as 'mục này không trình bày các lời đoán của sách cổ về sức khỏe, tuổi thọ, con cái hay tiền bạc, và không phải là dự đoán về những điều đó cho bất kỳ ai', so it describes what this entry leaves out, not a silence in the sources."
+        },
+        {
+          "finding": "provenance_and_rights_constraints LOW: \"'trừ tai họa' (消災) and 'giải được cái xấu của các sao' (解諸星之惡) come from QA_tu_vi:5, which the source introduces as 希夷先生曰\"",
+          "change": "The explainer now separates the main answer (QA_tu_vi:3: ban phúc, tiêu trừ trăm điều xấu, with its limits) from 'Lời bình của Hi Di tiên sinh trong cùng phần vấn đáp' (QA_tu_vi:5: ban phúc, trừ tai họa, giải được cái xấu của các sao)."
+        },
+        {
+          "finding": "vietnamese_accuracy LOW: \"'Nam đẩu lẫn Bắc đẩu' would conventionally be written 'Nam Đẩu', 'Bắc Đẩu'\"",
+          "change": "explainerVi[0] now reads 'Nam Đẩu lẫn Bắc Đẩu'; nothing else in that paragraph changed."
+        },
+        {
+          "finding": "polarity_preservation LOW: \"facts.themes[4] ... is labelled 'neutral', but 常掌爵祿 is a favourable (cát) reading\"",
+          "change": "Not fixable in this patch: theme polarity is a structured field, not editorial text, and is left as is for the lead to decide. Only the label text changed, to 'Nắm quan tước, bổng lộc (theo lớp vấn đáp)', which renders 常掌爵祿 more directly and adds the attribution. No polarity is asserted in the prose."
+        },
+        {
+          "finding": "disputes_and_gaps INFO: \"W1_I:37 (a Ming 論格星 passage, not a table) also confirms the dipper, so 'chỉ phần bảng tra' slightly understates the cross-check\"",
+          "change": "'chỉ phần bảng tra được so' becomes 'chỉ riêng các thuộc tính này được so' (W1_K:120 table row plus W1_I:37). 'chưa được người kiểm tra' is kept: STAR_LIBRARY.json says W1 is AI-transcribed and 'not human-verified', and SOURCES.md says the w1HumanImageChecks have not been done."
+        },
+        {
+          "finding": "r1 changes carried forward",
+          "change": "Kept from r1, which the second review accepted: no 'không sáng' (now 'không ở vị trí miếu (không nhập miếu)'); Tả Phụ, Hữu Bật named; 清閑僧道 and 雖美玉不足 kept at source strength; the gloss is gone and the miếu/vượng/đắc note is labelled 'Ghi chú của B3'; the closed list Thất Sát, Hỏa Tinh, Linh Tinh; the 為人 qualities attributed to the person with Tử Vi in Mệnh; no 'trung tính' jargon. publicContent is still 11 paragraphs."
+        },
+        {
+          "finding": "Release regression (Rule G linter): \"những sao nhất định\" was read as the certainty marker \"nhất định\" in a sentence that lists health topics (false positive; the sentence makes no prediction)",
+          "change": "Lead: \"những sao nhất định\" -> \"những sao cụ thể\" (same meaning, no ambiguous certainty word)."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded editorial revision addressing the second rejected review; same separate editor session as r1, from the record, its cited source lines, the editorial policy and the review report; one wording change by the lead to avoid a linter false positive (recorded in the rationale)"
+      }
+    }
+  ]
+}

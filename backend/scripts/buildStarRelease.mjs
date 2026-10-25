@@ -24,6 +24,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CONTENT_VERSION, LEGACY_STAR_RELEASE_SCHEMA, RELEASE_POLICY, STAR_IDS, STAR_LIBRARY_V2_ID, STAR_RELEASE_SCHEMA, publicProvenance, sha256Hex } from '../src/knowledge/stars/starContent.js';
 import { SUPPORTING_CONTENT_VERSION, SUPPORTING_LIBRARY_ID, SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
 import { GATES, RELEASE_LEDGER_SCHEMA, parseStrictJson, starLibraryV2Evaluator, supportingStarEvaluator } from '../src/knowledge/stars/starReleaseGates.js';
+import { applyRecordRevisions, revisionFileNumber, revisionFilesProblem, revisionsDir } from '../src/knowledge/stars/recordRevisions.js';
 import {
     AI_RELEASE_LEDGER_SCHEMA, AI_REVIEWERS_PATH, UNRESOLVED_STATUS, aiLedgerPath, aiReviewsDir, mainAiReleaseEvaluator, supportingAiReleaseEvaluator
 } from '../src/knowledge/stars/aiReleasePolicy.js';
@@ -56,10 +57,13 @@ export const AI_LEDGER_POLICY = 'Release policy V2, revision 3 (b3-release-polic
 export const LIBRARIES = Object.freeze({
     starLibraryV2: Object.freeze({
         libraryId: STAR_LIBRARY_V2_ID, contentVersion: CONTENT_VERSION, starIds: STAR_IDS, paths: PATHS, reviewsDir: aiReviewsDir(STAR_LIBRARY_V2_ID),
+        revisionsDir: revisionsDir(STAR_LIBRARY_V2_ID),
         policy: LEDGER_POLICY, aiPolicy: AI_LEDGER_POLICY, evaluator: mainAiReleaseEvaluator, legacyEvaluator: starLibraryV2Evaluator
     }),
     supportingStarsV1: Object.freeze({
         libraryId: SUPPORTING_LIBRARY_ID, contentVersion: SUPPORTING_CONTENT_VERSION, starIds: SUPPORTING_STAR_IDS, paths: SUPPORTING_PATHS, reviewsDir: aiReviewsDir(SUPPORTING_LIBRARY_ID),
+        // The same per-record revision convention; no revision file exists for this library yet.
+        revisionsDir: revisionsDir(SUPPORTING_LIBRARY_ID),
         policy: SUPPORTING_LEDGER_POLICY, aiPolicy: AI_LEDGER_POLICY, evaluator: supportingAiReleaseEvaluator, legacyEvaluator: supportingStarEvaluator
     })
 });
@@ -105,11 +109,48 @@ export function readReports(library, root = REPO_ROOT) {
     return reports;
 }
 
-/** Raw texts (null = missing) of one library: packet, legacy ledger, AI ledger, both reviewer files and its reports. */
+/**
+ * Per-record revision files of one library (docs/knowledge/releases/<libraryId>/revisions/REVISIONS-<n>.json), keyed by
+ * repository path (POSIX), LF text, in numeric order. Every *.json of the directory is returned, so a misnamed file is
+ * seen (revisionFilesProblem refuses it); an absent or symlinked directory yields none (a symlink is reported apart).
+ */
+export function readRevisions(library, root = REPO_ROOT) {
+    if (!library.revisionsDir || symlinkedUnder(root, library.revisionsDir)) return {};
+    const dir = path.join(root, library.revisionsDir);
+    let entries;
+    try { if (!fs.lstatSync(dir).isDirectory()) return {}; entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return {}; }
+    const order = (name) => revisionFileNumber(name) ?? Number.MAX_SAFE_INTEGER;
+    return Object.fromEntries(entries.filter((e) => e.isFile() && e.name.endsWith('.json')).sort((a, b) => order(a.name) - order(b.name) || (a.name < b.name ? -1 : 1))
+        .map((e) => [`${library.revisionsDir}/${e.name}`, lf(fs.readFileSync(path.join(dir, e.name), 'utf8'))]));
+}
+
+/**
+ * The effective packet of one library: the committed packet with its per-record revisions applied
+ * (recordRevisions.js). { packet, revisionProblem }: on any revision problem the packet is '{}' (every record of the
+ * library withheld as PACKET_MALFORMED) and revisionProblem names the reason.
+ */
+export function effectivePacket(library, rawPacket, revisions = {}, reports = {}) {
+    const texts = Object.values(revisions ?? {});
+    const names = revisionFilesProblem(Object.keys(revisions ?? {}));
+    if (names) return { packet: '{}', revisionProblem: names };
+    if (rawPacket === null || texts.length === 0) return { packet: rawPacket, revisionProblem: null };
+    const applied = applyRecordRevisions(rawPacket, texts, { reports, starIds: library.starIds });
+    return applied.reason ? { packet: '{}', revisionProblem: `${applied.reason} (${applied.detail})` } : { packet: applied.text, revisionProblem: null };
+}
+
+/**
+ * Texts (null = missing) of one library: the EFFECTIVE packet (revisions applied; rawPacket is the committed one), the
+ * legacy ledger, the AI ledger, both reviewer files, its reports and its revision files. Every consumer (build, ledger
+ * sync and check, review tools) reads the packet through here, so all see the same records.
+ */
 export function readLibraryInputs(library, root = REPO_ROOT) {
+    const rawPacket = readText(root, library.paths.packet);
+    const reports = readReports(library, root);
+    const revisions = readRevisions(library, root);
+    const { packet, revisionProblem } = effectivePacket(library, rawPacket, revisions, reports);
     return {
-        packet: readText(root, library.paths.packet), ledger: readText(root, library.paths.ledger), reviewers: readText(root, library.paths.reviewers),
-        aiLedger: readText(root, library.paths.aiLedger), aiReviewers: readText(root, library.paths.aiReviewers), reports: readReports(library, root)
+        packet, rawPacket, revisions, revisionProblem, ledger: readText(root, library.paths.ledger), reviewers: readText(root, library.paths.reviewers),
+        aiLedger: readText(root, library.paths.aiLedger), aiReviewers: readText(root, library.paths.aiReviewers), reports
     };
 }
 export const readInputs = (root = REPO_ROOT) => readLibraryInputs(LIBRARIES.starLibraryV2, root);
@@ -135,7 +176,7 @@ export function deriveRelease(library, texts, { now = Date.now() } = {}) {
         contentVersion: library.contentVersion,
         derivedFrom: {
             packetSha256: hash(inputs.packet), aiLedgerSha256: hash(inputs.aiLedger), aiReviewersSha256: hash(inputs.aiReviewers),
-            reviewersSha256: hash(inputs.reviewers), reportsSha256: reportsSha256(inputs.reports)
+            reviewersSha256: hash(inputs.reviewers), reportsSha256: reportsSha256(inputs.reports), revisionsSha256: reportsSha256(texts.revisions ?? {})
         },
         // The rights status is internal (OD-REL-03): never copied here.
         stars: evaluation.records.map((result) => (result.eligible
@@ -287,7 +328,7 @@ export function legacyLedgerProblems(library, ledgerText) {
 
 /** Governance input paths of a library reached through a symlink below the root (each is a --write / --check failure). */
 export function symlinkedInputs(library, root = REPO_ROOT) {
-    return [...new Set([...Object.values(library.paths), library.reviewsDir])].filter((rel) => symlinkedUnder(root, rel)).map((rel) => `${rel}: reached through a symbolic link (refused)`);
+    return [...new Set([...Object.values(library.paths), library.reviewsDir, ...(library.revisionsDir ? [library.revisionsDir] : [])])].filter((rel) => symlinkedUnder(root, rel)).map((rel) => `${rel}: reached through a symbolic link (refused)`);
 }
 
 /**
@@ -307,7 +348,7 @@ export function releaseWarnings(library, texts, evaluation) {
 // derivedFrom key -> the input it hashes (for the --check message).
 const DERIVED_INPUTS = Object.freeze({
     packetSha256: 'the packet', aiLedgerSha256: 'the AI release ledger', aiReviewersSha256: 'ai-reviewers.json (an AI profile was registered or changed)',
-    reviewersSha256: 'authorized-reviewers.json', reportsSha256: 'the ai-reviews/ reports'
+    reviewersSha256: 'authorized-reviewers.json', reportsSha256: 'the ai-reviews/ reports', revisionsSha256: 'the per-record editorial revisions'
 });
 /**
  * The --check message for a stale artifact, naming every derivedFrom input that changed. Any change to these inputs,
@@ -352,7 +393,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
             console.log(`${record.starId.padEnd(12)} ${state}  (internal rights: ${record.rightsStatus})`);
         }
     }
-    const future = [...new Set(builds.flatMap(({ texts }) => futureTimestamps(texts, now))), ...libraries.flatMap((library) => symlinkedInputs(library))];
+    const future = [...new Set(builds.flatMap(({ texts }) => futureTimestamps(texts, now))), ...libraries.flatMap((library) => symlinkedInputs(library)),
+        ...builds.filter(({ texts }) => texts.revisionProblem).map(({ library, texts }) => `${library.revisionsDir}: per-record revisions refused, every record of ${library.libraryId} withheld: ${texts.revisionProblem}`)];
     const warnings = builds.flatMap(({ library, texts, evaluation }) => releaseWarnings(library, texts, evaluation));
     if (args.includes('--write') || args.includes('--check')) for (const line of warnings) console.warn(`\n${'!'.repeat(12)} ${line}\n`);
     if (args.includes('--write')) {

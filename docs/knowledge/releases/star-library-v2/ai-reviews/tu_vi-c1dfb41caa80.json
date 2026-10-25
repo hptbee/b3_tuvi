@@ -1,0 +1,159 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "star-library-v2",
+  "starId": "tu_vi",
+  "reviewedDigest": "c1dfb41caa80cef9833241388298b63a8907706a2ad2970dffda8122c2c170f8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-10-24T18:20:25Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributes check out against the cited lines: 'hành Thổ' (屬土), 'Trung thiên ... cả Nam đẩu lẫn Bắc đẩu' (中天星南北鬥), 'Hóa khí ... Đế tọa' (化帝座) and 'chủ cung Quan Lộc' (為官祿主) all match W2:66, W2:127 and W1_K:120, and W1_I:37 confirms the dipper. The non-palace sense 'chủ tể vận mệnh ... quan tước, bổng lộc' matches 人生主宰 and 常掌爵祿.",
+          "locator": "paragraphs[1]; W2:66-66; W1_K:120-120; QA_tu_vi:3-3"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Mệnh character traits 'trung hậu, chín chắn, khiêm nhường, ngay thẳng' render 忠厚老成，謙恭耿直 faithfully. 'uy của Tử Vi chế ngự được Thất Sát, Hỏa Tinh và Linh Tinh' matches 其威製七殺降火鈴. The content correctly says that W2 L127 has no blessing wording, consistent with source correction SKV2-A-01.",
+          "locator": "paragraphs[0], paragraphs[2]; W2:127-127"
+        },
+        {
+          "severity": "LOW",
+          "text": "The opening 'Tử Vi là một Chính tinh' is stated as fact, but no cited line contains the Chính tinh (主星) classification. It is standard taxonomy and harmless, but it is unsourced in this bundle. 'sao đứng đầu' is supported by 中天之尊星 (QA_tu_vi:3) and 天中第一星 (W2:136).",
+          "locator": "paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Nothing is copied at length. The public text has no Han runs and is paraphrase throughout.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The blessing reading is made universal: 'Tử Vi ở các cung đều ban phúc, tiêu trừ được trăm điều xấu' (paragraphs[0]), 'ở các cung đều ban phúc, trừ tai họa ...' (paragraphs[2]) and the theme label 'Ban phúc, tiêu trừ điều xấu ở các cung'. The same IZQA answer limits 諸宮降福能消百惡 straight away. First it adds a brightness condition: 俱看在廟旺之鄉否 ... 如廟旺化吉甚妙，陷又化兇甚兇 (in miếu/vượng with cát transformation it is very good; hãm with hung transformation, very bad). Then it names palaces where the blessing fails: 如落疾厄、兄弟、奴仆、相貌、四陷宮，主人勞碌作事無成，雖得助亦不為福 (in Tật Ách, Huynh Đệ, Nô Bộc and Tướng Mạo it brings toil and no success, and even with help is no blessing). Saying 'đều' (in every palace) with no qualifier generalises beyond the conditions the source itself attaches. The generic limitations (paragraphs[6], paragraphs[7]) do not tell the reader that the source excludes these specific palaces.",
+          "locator": "paragraphs[0], paragraphs[2], facts.themes[2]; QA_tu_vi:3-3"
+        },
+        {
+          "severity": "INFO",
+          "text": "The cô quân conditions are kept exactly and kept apart. The IZQA form needs one condition (無輔弼同行則為孤君). The W2 Mệnh form needs two, 'không nhập miếu' and no Tả Phụ, Hữu Bật (不入廟無左右為孤君). Each is attributed to its own text layer, as source correction SKV2-A-02 asks.",
+          "locator": "paragraphs[0], paragraphs[3]; W2:127-127; QA_tu_vi:3-3"
+        },
+        {
+          "severity": "INFO",
+          "text": "The B3 note says W2 lists vượng địa and đắc địa positions apart from miếu, so 'không ở miếu' does not mean hãm. W2:131-133 (旺地, 得地) against 129 and 134 (入廟) bears this out. The note is labelled 'Ghi chú của B3'. It reads 不入廟 literally; some readings take 廟 as shorthand for 廟旺, but the note makes no claim that depends on that question.",
+          "locator": "paragraphs[3]; W2:128-134"
+        },
+        {
+          "severity": "LOW",
+          "text": "The IZQA cô quân clause is called 'dạng chung', but in context it follows 人之身命若值祿存同宮 ..., so it sits within a Thân/Mệnh discussion. paragraphs[5] partly covers this ('chủ yếu nói về sao khi ở cung Mệnh hoặc cung có Thân cư').",
+          "locator": "paragraphs[3]; QA_tu_vi:3-3"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The text keeps the favourable universal 'ở các cung đều ban phúc' and drops the unfavourable qualifiers in the same IZQA answer: 陷又化兇甚兇 (very inauspicious when hãm and transformed hung) and 雖得助亦不為福 / 勞碌作事無成 in the four named palaces. This is the pattern Rule E forbids: an unfavourable clause removed while the favourable clause it qualifies is kept, which tilts the blessing theme towards cát beyond what the source says.",
+          "locator": "paragraphs[0], paragraphs[2], facts.themes[2]; QA_tu_vi:3-3"
+        },
+        {
+          "severity": "INFO",
+          "text": "The cô quân adverse reading is kept at the source's strength. 'tuy quý như ngọc đẹp mà vẫn còn chỗ thiếu' renders 雖美玉不足, and 'cũng là tăng sĩ hay đạo sĩ sống thanh nhàn' renders 亦清閑僧道. The 'cautionary' polarity of facts.themes[3] fits.",
+          "locator": "paragraphs[3]; facts.themes[3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Leaving out conditional readings is symmetric and disclosed. On the favourable side it drops 食祿千鍾巨富大貴 and 無有不貴. On the unfavourable side it drops 奸詐假善，平生惡積, 為臣不忠，為子不孝, 子息孤單, 二殺逢之壽不長 and 成敗帶疾. paragraphs[7] says such readings exist 'cả tốt lẫn xấu'. paragraphs[8] ('không đưa ra dự đoán về sức khỏe, tính mạng, chuyện sinh con ...') reads as a Rule G disclaimer, but a reader could take it to mean the tradition says nothing on these topics. Naming the excluded kin, longevity, health and moral readings would match OD-INTERP-02 better.",
+          "locator": "paragraphs[7], paragraphs[8]; W2:127-127; W2:129; W2:137; QA_tu_vi:3-3; QA_tu_vi:5-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "facts.themes[4] 'Gắn với quan tước và bổng lộc' is labelled 'neutral', but 常掌爵祿 is a favourable (cát) reading in the source. This is a minor polarity under-statement in the structured fact.",
+          "locator": "facts.themes[4]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The classical terms are kept and correct: Đế tọa, cô quân, Trung thiên, Hóa khí, Tả Phụ, Hữu Bật, nhập miếu, vượng địa, đắc địa, chủ tể. The glosses ('vị vua cô độc', 'ngôi vị của bậc đế vương', 'chức vị cùng lương lộc đi kèm chức vị') are accurate and natural, and the tone is neutral and attributive.",
+          "locator": "paragraphs[0]-paragraphs[3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Capitalisation is inconsistent with the other proper names: 'Nam đẩu lẫn Bắc đẩu' would conventionally be written 'Nam Đẩu', 'Bắc Đẩu'.",
+          "locator": "paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The bundle records no disputes. The two text layers' different scope for cô quân, and the blessing being absent from W2 L127, are both shown neutrally ('hai lớp văn bản nêu nó với phạm vi khác nhau'; 'Phần mô tả riêng nói hẹp hơn').",
+          "locator": "paragraphs[2], paragraphs[3]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The gaps are disclosed. paragraphs[9] says only the lookup table was compared with another copy, that copy has not been checked by a person, and there has been no expert review. paragraphs[10] says the IZQA layer belongs to the same transcription family and so is not independent confirmation. Together these reflect the recorded gap (the Ming per-star prose is not transcribed) and the QING_IZTRO independence.",
+          "locator": "paragraphs[9], paragraphs[10]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Two small precision notes. W1_I:37 (a Ming 論格星 passage, not a table) also confirms the dipper, so 'chỉ phần bảng tra' slightly understates the cross-check. The W1-K citation's independence caveat refers to human image checks under confidencePolicy, which this bundle does not include, so the wording 'chưa được người kiểm tra' cannot be fully verified here.",
+          "locator": "paragraphs[9]; W1_I:37-37; W1_K:120-120"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain personal prediction, diagnosis or scientific claim is made. Readings are attributed ('Theo sách cổ', 'theo sách', 'lớp vấn đáp', 'phần mô tả riêng'), and paragraphs[4] and paragraphs[8] state that this is a general traditional description, not a personal reading.",
+          "locator": "paragraphs[4], paragraphs[8]"
+        },
+        {
+          "severity": "INFO",
+          "text": "B3 glosses ('cung nói về công danh, sự nghiệp', 'tức không thuộc riêng nhóm nào') are explanatory and do not add claims. The one B3 editorial note is labelled 'Ghi chú của B3' and supported by W2:128-134.",
+          "locator": "paragraphs[1], paragraphs[3]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'trừ tai họa' (消災) and 'giải được cái xấu của các sao' (解諸星之惡) come from QA_tu_vi:5, which the source introduces as 希夷先生曰. The content calls this whole block 'lớp vấn đáp'. It is within the same Q&A excerpt, but the attribution to the Hi Di commentary is not drawn out.",
+          "locator": "paragraphs[2]; QA_tu_vi:5-5"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution to 'sách cổ', the per-star Mệnh description (W2 卷二 命宮) and the Q&A layer is consistent and correct. No authentication or rights status is claimed, and paragraphs[9] carries the plain unverified-source disclosure. Source authentication and rights stay UNRESOLVED and are not decided by this review.",
+          "locator": "paragraphs[9]"
+        }
+      ]
+    }
+  },
+  "summary": "Every paragraph and structured fact of the tu_vi r1 public content (digest c1dfb41caa80) was checked against the cited lines W2:66, W2:127, W2:116-145, W2:57, QA_tu_vi:3 and 5, W1_K:120 and W1_I:37, under INTERPRETATION_EDITORIAL_POLICY and rubric b3-ai-editorial-rubric/1. The attributes (Thổ, Trung thiên and Nam/Bắc Đẩu, Hóa khí Đế tọa, chủ Quan Lộc), the Mệnh character description, the narrower W2 sense of subduing Thất Sát, Hỏa and Linh, the two differently conditioned cô quân readings, and the labelled B3 note on miếu versus vượng and đắc are faithful, correctly conditioned and properly attributed, and the limitations disclose the source-family and verification gaps. The record is rejected on one substantive issue, which fails conditional_applicability and polarity_preservation (MEDIUM in each). The text presents the Q&A blessing as universal ('ở các cung đều ban phúc, tiêu trừ được trăm điều xấu', and the theme label 'Ban phúc, tiêu trừ điều xấu ở các cung'). It omits the qualifiers that follow in the same IZQA answer: a brightness condition (陷又化兇甚兇) and four named palaces where the star is no blessing (如落疾厄、兄弟、奴仆、相貌、四陷宮 ... 雖得助亦不為福). That drops an unfavourable qualifier while keeping the favourable clause it limits (Rule E) and generalises beyond the source's own conditions. Minor notes cover the unsourced 'Chính tinh' label, the Hi Di attribution of QA_tu_vi:5, the 'neutral' polarity on rank and emolument, and the wording of the topic disclaimer. No escalation criterion was needed to reach this verdict. The omitted qualifier is clear, unambiguous text, so the review did not escalate under 'important missing conditions'. The 不入廟 reading in the B3 note does not change any claim.",
+  "provenanceEvidence": "Claude Code desktop session d174c077-96f6-4c49-91d6-e913803f6f0e: a second independent reviewer subagent started fresh (separate from the first reviewer and from the editor; inputs limited to the review bundle, the cited source files and the policy docs), model claude-opus-5-5, review run 2026-10-24T18:14Z-18:21Z. The Anthropic API request id is not exposed to the session and is therefore not recorded. The lead session filled in this field after the review; nothing else in the report was edited.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
