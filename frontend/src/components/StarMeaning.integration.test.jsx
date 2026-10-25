@@ -33,6 +33,8 @@ beforeEach(() => {
   }));
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+// General star knowledge is an optional reference inside the star inspector, loaded only when opened.
+const openGeneral = (user, panel) => user.click(within(panel).getByRole('button', { name: /Kiến thức chung về sao/ }));
 
 it('opens from a chart star while preserving selected star, formation and independently applied time context', async () => {
   const user = userEvent.setup();
@@ -42,8 +44,10 @@ it('opens from a chart star while preserving selected star, formation and indepe
   const selection = view.container.querySelector('.palace-box.is-selected');
   view.rerender(<TuViChart {...props} timeFocus={{ id: 'dai_han_modern', palaceId: 7, label: 'Đại hạn', detail: 'mẫu' }} />);
   const panel = screen.getByRole('dialog', { name: 'Tử Vi' });
-  expect(await within(panel).findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
   expect(within(panel).getByRole('heading', { name: 'Tử Vi' })).toHaveFocus();
+  expect(fetch).not.toHaveBeenCalled();
+  await openGeneral(user, panel);
+  expect(await within(panel).findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
   expect(view.container.querySelector('.palace-box.is-selected')).toBe(selection);
   expect(selection).toHaveClass('is-formation');
   expect(view.container.querySelector('[data-position="7"]')).toHaveClass('is-time-focused');
@@ -64,11 +68,11 @@ it('uses existing search and consumes Escape in expanded reading before closing 
   const result = screen.getByRole('button', { name: 'Xem sao Tử Vi tại cung MỆNH' });
   await user.click(result);
   const panel = screen.getByRole('dialog', { name: 'Tử Vi' });
-  await user.click(await within(panel).findByRole('button', { name: /Đọc chi tiết/ }));
-  expect(within(panel).getByText(released.content.paragraphs[1])).toBeVisible();
-  fireEvent.keyDown(within(panel).getByRole('button', { name: /Thu gọn ý nghĩa/ }), { key: 'Escape' });
+  await openGeneral(user, panel);
+  expect(await within(panel).findByText(released.content.paragraphs[1])).toBeVisible();
+  fireEvent.keyDown(within(panel).getByRole('button', { name: /Kiến thức chung về sao/ }), { key: 'Escape' });
   expect(screen.getByRole('dialog')).toBeVisible();
-  expect(within(panel).getByRole('button', { name: /Đọc chi tiết/ })).toHaveFocus();
+  expect(within(panel).getByRole('button', { name: /Kiến thức chung về sao/ })).toHaveFocus();
   expect(within(panel).queryByText(released.content.paragraphs[1])).toBeNull();
   await user.keyboard('{Escape}');
   expect(screen.queryByRole('dialog')).toBeNull();
@@ -83,6 +87,7 @@ it('opens one inspector in continuous reading and removes stale knowledge on ano
   const reading = screen.getByRole('region', { name: 'Đọc cấu trúc lá số' });
   await user.click(within(reading).getByRole('button', { name: 'Tử Vi', exact: true }));
   const panel = screen.getByRole('dialog', { name: 'Tử Vi' });
+  await openGeneral(user, panel);
   expect(await within(panel).findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
   expect(screen.getAllByRole('dialog')).toHaveLength(1);
   await user.selectOptions(screen.getByRole('combobox', { name: 'Cung đang xem' }), '2');
@@ -164,6 +169,7 @@ it('opens knowledge directly from the chart-scoped directory without clearing fo
   await user.click(source);
   const panel = screen.getByRole('dialog', { name: 'Tử Vi' });
   expect(within(panel).getByRole('heading', { name: 'Tử Vi' })).toHaveFocus();
+  await openGeneral(user, panel);
   expect(await within(panel).findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
   expect(view.container.querySelector('[data-position="1"]')).toHaveClass('is-selected', 'is-formation');
   expect(view.container.querySelector('[data-position="7"]')).toHaveClass('is-time-focused');
@@ -188,6 +194,7 @@ it('uses the same direct knowledge action inline and discards it when changing c
   expect(screen.getByRole('region', { name: 'Đọc cấu trúc lá số' })).toBeVisible();
   const panel = screen.getByRole('dialog', { name: 'Tử Vi' });
   expect(within(panel).getByRole('heading', { name: 'Tử Vi' })).toHaveFocus();
+  await openGeneral(user, panel);
   expect(await within(panel).findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
   expect(screen.getAllByRole('dialog')).toHaveLength(1);
   view.rerender(<TuViChart tuviInfo={{ ...info, boxes: { 2: { cungName: 'CUNG MỚI', majorStars: [], goodStars: [], badStars: [] } } }} />);

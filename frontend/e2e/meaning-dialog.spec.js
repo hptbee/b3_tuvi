@@ -16,18 +16,20 @@ async function search(page) {
   await page.getByRole('searchbox', { name: 'Tìm tên sao' }).fill('tu vi');
   return page.getByRole('button', { name: /^Xem sao Tử Vi tại cung/ }).first();
 }
-test('real public directory remains withheld and opens the same inspector at six viewport widths', async ({ page, request }, testInfo) => {
+test('real public directory releases exactly tu_vi and opens the same context-first inspector at six viewport widths', async ({ page, request }, testInfo) => {
   const { apiBaseURL } = testInfo.config.metadata;
   const index = await request.get(`${apiBaseURL}/api/stars/`);
   expect(index.status()).toBe(200);
   const body = await index.json();
   const entries = Array.isArray(body) ? body : body.stars;
   expect(entries).toHaveLength(14);
+  // Committed release state (b3-release-policy/3): exactly tu_vi is public, with the unverified-source disclosure.
   for (const entry of entries) {
     const response = await request.get(`${apiBaseURL}/api/stars/${entry.starId}`);
     const record = await response.json();
-    expect(record.publication.state).toBe('withheld');
-    expect(record.content == null).toBe(true);
+    expect(record.publication.state).toBe(entry.starId === 'tu_vi' ? 'released' : 'withheld');
+    expect(record.content == null).toBe(entry.starId !== 'tu_vi');
+    if (entry.starId === 'tu_vi') expect(record.provenance.sourceAuthentication).toBe('unverified');
   }
   const forbidden = [];
   page.on('request', req => { if (/\/api\/(?:meanings|star-knowledge)/.test(req.url())) forbidden.push(req.url()); });
@@ -41,13 +43,18 @@ test('real public directory remains withheld and opens the same inspector at six
     await page.getByRole('button', { name: 'Danh mục chính tinh', exact: true }).click();
     expect((await page.getByRole('combobox', { name: 'Nhóm sao' }).boundingBox()).height).toBeGreaterThanOrEqual(44);
     await expect(page.locator('.star-explorer-directory-note')).toContainText('14 / 14 chính tinh');
-    const response = page.waitForResponse(res => /\/api\/stars\/tu_vi$/.test(res.url()));
     await source.focus(); await page.keyboard.press('Enter');
-    expect((await response).status()).toBe(200);
     const panel = page.getByRole('dialog', { name: 'Tử Vi', exact: true });
     await expect(panel).toBeVisible();
     await expect(panel.getByRole('heading', { name: 'Tử Vi', exact: true })).toBeFocused();
-    await expect(panel).toContainText('Nội dung ý nghĩa sao này đang được hoàn thiện.');
+    // Context first: no contextual reading is released, so a neutral message; general knowledge only on request.
+    await expect(panel).toContainText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.');
+    await expect(panel.locator('.star-meaning-prose')).toHaveCount(0);
+    const response = page.waitForResponse(res => /\/api\/stars\/tu_vi$/.test(res.url()));
+    await panel.getByRole('button', { name: /Kiến thức chung về sao/ }).click();
+    expect((await response).status()).toBe(200);
+    await expect(panel.locator('.star-meaning-prose')).toBeVisible();
+    await expect(panel).toContainText('bản chép nguồn chưa được đối chiếu với bản khắc gốc');
     await expect(panel.getByRole('heading', { name: 'Sao trong cung' })).toHaveCount(0);
     expect(await panel.getAttribute('aria-modal')).not.toBe('true');
     expect(await page.evaluate(() => document.body.style.overflow)).not.toBe('hidden');
@@ -59,6 +66,8 @@ test('real public directory remains withheld and opens the same inspector at six
     await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
     expect(await panel.evaluate(async node => (await window.axe.run(node)).violations)).toEqual([]);
     await page.screenshot({ path: path.join(artifacts, 'quick-view-' + width + '.png') });
+    await page.keyboard.press('Escape');
+    await expect(panel.locator('.star-meaning-prose')).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(panel).toHaveCount(0); await expect(source).toBeFocused();
     await expect(page.locator('.palace-box.is-selected')).toHaveCount(1);
@@ -123,7 +132,7 @@ test('continuous reading shares the inspector, enlarged text stays usable and th
   await expect(reading.locator('.detail-star-name[aria-pressed="true"]')).toBeFocused();
 });
 
-test('synthetic released detail preserves complete clauses and Escape collapses before dismissing', async ({ page }) => {
+test('synthetic released general knowledge opens on request with complete clauses and Escape collapses before dismissing', async ({ page }) => {
   const paragraphs = ['SYNTHETIC: Một đoạn thử nghiệm ngắn, có điều kiện cuối câu.', 'SYNTHETIC: Điều kiện và giới hạn phải còn nguyên.'];
   await page.route('**/api/stars/tu_vi', route => route.fulfill({ json: {
     schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi', scope: 'general',
@@ -132,14 +141,15 @@ test('synthetic released detail preserves complete clauses and Escape collapses 
   await page.goto(chartUrl);
   await (await search(page)).click();
   const panel = page.getByRole('dialog');
-  await expect(panel.getByText(paragraphs[0], { exact: true })).toBeVisible();
-  await expect(panel.getByText(paragraphs[1], { exact: true })).toHaveCount(0);
-  await panel.getByRole('button', { name: 'Đọc chi tiết' }).click();
-  await expect(panel.getByText(paragraphs[1], { exact: true })).toBeVisible();
+  // General knowledge is an optional reference: hidden until requested.
+  await expect(panel.getByText(paragraphs[0], { exact: true })).toHaveCount(0);
+  await panel.getByRole('button', { name: /Kiến thức chung về sao/ }).click();
+  for (const paragraph of paragraphs) await expect(panel.getByText(paragraph, { exact: true })).toBeVisible();
   await page.screenshot({ path: path.join(artifacts, 'synthetic-released-detail.png') });
   await page.keyboard.press('Escape');
   await expect(panel).toBeVisible();
-  await expect(panel.getByRole('button', { name: 'Đọc chi tiết' })).toBeFocused();
+  await expect(panel.getByRole('button', { name: /Kiến thức chung về sao/ })).toBeFocused();
+  await expect(panel.getByText(paragraphs[0], { exact: true })).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(panel).toHaveCount(0);
 });
@@ -156,6 +166,7 @@ test('temporary error retries through the same public client', async ({ page }) 
   await page.goto(chartUrl);
   await (await search(page)).click();
   const panel = page.getByRole('dialog');
+  await panel.getByRole('button', { name: /Kiến thức chung về sao/ }).click();
   await expect(panel.getByRole('button', { name: 'Thử lại' })).toBeVisible();
   await page.screenshot({ path: path.join(artifacts, 'temporary-error.png') });
   await panel.getByRole('button', { name: 'Thử lại' }).click();
@@ -187,6 +198,7 @@ test('direct chart selection retains chart context while a stale request is canc
   await page.goto(chartUrl);
   await (await search(page)).click();
   const panel = page.getByRole('dialog');
+  await panel.getByRole('button', { name: /Kiến thức chung về sao/ }).click();
   await expect(panel).toContainText('Đang tải ý nghĩa sao…');
   await page.screenshot({ path: path.join(artifacts, 'loading.png') });
   await panel.getByRole('button', { name: 'Đóng thông tin' }).click();
@@ -209,6 +221,7 @@ test('direct chart selection retains chart context while a stale request is canc
   await page.getByRole('searchbox', { name: 'Tìm tên sao' }).fill('thien phu');
   await page.getByRole('button', { name: /^Xem sao Thiên Phủ tại cung/ }).first().click();
   await expect(panel).toHaveAccessibleName('Thiên Phủ');
+  await panel.getByRole('button', { name: /Kiến thức chung về sao/ }).click();
   finish();
   await expect(panel).toContainText('Nội dung ý nghĩa sao này đang được hoàn thiện.');
   await expect(page.locator('body')).not.toContainText('SYNTHETIC_STALE_PROSE');

@@ -166,9 +166,12 @@ it('opens supporting knowledge directly with Escape and focus order preserved', 
   const selection = view.container.querySelector('.palace-box.is-selected');
   const panel = screen.getByRole('dialog', { name: 'Kình Dương' });
   expect(panel.querySelector('h2')).toHaveFocus();
+  expect(fetch).not.toHaveBeenCalled();
+  await user.click(within(panel).getByRole('button', { name: /Kiến thức chung về sao/ }));
   expect(await within(panel).findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
   expect(screen.getAllByRole('dialog')).toHaveLength(1);
   expect(view.container.querySelector('.palace-box.is-selected')).toBe(selection);
+  panel.querySelector('h2').focus();
   fireEvent.keyDown(panel.querySelector('h2'), { key: 'Escape' });
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(chartStar).toHaveFocus();
@@ -180,6 +183,7 @@ it('does not name-match an alias-like chart label into another star and sends no
   vi.stubGlobal('fetch', vi.fn());
   const view = render(<TuViChart tuviInfo={{ menh: 1, boxes }} normalizedChart={normalizedChart} />);
   await user.click(view.container.querySelectorAll('[data-position="1"] .minor-star')[1]);
+  expect(within(screen.getByRole('dialog', { name: 'Hóa Tinh' })).queryByRole('button', { name: /Kiến thức chung về sao/ })).not.toBeInTheDocument();
   expect(screen.getByRole('dialog', { name: 'Hóa Tinh' })).toHaveTextContent('Sao này chưa có trong thư viện ý nghĩa.');
   expect(fetch).not.toHaveBeenCalled();
 });
@@ -190,6 +194,7 @@ it('keeps main stars on the main route in the same chart', async () => {
     scope: 'general', publication: { state: 'withheld', audience: 'public' } })));
   const view = render(<TuViChart tuviInfo={{ menh: 1, boxes }} normalizedChart={normalizedChart} />);
   await user.click(view.container.querySelector('[data-position="1"] .major-star'));
+  await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: /Kiến thức chung về sao/ }));
   expect(await screen.findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
   expect(fetch.mock.calls.map(call => call[0])).toEqual([expect.stringMatching(/\/api\/stars\/tu_vi$/)]);
 });

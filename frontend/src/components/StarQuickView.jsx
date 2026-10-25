@@ -2,9 +2,13 @@ import { useId, useRef, useState } from 'react';
 import useStarKnowledge from '../tuvi/useStarKnowledge';
 import { CATEGORY_LABELS, palaceTitle } from '../tuvi/chartModel';
 import { formationMatchesSelection } from '../tuvi/formationModel';
+import { contextualForStar } from '../tuvi/contextualInterpretations';
+import { contextualStatus } from '../tuvi/useContextualInterpretations';
+import { mapStarKnowledgeIdentity } from '../tuvi/starKnowledge';
 import { ReleasedStarKnowledge } from './StarMeaningPanel';
 import { starKnowledgePresentation } from './starKnowledgePresentation';
 import PublicProvenanceNote from './PublicProvenanceNote';
+import ContextualReadings from './ContextualReadings';
 import './StarQuickView.css';
 
 const MESSAGES = Object.freeze({
@@ -18,27 +22,33 @@ const MESSAGES = Object.freeze({
   network_failure: 'Chưa kết nối được máy chủ. Bạn có thể thử lại.'
 });
 const RETRYABLE = ['server_error', 'rate_limited', 'network_failure'];
-// A long paragraph may carry qualifications at its end. Do not crop it into an
-// apparently unconditional summary: offer the whole authorized reading instead.
-const PREVIEW_LIMIT = 420;
+// The chart-scoped contextual resource: loading and failure are never presented as "nothing exists".
+const CONTEXT_MESSAGES = Object.freeze({
+  loading: 'Đang tải diễn giải theo sách cổ…',
+  error: 'Chưa tải được diễn giải theo sách cổ cho lá số này.',
+  ready: 'Chưa có diễn giải theo sách cổ cho sao này tại cung này.'
+});
 
-/** Immediate public knowledge for the selected chart instance. Selection/focus belongs to ChartInspector. */
-export default function StarQuickView({ star, palace, client, formations = [], onHighlightFormation, highlightedFormationId = null }) {
+/**
+ * The selected chart instance: the star and its palace, the chart's own properties, then what the released
+ * contextual knowledge says about this star in this palace. General star knowledge is an optional reference,
+ * loaded only on request. Selection/focus belongs to ChartInspector.
+ */
+export default function StarQuickView({ star, palace, client, formations = [], onHighlightFormation, highlightedFormationId = null, contextualByPalace = {} }) {
   const id = useId();
   const toggle = useRef(null);
   const heading = useRef(null);
-  const { knowledge, retry } = useStarKnowledge(star, Boolean(star && palace), client);
   const [disclosure, setDisclosure] = useState(() => ({ starKey: star?.key, palaceId: palace?.id, open: false }));
   const sameSelection = disclosure.starKey === star?.key && disclosure.palaceId === palace?.id;
   if (!sameSelection) setDisclosure({ starKey: star?.key, palaceId: palace?.id, open: false });
-  const expanded = sameSelection && disclosure.open;
-  const setExpanded = open => setDisclosure({ starKey: star?.key, palaceId: palace?.id, open });
+  const generalOpen = sameSelection && disclosure.open;
+  const setGeneralOpen = open => setDisclosure({ starKey: star?.key, palaceId: palace?.id, open });
+  const { knowledge, retry } = useStarKnowledge(star, Boolean(star && palace && generalOpen), client);
   if (!star || !palace) return null;
-  const { available, status, supporting } = starKnowledgePresentation(star, knowledge);
-  const firstParagraph = available ? supporting
-    ? knowledge.record.sections.find(section => section.key === 'overview')?.paragraphs[0]
-    : knowledge.record.paragraphs[0] : null;
-  const preview = firstParagraph && firstParagraph.length <= PREVIEW_LIMIT ? firstParagraph : null;
+  const { available, status } = starKnowledgePresentation(star, knowledge);
+  const readings = contextualForStar(contextualByPalace, palace, star);
+  const contextState = contextualStatus(contextualByPalace);
+  const hasGeneralLibrary = Boolean(mapStarKnowledgeIdentity(star));
   const classification = CATEGORY_LABELS[star.category] || (star.list === 'major' ? 'Chính tinh' : 'Sao trên lá số');
   const retryable = RETRYABLE.includes(status);
   const related = formations.filter(formation => formationMatchesSelection(formation, { palaceId: palace.id, star }));
@@ -46,35 +56,42 @@ export default function StarQuickView({ star, palace, client, formations = [], o
     ? star.starId === item.tuHoa.sourceStarId : star.name === item.tuHoa.sourceName)).map(item => item.name);
   const hoaFacts = [star.tuHoa?.sourceName ? `Gắn với ${star.tuHoa.sourceName}${star.tuHoa.samePalace ? ' (cùng cung)' : ''}` : null,
     carriedHoa.length ? `Mang ${carriedHoa.join(', ')} (cùng cung)` : null].filter(Boolean).join(' · ');
-  return <section className="star-quick-view" aria-label={`Thông tin nhanh sao ${star.name}`} data-status={status}
+  const palaceName = palaceTitle(palace);
+  return <section className="star-quick-view" aria-label={`Thông tin nhanh sao ${star.name}`}
     onKeyDown={event => {
-      if (expanded && event.key === 'Escape') {
-        event.preventDefault(); event.stopPropagation(); setExpanded(false); toggle.current?.focus();
+      if (generalOpen && event.key === 'Escape') {
+        event.preventDefault(); event.stopPropagation(); setGeneralOpen(false); toggle.current?.focus();
       }
     }}>
-    <p className="star-quick-context">{classification}<span aria-hidden="true"> · </span>Cung {palaceTitle(palace)}{palace.canChi || palace.branchName ? ` · ${palace.canChi || palace.branchName}` : ''}</p>
+    <p className="star-quick-context">{classification}<span aria-hidden="true"> · </span>Cung {palaceName}{palace.canChi || palace.branchName ? ` · ${palace.canChi || palace.branchName}` : ''}</p>
     {(star.brightnessLabel || star.element || hoaFacts) && <dl className="star-quick-facts" aria-label="Thông tin trên lá số">
       {star.brightnessLabel && <div><dt>Độ sáng</dt><dd>{star.brightnessLabel}{star.brightness ? ` (${star.brightness})` : ''}</dd></div>}
       {star.element && <div><dt>Ngũ hành</dt><dd>{star.element}</dd></div>}
       {hoaFacts && <div><dt>Tứ Hóa</dt><dd>{hoaFacts}</dd></div>}
     </dl>}
-    <section className="star-quick-meaning" aria-labelledby={`${id}-meaning`} aria-busy={status === 'loading'}>
-      <h3 id={`${id}-meaning`} ref={heading} tabIndex={-1}>Ý nghĩa</h3>
-      {available && <PublicProvenanceNote provenance={knowledge.record.provenance} />}
-      {!available && <p className="star-quick-status" role={retryable ? 'alert' : 'status'}>{MESSAGES[status]}</p>}
-      {available && !expanded && <>
-        {preview ? <p className="star-quick-preview">{preview}</p> : <p>Đã có nội dung. Mở phần chi tiết để đọc trọn vẹn.</p>}
-        <p className="star-quick-note">Kiến thức chung về sao. Đọc đầy đủ điều kiện, các ý nghĩa cát/hung và giới hạn trong phần chi tiết.</p>
-      </>}
-      {retryable && <button type="button" className="explorer-action" onClick={() => { heading.current?.focus(); retry(); }}>Thử lại</button>}
-      {available && <button type="button" className="star-quick-expand" ref={toggle}
-        aria-expanded={expanded} aria-controls={`${id}-reading`} onClick={() => setExpanded(!expanded)}>
-        {expanded ? 'Thu gọn ý nghĩa' : 'Đọc chi tiết'}<span aria-hidden="true"> {expanded ? '−' : '→'}</span>
-      </button>}
-      {available && expanded && <div id={`${id}-reading`} className="star-quick-reading">
-        <ReleasedStarKnowledge star={star} knowledge={knowledge} progressive showProvenance={false} />
+    {readings.length > 0
+      ? <ContextualReadings interpretations={readings} title={`${star.name} tại cung ${palaceName}`}
+        context="Diễn giải theo sách cổ cho sao này tại cung này, kèm điều kiện áp dụng." showStarName={false} />
+      : <section className="star-quick-contextual-empty" aria-label={`${star.name} tại cung ${palaceName}`} aria-busy={contextState === 'loading'}>
+        <h3>{star.name} tại cung {palaceName}</h3>
+        <p className="star-quick-status" role="status">{CONTEXT_MESSAGES[contextState]}</p>
+      </section>}
+    {!hasGeneralLibrary && <p className="star-quick-note">{MESSAGES.unsupported}</p>}
+    {hasGeneralLibrary &&     <section className="star-quick-general" aria-labelledby={`${id}-general`} aria-busy={generalOpen && status === 'loading'}>
+      <h3 id={`${id}-general`} ref={heading} tabIndex={-1} className="star-quick-general-heading">
+        <button type="button" className="star-quick-expand" ref={toggle} aria-expanded={generalOpen} aria-controls={`${id}-reading`}
+          onClick={() => setGeneralOpen(!generalOpen)}>
+          Kiến thức chung về sao<span aria-hidden="true"> {generalOpen ? '−' : '+'}</span>
+        </button>
+      </h3>
+      {!generalOpen && <p className="star-quick-note">Tham khảo chung về sao, không riêng cho cung đang xem.</p>}
+      {generalOpen && <div id={`${id}-reading`} className="star-quick-reading">
+        {available && <PublicProvenanceNote provenance={knowledge.record.provenance} />}
+        {!available && <p className="star-quick-status" role={retryable ? 'alert' : 'status'}>{MESSAGES[status]}</p>}
+        {retryable && <button type="button" className="explorer-action" onClick={() => { heading.current?.focus(); retry(); }}>Thử lại</button>}
+        {available && <ReleasedStarKnowledge star={star} knowledge={knowledge} progressive showProvenance={false} />}
       </div>}
-    </section>
+    </section>}
     {related.length > 0 && <details className="star-quick-relations" key={`${palace.id}:${star.key}`}>
       <summary>Liên hệ trên lá số</summary>
       <ul>{related.map(formation => <li key={formation.id}>{formation.name}

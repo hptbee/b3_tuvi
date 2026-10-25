@@ -207,7 +207,7 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, cale
                 ? selectedPalace.stars.find(star => star.key === current.starKey)?.name
                 : `Cung ${palaceTitle(selectedPalace)}`}
                 selection={`${current.palaceId}:${current.starKey || ''}`} onClose={closeInfo}>
-                {current.starKey ? <StarQuickView star={selectedPalace.stars.find(star => star.key === current.starKey)} palace={selectedPalace}
+                {current.starKey ? <StarQuickView star={selectedPalace.stars.find(star => star.key === current.starKey)} palace={selectedPalace} contextualByPalace={contextualByPalace}
                     formations={formationsStatus === 'ready' ? formations : []} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />
                     : <PalaceDetails key={current.palaceId} contextualByPalace={contextualByPalace} chart={chart} palaceId={current.palaceId} analysis={analysis} analysisStatus={analysisStatus}
                         formations={formations} formationsStatus={formationsStatus} onNavigate={select} onSelectStar={selectStar}
@@ -217,7 +217,7 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, cale
 
             {mode === 'reading' && <section className="chart-reading-panel" aria-label="Đọc cấu trúc lá số">
                 <h2 ref={readingHeading} tabIndex={-1}>Cung {palaceTitle(palaces[readingPosition])}</h2>
-                <p className="chart-reference-note">Chọn sao trong cung để xem ý nghĩa tổng quan.</p>
+                <p className="chart-reference-note">Chọn sao trong cung để xem diễn giải của sao tại cung này.</p>
                 <PalaceDetails contextualByPalace={contextualByPalace} chart={chart} palaceId={readingPosition} starKey={current?.starKey}
                     analysis={analysis} analysisStatus={analysisStatus} formations={formations} formationsStatus={formationsStatus} showTimeState
                     onNavigate={select} onSelectStar={selectStar} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />

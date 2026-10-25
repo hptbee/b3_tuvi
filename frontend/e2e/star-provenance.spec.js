@@ -23,16 +23,16 @@ test('released provenance appears once; compact star popup is centered on deskto
     await page.setViewportSize({ width, height: 900 });
     await page.goto(url);
     const panel = await select(page, 'Tử Vi');
+    await expect(panel.getByRole('heading', { name: 'Tử Vi', exact: true })).toBeFocused();
+    await panel.getByRole('button', { name: /Kiến thức chung về sao/ }).click();
     await expect(panel.getByText(note, { exact: true })).toHaveCount(1);
     await expect(panel.getByText(note, { exact: true })).toBeVisible();
-    await expect(panel.getByRole('heading', { name: 'Tử Vi', exact: true })).toBeFocused();
     const bounds = await panel.boundingBox();
     if (width >= 768) {
       expect(Math.abs(bounds.x + bounds.width / 2 - width / 2)).toBeLessThan(2);
       expect(Math.abs(bounds.y + bounds.height / 2 - 450)).toBeLessThan(2);
       expect(bounds.width).toBeLessThanOrEqual(420);
     } else expect(bounds.height).toBeLessThanOrEqual(900 * .59);
-    await panel.getByRole('button', { name: 'Đọc chi tiết' }).click();
     for (const paragraph of main.content.paragraphs) await expect(panel.getByText(paragraph, { exact: true })).toBeVisible();
     await expect(panel.getByText(note, { exact: true })).toHaveCount(1);
     await page.screenshot({ path: path.join(output, 'released-' + width + '.png') });
@@ -53,6 +53,7 @@ test('authenticated and withheld views show no unverified disclosure', async ({ 
         ? { sourceAuthentication: 'authenticated' } : main.provenance } }));
     await page.goto(url);
     const panel = await select(page, 'Tử Vi');
+    await panel.getByRole('button', { name: /Kiến thức chung về sao/ }).click();
     await expect(panel.getByText(state === 'released' ? main.content.paragraphs[0] : 'Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
     await expect(panel.getByText(note, { exact: true })).toHaveCount(0);
     await page.unroute('**/api/stars/tu_vi');

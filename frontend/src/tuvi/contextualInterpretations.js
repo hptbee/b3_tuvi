@@ -1,6 +1,7 @@
 import { PALACE_LABELS } from '../components/structuredAnalysisContract.js';
 import { CONTEXT_STAR_NAMES } from './publicStarIdentities.js';
 import { normalizePublicProvenance } from './publicProvenance.js';
+import { mapPublicStarIdentity } from './starKnowledge.js';
 
 export const CONTEXT_POLARITIES = Object.freeze({ favourable: 'Cát', unfavourable: 'Hung', mixed: 'Cát hung lẫn lộn', neutral: 'Trung tính' });
 const exact = (value, keys) => value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -36,4 +37,29 @@ export function functionPalaceId(palace) {
   const label = palace?.functionLabel || palace?.cungName;
   if (typeof label !== 'string') return null;
   return Object.keys(PALACE_LABELS).find(id => PALACE_LABELS[id].toLocaleUpperCase('vi') === label.normalize('NFC').trim().toLocaleUpperCase('vi')) || null;
+}
+
+const NONE = Object.freeze([]);
+
+/**
+ * Released contextual readings for exactly this star in this FUNCTION palace, in server order. Matching is by
+ * identity only (starId and function palace id); prose is never searched, and nothing else substitutes for a
+ * missing reading.
+ */
+export function contextualForStar(contextualByPalace, palace, star) {
+  const palaceId = functionPalaceId(palace);
+  const starId = contextualStarId(star);
+  if (!palaceId || !starId) return NONE;
+  return (contextualByPalace?.[palaceId] || NONE).filter(item => item.starId === starId && item.palace === palaceId);
+}
+
+// The engine starId when the chart carries one (its catalog name must agree). A legacy chart star (starId null) maps
+// only through mapPublicStarIdentity's exact name rule for the 14 main stars; like supporting-star knowledge, no other
+// chart label is ever identity.
+function contextualStarId(star) {
+  const name = typeof star?.name === 'string' ? star.name.normalize('NFC').trim() : '';
+  if (star?.starId !== null && star?.starId !== undefined) {
+    return Object.hasOwn(CONTEXT_STAR_NAMES, star.starId) && CONTEXT_STAR_NAMES[star.starId] === name ? star.starId : null;
+  }
+  return mapPublicStarIdentity(star)?.starId ?? null;
 }

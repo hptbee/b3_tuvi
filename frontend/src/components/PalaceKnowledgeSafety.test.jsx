@@ -24,7 +24,10 @@ function Detail() {
 }
 async function openKnowledge(user) {
   await user.click(screen.getByRole('button', { name: 'Tử Vi', exact: true }));
-  return screen.findByRole('region', { name: 'Thông tin nhanh sao Tử Vi' });
+  const region = await screen.findByRole('region', { name: 'Thông tin nhanh sao Tử Vi' });
+  // General knowledge is an optional reference, opened on request.
+  await user.click(within(region).getByRole('button', { name: /Kiến thức chung về sao/ }));
+  return region;
 }
 function assertPalaceUnavailable() {
   const region = screen.getByRole('region', { name: 'Luận giải cung' });
@@ -48,8 +51,7 @@ it('renders synthetic authorized paragraphs only as general knowledge and restor
   const user = userEvent.setup();
   render(<Detail />);
   const general = await openKnowledge(user);
-  const action = await screen.findByRole('button', { name: 'Đọc chi tiết' });
-  await user.click(action);
+  const action = within(general).getByRole('button', { name: /Kiến thức chung về sao/ });
   for (const paragraph of paragraphs) expect(await within(general).findByText(paragraph)).toBeVisible();
   assertPalaceUnavailable();
   await user.keyboard('{Escape}');
