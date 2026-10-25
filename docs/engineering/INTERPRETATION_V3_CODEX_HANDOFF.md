@@ -36,8 +36,8 @@ Nothing in this handoff releases content or changes a calculation formula.
 | **H-P1-5** | P1 | Generalized Rule E peers (contract §6.3): cross-star peers in the same function palace, **from Claude's relation list only** | H-P1-4; Claude R-P1-2 | A hand-made fixture with two different star ids in one palace and a `contradicts` relation gives CONTESTED. MIXED and NEUTRAL units become peers only through the list. |
 | **H-P2-1** | P2 | New predicates **only with Claude's source definition**: `solo_host`, `vo_chinh_dieu`, `meets_set`, `hoa_on` | Claude spec per predicate | Positive and negative witnesses each; F-06 (`solo_host`) passes |
 | **H-P2-2** | P2 | Brightness-profile selection mechanism. **Default: none approved.** | D-1 for any activation | Without D-1 every brightness leaf stays UNRESOLVED (`BRIGHTNESS_UNAPPROVED`) |
-| **H-P2-3** | P2 | Encode Claude's `STAR_PLACEMENT` units through the P1 pipeline | Claude's successor packet; R-P2-1..3 | Every matrix §4 unit, including the RESEARCH_ONLY and SPEC_ONLY rows, exists and gives its stated contract result and decisive conventions on Reference Chart 001 |
-| **H-P2-4** | P2 | Fixtures F-02 … F-11 (matrix §10) | Claude supplies the expectations per fixture | Each fixture's expectations are traced to a locator or rule |
+| **H-P2-3** | P2 | Encode Claude's `STAR_PLACEMENT` units through the P1 pipeline | Claude's successor packet ([v3-p2-ref001-star-specs](../knowledge/research/v3-p2-ref001-star-specs/README.md): `star-specs.json`, with proposed trees, node origins and alternatives); R-P2-1..3 | Every unit in `star-specs.json` (119: the matrix §4 rows, RESEARCH_ONLY and SPEC_ONLY included) exists and gives its expected contract result and decisive conventions on Reference Chart 001 (`ref001-verification.json`) |
+| **H-P2-4** | P2 | Fixtures F-02 … F-11 (matrix §10) | Claude supplies the expectations per fixture. First set: the 78 witnesses in `star-specs.json` (72 synthetic and 6 engine-cast; see §1c), which are Reference Chart 001 mutations, each with a rule-derived result. Branch-gated clauses need cast charts. | Each fixture's expectations are traced to a locator or rule |
 | **H-P3-1** | P3 | `STAR_INTERACTION` anchors and evaluation | P2 | Interaction units evaluate with relation-named anchors |
 | **H-P3-2** | P3 | A server-cast formation path (audit A-16); formations as `FORMATION` units with dispute state | P1 | Formations are evaluated on the server-cast chart; the client `boxes` path is documented as legacy |
 | **H-P3-3** | P3 | Validator: a formation with `formulaComparison: CONFLICT` or an unlocated identity can never be `APPLIES` | H-P3-2 | Reference Chart 001: Phủ Tướng Triều Viên UNRESOLVED (definition dispute, D-2), Thiên Ất Củng Mệnh UNRESOLVED (missing evidence); neither is ever APPLIES |
@@ -89,6 +89,61 @@ Packet: [`docs/knowledge/research/v3-domain-rulings-p1/`](../knowledge/research/
 | RESEARCH_UNRESOLVED RU.READING_OPEN (the source admits more than one reading; it wins over RU.ERSHA on the one node that carries both, so that node is counted here, not in the row above) | **no exact code.** It is neither silence nor an undefined formation. Recommended: a new `READING_OPEN`. Until then, block these nodes in the migration report. | 10. Four of them are also RU.MARKER (空亡 as a marker; the marker predicate is refused, A-17), where `PREDICATE_UNSUPPORTED` applies as well. |
 
 Until 1–3 land, H-P1-3 cannot load the packet losslessly into the merged validator. Report that as a migration blocker; never collapse a record to fit.
+
+## 1c. P2 inputs: Reference Chart 001 star specifications (delivered 2026-10-25, PR #203)
+
+Packet: [`v3-p2-ref001-star-specs`](../knowledge/research/v3-p2-ref001-star-specs/README.md). The registry is [`star-specs.json`](../knowledge/research/v3-p2-ref001-star-specs/star-specs.json), with human-readable tables in [STAR_SPECS.md](../knowledge/research/v3-p2-ref001-star-specs/STAR_SPECS.md) and engine evidence in [`ref001-verification.json`](../knowledge/research/v3-p2-ref001-star-specs/ref001-verification.json). It replaces REFERENCE_CHART_001 §4 where they differ. Nothing here is released, and no owner decision is recorded.
+
+**What each of the 119 units carries:**
+- the J2 locator and line sha256, and the literal clause;
+- gloss, valence, domains, and kin or health status;
+- a proposed `condition` / `exclusion` tree in the existing operators;
+- node origins (never defaulted) and conventions with their node paths;
+- every alternative reading (generated per tagged node or hand-written, plus `notComputable`);
+- the expected contract result and decisive set on Reference Chart 001;
+- witnesses;
+- `encodeStatus` and `blockers`.
+
+**Expected results:** 8 APPLIES, 6 APPLIES_UNDER_CONVENTION, 2 CONTESTED, 4 EXCLUDED, 30 UNRESOLVED, 69 DOES_NOT_APPLY.
+
+**Witnesses (78).**
+- **72 synthetic:** star moves on a copy of Ref001. They test rule behaviour, not a chart that can occur.
+- **6 engine-cast:** birth inputs, with `requiredFacts` checked first. Their placements come from the engine, are not independently audited (F-01), and are not source-verified.
+
+Do not promote either kind to real-chart evidence.
+
+| Status (80 authored or claim units; the 39 SPECS units are already encoded or SPEC_ONLY) | Count | What Codex may do |
+| --- | ---: | --- |
+| **READY**: determinate today | 35 | Encode as given |
+| **READY_PENDING_DECISION**: encodable now; some outcomes stay fail-closed until an owner decision | 17 | Encode. Brightness leaves stay UNRESOLVED (D-1: 11 units here, 14 overall). SCOPE-1 openings stay as specified and report SCOPE-1 (D-8a, 6 units). |
+| **ENCODABLE_PENDING_RESEARCH**: a placeholder stays UNRESOLVED until a source definition exists | 21 | Encode with the placeholder (`CONVENTION_OPEN` / `FORMATION_UNDEFINED`, §1b). Never replace it with a predicate. |
+| **NEEDS_PREDICATE**: the tree is chart-specific | 5 | Build H-P2-1 `day_night_birth` and `brightness_any_palace` first (J2:604, J2:818) |
+| **BLOCKED_RESEARCH**: the condition as written cannot be met | 2 | Do not encode as applicable. RB-607 (J2:607): Thiên Cơ and Thiên Lương never share Dần/Thân. |
+
+**Predicates H-P2-1 must define** (with Claude's source definition):
+- `solo_host`: 獨守 (SOLO-DEF: no other main star, by analogy with J2:467; the NO_OTHER_STAR reading is not computable yet).
+- `day_night_birth`;
+- `brightness_any_palace`: a luminary's grade wherever it sits;
+- the existing `vo_chinh_dieu` / `meets_set` / `hoa_on` items.
+
+**Real-chart fixtures needed** (`realChartFixtures` in the registry; no placement is fabricated):
+- FX-DAY-NIGHT
+- FX-BRIGHTNESS (after D-1 only)
+- FX-ANY-PALACE
+- FX-SOLO
+- FX-SPECS-BRANCH, with an engine-cast example for Tử Vi alone in Phu Thê at Tí
+- FX-RB-607: none possible
+
+**Domain decisions still required before any publication:**
+- D-1 (brightness), D-3 (Tứ Hóa tables), D-5 (VCD), D-8a (SCOPE-1);
+- R-P2-2 (Tử Vi / Phá Quân);
+- RB-607;
+- the open readings: 殺/刑殺, 耗, 陽宮/陰宮, 照, 反背, 羊鈴, 太陰同 in J2:667, and the attachment of the J2:700 and J2:750-751 tails.
+
+**Corrections to earlier inputs:**
+- J2:797's tail is pair level (再加: J2:606, 608, 612). This supersedes P1 R-P1-1-ATT-04 and P2_RULINGS 4.14 unit 2.
+- J2:601 is UNRESOLVED, not DOES_NOT_APPLY.
+- J2:661 (魁鉞, either star) APPLIES.
 
 ## 2. Data contracts Codex must not reinterpret
 
