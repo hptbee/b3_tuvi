@@ -1,0 +1,1235 @@
+{
+  "schema": "b3.reference-chart/1",
+  "evidence": "BASELINE",
+  "capturedFromSha": "d7bffb59b5d81c719a8e7d72b66e1f686494412c",
+  "input": {
+    "name": "",
+    "day": 10,
+    "month": 3,
+    "year": 1993,
+    "hour": 12,
+    "gender": 1
+  },
+  "calculation": {
+    "calendar": {
+      "convention": "b3-vietnamese-utc7/v1",
+      "certainty": "COMPUTED",
+      "reason": null
+    },
+    "lunar": {
+      "lunarDay": 18,
+      "lunarMonth": 2,
+      "lunarYear": 1993,
+      "isLeapMonth": false,
+      "canName": "Quý",
+      "chiName": "Dậu",
+      "canIndex": 9,
+      "chiIndex": 10
+    },
+    "school": {
+      "id": "vn-tam-hop-default",
+      "label": "Tử Vi Tam Hợp (quy ước Việt Nam — mặc định engine)",
+      "chuMenhBy": "yearChi",
+      "chuThanNgo": "Linh Tinh",
+      "ducBy": "yearChi",
+      "phaToaiBy": "tuChinhSinhMo",
+      "duongPhuBy": "locTonReverse8",
+      "vanTinhNham": "dan",
+      "leapMonth": "day15",
+      "tyHour": "keepSolarDate",
+      "thienThuongSwap": false
+    },
+    "menhPalaceId": "10",
+    "thanPalaceId": "10",
+    "cuc": {
+      "name": "Mộc tam cục",
+      "number": 3
+    },
+    "banMenh": "Kiếm Phong Kim",
+    "palaces": [
+      {
+        "functionId": "dien_trach",
+        "branchId": 1,
+        "branchName": "Tí",
+        "fullCanChi": "G.Tí",
+        "isMenh": false,
+        "isThan": false,
+        "isTuan": false,
+        "isTriet": true,
+        "daiHan": 93,
+        "trangSinh": "Dưỡng",
+        "stars": [
+          {
+            "starId": "cu_mon",
+            "list": "major",
+            "brightness": "V",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "loc_ton",
+            "list": "good",
+            "brightness": "M",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "bac_si",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thieu_am",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_hy",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thai_phu",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "hoa_quyen",
+            "list": "good",
+            "brightness": "H",
+            "brightnessStatus": "known",
+            "association": {
+              "type": "tu_hoa",
+              "sourceStarId": "cu_mon",
+              "sourceName": "Cự Môn",
+              "status": "same_palace"
+            }
+          }
+        ],
+        "relations": {
+          "branchId": 1,
+          "branchName": "Tí",
+          "tamHop": [
+            5,
+            9
+          ],
+          "xungChieu": 7,
+          "giap": [
+            12,
+            2
+          ],
+          "neighbors": {
+            "backward": 12,
+            "forward": 2
+          },
+          "nhiHop": 2,
+          "tamPhuongTuChinh": [
+            1,
+            5,
+            9,
+            7
+          ]
+        }
+      },
+      {
+        "functionId": "quan_loc",
+        "branchId": 2,
+        "branchName": "Sửu",
+        "fullCanChi": "Ấ.Sửu",
+        "isMenh": false,
+        "isThan": false,
+        "isTuan": false,
+        "isTriet": true,
+        "daiHan": 83,
+        "trangSinh": "Thai",
+        "stars": [
+          {
+            "starId": "thien_tuong",
+            "list": "major",
+            "brightness": "Đ",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "quan_phu_f9",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "long_tri",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "phuong_cac",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "giai_than",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "hoa_cai",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "kinh_duong",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "quan_phu_1ee7",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          }
+        ],
+        "relations": {
+          "branchId": 2,
+          "branchName": "Sửu",
+          "tamHop": [
+            6,
+            10
+          ],
+          "xungChieu": 8,
+          "giap": [
+            1,
+            3
+          ],
+          "neighbors": {
+            "backward": 1,
+            "forward": 3
+          },
+          "nhiHop": 1,
+          "tamPhuongTuChinh": [
+            2,
+            6,
+            10,
+            8
+          ]
+        }
+      },
+      {
+        "functionId": "no_boc",
+        "branchId": 3,
+        "branchName": "Dần",
+        "fullCanChi": "G.Dần",
+        "isMenh": false,
+        "isThan": false,
+        "isTuan": false,
+        "isTriet": false,
+        "daiHan": 73,
+        "trangSinh": "Tuyệt",
+        "stars": [
+          {
+            "starId": "thien_dong",
+            "list": "major",
+            "brightness": "M",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "thien_luong",
+            "list": "major",
+            "brightness": "V",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "thien_y",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "nguyet_duc",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "phuc_binh",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "tu_phu",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_dieu",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "dau_quan",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_thuong",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "luu_ha",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "kiep_sat",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          }
+        ],
+        "relations": {
+          "branchId": 3,
+          "branchName": "Dần",
+          "tamHop": [
+            7,
+            11
+          ],
+          "xungChieu": 9,
+          "giap": [
+            2,
+            4
+          ],
+          "neighbors": {
+            "backward": 2,
+            "forward": 4
+          },
+          "nhiHop": 12,
+          "tamPhuongTuChinh": [
+            3,
+            7,
+            11,
+            9
+          ]
+        }
+      },
+      {
+        "functionId": "thien_di",
+        "branchId": 4,
+        "branchName": "Mão",
+        "fullCanChi": "Ấ.Mão",
+        "isMenh": false,
+        "isThan": false,
+        "isTuan": false,
+        "isTriet": false,
+        "daiHan": 63,
+        "trangSinh": "Mộ",
+        "stars": [
+          {
+            "starId": "vu_khuc",
+            "list": "major",
+            "brightness": "Đ",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "that_sat",
+            "list": "major",
+            "brightness": "H",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "thien_khoi",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "van_tinh",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "dai_hao",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "tue_pha",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_hu",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          }
+        ],
+        "relations": {
+          "branchId": 4,
+          "branchName": "Mão",
+          "tamHop": [
+            8,
+            12
+          ],
+          "xungChieu": 10,
+          "giap": [
+            3,
+            5
+          ],
+          "neighbors": {
+            "backward": 3,
+            "forward": 5
+          },
+          "nhiHop": 11,
+          "tamPhuongTuChinh": [
+            4,
+            8,
+            12,
+            10
+          ]
+        }
+      },
+      {
+        "functionId": "tat_ach",
+        "branchId": 5,
+        "branchName": "Thìn",
+        "fullCanChi": "B.Thìn",
+        "isMenh": false,
+        "isThan": false,
+        "isTuan": false,
+        "isTriet": false,
+        "daiHan": 53,
+        "trangSinh": "Tử",
+        "stars": [
+          {
+            "starId": "thai_duong",
+            "list": "major",
+            "brightness": "V",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "long_duc",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "van_xuong",
+            "list": "good",
+            "brightness": "Đ",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "bat_toa",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "benh_phu",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "linh_tinh",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_su",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_la",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          }
+        ],
+        "relations": {
+          "branchId": 5,
+          "branchName": "Thìn",
+          "tamHop": [
+            9,
+            1
+          ],
+          "xungChieu": 11,
+          "giap": [
+            4,
+            6
+          ],
+          "neighbors": {
+            "backward": 4,
+            "forward": 6
+          },
+          "nhiHop": 10,
+          "tamPhuongTuChinh": [
+            5,
+            9,
+            1,
+            11
+          ]
+        }
+      },
+      {
+        "functionId": "tai_bach",
+        "branchId": 6,
+        "branchName": "Tị",
+        "fullCanChi": "Đ.Tị",
+        "isMenh": false,
+        "isThan": false,
+        "isTuan": false,
+        "isTriet": false,
+        "daiHan": 43,
+        "trangSinh": "Bệnh",
+        "stars": [
+          {
+            "starId": "hi_than",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "ta_phu",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_viet",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "duong_phu",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_phuc",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "bach_ho",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "dia_khong",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "dia_kiep",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "pha_toai",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          }
+        ],
+        "relations": {
+          "branchId": 6,
+          "branchName": "Tị",
+          "tamHop": [
+            10,
+            2
+          ],
+          "xungChieu": 12,
+          "giap": [
+            5,
+            7
+          ],
+          "neighbors": {
+            "backward": 5,
+            "forward": 7
+          },
+          "nhiHop": 9,
+          "tamPhuongTuChinh": [
+            6,
+            10,
+            2,
+            12
+          ]
+        }
+      },
+      {
+        "functionId": "tu_tuc",
+        "branchId": 7,
+        "branchName": "Ngọ",
+        "fullCanChi": "M.Ngọ",
+        "isMenh": false,
+        "isThan": false,
+        "isTuan": false,
+        "isTriet": false,
+        "daiHan": 33,
+        "trangSinh": "Suy",
+        "stars": [
+          {
+            "starId": "thien_co",
+            "list": "major",
+            "brightness": "Đ",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "phuc_duc",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "dao_hoa",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "hong_loan",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_quy",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_tai",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_tho",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_quan",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_duc",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "phi_liem",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          }
+        ],
+        "relations": {
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "tamHop": [
+            11,
+            3
+          ],
+          "xungChieu": 1,
+          "giap": [
+            6,
+            8
+          ],
+          "neighbors": {
+            "backward": 6,
+            "forward": 8
+          },
+          "nhiHop": 8,
+          "tamPhuongTuChinh": [
+            7,
+            11,
+            3,
+            1
+          ]
+        }
+      },
+      {
+        "functionId": "phu_the",
+        "branchId": 8,
+        "branchName": "Mùi",
+        "fullCanChi": "K.Mùi",
+        "isMenh": false,
+        "isThan": false,
+        "isTuan": false,
+        "isTriet": false,
+        "daiHan": 23,
+        "trangSinh": "Đế Vượng",
+        "stars": [
+          {
+            "starId": "tu_vi",
+            "list": "major",
+            "brightness": "Đ",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "pha_quan",
+            "list": "major",
+            "brightness": "V",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "tau_thu",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "hoa_loc",
+            "list": "good",
+            "brightness": "B",
+            "brightnessStatus": "known",
+            "association": {
+              "type": "tu_hoa",
+              "sourceStarId": "pha_quan",
+              "sourceName": "Phá Quân",
+              "status": "same_palace"
+            }
+          },
+          {
+            "starId": "dieu_khach",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "qua_tu",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          }
+        ],
+        "relations": {
+          "branchId": 8,
+          "branchName": "Mùi",
+          "tamHop": [
+            12,
+            4
+          ],
+          "xungChieu": 2,
+          "giap": [
+            7,
+            9
+          ],
+          "neighbors": {
+            "backward": 7,
+            "forward": 9
+          },
+          "nhiHop": 7,
+          "tamPhuongTuChinh": [
+            8,
+            12,
+            4,
+            2
+          ]
+        }
+      },
+      {
+        "functionId": "huynh_de",
+        "branchId": 9,
+        "branchName": "Thân",
+        "fullCanChi": "C.Thân",
+        "isMenh": false,
+        "isThan": false,
+        "isTuan": false,
+        "isTriet": false,
+        "daiHan": 13,
+        "trangSinh": "Lâm Quan",
+        "stars": [
+          {
+            "starId": "tuong_quan",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "quoc_an",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "dia_giai",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "phong_cao",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "an_quang",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "truc_phu",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          }
+        ],
+        "relations": {
+          "branchId": 9,
+          "branchName": "Thân",
+          "tamHop": [
+            1,
+            5
+          ],
+          "xungChieu": 3,
+          "giap": [
+            8,
+            10
+          ],
+          "neighbors": {
+            "backward": 8,
+            "forward": 10
+          },
+          "nhiHop": 6,
+          "tamPhuongTuChinh": [
+            9,
+            1,
+            5,
+            3
+          ]
+        }
+      },
+      {
+        "functionId": "menh",
+        "branchId": 10,
+        "branchName": "Dậu",
+        "fullCanChi": "T.Dậu",
+        "isMenh": true,
+        "isThan": true,
+        "isTuan": false,
+        "isTriet": false,
+        "daiHan": 3,
+        "trangSinh": "Quan Đới",
+        "stars": [
+          {
+            "starId": "thien_phu",
+            "list": "major",
+            "brightness": "B",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "huu_bat",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_giai",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "tieu_hao",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thai_tue",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "hoa_tinh",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_khoc",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          }
+        ],
+        "relations": {
+          "branchId": 10,
+          "branchName": "Dậu",
+          "tamHop": [
+            2,
+            6
+          ],
+          "xungChieu": 4,
+          "giap": [
+            9,
+            11
+          ],
+          "neighbors": {
+            "backward": 9,
+            "forward": 11
+          },
+          "nhiHop": 5,
+          "tamPhuongTuChinh": [
+            10,
+            2,
+            6,
+            4
+          ]
+        }
+      },
+      {
+        "functionId": "phu_mau",
+        "branchId": 11,
+        "branchName": "Tuất",
+        "fullCanChi": "N.Tuất",
+        "isMenh": false,
+        "isThan": false,
+        "isTuan": true,
+        "isTriet": false,
+        "daiHan": 113,
+        "trangSinh": "Mộc Dục",
+        "stars": [
+          {
+            "starId": "thai_am",
+            "list": "major",
+            "brightness": "M",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "thanh_long",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thieu_duong",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "van_khuc",
+            "list": "good",
+            "brightness": "Đ",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "tam_thai",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_tru",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "hoa_khoa",
+            "list": "good",
+            "brightness": "V",
+            "brightnessStatus": "known",
+            "association": {
+              "type": "tu_hoa",
+              "sourceStarId": "thai_am",
+              "sourceName": "Thái Âm",
+              "status": "same_palace"
+            }
+          },
+          {
+            "starId": "thien_hinh",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_khong",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "dia_vong",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          }
+        ],
+        "relations": {
+          "branchId": 11,
+          "branchName": "Tuất",
+          "tamHop": [
+            3,
+            7
+          ],
+          "xungChieu": 5,
+          "giap": [
+            10,
+            12
+          ],
+          "neighbors": {
+            "backward": 10,
+            "forward": 12
+          },
+          "nhiHop": 4,
+          "tamPhuongTuChinh": [
+            11,
+            3,
+            7,
+            5
+          ]
+        }
+      },
+      {
+        "functionId": "phuc_duc",
+        "branchId": 12,
+        "branchName": "Hợi",
+        "fullCanChi": "Q.Hợi",
+        "isMenh": false,
+        "isThan": false,
+        "isTuan": true,
+        "isTriet": false,
+        "daiHan": 103,
+        "trangSinh": "Trường Sinh",
+        "stars": [
+          {
+            "starId": "tham_lang",
+            "list": "major",
+            "brightness": "H",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "liem_trinh",
+            "list": "major",
+            "brightness": "H",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "luc_si",
+            "list": "good",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "thien_ma",
+            "list": "good",
+            "brightness": "H",
+            "brightnessStatus": "known"
+          },
+          {
+            "starId": "da_la",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "tang_mon",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "co_than",
+            "list": "bad",
+            "brightness": null,
+            "brightnessStatus": "none"
+          },
+          {
+            "starId": "hoa_ky",
+            "list": "bad",
+            "brightness": "H",
+            "brightnessStatus": "known",
+            "association": {
+              "type": "tu_hoa",
+              "sourceStarId": "tham_lang",
+              "sourceName": "Tham Lang",
+              "status": "same_palace"
+            }
+          }
+        ],
+        "relations": {
+          "branchId": 12,
+          "branchName": "Hợi",
+          "tamHop": [
+            4,
+            8
+          ],
+          "xungChieu": 6,
+          "giap": [
+            11,
+            1
+          ],
+          "neighbors": {
+            "backward": 11,
+            "forward": 1
+          },
+          "nhiHop": 3,
+          "tamPhuongTuChinh": [
+            12,
+            4,
+            8,
+            6
+          ]
+        }
+      }
+    ]
+  },
+  "formations": [
+    {
+      "catalogId": "thien_at_cung_menh",
+      "name": "Thiên Ất Củng Mệnh",
+      "sourceProfile": "modern-108s",
+      "formationStatus": "matched",
+      "gradeStatus": "not_applicable",
+      "interpretationReleased": false,
+      "placements": [
+        {
+          "star": "Thiên Khôi",
+          "starId": "thien_khoi",
+          "palaces": [
+            4
+          ]
+        },
+        {
+          "star": "Thiên Việt",
+          "starId": "thien_viet",
+          "palaces": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "catalogId": "phu_tuong_trieu_vien",
+      "name": "Phủ Tướng Triều Viên",
+      "sourceProfile": "tan-bien",
+      "formationStatus": "matched",
+      "gradeStatus": "not_applicable",
+      "interpretationReleased": false,
+      "placements": [
+        {
+          "star": "Thiên Tướng",
+          "starId": "thien_tuong",
+          "palaces": [
+            2
+          ]
+        },
+        {
+          "star": "Thiên Phủ",
+          "starId": "thien_phu",
+          "palaces": [
+            10
+          ]
+        }
+      ]
+    }
+  ],
+  "availability": {
+    "public": {
+      "main": {
+        "released": 1,
+        "withheld": 13
+      },
+      "supporting": {
+        "withheld": 12
+      },
+      "contextual": {
+        "availability": "none_released",
+        "matchingReadings": 0
+      },
+      "analysis": {
+        "statements": 13,
+        "prose": 0,
+        "wholeChartProse": 0,
+        "time": {
+          "interpretation": null,
+          "capabilities": {
+            "dai_han_label": "read_existing_natal_annotation",
+            "dai_han_modern": "not_applied",
+            "tieu_han": "blocked",
+            "tieu_han_modern": "not_applied",
+            "luu_nien": "blocked",
+            "luu_tinh": "blocked",
+            "tu_hoa_han": "blocked",
+            "leap_month_fortune": "not_applied",
+            "thien_duc": "not_applied",
+            "nguyet_duc": "not_applied"
+          }
+        }
+      }
+    },
+    "internal": {
+      "statements": 13,
+      "availability": {
+        "insufficient_evidence": 12,
+        "eligible_claims_present": 1
+      },
+      "internalProse": 1,
+      "resolver": {
+        "eligibility": "WITHHELD",
+        "summary": {
+          "contexts": 44,
+          "candidates": 181,
+          "matched": 1,
+          "noMatch": 13,
+          "excluded": 0,
+          "unresolved": 0,
+          "disabled": 167,
+          "conflicts": 0,
+          "duplicates": 0
+        }
+      },
+      "asIfEnabled": {
+        "eligibility": "WITHHELD",
+        "summary": {
+          "contexts": 44,
+          "candidates": 181,
+          "matched": 7,
+          "noMatch": 174,
+          "excluded": 0,
+          "unresolved": 0,
+          "disabled": 0,
+          "conflicts": 0,
+          "duplicates": 0
+        }
+      }
+    }
+  }
+}
