@@ -62,6 +62,8 @@ test('bounded seven-chart cohort: deterministic, serializable, complete palace a
         assert.equal(chart.palaces.filter(p => p.isThan).length, 1, 'Thân overlays a function palace');
         const stars = chart.palaces.flatMap(p => p.stars);
         assert.deepEqual(stars.filter(s => s.list === 'major').map(s => s.starId).sort(), MAJORS);
+        assert.deepEqual(stars.filter(s => MAJORS.includes(s.starId)).map(s => s.starId).sort(), MAJORS,
+            'major identities must not be duplicated in a supporting-star list');
         assert.equal(new Set(stars.map(s => s.instanceId)).size, stars.length);
         assert.deepEqual(chart.unknownStars, []);
         for (const p of chart.palaces) for (const s of p.stars) {

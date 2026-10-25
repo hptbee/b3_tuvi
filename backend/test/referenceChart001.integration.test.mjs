@@ -14,6 +14,7 @@ test('mounted HTTP Reference 001 replays the calculation BASELINE and observes r
     assert.deepEqual(result.snapshot.calculation, fixture.calculation, 'BASELINE regression, not an independent domain oracle');
     assert.deepEqual(result.snapshot.formations, fixture.formations);
     assert.equal(result.chartResponse.normalizedChart.input.name, '');
+    assert.equal(result.chartResponse.normalizedChart.schoolId, result.snapshot.calculation.school.id);
     assert.equal(result.main.stars.length, 14);
     for (const r of result.main.stars) {
         assert.notEqual(normalizeStarKnowledge(r, r.starId).status, 'invalid_response');
