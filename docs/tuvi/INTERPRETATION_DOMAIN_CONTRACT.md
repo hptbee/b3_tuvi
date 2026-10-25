@@ -118,6 +118,14 @@ Each node, addressed by path, records **who decided it**. Origin is per node bec
 | `SCHOOL_RULE` | A registered school table supplies the operand | The brightness profile; the Tứ Hóa table |
 | `PROJECT_CONVENTION` | A B3 coding decision where the source is silent | The ML-1 meeting quorum (DSP-59, OPEN); a zone chosen for 會 |
 | `EDITORIAL_SPLIT` | One source sentence split into several units | thien_phu-menh-12 vs v2-menh-01 (Reviewer D H1) |
+| `RESEARCH_UNRESOLVED` | *(Amendment A1, R-P1-1.)* The node's operand or meaning is an open research question: an undefined star set (吉星, 會吉, 吉多), the identity of 二殺, 空亡 as a marker, an operand with no meaning (相生). It evaluates UNRESOLVED or is a placeholder. | 吉星 in 羊陀入廟加吉星 (J2:596): which stars count as 吉星 is not defined |
+
+**Normative tables (R-P1-1, 2026-10-25).** The complete classification of every SPECS rule text, the convention registry with recorded alternatives as tree rewrites, and the per-node registry are in [v3-domain-rulings-p1](../knowledge/research/v3-domain-rulings-p1/README.md): `rule-classes.json`, `conventions.json` and `node-origins.json`. The rule-code table below is a **summary (informative)**. Where it differs from those files, they govern. Known differences:
+- `HOST_EXACT` (a one-star solo gate) and its implied branch are `PROJECT_CONVENTION` SCOPE-1 (R-P2-1), not SOURCE_STATED.
+- Every `tu_hoa` and `brightness` leaf is `SCHOOL_RULE` (SCH.TU_HOA / SCH.BRIGHTNESS), whatever its rule code.
+- A leaf that only repeats its parent's rule code is `SOURCE_STATED`, with `withinConventions`.
+- `liked` is `PROJECT_CONVENTION` (DSP-59, DSP-12). `two`, `many` and `auspicious` are `RESEARCH_UNRESOLVED` (RU.*).
+- A host gate is B3-ADJ-v1-016 only for bare 加/見 tails, never for a malefic's own clause.
 
 **Source of origin.**
 - The runtime profile has no node-level rules.
@@ -142,7 +150,7 @@ Each node, addressed by path, records **who decided it**. Origin is per node bec
 | `two` (`二殺` identity open), `formation`, `many` (`吉多`), `auspicious` (`加吉`), `liked`, `天機梁月…` (any-one reading), and the residual descriptive codes `Thiên`, `Phủ`, `Vũ`, `Liêm`, `Phá`, `in`, `not`, `gloss` | `PROJECT_CONVENTION` unless R-P1-1 reclassifies them. The operand stays UNRESOLVED where the identity is open. | DSP-53, A-45, R-P1-1 |
 | A split of one source sentence into several entries | `EDITORIAL_SPLIT` (entry level) | The reviewer id, e.g. Reviewer D H1 |
 
-The table covers every rule-code prefix present in SPECS at `4f43d6b`. **R-P1-1** (Claude) confirms each residual code's origin before migration. Each convention's recorded **alternative reading** (SPECS `disputes[].alternative`, or the ruling text) is part of the convention record, because §7.2 needs it.
+The table covers every rule-code prefix present in SPECS at `4f43d6b`. **R-P1-1** (Claude) confirmed each residual code's origin before migration. Each convention's recorded **alternative reading** (SPECS `disputes[].alternative`, or the ruling text) is part of the convention record, because §7.2 needs it.
 
 ### 5.3 Unknown and unsupported operands
 
@@ -205,6 +213,14 @@ Codex does not infer a relation from valence or wording.
 
 **MIXED and NEUTRAL.** Valence alone never creates or removes a peer relation. Only the supplied relation list does.
 
+**Amendment A3 (R-P1-2).** Each relation in the list carries a normative `peerEffect`, which governs the evaluator over the `type` column above:
+- `LIVE_PEER`: §7.1 row 6 applies.
+- `SHOWN_TOGETHER`: both are shown and neither is CONTESTED.
+- `NONE`: no interaction (disjoint, or encoded as an exclusion).
+- `REPLACES_RIGHT`: `supersedes`.
+
+A relation whose type is not yet ruled (`status` UNRESOLVED, or UNVERIFIED_LINT from the packet linter) has `type: null` and is a **live peer**: fail-closed, with no contradiction asserted. A compatible pair (`COMPATIBLE_NO_RELATION`) may be `SHOWN_TOGETHER`. `peers[]` exposes `relationStatus`.
+
 ### 6.4 Disputes as data
 
 ```text
@@ -254,7 +270,7 @@ applicability {
 
 - **Definition.** A `PROJECT_CONVENTION` node is **decisive** for a result when re-evaluating the unit with that node replaced by any of the convention's **recorded alternative readings** (§5.2) gives a different `result`.
 - **Admissible alternatives.** Only an alternative reading that concerns **this node's own operand or list**, and that is **realizable on some chart**, is used. A reading recorded for another list (e.g. DSP-12's 左右/空劫 alternative on a 羊陀火鈴 node), or a structurally impossible one (e.g. the conjunctive 七殺破軍 for Vũ Khúc, who never shares a palace with both), is not an alternative for that node.
-- **No alternative.** A convention with no admissible alternative is decisive by default and is flagged `alternativeMissing` for Claude, unless the node is redundant by structure (as SI-1 below).
+- **No alternative** *(Amendment A2, R-P1-1)*. Where no specific alternative is recorded, the alternative is **NEUTRALIZE**: the node stops constraining the result, side-aware. In the condition tree, a child of `and` becomes MATCH and a child of `or` becomes NO_MATCH. In the exclusion tree, the node becomes NO_MATCH at every depth (it stops firing), including an `and` conjunct. A child of `not` is neutralised at the `not`. The convention is flagged `alternativeMissing` for Claude. This replaces "decisive by default", which would mark a node decisive even where removing it cannot change the result.
 - **One record per convention.** A ruling and its dispute id are one convention (e.g. Lead ruling 2 is recorded under DSP-59), never counted twice.
 - **Any result.** Decisive conventions are reported in `conventions[]` for **every** result, including DOES_NOT_APPLY. Only the positive case has its own name (`APPLIES_UNDER_CONVENTION`).
 - **Example.** SI-1's recorded alternative is removing the implied-branch node. For a pair that can only occur at those branches, the result cannot change, so SI-1 is not decisive. ML-1 (DSP-59) is decisive for Thiên Phủ/Mệnh -12 in Reference Chart 001, because its "all members" alternative gives DOES_NOT_APPLY.

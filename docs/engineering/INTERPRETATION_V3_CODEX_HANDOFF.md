@@ -32,7 +32,7 @@ Nothing in this handoff releases content or changes a calculation formula.
 | **H-P1-1** | P1 | JSON Schema for `InterpretationUnit` and `Synthesis` (contract §2, §8) | P0 | Schema committed; examples validate |
 | **H-P1-2** | P1 | Validators for the contract §2 invariants | H-P1-1 | Rejection tests for each invariant: missing primary locator; node without evidence or origin; any numeric score, weight or confidence; collapsed status |
 | **H-P1-3** | P1 | Lossless migration of the 161 entries, 14 claims, 14 + 12 star records and 63 formations (contract §14). Node origin comes from SPECS `nodeLocators` through the contract §5.2 table, with no default. | H-P1-1; Claude R-P1-1 and R-P1-3 | A migration report lists every unmapped or dropped field (e.g. `confidence`, `evidenceScore`). Claude reviews it. |
-| **H-P1-4** | P1 | An evaluator emitting contract §7: `APPLIES_UNDER_CONVENTION`, `maskedUnresolved`, `peers` | H-P1-3 | Cohort parity report vs the current resolver, with intentional differences listed. Reference Chart 001: the 7 internal matches reproduce, and every ENCODED unit in matrix §4 gives its stated result. Example: Thiên Phủ/Mệnh -12 gives APPLIES_UNDER_CONVENTION with decisive DSP-59 (the ML-1 / Lead ruling 2 quorum) and DSP-11. DSP-12 is non-decisive here, because its alternative concerns other lists (contract §7.1 decision table, §7.2 decisiveness and admissible alternatives). |
+| **H-P1-4** | P1 | An evaluator emitting contract §7: `APPLIES_UNDER_CONVENTION`, `maskedUnresolved`, `peers` | H-P1-3 | Cohort parity report vs the current resolver, with intentional differences listed. Reference Chart 001: the 7 internal matches reproduce, and every ENCODED unit in matrix §4 gives its stated result, where the P1 consequences table ([P2_RULINGS](../knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md)) governs over stale §4 rows. Example: Thiên Phủ/Mệnh -12 gives APPLIES_UNDER_CONVENTION with decisive DSP-59 (the ML-1 / Lead ruling 2 quorum) only. *P1 correction:* DSP-11 is not decisive (§1a). DSP-12 is non-decisive here, because its alternative concerns other lists (contract §7.1 decision table, §7.2 decisiveness and admissible alternatives). |
 | **H-P1-5** | P1 | Generalized Rule E peers (contract §6.3): cross-star peers in the same function palace, **from Claude's relation list only** | H-P1-4; Claude R-P1-2 | A hand-made fixture with two different star ids in one palace and a `contradicts` relation gives CONTESTED. MIXED and NEUTRAL units become peers only through the list. |
 | **H-P2-1** | P2 | New predicates **only with Claude's source definition**: `solo_host`, `vo_chinh_dieu`, `meets_set`, `hoa_on` | Claude spec per predicate | Positive and negative witnesses each; F-06 (`solo_host`) passes |
 | **H-P2-2** | P2 | Brightness-profile selection mechanism. **Default: none approved.** | D-1 for any activation | Without D-1 every brightness leaf stays UNRESOLVED (`BRIGHTNESS_UNAPPROVED`) |
@@ -49,6 +49,46 @@ Nothing in this handoff releases content or changes a calculation formula.
 | **H-P6-2** | P6 | DTO extension: `disputes`, `conventions`, `unresolved` (contract §6.4, §7); fail-closed adapters | P1 | Contract fixtures with rejection cases, mirroring `normalizeContextualInterpretations` |
 | **H-P6-3** | P6 | One release-state source of truth for tests (audit A-04) | — | No test hard-codes the released set |
 | **H-P7-1** | P7 | `TEMPORAL` anchors and period context | P4/P5; D-7 | Period outputs carry their profile |
+
+## 1a. P1 domain inputs (delivered 2026-10-25)
+
+Packet: [`docs/knowledge/research/v3-domain-rulings-p1/`](../knowledge/research/v3-domain-rulings-p1/README.md). Every machine-readable decision links to its rationale document there.
+
+| Work item | Consume | Exact use |
+| --- | --- | --- |
+| H-P1-1 schema | contract §2, §5.2 (amendment A1: `RESEARCH_UNRESOLVED` origin), `conventions.json` `origins` | Origin enum; a `conventions[]` id list per node |
+| H-P1-2 validators | `rule-classes.json`, `conventions.json` `admissibility`, `migration-rulings.json` | Reject an unknown rule code (no default origin), an unknown convention id or an inadmissible rewrite. Migration checks M1–M8 become validator rules. |
+| H-P1-3 migration | `migration-rulings.json` (scope rules S1–S7, `fieldDispositions`, `valueMaps`, decisions M-D1..M-D16), `node-origins.json` (join by `unit` + `side` + `path`), `migration-register.json` (expected per-record mapping) | One unit per register row. Report every difference from the register. `confidence` and `evidenceScore` go to provenance only (M-D1). |
+| H-P1-4 evaluator | `conventions.json` `rewriteTypes` and each alternative's `rewrite`; contract §7.1 and §7.2 (amendment A2: side-aware NEUTRALIZE) | Decisiveness = re-evaluate with each admissible rewrite, for every result. Reproduce `ref001-decisiveness.json` over all 242 SPECS candidates, or report the difference. Matches: Thiên Phủ/Mệnh -12 DSP-59; v2-01 DSP-59 and DSP-64; the other four none computable. Non-matches: Tử Vi/Phu Thê -01 and Thiên Đồng/Nô Bộc v2-01 SCOPE-1; -09 B3-ADJ-v1-016. `NOT_COMPUTABLE_YET`, the brightness and Tứ Hóa tables, and `UNCOARSEN` are reported as not computable (`alternativeData: missing`), never as non-decisive. `ATTACH_PAIR_LEVEL` only via `attachments[]`. |
+| H-P1-5 generalized Rule E | `relations.json` (`peerEffect`, `status`); contract §6.3 amendment A3 | `peerEffect` is normative, not `type`. LIVE_PEER for `contradicts`, UNRESOLVED and UNVERIFIED_LINT (fail-closed). SHOWN_TOGETHER for `qualifies`, `supports` and `variant_of`, and where a compatible pair says so (REL-R-02). NONE for disjoint pairs and exceptions encoded as exclusions. Expose `relationStatus` in `peers[]`. Never derive a relation from valence. |
+
+**Blockers and open items:**
+- **R-P1-2-Q:** 22 lint pairs and 71 cell disputes, all fail-closed.
+- **R-P2-2:** escalated.
+- **TREE-LIMIT:** 26 coarsened nodes (10 roots). Lift the 64-node limit, then re-encode from SPECS.
+- **R-P2-1 is escalated as convention SCOPE-1 (owner D-8a).** Carry SCOPE-1 in `conventions[]` on the 44 tagged solo-gate nodes and on the 13 host claims (M-D16). Do not re-encode any unit to another reading. A co-host with no listed variant is also a SCOPE-1 case: encoded units keep their result and report SCOPE-1 (no `unlistedCoHost` re-encoding; withdrawn in review 2).
+- **Owner decisions:** D-1..D-8 stay open; see [OWNER_DECISION_OPTIONS.md](../knowledge/research/v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md), including what is safe to build before each one.
+
+## 1b. Fit with the merged H-P1-1/2 foundation (#201)
+
+[INTERPRETATION_V3_P1_FOUNDATION](INTERPRETATION_V3_P1_FOUNDATION.md) was written before these rulings, so four points need Codex's schema/validator changes. This is domain input to Codex's own schema, not a competing one.
+
+| # | Merged foundation | What the P1 rulings need | Evidence |
+| --- | --- | --- | --- |
+| 1 | `node.origin` enum: SOURCE_STATED, SCHOOL_RULE, PROJECT_CONVENTION, EDITORIAL_SPLIT | Add `RESEARCH_UNRESOLVED` (contract amendment A1) | 65 nodes (`node-origins.json`) |
+| 2 | `nodeOrigins` registry keyed by `ruleCode` alone, one `origin` and one `decisionRef` per code | Key the reviewed record by `unit` + `side` + `path`, as `node-origins.json` does. The same rule text takes different origins by operator and position (structural pass: a repeated operand leaf, a brightness leaf, a host gate, a solo gate). A node can also carry several conventions. | 181 of 271 rule texts map to more than one origin-and-convention set (3,729 nodes); 624 nodes carry several non-school conventions |
+| 3 | `relations` record `{fromUnitId, type, targetUnitId, decisionRef}` with a required `type` | Allow `type: null` with `status` and a normative `peerEffect` (contract §6.3 amendment A3). UNRESOLVED and UNVERIFIED_LINT relations are live peers with no type; compatible pairs can be SHOWN_TOGETHER. | 95 of 170 relations have `type: null` |
+| 4 | `unresolvedOperand.reasonCode` (… FORMATION_UNDEFINED, CONVENTION_OPEN …) | Per placeholder, use the reason code from the node's origin and convention, never by string substitution (table below) | 129 placeholders |
+
+**Placeholder reason codes:**
+
+| Placeholder origin / convention | `reasonCode` | Count |
+| --- | --- | --- |
+| PROJECT_CONVENTION, any convention (DSP-59/64/11/12/65, CO-1, EX-2/EX-4, DSP-58, TREE-LIMIT) | `CONVENTION_OPEN` | 91 |
+| RESEARCH_UNRESOLVED RU.UNDEFINED_SET or RU.ERSHA, without RU.READING_OPEN (an undefined set; the identity of 二殺) | `FORMATION_UNDEFINED` | 28 |
+| RESEARCH_UNRESOLVED RU.READING_OPEN (the source admits more than one reading; it wins over RU.ERSHA on the one node that carries both, so that node is counted here, not in the row above) | **no exact code.** It is neither silence nor an undefined formation. Recommended: a new `READING_OPEN`. Until then, block these nodes in the migration report. | 10. Four of them are also RU.MARKER (空亡 as a marker; the marker predicate is refused, A-17), where `PREDICATE_UNSUPPORTED` applies as well. |
+
+Until 1–3 land, H-P1-3 cannot load the packet losslessly into the merged validator. Report that as a migration blocker; never collapse a record to fit.
 
 ## 2. Data contracts Codex must not reinterpret
 

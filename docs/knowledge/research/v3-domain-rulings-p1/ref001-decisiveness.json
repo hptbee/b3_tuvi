@@ -1,0 +1,3696 @@
+{
+ "schema": "b3.v3-ref001-decisiveness/2",
+ "about": "Domain-owner verification evidence for R-P1-1 (not normative; Codex H-P1-4 is the evaluator). Every SPECS candidate on Reference Chart 001, evaluated with the resolver per-entry path (nothing is released). P2 units that are not SPECS candidates are hand-derived in P2_RULINGS.md and are not in this file.",
+ "summary": {
+  "input": {
+   "name": "",
+   "day": 10,
+   "month": 3,
+   "year": 1993,
+   "hour": 12,
+   "gender": 1
+  },
+  "chartCalendar": "b3-vietnamese-utc7/v1",
+  "evaluatedWith": "evaluateContextualEntry + applyAnchorInvariant (the resolver per-entry path)",
+  "candidates": 242,
+  "profileCandidates": 161,
+  "profileCrossCheckMismatches": [],
+  "baseline": {
+   "NO_MATCH": 235,
+   "MATCH": 6,
+   "UNRESOLVED": 1
+  },
+  "withDecisiveConvention": 5
+ },
+ "matches": [
+  {
+   "unit": "CSI-v1-tu_vi-phu_the-05",
+   "inProfile": true,
+   "starId": "tu_vi",
+   "palace": "phu_the",
+   "baseline": "MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ],
+   "tests": [
+    {
+     "convention": "SI-1",
+     "alternative": "NO_BRANCH",
+     "side": "condition",
+     "path": "$",
+     "admissible": true,
+     "rewrite": "BRANCH_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "B3-ADJ-v1-016",
+     "alternative": "HOST_PLUS_OPPOSITE",
+     "side": "exclusion",
+     "path": "$.items[0].items[1].item",
+     "admissible": true,
+     "rewrite": "HOST_PLUS_OPPOSITE_UNRESOLVED",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_T1",
+     "side": "exclusion",
+     "path": "$.items[0].items[2]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_W2",
+     "side": "exclusion",
+     "path": "$.items[0].items[2]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_WQC",
+     "side": "exclusion",
+     "path": "$.items[0].items[2]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[2]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "B3-ADJ-v1-016",
+     "alternative": "HOST_PLUS_OPPOSITE",
+     "side": "exclusion",
+     "path": "$.items[2]",
+     "admissible": true,
+     "rewrite": "HOST_PLUS_OPPOSITE_UNRESOLVED",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[3]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_T1",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[0]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_W2",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[0]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_WQC",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[0]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_T1",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_W2",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_WQC",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_T1",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[2]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_W2",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[2]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_WQC",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[2]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_T1",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[3]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_W2",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[3]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_WQC",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[3]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[4]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    }
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phu_the-06",
+   "inProfile": true,
+   "starId": "tu_vi",
+   "palace": "phu_the",
+   "baseline": "MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ],
+   "tests": [
+    {
+     "convention": "RD-10",
+     "alternative": "NO_SEX_GATE",
+     "side": "condition",
+     "path": "$.items[0]",
+     "admissible": true,
+     "rewrite": "SEX_GATE_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "SI-1",
+     "alternative": "NO_BRANCH",
+     "side": "condition",
+     "path": "$.items[2]",
+     "admissible": true,
+     "rewrite": "BRANCH_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_T1",
+     "side": "exclusion",
+     "path": "$.items[0].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_W2",
+     "side": "exclusion",
+     "path": "$.items[0].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_WQC",
+     "side": "exclusion",
+     "path": "$.items[0].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[1]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    }
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-12",
+   "inProfile": true,
+   "starId": "thien_phu",
+   "palace": "menh",
+   "baseline": "MATCH",
+   "decisiveConventions": [
+    "DSP-59"
+   ],
+   "notComputable": [],
+   "tests": [
+    {
+     "convention": "DSP-59",
+     "alternative": "ALL_MEMBERS",
+     "side": "condition",
+     "path": "$.items[2]",
+     "admissible": true,
+     "rewrite": "QUORUM_ALL_MEMBERS",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": true
+    },
+    {
+     "convention": "DSP-59",
+     "alternative": "HOST_ANY",
+     "side": "condition",
+     "path": "$.items[2]",
+     "admissible": true,
+     "rewrite": "QUORUM_HOST_ANY",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "DSP-11",
+     "alternative": "RULED_ZONE",
+     "side": "condition",
+     "path": "$.items[2].items[1]",
+     "admissible": true,
+     "rewrite": "RESOLVE_PLACEHOLDER_BOTH",
+     "results": [
+      "MATCH",
+      "MATCH"
+     ],
+     "decisive": false
+    }
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_phu-menh-01",
+   "inProfile": true,
+   "starId": "thien_phu",
+   "palace": "menh",
+   "baseline": "MATCH",
+   "decisiveConventions": [
+    "DSP-59",
+    "DSP-64"
+   ],
+   "notComputable": [],
+   "tests": [
+    {
+     "convention": "DSP-59",
+     "alternative": "ALL_MEMBERS",
+     "side": "condition",
+     "path": "$.items[1]",
+     "admissible": true,
+     "rewrite": "QUORUM_ALL_MEMBERS",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": true
+    },
+    {
+     "convention": "DSP-59",
+     "alternative": "HOST_ANY",
+     "side": "condition",
+     "path": "$.items[1]",
+     "admissible": true,
+     "rewrite": "QUORUM_HOST_ANY",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "DSP-64",
+     "alternative": "ZONE_TAM_HOP",
+     "side": "condition",
+     "path": "$.items[1]",
+     "admissible": true,
+     "rewrite": "ZONE_TO_TAM_HOP",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "DSP-64",
+     "alternative": "ZONE_HOST",
+     "side": "condition",
+     "path": "$.items[1]",
+     "admissible": true,
+     "rewrite": "ZONE_TO_HOST",
+     "results": [
+      "UNRESOLVED"
+     ],
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-no_boc-04",
+   "inProfile": true,
+   "starId": "thien_dong",
+   "palace": "no_boc",
+   "baseline": "MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ],
+   "tests": [
+    {
+     "convention": "SI-1",
+     "alternative": "NO_BRANCH",
+     "side": "condition",
+     "path": "$",
+     "admissible": true,
+     "rewrite": "BRANCH_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "EX-1",
+     "alternative": "PAIR_LEVEL",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "ATTACH_PAIR_LEVEL"
+    },
+    {
+     "convention": "EX-1",
+     "alternative": "NO_TAIL",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": true,
+     "rewrite": "NEUTRALIZE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "EX-1",
+     "alternative": "ENTRY_LEVEL",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "NOT_COMPUTABLE_YET"
+    },
+    {
+     "convention": "B3-ADJ-v1-016",
+     "alternative": "HOST_PLUS_OPPOSITE",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": true,
+     "rewrite": "HOST_PLUS_OPPOSITE_UNRESOLVED",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[1]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_T1",
+     "side": "exclusion",
+     "path": "$.items[1].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_W2",
+     "side": "exclusion",
+     "path": "$.items[1].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_WQC",
+     "side": "exclusion",
+     "path": "$.items[1].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[2]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_RUNTIME",
+     "side": "exclusion",
+     "path": "$.items[2].items[1].items[2]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_PER_SCHOOL",
+     "side": "exclusion",
+     "path": "$.items[2].items[1].items[2]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_RUNTIME",
+     "side": "exclusion",
+     "path": "$.items[2].items[1].items[3]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_PER_SCHOOL",
+     "side": "exclusion",
+     "path": "$.items[2].items[1].items[3]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_RUNTIME",
+     "side": "exclusion",
+     "path": "$.items[2].items[1].items[4]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_PER_SCHOOL",
+     "side": "exclusion",
+     "path": "$.items[2].items[1].items[4]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    }
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-no_boc-10",
+   "inProfile": true,
+   "starId": "thien_dong",
+   "palace": "no_boc",
+   "baseline": "MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ],
+   "tests": [
+    {
+     "convention": "SI-1",
+     "alternative": "NO_BRANCH",
+     "side": "condition",
+     "path": "$",
+     "admissible": true,
+     "rewrite": "BRANCH_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_T1",
+     "side": "exclusion",
+     "path": "$.items[0].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_W2",
+     "side": "exclusion",
+     "path": "$.items[0].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_WQC",
+     "side": "exclusion",
+     "path": "$.items[0].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[1]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_RUNTIME",
+     "side": "exclusion",
+     "path": "$.items[1].items[1].items[2]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_PER_SCHOOL",
+     "side": "exclusion",
+     "path": "$.items[1].items[1].items[2]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_RUNTIME",
+     "side": "exclusion",
+     "path": "$.items[1].items[1].items[3]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_PER_SCHOOL",
+     "side": "exclusion",
+     "path": "$.items[1].items[1].items[3]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_RUNTIME",
+     "side": "exclusion",
+     "path": "$.items[1].items[1].items[4]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_PER_SCHOOL",
+     "side": "exclusion",
+     "path": "$.items[1].items[1].items[4]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[2]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "B3-ADJ-v1-016",
+     "alternative": "HOST_PLUS_OPPOSITE",
+     "side": "exclusion",
+     "path": "$.items[2]",
+     "admissible": true,
+     "rewrite": "HOST_PLUS_OPPOSITE_UNRESOLVED",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[3]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": false
+    }
+   ]
+  }
+ ],
+ "decisiveNonMatches": [
+  {
+   "unit": "CSI-v1-tu_vi-phu_the-01",
+   "inProfile": true,
+   "starId": "tu_vi",
+   "palace": "phu_the",
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [
+    "SCOPE-1"
+   ],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ],
+   "tests": [
+    {
+     "convention": "SI-1",
+     "alternative": "NO_BRANCH",
+     "side": "condition",
+     "path": "$",
+     "admissible": true,
+     "rewrite": "BRANCH_REMOVE",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "SCOPE-1",
+     "alternative": "REPLACE",
+     "side": "condition",
+     "path": "$.items[0]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "NOT_COMPUTABLE_YET"
+    },
+    {
+     "convention": "SCOPE-1",
+     "alternative": "DIRECTIONAL",
+     "side": "condition",
+     "path": "$.items[0]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "NOT_COMPUTABLE_YET"
+    },
+    {
+     "convention": "SCOPE-1",
+     "alternative": "ADD",
+     "side": "condition",
+     "path": "$.items[0]",
+     "admissible": true,
+     "rewrite": "SOLO_GATE_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": true
+    },
+    {
+     "convention": "SCOPE-1",
+     "alternative": "REPLACE",
+     "side": "condition",
+     "path": "$.items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "NOT_COMPUTABLE_YET"
+    },
+    {
+     "convention": "SCOPE-1",
+     "alternative": "DIRECTIONAL",
+     "side": "condition",
+     "path": "$.items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "NOT_COMPUTABLE_YET"
+    },
+    {
+     "convention": "EX-1",
+     "alternative": "PAIR_LEVEL",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "ATTACH_PAIR_LEVEL"
+    },
+    {
+     "convention": "EX-1",
+     "alternative": "NO_TAIL",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": true,
+     "rewrite": "NEUTRALIZE",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "EX-1",
+     "alternative": "ENTRY_LEVEL",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "NOT_COMPUTABLE_YET"
+    },
+    {
+     "convention": "B3-ADJ-v1-016",
+     "alternative": "HOST_PLUS_OPPOSITE",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": true,
+     "rewrite": "HOST_PLUS_OPPOSITE_UNRESOLVED",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[1]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_T1",
+     "side": "exclusion",
+     "path": "$.items[1].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_W2",
+     "side": "exclusion",
+     "path": "$.items[1].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_WQC",
+     "side": "exclusion",
+     "path": "$.items[1].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[2]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "B3-ADJ-v1-016",
+     "alternative": "HOST_PLUS_OPPOSITE",
+     "side": "exclusion",
+     "path": "$.items[2].items[1]",
+     "admissible": true,
+     "rewrite": "HOST_PLUS_OPPOSITE_UNRESOLVED",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[3]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_RUNTIME",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[2]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_PER_SCHOOL",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[2]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_RUNTIME",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[3]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_PER_SCHOOL",
+     "side": "exclusion",
+     "path": "$.items[3].items[1].items[3]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[4]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[5]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": false
+    }
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phu_the-09",
+   "inProfile": false,
+   "starId": "tu_vi",
+   "palace": "phu_the",
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [
+    "B3-ADJ-v1-016"
+   ],
+   "notComputable": [],
+   "tests": [
+    {
+     "convention": "B3-ADJ-v1-016",
+     "alternative": "HOST_PLUS_OPPOSITE",
+     "side": "condition",
+     "path": "$.items[1]",
+     "admissible": true,
+     "rewrite": "HOST_PLUS_OPPOSITE_UNRESOLVED",
+     "results": [
+      "UNRESOLVED"
+     ],
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-no_boc-01",
+   "inProfile": true,
+   "starId": "thien_dong",
+   "palace": "no_boc",
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [
+    "SCOPE-1"
+   ],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ],
+   "tests": [
+    {
+     "convention": "SI-1",
+     "alternative": "NO_BRANCH",
+     "side": "condition",
+     "path": "$",
+     "admissible": true,
+     "rewrite": "BRANCH_REMOVE",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "SCOPE-1",
+     "alternative": "REPLACE",
+     "side": "condition",
+     "path": "$.items[0]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "NOT_COMPUTABLE_YET"
+    },
+    {
+     "convention": "SCOPE-1",
+     "alternative": "DIRECTIONAL",
+     "side": "condition",
+     "path": "$.items[0]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "NOT_COMPUTABLE_YET"
+    },
+    {
+     "convention": "SCOPE-1",
+     "alternative": "ADD",
+     "side": "condition",
+     "path": "$.items[0]",
+     "admissible": true,
+     "rewrite": "SOLO_GATE_REMOVE",
+     "results": [
+      "MATCH"
+     ],
+     "decisive": true
+    },
+    {
+     "convention": "SCOPE-1",
+     "alternative": "REPLACE",
+     "side": "condition",
+     "path": "$.items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "NOT_COMPUTABLE_YET"
+    },
+    {
+     "convention": "SCOPE-1",
+     "alternative": "DIRECTIONAL",
+     "side": "condition",
+     "path": "$.items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "NOT_COMPUTABLE_YET"
+    },
+    {
+     "convention": "EX-1",
+     "alternative": "PAIR_LEVEL",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "ATTACH_PAIR_LEVEL"
+    },
+    {
+     "convention": "EX-1",
+     "alternative": "NO_TAIL",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": true,
+     "rewrite": "NEUTRALIZE",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "EX-1",
+     "alternative": "ENTRY_LEVEL",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "NOT_COMPUTABLE_YET"
+    },
+    {
+     "convention": "B3-ADJ-v1-016",
+     "alternative": "HOST_PLUS_OPPOSITE",
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "admissible": true,
+     "rewrite": "HOST_PLUS_OPPOSITE_UNRESOLVED",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[1]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_T1",
+     "side": "exclusion",
+     "path": "$.items[1].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_W2",
+     "side": "exclusion",
+     "path": "$.items[1].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.BRIGHTNESS",
+     "alternative": "PROFILE_WQC",
+     "side": "exclusion",
+     "path": "$.items[1].items[1]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "CO-1",
+     "alternative": "REPORT_BOTH",
+     "side": "exclusion",
+     "path": "$.items[2]",
+     "admissible": true,
+     "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+     "results": [
+      "NO_MATCH"
+     ],
+     "decisive": false
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_RUNTIME",
+     "side": "exclusion",
+     "path": "$.items[2].items[1].items[2]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_PER_SCHOOL",
+     "side": "exclusion",
+     "path": "$.items[2].items[1].items[2]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_RUNTIME",
+     "side": "exclusion",
+     "path": "$.items[2].items[1].items[3]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_PER_SCHOOL",
+     "side": "exclusion",
+     "path": "$.items[2].items[1].items[3]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_RUNTIME",
+     "side": "exclusion",
+     "path": "$.items[2].items[1].items[4]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    },
+    {
+     "convention": "SCH.TU_HOA",
+     "alternative": "TABLE_PER_SCHOOL",
+     "side": "exclusion",
+     "path": "$.items[2].items[1].items[4]",
+     "admissible": "NOT_COMPUTABLE",
+     "rewrite": "SCHOOL_TABLE"
+    }
+   ]
+  }
+ ],
+ "allResults": [
+  {
+   "unit": "CSI-v1-tu_vi-menh-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-06",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-07",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-08",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-09",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-10",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-11",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-12",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-13",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-14",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-15",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-16",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-17",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-18",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-19",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-20",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-21",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-22",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-23",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-24",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-25",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-menh-26",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-tu_vi-menh-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-huynh_de-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-huynh_de-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-huynh_de-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-huynh_de-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-huynh_de-06",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-huynh_de-07",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-huynh_de-08",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phu_the-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [
+    "SCOPE-1"
+   ],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phu_the-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phu_the-03",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phu_the-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phu_the-05",
+   "inProfile": true,
+   "baseline": "MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phu_the-06",
+   "inProfile": true,
+   "baseline": "MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phu_the-07",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phu_the-08",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phu_the-09",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [
+    "B3-ADJ-v1-016"
+   ],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-tai_bach-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-tai_bach-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-tai_bach-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-tai_bach-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-tai_bach-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-tai_bach-06",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-tai_bach-08",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-tai_bach-09",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-thien_di-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-thien_di-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-thien_di-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-thien_di-04",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-thien_di-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-thien_di-06",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-thien_di-07",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-no_boc-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-no_boc-02",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-no_boc-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-no_boc-04",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-no_boc-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-no_boc-06",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-no_boc-07",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-no_boc-08",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-quan_loc-01",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-quan_loc-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-quan_loc-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-quan_loc-04",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-quan_loc-05",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-quan_loc-06",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-quan_loc-07",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-quan_loc-08",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-dien_trach-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-dien_trach-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-dien_trach-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-dien_trach-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-dien_trach-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-dien_trach-06",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phuc_duc-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phuc_duc-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phuc_duc-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phuc_duc-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phuc_duc-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phuc_duc-06",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phuc_duc-07",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phuc_duc-08",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-tu_vi-phuc_duc-09",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-06",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-07",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-08",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-09",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-10",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-11",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-12",
+   "inProfile": true,
+   "baseline": "MATCH",
+   "decisiveConventions": [
+    "DSP-59"
+   ],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-13",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-14",
+   "inProfile": false,
+   "baseline": "UNRESOLVED",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-15",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "DSP-65/DISJUNCTIVE",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-menh-16",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_phu-menh-01",
+   "inProfile": true,
+   "baseline": "MATCH",
+   "decisiveConventions": [
+    "DSP-59",
+    "DSP-64"
+   ],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_phu-menh-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_phu-menh-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_phu-menh-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-huynh_de-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-huynh_de-02",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-huynh_de-03",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-huynh_de-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-huynh_de-05",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-phu_the-01",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-phu_the-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-phu_the-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-phu_the-04",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-tai_bach-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-tai_bach-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-tai_bach-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-tai_bach-04",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-tai_bach-05",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "DSP-65/DISJUNCTIVE",
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-thien_di-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-thien_di-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-thien_di-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "TREE-LIMIT/FULL_TREE"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-thien_di-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "TREE-LIMIT/FULL_TREE"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-no_boc-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-no_boc-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-no_boc-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-no_boc-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-no_boc-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-quan_loc-01",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-quan_loc-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-quan_loc-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-quan_loc-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-quan_loc-05",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-dien_trach-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-dien_trach-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-dien_trach-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-dien_trach-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-dien_trach-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-dien_trach-06",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v1-thien_phu-phuc_duc-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-phuc_duc-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-phuc_duc-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-phuc_duc-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-phuc_duc-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v1-thien_phu-phuc_duc-06",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-01",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-04",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-06",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-07",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-08",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-09",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-10",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-11",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-12",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-13",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-14",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-15",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-16",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-17",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-18",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-19",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-20",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-21",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "DSP-53/ALL_THREE",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-22",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-23",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-24",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-25",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-26",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-27",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-28",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-29",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-30",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-31",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-32",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-menh-33",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-huynh_de-01",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-huynh_de-02",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-huynh_de-03",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-huynh_de-04",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-huynh_de-05",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-huynh_de-06",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-huynh_de-07",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-huynh_de-08",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-phu_the-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-phu_the-02",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-phu_the-03",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-phu_the-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-phu_the-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-phu_the-06",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-phu_the-07",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-phu_the-08",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-tai_bach-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-tai_bach-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME",
+    "TREE-LIMIT/FULL_TREE"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-tai_bach-03",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-tai_bach-04",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-tai_bach-05",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-tai_bach-06",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-tai_bach-07",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-thien_di-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-thien_di-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-thien_di-03",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-thien_di-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-thien_di-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-thien_di-06",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-thien_di-07",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-no_boc-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [
+    "SCOPE-1"
+   ],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-no_boc-02",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-no_boc-03",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-no_boc-04",
+   "inProfile": true,
+   "baseline": "MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-no_boc-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-no_boc-06",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-no_boc-07",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-no_boc-08",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-no_boc-09",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-no_boc-10",
+   "inProfile": true,
+   "baseline": "MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-quan_loc-01",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-quan_loc-02",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-quan_loc-03",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-quan_loc-04",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-quan_loc-05",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-quan_loc-06",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-quan_loc-07",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-dien_trach-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-dien_trach-02",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-dien_trach-03",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-dien_trach-04",
+   "inProfile": false,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-dien_trach-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-dien_trach-06",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL",
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCH.TU_HOA/TABLE_PER_SCHOOL",
+    "SCH.TU_HOA/TABLE_RUNTIME"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-dien_trach-07",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-phuc_duc-01",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-phuc_duc-02",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC",
+    "SCOPE-1/DIRECTIONAL",
+    "SCOPE-1/REPLACE"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-phuc_duc-03",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "SCH.BRIGHTNESS/PROFILE_T1",
+    "SCH.BRIGHTNESS/PROFILE_W2",
+    "SCH.BRIGHTNESS/PROFILE_WQC"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-phuc_duc-04",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": []
+  },
+  {
+   "unit": "CSI-v2-thien_dong-phuc_duc-05",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  },
+  {
+   "unit": "CSI-v2-thien_dong-phuc_duc-06",
+   "inProfile": true,
+   "baseline": "NO_MATCH",
+   "decisiveConventions": [],
+   "notComputable": [
+    "EX-1/ENTRY_LEVEL",
+    "EX-1/PAIR_LEVEL"
+   ]
+  }
+ ]
+}

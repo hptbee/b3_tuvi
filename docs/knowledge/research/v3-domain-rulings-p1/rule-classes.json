@@ -1,0 +1,399 @@
+{
+  "schema": "b3.v3-rule-classes/1",
+  "about": "Ordered classification of SPECS nodeLocators[].rule texts into a contract origin and conventions (R-P1-1). The FIRST matching class wins; a node whose rule text matches no class is a build error (never a default). 'also' patterns add further conventions without changing the origin. Rationale: R-P1-1_NODE_ORIGINS.md §3.",
+  "classes": [
+    {
+      "id": "C01",
+      "test": "64-node limit|coarsened|merged for the tree limit",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "TREE-LIMIT"
+      ]
+    },
+    {
+      "id": "C02",
+      "test": "^DSP-65",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-65"
+      ]
+    },
+    {
+      "id": "C03",
+      "test": "^ML-1b",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-64",
+        "DSP-59"
+      ]
+    },
+    {
+      "id": "C04",
+      "test": "^ML-1 meeting quorum",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-59"
+      ],
+      "also": [
+        {
+          "test": "zone unstated",
+          "conventions": [
+            "DSP-64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "test": "^quorum: at least two of the four in 三方|^intersection quorum reading",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-59"
+      ]
+    },
+    {
+      "id": "C06",
+      "test": "^one of the four only: quorum open",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-59",
+        "DSP-11"
+      ]
+    },
+    {
+      "id": "C07",
+      "test": "^proposed intersection reading \\(not adopted\\)",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-59"
+      ]
+    },
+    {
+      "id": "C08",
+      "test": "^support list",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-12",
+        "DSP-59"
+      ]
+    },
+    {
+      "id": "C09",
+      "test": "^list read disjunctively|^同垣: host palace; pair list read disjunctively|^左右 同垣",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-12"
+      ]
+    },
+    {
+      "id": "C10",
+      "test": "^天機梁月",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-53"
+      ]
+    },
+    {
+      "id": "C11",
+      "test": "RD-10",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "RD-10"
+      ]
+    },
+    {
+      "id": "C12",
+      "test": "counter-verse.*(男命|女命|header J2:2(08|44|12)|header J2:135)|(男命|女命) counter-verse|female charts only \\(DSP-58\\)",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-58",
+        "EX-4"
+      ]
+    },
+    {
+      "id": "C13",
+      "test": "^EX-4 L211|^EX-4 counter-verse|^EX-4 同垣|^EX-4 三方 explicit",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "EX-4"
+      ],
+      "also": [
+        {
+          "test": "DSP-58|男命|女命",
+          "conventions": [
+            "DSP-58"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "test": "^(男命|女命) verse header|^女命 (clause|prose clause|scope)|^女命 verse header|^女命 clause of the J2:201",
+      "origin": "SOURCE_STATED",
+      "conventions": []
+    },
+    {
+      "id": "C15",
+      "test": "^L127 prose",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "EX-2",
+        "EX-4"
+      ]
+    },
+    {
+      "id": "C16",
+      "test": "^R-GRADE",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "R-GRADE",
+        "SCH.BRIGHTNESS"
+      ]
+    },
+    {
+      "id": "C17",
+      "test": "^EX-2 zone not established|^EX-2 meeting zone not established|^EX-2 四正 not stated",
+      "origin": "RESEARCH_UNRESOLVED",
+      "conventions": [
+        "RU.READING_OPEN",
+        "EX-2"
+      ],
+      "also": [
+        {
+          "test": "二殺",
+          "conventions": [
+            "RU.ERSHA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "test": "^EX-2",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "EX-2"
+      ]
+    },
+    {
+      "id": "C18b",
+      "test": "^liked stars",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-59",
+        "DSP-12"
+      ],
+      "note": "J2:237 enumerates the liked stars (喜紫微昌曲左右祿存魁鉞權祿); what is open is the quorum and zone (review M3)."
+    },
+    {
+      "id": "C19",
+      "test": "undefined auspicious set|auspicious stars|auspicious set|吉多|加吉|會吉星|吉星\\), set undefined|^Phủ, Tướng, Tả, Hữu|^gloss exception 加吉不論",
+      "origin": "RESEARCH_UNRESOLVED",
+      "conventions": [
+        "RU.UNDEFINED_SET"
+      ]
+    },
+    {
+      "id": "C20",
+      "test": "^two sát \\(二殺\\)",
+      "origin": "RESEARCH_UNRESOLVED",
+      "conventions": [
+        "RU.ERSHA"
+      ]
+    },
+    {
+      "id": "C21",
+      "test": "^CO-1 marker or undefined set|^CO-1 unresolved operand|相生 has no operand|\\(reading open\\)",
+      "origin": "RESEARCH_UNRESOLVED",
+      "conventions": [
+        "RU.READING_OPEN"
+      ],
+      "also": [
+        {
+          "test": "marker",
+          "conventions": [
+            "RU.MARKER"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C21g",
+      "test": "^MENH_VERSE \\(idle seat; gathering\\)$",
+      "notOps": ["brightness"],
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-59",
+        "DSP-64"
+      ],
+      "note": "The gathering (湊) arm of the 男命 verse (header J2:208): host presence of any listed star, or a member in tam phương tứ chính with the quorum open. That is the ML-1 quorum and zone pattern. The brightness leaf of the same locator (idle seat 落閑宮) falls through to C22."
+    },
+    {
+      "id": "C22",
+      "test": "grade-keyed|^CO-1 brightness-keyed|陷地|陷宮|入廟|廟旺|旺地|不得地|落閑宮|idle seat|in temple|not in temple|^fallen|hãm clause",
+      "origin": "SCHOOL_RULE",
+      "conventions": [
+        "SCH.BRIGHTNESS"
+      ],
+      "also": [
+        {
+          "test": "CO-1",
+          "conventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "test": "EX-1",
+          "conventions": [
+            "EX-1",
+            "B3-ADJ-v1-016"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C23",
+      "test": "^TU_HOA$",
+      "origin": "SCHOOL_RULE",
+      "conventions": [
+        "SCH.TU_HOA"
+      ]
+    },
+    {
+      "id": "C24",
+      "test": "^CONDITION_WITH_IMPLIED_BRANCH$|^SI-1",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "SI-1"
+      ]
+    },
+    {
+      "id": "C25",
+      "test": "^ANY_IN_HOST|^host presence \\(見\\)|^malefic list \\(bare list",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "B3-ADJ-v1-016",
+        "DSP-12"
+      ],
+      "also": [
+        {
+          "test": "B3-ADJ-v1-002|end-of-entry tail",
+          "conventions": [
+            "EX-1"
+          ]
+        },
+        {
+          "test": "忌 on every carrier|Hóa Kỵ",
+          "conventions": [
+            "SCH.TU_HOA"
+          ]
+        },
+        {
+          "test": "anywhere else in tam phương tứ chính UNRESOLVED",
+          "conventions": [
+            "EX-2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C26",
+      "test": "^ANY_IN_ZONE$",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-11"
+      ]
+    },
+    {
+      "id": "C27",
+      "test": "(^|[ ;(])EX-1|^Thiên Đồng entry tail|^Thiên Lương entry tail|^Tử Vi tail",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "EX-1",
+        "B3-ADJ-v1-016"
+      ],
+      "also": [
+        {
+          "test": "CO-1",
+          "conventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "test": "忌 on every carrier|tu_hoa",
+          "conventions": [
+            "SCH.TU_HOA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C28",
+      "test": "^CO-1|^Tử Vi pair sub-clause",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "CO-1"
+      ],
+      "also": [
+        {
+          "test": "tail|加羊|見羊|加四殺",
+          "conventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "test": "tu_hoa|忌",
+          "conventions": [
+            "SCH.TU_HOA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C29",
+      "test": "^formation \\(機月同梁\\)",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "FDEF"
+      ]
+    },
+    {
+      "id": "C30",
+      "test": "^BIRTH_STEM \\(carried from the 嘉會 clause",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-41"
+      ]
+    },
+    {
+      "id": "C31",
+      "test": "^BRANCH \\(若居巳亥\\)",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "DSP-66"
+      ]
+    },
+    {
+      "id": "C32",
+      "test": "^HOST_EXACT \\(solo",
+      "origin": "PROJECT_CONVENTION",
+      "conventions": [
+        "CO-1"
+      ]
+    },
+    {
+      "id": "C33",
+      "test": "^(STAR_PRESENT|STAR_ABSENT|BRANCH|BIRTH_STEM|OPPOSITE|PAIR_SAME_PALACE|HOST_EXACT|AND|OR|NOT|CONDITION|MENH_VERSE|MENH_PROSE|FU_VERSE|FU_GLOSS|MENH_BRANCH_TABLE|MENH_OR_PALACE_CONDITION|SOURCE_TAIL_EXCLUSION|EXCLUSION_UNION)( |$|\\()|^與文曲同",
+      "origin": "SOURCE_STATED",
+      "conventions": []
+    },
+    {
+      "id": "C34",
+      "test": "^malefics in the three directions",
+      "origin": "RESEARCH_UNRESOLVED",
+      "conventions": [
+        "RU.READING_OPEN"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "schema": "b3.v3-domain-conventions/1",
+  "about": "R-P1-1 convention registry for the Interpretation Domain Contract (docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md §5.2, §7.2). Each entry records a node origin class, its chosen semantics, its recorded alternative readings as machine-applicable rewrites, and when an alternative is admissible for a given node. Rationale: R-P1-1_NODE_ORIGINS.md.",
+  "authority": "AI domain research by Claude (claude-opus-5-5), the V3 domain owner. Not a human, expert or product-owner decision. Owner decisions D-1..D-8 stay open (OWNER_DECISION_OPTIONS.md).",
+  "baseline": {
+    "main": "ddd088d",
+    "specs": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
+    "profile": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json"
+  },
+  "origins": {
+    "SOURCE_STATED": "The cited locator states the condition, or the node is a structural composition (and / or / not / exclusion union) of source-stated parts. Its own conventions, if any, are on its children.",
+    "SCHOOL_RULE": "The node's operand is supplied by a school table (brightness profile, Tứ Hóa table). The source names the grade or the transformation; the table decides whether the chart has it.",
+    "PROJECT_CONVENTION": "A B3 coding decision where the source is silent or ambiguous (quorum, zone, attachment, sex gating, list reading, scope).",
+    "RESEARCH_UNRESOLVED": "The node's operand or meaning is an open research question (undefined set, unknown identity, missing operand). It evaluates UNRESOLVED or is a placeholder. Proposed contract §5.2 amendment A1.",
+    "EDITORIAL_SPLIT": "One source sentence split into several entries (entry level)."
+  },
+  "rewriteTypes": {
+    "NEUTRALIZE": "The convention contributes nothing. Exclusion side: the convention subtree root is replaced by FALSE (the fragment never fires). Condition side: the subtree root is replaced by the identity of its parent (TRUE under and, FALSE under or); a condition root becomes TRUE. A child of not is neutralized at the not node. TRUE/FALSE are evaluator constants (verification tool: tautology or(p, not p) / contradiction and(p, not p) on the unit's own anchor).",
+    "QUORUM_ALL_MEMBERS": "Replace a meeting-quorum subtree (an or of pairs plus a single-member UNRESOLVED arm) by an and of every listed star in the same zone.",
+    "QUORUM_HOST_ANY": "Replace a meeting-quorum subtree by an or of star_present(host, s) for each listed star s.",
+    "ZONE_TO_HOST": "Replace every tam_phuong_tu_chinh(target, S) and tam_hop(target, S) leaf in the subtree by the host-palace leaf: star_present(target, s) for one star, same_palace(target, S) for several (all named stars in the host).",
+    "ZONE_TO_TAM_HOP": "Replace every tam_phuong_tu_chinh(target, S) leaf in the subtree by tam_hop(target, S).",
+    "HOST_PLUS_OPPOSITE_UNRESOLVED": "Keep star_present(host, S) as MATCH; where S is absent from the host but present in the opposite palace, the leaf is UNRESOLVED (B3-ADJ-v1-016 board note: W2:601 checks the opposite palace as a second step).",
+    "SEX_GATE_REMOVE": "Remove the native_sex conjunct from the and that carries it.",
+    "BRANCH_REMOVE": "Remove the branch conjunct (implied branch).",
+    "PAIR_CONJUNCTIVE": "In a POSITIVE condition only: wherever an or in the node subtree contains both members of 左右 [ta_phu, huu_bat] or 空劫 [dia_khong, dia_kiep] (the pairs DSP-12 records), require both members instead of either. Never 羊陀 (Kình and Đà never co-occur); never a list holding one member only.",
+    "QUYEN_LOC_DISJUNCTIVE": "Replace the 權祿 conjunction (a Quyền carrier and a 祿 star) by a disjunction (either).",
+    "ANY_TO_ALL": "Replace an or over a named set by an and over the same set (DSP-53 all-three reading of 天機梁月).",
+    "ATTACH_PAIR_LEVEL": "Add the conjunct star_present(host, attachStar): the tail applies only after the pair sub-clause it follows. Requires the per-node attachStar annotation (attachments in this file); not computable from the tree.",
+    "UNCOARSEN": "Restore the full tree replaced for the 64-node limit. Not reconstructible from the profile; alternativeData missing.",
+    "EXCLUSION_FRAGMENT_REMOVE": "Exclusion side only: replace the convention subtree root by FALSE (the fragment never withholds). Used for R-GRADE REVISION_1 and CO-1 REPORT_BOTH, so a removal can never widen an exclusion.",
+    "RESOLVE_PLACEHOLDER_BOTH": "Replace an unresolved placeholder arm by TRUE and, separately, by FALSE (two alternatives: a ruled zone may count the single member or not).",
+    "SOLO_GATE_REMOVE": "SCOPE-1 alternatives: replace a solo gate host_stars(target, [s], exact) by star_present(target, s) AND remove its implied-branch sibling in the same and (joint rewrite: the branch leaf only exists because of the solo gate).",
+    "NOT_COMPUTABLE_YET": "A recorded alternative with no mechanical rewrite on the current encoding (e.g. SCOPE-1 DIRECTIONAL needs the co-host clause direction; EX-1 ENTRY_LEVEL needs the removed attachment). Reported as alternativeData: missing; never treated as non-decisive."
+  },
+  "admissibility": [
+    "A1. The node carries the convention (node-origins.json conventions[]).",
+    "A2. The rewrite type applies to the node's own operand: ZONE_* need a zone leaf in the node's subtree; SEX_GATE_REMOVE needs a native_sex conjunct; BRANCH_REMOVE needs a branch conjunct; PAIR_CONJUNCTIVE needs both members of 左右 or 空劫 in an or within the node subtree, on the condition side; QUORUM_* need a quorum subtree; QUYEN_LOC_DISJUNCTIVE needs a 權祿 node; ATTACH_PAIR_LEVEL needs an attachments entry for the node. SOLO_GATE_REMOVE needs a host_stars exact one-star gate.",
+    "A3. The rewritten node is satisfiable on some chart (structurally possible). An alternative recorded for another list, or one that is structurally impossible, is not an alternative for this node (contract §7.2).",
+    "A4. A ruling and its dispute id are one convention (e.g. Lead ruling 2 is DSP-59); never counted twice.",
+    "A5. Decisive = some admissible alternative changes the contract result on the chart (contract §7.2). Evaluated per unit and chart; never stored in the unit."
+  ],
+  "conventions": [
+    {
+      "id": "SCH.BRIGHTNESS",
+      "origin": "SCHOOL_RULE",
+      "title": "Brightness / seat-grade operand",
+      "ownerDecision": "D-1",
+      "chosen": "The source names a grade (入廟, 旺, 得地, 利, 平, 陷, 閑宮, 廟旺, 不入廟). The brightness leaf is UNRESOLVED (BRIGHTNESS_UNAPPROVED) until an approved profile exists (contextualLeaves.js brightness leaf; SPECS vocabulary.resolverLeaves.brightness).",
+      "alternatives": [
+        {
+          "id": "PROFILE_T1",
+          "rewrite": "SCHOOL_TABLE",
+          "semantics": "Evaluate against the T1 (Tân Biên) profile = the runtime starStatus.json for the 14 main stars."
+        },
+        {
+          "id": "PROFILE_W2",
+          "rewrite": "SCHOOL_TABLE",
+          "semantics": "Evaluate against the W2 (全書 juan 2) seat grades (backend/src/data/brightness-profiles/w2-iztro-juan2)."
+        },
+        {
+          "id": "PROFILE_WQC",
+          "rewrite": "SCHOOL_TABLE",
+          "semantics": "Evaluate against the Qing 7-grade chart (wqc-qing-ws2)."
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-29",
+          "DSP-52"
+        ],
+        "docs": [
+          "docs/knowledge/research/human-review-preparation-v1/brightness-adjudication/BRIGHTNESS_DECISION.md",
+          "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.md"
+        ]
+      },
+      "decisiveness": "Always reported while D-1 is open: any brightness leaf that can change the result keeps the unit UNRESOLVED; masked brightness leaves go to maskedUnresolved.",
+      "verdict": "SCHOOL_RULE, fail-closed; owner decision D-1 required.",
+      "limitations": "The engine's displayed grade (T1) is not an operand; the four Hóa rows and the Xương/Khúc/Mã/Lộc Tồn rows are UNSOURCED (audit A-02).",
+      "codex": "Keep BRIGHTNESS_UNAPPROVED. A profile switch is a separate owner-gated change (H-P2-2)."
+    },
+    {
+      "id": "SCH.TU_HOA",
+      "origin": "SCHOOL_RULE",
+      "title": "Tứ Hóa table operand",
+      "ownerDecision": "D-3",
+      "chosen": "tu_hoa(target, star, hoa) holds only if every registered table gives that transformation for the birth stem; tables disagree: UNRESOLVED (TU_HOA_SCHOOL_VARIANT).",
+      "alternatives": [
+        {
+          "id": "TABLE_RUNTIME",
+          "rewrite": "SCHOOL_TABLE",
+          "semantics": "Runtime tuHoaMap.json (= iztro) only."
+        },
+        {
+          "id": "TABLE_PER_SCHOOL",
+          "rewrite": "SCHOOL_TABLE",
+          "semantics": "A school-selected table (Ming W1, Qing WS2, T1)."
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-01",
+          "DSP-02",
+          "DSP-03"
+        ],
+        "docs": [
+          "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md"
+        ]
+      },
+      "decisiveness": "Decisive wherever the birth stem is a variant stem (Canh, Tân, Nhâm) and the leaf can change the result. Non-decisive for Quý (Reference Chart 001).",
+      "verdict": "SCHOOL_RULE, fail-closed; owner decision D-3 required.",
+      "limitations": "The leaf reads the tables, not the Hóa stars drawn on the chart (by design).",
+      "codex": "Unchanged leaf semantics."
+    },
+    {
+      "id": "DSP-59",
+      "origin": "PROJECT_CONVENTION",
+      "title": "ML-1 meeting quorum (incl. Lead ruling 2 intersection quorum)",
+      "chosen": "A meeting list in a positive condition (會, 相會, 來相會, 沖合, 會合, 嘉會, 三方會): at least two listed stars in the zone MATCH; exactly one UNRESOLVED; none NO_MATCH. Zone: tam hợp where 三方 is written, otherwise tam phương tứ chính (DSP-64). Bare lists without a meeting verb (加, 見) keep host presence (B3-ADJ-v1-016).",
+      "alternatives": [
+        {
+          "id": "ALL_MEMBERS",
+          "rewrite": "QUORUM_ALL_MEMBERS",
+          "semantics": "Every listed star in the zone.",
+          "recordedIn": "DSP-59 alternative"
+        },
+        {
+          "id": "HOST_ANY",
+          "rewrite": "QUORUM_HOST_ANY",
+          "semantics": "Any listed star in the host palace (the DSP-11 option).",
+          "recordedIn": "DSP-59 alternative"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-59",
+          "DSP-11"
+        ],
+        "specsRules": [
+          "positiveVsExclusion"
+        ]
+      },
+      "decisiveness": "Decisive when ALL_MEMBERS or HOST_ANY changes the result. Reference Chart 001: CSI-v1-thien_phu-menh-12 and CSI-v2-thien_phu-menh-01 MATCH under the chosen reading and DOES_NOT_APPLY under ALL_MEMBERS (Linh and Đà absent from the zone), so DSP-59 is decisive for both (verification run).",
+      "verdict": "Retain as a disclosed PROJECT_CONVENTION (D-8). No source states a quorum.",
+      "limitations": "The quorum is not source-stated; results that depend on it are APPLIES_UNDER_CONVENTION.",
+      "codex": "Recognise quorum subtrees by node rule text 'ML-1', 'quorum', 'intersection' (rule-classes.json) and apply the two rewrites."
+    },
+    {
+      "id": "DSP-64",
+      "origin": "PROJECT_CONVENTION",
+      "title": "ML-1b zone for meeting verbs with no named zone",
+      "chosen": "One zone for both sides: tam phương tứ chính when the text names no zone (會合, 來相會, 相會, 沖會). Where 三方 or 同垣 is explicit, that zone and nothing wider.",
+      "alternatives": [
+        {
+          "id": "ZONE_TAM_HOP",
+          "rewrite": "ZONE_TO_TAM_HOP",
+          "semantics": "Narrow to tam hợp on both sides.",
+          "recordedIn": "DSP-64 alternative / OQ-ML1"
+        },
+        {
+          "id": "ZONE_HOST",
+          "rewrite": "ZONE_TO_HOST",
+          "semantics": "Narrow to the host palace on both sides.",
+          "recordedIn": "DSP-64 / OQ-ML1"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-64"
+        ]
+      },
+      "decisiveness": "Admissible only on nodes whose source names no zone. Inadmissible where the source writes 三方 (CSI-v1-thien_phu-menh-12: J2:246 三方會, zone source-stated). Reference Chart 001: CSI-v2-thien_phu-menh-01 (J2:237 會合, zone unstated) becomes UNRESOLVED under ZONE_HOST (only Hỏa Tinh in Mệnh), so DSP-64 is decisive there.",
+      "verdict": "Retain as a disclosed PROJECT_CONVENTION; owner question OQ-ML1 under D-8.",
+      "limitations": "—",
+      "codex": "Detect 'zone unstated' in the node rule text; never rewrite a zone written as 三方 / 同垣."
+    },
+    {
+      "id": "DSP-11",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Zone and quorum of meeting verbs (legacy; superseded for quorum by DSP-59, for zone by DSP-64)",
+      "chosen": "Positive conditions use the quorum (DSP-59); exclusions EXCLUDE on host presence and are UNRESOLVED when the trigger sits only elsewhere in tam phương tứ chính (EX-2).",
+      "alternatives": [
+        {
+          "id": "RULED_ZONE",
+          "rewrite": "RESOLVE_PLACEHOLDER_BOTH",
+          "semantics": "A ruled zone would replace the UNRESOLVED placeholder arm.",
+          "recordedIn": "DSP-11 alternative"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-11"
+        ]
+      },
+      "decisiveness": "Only the UNRESOLVED single-member arm carries DSP-11. It is decisive only on charts with exactly one listed star in the zone. Reference Chart 001 (two in zone): not decisive (engine: RESOLVE_PLACEHOLDER_BOTH leaves -12 MATCH). Correction: the handoff H-P1-4 example had named it decisive.",
+      "verdict": "Retain; recorded inside the DSP-59 quorum subtree.",
+      "limitations": "Its alternative is unspecific ('a ruled zone').",
+      "codex": "Treat the single-member arm as quorum-open (reasonCode CONVENTION_OPEN)."
+    },
+    {
+      "id": "DSP-12",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Pair lists read disjunctively (左右, 空劫, 昌曲)",
+      "chosen": "Disjunctive (any member) on the exclusion side and for host-presence triggers; a meeting list in a positive condition takes the quorum (DSP-59). 權祿 is governed by DSP-65.",
+      "alternatives": [
+        {
+          "id": "PAIR_CONJUNCTIVE",
+          "rewrite": "PAIR_CONJUNCTIVE",
+          "semantics": "A conjunctive reading of 左右 or 空劫 in positive conditions (the two pairs DSP-12 records).",
+          "recordedIn": "DSP-12 alternative"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-12"
+        ]
+      },
+      "decisiveness": "Admissible only on a condition-side node whose subtree has an or holding both members of 左右 or 空劫 (A2; 昌曲 is not a DSP-12 list). Never for 羊陀 lists. Reference Chart 001: (a) CSI-v1-thien_phu-menh-12 — its list is 羊陀火鈴, so the alternative is inadmissible: NOT decisive. (b) Thiên Tướng J2:751 加羊陀火鈴空劫有貶謫 (P2 unit) — the list contains 空劫, so the alternative is admissible, but Kình Dương alone in Quan Lộc satisfies the remaining disjunction under either reading: NOT decisive on this chart. (c) Vũ Khúc J2:691 七殺破軍同 — not a 左右/空劫 pair, and its conjunctive reading is structurally impossible: inadmissible. (d) CSI-v1-thien_phu-menh-14: not testable (its liked-star node is a placeholder).",
+      "verdict": "Retain as a disclosed PROJECT_CONVENTION (D-8).",
+      "limitations": "Correction (verified): REFERENCE_CHART_001 §4.5 had listed DSP-12 as decisive for J2:751; it is admissible there (the list holds 空劫) but not decisive on Reference Chart 001.",
+      "codex": "Apply PAIR_CONJUNCTIVE only to condition-side list nodes holding both members of a listed pair."
+    },
+    {
+      "id": "DSP-58",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Sex-scoped counter-verses (男命 / 女命 headers)",
+      "chosen": "A counter-condition stated under a 男命 header applies to male charts only, one under a 女命 header to female charts only: exclusion = and(native_sex, trigger); other sex NO_MATCH; unknown sex UNRESOLVED. The header gate on a verse used as its own candidate is SOURCE_STATED (rule-classes).",
+      "alternatives": [
+        {
+          "id": "ALL_CHARTS",
+          "rewrite": "SEX_GATE_REMOVE",
+          "semantics": "Superseded revisions 2–3: every counter-verse applies on all charts.",
+          "recordedIn": "DSP-58 alternative"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-58"
+        ],
+        "specsRules": [
+          "EX-4",
+          "EX-4-TD"
+        ]
+      },
+      "decisiveness": "Admissible on exclusion nodes that carry a native_sex conjunct from a 男命/女命 counter-verse. Decisive only on the opposite-sex or unknown-sex chart where the trigger fires. Reference Chart 001 (male): the male-gated counter-verses keep their effect, so the alternative changes nothing for male-gated nodes; it can change female-gated nodes only if their trigger fires.",
+      "verdict": "Retain (Lead ruling rev. 4); D-8.",
+      "limitations": "—",
+      "codex": "Sex gate on the exclusion side carries DSP-58; on the condition side (verse header) it is SOURCE_STATED."
+    },
+    {
+      "id": "RD-10",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Outcome naming a wife or husband implies the native's sex",
+      "chosen": "A line whose outcome names the wife (妻) is scoped to male charts; one naming the husband (夫) to female charts.",
+      "alternatives": [
+        {
+          "id": "NO_SEX_GATE",
+          "rewrite": "SEX_GATE_REMOVE",
+          "semantics": "Apply to both sexes (the outcome then reads as 'spouse').",
+          "recordedIn": "derived (no recorded alternative text); neutralization of the gate"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-58"
+        ],
+        "specsRules": []
+      },
+      "decisiveness": "Decisive only on a chart of the other sex. Reference Chart 001 (male): CSI-v1-tu_vi-phu_the-06 MATCH with or without the gate: NOT decisive.",
+      "verdict": "Retain; D-8.",
+      "limitations": "Alternative text not recorded in SPECS; NEUTRALIZE semantics used.",
+      "codex": "—"
+    },
+    {
+      "id": "DSP-65",
+      "origin": "PROJECT_CONVENTION",
+      "title": "權祿 means a Quyền carrier and a 祿 star together",
+      "chosen": "Lead ruling (rev. 7): a Quyền carrier and a 祿 star (Hóa Lộc or Lộc Tồn; both readings recorded). MATCH only where both readings hold; a chart satisfying one reading only, or holding only 權 or only 祿, is UNRESOLVED; a chart holding neither is NO_MATCH.",
+      "alternatives": [
+        {
+          "id": "DISJUNCTIVE",
+          "rewrite": "QUYEN_LOC_DISJUNCTIVE",
+          "semantics": "權 or 祿 (DSP-12 practice).",
+          "recordedIn": "DSP-65 alternative"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-65",
+          "DSP-35",
+          "DSP-62"
+        ]
+      },
+      "decisiveness": "Decisive where exactly one of 權 / 祿 is present in the zone. Reference Chart 001, CSI-v1-thien_phu-menh-15 (J2:245): Mệnh's zone (Dậu, Sửu, Tị, Mão) holds neither a Quyền carrier (Hóa Quyền at Tí) nor a 祿 star (Lộc Tồn at Tí, Hóa Lộc at Mùi): DOES_NOT_APPLY under both readings: NOT decisive.",
+      "verdict": "Retain; D-8.",
+      "limitations": "Supersedes DSP-12 for 權祿 and DSP-35/62 for J2:643.",
+      "codex": "SPEC_ONLY today (no profile entry carries it)."
+    },
+    {
+      "id": "B3-ADJ-v1-016",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Bare 加 / 見 tails: the host palace is a sufficient gate",
+      "chosen": "Host presence of any listed star is a SUFFICIENT gate (not an established zone); tam phương and Thiên Không rejected; the wider zone is not evaluated (disclosed).",
+      "alternatives": [
+        {
+          "id": "HOST_PLUS_OPPOSITE",
+          "rewrite": "HOST_PLUS_OPPOSITE_UNRESOLVED",
+          "semantics": "Host+opposite UNRESOLVED (W2:601 checks the opposite palace as a second step).",
+          "recordedIn": "B3-ADJ-v1-016 reading"
+        }
+      ],
+      "evidence": {
+        "disputes": [],
+        "docs": [
+          "docs/engineering/quality/adjudication-board/DECISIONS.json#B3-ADJ-v1-016"
+        ]
+      },
+      "decisiveness": "Changes a result only when no listed star is in the host but one is in the opposite palace. Reference Chart 001: J2:751 (Kình Dương in the host Quan Lộc): NOT decisive. DECISIVE (DOES_NOT_APPLY vs UNRESOLVED): CSI-v1-tu_vi-phu_the-09, the J2:577 tail 加羊陀火鈴亦刑 (engine; Kình Dương at Sửu, opposite Mùi); the J2:691 and J2:700 tails, and the J2:700 pair clause 武曲同動中則吉 through its tail exclusion (hand; Hỏa Tinh at Dậu, opposite Mão); Thái Âm J2:828 加羊陀火鈴克母，不然過房棄祖 (hand; Linh Tinh at Thìn, opposite Tuất). Inadmissible for a malefic's own entry clause (e.g. J2:596 羊陀入廟加吉星: the star's own placement, not a 加 tail); build.mjs does not tag those.",
+      "verdict": "Retain (AI board, PROVISIONAL_B3_EDITORIAL); D-8.",
+      "limitations": "An AI board decision, not a source rule.",
+      "codex": "Node rule texts 'ANY_IN_HOST', 'host presence', 'EX-1 … tail', 'B3-ADJ-v1-016'."
+    },
+    {
+      "id": "EX-1",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Own tail in the same entry excludes on host presence; an end-of-entry tail covers the entry's co-host sub-clauses (B3-ADJ-v1-002, -004 to -006)",
+      "chosen": "SPECS rules EX-1. Attachment: entry-level for end-of-entry tails.",
+      "alternatives": [
+        {
+          "id": "PAIR_LEVEL",
+          "rewrite": "ATTACH_PAIR_LEVEL",
+          "semantics": "The tail attaches only to the pair sub-clause it follows (DSP-33, DSP-36 alternatives).",
+          "recordedIn": "DSP-33, DSP-36"
+        },
+        {
+          "id": "NO_TAIL",
+          "rewrite": "NEUTRALIZE",
+          "semantics": "The tail does not act on this candidate.",
+          "recordedIn": "neutralization"
+        },
+        {
+          "id": "ENTRY_LEVEL",
+          "rewrite": "NOT_COMPUTABLE_YET",
+          "semantics": "The tail applies to the whole entry (where DSP-36 chose pair level).",
+          "recordedIn": "DSP-36 alternative"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-33",
+          "DSP-36"
+        ],
+        "specsRules": [
+          "EX-1"
+        ],
+        "docs": [
+          "docs/engineering/quality/adjudication-board/DECISIONS.json#B3-ADJ-v1-002"
+        ]
+      },
+      "decisiveness": "PAIR_LEVEL is admissible only where attachments[] names the attach star. Reference Chart 001: Thiên Tướng J2:751's tail 加羊陀火鈴空劫有貶謫 follows the 廉貞同 sub-clause; under PAIR_LEVEL it needs Liêm Trinh in Quan Lộc (absent) and does not apply, so EX-1 is DECISIVE for that P2 unit (attachment R-P1-1-ATT-01). Reference Chart 001 also: Liêm Trinh J2:797 再加羊陀火鈴勞苦終身 follows 破軍同… ; as its own unfavourable unit it takes EX-1's ENTRY_LEVEL (R-P1-1-ATT-04): Đà La in Phúc Đức makes it APPLIES_UNDER_CONVENTION, and under PAIR_LEVEL (needs Phá Quân, absent) it would not apply, so EX-1/DSP-36 is decisive (hand). DSP-36's PAIR_LEVEL choice applies to the Thiên Phủ exclusion it affects (R-P1-1-ATT-03), where it is the wider exclusion; borrowed for a standalone unfavourable unit it would hide the clause. ENTRY_LEVEL is NOT_COMPUTABLE_YET in the tool.",
+      "verdict": "Retain; D-8.",
+      "limitations": "Attachment is a reading of the entry structure; no source punctuation decides it.",
+      "codex": "Use attachments[] for PAIR_LEVEL; never infer the attach star."
+    },
+    {
+      "id": "EX-2",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Meeting verbs in counter-conditions: host EXCLUDES; elsewhere in tam phương tứ chính UNRESOLVED; explicit 三方 uses tam_hop",
+      "chosen": "SPECS rules EX-2.",
+      "alternatives": [
+        {
+          "id": "NO_ZONE",
+          "rewrite": "ZONE_TO_HOST",
+          "semantics": "Host only (no UNRESOLVED arm).",
+          "recordedIn": "derived from DSP-11 options"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-11"
+        ],
+        "specsRules": [
+          "EX-2"
+        ]
+      },
+      "decisiveness": "Decisive only where a listed star sits outside the host but inside the zone.",
+      "verdict": "Retain; D-8.",
+      "limitations": "—",
+      "codex": "—"
+    },
+    {
+      "id": "CO-1",
+      "origin": "PROJECT_CONVENTION",
+      "title": "EX-3 / CO-1: a co-hosting star's clause in the same palace section whose trigger is met and whose verdict runs against the candidate withholds it; a pair sub-clause governs its pair; a solo clause (獨守, 單居) is not met when a main star co-hosts",
+      "chosen": "SPECS rules EX-3 (CO-1); domain-candidates EVALUATION §2.",
+      "alternatives": [
+        {
+          "id": "REPORT_BOTH",
+          "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+          "semantics": "The co-host clause does not withhold; both are reported (relation registry decides contradicts/qualifies).",
+          "recordedIn": "neutralization; precedence rule REPORT_BOTH_WITH_CONFLICT"
+        }
+      ],
+      "evidence": {
+        "specsRules": [
+          "EX-3 (CO-1)",
+          "precedence"
+        ]
+      },
+      "decisiveness": "Decisive where the CO-1 exclusion fires (EXCLUDED → APPLIES under neutralization). Non-decisive where it is NO_MATCH.",
+      "verdict": "Retain; the solo-scope part is the R-P2-1 ruling (P2_RULINGS.md).",
+      "limitations": "Minor-star (phụ tinh) clauses are reused V1 codings; their own wording is not separately reviewed here.",
+      "codex": "—"
+    },
+    {
+      "id": "EX-4",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Mệnh counter-verses and prose tails of the host star act as exclusions of its Mệnh table lines (EX-4, EX-4-TD)",
+      "chosen": "SPECS rules EX-4, EX-4-TD (own-entry; J2 counter-verses not applied to J3 candidates, DSP-43).",
+      "alternatives": [
+        {
+          "id": "NOT_EXCLUSION",
+          "rewrite": "NEUTRALIZE",
+          "semantics": "Report the counter-verse as its own candidate only.",
+          "recordedIn": "neutralization"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-43",
+          "DSP-57",
+          "DSP-63"
+        ],
+        "specsRules": [
+          "EX-4",
+          "EX-4-TD"
+        ]
+      },
+      "decisiveness": "Decisive where the counter-verse fires.",
+      "verdict": "Retain; D-8.",
+      "limitations": "—",
+      "codex": "—"
+    },
+    {
+      "id": "SI-1",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Implied branch leaf for host compositions that fix the branches",
+      "chosen": "SPECS rules SI-1: it never changes a result.",
+      "alternatives": [
+        {
+          "id": "NO_BRANCH",
+          "rewrite": "BRANCH_REMOVE",
+          "semantics": "Drop the implied branch.",
+          "recordedIn": "SI-1 (never changes a result)"
+        }
+      ],
+      "evidence": {
+        "specsRules": [
+          "SI-1"
+        ]
+      },
+      "decisiveness": "Never decisive by construction (the composition can only occur at the implied branches). A validator check: if BRANCH_REMOVE ever changes a result, SI-1 was misapplied and must be reported.",
+      "verdict": "Retain; nonDecisiveConventions only.",
+      "limitations": "—",
+      "codex": "List in nonDecisiveConventions."
+    },
+    {
+      "id": "R-GRADE",
+      "origin": "PROJECT_CONVENTION",
+      "title": "A co-host entry's grade-keyed clause still applies next to its pair sub-clause (DSP-37)",
+      "chosen": "SPECS rules R-GRADE / R-GRADE-N.",
+      "alternatives": [
+        {
+          "id": "REVISION_1",
+          "rewrite": "EXCLUSION_FRAGMENT_REMOVE",
+          "semantics": "The pair sub-clause governs the whole entry for its pair (revision-1 reading).",
+          "recordedIn": "DSP-37 alternative"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-37",
+          "DSP-54"
+        ],
+        "specsRules": [
+          "R-GRADE",
+          "R-GRADE-N (counts)"
+        ]
+      },
+      "decisiveness": "Decisive where the grade-keyed clause leaves the unit UNRESOLVED.",
+      "verdict": "Retain; D-8.",
+      "limitations": "—",
+      "codex": "—"
+    },
+    {
+      "id": "DSP-53",
+      "origin": "PROJECT_CONVENTION",
+      "title": "天機梁月 any-one reading (L211)",
+      "chosen": "Any one of Thiên Cơ, Thiên Lương, Thái Âm meeting.",
+      "alternatives": [
+        {
+          "id": "ALL_THREE",
+          "rewrite": "ANY_TO_ALL",
+          "semantics": "All three.",
+          "recordedIn": "DSP-53"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-53"
+        ]
+      },
+      "decisiveness": "Decisive at seats where the all-three reading is absent (Tị/Hợi, Mão/Dậu, Sửu/Mùi).",
+      "verdict": "Retain; D-8.",
+      "limitations": "—",
+      "codex": "—"
+    },
+    {
+      "id": "DSP-41",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Elliptic birth stem carried from the 嘉會 clause (L201)",
+      "chosen": "Recorded both ways; OPERAND_BLOCKED either way.",
+      "alternatives": [
+        {
+          "id": "STANDALONE",
+          "rewrite": "NEUTRALIZE",
+          "semantics": "Standalone reading.",
+          "recordedIn": "DSP-41"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-41"
+        ]
+      },
+      "decisiveness": "—",
+      "verdict": "Retain.",
+      "limitations": "—",
+      "codex": "—"
+    },
+    {
+      "id": "DSP-66",
+      "origin": "PROJECT_CONVENTION",
+      "title": "J2:201 若居巳亥 opens a standalone condition",
+      "chosen": "Standalone (menh-08, MIXED).",
+      "alternatives": [
+        {
+          "id": "CONTINUES",
+          "rewrite": "NEUTRALIZE",
+          "semantics": "Continues 會吉星 (undefined set): UNRESOLVED.",
+          "recordedIn": "DSP-66"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-66"
+        ]
+      },
+      "decisiveness": "Decisive on female Tị/Hợi charts.",
+      "verdict": "Retain; D-8.",
+      "limitations": "—",
+      "codex": "—"
+    },
+    {
+      "id": "DSP-60",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Cross-entry exclusion cycles removed",
+      "chosen": "Removed in both directions for cross-entry pairs; both reported.",
+      "alternatives": [
+        {
+          "id": "KEEP_CYCLES",
+          "rewrite": "UNCOARSEN",
+          "semantics": "Keep the fail-closed exclusions (V1).",
+          "recordedIn": "DSP-60"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-60"
+        ]
+      },
+      "decisiveness": "The removed exclusions are not in the profile; alternativeData missing. Reported as a disclosed, non-live dispute (e.g. Thiên Đồng/Nô Bộc -10 on Reference Chart 001).",
+      "verdict": "Retain; D-8.",
+      "limitations": "Alternative not reconstructible from the profile.",
+      "codex": "Relation registry carries the cross-entry pairs."
+    },
+    {
+      "id": "DSP-55",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Timing: two favourable verdicts differing only in onset are not opposed (supersedes DSP-28 for them)",
+      "chosen": "Lead ruling CIV2 fix 3.",
+      "alternatives": [
+        {
+          "id": "TWO_WAY",
+          "rewrite": "UNCOARSEN",
+          "semantics": "Keep the DSP-28 two-way coding.",
+          "recordedIn": "DSP-55"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-55",
+          "DSP-28"
+        ]
+      },
+      "decisiveness": "—",
+      "verdict": "Retain.",
+      "limitations": "—",
+      "codex": "—"
+    },
+    {
+      "id": "PVE",
+      "origin": "PROJECT_CONVENTION",
+      "title": "positiveVsExclusion: conditions take the narrower reading of an ambiguity, exclusions the wider",
+      "chosen": "SPECS rules positiveVsExclusion.",
+      "alternatives": [],
+      "evidence": {
+        "specsRules": [
+          "positiveVsExclusion"
+        ]
+      },
+      "decisiveness": "A meta-rule: it is realised through the specific conventions above; not itself a node alternative.",
+      "verdict": "Retain.",
+      "limitations": "—",
+      "codex": "Not attached to nodes."
+    },
+    {
+      "id": "TREE-LIMIT",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Coarsening for the 64-node tree limit",
+      "chosen": "Some exclusion fragments were merged or coarsened to UNRESOLVED to fit the evaluator's 64-node limit (node rule texts 'coarsened', 'merged for the tree limit', '64-node limit').",
+      "alternatives": [
+        {
+          "id": "FULL_TREE",
+          "rewrite": "UNCOARSEN",
+          "semantics": "The uncoarsened fragment.",
+          "recordedIn": "node rule text"
+        }
+      ],
+      "evidence": {
+        "specsRules": []
+      },
+      "decisiveness": "alternativeData missing: report as convention TREE-LIMIT whenever such a node is in determiningNodes or unresolved[].",
+      "verdict": "Engineering simplification, not a domain rule. Codex H-P1-4 should lift the limit and re-encode these fragments from SPECS where the full form is recorded.",
+      "limitations": "Finding of this audit (R-P1-1 §4).",
+      "codex": "Flag; do not treat as a domain convention in public text."
+    },
+    {
+      "id": "FDEF",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Derived structural completeness of a named formation (機月同梁 complete at Dần/Thân)",
+      "chosen": "Structural derivation from the star layout.",
+      "alternatives": [],
+      "evidence": {
+        "specsRules": []
+      },
+      "decisiveness": "—",
+      "verdict": "SPEC_ONLY; formation identity goes through P3 (D-2).",
+      "limitations": "—",
+      "codex": "—"
+    },
+    {
+      "id": "RU.UNDEFINED_SET",
+      "origin": "RESEARCH_UNRESOLVED",
+      "title": "Undefined star sets (吉星, 會吉, 吉多, 加吉, meetings of unnamed auspicious sets)",
+      "chosen": "UNRESOLVED placeholder.",
+      "alternatives": [],
+      "evidence": {
+        "disputes": [
+          "DSP-32"
+        ],
+        "docs": [
+          "docs/tuvi/INTERPRETATION_DOMAIN_AUDIT_V3.md#A-45"
+        ]
+      },
+      "decisiveness": "Always listed in unresolved[] when it can change the result.",
+      "verdict": "Open research (A-45).",
+      "limitations": "—",
+      "codex": "reasonCode FORMATION_UNDEFINED / SOURCE_SILENT."
+    },
+    {
+      "id": "RU.ERSHA",
+      "origin": "RESEARCH_UNRESOLVED",
+      "title": "Identity of the two sát (二殺, L137)",
+      "chosen": "UNRESOLVED.",
+      "alternatives": [],
+      "evidence": {
+        "disputes": [
+          "DSP-10"
+        ]
+      },
+      "decisiveness": "—",
+      "verdict": "Open.",
+      "limitations": "—",
+      "codex": "—"
+    },
+    {
+      "id": "RU.MARKER",
+      "origin": "RESEARCH_UNRESOLVED",
+      "title": "空亡 / Tuần–Triệt operand (marker predicate refused, SP-01)",
+      "chosen": "UNRESOLVED or read as Địa Không (DSP-25).",
+      "alternatives": [],
+      "evidence": {
+        "disputes": [
+          "DSP-25"
+        ]
+      },
+      "decisiveness": "—",
+      "verdict": "Open (audit A-17).",
+      "limitations": "—",
+      "codex": "—"
+    },
+    {
+      "id": "RU.READING_OPEN",
+      "origin": "RESEARCH_UNRESOLVED",
+      "title": "Reading or operand open (相生 no operand; 'reading open'; zone not established)",
+      "chosen": "UNRESOLVED.",
+      "alternatives": [],
+      "evidence": {
+        "disputes": []
+      },
+      "decisiveness": "—",
+      "verdict": "Open.",
+      "limitations": "—",
+      "codex": "reasonCode SOURCE_SILENT."
+    },
+    {
+      "id": "SPLIT",
+      "origin": "EDITORIAL_SPLIT",
+      "title": "One clause split from its longevity predicate (SPECS rules SPLIT) or a sex-neutral prose split from a verse (Reviewer D H1)",
+      "chosen": "SPECS rules SPLIT; candidates with origin V2_NEW split from a V1 entry (v1Ref).",
+      "alternatives": [],
+      "evidence": {
+        "specsRules": [
+          "SPLIT"
+        ]
+      },
+      "decisiveness": "Entry level, not a node alternative.",
+      "verdict": "Retain.",
+      "limitations": "—",
+      "codex": "Set at unit level from SPECS origin/v1Ref."
+    },
+    {
+      "id": "SCOPE-1",
+      "origin": "PROJECT_CONVENTION",
+      "title": "R-P2-1: scope of a base (generic opening) clause when a main star co-hosts and the host entry lists a variant for it",
+      "chosen": "NO SINGLE CHOSEN FORM (escalated, owner D-8a). Existing encodings differ: SPECS contextual entries encode REPLACE (HOST_EXACT solo gate + implied branch; SPECS rules EX-3 (CO-1), R-GRADE); the board decision B3-ADJ-v1-003 for claim #9 chose DIRECTIONAL (9B: an opposite-direction co-host clause withholds the opening; a same-direction one does not); the other 12 host claims evaluate the host gate only (ADD-like).",
+      "alternatives": [
+        {
+          "id": "REPLACE",
+          "rewrite": "NOT_COMPUTABLE_YET",
+          "semantics": "Generic opening is solo-scoped; the pair clause governs (SPECS practice). This is the current form of the SPECS encodings, not an alternative to them.",
+          "recordedIn": "SPECS rules EX-3 (CO-1), R-GRADE"
+        },
+        {
+          "id": "DIRECTIONAL",
+          "rewrite": "NOT_COMPUTABLE_YET",
+          "semantics": "Only an opposite-direction co-host clause withholds the opening; same-direction clauses co-apply.",
+          "recordedIn": "B3-ADJ-v1-003 (9B)"
+        },
+        {
+          "id": "ADD",
+          "rewrite": "SOLO_GATE_REMOVE",
+          "semantics": "Base and pair clause both apply (9A-like).",
+          "recordedIn": "B3-ADJ-v1-003 alternatives; CLAIMS_09_12_13_14.md"
+        }
+      ],
+      "evidence": {
+        "disputes": [],
+        "docs": [
+          "docs/engineering/quality/adjudication-board/DECISIONS.json#B3-ADJ-v1-003",
+          "docs/engineering/quality/adjudication/CLAIMS_09_12_13_14.md"
+        ],
+        "specsRules": [
+          "EX-3 (CO-1)",
+          "R-GRADE"
+        ]
+      },
+      "decisiveness": "Decisive wherever the readings give different results. Reference Chart 001: CSI-v1-tu_vi-phu_the-01 and CSI-v2-thien_dong-no_boc-01 (engine: ADD would MATCH); the Thiên Lương/Nô Bộc claim and the P2 openings of Phá Quân, Vũ Khúc, Thất Sát and Tham Lang (hand; P2_RULINGS R-P2-1 table).",
+      "verdict": "PROJECT_CONVENTION, escalated: owner decision D-8a. Never resolved by migration.",
+      "limitations": "The textual evidence is mixed (P2_RULINGS R-P2-1). Scope: main stars only; the variant must be in the host star's own entry; minor-star variants and tails are EX-1/CO-1. A co-host with no listed variant is also a SCOPE-1 case (REPLACE: DOES_NOT_APPLY; ADD and DIRECTIONAL: APPLIES): encoded units keep their result and report SCOPE-1, new units are UNRESOLVED. DIRECTIONAL is undefined when either side is MIXED or NEUTRAL.",
+      "codex": "Tag every solo gate (host_stars exact, one star) and its implied branch with SCOPE-1 (build.mjs structural pass). Claim #9 carries DIRECTIONAL by board decision (B3-ADJ-v1-003); the other host claims are host-gate-only (ADD-like). Report the reading per unit."
+    }
+  ],
+  "attachments": [
+    {
+      "id": "R-P1-1-ATT-01",
+      "unit": "P2:thien_tuong:quan_loc:2",
+      "locator": {
+        "source": "J2",
+        "startLine": 751,
+        "endLine": 751
+      },
+      "tail": "加羊陀火鈴空劫有貶謫",
+      "follows": "廉貞同崢嶸權貴",
+      "attachStar": "liem_trinh",
+      "chosen": "ENTRY_LEVEL (EX-1)",
+      "note": "P2 unit (not in the profile). Decisive on Reference Chart 001."
+    },
+    {
+      "id": "R-P1-1-ATT-04",
+      "unit": "P2:liem_trinh:phuc_duc:2",
+      "locator": { "source": "J2", "startLine": 797, "endLine": 797 },
+      "tail": "再加羊陀火鈴勞苦終身，末年如意",
+      "follows": "破軍同不守靜，勞心費力",
+      "attachStar": "pha_quan",
+      "dispute": "DSP-36",
+      "chosen": "ENTRY_LEVEL (EX-1) for the standalone tail unit",
+      "note": "P2 unit (review 2, MED-2). DSP-36 chose PAIR_LEVEL for the Thiên Phủ exclusion it affects (ATT-03, the wider exclusion); a standalone unfavourable unit takes the entry-level reading so it is not hidden. Decisive on Reference Chart 001."
+    },
+    {
+      "id": "R-P1-1-ATT-02",
+      "unit": "CSI-v1-tu_vi-no_boc-08",
+      "dispute": "DSP-33",
+      "attachStar": "thien_tuong",
+      "chosen": "ENTRY_LEVEL"
+    },
+    {
+      "id": "R-P1-1-ATT-03",
+      "unit": "CSI-v1-thien_phu-phuc_duc-06",
+      "dispute": "DSP-36",
+      "attachStar": "pha_quan",
+      "chosen": "PAIR_LEVEL (DSP-36 chose pair-level, the wider exclusion)"
+    }
+  ]
+}
