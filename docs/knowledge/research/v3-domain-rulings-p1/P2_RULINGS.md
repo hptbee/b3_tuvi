@@ -19,17 +19,17 @@ None of these is a human, expert or product-owner decision. An independent AI re
 - Main stars only.
 - The variant must be in the host star's **own** entry.
 - Variants for minor stars (左右, 昌曲, 羊陀 …) and end-of-entry tails are not SCOPE-1; they are EX-1 / CO-1.
-- A co-host with **no** listed variant (e.g. Tử Vi with Thất Sát in Phu Thê: L577 lists 天府同, 天相同, 破軍同 and 貪狼同, but no 七殺同) is outside every reading below. The source is silent on it, so it is **UNRESOLVED**.
+- A co-host with **no** listed variant (e.g. Tử Vi with Thất Sát in Phu Thê: L577 lists 天府同, 天相同, 破軍同 and 貪狼同, but no 七殺同) is also a SCOPE-1 case (review 2, MED-1): REPLACE gives DOES_NOT_APPLY (the solo gate), while ADD and DIRECTIONAL give APPLIES (no variant withholds the opening). It is handled like a listed variant: encoded units keep their result and report SCOPE-1; new units are UNRESOLVED.
 
 ### Three recorded readings
 
 | Reading | Semantics | Recorded in | Rewrite |
 | --- | --- | --- | --- |
 | **REPLACE** | The opening is solo-scoped; the variant governs the pair | SPECS practice (rules EX-3 (CO-1), R-GRADE): `host_stars` exact + implied branch | current SPECS form |
-| **DIRECTIONAL** | Only an **opposite-direction** variant withholds the opening; a same-direction one co-applies. Undefined when either side is MIXED or NEUTRAL. | AI board B3-ADJ-v1-003 (9B) for claim #9; implemented for the host claims | hand only |
+| **DIRECTIONAL** | Only an **opposite-direction** variant withholds the opening; a same-direction one co-applies. Undefined when either side is MIXED or NEUTRAL. | AI board B3-ADJ-v1-003 (9B), encoded for claim #9 (Thiên Lương/Nô Bộc) only | hand only |
 | **ADD** | The opening and the variant both apply | B3-ADJ-v1-003 alternatives; [CLAIMS_09_12_13_14](../../../engineering/quality/adjudication/CLAIMS_09_12_13_14.md) | `SOLO_GATE_REMOVE` (removes the solo gate and its implied branch together) |
 
-The existing encodings already disagree: the contextual entries use REPLACE and the host claims use DIRECTIONAL. That disagreement is the reason this is escalated, not ruled.
+The existing encodings already disagree: the contextual entries use REPLACE; the Thiên Lương/Nô Bộc claim (#9) uses DIRECTIONAL (B3-ADJ-v1-003 9B, its one encoded co-host exclusion); the other 12 host claims encode the host gate only, with co-host branches `preserved_not_evaluated`, which behaves as ADD on a co-hosted chart (review 2, MED-4). That disagreement is the reason this is escalated, not ruled.
 
 ### Evidence (quoted), both directions
 
@@ -37,7 +37,7 @@ The existing encodings already disagree: the contextual entries use REPLACE and 
 | --- | --- | --- | --- |
 | REPLACE | L577 紫微晚聘諧老性剛，天府同諧老 | The variant restates the opening's outcome (諧老). That would be redundant if the opening already covered the pair. | moderate; classical prose often repeats |
 | REPLACE | L665 紫微災少，天府同亦少; L590 七殺早克，武曲同亦克 | The variant restates the **opening** with 亦 ("also"), which is needed only if the opening does not already cover the pair | moderate |
-| neither | L554 破軍同亦有三人 | 亦 restates the **previous variant** (天府同三人), not the opening (紫微有倚靠年長之兄 gives no count). *Correction: the first draft cited it for REPLACE.* | none |
+| neither | L554 破軍同亦有三人 | 亦 echoes the count of an earlier **variant** (天府同三人; the variant just before it is 天相同三四人), not the opening (紫微有倚靠年長之兄 gives no count). *Correction: the first draft cited it for REPLACE.* | none |
 | neither | L582 巨門同加四殺亦克 | 亦 restates the **tail** (加四殺欠和生離), not the opening. *Correction, as above.* | none |
 | both | L797 廉貞獨守忙中生福; L696 貪狼獨守在外勞碌; L678 文昌獨守災少; L727 文昌入廟獨守得力助主 | Solo scope is written out where it is meant. Read one way, unmarked openings are therefore **not** solo (ADD). Read the other way, the author marks solo only where it matters (REPLACE). | cuts both ways |
 | DIRECTIONAL | B3-ADJ-v1-003 (9B, PROVISIONAL, LOW-MEDIUM) | An AI board reading for one claim. It is not a source statement. | convention only |
@@ -95,7 +95,7 @@ The section openings hold two kinds of text.
 - L602 如本宮無星曜專看對宮有何星宿主有幾子: an empty Tử Tức palace, read the opposite palace.
 - L603 又看三方四正得南鬥星多主生男，北鬥星多主生女: more south-dipper stars in the four directions, sons; more north-dipper stars, daughters. *Correction (review): the first draft called this method; it states outcomes.*
 - L604 專看刑殺守本宮無製化相生，必然絕祀: punishing malefics guarding the palace without mitigation, no descendants. *Added (review).*
-- L818 太陽在陷宮主先克父，太陰星在陷宮主先克母 … 日生者主父存，夜生者主母在: Phụ Mẫu, Sun and Moon fallen; day or night birth.
+- L818 太陽在陷宮主先克父，太陰星在陷宮主先克母 … 日生者主父存，夜生者主母在: Phụ Mẫu. With the Sun fallen, the father is harmed first (先克父); with the Moon fallen, the mother first (先克母); when both are fallen, a day birth keeps the father and a night birth the mother. A traditional kin image under Rule G, never a prediction about a parent's life.
 
 **Ruling (DOMAIN_OWNER_RULED):**
 1. **A preamble adds no hidden condition to a star clause.** Each star clause is evaluated on its own stated conditions. The COVERAGE_MATRIX `section_preamble` condition kind is resolved accordingly.
@@ -112,7 +112,7 @@ The section openings hold two kinds of text.
   - L667 太陽頭風: **APPLIES**. Solo, with no preamble condition. Under Rule G it is a traditional symbolic image ("head wind"), never a diagnosis.
   - 陷宮亦主目疾欠光明: **UNRESOLVED** (D-1). Under T1 Thìn is V, so the would-be result is DOES_NOT_APPLY.
   - 太陰同加化忌，羊陀主眼目有傷: **DOES_NOT_APPLY** (Thái Âm is not in Tật Ách).
-- **L601:** DOES_NOT_APPLY. There is no malefic in Tử Tức (Ngọ) or in the opposite palace (Tí).
+- **L601:** DOES_NOT_APPLY. There is no malefic in Tử Tức (Ngọ) or in the opposite palace (Tí). Disclosure: Triệt is at Tí, and whether 空 can also be read as Tuần/Triệt is an open COVERAGE_MATRIX alias (as in 4.5). Under that reading the opposite-palace step would be UNRESOLVED.
 - **L603 and L604:** UNRESOLVED (undefined operands).
 - **Thiên Cơ in Tử Tức (L607 天機廟旺二人) and Thái Âm in Phụ Mẫu (L828 太陰入廟無克):** **UNRESOLVED** on brightness only (D-1).
 - **L818:** **UNRESOLVED** (D-1). Under T1, Thái Dương at Thìn is V and Thái Âm at Tuất is M, so neither is fallen. That is a would-be result, not an operand.
@@ -136,9 +136,9 @@ The section openings hold two kinds of text.
   - No malefic is in Thiên Di (Mão), so under the host gate the clause APPLIES.
   - Hỏa Tinh is in the opposite palace (Mệnh, Dậu). Under the host-plus-opposite reading the exclusion becomes UNRESOLVED, so the result would be UNRESOLVED.
 
-## Consequences for REFERENCE_CHART_001 §4 (complete list)
+## Consequences for REFERENCE_CHART_001 §4 (changed and new rows)
 
-These are listed by unit. "Engine" means verified in ref001-decisiveness.json; "hand" as above.
+This table governs over the stale §4 rows for H-P1-4 and H-P2-3. Rows it does not list keep their §4 value, and the R-P2-3 section units are listed in R-P2-3 above. These are listed by unit. "Engine" means verified in ref001-decisiveness.json; "hand" as above.
 
 | § | Unit | Result | Decisive | Class | Change |
 | --- | --- | --- | --- | --- | --- |
@@ -148,13 +148,13 @@ These are listed by unit. "Engine" means verified in ref001-decisiveness.json; "
 | 4.2 | unit 1 (L591 base) | **UNRESOLVED** (SCOPE-1) | SCOPE-1 | hand | was "DNA under replace" |
 | 4.3 | -12 | APPLIES_UNDER_CONVENTION | **DSP-59 only** | engine | DSP-11 removed (not decisive); DSP-12 inadmissible |
 | 4.3 | v2-01 | APPLIES_UNDER_CONVENTION | DSP-59, DSP-64 | engine | — |
-| 4.3 | -14 (SPEC_ONLY) | UNRESOLVED | brightness (D-1; not computable) | engine | DSP-12 removed (not decisive) |
+| 4.3 | -14 (SPEC_ONLY) | UNRESOLVED | brightness (D-1; not computable) | engine | DSP-12 removed: **not testable**, because the liked-star node is a placeholder and PAIR_CONJUNCTIVE cannot apply to it (review 2) |
 | 4.5 | unit 1a (L750 天相入廟文武皆宜食祿千鐘) | **EXCLUDED** (the L751 tail fires: Kình Dương is in the host) | **R-P1-1-ATT-01**: under pair-level attachment the tail does not exclude the opening, which is then UNRESOLVED (D-1) | hand | split, review H3 |
 | 4.5 | unit 1b (L750 陷地成敗) | UNRESOLVED (D-1) | — | hand | split; the unfavourable tail does not exclude an unfavourable clause |
 | 4.5 | unit 2 (L751 tail) | APPLIES_UNDER_CONVENTION | **R-P1-1-ATT-01** (ENTRY_LEVEL chosen; pair-level needs Liêm Trinh) | hand | — (DSP-12 and B3-ADJ non-decisive: Kình is in the host) |
 | 4.6 | base (v2-01) | DOES_NOT_APPLY | **SCOPE-1** | engine | was "UNRESOLVED until R-P2-1" |
 | 4.6 | -04, -10 | APPLIES | none computable (EX-1 attachment not computable; its trigger is absent in the host and the opposite palace, hand) | engine | — |
-| 4.7 | Thiên Lương claim | **APPLIES_UNDER_CONVENTION** | **SCOPE-1** (DIRECTIONAL, B3-ADJ-v1-003) | hand | review H1 |
+| 4.7 | Thiên Lương claim | **APPLIES_UNDER_CONVENTION** | **SCOPE-1** (DIRECTIONAL, B3-ADJ-v1-003) | hand | review H1. Note for the Nô Bộc dossier: the same pair and palace take opposite SCOPE-1 encodings (4.6 base REPLACE: DOES_NOT_APPLY; 4.7 DIRECTIONAL: APPLIES_UNDER_CONVENTION). Both are shown with SCOPE-1 until D-8a. |
 | 4.8 | unit 1 (L691 base) | **UNRESOLVED** (SCOPE-1) | SCOPE-1 | hand | — |
 | 4.8 | unit 2 (L691 pair) | APPLIES (R-P2-4) | — | hand | — |
 | 4.8 | unit 3 (L691 tail 加羊陀火鈴在外招是非) | DOES_NOT_APPLY | **B3-ADJ-v1-016** (Hỏa Tinh in the opposite palace, Dậu) | hand | **new row** (review H3) |
@@ -167,7 +167,7 @@ These are listed by unit. "Engine" means verified in ref001-decisiveness.json; "
 | 4.13 | unit 1 (L800 base) | **UNRESOLVED** (SCOPE-1) | SCOPE-1 | hand | — |
 | 4.13 | unit 2 (L800 廉貞同福薄) | APPLIES | — | hand | — |
 | 4.14 | unit 1 (L797 獨守) | DOES_NOT_APPLY | — | hand | — |
-| 4.14 | unit 2: L797 tail 再加羊陀火鈴勞苦終身，末年如意 | DOES_NOT_APPLY | **DSP-36** (attachment): pair-level (chosen) needs Phá Quân; under entry-level, Đà La in Phúc Đức would make it APPLIES | hand | **new row** (review H3) |
+| 4.14 | unit 2: L797 tail 再加羊陀火鈴勞苦終身，末年如意 | **APPLIES_UNDER_CONVENTION** (Đà La is in Phúc Đức) | **EX-1 / DSP-36 attachment** (R-P1-1-ATT-04): entry-level (EX-1, chosen for a standalone tail unit); under pair-level it needs Phá Quân and would be DOES_NOT_APPLY | hand | **new row** (review H3). *Corrected (review 2, MED-2):* DSP-36's pair-level choice is the wider *exclusion* for the Thiên Phủ candidate. Borrowing it for a standalone unfavourable unit would narrow it and hide it, which is not fail-closed. |
 
 The P2 star specifications carry the full unit lists (separate P2 PR).
 
@@ -177,8 +177,13 @@ The P2 star specifications carry the full unit lists (separate P2 PR).
 | --- | --- |
 | H1 | R-P2-1 "replace" contradicted B3-ADJ-v1-003 9B. It is now escalated as SCOPE-1 with three readings; §4.7 is listed under its actual encoded reading |
 | H2 | L554 and L582 removed as REPLACE evidence; 獨守 shown to cut both ways; the solo openings now report SCOPE-1 decisiveness (engine for -01 and Thiên Đồng v2-01, through `SOLO_GATE_REMOVE`, which removes the gate and its branch together) |
-| H3 | Missing units and decisive conventions added: L577 tail (-09), L691 and L700 tails, L700 pair clause, L797 tail (DSP-36), L828 不然過房棄祖, L667 陷宮…; 4.5 split into its 入廟 and 陷地 clauses |
+| H3 | Missing units and decisive conventions added: L577 tail (-09), L691 and L700 tails, L700 pair clause, L797 tail (EX-1/DSP-36; result corrected in review 2), L828 不然過房棄祖, L667 陷宮…; 4.5 split into its 入廟 and 陷地 clauses |
 | M5 | SCOPE-1 scope defined (main stars; the host's own entry; minor-star variants excluded) |
 | M7 | Every result is labelled engine or hand |
 | M8 | R-P2-4 is COMPATIBLE, not `qualifies` |
 | LOW | L603 is an outcome (not method); L604 added; L664 order disclosed; D-5: the source is silent elsewhere, not prohibitive |
+| Review 2 MED-1 | An unlisted co-host is a SCOPE-1 case, not "outside every reading"; the `unlistedCoHost: UNRESOLVED` instruction for encoded units is withdrawn |
+| Review 2 MED-2 | L797 tail: APPLIES_UNDER_CONVENTION under EX-1 entry-level (ATT-04), not DOES_NOT_APPLY |
+| Review 2 MED-3 | This table governs over stale §4 rows (handoff H-P1-4, H-P2-3); the encoded §4 rows are updated |
+| Review 2 MED-4 | DIRECTIONAL is encoded for claim #9 only; the other host claims are host-gate-only |
+| Review 2 LOW | L554 wording; L818 outcome restored; L601 Triệt alias disclosed; -14 "not testable"; 4.6/4.7 dossier note |

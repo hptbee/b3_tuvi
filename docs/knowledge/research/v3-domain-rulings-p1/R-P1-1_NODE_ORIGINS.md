@@ -22,7 +22,7 @@
 | Unclassified nodes | **0**. An unclassified rule text is a build error, never a default. |
 | Evidence locators | Every node's locators were re-hashed from the source text (SPECS `hashMethod.evidence`). **All verify.** |
 | Origins | SOURCE_STATED 2,854 · PROJECT_CONVENTION 1,402 · SCHOOL_RULE 369 · RESEARCH_UNRESOLVED 65 |
-| Nodes carrying a non-school convention | 1,525 (and 2,394 leaves that are operands of a parent's convention, `withinConventions`) |
+| Nodes carrying a non-school convention | 1,525 (and 2,355 leaves that are operands of a parent's convention, non-empty `withinConventions`) |
 
 **What the numbers say.**
 - About 30% of the nodes are **B3 coding convention** (PROJECT_CONVENTION), not source text.
@@ -127,7 +127,7 @@ TRUE and FALSE are the constants `or(P, not P)` and `and(P, not P)` on the unit'
    - **Non-matches with a decisive convention** (contract §7.2: reported for any result):
      - CSI-v1-tu_vi-phu_the-01 and CSI-v2-thien_dong-no_boc-01 (the co-hosted solo openings): **SCOPE-1**. Under ADD both MATCH.
      - CSI-v1-tu_vi-phu_the-09 (SPEC_ONLY, the L577 tail 加羊陀火鈴亦刑): **B3-ADJ-v1-016**. Kình Dương at Sửu is opposite Phu Thê (Mùi), giving UNRESOLVED.
-   - CSI-v1-thien_phu-menh-14 (SPEC_ONLY): UNRESOLVED on its liked-star placeholder and brightness. DSP-12 is not decisive. *Correction* to REFERENCE_CHART_001 §4.3.
+   - CSI-v1-thien_phu-menh-14 (SPEC_ONLY): UNRESOLVED on its liked-star placeholder and brightness. DSP-12 is **not testable** here: PAIR_CONJUNCTIVE cannot apply to a placeholder. *Correction* to REFERENCE_CHART_001 §4.3.
    - **SI-1 is decisive nowhere** on this chart. The validator fails the packet if any result says otherwise.
    - P2 units that are not SPECS candidates are hand-derived ([P2_RULINGS](P2_RULINGS.md), consequences table, each row labelled).
 4. **Tree-limit coarsening** (26 nodes; rule texts "coarsened", "merged for the tree limit", "64-node limit") is a documented engineering simplification and must not be presented as a domain rule. Codex should re-encode it once the limit is lifted (migration decision M-D14).

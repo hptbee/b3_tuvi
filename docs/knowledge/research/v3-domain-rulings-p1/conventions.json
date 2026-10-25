@@ -215,7 +215,7 @@
           "DSP-12"
         ]
       },
-      "decisiveness": "Admissible only on a condition-side node whose subtree has an or holding both members of 左右 or 空劫 (A2; 昌曲 is not a DSP-12 list). Never for 羊陀 lists. Reference Chart 001: (a) CSI-v1-thien_phu-menh-12 — its list is 羊陀火鈴, so the alternative is inadmissible: NOT decisive. (b) Thiên Tướng J2:751 加羊陀火鈴空劫有貶謫 (P2 unit) — the list contains 空劫, so the alternative is admissible, but Kình Dương alone in Quan Lộc satisfies the remaining disjunction under either reading: NOT decisive on this chart. (c) Vũ Khúc J2:691 七殺破軍同 — not a 左右/空劫 pair, and its conjunctive reading is structurally impossible: inadmissible. (d) CSI-v1-thien_phu-menh-14: not decisive (engine).",
+      "decisiveness": "Admissible only on a condition-side node whose subtree has an or holding both members of 左右 or 空劫 (A2; 昌曲 is not a DSP-12 list). Never for 羊陀 lists. Reference Chart 001: (a) CSI-v1-thien_phu-menh-12 — its list is 羊陀火鈴, so the alternative is inadmissible: NOT decisive. (b) Thiên Tướng J2:751 加羊陀火鈴空劫有貶謫 (P2 unit) — the list contains 空劫, so the alternative is admissible, but Kình Dương alone in Quan Lộc satisfies the remaining disjunction under either reading: NOT decisive on this chart. (c) Vũ Khúc J2:691 七殺破軍同 — not a 左右/空劫 pair, and its conjunctive reading is structurally impossible: inadmissible. (d) CSI-v1-thien_phu-menh-14: not testable (its liked-star node is a placeholder).",
       "verdict": "Retain as a disclosed PROJECT_CONVENTION (D-8).",
       "limitations": "Correction (verified): REFERENCE_CHART_001 §4.5 had listed DSP-12 as decisive for J2:751; it is admissible there (the list holds 空劫) but not decisive on Reference Chart 001.",
       "codex": "Apply PAIR_CONJUNCTIVE only to condition-side list nodes holding both members of a listed pair."
@@ -357,7 +357,7 @@
           "docs/engineering/quality/adjudication-board/DECISIONS.json#B3-ADJ-v1-002"
         ]
       },
-      "decisiveness": "PAIR_LEVEL is admissible only where attachments[] names the attach star. Reference Chart 001: Thiên Tướng J2:751's tail 加羊陀火鈴空劫有貶謫 follows the 廉貞同 sub-clause; under PAIR_LEVEL it needs Liêm Trinh in Quan Lộc (absent) and does not apply, so EX-1 is DECISIVE for that P2 unit (attachment R-P1-1-ATT-01). Reference Chart 001 also: Liêm Trinh J2:797 再加羊陀火鈴勞苦終身 follows 破軍同… ; DSP-36 chose PAIR_LEVEL (needs Phá Quân, absent: DOES_NOT_APPLY); under the ENTRY_LEVEL alternative Đà La in Phúc Đức makes it APPLY, so EX-1/DSP-36 is decisive (hand; R-P1-1-ATT-03 for the Thiên Phủ unit it affects). ENTRY_LEVEL is NOT_COMPUTABLE_YET in the tool.",
+      "decisiveness": "PAIR_LEVEL is admissible only where attachments[] names the attach star. Reference Chart 001: Thiên Tướng J2:751's tail 加羊陀火鈴空劫有貶謫 follows the 廉貞同 sub-clause; under PAIR_LEVEL it needs Liêm Trinh in Quan Lộc (absent) and does not apply, so EX-1 is DECISIVE for that P2 unit (attachment R-P1-1-ATT-01). Reference Chart 001 also: Liêm Trinh J2:797 再加羊陀火鈴勞苦終身 follows 破軍同… ; as its own unfavourable unit it takes EX-1's ENTRY_LEVEL (R-P1-1-ATT-04): Đà La in Phúc Đức makes it APPLIES_UNDER_CONVENTION, and under PAIR_LEVEL (needs Phá Quân, absent) it would not apply, so EX-1/DSP-36 is decisive (hand). DSP-36's PAIR_LEVEL choice applies to the Thiên Phủ exclusion it affects (R-P1-1-ATT-03), where it is the wider exclusion; borrowed for a standalone unfavourable unit it would hide the clause. ENTRY_LEVEL is NOT_COMPUTABLE_YET in the tool.",
       "verdict": "Retain; D-8.",
       "limitations": "Attachment is a reading of the entry structure; no source punctuation decides it.",
       "codex": "Use attachments[] for PAIR_LEVEL; never infer the attach star."
@@ -744,7 +744,7 @@
       "id": "SCOPE-1",
       "origin": "PROJECT_CONVENTION",
       "title": "R-P2-1: scope of a base (generic opening) clause when a main star co-hosts and the host entry lists a variant for it",
-      "chosen": "NO SINGLE CHOSEN FORM (escalated, owner D-8a). Existing encodings differ: SPECS contextual entries encode REPLACE (HOST_EXACT solo gate + implied branch; SPECS rules EX-3 (CO-1), R-GRADE); the board decision B3-ADJ-v1-003 for claim #9 chose DIRECTIONAL (9B: an opposite-direction co-host clause withholds the opening; a same-direction one does not).",
+      "chosen": "NO SINGLE CHOSEN FORM (escalated, owner D-8a). Existing encodings differ: SPECS contextual entries encode REPLACE (HOST_EXACT solo gate + implied branch; SPECS rules EX-3 (CO-1), R-GRADE); the board decision B3-ADJ-v1-003 for claim #9 chose DIRECTIONAL (9B: an opposite-direction co-host clause withholds the opening; a same-direction one does not); the other 12 host claims evaluate the host gate only (ADD-like).",
       "alternatives": [
         {
           "id": "REPLACE",
@@ -778,8 +778,8 @@
       },
       "decisiveness": "Decisive wherever the readings give different results. Reference Chart 001: CSI-v1-tu_vi-phu_the-01 and CSI-v2-thien_dong-no_boc-01 (engine: ADD would MATCH); the Thiên Lương/Nô Bộc claim and the P2 openings of Phá Quân, Vũ Khúc, Thất Sát and Tham Lang (hand; P2_RULINGS R-P2-1 table).",
       "verdict": "PROJECT_CONVENTION, escalated: owner decision D-8a. Never resolved by migration.",
-      "limitations": "The textual evidence is mixed (P2_RULINGS R-P2-1). Scope: main stars only; the variant must be in the host star's own entry; minor-star variants and tails are EX-1/CO-1. A co-host with no listed variant is outside every reading: UNRESOLVED. DIRECTIONAL is undefined when either side is MIXED or NEUTRAL.",
-      "codex": "Tag every solo gate (host_stars exact, one star) and its implied branch with SCOPE-1 (build.mjs structural pass). Claims carry DIRECTIONAL by board decision; report the reading per unit."
+      "limitations": "The textual evidence is mixed (P2_RULINGS R-P2-1). Scope: main stars only; the variant must be in the host star's own entry; minor-star variants and tails are EX-1/CO-1. A co-host with no listed variant is also a SCOPE-1 case (REPLACE: DOES_NOT_APPLY; ADD and DIRECTIONAL: APPLIES): encoded units keep their result and report SCOPE-1, new units are UNRESOLVED. DIRECTIONAL is undefined when either side is MIXED or NEUTRAL.",
+      "codex": "Tag every solo gate (host_stars exact, one star) and its implied branch with SCOPE-1 (build.mjs structural pass). Claim #9 carries DIRECTIONAL by board decision (B3-ADJ-v1-003); the other host claims are host-gate-only (ADD-like). Report the reading per unit."
     }
   ],
   "attachments": [
@@ -796,6 +796,17 @@
       "attachStar": "liem_trinh",
       "chosen": "ENTRY_LEVEL (EX-1)",
       "note": "P2 unit (not in the profile). Decisive on Reference Chart 001."
+    },
+    {
+      "id": "R-P1-1-ATT-04",
+      "unit": "P2:liem_trinh:phuc_duc:2",
+      "locator": { "source": "J2", "startLine": 797, "endLine": 797 },
+      "tail": "再加羊陀火鈴勞苦終身，末年如意",
+      "follows": "破軍同不守靜，勞心費力",
+      "attachStar": "pha_quan",
+      "dispute": "DSP-36",
+      "chosen": "ENTRY_LEVEL (EX-1) for the standalone tail unit",
+      "note": "P2 unit (review 2, MED-2). DSP-36 chose PAIR_LEVEL for the Thiên Phủ exclusion it affects (ATT-03, the wider exclusion); a standalone unfavourable unit takes the entry-level reading so it is not hidden. Decisive on Reference Chart 001."
     },
     {
       "id": "R-P1-1-ATT-02",

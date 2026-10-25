@@ -126,7 +126,7 @@
   - L700 武曲同動中則吉, through its tail exclusion;
   - L828 tail;
 - R-P1-1-ATT-01 (EX-1 attachment, Thiên Tướng J2:750/751);
-- DSP-36 (L797 tail).
+- EX-1 / DSP-36 attachment (L797 tail, R-P1-1-ATT-04).
 
 | Option | Description |
 | --- | --- |
@@ -143,7 +143,7 @@
 - restatements of the opening (L577 天府同諧老; L665 天府同亦少; L590 武曲同亦克) point to REPLACE;
 - 獨守 (L797, L696, L678, L727) cuts both ways.
 
-The existing encodings disagree. Contextual entries use REPLACE (SPECS EX-3 (CO-1), R-GRADE). The host claims use DIRECTIONAL (AI board B3-ADJ-v1-003 9B, PROVISIONAL, LOW-MEDIUM).
+The existing encodings disagree. Contextual entries use REPLACE (SPECS EX-3 (CO-1), R-GRADE). Claim #9 (Thiên Lương/Nô Bộc) uses DIRECTIONAL (AI board B3-ADJ-v1-003 9B, PROVISIONAL, LOW-MEDIUM). The other 12 host claims evaluate the host gate only, which behaves as ADD on a co-hosted chart.
 
 | Option | Description | Consequence on Reference Chart 001 |
 | --- | --- | --- |
@@ -155,4 +155,4 @@ The existing encodings disagree. Contextual entries use REPLACE (SPECS EX-3 (CO-
 - **Recommendation and why:** D8a-0 until a second witness (W1, pending human image checks) or an expert reading speaks to the base-plus-variant pattern. A choice made on mixed evidence would turn one reading into policy for every star. D8a-0 is fail-closed for new units, and it changes no encoded result.
 - **Affected:** 44 SCOPE-1 nodes (the contextual solo gates and their branches), the 13 host claims (M-D16), and every P2 opening with a listed co-host variant.
 - **Blocker:** a source reading, then the owner.
-- **Codex may safely do now:** carry SCOPE-1 in `conventions[]`; the `SOLO_GATE_REMOVE` rewrite for decisiveness; report UNRESOLVED for an unlisted co-host (H-P2-1 `solo_host`, `unlistedCoHost` mode). Do not re-encode any unit to another reading.
+- **Codex may safely do now:** carry SCOPE-1 in `conventions[]`; the `SOLO_GATE_REMOVE` rewrite for decisiveness; treat an unlisted co-host like a listed one (encoded units keep their result and report SCOPE-1). Do not re-encode any unit to another reading.

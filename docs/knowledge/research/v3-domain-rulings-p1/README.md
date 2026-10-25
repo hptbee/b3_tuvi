@@ -52,7 +52,7 @@ node --test validate-v3-rulings.test.mjs
    - DSP-12 is not decisive for -12 (inadmissible), **nor for Thiên Tướng J2:751** (admissible, but Kình Dương in the host decides). That was a correction; the decisive convention there is the EX-1 attachment.
 3. **Relations.** A valence-only declaration is never a contradiction: 22 lint pairs stay fail-closed and unruled. 120 relations are cross-star. `peerEffect` is normative (contract amendment A3).
 4. **Rulings:**
-   - **R-P2-1: escalated** as convention SCOPE-1 (D-8a). The text is mixed, and the existing encodings already disagree (contextual entries REPLACE; host claims DIRECTIONAL by AI board 9B).
+   - **R-P2-1: escalated** as convention SCOPE-1 (D-8a). The text is mixed, and the existing encodings already disagree (contextual entries REPLACE; claim #9 DIRECTIONAL by AI board 9B; the other host claims host-gate-only).
    - **R-P2-2: escalated** as UNRESOLVED.
    - R-P2-3: preambles add no hidden conditions; their section-wide clauses become units.
    - R-P2-4: compatible, shown together.

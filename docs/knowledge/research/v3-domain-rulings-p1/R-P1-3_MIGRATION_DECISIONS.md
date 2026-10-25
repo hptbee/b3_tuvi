@@ -43,7 +43,7 @@ The full field-by-field table is in migration-rulings.json `fieldDispositions`; 
 | M-D13 | A formation whose decision is not located, unresolved or in conflict can never be APPLIES (dispute IDENTITY or CODING) | yes | D-2 |
 | M-D14 | The 26 TREE-LIMIT nodes (10 coarsened roots) migrate as recorded; a full re-encode comes after the limit is lifted | as recorded | — |
 | M-D15 | Duplicates become provenance; relations naming them stay as history | yes | — |
-| M-D16 | The 13 host claims migrate as STAR_PLACEMENT units with their encoded host gate. Their co-host precedence follows B3-ADJ-v1-003 9B (DIRECTIONAL reading of SCOPE-1), recorded as a convention, not resolved; their limitations (`direct_host_only`, `cohost_branches_preserved_not_evaluated`, …) are copied unchanged | yes | D-8a |
+| M-D16 | The 13 host claims migrate as STAR_PLACEMENT units with their encoded host gate. Only claim #9 encodes a co-host precedence (B3-ADJ-v1-003 9B, the DIRECTIONAL reading of SCOPE-1); the other 12 are host-gate-only (ADD-like). Recorded as a convention, not resolved; their limitations (`direct_host_only`, `cohost_branches_preserved_not_evaluated`, …) are copied unchanged | yes | D-8a |
 
 **Value maps:**
 - `statement.domain`: 35 SPECS values, each mapped to an atomic set. A value not in the map is a migration error; check M8 passes.
@@ -84,4 +84,4 @@ M1 first flagged two units. Both are legitimate meetings in tam phương tứ ch
 - **TREE-LIMIT nodes:** their full form is not reconstructible from the profile (M-D14).
 - **SPEC_ONLY candidates** (81) migrate as units with research status SPEC_ONLY. They are evaluable, but their OPERAND_BLOCKED or EVIDENCE_INSUFFICIENT state stays visible.
 - **The 22 UNVERIFIED_LINT relations** (R-P1-2-Q) migrate fail-closed.
-- **SCOPE-1** (R-P2-1): the contextual entries (REPLACE) and the host claims (DIRECTIONAL) disagree. Migration keeps each as encoded and tags SCOPE-1; it does not harmonise them (D-8a).
+- **SCOPE-1** (R-P2-1): the contextual entries (REPLACE), claim #9 (DIRECTIONAL) and the other host claims (host gate only, ADD-like) disagree. Migration keeps each as encoded and tags SCOPE-1; it does not harmonise them (D-8a).
