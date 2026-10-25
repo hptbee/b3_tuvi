@@ -268,3 +268,11 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 - sourcePalaceFamilyApi.test.mjs: 84 actual fixture HTTP responses and14 boundary/ask requests through genuine production client validators. Withheld public/AI/fortune/internal text, no-store/privacy/logs and zero temporary SQLite writes; invalid bodies are synthetic engineering regressions, not source approval.
 
 - `contextualPeerContract.test.mjs`: synthetic, validated contextual entries and an in-memory runtime artifact (no review/ledger writes). Literal Rule E expectations from `CONTEXTUAL_PUBLICATION_V1.md` §4.3 isolate five peer links across matching, absent, excluded and unresolved condition/exclusion outcomes, nonblocking context controls, strict precedence over every peer, and all six entry-order permutations. Expected peer membership never calls production `related()`. `fixtures/contextualPeerMutants.mjs` supplies seven opt-in mutations to the existing harness; it adds no ordinary-CI subprocess runs. No fixture establishes a traditional interpretation or publication approval.
+
+## V3 migration engineering fixtures
+
+- `interpretationV3MigrationTreeAudit.test.mjs`: independent recorded-tree census, coarsening recovery limits and literal placeholder metadata contracts; source-comparative engineering audit, no reconstructed meaning.
+- `interpretationV3ReviewedPacket.test.mjs`: all reviewed node joins and exact AST projections, origin/reason/relation counts, synthetic invalid metadata and resource bounds; no chart oracle.
+- `interpretationV3ReviewedContract.test.mjs`: additive V2 contract and V1 compatibility, real source-span hashes, synthetic mapping/status/provenance attacks; no publication or expert attestation.
+- `interpretationV3Migration.test.mjs`: complete record archival, deterministic offline staging, explicit mapping failures and source-integrity mutations; regeneration is an engineering consistency check.
+- `interpretationV3MigrationParity.test.mjs`: actual contextual adapter reconciliation and projected legacy behavior on Reference Chart 001 plus six existing valid civil-input counterexamples; reviewed decisive/uncomputable metadata retained, not a V3 evaluator or proof of source correctness.
