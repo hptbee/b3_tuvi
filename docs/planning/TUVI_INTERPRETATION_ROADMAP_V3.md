@@ -194,15 +194,15 @@ These are the unresolved domain questions. They are kept separate from the confi
 
 ### 5.1 Claude research rulings (domain owner; recorded as AI research decisions and reviewable by the owner)
 
-| Id | Ruling | Phase |
-| --- | --- | --- |
-| R-P1-1 | Node-origin rule-code table, residual codes, alternative readings | P1 |
-| R-P1-2 | Relation list between units | P1 |
-| R-P1-3 | Per-unit domain decisions | P1 |
-| R-P2-1 | Base clause vs co-host variant (replace or add), applied uniformly | P2 |
-| R-P2-2 | CSI-D-027: -06 qualifies or contradicts -05 | P2 |
-| R-P2-3 | Section-preamble conditions | P2 |
-| R-P2-4 | CSI-D-042: Vũ Khúc and Thất Sát co-host clauses, qualifies or contradicts | P2 |
+| Id | Ruling | Phase | Status (2026-10-25, [v3-domain-rulings-p1](../knowledge/research/v3-domain-rulings-p1/README.md)) |
+| --- | --- | --- | --- |
+| R-P1-1 | Node-origin rule-code table, residual codes, alternative readings | P1 | Delivered: 4,690 nodes classified; convention registry with rewrites; Reference Chart 001 decisiveness verified on the engine for all 242 SPECS candidates |
+| R-P1-2 | Relation list between units | P1 | Delivered: 170 relations; 22 lint pairs and 71 cell disputes queued (R-P1-2-Q) |
+| R-P1-3 | Per-unit domain decisions | P1 | Delivered: 348 records, M-D1..16, checks M1–M8 pass |
+| R-P2-1 | Base clause vs co-host variant (replace or add), applied uniformly | P2 | **Escalated: convention SCOPE-1** (REPLACE / DIRECTIONAL / ADD; the text is mixed), owner decision D-8a. Encoded units keep their form and report SCOPE-1; new units are UNRESOLVED where the readings differ. |
+| R-P2-2 | CSI-D-027: -06 qualifies or contradicts -05 | P2 | **Escalated: UNRESOLVED** (fail-closed live peer) |
+| R-P2-3 | Section-preamble conditions | P2 | Ruled: no hidden conditions; method vs section-wide clauses |
+| R-P2-4 | CSI-D-042: Vũ Khúc and Thất Sát co-host clauses, qualifies or contradicts | P2 | Ruled: compatible, shown together (no relation type) |
 
 ## 6. Relation to the active roadmap
 

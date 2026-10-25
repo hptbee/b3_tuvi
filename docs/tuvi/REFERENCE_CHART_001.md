@@ -78,6 +78,29 @@ Every expected value below is a **contract result per unit**. A unit is an exist
 
 ## 4. The 14 main stars as placed: unit-level expectations
 
+> **Update 2026-10-25: P1 domain rulings** ([v3-domain-rulings-p1](../knowledge/research/v3-domain-rulings-p1/README.md)). The rows below are as merged in #200. The complete per-unit list of changed results and decisive conventions, each labelled as engine-verified or hand-derived, is the consequences table in [P2_RULINGS](../knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md). The P2 star specifications re-specify §4 in full. In short:
+> - **R-P2-1 is escalated** (convention SCOPE-1, owner decision D-8a; readings REPLACE, DIRECTIONAL, ADD).
+>   - Encoded co-hosted openings keep their result and list SCOPE-1 as decisive: 4.1 -01 and 4.6 base DOES_NOT_APPLY; 4.7 claim APPLIES_UNDER_CONVENTION.
+>   - New opening units whose result differs by reading are UNRESOLVED: 4.2 unit 1, 4.8 unit 1, 4.9 unit 1, 4.13 unit 1.
+>   - 4.14 unit 1 stays DOES_NOT_APPLY on its source-stated 獨守.
+> - **R-P2-2 (UNRESOLVED, escalated):** 4.1 -05 and -06 are **CONTESTED**, as a live peer, fail-closed. Both are shown with CSI-D-027.
+> - **R-P2-3:** a preamble adds no hidden condition.
+>   - 4.10 L667 太陽頭風 **APPLIES**, as a traditional symbolic image (Rule G). Its 陷宮 clause is UNRESOLVED (D-1).
+>   - 4.11 and 4.12 unit 1 stay UNRESOLVED on brightness only.
+>   - The section clauses (L601, L603, L604, L818) are their own units. L602 is D-5 evidence.
+> - **R-P2-4 (compatible, not qualifies):** 4.8 unit 2 and 4.9 unit 2 are shown together, and neither is CONTESTED.
+>   - 4.8 unit 2 APPLIES.
+>   - 4.9 unit 2 is **APPLIES_UNDER_CONVENTION** (B3-ADJ-v1-016, through its tail exclusion; Hỏa Tinh is in the opposite palace).
+> - **New rows with a decisive convention:**
+>   - L577 tail (`CSI-v1-tu_vi-phu_the-09`), L691 tail, L700 tail and L828 tail (now with 不然過房棄祖): DOES_NOT_APPLY, decisive B3-ADJ-v1-016;
+>   - L797 tail: DOES_NOT_APPLY, decisive DSP-36.
+> - **4.5:**
+>   - unit 1 is split into the 入廟 clause (EXCLUDED by the L751 tail, decisive R-P1-1-ATT-01) and the 陷地成敗 clause (UNRESOLVED, D-1);
+>   - unit 2's decisive convention is ATT-01. DSP-12 and B3-ADJ-v1-016 change nothing, because Kình Dương is in the host.
+> - **4.3:** -12 is decisive on **DSP-59 only**: DSP-11 is not decisive and DSP-12 is inadmissible. -14's DSP-12 is not decisive.
+> - **Citation corrections:** CSI-D-066 (Liêm–Phủ) and CSI-D-061 (Dương–Cự) concern other pairs than this chart's. CSI-D-032 concerns a Thiên Cơ pair clause, not the solo reading.
+> - **Verification:** [ref001-decisiveness.json](../knowledge/research/v3-domain-rulings-p1/ref001-decisiveness.json) evaluates all 242 SPECS candidates with the resolver's per-entry path, with 0 mismatches against the resolver.
+
 ### 4.1 Tử Vi @ Phu Thê (Mùi), co-host Phá Quân
 
 | Unit | Locator and source text | Valence | Result | Decisive conventions | Coverage | Notes |
@@ -103,9 +126,9 @@ Under BRIGHTNESS_PROVENANCE's rule, B is never a hard conflict, so fixture F-05 
 
 | Unit | Locator and source text | Valence | Result | Decisive conventions | Coverage | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `CSI-v1-thien_phu-menh-12` | J2:244/246 (男命): Hỏa, Linh, Kình, Đà meeting in the three directions (三方會), so crafty and deceitful (奸詐), toils much (多勞碌) | UNFAVOURABLE | **APPLIES_UNDER_CONVENTION** | ML-1 quorum (**DSP-59**, incl. the Lead ruling 2 intersection quorum; under its "all members" alternative: DOES_NOT_APPLY); **DSP-11** | ENCODED | Met by Hỏa Tinh (Mệnh) plus Kình Dương (Sửu, tam hợp). Linh is at Thìn and Đà at Hợi, outside the zone. Non-decisive here: DSP-12 (its alternative concerns other lists), DSP-58 (a male chart), DSP-01 (a Quý year, not Nhâm). |
+| `CSI-v1-thien_phu-menh-12` | J2:244/246 (男命): Hỏa, Linh, Kình, Đà meeting in the three directions (三方會), so crafty and deceitful (奸詐), toils much (多勞碌) | UNFAVOURABLE | **APPLIES_UNDER_CONVENTION** | ML-1 quorum (**DSP-59**, incl. the Lead ruling 2 intersection quorum; under its "all members" alternative: DOES_NOT_APPLY). *P1 correction:* DSP-11 is not decisive (engine) | ENCODED | Met by Hỏa Tinh (Mệnh) plus Kình Dương (Sửu, tam hợp). Linh is at Thìn and Đà at Hợi, outside the zone. Non-decisive here: DSP-12 (its alternative concerns other lists), DSP-58 (a male chart), DSP-01 (a Quý year, not Nhâm). |
 | `CSI-v2-thien_phu-menh-01` | J2:237 羊陀火鈴…會合好詐: Kình, Đà, Hỏa, Linh meeting and combining, fond of deceit | UNFAVOURABLE | **APPLIES_UNDER_CONVENTION** | DSP-59; **ML-1b zone (DSP-64 / OQ-ML1)**: narrowed to the host palace only Hỏa counts, giving UNRESOLVED | ENCODED | Sex-neutral; split from -12 (`EDITORIAL_SPLIT`) |
-| `CSI-v1-thien_phu-menh-14` | J2:237 喜紫微昌曲左右祿存魁鉞權祿，居廟旺必中高第: likes these stars; in a temple or strong seat, high honours | FAVOURABLE | **UNRESOLVED** | Brightness (**D-1 / Q-BR-01**: 旺 by J2:239 vs B by T1); support quorum (DSP-12) | SPEC_ONLY (OPERAND_BLOCKED) | Liked stars present: Hữu Bật (Mệnh), Tả Phù and Thiên Việt (Tị, tam hợp), Thiên Khôi (Mão, xung chiếu). **It must be listed with -12 and v2-01, never dropped.** |
+| `CSI-v1-thien_phu-menh-14` | J2:237 喜紫微昌曲左右祿存魁鉞權祿，居廟旺必中高第: likes these stars; in a temple or strong seat, high honours | FAVOURABLE | **UNRESOLVED** | Brightness (**D-1 / Q-BR-01**: 旺 by J2:239 vs B by T1). *P1 correction:* DSP-12 is not decisive (engine); the liked-star node is an unresolved placeholder | SPEC_ONLY (OPERAND_BLOCKED) | Liked stars present: Hữu Bật (Mệnh), Tả Phù and Thiên Việt (Tị, tam hợp), Thiên Khôi (Mão, xung chiếu). **It must be listed with -12 and v2-01, never dropped.** |
 | `CSI-v1-thien_phu-menh-15` | J2:245 天府之星守命宮，加之權祿喜相逢，魁昌左右來相會: with Quyền and Lộc and the supports meeting | FAVOURABLE | **DOES_NOT_APPLY** | — | SPEC_ONLY (EVIDENCE_INSUFFICIENT) | Under the DSP-65 ruling (a Hóa Quyền carrier and a 祿 star together in tam phương tứ chính), Hóa Quyền is at Tí and neither Lộc Tồn (Tí) nor Hóa Lộc (Mùi) is in Mệnh's zone (Dậu, Sửu, Tị, Mão). The condition fails under every recorded reading of 祿. |
 | `CSI-v1-thien_phu-menh-05` | J2:239 卯宮入廟，酉宮旺地，乙丙辛生人財官格: at Mão/Dậu, people born Ất, Bính, Tân have the wealth-and-office pattern | FAVOURABLE | **DOES_NOT_APPLY** (stem Quý) | — | ENCODED | — |
 | `CSI-v1-thien_phu-menh-02` | J2:237 (Tị/Dậu/Sửu; stems Ất, Bính, Mậu, Tân) | FAVOURABLE | **DOES_NOT_APPLY** (stem) | — | ENCODED | — |
@@ -124,7 +147,7 @@ Under BRIGHTNESS_PROVENANCE's rule, B is never a hard conflict, so fixture F-05 
 | Unit | Locator and source text | Valence | Result | Decisive | Coverage | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | `P2:thien_tuong:quan_loc:1` | J2:750 天相入廟文武皆宜食祿千鐘，陷地成敗: in temple, civil and military office both suit; fallen, ups and downs | MIXED (by grade) | **UNRESOLVED** | D-1 brightness | RESEARCH_ONLY | — |
-| `P2:thien_tuong:quan_loc:2` | J2:751 加羊陀火鈴空劫有貶謫: with Kình, Đà, Hỏa, Linh, Không, Kiếp, demotion | UNFAVOURABLE | **APPLIES_UNDER_CONVENTION** | B3-ADJ-v1-016 (host presence for a bare 加 tail); DSP-12 (list read disjunctively); EX-1 (tail scope) | RESEARCH_ONLY | Kình Dương is in Quan Lộc. COVERAGE_MATRIX flags 空 as a possible Tuần/Triệt alias (open); Triệt is on this palace. **Must not be softened to "an effect".** |
+| `P2:thien_tuong:quan_loc:2` | J2:751 加羊陀火鈴空劫有貶謫: with Kình, Đà, Hỏa, Linh, Không, Kiếp, demotion | UNFAVOURABLE | **APPLIES_UNDER_CONVENTION** | EX-1 attachment (R-P1-1-ATT-01: entry-level vs after 廉貞同). *Not decisive here:* B3-ADJ-v1-016 and DSP-12 (Kình Dương is in the host) | RESEARCH_ONLY | Kình Dương is in Quan Lộc. COVERAGE_MATRIX flags 空 as a possible Tuần/Triệt alias (open); Triệt is on this palace. **Must not be softened to "an effect".** |
 
 ### 4.6 Thiên Đồng @ Nô Bộc (Dần), co-host Thiên Lương
 
