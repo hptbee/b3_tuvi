@@ -3,6 +3,8 @@ import useStarKnowledge from '../tuvi/useStarKnowledge';
 import { CATEGORY_LABELS, palaceTitle } from '../tuvi/chartModel';
 import { formationMatchesSelection } from '../tuvi/formationModel';
 import { contextualForStar } from '../tuvi/contextualInterpretations';
+import { contextualStatus } from '../tuvi/useContextualInterpretations';
+import { mapStarKnowledgeIdentity } from '../tuvi/starKnowledge';
 import { ReleasedStarKnowledge } from './StarMeaningPanel';
 import { starKnowledgePresentation } from './starKnowledgePresentation';
 import PublicProvenanceNote from './PublicProvenanceNote';
@@ -20,6 +22,12 @@ const MESSAGES = Object.freeze({
   network_failure: 'Chưa kết nối được máy chủ. Bạn có thể thử lại.'
 });
 const RETRYABLE = ['server_error', 'rate_limited', 'network_failure'];
+// The chart-scoped contextual resource: loading and failure are never presented as "nothing exists".
+const CONTEXT_MESSAGES = Object.freeze({
+  loading: 'Đang tải diễn giải theo sách cổ…',
+  error: 'Chưa tải được diễn giải theo sách cổ cho lá số này.',
+  ready: 'Chưa có diễn giải theo sách cổ cho sao này tại cung này.'
+});
 
 /**
  * The selected chart instance: the star and its palace, the chart's own properties, then what the released
@@ -39,6 +47,8 @@ export default function StarQuickView({ star, palace, client, formations = [], o
   if (!star || !palace) return null;
   const { available, status } = starKnowledgePresentation(star, knowledge);
   const readings = contextualForStar(contextualByPalace, palace, star);
+  const contextState = contextualStatus(contextualByPalace);
+  const hasGeneralLibrary = Boolean(mapStarKnowledgeIdentity(star));
   const classification = CATEGORY_LABELS[star.category] || (star.list === 'major' ? 'Chính tinh' : 'Sao trên lá số');
   const retryable = RETRYABLE.includes(status);
   const related = formations.filter(formation => formationMatchesSelection(formation, { palaceId: palace.id, star }));
@@ -61,12 +71,13 @@ export default function StarQuickView({ star, palace, client, formations = [], o
     </dl>}
     {readings.length > 0
       ? <ContextualReadings interpretations={readings} title={`${star.name} tại cung ${palaceName}`}
-        context="Diễn giải theo sách cổ cho sao này tại cung này, kèm đủ điều kiện và lưu ý." />
-      : <section className="star-quick-contextual-empty" aria-label={`${star.name} tại cung ${palaceName}`}>
+        context="Diễn giải theo sách cổ cho sao này tại cung này, kèm điều kiện áp dụng." showStarName={false} />
+      : <section className="star-quick-contextual-empty" aria-label={`${star.name} tại cung ${palaceName}`} aria-busy={contextState === 'loading'}>
         <h3>{star.name} tại cung {palaceName}</h3>
-        <p className="star-quick-status" role="status">Chưa có diễn giải theo sách cổ được phát hành cho sao này tại cung này.</p>
+        <p className="star-quick-status" role="status">{CONTEXT_MESSAGES[contextState]}</p>
       </section>}
-    <section className="star-quick-general" aria-labelledby={`${id}-general`} aria-busy={generalOpen && status === 'loading'}>
+    {!hasGeneralLibrary && <p className="star-quick-note">{MESSAGES.unsupported}</p>}
+    {hasGeneralLibrary &&     <section className="star-quick-general" aria-labelledby={`${id}-general`} aria-busy={generalOpen && status === 'loading'}>
       <h3 id={`${id}-general`} ref={heading} tabIndex={-1} className="star-quick-general-heading">
         <button type="button" className="star-quick-expand" ref={toggle} aria-expanded={generalOpen} aria-controls={`${id}-reading`}
           onClick={() => setGeneralOpen(!generalOpen)}>
@@ -80,7 +91,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
         {retryable && <button type="button" className="explorer-action" onClick={() => { heading.current?.focus(); retry(); }}>Thử lại</button>}
         {available && <ReleasedStarKnowledge star={star} knowledge={knowledge} progressive showProvenance={false} />}
       </div>}
-    </section>
+    </section>}
     {related.length > 0 && <details className="star-quick-relations" key={`${palace.id}:${star.key}`}>
       <summary>Liên hệ trên lá số</summary>
       <ul>{related.map(formation => <li key={formation.id}>{formation.name}

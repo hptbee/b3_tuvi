@@ -2,7 +2,16 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { DEFAULT_BIRTH_INPUT, validateBirthInput } from './birthInput';
 import { loadContextualInterpretations } from './contextualClient';
 
-const EMPTY = Object.freeze({});
+// Distinct empty results so a consumer can tell loading and failure from "nothing released" (contextualStatus).
+const LOADING = Object.freeze({});
+const FAILED = Object.freeze({});
+const NONE = Object.freeze({});
+const STATUS = new WeakMap([[LOADING, 'loading'], [FAILED, 'error']]);
+
+/** 'loading' | 'error' | 'ready' for a value returned by the hook; any other map (e.g. a static default) is 'ready'. */
+export function contextualStatus(byPalace) {
+  return STATUS.get(byPalace) || 'ready';
+}
 
 /** One memory-only resource for the committed chart, shared by all its views. */
 export default function useContextualInterpretations(chart, birth) {
@@ -33,9 +42,12 @@ export default function useContextualInterpretations(chart, birth) {
   }, [chart, body]);
   const result = snapshot?.chart === chart && snapshot.body === body ? snapshot.result : null;
   return useMemo(() => {
-    if (result?.status !== 'available') return EMPTY;
+    // Without a committed chart and valid birth input no request is made: nothing can apply.
+    if (!body || !chart) return NONE;
+    if (!result) return LOADING;
+    if (result.status !== 'available') return FAILED;
     const grouped = {};
     for (const item of result.interpretations) (grouped[item.palace] ||= []).push(item);
     return Object.freeze(Object.fromEntries(Object.entries(grouped).map(([id, items]) => [id, Object.freeze(items)])));
-  }, [result]);
+  }, [result, body, chart]);
 }

@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, it, vi } from 'vitest';
 import TuViWorkspace from './TuViWorkspace';
@@ -93,4 +93,25 @@ it('selected star: only its readings in the selected function palace; general kn
   await user.click(within(panel).getByRole('button', { name: /Kiến thức chung về sao/ }));
   await waitFor(() => expect(general()).toHaveLength(1));
   expect(requests()).toHaveLength(1);
+});
+
+it('never presents a pending or failed contextual request as "nothing exists" for the selected star', async () => {
+  const user = userEvent.setup();
+  let finish;
+  vi.stubGlobal('fetch', vi.fn(url => {
+    if (url.endsWith('/api/contextual-interpretations')) return new Promise(resolve => { finish = resolve; });
+    if (url.endsWith('/api/combinations/match')) return Promise.resolve(response({ combinations: [] }));
+    if (url.endsWith('/api/interpretations/analyze')) return Promise.resolve(response({ ok: true, statements: [], time: { capabilities: {} } }));
+    throw Error('Unexpected endpoint');
+  }));
+  const view = render(<TuViWorkspace chartData={chartData} userInfo={birthFixture} />);
+  await user.click(view.container.querySelector('[data-position="5"] .major-star'));
+  const panel = screen.getByRole('dialog');
+  expect(within(panel).getByRole('status')).toHaveTextContent('Đang tải diễn giải theo sách cổ…');
+  expect(within(panel).queryByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.')).not.toBeInTheDocument();
+  await act(async () => finish(new Response('{}', { status: 503 })));
+  expect(await within(panel).findByText('Chưa tải được diễn giải theo sách cổ cho lá số này.')).toBeVisible();
+  expect(within(panel).queryByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.')).not.toBeInTheDocument();
+  // Chart properties stay in place.
+  expect(panel.querySelector('.star-quick-context')).toHaveTextContent('Cung MỆNH');
 });

@@ -46,7 +46,7 @@ describe('context-first reading', () => {
     expect(screen.queryByText('SYN Thiên Cơ Quan Lộc reading.')).not.toBeInTheDocument();
     const text = view.container.textContent;
     expect(text.indexOf(QUAN_LOC_FAV)).toBeLessThan(text.indexOf(QUAN_LOC_ADVERSE));
-    expect([...view.container.querySelectorAll('.contextual-reading h4')].map(node => node.textContent)).toEqual(['Tử Vi Cát', 'Tử Vi Hung']);
+    expect([...view.container.querySelectorAll('.contextual-reading h4')].map(node => node.textContent)).toEqual(['Cát', 'Hung'], 'the section title already names the star');
     for (const value of [QUAN_LOC_FAV, QUAN_LOC_ADVERSE, 'SYN second adverse paragraph.', 'SYN Quan Lộc condition one.', 'SYN Quan Lộc condition two, with its exclusion.', COMPLETE_CAUTION]) {
       expect(screen.getByText(value).textContent).toBe(value);
       expect(screen.getByText(value)).toBeVisible();
@@ -77,7 +77,7 @@ describe('context-first reading', () => {
     const user = userEvent.setup();
     const fetcher = vi.fn(async () => response(envelope()));
     render(<StarQuickView star={star} palace={quanLoc} contextualByPalace={byPalace} client={setupClient(fetcher)} />);
-    expect(screen.getByRole('status')).toHaveTextContent('Chưa có diễn giải theo sách cổ được phát hành cho sao này tại cung này.');
+    expect(screen.getByRole('status')).toHaveTextContent('Chưa có diễn giải theo sách cổ cho sao này tại cung này.');
     expect(screen.getByText('Miếu (M)')).toBeVisible();
     expect(document.body.textContent).not.toMatch(/SYN|Đoạn diễn giải kiểm thử|Điều kiện áp dụng/);
     await act(async () => {});
@@ -86,7 +86,7 @@ describe('context-first reading', () => {
     expect(await screen.findByText(envelope().content.paragraphs[0])).toBeVisible();
     // General prose stays in its labelled reference section, never in the contextual slot.
     expect(screen.getByText(envelope().content.paragraphs[0]).closest('.star-quick-general')).not.toBeNull();
-    expect(screen.getByText('Chưa có diễn giải theo sách cổ được phát hành cho sao này tại cung này.')).toBeVisible();
+    expect(screen.getByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.')).toBeVisible();
   });
 
   it('matches by identity only: catalog starId (or exact catalog name for a legacy star) and function palace id', () => {
@@ -94,6 +94,10 @@ describe('context-first reading', () => {
     expect(contextualForStar(contextual, quanLoc, { ...star, starId: 'thien_co' })).toEqual([], 'a starId whose catalog name disagrees');
     expect(contextualForStar(contextual, quanLoc, { ...star, starId: null, name: 'Tử Vi tinh' })).toEqual([], 'no fuzzy name matching');
     expect(contextualForStar(contextual, quanLoc, { ...star, starId: 'unknown' })).toEqual([]);
+    // A legacy label of a non-main star is never identity (same rule as supporting-star knowledge).
+    const legacyKinhDuong = grouped(contextualItem({ starId: 'kinh_duong', palace: 'quan_loc' }));
+    expect(contextualForStar(legacyKinhDuong, quanLoc, { key: 'x', starId: null, name: 'Kình Dương' })).toEqual([]);
+    expect(contextualForStar(legacyKinhDuong, quanLoc, { key: 'x', starId: 'kinh_duong', name: 'Kình Dương' })).toHaveLength(1);
     expect(contextualForStar(contextual, { id: 9, cungName: 'KHÔNG RÕ' }, star)).toEqual([]);
     expect(contextualForStar(contextual, { id: 9, functionLabel: 'Quan Lộc' }, star).map(item => item.paragraphs[0])).toEqual([QUAN_LOC_FAV, QUAN_LOC_ADVERSE]);
     // A stray item filed under the wrong palace key is not shown.
@@ -138,12 +142,11 @@ describe('general knowledge (optional reference)', () => {
     expect(document.body.textContent).not.toMatch(/Luận giải cá nhân|Quan hệ cung/);
   });
 
-  it('does not request an unsupported star', async () => {
-    const user = userEvent.setup();
+  it('does not request an unsupported star and offers no general-knowledge toggle for it', async () => {
     const fetcher = vi.fn();
     render(<StarQuickView star={{ key: 'unknown', name: 'Unknown', starId: 'unknown' }} palace={palace} client={setupClient(fetcher)} />);
-    await openGeneral(user);
     expect(screen.getByText('Sao này chưa có trong thư viện ý nghĩa.')).toBeVisible();
+    expect(screen.queryByRole('button', { name: /Kiến thức chung về sao/ })).not.toBeInTheDocument();
     await act(async () => {});
     expect(fetcher).not.toHaveBeenCalled();
   });
@@ -221,7 +224,9 @@ describe('general knowledge (optional reference)', () => {
     keys.forEach(key => {
       const paragraph = screen.getByText(`SYN_${key} exact paragraph.`);
       const section = paragraph.closest('details');
-      if (section) { fireEvent.click(section.querySelector('summary')); section.open = true; }
+      expect(section).not.toBeNull();
+      fireEvent.click(section.querySelector('summary'));
+      section.open = true;
       expect(paragraph).toBeVisible();
     });
     const theme = screen.getByText(/SYN negative theme/);

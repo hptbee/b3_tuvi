@@ -48,7 +48,7 @@ test('real public directory releases exactly tu_vi and opens the same context-fi
     await expect(panel).toBeVisible();
     await expect(panel.getByRole('heading', { name: 'Tử Vi', exact: true })).toBeFocused();
     // Context first: no contextual reading is released, so a neutral message; general knowledge only on request.
-    await expect(panel).toContainText('Chưa có diễn giải theo sách cổ được phát hành cho sao này tại cung này.');
+    await expect(panel).toContainText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.');
     await expect(panel.locator('.star-meaning-prose')).toHaveCount(0);
     const response = page.waitForResponse(res => /\/api\/stars\/tu_vi$/.test(res.url()));
     await panel.getByRole('button', { name: /Kiến thức chung về sao/ }).click();

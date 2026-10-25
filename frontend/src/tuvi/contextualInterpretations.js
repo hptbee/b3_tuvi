@@ -1,6 +1,7 @@
 import { PALACE_LABELS } from '../components/structuredAnalysisContract.js';
 import { CONTEXT_STAR_NAMES } from './publicStarIdentities.js';
 import { normalizePublicProvenance } from './publicProvenance.js';
+import { mapPublicStarIdentity } from './starKnowledge.js';
 
 export const CONTEXT_POLARITIES = Object.freeze({ favourable: 'Cát', unfavourable: 'Hung', mixed: 'Cát hung lẫn lộn', neutral: 'Trung tính' });
 const exact = (value, keys) => value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -52,12 +53,13 @@ export function contextualForStar(contextualByPalace, palace, star) {
   return (contextualByPalace?.[palaceId] || NONE).filter(item => item.starId === starId && item.palace === palaceId);
 }
 
-// The engine starId when the chart carries one (its catalog name must agree); a legacy chart star (starId null) maps
-// through its exact catalog name, as mapPublicStarIdentity does for general knowledge.
+// The engine starId when the chart carries one (its catalog name must agree). A legacy chart star (starId null) maps
+// only through mapPublicStarIdentity's exact name rule for the 14 main stars; like supporting-star knowledge, no other
+// chart label is ever identity.
 function contextualStarId(star) {
   const name = typeof star?.name === 'string' ? star.name.normalize('NFC').trim() : '';
   if (star?.starId !== null && star?.starId !== undefined) {
     return Object.hasOwn(CONTEXT_STAR_NAMES, star.starId) && CONTEXT_STAR_NAMES[star.starId] === name ? star.starId : null;
   }
-  return Object.keys(CONTEXT_STAR_NAMES).find(id => CONTEXT_STAR_NAMES[id] === name) || null;
+  return mapPublicStarIdentity(star)?.starId ?? null;
 }

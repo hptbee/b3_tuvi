@@ -122,7 +122,7 @@ Publication eligibility is a separate field and is `WITHHELD` until §4 is satis
 Selecting a star in a chart palace shows what the **released** knowledge says about **that star in that palace**. It is never an encyclopedia entry that covers unrelated situations.
 
 - **Identity, not prose.** A reading applies when both its `starId` and its **function** palace (Mệnh, Quan Lộc and so on, not the physical branch position) match the selection.
-  - Matching is by identity only.
+  - Matching is by identity only. A legacy chart star with no `starId` is identified only by the exact-name rule for the 14 main stars; no other chart label is identity.
   - Free-form general prose is never searched or parsed to infer applicability.
   - The backend's applicability filtering and server order are kept.
 - **Context first.** The star inspector shows, in this order:
@@ -131,7 +131,7 @@ Selecting a star in a chart palace shows what the **released** knowledge says ab
   3. the released contextual readings for this star and palace;
   4. their conditions and cautions.
   Prose specific to another palace or another star never appears.
-- **No substitution.** When no released contextual reading matches, the inspector says so in one short, neutral sentence and keeps the chart properties.
+- **No substitution.** When no released contextual reading matches, the inspector says so in one short, neutral sentence and keeps the chart properties. While the chart's contextual request is loading, or after it fails, the inspector says that instead; it never presents those states as "nothing exists".
   - It never fills the gap with general star knowledge.
   - It never fabricates a contextual conclusion.
   - It never exposes withheld candidates.

@@ -183,7 +183,7 @@ it('does not name-match an alias-like chart label into another star and sends no
   vi.stubGlobal('fetch', vi.fn());
   const view = render(<TuViChart tuviInfo={{ menh: 1, boxes }} normalizedChart={normalizedChart} />);
   await user.click(view.container.querySelectorAll('[data-position="1"] .minor-star')[1]);
-  await user.click(within(screen.getByRole('dialog', { name: 'Hóa Tinh' })).getByRole('button', { name: /Kiến thức chung về sao/ }));
+  expect(within(screen.getByRole('dialog', { name: 'Hóa Tinh' })).queryByRole('button', { name: /Kiến thức chung về sao/ })).not.toBeInTheDocument();
   expect(screen.getByRole('dialog', { name: 'Hóa Tinh' })).toHaveTextContent('Sao này chưa có trong thư viện ý nghĩa.');
   expect(fetch).not.toHaveBeenCalled();
 });
