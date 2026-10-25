@@ -99,3 +99,15 @@ describe('internal V3 presentation using synthetic UI examples only', () => {
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
 });
+
+
+it('keeps NOT_EVALUABLE distinct from unresolved and applicable', () => {
+  const units = [syntheticUnit({ id: 'missing', status: 'NOT_EVALUABLE', reasons: ['Thiếu giờ sinh bắt buộc.'] }),
+    syntheticUnit({ id: 'unknown', status: 'UNRESOLVED', reasons: ['Quy ước chưa quyết định.'] })];
+  render(panel(syntheticProps('thien_phu', 'menh', units)));
+  const section = screen.getByRole('region', { name: 'Diễn giải không thể đánh giá' });
+  expect(section).toHaveTextContent('Thiếu giờ sinh bắt buộc.');
+  expect(section).not.toHaveTextContent('Quy ước chưa quyết định.');
+  expect(screen.getByRole('region', { name: 'Diễn giải chưa xác định' })).not.toHaveTextContent('Thiếu giờ sinh bắt buộc.');
+  expect(screen.queryByRole('region', { name: 'Diễn giải áp dụng' })).not.toBeInTheDocument();
+});

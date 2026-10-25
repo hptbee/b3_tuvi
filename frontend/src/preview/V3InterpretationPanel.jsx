@@ -6,7 +6,7 @@ import './V3InterpretationPanel.css';
 
 const LABELS = {
   APPLIES: 'Áp dụng', APPLIES_UNDER_CONVENTION: 'Áp dụng theo quy ước',
-  CONTESTED: 'Còn tranh luận', UNRESOLVED: 'Chưa xác định',
+  CONTESTED: 'Còn tranh luận', UNRESOLVED: 'Chưa xác định', NOT_EVALUABLE: 'Không thể đánh giá',
   DOES_NOT_APPLY: 'Không áp dụng', EXCLUDED: 'Bị loại trừ'
 };
 const POLARITY = { favourable: 'Thuận lợi', unfavourable: 'Bất lợi', mixed: 'Cát hung đan xen', neutral: 'Trung tính' };
@@ -75,6 +75,7 @@ export default function V3InterpretationPanel({ enabled = false, selection, star
     <Group title="Diễn giải áp dụng" units={applicable} />
     <Group title="Diễn giải còn tranh luận" units={units.filter(unit => unit.status === 'CONTESTED')} note="Các cách đọc nguồn còn tranh luận; không chọn một bên thắng." />
     <Group title="Diễn giải chưa xác định" units={units.filter(unit => unit.status === 'UNRESOLVED')} note="Chưa thể kết luận áp dụng; đây không phải dự đoán." />
+    <Group title="Diễn giải không thể đánh giá" units={units.filter(unit => unit.status === 'NOT_EVALUABLE')} note="Thiếu dữ liệu lá số bắt buộc; chưa thể thực hiện đánh giá." />
     {excluded.length > 0 && <details><summary>Giải thích kỹ thuật: không áp dụng / bị loại trừ</summary><Group title="Không áp dụng hoặc bị loại trừ" units={excluded} /></details>}
   </section>;
 }
