@@ -195,15 +195,15 @@
    "APPLIES": 8,
    "CONTESTED": 2
   },
-  "witnesses": 77,
+  "witnesses": 78,
   "witnessesByKind": {
    "SYNTHETIC_MUTATION": 72,
-   "ENGINE_CAST": 5
+   "ENGINE_CAST": 6
   },
   "byEncodeStatus": {
    "READY_PENDING_DECISION": 17,
-   "READY": 36,
-   "ENCODABLE_PENDING_RESEARCH": 20,
+   "READY": 35,
+   "ENCODABLE_PENDING_RESEARCH": 21,
    "BLOCKED_RESEARCH": 2,
    "NEEDS_PREDICATE": 5
   }
@@ -221,6 +221,10 @@
   ]
  },
  "specsFindings": [
+  {
+   "unitId": "CSI-v1-tu_vi-phu_the-02",
+   "finding": "SPECS anchor 諧老 occurs in 2 segments of J2:577; the segment naming the co-host (天府同諧老) is shown"
+  },
   {
    "unitId": "CSI-v1-thien_phu-menh-16",
    "finding": "SPECS primary evidence anchor 六親相背 does not occur in J2:237 (frozen SPECS data; the line hash verifies; not corrected here)"
@@ -2359,6 +2363,9 @@
       }
      ],
      "expected": "DOES_NOT_APPLY",
+     "decisive": [
+      "B3-ADJ-v1-016"
+     ],
      "why": "Only in the opposite palace: the host gate does not fire; the alternative would be UNRESOLVED."
     }
    ],
@@ -7271,6 +7278,36 @@
      ],
      "expected": "APPLIES",
      "why": "Every reading is met."
+    },
+    {
+     "id": "cast_hoa_ky",
+     "kind": "ENGINE_CAST",
+     "cast": {
+      "day": 1,
+      "month": 4,
+      "year": 1961,
+      "hour": 8,
+      "gender": 1
+     },
+     "requiredFacts": [
+      {
+       "palace": "tat_ach",
+       "branch": "Ngọ",
+       "main": [
+        "thai_duong"
+       ],
+       "has": [
+        "hoa_ky"
+       ],
+       "lacks": [
+        "kinh_duong",
+        "da_la"
+       ]
+      }
+     ],
+     "expected": "UNRESOLVED",
+     "decisive": [],
+     "why": "A cast chart with Hóa Kỵ (on Văn Xương) in Tật Ách beside Thái Dương, without Thái Âm: the trigger holds, and whether Thái Âm is required is open. Exercises the 忌 leaf."
     }
    ],
    "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
@@ -8346,7 +8383,7 @@
     "result": "DOES_NOT_APPLY",
     "decisive": []
    },
-   "notes": "Source-stated branch (寅). The tail 全無子 is the exclusion (EX-1). Rule G. **Research blocker RB-607:** in standard placement Thiên Cơ and Thiên Lương share a palace only at Thìn/Tuất (no engine-cast chart in a 9,600-chart sample reaches this condition), so 在寅宮 / 在申宮 cannot hold. J2:610-611 (Thiên Đồng entry) carries almost the same 天梁同…在申宮…在寅宮 text: a transmission or attachment problem. Encoded as written; it never applies.",
+   "notes": "Source-stated branch (寅). The tail 全無子 is the exclusion (EX-1). Rule G. **Research blocker RB-607:** in standard placement Thiên Cơ and Thiên Lương share a palace only at Thìn/Tuất (no engine-cast chart in a 9,600-chart sample reaches this condition), so 在寅宮 / 在申宮 cannot hold. J2:610-611 (Thiên Đồng entry) carries almost the same 天梁同…在申宮…在寅宮 text: a transmission or attachment problem. Another parse: the 寅/申 keys belong to Thiên Cơ itself, which at Dần/Thân always co-hosts Thái Âm (compare 太陰同二三人). Encoded as written; it never applies.",
    "witnesses": [
     {
      "id": "pair_at_ngo",
@@ -11123,7 +11160,13 @@
     ]
    },
    "exclusion": null,
-   "conventions": [],
+   "conventions": [
+    {
+     "id": "SOLO-DEF",
+     "side": "condition",
+     "path": "$.items[1]"
+    }
+   ],
    "alternatives": [
     {
      "convention": "EX-1",
@@ -11155,7 +11198,9 @@
      }
     }
    ],
-   "notComputable": [],
+   "notComputable": [
+    "SOLO-DEF/NO_OTHER_STAR (NOT_COMPUTABLE_YET)"
+   ],
    "nodes": [
     {
      "side": "condition",
@@ -11175,15 +11220,17 @@
      "side": "condition",
      "path": "$.items[1]",
      "op": "host_stars",
-     "origin": "SOURCE_STATED",
-     "conventions": []
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "SOLO-DEF"
+     ]
     }
    ],
    "expected": {
     "result": "DOES_NOT_APPLY",
     "decisive": []
    },
-   "notes": "獨守 for a main star = no other main star in the palace: source-stated (J2:467 若無正星而獨守命者), not SCOPE-1; the built-in counterexample for solo_host (F-06). The tail 再加羊陀火鈴勞苦終身 binds to the 破軍同 clause it follows (再 escalates the immediately preceding condition: J2:606, 608, 612; DSP-36 pair level), so it does not exclude this clause; the entry-level reading is the recorded alternative. The entry has no 貪狼同 clause; the pair reading is Tham Lang's L800.",
+   "notes": "獨守 is read as no other main star in the palace (SOLO-DEF). This is by analogy with J2:467 (若無正星而獨守, said of Đà La in Mệnh), not a statement in this entry. Whether a minor star, such as Đà La here, breaks 獨守 is the open NO_OTHER_STAR reading. Not SCOPE-1; the built-in counterexample for solo_host (F-06). The tail 再加羊陀火鈴勞苦終身 binds to the 破軍同 clause it follows (再 escalates the immediately preceding condition: J2:606, 608, 612; DSP-36 pair level), so it does not exclude this clause; the entry-level reading is the recorded alternative. The entry has no 貪狼同 clause; the pair reading is Tham Lang's L800.",
    "witnesses": [
     {
      "id": "solo",
@@ -11243,8 +11290,10 @@
      "why": "A cast chart with Liêm Trinh alone in Phúc Đức (Thân) and no Kình, Đà, Hỏa or Linh there."
     }
    ],
-   "encodeStatus": "READY",
-   "blockers": []
+   "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+   "blockers": [
+    "H-P2-1 solo_host definition"
+   ]
   },
   {
    "unitId": "P2:liem_trinh:phuc_duc:3",
@@ -15408,11 +15457,6 @@
         "op": "star_present",
         "target": "tai_bach",
         "starId": "hoa_ky"
-       },
-       {
-        "op": "star_present",
-        "target": "tai_bach",
-        "starId": "dai_hao"
        }
       ]
      },
@@ -15516,11 +15560,6 @@
             "op": "star_present",
             "target": "tai_bach",
             "starId": "hoa_ky"
-           },
-           {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "dai_hao"
            }
           ]
          },
@@ -15577,13 +15616,6 @@
               "target": "tai_bach",
               "starIds": [
                "hoa_ky"
-              ]
-             },
-             {
-              "op": "opposite",
-              "target": "tai_bach",
-              "starIds": [
-               "dai_hao"
               ]
              }
             ]
@@ -15738,17 +15770,6 @@
     },
     {
      "side": "exclusion",
-     "path": "$.items[0].items[7]",
-     "op": "star_present",
-     "origin": "SOURCE_STATED",
-     "conventions": [],
-     "withinConventions": [
-      "EX-1",
-      "B3-ADJ-v1-016"
-     ]
-    },
-    {
-     "side": "exclusion",
      "path": "$.items[1]",
      "op": "unresolved",
      "origin": "RESEARCH_UNRESOLVED",
@@ -15782,7 +15803,7 @@
       }
      ],
      "expected": "UNRESOLVED",
-     "why": "No malefic, Hóa Kỵ or Đại Hao in Tị, but whether 耗 also covers Tiểu Hao is open, so the exclusion stays unresolved."
+     "why": "No malefic or Hóa Kỵ in Tị, but 耗 (Đại Hao, Tiểu Hao or Phá Quân 化耗) is open, so the exclusion stays unresolved."
     }
    ],
    "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
@@ -15876,11 +15897,6 @@
         "op": "star_present",
         "target": "tai_bach",
         "starId": "hoa_ky"
-       },
-       {
-        "op": "star_present",
-        "target": "tai_bach",
-        "starId": "dai_hao"
        }
       ]
      },
@@ -15998,11 +16014,6 @@
             "op": "star_present",
             "target": "tai_bach",
             "starId": "hoa_ky"
-           },
-           {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "dai_hao"
            }
           ]
          },
@@ -16059,13 +16070,6 @@
               "target": "tai_bach",
               "starIds": [
                "hoa_ky"
-              ]
-             },
-             {
-              "op": "opposite",
-              "target": "tai_bach",
-              "starIds": [
-               "dai_hao"
               ]
              }
             ]
@@ -16236,17 +16240,6 @@
     },
     {
      "side": "exclusion",
-     "path": "$.items[0].items[7]",
-     "op": "star_present",
-     "origin": "SOURCE_STATED",
-     "conventions": [],
-     "withinConventions": [
-      "EX-1",
-      "B3-ADJ-v1-016"
-     ]
-    },
-    {
-     "side": "exclusion",
      "path": "$.items[1]",
      "op": "unresolved",
      "origin": "RESEARCH_UNRESOLVED",
@@ -16352,11 +16345,6 @@
           "op": "star_present",
           "target": "tai_bach",
           "starId": "hoa_ky"
-         },
-         {
-          "op": "star_present",
-          "target": "tai_bach",
-          "starId": "dai_hao"
          }
         ]
        },
@@ -16452,11 +16440,6 @@
             "op": "star_present",
             "target": "tai_bach",
             "starId": "hoa_ky"
-           },
-           {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "dai_hao"
            }
           ]
          },
@@ -16521,11 +16504,6 @@
             "op": "star_present",
             "target": "tai_bach",
             "starId": "hoa_ky"
-           },
-           {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "dai_hao"
            },
            {
             "op": "same_palace",
@@ -16611,11 +16589,6 @@
               "op": "star_present",
               "target": "tai_bach",
               "starId": "hoa_ky"
-             },
-             {
-              "op": "star_present",
-              "target": "tai_bach",
-              "starId": "dai_hao"
              }
             ]
            },
@@ -16672,13 +16645,6 @@
                 "target": "tai_bach",
                 "starIds": [
                  "hoa_ky"
-                ]
-               },
-               {
-                "op": "opposite",
-                "target": "tai_bach",
-                "starIds": [
-                 "dai_hao"
                 ]
                }
               ]
@@ -16835,17 +16801,6 @@
     },
     {
      "side": "condition",
-     "path": "$.items[1].items[0].items[7]",
-     "op": "star_present",
-     "origin": "SOURCE_STATED",
-     "conventions": [],
-     "withinConventions": [
-      "DSP-12",
-      "B3-ADJ-v1-016"
-     ]
-    },
-    {
-     "side": "condition",
      "path": "$.items[1].items[1]",
      "op": "unresolved",
      "origin": "RESEARCH_UNRESOLVED",
@@ -16860,7 +16815,7 @@
      "DSP-12"
     ]
    },
-   "notes": "忌 = Hóa Kỵ (J2:664 化忌; J2:667 加化忌). 耗 = Đại Hao (J2:769 破軍大耗同; J2:103); whether Tiểu Hao also counts is open and kept as a placeholder, never dropped. Không and Kiếp are in the host.",
+   "notes": "忌 = Hóa Kỵ (J2:664 化忌; J2:667 加化忌). Bare 耗 is not fixed by the source: J2:103 names both 大耗 and 小耗 (小耗 governs 錢財, this section's topic), and J2:80 calls Phá Quân 化耗. J2:769 writes 大耗 explicitly, which settles nothing about the bare form. So the whole 耗 operand is a placeholder, never dropped. Không and Kiếp are in the host.",
    "witnesses": [
     {
      "id": "no_malefic",
@@ -16875,7 +16830,7 @@
       }
      ],
      "expected": "UNRESOLVED",
-     "why": "No malefic, Hóa Kỵ or Đại Hao in Tị; the open Tiểu Hao reading keeps it unresolved."
+     "why": "No malefic or Hóa Kỵ in Tị; the open 耗 operand keeps it unresolved."
     }
    ],
    "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
@@ -17358,7 +17313,7 @@
       }
      ],
      "expected": "APPLIES",
-     "why": "A malefic in the opposite palace (Tí): the source states that step."
+     "why": "A malefic in the opposite palace (Tí). The opposite step (次看對宮有沖刑否) is read as a sufficient trigger; it may instead be only a second check (B3-ADJ-v1-016's W2:601 reading), which is an open reading recorded here."
     }
    ],
    "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
@@ -18230,7 +18185,7 @@
     "result": "DOES_NOT_APPLY",
     "decisive": []
    },
-   "notes": "Day or night birth has no evaluator predicate (open). 照 is read minimally as in the palace, because the clause closes with 此星若在兒女宮; whether shining from the opposite palace or the zone also counts is the ZHAO-ZONE alternative. This chart is a Ngọ-hour birth. Neither Thái Âm nor Thái Dương is in Tử Tức, and Thìn is outside the Ngọ zone, so the clause fails under every reading. Kept whole (OD-INTERP-02); never a fertility prediction (Rule G).",
+   "notes": "Day or night birth has no evaluator predicate (open). 臨 (arrive at) and 照 are both read as in the palace, because the clause closes with 此星若在兒女宮 (if this star is in the children palace), which covers both stars; whether shining from the opposite palace or the zone also counts is the ZHAO-ZONE alternative. This chart is a Ngọ-hour birth. Neither Thái Âm nor Thái Dương is in Tử Tức, and Thìn is outside the Ngọ zone, so the clause fails under every reading. Kept whole (OD-INTERP-02); never a fertility prediction (Rule G).",
    "witnesses": [
     {
      "id": "moon_in",
@@ -18918,7 +18873,7 @@
     "lfSha256": "0283dcbe613ebda2617200c8509249c718b46a94071ef0a402ff11fbdfd432e0",
     "anchor": "諧老"
    },
-   "clause": "紫微晚聘諧老性剛",
+   "clause": "天府同諧老",
    "clauseSource": "SPECS_ANCHOR_SEGMENT",
    "gloss": "Sub-clause: Tử Vi with Thiên Phủ in Phu Thê: a union lasting into old age (諧老). Traditional image only.",
    "valence": "FAVOURABLE",

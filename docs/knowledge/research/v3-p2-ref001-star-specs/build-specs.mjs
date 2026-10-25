@@ -72,10 +72,18 @@ const KINDS = new Set(['OPENING', 'SOLO', 'GRADE', 'CO_HOST_VARIANT', 'MINOR_VAR
 const sp = (target, starId) => ({ op: 'star_present', target, starId });
 // The SPECS evidence anchor is a literal substring of the cited line; the clause shown is the comma-delimited segment of
 // that line containing it (derived, labelled clauseSource: SPECS_ANCHOR_SEGMENT).
-function anchorSegment(line, anchor) {
-    if (!anchor || !line.includes(anchor)) return null;
-    const seg = line.split(/[，。]/).find((s) => s.includes(anchor));
-    return seg && seg.length ? seg : anchor;
+// An anchor that occurs in more than one segment is resolved by the candidate's co-host stars (the segment naming
+// one of them); otherwise the clause is left null. Either way it is reported (review: CSI-v1-tu_vi-phu_the-02, 諧老
+// twice in J2:577).
+const HAN = { tu_vi: '紫微', thien_co: '天機', thai_duong: '太陽', vu_khuc: '武曲', thien_dong: '天同', liem_trinh: '廉貞', thien_phu: '天府', thai_am: '太陰', tham_lang: '貪狼', cu_mon: '巨門', thien_tuong: '天相', thien_luong: '天梁', that_sat: '七殺', pha_quan: '破軍' };
+function anchorSegment(line, anchor, cand) {
+    if (!anchor || !line.includes(anchor)) return { clause: null };
+    const segs = line.split(/[，。]/).filter((s) => s.includes(anchor));
+    if (segs.length === 1) return { clause: segs[0] };
+    const cohosts = (cand.pairStars || []).filter((s) => s !== cand.starId).map((s) => HAN[s]).filter(Boolean);
+    const named = segs.filter((s) => cohosts.some((h) => s.includes(h)));
+    if (named.length === 1) return { clause: named[0], finding: `SPECS anchor ${anchor} occurs in ${segs.length} segments of J2:${cand.evidence.find((e) => e.role === 'primary').startLine}; the segment naming the co-host (${named[0]}) is shown` };
+    return { clause: null, finding: `SPECS anchor ${anchor} occurs in ${segs.length} segments of its line and the co-host does not decide; no clause shown` };
 }
 
 const walk = (node, path = '$', out = []) => { if (!node) return out; out.push({ node, path }); if (Array.isArray(node.items)) node.items.forEach((c, i) => walk(c, `${path}.items[${i}]`, out)); if (node.item) walk(node.item, `${path}.item`, out); return out; };
@@ -225,13 +233,15 @@ export function build({ units: UNITS_IN = UNITS, sections: SECTIONS_IN = SECTION
         const p1r = p1By.get(c.id);
         if (!p1r) { errors.push(`${c.id}: missing from P1 ref001-decisiveness.json`); continue; }
         const ev = (c.evidence || []).find((e) => e.role === 'primary');
+        const seg = ev ? anchorSegment(J2[ev.startLine - 1] ?? '', ev.anchor, c) : { clause: null };
+        if (seg.finding) specsFindings.push({ unitId: c.id, finding: seg.finding });
         if (ev && ev.anchor && !(J2[ev.startLine - 1] ?? '').includes(ev.anchor)) specsFindings.push({ unitId: c.id, finding: `SPECS primary evidence anchor ${ev.anchor} does not occur in J2:${ev.startLine} (frozen SPECS data; the line hash verifies; not corrected here)` });
         const expected = SPECS_EXPECTED[c.id] ?? { result: 'DOES_NOT_APPLY', decisive: [] };
         if ([...expected.decisive].sort().join() !== [...p1r.decisiveConventions].sort().join()) errors.push(`${c.id}: expected decisive ${expected.decisive} differs from the P1 engine run ${p1r.decisiveConventions}`);
         const primary = (c.evidence || []).find((e) => e.role === 'primary') || (c.evidence || [])[0];
         units.push({ unitId: c.id, source: 'SPECS', coverage: profileIds.has(c.id) ? 'ENCODED' : 'SPEC_ONLY', starId: c.starId, palace: c.palaceRole, supporting: false, kind: 'SPECS_CANDIDATE',
             locator: primary ? { source: primary.source, line: primary.startLine, endLine: primary.endLine, lfSha256: primary.lfSha256, anchor: primary.anchor ?? null } : null,
-            clause: primary ? anchorSegment(J2[primary.startLine - 1] ?? '', primary.anchor) : null, clauseSource: 'SPECS_ANCHOR_SEGMENT',
+            clause: seg.clause, clauseSource: 'SPECS_ANCHOR_SEGMENT',
             gloss: c.statement?.meaningSummary ?? null, valence: c.statement?.valence ?? null, domains: c.statement?.domain ? [c.statement.domain] : [],
             classification: c.classification ?? null, disputes: (c.disputes || []).map((d) => (typeof d === 'string' ? d : d.id)),
             condition: c.condition, exclusion: c.exclusion ?? null, nodeOriginsRef: '../v3-domain-rulings-p1/node-origins.json', p1Decisive: p1r.decisiveConventions, p1NotComputable: p1r.notComputable, decisiveSource: 'P1 engine run (v3-domain-rulings-p1/ref001-decisiveness.json); not re-derived here', expected, witnesses: [] });

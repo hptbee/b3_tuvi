@@ -13,13 +13,13 @@
   "chartDrift": [],
   "units": 119,
   "mismatches": 0,
-  "witnesses": 77,
+  "witnesses": 78,
   "witnessesByKind": {
    "SYNTHETIC_MUTATION": 72,
-   "ENGINE_CAST": 5
+   "ENGINE_CAST": 6
   },
   "witnessFailures": 0,
-  "specsSha256": "c1b5a2ddb51cecc8e043769ce61478e06c654b6be58536de76bbaae599686af6",
+  "specsSha256": "bb25ea69505c4529a627891137161d7a5877cabeb0554df9497fbb98f1bf3205",
   "evaluatedWith": "evaluateContextualEntry per tree + contract §7.1 (incl. row 3) + anchor invariant + P1 relations.json live peers + every recorded alternative (§7.2)"
  },
  "rows": [
@@ -216,7 +216,9 @@
      "id": "opposite",
      "kind": "SYNTHETIC_MUTATION",
      "expected": "DOES_NOT_APPLY",
-     "expectedDecisive": null,
+     "expectedDecisive": [
+      "B3-ADJ-v1-016"
+     ],
      "observed": "DOES_NOT_APPLY",
      "decisive": [
       "B3-ADJ-v1-016"
@@ -797,6 +799,16 @@
      "expected": "APPLIES",
      "expectedDecisive": null,
      "observed": "APPLIES",
+     "decisive": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "cast_hoa_ky",
+     "kind": "ENGINE_CAST",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
      "decisive": [],
      "factProblems": [],
      "ok": true

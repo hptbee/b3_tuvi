@@ -18,7 +18,7 @@
 | [star-specs.json](star-specs.json) | derived | Machine-readable: chart facts, 14 star records and 119 units. Each unit carries its locator and line hash, clause, gloss, valence, domains, condition and exclusion trees, node origins, conventions, alternatives, expected result and decisive set, witnesses, encoding status and blockers. Also lists research blockers and the real-chart fixtures needed. |
 | [STAR_SPECS.md](STAR_SPECS.md) | derived | The human-readable §4 re-specification, with the Codex encoding-status table |
 | [tools/verify-lib.mjs](tools/verify-lib.mjs), [tools/verify-ref001.mjs](tools/verify-ref001.mjs) | evidence tool | Evaluates every unit and witness on the engine |
-| [ref001-verification.json](ref001-verification.json) | evidence | 119 of 119 units and 77 of 77 witnesses as expected (72 synthetic, 5 engine-cast); no chart drift |
+| [ref001-verification.json](ref001-verification.json) | evidence | 119 of 119 units and 78 of 78 witnesses as expected (72 synthetic, 6 engine-cast); no chart drift |
 | [tools/reachability.mjs](tools/reachability.mjs) | evidence tool | Sweeps 9,600 engine-cast charts and lists the units that never decide, each with its blocker |
 | [validate-ref001-specs.mjs](validate-ref001-specs.mjs), [validate-ref001-specs.test.mjs](validate-ref001-specs.test.mjs), [verify-mutations.test.mjs](verify-mutations.test.mjs) | research CI | Static validator; its tests; mutation tests (wrong data must fail) and alternative-generator tests |
 
@@ -51,6 +51,7 @@ node --test validate-ref001-specs.test.mjs verify-mutations.test.mjs
    - NEUTRALIZE is side-aware, and a child of `not` is neutralised at the `not`.
    - EX-1 NO_TAIL is not applied to a tail's own condition: there it would make the unit a tautology, so it is not a reading of that unit (admissibility A3).
    - SPECS units take their decisive sets from the P1 engine run (`decisiveSource`).
+   - EX-1 is also applied to a tail in the middle of an entry, when it runs against a later clause (J2:678, Văn Xương :3). P1 chose entry level for end-of-entry tails, so this is an extension. It is recorded, and EX-1 is listed as decisive there.
 4. **Tail exclusions (EX-1).** An own-entry tail overrides the clauses whose verdict it runs against: favourable clauses, and counts or holdings it negates (二三人 vs 全無子). It intensifies clauses in the same direction, so it is not their exclusion. The file supports this pattern: J2:584 and J2:819 for favourable clauses, J2:607 and J2:613 for counts, J2:581 and J2:697 for intensification. Which clause a tail reaches is an attachment reading (EX-1, below).
 5. **Witnesses** are of two kinds:
    - **Synthetic:** a star move on a copy of Ref001. It tests rule behaviour, not a chart that can occur.
@@ -90,7 +91,7 @@ node --test validate-ref001-specs.test.mjs verify-mutations.test.mjs
 **Unresolved:**
 - The co-hosted openings, pending D-8a (SCOPE-1).
 - Every grade clause, pending D-1.
-- The undefined sets and open readings: J2:601 殺; J2:602/604 刑殺 and 惡星; J2:603 陽宮/陰宮; J2:818 反背; 小耗; 羊鈴.
+- The undefined sets and open readings: J2:601 殺; J2:602/604 刑殺 and 惡星; J2:603 陽宮/陰宮; J2:818 反背; J2:655 耗; 羊鈴.
 
 ## Changes in the final hardening round (2026-10-25)
 
@@ -99,20 +100,19 @@ An independent text analysis ran on a different model (**Fable**, the claude-fab
 | Unit(s) | Change | Source evidence |
 | --- | --- | --- |
 | Liêm Trinh :1, :2, :3, :4 | The J2:797 tail 再加羊陀火鈴… binds to the preceding 破軍同 clause (pair level, as DSP-36 chose). The tail unit becomes DOES_NOT_APPLY, decisive EX-1. The favourable clauses lose the tail exclusion; entry level is their recorded alternative. | 再加 escalates the immediately preceding condition: J2:606, J2:608, J2:612. *Supersedes* the previous round's ATT-04 entry-level fix and the P1 P2_RULINGS 4.14 unit 2. |
-| Liêm Trinh :1 | 獨守 for a main star is source-stated (no other main star); no longer a convention | J2:467 若無正星而獨守 |
 | Thiên Việt L661 | 魁鉞 is a joint heading, read as either star: UNRESOLVED becomes APPLIES | J2:598 天魁天鉞…坐妻宮; J2:631 魁鉞單守 |
-| Tả Phù L655 (3 units) | 耗 = Đại Hao, now encoded; whether 小耗 counts stays a placeholder | J2:769 破軍大耗同; J2:103 |
+| Tả Phù L655 (3 units) | 耗 stays a placeholder. After the final review it no longer encodes Đại Hao: bare 耗 is not fixed. | J2:103 大耗 and 小耗; J2:80 破軍化耗 |
 | Thái Dương L667 :3 | 眼目有傷 needs Thái Dương with Hóa Kỵ or Kình/Đà. Whether 太陰同 is also required stays open. | J2:164 化忌目疾; J2:673 羊陀火鈴眼目疾 |
 | L604 day/night | 照 is read minimally as in the palace; the zone reading is the ZHAO-ZONE alternative | the clause's own 此星若在兒女宮 |
 | L602, L604 刑殺 | Fully a placeholder; no star set assumed, not even as a subset | 殺 is an open class in the file (J2:580 四殺; J2:623 破殺; J2:459 劫殺); 刑 may be 擎羊 or 天刑 |
 | Thiên Cơ :4a, :4b | **Research blocker RB-607:** the branch keys cannot be met (below) | engine sweep; J2:610-611 |
-| 5 witnesses | Engine-cast witnesses added (Liêm Trinh solo; Tham Lang solo; Vũ–Phá; Dương–Âm in Tật Ách; Cơ–Lương in Nô Bộc for the claim's 9B reading) | `requiredFacts` checked by the verifier |
+| 6 witnesses | Engine-cast witnesses added (Liêm Trinh solo; Tham Lang solo; Vũ–Phá; Dương–Âm in Tật Ách; Cơ–Lương in Nô Bộc for the claim's 9B reading; Hóa Kỵ beside Thái Dương in Tật Ách, after the final review) | `requiredFacts` checked by the verifier |
 
 **Where Fable was wrong.** Fable stated that Thiên Cơ and Thiên Lương share a palace at 寅/申. In standard placement they do so only at Thìn/Tuất: the engine sweep found no chart reaching the J2:607 condition, and Thiên Cơ at Dần/Thân co-hosts Thái Âm. The evidence decides, so the point is recorded as RB-607 rather than adopted.
 
 **Fable's OPEN list, kept OPEN here:**
 - 刑殺 / 殺 beyond 羊陀火鈴;
-- 小耗;
+- 耗 (大耗, 小耗 or 破軍化耗: kept open after the final review);
 - bare 空亡 (J2:639), which is not used by any unit;
 - tail attachment at J2:750-751 and J2:700, where the entry level is kept as chosen;
 - whether a minor star's 獨守 also excludes other minor stars;
@@ -142,7 +142,7 @@ All of these are AI review, not expert verification.
 ## Limitations
 
 - **Single witness family** (J2, W2 iztro). No print-authenticated witness, and no human or expert review.
-- **Supporting-star 獨守 witnesses assume SOLO-DEF's chosen reading** (no main star). Its NO_OTHER_STAR alternative is not computable yet. Under it, the Văn Xương :1 and Đà La :1 `alone` witnesses would flip, because their palaces hold other minor stars.
+- **獨守 witnesses assume SOLO-DEF's chosen reading** (no other main star). Its NO_OTHER_STAR alternative is not computable yet. Under it, three witnesses would flip, because their palaces hold other minor stars: Liêm Trinh :1 `solo` / `solo_no_malefic`, Văn Xương :1 and Đà La :1.
 - **Proposed trees are not encodings.** The L818 clauses need a brightness predicate for a luminary wherever it sits, and a day/night birth predicate.
 - **The 空 alias (Tuần/Triệt).** The text reads 空劫 as 地空+地劫 (J2:92, 499, 506), which is how it is encoded. The COVERAGE_MATRIX alias flag is still disclosed where Triệt sits in the host.
 - **Gaps** are listed per palace and never filled with general star knowledge:

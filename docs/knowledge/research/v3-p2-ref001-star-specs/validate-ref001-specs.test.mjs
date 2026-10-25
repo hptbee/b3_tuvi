@@ -56,6 +56,13 @@ test('registry alternatives are applied, not only hand-written ones (review: EX-
     assert.ok(s.alternatives.some((a) => a.convention === 'EX-1' && a.alternative.startsWith('NO_TAIL')));
 });
 
+test('an ambiguous SPECS anchor is resolved by the co-host and disclosed (final review M2); bare 耗 stays open (M1)', () => {
+    const d = json('star-specs.json');
+    assert.equal(d.units.find((u) => u.unitId === 'CSI-v1-tu_vi-phu_the-02').clause, '天府同諧老');
+    assert.ok(d.specsFindings.some((f) => f.unitId === 'CSI-v1-tu_vi-phu_the-02'));
+    assert.ok(!JSON.stringify(d.units.filter((u) => u.unitId.startsWith('P2S:ta_phu')).map((u) => [u.condition, u.exclusion])).includes('dai_hao'));
+});
+
 test('an APPLIES_UNDER_CONVENTION witness without a decisive set is refused', () => {
     const units = clone(UNITS); const u = units.find((x) => x.unitId === 'P2:that_sat:thien_di:4'); delete u.witnesses[0].decisive;
     assert.match(validate({ buildOptions: { units, sections: SECTIONS } }).join('\n'), /must state its decisive set/);

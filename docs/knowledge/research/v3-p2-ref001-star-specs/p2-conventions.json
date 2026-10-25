@@ -6,7 +6,7 @@
       "id": "SOLO-DEF",
       "origin": "PROJECT_CONVENTION",
       "title": "獨守 / 單居 (alone in the palace)",
-      "chosen": "For a supporting star: no main star in the palace (host_stars exact, empty), as J2:467 defines 獨守 for 陀羅 in Mệnh (若無正星而獨守命者). For a main star the same line makes it source-stated (no other main star), so this convention is not tagged there.",
+      "chosen": "No other main star in the palace: host_stars exact with the host (main star), or with no stars (supporting star). This follows J2:467 (若無正星而獨守, said of Đà La in Mệnh) by analogy; no line defines it for every entry.",
       "alternatives": [
         { "id": "NO_OTHER_STAR", "rewrite": "NOT_COMPUTABLE_YET", "semantics": "No other star of any kind in the palace (no evaluator predicate yet).", "recordedIn": "H-P2-1 solo_host definition (F-06)" }
       ],
