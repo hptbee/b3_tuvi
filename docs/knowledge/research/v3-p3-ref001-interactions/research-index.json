@@ -1,0 +1,664 @@
+{
+  "schema": "b3.v3-p3-research-index/1",
+  "evidenceClass": "AI_SOURCE_RESEARCH_NOT_DOMAIN_APPROVAL",
+  "publication": "WITHHELD",
+  "chart": {
+    "input": {
+      "day": 10,
+      "month": 3,
+      "year": 1993,
+      "hour": 12,
+      "gender": 1,
+      "calendar": "b3-vietnamese-utc7/v1"
+    },
+    "palaces": {
+      "dien_trach": {
+        "branch": "Tí",
+        "main": [
+          "cu_mon"
+        ],
+        "supporting": [
+          "loc_ton"
+        ],
+        "tuHoa": [
+          "hoa_quyen (Cự Môn)"
+        ],
+        "markers": [
+          "Triệt"
+        ]
+      },
+      "quan_loc": {
+        "branch": "Sửu",
+        "main": [
+          "thien_tuong"
+        ],
+        "supporting": [
+          "kinh_duong"
+        ],
+        "tuHoa": [],
+        "markers": [
+          "Triệt"
+        ]
+      },
+      "no_boc": {
+        "branch": "Dần",
+        "main": [
+          "thien_dong",
+          "thien_luong"
+        ],
+        "supporting": [],
+        "tuHoa": [],
+        "markers": []
+      },
+      "thien_di": {
+        "branch": "Mão",
+        "main": [
+          "vu_khuc",
+          "that_sat"
+        ],
+        "supporting": [
+          "thien_khoi"
+        ],
+        "tuHoa": [],
+        "markers": []
+      },
+      "tat_ach": {
+        "branch": "Thìn",
+        "main": [
+          "thai_duong"
+        ],
+        "supporting": [
+          "van_xuong",
+          "linh_tinh"
+        ],
+        "tuHoa": [],
+        "markers": []
+      },
+      "tai_bach": {
+        "branch": "Tị",
+        "main": [],
+        "supporting": [
+          "ta_phu",
+          "thien_viet",
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "tuHoa": [],
+        "markers": []
+      },
+      "tu_tuc": {
+        "branch": "Ngọ",
+        "main": [
+          "thien_co"
+        ],
+        "supporting": [],
+        "tuHoa": [],
+        "markers": []
+      },
+      "phu_the": {
+        "branch": "Mùi",
+        "main": [
+          "tu_vi",
+          "pha_quan"
+        ],
+        "supporting": [],
+        "tuHoa": [
+          "hoa_loc (Phá Quân)"
+        ],
+        "markers": []
+      },
+      "huynh_de": {
+        "branch": "Thân",
+        "main": [],
+        "supporting": [],
+        "tuHoa": [],
+        "markers": []
+      },
+      "menh": {
+        "branch": "Dậu",
+        "main": [
+          "thien_phu"
+        ],
+        "supporting": [
+          "huu_bat",
+          "hoa_tinh"
+        ],
+        "tuHoa": [],
+        "markers": []
+      },
+      "phu_mau": {
+        "branch": "Tuất",
+        "main": [
+          "thai_am"
+        ],
+        "supporting": [
+          "van_khuc"
+        ],
+        "tuHoa": [
+          "hoa_khoa (Thái Âm)"
+        ],
+        "markers": [
+          "Tuần"
+        ]
+      },
+      "phuc_duc": {
+        "branch": "Hợi",
+        "main": [
+          "tham_lang",
+          "liem_trinh"
+        ],
+        "supporting": [
+          "da_la",
+          "thien_ma"
+        ],
+        "tuHoa": [
+          "hoa_ky (Tham Lang)"
+        ],
+        "markers": [
+          "Tuần"
+        ]
+      }
+    },
+    "engineBrightnessT1": {
+      "cu_mon": "V",
+      "thien_tuong": "Đ",
+      "thien_dong": "M",
+      "thien_luong": "V",
+      "vu_khuc": "Đ",
+      "that_sat": "H",
+      "thai_duong": "V",
+      "thien_co": "Đ",
+      "tu_vi": "Đ",
+      "pha_quan": "V",
+      "thien_phu": "B",
+      "thai_am": "M",
+      "tham_lang": "H",
+      "liem_trinh": "H"
+    }
+  },
+  "inputs": [
+    {
+      "path": "backend/src/data/combinations.json",
+      "sha256": "b4851dbd49ad7f51512277fa0580e2d3ccd58c32c92604a79d3489278477a96f"
+    },
+    {
+      "path": "docs/knowledge/combination-research.json",
+      "sha256": "c074766cef92fb60b810c838d13cb93f2d3f3e6f7df48c51489f9ec55ebd6a99"
+    },
+    {
+      "path": "docs/knowledge/formation-engineering-integration.json",
+      "sha256": "deaf17f28fd5136b7b9c8b39f10eff7925367920295152be9ca3eab55835dabe"
+    },
+    {
+      "path": "docs/knowledge/passages/phu-tuong-trieu-vien/span.txt",
+      "sha256": "3a2fff6816e0767d99afc7c387e4cdacd6d9f4042b76ba9575a0e88230114b85"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/source-identity.json",
+      "sha256": "e64bea56180e457366e8bd134d66310af27ff419954f20593fa2f65c8e656ceb"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/source-provenance.json",
+      "sha256": "88c835f1fdc5faa570ad1a1db0012ffe24991b9a252961c0c85f8bcbec4c6842"
+    },
+    {
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "sha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "sha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "sha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "sha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
+      "sha256": "5de1f92f894955a62680ccd6622f89ce5de7c881e8fb5250541a088542d486da"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "sha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+      "sha256": "db82d7d1d1abf15713df96f5e36dc804fe7d943b24d497cf6725b3192dcd49b4"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/node-origins.json",
+      "sha256": "cddcc2737a3f94d54463f73199a7289f56bbcf3628c6df20fec165c9b31c230f"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+      "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/ref001-verification.json",
+      "sha256": "fd1133747756a0facc875bd97290b58a8574fe36aa9ec23b1e3f46a349228d99"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "sha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+      "sha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+      "sha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+    },
+    {
+      "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+      "sha256": "c8540e79e0c6cdb46bad742505e974bf50bcadcb43b54de2960215daf1c2d3c1"
+    },
+    {
+      "path": "docs/tuvi/REFERENCE_CHART_001.md",
+      "sha256": "c2a74b5f2a53ef514b599e577cc861be6b126465c71683f553e76568adfeb562"
+    }
+  ],
+  "inventoryCount": 63,
+  "matrix": [
+    {
+      "id": "P3-I-001",
+      "scope": "STAR_INTERACTION",
+      "label": "Theo mục Tử Vi tại Phu Thê, đồng cung Phá Quân thì sách dùng lời “hình khắc”",
+      "expected": {
+        "result": "CONTESTED",
+        "decisive": []
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-002",
+      "scope": "STAR_INTERACTION",
+      "label": "Theo mục Phá Quân tại Phu Thê, đồng cung Tử Vi thì hợp người vợ lớn tuổi",
+      "expected": {
+        "result": "CONTESTED",
+        "decisive": []
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-003",
+      "scope": "STAR_INTERACTION",
+      "label": "Vũ Khúc ở Thiên Di, đồng cung Thất Sát hoặc Phá Quân: thân tâm không thể ở yên",
+      "expected": {
+        "result": "APPLIES",
+        "decisive": []
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-004",
+      "scope": "STAR_INTERACTION",
+      "label": "Thất Sát tại Thiên Di đồng cung Vũ Khúc: trong sự vận động thì cát",
+      "expected": {
+        "result": "APPLIES_UNDER_CONVENTION",
+        "decisive": [
+          "B3-ADJ-v1-016"
+        ]
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-005",
+      "scope": "STAR_INTERACTION",
+      "label": "Vũ Khúc tại Thiên Di thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì ra ngoài chiêu thị phi",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": [
+          "B3-ADJ-v1-016"
+        ]
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-006",
+      "scope": "STAR_INTERACTION",
+      "label": "Thất Sát tại Thiên Di thêm Kình, Đà, Hỏa, Linh, Không, Kiếp thì lại lo nghĩ không yên hoặc lưu đãng nơi chân trời",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": [
+          "B3-ADJ-v1-016"
+        ]
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-007",
+      "scope": "STAR_INTERACTION",
+      "label": "Thiên Đồng đồng cung Thiên Lương ở Nô Bộc: theo sách, người hầu giúp chủ",
+      "expected": {
+        "result": "APPLIES",
+        "decisive": []
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-008",
+      "scope": "STAR_INTERACTION",
+      "label": "Mục Thiên Lương tại Nô Bộc chép đồng Thiên Đồng thì có người hầu giữ nhà",
+      "expected": {
+        "result": "APPLIES",
+        "decisive": []
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-009",
+      "scope": "STAR_INTERACTION",
+      "label": "Thiên Đồng tại Nô Bộc thêm Kình, Đà, Hỏa, Linh thì có người hầu phản chủ",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-010",
+      "scope": "STAR_INTERACTION",
+      "label": "Thiên Đồng tại Nô Bộc gặp Không, Kiếp thì người hầu oán chủ, sẽ bỏ đi",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-011",
+      "scope": "STAR_INTERACTION",
+      "label": "Tham Lang tại Phúc Đức đồng Liêm Trinh: phúc mỏng",
+      "expected": {
+        "result": "APPLIES",
+        "decisive": []
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-012",
+      "scope": "STAR_INTERACTION",
+      "label": "Mục Liêm Trinh tại Phúc Đức: lại thêm Kình, Đà, Hỏa, Linh thì lao khổ suốt đời, cuối đời như ý",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": [
+          "EX-1"
+        ]
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-013",
+      "scope": "STAR_INTERACTION",
+      "label": "Liêm Trinh tại Phúc Đức đồng Thiên Tướng: có phúc, có thọ, theo cách nói truyền thống của nguồn",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-014",
+      "scope": "STAR_INTERACTION",
+      "label": "Liêm Trinh tại Phúc Đức đồng Thiên Phủ: an lạc, không lo",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-015",
+      "scope": "STAR_INTERACTION",
+      "label": "Liêm Trinh tại Phúc Đức đồng Phá Quân: không giữ được yên, lao tâm phí sức",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-016",
+      "scope": "STAR_INTERACTION",
+      "label": "Bài nam mệnh Thiên Phủ nói Hỏa, Linh, Kình, Đà tam phương hội thì gian trá, nhiều lao lực",
+      "expected": {
+        "result": "APPLIES_UNDER_CONVENTION",
+        "decisive": [
+          "DSP-59"
+        ]
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-017",
+      "scope": "STAR_INTERACTION",
+      "label": "Văn xuôi Thiên Phủ ở Mệnh nói Kình, Đà, Hỏa, Linh hội hợp thì thích gian trá",
+      "expected": {
+        "result": "APPLIES_UNDER_CONVENTION",
+        "decisive": [
+          "DSP-59",
+          "DSP-64"
+        ]
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-018",
+      "scope": "STAR_INTERACTION",
+      "label": "Thiên Phủ tại Mệnh ở Sửu hoặc Mùi, nhập miếu thêm cát tinh thì thành cách tài quan theo bảng nguồn",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-019",
+      "scope": "STAR_INTERACTION",
+      "label": "Trong bài nam mệnh Thiên Phủ, Không và Kiếp đồng viên thì không tốt",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-020",
+      "scope": "STAR_INTERACTION",
+      "label": "Mục tổng luận Tử Tức nói thêm Kình, Đà, Hỏa, Linh, Không, Kiếp, Sát, Kỵ thì việc sinh con có hình khắc, rồi xem đối cung có xung hình không",
+      "expected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "blockers": [
+        "research RU.READING_OPEN"
+      ]
+    },
+    {
+      "id": "P3-I-021",
+      "scope": "STAR_INTERACTION",
+      "label": "Tham Lang tại Phúc Đức: lao tâm không yên",
+      "expected": {
+        "result": "UNRESOLVED",
+        "decisive": [
+          "SCOPE-1"
+        ]
+      },
+      "blockers": [
+        "D-8a"
+      ]
+    },
+    {
+      "id": "P3-I-022",
+      "scope": "STAR_INTERACTION",
+      "label": "Thiên Tướng tại Quan Lộc, nhập miếu thì văn võ đều hợp, hưởng lộc nhiều",
+      "expected": {
+        "result": "EXCLUDED",
+        "decisive": [
+          "EX-1"
+        ]
+      },
+      "blockers": [
+        "D-1"
+      ]
+    },
+    {
+      "id": "P3-I-023",
+      "scope": "STAR_INTERACTION",
+      "label": "Thiên Tướng tại Quan Lộc thêm Kình, Đà, Hỏa, Linh, Không, Kiếp thì có biếm trích, tức bị giáng chức hoặc đày",
+      "expected": {
+        "result": "APPLIES_UNDER_CONVENTION",
+        "decisive": [
+          "EX-1"
+        ]
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-024",
+      "scope": "STAR_INTERACTION",
+      "label": "Thiên Tướng tại Quan Lộc đồng Xương, Khúc, Tả, Hữu thì quyền hiển vinh quý",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "blockers": []
+    },
+    {
+      "id": "P3-I-025",
+      "scope": "STAR_INTERACTION",
+      "label": "Đà La tại Phúc Đức thêm cát tinh thì cuối đời có phúc",
+      "expected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "blockers": [
+        "research RU.UNDEFINED_SET"
+      ]
+    },
+    {
+      "id": "P3-F-PT-REGISTRY",
+      "scope": "FORMATION",
+      "label": "Phủ Tướng Triều Viên: unresolved catalog identity across profiles",
+      "expected": {
+        "result": "UNRESOLVED",
+        "why": "Ref001 §7 requires definition dispute to remain unresolved; no live contradiction peer is inferred from polarity."
+      },
+      "blockers": [
+        "D-2",
+        "D-1",
+        "H-P3-2_SERVER_CAST_REQUIRED",
+        "H-P3-3_CONFLICT_GUARD"
+      ]
+    },
+    {
+      "id": "P3-F-PT-T1",
+      "scope": "FORMATION",
+      "label": "Phủ Tướng Triều Viên — Tân Biên host/aspect variant",
+      "expected": {
+        "result": "UNRESOLVED",
+        "why": "Ref001 has Tuong at Quan and Phu at Menh, but brightness/source relation and breaking scope are not authorized."
+      },
+      "blockers": [
+        "D-1",
+        "D-2",
+        "T1_CHIEU_ZONE",
+        "T1_19_5_BREAKING_SCOPE"
+      ]
+    },
+    {
+      "id": "P3-F-PT-QING",
+      "scope": "FORMATION",
+      "label": "府相朝垣 — Qing tam hợp facing variant",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "why": "On Ref001 Phu occupies Menh, not Tai/Quan. This false structural condition is independent of the aggregate catalog D-2 hold."
+      },
+      "blockers": [
+        "D-2_PROFILE_ACTIVATION",
+        "H-P3-2_SERVER_CAST_REQUIRED"
+      ]
+    },
+    {
+      "id": "P3-F-PT-MING-MODIFIERS",
+      "scope": "FORMATION",
+      "label": "府相同來會命宮 — Ming modifiers, not generic precedence",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "why": "Ref001 fails the source-stated both-facing tam hợp geometry before unresolved modifiers; no polarity-derived contradiction."
+      },
+      "blockers": [
+        "D-2",
+        "JIDUO_SET_QUORUM",
+        "BAI_DEFINITION",
+        "SHA_SET_SCOPE",
+        "W1_AI_TRANSCRIPTION_ONLY"
+      ]
+    },
+    {
+      "id": "P3-F-TA-REGISTRY",
+      "scope": "FORMATION",
+      "label": "Thiên Ất Củng Mệnh: located pattern does not authenticate catalog title",
+      "expected": {
+        "result": "UNRESOLVED",
+        "why": "Ref001 structural match reported under modern108s but catalog binding has PASSAGE_NOT_LOCATED/SOURCE_INACCESSIBLE."
+      },
+      "blockers": [
+        "FORMATION_IDENTITY_PASSAGE_NOT_LOCATED",
+        "H-P3-3_IDENTITY_GUARD",
+        "H-P3-2_SERVER_CAST_REQUIRED"
+      ]
+    },
+    {
+      "id": "P3-F-KV-GIAP",
+      "scope": "FORMATION",
+      "label": "魁鉞夾命 — separate source-attested flank formation",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "why": "Ref001 Menh Dau has flank branches Than/Tuat; Khoi Mao and Viet Ti are not its flanks."
+      },
+      "blockers": [
+        "SOURCE_PROFILE_ACTIVATION_PENDING",
+        "NO_COMBO35_ALIAS_AUTHORIZATION"
+      ]
+    },
+    {
+      "id": "P3-F-KV-ZUO",
+      "scope": "FORMATION",
+      "label": "坐貴向貴 — distinct host/facing source pattern",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "why": "Ref001 neither Khoi nor Viet occupies Menh; the host requirement fails regardless of the unsettled 拱 zone."
+      },
+      "blockers": [
+        "GONG_ZONE_OPEN",
+        "SOURCE_PROFILE_ACTIVATION_PENDING",
+        "NO_COMBO35_ALIAS_AUTHORIZATION"
+      ]
+    },
+    {
+      "id": "P3-F-KV-ZUO-W1-OPPOSITE",
+      "scope": "FORMATION",
+      "label": "坐貴向貴 — W1 explicit opposite-palace variant",
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "why": "Ref001 Mệnh and Thân both at Dậu; neither hosts Khôi/Mão nor Việt/Tị, so explicit host/opposite geometry is false before unknown 吉化."
+      },
+      "blockers": [
+        "JI_HUA_ROSTER_QUORUM_ZONE_OPEN",
+        "SOURCE_PROFILE_ACTIVATION_PENDING",
+        "NO_COMBO35_ALIAS_AUTHORIZATION",
+        "W1_AI_TRANSCRIPTION_ONLY"
+      ]
+    }
+  ]
+}

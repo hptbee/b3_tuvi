@@ -1,0 +1,6204 @@
+{
+  "schemaVersion": "p3-formations-research/1",
+  "baselineCommit": "9216838",
+  "purpose": "Successor research only; no runtime/source approval or publication. 63 inventoried, 8 source-scoped priority specs.",
+  "inventorySources": [
+    {
+      "path": "docs/knowledge/formation-engineering-integration.json",
+      "sha256": "deaf17f28fd5136b7b9c8b39f10eff7925367920295152be9ca3eab55835dabe"
+    },
+    {
+      "path": "docs/knowledge/combination-research.json",
+      "sha256": "c074766cef92fb60b810c838d13cb93f2d3f3e6f7df48c51489f9ec55ebd6a99"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+      "sha256": "db82d7d1d1abf15713df96f5e36dc804fe7d943b24d497cf6725b3192dcd49b4"
+    }
+  ],
+  "inventory": [
+    {
+      "formationId": "combo_01",
+      "name": "Tử Phủ Đồng Cung",
+      "historicalRuleId": "tu_phu_dong_cung",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/0"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/0"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/0"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "tu_phu_dong_cung",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "tu_phu_dong_cung",
+          "target": "menh",
+          "branches": [
+            "Dần",
+            "Thân"
+          ],
+          "samePalace": [
+            "Tử Vi",
+            "Thiên Phủ"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "AI_ACCEPTED",
+        "formulaComparison": "MATCH",
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "phu-giai/57",
+          "passageDigest": "f58dc4692312e3b8e17dedf7ce2bc33b540716fdc4c72959d47be3572e80f384",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "Which stars count as 殺 for 無殺湊 (四殺 only, or 四殺+空劫) — Agent B operand question."
+        ],
+        "profileComparison": {
+          "ming": "Dần/Thân, 甲, 三方 輔弼魁鉞 grade (AI)",
+          "qing": "same palace; 無殺; 甲; note Dần/Thân",
+          "t1": "same; vô Sát; Giáp",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_02",
+      "name": "Tử Phủ Vũ Tướng",
+      "historicalRuleId": "tu_phu_vu_tuong",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/1"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/1"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/1"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "tu_phu_vu_tuong",
+        "state": "VARIANT",
+        "profile": "modern-structural",
+        "rule": {
+          "id": "tu_phu_vu_tuong",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Tử Vi",
+                "Thiên Phủ",
+                "Vũ Khúc",
+                "Thiên Tướng"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "PARTIAL_CONDITION",
+        "predicate": "MODERN_CONVENTION_ONLY",
+        "semanticClarity": "UNDEFINED",
+        "semanticGaps": [
+          "No defining passage; the catalog label is a grouping."
+        ],
+        "profileComparison": {
+          "ming": "only 府相 朝垣 commentary (W1 F f43 L); no four-star cách",
+          "qing": "紫府武 in 財宅 + 權祿 (WS3:307, 661)",
+          "t1": "group label, not a cách",
+          "modern": "runtime modern-structural"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_03",
+      "name": "Cơ Nguyệt Đồng Lương",
+      "historicalRuleId": "co_nguyet_dong_luong",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/2"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/2"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/2"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "co_nguyet_dong_luong",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "co_nguyet_dong_luong",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Thiên Cơ",
+                "Thái Âm",
+                "Thiên Đồng",
+                "Thiên Lương"
+              ],
+              "at": "tam_hop"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "AI_ACCEPTED",
+        "formulaComparison": "MATCH",
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "phu-giai/76",
+          "passageDigest": "2bec18168b5c9ed8f3f2ce3603711ce298986b39f79266e0123cdb5c1cda2dee",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "Whether 方論 is a hard restriction or the classic seat (wave-2 blocker)."
+        ],
+        "profileComparison": {
+          "ming": "all four in 三合 of 身命, Dần/Thân (AI)",
+          "qing": "Dần/Thân 方論",
+          "t1": "no branch",
+          "modern": "runtime modern-108s, no branch"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_04",
+      "name": "Sát Phá Tham",
+      "historicalRuleId": "sat_pha_tham",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/3"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/3"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/3"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "sat_pha_tham",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "sat_pha_tham",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Thất Sát",
+                "Phá Quân",
+                "Tham Lang"
+              ],
+              "at": "tam_hop"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "PARTIAL_CONDITION",
+        "predicate": "MODERN_CONVENTION_ONLY",
+        "semanticClarity": "UNDEFINED",
+        "semanticGaps": [
+          "No named 格 with defined result."
+        ],
+        "profileComparison": {
+          "ming": "pair 七殺破軍 only; 武破廉貪 三合 group (AI)",
+          "qing": "W2 verse names three with 入廟",
+          "t1": "group label Sát Phá Liêm Tham",
+          "modern": "structural group"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_05",
+      "name": "Nhật Nguyệt Tịnh Minh",
+      "historicalRuleId": "nhat_nguyet_tinh_minh",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/4"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/4"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/4"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "nhat_nguyet_tinh_minh",
+        "state": "VARIANT",
+        "profile": "tan-bien-editorial",
+        "rule": {
+          "id": "nhat_nguyet_tinh_minh_editorial",
+          "anyOf": [
+            {
+              "target": "menh",
+              "branches": [
+                "Sửu"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Tị"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thái Âm"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Dậu"
+                  ]
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "branches": [
+                "Sửu"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Tị"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thái Âm"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Dậu"
+                  ]
+                }
+              ]
+            },
+            {
+              "target": "menh",
+              "branches": [
+                "Mùi"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Mão"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thái Âm"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Hợi"
+                  ]
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "branches": [
+                "Mùi"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Mão"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thái Âm"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Hợi"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "CONFLICT",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "19.2.15+19.5",
+          "passageDigest": "9a25d0c9264bdb03790256f8117f78975c9d56ca48e83a084b285ca049b0a519",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "Whether 並明 also covers the 辰日戌月 (WS3:400) placement."
+        ],
+        "profileComparison": {
+          "ming": "Sửu + Tỵ/Dậu; Mùi case belongs to 明珠出海",
+          "qing": "WS3:395/396 unnamed lines; WS1:832 見前批注 missing",
+          "t1": "§19.2.15 Sửu+Tý/Hợi (unreachable) and p.71 Sửu+Mão/Hợi (anomalous)",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_06",
+      "name": "Minh Châu Xuất Hải",
+      "historicalRuleId": "minh_chau_xuat_hai",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/5"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/5"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/5"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "minh_chau_xuat_hai",
+        "state": "VARIANT",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "minh_chau_nguyet_sinh_thuong_hai",
+          "anyOf": [
+            {
+              "target": "menh",
+              "branches": [
+                "Tí"
+              ],
+              "samePalace": [
+                "Thái Âm"
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "branches": [
+                "Tí"
+              ],
+              "samePalace": [
+                "Thái Âm"
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "AI_ACCEPTED",
+        "formulaComparison": "CONFLICT",
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "19.2.12+19.2.13+19.5",
+          "passageDigest": "80539f3dfae40951f28fbd662d63b2d0966d05a6eb1dcb4b07ad03af25d4c5e2",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "Mùi + Mão/Hợi (AI)",
+          "qing": "WS1:833 deferred; WS1:824 月生滄海 separate (Điền Trạch)",
+          "t1": "merged into Nguyệt Sinh Thương Hải (Moon Tý, Mệnh/Quan)",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "FORMULA_COMPARISON_CONFLICT"
+      ]
+    },
+    {
+      "formationId": "combo_07",
+      "name": "Cự Nhật Đồng Cung",
+      "historicalRuleId": "cu_nhat_dong_cung",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/6"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/6"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/6"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "cu_nhat_dong_cung",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "cu_nhat_dong_cung",
+          "target": "menh",
+          "samePalace": [
+            "Cự Môn",
+            "Thái Dương"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "CONFLICT",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "phu-giai/88",
+          "passageDigest": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "same palace Dần>Thân; Tỵ Nhật + Hợi Cự top variant",
+          "qing": "Dần/Thân; opposite variants",
+          "t1": "same palace",
+          "modern": "108s 寅/未 lead (Sprint 9; 未 unsupported)"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED"
+      ]
+    },
+    {
+      "formationId": "combo_08",
+      "name": "Dương Lương Xương Lộc",
+      "historicalRuleId": "duong_luong_xuong_loc",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/7"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/7"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/7"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "duong_luong_xuong_loc",
+        "state": "VARIANT",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "duong_luong_xuong_loc",
+          "target": "menh",
+          "branches": [
+            "Mão"
+          ],
+          "clauses": [
+            {
+              "stars": [
+                "Thái Dương",
+                "Thiên Lương",
+                "Văn Xương"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Hóa Lộc",
+                "Lộc Tồn"
+              ],
+              "at": "target",
+              "any": true
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "PARTIAL_CONDITION",
+        "predicate": "MODERN_CONVENTION_ONLY",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "Qing verse gives no palace; meaning of 會."
+        ],
+        "profileComparison": {
+          "ming": "not located in sections read",
+          "qing": "verse only",
+          "t1": "Mệnh Tý (Lương sits, Nhật opposite) or Ngọ (reverse) + Xương Lộc",
+          "modern": "Mão all-in-palace (108s)"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_09",
+      "name": "Nguyệt Lãng Thiên Môn",
+      "historicalRuleId": "nguyet_lang_thien_mon",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/8"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/8"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/8"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "nguyet_lang_thien_mon",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "nguyet_lang_thien_mon",
+          "target": "menh",
+          "branches": [
+            "Hợi"
+          ],
+          "samePalace": [
+            "Thái Âm"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "AI_ACCEPTED",
+        "formulaComparison": "PARTIAL",
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "19.2.11+19.5",
+          "passageDigest": "950bae3902afe40ca2d65daff0e20bab3fdd0e8fe9667a4804f84d45c276ee3e",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [
+          "子生人 = Tý year or Tý hour (wave-2 CON)."
+        ],
+        "profileComparison": {
+          "ming": "Hợi + 夜生人合局 (W1 一十四等訣, two reads)",
+          "qing": "Hợi; 子生人夜時生合局 (WS3:390)",
+          "t1": "Mệnh or Quan Lộc Hợi",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_10",
+      "name": "Nhật Chiếu Lôi Môn",
+      "historicalRuleId": "nhat_chieu_loi_mon",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/9"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/9"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/9"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "nhat_chieu_loi_mon",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "nhat_chieu_loi_mon",
+          "target": "menh",
+          "branches": [
+            "Mão"
+          ],
+          "samePalace": [
+            "Thái Dương"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "Mão; 日生人合局 (一十四等訣)",
+          "qing": "子辰卯 + 晝生 (WS3:377); Mão + Quan (WS1:822 日出扶桑)",
+          "t1": "Mệnh or Quan Lộc Mão",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED"
+      ]
+    },
+    {
+      "formationId": "combo_11",
+      "name": "Thất Sát Triều Đẩu",
+      "historicalRuleId": "that_sat_trieu_dau",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/10"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/10"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/10"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "that_sat_trieu_dau",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "that_sat_trieu_dau_tan_bien",
+          "anyOf": [
+            {
+              "target": "menh",
+              "branches": [
+                "Dần",
+                "Thân"
+              ],
+              "samePalace": [
+                "Thất Sát"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Tử Vi",
+                    "Thiên Phủ"
+                  ],
+                  "at": "opposite"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "branches": [
+                "Dần",
+                "Thân"
+              ],
+              "samePalace": [
+                "Thất Sát"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Tử Vi",
+                    "Thiên Phủ"
+                  ],
+                  "at": "opposite"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "CONFLICT",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "19.2.8+19.5",
+          "passageDigest": "d12a6735c86037ff271cea98193769dbd9f405f398e459b281e126c8ef0f84ee",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [
+          "Whether 亦要左右魁 is a requirement or grade."
+        ],
+        "profileComparison": {
+          "ming": "four branches; Quan/Di excluded; 仰斗 = 三方 (wording uncertain)",
+          "qing": "four branches",
+          "t1": "Dần/Thân = triều đẩu; Tý/Ngọ = ngưỡng đẩu (other name)",
+          "modern": "108s Mệnh only Dần/Thân"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_12",
+      "name": "Tham Vũ Đồng Hành",
+      "historicalRuleId": "tham_vu_dong_hanh",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/11"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/11"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/11"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "tham_vu_dong_hanh",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "tham_vu_dong_hanh",
+          "target": "menh",
+          "branches": [
+            "Sửu",
+            "Mùi"
+          ],
+          "samePalace": [
+            "Tham Lang",
+            "Vũ Khúc"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "CONFLICT",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "phu-giai/83",
+          "passageDigest": "d984566cbce8d7ed26acc141c078fc30557f1dc54b0aaa6ccd938fe1e1192786",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "Ranking between the two seats is a school difference."
+        ],
+        "profileComparison": {
+          "ming": "two readings in one print: 丑未 同宮 (F f41 R) and 辰戌丑未 守命 (G f50 L)",
+          "qing": "守照, 辰戌 佳 丑未 次",
+          "t1": "Sửu/Mùi same palace",
+          "modern": "108s Thìn/Tuất with Vũ seated"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_13",
+      "name": "Hỏa Tham",
+      "historicalRuleId": "hoa_tham",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/12"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/12"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/12"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "hoa_tham",
+        "state": "VARIANT",
+        "profile": "same-palace",
+        "rule": {
+          "id": "hoa_tham_same",
+          "target": "menh",
+          "soleMajor": [
+            "Tham Lang"
+          ],
+          "samePalace": [
+            "Tham Lang",
+            "Hỏa Tinh"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "SAME_CONFIGURATION_OTHER_NAME",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "AMBIGUOUS",
+        "semanticGaps": [
+          "One entry or two (火貴格 vs 貪火相逢)."
+        ],
+        "profileComparison": {
+          "ming": "two definitions inside W1 (frame 64 R tam hợp; frame 72 R same palace)",
+          "qing": "both definitions",
+          "t1": "Tứ Mộ",
+          "modern": "108s/217 same palace, Tham sole major"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_14",
+      "name": "Linh Tham",
+      "historicalRuleId": "linh_tham",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/13"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/13"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/13"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "linh_tham",
+        "state": "VARIANT",
+        "profile": "same-palace",
+        "rule": {
+          "id": "linh_tham_same",
+          "target": "menh",
+          "soleMajor": [
+            "Tham Lang"
+          ],
+          "samePalace": [
+            "Tham Lang",
+            "Linh Tinh"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "SAME_CONFIGURATION_OTHER_NAME",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "tombs + 子, 坐守",
+          "qing": "tombs; 守照",
+          "t1": "Tham Linh tịnh thủ",
+          "modern": "108s/217 sole-major Tham"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED"
+      ]
+    },
+    {
+      "formationId": "combo_15",
+      "name": "Thạch Trung Ẩn Ngọc",
+      "historicalRuleId": "thach_trung_an_ngoc",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/14"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/14"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/14"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "thach_trung_an_ngoc",
+        "state": "ACTIVE",
+        "profile": "toan-thu",
+        "rule": {
+          "id": "thach_trung_an_ngoc",
+          "target": "menh",
+          "branches": [
+            "Tí",
+            "Ngọ"
+          ],
+          "samePalace": [
+            "Cự Môn"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [
+          "WS3:495 note ending (主男 vs W1 主困)."
+        ],
+        "profileComparison": {
+          "ming": "base + 三合 科祿 upgrade",
+          "qing": "base + 科權祿 + stem grades",
+          "t1": "not detailed in wave 2",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_16",
+      "name": "Tam Kỳ Gia Hội",
+      "historicalRuleId": "tam_ky_gia_hoi",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/15"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/15"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/15"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "tam_ky_gia_hoi",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "tam_ky_gia_hoi",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Hóa Lộc",
+                "Hóa Quyền",
+                "Hóa Khoa"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "SAME_CONFIGURATION_OTHER_NAME",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "strict geometry f42 R; looser 科祿巡逢 sibling f45 R includes 冲",
+          "qing": "graded",
+          "t1": "củng; Kỵ/Kình exclusion",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED"
+      ]
+    },
+    {
+      "formationId": "combo_17",
+      "name": "Song Lộc Triều Viên",
+      "historicalRuleId": "song_loc_trieu_vien",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/16"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/16"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/16"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "song_loc_trieu_vien",
+        "state": "VARIANT",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "song_loc_trieu_vien",
+          "target": "menh",
+          "splitPalaces": {
+            "absentAt": "menh",
+            "stars": [
+              "Hóa Lộc",
+              "Lộc Tồn"
+            ],
+            "oneEach": [
+              "tai_bach",
+              "quan_loc"
+            ]
+          }
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "PARTIAL_CONDITION",
+        "predicate": "RELATED_DIFFERENT_SEMANTICS",
+        "semanticClarity": "CONTRADICTORY",
+        "semanticGaps": [
+          "Whether 兩重天祿天馬 requires Mã (W1/WS1) or not (WS3:596) — two Qing/Ming lines."
+        ],
+        "profileComparison": {
+          "ming": "both Lộc + Mã in Mệnh (G:50, AI); 合祿拱祿 split separately named (G:94, AI)",
+          "qing": "both Lộc in Mệnh (WS3:596)",
+          "t1": "both in Mệnh (p.107, per wave 2)",
+          "modern": "雙祿朝垣: no Lộc in Mệnh, one each in Tài/Quan (Sprint 9C span ziweidoushu pattern/34)"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_18",
+      "name": "Khoa Minh Lộc Ám",
+      "historicalRuleId": null,
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/17"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/17"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/17"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "khoa_minh_loc_am",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "khoa_minh_loc_am",
+          "anyOf": [
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Hóa Khoa"
+                  ],
+                  "at": "target"
+                },
+                {
+                  "stars": [
+                    "Hóa Lộc",
+                    "Lộc Tồn"
+                  ],
+                  "at": "nhi_hop",
+                  "any": true
+                }
+              ]
+            },
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Hóa Lộc",
+                    "Lộc Tồn"
+                  ],
+                  "at": "target",
+                  "any": true
+                },
+                {
+                  "stars": [
+                    "Hóa Khoa"
+                  ],
+                  "at": "nhi_hop"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "clauses": [
+                {
+                  "stars": [
+                    "Hóa Khoa"
+                  ],
+                  "at": "target"
+                },
+                {
+                  "stars": [
+                    "Hóa Lộc",
+                    "Lộc Tồn"
+                  ],
+                  "at": "nhi_hop",
+                  "any": true
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "clauses": [
+                {
+                  "stars": [
+                    "Hóa Lộc",
+                    "Lộc Tồn"
+                  ],
+                  "at": "target",
+                  "any": true
+                },
+                {
+                  "stars": [
+                    "Hóa Khoa"
+                  ],
+                  "at": "nhi_hop"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "AI_ACCEPTED",
+        "formulaComparison": "NOT_IMPLEMENTED",
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "19.2.25+19.5",
+          "passageDigest": "8bf75a720401adf6633278a514636db453d887e51c548459681d48f7b654fd95",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "Whether 暗祿 may be Hóa Lộc (T1) or only Lộc Tồn (W1 example)."
+        ],
+        "profileComparison": {
+          "ming": "Khoa in Mệnh, Lộc in 六合 (one-directional example)",
+          "qing": "definition missing (見前批注)",
+          "t1": "reciprocal, Mệnh or Quan Lộc",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_19",
+      "name": "Lộc Mã Giao Trì",
+      "historicalRuleId": "loc_ma_giao_tri",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/18"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/18"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/18"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "loc_ma_giao_tri",
+        "state": "VARIANT",
+        "profile": "tan-bien-xung",
+        "rule": {
+          "id": "loc_ma_tan_bien_xung",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Lộc Tồn"
+              ],
+              "at": "opposite"
+            },
+            {
+              "stars": [
+                "Thiên Mã"
+              ],
+              "at": "menh_or_opposite"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "AI_ACCEPTED",
+        "formulaComparison": "PARTIAL",
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "phu-giai/42",
+          "passageDigest": "b9db6f04daeb0cc649911650b17e991665d7eb7659fb4942b9ea9ecd0c90a044",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [
+          "截路空亡 identity and 正/傍 (Agent B, H-S4)."
+        ],
+        "profileComparison": {
+          "ming": "same palace, year-stem Lộc Tồn (C f55 L)",
+          "qing": "same palace",
+          "t1": "xung chiếu",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_20",
+      "name": "Hùng Tú Triều Viên",
+      "historicalRuleId": "hung_tu_trieu_vien",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/19"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/19"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/19"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "hung_tu_trieu_vien",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "The Liêm Trinh Dần/Thân predicate is not kept under this title. A modern 雄宿朝垣 formula would need a distinct id and display name.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "SOURCE_VARIANT",
+        "predicate": "UNRESOLVED",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [
+          "Mùi seat conflict with combo_50."
+        ],
+        "profileComparison": {
+          "ming": "Thân/Mùi, 無殺 (E:53); parallel verse F:139–140 separate",
+          "qing": "Thân/Mùi 無殺",
+          "t1": "Thân/Mùi vô Sát",
+          "modern": "Dần/Thân + Tham opposite; 貴格 grade: Lộc, 無煞忌"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_21",
+      "name": "Linh Xương Đà Vũ",
+      "historicalRuleId": "linh_xuong_da_vu",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/20"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/20"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/20"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "linh_xuong_da_vu",
+        "state": "VARIANT",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "linh_xuong_da_vu",
+          "target": "menh",
+          "branches": [
+            "Thìn",
+            "Tuất"
+          ],
+          "soleMajor": [
+            "Vũ Khúc"
+          ],
+          "clauses": [
+            {
+              "stars": [
+                "Vũ Khúc"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Tham Lang"
+              ],
+              "at": "opposite"
+            },
+            {
+              "stars": [
+                "Linh Tinh",
+                "Văn Xương",
+                "Đà La"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "Temporal scope (Agent C)."
+        ],
+        "profileComparison": {
+          "ming": "four stars meeting at Thìn/Tuất; limit or natal",
+          "qing": "limit only (WS1:583)",
+          "t1": "n/a",
+          "modern": "108s/205 Vũ sole major + Tham opposite"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_22",
+      "name": "Hình Kỵ Giáp Ấn",
+      "historicalRuleId": "hinh_ky_giap_an",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/21"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/21"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/21"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "hinh_ky_giap_an",
+        "state": "VARIANT",
+        "profile": null,
+        "rule": null,
+        "reason": "no_default_profile",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "NOT_FOUND",
+        "predicate": "NOT_FOUND",
+        "semanticClarity": "UNDEFINED",
+        "semanticGaps": [
+          "Title unattested; 忌 unglossed in Qing."
+        ],
+        "profileComparison": {
+          "ming": "no 刑忌夾印 text; 羊貞夾 天相 (C:111) is combo_48",
+          "qing": "not found",
+          "t1": "not found (T1 p.56 glosses 刑忌 as Kình/Đà for another verse)",
+          "modern": "108s/206 claim (Sprint 9C CONFLICT decision)"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_23",
+      "name": "Mệnh Lý Phùng Không",
+      "historicalRuleId": "menh_ly_phung_khong",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/22"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/22"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/22"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "menh_ly_phung_khong",
+        "state": "VARIANT",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "menh_ly_phung_khong",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Địa Không",
+                "Địa Kiếp"
+              ],
+              "at": "target"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "天空 identity. Agent B (supporting/SUPPORTING_STAR_SEMANTICS.json tiankong_hour): 全書 天空 = the hour star = runtime Địa Không, attested in WS2 L88–90 and W1 K:61–63 (AI), still subject to HW3-B-02. On that reading the formulaV1 default is right on the 空 operand and only its added Địa Kiếp lacks support."
+        ],
+        "profileComparison": {
+          "ming": "VCD Mệnh with 天空 sitting (單值天空)",
+          "qing": "verse only; 天空 and 劫 separate clauses (WS1:576)",
+          "t1": "n/a",
+          "modern": "108s Không+Kiếp at Mệnh"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_24",
+      "name": "Kình Đà Hiệp Kỵ",
+      "historicalRuleId": "kinh_da_hiep_ky",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/23"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/23"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/23"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "kinh_da_hiep_ky",
+        "state": "VARIANT",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "kinh_da_hiep_ky",
+          "anyOf": [
+            {
+              "target": "menh",
+              "giap": {
+                "mode": "anchor_flanks",
+                "anchor": "Lộc Tồn",
+                "flankGroups": [
+                  [
+                    "Kình Dương"
+                  ],
+                  [
+                    "Đà La"
+                  ]
+                ]
+              },
+              "clauses": [
+                {
+                  "stars": [
+                    "Hóa Kỵ"
+                  ],
+                  "at": "target"
+                }
+              ]
+            },
+            {
+              "target": "menh",
+              "noMajor": true,
+              "giap": {
+                "mode": "anchor_flanks",
+                "anchor": "Lộc Tồn",
+                "flankGroups": [
+                  [
+                    "Kình Dương"
+                  ],
+                  [
+                    "Đà La"
+                  ]
+                ]
+              },
+              "clauses": [
+                {
+                  "stars": [
+                    "Hóa Kỵ"
+                  ],
+                  "at": "opposite"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "命化忌 flanked (F f40 L)",
+          "qing": "flank + 命歲 + 單守祿存 clause",
+          "t1": "Kỵ tọa thủ, giáp Kình Đà",
+          "modern": "108s adds VCD + Kỵ opposite"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED"
+      ]
+    },
+    {
+      "formationId": "combo_25",
+      "name": "Lộc Phùng Xung Phá",
+      "historicalRuleId": "loc_phung_xung_pha",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/24"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/24"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/24"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "loc_phung_xung_pha",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "The star-alias map does not establish which Phá is meant. Không, Kiếp, Hóa Kỵ, Tuần and Triệt are not substituted.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "historicalEvidence": {
+        "decision": "AI_ACCEPTED",
+        "formulaComparison": "CONFLICT",
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "phu-giai/107",
+          "passageDigest": "dde88f71670dd942f697c658538818d54dbcd4117057e21bc4f963a94f803690",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "UNRESOLVED",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "Meaning of 沖 geometry (opposite only, or 三方)."
+        ],
+        "profileComparison": {
+          "ming": "Lộc broken by 忌 (C:75); verse 吉處藏凶",
+          "qing": "verse only; consequence 吉也成凶 (WS3)",
+          "t1": "Phá Quân xung (star reading)",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "FORMULA_COMPARISON_CONFLICT",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_26",
+      "name": "Mã Lạc Không Vong",
+      "historicalRuleId": "ma_lac_khong_vong",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/25"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/25"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/25"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "ma_lac_khong_vong",
+        "state": "VARIANT",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "ma_lac_tan_bien",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Thiên Mã"
+              ],
+              "at": "target"
+            }
+          ],
+          "countAtLeast": {
+            "n": 1,
+            "markers": [
+              "tuan",
+              "triet"
+            ]
+          }
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "CONFLICT",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "19.3.8+19.5",
+          "passageDigest": "f137f8ad547c20bed29634097b9520b3e880cb72a49b03e03671dd7bfcd48652",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "Tuần (旬空) inclusion; 正 vs 傍 Triệt palaces."
+        ],
+        "profileComparison": {
+          "ming": "空亡 = 截路空亡 (+傍空)",
+          "qing": "undefined 空亡",
+          "t1": "Tuần/Triệt",
+          "modern": "108s Không/Kiếp"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_27",
+      "name": "Cự Hỏa Kình Dương",
+      "historicalRuleId": "cu_hoa_kinh_duong",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/26"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/26"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/26"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "cu_hoa_kinh_duong",
+        "state": "VARIANT",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "cu_hoa_kinh_duong",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Cự Môn"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Hỏa Tinh"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            },
+            {
+              "stars": [
+                "Kình Dương"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            },
+            {
+              "stars": [
+                "Đà La"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": false
+      },
+      "historicalEvidence": {
+        "decision": "AI_ACCEPTED",
+        "formulaComparison": "PARTIAL",
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "phu-giai/90",
+          "passageDigest": "de4d59465bb2119539df09a1e64e1e8b788c90dcc67c70b38cc1f309c8aa13ad",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "Whether WS3 陀 is a Qing addition or Ming 防[?] a misread."
+        ],
+        "profileComparison": {
+          "ming": "three stars; 卷五 counterpart reads 巨火擎羊防[?]逢惡限 where Qing has 陀…惡曜 (W1 E:91, AI)",
+          "qing": "WS1 three; WS3 four",
+          "t1": "four, hội hợp",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_28",
+      "name": "Phiếm Thủy Đào Hoa",
+      "historicalRuleId": "phiem_thuy_dao_hoa",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/27"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/27"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/27"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "phiem_thuy_dao_hoa",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "phiem_thuy_dao_hoa",
+          "target": "menh",
+          "branches": [
+            "Tí",
+            "Hợi"
+          ],
+          "samePalace": [
+            "Tham Lang"
+          ],
+          "clauses": [
+            {
+              "stars": [
+                "Kình Dương",
+                "Đà La"
+              ],
+              "at": "target",
+              "any": true
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "AI_ACCEPTED",
+        "formulaComparison": "PARTIAL",
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "phu-giai/84",
+          "passageDigest": "82b1bb7a381221602ea04155878d91d722117636feba4561f3a31168a3a48d7d",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "Tham at 亥子 (太微賦)",
+          "qing": "three layers",
+          "t1": "Tham + Kình or Đà same palace",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION"
+      ]
+    },
+    {
+      "formationId": "combo_29",
+      "name": "Phong Lưu Thái Trượng",
+      "historicalRuleId": "phong_luu_thai_truong",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/28"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/28"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/28"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "phong_luu_thai_truong",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "phong_luu_thai_truong",
+          "target": "menh",
+          "branches": [
+            "Dần"
+          ],
+          "soleMajor": [
+            "Tham Lang"
+          ],
+          "samePalace": [
+            "Tham Lang",
+            "Đà La"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "Separate 天刑 variant (WS1:159)."
+        ],
+        "profileComparison": {
+          "ming": "both layers in W1 (太微賦 刑遇貪狼; 卷五 貪狼陀羅在寅)",
+          "qing": "both layers",
+          "t1": "Dần Tham+Đà",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_30",
+      "name": "Nhật Nguyệt Tàng Huy",
+      "historicalRuleId": "nhat_nguyet_tang_huy",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/29"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/29"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/29"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "nhat_nguyet_tang_huy",
+        "state": "VARIANT",
+        "profile": "sprint9c-span",
+        "rule": {
+          "id": "nhat_nguyet_tang_huy",
+          "anyOf": [
+            {
+              "target": "menh",
+              "branches": [
+                "Hợi",
+                "Tí",
+                "Sửu"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương"
+                  ],
+                  "at": "target"
+                },
+                {
+                  "stars": [
+                    "Cự Môn"
+                  ],
+                  "at": "target"
+                }
+              ]
+            },
+            {
+              "target": "menh",
+              "branches": [
+                "Tị",
+                "Ngọ",
+                "Mùi"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Âm"
+                  ],
+                  "at": "target"
+                },
+                {
+                  "stars": [
+                    "Cự Môn"
+                  ],
+                  "at": "target"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "MODERN_CONVENTION_ONLY",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "巨暗 = Cự Môn is an interpretation."
+        ],
+        "profileComparison": {
+          "ming": "two 反背 lists",
+          "qing": "WS1:855 definition",
+          "t1": "Tàng Hung, no Cự, thủ/chiếu/giáp",
+          "modern": "Sprint 9C span (jollen.tw) one luminary + Cự"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_31",
+      "name": "Bán Không Chiết Xỉ",
+      "historicalRuleId": "ban_khong_chiet_xi",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/30"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/30"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/30"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "ban_khong_chiet_xi",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "Catalog identity is not established. The phrase is not implemented as this name.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "RELATED_DIFFERENT_SEMANTICS",
+        "predicate": "NOT_FOUND",
+        "semanticClarity": "UNDEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "simile; G:40 commentary names 天空 坐守 with hour examples (亥子時 / 巳午時) at which the hour 空 and 劫 both fall in Mệnh; shisi A/B (two AI reads of one passage, B:15) says 劫空俱在命. Agent B reads it as 劫空 both in 命 (supporting/SUPPORTING_STAR_SEMANTICS.json dijie / tiankong_hour; HW3-B-08)",
+          "qing": "simile",
+          "t1": "Kiếp Không hãm thủ Mệnh Tứ Sinh",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED"
+      ]
+    },
+    {
+      "formationId": "combo_32",
+      "name": "Mệnh Vô Chính Diệu",
+      "historicalRuleId": "menh_vo_chinh_dieu",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/31"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/31"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/31"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "menh_vo_chinh_dieu",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "menh_vo_chinh_dieu",
+          "target": "menh",
+          "noMajor": true
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "AI_ACCEPTED",
+        "formulaComparison": "MATCH",
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "dai-cuong/31",
+          "passageDigest": "4263a08821c9956bbfb370bc450dacaaa61cad744effa7124a13a8e611628c0b",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "verse only (F f39 L)",
+          "qing": "adverse / adoption; WS3:15 rescue",
+          "t1": "rescue conditions",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION"
+      ]
+    },
+    {
+      "formationId": "combo_33",
+      "name": "Ám Lộc",
+      "historicalRuleId": null,
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/32"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/32"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/32"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "am_loc",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "am_loc",
+          "anyOf": [
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Lộc Tồn"
+                  ],
+                  "at": "target"
+                },
+                {
+                  "stars": [
+                    "Hóa Lộc"
+                  ],
+                  "at": "nhi_hop"
+                }
+              ],
+              "brightHost": true
+            },
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Hóa Lộc"
+                  ],
+                  "at": "target"
+                },
+                {
+                  "stars": [
+                    "Lộc Tồn"
+                  ],
+                  "at": "nhi_hop"
+                }
+              ],
+              "brightHost": true
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "AI_ACCEPTED",
+        "formulaComparison": "NOT_IMPLEMENTED",
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "phu-giai/108",
+          "passageDigest": "36f820279d7749885fea12f70fea6c3db8d6b87da57e66756b2509112eee7917",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "SAME_CONFIGURATION_OTHER_NAME",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "AMBIGUOUS",
+        "semanticGaps": [
+          "Which W1 definition governs."
+        ],
+        "profileComparison": {
+          "ming": "two definitions: 六合 (G f50 R) and 三合 (A:67–68)",
+          "qing": "definition missing",
+          "t1": "reciprocal 六合, Mệnh (or Quan)",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_34",
+      "name": "Tử Phủ Triều Viên",
+      "historicalRuleId": "tu_phu_trieu_vien",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/33"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/33"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/33"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "tu_phu_trieu_vien",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "tu_phu_trieu_vien",
+          "anyOf": [
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Tử Vi"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            },
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Tử Vi"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "clauses": [
+                {
+                  "stars": [
+                    "Tử Vi"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "clauses": [
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Tử Vi"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "CONFLICT",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "19.2.2+19.5",
+          "passageDigest": "9045f8516a9d0b1e5ead4aaeb4ea527c28aebddd68f2a760243e43499d34f6c2",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [
+          "活祿 meaning."
+        ],
+        "profileComparison": {
+          "ming": "both stars in tam hợp of Mệnh Dần/Thân",
+          "qing": "Dần/Thân + 活祿",
+          "t1": "§19.2.2 one sits bright + other chiếu (Mệnh/Quan); p.59 both hội chiếu",
+          "modern": "variant both in tam phương"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_35",
+      "name": "Thiên Ất Củng Mệnh",
+      "historicalRuleId": "thien_at_cung_menh",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/34"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/34"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/34"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "thien_at_cung_menh",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "thien_at_cung_menh",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Thiên Khôi",
+                "Thiên Việt"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "SAME_CONFIGURATION_OTHER_NAME",
+        "predicate": "MODERN_CONVENTION_ONLY",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [
+          "Title."
+        ],
+        "profileComparison": {
+          "ming": "Mệnh + opposite",
+          "qing": "迭相坐拱 (WS1:829)",
+          "t1": "Tọa Quý Hướng Quý",
+          "modern": "108s both anywhere in tam phương"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "PRIORITY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_36",
+      "name": "Tả Hữu Đồng Cung",
+      "historicalRuleId": "ta_huu_dong_cung",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/35"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/35"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/35"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "ta_huu_dong_cung",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "ta_huu_dong_cung",
+          "target": "menh",
+          "branches": [
+            "Sửu",
+            "Mùi"
+          ],
+          "samePalace": [
+            "Tả Phù",
+            "Hữu Bật"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "AI_ACCEPTED",
+        "formulaComparison": "PARTIAL",
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "phu-giai/109",
+          "passageDigest": "7a9bc916e869db67b39a963ffd8e1dc965b3bd4cadbbf3bbec1b6e35ce56ee2b",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "AMBIGUOUS",
+        "semanticGaps": [
+          "The Thìn/Tuất cases are opposite-palace cases; whether the title covers them."
+        ],
+        "profileComparison": {
+          "ming": "tombs, 坐守; also 遷移/官祿/財帛",
+          "qing": "month list (punctuation ambiguous)",
+          "t1": "Sửu/Mùi same palace",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_37",
+      "name": "Văn Tinh Củng Mệnh",
+      "historicalRuleId": "van_tinh_cung_menh",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/36"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/36"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/36"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "van_tinh_cung_menh",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "van_tinh_cung_menh",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Văn Xương",
+                "Văn Khúc"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "SAME_CONFIGURATION_OTHER_NAME",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "文科 = 文昌+化科 or graphic variant."
+        ],
+        "profileComparison": {
+          "ming": "昌曲 (+科) in 遷移/官祿/財帛",
+          "qing": "論三方",
+          "t1": "Xương Khúc Khôi Việt",
+          "modern": "108s"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_38",
+      "name": "Nhật Nguyệt Đồng Lâm",
+      "historicalRuleId": "nhat_nguyet_dong_lam",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/37"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/37"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/37"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "nhat_nguyet_dong_lam",
+        "state": "VARIANT",
+        "profile": "tan-bien-editorial",
+        "rule": {
+          "id": "nhat_nguyet_dong_lam_opposite",
+          "anyOf": [
+            {
+              "target": "menh",
+              "branches": [
+                "Sửu"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương",
+                    "Thái Âm"
+                  ],
+                  "at": "opposite"
+                }
+              ]
+            },
+            {
+              "target": "menh",
+              "branches": [
+                "Mùi"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương",
+                    "Thái Âm"
+                  ],
+                  "at": "opposite"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "branches": [
+                "Sửu"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương",
+                    "Thái Âm"
+                  ],
+                  "at": "opposite"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "branches": [
+                "Mùi"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương",
+                    "Thái Âm"
+                  ],
+                  "at": "opposite"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "CONFLICT",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "19.2.14+19.5",
+          "passageDigest": "772523f5fecb776b9c291b82447b1099ddbec216755396c9a054898a433010c4",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [
+          "Whether 丙辛 is a condition or a grade (訣 wording 遇福興隆 suggests grade)."
+        ],
+        "profileComparison": {
+          "ming": "opposite, both orientations, 丙辛",
+          "qing": "WS3:397 Mệnh Sửu only; WS3:398 same palace in 命身 adverse without 三方吉",
+          "t1": "clause 2 = Mệnh Mùi mirror; clause 1 unreachable; Mệnh or Quan Lộc",
+          "modern": "108s/222 same palace in Mệnh, favourable"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_39",
+      "name": "Thọ Tinh Nhập Miếu",
+      "historicalRuleId": "tho_tinh_nhap_mieu",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/38"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/38"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/38"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "tho_tinh_nhap_mieu",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "tho_tinh_nhap_mieu",
+          "target": "menh",
+          "branches": [
+            "Tí",
+            "Ngọ"
+          ],
+          "samePalace": [
+            "Thiên Lương"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "SAME_CONFIGURATION_OTHER_NAME",
+        "predicate": "MODERN_CONVENTION_ONLY",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [
+          "Title 壽星入廟 unattested."
+        ],
+        "profileComparison": {
+          "ming": "Ngọ + stem grades",
+          "qing": "Ngọ + 丁己癸",
+          "t1": "Ngọ + Đinh Kỷ Quý",
+          "modern": "108s Tý/Ngọ"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_40",
+      "name": "Anh Tinh Nhập Miếu",
+      "historicalRuleId": "anh_tinh_nhap_mieu",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/39"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/39"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/39"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "anh_tinh_nhap_mieu",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "anh_tinh_nhap_mieu",
+          "target": "menh",
+          "branches": [
+            "Tí",
+            "Ngọ"
+          ],
+          "soleMajor": [
+            "Phá Quân"
+          ],
+          "clauses": [
+            {
+              "stars": [
+                "Phá Quân"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Liêm Trinh",
+                "Thiên Tướng"
+              ],
+              "at": "opposite"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "SAME_CONFIGURATION_OTHER_NAME",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "Tý/Ngọ + 加吉",
+          "qing": "Tý/Ngọ 無殺 + stems",
+          "t1": "Tý/Ngọ (positive and negative verse)",
+          "modern": "108s"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED"
+      ]
+    },
+    {
+      "formationId": "combo_41",
+      "name": "Kình Dương Nhập Miếu (Mã Đầu Đới Tiễn)",
+      "historicalRuleId": "kinh_duong_nhap_mieu",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/40"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/40"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/40"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "kinh_duong_nhap_mieu",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "kinh_duong_nhap_mieu",
+          "target": "menh",
+          "branches": [
+            "Sửu",
+            "Thìn",
+            "Mùi",
+            "Tuất"
+          ],
+          "samePalace": [
+            "Kình Dương"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "UNRESOLVED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "phu-giai/111",
+          "passageDigest": "4e4678d385ab38aca3569f5dcfd16bada4fe5393b57da9b7ebfd741645154721",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "CONTRADICTORY",
+        "semanticGaps": [
+          "Three incompatible Ming definitions of 馬頭帶劍/箭."
+        ],
+        "profileComparison": {
+          "ming": "tombs, with 羊火 (F f45 L)",
+          "qing": "tombs 遇吉",
+          "t1": "Mệnh or Quan Lộc; Ngọ is Mã đầu đới kiếm",
+          "modern": "108s/265 tombs"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_42",
+      "name": "Tài Ấn Giao Trì",
+      "historicalRuleId": "tai_an_giao_tri",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/41"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/41"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/41"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "tai_an_giao_tri",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "Vũ Khúc + Thiên Tướng at Dần/Thân may be discussed as an internal pair. It is not published under this historical title.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "RELATED_DIFFERENT_SEMANTICS",
+        "predicate": "NOT_FOUND",
+        "semanticClarity": "UNDEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "not checked in W1 beyond wave 2 (W1_LOCATED_WITH_SUBSTANTIVE_VARIANTS)",
+          "qing": "flank forms, structurally impossible as written",
+          "t1": "Vũ+Tướng flank Lộc (possible)",
+          "modern": "modern 财印交驰 passage"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED"
+      ]
+    },
+    {
+      "formationId": "combo_43",
+      "name": "Giáp Đệ Đăng Khoa",
+      "historicalRuleId": "giap_de_dang_khoa",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/42"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/42"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/42"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "giap_de_dang_khoa",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "giap_de_dang_khoa",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Hóa Khoa"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Hóa Quyền"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "SAME_CONFIGURATION_OTHER_NAME",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [
+          "Whether 或權或祿 means Lộc can replace Quyền (W1 wording) or only adds."
+        ],
+        "profileComparison": {
+          "ming": "Khoa in Mệnh + Quyền OR Lộc 朝",
+          "qing": "Khoa Mệnh + Quyền 朝; 或權或祿全更佳",
+          "t1": "Khoa Mệnh, Quyền triều",
+          "modern": "108s"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_44",
+      "name": "Đế Ngộ Hung Đồ",
+      "historicalRuleId": "de_ngo_hung_do",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/43"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/43"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/43"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "de_ngo_hung_do",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "No precise rule is invented from the aphorism.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "UNRESOLVED",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "Quyền/Lộc on Tử itself or anywhere in Mệnh."
+        ],
+        "profileComparison": {
+          "ming": "verse only",
+          "qing": "WS3:313 names the condition",
+          "t1": "star prose only",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_45",
+      "name": "Nhật Nguyệt Tật Ách",
+      "historicalRuleId": "nhat_nguyet_tat_ach",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/44"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/44"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/44"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "nhat_nguyet_tat_ach",
+        "state": "VARIANT",
+        "profile": "source-wording",
+        "rule": {
+          "id": "nhat_nguyet_tat_ach",
+          "target": "tat_ach",
+          "samePalace": [
+            "Thái Dương",
+            "Thái Âm"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "PARTIAL_CONDITION",
+        "semanticClarity": "AMBIGUOUS",
+        "semanticGaps": [
+          "空亡 identity; whether 日月 means either luminary; punctuation."
+        ],
+        "profileComparison": {
+          "ming": "not located in sections read",
+          "qing": "single line + note",
+          "t1": "not found",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_46",
+      "name": "Khúc Ám Đồng Cung",
+      "historicalRuleId": "khuc_am_dong_cung",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/45"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/45"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/45"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "khuc_am_dong_cung",
+        "state": "INTERNAL_ONLY",
+        "profile": "structural",
+        "rule": {
+          "id": "khuc_am_dong_cung",
+          "target": "menh",
+          "samePalace": [
+            "Văn Khúc",
+            "Cự Môn"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": false
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "PARTIAL_CONDITION",
+        "predicate": "PARTIAL_CONDITION",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [
+          "Title is modern."
+        ],
+        "profileComparison": {
+          "ming": "not in sections read",
+          "qing": "star prose",
+          "t1": "Cự = Ám tinh (p.37)",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_47",
+      "name": "Thiên Cơ Tỵ Hợi",
+      "historicalRuleId": null,
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/46"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/46"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/46"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "thien_co_ty_hoi",
+        "state": "VARIANT",
+        "profile": "modern-source",
+        "rule": {
+          "id": "thien_co_ty_hoi",
+          "target": "menh",
+          "branches": [
+            "Tị",
+            "Hợi"
+          ],
+          "soleMajor": [
+            "Thiên Cơ"
+          ],
+          "clauses": [
+            {
+              "stars": [
+                "Thiên Cơ"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Thái Âm"
+              ],
+              "at": "opposite"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "PARTIAL_CONDITION",
+        "predicate": "MODERN_CONVENTION_ONLY",
+        "semanticClarity": "CONTRADICTORY",
+        "semanticGaps": [
+          "巳宮酉逢 reading."
+        ],
+        "profileComparison": {
+          "ming": "巳宮酉宮逢 (AI)",
+          "qing": "巳宮酉逢; W2 巳酉丑亥 with sát; WS1 得地 lists call Tỵ/Hợi Cơ auspicious",
+          "t1": "brightness only",
+          "modern": "modern-source"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_48",
+      "name": "Hình Tù Giáp Ấn",
+      "historicalRuleId": "hinh_tu_giap_an",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/47"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/47"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/47"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "hinh_tu_giap_an",
+        "state": "VARIANT",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "hinh_tu_tan_bien_giap",
+          "anyOf": [
+            {
+              "target": "menh",
+              "giap": {
+                "mode": "anchor_flanks",
+                "anchor": "Thiên Tướng",
+                "flankGroups": [
+                  [
+                    "Kình Dương"
+                  ],
+                  [
+                    "Liêm Trinh"
+                  ]
+                ]
+              }
+            },
+            {
+              "target": "quan_loc",
+              "giap": {
+                "mode": "anchor_flanks",
+                "anchor": "Thiên Tướng",
+                "flankGroups": [
+                  [
+                    "Kình Dương"
+                  ],
+                  [
+                    "Liêm Trinh"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "CONFLICT",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "19.2.18+19.5",
+          "passageDigest": "bce5f042964ab0ae3a2afde54e334c6b09eb5207a85bf0225ca064f3f92bcb98",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "UNRESOLVED",
+        "semanticClarity": "CONTRADICTORY",
+        "semanticGaps": [
+          "Which reading the catalog title should bind; 刑 identity per clause."
+        ],
+        "profileComparison": {
+          "ming": "both (a) and (b) in the same print (AI)",
+          "qing": "(a) WS1:835; verse WS1:35",
+          "t1": "§19.2.18 Ấn tọa thủ, Hình (=Kình), Liêm giáp; Mệnh/Quan",
+          "modern": "108s/210 same palace Liêm+Tướng+Kình Tý/Ngọ"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_49",
+      "name": "Cự Phùng Tứ Sát",
+      "historicalRuleId": "cu_phung_tu_sat",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/48"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/48"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/48"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "cu_phung_tu_sat",
+        "state": "VARIANT",
+        "profile": "sprint9c-span",
+        "rule": {
+          "id": "cu_phung_tu_sat",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Cự Môn"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Kình Dương",
+                "Đà La"
+              ],
+              "at": "tam_phuong_tu_chinh",
+              "any": true
+            },
+            {
+              "stars": [
+                "Linh Tinh",
+                "Hỏa Tinh"
+              ],
+              "at": "tam_phuong_tu_chinh",
+              "any": true
+            },
+            {
+              "stars": [
+                "Địa Không",
+                "Địa Kiếp"
+              ],
+              "at": "tam_phuong_tu_chinh",
+              "any": true
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "SAME_CONFIGURATION_OTHER_NAME",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "Quantifier of 四殺; relation (same palace vs tam phương); 陷 scope."
+        ],
+        "profileComparison": {
+          "ming": "verse; 四殺 glossed 羊陀火鈴 with 劫空 named separately",
+          "qing": "verse; WS1:247 gloss",
+          "t1": "p.89 Cự thủ Mệnh + Kình Đà Hỏa Linh hội hợp; Agent B reports T1 Tứ Sát rosters inconsistent (p.62/89 vs p.59)",
+          "modern": "tuvisonkhiem span: (Kình|Đà)+(Hỏa|Linh)+(Không|Kiếp)"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_50",
+      "name": "Lộ Bàng Mai Thi",
+      "historicalRuleId": "lo_bang_mai_thi",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/49"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/49"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/49"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "lo_bang_mai_thi",
+        "state": "INTERNAL_ONLY",
+        "profile": "structural",
+        "rule": {
+          "id": "lo_bang_mai_thi",
+          "target": "menh",
+          "samePalace": [
+            "Liêm Trinh",
+            "Thất Sát"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": false
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "SAME_CONFIGURATION_OTHER_NAME",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [
+          "Polarity conflict at Mùi: E:53 雄宿朝元 (favourable) vs WS1:44 路上埋屍 (adverse)."
+        ],
+        "profileComparison": {
+          "ming": "verse 同位 (G f6 L). A separate 骨髓賦 verse (F:41) calls 廉貞七殺 積富 without stating a relation; its commentary example 貞居未殺居午 (F:42) is structurally impossible, so it is not placement evidence",
+          "qing": "verse + note",
+          "t1": "lộ thượng mai thi",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_51",
+      "name": "Hoa Cái Cư Phu Thê",
+      "historicalRuleId": "hoa_cai_cu_phu_the",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/50"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/50"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/50"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "hoa_cai_cu_phu_the",
+        "state": "VARIANT",
+        "profile": "bound-source",
+        "rule": {
+          "id": "hoa_cai_cu_phu_the",
+          "target": "phu_the",
+          "samePalace": [
+            "Hoa Cái"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "MODERN_CONVENTION_ONLY",
+        "predicate": "MODERN_CONVENTION_ONLY",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "none",
+          "qing": "none (only 兩重華蓋, a Mệnh pattern)",
+          "t1": "placement only",
+          "modern": "Sprint 9 website"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED"
+      ]
+    },
+    {
+      "formationId": "combo_52",
+      "name": "Lưỡng Trùng Thiên Mã",
+      "historicalRuleId": null,
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/51"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/51"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/51"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "luong_trung_thien_ma",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "No Lưu Thiên Mã overlay is invented for two Thiên Mã.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "RELATED_DIFFERENT_SEMANTICS",
+        "predicate": "NOT_FOUND",
+        "semanticClarity": "UNDEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "兩重天祿天馬 = Lộc Tồn + Hóa Lộc + Mã in Mệnh (G:50)",
+          "qing": "same verse",
+          "t1": "n/a",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED"
+      ]
+    },
+    {
+      "formationId": "combo_53",
+      "name": "Cát Xứ Tàng Hung",
+      "historicalRuleId": null,
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/52"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/52"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/52"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "cat_xu_tang_hung",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "Not promoted to a standalone Địa Kiếp/Triệt pattern.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "RELATED_DIFFERENT_SEMANTICS",
+        "predicate": "NOT_FOUND",
+        "semanticClarity": "UNDEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "consequence clause; C:75 defines the rule as Lộc broken by 忌",
+          "qing": "WS3 has 吉也成凶 instead",
+          "t1": "cát dã thành hung",
+          "modern": "Sprint 9C span = the 太微賦 line itself"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED"
+      ]
+    },
+    {
+      "formationId": "combo_54",
+      "name": "Phủ Tướng Triều Viên",
+      "historicalRuleId": "phu_tuong_trieu_vien",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/53"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/53"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/53"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "phu_tuong_trieu_vien",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "phu_tuong_trieu_vien",
+          "anyOf": [
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thiên Tướng"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            },
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Thiên Tướng"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "clauses": [
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thiên Tướng"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "clauses": [
+                {
+                  "stars": [
+                    "Thiên Tướng"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "AI_ACCEPTED",
+        "formulaComparison": "CONFLICT",
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "19.2.5+19.5",
+          "passageDigest": "e4c1cfdead3bfe5a369a50e9a2fd0c61ffd848670b777b038b834ed4b3e1d297",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "both in tam hợp",
+          "qing": "both in 財帛/官祿",
+          "t1": "host at Mệnh/Quan + other aspect",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "PRIORITY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "FORMULA_COMPARISON_CONFLICT"
+      ]
+    },
+    {
+      "formationId": "combo_55",
+      "name": "Nhật Lệ Trung Thiên",
+      "historicalRuleId": "nhat_le_trung_thien",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/54"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/54"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/54"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "nhat_le_trung_thien",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "nhat_le_trung_thien",
+          "target": "menh",
+          "branches": [
+            "Ngọ"
+          ],
+          "samePalace": [
+            "Thái Dương"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "CONFLICT",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "phu-giai/70",
+          "passageDigest": "54375e708b99f295a6700aca5548bff97fe8a558e4a0a04626353761e36cc265",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "verse",
+          "qing": "Ngọ + stems",
+          "t1": "Ngọ + stems",
+          "modern": "108s"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED"
+      ]
+    },
+    {
+      "formationId": "combo_56",
+      "name": "Chúng Thủy Triều Đông",
+      "historicalRuleId": "chung_thuy_trieu_dong",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/55"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/55"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/55"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "chung_thuy_trieu_dong",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "Đại Hao + Tiểu Hao at Mão/Dậu is not an authorized substitute. The classical statement remains research evidence.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "UNRESOLVED",
+        "semanticClarity": "UNDEFINED",
+        "semanticGaps": [
+          "文耗 identity."
+        ],
+        "profileComparison": {
+          "ming": "文耗居寅卯",
+          "qing": "same",
+          "t1": "Song Hao Mão/Dậu",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_57",
+      "name": "Không Kiếp Giáp Mệnh",
+      "historicalRuleId": "khong_kiep_giap_menh",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/56"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/56"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/56"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "khong_kiep_giap_menh",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "khong_kiep_giap_menh",
+          "target": "menh",
+          "giap": {
+            "mode": "split_flanks",
+            "stars": [
+              "Địa Không",
+              "Địa Kiếp"
+            ]
+          }
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [
+          "Agent B (tiankong_hour; WS2 L88–90 and W1 K:61–63 AI; subject to HW3-B-02): 全書 天空 = the hour star = runtime Địa Không, so the formulaV1 Địa Không + Địa Kiếp flank uses the 全書 operands. Agent B also finds the 卷五 example contradicts the book’s own placement example; a flank is possible only for Mệnh 亥/巳 (agrees with counts.mjs)."
+        ],
+        "profileComparison": {
+          "ming": "天空+地劫 flank; exception",
+          "qing": "flank; example 空在亥 anomaly (also in W1)",
+          "t1": "Tỵ/Hợi",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_58",
+      "name": "Kình Đà Giáp Mệnh",
+      "historicalRuleId": "kinh_da_giap_menh",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/57"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/57"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/57"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "kinh_da_giap_menh",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "kinh_da_giap_menh",
+          "target": "menh",
+          "giap": {
+            "mode": "split_flanks",
+            "stars": [
+              "Kình Dương",
+              "Đà La"
+            ]
+          }
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "SAME_CONFIGURATION_OTHER_NAME",
+        "predicate": "PARTIAL_CONDITION",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "Which qualifier: Hóa Kỵ (W1), dark Mệnh (T1), or Lộc Tồn not bright/without 吉 (W1 一十四等訣)."
+        ],
+        "profileComparison": {
+          "ming": "flank with exceptions",
+          "qing": "flank",
+          "t1": "Mệnh xấu xa",
+          "modern": "Sprint 9 108s: noble unless Lộc Tồn alone"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_59",
+      "name": "Quân Thần Khánh Hội",
+      "historicalRuleId": "quan_than_khanh_hoi",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/58"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/58"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/58"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "quan_than_khanh_hoi",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "quan_than_khanh_hoi",
+          "anyOf": [
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Tử Vi"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Tả Phù",
+                    "Hữu Bật",
+                    "Văn Xương",
+                    "Văn Khúc",
+                    "Thiên Khôi",
+                    "Thiên Việt",
+                    "Long Trì",
+                    "Phượng Các"
+                  ],
+                  "at": "tam_phuong_tu_chinh"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "clauses": [
+                {
+                  "stars": [
+                    "Tử Vi"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Tả Phù",
+                    "Hữu Bật",
+                    "Văn Xương",
+                    "Văn Khúc",
+                    "Thiên Khôi",
+                    "Thiên Việt",
+                    "Long Trì",
+                    "Phượng Các"
+                  ],
+                  "at": "tam_phuong_tu_chinh"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "AI_ACCEPTED",
+        "formulaComparison": "PARTIAL",
+        "sourceStatus": "SOURCE_LOCATED",
+        "evidence": {
+          "sourceId": "thai-thu-lang-tan-bien",
+          "editionId": "tan-bien-retypeset-277-cover-1956",
+          "locator": "19.2.3+19.2.4+19.5",
+          "passageDigest": "56f853f9f34d622075312af673416400bc7ce8aace930e6f06980ba66c063996",
+          "pdfTextChecked": false,
+          "binding": "passage_hash_only"
+        }
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "CONTRADICTORY",
+        "semanticGaps": [
+          "Default definition is a policy choice."
+        ],
+        "profileComparison": {
+          "ming": "Tử + Tướng + Xương/Khúc, Phủ + Đồng/Lương, and 夾 (C f56 R)",
+          "qing": "Tử + Tả Hữu (WS1:826) vs Phủ Tướng Lương (WS3:331)",
+          "t1": "p.77 Phủ Tướng Lương; §19.2.4 Tử + Phụ Bật + six",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_60",
+      "name": "Cơ Cự Đồng Lâm",
+      "historicalRuleId": "co_cu_dong_lam",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/59"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/59"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/59"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "co_cu_dong_lam",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "co_cu_dong_lam",
+          "target": "menh",
+          "branches": [
+            "Mão",
+            "Dậu"
+          ],
+          "samePalace": [
+            "Thiên Cơ",
+            "Cự Môn"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "SAME_CONFIGURATION_OTHER_NAME",
+        "predicate": "SOURCE_VARIANT",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "Mão only",
+          "qing": "Mão; Dậu 失陷",
+          "t1": "p.88 Mão/Dậu stem verse; p.89 Dậu not lasting",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED"
+      ]
+    },
+    {
+      "formationId": "combo_61",
+      "name": "Thủy Trừng Quế Ngạc",
+      "historicalRuleId": "thuy_trung_que_ngac",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/60"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/60"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/60"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "thuy_trung_que_ngac",
+        "state": "VARIANT",
+        "profile": "classical",
+        "rule": {
+          "id": "thuy_trung_que_ngac",
+          "target": "menh",
+          "branches": [
+            "Tí"
+          ],
+          "samePalace": [
+            "Thái Âm"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "EXACT_NAMED",
+        "predicate": "EXACT_NAMED",
+        "semanticClarity": "DEFINED",
+        "semanticGaps": [],
+        "profileComparison": {
+          "ming": "verse",
+          "qing": "Tý + Bính/Đinh + night",
+          "t1": "Tý + Bính/Đinh",
+          "modern": "n/a"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED"
+      ]
+    },
+    {
+      "formationId": "combo_62",
+      "name": "Đồng Lương Tỵ Hợi",
+      "historicalRuleId": "dong_luong_ty_hoi",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/61"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/61"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/61"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "dong_luong_ty_hoi",
+        "state": "VARIANT",
+        "profile": "modern-source",
+        "rule": {
+          "id": "dong_luong_ty_hoi",
+          "target": "menh",
+          "branches": [
+            "Tị",
+            "Hợi"
+          ],
+          "soleMajor": [
+            "Thiên Đồng"
+          ],
+          "clauses": [
+            {
+              "stars": [
+                "Thiên Đồng"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Thiên Lương"
+              ],
+              "at": "opposite"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "SAME_CONFIGURATION_OTHER_NAME",
+        "predicate": "PARTIAL_CONDITION",
+        "semanticClarity": "PARTLY_DEFINED",
+        "semanticGaps": [
+          "己/巳; 梁同 vs 梁月."
+        ],
+        "profileComparison": {
+          "ming": "Lương fallen at 巳亥 (two loci); W1 卷五 梁同巳亥 (己/巳 indistinct)",
+          "qing": "梁同己亥",
+          "t1": "Lương or Đồng tọa thủ",
+          "modern": "modern-source Đồng sole + Lương opposite"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    },
+    {
+      "formationId": "combo_63",
+      "name": "Mệnh VCD Đắc Tam Không",
+      "historicalRuleId": "menh_vcd_tam_khong",
+      "sourceRefs": [
+        {
+          "path": "docs/knowledge/formation-engineering-integration.json",
+          "pointer": "/rows/62"
+        },
+        {
+          "path": "docs/knowledge/combination-research.json",
+          "pointer": "/entries/62"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json",
+          "pointer": "/entries/62"
+        }
+      ],
+      "runtimeSnapshot": {
+        "formulaId": "menh_vcd_tam_khong",
+        "state": "VARIANT",
+        "profile": "school-specific",
+        "rule": {
+          "id": "menh_vcd_tam_khong",
+          "target": "menh",
+          "noMajor": true,
+          "countAtLeast": {
+            "n": 1,
+            "markers": [
+              "tuan",
+              "triet"
+            ]
+          },
+          "clauses": [
+            {
+              "stars": [
+                "Thiên Không"
+              ],
+              "at": "aspect"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": false
+      },
+      "historicalEvidence": {
+        "decision": "PASSAGE_NOT_LOCATED",
+        "formulaComparison": null,
+        "sourceStatus": "SOURCE_INACCESSIBLE",
+        "evidence": null
+      },
+      "sourceScopedAssessment": {
+        "title": "VIETNAMESE_AUTHORED_ONLY",
+        "predicate": "VIETNAMESE_AUTHORED_ONLY",
+        "semanticClarity": "AMBIGUOUS",
+        "semanticGaps": [
+          "Counting rule; star identities."
+        ],
+        "profileComparison": {
+          "ming": "contrary (命無正曜 adverse; 單值天空 adverse)",
+          "qing": "contrary",
+          "t1": "favourable",
+          "modern": "Sprint 9 page"
+        }
+      },
+      "structuralMatchDoesNotGrantInterpretation": true,
+      "p3Disposition": "INVENTORIED_NOT_NEWLY_SPECIFIED",
+      "blockers": [
+        "P3_SOURCE_SCOPED_REVIEW_REQUIRED",
+        "NO_PUBLICATION_PERMISSION",
+        "HISTORICAL_IDENTITY_NOT_ACCEPTED",
+        "SOURCE_TERMS_UNRESOLVED"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "P3-F-PT-REGISTRY",
+      "scope": "FORMATION",
+      "label": "Phủ Tướng Triều Viên: unresolved catalog identity across profiles",
+      "sources": [
+        {
+          "path": "docs/tuvi/REFERENCE_CHART_001.md",
+          "startLine": 268,
+          "endLine": 268,
+          "original": "| Phủ Tướng Triều Viên (combo_54) | Structural match | `AI_ACCEPTED`, `formulaComparison: CONFLICT`, `runtimeGap: rule_conflicts_with_span` (T1 §19.2.5 + §19.5) | **UNRESOLVED (definition dispute, D-2).** Never APPLIES and excluded from synthesis until reconciled (contract §14). CONTESTED is reserved for a live `contradicts` peer. |",
+          "lfSha256": "04d8c716cc7107e16b51d6ee822df636d30aa4be61ed3c869563cb77e5925ab4",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/passages/phu-tuong-trieu-vien/span.txt",
+          "startLine": 1,
+          "endLine": 5,
+          "original": "19.2.5. Phủ Tướng Triều Viên\nCung Mệnh hay Quan Lộc có Phủ sáng sủa tốt đẹp tọa thủ và có Tướng chiếu hay có Tướng sáng sủa tốt đẹp tọa thủ và có Phủ chiếu.\n19.5. Phụ luận\nPhú cục và Qúy cục trình bày sơ lược ở trên rất cần phải xa lánh Tuần, Triệt, Sát tinh và Bại tinh. Ngoại trừ Qúy cục 19.2.9 - 19.2.16 - 19.2.22 gặp Sát tinh cũng không bị chiết giảm mất sự tốt đẹp. Nếu Sát tinh sáng sủa, dĩ nhiên lại càng thêm rực rỡ.\nPhú cục và Qúy cục rất cần gặp Khoa, Quyền, Lộc hội hợp, như vậy mới được toàn mỹ.",
+          "lfSha256": "e4c1cfdead3bfe5a369a50e9a2fd0c61ffd848670b777b038b834ed4b3e1d297",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "explanationVi": "Danh mục nhận ra hình học chưa cho phép kết luận lời luận. Tân Biên và Toàn Thư đặt Phủ/Tướng ở những vị trí khác nhau; D-2 chưa được quyết định.",
+      "condition": {
+        "op": "UNRESOLVED",
+        "reason": "D-2_SOURCE_DEFINITION_CONFLICT"
+      },
+      "exclusion": null,
+      "expected": {
+        "result": "UNRESOLVED",
+        "why": "Ref001 §7 requires definition dispute to remain unresolved; no live contradiction peer is inferred from polarity."
+      },
+      "blockers": [
+        "D-2",
+        "D-1",
+        "H-P3-2_SERVER_CAST_REQUIRED",
+        "H-P3-3_CONFLICT_GUARD"
+      ],
+      "schoolDependencies": [
+        "source-specific scope; do not merge QING_QUANSHU, MING_PRINT and T1_PROFILE"
+      ],
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "formationId": "combo_54",
+      "anchors": {
+        "stars": [
+          "thien_phu",
+          "thien_tuong"
+        ],
+        "functionPalaces": [
+          "menh",
+          "quan_loc"
+        ]
+      },
+      "structuralRef001": {
+        "legacyCatalog": "MATCH_REPORTED",
+        "sourceScopedVariants": [
+          "P3-F-PT-T1",
+          "P3-F-PT-QING"
+        ]
+      },
+      "disputes": [
+        {
+          "id": "P3-D-PT",
+          "kind": "source_definition_variation",
+          "options": [
+            "T1 host bright Phu or Tuong at Menh/Quan plus other aspect",
+            "Qing both stars in Tai/Quan facing Menh"
+          ],
+          "chosenForm": null,
+          "ownerDecision": "D-2"
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "PT-REF001",
+          "kind": "ENGINE_SNAPSHOT_NOT_DOMAIN_ORACLE",
+          "chartRef": "Reference Chart 001",
+          "expected": "UNRESOLVED",
+          "why": "definition not reconciled; structural match is not an applicability decision"
+        }
+      ],
+      "nodeOrigins": [
+        {
+          "nodePath": "$.condition",
+          "origin": "RESEARCH_PLACEHOLDER",
+          "sourceIndexes": [
+            0,
+            1
+          ],
+          "note": "Research grouping preserves source clause scope; not a default runtime node origin. Do not interpret placeholder reasons as source predicates.",
+          "op": "UNRESOLVED"
+        }
+      ]
+    },
+    {
+      "id": "P3-F-PT-T1",
+      "scope": "FORMATION",
+      "label": "Phủ Tướng Triều Viên — Tân Biên host/aspect variant",
+      "sources": [
+        {
+          "path": "docs/knowledge/passages/phu-tuong-trieu-vien/span.txt",
+          "startLine": 1,
+          "endLine": 5,
+          "original": "19.2.5. Phủ Tướng Triều Viên\nCung Mệnh hay Quan Lộc có Phủ sáng sủa tốt đẹp tọa thủ và có Tướng chiếu hay có Tướng sáng sủa tốt đẹp tọa thủ và có Phủ chiếu.\n19.5. Phụ luận\nPhú cục và Qúy cục trình bày sơ lược ở trên rất cần phải xa lánh Tuần, Triệt, Sát tinh và Bại tinh. Ngoại trừ Qúy cục 19.2.9 - 19.2.16 - 19.2.22 gặp Sát tinh cũng không bị chiết giảm mất sự tốt đẹp. Nếu Sát tinh sáng sủa, dĩ nhiên lại càng thêm rực rỡ.\nPhú cục và Qúy cục rất cần gặp Khoa, Quyền, Lộc hội hợp, như vậy mới được toàn mỹ.",
+          "lfSha256": "e4c1cfdead3bfe5a369a50e9a2fd0c61ffd848670b777b038b834ed4b3e1d297",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "explanationVi": "Tân Biên yêu cầu Mệnh hoặc Quan Lộc có Phủ sáng sủa tọa thủ, Tướng chiếu, hoặc Tướng sáng sủa tọa thủ, Phủ chiếu. Phụ luận đòi xa Tuần/Triệt/Sát/Bại và gặp Khoa/Quyền/Lộc để toàn mỹ; không tự đổi các câu về phẩm cấp thành định nghĩa nhận diện.",
+      "condition": {
+        "op": "any",
+        "items": [
+          {
+            "op": "all",
+            "items": [
+              {
+                "op": "star_present",
+                "starId": "thien_phu",
+                "palace": "menh"
+              },
+              {
+                "op": "brightness_unapproved",
+                "starId": "thien_phu",
+                "reason": "D-1"
+              },
+              {
+                "op": "source_relation_open",
+                "starId": "thien_tuong",
+                "relation": "chiếu",
+                "palace": "menh"
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "items": [
+              {
+                "op": "star_present",
+                "starId": "thien_phu",
+                "palace": "quan_loc"
+              },
+              {
+                "op": "brightness_unapproved",
+                "starId": "thien_phu",
+                "reason": "D-1"
+              },
+              {
+                "op": "source_relation_open",
+                "starId": "thien_tuong",
+                "relation": "chiếu",
+                "palace": "quan_loc"
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "items": [
+              {
+                "op": "star_present",
+                "starId": "thien_tuong",
+                "palace": "menh"
+              },
+              {
+                "op": "brightness_unapproved",
+                "starId": "thien_tuong",
+                "reason": "D-1"
+              },
+              {
+                "op": "source_relation_open",
+                "starId": "thien_phu",
+                "relation": "chiếu",
+                "palace": "menh"
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "items": [
+              {
+                "op": "star_present",
+                "starId": "thien_tuong",
+                "palace": "quan_loc"
+              },
+              {
+                "op": "brightness_unapproved",
+                "starId": "thien_tuong",
+                "reason": "D-1"
+              },
+              {
+                "op": "source_relation_open",
+                "starId": "thien_phu",
+                "relation": "chiếu",
+                "palace": "quan_loc"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "UNRESOLVED",
+        "reason": "T1 §19.5 Tuần/Triệt/Sát/Bại scope and predicate sets require source-scoped specification; do not invent exclusion"
+      },
+      "expected": {
+        "result": "UNRESOLVED",
+        "why": "Ref001 has Tuong at Quan and Phu at Menh, but brightness/source relation and breaking scope are not authorized."
+      },
+      "blockers": [
+        "D-1",
+        "D-2",
+        "T1_CHIEU_ZONE",
+        "T1_19_5_BREAKING_SCOPE"
+      ],
+      "schoolDependencies": [
+        "source-specific scope; do not merge QING_QUANSHU, MING_PRINT and T1_PROFILE"
+      ],
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "formationId": "combo_54",
+      "anchors": {
+        "stars": [
+          "thien_phu",
+          "thien_tuong"
+        ],
+        "functionPalaces": [
+          "menh",
+          "quan_loc"
+        ]
+      },
+      "conventions": [
+        {
+          "id": "T1-PT-CHIEU",
+          "status": "PROPOSED_UNDECIDED",
+          "alternatives": [
+            "tam_phuong_tu_chinh aspect",
+            "opposition only"
+          ],
+          "chosenForm": null
+        }
+      ],
+      "disputes": [
+        {
+          "id": "P3-D-PT",
+          "chosenForm": null
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "PT-T1-UNKNOWN",
+          "kind": "SYNTHETIC_METADATA_ONLY",
+          "facts": {
+            "thien_tuong": "quan_loc",
+            "thien_phu": "menh",
+            "brightnessApproval": null
+          },
+          "expected": "UNRESOLVED",
+          "why": "Do not promote engine brightness into an approved D-1 operand"
+        }
+      ],
+      "nodeOrigins": [
+        {
+          "nodePath": "$.condition",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "any"
+        },
+        {
+          "nodePath": "$.condition.items[0]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "all"
+        },
+        {
+          "nodePath": "$.condition.items[0].items[0]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "star_present"
+        },
+        {
+          "nodePath": "$.condition.items[0].items[1]",
+          "origin": "SCHOOL_RULE_PENDING_D1",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "brightness_unapproved"
+        },
+        {
+          "nodePath": "$.condition.items[0].items[2]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "source_relation_open"
+        },
+        {
+          "nodePath": "$.condition.items[1]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "all"
+        },
+        {
+          "nodePath": "$.condition.items[1].items[0]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "star_present"
+        },
+        {
+          "nodePath": "$.condition.items[1].items[1]",
+          "origin": "SCHOOL_RULE_PENDING_D1",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "brightness_unapproved"
+        },
+        {
+          "nodePath": "$.condition.items[1].items[2]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "source_relation_open"
+        },
+        {
+          "nodePath": "$.condition.items[2]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "all"
+        },
+        {
+          "nodePath": "$.condition.items[2].items[0]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "star_present"
+        },
+        {
+          "nodePath": "$.condition.items[2].items[1]",
+          "origin": "SCHOOL_RULE_PENDING_D1",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "brightness_unapproved"
+        },
+        {
+          "nodePath": "$.condition.items[2].items[2]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "source_relation_open"
+        },
+        {
+          "nodePath": "$.condition.items[3]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "all"
+        },
+        {
+          "nodePath": "$.condition.items[3].items[0]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "star_present"
+        },
+        {
+          "nodePath": "$.condition.items[3].items[1]",
+          "origin": "SCHOOL_RULE_PENDING_D1",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "brightness_unapproved"
+        },
+        {
+          "nodePath": "$.condition.items[3].items[2]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "source_relation_open"
+        },
+        {
+          "nodePath": "$.exclusion",
+          "origin": "RESEARCH_PLACEHOLDER",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Research grouping preserves source clause scope; not a default runtime node origin. Do not interpret placeholder reasons as source predicates.",
+          "op": "UNRESOLVED"
+        }
+      ]
+    },
+    {
+      "id": "P3-F-PT-QING",
+      "scope": "FORMATION",
+      "label": "府相朝垣 — Qing tam hợp facing variant",
+      "sources": [
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "startLine": 277,
+          "endLine": 277,
+          "original": "府相朝垣千鍾食祿 命寅申，府相在財帛宮，祿官朝者，上格別宮次之。",
+          "lfSha256": "964a185a568234dd6d41ed0c7ddcb936fe2ce0a05557d10cdcda4c8612b7da7c",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+          "startLine": 56,
+          "endLine": 57,
+          "original": "8 論府相朝垣格三合照身命是也命坐寅申者上格餘次之\n9 詩　府相朝垣格最良　為官為士定榮昌",
+          "lfSha256": "3d076b9dc849df7fa889902594da6744d0807c44bcb6b94a46cf7707b95c61e7",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
+          "startLine": 52,
+          "endLine": 53,
+          "original": "8 ### 論府相朝垣格三合照身命是也命坐寅申者上格餘次之\n9 詩 府相朝垣格最良 為官為士定榮昌",
+          "lfSha256": "d21fcc1d0210448efff5a6833c791a33530fdc395fa5d34f8808d590b86dd31b",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "explanationVi": "Nguồn chép Phủ Tướng chầu viên, nghìn chung thực lộc; chú giải đặt Mệnh Dần/Thân, Phủ/Tướng từ Tài Bạch và Quan Lộc chầu về là thượng cách, cung khác thứ hơn. Mệnh Dần/Thân là điều kiện phẩm cấp, không phải lý do tự xóa các trường hợp “cung khác”.",
+      "condition": {
+        "op": "all",
+        "items": [
+          {
+            "op": "stars_distributed",
+            "stars": [
+              "thien_phu",
+              "thien_tuong"
+            ],
+            "palaces": [
+              "tai_bach",
+              "quan_loc"
+            ]
+          },
+          {
+            "op": "source_relation",
+            "relation": "tam_hop",
+            "target": "menh"
+          }
+        ]
+      },
+      "exclusion": null,
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "why": "On Ref001 Phu occupies Menh, not Tai/Quan. This false structural condition is independent of the aggregate catalog D-2 hold."
+      },
+      "blockers": [
+        "D-2_PROFILE_ACTIVATION",
+        "H-P3-2_SERVER_CAST_REQUIRED"
+      ],
+      "schoolDependencies": [
+        "source-specific scope; do not merge QING_QUANSHU, MING_PRINT and T1_PROFILE"
+      ],
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "formationId": "combo_54",
+      "anchors": {
+        "stars": [
+          "thien_phu",
+          "thien_tuong"
+        ],
+        "functionPalaces": [
+          "menh"
+        ],
+        "relation": "tam_hop"
+      },
+      "conventions": [
+        {
+          "id": "PT-QING-GRADE",
+          "status": "SOURCE_STATED",
+          "text": "Mệnh Dần/Thân top grade; other palaces secondary. Do not treat grade as recognition."
+        }
+      ],
+      "disputes": [
+        {
+          "id": "P3-D-PT",
+          "chosenForm": null
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "PT-QING-NEG-REF001",
+          "kind": "ENGINE_SNAPSHOT_NOT_DOMAIN_ORACLE",
+          "facts": {
+            "thien_phu": "menh",
+            "thien_tuong": "quan_loc"
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Phu not in either partner palace"
+        },
+        {
+          "id": "PT-QING-POS-GEOMETRY",
+          "kind": "SYNTHETIC_SOURCE_DERIVED_STRUCTURE_ONLY",
+          "facts": {
+            "menhBranch": "Dần",
+            "thien_phuBranch": "Ngọ",
+            "thien_tuongBranch": "Tuất"
+          },
+          "expectedStructural": "MATCH",
+          "expectedApplicability": "UNRESOLVED",
+          "why": "Source geometry witness only; D-2 activation and full conditions remain pending"
+        }
+      ],
+      "nodeOrigins": [
+        {
+          "nodePath": "$.condition",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0,
+            1,
+            2
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "all"
+        },
+        {
+          "nodePath": "$.condition.items[0]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0,
+            1,
+            2
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "stars_distributed"
+        },
+        {
+          "nodePath": "$.condition.items[1]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0,
+            1,
+            2
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "source_relation"
+        }
+      ]
+    },
+    {
+      "id": "P3-F-PT-MING-MODIFIERS",
+      "scope": "FORMATION",
+      "label": "府相同來會命宮 — Ming modifiers, not generic precedence",
+      "sources": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 118,
+          "endLine": 119,
+          "original": "8 府相同來會命宮全家食祿\n9 〔三合照臨更遇本宮吉多身命無敗是爲府相朝垣之格／富貴必矣訣云府相朝垣格最良出仕爲官大吉昌〕",
+          "lfSha256": "a296139364a66fda2d3d4f1a39229497f62f16235054390fb5db0902937f7d1e",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 65,
+          "endLine": 66,
+          "original": "4 天府天相乃爲衣祿之神爲仕爲官定主亨通之兆\n5 〔假如丑安命巳酉府相來朝未安命亥卯府相來朝是也／甲生人無殺依此斷如加殺不是〕",
+          "lfSha256": "a2bc9ee6e6c347b63c0eeb9f87685d64af1dd9302991941333603e72a02bd873",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "explanationVi": "Bản đọc AI chú giải nói Phủ/Tướng tam hợp chiếu tới Mệnh, bản cung nhiều cát, Thân/Mệnh không bại. Ví dụ khác ghi người can Giáp không Sát mới luận như vậy; thêm Sát thì không. Không áp dụng các đuôi này sang nguồn Tân Biên hay mọi lời luận Phủ/Tướng.",
+      "condition": {
+        "op": "all",
+        "items": [
+          {
+            "op": "stars_distributed",
+            "stars": [
+              "thien_phu",
+              "thien_tuong"
+            ],
+            "palaces": [
+              "tai_bach",
+              "quan_loc"
+            ]
+          },
+          {
+            "op": "UNRESOLVED",
+            "reason": "本宮吉多 undefined set/quorum"
+          },
+          {
+            "op": "UNRESOLVED",
+            "reason": "身命無敗 undefined breaking conditions"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "UNRESOLVED",
+        "reason": "加殺不是 source-local attachment; 殺 set and relation not settled"
+      },
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "why": "Ref001 fails the source-stated both-facing tam hợp geometry before unresolved modifiers; no polarity-derived contradiction."
+      },
+      "blockers": [
+        "D-2",
+        "JIDUO_SET_QUORUM",
+        "BAI_DEFINITION",
+        "SHA_SET_SCOPE",
+        "W1_AI_TRANSCRIPTION_ONLY"
+      ],
+      "schoolDependencies": [
+        "source-specific scope; do not merge QING_QUANSHU, MING_PRINT and T1_PROFILE"
+      ],
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "formationId": "combo_54",
+      "anchors": {
+        "stars": [
+          "thien_phu",
+          "thien_tuong"
+        ],
+        "functionPalaces": [
+          "menh"
+        ],
+        "relation": "tam_hop"
+      },
+      "competingReadings": [
+        {
+          "text": "Ming source-local modifier: 甲生人無殺; do not silently merge with Qing top-grade note",
+          "chosen": false
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "PT-MING-UNRESOLVED",
+          "kind": "SYNTHETIC_SOURCE_DERIVED_STRUCTURE_ONLY",
+          "facts": {
+            "geometry": "both tam_hop partners",
+            "吉多": null,
+            "無敗": null
+          },
+          "expected": "UNRESOLVED",
+          "why": "Undefined source operands may change the verdict"
+        }
+      ],
+      "nodeOrigins": [
+        {
+          "nodePath": "$.condition",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0,
+            1
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "all"
+        },
+        {
+          "nodePath": "$.condition.items[0]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0,
+            1
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "stars_distributed"
+        },
+        {
+          "nodePath": "$.condition.items[1]",
+          "origin": "RESEARCH_PLACEHOLDER",
+          "sourceIndexes": [
+            0,
+            1
+          ],
+          "note": "Research grouping preserves source clause scope; not a default runtime node origin. Do not interpret placeholder reasons as source predicates.",
+          "op": "UNRESOLVED"
+        },
+        {
+          "nodePath": "$.condition.items[2]",
+          "origin": "RESEARCH_PLACEHOLDER",
+          "sourceIndexes": [
+            0,
+            1
+          ],
+          "note": "Research grouping preserves source clause scope; not a default runtime node origin. Do not interpret placeholder reasons as source predicates.",
+          "op": "UNRESOLVED"
+        },
+        {
+          "nodePath": "$.exclusion",
+          "origin": "RESEARCH_PLACEHOLDER",
+          "sourceIndexes": [
+            0,
+            1
+          ],
+          "note": "Research grouping preserves source clause scope; not a default runtime node origin. Do not interpret placeholder reasons as source predicates.",
+          "op": "UNRESOLVED"
+        }
+      ]
+    },
+    {
+      "id": "P3-F-TA-REGISTRY",
+      "scope": "FORMATION",
+      "label": "Thiên Ất Củng Mệnh: located pattern does not authenticate catalog title",
+      "sources": [
+        {
+          "path": "docs/tuvi/REFERENCE_CHART_001.md",
+          "startLine": 269,
+          "endLine": 269,
+          "original": "| Thiên Ất Củng Mệnh (combo_35) | Structural match (Khôi or Việt sits in, or illuminates, Mệnh) | `PASSAGE_NOT_LOCATED`, `SOURCE_INACCESSIBLE` | **UNRESOLVED (missing evidence).** No interpretation. |",
+          "lfSha256": "e9272b20c28703eb9943663c9b0916f7ad58e5afe796bbb08b926d9be662430a",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "explanationVi": "Tên cách Thiên Ất Củng Mệnh chưa có đoạn định nghĩa được gắn hợp lệ trong hồ sơ danh mục. Khôi/Việt thuộc tam phương tứ chính không tự cấp lời luận. Tọa Quý Hướng Quý và Khôi Việt giáp Mệnh là các mô thức riêng, không tự nhận là bí danh của tên này.",
+      "condition": {
+        "op": "UNRESOLVED",
+        "reason": "FORMATION_IDENTITY_PASSAGE_NOT_LOCATED"
+      },
+      "exclusion": null,
+      "expected": {
+        "result": "UNRESOLVED",
+        "why": "Ref001 structural match reported under modern108s but catalog binding has PASSAGE_NOT_LOCATED/SOURCE_INACCESSIBLE."
+      },
+      "blockers": [
+        "FORMATION_IDENTITY_PASSAGE_NOT_LOCATED",
+        "H-P3-3_IDENTITY_GUARD",
+        "H-P3-2_SERVER_CAST_REQUIRED"
+      ],
+      "schoolDependencies": [
+        "source-specific scope; do not merge QING_QUANSHU, MING_PRINT and T1_PROFILE"
+      ],
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "formationId": "combo_35",
+      "anchors": {
+        "stars": [
+          "thien_khoi",
+          "thien_viet"
+        ],
+        "functionPalaces": [
+          "menh"
+        ]
+      },
+      "classicalText": null,
+      "missingEvidence": "No defining original classical text for this catalog title is claimed.",
+      "structuralRef001": {
+        "profile": "modern-108s",
+        "reportedMatch": true,
+        "facts": {
+          "thien_khoi": "thien_di (Mão)",
+          "thien_viet": "tai_bach (Tị)"
+        },
+        "interpretationGranted": false
+      },
+      "witnesses": [
+        {
+          "id": "TA-REF001",
+          "kind": "ENGINE_SNAPSHOT_NOT_DOMAIN_ORACLE",
+          "expected": "UNRESOLVED",
+          "why": "Missing valid identity passage overrides structural recognition"
+        }
+      ],
+      "nodeOrigins": [
+        {
+          "nodePath": "$.condition",
+          "origin": "RESEARCH_PLACEHOLDER",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Research grouping preserves source clause scope; not a default runtime node origin. Do not interpret placeholder reasons as source predicates.",
+          "op": "UNRESOLVED"
+        }
+      ]
+    },
+    {
+      "id": "P3-F-KV-GIAP",
+      "scope": "FORMATION",
+      "label": "魁鉞夾命 — separate source-attested flank formation",
+      "sources": [
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "startLine": 492,
+          "endLine": 492,
+          "original": "魁鉞夾命為奇格 如命安在辰宮，魁在卯，鉞在巳宮是也。",
+          "lfSha256": "b129d4355b44d2032d1354c701b186a43d639b6c8e98c3f3a34b146233380349",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 159,
+          "endLine": 159,
+          "original": "5 魁鉞夾命為奇格〔如命安在辰宮魁在卯鉞在巳宮是也〕",
+          "lfSha256": "8e0c966c37bc6314387875b724b7156b0f572cc8e66e209f4cd48ce3046cd9fc",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "explanationVi": "Nguồn nói Khôi Việt giáp Mệnh là kỳ cách; ví dụ Mệnh tại Thìn, Khôi ở Mão, Việt ở Tị. Đây là hai cung kề Mệnh, không phải Khôi xung chiếu cộng Việt tam hợp, và chưa chứng minh tên Thiên Ất Củng Mệnh.",
+      "condition": {
+        "op": "flank_split",
+        "stars": [
+          "thien_khoi",
+          "thien_viet"
+        ],
+        "target": "menh"
+      },
+      "exclusion": null,
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "why": "Ref001 Menh Dau has flank branches Than/Tuat; Khoi Mao and Viet Ti are not its flanks."
+      },
+      "blockers": [
+        "SOURCE_PROFILE_ACTIVATION_PENDING",
+        "NO_COMBO35_ALIAS_AUTHORIZATION"
+      ],
+      "schoolDependencies": [
+        "source-specific scope; do not merge QING_QUANSHU, MING_PRINT and T1_PROFILE"
+      ],
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "anchors": {
+        "stars": [
+          "thien_khoi",
+          "thien_viet"
+        ],
+        "functionPalaces": [
+          "menh"
+        ],
+        "relation": "giap"
+      },
+      "notAliases": [
+        "combo_35 Thiên Ất Củng Mệnh",
+        "坐貴向貴"
+      ],
+      "witnesses": [
+        {
+          "id": "KV-GIAP-SOURCE-POS",
+          "kind": "SYNTHETIC_SOURCE_DERIVED_STRUCTURE_ONLY",
+          "facts": {
+            "menhBranch": "Thìn",
+            "thien_khoiBranch": "Mão",
+            "thien_vietBranch": "Tị"
+          },
+          "expectedStructural": "MATCH",
+          "expectedApplicability": "UNRESOLVED",
+          "why": "Source illustrative geometry, not natal witness or permission to publish"
+        },
+        {
+          "id": "KV-GIAP-REF001-NEG",
+          "kind": "ENGINE_SNAPSHOT_NOT_DOMAIN_ORACLE",
+          "facts": {
+            "menhBranch": "Dậu",
+            "thien_khoiBranch": "Mão",
+            "thien_vietBranch": "Tị"
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Neither supporting star flanks Menh Dau"
+        }
+      ],
+      "nodeOrigins": [
+        {
+          "nodePath": "$.condition",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0,
+            1
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "flank_split"
+        }
+      ]
+    },
+    {
+      "id": "P3-F-KV-ZUO",
+      "scope": "FORMATION",
+      "label": "坐貴向貴 — distinct host/facing source pattern",
+      "sources": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 39,
+          "endLine": 39,
+          "original": "6 坐貴向貴〔謂魁鉞在命迭相坐拱是也〕馬頭帶劍〔謂馬有刄是也不是居午格〕",
+          "lfSha256": "af6b0a9795ad863952b5d9948f6701c9734eebbf51ee042346b2659364579f0e",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "startLine": 493,
+          "endLine": 493,
+          "original": "魁鉞命身多折桂 如吉方論，在命身最妙，三方次之。",
+          "lfSha256": "d77cd9a25cf03bc9cea70c967acd3869a3229ffb33f948b4cb8e57661e7aa742",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "explanationVi": "Định quý cục ghi Khôi/Việt ở Mệnh thay nhau tọa và củng; câu Khôi Việt Mệnh/Thân nhiều lần đỗ đạt có chú giải gặp cát mới luận, ở Mệnh/Thân tốt nhất, tam phương kế đó. Không đồng nhất “củng” với mọi tam phương hoặc tự suy thành giáp.",
+      "condition": {
+        "op": "all",
+        "items": [
+          {
+            "op": "any",
+            "items": [
+              {
+                "op": "star_present",
+                "starId": "thien_khoi",
+                "palace": "menh"
+              },
+              {
+                "op": "star_present",
+                "starId": "thien_viet",
+                "palace": "menh"
+              }
+            ]
+          },
+          {
+            "op": "source_relation_open",
+            "relation": "拱",
+            "stars": [
+              "thien_khoi",
+              "thien_viet"
+            ],
+            "target": "menh"
+          }
+        ]
+      },
+      "exclusion": null,
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "why": "Ref001 neither Khoi nor Viet occupies Menh; the host requirement fails regardless of the unsettled 拱 zone."
+      },
+      "blockers": [
+        "GONG_ZONE_OPEN",
+        "SOURCE_PROFILE_ACTIVATION_PENDING",
+        "NO_COMBO35_ALIAS_AUTHORIZATION"
+      ],
+      "schoolDependencies": [
+        "source-specific scope; do not merge QING_QUANSHU, MING_PRINT and T1_PROFILE"
+      ],
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "anchors": {
+        "stars": [
+          "thien_khoi",
+          "thien_viet"
+        ],
+        "functionPalaces": [
+          "menh"
+        ],
+        "relation": "source_defined_gong"
+      },
+      "competingReadings": [
+        {
+          "reading": "opposition-only",
+          "chosen": false
+        },
+        {
+          "reading": "broader aspect",
+          "chosen": false
+        }
+      ],
+      "notAliases": [
+        "combo_35 Thiên Ất Củng Mệnh",
+        "魁鉞夾命"
+      ],
+      "witnesses": [
+        {
+          "id": "KV-ZUO-UNKNOWN",
+          "kind": "SYNTHETIC_SOURCE_DERIVED_STRUCTURE_ONLY",
+          "facts": {
+            "thien_khoi": "menh",
+            "thien_viet": "opposite"
+          },
+          "expected": "UNRESOLVED",
+          "why": "Source geometry defined only partly; no decision on 拱 scope is made"
+        }
+      ],
+      "nodeOrigins": [
+        {
+          "nodePath": "$.condition",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0,
+            1
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "all"
+        },
+        {
+          "nodePath": "$.condition.items[0]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0,
+            1
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "any"
+        },
+        {
+          "nodePath": "$.condition.items[0].items[0]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0,
+            1
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "star_present"
+        },
+        {
+          "nodePath": "$.condition.items[0].items[1]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0,
+            1
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "star_present"
+        },
+        {
+          "nodePath": "$.condition.items[1]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0,
+            1
+          ],
+          "note": "Source-specific research operand; V3 mapping must retain this evidence and any open scope.",
+          "op": "source_relation_open"
+        }
+      ]
+    },
+    {
+      "id": "P3-F-KV-ZUO-W1-OPPOSITE",
+      "scope": "FORMATION",
+      "label": "坐貴向貴 — W1 explicit opposite-palace variant",
+      "sources": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 99,
+          "endLine": 99,
+          "original": "1 〔如身命坐魁對宮天鉞身命坐鉞對宮天魁是謂坐貴向／貴更會吉化其貴必然矣〕",
+          "lfSha256": "5fd1942de2c75bcf279e5dcd917c97519dd0dc29badbce65dc3ce723f84b042e",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "explanationVi": "Chú giải W1 nói Thân hoặc Mệnh tọa Khôi, đối cung có Việt, hoặc Thân/Mệnh tọa Việt, đối cung có Khôi, gọi là Tọa Quý Hướng Quý; lại hội 吉化 thì nguồn khẳng định tính quý. Giữ nguyên điều kiện 吉化: chưa xác định danh sách, số lượng hoặc vùng hội, không tự thay bằng một bộ Khoa/Quyền/Lộc. Đây là cách đọc đối cung được ghi rõ của W1, tách khỏi chữ 拱 còn rộng/không rõ ở Định quý cục C39; không chọn nó làm định nghĩa duy nhất cho mọi nguồn.",
+      "anchors": {
+        "stars": [
+          "thien_khoi",
+          "thien_viet"
+        ],
+        "functionPalaces": [
+          "menh"
+        ],
+        "bodyPalaceMarker": true,
+        "relation": "xung_chieu"
+      },
+      "condition": {
+        "op": "all",
+        "items": [
+          {
+            "op": "host_opposite_pair",
+            "stars": [
+              "thien_khoi",
+              "thien_viet"
+            ],
+            "targets": [
+              "menh",
+              "than_marker"
+            ],
+            "eitherOrder": true
+          },
+          {
+            "op": "UNRESOLVED",
+            "reason": "更會吉化: roster, quorum and meeting zone not defined; retain source term"
+          }
+        ]
+      },
+      "exclusion": null,
+      "expected": {
+        "result": "DOES_NOT_APPLY",
+        "why": "Ref001 Mệnh and Thân both at Dậu; neither hosts Khôi/Mão nor Việt/Tị, so explicit host/opposite geometry is false before unknown 吉化."
+      },
+      "blockers": [
+        "JI_HUA_ROSTER_QUORUM_ZONE_OPEN",
+        "SOURCE_PROFILE_ACTIVATION_PENDING",
+        "NO_COMBO35_ALIAS_AUTHORIZATION",
+        "W1_AI_TRANSCRIPTION_ONLY"
+      ],
+      "schoolDependencies": [
+        "MING_PRINT W1 source-specific opposite-palace reading; not a universal resolution of 拱"
+      ],
+      "conventions": [
+        {
+          "id": "W1-JI-HUA",
+          "status": "PROPOSED_UNDECIDED",
+          "text": "Retain 更會吉化 verbatim; no roster, quorum or zone selected."
+        }
+      ],
+      "competingReadings": [
+        {
+          "sourceRuleId": "P3-F-KV-ZUO",
+          "text": "C39 says 迭相坐拱 without this explicit opposite-palace gloss. Preserve independently.",
+          "chosen": false
+        }
+      ],
+      "notAliases": [
+        "combo_35 Thiên Ất Củng Mệnh",
+        "魁鉞夾命"
+      ],
+      "witnesses": [
+        {
+          "id": "KV-ZUO-W1-REF001-NEG",
+          "kind": "ENGINE_SNAPSHOT_NOT_DOMAIN_ORACLE",
+          "facts": {
+            "menhBranch": "Dậu",
+            "thanBranch": "Dậu",
+            "thien_khoiBranch": "Mão",
+            "thien_vietBranch": "Tị"
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Neither Khôi nor Việt occupies Mệnh/Thân; contrast does not depend on the 吉化 definition."
+        },
+        {
+          "id": "KV-ZUO-W1-POS-GEOMETRY",
+          "kind": "SYNTHETIC_SOURCE_DERIVED_STRUCTURE_ONLY",
+          "facts": {
+            "menhBranch": "Sửu",
+            "thien_khoiBranch": "Sửu",
+            "thien_vietBranch": "Mùi"
+          },
+          "expectedStructural": "MATCH",
+          "expectedApplicability": "UNRESOLVED",
+          "why": "Source-derived host/opposite geometry only, not independently audited natal witness; 更會吉化 remains missing."
+        },
+        {
+          "id": "KV-ZUO-W1-UNKNOWN-JIHUA",
+          "kind": "SYNTHETIC_METADATA_ONLY",
+          "facts": {
+            "hostOppositePair": true,
+            "更會吉化": null
+          },
+          "expected": "UNRESOLVED",
+          "why": "Required source operand not defined; no full positive APPLIES witness is claimed."
+        }
+      ],
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "nodeOrigins": [
+        {
+          "nodePath": "$.condition",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "Exact W1 source conjunction includes 更會吉化.",
+          "op": "all"
+        },
+        {
+          "nodePath": "$.condition.items[0]",
+          "origin": "SOURCE_STATED",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "身命坐魁對宮天鉞 or 身命坐鉞對宮天魁; opposite relation explicitly stated.",
+          "op": "host_opposite_pair"
+        },
+        {
+          "nodePath": "$.condition.items[1]",
+          "origin": "RESEARCH_PLACEHOLDER",
+          "sourceIndexes": [
+            0
+          ],
+          "note": "更會吉化 is required by source, but its roster/quorum/meeting zone are not supplied; do not default them.",
+          "op": "UNRESOLVED"
+        }
+      ]
+    }
+  ],
+  "decisionsNotTaken": [
+    "D-1",
+    "D-2",
+    "D-3",
+    "D-4",
+    "D-5",
+    "D-6",
+    "D-7",
+    "D-8a"
+  ],
+  "limitations": [
+    "Reuses repository source artifacts; no new original-print authentication.",
+    "W1 transcriptions are AI readings; IZ3 and WS3 are one Qing witness family, not independent corroboration.",
+    "The 61 non-priority catalog entries are inventoried, not newly fully specified.",
+    "Witness geometry is hand reasoned from cited text; no new engine-cast natal chart is claimed.",
+    "These proposed research AST operators are engineering handoff notation, not an implementation or extension of the V3 evaluator."
+  ]
+}
