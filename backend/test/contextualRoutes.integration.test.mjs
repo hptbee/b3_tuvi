@@ -1,7 +1,7 @@
 // POST /api/contextual-interpretations over real HTTP (createApp): contract, status codes, headers, leak scan on every
 // response and log line, and request-channel isolation. The "released" app uses an ISOLATED, IN-MEMORY artifact with
 // fixture AI approvals of every candidate under release policy V2 (createApp's contextualRelease seam); it is never
-// written to disk and none of it is a real review. The default app serves the committed artifact: nothing released.
+// written to disk and none of it is a real review. The default app serves the current committed artifact.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../src/app.js';
@@ -17,6 +17,7 @@ import { FIXTURE_PROFILE, aiFixtureTexts } from './fixtures/aiReleaseFixtures.mj
 
 const SENTINEL = 'PRIVATE_BIRTH_SENTINEL_7731';
 const committed = readContextualInputs();
+const committedRuntime = createContextualReleaseRuntime(deriveContextualRelease(committed).artifact);
 const fixtureTexts = { ...committed, ...aiFixtureTexts(CONTEXTUAL_LIBRARY, committed.packet, { approve: CONTEXTUAL_CANDIDATE_IDS }) };
 const releasedRuntime = createContextualReleaseRuntime(deriveContextualRelease(fixtureTexts, { now: Date.parse('2026-10-01T00:00:00Z') }).artifact);
 
@@ -59,11 +60,11 @@ const LEAKS = [/CSI-v\d/, /CLM-/, /DE-P\d/, /MX-\w/, /trace/i, /locator/i, /ziwe
     /rights|CLEARED|UNRESOLVED|WITHHELD|eligib/i, /fixture-ai-reviewer|fixture-model|claude-opus|claude-fable|profileId|rubric/i, new RegExp(SENTINEL), /contentDigest|entrySha256|editorialSha256|[a-f0-9]{64}/, /semantic|shadow|provisional|diagnostic/i];
 const scan = (label, text) => { for (const re of LEAKS) assert.doesNotMatch(text, re, `${label}: ${re}`); };
 
-test('default app: nothing released; a constant none_released body for valid input; no-store JSON', async () => {
+test('default app: canonical current interpretations for valid input; no-store JSON', async () => {
     for (const birth of BIRTHS) {
         const r = await call(ROUTE, { body: birth });
         assert.equal(r.status, 200);
-        assert.deepEqual(r.json, { schema: 'b3.public-contextual/1', availability: 'none_released', interpretations: [] });
+        assert.deepEqual(r.json, committedRuntime.interpret(chartOf(birth)));
         assert.match(r.headers.get('content-type'), /application\/json/);
         assert.match(r.headers.get('cache-control') ?? '', /no-store/);
         scan('default', r.text);

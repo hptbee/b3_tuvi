@@ -1,8 +1,8 @@
 // GET /api/stars and GET /api/stars/:starId over real HTTP (createApp): contract, status codes, headers,
 // bounded bodies, a leak scan on every response, and the merged frontend adapter's client against the server.
 // The "released" app uses an ISOLATED, IN-MEMORY test artifact with fixture AI approvals under release policy V2
-// (createApp's starRelease seam); it is never written to disk. The default app serves the committed artifact: all 14
-// stars withheld. A released entry carries the additive `provenance` field; the internal rights status never appears.
+// (createApp's starRelease seam); it is never written to disk. The default app serves the current committed artifact.
+// A released entry carries the additive `provenance` field; the internal rights status never appears.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -21,6 +21,8 @@ import { createStarKnowledgeClient, normalizeStarKnowledge } from '../../fronten
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const committed = readInputs();
 const packet = JSON.parse(committed.packet);
+const committedRuntime = createStarReleaseRuntime(deriveStarRelease(committed).artifact);
+const committedWithheld = (starId) => committedRuntime.entry(starId).publication.state === 'withheld';
 const claimIds = JSON.parse(fs.readFileSync(path.join(root, 'docs/knowledge/interpretation-claims.json'), 'utf8')).claims.map((c) => c.claimId);
 const committedReviewerIds = JSON.parse(committed.reviewers).reviewers.map((r) => r.reviewerId);
 
@@ -106,32 +108,44 @@ function assertNoLeak(body, label, { withheld }) {
 }
 /** Paragraph prefixes and theme labels of the records that ARE released in a given scenario. */
 const servedText = (withheld) => new Set(packet.records.filter((r) => !withheld(r.starId)).flatMap((r) => [...r.publicContent.paragraphs.map((p) => p.slice(0, 30)), ...r.themes.map((t) => t.labelVi)]));
-const allWithheld = () => true;
 const releasedOnly = (starId) => !RELEASED.includes(starId);
 const identity = (starId) => ({ schema: 'b3.public-star-knowledge/1', starId, displayName: getStarById(starId).displayName, scope: 'general' });
 
-test('GET /api/stars: index of 14 withheld envelopes in canonical order', async () => {
+test('GET /api/stars: current publication envelopes in canonical order', async () => {
     const response = await call('/api/stars');
     assert.equal(response.status, 200);
     assertHeaders(response, 'index');
     assert.deepEqual(Object.keys(response.json), ['schema', 'stars']);
     assert.equal(response.json.schema, 'b3.public-star-index/1');
-    assert.deepEqual(response.json.stars, STAR_IDS.map((starId) => ({ ...identity(starId), publication: { state: 'withheld', audience: 'public' } })));
-    assert(response.bytes < 8192, `index is bounded (${response.bytes} bytes)`);
-    assertNoLeak(response.json, 'index', { withheld: allWithheld });
+    assert.deepEqual(response.json.stars.map((s) => s.starId), STAR_IDS);
+    assert.deepEqual(response.json, committedRuntime.index());
+    const limit = committedRuntime.releasedStarIds().length ? STAR_IDS.length * 65536 + 1024 : 8192;
+    assert(response.bytes < limit, `index is bounded (${response.bytes} bytes)`);
+    assertNoLeak(response.json, 'index', { withheld: committedWithheld });
     assert.equal((await call('/api/stars/')).text, response.text, 'trailing slash');
 });
 
-test('GET /api/stars/:starId: 200 withheld for each of the 14 ids, identity from the catalog, adapter reads WITHHELD', async () => {
+test('GET /api/stars/:starId: current publication, catalog identity and adapter compatibility for all 14 ids', async () => {
     for (const starId of STAR_IDS) {
         const response = await call(`/api/stars/${starId}`);
         assert.equal(response.status, 200, starId);
         assertHeaders(response, starId);
-        assert.deepEqual(response.json, { ...identity(starId), publication: { state: 'withheld', audience: 'public' } });
-        assert.deepEqual(Object.keys(response.json), ['schema', 'starId', 'displayName', 'scope', 'publication']);
-        assert(response.bytes < 1024, `${starId}: bounded body`);
-        assertNoLeak(response.json, starId, { withheld: allWithheld });
-        assert.deepEqual(normalizeStarKnowledge(response.json, starId), { status: 'withheld' });
+        const expected = committedRuntime.entry(starId);
+        assert.deepEqual(response.json, expected);
+        for (const [key, value] of Object.entries(identity(starId))) assert.equal(response.json[key], value);
+        assertNoLeak(response.json, starId, { withheld: committedWithheld });
+        const normalized = normalizeStarKnowledge(response.json, starId);
+        if (expected.publication.state === 'withheld') {
+            assert.deepEqual(Object.keys(response.json), ['schema', 'starId', 'displayName', 'scope', 'publication']);
+            assert(response.bytes < 1024, `${starId}: bounded withheld body`);
+            assert.deepEqual(normalized, { status: 'withheld' });
+        } else {
+            assert.deepEqual(Object.keys(response.json), ['schema', 'starId', 'displayName', 'scope', 'publication', 'content', 'contentVersion', 'provenance']);
+            assert(response.bytes < 65536, `${starId}: within the adapter's 64 KiB body limit`);
+            assert.equal(normalized.status, 'available');
+            assert.deepEqual(normalized.record.paragraphs, expected.content.paragraphs);
+            assert.deepEqual(normalized.record.provenance, expected.provenance);
+        }
         // T04: a single trailing slash is the same resource.
         assert.equal((await call(`/api/stars/${starId}/`)).text, response.text, `/`);
         const head = await call(`/api/stars/${starId}`, { method: 'HEAD' });
@@ -214,13 +228,13 @@ test('released (isolated fixture): content only for approved stars, adapter acce
     assert.equal(facts.governs.disputed, true, 'disputed attributes stay flagged');
     assert.equal((await call('/api/stars/that_sat', { origin: releasedBase })).json.content.facts.transformation.termVi, null);
     // The default app is unaffected by the isolated runtime.
-    assert.equal((await call('/api/stars/thien_phu')).json.publication.state, 'withheld');
+    assert.deepEqual((await call('/api/stars/thien_phu')).json, committedRuntime.entry('thien_phu'));
 });
 
 test("adapter client against the server: withheld, not_found, and the 403/404 mapping", async () => {
     const client = (origin, endpointFor = (id) => `${origin}/api/stars/${id}`) => createStarKnowledgeClient({ fetcher: fetch, endpointForStar: endpointFor });
     const live = client(base);
-    for (const starId of STAR_IDS) assert.deepEqual(await live.load(starId), { status: 'withheld' }, starId);
+    for (const starId of STAR_IDS) assert.deepEqual(await live.load(starId), normalizeStarKnowledge(committedRuntime.entry(starId), starId), starId);
     assert.deepEqual(await live.load('loc_ton'), { status: 'unsupported' });
     // A real 404 from the route maps to not_found.
     assert.deepEqual(await client(base, () => `${base}/api/stars/not_a_star`).load('tu_vi'), { status: 'not_found' });

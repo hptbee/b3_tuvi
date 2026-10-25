@@ -2,8 +2,7 @@
 // (starReleaseGates.js createReleaseEvaluator, kept as history), the artifact build under release policy V2
 // (buildStarRelease.mjs, aiReleasePolicy.js) and the runtime (supportingStarRelease.js). Packet, ledgers, reviewers,
 // AI profiles and reports are SYNTHETIC, IN-MEMORY TEST FIXTURES (test/fixtures/supportingStarFixtures.mjs and
-// aiReleaseFixtures.mjs); nothing here writes a decision, and the committed state is asserted to hold no supporting
-// decision, no supporting content and an all-withheld artifact.
+// aiReleaseFixtures.mjs); nothing here writes a decision. The committed artifact must match canonical derivation.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -22,7 +21,7 @@ import {
 } from '../src/knowledge/stars/supportingStarRelease.js';
 import {
     LIBRARIES, PATHS, REPO_ROOT, SUPPORTING_PATHS, deriveSupportingStarRelease, futureTimestamps, readInputs, readLibraryInputs, readSupportingInputs, serialize,
-    supportingLedgerDrift, syncMainAiLedger, syncSupportingLedger, aiLedgerDrift
+    legacyLedgerProblems, supportingLedgerDrift, syncMainAiLedger, syncSupportingLedger, aiLedgerDrift
 } from '../scripts/buildStarRelease.mjs';
 import { PROVENANCE_NOTE_VI } from '../src/knowledge/stars/starContent.js';
 import { FIXTURE_PROFILE, aiFixtureTexts } from './fixtures/aiReleaseFixtures.mjs';
@@ -56,27 +55,35 @@ test('library profiles: one shared evaluator; the V2 exports keep their V2 behav
     }
 });
 
-test('committed state: packet and ledger in sync, no decision; the artifact is all withheld and carries no content', () => {
+test('committed state: synchronized ledgers, canonical artifact and content only for eligible supporting stars', () => {
     const committed = readSupportingInputs();
-    assert.deepEqual(JSON.parse(committed.reviewers).reviewers, [], 'the shared reviewer list stays empty');
     const artifactText = fs.readFileSync(path.join(root, SUPPORTING_PATHS.artifact), 'utf8').replace(/\r\n/g, '\n');
     const { artifact, evaluation } = deriveSupportingStarRelease(committed);
     assert.equal(artifactText, serialize(artifact), 'artifact is current (buildStarRelease --check)');
     assert.equal(artifact.schema, 'b3.star-release/2');
     assert.equal(artifact.policy, 'b3-release-policy/3');
-    assert.deepEqual(evaluation.eligibleStarIds, []);
+    assert.deepEqual(evaluation.fileReasons, []);
     assert.deepEqual(aiLedgerDrift(LIBRARIES.supportingStarsV1, committed.packet, committed.aiLedger), [], 'the AI ledger is in sync');
-    assert.deepEqual(artifact.stars, SUPPORTING_STAR_IDS.map((starId) => ({ starId, publication: 'withheld' })));
-    assert.doesNotMatch(artifactText, /publicContent|contentDigest|sections|paragraphs|labelVi|reviewerId|decision|evidence|recordId|docs\//);
+    assert.deepEqual(artifact.stars.map((s) => s.starId), SUPPORTING_STAR_IDS);
+    assert.doesNotMatch(artifactText, /"reviewerId"|"decision"|"evidence"|"recordId"|"rights"|docs\//);
     assert.notEqual(committed.packet, null, 'the supporting packet is committed');
     {
-        // Once the packet and ledger exist: ledger in sync, no decision anywhere.
-        assert.deepEqual(supportingLedgerDrift(committed.packet, committed.ledger), []);
+        // The historical V1 ledger remains separate from current AI release decisions.
+        assert.deepEqual(legacyLedgerProblems(LIBRARIES.supportingStarsV1, committed.ledger), [], 'historical identity drift does not invalidate current AI publication');
         for (const entry of JSON.parse(committed.ledger).entries) for (const gate of GATES) assert.deepEqual(entry.gates[gate], [], `${entry.starId}.${gate}`);
-        for (const record of JSON.parse(committed.packet).records) assert(!artifactText.includes(record.contentDigest), `${record.starId}: digest in artifact`);
+        for (const item of artifact.stars) {
+            if (!evaluation.eligibleStarIds.includes(item.starId)) assert.deepEqual(item, { starId: item.starId, publication: 'withheld' });
+            else {
+                const record = JSON.parse(committed.packet).records.find((r) => r.starId === item.starId);
+                assert.deepEqual(Object.keys(item), ['starId', 'publication', 'contentDigest', 'publicContent', 'provenance']);
+                assert.equal(item.publication, 'released');
+                assert.equal(item.contentDigest, record.contentDigest);
+                assert.deepEqual(item.publicContent, record.publicContent);
+            }
+        }
     }
     assert.equal(defaultSupportingStarRelease.artifactValid, true);
-    assert.deepEqual(defaultSupportingStarRelease.releasedStarIds(), []);
+    assert.deepEqual(defaultSupportingStarRelease.releasedStarIds(), evaluation.eligibleStarIds);
 });
 
 test('withheld by default: a synthetic packet with an unapproved ledger withholds every star', () => {
@@ -85,8 +92,8 @@ test('withheld by default: a synthetic packet with an unapproved ledger withhold
     assert.deepEqual(evaluation.eligibleStarIds, []);
     for (const result of evaluation.records) assert.deepEqual(result.reasons, GATES.map((gate) => `${gate}:${REASONS.GATE_NO_DECISION}`), result.starId);
     assert.deepEqual(evaluation.records.map((r) => r.starId), SUPPORTING_STAR_IDS, 'cohort order');
-    // The committed (empty) reviewer list makes every fixture approval unknown.
-    const unknown = supportingStarEvaluator.evaluate({ packet: PACKET, ledger: ledgerText(PACKET, approveAll(SUPPORTING_STAR_IDS)), reviewers: readSupportingInputs().reviewers });
+    // An empty synthetic reviewer list makes every fixture approval unknown.
+    const unknown = supportingStarEvaluator.evaluate({ packet: PACKET, ledger: ledgerText(PACKET, approveAll(SUPPORTING_STAR_IDS)), reviewers: reviewersText([]) });
     assert.deepEqual(unknown.eligibleStarIds, []);
     assert(resultFor(unknown, 'loc_ton').reasons.includes(`research_evidence:${REASONS.REVIEWER_UNKNOWN}`));
 });

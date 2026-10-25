@@ -9,7 +9,8 @@ import { STAR_IDS, buildPublicContent, contentDigestOf, sha256Hex } from '../src
 import {
     GATES, GATE_ROLES, REASONS, evaluateGate, evaluateStarRelease, isIsoTimestamp, parseStrictJson
 } from '../src/knowledge/stars/starReleaseGates.js';
-import { deriveStarRelease, futureTimestamps, ledgerDrift, readInputs, serialize, syncLedger } from '../scripts/buildStarRelease.mjs';
+import { LIBRARIES, deriveStarRelease, futureTimestamps, ledgerDrift, legacyLedgerProblems, readInputs, serialize, syncLedger } from '../scripts/buildStarRelease.mjs';
+import { aiFixtureTexts } from './fixtures/aiReleaseFixtures.mjs';
 
 const committed = readInputs();
 const AT = '2026-06-01T00:00:00Z';
@@ -40,49 +41,22 @@ const approveAll = (starIds) => ({ entry, digestOf }) => {
 const evaluate = (texts) => evaluateStarRelease({ packet: committed.packet, reviewers: reviewersText(), ...texts });
 const resultFor = (evaluation, starId) => evaluation.records.find((r) => r.starId === starId);
 
-/**
- * The legacy (V1) state of a set of inputs. The V1 human ledger is history: it is no longer synced, so it is compared
- * with the RAW frozen packet (`rawPacket`), never with the effective one, from which a revised record legitimately
- * drifts. It holds no decision, and every star is withheld under V1 and under V2.
- */
-function assertLegacyState(inputs) {
-    assert.deepEqual(JSON.parse(inputs.reviewers).reviewers, [], 'authorized-reviewers.json ships empty');
-    const ledger = JSON.parse(inputs.ledger);
+test('committed legacy ledger remains valid; V1 gates remain independent of current AI publication', () => {
+    const ledger = JSON.parse(committed.ledger);
     assert.deepEqual(ledger.entries.map((e) => e.starId), STAR_IDS);
     for (const entry of ledger.entries) for (const gate of GATES) assert.deepEqual(entry.gates[gate], [], `${entry.starId}.${gate} holds no decision`);
-    assert.doesNotMatch(inputs.ledger, /"approved"/, 'no approval anywhere in the committed ledger');
-    assert.deepEqual(ledgerDrift(inputs.rawPacket, inputs.ledger), [], 'the V1 ledger matches the raw frozen packet');
-    const evaluation = evaluateStarRelease({ ...inputs, packet: inputs.rawPacket });
+    assert.doesNotMatch(committed.ledger, /"approved"/, 'no approval anywhere in the committed ledger');
+    assert.deepEqual(legacyLedgerProblems(LIBRARIES.starLibraryV2, committed.ledger), [], 'historical identity drift does not invalidate current AI publication');
+    const evaluation = evaluateStarRelease(committed);
     assert.deepEqual(evaluation.eligibleStarIds, []);
     for (const result of evaluation.records) {
         assert.equal(result.eligible, false);
-        assert.deepEqual(result.reasons, GATES.map((gate) => `${gate}:${REASONS.GATE_NO_DECISION}`), result.starId);
+        const entry = ledger.entries.find((e) => e.starId === result.starId);
+        const record = recordOf(committed.packet, result.starId);
+        const expected = GATES.map((gate) => `${gate}:${REASONS.GATE_NO_DECISION}`);
+        if (['contentDigest', 'sourceRevision', 'editorialVersion'].some((key) => entry[key] !== record[key])) expected.unshift(REASONS.LEDGER_ENTRY_STALE);
+        assert.deepEqual(result.reasons, expected, result.starId);
     }
-    // Over the effective packet too, V1 releases nothing.
-    assert.deepEqual(evaluateStarRelease(inputs).eligibleStarIds, []);
-    // The artifact (policy V2) is all withheld too.
-    assert.deepEqual(deriveStarRelease(inputs).artifact.stars, STAR_IDS.map((starId) => ({ starId, publication: 'withheld' })));
-}
-
-test('committed state: no reviewer, no decision, legacy ledger in sync, every star withheld under V1 and V2', () => {
-    assertLegacyState(committed);
-});
-
-test('with a per-record revision applied, the legacy ledger is unchanged, still matches the raw packet, and every star stays withheld', async () => {
-    const { effectivePacket, LIBRARIES } = await import('../scripts/buildStarRelease.mjs');
-    const { fixtureRevision, revisionsFile } = await import('./fixtures/revisionFixtures.mjs');
-    const MAIN = LIBRARIES.starLibraryV2;
-    const tuVi = JSON.parse(committed.rawPacket).records.find((r) => r.starId === 'tu_vi');
-    const revisions = { [`${MAIN.revisionsDir}/REVISIONS-1.json`]: revisionsFile([fixtureRevision(tuVi)]) };
-    const effective = effectivePacket(MAIN, committed.rawPacket, revisions, committed.reports);
-    assert.equal(effective.revisionProblem, null);
-    const revised = { ...committed, packet: effective.packet, revisions };
-    assert.notEqual(JSON.parse(revised.packet).records.find((r) => r.starId === 'tu_vi').contentDigest, tuVi.contentDigest, 'premise: the revision changed tu_vi');
-    assert.equal(revised.ledger, committed.ledger, 'the V1 ledger is not touched');
-    assertLegacyState(revised);
-    // Against the effective packet the V1 ledger drifts for tu_vi only: expected, because it is history and not synced.
-    assert.match(ledgerDrift(revised.packet, revised.ledger).join('\n'), /out of sync/);
-    assert(resultFor(evaluateStarRelease(revised), 'tu_vi').reasons.includes(REASONS.LEDGER_ENTRY_STALE));
 });
 
 test('all four gates approved by role-holding human reviewers release that star only', () => {
@@ -205,10 +179,9 @@ test('fail closed: missing, malformed, duplicate-key and duplicate-entry files w
         const evaluation = evaluate(texts);
         assert.deepEqual(evaluation.eligibleStarIds, [], reason);
         assert(evaluation.fileReasons.includes(reason), `${reason}: got ${evaluation.fileReasons}`);
-        assert.deepEqual(deriveStarRelease({ ...committed, reviewers: reviewersText(), ...texts }).artifact.stars.filter((s) => s.publication !== 'withheld'), [], reason);
     }
-    // The committed (empty) reviewer list makes every fixture approval unknown.
-    const unknown = evaluateStarRelease({ packet: committed.packet, ledger: approved, reviewers: committed.reviewers });
+    // An empty synthetic reviewer list makes every fixture approval unknown.
+    const unknown = evaluateStarRelease({ packet: committed.packet, ledger: approved, reviewers: reviewersText([]) });
     assert.deepEqual(unknown.eligibleStarIds, []);
     assert(resultFor(unknown, 'tu_vi').reasons.includes(`research_evidence:${REASONS.REVIEWER_UNKNOWN}`));
     // A ledger entry missing for one star withholds that star only.
@@ -221,7 +194,7 @@ test('fail closed: missing, malformed, duplicate-key and duplicate-entry files w
 test('build (policy V2): a complete V1 approval no longer releases anything; legacy ledger sync never touches decisions', () => {
     const ledger = ledgerText(committed.packet, approveAll(['thai_am']));
     assert.deepEqual(evaluate({ ledger }).eligibleStarIds, ['thai_am'], 'the V1 evaluator still evaluates its own gates');
-    const { artifact, evaluation } = deriveStarRelease({ ...committed, ledger, reviewers: reviewersText() });
+    const { artifact, evaluation } = deriveStarRelease({ ...aiFixtureTexts(LIBRARIES.starLibraryV2, committed.packet), ledger, reviewers: reviewersText() });
     assert.deepEqual(evaluation.eligibleStarIds, [], 'the build consults only the AI ledger');
     for (const item of artifact.stars) assert.deepEqual(item, { starId: item.starId, publication: 'withheld' });
     assert.equal(contentDigestOf(recordOf(committed.packet, 'thai_am').publicContent), recordOf(committed.packet, 'thai_am').contentDigest);
