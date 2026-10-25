@@ -1,0 +1,350 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:b3:interpretation-v3:interpretation-unit:2",
+  "title": "B3 reviewed InterpretationUnit /2 (not a publication grant)",
+  "type": "object",
+  "properties": {
+    "unitId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "STAR_IDENTITY",
+        "STAR_PLACEMENT",
+        "STAR_INTERACTION",
+        "FORMATION"
+      ]
+    },
+    "anchors": {
+      "$ref": "urn:b3:interpretation-v3:common:2#/definitions/anchors"
+    },
+    "binding": {
+      "$ref": "urn:b3:interpretation-v3:common:2#/definitions/binding"
+    },
+    "statement": {
+      "$ref": "urn:b3:interpretation-v3:common:2#/definitions/statement"
+    },
+    "condition": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "urn:b3:interpretation-v3:common:2#/definitions/node"
+        }
+      ]
+    },
+    "exclusion": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "urn:b3:interpretation-v3:common:2#/definitions/node"
+        }
+      ]
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relationId": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/id"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "enum": [
+                  "supports",
+                  "contradicts",
+                  "qualifies",
+                  "variant_of",
+                  "supersedes"
+                ]
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "PACKET_RULED",
+              "DOMAIN_OWNER_RULED",
+              "UNRESOLVED",
+              "UNVERIFIED_LINT",
+              "DISJOINT_NO_RELATION",
+              "COMPATIBLE_NO_RELATION"
+            ]
+          },
+          "peerEffect": {
+            "enum": [
+              "LIVE_PEER",
+              "SHOWN_TOGETHER",
+              "NONE",
+              "REPLACES_RIGHT"
+            ]
+          },
+          "targetUnitId": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/id"
+          },
+          "decisionRef": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/id"
+          }
+        },
+        "required": [
+          "relationId",
+          "type",
+          "status",
+          "peerEffect",
+          "targetUnitId",
+          "decisionRef"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "disputes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "disputeId": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/id"
+          },
+          "registryRef": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/id"
+          }
+        },
+        "required": [
+          "disputeId",
+          "registryRef"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "status": {
+      "$ref": "urn:b3:interpretation-v3:common:2#/definitions/status"
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "packetRef": {
+          "type": "string",
+          "pattern": "^docs/knowledge/[^\\\\\\u0000-\\u001F:*?\"<>|%]+$",
+          "maxLength": 512
+        },
+        "recordId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "contentDigest": {
+          "$ref": "urn:b3:interpretation-v3:common:2#/definitions/hash"
+        },
+        "migration": {
+          "type": "object",
+          "properties": {
+            "registerId": {
+              "$ref": "urn:b3:interpretation-v3:common:2#/definitions/id"
+            },
+            "sourceArchiveId": {
+              "$ref": "urn:b3:interpretation-v3:common:2#/definitions/id"
+            },
+            "sourceDigest": {
+              "$ref": "urn:b3:interpretation-v3:common:2#/definitions/hash"
+            },
+            "scopeRule": {
+              "enum": [
+                "S1",
+                "S2",
+                "S3",
+                "S4",
+                "S5",
+                "S6"
+              ]
+            },
+            "disposition": {
+              "enum": [
+                "MIGRATED_VALIDATED",
+                "MIGRATED_UNRESOLVED",
+                "BLOCKED_SOURCE_OR_DOMAIN"
+              ]
+            },
+            "blockers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "minItems": 0,
+              "maxItems": 128,
+              "uniqueItems": true
+            },
+            "unresolvedFields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "minItems": 0,
+              "maxItems": 128,
+              "uniqueItems": true
+            },
+            "decisionRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/id"
+              },
+              "minItems": 1,
+              "maxItems": 32,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "registerId",
+            "sourceArchiveId",
+            "sourceDigest",
+            "scopeRule",
+            "disposition",
+            "blockers",
+            "unresolvedFields",
+            "decisionRefs"
+          ],
+          "additionalProperties": false
+        },
+        "researchStatus": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "historicalRestriction": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "researchConfidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fieldPath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 8192
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "fieldPath",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "evidenceExplicitness": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fieldPath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 8192
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "fieldPath",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "packetRef",
+        "recordId",
+        "contentDigest",
+        "migration",
+        "researchStatus",
+        "historicalRestriction",
+        "researchConfidence",
+        "evidenceExplicitness"
+      ],
+      "additionalProperties": false
+    },
+    "schemaVersion": {
+      "const": "b3.interpretation-v3/2"
+    }
+  },
+  "required": [
+    "unitId",
+    "scope",
+    "anchors",
+    "binding",
+    "statement",
+    "condition",
+    "exclusion",
+    "relations",
+    "disputes",
+    "status",
+    "provenance",
+    "schemaVersion"
+  ],
+  "additionalProperties": false
+}
