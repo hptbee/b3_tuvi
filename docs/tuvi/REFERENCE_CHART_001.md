@@ -78,6 +78,8 @@ Every expected value below is a **contract result per unit**. A unit is an exist
 
 ## 4. The 14 main stars as placed: unit-level expectations
 
+> **P2 re-specification (2026-10-25):** [STAR_SPECS](../knowledge/research/v3-p2-ref001-star-specs/STAR_SPECS.md) (packet [v3-p2-ref001-star-specs](../knowledge/research/v3-p2-ref001-star-specs/README.md)) re-specifies this section unit by unit. It covers 119 units for the 14 stars, the supporting-star clauses, the section-wide units and the gaps. Results are checked on the engine (`ref001-verification.json`), including 69 witnesses, and where this section differs, that file governs.
+>
 > **Update 2026-10-25: P1 domain rulings** ([v3-domain-rulings-p1](../knowledge/research/v3-domain-rulings-p1/README.md)). The rows below are as merged in #200. The complete per-unit list of changed results and decisive conventions, each labelled as engine-verified or hand-derived, is the consequences table in [P2_RULINGS](../knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md). The P2 star specifications re-specify §4 in full. In short:
 > - **R-P2-1 is escalated** (convention SCOPE-1, owner decision D-8a; readings REPLACE, DIRECTIONAL, ADD).
 >   - Encoded co-hosted openings keep their result and list SCOPE-1 as decisive: 4.1 -01 and 4.6 base DOES_NOT_APPLY; 4.7 claim APPLIES_UNDER_CONVENTION.

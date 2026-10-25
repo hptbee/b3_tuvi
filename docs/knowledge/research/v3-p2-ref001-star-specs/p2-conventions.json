@@ -1,0 +1,34 @@
+{
+  "schema": "b3.v3-p2-conventions/1",
+  "about": "P2-local convention registry (authored, Claude). It extends ../v3-domain-rulings-p1/conventions.json with the two definitions the P2 units need. The same fields apply; the build refuses an id found in neither registry.",
+  "conventions": [
+    {
+      "id": "SOLO-DEF",
+      "origin": "PROJECT_CONVENTION",
+      "title": "獨守 / 單居 (alone in the palace)",
+      "chosen": "For a main star: no other main star in the palace (host_stars exact with that star). For a supporting star: no main star in the palace (host_stars exact, empty).",
+      "alternatives": [
+        { "id": "NO_OTHER_STAR", "rewrite": "NOT_COMPUTABLE_YET", "semantics": "No other star of any kind in the palace (no evaluator predicate yet).", "recordedIn": "H-P2-1 solo_host definition (F-06)" }
+      ],
+      "evidence": { "disputes": [], "docs": ["docs/engineering/INTERPRETATION_V3_CODEX_HANDOFF.md#1-work-items (H-P2-1 solo_host)"] },
+      "decisiveness": "Reference Chart 001: the solo clauses fail under either reading (main stars are present), so not decisive.",
+      "verdict": "PROJECT_CONVENTION pending the H-P2-1 solo_host definition.",
+      "limitations": "The source writes 獨守 without defining which stars count.",
+      "codex": "Implement as solo_host; report the reading."
+    },
+    {
+      "id": "ZHAO-ZONE",
+      "origin": "PROJECT_CONVENTION",
+      "title": "照 (a star shining on a palace) read as the tam phương tứ chính of that palace",
+      "chosen": "tam_phuong_tu_chinh of the target palace (the palace itself, its opposite and its two trines).",
+      "alternatives": [
+        { "id": "OPPOSITE_ONLY", "rewrite": "HAND_TREE", "semantics": "Only the opposite palace (xung chiếu).", "recordedIn": "units.mjs alternative" }
+      ],
+      "evidence": { "disputes": [], "docs": [] },
+      "decisiveness": "Reference Chart 001 (J2:604, Thái Dương at Thìn vs Tử Tức at Ngọ): outside both zones, so not decisive.",
+      "verdict": "PROJECT_CONVENTION; no source definition located.",
+      "limitations": "AI reading of 照.",
+      "codex": "Zone leaf as given."
+    }
+  ]
+}
