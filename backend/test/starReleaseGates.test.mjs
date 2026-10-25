@@ -220,8 +220,8 @@ test('fail closed: missing, malformed, duplicate-key and duplicate-entry files w
         assert.deepEqual(released(deriveStarRelease({ ...committed, reviewers: reviewersText(), ...texts }).artifact), expected, reason);
         assert.deepEqual(released(deriveStarRelease({ ...withoutApprovals(committed), reviewers: reviewersText(), ...texts }).artifact), [], reason);
     }
-    // The committed (empty) reviewer list makes every fixture approval unknown.
-    const unknown = evaluateStarRelease({ packet: committed.packet, ledger: approved, reviewers: committed.reviewers });
+    // An empty synthetic reviewer list makes every fixture approval unknown.
+    const unknown = evaluateStarRelease({ packet: committed.packet, ledger: approved, reviewers: reviewersText([]) });
     assert.deepEqual(unknown.eligibleStarIds, []);
     assert(resultFor(unknown, 'tu_vi').reasons.includes(`research_evidence:${REASONS.REVIEWER_UNKNOWN}`));
     // A ledger entry missing for one star withholds that star only.

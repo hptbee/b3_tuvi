@@ -29,7 +29,8 @@ const clone = (value) => JSON.parse(JSON.stringify(value));
 
 test('committed artifact: schema and policy V2, tu_vi released at its r2 digest, 13 withheld, no other draft text, derived from the committed inputs', () => {
     const artifact = JSON.parse(artifactText);
-    assert.equal(artifactText, serialize(deriveStarRelease(committed).artifact), 'artifact is current (buildStarRelease --check)');
+    const { artifact: derived, evaluation } = deriveStarRelease(committed);
+    assert.equal(artifactText, serialize(derived), 'artifact is current (buildStarRelease --check)');
     assert.deepEqual(Object.keys(artifact), ['schema', 'policy', 'libraryId', 'contentVersion', 'derivedFrom', 'stars']);
     assert.equal(artifact.schema, 'b3.star-release/2');
     assert.equal(artifact.policy, 'b3-release-policy/3');

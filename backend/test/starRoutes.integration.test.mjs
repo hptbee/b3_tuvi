@@ -22,6 +22,8 @@ import { createStarKnowledgeClient, normalizeStarKnowledge } from '../../fronten
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const committed = readInputs();
 const packet = JSON.parse(committed.packet);
+const committedRuntime = createStarReleaseRuntime(deriveStarRelease(committed).artifact);
+const committedWithheld = (starId) => committedRuntime.entry(starId).publication.state === 'withheld';
 const claimIds = JSON.parse(fs.readFileSync(path.join(root, 'docs/knowledge/interpretation-claims.json'), 'utf8')).claims.map((c) => c.claimId);
 const committedReviewerIds = JSON.parse(committed.reviewers).reviewers.map((r) => r.reviewerId);
 
@@ -236,7 +238,7 @@ test('released (isolated fixture): content only for approved stars, adapter acce
     assert.equal(facts.governs.disputed, true, 'disputed attributes stay flagged');
     assert.equal((await call('/api/stars/that_sat', { origin: releasedBase })).json.content.facts.transformation.termVi, null);
     // The default app is unaffected by the isolated runtime.
-    assert.equal((await call('/api/stars/thien_phu')).json.publication.state, 'withheld');
+    assert.deepEqual((await call('/api/stars/thien_phu')).json, committedRuntime.entry('thien_phu'));
 });
 
 test("adapter client against the server: available for tu_vi with the disclosure, withheld for 13, not_found, and the 403/404 mapping", async () => {

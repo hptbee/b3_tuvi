@@ -42,6 +42,21 @@ const scratch = (t) => {
 const strings = (value) => typeof value === 'string' ? [value]
     : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : [];
 const contains = (text, value, label) => assert.ok(text.includes(value), `Missing ${label}`);
+const hasIgnoreRule = (text, rule) => text.split(/\r?\n/).some((line) => line.trim() === rule);
+
+for (const [label, text, expected] of [
+    ['LF', '# private output\n.b3\nscripts\n', true],
+    ['CRLF', '# private output\r\n.b3\r\nscripts\r\n', true],
+    ['mixed', '# private output\r\n.b3\nscripts\r\n', true],
+    ['complete final line', '.b3', true],
+    ['missing', '.git\nscripts\n', false],
+    ['substring', 'something.b3\n.b3-backup\n.b3/private\n', false],
+    ['comments only', '# .b3\r\n#.b3\n', false],
+    ['negation only', '!.b3\n', false],
+    ['embedded CR is not a line separator', '.git\r.b3\rscripts', false]
+]) test(`Docker ignore complete rule: ${label}`, () => {
+    assert.equal(hasIgnoreRule(text, '.b3'), expected);
+});
 
 // Literal oracle protects canonical membership independently of the generator and its shared helper.
 const EXPECTED_IDS = ['tu_vi', 'thien_co', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thien_phu',
@@ -208,7 +223,7 @@ test('writer preserves sources and ledgers, writes only the fixed ignored local 
 test('generated output is ignored and excluded from both deployment build contexts', () => {
     const ignored = spawnSync('git', ['check-ignore', '.b3/star-review/tu_vi.md'], { cwd: ROOT, encoding: 'utf8' });
     assert.equal(ignored.status, 0, ignored.stderr);
-    contains(fs.readFileSync(path.join(ROOT, '.dockerignore'), 'utf8'), '\n.b3\n', 'Docker context exclusion');
+    assert.ok(hasIgnoreRule(fs.readFileSync(path.join(ROOT, '.dockerignore'), 'utf8'), '.b3'), 'Docker context exclusion');
     for (const dockerfile of ['deploy/frontend.Dockerfile', 'deploy/backend.Dockerfile']) {
         const source = fs.readFileSync(path.join(ROOT, dockerfile), 'utf8');
         assert.doesNotMatch(source, /^COPY\s+(?:--[^\s]+\s+)*\.(?:\s|\/)/m);

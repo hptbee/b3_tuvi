@@ -13,7 +13,7 @@ import {
     AI_RUBRIC_VERSION, DIMENSIONS, REASONS, RECORDED_DELEGATIONS, RELEASE_POLICY, REVIEWER_MODEL_POLICY, aiReportPath, readAiReviewers, registrationProblem, decisionFromReport, decisionProblem, isOwnerAt, mainAiReleaseEvaluator, readReport,
     readerAddressedTriple, regressionReasons, releasePredictionFindings, reportSha256Of, stripDiacritics, statusProblem, supportingAiReleaseEvaluator, supportingServedTexts, mainServedTexts, textRegressionReasons
 } from '../src/knowledge/stars/aiReleasePolicy.js';
-import { LIBRARIES, deriveRelease, readInputs, readReports, readSupportingInputs, serialize, symlinkedInputs } from '../scripts/buildStarRelease.mjs';
+import { LIBRARIES, aiLedgerDrift, deriveRelease, readInputs, readReports, readSupportingInputs, serialize, symlinkedInputs } from '../scripts/buildStarRelease.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -61,6 +61,7 @@ test('committed state: the registered AI profiles, one approval (tu_vi at its r2
             assert.deepEqual(e.rights, { status: 'UNRESOLVED' }, e.starId);
         }
         assert.doesNotMatch(JSON.stringify(ledger.entries.map(({ aiVerification, ...rest }) => rest)), /AUTHENTICATED|CLEARED|NOT_REQUIRED|recordedBy|basis/);
+        assert.deepEqual(aiLedgerDrift(library, inputs.packet, inputs.aiLedger), []);
         const evaluation = library.evaluator.evaluate(inputs);
         assert.deepEqual(evaluation.fileReasons, []);
         assert.deepEqual(evaluation.eligibleStarIds, released);
@@ -83,6 +84,16 @@ test('committed state: the registered AI profiles, one approval (tu_vi at its r2
         assert.deepEqual(unapproved.eligibleStarIds, []);
         for (const r of unapproved.records) assert.deepEqual(r.reasons, [REASONS.AI_NO_DECISION], r.starId);
     }
+});
+
+test('a correctly hashed report naming another record cannot approve the target or disturb an approved peer', () => {
+    const evaluation = evalSup({ approve: ['loc_ton'], edit: reviewWith({
+        report: (r) => { r.starId = 'loc_ton'; },
+        decision: (d) => { d.reportPath = aiReportPath(SUP.libraryId, STAR, d.reviewedDigest); }
+    }) });
+    assert.deepEqual(resultFor(evaluation, STAR).reasons, [REASONS.AI_REPORT_INCONSISTENT]);
+    assert.deepEqual(evaluation.eligibleStarIds, ['loc_ton']);
+    assert.deepEqual(resultFor(evaluation, 'loc_ton').reasons, []);
 });
 
 test('a fully valid synthetic AI approval releases that synthetic record only, with the unverified disclosure', () => {
@@ -306,7 +317,9 @@ test('revision 3: one profile serves all three libraries; registration alone rel
         assert.equal(evaluation.records.length, count, label);
         assert(evaluation.records.every((r) => [REASONS.AI_NO_DECISION, REASONS.AI_REJECTED].includes(r.reasons.join())), label);
     }
-    assert.deepEqual(deriveContextualRelease({ ...contextual, aiReviewers: registered }, { now }).artifact.stars?.filter?.((s) => s.publication !== 'withheld') ?? [], []);
+    const candidates = deriveContextualRelease({ ...contextual, aiReviewers: registered }, { now }).artifact.candidates;
+    assert.equal(candidates.length, 161);
+    assert(candidates.every((c) => c.publication === 'withheld'));
     // The same delegated profile approves one record in each library.
     const review = (id) => ({ review }) => { review(id, { profile: DELEGATED_PROFILE, reviewedAt: DELEGATED_REVIEW_AT }); };
     const main = aiFixtureTexts(MAIN, readInputs().packet, { profiles: [DELEGATED_PROFILE], edit: review('tu_vi') });
@@ -647,7 +660,7 @@ test('build: --check passes on the committed state; both artifacts are b3.star-r
     assert.match(result.stdout, /star-release\.v2\.json is up to date \(1 released, 13 withheld; b3-release-policy\/3\)/);
     assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 12 withheld; b3-release-policy\/3\)/);
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
-        const { artifact } = deriveRelease(library, inputs);
+        const { artifact, evaluation } = deriveRelease(library, inputs);
         assert.equal(artifact.schema, 'b3.star-release/2');
         assert.equal(artifact.policy, 'b3-release-policy/3');
         const records = new Map(JSON.parse(inputs.packet).records.map((r) => [r.starId, r]));
