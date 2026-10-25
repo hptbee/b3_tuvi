@@ -25,7 +25,7 @@ export function resolveAnSaoMonth(lunarMonth, lunarDay, isLeapMonth) {
     return lunarMonth === 12 ? 1 : lunarMonth + 1;
 }
 
-// Vị trí 1 = Tí … 12 = Hợi. Bảng 14 chính tinh theo Tử Vi Đẩu Số Toàn Thư (tách Miếu và Vượng).
+// Vị trí 1 = Tí … 12 = Hợi. 14 chính tinh khớp Tân Biên (T1 §3), không phải bảng Toàn Thư; 8 hàng phụ không có cùng nguồn. Xem docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.md; chưa xác thực nguồn hoặc duyệt dùng độ sáng để luận.
 export function getStarStatus(star, pos) {
     const mark = starStatus[star]?.[pos];
     if (mark) return `${star} (${mark})`;
