@@ -76,7 +76,7 @@ const sp = (target, starId) => ({ op: 'star_present', target, starId });
 // one of them); otherwise the clause is left null. Either way it is reported (review: CSI-v1-tu_vi-phu_the-02, 諧老
 // twice in J2:577).
 const HAN = { tu_vi: '紫微', thien_co: '天機', thai_duong: '太陽', vu_khuc: '武曲', thien_dong: '天同', liem_trinh: '廉貞', thien_phu: '天府', thai_am: '太陰', tham_lang: '貪狼', cu_mon: '巨門', thien_tuong: '天相', thien_luong: '天梁', that_sat: '七殺', pha_quan: '破軍' };
-function anchorSegment(line, anchor, cand) {
+export function anchorSegment(line, anchor, cand) {
     if (!anchor || !line.includes(anchor)) return { clause: null };
     const segs = line.split(/[，。]/).filter((s) => s.includes(anchor));
     if (segs.length === 1) return { clause: segs[0] };
@@ -307,7 +307,7 @@ export const REAL_CHART_FIXTURES = [
     { id: 'FX-DAY-NIGHT', need: 'A day/night birth predicate (H-P2-1) and charts born by day and by night, with Thái Âm (day) or Thái Dương (night) in Tử Tức; and with both luminaries fallen once D-1 is decided.', units: ['P2:tu_tuc:section:day_night_birth', 'P2:phu_mau:section:both_fallen', 'P2:phu_mau:section:night_moon', 'P2:phu_mau:section:day_sun'] },
     { id: 'FX-BRIGHTNESS', need: 'After D-1 only: for every GRADE unit, one chart with its star at a qualifying seat and one at a non-qualifying seat under the approved profile. Until then every grade leaf is UNRESOLVED (BRIGHTNESS_UNAPPROVED), so no positive real-chart witness exists.', units: 'every unit with kind GRADE, and P2:phu_mau:section:sun_moon' },
     { id: 'FX-ANY-PALACE', need: 'A brightness predicate for a luminary wherever it sits (J2:818 concerns the Sun and Moon in any palace), with charts placing each in several palaces.', units: ['P2:phu_mau:section:sun_moon', 'P2:phu_mau:section:both_fallen'] },
-    { id: 'FX-SOLO-MINOR', need: 'The solo_host definition for supporting stars (SOLO-DEF; NO_OTHER_STAR is not computable yet): a chart with the minor star alone and one with only other minor stars beside it.', units: ['P2S:van_xuong:tat_ach:1', 'P2S:da_la:phuc_duc:1', 'P2S:van_khuc:phu_mau:1', 'P2:tu_tuc:section:borrow'] },
+    { id: 'FX-SOLO', need: 'The solo_host definition (SOLO-DEF, main and supporting stars; NO_OTHER_STAR is not computable yet): for each unit, a chart with the host alone and one with only minor stars beside it.', units: ['P2:liem_trinh:phuc_duc:1', 'P2S:van_xuong:tat_ach:1', 'P2S:da_la:phuc_duc:1', 'P2S:van_khuc:phu_mau:1', 'P2:tu_tuc:section:borrow'] },
     { id: 'FX-SPECS-BRANCH', need: 'SPECS branch- or stem-gated candidates need cast charts at the gated branch/stem (the SPECS grid covers them). Example found by the engine (not independently audited, F-01): 17/1/1960, hour 22, male puts Tử Vi alone in Phu Thê at Tí (CSI-v1-tu_vi-phu_the-01 positive case).', units: ['CSI-v1-tu_vi-phu_the-01'] },
     { id: 'FX-RB-607', need: 'None can exist: Thiên Cơ and Thiên Lương never share a palace at Dần/Thân (research blocker RB-607). A source answer is needed, not a fixture.', units: ['P2:thien_co:tu_tuc:4a', 'P2:thien_co:tu_tuc:4b'] }
 ];

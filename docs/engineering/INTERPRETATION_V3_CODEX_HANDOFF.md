@@ -130,7 +130,7 @@ Do not promote either kind to real-chart evidence.
 - FX-DAY-NIGHT
 - FX-BRIGHTNESS (after D-1 only)
 - FX-ANY-PALACE
-- FX-SOLO-MINOR
+- FX-SOLO
 - FX-SPECS-BRANCH, with an engine-cast example for Tử Vi alone in Phu Thê at Tí
 - FX-RB-607: none possible
 

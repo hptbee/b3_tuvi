@@ -436,7 +436,7 @@ export const UNITS = [
       conventions: [{ id: 'DSP-12', side: 'condition', path: '$.items[0]' }, { id: 'RU.UNDEFINED_SET', side: 'condition', path: '$.items[1]' }, { id: 'EX-1', side: 'exclusion', path: '$' }, { id: 'B3-ADJ-v1-016', side: 'exclusion', path: '$.items[0]' }, { id: 'RU.READING_OPEN', side: 'exclusion', path: '$.items[1]' }],
       expected: { result: 'EXCLUDED', decisive: ['DSP-12', 'EX-1'] }, notes: '諸吉星 is undefined; the tail fires (Không, Kiếp).', witnesses: [] },
     { unitId: 'P2S:ta_phu:tai_bach:2', starId: 'ta_phu', palace: 'tai_bach', line: 655, clause: '加羊陀火鈴空劫耗忌，主成敗而不聚', kind: 'TAIL', supporting: true,
-      valence: 'UNFAVOURABLE', domains: ['WEALTH'], gloss: 'With the malefics, Đại Hao and Kỵ: rise and fall, wealth not gathered.',
+      valence: 'UNFAVOURABLE', domains: ['WEALTH'], gloss: 'With the malefics, 耗 (open) and Kỵ: rise and fall, wealth not gathered.',
       condition: and(any('tai_bach', ['ta_phu', 'huu_bat']), or(any('tai_bach', [...SAT6, KY]), U)), exclusion: null,
       conventions: [{ id: 'DSP-12', side: 'condition', path: '$.items[0]' }, { id: 'DSP-12', side: 'condition', path: '$.items[1].items[0]' }, { id: 'B3-ADJ-v1-016', side: 'condition', path: '$.items[1].items[0]' }, { id: 'RU.READING_OPEN', side: 'condition', path: '$.items[1].items[1]' }],
       expected: { result: 'APPLIES_UNDER_CONVENTION', decisive: ['DSP-12'] },

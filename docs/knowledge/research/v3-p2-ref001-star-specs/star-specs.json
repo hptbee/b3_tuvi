@@ -267,9 +267,10 @@
    ]
   },
   {
-   "id": "FX-SOLO-MINOR",
-   "need": "The solo_host definition for supporting stars (SOLO-DEF; NO_OTHER_STAR is not computable yet): a chart with the minor star alone and one with only other minor stars beside it.",
+   "id": "FX-SOLO",
+   "need": "The solo_host definition (SOLO-DEF, main and supporting stars; NO_OTHER_STAR is not computable yet): for each unit, a chart with the host alone and one with only minor stars beside it.",
    "units": [
+    "P2:liem_trinh:phuc_duc:1",
     "P2S:van_xuong:tat_ach:1",
     "P2S:da_la:phuc_duc:1",
     "P2S:van_khuc:phu_mau:1",
@@ -16281,7 +16282,7 @@
     "lfLineSha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc"
    },
    "clause": "加羊陀火鈴空劫耗忌，主成敗而不聚",
-   "gloss": "With the malefics, Đại Hao and Kỵ: rise and fall, wealth not gathered.",
+   "gloss": "With the malefics, 耗 (open) and Kỵ: rise and fall, wealth not gathered.",
    "valence": "UNFAVOURABLE",
    "domains": [
     "WEALTH"

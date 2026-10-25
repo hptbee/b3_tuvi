@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { build, HERE, ROOT } from './build-specs.mjs';
+import { build, anchorSegment, HERE, ROOT } from './build-specs.mjs';
 import { UNITS } from './units.mjs';
 import { verify } from './tools/verify-lib.mjs';
 import { validate } from './validate-ref001-specs.mjs';
@@ -122,4 +122,14 @@ test('generator: EX-1 NO_TAIL is not generated for a tail\'s own condition; B3-A
         conventions: [{ id: 'EX-1', side: 'condition', path: '$' }, { id: 'B3-ADJ-v1-016', side: 'condition', path: '$.items[1]' }] });
     assert.equal(u.alternatives.filter((a) => a.convention === 'EX-1').length, 0);
     assert.equal(u.alternatives.filter((a) => a.convention === 'B3-ADJ-v1-016').length, 1);
+});
+
+test('an ambiguous SPECS anchor is always disclosed: resolved by the co-host, or no clause shown', () => {
+    const cand = (pairStars) => ({ starId: 'tu_vi', pairStars, evidence: [{ role: 'primary', startLine: 577 }] });
+    const line = '紫微晚聘諧老性剛，天府同諧老，天相同年少';
+    const resolved = anchorSegment(line, '諧老', cand(['thien_phu', 'tu_vi']));
+    assert.equal(resolved.clause, '天府同諧老'); assert.match(resolved.finding, /2 segments/);
+    const open = anchorSegment(line, '諧老', cand(['tu_vi']));
+    assert.equal(open.clause, null); assert.match(open.finding, /does not decide/);
+    assert.deepEqual(anchorSegment(line, '年少', cand(['thien_tuong', 'tu_vi'])), { clause: '天相同年少' });
 });
