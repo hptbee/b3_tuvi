@@ -7,11 +7,52 @@
 - Research counts are not product-completion percentages.
 - AI review is not human or expert verification.
 
-**Priority — unchanged.** The owner-adopted research-first priority (2026-10-17, see [ROADMAP_KNOWLEDGE_RESEARCH.md](ROADMAP_KNOWLEDGE_RESEARCH.md)) still holds. This roadmap **does not reprioritise**.
+**Priority — updated 2026-10-25 (owner decision OD-IR-01, "Interpretation-First Roadmap V3").** Tử Vi work is prioritised around source-grounded **interpretation quality**:
+1. natal calculation;
+2. individual star interpretation (mandatory);
+3. interactions and formations;
+4. palace synthesis;
+5. whole-chart synthesis;
+6. time;
+7. presentation.
+
+It is no longer prioritised around the number of records released. Sequencing, phase scope and acceptance criteria live in [TUVI_INTERPRETATION_ROADMAP_V3.md](TUVI_INTERPRETATION_ROADMAP_V3.md) (§0 below). Roles: **Claude** is the domain owner; **Codex** is the engineering owner.
+
+*History, kept as written:* "**Priority — unchanged.** The owner-adopted research-first priority (2026-10-17, see [ROADMAP_KNOWLEDGE_RESEARCH.md](ROADMAP_KNOWLEDGE_RESEARCH.md)) still holds. This roadmap **does not reprioritise**." ROADMAP_KNOWLEDGE_RESEARCH keeps research method.
 - The engineering backlog (§7), including the chart-only release track, is a ready list that starts only on an explicit owner request.
 - Starting chart-only deployment needs a recorded owner decision (**OD-CHART**). There is none yet.
 
+## 0. Interpretation-first phases (OD-IR-01): status
+
+The V3 phases are named **V3-P0 … V3-P7** to keep them apart from the historical phases P0–P5 in §10.
+
+| Phase | Status | Evidence |
+| --- | --- | --- |
+| V3-P0 Domain audit | **In review.** Audit, contract, Reference Chart 001 matrix and Codex handoff proposed; Codex items H-P0-1..3 not started. | [INTERPRETATION_DOMAIN_AUDIT_V3](../tuvi/INTERPRETATION_DOMAIN_AUDIT_V3.md), this roadmap's V3 PR |
+| V3-P1 Domain contract | Contract PROPOSED; engineering (H-P1-1..5) not started | [INTERPRETATION_DOMAIN_CONTRACT](../tuvi/INTERPRETATION_DOMAIN_CONTRACT.md) |
+| V3-P2 Individual star interpretation | Not started. Research records exist (167/168 cells); 3 of 14 stars encoded (internal, withheld). | [REFERENCE_CHART_001](../tuvi/REFERENCE_CHART_001.md) §4 |
+| V3-P3 Star interaction and formations | Not started. Formations are structural only. | Audit A-12, A-33, A-47 |
+| V3-P4 Palace synthesis | Not started; placeholder only | Audit A-15, A-42 |
+| V3-P5 Whole-chart synthesis | Not started; placeholder only | Audit A-15 |
+| V3-P6 Public UX / publication | Incremental. Live: the general record of `tu_vi` (#197) and context-first star reading (OD-UX-01, #198). | §3a |
+| V3-P7 Fortune and temporal | Not started; calculation only | Audit A-44 |
+
+Owner decisions D-1..D-8 needed by these phases are listed in [TUVI_INTERPRETATION_ROADMAP_V3 §5](TUVI_INTERPRETATION_ROADMAP_V3.md).
+
 ## 1. Verified baseline
+
+**Reconciled 2026-10-25:** `main` is at `4f43d6b`. Since the 2026-10-23 baseline below, these merged:
+- #185 Văn Xương revision proposal;
+- #186 chart UX redesign;
+- #187 Release governance V2;
+- #188 Contextual publication V1;
+- #189/#190 frontend provenance and contextual integration;
+- #191/#192 `b3-release-policy/3` and the AI reviewer registration;
+- #193/#194/#197 the first public star release (`tu_vi`, AI-verified after two recorded rejections);
+- #195/#196 test hardening;
+- #198 context-first star reading (OD-UX-01).
+
+The table below is the 2026-10-23 baseline, kept as written.
 
 | Item | Value |
 | --- | --- |
@@ -25,7 +66,8 @@
 | Document | Role | Precedence |
 | --- | --- | --- |
 | **This file** | Current Tử Vi status, capability matrix, open work, dependencies and release gates | Wins on **current status** |
-| [ROADMAP_KNOWLEDGE_RESEARCH.md](ROADMAP_KNOWLEDGE_RESEARCH.md) | Research-first priority (owner, 2026-10-17), research method and the detailed KR-01..08 research backlog | Wins on **research priority and method**. §8 here is a short view of open decisions that links to it, not a second backlog. |
+| [TUVI_INTERPRETATION_ROADMAP_V3.md](TUVI_INTERPRETATION_ROADMAP_V3.md) | Interpretation-first priority (OD-IR-01), phases P0–P7, responsibilities and acceptance criteria | Wins on **interpretation sequencing and phase acceptance** (2026-10-25) |
+| [ROADMAP_KNOWLEDGE_RESEARCH.md](ROADMAP_KNOWLEDGE_RESEARCH.md) | Research-first priority (owner, 2026-10-17), research method and the detailed KR-01..08 research backlog | Wins on **research method** (its priority statement of 2026-10-17 is superseded for sequencing by OD-IR-01). §8 here is a short view of open decisions that links to it, not a second backlog. |
 | [AUTODEV_MASTER_PLAN_V2.md](AUTODEV_MASTER_PLAN_V2.md) | Product vision, task contracts, historical sprint records | Task acceptance criteria. Status lines are historical snapshots. |
 | [ROADMAP_SPRINT_9_14.md](ROADMAP_SPRINT_9_14.md) | Sprint 9–14 plan and history | Scope definitions for S13/S14 |
 | [KNOWLEDGE_INTEGRATION_STATUS.md](../engineering/KNOWLEDGE_INTEGRATION_STATUS.md) | Projection measurements at a stated base | Measurements at its own base only |
@@ -49,6 +91,17 @@
 ## 3a. Verified implementation and release boundaries (2026-10-23)
 
 These labels describe merged code at the baseline above. They are not domain-completion percentages. Historical sprint reports keep their original branch context.
+
+**Reconciliation 2026-10-25 (corrects stale lines below; audit A-03).**
+- Release governance V2 was merged (#187) and then migrated to `b3-release-policy/3` (#191, OD-P2-01..04). The registered AI reviewers followed in #192.
+- Contextual V2 is merged (profile `b3-contextual-stars/v2`), and Contextual publication V1 is merged (#188): 0 of 161 contextual candidates released.
+- Star knowledge: **1 of 14 main stars released** (`tu_vi`, general record, #197); 0 of 12 supporting stars.
+- The release gates are those of [RELEASE_GOVERNANCE_V2](../tuvi/RELEASE_GOVERNANCE_V2.md) Revision 3. The human-gate wording in §5 and §11 is history.
+- Latest reports:
+  - the interpretation domain audit V3 ([INTERPRETATION_DOMAIN_AUDIT_V3](../tuvi/INTERPRETATION_DOMAIN_AUDIT_V3.md));
+  - the first content release (PR #197);
+  - P2 governance ([progress/2026-10-24_RELEASE_GOVERNANCE_V2.md](progress/2026-10-24_RELEASE_GOVERNANCE_V2.md)).
+
 **Latest sprint report:** [Release governance V2](progress/2026-10-24_RELEASE_GOVERNANCE_V2.md) (branch `claude/ai-review-governance`: policy `b3-release-policy/2`, under which publication is automatic and AI-verified (Claude Fable, digest-bound) with no mandatory human gate; rights and source authentication are separate statuses; every star is still withheld, because no AI profile or review is recorded and the owner's branch ruleset is a precondition) (superseded by OD-P2-01..03; see RELEASE_GOVERNANCE_V2 Revision 3). Previous: [Contextual Interpretation V2](progress/2026-10-24_CONTEXTUAL_INTERPRETATION_V2.md) (branch `claude/contextual-interpretation-v2`: owner policy OD-INTERP-01 in [INTERPRETATION_EDITORIAL_POLICY](../tuvi/INTERPRETATION_EDITORIAL_POLICY.md); V1 exclusions reclassified; 161 disabled entries over Tử Vi, Thiên Phủ and Thiên Đồng; everything WITHHELD, no public change). Previous: [Contextual Star Interpretation V1](progress/2026-10-24_CONTEXTUAL_STAR_V1.md) (PR #177, merged; branch `claude/contextual-star-v1`: internal contextual resolver over Semantic Engine V1, 88 disabled Tử Vi and Thiên Phủ candidates, school-aware Tứ Hóa leaf; everything WITHHELD, no public change). Previous: [Star Knowledge V2](progress/2026-10-23_STAR_KNOWLEDGE_V2.md) (PR #173: successor packet `star-library-v2`, per-star human release gates bound to content digests, `GET /api/stars`; every star withheld). Previous: [Calendar V4 + classical Đại hạn V1](progress/2026-10-23_CALENDAR_V4_DAIHAN.md) (PR #164: owner decisions OD-CAL-01..05; 1960–2199 range; default convention `b3-vietnamese-utc7/v1`; 4 decided changed spans before 1968 plus one flagged 2054 span; internal opt-in classical Đại hạn). Previous: [Calendar V3](progress/2026-10-22_CALENDAR_V3.md) (merged in #162), [Domain expansion & time V2](progress/2026-10-22_DOMAIN_TIME_V2.md) (merged in #159).
 
 
@@ -57,9 +110,9 @@ These labels describe merged code at the baseline above. They are not domain-com
 | Calendar V4 | IMPLEMENTED | `backend/src/calendar/b3Range.js`, `b3Calendar.js`, `backend/test/b3Calendar.test.mjs`; public input range 1960–2199, convention `b3-vietnamese-utc7/v1`. UTC+7 is a product convention, not a claim about historical civil time. Frontend boundary handling merged in #171. See [calendar conventions](../tuvi/ENGINE_CALENDAR_CONVENTIONS.md). |
 | Chart explorer and reading | IMPLEMENTED | `frontend/src/components/TuViChart.jsx`: explorer, focused and continuous reading views, Star Explorer and Star Meaning UI. These views do not authorize interpretation text. |
 | Internal interpretation and semantic evaluation | INTERNAL_ONLY | 14 source-bound claims; the semantic engine exists in `backend/src/knowledge/semantics/` and runs only on internal opt-in. Default/public behavior remains gated. The fixed-cohort coverage below is a dated measurement, not a new release approval. |
-| Star Knowledge Library V1 | INTERNAL_ONLY; NOT_RELEASED publicly | `backend/src/knowledge/stars/`, `backend/test/starLibrary.test.mjs`: 14 main-star records, all withheld. |
-| Public Star Knowledge API | IMPLEMENTED; content NOT_RELEASED | #173 mounts `GET /api/stars` and `GET /api/stars/:starId` in `backend/src/app.js`. All 14 known stars return withheld envelopes; human, rights and owner gates remain closed. #172 supplied the frontend transport contract. |
-| Contextual Interpretation V1 and V2 | INTERNAL_ONLY; NOT_RELEASED (V2 pending merge) | `backend/src/knowledge/semantics/contextual*.js`, profile `b3-contextual-stars/v2` (161 entries over Tử Vi, Thiên Phủ and Thiên Đồng, all disabled; V1 had 88), research packets `contextual-stars-v1` (frozen) and `contextual-stars-v2`, policy [INTERPRETATION_EDITORIAL_POLICY](../tuvi/INTERPRETATION_EDITORIAL_POLICY.md). Earlier V1 detail: research packet `contextual-stars-v1`. Not reachable from any route; every candidate WITHHELD; Vietnamese text is an AI draft with second review pending. [Report](progress/2026-10-24_CONTEXTUAL_STAR_V1.md). |
+| Star Knowledge Library V1 | *(2026-10-25: superseded by V2; `tu_vi` released, #197)* INTERNAL_ONLY; NOT_RELEASED publicly | `backend/src/knowledge/stars/`, `backend/test/starLibrary.test.mjs`: 14 main-star records, all withheld. |
+| Public Star Knowledge API | IMPLEMENTED; *(2026-10-25: 1 of 14 released, `tu_vi`; 0 of 12 supporting. The rest of this row is the 2026-10-23 state.)* content NOT_RELEASED | #173 mounts `GET /api/stars` and `GET /api/stars/:starId` in `backend/src/app.js`. All 14 known stars return withheld envelopes; human, rights and owner gates remain closed. #172 supplied the frontend transport contract. |
+| Contextual Interpretation V1 and V2 | INTERNAL_ONLY; NOT_RELEASED *(2026-10-25: V2 merged; publication path #188; 0 of 161 released)* | `backend/src/knowledge/semantics/contextual*.js`, profile `b3-contextual-stars/v2` (161 entries over Tử Vi, Thiên Phủ and Thiên Đồng, all disabled; V1 had 88), research packets `contextual-stars-v1` (frozen) and `contextual-stars-v2`, policy [INTERPRETATION_EDITORIAL_POLICY](../tuvi/INTERPRETATION_EDITORIAL_POLICY.md). Earlier V1 detail: research packet `contextual-stars-v1`. Not reachable from any route; every candidate WITHHELD; Vietnamese text is an AI draft with second review pending. [Report](progress/2026-10-24_CONTEXTUAL_STAR_V1.md). |
 | Classical Đại hạn V1 | INTERNAL_ONLY | `backend/src/time/classicalMajor.js`, internal opt-in profile `quanshu-classical-major-v1`; start age derives from an unverified AI read and needs human checking. No public fortune or prose. [Report](progress/2026-10-23_CALENDAR_V4_DAIHAN.md). |
 | Research/source approval | NOT_RELEASED | Source Review and rights gates remain independent of implementation. Research progress and pending work belong to the [research roadmap](ROADMAP_KNOWLEDGE_RESEARCH.md). |
 | AI narration | NOT_RELEASED | `backend/src/ai/narrator.js` returns `text: null`; implementation readiness does not authorize narration. |
@@ -83,6 +136,8 @@ Source: [INTERPRETATION_COVERAGE.md](../engineering/quality/INTERPRETATION_COVER
 **Limits.** This is internal note applicability: not public readings, not complete interpretations, not a completion percentage.
 
 ## 5. Source and release readiness
+
+*2026-10-25 note:* the items below describe the human-gate process that applied before `b3-release-policy/2`/`/3` (#187, #191). Publication is now AI-verified and digest-bound. Rights and source authentication stay UNRESOLVED and are disclosed, never claimed ([RELEASE_GOVERNANCE_V2](../tuvi/RELEASE_GOVERNANCE_V2.md)). Kept as history.
 
 - **Source Review:** 0 of 19 candidates eligible. c7 and c9 are NOT_MET for all 19. Batch 1 (tuhoa_nham, NC-01) is prepared (#106).
 - **Public grants:** none. Releasing anything requires the owner process (`owner_released`); tests never upgrade status.
@@ -178,6 +233,8 @@ flowchart TD
 
 ## 10. Phases and exit criteria
 
+*2026-10-25:* superseded for interpretation work by the V3 phases (§0, [TUVI_INTERPRETATION_ROADMAP_V3](TUVI_INTERPRETATION_ROADMAP_V3.md)). The chart-only track (P1 below, OD-CHART) is unaffected. The table is kept as history.
+
 | Phase | Scope | Exit criteria |
 | --- | --- | --- |
 | P0 Baseline | This roadmap | Every DONE item has a merged PR; every BLOCKED item names its blocker |
@@ -188,6 +245,8 @@ flowchart TD
 | P5 Fortune / AI | Public fortune; S13-01..08 | Classical formulas sourced, or named modern profiles approved; narrator grounded only in released claims |
 
 ## 11. Release gates — kept separate
+
+*2026-10-25:* the **Public interpretation** row describes the superseded human-gate process. The current gate is AI editorial verification plus regression under `b3-release-policy/3`. Rights clearance is not a gate: rights are disclosed as UNRESOLVED (OD-REL-03/04). Kept as history.
 
 | Gate | Requires | Does **not** require |
 | --- | --- | --- |

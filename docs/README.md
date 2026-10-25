@@ -13,12 +13,13 @@ Single navigation entry for human-readable documentation. Runtime knowledge JSON
 
 ## Planning and task tracking
 
-**Current status:** [TUVI_ACTIVE_ROADMAP.md](planning/TUVI_ACTIVE_ROADMAP.md) holds the verified Tử Vi status, open work and release gates. **Current priority (unchanged): Knowledge-First Research Strategy.** Build a deep, multi-source Tử Vi knowledge base before adding features. Research collection, source review, runtime approval and public-release permission remain separate; research planning does not invoke AutoDev.
+**Current status:** [TUVI_ACTIVE_ROADMAP.md](planning/TUVI_ACTIVE_ROADMAP.md) holds the verified Tử Vi status, open work and release gates. **Current priority (2026-10-25, OD-IR-01): interpretation-first.** Progress is measured by the quality of source-grounded interpretation of a chart (star, interaction, palace, whole chart, time), not by the number of records released ([TUVI_INTERPRETATION_ROADMAP_V3.md](planning/TUVI_INTERPRETATION_ROADMAP_V3.md)). The earlier Knowledge-First Research Strategy (2026-10-17) still governs research method. Research collection, source review, runtime approval and public-release permission remain separate; research planning does not invoke AutoDev.
 
 | Document | Role |
 | --- | --- |
 | [TUVI_ACTIVE_ROADMAP.md](planning/TUVI_ACTIVE_ROADMAP.md) | **Active Tử Vi roadmap**: verified status, capability matrix, open work, dependencies and separate release gates. Wins on current status. |
-| [ROADMAP_KNOWLEDGE_RESEARCH.md](planning/ROADMAP_KNOWLEDGE_RESEARCH.md) | Research-first priority (unchanged), research method, detailed research backlog (KR-01..08), source inventory strategy and quality metrics |
+| [TUVI_INTERPRETATION_ROADMAP_V3.md](planning/TUVI_INTERPRETATION_ROADMAP_V3.md) | **Interpretation-first priority** (OD-IR-01): phases P0–P7, Claude/Codex responsibilities, acceptance criteria, owner decisions D-1..D-8. Companions: [domain audit](tuvi/INTERPRETATION_DOMAIN_AUDIT_V3.md), [domain contract](tuvi/INTERPRETATION_DOMAIN_CONTRACT.md), [Reference Chart 001](tuvi/REFERENCE_CHART_001.md), [Codex handoff](engineering/INTERPRETATION_V3_CODEX_HANDOFF.md). Status stays in the active roadmap. |
+| [ROADMAP_KNOWLEDGE_RESEARCH.md](planning/ROADMAP_KNOWLEDGE_RESEARCH.md) | Research method (authoritative); research-first priority of 2026-10-17, now serving the V3 phases, detailed research backlog (KR-01..08), source inventory strategy and quality metrics |
 | [AUTODEV_MASTER_PLAN_V2.md](planning/AUTODEV_MASTER_PLAN_V2.md) | Preserved engineering task history/backlog, including T030–T038 and unresolved T034; future AutoDev only when requested |
 | [ROADMAP_SPRINT_9_14.md](planning/ROADMAP_SPRINT_9_14.md) | Previous conditional engineering sequence; deferred behind current research priorities |
 | [ROADMAP_NUMEROLOGY_A_TO_Z.md](planning/ROADMAP_NUMEROLOGY_A_TO_Z.md) | Thần Số Học roadmap |
