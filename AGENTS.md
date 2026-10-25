@@ -94,6 +94,12 @@ Any work that researches, encodes, rewrites or reviews Tử Vi interpretations f
   - When none is released, show a neutral unavailable message; never substitute general star knowledge.
   - General star knowledge stays an optional, collapsed "Kiến thức chung về sao" section.
 
+Interpretation work is sequenced by the [interpretation-first roadmap V3](docs/planning/TUVI_INTERPRETATION_ROADMAP_V3.md) (owner decision OD-IR-01; Claude domain owner, Codex engineering owner) and structured by the [interpretation domain contract](docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md):
+- Individual star interpretation is mandatory.
+- "Governs" is never "occupies".
+- Syntheses cite units and never net polarity or score numerically.
+- School disagreements stay visible until the owner decides.
+
 Release follows [Release governance V2](docs/tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`). Publication is automatic once a record passes AI editorial verification (registered AI reviewer: default Claude Opus, Fable on escalation; digest-bound) and regression validation. A delegated reviewer registration never names a human as its author. Never fabricate a human reviewer, approval or authorization record. Never claim that a source is authenticated or that rights are cleared.
 
 This is product policy; it does not change the portable `{B3_HOME}/rules/`.
