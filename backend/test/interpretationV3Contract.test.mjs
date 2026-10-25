@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import Ajv from 'ajv';
-import { SCHEMA_IDS, validateInterpretationUnit as unit, validateSynthesis as synth, validateNatalFact as fact, validateSourceIntegrity as integrity } from '../src/knowledge/interpretationV3/validate.js';
+import { SCHEMA_IDS, validateInterpretationUnit as unit, validateSynthesis as synth, validateNatalFact as fact, validateSourceIntegrity as integrity } from '../src/knowledge/semantics/interpretationV3/validate.js';
 import { placement, identity, node, locator, context, chartRef, synthesis, synthesisContext, FILE, SPAN_HASH } from './fixtures/interpretationV3Fixtures.mjs';
 
 const good = r => assert.deepEqual(r, { valid: true, errors: [] });
@@ -153,7 +153,7 @@ test('positive: deterministic ordered errors and frozen results; caller data sta
     const a = unit(u, c), b = unit(u, c); assert.deepEqual(a, b); assert.equal(JSON.stringify({ u, c }), before); assert.equal(Object.isFrozen(a.errors), true); assert.ok(a.errors.every(Object.isFrozen));
 });
 test('positive: published schemas compile independently and accept the handwritten structural fixtures', () => {
-    const ajv = new Ajv({ strict: true }); for (const name of ['common', 'interpretation-unit', 'synthesis', 'natal-fact']) ajv.addSchema(JSON.parse(readFileSync(new URL(`../src/knowledge/interpretationV3/schemas/${name}.v1.schema.json`, import.meta.url))));
+    const ajv = new Ajv({ strict: true }); for (const name of ['common', 'interpretation-unit', 'synthesis', 'natal-fact']) ajv.addSchema(JSON.parse(readFileSync(new URL(`../src/knowledge/semantics/interpretationV3/schemas/${name}.v1.schema.json`, import.meta.url))));
     assert.equal(ajv.validate(SCHEMA_IDS['interpretation-unit'], placement()), true); assert.equal(ajv.validate(SCHEMA_IDS.synthesis, synthesis()), true);
 });
 test('selected mutation sample: deleting each mandatory unit field and each node metadata field fails closed', () => {

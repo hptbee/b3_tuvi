@@ -6,12 +6,12 @@ Base: `ddd088d03ec8fc41db79381ec8ed670039d10f5b` (merged #199 and #200). Impleme
 
 Draft-07 JSON Schemas, version **`b3.interpretation-v3/1`**:
 
-- [InterpretationUnit](../../backend/src/knowledge/interpretationV3/schemas/interpretation-unit.v1.schema.json), `$id: urn:b3:interpretation-v3:interpretation-unit:1`: source-bound `STAR_IDENTITY`, `STAR_PLACEMENT`, `STAR_INTERACTION`, `FORMATION` only.
-- [Synthesis](../../backend/src/knowledge/interpretationV3/schemas/synthesis.v1.schema.json), `$id: urn:b3:interpretation-v3:synthesis:1`: `PALACE_SYNTHESIS`, `CHART_SYNTHESIS`, `TEMPORAL`.
-- [NatalFact](../../backend/src/knowledge/interpretationV3/schemas/natal-fact.v1.schema.json), `$id: urn:b3:interpretation-v3:natal-fact:1`: separate computed `NATAL_FACT` carrier with `chartRef` and `factStatus`. Its limited property vocabulary describes existing chart facts; no emitter or calculation is added.
-- [Common definitions](../../backend/src/knowledge/interpretationV3/schemas/common.v1.schema.json), `$id: urn:b3:interpretation-v3:common:1`: shared locators, statuses, anchors, source references and recursive nodes.
+- [InterpretationUnit](../../backend/src/knowledge/semantics/interpretationV3/schemas/interpretation-unit.v1.schema.json), `$id: urn:b3:interpretation-v3:interpretation-unit:1`: source-bound `STAR_IDENTITY`, `STAR_PLACEMENT`, `STAR_INTERACTION`, `FORMATION` only.
+- [Synthesis](../../backend/src/knowledge/semantics/interpretationV3/schemas/synthesis.v1.schema.json), `$id: urn:b3:interpretation-v3:synthesis:1`: `PALACE_SYNTHESIS`, `CHART_SYNTHESIS`, `TEMPORAL`.
+- [NatalFact](../../backend/src/knowledge/semantics/interpretationV3/schemas/natal-fact.v1.schema.json), `$id: urn:b3:interpretation-v3:natal-fact:1`: separate computed `NATAL_FACT` carrier with `chartRef` and `factStatus`. Its limited property vocabulary describes existing chart facts; no emitter or calculation is added.
+- [Common definitions](../../backend/src/knowledge/semantics/interpretationV3/schemas/common.v1.schema.json), `$id: urn:b3:interpretation-v3:common:1`: shared locators, statuses, anchors, source references and recursive nodes.
 
-Pure synchronous entry points in [validate.js](../../backend/src/knowledge/interpretationV3/validate.js):
+Pure synchronous entry points in [validate.js](../../backend/src/knowledge/semantics/interpretationV3/validate.js):
 
 ```js
 validateInterpretationUnit(unit, context = {})
@@ -98,6 +98,8 @@ Independent engineering review found and fixed four MEDIUM issues: V3-R001 (pros
 
 The old brightness regression pinned the entire engine file, so the requested H-P0-3 comment correction initially failed that guard. The test now pins the corrected whole file **and** verifies the original hash after replacing exactly the approved comment. The star-status hash and import-reachability checks remain intact; no executable-byte protection or coverage floor is weakened.
 
+The full hardening guard also requires modules reusing internal semantic helpers to live in the internal `knowledge/semantics` namespace. The new V3 module and schemas are placed there; no served module imports them and no hardening allowlist is extended.
+
 [P0 verification](quality/INTERPRETATION_V3_P0_VERIFICATION.md) keeps H-P0-1 **PARTIAL**: documented rule derivations match Reference 001, but full independent absolute/mirror source proof is absent. H-P0-2 and the H-P0-3 comment-only correction are complete within their documented evidence limits. Unsourced brightness display remains unchanged (D-6).
 
 [Migration readiness](INTERPRETATION_V3_MIGRATION_READINESS.md) inventories all five legacy cohorts without writing a migrated record. H-P1-3 waits for **R-P1-1 and R-P1-3**; H-P1-4 follows reviewed migration; H-P1-5 additionally waits for **R-P1-2**. New P2 predicates/content, brightness activation, dossiers and temporal formulas remain separate reviewed work. No unfinished Claude branch is imported.
@@ -108,11 +110,11 @@ The old brightness regression pinned the entire engine file, so the requested H-
 - `backend/package-lock.json`
 - `backend/scripts/runTests.mjs`
 - `backend/src/engine/tuviRules.mjs` (one comment)
-- `backend/src/knowledge/interpretationV3/validate.js`
-- `backend/src/knowledge/interpretationV3/schemas/common.v1.schema.json`
-- `backend/src/knowledge/interpretationV3/schemas/interpretation-unit.v1.schema.json`
-- `backend/src/knowledge/interpretationV3/schemas/synthesis.v1.schema.json`
-- `backend/src/knowledge/interpretationV3/schemas/natal-fact.v1.schema.json`
+- `backend/src/knowledge/semantics/interpretationV3/validate.js`
+- `backend/src/knowledge/semantics/interpretationV3/schemas/common.v1.schema.json`
+- `backend/src/knowledge/semantics/interpretationV3/schemas/interpretation-unit.v1.schema.json`
+- `backend/src/knowledge/semantics/interpretationV3/schemas/synthesis.v1.schema.json`
+- `backend/src/knowledge/semantics/interpretationV3/schemas/natal-fact.v1.schema.json`
 - `backend/test/brightnessProfiles.test.mjs`
 - `backend/test/fixtures/interpretationV3Fixtures.mjs`
 - `backend/test/interpretationV3Contract.test.mjs`

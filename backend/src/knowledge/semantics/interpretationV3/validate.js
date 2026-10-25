@@ -2,9 +2,9 @@
 import Ajv from 'ajv';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { getStarById } from '../../engine/starCatalog.js';
-import { validateInternalCondition, LIMITS } from '../conditional/contract.js';
-import { snapshotData } from '../semantics/plainSnapshot.js';
+import { getStarById } from '../../../engine/starCatalog.js';
+import { validateInternalCondition, LIMITS } from '../../conditional/contract.js';
+import { snapshotData } from '../plainSnapshot.js';
 
 export const SCHEMA_VERSION = 'b3.interpretation-v3/1';
 const names = ['common', 'interpretation-unit', 'synthesis', 'natal-fact'];
