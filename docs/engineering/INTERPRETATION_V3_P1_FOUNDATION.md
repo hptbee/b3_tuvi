@@ -57,6 +57,8 @@ Syntheses cite valid units in every section. Section kind agrees with supplied a
 
 **Text limit:** structural validation can prove citations exist and agree with their states; it cannot prove arbitrary optional synthesis `text` faithfully restates each cited sentence or preserves every condition/caution. Contract §8.2 delegates sentence-level fidelity to editorial review. P1 generates no prose, builds no dossier and serves no synthesis. VCD borrowing and any other future meaning still require a separately source-defined unit/predicate; citations do not invent that rule.
 
+Temporal non-context sections additionally require explicit `statement.timing: PERIOD_BOUND` on their cited units. Natal/UNSPECIFIED units may remain context only; a period anchor never promotes their meaning. PERIOD_BOUND is a structural prerequisite, not proof of temporal source fidelity or D-7 approval.
+
 ## Source integrity and resource bounds
 
 Structural validation accepts a well-formed locator but does not claim the file was inspected. `validateSourceIntegrity` separately verifies every binding and node-evidence locator against supplied local text. File paths are safe relative knowledge paths, ranges are real/in order, and each span is at most 256 lines. Every referenced file must be present; absent files produce `SOURCE_MATERIAL_UNAVAILABLE`, never a verified result.
@@ -82,7 +84,7 @@ Paths are JSON pointers. Error messages are explanatory; callers should branch o
 
 [Contract tests](../../backend/test/interpretationV3Contract.test.mjs) use hand-authored synthetic data and literal single-line hash expectations. The deletion mutation sample rejects eleven missing unit fields plus three missing node-metadata fields: **14 selected mutations**, not complete mutation coverage. Existing runtime/release expectations are not replaced with permanent withholding assertions. Test runner and fixture-index registration are included.
 
-The contract suite has **21 positive groups, 54 rejection groups and one selected-mutation group** (76 total); P0 adds seven tests. Together with the two registry guards and fifteen brightness regressions, the focused run passed **100/100**, Windows Node 22.23.2. Reproduce from `backend`:
+The contract suite has **22 positive groups, 55 rejection groups and one selected-mutation group** (78 total); P0 adds seven tests. Together with the two registry guards and fifteen brightness regressions, the focused target contains **102 tests**, Windows Node 22.23.2. Final executed results are recorded in the PR. Reproduce from `backend`:
 
 ```sh
 npm ci --ignore-scripts
@@ -92,7 +94,7 @@ npm run test:ci
 
 Root documentation checks are `npm run docs:links:test` and `npm run docs:links`. No browser E2E or frontend change is part of this schema/validator task.
 
-Independent engineering review found and fixed three MEDIUM issues: V3-R001 (prose dispute choice treated as an ID), V3-R002 (packet provenance traversal), V3-R003 (same-family corroboration laundered through unrelated counter-evidence). Review also tightened explicit calculation profiles and natal-fact coordinates. Regression tests cover each. Actual final test/coverage and hosted CI results are recorded in the PR. This document does not certify an unexecuted check.
+Independent engineering review found and fixed four MEDIUM issues: V3-R001 (prose dispute choice treated as an ID), V3-R002 (packet provenance traversal), V3-R003 (same-family corroboration laundered through unrelated counter-evidence), V3-R004 (natal evidence promoted into temporal reading sections). Review also tightened explicit calculation profiles and natal-fact coordinates. Regression tests cover each. Actual final test/coverage and hosted CI results are recorded in the PR. This document does not certify an unexecuted check.
 
 The old brightness regression pinned the entire engine file, so the requested H-P0-3 comment correction initially failed that guard. The test now pins the corrected whole file **and** verifies the original hash after replacing exactly the approved comment. The star-status hash and import-reachability checks remain intact; no executable-byte protection or coverage floor is weakened.
 

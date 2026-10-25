@@ -259,6 +259,7 @@ export function validateSynthesis(input, context = {}) {
         const at = `/sections/${i}/citedUnits/${j}`, u = units.get(id), result = results.get(id);
         if (!u || !result) { b.errors.push(error(at, 'INVALID_SYNTHESIS_REFERENCE', 'Every section needs a valid unit and explicit per-chart applicability.')); return; }
         if (u.scope === 'STAR_IDENTITY' && section.kind !== 'context') b.errors.push(error(at, 'INVALID_SYNTHESIS_REFERENCE', 'General identity knowledge is context, never a placement conclusion.'));
+        if (s.scope === 'TEMPORAL' && section.kind !== 'context' && u.statement.timing !== 'PERIOD_BOUND') b.errors.push(error(at, 'INVALID_SYNTHESIS_REFERENCE', 'Natal units cannot be relabeled as period readings; temporal evidence must explicitly be PERIOD_BOUND.'));
         const allowed = kinds[section.kind] ? positive.includes(result) && kinds[section.kind].includes(u.statement.valence)
             : section.kind === 'contested' ? result === 'CONTESTED' : section.kind === 'unresolved' ? ['UNRESOLVED', 'NOT_EVALUABLE'].includes(result)
                 : section.kind === 'not_applicable' ? ['DOES_NOT_APPLY', 'EXCLUDED'].includes(result) : positive.includes(result);
@@ -273,7 +274,8 @@ export function validateSynthesis(input, context = {}) {
     for (const [id, u] of units) {
         if (u.scope === 'STAR_IDENTITY' || (s.anchor.palace && u.anchors.palace?.functionPalaceId !== s.anchor.palace.functionPalaceId && !s.crossRefs.some(r => r.citedUnits.includes(id)))) continue;
         const result = results.get(id);
-        const kind = result === 'CONTESTED' ? 'contested' : ['UNRESOLVED', 'NOT_EVALUABLE'].includes(result) ? 'unresolved'
+        const kind = s.scope === 'TEMPORAL' && u.statement.timing !== 'PERIOD_BOUND' && positive.includes(result) ? 'context'
+            : result === 'CONTESTED' ? 'contested' : ['UNRESOLVED', 'NOT_EVALUABLE'].includes(result) ? 'unresolved'
             : positive.includes(result) ? ({ FAVOURABLE: 'favourable', UNFAVOURABLE: 'unfavourable', MIXED: 'mixed', NEUTRAL: 'context' }[u.statement.valence]) : null;
         if (!result || (kind && !s.sections.some(section => section.kind === kind && section.citedUnits.includes(id)))) b.errors.push(error('/sections', 'INVALID_SYNTHESIS_REFERENCE', 'Relevant adverse, favourable, contested and unresolved evidence may not be silently omitted.'));
     }

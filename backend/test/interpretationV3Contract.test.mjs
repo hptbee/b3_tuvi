@@ -198,6 +198,7 @@ test('positive: every supported legacy predicate retains its documented operand 
 });
 test('positive: temporal metadata requires a separate explicit period context and never calculates a period', () => {
     const s = synthesis(), c = synthesisContext(); s.scope = 'TEMPORAL'; s.anchor.period = { kind: 'luu_nien', contextRef: 'SYN.period' };
+    c.units[0].statement.timing = 'PERIOD_BOUND';
     c.temporalContexts.push({ kind: 'luu_nien', contextRef: 'SYN.period', schoolId: s.chartRef.schoolId }); good(synth(s, c));
 });
 test('rejection: unregistered alternatives, ambiguous registries and unknown supplied result identities', () => {
@@ -212,4 +213,12 @@ test('rejection: open disputes cannot assert a choice, and decided disputes cann
 test('rejection: total text and property-key budgets bound error construction', () => {
     bad(unit({ ...placement(), ['x'.repeat(257)]: true }, context()), 'INVALID_DATA');
     const c = context(); c.units = Array.from({ length: 100 }, () => ({ text: 'x'.repeat(24000) })); bad(unit(placement(), c), 'INVALID_REGISTRY');
+});
+test('rejection V3-R004: an explicit period anchor never promotes a natal reading into temporal evidence', () => {
+    const s = synthesis(), c = synthesisContext(); s.scope = 'TEMPORAL'; s.anchor.period = { kind: 'luu_nien', contextRef: 'SYN.period' };
+    c.temporalContexts.push({ kind: 'luu_nien', contextRef: 'SYN.period', schoolId: s.chartRef.schoolId }); bad(synth(s, c), 'INVALID_SYNTHESIS_REFERENCE');
+});
+test('positive V3-R004: natal units can remain labeled context in a temporal dossier', () => {
+    const s = synthesis(), c = synthesisContext(); s.scope = 'TEMPORAL'; s.anchor.period = { kind: 'luu_nien', contextRef: 'SYN.period' }; s.sections[0].kind = 'context';
+    c.temporalContexts.push({ kind: 'luu_nien', contextRef: 'SYN.period', schoolId: s.chartRef.schoolId }); good(synth(s, c));
 });
