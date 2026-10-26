@@ -1,0 +1,14 @@
+{
+  "sourceId": "T1",
+  "editionId": "tan-bien-retypeset-277-cover-1956",
+  "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "acquisition": "Reused exact PDF acquired for #217; no new network retrieval",
+  "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "extractor": "pypdf 6.10.0 PageObject.extract_text(); LF; page 269 truncated before section 5; strip trailing whitespace on each retained line",
+  "pages": [
+    268,
+    269
+  ],
+  "scope": "Digital working edition; cover date does not authenticate an original 1956 printing",
+  "verification": "PDF hash and extraction replayed during this task; default offline CI validates captured spans only"
+}

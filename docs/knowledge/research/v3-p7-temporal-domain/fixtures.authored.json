@@ -1,0 +1,415 @@
+{
+  "natal": [
+    {
+      "id": "REF001",
+      "pointer": "/0",
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+      "solar": "1993-03-10",
+      "hourIndex": 6,
+      "sex": "male"
+    },
+    {
+      "id": "F02-F03-PT",
+      "pointer": "/1",
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+      "solar": "1993-03-10",
+      "hourIndex": 1,
+      "sex": "male"
+    },
+    {
+      "id": "KV-FLANK",
+      "pointer": "/2",
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+      "solar": "1993-03-12",
+      "hourIndex": 11,
+      "sex": "male"
+    },
+    {
+      "id": "KV-OPPOSITE",
+      "pointer": "/3",
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+      "solar": "1994-02-11",
+      "hourIndex": 1,
+      "sex": "male"
+    },
+    {
+      "id": "CANH-PROFILE",
+      "pointer": "/4",
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+      "solar": "1990-02-01",
+      "hourIndex": 1,
+      "sex": "male"
+    },
+    {
+      "id": "KV-GONG-CONTRAST",
+      "pointer": "/5",
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+      "solar": "1991-02-18",
+      "hourIndex": 8,
+      "sex": "male"
+    },
+    {
+      "id": "NHAM-THAN",
+      "path": "docs/knowledge/research/v3-f01-independent-placement-audit/fixtures.authored.json",
+      "pointer": "/6",
+      "solar": "1992-02-06",
+      "hourIndex": 1,
+      "sex": "male"
+    },
+    {
+      "id": "FEMALE-HL",
+      "path": "docs/knowledge/research/v3-f01-independent-placement-audit/fixtures.authored.json",
+      "pointer": "/9",
+      "solar": "1991-02-18",
+      "hourIndex": 8,
+      "sex": "female"
+    },
+    {
+      "id": "NHAM-FEMALE",
+      "path": null,
+      "pointer": null,
+      "solar": "1992-02-06",
+      "hourIndex": 1,
+      "sex": "female",
+      "evidenceClass": "SOURCE_RULE_DERIVED_NEW_NONPERSONAL_SEX_CONTROL"
+    }
+  ],
+  "major": [
+    {
+      "fixtureId": "REF001",
+      "nominalAge": 3,
+      "classicalBranch": 8,
+      "modernBranch": 9,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "REF001",
+      "nominalAge": 12,
+      "classicalBranch": 8,
+      "modernBranch": 9,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "REF001",
+      "nominalAge": 13,
+      "classicalBranch": 7,
+      "modernBranch": 8,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "F02-F03-PT",
+      "nominalAge": 2,
+      "classicalBranch": 1,
+      "modernBranch": 2,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "F02-F03-PT",
+      "nominalAge": 12,
+      "classicalBranch": 0,
+      "modernBranch": 1,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "KV-FLANK",
+      "nominalAge": 5,
+      "classicalBranch": 3,
+      "modernBranch": 4,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "KV-FLANK",
+      "nominalAge": 15,
+      "classicalBranch": 2,
+      "modernBranch": 3,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "KV-OPPOSITE",
+      "nominalAge": 2,
+      "classicalBranch": 2,
+      "modernBranch": 1,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "KV-OPPOSITE",
+      "nominalAge": 12,
+      "classicalBranch": 3,
+      "modernBranch": 2,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "CANH-PROFILE",
+      "nominalAge": 6,
+      "classicalBranch": 2,
+      "modernBranch": 1,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "CANH-PROFILE",
+      "nominalAge": 16,
+      "classicalBranch": 3,
+      "modernBranch": 2,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "KV-GONG-CONTRAST",
+      "nominalAge": 4,
+      "classicalBranch": 5,
+      "modernBranch": 6,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "KV-GONG-CONTRAST",
+      "nominalAge": 14,
+      "classicalBranch": 4,
+      "modernBranch": 5,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "FEMALE-HL",
+      "nominalAge": 4,
+      "classicalBranch": 7,
+      "modernBranch": 6,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "FEMALE-HL",
+      "nominalAge": 14,
+      "classicalBranch": 8,
+      "modernBranch": 7,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "NHAM-THAN",
+      "nominalAge": 3,
+      "classicalBranch": 2,
+      "modernBranch": 1,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "NHAM-THAN",
+      "nominalAge": 13,
+      "classicalBranch": 3,
+      "modernBranch": 2,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "NHAM-FEMALE",
+      "nominalAge": 3,
+      "classicalBranch": 0,
+      "modernBranch": 1,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    },
+    {
+      "fixtureId": "NHAM-FEMALE",
+      "nominalAge": 13,
+      "classicalBranch": 11,
+      "modernBranch": 0,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "basis": "Manual branch count; classical W1/Q anchor plus inherited W1-implied age; modern T1/iztro Mệnh start"
+    }
+  ],
+  "minor": [
+    {
+      "fixtureId": "REF001",
+      "age": 1,
+      "branch": 7
+    },
+    {
+      "fixtureId": "REF001",
+      "age": 2,
+      "branch": 8
+    },
+    {
+      "fixtureId": "KV-OPPOSITE",
+      "age": 1,
+      "branch": 4
+    },
+    {
+      "fixtureId": "KV-OPPOSITE",
+      "age": 2,
+      "branch": 5
+    },
+    {
+      "fixtureId": "KV-GONG-CONTRAST",
+      "age": 1,
+      "branch": 1
+    },
+    {
+      "fixtureId": "KV-GONG-CONTRAST",
+      "age": 2,
+      "branch": 2
+    },
+    {
+      "fixtureId": "FEMALE-HL",
+      "age": 1,
+      "branch": 1
+    },
+    {
+      "fixtureId": "FEMALE-HL",
+      "age": 2,
+      "branch": 0
+    },
+    {
+      "fixtureId": "NHAM-THAN",
+      "age": 1,
+      "branch": 10
+    },
+    {
+      "fixtureId": "NHAM-THAN",
+      "age": 2,
+      "branch": 11
+    },
+    {
+      "fixtureId": "NHAM-FEMALE",
+      "age": 1,
+      "branch": 10
+    },
+    {
+      "fixtureId": "NHAM-FEMALE",
+      "age": 2,
+      "branch": 9
+    }
+  ],
+  "views": [
+    {
+      "id": "TET-BEFORE",
+      "fixtureId": "REF001",
+      "solar": "2024-02-09",
+      "lunarYear": 2023,
+      "nominalAge": 31,
+      "yearBranch": 3,
+      "minorBranch": 1,
+      "t01": false
+    },
+    {
+      "id": "TET-AT",
+      "fixtureId": "REF001",
+      "solar": "2024-02-10",
+      "lunarYear": 2024,
+      "nominalAge": 32,
+      "yearBranch": 4,
+      "minorBranch": 2,
+      "t01": false
+    },
+    {
+      "id": "T01-POSITIVE",
+      "fixtureId": "REF001",
+      "solar": "2029-07-01",
+      "lunarYear": 2029,
+      "nominalAge": 37,
+      "yearBranch": 9,
+      "minorBranch": 7,
+      "t01": true
+    },
+    {
+      "id": "T01-NEGATIVE",
+      "fixtureId": "REF001",
+      "solar": "2024-07-01",
+      "lunarYear": 2024,
+      "nominalAge": 32,
+      "yearBranch": 4,
+      "minorBranch": 2,
+      "t01": false
+    }
+  ],
+  "leap": {
+    "solar": "2023-03-22",
+    "lunar": {
+      "year": 2023,
+      "month": 2,
+      "day": 1,
+      "leap": true
+    },
+    "expected": "CLASSICAL_NATAL_CONVENTION_CONFLICT",
+    "coverage": "SOURCE_RULE_DERIVED_GATE_ONLY; no full natal positions asserted"
+  },
+  "missingAge": {
+    "fixtureId": "REF001",
+    "nominalAge": null,
+    "expected": "NOT_EVALUABLE"
+  },
+  "annualTableControls": [
+    {
+      "viewingStem": 5,
+      "loc": 6,
+      "kinh": 7,
+      "da": 5,
+      "basis": "Q-ANNUAL 己丑 example; T1 table agrees"
+    },
+    {
+      "viewingStem": 6,
+      "loc": 8,
+      "kinh": 9,
+      "da": 7,
+      "basis": "Q-REPEATS 庚 example; birth/view stem indistinguishable here"
+    },
+    {
+      "viewingStem": 1,
+      "loc": 3,
+      "kinh": 4,
+      "da": 2,
+      "basis": "T1 annual Ất Mùi worked example"
+    }
+  ],
+  "maControls": [
+    {
+      "yearBranch": 4,
+      "ma": 2
+    },
+    {
+      "yearBranch": 5,
+      "ma": 11
+    },
+    {
+      "yearBranch": 6,
+      "ma": 8
+    },
+    {
+      "yearBranch": 7,
+      "ma": 5
+    }
+  ],
+  "t05Controls": [
+    {
+      "fixtureId": "REF001",
+      "viewYearBranch": 4,
+      "selectedBranch": 2,
+      "functionId": "no_boc",
+      "result": "MATCH"
+    },
+    {
+      "fixtureId": "REF001",
+      "viewYearBranch": 4,
+      "selectedBranch": 3,
+      "functionId": "thien_di",
+      "result": "NO_MATCH"
+    }
+  ],
+  "limitations": [
+    "No full-chart golden, event validity or expert approval.",
+    "Unknown age/undefined profile and synthetic malformed operands are separate from real natal/view witnesses.",
+    "Original #218 Tết-boundary natal main-star cores remain BLOCKED; these viewing fixtures reuse independently derived regular-month natal cores.",
+    "School-dependent natal transformed carriers are differential controls only, not evidence for annual Tứ Hóa.",
+    "CROSS_IMPLEMENTATION inherited #217/#218 iztro2.6.3 differs from legacy temporal source pin2f00e2ab0c80; never treat the two as one version."
+  ]
+}

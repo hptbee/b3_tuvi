@@ -1,0 +1,202 @@
+[
+  {
+    "id": "classical_major",
+    "sourceRuleLocated": "DIRECT_ANCHOR_DIRECTION; IMPLIED_START_AGE",
+    "formulaDefined": "DEFINED_SCOPED",
+    "profileSelection": "UNSELECTED",
+    "requiredChartFacts": "MENH_CUC_YEAR_SEX_LEAP_PROVENANCE",
+    "independentWitnesses": "W1_CHARTS_SINGLE_INHERITED_AI_READ; REAL_INPUT_SOURCE_DERIVATION",
+    "interpretationLocated": "YES_T02_T03_T04_AND_LIMIT_CHAPTER",
+    "conditionTree": "T02_T03_T04_BLOCKED",
+    "runtimeStatus": "LOCAL_OPT_IN_IMPLEMENTED",
+    "ownerDependencies": [
+      "D-7",
+      "D-1_FOR_QUALITY"
+    ],
+    "publication": "WITHHELD"
+  },
+  {
+    "id": "t1_major_methods",
+    "sourceRuleLocated": "T1_TWO_METHODS",
+    "formulaDefined": "DEFINED_MENH; ADJACENT_FORWARD_NEEDS_Q_CITATION",
+    "profileSelection": "UNSELECTED",
+    "requiredChartFacts": "MENH_CUC_YEAR_SEX_NOMINAL_AGE",
+    "independentWitnesses": "P218_96_MENH_LABELS; P7_CONTRAST",
+    "interpretationLocated": "T1_NOT_EXPANDED_TO_NEW_MAJOR_IUS",
+    "conditionTree": "NOT_COMPLETE",
+    "runtimeStatus": "NO_DISTINCT_T1_RUNTIME; MODERN_MENH_EQUIVALENT_CALCULATION",
+    "ownerDependencies": [
+      "D-7"
+    ],
+    "publication": "WITHHELD"
+  },
+  {
+    "id": "iztro_major",
+    "sourceRuleLocated": "SOFTWARE_PIN",
+    "formulaDefined": "DEFINED",
+    "profileSelection": "EXPLICIT_LOCAL_OPT_IN_ONLY",
+    "requiredChartFacts": "MENH_CUC_YEAR_SEX_AGE",
+    "independentWitnesses": "SOURCE_DERIVED_CONTRAST; PRIOR_SOFTWARE_REPLAY",
+    "interpretationLocated": "NO_NEW_SOFTWARE_MEANING_ADOPTED",
+    "conditionTree": "NOT_APPLICABLE",
+    "runtimeStatus": "LOCAL_OPT_IN_IMPLEMENTED",
+    "ownerDependencies": [
+      "D-7_FOR_MEANING"
+    ],
+    "publication": "WITHHELD"
+  },
+  {
+    "id": "classical_minor",
+    "sourceRuleLocated": "DIRECT_TRIAD_DIRECTION; AGE1_EXAMPLES_IMPLIED",
+    "formulaDefined": "AGE1_RECONSTRUCTION_SCOPED; CHILD_HANDOVER_OPEN",
+    "profileSelection": "UNSELECTED",
+    "requiredChartFacts": "YEAR_BRANCH_SEX_NOMINAL_AGE",
+    "independentWitnesses": "FOUR_INHERITED_W1_CHARTS; P7_TRIAD_CONTROLS",
+    "interpretationLocated": "YES_LIMIT_CLAUSES",
+    "conditionTree": "T03_T04_BLOCKED",
+    "runtimeStatus": "NO_DEDICATED_CLASSICAL_MINOR_CAPABILITY",
+    "ownerDependencies": [
+      "D-7",
+      "CHILD_HANDOVER_SOURCE"
+    ],
+    "publication": "WITHHELD"
+  },
+  {
+    "id": "t1_iztro_minor",
+    "sourceRuleLocated": "T1_LABELS; SOFTWARE_AGE1",
+    "formulaDefined": "DEFINED_LABEL_PROJECTION",
+    "profileSelection": "T1_RESEARCH_UNSELECTED; IZTRO_EXPLICIT_LOCAL",
+    "requiredChartFacts": "YEAR_BRANCH_SEX_AGE",
+    "independentWitnesses": "ALL_FOUR_TRIADS_REAL_INPUTS; SEX_REVERSE",
+    "interpretationLocated": "T1_NOT_AUTOMATIC_CLASSICAL_MEANING",
+    "conditionTree": "NOT_COMPLETE",
+    "runtimeStatus": "MODERN_LOCAL_OPT_IN_IMPLEMENTED",
+    "ownerDependencies": [
+      "D-7_FOR_MEANING"
+    ],
+    "publication": "WITHHELD"
+  },
+  {
+    "id": "luu_thai_tue",
+    "sourceRuleLocated": "TWELVE_HEADINGS_AND_COUNTING_CONTEXT",
+    "formulaDefined": "DEFINED_BRANCH_POINTER",
+    "profileSelection": "QUANSHU_SCOPED_LOCAL",
+    "requiredChartFacts": "VALIDATED_VIEW_YEAR_AND_NATAL_LAYOUT",
+    "independentWitnesses": "TET_ORACLE_AND_POINTER_DIFFERENCE",
+    "interpretationLocated": "YES_T01",
+    "conditionTree": "COMPLETE_T01_ONLY",
+    "runtimeStatus": "LOCAL_OPT_IN_IMPLEMENTED; GENERIC_LUU_NIEN_REMAINS_BLOCKED",
+    "ownerDependencies": [
+      "D-7_FOR_MEANING"
+    ],
+    "publication": "WITHHELD"
+  },
+  {
+    "id": "luu_loc_kinh_da",
+    "sourceRuleLocated": "QUANSHU_TWO_EXAMPLES; T1_FULL_VIEW_STEM_TABLE",
+    "formulaDefined": "QUANSHU_INCOMPLETE; T1_DEFINED",
+    "profileSelection": "UNSELECTED",
+    "requiredChartFacts": "VIEW_STEM_AND_NATAL_LAYOUT",
+    "independentWitnesses": "T1_TABLE_AND_Q_TWO_EXAMPLE_CONTROLS",
+    "interpretationLocated": "T1_QUALIFIED; Q_REPEATS",
+    "conditionTree": "UNDEFINED_GI_SAT_AND_MEETING_RESCUE",
+    "runtimeStatus": "GENERIC_LUU_TINH_BLOCKED",
+    "ownerDependencies": [
+      "D-7"
+    ],
+    "publication": "WITHHELD"
+  },
+  {
+    "id": "tang_bach_dieu_quan",
+    "sourceRuleLocated": "QUANSHU_RULE; T1_TANG_BACH",
+    "formulaDefined": "QUANSHU_OFFSET_COUNT_OPEN; T1_TANG_PLUS2_BACH_PLUS8",
+    "profileSelection": "UNSELECTED",
+    "requiredChartFacts": "VIEW_BRANCH",
+    "independentWitnesses": "T1_MUI_DAU_MAO_SOURCE_EXAMPLE",
+    "interpretationLocated": "YES_QUALIFIED_T1",
+    "conditionTree": "GI_SAT_ROSTERS_AND_Q_COUNT_OPEN",
+    "runtimeStatus": "NOT_IMPLEMENTED_FOR_THIS_GROUP",
+    "ownerDependencies": [
+      "D-7"
+    ],
+    "publication": "WITHHELD"
+  },
+  {
+    "id": "annual_auxiliaries",
+    "sourceRuleLocated": "T1_KHOC_HU_MA; Q_THIEN_DUC_NGUYET_DUC",
+    "formulaDefined": "T1_DEFINED; Q_THIEN_DUC_NGUYET_DUC_CONVENTION_SCOPED",
+    "profileSelection": "UNSELECTED_MEANING",
+    "requiredChartFacts": "VIEW_BRANCH_NATAL_LAYOUT",
+    "independentWitnesses": "T1_MUI_KHOC_HOI_HU_SUU; MA_TRIADS",
+    "interpretationLocated": "T05_MA; OTHER_AUXILIARY_MEANINGS_NOT_COMPLETE",
+    "conditionTree": "COMPLETE_T05_ONLY",
+    "runtimeStatus": "THIEN_DUC_NGUYET_DUC_LOCAL_PLACEMENT; T1_MA_NOT_IMPLEMENTED",
+    "ownerDependencies": [
+      "D-7"
+    ],
+    "publication": "WITHHELD"
+  },
+  {
+    "id": "annual_transformations",
+    "sourceRuleLocated": "NO_CLASSICAL_OR_T1_YEAR_STEM_AUTHORITY_LOCATED",
+    "formulaDefined": "SOFTWARE_CAN_CALCULATE; NO_SOURCE_GENERALIZATION",
+    "profileSelection": "D3_D7_OPEN",
+    "requiredChartFacts": "VIEW_STEM_AND_SOURCE_CARRIERS",
+    "independentWitnesses": "NATAL_TABLE_VARIANTS_ONLY_NOT_ANNUAL_ORACLE",
+    "interpretationLocated": "SOURCE_BLOCKED",
+    "conditionTree": "SOURCE_BLOCKED",
+    "runtimeStatus": "GENERIC_TU_HOA_HAN_BLOCKED",
+    "ownerDependencies": [
+      "D-3",
+      "D-7"
+    ],
+    "publication": "WITHHELD"
+  },
+  {
+    "id": "decadal_transformations",
+    "sourceRuleLocated": "PINNED_IZTRO_ONLY",
+    "formulaDefined": "SOFTWARE_DEFINED",
+    "profileSelection": "EXPLICIT_LOCAL_SOFTWARE_PROFILE",
+    "requiredChartFacts": "NATAL_BIRTH_STEM_SELECTED_PHYSICAL_BRANCH_CARRIER_MEMBERSHIP",
+    "independentWitnesses": "PRIOR_CROSS_IMPLEMENTATION_NOT_CLASSICAL",
+    "interpretationLocated": "NO_NEW_INTERPRETATION_AUTHORITY",
+    "conditionTree": "SOURCE_BLOCKED",
+    "runtimeStatus": "LOCAL_STEM_AND_MUTAGEN_OPT_IN_IMPLEMENTED",
+    "ownerDependencies": [
+      "D-3",
+      "D-7_FOR_MEANING"
+    ],
+    "publication": "WITHHELD"
+  },
+  {
+    "id": "derived_age",
+    "sourceRuleLocated": "NOMINAL_FROM_EXAMPLES; TET_CALENDAR_CONVENTION",
+    "formulaDefined": "LUNAR_VIEW_YEAR_MINUS_NATAL_YEAR_PLUS1",
+    "profileSelection": "EXPLICIT_CONVENTION",
+    "requiredChartFacts": "TWO_VALIDATED_LUNAR_YEARS",
+    "independentWitnesses": "INDEPENDENT_ORACLE_TET_CONTROLS",
+    "interpretationLocated": "NO_MEANING_FROM_AGE_ALONE",
+    "conditionTree": "NOT_APPLICABLE",
+    "runtimeStatus": "LOCAL_OPT_IN_IMPLEMENTED",
+    "ownerDependencies": [
+      "D-7_FOR_MEANING"
+    ],
+    "publication": "WITHHELD"
+  },
+  {
+    "id": "monthly_child_limits",
+    "sourceRuleLocated": "SOURCE_LOCATED_WITH_VARIANTS",
+    "formulaDefined": "CHILD_HANDOVER_AND_MONTH_SEQUENCE_LEAP_OPEN",
+    "profileSelection": "UNSELECTED",
+    "requiredChartFacts": "SOURCE_SPECIFIC_ANCHOR_MONTH_HOUR",
+    "independentWitnesses": "NO_NEW_INDEPENDENT_FULL_MONTHLY_FIXTURE",
+    "interpretationLocated": "LOCATED_NOT_COHORTED",
+    "conditionTree": "INCOMPLETE",
+    "runtimeStatus": "NOT_PREPARED; EXISTING_RULING_PRESERVED",
+    "ownerDependencies": [
+      "D-7",
+      "SOURCE_GAPS"
+    ],
+    "publication": "WITHHELD"
+  }
+]

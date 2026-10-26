@@ -1,0 +1,194 @@
+[
+  {
+    "path": "backend/src/time/classicalMajor.js",
+    "lfSha256": "164d0eb6a52f58822b0449951ca17d68523df04cc0c62c63acb06f6b2312e115"
+  },
+  {
+    "path": "backend/src/time/derivedAge.js",
+    "lfSha256": "1e8dfc6033349ea6b4aa16d14a8bb14aa922a7d7020d2e7bb28bf80fb3a7abaf"
+  },
+  {
+    "path": "backend/src/time/modernMajor.js",
+    "lfSha256": "4ce025aec91a7c9de277ff29202bca2bbf2ac250e9a2d8c2bc02b7419a0ede7c"
+  },
+  {
+    "path": "backend/src/time/modernMinor.js",
+    "lfSha256": "b02aecf753c0df8ce8653d9def38f7a0fede3b2fd490811c210e65d032394d85"
+  },
+  {
+    "path": "backend/src/time/temporalStructure.js",
+    "lfSha256": "bb24485825326c248d0ffca3736bba5d0c54a7049651adb6f6804cdf9a75867e"
+  },
+  {
+    "path": "backend/src/time/thienDuc.js",
+    "lfSha256": "52f2f896a4af98bc8e751f46832e9edbcfb587cd5bf65de499ba0fa54310446c"
+  },
+  {
+    "path": "backend/src/time/timeContext.js",
+    "lfSha256": "b353ce323d874874fec9ad77474678d1fd4a2ff2b27b60587a06cf62a0835047"
+  },
+  {
+    "path": "backend/src/time/timeEngine.js",
+    "lfSha256": "7ca8e2e705c0d44f8d07c095043736fd1fedf8cb4ffc595ff9a9c65a137e0d3c"
+  },
+  {
+    "path": "backend/test/fixtures/b3Utc7References.mjs",
+    "lfSha256": "0050ad9e651c151244db4b79568e170da4acb1a2664f3053d91f88041d99b224"
+  },
+  {
+    "path": "backend/test/fixtures/de441Utc7Events.mjs",
+    "lfSha256": "f00e7b6f50c70b697e2909f09e29c13fadf7c79cc01617252a0fc79be9c86930"
+  },
+  {
+    "path": "backend/test/fixtures/publishedNewMoons.mjs",
+    "lfSha256": "fb35a2be3ab740906c13d1b4278ff6cbdc4d09022a3c16bba4ccaa936a347ed1"
+  },
+  {
+    "path": "docs/engineering/TEMPORAL_SOURCE_VALIDATION_V2.md",
+    "lfSha256": "4b9117ab5e86864658ee0aaf76cb7d7f1693e1bf3cc68eb69a9a89adeb5a0d55"
+  },
+  {
+    "path": "docs/engineering/TEMPORAL_STRUCTURE_V1.md",
+    "lfSha256": "7bf5cdccbdb44dee6c2ba4a365bdb52b7f1b3f001912e14c8e6e7270ccc7657a"
+  },
+  {
+    "path": "docs/engineering/TIME_ANALYSIS_STATUS.md",
+    "lfSha256": "1fb2beaaf1253bb8cb499c792dc4947ef316c592ac8d7e46e1573540ef3307b2"
+  },
+  {
+    "path": "docs/engineering/TIME_CONTEXT_V2.md",
+    "lfSha256": "61774911620eb6ca0327c353761cf85eef45de27c5a5feaa0eb20f47b6aa754a"
+  },
+  {
+    "path": "docs/engineering/time/CLASSICAL_DAI_HAN_V1.md",
+    "lfSha256": "b0dff53a82b3df8783281366734f17cbe43d5e1c2f992db5e01e008badde9d3d"
+  },
+  {
+    "path": "docs/engineering/time/classical-dai-han-spec.json",
+    "lfSha256": "444cf417fd5f4da644018b3e51da02c00322c30b2cc2656509d131b235c01062"
+  },
+  {
+    "path": "docs/knowledge/research/fortune/modern-decadal-mutagen/decision.json",
+    "lfSha256": "7bd579dfaf54bd4facce27d41f737a06cdfa6ba666f743b5028a65d6b76403bd"
+  },
+  {
+    "path": "docs/knowledge/research/fortune/modern-decadal-stem/decision.json",
+    "lfSha256": "12090304924096be326c0c40881b911af0c4330f46680e4f6ca597cccf12a672"
+  },
+  {
+    "path": "docs/knowledge/research/fortune/modern-decadal/decision.json",
+    "lfSha256": "b7e73d897aea97374cf6c630ec23ac65e67674455bf50fbd6b18e9b0053363fb"
+  },
+  {
+    "path": "docs/knowledge/research/fortune/modern-decadal/source-span.txt",
+    "lfSha256": "d5342272cab276bc6d17d1be3e837873a67410d4f961cd22bfc1975a843cc817"
+  },
+  {
+    "path": "docs/knowledge/research/fortune/modern-minor/decision.json",
+    "lfSha256": "d562dd3eaee04c2ea09c3da163ece60d778b057fd5239e09e962590b816302fb"
+  },
+  {
+    "path": "docs/knowledge/research/fortune/modern-minor/fixtures.json",
+    "lfSha256": "053fbdd20d76ce2e31da097dcfb991c969f333f8e19104c88374899f31883215"
+  },
+  {
+    "path": "docs/knowledge/research/fortune/ziwei-quanshu-juan2-annual-stars.txt",
+    "lfSha256": "402e471c4329b5119831c84ccf40e8e6694d07d607d148d85c338a348991d24c"
+  },
+  {
+    "path": "docs/knowledge/research/fortune/ziwei-quanshu-juan2-limits.txt",
+    "lfSha256": "647e465f7e6776823cc0c838b8c7660332cdec0a74b734868e70e36f20409385"
+  },
+  {
+    "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+    "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+  },
+  {
+    "path": "docs/knowledge/research/knowledge-wave-2/TEMPORAL_INTERPRETATION_RESEARCH.md",
+    "lfSha256": "3e4e0cc3655939b12e2d801926727ff04552c0599a7c3a6a5cc0c397c585f95b"
+  },
+  {
+    "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+    "lfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6"
+  },
+  {
+    "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+    "lfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198"
+  },
+  {
+    "path": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "lfSha256": "e2732d56241176e51bafcfb7bdedb422c1ccb7178d3fe91a6ae142eb6169e225"
+  },
+  {
+    "path": "docs/knowledge/research/knowledge-wave-3/temporal/NATAL_TEMPORAL_INTERACTION.md",
+    "lfSha256": "f1f408b0365ce7823804cc75e9ea19c5d226ccab74531ce8288c388880cbc1e9"
+  },
+  {
+    "path": "docs/knowledge/research/knowledge-wave-3/temporal/TEMPORAL_MATRIX.json",
+    "lfSha256": "dbe99e81e1e0fdd80d3dec71ca539ca6b89624b368bc8635c82e4df5906f81ad"
+  },
+  {
+    "path": "docs/knowledge/research/knowledge-wave-3/temporal/TEMPORAL_PROFILES.md",
+    "lfSha256": "62595d7b339f832b01452b8bda4acf0df2a12c841282dcbf7e6eae24d99fd7af"
+  },
+  {
+    "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+    "lfSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3"
+  },
+  {
+    "path": "docs/knowledge/research/v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md",
+    "lfSha256": "284d26fc958100e3b52d17e3ece3a54aa2fc466e71811d28f62a7235780106c3"
+  },
+  {
+    "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+    "lfSha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/t1-calculation-spans.txt",
+    "lfSha256": "c44b78eebe208ed7d3d97df429d7a638ef3eb7ea19ce8a06f66bafe5c15526e9"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-independent-placement-audit/fixtures.authored.json",
+    "lfSha256": "aca04d170ad82a8dff64767c4df4ff4dfb40910306eb127e38b8f5371e16e1aa"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-independent-placement-audit/sources.authored.json",
+    "lfSha256": "cd1a2d7474f2c5d679ffa914ae8f7c3fd31a5b3f993a42de4485e68c75c2bba6"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+    "lfSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+    "lfSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-ref001-interactions/research-index.json",
+    "lfSha256": "2fbabc570357359e599b0852006d432e283d04bc5d4912fc46144a05366e6cd6"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-source-fixture-verification/derive.mjs",
+    "lfSha256": "356a16a9c6138b24e1f50fb4da9247c75ea3e87f9e2406425cb7f0150595bece"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+    "lfSha256": "5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+    "lfSha256": "70e3c606c3e6807d17653b228129c7f8830eb646a2af25b7dfa2e5997801cfa7"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+    "lfSha256": "01e87cf81062066ff2c029088686c91e280f4f33a49aa343d4e3454bf4d05be1"
+  },
+  {
+    "path": "docs/planning/TUVI_INTERPRETATION_ROADMAP_V3.md",
+    "lfSha256": "dc7d0a5fc8242f1e13b9e83ba78839385db771a8257f5789ad18ec45bf1dbcd8"
+  },
+  {
+    "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+    "lfSha256": "c8540e79e0c6cdb46bad742505e974bf50bcadcb43b54de2960215daf1c2d3c1"
+  }
+]

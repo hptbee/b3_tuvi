@@ -1,0 +1,487 @@
+[
+  {
+    "id": "P7-T01",
+    "scope": "TEMPORAL_RESEARCH_CANDIDATE",
+    "title": "Thái Tuế at natal Mệnh: emphasis, no invented event",
+    "sourceRefs": [
+      "Q-TAISUI",
+      "W1-TAISUI"
+    ],
+    "quote": "太歲在命宮行者禍福尤緊",
+    "vietnameseGloss": "Theo Toàn Thư, khi Thái Tuế đi đến cung Mệnh gốc, cát/hung được xem là đặc biệt hệ trọng. Câu này không tự xác định cát hay hung và không khẳng định một biến cố.",
+    "natalIdentity": "committedChartId + revision + calculationConventionDigest; no birth input in identity",
+    "temporalLayer": "luu_thai_tue",
+    "profiles": [
+      "P7-C-TAISUI"
+    ],
+    "anchors": {
+      "natal": "stable physical branch with function mapping; immutable natal star instances",
+      "period": "profile-bound physical branch; separate from natal role",
+      "yearAgeBoundary": "explicit lunar-year nominal age and B3 UTC7/Tet convention; uncertainty closes affected operands"
+    },
+    "operands": [
+      "natal.menh.branch",
+      "period.luu_thai_tue.branch"
+    ],
+    "condition": {
+      "op": "same_branch",
+      "evidence": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "origin": "SOURCE_STATED",
+      "left": "period.luu_thai_tue.branch",
+      "right": "natal.menh.branch"
+    },
+    "exclusion": {
+      "op": "none_stated",
+      "evidence": [
+        "Q-TAISUI"
+      ],
+      "origin": "SOURCE_STATED"
+    },
+    "polarity": "MIXED_EMPHASIS",
+    "readiness": {
+      "source": "SOURCE_CANDIDATE",
+      "predicate": "PREDICATE_READY",
+      "profile": "PROFILE_DEPENDENT",
+      "owner": "OWNER_DECISION_BLOCKED",
+      "publication": "WITHHELD",
+      "runtime": "NOT_IMPLEMENTED"
+    },
+    "blockers": [],
+    "ownerDependencies": [
+      "D-7"
+    ],
+    "alternatives": [
+      "The following 癸生人 example qualifies 吉/兇 response; it does not grammatically restrict the preceding general 太歲在命宮 clause. Keep this attachment interpretation visible.",
+      "三方對照 is a separate instruction to inspect stars, not a roster or verdict; do not output favourable/adverse from equality alone."
+    ],
+    "relations": [
+      "TI-28",
+      "NT-11",
+      "TC-18",
+      "TC-19"
+    ],
+    "witnessRequirements": {
+      "positive": "independently derived natal facts + independently derived period branch matching all defined leaves",
+      "negative": "reachable unchanged natal input with different selected period; no synthetic moves represented as real",
+      "unresolved": "missing required age/anchor/profile/fact; undefined semantics remain UNRESOLVED"
+    },
+    "executionAuthorization": "NONE"
+  },
+  {
+    "id": "P7-T02",
+    "scope": "TEMPORAL_RESEARCH_CANDIDATE",
+    "title": "Major-period palace quality: retain favourable, mixed and adverse branches",
+    "sourceRefs": [
+      "Q-DECADE"
+    ],
+    "quote": "如宮分星纏全吉廟旺得地，無擎羊陀羅火鈴空劫者，主十年安靜，人財全美。",
+    "vietnameseGloss": "Theo Toàn Thư, nếu các sao tại cung đại hạn đều cát, miếu/vượng/đắc địa, không có Kình, Đà, Hỏa, Linh, Không, Kiếp thì sách luận mười năm yên ổn, người và tài đều tốt. Có các sát tinh hay Kỵ làm bạn thì thành bại không nhất quán; nhánh hãm địa còn cần ác sát lưu niên và hung sát tiểu hạn. Không suy ra kết luận chung khi các toán hạng chưa rõ.",
+    "natalIdentity": "committedChartId + revision + calculationConventionDigest; no birth input in identity",
+    "temporalLayer": "dai_han",
+    "profiles": [
+      "P7-C-CLASSICAL"
+    ],
+    "anchors": {
+      "natal": "stable physical branch with function mapping; immutable natal star instances",
+      "period": "profile-bound physical branch; separate from natal role",
+      "yearAgeBoundary": "explicit lunar-year nominal age and B3 UTC7/Tet convention; uncertainty closes affected operands"
+    },
+    "operands": [
+      "natal.stars_at_period",
+      "natal.gradeProfile",
+      "period.dai_han.branch",
+      "period.tieu_han.branch",
+      "annual.source_stars"
+    ],
+    "condition": {
+      "op": "all",
+      "evidence": [
+        "Q-DECADE"
+      ],
+      "origin": "SOURCE_STATED",
+      "items": [
+        {
+          "op": "unresolved",
+          "evidence": [
+            "Q-DECADE"
+          ],
+          "origin": "RESEARCH_UNRESOLVED",
+          "operand": "ALL_GI_STARS_ROSTER_AND_QUANTIFIER"
+        },
+        {
+          "op": "unresolved",
+          "evidence": [
+            "Q-DECADE"
+          ],
+          "origin": "RESEARCH_UNRESOLVED",
+          "operand": "MIAO_WANG_DE_DI_PROFILE"
+        },
+        {
+          "op": "absent_set",
+          "evidence": [
+            "Q-DECADE"
+          ],
+          "origin": "SOURCE_STATED",
+          "anchor": "period.dai_han.branch",
+          "stars": [
+            "kinh_duong",
+            "da_la",
+            "hoa_tinh",
+            "linh_tinh",
+            "SOURCE_KHONG_UNRESOLVED",
+            "dia_kiep"
+          ]
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "any",
+      "evidence": [
+        "Q-DECADE"
+      ],
+      "origin": "SOURCE_STATED",
+      "items": [
+        {
+          "op": "unresolved",
+          "evidence": [
+            "Q-DECADE"
+          ],
+          "origin": "RESEARCH_UNRESOLVED",
+          "operand": "KHONG_IDENTITY"
+        },
+        {
+          "op": "unresolved",
+          "evidence": [
+            "Q-DECADE"
+          ],
+          "origin": "RESEARCH_UNRESOLVED",
+          "operand": "SOURCE_TAIL_BRANCH_ATTACHMENT_AND_ACTIVE_ADVERSE_BRANCH"
+        }
+      ]
+    },
+    "polarity": "FAVOURABLE_WITH_MIXED_AND_ADVERSE_CONTEXT",
+    "readiness": {
+      "source": "SOURCE_CANDIDATE",
+      "predicate": "BLOCKED",
+      "profile": "PROFILE_DEPENDENT",
+      "owner": "OWNER_DECISION_BLOCKED",
+      "publication": "WITHHELD",
+      "runtime": "NOT_IMPLEMENTED"
+    },
+    "blockers": [
+      "GI_ROSTER",
+      "D-1_BRIGHTNESS",
+      "KHONG_IDENTITY",
+      "ANNUAL_EVIL_STAR_ROSTER",
+      "MINOR_EVIL_STAR_ROSTER",
+      "TAIL_ATTACHMENT"
+    ],
+    "ownerDependencies": [
+      "D-7",
+      "D-1"
+    ],
+    "alternatives": [
+      "Full span Q-DECADE L127 preserves 成敗不一; L128 官災死亡立見 is preserved as historical adverse text, never a certain prediction.",
+      "D-1 is required for grade interpretation; profile does not define 吉 or 凶 by engine category."
+    ],
+    "relations": [
+      "TI-01",
+      "TI-02",
+      "NT-01",
+      "NT-02"
+    ],
+    "witnessRequirements": {
+      "positive": "independently derived natal facts + independently derived period branch matching all defined leaves",
+      "negative": "reachable unchanged natal input with different selected period; no synthetic moves represented as real",
+      "unresolved": "missing required age/anchor/profile/fact; undefined semantics remain UNRESOLVED"
+    },
+    "executionAuthorization": "NONE"
+  },
+  {
+    "id": "P7-T03",
+    "scope": "TEMPORAL_RESEARCH_CANDIDATE",
+    "title": "North/South Dipper upper/lower-half timing qualifier",
+    "sourceRefs": [
+      "Q-HALVES",
+      "W1-HALVES"
+    ],
+    "quote": "北鬥諸星吉兇，大限斷上五年應，小限斷上半年應。南鬥諸星吉兇，大限斷下五年應，小限斷下半年應。",
+    "vietnameseGloss": "Theo Toàn Thư, cát/hung của các sao Bắc Đẩu được ứng vào năm năm đầu của đại hạn và nửa đầu năm của tiểu hạn; Nam Đẩu vào năm năm sau và nửa sau năm. Đây là quy tắc thời đoạn của một luận đã có nguồn, không phải một phán đoán cát/hung mới.",
+    "natalIdentity": "committedChartId + revision + calculationConventionDigest; no birth input in identity",
+    "temporalLayer": "dai_han_or_tieu_han",
+    "profiles": [
+      "P7-C-CLASSICAL",
+      "P7-C-MINOR-CLASSICAL"
+    ],
+    "anchors": {
+      "natal": "stable physical branch with function mapping; immutable natal star instances",
+      "period": "profile-bound physical branch; separate from natal role",
+      "yearAgeBoundary": "explicit lunar-year nominal age and B3 UTC7/Tet convention; uncertainty closes affected operands"
+    },
+    "operands": [
+      "natal.source_dipper_class",
+      "period.startAge",
+      "period.endAge",
+      "period.yearHalfBoundary",
+      "citedTemporalUnit"
+    ],
+    "condition": {
+      "op": "all",
+      "evidence": [
+        "Q-HALVES",
+        "W1-HALVES"
+      ],
+      "origin": "SOURCE_STATED",
+      "items": [
+        {
+          "op": "unresolved",
+          "evidence": [
+            "Q-HALVES"
+          ],
+          "origin": "RESEARCH_UNRESOLVED",
+          "operand": "NORTH_SOUTH_MEMBERSHIP_BY_SOURCE"
+        },
+        {
+          "op": "unresolved",
+          "evidence": [
+            "Q-HALVES"
+          ],
+          "origin": "RESEARCH_UNRESOLVED",
+          "operand": "SOURCE_ELIGIBLE_PERIOD_UNIT_TO_QUALIFY"
+        },
+        {
+          "op": "unresolved",
+          "evidence": [
+            "Q-HALVES"
+          ],
+          "origin": "RESEARCH_UNRESOLVED",
+          "operand": "HALF_YEAR_BOUNDARY_NOT_DEFINED"
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "none_stated",
+      "evidence": [
+        "Q-HALVES"
+      ],
+      "origin": "SOURCE_STATED"
+    },
+    "polarity": "INHERITS_CITED_UNIT_NO_NEW_VALENCE",
+    "readiness": {
+      "source": "SOURCE_CANDIDATE",
+      "predicate": "BLOCKED",
+      "profile": "PROFILE_DEPENDENT",
+      "owner": "OWNER_DECISION_BLOCKED",
+      "publication": "WITHHELD",
+      "runtime": "NOT_IMPLEMENTED"
+    },
+    "blockers": [
+      "MEMBERSHIP_DISAGREEMENT",
+      "HALF_YEAR_BOUNDARY",
+      "NO_BASE_UNIT_AUTHORIZATION"
+    ],
+    "ownerDependencies": [
+      "D-7"
+    ],
+    "alternatives": [
+      "For major periods proposed first-half offsets0–4 and second5–9 are arithmetic on a selected age range; minor first/second half cannot silently mean Gregorian/lunar months1–6.",
+      "Q-HALVES also says 陽男陰女南鬥為福 / 陰男陽女北鬥為福. Preserve as separate source qualifier; no netting and no membership guessed from T1."
+    ],
+    "relations": [
+      "TI-23",
+      "NT-13"
+    ],
+    "witnessRequirements": {
+      "positive": "independently derived natal facts + independently derived period branch matching all defined leaves",
+      "negative": "reachable unchanged natal input with different selected period; no synthetic moves represented as real",
+      "unresolved": "missing required age/anchor/profile/fact; undefined semantics remain UNRESOLVED"
+    },
+    "executionAuthorization": "NONE"
+  },
+  {
+    "id": "P7-T04-HUA",
+    "scope": "TEMPORAL_RESEARCH_CANDIDATE",
+    "title": "Natal Hóa Kỵ encountered by a limit, not annual Hóa Kỵ",
+    "sourceRefs": [
+      "Q-HUAJI"
+    ],
+    "quote": "小限逢之一年不足，大限十年悔吝。",
+    "vietnameseGloss": "Theo bản chép Toàn Thư, tiểu hạn gặp Hóa Kỵ thì một năm bất túc; đại hạn gặp thì mười năm hối lận. Chủ thể là Hóa Kỵ gốc, không phải Hóa Kỵ tính từ can lưu niên. Những câu lân cận nêu phối hợp sát tinh và phân biệt nhóm người, nên không được cắt thành dự báo chắc chắn cho cá nhân.",
+    "natalIdentity": "committedChartId + revision + calculationConventionDigest; no birth input in identity",
+    "temporalLayer": "dai_han_or_tieu_han",
+    "profiles": [
+      "P7-C-CLASSICAL",
+      "P7-C-MINOR-CLASSICAL"
+    ],
+    "anchors": {
+      "natal": "stable physical branch with function mapping; immutable natal star instances",
+      "period": "profile-bound physical branch; separate from natal role",
+      "yearAgeBoundary": "explicit lunar-year nominal age and B3 UTC7/Tet convention; uncertainty closes affected operands"
+    },
+    "operands": [
+      "natal.hua_ji.sourceCarrier",
+      "natal.menh_or_than.scope",
+      "period.branch",
+      "source.contactZone"
+    ],
+    "condition": {
+      "op": "all",
+      "evidence": [
+        "Q-HUAJI"
+      ],
+      "origin": "SOURCE_STATED",
+      "items": [
+        {
+          "op": "unresolved",
+          "evidence": [
+            "Q-HUAJI"
+          ],
+          "origin": "RESEARCH_UNRESOLVED",
+          "operand": "NATAL_HUAJI_CARRIER_D3"
+        },
+        {
+          "op": "unresolved",
+          "evidence": [
+            "Q-HUAJI"
+          ],
+          "origin": "RESEARCH_UNRESOLVED",
+          "operand": "FENG_CONTACT_ZONE_AND_NATAL_BODY_MENH_SCOPE"
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "unresolved",
+      "evidence": [
+        "Q-HUAJI"
+      ],
+      "origin": "RESEARCH_UNRESOLVED",
+      "operand": "NEIGHBOURING_CLAUSE_SCOPE_AND_RESCUE_VARIANT"
+    },
+    "polarity": "ADVERSE",
+    "readiness": {
+      "source": "SOURCE_CANDIDATE",
+      "predicate": "BLOCKED",
+      "profile": "PROFILE_DEPENDENT",
+      "owner": "OWNER_DECISION_BLOCKED",
+      "publication": "WITHHELD",
+      "runtime": "NOT_IMPLEMENTED"
+    },
+    "blockers": [
+      "D-3_CARRIER",
+      "FENG_ZONE",
+      "BODY_MENH_ATTACHMENT",
+      "NEIGHBOURING_CONDITION_SCOPE"
+    ],
+    "ownerDependencies": [
+      "D-7",
+      "D-3"
+    ],
+    "alternatives": [
+      "Keep natal 化忌 distinct from annual/decadal generated links; 生年干 tables cannot establish flowing-year authority.",
+      "Q-HUAJI adverse neighbours do not automatically rescue; other Qing 入限 text has rescue wording recorded in TI-21, which needs separate authenticated span before formal attachment."
+    ],
+    "relations": [
+      "TI-21",
+      "NT-14",
+      "TC-45",
+      "U-01",
+      "U-02"
+    ],
+    "witnessRequirements": {
+      "positive": "independently derived natal facts + independently derived period branch matching all defined leaves",
+      "negative": "reachable unchanged natal input with different selected period; no synthetic moves represented as real",
+      "unresolved": "missing required age/anchor/profile/fact; undefined semantics remain UNRESOLVED"
+    },
+    "executionAuthorization": "NONE"
+  },
+  {
+    "id": "P7-T05",
+    "scope": "TEMPORAL_RESEARCH_CANDIDATE",
+    "title": "T1 annual Thiên Mã: movement associated with occupied natal function",
+    "sourceRefs": [
+      "T1-ANNUAL"
+    ],
+    "quote": "Lưu Thiên Mã tại cung nào, tất trong tiểu hạn có sự di chuyển hay thay đổi có liên quan đến cung đó.",
+    "vietnameseGloss": "Theo Tân Biên §4.4, Lưu Thiên Mã ở cung nào thì sách gắn sự di chuyển hoặc thay đổi trong năm với lĩnh vực của cung đó. Đây là luận riêng của nguồn; không tự suy ra tốt/xấu, thành công hay biến cố cụ thể.",
+    "natalIdentity": "committedChartId + revision + calculationConventionDigest; no birth input in identity",
+    "temporalLayer": "annual_stars",
+    "profiles": [
+      "P7-C-T1-ANNUAL"
+    ],
+    "anchors": {
+      "natal": "stable physical branch with function mapping; immutable natal star instances",
+      "period": "profile-bound physical branch; separate from natal role",
+      "yearAgeBoundary": "explicit lunar-year nominal age and B3 UTC7/Tet convention; uncertainty closes affected operands"
+    },
+    "operands": [
+      "view.yearBranch",
+      "natal.functionId",
+      "annual.luu_thien_ma.branch"
+    ],
+    "condition": {
+      "op": "all",
+      "evidence": [
+        "T1-ANNUAL"
+      ],
+      "origin": "SOURCE_STATED",
+      "items": [
+        {
+          "op": "annual_star_at",
+          "evidence": [
+            "T1-ANNUAL"
+          ],
+          "origin": "SOURCE_STATED",
+          "star": "luu_thien_ma",
+          "anchor": "natal.selectedPhysicalBranch",
+          "placementProfile": "P7-C-T1-ANNUAL"
+        },
+        {
+          "op": "function_mapping",
+          "evidence": [
+            "T1-ANNUAL"
+          ],
+          "origin": "PROJECT_CONVENTION",
+          "anchor": "natal.selectedPhysicalBranch",
+          "operand": "natal.functionId"
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "none_stated",
+      "evidence": [
+        "T1-ANNUAL"
+      ],
+      "origin": "SOURCE_STATED"
+    },
+    "polarity": "NEUTRAL_MOVEMENT",
+    "readiness": {
+      "source": "SOURCE_CANDIDATE",
+      "predicate": "PREDICATE_READY",
+      "profile": "PROFILE_DEPENDENT",
+      "owner": "OWNER_DECISION_BLOCKED",
+      "publication": "WITHHELD",
+      "runtime": "NOT_IMPLEMENTED"
+    },
+    "blockers": [],
+    "ownerDependencies": [
+      "D-7"
+    ],
+    "alternatives": [
+      "Earlier lines require Lộc and avoid Tuần/Triệt for favourable Mã readings; this separate general movement clause states no such exclusion. Do not promote the earlier favourable sentence without its conditions.",
+      "The example Phụ Mẫu means parental field, not automatic parental death/illness; no rotating yearly Mệnh is stated."
+    ],
+    "relations": [
+      "TC-33",
+      "T1_4.4"
+    ],
+    "witnessRequirements": {
+      "positive": "independently derived natal facts + independently derived period branch matching all defined leaves",
+      "negative": "reachable unchanged natal input with different selected period; no synthetic moves represented as real",
+      "unresolved": "missing required age/anchor/profile/fact; undefined semantics remain UNRESOLVED"
+    },
+    "executionAuthorization": "NONE"
+  }
+]
