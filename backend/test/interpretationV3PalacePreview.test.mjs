@@ -19,7 +19,7 @@ test('all12 actual authenticated palace DTOs; strict mapper rejects contaminatio
    const response=await post(request);assert.equal(response.status,200,palace.functionId);assert.equal(response.headers.get('cache-control'),'no-store');
    const dto=await response.json();assert.equal(adaptPalacePreview(dto,selection).state,'ready',palace.functionId);count+=dto.dossier.unitIds.length;revisions.add(dto.calculationRevision);
    assert.equal(adaptPalacePreview(dto,{...selection,chartId:'another-chart'}).state,'invalid_response');
-   for(const mutate of [d=>{d.method='SCORE';},d=>{d.score=5;},d=>{d.dossier.facts.prediction='FAKE';},d=>{d.chartRef.schoolId='FAKE';},d=>{d.dossier.name={text:'bad'};},
+   for(const mutate of [d=>{d.method='SCORE';},d=>{const f=Object.values(d.formations)[0];if(f)f.rights='CLEARED';else d.method='SCORE';},d=>{d.score=5;},d=>{d.dossier.facts.prediction='FAKE';},d=>{d.chartRef.schoolId='FAKE';},d=>{d.dossier.name={text:'bad'};},
        d=>{if(d.dossier.unitIds.length)d.units[d.dossier.unitIds[0]].applicability.score=99;else d.method='SCORE';},
        d=>{if(d.dossier.unitIds.length)d.units[d.dossier.unitIds[0]].source.evidence.score=99;else d.method='SCORE';},d=>{d.dossier.vcd.borrowedUnitIds=['invented'];},d=>{d.dossier.sections.push({kind:'invented',citedUnits:[]});},
        d=>{if(d.dossier.unitIds.length){d.units[d.dossier.unitIds[0]].applicability.result='FAKE';}else d.publication='RELEASED';},

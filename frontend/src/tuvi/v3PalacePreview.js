@@ -75,7 +75,8 @@ export function adaptPalacePreview(input, selection) {
     }
     if (d.sections.some(s=>!sections.includes(s.kind)) || JSON.stringify(d.absentSections)!==JSON.stringify(sections.filter(k=>!d.sections.some(s=>s.kind===k)))) throw Error();
     if (Object.keys(data.formations).sort().join('|') !== [...d.formationRefs].sort().join('|')) throw Error();
-    for (const f of Object.values(data.formations)) if (typeof f.label!=='string' || typeof f.text!=='string' || !['UNRESOLVED','DOES_NOT_APPLY','NOT_EVALUABLE','EXCLUDED'].includes(f.applicability.result) || f.publication!=='WITHHELD') throw Error();
+    for (const f of Object.values(data.formations)) if (typeof f.label!=='string' || typeof f.text!=='string' || !['UNRESOLVED','DOES_NOT_APPLY','NOT_EVALUABLE','EXCLUDED'].includes(f.applicability.result) || f.publication!=='WITHHELD' || f.sourceAuthentication!=='UNRESOLVED' || f.rights!=='UNRESOLVED'
+      || !exact(f.readiness,['research','owner']) || f.readiness.owner!=='UNRESOLVED' || f.readiness.research!=='SOURCE_SCOPED_PROPOSAL') throw Error();
     if (d.crossRefs.some(r=>!Object.hasOwn(PALACE_LABELS,r.palaceId) || r.citedUnits.some(id=>!ids.includes(id)))) throw Error();
     return data;
   } catch { return {state:'invalid_response'}; }
