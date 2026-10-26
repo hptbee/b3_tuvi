@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { compact, materialize } from './compact.mjs';
 export const HERE = dirname(fileURLToPath(import.meta.url));
 export const ROOT = resolve(HERE, '../../../..');
 export const P2 = 'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json';
@@ -131,20 +132,29 @@ export function render(doc) {
     out.push('', `Sections with no eligible citations (omitted): ${palace.emptySections.join(', ')}. Conditions references retain all trees, exclusions and alternatives in the source-unit ledger; they are not additional applicable readings.`, '', `P3 identity-preserving projections: ${palace.p3ProjectionRefs.map(r => `${r.projectionId} → ${r.unitId}`).join('; ') || 'none'}.`, '', `Formation research context: ${palace.formationResearchRefs.join(', ') || 'none; no implicit formation inference'}.`, '', '### Cross-palace evidence', '');
     for (const ref of palace.crossRefs) out.push(`- ${ref.relation} → ${ref.palaceId}: ${ref.citedUnits.join(', ')} (${ref.nodeRef.side} ${ref.nodeRef.path}); explicit operand zone only, not an added prediction.`);
     if (!palace.crossRefs.length) out.push('No P2 relation-named cross-palace operand is inserted. Source-defined giáp/opposition formation evidence, where relevant, remains in the separately cited P3 research records.');
-    out.push('', `P1 relationship records preserved: ${palace.relationRefs.length}; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence remain in palace-dossiers.json.`, '', '### Gaps and limitations', '');
+    out.push('', `P1 relationship records preserved: ${palace.relationRefs.length}; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence are recoverable through hash-checked references in palace-dossiers.json.`, '', '### Gaps and limitations', '');
     for (const gap of palace.gaps) out.push(`- **${gap.topic}** — ${gap.status}: ${gap.reason}`);
     out.push('', 'Classical kinship, health, longevity, children and fate statements remain source-attributed and conditional. No source authentication, rights clearance, expert approval or release permission is asserted.', '');
   }
   return out.join('\n').trimEnd() + '\n';
 }
-export function outputs(doc) { return { 'palace-dossiers.json': serialize(doc), 'PALACE_DOSSIERS.md': render(doc) }; }
+export function outputs(doc) { return { 'palace-dossiers.json': serialize(compact(doc)), 'PALACE_DOSSIERS.md': render(doc) }; }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const doc = build();
-  for (const [name, contents] of Object.entries(outputs(doc))) {
-    const file = resolve(HERE, name);
-    if (process.argv.includes('--check')) {
-      if (!existsSync(file) || readFileSync(file, 'utf8') !== contents) throw new Error(`${name} stale; run node build.mjs`);
-    } else writeFileSync(file, contents);
+  // Natural process shutdown drains piped stdout; process.exit() can truncate it.
+  if (process.argv.includes('--materialize')) {
+    process.stdout.write(serialize(materialize(read(local('palace-dossiers.json')), ROOT)));
+  } else {
+    const doc = build();
+    if (process.argv.includes('--expanded')) {
+      process.stdout.write(serialize(doc));
+    } else {
+      for (const [name, contents] of Object.entries(outputs(doc))) {
+        const file = resolve(HERE, name);
+        if (process.argv.includes('--check')) {
+          if (!existsSync(file) || readFileSync(file, 'utf8') !== contents) throw new Error(`${name} stale; run node build.mjs`);
+        } else writeFileSync(file, contents);
+      }
+      console.log(`P4 research projection: ${doc.dossiers.length} palaces; ${Object.keys(doc.sourceUnits).length} unique inherited units; ${doc.p3Interactions.length} P3 identity projections.`);
+    }
   }
-  console.log(`P4 research projection: ${doc.dossiers.length} palaces; ${Object.keys(doc.sourceUnits).length} unique inherited units; ${doc.p3Interactions.length} P3 identity projections.`);
 }

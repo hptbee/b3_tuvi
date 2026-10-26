@@ -573,7 +573,7 @@ Formation research context: P3-F-PT-REGISTRY, P3-F-PT-T1, P3-F-PT-QING, P3-F-PT-
 - tam_phuong_tu_chinh → thien_di: CSI-v2-thien_phu-menh-04 (condition $.items[2].items[1].items[0].items[3]); explicit operand zone only, not an added prediction.
 - tam_phuong_tu_chinh → tai_bach: CSI-v2-thien_phu-menh-04 (condition $.items[2].items[1].items[0].items[3]); explicit operand zone only, not an added prediction.
 
-P1 relationship records preserved: 53; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence remain in palace-dossiers.json.
+P1 relationship records preserved: 53; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence are recoverable through hash-checked references in palace-dossiers.json.
 
 ### Gaps and limitations
 
@@ -622,7 +622,7 @@ Formation research context: none; no implicit formation inference.
 
 No P2 relation-named cross-palace operand is inserted. Source-defined giáp/opposition formation evidence, where relevant, remains in the separately cited P3 research records.
 
-P1 relationship records preserved: 0; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence remain in palace-dossiers.json.
+P1 relationship records preserved: 0; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence are recoverable through hash-checked references in palace-dossiers.json.
 
 ### Gaps and limitations
 
@@ -672,7 +672,7 @@ Formation research context: none; no implicit formation inference.
 
 No P2 relation-named cross-palace operand is inserted. Source-defined giáp/opposition formation evidence, where relevant, remains in the separately cited P3 research records.
 
-P1 relationship records preserved: 2; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence remain in palace-dossiers.json.
+P1 relationship records preserved: 2; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence are recoverable through hash-checked references in palace-dossiers.json.
 
 ### Gaps and limitations
 
@@ -716,7 +716,7 @@ Formation research context: none; no implicit formation inference.
 
 No P2 relation-named cross-palace operand is inserted. Source-defined giáp/opposition formation evidence, where relevant, remains in the separately cited P3 research records.
 
-P1 relationship records preserved: 0; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence remain in palace-dossiers.json.
+P1 relationship records preserved: 0; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence are recoverable through hash-checked references in palace-dossiers.json.
 
 ### Gaps and limitations
 
@@ -763,7 +763,7 @@ Formation research context: P3-F-PT-REGISTRY, P3-F-PT-T1.
 
 No P2 relation-named cross-palace operand is inserted. Source-defined giáp/opposition formation evidence, where relevant, remains in the separately cited P3 research records.
 
-P1 relationship records preserved: 1; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence remain in palace-dossiers.json.
+P1 relationship records preserved: 1; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence are recoverable through hash-checked references in palace-dossiers.json.
 
 ### Gaps and limitations
 
@@ -811,7 +811,7 @@ Formation research context: none; no implicit formation inference.
 
 No P2 relation-named cross-palace operand is inserted. Source-defined giáp/opposition formation evidence, where relevant, remains in the separately cited P3 research records.
 
-P1 relationship records preserved: 8; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence remain in palace-dossiers.json.
+P1 relationship records preserved: 8; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence are recoverable through hash-checked references in palace-dossiers.json.
 
 ### Gaps and limitations
 
@@ -857,7 +857,7 @@ Formation research context: none; no implicit formation inference.
 
 No P2 relation-named cross-palace operand is inserted. Source-defined giáp/opposition formation evidence, where relevant, remains in the separately cited P3 research records.
 
-P1 relationship records preserved: 1; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence remain in palace-dossiers.json.
+P1 relationship records preserved: 1; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence are recoverable through hash-checked references in palace-dossiers.json.
 
 ### Gaps and limitations
 
@@ -901,7 +901,7 @@ Formation research context: none; no implicit formation inference.
 
 No P2 relation-named cross-palace operand is inserted. Source-defined giáp/opposition formation evidence, where relevant, remains in the separately cited P3 research records.
 
-P1 relationship records preserved: 0; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence remain in palace-dossiers.json.
+P1 relationship records preserved: 0; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence are recoverable through hash-checked references in palace-dossiers.json.
 
 ### Gaps and limitations
 
@@ -941,7 +941,7 @@ Formation research context: none; no implicit formation inference.
 
 No P2 relation-named cross-palace operand is inserted. Source-defined giáp/opposition formation evidence, where relevant, remains in the separately cited P3 research records.
 
-P1 relationship records preserved: 0; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence remain in palace-dossiers.json.
+P1 relationship records preserved: 0; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence are recoverable through hash-checked references in palace-dossiers.json.
 
 ### Gaps and limitations
 
@@ -1000,7 +1000,7 @@ Formation research context: none; no implicit formation inference.
 - xung_chieu → dien_trach: P2:tu_tuc:section:malefics (condition $.items[1].items[5]); explicit operand zone only, not an added prediction.
 - xung_chieu → dien_trach: P2:tu_tuc:section:malefics (condition $.items[1].items[6]); explicit operand zone only, not an added prediction.
 
-P1 relationship records preserved: 0; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence remain in palace-dossiers.json.
+P1 relationship records preserved: 0; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence are recoverable through hash-checked references in palace-dossiers.json.
 
 ### Gaps and limitations
 
@@ -1048,7 +1048,7 @@ Formation research context: none; no implicit formation inference.
 
 No P2 relation-named cross-palace operand is inserted. Source-defined giáp/opposition formation evidence, where relevant, remains in the separately cited P3 research records.
 
-P1 relationship records preserved: 2; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence remain in palace-dossiers.json.
+P1 relationship records preserved: 2; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence are recoverable through hash-checked references in palace-dossiers.json.
 
 ### Gaps and limitations
 
@@ -1083,7 +1083,7 @@ Formation research context: none; no implicit formation inference.
 
 No P2 relation-named cross-palace operand is inserted. Source-defined giáp/opposition formation evidence, where relevant, remains in the separately cited P3 research records.
 
-P1 relationship records preserved: 0; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence remain in palace-dossiers.json.
+P1 relationship records preserved: 0; registry-only endpoints are context, not newly executable units. Full records, dispute status, peerEffect and evidence are recoverable through hash-checked references in palace-dossiers.json.
 
 ### Gaps and limitations
 

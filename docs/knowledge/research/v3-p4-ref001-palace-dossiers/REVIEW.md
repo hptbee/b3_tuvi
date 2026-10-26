@@ -24,3 +24,11 @@ Reviewed authored SHA-256 values (full file bytes):
 ## Limits
 
 The review covers local text and static research specifications. It does not establish runtime evaluator parity, historical authenticity, rights clearance, human/expert approval, scientific validity, or independently audited natal-chart oracles. The two counterexample witnesses remain inherited synthetic P2 controls. The known CSI16 source-clause gap remains unresolved rather than repaired. D-4 and D-5 remain unselected; other school/source gates remain open as recorded.
+
+## Phase 0 follow-up: generated artifact storage
+
+The same isolated reviewer independently inspected the schema `/2` reference codec, source pins, own-property JSON pointer handling, quote bounds, semantic digest, schema compatibility and preservation of the original expanded artifact. No authored research file was changed.
+
+One MEDIUM finding, P4-STORAGE-R01, was confirmed and fixed: immediate `process.exit()` after a large stdout write could truncate `--expanded`/`--materialize` when piped. The CLI now drains stdout through natural shutdown. Two subprocess regressions independently capture the entire output. The original25 tests remain, with10 codec/CLI regressions added.
+
+Independent recheck passed all35 tests, the validator and deterministic build check. Both CLI modes produce exactly1,979,152 bytes and the original expanded SHA-256 `07e4f8f224a3bdee6b60fcb650db46820d8c9f6fcf181df8c697447f722e1186`. No remaining HIGH/MEDIUM correctness findings were reported. Schema/versioning and materialization instructions were rechecked. Final freeze integrity is verified separately after registration; remote CI and runtime integration are not claimed by this review.

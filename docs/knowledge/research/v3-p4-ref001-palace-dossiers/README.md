@@ -31,7 +31,7 @@ One inherited source-clause gap is explicit: `CSI-v1-thien_phu-menh-16` has `cla
 
 | File | Purpose |
 |---|---|
-| [PALACE_DOSSIERS.md](PALACE_DOSSIERS.md), [palace-dossiers.json](palace-dossiers.json) | Generated view of all12 dossiers, exact source units, original texts, conditions/exclusions, node lineage, peers, crossRefs and gaps |
+| [PALACE_DOSSIERS.md](PALACE_DOSSIERS.md), [palace-dossiers.json](palace-dossiers.json) | Readable dossiers and compact hash-pinned reference artifact; lossless expansion retains exact units, texts, trees, peers and gaps |
 | [palaces.authored.json](palaces.authored.json) | Authored identity/organization and section policy; no runtime result generation |
 | [SYNTHESIS_METHODS.md](SYNTHESIS_METHODS.md), [methods.authored.json](methods.authored.json) | Eleven unselected candidate methods,20 source references with context; source/school alternatives and survey gaps |
 | [VCD_RESEARCH.md](VCD_RESEARCH.md) | Five scoped VCD readings and the unresolved D-5 boundary |
@@ -39,6 +39,7 @@ One inherited source-clause gap is explicit: `CSI-v1-thien_phu-menh-16` has `cla
 | [counterexamples.authored.json](counterexamples.authored.json) | Two palace controls with inherited synthetic P2 witnesses; not attainable natal-chart oracles |
 | [ENGINEERING_HANDOFF.md](ENGINEERING_HANDOFF.md) | H-P4-1/2/3 data shapes, section rules, actual runtime dependencies and future DTO requirements |
 | [REVIEW.md](REVIEW.md) | Independent AI findings, corrections, rechecks and limitations |
+| [ARTIFACT_DECISION.md](ARTIFACT_DECISION.md), [compact.mjs](compact.mjs), [compact.test.mjs](compact.test.mjs) | Compact-storage decision, lossless reference codec and additional integrity regressions |
 | [build.mjs](build.mjs), [validate.mjs](validate.mjs), [validate.test.mjs](validate.test.mjs) | Deterministic research projection, source/lineage validation and adversarial regressions |
 
 The requested `docs/tuvi/INTERPRETATION_METHOD_COMPARISON.md` does not exist. The actual comparison input is the frozen [Wave2 method comparison](../knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md); primary passages were checked at their local source files and surrounding lines. T1/V1 method evidence is explicitly secondary-report metadata where the original text is unavailable; it is not falsely promoted to a primary quotation. Qing mirrors are not independent corroboration. Source checksums establish local integrity, not historical authenticity.
@@ -57,12 +58,12 @@ From the repository root, no package installation, network or browser is needed:
 node docs/knowledge/research/v3-p4-ref001-palace-dossiers/build.mjs
 node docs/knowledge/research/v3-p4-ref001-palace-dossiers/build.mjs --check
 node docs/knowledge/research/v3-p4-ref001-palace-dossiers/validate.mjs
-node --test docs/knowledge/research/v3-p4-ref001-palace-dossiers/validate.test.mjs
+node --test docs/knowledge/research/v3-p4-ref001-palace-dossiers/validate.test.mjs docs/knowledge/research/v3-p4-ref001-palace-dossiers/compact.test.mjs
 npm run docs:links:test
 npm run docs:links
 ```
 
-The builder only projects existing authored evidence and records input fingerprints. It does not cast charts, evaluate predicates, activate a synthesis method, generate predictions or claim runtime parity. Frozen P1/P2/P3 files remain unchanged. Their original evidence/coverage limitations remain in force.
+The committed JSON uses compact schema `/2`; `build()` retains expanded `/1` in memory. Use `build.mjs --materialize > /tmp/p4-expanded.json` to inspect every original field after pin verification. The [storage decision](ARTIFACT_DECISION.md) records exact baseline equality and the measured size reduction. The builder only projects existing authored evidence and records input fingerprints. It does not cast charts, evaluate predicates, activate a synthesis method, generate predictions or claim runtime parity. Frozen P1/P2/P3 files remain unchanged. Their original evidence/coverage limitations remain in force.
 
 ## Successor and freeze process
 

@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { materialize } from './compact.mjs';
 import { isDeepStrictEqual as equal } from 'node:util';
 import { HERE, ROOT, P1, P2, P3, read, local, sha, excerpt, build, outputs, sectionFor, crossRefs } from './build.mjs';
 export const PALACES = ['menh', 'phu_mau', 'phuc_duc', 'dien_trach', 'quan_loc', 'no_boc', 'thien_di', 'tat_ach', 'tai_bach', 'tu_tuc', 'phu_the', 'huynh_de'];
@@ -173,6 +174,11 @@ export function validate(doc = build()) {
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const doc = build(), errors = validate(doc);
+  const expanded = materialize(read(local('palace-dossiers.json')), ROOT);
+  {
+    if (!equal(expanded, doc)) errors.push('Compact artifact does not reconstruct the full research projection');
+    errors.push(...validate(expanded));
+  }
   for (const [name, text] of Object.entries(outputs(doc))) {
     if (readFileSync(resolve(HERE, name), 'utf8') !== text) errors.push(`${name}: stale regeneration`);
   }
