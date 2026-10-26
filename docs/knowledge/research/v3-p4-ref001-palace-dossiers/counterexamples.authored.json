@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "b3.v3-p4-counterexamples/1",
+  "fixtures": [
+    {
+      "id": "P4-CF-PHUC-SOLO",
+      "palaceId": "phuc_duc",
+      "kind": "SOURCE_DERIVED_REF001_NEGATIVE_CONTROL",
+      "sourceUnitId": "P2:liem_trinh:phuc_duc:1",
+      "sourcePath": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "facts": [
+        "Liêm Trinh and Tham Lang occupy Phúc Đức on Ref001.",
+        "The literal 獨守 condition excludes another main-star co-host."
+      ],
+      "why": "A co-host palace must not present the solo favourable reading as applicable. No new chart or unit is invented.",
+      "baseExpected": {
+        "result": "DOES_NOT_APPLY",
+        "section": "not_applicable"
+      },
+      "counterexampleKind": "INHERITED_SYNTHETIC_P2_WITNESS_NOT_NATAL_ORACLE",
+      "sourceWitnessId": "solo",
+      "witness": {
+        "id": "solo",
+        "mutation": [
+          {
+            "move": "tham_lang",
+            "to": "huynh_de"
+          }
+        ],
+        "expected": "APPLIES_UNDER_CONVENTION",
+        "decisive": [
+          "EX-1"
+        ],
+        "why": "Liêm Trinh alone with Đà La in Hợi: applies; under the entry-level reading of the tail it would be EXCLUDED."
+      },
+      "counterexampleSection": "favourable",
+      "runtimeExecuted": false
+    },
+    {
+      "id": "P4-CF-TAI-VCD-SUPPORT",
+      "palaceId": "tai_bach",
+      "kind": "SOURCE_DERIVED_REF001_SCOPE_CONTROL",
+      "sourceUnitId": "P2S:thien_viet:tai_bach:1",
+      "sourcePath": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "facts": [
+        "Tài Bạch has no main star but contains Tả Phụ, Thiên Việt, Địa Không and Địa Kiếp.",
+        "VCD borrowing remains unapproved."
+      ],
+      "why": "A source-scoped supporting-star result may apply without borrowing any main star; do not replace it with borrowed opposite-palace prose.",
+      "baseExpected": {
+        "result": "APPLIES",
+        "section": "favourable"
+      },
+      "counterexampleKind": "INHERITED_SYNTHETIC_P2_WITNESS_NOT_NATAL_ORACLE",
+      "sourceWitnessId": "absent",
+      "witness": {
+        "id": "absent",
+        "mutation": [
+          {
+            "move": "thien_viet",
+            "to": "huynh_de"
+          }
+        ],
+        "expected": "DOES_NOT_APPLY",
+        "why": "No Thiên Việt in Tài Bạch."
+      },
+      "counterexampleSection": "not_applicable",
+      "runtimeExecuted": false
+    }
+  ]
+}
