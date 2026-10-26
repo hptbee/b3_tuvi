@@ -287,3 +287,7 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 ## V3 Rule E
 
 - `interpretationV3Peers.test.mjs`: literal peer-effect/status matrix, engine-derived Ref001 and real cross-host compatibility counterexample, unresolved CSI-D-027, nonlive lint, missing encoding, immutable two-pass order independence and hostile batch bounds. Synthetic cross-star LIVE logic is labelled; it is not a production relation, independent chart oracle or publication grant.
+
+## V3 P2 staged encoding
+
+- `interpretationV3P2Encoding.test.mjs`: exact pinned 80-record archives,65 additive /3 staged encodings and15 blockers,39 SPECS links; literal clause/polarity/time/kin preservation, line-span hashes, original/counterfactual transformed-star dependency metadata, source/schema/publication mutations and hostile input rejection. No /3 execution, witness execution or release is claimed.
