@@ -1,3 +1,4 @@
+import { V3_PREVIEW_HOST_IDS } from './v3PreviewHostIds.js';
 import { PALACE_LABELS } from '../components/structuredAnalysisContract.js';
 import { CONTEXT_STAR_NAMES } from './publicStarIdentities.js';
 
@@ -50,7 +51,7 @@ const object = value => value !== null && typeof value === 'object' && !Array.is
 const text = value => typeof value === 'string' && value.trim().length > 0 && value.length <= V3_PREVIEW_LIMITS.clause;
 const texts = value => Array.isArray(value) && value.length <= V3_PREVIEW_LIMITS.items && value.every(text);
 const id = value => text(value) && value.length <= V3_PREVIEW_LIMITS.id;
-const MAIN_STARS = new Set(Object.keys(CONTEXT_STAR_NAMES).slice(0, 14));
+const MAIN_STARS = V3_PREVIEW_HOST_IDS;
 const selectionValid = value => object(value) && ['chartId', 'starId', 'palaceId'].every(key => id(value[key]))
   && MAIN_STARS.has(value.starId) && Object.hasOwn(PALACE_LABELS, value.palaceId);
 const sameSelection = (a, b) => ['chartId', 'starId', 'palaceId'].every(key => a[key] === b[key]);

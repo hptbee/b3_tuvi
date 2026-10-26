@@ -8,6 +8,7 @@ import { normalizeChart } from '../../../../engine/normalizeChart.js';
 import { validateChartInput } from '../../../../engine/chartInput.js';
 import { DEFAULT_SCHOOL } from '../../../../engine/schoolProfile.js';
 import { hourBranchIndex } from '../../../../engine/hourBranch.js';
+import { loadPalaceDossierRuntime, buildPalaceDossiers, validatePalaceDossiers, selectPalaceDossier } from '../palaceDossiers.js';
 import { loadP2ExecutionCorpus } from '../p2Corpus.js';
 import { prepareV3Chart, evaluateV3Batch } from '../applicability.js';
 export const LOCAL_PROFILE = Object.freeze({ engineVersion: 'b3-normalized-natal-v1', schoolId: DEFAULT_SCHOOL.id,
@@ -55,23 +56,29 @@ function dto(entry, result, present) {
             locator:`${s.locator.hashMethod}:${s.locator.hash}`,evidence:[`witnessFamily:${s.witnessFamily}; independence:${u.binding.witnessIndependence}`,s.role]})) };
 }
 export function createLocalEvaluator(root) {
-    const corpus=loadP2ExecutionCorpus(root), entries=new Map(corpus.entries.map(e=>[e.id,e]));
+    const corpus=loadP2ExecutionCorpus(root), palaceRuntime=loadPalaceDossierRuntime(root,corpus), entries=new Map(corpus.entries.map(e=>[e.id,e]));
     return input => {
         const snap=snapshotData(input,{nodes:128,depth:5,keys:12,string:256});
         if (!snap.ok) throw Error('INVALID_REQUEST');
         const request=snap.value;
         if (!request || Object.keys(request).sort().join()!=='chartDigest,input,profile,selection') throw Error('INVALID_REQUEST');
         const {selection,profile}=request;
-        if (!selection || Object.keys(selection).sort().join()!=='chartId,palaceId,starId'
+        const palaceRequest=selection?.kind==='palace';
+        if (!selection || Object.keys(selection).sort().join()!==(palaceRequest?'chartId,kind,palaceId':'chartId,palaceId,starId')
             || !Object.values(selection).every(v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(v))
             || !isDeepStrictEqual(profile,LOCAL_PROFILE) || !/^[a-f0-9]{64}$/.test(request.chartDigest)) throw Error('IDENTITY_OR_PROFILE_MISMATCH');
         if (!request.input || Object.keys(request.input).sort().join()!=='day,gender,hour,month,year') throw Error('INVALID_BIRTH_INPUT');
         const cast=castLocalChart(request.input), chart=cast.normalizedChart;
         if (chartDigest(chart)!==request.chartDigest || chart.schoolId!==profile.schoolId) throw Error('CHART_IDENTITY_MISMATCH');
         const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
-        if (!palace?.stars.some(s=>s.starId===selection.starId && s.category==='chinh_tinh')) throw Error('SELECTION_MISMATCH');
+        if (!palace || !palaceRequest&&!palace.stars.some(s=>s.starId===selection.starId && ['chinh_tinh','phu_tinh'].includes(s.category)&&corpus.packet.units.some(u=>u.starId===s.starId))) throw Error('SELECTION_MISMATCH');
         const prepared=prepareV3Chart(chart,{...LOCAL_PROFILE,hourBranch:hourBranchIndex(chart.input.hour)});
         if (!prepared.valid) throw Error('CHART_PREPARATION_FAILED');
+        if(palaceRequest){
+            const bundle=buildPalaceDossiers(palaceRuntime,prepared.handle);
+            if(!validatePalaceDossiers(bundle,palaceRuntime,prepared.handle).valid)throw Error('P4_DOSSIER_VALIDATION_FAILED');
+            return selectPalaceDossier(bundle,selection);
+        }
         const batch=evaluateV3Batch(corpus.entries.map(e=>e.handle),prepared.handle);
         if (!batch.valid) throw Error('BATCH_FAILED');
         const results=new Map(batch.results.map(r=>[r.unitId,r]));

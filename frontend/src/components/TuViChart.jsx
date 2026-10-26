@@ -17,6 +17,7 @@ import './ChartReading.css';
 import './ChartPrint.css';
 
 // Command-selected compile-time boundary removes the entire preview import graph in production.
+const InternalV3PalaceInspector = __V3_LOCAL_PREVIEW__ ? lazy(() => import('../preview/InternalV3PalaceInspector')) : null;
 const InternalV3Inspector = __V3_LOCAL_PREVIEW__ ? lazy(() => import('../preview/InternalV3Inspector')) : null;
 
 // Traditional grid order: Tị Ngọ Mùi Thân / Thìn · Dậu / Mão · Tuất / Dần Sửu Tí Hợi.
@@ -216,6 +217,10 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                     : <PalaceDetails key={current.palaceId} contextualByPalace={contextualByPalace} chart={chart} palaceId={current.palaceId} analysis={analysis} analysisStatus={analysisStatus}
                         formations={formations} formationsStatus={formationsStatus} onNavigate={select} onSelectStar={selectStar}
                         onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />}
+                {__V3_LOCAL_PREVIEW__ && import.meta.env.MODE === 'internal-preview' && !current.starKey && internalPreviewContext &&
+                    <Suspense fallback={<p role="status">Đang mở chứng cứ cung nội bộ…</p>}>
+                        <InternalV3PalaceInspector context={internalPreviewContext} palace={selectedPalace} onSelectStar={key => selectStar(current.palaceId,key)} />
+                    </Suspense>}
                 {__V3_LOCAL_PREVIEW__ && import.meta.env.MODE === 'internal-preview' && current.starKey && internalPreviewContext &&
                     <Suspense fallback={<p role="status">Đang mở phần xem trước nội bộ…</p>}>
                         <InternalV3Inspector context={internalPreviewContext} palace={selectedPalace} star={selectedPalace.stars.find(star => star.key === current.starKey)} />

@@ -7,6 +7,8 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
     'test/interpretationV3P3Runtime.test.mjs',
+    'test/interpretationV3PalaceDossiers.test.mjs',
+    'test/interpretationV3PalacePreview.test.mjs',
     'test/interpretationV3P2Encoding.test.mjs',
     'test/interpretationV3P2Preparation.test.mjs',
     'test/interpretationV3P2Execution.test.mjs',
