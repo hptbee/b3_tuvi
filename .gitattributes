@@ -48,3 +48,10 @@ docs/knowledge/research/juan2-palace/foundational-family-packet/** text eol=lf
 # Exact reviewed CRLF bytes; do not normalize or rehash.
 docs/knowledge/research/juan2-palace/foundational-family-packet/coverage-projection.json -text
 docs/knowledge/research/juan2-palace/foundational-family-packet/verify-proposal.mjs -text
+
+# P3 runtime full-file pins also cover these existing LF inputs on Windows.
+backend/src/data/combinations.json text eol=lf
+docs/knowledge/combination-research.json text eol=lf
+docs/knowledge/formation-engineering-integration.json text eol=lf
+docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md text eol=lf
+docs/tuvi/REFERENCE_CHART_001.md text eol=lf

@@ -1,4 +1,5 @@
 // Internal V3 applicability. No route, publication grant, chart calculation or persisted birth data.
+import { normalizedFacts } from '../../conditional/chartFacts.js';
 import { snapshotData } from '../plainSnapshot.js';
 import { types } from 'node:util';
 import { validateInterpretationUnitV2 } from './validate.js';
@@ -192,8 +193,14 @@ export function prepareV3Chart(input, ref) {
     if (!facts.ok) return freeze({ valid: false, errors: [fault('/chart', 'INVALID_CHART_FACTS')], handle: null });
     const missing = ['day', 'month', 'year', 'hour'].some(k => chart.input?.[k] === null || chart.input?.[k] === undefined);
     const handle = Object.freeze({ kind: 'v3-chart-context' });
-    charts.set(handle, { facts, context: chartContextOf(chart), chartRef: freeze(chartRef), missing, leafCache: new Map() });
+    charts.set(handle, { normalized: normalizedFacts(facts), facts, context: chartContextOf(chart), chartRef: freeze(chartRef), missing, leafCache: new Map() });
     return freeze({ valid: true, errors: [], handle });
+}
+
+/** Private prepared-context inspection. No raw chart can impersonate an opaque handle. */
+export function inspectV3Chart(handle) {
+    const data = charts.get(handle);
+    return data ? freeze({ chart: data.normalized, chartRef: data.chartRef, requiredInputMissing: data.missing }) : null;
 }
 
 function intrinsic(unit, chart, trees = unit, overrides = new Map(), constants = false, schoolGuard = false) {

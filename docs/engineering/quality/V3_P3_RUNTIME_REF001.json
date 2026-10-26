@@ -1,0 +1,374 @@
+{
+  "schemaVersion": "b3.p3-runtime-acceptance/1",
+  "publication": "WITHHELD",
+  "inventoryCount": 63,
+  "projectionsReused": 25,
+  "guardedVariants": 6,
+  "positiveInterpretationGrants": 0,
+  "interactions": [
+    {
+      "projectionId": "P3-I-001",
+      "sourceUnitId": "CSI-v1-tu_vi-phu_the-05",
+      "result": "CONTESTED",
+      "conventions": [],
+      "researchExpected": "CONTESTED",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-002",
+      "sourceUnitId": "CSI-v1-tu_vi-phu_the-06",
+      "result": "CONTESTED",
+      "conventions": [],
+      "researchExpected": "CONTESTED",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-003",
+      "sourceUnitId": "P2:vu_khuc:thien_di:2",
+      "result": "APPLIES",
+      "conventions": [],
+      "researchExpected": "APPLIES",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-004",
+      "sourceUnitId": "P2:that_sat:thien_di:2",
+      "result": "APPLIES_UNDER_CONVENTION",
+      "conventions": [
+        "B3-ADJ-v1-016"
+      ],
+      "researchExpected": "APPLIES_UNDER_CONVENTION",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-005",
+      "sourceUnitId": "P2:vu_khuc:thien_di:3",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [
+        "B3-ADJ-v1-016"
+      ],
+      "researchExpected": "DOES_NOT_APPLY",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-006",
+      "sourceUnitId": "P2:that_sat:thien_di:3",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [
+        "B3-ADJ-v1-016"
+      ],
+      "researchExpected": "DOES_NOT_APPLY",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-007",
+      "sourceUnitId": "CSI-v2-thien_dong-no_boc-04",
+      "result": "APPLIES",
+      "conventions": [],
+      "researchExpected": "APPLIES",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-008",
+      "sourceUnitId": "CSI-v2-thien_dong-no_boc-10",
+      "result": "APPLIES",
+      "conventions": [],
+      "researchExpected": "APPLIES",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-009",
+      "sourceUnitId": "CSI-v2-thien_dong-no_boc-05",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": "DOES_NOT_APPLY",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-010",
+      "sourceUnitId": "CSI-v2-thien_dong-no_boc-06",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": "DOES_NOT_APPLY",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-011",
+      "sourceUnitId": "P2:tham_lang:phuc_duc:2",
+      "result": "APPLIES",
+      "conventions": [],
+      "researchExpected": "APPLIES",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-012",
+      "sourceUnitId": "P2:liem_trinh:phuc_duc:2",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [
+        "EX-1"
+      ],
+      "researchExpected": "DOES_NOT_APPLY",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-013",
+      "sourceUnitId": "P2:liem_trinh:phuc_duc:3",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": "DOES_NOT_APPLY",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-014",
+      "sourceUnitId": "P2:liem_trinh:phuc_duc:4",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": "DOES_NOT_APPLY",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-015",
+      "sourceUnitId": "P2:liem_trinh:phuc_duc:5",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": "DOES_NOT_APPLY",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-016",
+      "sourceUnitId": "CSI-v1-thien_phu-menh-12",
+      "result": "APPLIES_UNDER_CONVENTION",
+      "conventions": [
+        "DSP-59"
+      ],
+      "researchExpected": "APPLIES_UNDER_CONVENTION",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-017",
+      "sourceUnitId": "CSI-v2-thien_phu-menh-01",
+      "result": "APPLIES_UNDER_CONVENTION",
+      "conventions": [
+        "DSP-59",
+        "DSP-64"
+      ],
+      "researchExpected": "APPLIES_UNDER_CONVENTION",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-018",
+      "sourceUnitId": "CSI-v1-thien_phu-menh-09",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": "DOES_NOT_APPLY",
+      "difference": "EXISTING_P2_BLOCKER_PRESERVED"
+    },
+    {
+      "projectionId": "P3-I-019",
+      "sourceUnitId": "CSI-v1-thien_phu-menh-13",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": "DOES_NOT_APPLY",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-020",
+      "sourceUnitId": "P2:tu_tuc:section:malefics",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": "UNRESOLVED",
+      "difference": "EXISTING_P2_BLOCKER_PRESERVED"
+    },
+    {
+      "projectionId": "P3-I-021",
+      "sourceUnitId": "P2:tham_lang:phuc_duc:1",
+      "result": "UNRESOLVED",
+      "conventions": [
+        "SCOPE-1"
+      ],
+      "researchExpected": "UNRESOLVED",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-022",
+      "sourceUnitId": "P2:thien_tuong:quan_loc:1a",
+      "result": "EXCLUDED",
+      "conventions": [
+        "EX-1"
+      ],
+      "researchExpected": "EXCLUDED",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-023",
+      "sourceUnitId": "P2:thien_tuong:quan_loc:2",
+      "result": "APPLIES_UNDER_CONVENTION",
+      "conventions": [
+        "EX-1"
+      ],
+      "researchExpected": "APPLIES_UNDER_CONVENTION",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-024",
+      "sourceUnitId": "P2:thien_tuong:quan_loc:4",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": "DOES_NOT_APPLY",
+      "difference": null
+    },
+    {
+      "projectionId": "P3-I-025",
+      "sourceUnitId": "P2S:da_la:phuc_duc:4",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": "UNRESOLVED",
+      "difference": null
+    }
+  ],
+  "formations": [
+    {
+      "id": "P3-F-PT-REGISTRY",
+      "geometry": "UNRESOLVED",
+      "legacyRecognition": {
+        "profile": "tan-bien",
+        "result": "MATCH",
+        "basis": "LEGACY_IDENTITY_ONLY_NOT_SOURCE_APPROVAL"
+      },
+      "definition": "INCOMPLETE_OPERANDS",
+      "result": "UNRESOLVED",
+      "researchExpected": "UNRESOLVED",
+      "blockers": [
+        "D-2",
+        "D-1",
+        "H-P3-2_SERVER_CAST_REQUIRED",
+        "H-P3-3_CONFLICT_GUARD"
+      ],
+      "execution": "AGGREGATE_GUARD_ONLY",
+      "publication": "WITHHELD"
+    },
+    {
+      "id": "P3-F-PT-T1",
+      "geometry": "UNRESOLVED",
+      "legacyRecognition": {
+        "profile": "tan-bien",
+        "result": "MATCH",
+        "basis": "LEGACY_IDENTITY_ONLY_NOT_SOURCE_APPROVAL"
+      },
+      "definition": "INCOMPLETE_OPERANDS",
+      "result": "UNRESOLVED",
+      "researchExpected": "UNRESOLVED",
+      "blockers": [
+        "D-1",
+        "D-2",
+        "T1_CHIEU_ZONE",
+        "T1_19_5_BREAKING_SCOPE"
+      ],
+      "execution": "GUARDED_SOURCE_VARIANT",
+      "publication": "WITHHELD"
+    },
+    {
+      "id": "P3-F-PT-QING",
+      "geometry": "NO_MATCH",
+      "legacyRecognition": {
+        "profile": "tan-bien",
+        "result": "MATCH",
+        "basis": "LEGACY_IDENTITY_ONLY_NOT_SOURCE_APPROVAL"
+      },
+      "definition": "ENCODED_PREDICATES_DEFINED",
+      "result": "DOES_NOT_APPLY",
+      "researchExpected": "DOES_NOT_APPLY",
+      "blockers": [
+        "D-2_PROFILE_ACTIVATION",
+        "H-P3-2_SERVER_CAST_REQUIRED"
+      ],
+      "execution": "GUARDED_SOURCE_VARIANT",
+      "publication": "WITHHELD"
+    },
+    {
+      "id": "P3-F-PT-MING-MODIFIERS",
+      "geometry": "NO_MATCH",
+      "legacyRecognition": {
+        "profile": "tan-bien",
+        "result": "MATCH",
+        "basis": "LEGACY_IDENTITY_ONLY_NOT_SOURCE_APPROVAL"
+      },
+      "definition": "INCOMPLETE_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "researchExpected": "DOES_NOT_APPLY",
+      "blockers": [
+        "D-2",
+        "JIDUO_SET_QUORUM",
+        "BAI_DEFINITION",
+        "SHA_SET_SCOPE",
+        "W1_AI_TRANSCRIPTION_ONLY"
+      ],
+      "execution": "GUARDED_SOURCE_VARIANT",
+      "publication": "WITHHELD"
+    },
+    {
+      "id": "P3-F-TA-REGISTRY",
+      "geometry": "UNRESOLVED",
+      "legacyRecognition": {
+        "profile": "modern-108s",
+        "result": "MATCH",
+        "basis": "LEGACY_IDENTITY_ONLY_NOT_SOURCE_APPROVAL"
+      },
+      "definition": "INCOMPLETE_OPERANDS",
+      "result": "UNRESOLVED",
+      "researchExpected": "UNRESOLVED",
+      "blockers": [
+        "FORMATION_IDENTITY_PASSAGE_NOT_LOCATED",
+        "H-P3-3_IDENTITY_GUARD",
+        "H-P3-2_SERVER_CAST_REQUIRED"
+      ],
+      "execution": "AGGREGATE_GUARD_ONLY",
+      "publication": "WITHHELD"
+    },
+    {
+      "id": "P3-F-KV-GIAP",
+      "geometry": "NO_MATCH",
+      "legacyRecognition": null,
+      "definition": "ENCODED_PREDICATES_DEFINED",
+      "result": "DOES_NOT_APPLY",
+      "researchExpected": "DOES_NOT_APPLY",
+      "blockers": [
+        "SOURCE_PROFILE_ACTIVATION_PENDING",
+        "NO_COMBO35_ALIAS_AUTHORIZATION"
+      ],
+      "execution": "GUARDED_SOURCE_VARIANT",
+      "publication": "WITHHELD"
+    },
+    {
+      "id": "P3-F-KV-ZUO",
+      "geometry": "NO_MATCH",
+      "legacyRecognition": null,
+      "definition": "INCOMPLETE_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "researchExpected": "DOES_NOT_APPLY",
+      "blockers": [
+        "GONG_ZONE_OPEN",
+        "SOURCE_PROFILE_ACTIVATION_PENDING",
+        "NO_COMBO35_ALIAS_AUTHORIZATION"
+      ],
+      "execution": "GUARDED_SOURCE_VARIANT",
+      "publication": "WITHHELD"
+    },
+    {
+      "id": "P3-F-KV-ZUO-W1-OPPOSITE",
+      "geometry": "NO_MATCH",
+      "legacyRecognition": null,
+      "definition": "INCOMPLETE_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "researchExpected": "DOES_NOT_APPLY",
+      "blockers": [
+        "JI_HUA_ROSTER_QUORUM_ZONE_OPEN",
+        "SOURCE_PROFILE_ACTIVATION_PENDING",
+        "NO_COMBO35_ALIAS_AUTHORIZATION",
+        "W1_AI_TRANSCRIPTION_ONLY"
+      ],
+      "execution": "GUARDED_SOURCE_VARIANT",
+      "publication": "WITHHELD"
+    }
+  ]
+}
