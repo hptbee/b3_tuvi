@@ -1,0 +1,305 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "b3.interpretation-v3/3"
+    },
+    "unitId": {
+      "$ref": "urn:b3:interpretation-v3:common:2#/definitions/id"
+    },
+    "scope": {
+      "const": "STAR_PLACEMENT"
+    },
+    "executionStatus": {
+      "const": "STAGED_NOT_EXECUTABLE"
+    },
+    "calculationLayer": {
+      "const": "NATAL"
+    },
+    "anchors": {
+      "$ref": "urn:b3:interpretation-v3:common:2#/definitions/anchors"
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "school": {
+          "type": "null"
+        },
+        "schoolBindingStatus": {
+          "const": "UNSPECIFIED_IN_PACKET"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/source"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "witnessIndependence": {
+          "const": "UNKNOWN"
+        }
+      },
+      "required": [
+        "school",
+        "schoolBindingStatus",
+        "sources",
+        "witnessIndependence"
+      ],
+      "additionalProperties": false
+    },
+    "statement": {
+      "type": "object",
+      "properties": {
+        "valence": {
+          "type": "string",
+          "enum": [
+            "FAVOURABLE",
+            "UNFAVOURABLE",
+            "MIXED",
+            "NEUTRAL"
+          ]
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "CHARACTER",
+              "MORALITY",
+              "STATUS",
+              "OFFICE",
+              "VOCATION",
+              "WEALTH",
+              "PROPERTY",
+              "KIN",
+              "MARRIAGE",
+              "CHILDREN",
+              "SERVANTS",
+              "TRAVEL",
+              "PATRONS",
+              "HEALTH",
+              "LONGEVITY",
+              "DEATH",
+              "FORTUNE",
+              "FATE",
+              "WELLBEING",
+              "SEAT_GRADE"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "sourceStrength": {
+          "type": "object",
+          "properties": {
+            "wording": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "gloss": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "wording",
+            "gloss"
+          ],
+          "additionalProperties": false
+        },
+        "timing": {
+          "type": "string",
+          "enum": [
+            "IMMEDIATE",
+            "PERIOD_BOUND",
+            "UNSPECIFIED"
+          ]
+        },
+        "nature": {
+          "const": "TRADITIONAL_SYMBOLIC"
+        },
+        "editorialRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "clause": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24000
+        },
+        "gloss": {
+          "type": "string",
+          "maxLength": 24000
+        },
+        "kinRole": {
+          "anyOf": [
+            {
+              "enum": [
+                "SIBLINGS",
+                "SPOUSE_KIN",
+                "KIN",
+                "CHILDREN",
+                "PARENTS"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "valence",
+        "domains",
+        "sourceStrength",
+        "timing",
+        "nature",
+        "editorialRefs",
+        "clause",
+        "gloss",
+        "kinRole",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "condition": {
+      "$ref": "urn:b3:interpretation-v3:common:2#/definitions/node"
+    },
+    "exclusion": {
+      "anyOf": [
+        {
+          "$ref": "urn:b3:interpretation-v3:common:2#/definitions/node"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "$ref": "urn:b3:interpretation-v3:common:2#/definitions/status"
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "packetRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24000
+        },
+        "unitDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "packetDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourceArchiveId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24000
+        },
+        "encodeStatus": {
+          "enum": [
+            "READY",
+            "READY_PENDING_DECISION",
+            "ENCODABLE_PENDING_RESEARCH"
+          ]
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24000
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "unresolvedFields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24000
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "alternativePlanStatus": {
+          "const": "NOT_IMPLEMENTED"
+        },
+        "dependencyDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "packetRef",
+        "unitDigest",
+        "packetDigest",
+        "sourceArchiveId",
+        "encodeStatus",
+        "blockers",
+        "unresolvedFields",
+        "alternativePlanStatus",
+        "dependencyDigest"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "unitId",
+    "scope",
+    "executionStatus",
+    "calculationLayer",
+    "anchors",
+    "binding",
+    "statement",
+    "condition",
+    "exclusion",
+    "status",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:b3:interpretation-v3:interpretation-unit:3",
+  "title": "P2 staged placement /3; not an execution or publication grant"
+}
