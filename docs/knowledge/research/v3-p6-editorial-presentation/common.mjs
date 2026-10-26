@@ -1,0 +1,11 @@
+import{readFileSync}from'node:fs';import{createHash}from'node:crypto';import{dirname,resolve,relative}from'node:path';import{fileURLToPath}from'node:url';
+export const HERE=dirname(fileURLToPath(import.meta.url)),ROOT=resolve(HERE,'../../../..'),DIR=relative(ROOT,HERE);
+export const P1='docs/knowledge/research/v3-domain-rulings-p1/',P2='docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',P3='docs/knowledge/research/v3-p3-ref001-interactions/',P4='docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json',P5='docs/knowledge/research/v3-p5-ref001-whole-chart/chart-synthesis.json';
+export const json=x=>JSON.stringify(x,null,2)+'\n',sha=x=>createHash('sha256').update(x).digest('hex');
+export function file(p){if(typeof p!=='string'||!['docs/','backend/','scripts/','frontend/'].some(prefix=>p.startsWith(prefix))||p.includes('\\')||p.split('/').some(x=>!x||x==='.'||x==='..'))throw Error('UNSAFE_REFERENCE');return readFileSync(resolve(ROOT,p),'utf8').replaceAll('\r\n','\n');}
+export const read=p=>JSON.parse(file(p));
+export function pointer(v,p){if(p==='')return v;if(typeof p!=='string'||!p.startsWith('/'))throw Error('INVALID_POINTER');for(const raw of p.slice(1).split('/')){if(/~(?![01])/u.test(raw))throw Error('INVALID_ESCAPE');const k=raw.replaceAll('~1','/').replaceAll('~0','~');if(['__proto__','prototype','constructor'].includes(k)||!v||typeof v!=='object'||!Object.hasOwn(v,k))throw Error('MISSING_POINTER');v=v[k];}return v;}
+export function pin(path,p){return{path,pointer:p,sha256:sha(json(pointer(read(path),p))) };}
+export function deref(r){const pins=read(DIR+'/evidence/input-pins.json');if(!pins.some(p=>p.path===r.path&&p.sha256===sha(file(r.path))))throw Error('UNPINNED_INPUT');const v=pointer(read(r.path),r.pointer);if(sha(json(v))!==r.sha256)throw Error('STALE_TARGET');return v;}
+export function checkInputs(){const p=read(DIR+'/evidence/input-pins.json');if(new Set(p.map(p=>p.path)).size!==p.length)throw Error('DUPLICATE_PIN');for(const v of p)if(sha(file(v.path))!==v.sha256)throw Error('STALE_INPUT:'+v.path);}
+export function nodes(n,out=[],path='$'){if(!n||typeof n!=='object')return out;if(n.op)out.push({path,op:n.op,node:n});if(n.items)n.items.forEach((x,i)=>nodes(x,out,`${path}.items[${i}]`));if(n.item)nodes(n.item,out,path+'.item');return out;}

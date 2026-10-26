@@ -1,0 +1,86 @@
+[
+  {
+    "code": "APPLIES",
+    "labelVi": "Đủ điều kiện theo cách đọc này",
+    "detailsVi": "Các điều kiện đã mã hóa khớp lá số; đây là diễn giải truyền thống, không phải sự thật đã được khoa học xác nhận.",
+    "axis": "applicability",
+    "proposalStatus": "PROPOSED_NOT_ADOPTED"
+  },
+  {
+    "code": "APPLIES_UNDER_CONVENTION",
+    "labelVi": "Đủ điều kiện theo quy ước đã nêu",
+    "detailsVi": "Kết quả phụ thuộc vào quy ước được ghi rõ; cách đọc khác đã lưu có thể đổi kết quả.",
+    "axis": "applicability",
+    "proposalStatus": "PROPOSED_NOT_ADOPTED"
+  },
+  {
+    "code": "CONTESTED",
+    "labelVi": "Có cách đọc còn tranh luận",
+    "detailsVi": "Các lời đọc liên quan được giữ cùng nhau; chưa chọn lời nào thắng hoặc thay thế lời nào.",
+    "axis": "applicability",
+    "proposalStatus": "PROPOSED_NOT_ADOPTED"
+  },
+  {
+    "code": "UNRESOLVED",
+    "labelVi": "Chưa đủ cơ sở để kết luận điều kiện",
+    "detailsVi": "Còn thiếu định nghĩa hoặc chưa thống nhất cách đọc; không có nghĩa là điều kiện không khớp.",
+    "axis": "applicability",
+    "proposalStatus": "PROPOSED_NOT_ADOPTED"
+  },
+  {
+    "code": "NOT_EVALUABLE",
+    "labelVi": "Chưa đánh giá được",
+    "detailsVi": "Thiếu dữ liệu hoặc đơn vị chưa có bản mã hóa dùng được; đây không phải dự báo bất lợi. Chi tiết nêu đúng lý do của trường hợp này.",
+    "axis": "applicability",
+    "proposalStatus": "PROPOSED_NOT_ADOPTED"
+  },
+  {
+    "code": "DOES_NOT_APPLY",
+    "labelVi": "Không khớp điều kiện của lời này",
+    "detailsVi": "Ít nhất một điều kiện cần không khớp; không phải kết luận chung về cung hay con người.",
+    "axis": "applicability",
+    "proposalStatus": "PROPOSED_NOT_ADOPTED"
+  },
+  {
+    "code": "EXCLUDED",
+    "labelVi": "Thuộc trường hợp loại trừ",
+    "detailsVi": "Điều kiện loại trừ của chính lời đọc này đã khớp; không phải mọi lời đọc ở cung đều bị loại.",
+    "axis": "applicability",
+    "proposalStatus": "PROPOSED_NOT_ADOPTED"
+  },
+  {
+    "code": "BLOCKED_SOURCE",
+    "labelVi": "Đang vướng tư liệu nguồn",
+    "detailsVi": "Cần tìm hoặc làm rõ đúng đoạn nguồn; chưa thể hoàn tất đơn vị.",
+    "axis": "executionDisposition",
+    "proposalStatus": "PROPOSED_NOT_ADOPTED"
+  },
+  {
+    "code": "BLOCKED_DOMAIN",
+    "labelVi": "Đang vướng định nghĩa chuyên môn",
+    "detailsVi": "Cần làm rõ chủ thể, phạm vi hoặc điều kiện; không tự thêm nghĩa để lấp chỗ trống.",
+    "axis": "executionDisposition",
+    "proposalStatus": "PROPOSED_NOT_ADOPTED"
+  },
+  {
+    "code": "BLOCKED_MIGRATION",
+    "labelVi": "Chưa chuyển đủ cấu trúc diễn giải",
+    "detailsVi": "Cần bảo toàn cây điều kiện, ngoại lệ hoặc định danh trước khi thực thi.",
+    "axis": "executionDisposition",
+    "proposalStatus": "PROPOSED_NOT_ADOPTED"
+  },
+  {
+    "code": "WITHHELD",
+    "labelVi": "Chưa được phát hành",
+    "detailsVi": "Trạng thái quyền công bố, tách biệt với việc điều kiện có khớp hay không.",
+    "axis": "publication",
+    "proposalStatus": "PROPOSED_NOT_ADOPTED"
+  },
+  {
+    "code": "RELEASED",
+    "labelVi": "Đã được phép hiển thị",
+    "detailsVi": "Nội dung đúng phiên bản đã qua quy trình phát hành; không có nghĩa là nguồn đã được xác thực hay lời đoán là sự thật.",
+    "axis": "publication",
+    "proposalStatus": "PROPOSED_NOT_ADOPTED"
+  }
+]

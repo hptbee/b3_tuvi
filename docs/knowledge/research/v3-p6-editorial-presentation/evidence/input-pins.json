@@ -1,0 +1,606 @@
+[
+  {
+    "path": "backend/scripts/buildContextualRelease.mjs",
+    "sha256": "7e5d58e014e48cae887f17d20ee477504bdda802b9cb0ab97ec5465aadc26a33"
+  },
+  {
+    "path": "backend/scripts/buildStarRelease.mjs",
+    "sha256": "c120723f70a786b6944c533a7011068fd692f12650186fcfb9e5d9d8ef394546"
+  },
+  {
+    "path": "backend/src/calendar/b3Calendar.js",
+    "sha256": "6840c7c9a3031af860d05362d6e8131c0940dd7ce0b1aff14ea41eec344b43ee"
+  },
+  {
+    "path": "backend/src/calendar/b3Range.js",
+    "sha256": "6ccf139614d0e5b26fe4ac5a09bcdbfe28acb1b07d430fa330b2a5c0ab2be01f"
+  },
+  {
+    "path": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
+    "sha256": "ea72c43fcc971adb481af207012ab966d725d342f406b2ffc3873add84961a16"
+  },
+  {
+    "path": "backend/src/data/NAP_AM_MAP.json",
+    "sha256": "7b51e01db0da1d03e1c3050de3c3c82054669ddfc5d6b98eeec1ad71cae3f44a"
+  },
+  {
+    "path": "backend/src/data/bsArray.json",
+    "sha256": "e6b34abbb232f315400d1cd3bfb8873b25c3dc6e4b2725279d0e202915ebcfd6"
+  },
+  {
+    "path": "backend/src/data/formulaV1.mjs",
+    "sha256": "c90d37f3a002d1d318f3ab4e9d5324dd35211f7f04b2b69be912dfc373ddcdce"
+  },
+  {
+    "path": "backend/src/data/khoiMap.json",
+    "sha256": "4f8aca679c2fb977a64dad35e64a348815a7f68918482a6ec0e14c0a6ead96e7"
+  },
+  {
+    "path": "backend/src/data/locMap.json",
+    "sha256": "51428adc15f8664a955bda2fd78510e03037d5e565aeab3185bca38ed8f4b16f"
+  },
+  {
+    "path": "backend/src/data/meanings/legacy-stars.v1.json",
+    "sha256": "2cdcd9f61d4bcfa9b3ac53bd817fa37f7e5a50796f181409a38c3f2798a651be"
+  },
+  {
+    "path": "backend/src/data/phuRing.json",
+    "sha256": "1fe813a8af7b3173b10a912ad2a6ea4faf216c359cdfc01ab1d235d198cbc1ec"
+  },
+  {
+    "path": "backend/src/data/rulesV2.json",
+    "sha256": "d0fba077e3c00e1f7e114184a3de022985b0e460c31deab1ae351690905a4858"
+  },
+  {
+    "path": "backend/src/data/starStatus.json",
+    "sha256": "2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f"
+  },
+  {
+    "path": "backend/src/data/tsArray.json",
+    "sha256": "5c9e18c4d0a775bad68ada00bb89cedc563b7388f34306e91494660aee840d26"
+  },
+  {
+    "path": "backend/src/data/tuHoaMap.json",
+    "sha256": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494"
+  },
+  {
+    "path": "backend/src/data/tuviRing.json",
+    "sha256": "19e4f6f5c27de6d92aad3cc5323b8f3b13b7ec2ffa69de5e884fa567e9eb8fcb"
+  },
+  {
+    "path": "backend/src/data/vietMap.json",
+    "sha256": "f8a2727d255a3a5bb7a481bf698001819cd5660553adeba6ee351e3e4d4f0b26"
+  },
+  {
+    "path": "backend/src/engine/chartInput.js",
+    "sha256": "f8dd5bb4dfe0c556794fce189abbea9cf134e934beb5f4e6c17a5980ae25bf54"
+  },
+  {
+    "path": "backend/src/engine/chartQuery.js",
+    "sha256": "5471e8ccf436aa6b2c2c4194934766d104edbcfb42b05e224df974df66db7b47"
+  },
+  {
+    "path": "backend/src/engine/combinationMatch.js",
+    "sha256": "d524b699254af55ed72bc68c8b7f827bc4d4f8d8ea8a27252fc86f285208b758"
+  },
+  {
+    "path": "backend/src/engine/combinationPublic.js",
+    "sha256": "c1231346511b80aee9b69f254c5875cbb02e45bed026b024f9656040a8339707"
+  },
+  {
+    "path": "backend/src/engine/conditionEval.js",
+    "sha256": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4"
+  },
+  {
+    "path": "backend/src/engine/constants.js",
+    "sha256": "849e69d15a2709e7350f09b673fe558774db9eb3d02116a1b5c23a0d38da18ef"
+  },
+  {
+    "path": "backend/src/engine/hourBranch.js",
+    "sha256": "c9e4c30c2939c64bdab3a98d378200f2be8ecbf801bb33446a74fc262827d625"
+  },
+  {
+    "path": "backend/src/engine/lunar.js",
+    "sha256": "16324a19bc725173d0a498e2fd55d37b138986ff0f82c5ecf7eeba8ceb0d02ae"
+  },
+  {
+    "path": "backend/src/engine/normalizeChart.js",
+    "sha256": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b"
+  },
+  {
+    "path": "backend/src/engine/palaceCatalog.js",
+    "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9"
+  },
+  {
+    "path": "backend/src/engine/palaceRelation.js",
+    "sha256": "91ed9232b41866b74abbddb470e7bbfed48e9e5c509f5e3a7daaf229a5fe88d5"
+  },
+  {
+    "path": "backend/src/engine/ruleEngine.js",
+    "sha256": "231aa3318d7a99061fc9b465af110a38ef4286c892cbfc29fbc9f6b8dc032dba"
+  },
+  {
+    "path": "backend/src/engine/schoolProfile.js",
+    "sha256": "a828a2a63abd5ffb9b17fb84b07e5a339510205a4be41eab44fa763f76be6890"
+  },
+  {
+    "path": "backend/src/engine/starCatalog.js",
+    "sha256": "5fc308599204b76e6a801a8ecbef1967b297f14514fde8d67c03be4f17188317"
+  },
+  {
+    "path": "backend/src/engine/starNames.js",
+    "sha256": "e2e57372c9df9e4c5bce9c6082260421901bb8d9cbb09341d08e1a37b9586417"
+  },
+  {
+    "path": "backend/src/engine/tuviRules.mjs",
+    "sha256": "d9f2fbcd3a3877eccfe10ce83485d9c50d1ab63b1bfdab93da4a6f6876c8b343"
+  },
+  {
+    "path": "backend/src/knowledge/conditional/chartFacts.js",
+    "sha256": "176577319bf7021f63e396904ddbb7deab88bb1091f22f1ad4b6ee8d02770240"
+  },
+  {
+    "path": "backend/src/knowledge/conditional/contract.js",
+    "sha256": "0541193d9f7d47ab5026505558f2db6d4b89312d72af939a06c357c04da7fbe4"
+  },
+  {
+    "path": "backend/src/knowledge/contextualRelease/contextual-release.v1.json",
+    "sha256": "da8e1f70593ede78d29b44dd593c61335163f4c995664fc596987e0c5b702c58"
+  },
+  {
+    "path": "backend/src/knowledge/contextualRelease/contextualContent.js",
+    "sha256": "f4ac3c5d31f7ed1bbbaea6bca37ec6ea9f55b7d6e7f4b0376ea7b1489067fdeb"
+  },
+  {
+    "path": "backend/src/knowledge/contextualRelease/contextualReleasePolicy.js",
+    "sha256": "b71288bcf7db51cd40cf6a3956b565487325f1fe210032349200d606545e5138"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/candidateProfile.js",
+    "sha256": "d4110ae24dcc5683455dfd388106a218faed9aeffe70e0edb8ea4311d7c86d49"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/condition.js",
+    "sha256": "3761e7982a1b2ea5af31e438ada963fb96ed309f85ef9fa995e5c576f9459ede"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/contextualLeaves.js",
+    "sha256": "c25183956b3c9dbcec0f8204e2aa577b33f9d71adc2abfd45147921e883c4c25"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/contextualProfile.js",
+    "sha256": "01c26cbc7213ce4c3d4135e441973d4a656beb7ea1b05028dd3e811509b36d40"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/contextualQuality.js",
+    "sha256": "6309f3ce192ba3cc059e945491dc9c3208b616570a74537360da887f89c0b2bb"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/alternatives.js",
+    "sha256": "fe843d90d764fda8f1cd30557432266e7c80ca62ed28d313e500754274271eb7"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/applicability.js",
+    "sha256": "0965e4f12e34a4fa4145cea85e4af813ab51960d8bb51061fcd24db7c5d14c11"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/applicabilityReport.js",
+    "sha256": "340048d2eff9bb0dd18529889681f0ae1f8c6cc6b6c7195944a0e8f7e6104466"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/contextualMigration.js",
+    "sha256": "60949bcf1108a1daea3c7bd1aab913567d831ab11c32db8198e682b53e0e62b1"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/migration.js",
+    "sha256": "b12b3cc4b09401adfac90876f6a0ace22cef4c06460559ddbcacbe0c68e7134b"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/p2Corpus.js",
+    "sha256": "bf542dd1089d9ac3c9d0d31c4477bbe5cf2788d2c0af53cd5f104c1b7059fdca"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
+    "sha256": "d25e27bb76d122b5ddcb06512fdebb493df9038cfc7d7a7fd04487066884ee33"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/p2ExecutionPlan.js",
+    "sha256": "e61571f4175c3d231709ad203655292fb06e03badbf2c4a638be14eb4192ff5d"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/p2Preparation.js",
+    "sha256": "67a73833172ed7d72674aba41ff6666a525227164478498933503c3374bfe808"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/p3Runtime.js",
+    "sha256": "886095dc338d106a894c27a6bfbfe065549817d8ad432349919f73ec529a5062"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/palaceDossiers.js",
+    "sha256": "3b95343865668fe406d70b9a3d05f792edcb18f62ea9eb794ed5f4e74cea0f4b"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/peers.js",
+    "sha256": "9607922ed1878d6da33f543719a8620dcbaf9427c0bc19b80b8547131595dadd"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js",
+    "sha256": "efb58b65ebb5f72246feaf22b47dea97bc6e2c04b5de1d2469d98b80e946a07b"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/preview/transport.js",
+    "sha256": "51467588cb8899f727b3781f6cdb0d07f8fe18154238feefcbb4256dc50f6d33"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/reviewedPacket.js",
+    "sha256": "b2508f0407d55ae90427be410d723c5fce09f45cc1489bf2f20b3af2a6011195"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/reviewedV2.js",
+    "sha256": "5ce8eb2f326aab87207a2fcbc55aed617d63b58ab0f50c219f3e2a0f914e5718"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/interpretationV3/validate.js",
+    "sha256": "7ad98873af0c0ff212cc62a08885954b0473a088727adc237f33c481787dedb2"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/plainSnapshot.js",
+    "sha256": "96709e35183db7e01839a22fff985c1e800ae8158ee54bb5c3914a043ef2765d"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+    "sha256": "1b690f0386e59a9a7d182be124ae3e238c95e20628be21fad524bbb8dad3a204"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/profiles/b3-domain-candidates.v1.json",
+    "sha256": "4d82b4b08630b37aa218b340cb04ed545399f1bb88e64eca5515bce789e99acf"
+  },
+  {
+    "path": "backend/src/knowledge/semantics/profiles/tu-hoa-school-tables.v1.json",
+    "sha256": "fe8be5ed8109c1b35a4c6a261c256588dfd2fd214296f14ccb3d837b1b3c7aac"
+  },
+  {
+    "path": "backend/src/knowledge/stars/aiReleasePolicy.js",
+    "sha256": "32aede6414a4cff1022418e39c16e47818bd7c4c58b45871a1d5207f2b5ffda8"
+  },
+  {
+    "path": "backend/src/knowledge/stars/recordRevisions.js",
+    "sha256": "3c3539d247f71083ade210ccee94a57ecfbd8351dd3165ba9e230b5630965000"
+  },
+  {
+    "path": "backend/src/knowledge/stars/star-release.v2.json",
+    "sha256": "b598ecef2a8bdbce2df32e247b9356fa82df9d8f7966480bfa0f10edcacd461c"
+  },
+  {
+    "path": "backend/src/knowledge/stars/starContent.js",
+    "sha256": "d9f34fd4be041f1e9d7f589398f086ed23cae25e33a191ebd1504559e06e0a1d"
+  },
+  {
+    "path": "backend/src/knowledge/stars/starReleaseGates.js",
+    "sha256": "274f1eff2281f257f69846673e4ee8850b7496e88c41f05fb9406171adcd7332"
+  },
+  {
+    "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+    "sha256": "d5a4091058c4115175874648ca637a980fe1306fffdf62b1e95bfe816006967a"
+  },
+  {
+    "path": "backend/src/knowledge/stars/supportingStarContent.js",
+    "sha256": "e07b163c761bc9e6de7839431b17a5afb6db23b78fcb740f86551a40d5519173"
+  },
+  {
+    "path": "docs/engineering/INTERPRETATION_C2_EXECUTION.md",
+    "sha256": "1ccd9951fcee5d9869a9280ad9180a7bc7104f1d6869e2377b6fbb6c68a4e000"
+  },
+  {
+    "path": "docs/engineering/INTERPRETATION_D1_P3_RUNTIME.md",
+    "sha256": "409ae1e85ff08642b251e11f5019d46b06df383698a2d549fe56a7ee1435c9ad"
+  },
+  {
+    "path": "docs/engineering/INTERPRETATION_D2_PALACE_DOSSIERS.md",
+    "sha256": "e5c551b981953c939d61a9eafd214153104930fff0a89989f2b8f1547bb78232"
+  },
+  {
+    "path": "docs/engineering/quality/V3_MIGRATION_RECONCILIATION.json",
+    "sha256": "510810356ba648e3d3ae2047d9ac962490fc50045b2221b1e7fa06c5a4e59e5a"
+  },
+  {
+    "path": "docs/engineering/quality/V3_P2_EXECUTION_REF001.json",
+    "sha256": "b91f9ac3f53b29da5f14bbdb21c426912305e20dc90734d1f8d49e872d37765b"
+  },
+  {
+    "path": "docs/engineering/quality/V3_P3_RUNTIME_REF001.json",
+    "sha256": "58d644693a732e5bd0451b49f18bc3376eb6e418b71ad5aa9c9ba2e612e7ed38"
+  },
+  {
+    "path": "docs/engineering/quality/V3_P4_DOSSIERS_REF001.json",
+    "sha256": "d232cf142921d572a0398627b8c5811a0258120ddec23423392128c17c2ca8cd"
+  },
+  {
+    "path": "docs/knowledge/interpretation-claims.json",
+    "sha256": "3b3f4587a8850c44b57953a783f404663bdd429aaa5fc75e518241e614ec4b7d"
+  },
+  {
+    "path": "docs/knowledge/releases/ai-reviewers.json",
+    "sha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef"
+  },
+  {
+    "path": "docs/knowledge/releases/authorized-reviewers.json",
+    "sha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3"
+  },
+  {
+    "path": "docs/knowledge/releases/contextual-stars-v2/ai-release-ledger.json",
+    "sha256": "d6119cb266f5984ce31d42932f2d6a1e81b0a5baa6858f20c59d936e85fbac0c"
+  },
+  {
+    "path": "docs/knowledge/releases/star-library-v2/ai-release-ledger.json",
+    "sha256": "542b05c5313a37d52ba5e3eb36e654629a880cca3294c6bd66cd00d90d518a8a"
+  },
+  {
+    "path": "docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-99b7f5b1dab3.json",
+    "sha256": "e96707bd4bed6e320893125ce3bc0cfa67d7cd329b8ed15225061b9a718f4efb"
+  },
+  {
+    "path": "docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-bac0934f590e.json",
+    "sha256": "937d84938031b7fa71ea176efffd7dbe5981aabe49a32afc77da5a5a5ffb498a"
+  },
+  {
+    "path": "docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-c1dfb41caa80.json",
+    "sha256": "d17fb2161db059a9d88be13dab968869ffee5d6d4d6bc4c3b59faa56a678fde7"
+  },
+  {
+    "path": "docs/knowledge/releases/star-library-v2/review-ledger.json",
+    "sha256": "c8d3de27b0ca0fae158578ff5aaea341ccca5a4ec7f882987602134cd833afcf"
+  },
+  {
+    "path": "docs/knowledge/releases/star-library-v2/revisions/REVISIONS-1.json",
+    "sha256": "40c0fa4b87b4495111b410a4b54bb379a084fdc21bebf397aae982cb7ac58830"
+  },
+  {
+    "path": "docs/knowledge/releases/star-library-v2/revisions/REVISIONS-2.json",
+    "sha256": "aed7eca1a24d93d5abea83f1ada4fec5a527c79227d2796135889c7cb5b9f044"
+  },
+  {
+    "path": "docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json",
+    "sha256": "7827f806e6c8ba4afcc27e37cbdfc00201452f96e0b6e6672ba846eb915a19c3"
+  },
+  {
+    "path": "docs/knowledge/releases/supporting-stars-v1/review-ledger.json",
+    "sha256": "e85ffe5bc26d1ba7ce1debdbf1f927016a30f71b6c732b2a4c955b2e3c7ba507"
+  },
+  {
+    "path": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
+    "sha256": "6184a40ef71997fdb294ec1ee1e820f8f5677dec136f1de29edaa7842444ac0a"
+  },
+  {
+    "path": "docs/knowledge/research/contextual-stars-v2/inputs/editorial-vi.json",
+    "sha256": "66f9ac7016fcc0abd0755927e7010133c6e436aac514f2153b6cbe0821b1cec9"
+  },
+  {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+    "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+    "sha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+  },
+  {
+    "path": "docs/knowledge/research/knowledge-first-batch-10/qa-phu-excerpt.txt",
+    "sha256": "ab1809a869bc0f5b4e477a67a4e282add27a9f78cf2507e10df8d1acd2a47cbe"
+  },
+  {
+    "path": "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt",
+    "sha256": "a527e1ee5669a11444a2ea11b3cf9f4e1913de3a8b961ab98d422195e6d03867"
+  },
+  {
+    "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+    "sha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6"
+  },
+  {
+    "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+    "sha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875"
+  },
+  {
+    "path": "docs/knowledge/research/star-library-v2/STAR_LIBRARY.json",
+    "sha256": "b575e657282bfdd99f32a18d23db887c2133695cb6bf1f8fa27205cdda6bec1a"
+  },
+  {
+    "path": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+    "sha256": "35400b8339b7b19e7a25b7888e318aed3bd6a15b788b7c8d44b32e245406f959"
+  },
+  {
+    "path": "docs/knowledge/research/v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md",
+    "sha256": "284d26fc958100e3b52d17e3ece3a54aa2fc466e71811d28f62a7235780106c3"
+  },
+  {
+    "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+    "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe"
+  },
+  {
+    "path": "docs/knowledge/research/v3-domain-rulings-p1/migration-register.json",
+    "sha256": "33c8f16a3f07a34115d9881db6d4845909262018ec59890b80e24dd754a19ca8"
+  },
+  {
+    "path": "docs/knowledge/research/v3-domain-rulings-p1/migration-rulings.json",
+    "sha256": "cd38078a69833d9129224bebc0dbd42ef080474812ed3eebfc6e3e507dffbb9d"
+  },
+  {
+    "path": "docs/knowledge/research/v3-domain-rulings-p1/node-origins.json",
+    "sha256": "cddcc2737a3f94d54463f73199a7289f56bbcf3628c6df20fec165c9b31c230f"
+  },
+  {
+    "path": "docs/knowledge/research/v3-domain-rulings-p1/ref001-decisiveness.json",
+    "sha256": "cd1357d1a7e73f29a34f1876b85a10dd7c5da4bb5c8b5c79d6a47607d5623804"
+  },
+  {
+    "path": "docs/knowledge/research/v3-domain-rulings-p1/relation-rulings.json",
+    "sha256": "82abe6a3b96d958d92dbe984ee02e179034450dbfc9d61d1aa87c47b822624dd"
+  },
+  {
+    "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+    "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+  },
+  {
+    "path": "docs/knowledge/research/v3-domain-rulings-p1/rule-classes.json",
+    "sha256": "c7e3283a6b0937b5b2b60393b93ac4321341ac900c6f38c22766997c05c7d29c"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-independent-placement-audit/ENGINEERING_HANDOFF.md",
+    "sha256": "1041b5b0d164e6b5b92dff720904fd5999bfef876bb52524fe8c5ec6bcabb7ba"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-independent-placement-audit/audit.json",
+    "sha256": "8d17c1a4fffe5738cc1ce23bcb73566cc60082446b5a983794f574061a61f5e7"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-independent-placement-audit/fixtures.authored.json",
+    "sha256": "aca04d170ad82a8dff64767c4df4ff4dfb40910306eb127e38b8f5371e16e1aa"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-independent-placement-audit/rules.authored.json",
+    "sha256": "05b621c8acb899c225ff6cfec5ecfca74c8f779dd90662e43733247fe33a3ae7"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-independent-placement-audit/sources.authored.json",
+    "sha256": "cd1a2d7474f2c5d679ffa914ae8f7c3fd31a5b3f993a42de4485e68c75c2bba6"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p2-domain-unblocking/CONTRACT_PROPOSALS.md",
+    "sha256": "e989b1b1ae53620784bc1dabb437d3ca33f7a156cfb791f00cd6c80120f64553"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p2-domain-unblocking/SOURCE_RULINGS.md",
+    "sha256": "43f7019dcd0293e9a9a429ff7a3e19e6b8ca7a389830695a7abdd612908527bf"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p2-domain-unblocking/rulings.authored.json",
+    "sha256": "9ac6503a02ded58ff264679519433bfb6db89b90db559682a3b0239f17b08ce9"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p2-domain-unblocking/unblocking.json",
+    "sha256": "d935abe2df5bb43243d8411455d070aafdf4c5066ad244c7ab73be70d4833027"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+    "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p2-ref001-star-specs/ref001-verification.json",
+    "sha256": "fd1133747756a0facc875bd97290b58a8574fe36aa9ec23b1e3f46a349228d99"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+    "sha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+    "sha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+    "sha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-ref001-interactions/research-index.json",
+    "sha256": "2fbabc570357359e599b0852006d432e283d04bc5d4912fc46144a05366e6cd6"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-source-fixture-verification/ENGINEERING_HANDOFF.md",
+    "sha256": "db00dec1f5428bc11a6f6046bf97cee2a38c5fd326bee640811772827422e31f"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+    "sha256": "5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-source-fixture-verification/research.authored.json",
+    "sha256": "22c6ead42266095bbed02d5008d04accfb702a7edfa45898a66bb3adef89661c"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-source-fixture-verification/verification.json",
+    "sha256": "025ed97120582ca99d830fab59ce0d139312ec47967e953d2988cf1e0bc13b83"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/ENGINEERING_HANDOFF.md",
+    "sha256": "a772ddd6c1afd3f1bdabebf8f7b654d246b26a7fb1cbc242723ce3a1d81ea027"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/compact.mjs",
+    "sha256": "96cf18f8ab8d4df1786f86a20accdc088b71111ec43c176dfe6ac8f7e205a4b8"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/counterexamples.authored.json",
+    "sha256": "53f7073cc1a8af9eb5d301d3075c3ce06a3a0ab936a9608e8b03ae104b2adfca"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+    "sha256": "70e3c606c3e6807d17653b228129c7f8830eb646a2af25b7dfa2e5997801cfa7"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+    "sha256": "5da4d9bce9fbdb674db267d50e80d63a21639f376688d524afc49a4e3d653731"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palaces.authored.json",
+    "sha256": "22b84b84d1338462d989fe97ddc3650ec9abc114f4df32cab26d05fd0d8a4946"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/reconciliation.authored.json",
+    "sha256": "e4e0f044fe117b55d90006119cad418c45bc6ee67425c823b29d048da96991f1"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/ENGINEERING_HANDOFF.md",
+    "sha256": "c3f0388457dddc230a10d7ae776126aba80941da7011310582026f58e8521c4e"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/chart-synthesis.json",
+    "sha256": "ca546f241cb9bf5843590a46c803538000655c103d0f69535c6431dd606804dd"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+    "sha256": "01e87cf81062066ff2c029088686c91e280f4f33a49aa343d4e3454bf4d05be1"
+  },
+  {
+    "path": "docs/planning/TUVI_INTERPRETATION_ROADMAP_V3.md",
+    "sha256": "dc7d0a5fc8242f1e13b9e83ba78839385db771a8257f5789ad18ec45bf1dbcd8"
+  },
+  {
+    "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+    "sha256": "c8540e79e0c6cdb46bad742505e974bf50bcadcb43b54de2960215daf1c2d3c1"
+  },
+  {
+    "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+    "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624"
+  },
+  {
+    "path": "docs/tuvi/RELEASE_GOVERNANCE_V2.md",
+    "sha256": "1f4d8818bee55cddacbf142e0df30c6268cfc1b9adc9aeeff7c12f5ca5974374"
+  },
+  {
+    "path": "frontend/src/components/ChartInspector.jsx",
+    "sha256": "18549782788c092b5ccfe2ab5b8a842d9db7edd44501d5cbc09f82f35b787edc"
+  },
+  {
+    "path": "frontend/src/components/StarQuickView.jsx",
+    "sha256": "dc6953988d07186b7c204acd243f0fb8dba918a3f210e473925701251761fe0c"
+  },
+  {
+    "path": "frontend/src/preview/InternalV3PalaceInspector.jsx",
+    "sha256": "214884770cab43b20d67615fa300b49176733ced07838ca0e8f40827809d3cb5"
+  },
+  {
+    "path": "frontend/src/preview/V3InterpretationPanel.jsx",
+    "sha256": "f6888d09e4efc25e79246dd8a312762a114da97d4b92d556a3c212669bb2fe20"
+  },
+  {
+    "path": "frontend/src/tuvi/v3PalacePreview.js",
+    "sha256": "e6da5ad9ab1bd892530cdd59331500504307f7bc1cc8c12737d8373c0c52e9fd"
+  },
+  {
+    "path": "frontend/src/tuvi/v3Preview.js",
+    "sha256": "056e0d022ce0b22aee4c8f1f98cff277c58991f1690b40c4bf427d6c79e3b8fa"
+  },
+  {
+    "path": "scripts/release/prepare-ai-review.mjs",
+    "sha256": "f38a1ec87afd30a18fdb5edaab711806745f82d55a3050d13a98d7900442945a"
+  }
+]

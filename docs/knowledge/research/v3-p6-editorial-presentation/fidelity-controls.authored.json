@@ -1,0 +1,394 @@
+[
+  {
+    "exampleId": "P6-E01",
+    "sentenceIds": [
+      "e01-a",
+      "e01-b",
+      "e01-c"
+    ],
+    "sentences": [
+      {
+        "id": "e01-a",
+        "sha256": "42d14740bb30970fb5a43b2990a71c782f1dcc1993bb3087363f40d7d30b4757",
+        "kind": "MEANING",
+        "unitIds": [
+          "CSI-v1-thien_phu-menh-12"
+        ],
+        "sourceIds": [
+          "J2:244",
+          "J2:246"
+        ],
+        "polarity": "UNFAVOURABLE"
+      },
+      {
+        "id": "e01-b",
+        "sha256": "de55781fff08867a77dd0342c4b15fe472e943702878dacb8ac3a68562b5eb14",
+        "kind": "MEANING",
+        "unitIds": [
+          "CSI-v2-thien_phu-menh-01"
+        ],
+        "sourceIds": [
+          "J2:237"
+        ],
+        "polarity": "UNFAVOURABLE"
+      },
+      {
+        "id": "e01-c",
+        "sha256": "7005e1d71844fef66827a84d3154ba8cebd5d9b7a5d8e1ffae05991ea2c69794",
+        "kind": "DISCLOSURE",
+        "unitIds": [],
+        "sourceIds": [],
+        "polarity": null
+      }
+    ],
+    "unitIds": [
+      "CSI-v1-thien_phu-menh-12",
+      "CSI-v2-thien_phu-menh-01"
+    ],
+    "requiredMeaningTerms": [
+      "gian trá",
+      "lao khổ",
+      "dối trá"
+    ]
+  },
+  {
+    "exampleId": "P6-E02",
+    "sentenceIds": [
+      "e02-a",
+      "e02-b",
+      "e02-c"
+    ],
+    "sentences": [
+      {
+        "id": "e02-a",
+        "sha256": "71df4dc5751bf0d599704394edce7da08b474de3bbd375aac83182f1cc31478e",
+        "kind": "MEANING",
+        "unitIds": [
+          "CSI-v1-tu_vi-phu_the-05"
+        ],
+        "sourceIds": [
+          "J2:577"
+        ],
+        "polarity": "UNFAVOURABLE"
+      },
+      {
+        "id": "e02-b",
+        "sha256": "d6fb163d0a3f889e7a5de8d6476058a0cd14c5c911d1745247cc53e912f5e745",
+        "kind": "MEANING",
+        "unitIds": [
+          "CSI-v1-tu_vi-phu_the-06"
+        ],
+        "sourceIds": [
+          "J2:591"
+        ],
+        "polarity": "MIXED"
+      },
+      {
+        "id": "e02-c",
+        "sha256": "29f973c7d351a2787548f2a3c4fef36a3638587d3efbcdd7110b21dbb7ab6cb3",
+        "kind": "DISCLOSURE",
+        "unitIds": [],
+        "sourceIds": [],
+        "polarity": null
+      }
+    ],
+    "unitIds": [
+      "CSI-v1-tu_vi-phu_the-05",
+      "CSI-v1-tu_vi-phu_the-06"
+    ],
+    "requiredMeaningTerms": [
+      "hình khắc",
+      "lớn tuổi"
+    ]
+  },
+  {
+    "exampleId": "P6-E03",
+    "sentenceIds": [
+      "e03-a",
+      "e03-b",
+      "e03-c"
+    ],
+    "sentences": [
+      {
+        "id": "e03-a",
+        "sha256": "f580190769d69dc48a772615ce1aa2c73a418dc4b56d0674174ad3b18017f422",
+        "kind": "MEANING",
+        "unitIds": [
+          "P2:vu_khuc:thien_di:2"
+        ],
+        "sourceIds": [
+          "J2:691"
+        ],
+        "polarity": "UNFAVOURABLE"
+      },
+      {
+        "id": "e03-b",
+        "sha256": "d6dc07645c488908071028a47a9f8b676cded46246a8d65b76c9e304d6f0fd9b",
+        "kind": "MEANING",
+        "unitIds": [
+          "P2:that_sat:thien_di:2"
+        ],
+        "sourceIds": [
+          "J2:700"
+        ],
+        "polarity": "FAVOURABLE"
+      },
+      {
+        "id": "e03-c",
+        "sha256": "a899a75b97f6ca67f7c1c3008f6a75e3292c78a68594aa2eece5e5f985ae7e45",
+        "kind": "DISCLOSURE",
+        "unitIds": [],
+        "sourceIds": [],
+        "polarity": null
+      }
+    ],
+    "unitIds": [
+      "P2:vu_khuc:thien_di:2",
+      "P2:that_sat:thien_di:2"
+    ],
+    "requiredMeaningTerms": [
+      "không được yên ổn",
+      "vận động"
+    ]
+  },
+  {
+    "exampleId": "P6-E04",
+    "sentenceIds": [
+      "e04-a",
+      "e04-b",
+      "e04-c"
+    ],
+    "sentences": [
+      {
+        "id": "e04-a",
+        "sha256": "c58ccfda6db803fcfb5f024dbe26528875805058a1742d347c5caaff73fe608c",
+        "kind": "MEANING",
+        "unitIds": [
+          "CSI-v2-thien_dong-no_boc-04"
+        ],
+        "sourceIds": [
+          "J2:717"
+        ],
+        "polarity": "FAVOURABLE"
+      },
+      {
+        "id": "e04-b",
+        "sha256": "4435141c5dcfd3bf831dbe7ed3e0747ec90715f27bcb5d66594a4bda3a20f007",
+        "kind": "MEANING",
+        "unitIds": [
+          "CSI-v2-thien_dong-no_boc-10"
+        ],
+        "sourceIds": [
+          "J2:724"
+        ],
+        "polarity": "FAVOURABLE"
+      },
+      {
+        "id": "e04-c",
+        "sha256": "b6a14913e3476ca127abdbf561cc94a58dba90ad1713bc2cfe304acd6c14d07d",
+        "kind": "DISCLOSURE",
+        "unitIds": [],
+        "sourceIds": [],
+        "polarity": null
+      }
+    ],
+    "unitIds": [
+      "CSI-v2-thien_dong-no_boc-04",
+      "CSI-v2-thien_dong-no_boc-10"
+    ],
+    "requiredMeaningTerms": [
+      "giúp chủ",
+      "giữ gìn nhà cửa"
+    ]
+  },
+  {
+    "exampleId": "P6-E05",
+    "sentenceIds": [
+      "e05-a",
+      "e05-b",
+      "e05-c"
+    ],
+    "sentences": [
+      {
+        "id": "e05-a",
+        "sha256": "ae737604ca9f7ad8d54ac43d091401da607c5f9ea1c86b075215cfe517c13a6d",
+        "kind": "MEANING",
+        "unitIds": [
+          "P2:tham_lang:phuc_duc:2"
+        ],
+        "sourceIds": [
+          "J2:800"
+        ],
+        "polarity": "UNFAVOURABLE"
+      },
+      {
+        "id": "e05-b",
+        "sha256": "0c15978c6248bdd23018b24a3edbe3377e3553fd4ff35bc56d852a00709b18d2",
+        "kind": "DISCLOSURE",
+        "unitIds": [
+          "P2:liem_trinh:phuc_duc:1"
+        ],
+        "sourceIds": [
+          "J2:797"
+        ],
+        "polarity": null
+      },
+      {
+        "id": "e05-c",
+        "sha256": "43633773992b819ceb76abe98788bb290e7405a8137f5bcfb231e957cfd180a4",
+        "kind": "MEANING",
+        "unitIds": [
+          "P2:liem_trinh:phuc_duc:2"
+        ],
+        "sourceIds": [
+          "J2:797"
+        ],
+        "polarity": "MIXED"
+      }
+    ],
+    "unitIds": [
+      "P2:tham_lang:phuc_duc:2",
+      "P2:liem_trinh:phuc_duc:1",
+      "P2:liem_trinh:phuc_duc:2"
+    ],
+    "requiredMeaningTerms": [
+      "phúc mỏng",
+      "lao khổ suốt đời",
+      "cuối đời như ý"
+    ]
+  },
+  {
+    "exampleId": "P6-E06",
+    "sentenceIds": [
+      "e06-a",
+      "e06-b",
+      "e06-c"
+    ],
+    "sentences": [
+      {
+        "id": "e06-a",
+        "sha256": "fa288dec1a0d45843b2be271f5e1b25fc78e3e374d6b3aadce2683edbf517475",
+        "kind": "MEANING",
+        "unitIds": [
+          "P2S:thien_viet:tai_bach:1"
+        ],
+        "sourceIds": [
+          "J2:661"
+        ],
+        "polarity": "FAVOURABLE"
+      },
+      {
+        "id": "e06-b",
+        "sha256": "8724b2dfea0386d95d9dc733164561782b12bf965e80cd8b18639e72795f3b26",
+        "kind": "MEANING",
+        "unitIds": [
+          "P2S:ta_phu:tai_bach:1",
+          "P2S:ta_phu:tai_bach:2"
+        ],
+        "sourceIds": [
+          "J2:655"
+        ],
+        "polarity": "MIXED"
+      },
+      {
+        "id": "e06-c",
+        "sha256": "fa3b90ded9787084e349ee8dc1b0318a35caa4ed66fe49e0ebfac562cda786ce",
+        "kind": "COVERAGE",
+        "unitIds": [],
+        "sourceIds": [],
+        "polarity": null
+      }
+    ],
+    "unitIds": [
+      "P2S:thien_viet:tai_bach:1",
+      "P2S:ta_phu:tai_bach:1",
+      "P2S:ta_phu:tai_bach:2"
+    ],
+    "requiredMeaningTerms": [
+      "thanh cao",
+      "toại ý",
+      "không tụ được"
+    ]
+  },
+  {
+    "exampleId": "P6-E07",
+    "sentenceIds": [
+      "e07-a"
+    ],
+    "sentences": [
+      {
+        "id": "e07-a",
+        "sha256": "fe3a0d054225a48fbc13b50f101931855de8ef80b89868c7686037a817078f45",
+        "kind": "COVERAGE",
+        "unitIds": [],
+        "sourceIds": [],
+        "polarity": null
+      }
+    ],
+    "unitIds": [],
+    "requiredMeaningTerms": []
+  },
+  {
+    "exampleId": "P6-E08",
+    "sentenceIds": [
+      "e08-a",
+      "e08-b"
+    ],
+    "sentences": [
+      {
+        "id": "e08-a",
+        "sha256": "06aa70572119a79a687652aa4ef412dd0a222ced0e4358170e32652e4f285ff6",
+        "kind": "STRUCTURE",
+        "unitIds": [],
+        "sourceIds": [],
+        "polarity": null
+      },
+      {
+        "id": "e08-b",
+        "sha256": "cbe5e89f619329d8b8ae2477e1ac47e10e7c988c757b34b1348ecb7206c114f1",
+        "kind": "DISCLOSURE",
+        "unitIds": [],
+        "sourceIds": [],
+        "polarity": null
+      }
+    ],
+    "unitIds": [],
+    "requiredMeaningTerms": []
+  },
+  {
+    "exampleId": "P6-E09",
+    "sentenceIds": [
+      "e09-a"
+    ],
+    "sentences": [
+      {
+        "id": "e09-a",
+        "sha256": "68848dfddbad36e43b89648225c8c11153adab59730594cc5f24cc9ace9c0faa",
+        "kind": "FACT",
+        "unitIds": [],
+        "sourceIds": [],
+        "polarity": null
+      }
+    ],
+    "unitIds": [],
+    "requiredMeaningTerms": []
+  },
+  {
+    "exampleId": "P6-E10",
+    "sentenceIds": [
+      "e10-a"
+    ],
+    "sentences": [
+      {
+        "id": "e10-a",
+        "sha256": "50ea743b29fd061062133893bc62effeb06a19fe77ab0ed569e451a431a98573",
+        "kind": "FACT",
+        "unitIds": [],
+        "sourceIds": [],
+        "polarity": null
+      }
+    ],
+    "unitIds": [],
+    "requiredMeaningTerms": []
+  }
+]

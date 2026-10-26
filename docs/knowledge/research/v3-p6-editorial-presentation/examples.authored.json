@@ -1,0 +1,720 @@
+[
+  {
+    "id": "P6-E01",
+    "titleVi": "Thiên Phủ tại Mệnh: quy ước quyết định kết quả",
+    "level": "STAR",
+    "publication": "WITHHELD",
+    "editorialState": "PROPOSED_RESEARCH_REVIEW_ONLY",
+    "sourceFidelityRelease": "NOT_REVIEWED",
+    "traditionalValidation": "NONE",
+    "method": "NONE",
+    "unitRefs": [
+      {
+        "unitId": "CSI-v1-thien_phu-menh-12",
+        "record": {
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "pointer": "/units/100",
+          "sha256": "1a157e5501502ed2d70650df2a91fad2833659eea25602816eb362e29474b355"
+        }
+      },
+      {
+        "unitId": "CSI-v2-thien_phu-menh-01",
+        "record": {
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "pointer": "/units/105",
+          "sha256": "9ead96073bae745482989df1e2a79d778d4c4e8f0c099ca22a116a61ab314ff1"
+        }
+      }
+    ],
+    "contextRefs": [],
+    "sentences": [
+      {
+        "id": "e01-a",
+        "textVi": "Theo câu phú nam mệnh về Thiên Phủ, khi Hỏa, Linh, Kình, Đà hội ở tam phương, sách dùng lời “gian trá, nhiều lao khổ”.",
+        "kind": "MEANING",
+        "unitIds": [
+          "CSI-v1-thien_phu-menh-12"
+        ],
+        "sourceIds": [
+          "J2:244",
+          "J2:246"
+        ],
+        "evidenceRefs": [],
+        "polarity": "UNFAVOURABLE"
+      },
+      {
+        "id": "e01-b",
+        "textVi": "Lời văn xuôi không phân nam nữ ghi rằng các sao ấy hội hợp thì “ưa dối trá”; đây là lời khác, không được nhập chung điều kiện với câu phú nam mệnh.",
+        "kind": "MEANING",
+        "unitIds": [
+          "CSI-v2-thien_phu-menh-01"
+        ],
+        "sourceIds": [
+          "J2:237"
+        ],
+        "evidenceRefs": [],
+        "polarity": "UNFAVOURABLE"
+      },
+      {
+        "id": "e01-c",
+        "textVi": "Trên lá số đối chiếu, hai lời chỉ khớp theo quy ước đã nêu về số sao và vùng hội chiếu; cách đọc yêu cầu đủ cả bốn sao sẽ cho kết quả khác.",
+        "kind": "DISCLOSURE",
+        "unitIds": [],
+        "sourceIds": [],
+        "evidenceRefs": [
+          {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/100",
+            "sha256": "1a157e5501502ed2d70650df2a91fad2833659eea25602816eb362e29474b355"
+          },
+          {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/105",
+            "sha256": "9ead96073bae745482989df1e2a79d778d4c4e8f0c099ca22a116a61ab314ff1"
+          }
+        ],
+        "polarity": null
+      }
+    ],
+    "missingEvidence": [
+      "DSP-59 quorum; DSP-64 zone; D-1 is separate from these ungraded clauses; do not borrow approved brightness."
+    ],
+    "applicabilityBasis": "PINNED_CURRENT_MAIN_P4_STATUS_REPORT_NOT_FROZEN_EXPECTATION",
+    "noNewPublicationIdentity": true
+  },
+  {
+    "id": "P6-E02",
+    "titleVi": "Tử Vi và Phá Quân tại Phu Thê: giữ cả hai lời đang tranh luận",
+    "level": "STAR",
+    "publication": "WITHHELD",
+    "editorialState": "PROPOSED_RESEARCH_REVIEW_ONLY",
+    "sourceFidelityRelease": "NOT_REVIEWED",
+    "traditionalValidation": "NONE",
+    "method": "NONE",
+    "unitRefs": [
+      {
+        "unitId": "CSI-v1-tu_vi-phu_the-05",
+        "record": {
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "pointer": "/units/84",
+          "sha256": "0a610c5bb491164354906326195d38207733bd66a30ed61fa333a0ab1cd7ea90"
+        }
+      },
+      {
+        "unitId": "CSI-v1-tu_vi-phu_the-06",
+        "record": {
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "pointer": "/units/85",
+          "sha256": "7f1f24e91105f5e21fc18e5d1038301995ea44a2e1900f09fe1d20454c14dc37"
+        }
+      }
+    ],
+    "contextRefs": [],
+    "sentences": [
+      {
+        "id": "e02-a",
+        "textVi": "Mục Tử Vi tại Phu Thê ghi rằng đồng cung Phá Quân thì “hình khắc”.",
+        "kind": "MEANING",
+        "unitIds": [
+          "CSI-v1-tu_vi-phu_the-05"
+        ],
+        "sourceIds": [
+          "J2:577"
+        ],
+        "evidenceRefs": [],
+        "polarity": "UNFAVOURABLE"
+      },
+      {
+        "id": "e02-b",
+        "textVi": "Ở mục Phá Quân tại Phu Thê, lời dành cho nam mệnh khi đồng cung Tử Vi là “nên lấy vợ lớn tuổi hơn”.",
+        "kind": "MEANING",
+        "unitIds": [
+          "CSI-v1-tu_vi-phu_the-06"
+        ],
+        "sourceIds": [
+          "J2:591"
+        ],
+        "evidenceRefs": [],
+        "polarity": "MIXED"
+      },
+      {
+        "id": "e02-c",
+        "textVi": "Hai lời đang được giữ ở trạng thái tranh luận: câu khuyên về tuổi người vợ không tự xóa lời “hình khắc”, và cũng chưa được chọn làm cách giải quyết lời đó.",
+        "kind": "DISCLOSURE",
+        "unitIds": [],
+        "sourceIds": [],
+        "evidenceRefs": [
+          {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/84",
+            "sha256": "0a610c5bb491164354906326195d38207733bd66a30ed61fa333a0ab1cd7ea90"
+          },
+          {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/85",
+            "sha256": "7f1f24e91105f5e21fc18e5d1038301995ea44a2e1900f09fe1d20454c14dc37"
+          }
+        ],
+        "polarity": null
+      }
+    ],
+    "missingEvidence": [
+      "CSI-D-027 / REL-R-01 / R-P2-2 live peers; preserve both complete exclusion trees."
+    ],
+    "applicabilityBasis": "PINNED_CURRENT_MAIN_P4_STATUS_REPORT_NOT_FROZEN_EXPECTATION",
+    "noNewPublicationIdentity": true
+  },
+  {
+    "id": "P6-E03",
+    "titleVi": "Vũ Khúc và Thất Sát tại Thiên Di: hai mặt cùng hiện diện",
+    "level": "PALACE",
+    "publication": "WITHHELD",
+    "editorialState": "PROPOSED_RESEARCH_REVIEW_ONLY",
+    "sourceFidelityRelease": "NOT_REVIEWED",
+    "traditionalValidation": "NONE",
+    "method": "NONE",
+    "unitRefs": [
+      {
+        "unitId": "P2:vu_khuc:thien_di:2",
+        "record": {
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "pointer": "/units/17",
+          "sha256": "4289d2a46b647ccf4d66ddab7649e72939e5a86a239835430c0e163c6a0c8132"
+        }
+      },
+      {
+        "unitId": "P2:that_sat:thien_di:2",
+        "record": {
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "pointer": "/units/20",
+          "sha256": "5caa279c087e0e8c7f6450e3269701a0b0db842befdc779c2d6f5d1b405d34b3"
+        }
+      }
+    ],
+    "contextRefs": [
+      {
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/6",
+        "sha256": "1797fdda4295c0d4554b6bf7c3d8148f01a562f9b657b54c1ac220edf4819225"
+      }
+    ],
+    "sentences": [
+      {
+        "id": "e03-a",
+        "textVi": "Mục Vũ Khúc tại Thiên Di ghi rằng gặp Thất Sát hoặc Phá Quân đồng cung thì “thân tâm không được yên ổn”.",
+        "kind": "MEANING",
+        "unitIds": [
+          "P2:vu_khuc:thien_di:2"
+        ],
+        "sourceIds": [
+          "J2:691"
+        ],
+        "evidenceRefs": [],
+        "polarity": "UNFAVOURABLE"
+      },
+      {
+        "id": "e03-b",
+        "textVi": "Mục Thất Sát tại Thiên Di lại ghi rằng đồng cung Vũ Khúc thì “trong sự vận động có điều tốt”.",
+        "kind": "MEANING",
+        "unitIds": [
+          "P2:that_sat:thien_di:2"
+        ],
+        "sourceIds": [
+          "J2:700"
+        ],
+        "evidenceRefs": [],
+        "polarity": "FAVOURABLE"
+      },
+      {
+        "id": "e03-c",
+        "textVi": "Hai lời được trình bày cùng nhau, không lấy mặt thuận để xóa mặt bất lợi; lời thứ hai còn phụ thuộc quy ước vùng áp dụng của câu loại trừ.",
+        "kind": "DISCLOSURE",
+        "unitIds": [],
+        "sourceIds": [],
+        "evidenceRefs": [
+          {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/17",
+            "sha256": "4289d2a46b647ccf4d66ddab7649e72939e5a86a239835430c0e163c6a0c8132"
+          },
+          {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/20",
+            "sha256": "5caa279c087e0e8c7f6450e3269701a0b0db842befdc779c2d6f5d1b405d34b3"
+          }
+        ],
+        "polarity": null
+      }
+    ],
+    "missingEvidence": [
+      "CSI-D-042 SHOWN_TOGETHER; not CONTESTED from polarity; B3-ADJ-v1-016 decisive for Thất Sát."
+    ],
+    "applicabilityBasis": "PINNED_CURRENT_MAIN_P4_STATUS_REPORT_NOT_FROZEN_EXPECTATION",
+    "noNewPublicationIdentity": true
+  },
+  {
+    "id": "P6-E04",
+    "titleVi": "Thiên Đồng và Thiên Lương tại Nô Bộc: các lời tương thích",
+    "level": "PALACE",
+    "publication": "WITHHELD",
+    "editorialState": "PROPOSED_RESEARCH_REVIEW_ONLY",
+    "sourceFidelityRelease": "NOT_REVIEWED",
+    "traditionalValidation": "NONE",
+    "method": "NONE",
+    "unitRefs": [
+      {
+        "unitId": "CSI-v2-thien_dong-no_boc-04",
+        "record": {
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "pointer": "/units/112",
+          "sha256": "3084622db1a6fb45d9c101db67aeeaead5ced18a6356ad22f772d17225730727"
+        }
+      },
+      {
+        "unitId": "CSI-v2-thien_dong-no_boc-10",
+        "record": {
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "pointer": "/units/118",
+          "sha256": "17bd143f45f8d72f2f4bbfd4af4a59ae75fedd598a627f9a162efcb0f8dfcbf7"
+        }
+      }
+    ],
+    "contextRefs": [
+      {
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/5",
+        "sha256": "5df68712c260d95210a6eb8e774e84e26a88b649ab586c7500b239c49d36e430"
+      }
+    ],
+    "sentences": [
+      {
+        "id": "e04-a",
+        "textVi": "Mục Thiên Đồng tại Nô Bộc ghi rằng đồng cung Thiên Lương thì người hầu giúp chủ.",
+        "kind": "MEANING",
+        "unitIds": [
+          "CSI-v2-thien_dong-no_boc-04"
+        ],
+        "sourceIds": [
+          "J2:717"
+        ],
+        "evidenceRefs": [],
+        "polarity": "FAVOURABLE"
+      },
+      {
+        "id": "e04-b",
+        "textVi": "Mục Thiên Lương ghi rằng đồng cung Thiên Đồng thì có người hầu giữ gìn nhà cửa.",
+        "kind": "MEANING",
+        "unitIds": [
+          "CSI-v2-thien_dong-no_boc-10"
+        ],
+        "sourceIds": [
+          "J2:724"
+        ],
+        "evidenceRefs": [],
+        "polarity": "FAVOURABLE"
+      },
+      {
+        "id": "e04-c",
+        "textVi": "Hai lời tương thích được giữ cùng nhau, mỗi lời vẫn mang điều kiện và ngoại lệ riêng; việc cùng khớp ở lá số này không hoàn tất các điều kiện độ sáng và Tứ Hóa cho mọi lá số.",
+        "kind": "DISCLOSURE",
+        "unitIds": [],
+        "sourceIds": [],
+        "evidenceRefs": [
+          {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/112",
+            "sha256": "3084622db1a6fb45d9c101db67aeeaead5ced18a6356ad22f772d17225730727"
+          },
+          {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/118",
+            "sha256": "17bd143f45f8d72f2f4bbfd4af4a59ae75fedd598a627f9a162efcb0f8dfcbf7"
+          }
+        ],
+        "polarity": null
+      }
+    ],
+    "missingEvidence": [
+      "D-1/D-3 operands in full exclusion trees remain unresolved when relevant; no full-predicate completeness from masking."
+    ],
+    "applicabilityBasis": "PINNED_CURRENT_MAIN_P4_STATUS_REPORT_NOT_FROZEN_EXPECTATION",
+    "noNewPublicationIdentity": true
+  },
+  {
+    "id": "P6-E05",
+    "titleVi": "Liêm Trinh và Tham Lang tại Phúc Đức: đồng cung và phạm vi câu tiếp",
+    "level": "PALACE",
+    "publication": "WITHHELD",
+    "editorialState": "PROPOSED_RESEARCH_REVIEW_ONLY",
+    "sourceFidelityRelease": "NOT_REVIEWED",
+    "traditionalValidation": "NONE",
+    "method": "NONE",
+    "unitRefs": [
+      {
+        "unitId": "P2:tham_lang:phuc_duc:2",
+        "record": {
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "pointer": "/units/39",
+          "sha256": "3de3a5ce8cd66880f823a60d74b7b7324936c61b90143f7f151b4e1f680488fe"
+        }
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:1",
+        "record": {
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "pointer": "/units/41",
+          "sha256": "204bfaff61221f6f1af98b9612ce716a856803b786ff0ec2041587ab080ce74e"
+        }
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:2",
+        "record": {
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "pointer": "/units/45",
+          "sha256": "e23c7087e8bc853c4284301da6ea0b9115680470bd706043a12c3ed23c118dfa"
+        }
+      }
+    ],
+    "contextRefs": [
+      {
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/2",
+        "sha256": "d370f9c3a7a06bf906748f033c0c1aad5aadc78cb1ec47dcca3d194d0505bd3e"
+      }
+    ],
+    "sentences": [
+      {
+        "id": "e05-a",
+        "textVi": "Mục Tham Lang tại Phúc Đức ghi rằng đồng cung Liêm Trinh thì “phúc mỏng”.",
+        "kind": "MEANING",
+        "unitIds": [
+          "P2:tham_lang:phuc_duc:2"
+        ],
+        "sourceIds": [
+          "J2:800"
+        ],
+        "evidenceRefs": [],
+        "polarity": "UNFAVOURABLE"
+      },
+      {
+        "id": "e05-b",
+        "textVi": "Lời “đơn thủ, trong bận rộn sinh phúc” của Liêm Trinh không khớp ở đây vì có Tham Lang đồng cung; không gọi trường hợp này là đã khớp rồi bị loại trừ.",
+        "kind": "DISCLOSURE",
+        "unitIds": [
+          "P2:liem_trinh:phuc_duc:1"
+        ],
+        "sourceIds": [
+          "J2:797"
+        ],
+        "evidenceRefs": [
+          {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/41",
+            "sha256": "204bfaff61221f6f1af98b9612ce716a856803b786ff0ec2041587ab080ce74e"
+          }
+        ],
+        "polarity": null
+      },
+      {
+        "id": "e05-c",
+        "textVi": "Câu tiếp “lao khổ suốt đời, cuối đời như ý” được giữ với cả mặt bất lợi lẫn thuận lợi, nhưng theo cách gắn hiện hành phải có Liêm Trinh cùng Phá Quân và thêm nhóm sao được nêu; lá số này không có cặp đó ở Phúc Đức.",
+        "kind": "MEANING",
+        "unitIds": [
+          "P2:liem_trinh:phuc_duc:2"
+        ],
+        "sourceIds": [
+          "J2:797"
+        ],
+        "evidenceRefs": [],
+        "polarity": "MIXED"
+      }
+    ],
+    "missingEvidence": [
+      "EX-1 pair-level versus entry-level alternative remains disclosed; Đà La alone cannot replace missing Phá Quân."
+    ],
+    "applicabilityBasis": "PINNED_CURRENT_MAIN_P4_STATUS_REPORT_NOT_FROZEN_EXPECTATION",
+    "noNewPublicationIdentity": true
+  },
+  {
+    "id": "P6-E06",
+    "titleVi": "Tài Bạch vô chính diệu: có lời về phụ tinh, chưa mượn chính tinh",
+    "level": "PALACE",
+    "publication": "WITHHELD",
+    "editorialState": "PROPOSED_RESEARCH_REVIEW_ONLY",
+    "sourceFidelityRelease": "NOT_REVIEWED",
+    "traditionalValidation": "NONE",
+    "method": "NONE",
+    "unitRefs": [
+      {
+        "unitId": "P2S:thien_viet:tai_bach:1",
+        "record": {
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "pointer": "/units/65",
+          "sha256": "6e9257b930d42e6f754f82b2444cabacb6ed62d6d39d5816af222f2f924ef06d"
+        }
+      },
+      {
+        "unitId": "P2S:ta_phu:tai_bach:1",
+        "record": {
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "pointer": "/units/62",
+          "sha256": "5db06c8161eba8653f73de7346272e575dac6793c8e3823a44108cebe416be2d"
+        }
+      },
+      {
+        "unitId": "P2S:ta_phu:tai_bach:2",
+        "record": {
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "pointer": "/units/64",
+          "sha256": "b679ea38f8f3c54904cb2c85fd836aa2cf43c94adb14cae3eb49fb6e2f27dc38"
+        }
+      }
+    ],
+    "contextRefs": [
+      {
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/8",
+        "sha256": "f9c7712b6cea8dd5598c6748034219f7320cd7ee6d8663be6335767767eff3eb"
+      }
+    ],
+    "sentences": [
+      {
+        "id": "e06-a",
+        "textVi": "Mục Khôi Việt tại Tài Bạch ghi “sinh tài trong sự thanh cao, một đời toại ý”; ở đây lời được xét theo Thiên Việt tại chính cung.",
+        "kind": "MEANING",
+        "unitIds": [
+          "P2S:thien_viet:tai_bach:1"
+        ],
+        "sourceIds": [
+          "J2:661"
+        ],
+        "evidenceRefs": [],
+        "polarity": "FAVOURABLE"
+      },
+      {
+        "id": "e06-b",
+        "textVi": "Lời “giàu đủ” của Tả Hữu không được dùng ở trường hợp đang khớp ngoại lệ; câu về hao tổn ghi “thành bại mà không tụ được”, được giữ theo quy ước số sao và các điều kiện đã nêu.",
+        "kind": "MEANING",
+        "unitIds": [
+          "P2S:ta_phu:tai_bach:1",
+          "P2S:ta_phu:tai_bach:2"
+        ],
+        "sourceIds": [
+          "J2:655"
+        ],
+        "evidenceRefs": [],
+        "polarity": "MIXED"
+      },
+      {
+        "id": "e06-c",
+        "textVi": "Cung này không có chính tinh; các lời về phụ tinh không cho phép tự mượn nghĩa chính tinh từ cung đối diện.",
+        "kind": "COVERAGE",
+        "unitIds": [],
+        "sourceIds": [],
+        "evidenceRefs": [
+          {
+            "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+            "pointer": "/dossiers/8",
+            "sha256": "f9c7712b6cea8dd5598c6748034219f7320cd7ee6d8663be6335767767eff3eb"
+          }
+        ],
+        "polarity": null
+      }
+    ],
+    "missingEvidence": [
+      "D-5 OPEN; bare 耗 operand unresolved; full alternatives and masked transformed operands preserved."
+    ],
+    "applicabilityBasis": "PINNED_CURRENT_MAIN_P4_STATUS_REPORT_NOT_FROZEN_EXPECTATION",
+    "noNewPublicationIdentity": true
+  },
+  {
+    "id": "P6-E07",
+    "titleVi": "Huynh Đệ vô chính diệu: chưa có đơn vị diễn giải tại cung",
+    "level": "PALACE",
+    "publication": "WITHHELD",
+    "editorialState": "PROPOSED_RESEARCH_REVIEW_ONLY",
+    "sourceFidelityRelease": "NOT_REVIEWED",
+    "traditionalValidation": "NONE",
+    "method": "NONE",
+    "unitRefs": [],
+    "contextRefs": [
+      {
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/11",
+        "sha256": "8dbd46c41c57325213c549090f206379b1688c1327d1d3e92858d93ee10d116d"
+      }
+    ],
+    "sentences": [
+      {
+        "id": "e07-a",
+        "textVi": "Cung Huynh Đệ không có chính tinh và hiện chưa có đơn vị P2 tại cung trong bộ hồ sơ này; không thay chỗ trống bằng kiến thức sao chung hoặc lời mượn từ cung đối diện.",
+        "kind": "COVERAGE",
+        "unitIds": [],
+        "sourceIds": [],
+        "evidenceRefs": [
+          {
+            "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+            "pointer": "/dossiers/11",
+            "sha256": "8dbd46c41c57325213c549090f206379b1688c1327d1d3e92858d93ee10d116d"
+          }
+        ],
+        "polarity": null
+      }
+    ],
+    "missingEvidence": [
+      "ZERO_LOCAL_P2_UNITS; D-5 borrowing unresolved; zero coverage is not a negative interpretation."
+    ],
+    "applicabilityBasis": "PINNED_CURRENT_MAIN_P4_STATUS_REPORT_NOT_FROZEN_EXPECTATION",
+    "noNewPublicationIdentity": true
+  },
+  {
+    "id": "P6-E08",
+    "titleVi": "Phủ Tướng Triều Viên: nhận ra bố cục chưa phải đủ điều kiện diễn giải",
+    "level": "FORMATION",
+    "publication": "WITHHELD",
+    "editorialState": "PROPOSED_RESEARCH_REVIEW_ONLY",
+    "sourceFidelityRelease": "NOT_REVIEWED",
+    "traditionalValidation": "NONE",
+    "method": "NONE",
+    "unitRefs": [],
+    "contextRefs": [
+      {
+        "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+        "pointer": "/rules/0",
+        "sha256": "153dcddf1d9a2d7264569e45e863f21076aadc4aacbe5e4a2c112b965a459db3"
+      }
+    ],
+    "sentences": [
+      {
+        "id": "e08-a",
+        "textVi": "Bộ tính nhận ra bố cục mang tên Phủ Tướng Triều Viên theo quy ước cấu trúc hiện có; định nghĩa theo từng nguồn còn chưa thống nhất nên chưa thể coi đó là lời diễn giải đã áp dụng.",
+        "kind": "STRUCTURE",
+        "unitIds": [],
+        "sourceIds": [],
+        "evidenceRefs": [
+          {
+            "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+            "pointer": "/rules/0",
+            "sha256": "153dcddf1d9a2d7264569e45e863f21076aadc4aacbe5e4a2c112b965a459db3"
+          },
+          {
+            "path": "docs/engineering/quality/V3_P3_RUNTIME_REF001.json",
+            "pointer": "/formations/0",
+            "sha256": "39796bcd81dddcfe7a5d5bc429dab1346ad41501ccc6a3fec3e19c0045d7fe39"
+          }
+        ],
+        "polarity": null
+      },
+      {
+        "id": "e08-b",
+        "textVi": "Các cách đọc Tân Biên, Thanh và Minh được giữ riêng với vùng tọa, chiếu, độ sáng và điều kiện loại trừ của từng bản; nhận diện một bố cục không quyết định thay cho các điều kiện ấy.",
+        "kind": "DISCLOSURE",
+        "unitIds": [],
+        "sourceIds": [],
+        "evidenceRefs": [
+          {
+            "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+            "pointer": "/rules/1",
+            "sha256": "86a193f97f57430d1d007179e8c1ece9350de43e692ad6eec7846bf5b5d21389"
+          },
+          {
+            "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+            "pointer": "/rules/2",
+            "sha256": "0a9d8e4d0dd5b6e32a7105a2df16a3b9e7c6c930f5892d52eb42682cec5baa9a"
+          },
+          {
+            "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+            "pointer": "/rules/3",
+            "sha256": "6aac9868935c5bcedf9fa48acb629fd01e77f55aa575acccdb883b0c0f5d1e76"
+          }
+        ],
+        "polarity": null
+      }
+    ],
+    "missingEvidence": [
+      "D-2 OPEN; D-1 and source-specific chiếu/§19.5/modifier blockers; no formation interpretation grant."
+    ],
+    "applicabilityBasis": "PINNED_CURRENT_MAIN_P4_STATUS_REPORT_NOT_FROZEN_EXPECTATION",
+    "noNewPublicationIdentity": true
+  },
+  {
+    "id": "P6-E09",
+    "titleVi": "Thân cư Mệnh: thông tin tính toán chưa có lời luận tương ứng",
+    "level": "CHART",
+    "publication": "WITHHELD",
+    "editorialState": "PROPOSED_RESEARCH_REVIEW_ONLY",
+    "sourceFidelityRelease": "NOT_REVIEWED",
+    "traditionalValidation": "NONE",
+    "method": "NONE",
+    "unitRefs": [],
+    "contextRefs": [
+      {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/chart-synthesis.json",
+        "pointer": "/facts/1",
+        "sha256": "f0aec276dee83e2f9101e5930aa4b7cd6ffb24b4c1affda127b23c497e730284"
+      }
+    ],
+    "sentences": [
+      {
+        "id": "e09-a",
+        "textVi": "Trên lá số đối chiếu, vị trí Thân trùng cung Mệnh; bộ tư liệu hiện chưa có đơn vị nguồn xác lập ý nghĩa riêng cho sự trùng cung này.",
+        "kind": "FACT",
+        "unitIds": [],
+        "sourceIds": [],
+        "evidenceRefs": [
+          {
+            "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/chart-synthesis.json",
+            "pointer": "/facts/1",
+            "sha256": "f0aec276dee83e2f9101e5930aa4b7cd6ffb24b4c1affda127b23c497e730284"
+          }
+        ],
+        "polarity": null
+      }
+    ],
+    "missingEvidence": [
+      "NO_UNIT_FOR_THAN_CU_MENH; #217 verifies co-location facts only; do not copy Mệnh interpretations as Thân meanings."
+    ],
+    "applicabilityBasis": "PINNED_CURRENT_MAIN_P4_STATUS_REPORT_NOT_FROZEN_EXPECTATION",
+    "noNewPublicationIdentity": true
+  },
+  {
+    "id": "P6-E10",
+    "titleVi": "Mệnh khắc Cục: nhãn quan hệ tính toán chưa có lời luận tương ứng",
+    "level": "CHART",
+    "publication": "WITHHELD",
+    "editorialState": "PROPOSED_RESEARCH_REVIEW_ONLY",
+    "sourceFidelityRelease": "NOT_REVIEWED",
+    "traditionalValidation": "NONE",
+    "method": "NONE",
+    "unitRefs": [],
+    "contextRefs": [
+      {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/chart-synthesis.json",
+        "pointer": "/facts/4",
+        "sha256": "676f590b8aecd34c72accac735a1a187c36075503888121f9d6f4eab00aa52aa"
+      }
+    ],
+    "sentences": [
+      {
+        "id": "e10-a",
+        "textVi": "Bộ tính ghi quan hệ “Mệnh khắc Cục”; bộ tư liệu hiện chưa có đơn vị nguồn cho phép từ nhãn này suy ra kết luận về đời người.",
+        "kind": "FACT",
+        "unitIds": [],
+        "sourceIds": [],
+        "evidenceRefs": [
+          {
+            "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/chart-synthesis.json",
+            "pointer": "/facts/4",
+            "sha256": "676f590b8aecd34c72accac735a1a187c36075503888121f9d6f4eab00aa52aa"
+          }
+        ],
+        "polarity": null
+      }
+    ],
+    "missingEvidence": [
+      "NO_UNIT_FOR_MENH_KHAC_CUC; #218 does not independently complete nạp-âm/relation-label audit; D-4 OPEN."
+    ],
+    "applicabilityBasis": "PINNED_CURRENT_MAIN_P4_STATUS_REPORT_NOT_FROZEN_EXPECTATION",
+    "noNewPublicationIdentity": true
+  }
+]
