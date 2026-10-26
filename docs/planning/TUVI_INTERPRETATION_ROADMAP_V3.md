@@ -7,7 +7,6 @@
 **Roles (owner instruction):**
 - **Claude** is the domain owner.
 - **Codex** is the engineering owner.
-- **Interim owner instruction (2026-10-25 autonomous takeover):** Codex maintains both domain specifications and engineering while Claude is unavailable, with separate evidence and independent AI review. This delegation does not grant product-owner decisions, human/expert credentials or publication approval. The phase responsibilities below retain their original role labels as history.
 
 **Author.** Claude, model claude-opus-5-5. AI planning work; not a review, an approval or a release grant.
 
