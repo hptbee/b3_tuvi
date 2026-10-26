@@ -295,3 +295,9 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 - `interpretationV3P2Preparation.test.mjs`: synthetic hostile-input/schema/pin mutations and source-comparative registry binding checks for all65 eligible /3 records; preserves15 blockers. C001 catalog identity lists and exact counterfactual scopes, ordinals and joint trees. No publication or source-authentication approval.
 - `interpretationV3P2Execution.test.mjs`: frozen P2 source-comparative expectations and78 declared witnesses (72 synthetic mutation definitions,6 engine-cast definitions). Six blocked definitions remain attempted, not executed; C001 guard differences are asserted explicitly. Synthetic nested NOT/list/exclusion checks establish Kleene guard contracts, not reachable charts.
 - `interpretationV3LocalPreview.test.mjs`: actual Ref001 server cast, prepared /2+/3 evaluator, Rule E, authenticated loopback HTTP and strict presentation-adapter checks; malicious requests are synthetic security cases. These are engineering/source-comparative observations, not expert golden charts or publication grants.
+
+- `interpretationV3P3Runtime.test.mjs`: P3 source-comparative Ref001 expectations and synthetic ring-geometry controls;25 projections reuse existing P2 identities/results. Positive giáp/distributed/body-opposite geometry never grants interpretation under unresolved source/owner holds. Pin/origin/blocker mutations and forged-index cases are synthetic engineering regressions, not source approval or independent natal/golden charts.
+
+- `interpretationV3PalaceDossiers.test.mjs`: source-comparative P4 membership, real runtime evidence organization, inherited synthetic mutations and validator rejection; not independently verified natal/golden evidence.
+
+- `interpretationV3PalacePreview.test.mjs`: real authenticated local HTTP and strict presentation contract regression; Ref001 is engine-cast, not an independent natal oracle.

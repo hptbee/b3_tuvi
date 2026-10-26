@@ -54,3 +54,18 @@ it('times out and aborts a hanging provider', async () => {
   expect(signal.aborted).toBe(true);
   expect(result.current.response.state).toBe('evaluation_failure');
 });
+
+it('palace protocol aborts and hides late cross-palace and cross-chart responses without adding a star operand',async()=>{
+  const pending=[],provider=vi.fn(request=>new Promise(resolve=>pending.push({...request,resolve})));
+  const initialPalace={kind:'palace',chartId:'chart-A',palaceId:'menh'};
+  const view=renderHook(({selection})=>useV3PreviewResource(selection,committed,provider),{initialProps:{selection:initialPalace}});
+  await waitFor(()=>expect(pending).toHaveLength(1));
+  for(const selection of [{...initialPalace,palaceId:'phu_the'},{...initialPalace,chartId:'chart-B'}]){
+    const old=pending.at(-1);view.rerender({selection});
+    await waitFor(()=>expect(pending.at(-1).selection).toEqual(selection));
+    expect(pending.at(-1).selection).not.toHaveProperty('starId');expect(old.signal.aborted).toBe(true);
+    await act(async()=>old.resolve({schemaVersion:'v3-palace-preview/1',selection:old.selection,state:'ready'}));
+    expect(view.result.current.state).toBe('loading');
+  }
+  view.unmount();expect(pending.at(-1).signal.aborted).toBe(true);
+});

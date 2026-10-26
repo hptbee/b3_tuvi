@@ -1,22 +1,23 @@
 import { useEffect, useState } from 'react';
 import { adaptV3Preview } from '../tuvi/v3Preview';
+import { adaptPalacePreview } from '../tuvi/v3PalacePreview';
 
 export const PREVIEW_TIMEOUT_MS = 8000;
-const envelope = (selection, state, units = []) => ({ schemaVersion: 'v3-preview/1', selection, state, units });
+const envelope = (selection, state, units = []) => ({ schemaVersion: selection?.kind === 'palace' ? 'v3-palace-preview/1' : 'v3-preview/1', selection, state, units });
 /** Provider({selection, committed:{chart,input}, signal}) -> Promise<v3-preview/1>.
  * No default endpoint, authentication assumption, logging, caching or persistence.
  */
 export default function useV3PreviewResource(selection, committed, provider) {
   const [snapshot, setSnapshot] = useState(null);
   const chartId = selection?.chartId;
-  const starId = selection?.starId;
+  const starId = selection?.kind === 'palace' ? '@palace' : selection?.starId;
   const palaceId = selection?.palaceId;
   // The revision changes with every committed chart/input/convention change.
   const chart = committed?.chart;
   const input = committed?.input;
   useEffect(() => {
     if (!chartId || !starId || !palaceId || typeof provider !== 'function') return undefined;
-    const selected = { chartId, starId, palaceId };
+    const selected = starId === '@palace' ? { kind: 'palace', chartId, palaceId } : { chartId, starId, palaceId };
     const controller = new AbortController();
     let active = true;
     const publish = response => {
@@ -34,9 +35,9 @@ export default function useV3PreviewResource(selection, committed, provider) {
     }).then(response => {
       if (!active || controller.signal.aborted) return;
       // Strip unknown fields before retaining any response in component memory.
-      const model = adaptV3Preview(response, selected);
+      const model = starId === '@palace' ? adaptPalacePreview(response, selected) : adaptV3Preview(response, selected);
       const state = ['empty', 'unresolved', 'not_evaluable', 'ready'].includes(model.state) ? 'ready' : model.state;
-      publish(model.state === 'invalid_response' ? null : envelope(selected, state, model.units));
+      publish(model.state === 'invalid_response' ? null : starId === '@palace' && model.state === 'ready' ? model : envelope(selected, state, model.units));
       clearTimeout(timer);
     }).catch(() => {
       publish(envelope(selected, 'evaluation_failure'));

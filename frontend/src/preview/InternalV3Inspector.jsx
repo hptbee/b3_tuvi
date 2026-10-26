@@ -1,3 +1,4 @@
+import { V3_PREVIEW_HOST_IDS } from '../tuvi/v3PreviewHostIds';
 /* global __V3_LOCAL_PREVIEW__, __V3_REAL_TRANSPORT__ */
 import { CONTEXT_STAR_NAMES } from '../tuvi/publicStarIdentities';
 import { functionPalaceId } from '../tuvi/contextualInterpretations';
@@ -10,7 +11,7 @@ import realLocalProvider from './localProvider';
 // Developers may supply an authorized provider in this ignored local file.
 const localProviders = import.meta.glob('/.v3-preview/provider.js', { eager: true, import: 'default' });
 const localProvider = localProviders['/.v3-preview/provider.js'];
-const MAIN_IDS = new Set(Object.keys(CONTEXT_STAR_NAMES).slice(0, 14));
+const MAIN_IDS = V3_PREVIEW_HOST_IDS;
 function SelectedPreview({ star, palace, context, selection }) {
   const resource = useV3PreviewResource(selection, { chart: context.chartData, input: context.userInfo }, context.provider ?? localProvider ?? (__V3_REAL_TRANSPORT__ ? realLocalProvider : undefined));
   return <V3InterpretationPanel enabled selection={selection} star={star} palace={palace} resource={resource} />;
