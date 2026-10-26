@@ -1,6 +1,6 @@
 # V3 internal interpretation preview: frontend handoff
 
-The existing chart inspector now hosts the panel beside the unchanged public StarQuickView **only in an explicitly selected loopback development workflow**. Agent A's evaluator, final DTO and authenticated transport remain unconnected. No endpoint, auth bypass, research payload, synthetic runtime result, query toggle or storage setting is supplied.
+The existing chart inspector now hosts the panel beside the unchanged public StarQuickView **only in an explicitly selected loopback development workflow**. Sprint C2 adds an explicit optional local evaluator transport, described below. Ordinary development remains unconnected. No query/storage toggle, public endpoint or research asset is supplied.
 
 ## Authorized local workflow
 
@@ -21,7 +21,7 @@ export default async function provider({ selection, committed, signal }) {
 }
 ```
 
-No real transport implementation is supplied. This is a function interface, not a proposed production endpoint. A future backend must cast/validate the birth input itself; client chart boxes are not authoritative evaluation operands. Opaque client chartId is a correlation token, not an authentication credential or server chart ID. The provider must map the returned identity faithfully, never replace a mismatched response's identity merely to make validation pass. No adapter for Agent A's unfinished DTO is claimed. When its DTO arrives, compare schema, applicability statuses, source/node fields, relationships and release restrictions, then create a separate mapping/integration PR if needed.
+The C2 local provider implements this function interface through the authenticated loopback service below; it is not a production endpoint. The local backend casts and validates the birth input itself; client chart boxes are not authoritative evaluation operands. Opaque client chartId is a correlation token, not an authentication credential or server chart ID. The provider must map the returned identity faithfully, never replace a mismatched response's identity merely to make validation pass. The C2 mapper uses the actual prepared V3 batch results and the strict presentation adapter with the documented peer-status reconciliation. It preserves individual statuses, explicit relations, source attribution and release restrictions.
 
 ## Committed revision and selection lifecycle
 
@@ -35,7 +35,7 @@ The local wrapper resolves existing 14 main-star catalog identities and the exis
 
 ## Provisional presentation DTO
 
-The response contract remains the merged `v3-preview/1` interface unchanged. The new boundary is the injectable provider request above; differences from Agent A's final DTO cannot yet be verified.
+The response contract remains the merged `v3-preview/1` interface unchanged. C2 maps actual V3 results to it; no DTO or unit status represents a publication permission.
 
 `adaptV3Preview(response, selection)` in `frontend/src/tuvi/v3Preview.js` accepts:
 
@@ -53,7 +53,7 @@ The response contract remains the merged `v3-preview/1` interface unchanged. The
 }
 ```
 
-Status is exactly APPLIES, APPLIES_UNDER_CONVENTION, CONTESTED, UNRESOLVED, DOES_NOT_APPLY, EXCLUDED or NOT_EVALUABLE. Polarity is favourable, unfavourable, mixed or neutral. All clauses are complete plain-text strings: frontend never evaluates or paraphrases conditions. NOT_EVALUABLE means a required chart input is absent (§7); it has its own section and never becomes UNRESOLVED. Reasons are required for not-evaluable, unresolved, excluded and non-applicable outcomes; conventions are required for convention-dependent outcomes. Contested peers must have reciprocal references in the envelope. `relationLabel` describes relationships supplied by the evaluator when references exist; do not infer precedence or a winner. IDs must be unique and references must resolve in this selection-scoped envelope. Include all disputed counterparts in the response. Cross-star units may appear here only when the backend explicitly includes them in this selection.
+Status is exactly APPLIES, APPLIES_UNDER_CONVENTION, CONTESTED, UNRESOLVED, DOES_NOT_APPLY, EXCLUDED or NOT_EVALUABLE. Polarity is favourable, unfavourable, mixed or neutral. All clauses are complete plain-text strings: frontend never evaluates or paraphrases conditions. NOT_EVALUABLE means required chart input is absent (§7), or an explicitly disclosed missing-encoding diagnostic. It has its own section and never becomes an evaluated UNRESOLVED unit; Rule E still treats a missing peer as unknown. Reasons are required for not-evaluable, unresolved, excluded and non-applicable outcomes; conventions are required for convention-dependent outcomes. Contested units require a reciprocal live counterpart in the envelope. That counterpart can remain UNRESOLVED, or be a NOT_EVALUABLE missing-encoding diagnostic carrying `MISSING_ENCODING_OR_BATCH_MEMBER`; it is never promoted to CONTESTED merely for presentation. An ordinary missing-input or excluded/inapplicable peer cannot justify this relation. `relationLabel` describes relationships supplied by the evaluator when references exist; do not infer precedence or a winner. IDs must be unique and references must resolve in this selection-scoped envelope. Include all disputed counterparts in the response. Missing encodings use explicit administrative diagnostics with no invented source statement or predicate. Cross-star units may appear here only when the backend explicitly includes them in this selection.
 
 `locator` and `evidence` are optional plain-text source/node inspection fields. Empty sources or evidence are disclosed as missing; the UI invents none. No field means historical authenticity, rights clearance or expert approval. Do not place unauthorized packet text in these fields. React text rendering is used throughout; no HTML insertion or clickable arbitrary source URLs.
 
@@ -75,3 +75,65 @@ Tests exercise the actual App/Workspace committed-vs-draft boundary and the char
 ## Response budgets
 
 The adapter rejects oversized data without truncating clauses: at most 64 units per selected star/palace, 8 sources per unit, 24 items per array, 128 characters per ID, 8,000 characters per interpretation and 2,000 per other text field. An incremental conservative JSON UTF-8 budget caps the entire parsed response at 256 KiB, including ignored fields, with 10,000 nodes and depth 12. Future transport must additionally bound raw bytes before JSON parsing; this adapter protects the parsed-response/render boundary only.
+
+## C2 real local evaluator transport
+
+Install both backend and frontend locked dependencies. From `frontend/`, explicitly
+start the authorized local workflow:
+
+```sh
+B3_V3_EVALUATOR=1 npm run dev -- --mode internal-preview --host 127.0.0.1
+```
+
+This server-only environment option enables the real provider and proxy only for
+the existing loopback development mode. It is not a client authorization toggle.
+An ignored custom provider still takes precedence when present; remove it to use
+the real built-in transport. Normal development remains honestly unavailable.
+Every build, including internal-preview mode with the option set, removes the
+inspector/provider graph. Never expose this workflow through a tunnel or proxy.
+
+Vite starts a separate loopback HTTP listener and a bounded evaluator worker.
+A random256-bit bearer is retained only in the Node closure. The browser calls
+`/__internal/v3-preview` with a same-origin POST and required custom header; the
+Node proxy adds the bearer. The backend separately checks socket, exact Host,
+bearer, method/content type, and rejects browser Origin headers. Neither service
+is mounted on the public backend app. Bearers, source packets and results are not
+written to assets, logs, SQLite or browser storage.
+
+The provider hashes the committed normalized chart using canonical SHA-256 with
+name removed and submits only five birth-input fields, selection, chart digest
+and calculation profile. The server independently validates and recasts the
+birth input, recomputes the digest and verifies the requested main star actually
+occupies the selected function palace. Client boxes are never operands. The
+opaque chartId is echoed as correlation only, never accepted as authorization or
+proof of placements. A changed input, digest, school/profile or forged selection
+fails closed. Existing abort/revision logic prevents stale presentation and no
+chart/result cache is added.
+
+The worker preloads only pinned research encodings, not chart facts. It allows
+one request at a time,256MiB old-generation heap and4MiB stack; initialization
+has a separate30-second bound. Raw requests are capped at8KiB with a2-second
+body deadline; evaluation is capped at5seconds (worker terminates on timeout),
+proxy fetch at6seconds and the existing panel at8seconds. Responses are capped
+at256KiB before parsing and again at mapping/render boundaries. Bounds reject
+without silently truncating source statements. If a worker fails, restart the
+explicit local workflow; it does not return fabricated fallback readings.
+
+The DTO retains source clauses/glosses or the exact existing SPECS summary. Where
+a SPECS record has no summary, it shows its recorded primary evidence anchors;
+no meaning is generated. Conditions/exclusions are lossless structural AST JSON
+inspection strings split only for the existing text-field budget. Masked unknowns,
+source blockers and uncomputable experiments stay disclosed. No medical,
+mortality or fertility certainty is inferred from source wording.
+
+Additional non-browser verification:
+
+```sh
+node --test scripts/v3-real-transport.mjs
+```
+
+This exercises the actual browser provider function through a real Vite proxy and
+authenticated evaluator. The Ref001 inspector component test separately renders
+real HTTP evaluator responses for the five requested selections; it has no
+synthetic applicability fixture. Existing component cancellation/stale-selection
+checks and production graph/security checks remain in place.
