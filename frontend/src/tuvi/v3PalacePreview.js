@@ -46,15 +46,20 @@ export function adaptPalacePreview(input, selection) {
       || typeof d.facts.isBodyPalace.value!=='boolean' || d.facts.isBodyPalace.factStatus!=='CALCULATED') throw Error();
     for (const star of d.facts.stars) {
       if (!exact(star,['starId','name','category','placement','brightness']) || !exact(star.placement,['palaceId','branchId','factStatus'])
-        || star.placement.palaceId!==d.palaceId || star.placement.branchId!==d.facts.branch.id || star.placement.factStatus!=='CALCULATED'
+        || star.placement.palaceId!==d.palaceId || star.placement.branchId!==d.facts.branch.id || star.placement.factStatus!==(star.category==='tu_hoa'?'SCHOOL_SPECIFIC':'CALCULATED')
         || !exact(star.brightness,['value','factStatus','profile','interpretationApproval']) || star.brightness.profile!==profile.schoolId
         || star.brightness.interpretationApproval!=='UNRESOLVED_D1' || !['UNSOURCED','SCHOOL_SPECIFIC'].includes(star.brightness.factStatus)
         || star.brightness.factStatus==='UNSOURCED' && star.brightness.value!==null) throw Error();
     }
+    if (typeof d.name!=='string' || !d.name || !Array.isArray(d.facts.stars)) throw Error();
     for (const id of ids) {
       const u = data.units[id];
       if (!exact(u,['id','starId','palaceId','disposition','statement','condition','exclusion','source','applicability','nodeEvidence','cautions','status']) || u.id !== id || u.palaceId !== d.palaceId || !statuses.has(u.applicability.result) || !sectionFor(u)
+        || !exact(u.status,['sourceFidelity','editorialRelease','traditionalValidation','sourceAuthentication','rights'])
+        || u.status.sourceFidelity!=='NOT_REVIEWED' || u.status.sourceAuthentication!=='UNRESOLVED' || u.status.rights!=='UNRESOLVED'
         || u.status.editorialRelease !== 'WITHHELD' || u.status.traditionalValidation !== 'NONE'
+        || ![null,undefined].includes(u.statement.clause) && typeof u.statement.clause!=='string'
+        || ![null,undefined].includes(u.statement.gloss) && typeof u.statement.gloss!=='string'
         || typeof u.source.sourceRef?.path !== 'string' || typeof u.source.sourceRef?.pointer !== 'string' || !u.source.evidence.path || !/^[a-f0-9]{64}$/.test(u.source.evidence.lfSha256)) throw Error();
       if (u.applicability.peers.some(p=>!Object.hasOwn(data.relations,p.relationRef))) throw Error();
       if (u.applicability.cellDisputeRefs.some(ref => !Object.hasOwn(data.disputes,ref))) throw Error();
@@ -67,7 +72,7 @@ export function adaptPalacePreview(input, selection) {
     }
     if (d.sections.some(s=>!sections.includes(s.kind)) || JSON.stringify(d.absentSections)!==JSON.stringify(sections.filter(k=>!d.sections.some(s=>s.kind===k)))) throw Error();
     if (Object.keys(data.formations).sort().join('|') !== [...d.formationRefs].sort().join('|')) throw Error();
-    for (const f of Object.values(data.formations)) if (!['UNRESOLVED','DOES_NOT_APPLY','NOT_EVALUABLE','EXCLUDED'].includes(f.applicability.result) || f.publication!=='WITHHELD') throw Error();
+    for (const f of Object.values(data.formations)) if (typeof f.label!=='string' || typeof f.text!=='string' || !['UNRESOLVED','DOES_NOT_APPLY','NOT_EVALUABLE','EXCLUDED'].includes(f.applicability.result) || f.publication!=='WITHHELD') throw Error();
     if (d.crossRefs.some(r=>!Object.hasOwn(PALACE_LABELS,r.palaceId) || r.citedUnits.some(id=>!ids.includes(id)))) throw Error();
     return data;
   } catch { return {state:'invalid_response'}; }

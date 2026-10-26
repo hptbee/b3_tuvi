@@ -102,3 +102,12 @@ test('D2-R01/R02 preserve independently inspected live counterfactual dependenci
         const bad=structuredClone(bundle);mutate(bad);assert.equal(validatePalaceDossiers(bad,runtime,handle).valid,false);
     }
 });
+
+test('D2-S02 transformed star placement facts remain school-specific independently of C001 interpretation guards',()=>{
+    let count=0;
+    for(const d of bundle.dossiers)for(const s of d.facts.stars){
+        if(s.category==='tu_hoa'){assert.equal(s.placement.factStatus,'SCHOOL_SPECIFIC');count++;}
+        else assert.equal(s.placement.factStatus,'CALCULATED');
+    }
+    assert.equal(count,4);
+});

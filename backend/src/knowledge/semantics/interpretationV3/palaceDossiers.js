@@ -56,7 +56,7 @@ function unitEvidence(id,data,actual){
 }
 function factsFor(p,chartRef){
     return {branch:{id:p.branchId,name:p.branchName,factStatus:'CALCULATED'},isBodyPalace:{value:p.isThan,factStatus:'CALCULATED'},
-        stars:p.stars.map(s=>({starId:s.starId,name:s.canonicalName,category:s.category,placement:{palaceId:p.functionId,branchId:p.branchId,factStatus:'CALCULATED'},
+        stars:p.stars.map(s=>({starId:s.starId,name:s.canonicalName,category:s.category,placement:{palaceId:p.functionId,branchId:p.branchId,factStatus:s.category==='tu_hoa'?'SCHOOL_SPECIFIC':'CALCULATED'},
             brightness:{value:s.category==='tu_hoa'||['van_xuong','van_khuc'].includes(s.starId)?null:s.brightness,
                 factStatus:s.category==='tu_hoa'||['van_xuong','van_khuc'].includes(s.starId)?'UNSOURCED':'SCHOOL_SPECIFIC',
                 profile:chartRef.schoolId,interpretationApproval:'UNRESOLVED_D1'}}))};
