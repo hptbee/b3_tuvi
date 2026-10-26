@@ -301,3 +301,7 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 - `interpretationV3PalaceDossiers.test.mjs`: source-comparative P4 membership, real runtime evidence organization, inherited synthetic mutations and validator rejection; not independently verified natal/golden evidence.
 
 - `interpretationV3PalacePreview.test.mjs`: real authenticated local HTTP and strict presentation contract regression; Ref001 is engine-cast, not an independent natal oracle.
+
+## V3 P5 whole-chart evidence
+
+- `interpretationV3WholeChart.test.mjs`: existing source-comparative119-unit aggregation, P217 F02/F03 independently justified covered natal subset, P218 externally recorded carrier/branch subset, synthetic pin/provenance/identity/borrowing mutations; no complete F01, source authentication, expert golden or new interpretation approval.

@@ -194,14 +194,19 @@ export function prepareV3Chart(input, ref) {
     if (!facts.ok) return freeze({ valid: false, errors: [fault('/chart', 'INVALID_CHART_FACTS')], handle: null });
     const missing = ['day', 'month', 'year', 'hour'].some(k => chart.input?.[k] === null || chart.input?.[k] === undefined);
     const handle = Object.freeze({ kind: 'v3-chart-context' });
-    charts.set(handle, { contextId: randomUUID(), normalized: normalizedFacts(facts), facts, context: chartContextOf(chart), chartRef: freeze(chartRef), missing, leafCache: new Map() });
+    // Private calculation provenance, separate from canonical occupancy indexes. Never retain name/date inputs here.
+    const natal = Object.fromEntries(['cuc','banMenh','amDuong','thuanLy','cucKhacMenh','chuMenh','chuThan'].map(k => [k, chart[k] ?? null]));
+    natal.canIndex = chart.lunar?.canIndex ?? null; natal.chiIndex = chart.lunar?.chiIndex ?? null; natal.gender = chart.input?.gender ?? null;
+    natal.carriers = chart.palaces.flatMap(p => p.stars.filter(s => s.category === 'tu_hoa').map(s => ({ starId: s.starId, palaceId: p.functionId,
+        sourceStarId: s.association?.sourceStarId ?? null, status: s.association?.status ?? 'unresolved' })));
+    charts.set(handle, { contextId: randomUUID(), normalized: normalizedFacts(facts), natal: freeze(natal), facts, context: chartContextOf(chart), chartRef: freeze(chartRef), missing, leafCache: new Map() });
     return freeze({ valid: true, errors: [], handle });
 }
 
 /** Private prepared-context inspection. No raw chart can impersonate an opaque handle. */
 export function inspectV3Chart(handle) {
     const data = charts.get(handle);
-    return data ? freeze({ chart: data.normalized, contextId: data.contextId, chartRef: data.chartRef, requiredInputMissing: data.missing }) : null;
+    return data ? freeze({ chart: data.normalized, natal: data.natal, contextId: data.contextId, chartRef: data.chartRef, requiredInputMissing: data.missing }) : null;
 }
 
 function intrinsic(unit, chart, trees = unit, overrides = new Map(), constants = false, schoolGuard = false) {
