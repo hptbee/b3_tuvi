@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "p3-acquisition-receipts/1",
+  "retrievedDate": "2026-10-26",
+  "t1": {
+    "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+    "sha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "byteLength": 2202452,
+    "editionId": "tan-bien-retypeset-277-cover-1956",
+    "pdfPagesInspected": [
+      11,
+      229,
+      230,
+      233
+    ],
+    "method": "pdftotext -layout plus AI visual inspection of rendered pages; digital working edition, not collation with historical original",
+    "conditionMatchesExistingSpan": "WHITESPACE_NORMALIZED_CROSS_PAGE_EXCLUDING_HEADERS_FOOTERS",
+    "historicalAuthentication": "NOT_ESTABLISHED_BY_THIS_RESEARCH"
+  },
+  "modern108s": {
+    "url": "https://www.108s.tw/article/info/262",
+    "htmlSha256": "5256728a959a21045d6e8aceaf6fe493a5ec7f8373bff545027be1caf05867e0",
+    "htmlBytes": 40443,
+    "title": "天乙拱命格",
+    "locators": [
+      "article heading",
+      "★形成條件 paragraph",
+      "last ★格局特色 paragraph, 空劫 qualifier"
+    ],
+    "contextEnglish": "The author distinguishes the broad pattern from host/opposition, questions automatic academic-status claims, and discusses conditional patron help. The Kong/Kiep clause describes delayed or unnoticed help, not automatic loss of the structural formation. The quoted ancient verse is unattributed and is not authenticated classical evidence.",
+    "sourceClass": "MODERN_NAMED_COMMENTARY_NOT_CLASSICAL_ORIGINAL",
+    "historicalAuthentication": "UNRESOLVED"
+  },
+  "calendarPackage": {
+    "name": "lunar-javascript",
+    "version": "1.7.7",
+    "url": "https://registry.npmjs.org/lunar-javascript/-/lunar-javascript-1.7.7.tgz",
+    "integrity": "sha512-u/KYiwPIBo/0bT+WWfU7qO1d+aqeB90Tuy4ErXenr2Gam0QcWeezUvtiOIyXR7HbVnW2I1DKfU0NBvzMZhbVQw==",
+    "tarballSha256": "d1359ab9ca4913d1db3978a42ddfc290eb8ea9de54ce043f5b1f718ff71eea36",
+    "lunarJsSha256": "9750324bfe1aa63c146f8c72b1143df924466c11c8a5277d7d9225c541a18aaa",
+    "method": "Solar.fromYmd(...).getLunar(); Chinese-calendar comparator only, not universal UTC+7 authority",
+    "runtimeRelationship": "Separate package implementation; no B3 engine import. Astronomical algorithm ancestry is not claimed wholly independent."
+  },
+  "iztro": {
+    "name": "iztro",
+    "version": "2.6.3",
+    "url": "https://registry.npmjs.org/iztro/-/iztro-2.6.3.tgz",
+    "integrity": "sha512-yFY+ytb1ryOZkL3yx6LKeGQ3ZWo7GOoJIg3lU1yRWxJRKBgVRNNM+Ap1ZfhgWIs3A2WqW7WaSRPjCHi8C60rYg==",
+    "method": "Independent package implementation, default configuration, male, regular lunar months, time index explicitly Tí-based. Only Mệnh/Thân, Cục and14 main-star positions compared; no interpretation output used.",
+    "independenceLimit": "Traditional source/ring algorithms are shared; not an independent historical school. lunar-typescript and lunar-javascript share6tail ancestry, so their calendars are not counted as independent corroborating families.",
+    "codeHashes": {
+      "lib/astro/astro.js": "f22ef4e13902c489fcbbc340bb685ed5dce350f7794f2856daf43aa3308a1100",
+      "lib/astro/palace.js": "e8473fcb49ab2da101633b6ab4db1faa09b538735cf6bb74c781bfaa59e06ac6",
+      "lib/star/majorStar.js": "2cd962d04bf474ca57233a2ef2c087d7dfbfe4b0f0e05eb0ed4788223a444de1",
+      "lib/star/location.js": "57928b614ec01fa9ac8e69488a5338bb9c764e9800f557d6030aa25b9df07e36"
+    },
+    "configuration": {
+      "mutagens": {},
+      "brightness": {},
+      "yearDivide": "normal",
+      "horoscopeDivide": "normal",
+      "ageDivide": "normal",
+      "dayDivide": "forward",
+      "algorithm": "default"
+    }
+  }
+}

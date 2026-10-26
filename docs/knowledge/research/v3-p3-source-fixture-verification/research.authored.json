@@ -1,0 +1,779 @@
+{
+  "schemaVersion": "b3.p3-source-fixture-authored/1",
+  "baselineCommit": "06434ca",
+  "method": "NONE",
+  "publication": "WITHHELD",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "traditionalValidation": "NONE",
+  "ownerDecisionsNotTaken": [
+    "D-1",
+    "D-2",
+    "D-3",
+    "D-4",
+    "D-5",
+    "D-6",
+    "D-7",
+    "D-8",
+    "D-8a"
+  ],
+  "sources": [
+    {
+      "sourceId": "T1-PT",
+      "path": "docs/knowledge/passages/phu-tuong-trieu-vien/span.txt",
+      "startLine": 1,
+      "endLine": 5,
+      "locator": "Tân Biên digital working edition PDF pages229–230 §19.2.5 and233 §19.5; newly reacquired identical PDF",
+      "original": "19.2.5. Phủ Tướng Triều Viên\nCung Mệnh hay Quan Lộc có Phủ sáng sủa tốt đẹp tọa thủ và có Tướng chiếu hay có Tướng sáng sủa tốt đẹp tọa thủ và có Phủ chiếu.\n19.5. Phụ luận\nPhú cục và Qúy cục trình bày sơ lược ở trên rất cần phải xa lánh Tuần, Triệt, Sát tinh và Bại tinh. Ngoại trừ Qúy cục 19.2.9 - 19.2.16 - 19.2.22 gặp Sát tinh cũng không bị chiết giảm mất sự tốt đẹp. Nếu Sát tinh sáng sủa, dĩ nhiên lại càng thêm rực rỡ.\nPhú cục và Qúy cục rất cần gặp Khoa, Quyền, Lộc hội hợp, như vậy mới được toàn mỹ.",
+      "lfSha256": "e4c1cfdead3bfe5a369a50e9a2fd0c61ffd848670b777b038b834ed4b3e1d297",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "REACQUIRED_WORKING_EDITION_MATCHES_FROZEN_EXCERPT",
+      "witnessFamily": "TAN_BIEN_DIGITAL",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 1,
+        "endLine": 5,
+        "lfSha256": "e4c1cfdead3bfe5a369a50e9a2fd0c61ffd848670b777b038b834ed4b3e1d297",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "T1-KV",
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/evidence/t1-p11-khoi-viet.txt",
+      "startLine": 1,
+      "endLine": 10,
+      "locator": "Tân Biên PDF page11 §8.10, table and example, text-layer plus rendered-page AI inspection",
+      "original": "8.10. Bộ sao Khôi Việt (Thiên Khôi, Thiên Việt)\n       An bộ sao Khôi Việt, phải tùy theo hàng Can của năm sinh. Coi bảng dưới\nđây:\n         Hàng Can                   Thiên Khôi                       Thiên Việt\n         Giáp, Mậu                     Sửu                              Mùi\n           Ất, Kỷ                       Tý                             Thân\n         Canh, Tân                     Ngọ                              Dần\n         Bính, Đinh                    Hợi                              Dậu\n         Nhâm, Qúy                     Mão                               Tỵ\n       Thí dụ: Tuổi Ất Mùi an Thiên Khôi ở cung Tý an Thiên Việt ở cung Thân.",
+      "lfSha256": "d0f2ebdc08a08c4ef5a4399b39201258402a6d8a83fc1878b2ba16999681a1d4",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "REACQUIRED_DIGITAL_TABLE",
+      "witnessFamily": "TAN_BIEN_DIGITAL",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 1,
+        "endLine": 10,
+        "lfSha256": "d0f2ebdc08a08c4ef5a4399b39201258402a6d8a83fc1878b2ba16999681a1d4",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "MODERN-262",
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/evidence/modern-108s-262-excerpts.txt",
+      "startLine": 1,
+      "endLine": 3,
+      "locator": "108s.tw/article/info/262; heading, 形成條件 and final 格局特色 qualifier; retrieved2026-10-26",
+      "original": "天乙拱命格\n天魁星、天鉞星，在命宮的三方四正照會命宮，就能構成此格局的基本條件。\n當空劫與魁鉞同宮時，會讓原本該出現的貴人遲來或是有出現卻沒發現",
+      "lfSha256": "c80e5cc88a60c23bf4cbd4a67b574b051878a515f51f8ee6a462e84eb0e78645",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "NEW_MODERN_COMMENTARY_CAPTURE",
+      "witnessFamily": "XINGLIN_108S",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 1,
+        "endLine": 3,
+        "lfSha256": "c80e5cc88a60c23bf4cbd4a67b574b051878a515f51f8ee6a462e84eb0e78645",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "QING-PT",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "startLine": 277,
+      "endLine": 277,
+      "locator": "Transmitted Qing juan3 line277; literal 財帛宮，祿官 retained",
+      "original": "府相朝垣千鍾食祿 命寅申，府相在財帛宮，祿官朝者，上格別宮次之。",
+      "lfSha256": "964a185a568234dd6d41ed0c7ddcb936fe2ce0a05557d10cdcda4c8612b7da7c",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "PINNED_CLASSICAL_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 275,
+        "endLine": 279,
+        "lfSha256": "597114548e1b5bc8be074ad27be64899e89576b85cf848cbc7989f9832c49bb1",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "QING-GIAP",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "startLine": 492,
+      "endLine": 493,
+      "locator": "Transmitted Qing juan3 lines492–493",
+      "original": "魁鉞夾命為奇格 如命安在辰宮，魁在卯，鉞在巳宮是也。\n魁鉞命身多折桂 如吉方論，在命身最妙，三方次之。",
+      "lfSha256": "bb710f4b51fd79a5354d379ae582c6c5efaf537fc05264e854322562466332bc",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "PINNED_CLASSICAL_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 490,
+        "endLine": 495,
+        "lfSha256": "4861d9d796591f8fd55b93b1b5c1b222d559cb21817d90c5cdc44f9939e365d3",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "MING-PT",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "startLine": 118,
+      "endLine": 119,
+      "locator": "NAJ 子060-0001 W1 冊1 frame43R columns8–9; AI transcription",
+      "original": "8 府相同來會命宮全家食祿\n9 〔三合照臨更遇本宮吉多身命無敗是爲府相朝垣之格／富貴必矣訣云府相朝垣格最良出仕爲官大吉昌〕",
+      "lfSha256": "a296139364a66fda2d3d4f1a39229497f62f16235054390fb5db0902937f7d1e",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "EXISTING_AI_VISUAL_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 116,
+        "endLine": 121,
+        "lfSha256": "d512a5463bf3117a7c75a0ac3c27618c39a3e692f0b784adfc4c0f141115a816",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "MING-PT-MOD",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "startLine": 65,
+      "endLine": 66,
+      "locator": "W1 骨髓賦 天府天相 / Giáp-no-sát gloss, existing AI transcription",
+      "original": "4 天府天相乃爲衣祿之神爲仕爲官定主亨通之兆\n5 〔假如丑安命巳酉府相來朝未安命亥卯府相來朝是也／甲生人無殺依此斷如加殺不是〕",
+      "lfSha256": "a2bc9ee6e6c347b63c0eeb9f87685d64af1dd9302991941333603e72a02bd873",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "EXISTING_AI_VISUAL_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 63,
+        "endLine": 68,
+        "lfSha256": "34f7635b65463d2a54bb17f2df64017bf4438639efacadfaf178a1bdd778f447",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "MING-ZUO",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 39,
+      "endLine": 39,
+      "locator": "W1 定貴局 column6, 坐貴向貴 / 迭相坐拱",
+      "original": "6 坐貴向貴〔謂魁鉞在命迭相坐拱是也〕馬頭帶劍〔謂馬有刄是也不是居午格〕",
+      "lfSha256": "af6b0a9795ad863952b5d9948f6701c9734eebbf51ee042346b2659364579f0e",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "EXISTING_AI_VISUAL_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 37,
+        "endLine": 41,
+        "lfSha256": "7f97692c4a1cb715307cd784a6967b1a1487264e3711f90a3a45f403e50b94b9",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "MING-OPPOSITE",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "startLine": 99,
+      "endLine": 99,
+      "locator": "W1 骨髓賦 explicit 對宮 + 更會吉化 gloss",
+      "original": "1 〔如身命坐魁對宮天鉞身命坐鉞對宮天魁是謂坐貴向／貴更會吉化其貴必然矣〕",
+      "lfSha256": "5fd1942de2c75bcf279e5dcd917c97519dd0dc29badbce65dc3ce723f84b042e",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "EXISTING_AI_VISUAL_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 97,
+        "endLine": 101,
+        "lfSha256": "0d2c8d5f7cbc80ab4cc95c10e2332935a31937c836f93bf5ee0f7492ffe916d7",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "MING-GIAP",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "startLine": 159,
+      "endLine": 159,
+      "locator": "W1 魁鉞夾命 source example Mệnh辰 / 魁卯 / 鉞巳",
+      "original": "5 魁鉞夾命為奇格〔如命安在辰宮魁在卯鉞在巳宮是也〕",
+      "lfSha256": "8e0c966c37bc6314387875b724b7156b0f572cc8e66e209f4cd48ce3046cd9fc",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "EXISTING_AI_VISUAL_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 157,
+        "endLine": 161,
+        "lfSha256": "3ca70b526b825c0d2550c85c26087fb4cbdde67fe4a9dc6ecf6ce4d4b8b9076f",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "MING-PT-DEF",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
+      "startLine": 52,
+      "endLine": 53,
+      "locator": "W1 論府相朝垣格 三合照身命, Dần/Thân top grade and other palaces secondary",
+      "original": "8 ### 論府相朝垣格三合照身命是也命坐寅申者上格餘次之\n9 詩 府相朝垣格最良 為官為士定榮昌",
+      "lfSha256": "d21fcc1d0210448efff5a6833c791a33530fdc395fa5d34f8808d590b86dd31b",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "EXISTING_AI_VISUAL_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 50,
+        "endLine": 55,
+        "lfSha256": "ea43565cc2469bcc7226da45de9bd36b6cfd90827bd5715db06dacb315c1d4aa",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "QING-KV-TABLE",
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+      "startLine": 8,
+      "endLine": 9,
+      "locator": "Wikisource revision1963110 original line52; 甲戊庚牛羊 etc.",
+      "original": "@@ rev=1963110 lines=52-52 sha1=0e567caa9f0f1235b9b06a172d9b8b23a8b5b400\n甲戊庚牛羊，乙己鼠猴乡，六辛逢虎马，壬癸免蛇藏，丙丁猪狗位，此是贵人方。",
+      "lfSha256": "5d43740de03ef1dcf2975bec90811a7ebcb030ac0331da607dfbb5a5b3416958",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "PINNED_CLASSICAL_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 6,
+        "endLine": 11,
+        "lfSha256": "522a3035bc6b453d1aeaf367b9e6c97f253a503a5dbc1d67db07bb12f8313699",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "NATAL-CORE",
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "startLine": 2423,
+      "endLine": 2433,
+      "locator": "Captured modern 安星訣 §§1–3, stem/branch palace rules",
+      "original": "1. 定寅首訣 ​\n甲己年生起丙寅，\n乙庚年生起戊寅，\n丙辛年生起庚寅，\n丁壬年生起壬寅，\n戊癸年生起甲寅。\n2. 安命身宮訣 ​\n寅起正月，順數至生月，逆數生時為命宮。\n寅起正月，順數至生月，順數生時為身宮。\n3. 定十二宮訣 ​\n由命宮逆數：兄弟、夫妻、子女、財帛、疾厄、遷移、奴仆、事業、田宅、福德、父母。",
+      "lfSha256": "350f558ee8e6eef93f1eacdadf5c128c42d4ccfe55e668865671f32f10012c3e",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "CAPTURED_MODERN_RULE_REPORT",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 2421,
+        "endLine": 2435,
+        "lfSha256": "0f18da0e0a808023bd9542dceb8a185c08ecb6ab7f3d1493d1f2bf94743966b1",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "NATAL-LORD-YEAR",
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "startLine": 2443,
+      "endLine": 2449,
+      "locator": "Captured modern 安命主訣 and explicit year-branch tip",
+      "original": "6. 安命主訣 ​\n子屬貪狼丑亥門，\n寅戌生人屬祿存。\n卯酉屬文巳未武，\n辰申廉宿午破軍。\n提示\n按出生年的地支",
+      "lfSha256": "111d12f6a8cb70f5b7ddbb66e1f909ef934da54fdabc868b4616cc785f8c5281",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "CAPTURED_MODERN_RULE_REPORT",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 2441,
+        "endLine": 2451,
+        "lfSha256": "be7142fae440bdefab07261e8071160b1db7e73164c5c93508ff271b1bbd4ff7",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "NATAL-LORD-MENH",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 89,
+      "endLine": 93,
+      "locator": "W1 安命主, explicit 午宮安命 example",
+      "original": "7 ### ○安命主\n8 貪狼子宮　巨門亥丑二宮　祿存寅戌宮　文曲卯酉宮\n9 破軍午宮　廉貞申辰宮　武曲未[己/巳]宮\n10 假如午宮安命尋破軍星在何宮[卯?=即]命主星也子宮安命\n   (安命主 included only because it shares the page)",
+      "lfSha256": "c0cc0c60aaf4970caf45adc16153b9674f1b6920c292632ce88a273b1778c240",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "EXISTING_AI_VISUAL_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 87,
+        "endLine": 95,
+        "lfSha256": "76f82e97da1f3709526baab05a9c1fb10514e0154fb9bb1d3dec23dce2abfe5c",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "NATAL-ZIWEI",
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "startLine": 2457,
+      "endLine": 2478,
+      "locator": "Captured modern 安紫微/安天府/major series; only divisible day branch used",
+      "original": "8. 起紫微星訣 ​\n六五四三二，酉午亥辰丑，\n局數除日數，商數宮前走；\n若見數無余，便要起虎口，\n日數小於局，還直宮中守。\n9. 安天府星訣 ​\n天府南鬥令，常對紫微宮，\n丑卯相更叠，未酉互為根。\n往來午與戍，蹀躞子和辰，\n已亥交馳騁，同位在寅申。\n提示\n以紫微而轉移\n10. 安紫微諸星訣 ​\n紫微逆去天機星，\n隔一太陽武曲辰，\n連接天同空二宮，\n廉貞居處方是真。\n11. 安天府諸星訣 ​\n天府順行有太陰，\n貪狼而後巨門臨，\n隨來天相天梁繼，\n七殺空三是破軍。",
+      "lfSha256": "af8099aed44f683a0359d1573f5f3da947f8c2dcd1424ab04a78e81e0270e692",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "CAPTURED_MODERN_RULE_REPORT",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 2455,
+        "endLine": 2480,
+        "lfSha256": "436f8c1d7fa1d01515058e6b35773194d640682f5cd7e72dee3aac93794b444e",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "NATAL-CUC",
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "startLine": 2479,
+      "endLine": 2500,
+      "locator": "Captured modern Cục/nạp âm numerical rule and examples",
+      "original": "12. 定五行局訣 ​\n甲乙丙丁一到五，子丑午未一來數，\n寅卯申酉二上走，辰巳戌亥三為足。\n幹支相加多減五，五行木金水火土。\n註解：\n五行取數：木1 金2 水3 火4 土5\n天干取數：\n甲乙 ——> 1\n丙丁 ——> 2\n戊己 ——> 3\n庚辛 ——> 4\n壬癸 ——> 5\n地支取數：\n子午丑未 ——> 1\n寅申卯酉 ——> 2\n辰戌巳亥 ——> 3\n計算方法：\n幹支數相加，超過5者減去5，以差論之。若差為1則五行屬木、若差為2則五行屬金、若差為3則五行屬水、若差為4則五行屬火、若差為5則五行屬土。\n舉例：\n丙子：丙2 子1=3 ——> 水 ——> 水二局\n辛未：辛4 未1=5 ——> 土 ——> 土五局\n庚申：庚4 申2=6 ——> 6-5=1 ——> 木 ——> 木三局",
+      "lfSha256": "aaad7ef338194123da580618b1825f3fcb5b5cf2f4da3215f8b7102cd334e394",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "CAPTURED_MODERN_RULE_REPORT",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 2477,
+        "endLine": 2502,
+        "lfSha256": "fc8fff1b5d0438aebb2af14d5b226c4e9d9be4b8e211e138da998d13ed42355d",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    },
+    {
+      "sourceId": "NATAL-SUPPORT",
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "startLine": 2501,
+      "endLine": 2516,
+      "locator": "Captured modern supporting stars, Khoi/Viet, Loc/Kinh/Da rules",
+      "original": "13. 安輔弼、昌曲、空劫訣 ​\n辰上順正尋左輔，戌上逆正右弼當，\n辰上順時文曲位，戌上逆時覓文昌，\n亥上子時順安劫，逆回便是地空亡。\n14. 安魁鉞訣 ​\n甲戊庚之年丑未，\n乙己之年子申，\n辛年午寅，\n壬癸之年卯巳，\n丙丁之年亥酉。\n15. 定祿存、羊、陀訣 ​\n甲祿到寅宮，乙祿居卯府。\n丙戊祿在巳，丁己祿在午。\n庚祿定居申，辛祿酉上補。\n壬祿亥中藏，癸祿居子戶。\n祿前羊刃當，祿後陀羅府。",
+      "lfSha256": "034ff42f8e185604e44499f8c4e036d31ff9c7dbd39f3c2ac422aa29760d386f",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceClass": "CAPTURED_MODERN_RULE_REPORT",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "context": {
+        "startLine": 2499,
+        "endLine": 2518,
+        "lfSha256": "db55333653d89099d9daaf56ac45ca6ea54187ccc21e5f937ae5e7cebf37e741",
+        "role": "SURROUNDING_LOCAL_CAPTURE_CONTEXT_NOT_NEW_RULE"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "ruleId": "P3-F-PT-REGISTRY",
+      "sourceEvidence": [
+        "T1-PT"
+      ],
+      "sourceDefinition": "CONFLICTING_CATALOG_BINDING",
+      "structuralPredicateReadiness": "UNDEFINED_IDENTITY",
+      "interpretationPredicateReadiness": "NOT_READY",
+      "ownerDependencies": [
+        "D-2",
+        "D-1"
+      ],
+      "ref001Geometry": "NOT_EVALUATED_CATALOG_IDENTITY",
+      "frozenRef001Expected": "UNRESOLVED",
+      "recommendation": "SOURCE_BOUND_RESEARCH_ONLY_NOT_ACTIVATED",
+      "notAliases": [],
+      "unknownHandling": "Preserve source-specific unknown operands; no geometry match grants an interpretation. Known false geometry can remain negative while unresolved defining/catalog identity remains disclosed.",
+      "witnessRequirements": {
+        "positive": "Use independently derived natal facts for the exact source geometry; unresolved modifiers remain unresolved.",
+        "negative": "Use an actual natal counterexample failing a named geometric requirement, not a prose or polarity guess.",
+        "unresolved": "Required missing input is NOT_EVALUABLE; unknown source term/profile is UNRESOLVED.",
+        "sourceClass": "NATAL_CONTROLS_OR_EXPLICIT_BLOCKER_NOT_SYNTHETIC_PROMOTION"
+      },
+      "witnessCoverage": {
+        "geometryPositive": "BLOCKED_UNDEFINED_CATALOG_BINDING",
+        "geometryNegative": "BLOCKED_UNDEFINED_CATALOG_BINDING",
+        "fullInterpretationPositive": "BLOCKED_D2",
+        "evidenceClass": "SOURCE_RULE_DERIVED_NATAL_FACTS_WITH_STATED_COMPARISON_LIMITS"
+      }
+    },
+    {
+      "ruleId": "P3-F-PT-T1",
+      "sourceEvidence": [
+        "T1-PT"
+      ],
+      "sourceDefinition": "LOCATED_WORKING_EDITION",
+      "structuralPredicateReadiness": "STRUCTURAL_SUBSET_READY",
+      "interpretationPredicateReadiness": "NOT_READY",
+      "ownerDependencies": [
+        "D-1",
+        "D-2"
+      ],
+      "ref001Geometry": "CHIEU_AMBIGUOUS",
+      "frozenRef001Expected": "UNRESOLVED",
+      "recommendation": "SOURCE_BOUND_RESEARCH_ONLY_NOT_ACTIVATED",
+      "notAliases": [],
+      "unknownHandling": "Preserve source-specific unknown operands; no geometry match grants an interpretation. Known false geometry can remain negative while unresolved defining/catalog identity remains disclosed.",
+      "witnessRequirements": {
+        "positive": "Use independently derived natal facts for the exact source geometry; unresolved modifiers remain unresolved.",
+        "negative": "Use an actual natal counterexample failing a named geometric requirement, not a prose or polarity guess.",
+        "unresolved": "Required missing input is NOT_EVALUABLE; unknown source term/profile is UNRESOLVED.",
+        "sourceClass": "NATAL_CONTROLS_OR_EXPLICIT_BLOCKER_NOT_SYNTHETIC_PROMOTION"
+      },
+      "witnessCoverage": {
+        "geometryPositive": "REF001",
+        "geometryNegative": "KV-FLANK",
+        "fullInterpretationPositive": "BLOCKED_CHIEU_GRADE_QUALIFIERS",
+        "evidenceClass": "SOURCE_RULE_DERIVED_NATAL_FACTS_WITH_STATED_COMPARISON_LIMITS"
+      },
+      "alternativeWitnesses": {
+        "broadPositive": "REF001",
+        "broadNegative": "KV-FLANK",
+        "oppositionOnlyPositive": null,
+        "oppositionOnlyStatus": "BLOCKED_IMPOSSIBLE_UNDER_REPORTED_RING",
+        "choice": "UNSELECTED"
+      }
+    },
+    {
+      "ruleId": "P3-F-PT-QING",
+      "sourceEvidence": [
+        "QING-PT",
+        "MING-PT-DEF"
+      ],
+      "sourceDefinition": "LOCATED_WITH_TRANSCRIPTION_ANOMALY",
+      "structuralPredicateReadiness": "STRUCTURAL_SUBSET_READY",
+      "interpretationPredicateReadiness": "NOT_READY",
+      "ownerDependencies": [
+        "D-2"
+      ],
+      "ref001Geometry": "FALSE",
+      "frozenRef001Expected": "DOES_NOT_APPLY",
+      "recommendation": "SOURCE_BOUND_RESEARCH_ONLY_NOT_ACTIVATED",
+      "notAliases": [],
+      "unknownHandling": "Preserve source-specific unknown operands; no geometry match grants an interpretation. Known false geometry can remain negative while unresolved defining/catalog identity remains disclosed.",
+      "witnessRequirements": {
+        "positive": "Use independently derived natal facts for the exact source geometry; unresolved modifiers remain unresolved.",
+        "negative": "Use an actual natal counterexample failing a named geometric requirement, not a prose or polarity guess.",
+        "unresolved": "Required missing input is NOT_EVALUABLE; unknown source term/profile is UNRESOLVED.",
+        "sourceClass": "NATAL_CONTROLS_OR_EXPLICIT_BLOCKER_NOT_SYNTHETIC_PROMOTION"
+      },
+      "witnessCoverage": {
+        "geometryPositive": "F02-F03-PT",
+        "geometryNegative": "REF001",
+        "fullInterpretationPositive": "BLOCKED_D2_AND_LITERAL_LOCATION_READING",
+        "evidenceClass": "SOURCE_RULE_DERIVED_NATAL_FACTS_WITH_STATED_COMPARISON_LIMITS"
+      }
+    },
+    {
+      "ruleId": "P3-F-PT-MING-MODIFIERS",
+      "sourceEvidence": [
+        "MING-PT",
+        "MING-PT-MOD"
+      ],
+      "sourceDefinition": "LOCATED_WITH_UNDEFINED_MODIFIERS",
+      "structuralPredicateReadiness": "STRUCTURAL_SUBSET_READY",
+      "interpretationPredicateReadiness": "NOT_READY",
+      "ownerDependencies": [
+        "D-2"
+      ],
+      "ref001Geometry": "FALSE",
+      "frozenRef001Expected": "DOES_NOT_APPLY",
+      "recommendation": "SOURCE_BOUND_RESEARCH_ONLY_NOT_ACTIVATED",
+      "notAliases": [],
+      "unknownHandling": "Preserve source-specific unknown operands; no geometry match grants an interpretation. Known false geometry can remain negative while unresolved defining/catalog identity remains disclosed.",
+      "witnessRequirements": {
+        "positive": "Use independently derived natal facts for the exact source geometry; unresolved modifiers remain unresolved.",
+        "negative": "Use an actual natal counterexample failing a named geometric requirement, not a prose or polarity guess.",
+        "unresolved": "Required missing input is NOT_EVALUABLE; unknown source term/profile is UNRESOLVED.",
+        "sourceClass": "NATAL_CONTROLS_OR_EXPLICIT_BLOCKER_NOT_SYNTHETIC_PROMOTION"
+      },
+      "witnessCoverage": {
+        "geometryPositive": "F02-F03-PT",
+        "geometryNegative": "REF001",
+        "fullInterpretationPositive": "BLOCKED_JIDUO_WUBAI_SHA",
+        "evidenceClass": "SOURCE_RULE_DERIVED_NATAL_FACTS_WITH_STATED_COMPARISON_LIMITS"
+      }
+    },
+    {
+      "ruleId": "P3-F-TA-REGISTRY",
+      "sourceEvidence": [
+        "MODERN-262"
+      ],
+      "sourceDefinition": "CLASSICAL_CATALOG_DEFINITION_UNLOCATED",
+      "structuralPredicateReadiness": "UNDEFINED_IDENTITY",
+      "interpretationPredicateReadiness": "NOT_READY",
+      "ownerDependencies": [
+        "D-2"
+      ],
+      "ref001Geometry": "NOT_EVALUATED_CLASSICAL_CATALOG",
+      "frozenRef001Expected": "UNRESOLVED",
+      "recommendation": "SOURCE_BOUND_RESEARCH_ONLY_NOT_ACTIVATED",
+      "notAliases": [],
+      "unknownHandling": "Preserve source-specific unknown operands; no geometry match grants an interpretation. Known false geometry can remain negative while unresolved defining/catalog identity remains disclosed.",
+      "witnessRequirements": {
+        "positive": "Use independently derived natal facts for the exact source geometry; unresolved modifiers remain unresolved.",
+        "negative": "Use an actual natal counterexample failing a named geometric requirement, not a prose or polarity guess.",
+        "unresolved": "Required missing input is NOT_EVALUABLE; unknown source term/profile is UNRESOLVED.",
+        "sourceClass": "NATAL_CONTROLS_OR_EXPLICIT_BLOCKER_NOT_SYNTHETIC_PROMOTION"
+      },
+      "witnessCoverage": {
+        "geometryPositive": "BLOCKED_CLASSICAL_CATALOG_IDENTITY",
+        "geometryNegative": "BLOCKED_CLASSICAL_CATALOG_IDENTITY",
+        "fullInterpretationPositive": "BLOCKED_SOURCE_IDENTITY",
+        "evidenceClass": "SOURCE_RULE_DERIVED_NATAL_FACTS_WITH_STATED_COMPARISON_LIMITS"
+      }
+    },
+    {
+      "ruleId": "P3-F-KV-GIAP",
+      "sourceEvidence": [
+        "QING-GIAP",
+        "MING-GIAP"
+      ],
+      "sourceDefinition": "LOCATED_EXPLICIT_FLANK_EXAMPLE",
+      "structuralPredicateReadiness": "PREDICATE_READY",
+      "interpretationPredicateReadiness": "SOURCE_GEOMETRY_ONLY",
+      "ownerDependencies": [],
+      "ref001Geometry": "FALSE",
+      "frozenRef001Expected": "DOES_NOT_APPLY",
+      "recommendation": "flank_split has complete explicit geometry; source/profile review and separate publication remain required. No combo_35 alias.",
+      "notAliases": [
+        "combo_35 Thiên Ất Củng Mệnh",
+        "坐貴向貴"
+      ],
+      "unknownHandling": "Preserve source-specific unknown operands; no geometry match grants an interpretation. Known false geometry can remain negative while unresolved defining/catalog identity remains disclosed.",
+      "witnessRequirements": {
+        "positive": "Use independently derived natal facts for the exact source geometry; unresolved modifiers remain unresolved.",
+        "negative": "Use an actual natal counterexample failing a named geometric requirement, not a prose or polarity guess.",
+        "unresolved": "Required missing input is NOT_EVALUABLE; unknown source term/profile is UNRESOLVED.",
+        "sourceClass": "NATAL_CONTROLS_OR_EXPLICIT_BLOCKER_NOT_SYNTHETIC_PROMOTION"
+      },
+      "witnessCoverage": {
+        "geometryPositive": "KV-FLANK",
+        "geometryNegative": "REF001",
+        "fullInterpretationPositive": "GEOMETRY_ONLY_NO_EXECUTION_OR_PUBLICATION_GRANT",
+        "evidenceClass": "SOURCE_RULE_DERIVED_NATAL_FACTS_WITH_STATED_COMPARISON_LIMITS"
+      }
+    },
+    {
+      "ruleId": "P3-F-KV-ZUO",
+      "sourceEvidence": [
+        "MING-ZUO",
+        "QING-GIAP"
+      ],
+      "sourceDefinition": "LOCATED_GONG_ZONE_OPEN",
+      "structuralPredicateReadiness": "STRUCTURAL_SUBSET_READY",
+      "interpretationPredicateReadiness": "NOT_READY",
+      "ownerDependencies": [],
+      "ref001Geometry": "FALSE",
+      "frozenRef001Expected": "DOES_NOT_APPLY",
+      "recommendation": "SOURCE_BOUND_RESEARCH_ONLY_NOT_ACTIVATED",
+      "notAliases": [
+        "combo_35 Thiên Ất Củng Mệnh",
+        "魁鉞夾命"
+      ],
+      "unknownHandling": "Preserve source-specific unknown operands; no geometry match grants an interpretation. Known false geometry can remain negative while unresolved defining/catalog identity remains disclosed.",
+      "witnessRequirements": {
+        "positive": "Use independently derived natal facts for the exact source geometry; unresolved modifiers remain unresolved.",
+        "negative": "Use an actual natal counterexample failing a named geometric requirement, not a prose or polarity guess.",
+        "unresolved": "Required missing input is NOT_EVALUABLE; unknown source term/profile is UNRESOLVED.",
+        "sourceClass": "NATAL_CONTROLS_OR_EXPLICIT_BLOCKER_NOT_SYNTHETIC_PROMOTION"
+      },
+      "witnessCoverage": {
+        "geometryPositive": "KV-OPPOSITE",
+        "geometryNegative": "REF001",
+        "fullInterpretationPositive": "BLOCKED_GONG_ZONE",
+        "evidenceClass": "SOURCE_RULE_DERIVED_NATAL_FACTS_WITH_STATED_COMPARISON_LIMITS"
+      },
+      "alternativeWitnesses": {
+        "commonPositive": "KV-OPPOSITE",
+        "discriminatingFixture": "KV-GONG-CONTRAST",
+        "oppositionOnlyGeometry": false,
+        "broadAspectGeometry": true,
+        "choice": "UNSELECTED"
+      }
+    },
+    {
+      "ruleId": "P3-F-KV-ZUO-W1-OPPOSITE",
+      "sourceEvidence": [
+        "MING-OPPOSITE"
+      ],
+      "sourceDefinition": "LOCATED_OPPOSITION_WITH_UNDEFINED_JIHUA",
+      "structuralPredicateReadiness": "STRUCTURAL_SUBSET_READY",
+      "interpretationPredicateReadiness": "NOT_READY",
+      "ownerDependencies": [],
+      "ref001Geometry": "FALSE",
+      "frozenRef001Expected": "DOES_NOT_APPLY",
+      "recommendation": "SOURCE_BOUND_RESEARCH_ONLY_NOT_ACTIVATED",
+      "notAliases": [
+        "combo_35 Thiên Ất Củng Mệnh",
+        "魁鉞夾命"
+      ],
+      "unknownHandling": "Preserve source-specific unknown operands; no geometry match grants an interpretation. Known false geometry can remain negative while unresolved defining/catalog identity remains disclosed.",
+      "witnessRequirements": {
+        "positive": "Use independently derived natal facts for the exact source geometry; unresolved modifiers remain unresolved.",
+        "negative": "Use an actual natal counterexample failing a named geometric requirement, not a prose or polarity guess.",
+        "unresolved": "Required missing input is NOT_EVALUABLE; unknown source term/profile is UNRESOLVED.",
+        "sourceClass": "NATAL_CONTROLS_OR_EXPLICIT_BLOCKER_NOT_SYNTHETIC_PROMOTION"
+      },
+      "witnessCoverage": {
+        "geometryPositive": "KV-OPPOSITE",
+        "geometryNegative": "REF001",
+        "fullInterpretationPositive": "BLOCKED_JIHUA",
+        "evidenceClass": "SOURCE_RULE_DERIVED_NATAL_FACTS_WITH_STATED_COMPARISON_LIMITS"
+      }
+    }
+  ],
+  "modernVariant": {
+    "ruleId": "P3V-MODERN-262",
+    "relatedLegacyId": "P3-F-TA-REGISTRY",
+    "sourceEvidence": [
+      "MODERN-262"
+    ],
+    "sourceDefinition": "LOCATED_MODERN_NAMED_VARIANT_NOT_CLASSICAL_AUTHENTICATION",
+    "structuralPredicateReadiness": "PREDICATE_READY",
+    "interpretationPredicateReadiness": "NOT_READY",
+    "ownerDependencies": [
+      "D-2"
+    ],
+    "ref001Geometry": "TRUE",
+    "condition": {
+      "op": "all",
+      "items": [
+        {
+          "op": "in_source_zone",
+          "starId": "thien_khoi",
+          "target": "menh",
+          "zone": "tam_phuong_tu_chinh_including_host"
+        },
+        {
+          "op": "in_source_zone",
+          "starId": "thien_viet",
+          "target": "menh",
+          "zone": "tam_phuong_tu_chinh_including_host"
+        }
+      ]
+    },
+    "exclusion": null,
+    "nodeEvidence": [
+      {
+        "side": "condition",
+        "path": "$",
+        "origin": "SOURCE_STATED",
+        "sourceEvidence": [
+          "MODERN-262"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[0]",
+        "origin": "SOURCE_STATED",
+        "sourceEvidence": [
+          "MODERN-262"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[1]",
+        "origin": "SOURCE_STATED",
+        "sourceEvidence": [
+          "MODERN-262"
+        ]
+      }
+    ],
+    "interpretationGranted": false,
+    "contextQualifier": "The same article describes Kong/Kiep co-location as delaying/unnoticed patron help. This is not an automatic structural exclusion or an authenticated classical prediction.",
+    "catalogPolicy": "Do not replace frozen TA registry source blocker; a modern source-scoped variant needs a separately reviewed identity binding under D-2.",
+    "witnessCoverage": {
+      "geometryPositive": "REF001",
+      "geometryNegative": "F02-F03-PT",
+      "fullInterpretationPositive": "BLOCKED_NEW_COMMENTARY_UNIT_BINDING_AND_D2",
+      "evidenceClass": "SOURCE_RULE_DERIVED_NATAL_FACTS_WITH_STATED_COMPARISON_LIMITS"
+    }
+  },
+  "fixtureStatus": {
+    "F-01": {
+      "status": "PARTIAL_BLOCKED_FULL_COVERAGE",
+      "verified": "Calendar, Mệnh/Thân, twelve function palaces, Cục,14 main-star positions;11 supporting-star positions are independently rule-derived, not all cross-implementation compared.",
+      "missing": [
+        "Hỏa/Linh",
+        "Thiên Mã",
+        "Tứ Hóa",
+        "Tuần/Triệt",
+        "Đại hạn labels",
+        "brightness profiles"
+      ]
+    },
+    "F-02": {
+      "status": "COVERED_FOR_MENH_THAN_FACTS",
+      "positiveFixture": "F02-F03-PT",
+      "controlFixture": "REF001",
+      "meaning": "Mệnh and Thân positions differ; no missing Thân interpretation is invented."
+    },
+    "F-03": {
+      "status": "COVERED_FOR_SOURCE_BOUND_LOOKUP_DISCRIMINATION",
+      "positiveFixture": "F02-F03-PT",
+      "controlFixture": "REF001",
+      "meaning": "Year Dậu gives Văn Khúc; Mệnh Dần gives Lộc Tồn. Distinct source lookups, no school selection."
+    }
+  },
+  "decisionDelta": {
+    "decisionId": "D-2",
+    "state": "OPEN_NOT_APPROVED",
+    "inheritOptionsFrom": [
+      "docs/knowledge/research/v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md",
+      "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json"
+    ],
+    "newEvidence": [
+      "T1 PDF exact working-file reacquisition and pages229–230/233 verified",
+      "Modern named article262 now retrieved with defining paragraph and qualification context",
+      "T1 PDF p11 Canh pairing verified, enabling a genuine profile-discriminating fixture",
+      "Phủ/Tướng fixed separation4 forbids reverse Tai/Quan assignment and opposition-only interpretation under the reported ring"
+    ],
+    "recommendation": "Preserve source-scoped variants and explicitly labelled modern262 variant for review; do not select a global winner or activate catalog interpretations.",
+    "tradeoffs": "One catalog formula cannot preserve the T1 host/grade and Qing facing definitions simultaneously. A modern source cannot authenticate the missing classical identity.",
+    "implementationEffect": "Use separate definition/geometry/predicate/owner dimensions, retain unknown modifiers and immutable old expectations; no automatic applicability or release."
+  },
+  "limits": [
+    "Source-family repetition is not independent historical corroboration.",
+    "lunar-javascript and iztro lunar-typescript share6tail calendar ancestry; do not double-count those as two calendar source families.",
+    "The pinned UTC+7 calendar oracle is independent code from the chart engine, but some underlying DE441 observations also informed production calendar corrections.",
+    "Only regular-month divisible-Cục fixtures are derived. Other calendar/day formula cases are BLOCKED, not silently generalized.",
+    "No backend/src import or evaluator execution. Engine snapshots are comparison data only."
+  ],
+  "runtimeReadOnlyAudit": [
+    {
+      "path": "backend/src/data/rulesV2.json",
+      "sha256": "d0fba077e3c00e1f7e114184a3de022985b0e460c31deab1ae351690905a4858",
+      "scope": "READ_ONLY_SOURCE_INSPECTION_NOT_ENGINE_EXECUTION"
+    },
+    {
+      "path": "backend/src/data/formulaV1.mjs",
+      "sha256": "c90d37f3a002d1d318f3ab4e9d5324dd35211f7f04b2b69be912dfc373ddcdce",
+      "scope": "READ_ONLY_SOURCE_INSPECTION_NOT_ENGINE_EXECUTION"
+    },
+    {
+      "path": "backend/src/engine/ruleEngine.js",
+      "sha256": "231aa3318d7a99061fc9b465af110a38ef4286c892cbfc29fbc9f6b8dc032dba",
+      "scope": "READ_ONLY_SOURCE_INSPECTION_NOT_ENGINE_EXECUTION"
+    }
+  ],
+  "runtimeComparisonFindings": {
+    "legacyRulesV2": "Phủ/Tướng at tam_hop_partners versus Khôi/Việt menh_or_opposite; this is a legacy snapshot, not the active formula table.",
+    "activeFormulaV1": "combo54 uses T1 host at Mệnh/Quan, bright host grades M/V/Đ, other star aspect; combo35 uses modern108s bothstars in tam_phuong_tu_chinh.",
+    "aspectImplementation": "ruleEngine aspect expands tamHop plus xungChieu, not xungChieu alone. This does not approve the source meaning or grade mapping.",
+    "remainingMismatch": "Qing both-facing definition differs from T1 host/grade. Modern262 source access is improved, but classical identity and D2 remain unresolved. The T1 §19.5 qualifiers still need source-specific applicability semantics."
+  }
+}
