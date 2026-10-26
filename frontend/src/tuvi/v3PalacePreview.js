@@ -17,7 +17,7 @@ export function adaptPalacePreview(input, selection) {
       const out = Array.isArray(v) ? [] : Object.create(null);
       for (const key of Reflect.ownKeys(v)) {
         if (Array.isArray(v) && key === 'length') continue;
-        if (typeof key !== 'string' || ['__proto__','prototype','constructor'].includes(key)) throw Error();
+        if (typeof key !== 'string' || ['__proto__','prototype','constructor','score','weight','rank','prediction','overallVerdict'].includes(key)) throw Error();
         const d = Object.getOwnPropertyDescriptor(v,key); if (!d || !Object.hasOwn(d,'value')) throw Error();
         bytes += key.length + 4; out[key] = copy(d.value,depth+1);
       }
@@ -61,6 +61,9 @@ export function adaptPalacePreview(input, selection) {
         || ![null,undefined].includes(u.statement.clause) && typeof u.statement.clause!=='string'
         || ![null,undefined].includes(u.statement.gloss) && typeof u.statement.gloss!=='string'
         || typeof u.source.sourceRef?.path !== 'string' || typeof u.source.sourceRef?.pointer !== 'string' || !u.source.evidence.path || !/^[a-f0-9]{64}$/.test(u.source.evidence.lfSha256)) throw Error();
+      if (!Object.keys(u.applicability).every(k=>['result','intrinsicResult','conventions','nonDecisiveConventions','errors','determiningNodes','unresolved','maskedUnresolved','alternatives','uncomputableAlternatives','peers','cellDisputeRefs'].includes(k))
+        || !exact(u.source,['sourceRef','evidence','statementStatus','nodeProvenance','conditionRef','exclusionRef'])
+        || !exact(u.source.evidence,['path','startLine','endLine','lfSha256','hashMethod'])) throw Error();
       if (u.applicability.peers.some(p=>!Object.hasOwn(data.relations,p.relationRef))) throw Error();
       if (u.applicability.cellDisputeRefs.some(ref => !Object.hasOwn(data.disputes,ref))) throw Error();
     }

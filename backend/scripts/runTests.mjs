@@ -8,7 +8,6 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const unitTests = [
     'test/interpretationV3P3Runtime.test.mjs',
     'test/interpretationV3PalaceDossiers.test.mjs',
-    'test/interpretationV3PalacePreview.test.mjs',
     'test/interpretationV3P2Encoding.test.mjs',
     'test/interpretationV3P2Preparation.test.mjs',
     'test/interpretationV3P2Execution.test.mjs',
@@ -183,6 +182,7 @@ export const unitTests = [
 export const serialTests = [
     // Worker bootstrap and response deadlines are real transport limits; avoid sibling CPU contention.
     'test/interpretationV3LocalPreview.test.mjs',
+    'test/interpretationV3PalacePreview.test.mjs',
     'test/semanticHardening.test.mjs',
     'test/backendHardening.test.mjs',
     'test/perfSmoke.test.mjs',
@@ -190,6 +190,7 @@ export const serialTests = [
 
 export const integrationTests = [
     'test/interpretationV3LocalPreview.test.mjs',
+    'test/interpretationV3PalacePreview.test.mjs',
     'test/referenceChart001.integration.test.mjs',
     'test/semanticShadowIsolation.integration.test.mjs',
     'test/contextualRoutes.integration.test.mjs',
