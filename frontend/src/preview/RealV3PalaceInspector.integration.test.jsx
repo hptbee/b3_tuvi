@@ -5,7 +5,7 @@ import { fork } from 'node:child_process';
 import http from 'node:http';
 import { webcrypto } from 'node:crypto';
 import { fileURLToPath, URL as NodeURL } from 'node:url';
-import { render, screen, waitFor, cleanup } from '@testing-library/react';
+import { render, screen, waitFor, cleanup, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import TuViChart from '../components/TuViChart';
 import { createPreviewRequest } from './localProvider';
@@ -33,6 +33,19 @@ it('renders actual authenticated dossiers for all12 palaces with119 identities a
     await userEvent.click(button);
     await waitFor(()=>expect(screen.getByRole('region',{name:'Chứng cứ cung V3 nội bộ'})).toBeInTheDocument(),{timeout:7000});
     expect(seen.at(-1).selection.kind).toBe('palace');expect(seen.at(-1).method).toBe('NONE');
+    const panel=screen.getByRole('region',{name:'Chứng cứ cung V3 nội bộ'}),dto=seen.at(-1);
+    for(const id of dto.dossier.unitIds){
+      const unit=dto.units[id];
+      expect(within(panel).getByRole('heading',{name:`${id} — ${unit.applicability.result}`})).toBeVisible();
+      if(unit.statement.clause)expect(panel.textContent).toContain(unit.statement.clause);
+      expect(panel.textContent).toContain(unit.source.evidence.path);
+    }
+    if(dto.selection.palaceId==='thien_di'){
+      expect(within(panel).getByRole('region',{name:'Thuận lợi'})).toBeVisible();
+      expect(within(panel).getByRole('region',{name:'Bất lợi'})).toBeVisible();
+    }
+    if(dto.selection.palaceId==='phu_the')expect(within(panel).getByRole('region',{name:'Luận điểm tranh chấp'})).toBeVisible();
+
   }
   expect(new Set(seen.map(r=>r.selection.palaceId)).size).toBe(12);
   expect(seen.reduce((n,r)=>n+r.dossier.unitIds.length,0)).toBe(119);
