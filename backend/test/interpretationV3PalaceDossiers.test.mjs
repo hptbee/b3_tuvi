@@ -17,6 +17,8 @@ const member=(bundle,palace,kind,id)=>dossier(bundle,palace).sections.find(s=>s.
 test('all12 dossiers account for119 identities exactlyonce; grouping follows actual result and original polarity',()=>{
     assert.equal(validatePalaceDossiers(bundle,runtime,handle).valid,true);
     assert.equal(bundle.dossiers.length,12);assert.equal(Object.keys(bundle.units).length,119);
+    assert.deepEqual(Object.values(bundle.units).reduce((out,u)=>{out[u.disposition]=(out[u.disposition]??0)+1;return out;},{}),
+        {EXECUTABLE:41,EXECUTABLE_WITH_UNRESOLVED_OPERANDS:52,BLOCKED_MIGRATION:11,BLOCKED_SOURCE:2,BLOCKED_DOMAIN:13});
     assert.deepEqual(bundle.dossiers.map(d=>d.unitIds.length),[20,11,12,7,10,12,9,7,4,15,12,0]);
     assert.equal(new Set(bundle.dossiers.flatMap(d=>d.unitIds)).size,119);
     for(const d of bundle.dossiers){

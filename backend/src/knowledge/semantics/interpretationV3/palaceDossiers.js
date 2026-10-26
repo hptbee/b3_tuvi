@@ -37,7 +37,7 @@ function sectionFor(unit){
     }
 }
 function unitEvidence(id,data,actual){
-    const raw=data.raw.get(id),source=data.research.sourceUnits[id],entry=data.corpus.authored.find(e=>e.id===id);
+    const raw=data.raw.get(id),source=data.research.sourceUnits[id],entry=data.corpus.authored.find(e=>e.id===id)??data.corpus.entries.find(e=>e.id===id);
     const result=actual??{unitId:id,result:'NOT_EVALUABLE',errors:entry?.errors??[{code:'MISSING_ENCODING'}]};
     const evidence=[],intern=locator=>{let i=evidence.findIndex(v=>same(v,locator));if(i<0){i=evidence.length;evidence.push(locator);}return i;};
     const trace=rows=>(rows??[]).map(row=>({...pick(row,['side','path','op','status','reasonCode','operand','blocker','additionalReasons','operandIdentity','dependency','originalOperand']),evidenceRefs:(row.evidence??[]).map(intern)}));
