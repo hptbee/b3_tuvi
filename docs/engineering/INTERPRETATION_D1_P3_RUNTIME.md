@@ -48,7 +48,9 @@ Source-comparative Ref001 expectations remain separate from actual computation.
 Synthetic source-derived positive giáp/distributed/body-opposite controls remain
 UNRESOLVED for interpretation; they are not attainable natal or expert golden
 fixtures. Existing applicability compatibility, fixture classification and
-whitespace checks pass. Canonical backend regression is run before delivery.
+whitespace checks pass. Canonical backend `TEST_JOBS=auto npm run test:ci` passed209files in593.761s
+on implementation commit5a91e9c; coverage-floor lines97.28%, branches92.45%.
+Local Node24.19.0 results do not claim hosted CI or Windows execution.
 
 Independent review closed two MEDIUM findings: D1-R01 uses the canonical chart
 rebuilt from prepared facts, so raw/stale indexes cannot affect legacy recognition;
