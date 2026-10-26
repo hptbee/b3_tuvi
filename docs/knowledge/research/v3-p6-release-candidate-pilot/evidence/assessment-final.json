@@ -1,0 +1,45 @@
+{
+  "schema": "b3.pilot-prerelease-assessment-evidence/1",
+  "reviewKind": "ISOLATED_PRE_RELEASE_RESEARCH_ASSESSMENT",
+  "reviewerTask": "/root/pilot_prerelease_assessment",
+  "registeredReleaseReview": false,
+  "preparationDigest": "f4c9c678564c403d2d5860c9e744a3a38cda26640493c89f4be1965d5af6c798",
+  "candidateVersion": "pilot-vi/2",
+  "dimensions": {
+    "source_fidelity": "NO_REMAINING_CONFIRMED_EDITORIAL_DEFECT_PRE_RELEASE_ONLY",
+    "conditional_applicability": "NO_REMAINING_CONFIRMED_EDITORIAL_DEFECT_PRE_RELEASE_ONLY",
+    "polarity_preservation": "NO_REMAINING_CONFIRMED_EDITORIAL_DEFECT_PRE_RELEASE_ONLY",
+    "vietnamese_accuracy": "NO_REMAINING_CONFIRMED_EDITORIAL_DEFECT_PRE_RELEASE_ONLY",
+    "disputes_and_gaps": "NO_REMAINING_CONFIRMED_EDITORIAL_DEFECT_PRE_RELEASE_ONLY",
+    "unsupported_assertions": "NO_REMAINING_CONFIRMED_EDITORIAL_DEFECT_PRE_RELEASE_ONLY",
+    "provenance_and_rights_constraints": "NO_REMAINING_CONFIRMED_EDITORIAL_DEFECT_PRE_RELEASE_ONLY"
+  },
+  "findingsClosed": [
+    "PR-E01",
+    "PR-E02",
+    "PR-E03",
+    "PR-C01",
+    "PR-A01"
+  ],
+  "independentlyExecuted": [
+    "build --check",
+    "validate",
+    "77 focused tests",
+    "live V3 execution probe",
+    "actual public app probe"
+  ],
+  "notIndependentlyRepeated": [
+    "15 additional existing contextual release/packaging tests",
+    "canonical release builders"
+  ],
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "traditionalValidation": "NONE",
+  "publicationGrant": null,
+  "limitations": [
+    "Pinned modern transcription, not authenticated originals",
+    "Synthetic negative, no expert golden",
+    "Local known-path checks, not deployed-server certification",
+    "Canonical identity adoption, registered review and runtime adapter still pending"
+  ]
+}

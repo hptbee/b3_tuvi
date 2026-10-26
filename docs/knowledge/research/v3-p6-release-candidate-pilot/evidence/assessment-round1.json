@@ -1,0 +1,28 @@
+{
+  "schema": "b3.prerelease-assessment-trail/1",
+  "preparationDigest": "cbe019ef96a59379e7f7ac326c56f55b85d0536a9f7b367526bb96e68decc04e",
+  "candidateVersion": "pilot-vi/1",
+  "reviewerTask": "/root/pilot_prerelease_assessment",
+  "reviewKind": "ISOLATED_PRE_RELEASE_ASSESSMENT_NOT_REGISTERED_REVIEW",
+  "findings": [
+    {
+      "id": "PR-E01",
+      "severity": "LOW",
+      "issue": "Vietnamese clarity: lời đọc and opaque relation wording",
+      "resolution": "Use lời luận and explain alternatives"
+    },
+    {
+      "id": "PR-E02",
+      "severity": "MEDIUM",
+      "issue": "Review bundle omitted scope/authority of DOMAIN_OWNER_RULED, inviting confusion with a product-owner decision",
+      "resolution": "Pin exact AI research authority and distinguish relation effect from SCOPE-1 decision; inherited registry unchanged"
+    },
+    {
+      "id": "PR-E03",
+      "severity": "MEDIUM",
+      "issue": "Reader-facing relation notice did not explain consequence of base-versus-cohost alternatives",
+      "resolution": "Explain replace/add/directional effects without merging clauses or quoting unreleased peer text"
+    }
+  ],
+  "limitations": "First assessment read only review-input.json and canonical reviewer role; no independent hash/run verification, no API request id or approval."
+}

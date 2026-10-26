@@ -1,0 +1,48 @@
+{
+  "schema": "b3.pilot-prior-release-lineage/1",
+  "scope": "HISTORICAL_GENERAL_TU_VI_NOT_THIS_PLACEMENT_CANDIDATE",
+  "recordId": "star-library-v2.tu_vi",
+  "currentDigest": "bac0934f590e5d29f493e133dc82a5b977519fef87de998ee0d74f2ef29ee2a5",
+  "decisions": [
+    {
+      "decision": "rejected",
+      "reviewedDigest": "99b7f5b1dab38e85de449058bc79ce79aac108e9892a838d8cddadc9a70d8dde",
+      "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-99b7f5b1dab3.json",
+      "reportSha256": "e96707bd4bed6e320893125ce3bc0cfa67d7cd329b8ed15225061b9a718f4efb",
+      "reviewedAt": "2026-10-24T17:47:14Z"
+    },
+    {
+      "decision": "rejected",
+      "reviewedDigest": "c1dfb41caa80cef9833241388298b63a8907706a2ad2970dffda8122c2c170f8",
+      "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-c1dfb41caa80.json",
+      "reportSha256": "d17fb2161db059a9d88be13dab968869ffee5d6d4d6bc4c3b59faa56a678fde7",
+      "reviewedAt": "2026-10-24T18:20:25Z"
+    },
+    {
+      "decision": "approved",
+      "reviewedDigest": "bac0934f590e5d29f493e133dc82a5b977519fef87de998ee0d74f2ef29ee2a5",
+      "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-bac0934f590e.json",
+      "reportSha256": "937d84938031b7fa71ea176efffd7dbe5981aabe49a32afc77da5a5a5ffb498a",
+      "reviewedAt": "2026-10-24T18:44:41Z"
+    }
+  ],
+  "pullRequests": [
+    {
+      "number": 193,
+      "mergeCommit": "d7bffb59b5d81c719a8e7d72b66e1f686494412c",
+      "effect": "First general TuVi review rejected, recorded; revision plumbing"
+    },
+    {
+      "number": 194,
+      "mergeCommit": "f92a1ce4545e6007a71339610a38f26149c70ad2",
+      "effect": "General TuVi r1 review rejected, recorded"
+    },
+    {
+      "number": 197,
+      "mergeCommit": "8769fd934061b99c5364aa72e4911c701adbf620",
+      "effect": "General TuVi r2 digest approved and released through existing workflow"
+    }
+  ],
+  "transferToPilot": false,
+  "provenanceLimit": "Existing records evidence repository history, not independent verification of prior model sessions; no prior approval authorizes P2:tham_lang:phuc_duc:2."
+}

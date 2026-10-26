@@ -1,0 +1,83 @@
+{
+  "schema": "b3.p6-public-app-probe/1",
+  "scope": "Actual createApp on ephemeral loopback, default canonical runtimes; no deployed-nginx/frontend-build claim",
+  "normal": {
+    "path": "/api/contextual-interpretations",
+    "status": 200,
+    "body": {
+      "schema": "b3.public-contextual/1",
+      "availability": "none_released",
+      "interpretations": []
+    }
+  },
+  "query": {
+    "path": "/api/contextual-interpretations?preview=true&research=true",
+    "status": 200,
+    "body": {
+      "schema": "b3.public-contextual/1",
+      "availability": "none_released",
+      "interpretations": []
+    }
+  },
+  "extra": {
+    "path": "/api/contextual-interpretations",
+    "status": 200,
+    "body": {
+      "schema": "b3.public-contextual/1",
+      "availability": "none_released",
+      "interpretations": []
+    }
+  },
+  "privatePaths": [
+    {
+      "path": "/__internal/v3-preview",
+      "status": 404,
+      "body": {
+        "error": "Endpoint không tồn tại.",
+        "code": "NOT_FOUND"
+      }
+    },
+    {
+      "path": "/api/internal/v3-preview",
+      "status": 404,
+      "body": {
+        "error": "Endpoint không tồn tại.",
+        "code": "NOT_FOUND"
+      }
+    },
+    {
+      "path": "/api/v3/interpretations",
+      "status": 404,
+      "body": {
+        "error": "Endpoint không tồn tại.",
+        "code": "NOT_FOUND"
+      }
+    },
+    {
+      "path": "/api/v3/palace-dossiers",
+      "status": 404,
+      "body": {
+        "error": "Endpoint không tồn tại.",
+        "code": "NOT_FOUND"
+      }
+    },
+    {
+      "path": "/api/v3/whole-chart",
+      "status": 404,
+      "body": {
+        "error": "Endpoint không tồn tại.",
+        "code": "NOT_FOUND"
+      }
+    },
+    {
+      "path": "/docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.authored.json",
+      "status": 404,
+      "body": {
+        "error": "Endpoint không tồn tại.",
+        "code": "NOT_FOUND"
+      }
+    }
+  ],
+  "databaseInitialized": false,
+  "releaseRuntimeInjected": false
+}
