@@ -1,5 +1,6 @@
 // Internal V3 applicability. No route, publication grant, chart calculation or persisted birth data.
 import { snapshotData } from '../plainSnapshot.js';
+import { types } from 'node:util';
 import { validateInterpretationUnitV2 } from './validate.js';
 import { REVIEWED_TREE_LIMITS } from './reviewedPacket.js';
 import { evaluateSemanticCondition, factsForChart } from '../condition.js';
@@ -7,6 +8,7 @@ import { makeLeafContext, chartContextOf } from '../contextualLeaves.js';
 import { hourBranchIndex } from '../../../engine/hourBranch.js';
 import { DEFAULT_SCHOOL } from '../../../engine/schoolProfile.js';
 import { conventionAlternatives } from './alternatives.js';
+import { resolveRuleE } from './peers.js';
 
 const units = new WeakMap(), charts = new WeakMap();
 // Keys are immutable prepared AST nodes, never charts or birth inputs. Collection follows the unit handle.
@@ -146,7 +148,12 @@ export function prepareV3Unit(input, registry) {
     let plan;
     try { plan = alternativePlan(u.value, r.value.reviewedPacket); }
     catch { return freeze({ valid: false, errors: [fault('/conventions', 'ALTERNATIVE_RESOURCE_LIMIT')], handle: null }); }
-    units.set(handle, { unit: freeze(u.value), plan });
+    const palace = u.value.anchors.palace.functionPalaceId;
+    const cells = new Set(u.value.anchors.stars.map(star => `${star.starId}:${palace}`));
+    const relations = r.value.reviewedPacket.relations.relations.flatMap((relation, index) =>
+        [relation.left, relation.right].includes(u.value.unitId) ? [{ ...relation, id: relation.id ?? `REL-${String(index + 1).padStart(4, '0')}` }] : []);
+    const disputes = r.value.reviewedPacket.relations.cellDisputes.filter(dispute => dispute.cells.some(cell => cells.has(cell)));
+    units.set(handle, { unit: freeze(u.value), plan, relations: freeze(relations), disputes: freeze(disputes) });
     return freeze({ valid: true, errors: [], handle });
 }
 
@@ -229,4 +236,52 @@ export function evaluateV3Applicability(unitHandle, chartHandle) {
     base.nonDecisiveConventions = [...nonDecisive].filter(id => !decisive.has(id) && !unknown.has(id)).sort();
     if (base.result === 'APPLIES' && decisive.size) base.result = 'APPLIES_UNDER_CONVENTION';
     return freeze(base);
+}
+
+/** Relationship-resolved internal corpus evaluation, never a publication permission.
+ * Compute all intrinsic outcomes before applying peers; output order follows the input corpus.
+ * A missing encoding is an unknown peer, not an evaluated NOT_EVALUABLE unit.
+ */
+export function evaluateV3Batch(handles, chartHandle) {
+    const fail = code => freeze({ valid: false, errors: [fault('/batch', code)], results: [] });
+    if (!charts.has(chartHandle)) return fail('UNPREPARED_CHART');
+    if (types.isProxy(handles) || !Array.isArray(handles) || Object.getPrototypeOf(handles) !== Array.prototype) return fail('INVALID_BATCH_INPUT');
+    const length = Object.getOwnPropertyDescriptor(handles, 'length').value;
+    if (length < 1 || length > 512) return fail('INVALID_BATCH_BOUND');
+    if (Reflect.ownKeys(handles).length !== length + 1) return fail('INVALID_BATCH_INPUT');
+    // Descriptor-copy the dense container, retaining opaque WeakMap identities without reading an iterator or accessor.
+    const batchHandles = [];
+    for (let i = 0; i < length; i++) {
+        const descriptor = Object.getOwnPropertyDescriptor(handles, String(i));
+        if (!descriptor?.enumerable || !Object.hasOwn(descriptor, 'value')) return fail('INVALID_BATCH_INPUT');
+        batchHandles.push(descriptor.value);
+    }
+    const rows = [], byId = new Map();
+    for (const handle of batchHandles) {
+        const data = units.get(handle);
+        if (!data) return fail('UNPREPARED_UNIT');
+        if (byId.has(data.unit.unitId)) return fail('DUPLICATE_UNIT');
+        const row = { data, intrinsic: evaluateV3Applicability(handle, chartHandle) };
+        rows.push(row); byId.set(data.unit.unitId, row);
+    }
+    const results = [];
+    for (const { data, intrinsic } of rows) {
+        const peers = [];
+        for (const relation of data.relations) {
+            if (relation.peerEffect === 'REPLACES_RIGHT') return fail('REPLACEMENT_REQUIRES_REVIEWED_HISTORY_CONTRACT');
+            const peerId = relation.left === data.unit.unitId ? relation.right : relation.left;
+            const other = byId.get(peerId), palace = data.unit.anchors.palace.functionPalaceId;
+            if (relation.anchors.functionPalace !== palace || other && other.data.unit.anchors.palace.functionPalaceId !== palace) return fail('RELATION_ANCHOR_MISMATCH');
+            const result = other?.intrinsic.result ?? 'UNRESOLVED';
+            peers.push({ relationId: relation.id, unitId: peerId, result,
+                availability: other ? 'EVALUATED' : 'MISSING_ENCODING_OR_BATCH_MEMBER',
+                live: relation.peerEffect === 'LIVE_PEER' && ['APPLIES', 'APPLIES_UNDER_CONVENTION', 'UNRESOLVED'].includes(result),
+                peerEffect: relation.peerEffect, relationStatus: relation.status, relationType: relation.type,
+                relation, // Complete pinned evidence, scope, rulings and unresolved packet references.
+            });
+        }
+        results.push({ ...intrinsic, intrinsicResult: intrinsic.result, result: resolveRuleE(intrinsic.result, peers),
+            peers, cellDisputes: data.disputes });
+    }
+    return freeze({ valid: true, errors: [], results });
 }
