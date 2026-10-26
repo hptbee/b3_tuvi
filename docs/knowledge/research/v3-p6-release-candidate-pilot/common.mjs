@@ -1,0 +1,10 @@
+import{readFileSync}from'node:fs';import{createHash}from'node:crypto';import{dirname,resolve,relative}from'node:path';import{fileURLToPath}from'node:url';
+export const HERE=dirname(fileURLToPath(import.meta.url)),ROOT=resolve(HERE,'../../../..'),DIR=relative(ROOT,HERE),UNIT='P2:tham_lang:phuc_duc:2',P2='docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',P1='docs/knowledge/research/v3-domain-rulings-p1/';
+export const json=x=>JSON.stringify(x,null,2)+'\n',sha=x=>createHash('sha256').update(x).digest('hex');
+export function canonical(x){if(x===null||typeof x==='boolean'||typeof x==='string')return JSON.stringify(x);if(typeof x==='number'&&Number.isFinite(x))return JSON.stringify(x);if(Array.isArray(x))return'['+x.map(canonical).join(',')+']';if(x&&typeof x==='object'&&[Object.prototype,null].includes(Object.getPrototypeOf(x)))return'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';throw Error('NON_JSON_DIGEST_INPUT');}
+export const hashObject=x=>sha(canonical(x));
+export function file(p){if(typeof p!=='string'||!['docs/','backend/','frontend/','scripts/'].some(k=>p.startsWith(k))||p.includes('\\')||p.split('/').some(k=>!k||k==='.'||k==='..'))throw Error('UNSAFE_PATH');return readFileSync(resolve(ROOT,p),'utf8').replaceAll('\r\n','\n');}
+export const read=p=>JSON.parse(file(p));
+export function pointer(x,p){if(p==='')return x;if(typeof p!=='string'||!p.startsWith('/'))throw Error('BAD_POINTER');for(const raw of p.slice(1).split('/')){if(/~(?![01])/u.test(raw))throw Error('BAD_ESCAPE');const k=raw.replaceAll('~1','/').replaceAll('~0','~');if(['__proto__','prototype','constructor'].includes(k)||!x||typeof x!=='object'||!Object.hasOwn(x,k))throw Error('UNKNOWN_REFERENCE');x=x[k];}return x;}
+export function pin(path,p){return{path,pointer:p,sha256:sha(json(pointer(read(path),p)))};}
+export function checkPins(){const rows=read(DIR+'/evidence/input-pins.json');if(new Set(rows.map(p=>p.path)).size!==rows.length)throw Error('DUPLICATE_PIN');for(const p of rows)if(sha(file(p.path))!==p.sha256)throw Error('STALE_INPUT:'+p.path);}

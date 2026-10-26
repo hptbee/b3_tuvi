@@ -1,0 +1,94 @@
+{
+  "schema": "b3.v3-editorial-candidate-preparation/1",
+  "candidateVersion": "pilot-vi/2",
+  "unitId": "P2:tham_lang:phuc_duc:2",
+  "scope": "STAR_PLACEMENT",
+  "status": "EDITORIAL_DRAFT_ONLY",
+  "publication": "WITHHELD",
+  "executionAuthorization": "NONE",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "traditionalValidation": "NONE",
+  "proposedFamily": "v3-interpretation-units",
+  "proposedRecordKey": "v3-interpretation-units.v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+  "canonicalIdentityState": "NO_COMPATIBLE_CANONICAL_RECORD_FOUND",
+  "proposedIdentityState": "PROPOSED_NOT_ADOPTED_NOT_REGISTERED",
+  "clause": "廉貞同福薄",
+  "literalMeaningEnglish": "With Liêm Trinh in the same Phúc Đức palace, thin blessings/fortune; an adverse traditional judgement.",
+  "condition": {
+    "op": "and",
+    "items": [
+      {
+        "op": "star_present",
+        "target": "phuc_duc",
+        "starId": "tham_lang"
+      },
+      {
+        "op": "same_palace",
+        "target": "phuc_duc",
+        "starIds": [
+          "tham_lang",
+          "liem_trinh"
+        ]
+      }
+    ]
+  },
+  "exclusion": null,
+  "alternatives": [],
+  "conventions": [],
+  "attributes": {
+    "valence": "UNFAVOURABLE",
+    "domains": [
+      "FORTUNE"
+    ],
+    "kinRole": null,
+    "sourceTiming": "NATAL",
+    "compiledTiming": "UNSPECIFIED",
+    "nature": "TRADITIONAL_SYMBOLIC",
+    "strengthWording": "福薄",
+    "periodDefinition": null
+  },
+  "schoolBinding": {
+    "status": "UNSPECIFIED_IN_PACKET",
+    "schoolSpecificLeafRequired": false,
+    "calculationProfileDistinct": true
+  },
+  "editorial": {
+    "paragraphs": [
+      "Toàn Thư ghi: Tham Lang đồng cung Liêm Trinh tại Phúc Đức thì “phúc mỏng”."
+    ],
+    "conditionVi": "Tham Lang và Liêm Trinh cùng ở cung Phúc Đức; lời này không áp cho mọi vị trí của Tham Lang.",
+    "exclusionVi": "Câu riêng này không nêu điều kiện loại trừ.",
+    "cautionVi": "Đây là lời luận bất lợi theo truyền thống, không phải khẳng định chắc chắn về phúc phận của một người.",
+    "detailVi": "Chữ “đồng” ở câu này chỉ Liêm Trinh cùng cung với Tham Lang trong mục Phúc Đức; “phúc mỏng” giữ sắc thái bất lợi của 福薄. Câu riêng không nêu thêm điều kiện độ sáng, tuổi, nam nữ hay sao Hóa, cũng không xác định một thời điểm cụ thể.",
+    "relationNoticeVi": "Còn điểm chưa thống nhất: với cặp sao này, chỉ đọc câu riêng hay đọc thêm câu mở đầu của mục. Cách đọc thay thế không dùng câu mở đầu; cách đọc bổ sung hoặc cùng chiều vẫn xét câu mở đầu. Lời “phúc mỏng” và điều kiện Liêm–Tham đồng cung Phúc Đức không đổi theo các cách đọc ấy.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phúc Đức, dòng Tham Lang.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+  },
+  "witnessRequirements": {
+    "positive": "Tham Lang and Liêm Trinh cohost Phúc Đức; Ref001 ENGINE_CAST compared with independently justified placement subset from217.",
+    "negative": "Remove/move Liêm Trinh from Phúc Đức; existing no_cohost is SYNTHETIC_MUTATION, not attainable natal evidence.",
+    "unresolved": "NOT_REQUIRED_FOR_SOURCE_OPERANDS: no unresolved/school-dependent leaf in this clause. Missing required chart input must be NOT_EVALUABLE, not DOES_NOT_APPLY or fabricated UNRESOLVED.",
+    "independence": "No expert golden; source-derived expected statuses remain distinct from current execution and engine casting."
+  },
+  "calculationContext": {
+    "engineVersion": "b3-normalized-natal-v1",
+    "schoolId": "vn-tam-hop-default",
+    "calendarConvention": "b3-vietnamese-utc7/v1",
+    "brightnessProfile": null,
+    "tuHoaTable": "RUNTIME_ENGINE",
+    "chuMenhBy": "yearChi",
+    "hourBranch": 7
+  },
+  "ownerChoicesMade": [],
+  "reviewGrant": null,
+  "publicationGrant": null,
+  "proposedCandidateToken": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+  "anchors": {
+    "hostStarId": "tham_lang",
+    "functionPalaceId": "phuc_duc",
+    "cohostStarIds": [
+      "liem_trinh"
+    ]
+  }
+}

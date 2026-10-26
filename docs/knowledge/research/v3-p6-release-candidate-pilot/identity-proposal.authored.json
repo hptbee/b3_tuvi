@@ -1,0 +1,92 @@
+{
+  "schema": "b3.v3-publication-identity-contract-proposal/1",
+  "state": "PROPOSED_NOT_ADOPTED",
+  "unitId": "P2:tham_lang:phuc_duc:2",
+  "compatibleCanonicalId": null,
+  "proposedNamespace": "v3-interpretation-units",
+  "proposedRecordKey": "v3-interpretation-units.v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+  "identityVersion": 1,
+  "identityBasis": [
+    "Exact V3 unitId, source edition and clause boundary",
+    "Exact function-palace, host and cohost anchors",
+    "Condition, exclusion, alternatives, conventions and reviewed relations",
+    "Separate from unrelated general-star or same-worded palace claims"
+  ],
+  "digestAlgorithm": "SHA256_CANONICAL_JSON_SORTED_KEYS_UTF8",
+  "definitionDigestParts": [
+    "schema",
+    "unitId",
+    "scope",
+    "anchors",
+    "clause",
+    "clauseSha256",
+    "condition",
+    "exclusion",
+    "alternatives",
+    "conventions",
+    "attributes",
+    "schoolBinding",
+    "sourceRefs",
+    "relationRefs"
+  ],
+  "editorialDigestParts": [
+    "candidateVersion",
+    "editorial",
+    "sentenceMap"
+  ],
+  "contentDigestEnvelope": [
+    "schema",
+    "unitId",
+    "proposedRecordKey",
+    "definitionDigest",
+    "editorialDigest",
+    "publicContent"
+  ],
+  "digestStatus": "PREPARATION_DIGEST_NOT_RECOGNIZED_GOVERNANCE_DIGEST",
+  "releasePolicy": "b3-release-policy/3",
+  "newPolicyVersionRequired": false,
+  "newFamilyMandatedByPolicy": false,
+  "engineeringOptions": [
+    "A separately versioned V3 content family with an exact policy base, reusing policy3",
+    "A versioned contextual-family extension preserving full V3 semantics and unit identity; no silent CSI alias"
+  ],
+  "preferredProposal": "Separate V3 content-family base because current CSI-only identity and profile/evaluator differ; this is an unadopted engineering proposal.",
+  "permissions": {
+    "publish": false,
+    "writeLedger": false,
+    "registerReviewer": false,
+    "transferApproval": false
+  },
+  "publicDTO": {
+    "state": "PROPOSED_NOT_IMPLEMENTED",
+    "allow": [
+      "starId",
+      "palace",
+      "cohostStarIds",
+      "polarity",
+      "paragraphs",
+      "conditionVi",
+      "exclusionVi",
+      "cautionVi",
+      "sourceExplanationVi",
+      "relationNoticeVi",
+      "provenance",
+      "attributionVi"
+    ],
+    "deny": [
+      "unitId",
+      "recordId",
+      "contentDigest",
+      "rights",
+      "reviewer",
+      "model",
+      "withheldPeerText",
+      "rawSourcePath",
+      "privateResearch"
+    ],
+    "releaseAuthority": "Canonical governed release artifact after engineering adoption; never this packet"
+  },
+  "proposedCandidateToken": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+  "tokenCodec": "v3u- + canonical base64url of UTF8 unitId, no padding; round-trip exact, <=128 UTF8 bytes; filename-safe; reject noncanonical encodings",
+  "existingToolPathWarning": "Current report paths cannot take raw colon-bearing V3 unitId; proposed token is not registered and must be accepted by a reviewed new family base."
+}

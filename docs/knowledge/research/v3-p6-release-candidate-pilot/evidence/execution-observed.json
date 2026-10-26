@@ -1,0 +1,69 @@
+{
+  "schema": "b3.p6-pilot-readonly-probe/1",
+  "baseline": "7ad247e",
+  "dependencyMethod": "Node registerHooks resolves existing locked packages read-only; no backend/node_modules or runtime file written",
+  "ajvVersion": "8.20.0",
+  "unitId": "P2:tham_lang:phuc_duc:2",
+  "unitDisposition": "EXECUTABLE",
+  "positive": {
+    "class": "ENGINE_CAST",
+    "independentExpected": "APPLIES",
+    "actual": {
+      "preparation": "VALID",
+      "result": "APPLIES",
+      "conventions": [],
+      "unresolved": [],
+      "maskedUnresolved": []
+    }
+  },
+  "negative": {
+    "class": "SYNTHETIC_MUTATION",
+    "independentExpected": "DOES_NOT_APPLY",
+    "actual": {
+      "preparation": "VALID",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "unresolved": [],
+      "maskedUnresolved": []
+    },
+    "witnessId": "no_cohost"
+  },
+  "missingInput": {
+    "class": "SYNTHETIC_MISSING_INPUT_CONTROL_NOT_NATAL",
+    "independentExpected": "NOT_EVALUABLE",
+    "actual": {
+      "preparation": "INVALID",
+      "errors": [
+        {
+          "path": "/chart",
+          "code": "INVALID_CHART_CONTEXT"
+        }
+      ]
+    }
+  },
+  "toolCompatibility": {
+    "prepareContextualBundleError": "Unknown star for contextual",
+    "canonicalTargetRecord": null
+  },
+  "publicRuntime": {
+    "releasedCount": 0,
+    "ref001Response": {
+      "schema": "b3.public-contextual/1",
+      "availability": "none_released",
+      "interpretations": []
+    },
+    "forgedV3ItemReleasedCount": 0,
+    "forgedResponse": {
+      "schema": "b3.public-contextual/1",
+      "availability": "none_released",
+      "interpretations": []
+    }
+  },
+  "noApproval": {
+    "eligibleCount": 0,
+    "reasons": [
+      "AI_NO_DECISION"
+    ]
+  },
+  "canonicalArtifactsUnchanged": true
+}

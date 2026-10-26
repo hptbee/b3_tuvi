@@ -1,0 +1,2203 @@
+{
+  "schema": "b3.p6-release-candidate-pilot/1",
+  "baseline": "7ad247e0bc02df265b2fb79cb0651026ce74e85c",
+  "candidate": {
+    "schema": "b3.v3-editorial-candidate-preparation/1",
+    "candidateVersion": "pilot-vi/2",
+    "unitId": "P2:tham_lang:phuc_duc:2",
+    "scope": "STAR_PLACEMENT",
+    "status": "EDITORIAL_DRAFT_ONLY",
+    "publication": "WITHHELD",
+    "executionAuthorization": "NONE",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "traditionalValidation": "NONE",
+    "proposedFamily": "v3-interpretation-units",
+    "proposedRecordKey": "v3-interpretation-units.v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+    "canonicalIdentityState": "NO_COMPATIBLE_CANONICAL_RECORD_FOUND",
+    "proposedIdentityState": "PROPOSED_NOT_ADOPTED_NOT_REGISTERED",
+    "clause": "廉貞同福薄",
+    "literalMeaningEnglish": "With Liêm Trinh in the same Phúc Đức palace, thin blessings/fortune; an adverse traditional judgement.",
+    "condition": {
+      "op": "and",
+      "items": [
+        {
+          "op": "star_present",
+          "target": "phuc_duc",
+          "starId": "tham_lang"
+        },
+        {
+          "op": "same_palace",
+          "target": "phuc_duc",
+          "starIds": [
+            "tham_lang",
+            "liem_trinh"
+          ]
+        }
+      ]
+    },
+    "exclusion": null,
+    "alternatives": [],
+    "conventions": [],
+    "attributes": {
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "FORTUNE"
+      ],
+      "kinRole": null,
+      "sourceTiming": "NATAL",
+      "compiledTiming": "UNSPECIFIED",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "strengthWording": "福薄",
+      "periodDefinition": null
+    },
+    "schoolBinding": {
+      "status": "UNSPECIFIED_IN_PACKET",
+      "schoolSpecificLeafRequired": false,
+      "calculationProfileDistinct": true
+    },
+    "editorial": {
+      "paragraphs": [
+        "Toàn Thư ghi: Tham Lang đồng cung Liêm Trinh tại Phúc Đức thì “phúc mỏng”."
+      ],
+      "conditionVi": "Tham Lang và Liêm Trinh cùng ở cung Phúc Đức; lời này không áp cho mọi vị trí của Tham Lang.",
+      "exclusionVi": "Câu riêng này không nêu điều kiện loại trừ.",
+      "cautionVi": "Đây là lời luận bất lợi theo truyền thống, không phải khẳng định chắc chắn về phúc phận của một người.",
+      "detailVi": "Chữ “đồng” ở câu này chỉ Liêm Trinh cùng cung với Tham Lang trong mục Phúc Đức; “phúc mỏng” giữ sắc thái bất lợi của 福薄. Câu riêng không nêu thêm điều kiện độ sáng, tuổi, nam nữ hay sao Hóa, cũng không xác định một thời điểm cụ thể.",
+      "relationNoticeVi": "Còn điểm chưa thống nhất: với cặp sao này, chỉ đọc câu riêng hay đọc thêm câu mở đầu của mục. Cách đọc thay thế không dùng câu mở đầu; cách đọc bổ sung hoặc cùng chiều vẫn xét câu mở đầu. Lời “phúc mỏng” và điều kiện Liêm–Tham đồng cung Phúc Đức không đổi theo các cách đọc ấy.",
+      "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phúc Đức, dòng Tham Lang.",
+      "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+    },
+    "witnessRequirements": {
+      "positive": "Tham Lang and Liêm Trinh cohost Phúc Đức; Ref001 ENGINE_CAST compared with independently justified placement subset from217.",
+      "negative": "Remove/move Liêm Trinh from Phúc Đức; existing no_cohost is SYNTHETIC_MUTATION, not attainable natal evidence.",
+      "unresolved": "NOT_REQUIRED_FOR_SOURCE_OPERANDS: no unresolved/school-dependent leaf in this clause. Missing required chart input must be NOT_EVALUABLE, not DOES_NOT_APPLY or fabricated UNRESOLVED.",
+      "independence": "No expert golden; source-derived expected statuses remain distinct from current execution and engine casting."
+    },
+    "calculationContext": {
+      "engineVersion": "b3-normalized-natal-v1",
+      "schoolId": "vn-tam-hop-default",
+      "calendarConvention": "b3-vietnamese-utc7/v1",
+      "brightnessProfile": null,
+      "tuHoaTable": "RUNTIME_ENGINE",
+      "chuMenhBy": "yearChi",
+      "hourBranch": 7
+    },
+    "ownerChoicesMade": [],
+    "reviewGrant": null,
+    "publicationGrant": null,
+    "proposedCandidateToken": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+    "anchors": {
+      "hostStarId": "tham_lang",
+      "functionPalaceId": "phuc_duc",
+      "cohostStarIds": [
+        "liem_trinh"
+      ]
+    }
+  },
+  "identityProposal": {
+    "schema": "b3.v3-publication-identity-contract-proposal/1",
+    "state": "PROPOSED_NOT_ADOPTED",
+    "unitId": "P2:tham_lang:phuc_duc:2",
+    "compatibleCanonicalId": null,
+    "proposedNamespace": "v3-interpretation-units",
+    "proposedRecordKey": "v3-interpretation-units.v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+    "identityVersion": 1,
+    "identityBasis": [
+      "Exact V3 unitId, source edition and clause boundary",
+      "Exact function-palace, host and cohost anchors",
+      "Condition, exclusion, alternatives, conventions and reviewed relations",
+      "Separate from unrelated general-star or same-worded palace claims"
+    ],
+    "digestAlgorithm": "SHA256_CANONICAL_JSON_SORTED_KEYS_UTF8",
+    "definitionDigestParts": [
+      "schema",
+      "unitId",
+      "scope",
+      "anchors",
+      "clause",
+      "clauseSha256",
+      "condition",
+      "exclusion",
+      "alternatives",
+      "conventions",
+      "attributes",
+      "schoolBinding",
+      "sourceRefs",
+      "relationRefs"
+    ],
+    "editorialDigestParts": [
+      "candidateVersion",
+      "editorial",
+      "sentenceMap"
+    ],
+    "contentDigestEnvelope": [
+      "schema",
+      "unitId",
+      "proposedRecordKey",
+      "definitionDigest",
+      "editorialDigest",
+      "publicContent"
+    ],
+    "digestStatus": "PREPARATION_DIGEST_NOT_RECOGNIZED_GOVERNANCE_DIGEST",
+    "releasePolicy": "b3-release-policy/3",
+    "newPolicyVersionRequired": false,
+    "newFamilyMandatedByPolicy": false,
+    "engineeringOptions": [
+      "A separately versioned V3 content family with an exact policy base, reusing policy3",
+      "A versioned contextual-family extension preserving full V3 semantics and unit identity; no silent CSI alias"
+    ],
+    "preferredProposal": "Separate V3 content-family base because current CSI-only identity and profile/evaluator differ; this is an unadopted engineering proposal.",
+    "permissions": {
+      "publish": false,
+      "writeLedger": false,
+      "registerReviewer": false,
+      "transferApproval": false
+    },
+    "publicDTO": {
+      "state": "PROPOSED_NOT_IMPLEMENTED",
+      "allow": [
+        "starId",
+        "palace",
+        "cohostStarIds",
+        "polarity",
+        "paragraphs",
+        "conditionVi",
+        "exclusionVi",
+        "cautionVi",
+        "sourceExplanationVi",
+        "relationNoticeVi",
+        "provenance",
+        "attributionVi"
+      ],
+      "deny": [
+        "unitId",
+        "recordId",
+        "contentDigest",
+        "rights",
+        "reviewer",
+        "model",
+        "withheldPeerText",
+        "rawSourcePath",
+        "privateResearch"
+      ],
+      "releaseAuthority": "Canonical governed release artifact after engineering adoption; never this packet"
+    },
+    "proposedCandidateToken": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+    "tokenCodec": "v3u- + canonical base64url of UTF8 unitId, no padding; round-trip exact, <=128 UTF8 bytes; filename-safe; reject noncanonical encodings",
+    "existingToolPathWarning": "Current report paths cannot take raw colon-bearing V3 unitId; proposed token is not registered and must be accepted by a reviewed new family base."
+  },
+  "identityInvestigation": {
+    "targetUnitId": "P2:tham_lang:phuc_duc:2",
+    "counts": {
+      "profileEntries": 161,
+      "editorialEntries": 161,
+      "sourceClaims": 14,
+      "generalRecords": 26
+    },
+    "exactIdInProfile": false,
+    "exactIdInEditorial": false,
+    "exactIdInClaims": false,
+    "exactSourceClauseInProfile": [],
+    "sourceLine800InProfile": [
+      "CSI-v1-tu_vi-phuc_duc-08"
+    ],
+    "sharedLineRejection": {
+      "candidateId": "CSI-v1-tu_vi-phuc_duc-08",
+      "sameSourceLine": 800,
+      "existingClause": "紫微同晚年快樂",
+      "existingHost": "tu_vi",
+      "existingCohost": "tham_lang",
+      "existingValence": "FAVOURABLE",
+      "targetClause": "廉貞同福薄",
+      "targetHost": "tham_lang",
+      "targetCohost": "liem_trinh",
+      "targetValence": "UNFAVOURABLE",
+      "verdict": "SHARED_LINE_DIFFERENT_CLAUSE_ANCHORS_POLARITY_NOT_ALIAS"
+    },
+    "nearMatches": [
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v1-tu_vi-phuc_duc-01",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/57",
+          "sha256": "b593406b3046daaf60d1a455c79e3293ef25bbf3fccf28ff5efa2bfa5924f548"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v1-tu_vi-phuc_duc-02",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/58",
+          "sha256": "71ddc2a90b61776ac9582940ccd051de47ca2ffa28ad65717572c8bf810c19c0"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v1-tu_vi-phuc_duc-03",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/59",
+          "sha256": "8fbc73159a242d8255131e64ee1088768a8b0d94d9a3136d31d465ad5090aed6"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v1-tu_vi-phuc_duc-04",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/60",
+          "sha256": "c1aa557a6961babf09bd029dcb01844a5df1275e8a7eddf0bb610477ce49773f"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v1-tu_vi-phuc_duc-05",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/61",
+          "sha256": "c280351d8c0c9002fba97e5f79801313fe4d79668c994cf6c7d307b361194d69"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v1-tu_vi-phuc_duc-07",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/62",
+          "sha256": "65fecb30cf6bc3f467d851c57f83301e70612c6751ea6175d41c7bbfcbf19d2e"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v1-tu_vi-phuc_duc-08",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/63",
+          "sha256": "2a3f71e31fb4976efacd4df1ecb532139caf791a6534d541598aae61dfd3b092"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v1-tu_vi-phuc_duc-09",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/64",
+          "sha256": "cc807fee9255ab9a777b6127b4b3322befaf0ba1188b4983cb0014c455f342b1"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v1-thien_phu-phuc_duc-01",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/106",
+          "sha256": "20c75cbc974db3948d82b166a8447246661f5d9e77c7d3c42661e375a9d76fa5"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v1-thien_phu-phuc_duc-02",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/107",
+          "sha256": "bd97afdb6fdd02be46e353b43a233c7fed6e851bc0062201c63c174331cbd22f"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v1-thien_phu-phuc_duc-03",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/108",
+          "sha256": "09200b29bf890307a028c0f6f5772867df075c72f9dfab698dd6bee411bbef96"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v1-thien_phu-phuc_duc-04",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/109",
+          "sha256": "4d250e77fbb0d9eb164e1d20231211b8464a1794942a1010805c40d8b1bf10dd"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v1-thien_phu-phuc_duc-05",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/110",
+          "sha256": "2cb6f45a870e0a98de0f6070e3e845d9498c4e5012ff5cc1cf87901d3f1b6634"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v1-thien_phu-phuc_duc-06",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/111",
+          "sha256": "aa802887f6f3fa57a336c230bff70a564b178ea832962a5f6733c63649f37d43"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v2-thien_dong-phuc_duc-01",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/155",
+          "sha256": "3f954433411310b1a836e3226fd3712bae891177a984985e637b2b6c30b38922"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v2-thien_dong-phuc_duc-02",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/156",
+          "sha256": "54aacabc5be3df2d8f8d2bb152a28e431cead484240717f36d879f7ccda35c39"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v2-thien_dong-phuc_duc-03",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/157",
+          "sha256": "c2d795d5e983d03bdbfcc480bd57eb42d247c70e0dbd07e1034a5bb173721765"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v2-thien_dong-phuc_duc-04",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/158",
+          "sha256": "39346d73f2b0cf6ef7d35039a54a72f0ca1a40508a67175857c9a51b438f0ac2"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v2-thien_dong-phuc_duc-05",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/159",
+          "sha256": "5c5efc06d272dabaa405bbb96727085ff4419faddc8b8fb4fd98b626adcf8b0f"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "CONTEXTUAL",
+        "id": "CSI-v2-thien_dong-phuc_duc-06",
+        "ref": {
+          "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+          "pointer": "/entries/160",
+          "sha256": "724ba3fb177fc577b31d6beca868a429c1d15f99b30ba08d3d8006bb9c9201f9"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_HOST_OR_SOURCE_MEANING"
+      },
+      {
+        "kind": "LEGACY_CLAIM",
+        "id": "interp-quanshu-phuc-duc-dong-luong-host",
+        "ref": {
+          "path": "docs/knowledge/interpretation-claims.json",
+          "pointer": "/claims/2",
+          "sha256": "d7e6bce4e413deb59b767aa0007909decbe3543aeacf4c4bb138c0be421445d2"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_ANCHOR_CONDITION_SOURCE_CLAIM; approvedForInterpretation is not release permission"
+      },
+      {
+        "kind": "LEGACY_CLAIM",
+        "id": "interp-quanshu-phuc-co-cu-host",
+        "ref": {
+          "path": "docs/knowledge/interpretation-claims.json",
+          "pointer": "/claims/4",
+          "sha256": "11ce286450e613f6c83d00db8b233c21ca78f7776faa92dc8088c44c17557252"
+        },
+        "compatible": false,
+        "reason": "DIFFERENT_ANCHOR_CONDITION_SOURCE_CLAIM; approvedForInterpretation is not release permission"
+      },
+      {
+        "kind": "GENERAL_STAR",
+        "id": "star-library-v2.liem_trinh",
+        "ref": {
+          "path": "docs/knowledge/research/star-library-v2/STAR_LIBRARY.json",
+          "pointer": "/records/5",
+          "sha256": "b9724e6d3afe5a72746858bc100f94dd50b22fedf29069701fbb21423cb6fc71"
+        },
+        "compatible": false,
+        "reason": "STAR_IDENTITY_SCOPE_NOT_THAM_LANG_PHUC_DUC_COHOST_IU"
+      },
+      {
+        "kind": "GENERAL_STAR",
+        "id": "star-library-v2.tham_lang",
+        "ref": {
+          "path": "docs/knowledge/research/star-library-v2/STAR_LIBRARY.json",
+          "pointer": "/records/8",
+          "sha256": "d13e0ffaff6656d4eff565517b80ffb530a0ec178038abcc455efca92fd9ffb7"
+        },
+        "compatible": false,
+        "reason": "STAR_IDENTITY_SCOPE_NOT_THAM_LANG_PHUC_DUC_COHOST_IU"
+      }
+    ],
+    "resolution": "NO_COMPATIBLE_CANONICAL_PUBLICATION_RECORD",
+    "compatibleCanonicalId": null,
+    "searchLimits": "Complete committed canonical profile/editorial/claims and26 general records; no unpublished remote identities or semantic alias inferred from word similarity."
+  },
+  "sourceRefs": [
+    {
+      "id": "J2-PALACE-HEADING",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 789,
+      "endLine": 789,
+      "original": "福德宮 ​",
+      "sha256": "a8deb50c14ecf1f1490873405c4040ad5ecd02f479ee35d7269045ee9030a678",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "function-palace heading",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-800",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 800,
+      "endLine": 800,
+      "original": "貪狼勞心不安，廉貞同福薄，紫微同晚年快樂。",
+      "sha256": "49acc2ee555ade8f754c56c73a47b5abd977bd5fe092fe6c6792786ff73da2a1",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete host-star line",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 795,
+      "endLine": 802,
+      "original": "七殺同欠安康，貪狼同晚年享福，見火鈴星安逸，加羊陀操心得力。\n天同快樂有福有壽，巨門同多憂少喜，太陰同享福，天梁同清閑快樂。\n廉貞獨守忙中生福，天相同有福有壽，天府同安樂無憂，破軍同不守靜，勞心費力，再加羊陀火鈴勞苦終身，末年如意。\n天府安靜享福，紫微同快樂，廉貞同身安心忙，武曲同早年更辛苦，中晚安樂享福，加羊陀火鈴空劫耗忌勞苦過日。\n太陰入廟享福快樂，太陽同極美，僧道亦清潔享福，天機同心忙，天同同安靜無憂，加羊陀火鈴空劫，有憂有喜，不得安靜。\n貪狼勞心不安，廉貞同福薄，紫微同晚年快樂。\n巨門勞力不安，太陽同有憂有喜，天機同心忙不安，天同同享福，加羊陀火鈴空劫生平多憂。\n天相安逸享福有壽，紫微同快樂，天機同忙中吉，太陽同福壽雙全加羊陀火鈴空劫不得心靜。",
+      "sha256": "2c1b077dc47e837ef10648b6945996f7a5f1b64a8a9e2552491631a2a18dda36",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "surrounding context; no borrowing of adjacent clauses",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "sentenceMap": [
+    {
+      "field": "paragraphs",
+      "sha256": "3000ff7aa5e0735165dc5c20373567d74ae1c3fcc876e19a1a2d2d551852ddc3",
+      "sourceIds": [
+        "J2-800"
+      ],
+      "evidenceKind": "SOURCE_CLAUSE",
+      "unitIds": [
+        "P2:tham_lang:phuc_duc:2"
+      ],
+      "notes": "Authored research wording binding; not release approval.",
+      "sentences": [
+        {
+          "index": 0,
+          "textVi": "Toàn Thư ghi: Tham Lang đồng cung Liêm Trinh tại Phúc Đức thì “phúc mỏng”.",
+          "sha256": "536621e1daec68eb8e8f43894f0425c3694522ef73d3d96ab57fc3c8afa7ffd8",
+          "sourceIds": [
+            "J2-800"
+          ],
+          "unitIds": [
+            "P2:tham_lang:phuc_duc:2"
+          ],
+          "evidenceKind": "SOURCE_CLAUSE"
+        }
+      ]
+    },
+    {
+      "field": "conditionVi",
+      "sha256": "b60e672927812e1ff7991fc5a993025c415df70e457d2ac94137455ca0deee3d",
+      "sourceIds": [
+        "J2-PALACE-HEADING",
+        "J2-800"
+      ],
+      "evidenceKind": "REVIEWED_CONDITION_TREE",
+      "unitIds": [
+        "P2:tham_lang:phuc_duc:2"
+      ],
+      "notes": "Authored research wording binding; not release approval.",
+      "sentences": [
+        {
+          "index": 0,
+          "textVi": "Tham Lang và Liêm Trinh cùng ở cung Phúc Đức; lời này không áp cho mọi vị trí của Tham Lang.",
+          "sha256": "e57926c3e053b36f382d283172dbb9793c03a7289a1179954a48ec3e1705eb8a",
+          "sourceIds": [
+            "J2-PALACE-HEADING",
+            "J2-800"
+          ],
+          "unitIds": [
+            "P2:tham_lang:phuc_duc:2"
+          ],
+          "evidenceKind": "REVIEWED_CONDITION_TREE"
+        }
+      ]
+    },
+    {
+      "field": "exclusionVi",
+      "sha256": "81c3580cae7032422b37013d275313cb496fb63d070150efaa189209b4d6d1db",
+      "sourceIds": [],
+      "evidenceKind": "REVIEWED_CONDITION_TREE",
+      "unitIds": [
+        "P2:tham_lang:phuc_duc:2"
+      ],
+      "notes": "Authored research wording binding; not release approval.",
+      "sentences": [
+        {
+          "index": 0,
+          "textVi": "Câu riêng này không nêu điều kiện loại trừ.",
+          "sha256": "10fed8968ed558c5fd872a02f3576d85b9317d4d6660869efb69c79d72bc74d8",
+          "sourceIds": [],
+          "unitIds": [
+            "P2:tham_lang:phuc_duc:2"
+          ],
+          "evidenceKind": "REVIEWED_CONDITION_TREE"
+        }
+      ]
+    },
+    {
+      "field": "cautionVi",
+      "sha256": "a9c9e46f8ea74fefb55aa7461054b553b72c2bf338e8add90b34137f565a48cd",
+      "sourceIds": [],
+      "evidenceKind": "POLICY_DISCLOSURE",
+      "unitIds": [
+        "P2:tham_lang:phuc_duc:2"
+      ],
+      "notes": "Authored research wording binding; not release approval.",
+      "sentences": [
+        {
+          "index": 0,
+          "textVi": "Đây là lời luận bất lợi theo truyền thống, không phải khẳng định chắc chắn về phúc phận của một người.",
+          "sha256": "417baf35ccb65d366e298c2b5f8a8e6006707647d5f2cb4200adb9164a627f1f",
+          "sourceIds": [],
+          "unitIds": [
+            "P2:tham_lang:phuc_duc:2"
+          ],
+          "evidenceKind": "POLICY_DISCLOSURE"
+        }
+      ]
+    },
+    {
+      "field": "detailVi",
+      "sha256": "fde06efa620d91a060f66f11aa3cf9651ad7707774ec470956b30f2f0587af6c",
+      "sourceIds": [
+        "J2-800"
+      ],
+      "evidenceKind": "SOURCE_CLAUSE",
+      "unitIds": [
+        "P2:tham_lang:phuc_duc:2"
+      ],
+      "notes": "Authored research wording binding; not release approval.",
+      "sentences": [
+        {
+          "index": 0,
+          "textVi": "Chữ “đồng” ở câu này chỉ Liêm Trinh cùng cung với Tham Lang trong mục Phúc Đức; “phúc mỏng” giữ sắc thái bất lợi của 福薄.",
+          "sha256": "5f196f006a3f03935dc79c51baafd03337c27f0ced26a5daa94c4ce37b058ff6",
+          "sourceIds": [
+            "J2-800"
+          ],
+          "unitIds": [
+            "P2:tham_lang:phuc_duc:2"
+          ],
+          "evidenceKind": "SOURCE_CLAUSE"
+        },
+        {
+          "index": 1,
+          "textVi": "Câu riêng không nêu thêm điều kiện độ sáng, tuổi, nam nữ hay sao Hóa, cũng không xác định một thời điểm cụ thể.",
+          "sha256": "b475e528a2033c44959fd0885aae35336cdfe27286c1414968de5d562ee8cc04",
+          "sourceIds": [
+            "J2-800"
+          ],
+          "unitIds": [
+            "P2:tham_lang:phuc_duc:2"
+          ],
+          "evidenceKind": "SOURCE_CLAUSE"
+        }
+      ]
+    },
+    {
+      "field": "relationNoticeVi",
+      "sha256": "9748aa2f6f1785c2f01d28507bae049a8dd98f1291698797cb7aa7c8c7cb22f0",
+      "sourceIds": [],
+      "evidenceKind": "RELATION_REGISTRY",
+      "unitIds": [
+        "P2:tham_lang:phuc_duc:2"
+      ],
+      "notes": "Authored research wording binding; not release approval.",
+      "sentences": [
+        {
+          "index": 0,
+          "textVi": "Còn điểm chưa thống nhất: với cặp sao này, chỉ đọc câu riêng hay đọc thêm câu mở đầu của mục.",
+          "sha256": "7d331a99e2c39c5c0e986045a841b2c6c3801cb046e86a3061d243522c843a91",
+          "sourceIds": [],
+          "unitIds": [
+            "P2:tham_lang:phuc_duc:2"
+          ],
+          "evidenceKind": "RELATION_REGISTRY"
+        },
+        {
+          "index": 1,
+          "textVi": "Cách đọc thay thế không dùng câu mở đầu; cách đọc bổ sung hoặc cùng chiều vẫn xét câu mở đầu.",
+          "sha256": "48bec033bba3f40106f97aca8b0f17c69b70659c3799e9cd58e0e37eb2f2c6d1",
+          "sourceIds": [],
+          "unitIds": [
+            "P2:tham_lang:phuc_duc:2"
+          ],
+          "evidenceKind": "RELATION_REGISTRY"
+        },
+        {
+          "index": 2,
+          "textVi": "Lời “phúc mỏng” và điều kiện Liêm–Tham đồng cung Phúc Đức không đổi theo các cách đọc ấy.",
+          "sha256": "45284594135c9736454eac560a865f029659dfad0853b8213c1e920d5fd1170a",
+          "sourceIds": [],
+          "unitIds": [
+            "P2:tham_lang:phuc_duc:2"
+          ],
+          "evidenceKind": "RELATION_REGISTRY"
+        }
+      ]
+    },
+    {
+      "field": "attributionVi",
+      "sha256": "598d02d986b7e23660fa08cf6f04e516e4f6d0f38ab581ff46d173823914ccc3",
+      "sourceIds": [
+        "J2-800"
+      ],
+      "evidenceKind": "SOURCE_CLAUSE",
+      "unitIds": [
+        "P2:tham_lang:phuc_duc:2"
+      ],
+      "notes": "Authored research wording binding; not release approval.",
+      "sentences": [
+        {
+          "index": 0,
+          "textVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phúc Đức, dòng Tham Lang.",
+          "sha256": "a97b603aa00ed46f2177ba1343902e2695f7f3ddb5cf086988b99101c300cb34",
+          "sourceIds": [
+            "J2-800"
+          ],
+          "unitIds": [
+            "P2:tham_lang:phuc_duc:2"
+          ],
+          "evidenceKind": "SOURCE_CLAUSE"
+        }
+      ]
+    },
+    {
+      "field": "sourceDisclosureVi",
+      "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+      "sourceIds": [],
+      "evidenceKind": "POLICY_DISCLOSURE",
+      "unitIds": [
+        "P2:tham_lang:phuc_duc:2"
+      ],
+      "notes": "Authored research wording binding; not release approval.",
+      "sentences": [
+        {
+          "index": 0,
+          "textVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+          "sha256": "583996c68d0d5019ebf3b7e18f1b943eecb8788f5273c82d735aba06fa639cab",
+          "sourceIds": [],
+          "unitIds": [
+            "P2:tham_lang:phuc_duc:2"
+          ],
+          "evidenceKind": "POLICY_DISCLOSURE"
+        }
+      ]
+    }
+  ],
+  "definition": {
+    "schema": "b3.v3-publication-definition-proposal/1",
+    "unitId": "P2:tham_lang:phuc_duc:2",
+    "scope": "STAR_PLACEMENT",
+    "anchors": {
+      "hostStarId": "tham_lang",
+      "functionPalaceId": "phuc_duc",
+      "cohostStarIds": [
+        "liem_trinh"
+      ]
+    },
+    "clause": "廉貞同福薄",
+    "clauseSha256": "c3436d14f6e998307c8d8347bb9ee1581d8183b18a44b25dc11fd8770295f30c",
+    "condition": {
+      "op": "and",
+      "items": [
+        {
+          "op": "star_present",
+          "target": "phuc_duc",
+          "starId": "tham_lang"
+        },
+        {
+          "op": "same_palace",
+          "target": "phuc_duc",
+          "starIds": [
+            "tham_lang",
+            "liem_trinh"
+          ]
+        }
+      ]
+    },
+    "exclusion": null,
+    "alternatives": [],
+    "conventions": [],
+    "attributes": {
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "FORTUNE"
+      ],
+      "kinRole": null,
+      "sourceTiming": "NATAL",
+      "compiledTiming": "UNSPECIFIED",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "strengthWording": "福薄",
+      "periodDefinition": null
+    },
+    "schoolBinding": {
+      "status": "UNSPECIFIED_IN_PACKET",
+      "schoolSpecificLeafRequired": false,
+      "calculationProfileDistinct": true
+    },
+    "sourceRefs": [
+      {
+        "id": "J2-PALACE-HEADING",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "startLine": 789,
+        "endLine": 789,
+        "sha256": "a8deb50c14ecf1f1490873405c4040ad5ecd02f479ee35d7269045ee9030a678",
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      {
+        "id": "J2-800",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "startLine": 800,
+        "endLine": 800,
+        "sha256": "49acc2ee555ade8f754c56c73a47b5abd977bd5fe092fe6c6792786ff73da2a1",
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      {
+        "id": "J2-CONTEXT",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "startLine": 795,
+        "endLine": 802,
+        "sha256": "2c1b077dc47e837ef10648b6945996f7a5f1b64a8a9e2552491631a2a18dda36",
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      }
+    ],
+    "relationRefs": [
+      {
+        "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+        "pointer": "/relations/166",
+        "sha256": "dd35b273895812715f7606f283e46162ef87d8554f01825a674edb3fa62e8be9"
+      },
+      {
+        "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+        "pointer": "/relations/167",
+        "sha256": "6dd132445d7005d58fb839c090a1f102f790fcdb401d2c1f38e7745675eaa1d7"
+      }
+    ]
+  },
+  "editorialDefinition": {
+    "candidateVersion": "pilot-vi/2",
+    "editorial": {
+      "paragraphs": [
+        "Toàn Thư ghi: Tham Lang đồng cung Liêm Trinh tại Phúc Đức thì “phúc mỏng”."
+      ],
+      "conditionVi": "Tham Lang và Liêm Trinh cùng ở cung Phúc Đức; lời này không áp cho mọi vị trí của Tham Lang.",
+      "exclusionVi": "Câu riêng này không nêu điều kiện loại trừ.",
+      "cautionVi": "Đây là lời luận bất lợi theo truyền thống, không phải khẳng định chắc chắn về phúc phận của một người.",
+      "detailVi": "Chữ “đồng” ở câu này chỉ Liêm Trinh cùng cung với Tham Lang trong mục Phúc Đức; “phúc mỏng” giữ sắc thái bất lợi của 福薄. Câu riêng không nêu thêm điều kiện độ sáng, tuổi, nam nữ hay sao Hóa, cũng không xác định một thời điểm cụ thể.",
+      "relationNoticeVi": "Còn điểm chưa thống nhất: với cặp sao này, chỉ đọc câu riêng hay đọc thêm câu mở đầu của mục. Cách đọc thay thế không dùng câu mở đầu; cách đọc bổ sung hoặc cùng chiều vẫn xét câu mở đầu. Lời “phúc mỏng” và điều kiện Liêm–Tham đồng cung Phúc Đức không đổi theo các cách đọc ấy.",
+      "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phúc Đức, dòng Tham Lang.",
+      "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+    },
+    "sentenceMap": [
+      {
+        "field": "paragraphs",
+        "sha256": "3000ff7aa5e0735165dc5c20373567d74ae1c3fcc876e19a1a2d2d551852ddc3",
+        "sourceIds": [
+          "J2-800"
+        ],
+        "evidenceKind": "SOURCE_CLAUSE",
+        "unitIds": [
+          "P2:tham_lang:phuc_duc:2"
+        ],
+        "notes": "Authored research wording binding; not release approval.",
+        "sentences": [
+          {
+            "index": 0,
+            "textVi": "Toàn Thư ghi: Tham Lang đồng cung Liêm Trinh tại Phúc Đức thì “phúc mỏng”.",
+            "sha256": "536621e1daec68eb8e8f43894f0425c3694522ef73d3d96ab57fc3c8afa7ffd8",
+            "sourceIds": [
+              "J2-800"
+            ],
+            "unitIds": [
+              "P2:tham_lang:phuc_duc:2"
+            ],
+            "evidenceKind": "SOURCE_CLAUSE"
+          }
+        ]
+      },
+      {
+        "field": "conditionVi",
+        "sha256": "b60e672927812e1ff7991fc5a993025c415df70e457d2ac94137455ca0deee3d",
+        "sourceIds": [
+          "J2-PALACE-HEADING",
+          "J2-800"
+        ],
+        "evidenceKind": "REVIEWED_CONDITION_TREE",
+        "unitIds": [
+          "P2:tham_lang:phuc_duc:2"
+        ],
+        "notes": "Authored research wording binding; not release approval.",
+        "sentences": [
+          {
+            "index": 0,
+            "textVi": "Tham Lang và Liêm Trinh cùng ở cung Phúc Đức; lời này không áp cho mọi vị trí của Tham Lang.",
+            "sha256": "e57926c3e053b36f382d283172dbb9793c03a7289a1179954a48ec3e1705eb8a",
+            "sourceIds": [
+              "J2-PALACE-HEADING",
+              "J2-800"
+            ],
+            "unitIds": [
+              "P2:tham_lang:phuc_duc:2"
+            ],
+            "evidenceKind": "REVIEWED_CONDITION_TREE"
+          }
+        ]
+      },
+      {
+        "field": "exclusionVi",
+        "sha256": "81c3580cae7032422b37013d275313cb496fb63d070150efaa189209b4d6d1db",
+        "sourceIds": [],
+        "evidenceKind": "REVIEWED_CONDITION_TREE",
+        "unitIds": [
+          "P2:tham_lang:phuc_duc:2"
+        ],
+        "notes": "Authored research wording binding; not release approval.",
+        "sentences": [
+          {
+            "index": 0,
+            "textVi": "Câu riêng này không nêu điều kiện loại trừ.",
+            "sha256": "10fed8968ed558c5fd872a02f3576d85b9317d4d6660869efb69c79d72bc74d8",
+            "sourceIds": [],
+            "unitIds": [
+              "P2:tham_lang:phuc_duc:2"
+            ],
+            "evidenceKind": "REVIEWED_CONDITION_TREE"
+          }
+        ]
+      },
+      {
+        "field": "cautionVi",
+        "sha256": "a9c9e46f8ea74fefb55aa7461054b553b72c2bf338e8add90b34137f565a48cd",
+        "sourceIds": [],
+        "evidenceKind": "POLICY_DISCLOSURE",
+        "unitIds": [
+          "P2:tham_lang:phuc_duc:2"
+        ],
+        "notes": "Authored research wording binding; not release approval.",
+        "sentences": [
+          {
+            "index": 0,
+            "textVi": "Đây là lời luận bất lợi theo truyền thống, không phải khẳng định chắc chắn về phúc phận của một người.",
+            "sha256": "417baf35ccb65d366e298c2b5f8a8e6006707647d5f2cb4200adb9164a627f1f",
+            "sourceIds": [],
+            "unitIds": [
+              "P2:tham_lang:phuc_duc:2"
+            ],
+            "evidenceKind": "POLICY_DISCLOSURE"
+          }
+        ]
+      },
+      {
+        "field": "detailVi",
+        "sha256": "fde06efa620d91a060f66f11aa3cf9651ad7707774ec470956b30f2f0587af6c",
+        "sourceIds": [
+          "J2-800"
+        ],
+        "evidenceKind": "SOURCE_CLAUSE",
+        "unitIds": [
+          "P2:tham_lang:phuc_duc:2"
+        ],
+        "notes": "Authored research wording binding; not release approval.",
+        "sentences": [
+          {
+            "index": 0,
+            "textVi": "Chữ “đồng” ở câu này chỉ Liêm Trinh cùng cung với Tham Lang trong mục Phúc Đức; “phúc mỏng” giữ sắc thái bất lợi của 福薄.",
+            "sha256": "5f196f006a3f03935dc79c51baafd03337c27f0ced26a5daa94c4ce37b058ff6",
+            "sourceIds": [
+              "J2-800"
+            ],
+            "unitIds": [
+              "P2:tham_lang:phuc_duc:2"
+            ],
+            "evidenceKind": "SOURCE_CLAUSE"
+          },
+          {
+            "index": 1,
+            "textVi": "Câu riêng không nêu thêm điều kiện độ sáng, tuổi, nam nữ hay sao Hóa, cũng không xác định một thời điểm cụ thể.",
+            "sha256": "b475e528a2033c44959fd0885aae35336cdfe27286c1414968de5d562ee8cc04",
+            "sourceIds": [
+              "J2-800"
+            ],
+            "unitIds": [
+              "P2:tham_lang:phuc_duc:2"
+            ],
+            "evidenceKind": "SOURCE_CLAUSE"
+          }
+        ]
+      },
+      {
+        "field": "relationNoticeVi",
+        "sha256": "9748aa2f6f1785c2f01d28507bae049a8dd98f1291698797cb7aa7c8c7cb22f0",
+        "sourceIds": [],
+        "evidenceKind": "RELATION_REGISTRY",
+        "unitIds": [
+          "P2:tham_lang:phuc_duc:2"
+        ],
+        "notes": "Authored research wording binding; not release approval.",
+        "sentences": [
+          {
+            "index": 0,
+            "textVi": "Còn điểm chưa thống nhất: với cặp sao này, chỉ đọc câu riêng hay đọc thêm câu mở đầu của mục.",
+            "sha256": "7d331a99e2c39c5c0e986045a841b2c6c3801cb046e86a3061d243522c843a91",
+            "sourceIds": [],
+            "unitIds": [
+              "P2:tham_lang:phuc_duc:2"
+            ],
+            "evidenceKind": "RELATION_REGISTRY"
+          },
+          {
+            "index": 1,
+            "textVi": "Cách đọc thay thế không dùng câu mở đầu; cách đọc bổ sung hoặc cùng chiều vẫn xét câu mở đầu.",
+            "sha256": "48bec033bba3f40106f97aca8b0f17c69b70659c3799e9cd58e0e37eb2f2c6d1",
+            "sourceIds": [],
+            "unitIds": [
+              "P2:tham_lang:phuc_duc:2"
+            ],
+            "evidenceKind": "RELATION_REGISTRY"
+          },
+          {
+            "index": 2,
+            "textVi": "Lời “phúc mỏng” và điều kiện Liêm–Tham đồng cung Phúc Đức không đổi theo các cách đọc ấy.",
+            "sha256": "45284594135c9736454eac560a865f029659dfad0853b8213c1e920d5fd1170a",
+            "sourceIds": [],
+            "unitIds": [
+              "P2:tham_lang:phuc_duc:2"
+            ],
+            "evidenceKind": "RELATION_REGISTRY"
+          }
+        ]
+      },
+      {
+        "field": "attributionVi",
+        "sha256": "598d02d986b7e23660fa08cf6f04e516e4f6d0f38ab581ff46d173823914ccc3",
+        "sourceIds": [
+          "J2-800"
+        ],
+        "evidenceKind": "SOURCE_CLAUSE",
+        "unitIds": [
+          "P2:tham_lang:phuc_duc:2"
+        ],
+        "notes": "Authored research wording binding; not release approval.",
+        "sentences": [
+          {
+            "index": 0,
+            "textVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phúc Đức, dòng Tham Lang.",
+            "sha256": "a97b603aa00ed46f2177ba1343902e2695f7f3ddb5cf086988b99101c300cb34",
+            "sourceIds": [
+              "J2-800"
+            ],
+            "unitIds": [
+              "P2:tham_lang:phuc_duc:2"
+            ],
+            "evidenceKind": "SOURCE_CLAUSE"
+          }
+        ]
+      },
+      {
+        "field": "sourceDisclosureVi",
+        "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+        "sourceIds": [],
+        "evidenceKind": "POLICY_DISCLOSURE",
+        "unitIds": [
+          "P2:tham_lang:phuc_duc:2"
+        ],
+        "notes": "Authored research wording binding; not release approval.",
+        "sentences": [
+          {
+            "index": 0,
+            "textVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+            "sha256": "583996c68d0d5019ebf3b7e18f1b943eecb8788f5273c82d735aba06fa639cab",
+            "sourceIds": [],
+            "unitIds": [
+              "P2:tham_lang:phuc_duc:2"
+            ],
+            "evidenceKind": "POLICY_DISCLOSURE"
+          }
+        ]
+      }
+    ]
+  },
+  "envelope": {
+    "schema": "b3.v3-release-candidate-proposal/1",
+    "unitId": "P2:tham_lang:phuc_duc:2",
+    "proposedRecordKey": "v3-interpretation-units.v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+    "definitionDigest": "82827a4362324c32eaf23aab499099a3229e0e05fc66c65b60c5b62880880209",
+    "editorialDigest": "92a7bf4a18b902e3dac64992cded796442bce64cd58e2d3df34b02c2a7e3e001",
+    "publicContent": {
+      "starId": "tham_lang",
+      "palace": "phuc_duc",
+      "cohostStarIds": [
+        "liem_trinh"
+      ],
+      "polarity": "unfavourable",
+      "paragraphs": [
+        "Toàn Thư ghi: Tham Lang đồng cung Liêm Trinh tại Phúc Đức thì “phúc mỏng”."
+      ],
+      "conditionVi": "Tham Lang và Liêm Trinh cùng ở cung Phúc Đức; lời này không áp cho mọi vị trí của Tham Lang.",
+      "exclusionVi": "Câu riêng này không nêu điều kiện loại trừ.",
+      "cautionVi": "Đây là lời luận bất lợi theo truyền thống, không phải khẳng định chắc chắn về phúc phận của một người.",
+      "sourceExplanationVi": "Chữ “đồng” ở câu này chỉ Liêm Trinh cùng cung với Tham Lang trong mục Phúc Đức; “phúc mỏng” giữ sắc thái bất lợi của 福薄. Câu riêng không nêu thêm điều kiện độ sáng, tuổi, nam nữ hay sao Hóa, cũng không xác định một thời điểm cụ thể.",
+      "relationNoticeVi": "Còn điểm chưa thống nhất: với cặp sao này, chỉ đọc câu riêng hay đọc thêm câu mở đầu của mục. Cách đọc thay thế không dùng câu mở đầu; cách đọc bổ sung hoặc cùng chiều vẫn xét câu mở đầu. Lời “phúc mỏng” và điều kiện Liêm–Tham đồng cung Phúc Đức không đổi theo các cách đọc ấy.",
+      "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phúc Đức, dòng Tham Lang."
+    }
+  },
+  "definitionDigest": "82827a4362324c32eaf23aab499099a3229e0e05fc66c65b60c5b62880880209",
+  "editorialDigest": "92a7bf4a18b902e3dac64992cded796442bce64cd58e2d3df34b02c2a7e3e001",
+  "preparationDigest": "f4c9c678564c403d2d5860c9e744a3a38cda26640493c89f4be1965d5af6c798",
+  "digestStatus": "PREPARATION_ONLY_NOT_A_GOVERNANCE_APPROVAL_OR_PUBLISHED_DIGEST",
+  "runtimeEvidence": {
+    "unit": {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/units/39",
+      "sha256": "3de3a5ce8cd66880f823a60d74b7b7324936c61b90143f7f151b4e1f680488fe"
+    },
+    "currentExecution": {
+      "path": "docs/engineering/quality/V3_P2_EXECUTION_REF001.json",
+      "pointer": "/rows/39",
+      "sha256": "9e2e02ee4f23b5edfa2b55a09593c8d032a84f56b5121b9ab809d6308e851a18"
+    },
+    "negative": [
+      {
+        "path": "docs/engineering/quality/V3_P2_EXECUTION_REF001.json",
+        "pointer": "/witnesses/rows/48",
+        "sha256": "87066d607bfedc17912d721563f11e2c6bb6c82ce88a527cb552a6ee02df43be"
+      }
+    ],
+    "p3Projection": {
+      "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+      "pointer": "/rules/10",
+      "sha256": "8255a8e82a8dc5b166bd7b7772baaef1f848f4e75747a7fe93b928b8e738b827"
+    },
+    "p6Readiness": {
+      "path": "docs/knowledge/research/v3-p6-editorial-presentation/editorial.json",
+      "pointer": "/readiness/387",
+      "sha256": "e150664b77707d834a7123f222d95f0c69ae838542d745b5b1299cd244f1fd20"
+    }
+  },
+  "optionalNextCandidates": [
+    {
+      "unitId": "P2:vu_khuc:thien_di:2",
+      "scope": "INSPECTED_ONLY_NOT_ADDED_TO_EDITORIAL_COHORT",
+      "reason": "P6 identifies source-complete clause; no unresolved/school leaf or exclusion in its current AST",
+      "source": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/17",
+        "sha256": "4289d2a46b647ccf4d66ddab7649e72939e5a86a239835430c0e163c6a0c8132"
+      },
+      "runtime": {
+        "path": "docs/engineering/quality/V3_P2_EXECUTION_REF001.json",
+        "pointer": "/rows/17",
+        "sha256": "09a2b4f69b32ef776080ef2e059c7a2b5aa2475abbab9f093feb77813ce601e0"
+      },
+      "negativeWitnesses": [
+        {
+          "id": "no_cohost",
+          "kind": "SYNTHETIC_MUTATION",
+          "expected": "DOES_NOT_APPLY"
+        },
+        {
+          "id": "cast_with_pha_quan",
+          "kind": "ENGINE_CAST",
+          "expected": "APPLIES"
+        }
+      ],
+      "canonicalPublicationIdentity": null,
+      "remainingBlockers": [
+        "NO_CANONICAL_RELEASE_IDENTITY",
+        "SEPARATE_EDITORIAL_AND_REGISTERED_REVIEW_REQUIRED"
+      ],
+      "newInterpretationWritten": false
+    },
+    {
+      "unitId": "P2S:thien_viet:tai_bach:1",
+      "scope": "INSPECTED_ONLY_NOT_ADDED_TO_EDITORIAL_COHORT",
+      "reason": "P6 identifies source-complete clause; no unresolved/school leaf or exclusion in its current AST",
+      "source": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/65",
+        "sha256": "6e9257b930d42e6f754f82b2444cabacb6ed62d6d39d5816af222f2f924ef06d"
+      },
+      "runtime": {
+        "path": "docs/engineering/quality/V3_P2_EXECUTION_REF001.json",
+        "pointer": "/rows/65",
+        "sha256": "f2a99c55a966e8671039f216c071e7568a058df5bbb120e43a5d789dac9282ba"
+      },
+      "negativeWitnesses": [
+        {
+          "id": "absent",
+          "kind": "SYNTHETIC_MUTATION",
+          "expected": "DOES_NOT_APPLY"
+        }
+      ],
+      "canonicalPublicationIdentity": null,
+      "remainingBlockers": [
+        "NO_CANONICAL_RELEASE_IDENTITY",
+        "SEPARATE_EDITORIAL_AND_REGISTERED_REVIEW_REQUIRED"
+      ],
+      "newInterpretationWritten": false
+    }
+  ],
+  "readiness": {
+    "supported": [
+      "RESEARCH_READY",
+      "EDITORIAL_DRAFT_READY",
+      "REGISTERED_REVIEW_PENDING",
+      "RUNTIME_ADAPTER_PENDING",
+      "PUBLICATION_NOT_AUTHORIZED"
+    ],
+    "notClaimed": {
+      "IDENTITY_MAPPING_READY": "Only an explicit proposal; no adopted canonical mapping or registered family exists",
+      "OWNER_APPROVAL_REQUIRED": "No new per-record owner approval gate is imposed; contract adoption is required, policy3 release is automatic after valid review/regression"
+    }
+  },
+  "registeredReleaseReview": null,
+  "publicationGrant": null,
+  "publicResponseProposed": {
+    "publicContent": {
+      "starId": "tham_lang",
+      "palace": "phuc_duc",
+      "cohostStarIds": [
+        "liem_trinh"
+      ],
+      "polarity": "unfavourable",
+      "paragraphs": [
+        "Toàn Thư ghi: Tham Lang đồng cung Liêm Trinh tại Phúc Đức thì “phúc mỏng”."
+      ],
+      "conditionVi": "Tham Lang và Liêm Trinh cùng ở cung Phúc Đức; lời này không áp cho mọi vị trí của Tham Lang.",
+      "exclusionVi": "Câu riêng này không nêu điều kiện loại trừ.",
+      "cautionVi": "Đây là lời luận bất lợi theo truyền thống, không phải khẳng định chắc chắn về phúc phận của một người.",
+      "sourceExplanationVi": "Chữ “đồng” ở câu này chỉ Liêm Trinh cùng cung với Tham Lang trong mục Phúc Đức; “phúc mỏng” giữ sắc thái bất lợi của 福薄. Câu riêng không nêu thêm điều kiện độ sáng, tuổi, nam nữ hay sao Hóa, cũng không xác định một thời điểm cụ thể.",
+      "relationNoticeVi": "Còn điểm chưa thống nhất: với cặp sao này, chỉ đọc câu riêng hay đọc thêm câu mở đầu của mục. Cách đọc thay thế không dùng câu mở đầu; cách đọc bổ sung hoặc cùng chiều vẫn xét câu mở đầu. Lời “phúc mỏng” và điều kiện Liêm–Tham đồng cung Phúc Đức không đổi theo các cách đọc ấy.",
+      "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phúc Đức, dòng Tham Lang."
+    },
+    "provenance": {
+      "sourceAuthentication": "unverified",
+      "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+    }
+  },
+  "inputs": [
+    {
+      "path": "backend/package-lock.json",
+      "sha256": "1a177f17e58ea4906156ce3f7ad7e7b70972bd473bb32c084ce6c5a3f9de7ec5"
+    },
+    {
+      "path": "backend/package.json",
+      "sha256": "29a740048f61b1693c8cf80e8b8e01f5fc992306bfe501b3d6b2e598bce14361"
+    },
+    {
+      "path": "backend/scripts/buildContextualRelease.mjs",
+      "sha256": "7e5d58e014e48cae887f17d20ee477504bdda802b9cb0ab97ec5465aadc26a33"
+    },
+    {
+      "path": "backend/scripts/buildStarRelease.mjs",
+      "sha256": "c120723f70a786b6944c533a7011068fd692f12650186fcfb9e5d9d8ef394546"
+    },
+    {
+      "path": "backend/src/ai/questions.js",
+      "sha256": "aac009d5bdf702be7f395ac0f958fb67418d5558ea2a8c0d04709fdad2abc60d"
+    },
+    {
+      "path": "backend/src/app.js",
+      "sha256": "8504c3cadbf6dea1dbca6949ba467f3ef0bdb3ebee44f0edd6c53a65f03ef327"
+    },
+    {
+      "path": "backend/src/calendar/b3Calendar.js",
+      "sha256": "6840c7c9a3031af860d05362d6e8131c0940dd7ce0b1aff14ea41eec344b43ee"
+    },
+    {
+      "path": "backend/src/calendar/b3Range.js",
+      "sha256": "6ccf139614d0e5b26fe4ac5a09bcdbfe28acb1b07d430fa330b2a5c0ab2be01f"
+    },
+    {
+      "path": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
+      "sha256": "ea72c43fcc971adb481af207012ab966d725d342f406b2ffc3873add84961a16"
+    },
+    {
+      "path": "backend/src/data/NAP_AM_MAP.json",
+      "sha256": "7b51e01db0da1d03e1c3050de3c3c82054669ddfc5d6b98eeec1ad71cae3f44a"
+    },
+    {
+      "path": "backend/src/data/bsArray.json",
+      "sha256": "e6b34abbb232f315400d1cd3bfb8873b25c3dc6e4b2725279d0e202915ebcfd6"
+    },
+    {
+      "path": "backend/src/data/combinations.json",
+      "sha256": "b4851dbd49ad7f51512277fa0580e2d3ccd58c32c92604a79d3489278477a96f"
+    },
+    {
+      "path": "backend/src/data/formulaV1.mjs",
+      "sha256": "c90d37f3a002d1d318f3ab4e9d5324dd35211f7f04b2b69be912dfc373ddcdce"
+    },
+    {
+      "path": "backend/src/data/khoiMap.json",
+      "sha256": "4f8aca679c2fb977a64dad35e64a348815a7f68918482a6ec0e14c0a6ead96e7"
+    },
+    {
+      "path": "backend/src/data/locMap.json",
+      "sha256": "51428adc15f8664a955bda2fd78510e03037d5e565aeab3185bca38ed8f4b16f"
+    },
+    {
+      "path": "backend/src/data/meanings/legacy-stars.v1.json",
+      "sha256": "2cdcd9f61d4bcfa9b3ac53bd817fa37f7e5a50796f181409a38c3f2798a651be"
+    },
+    {
+      "path": "backend/src/data/phuRing.json",
+      "sha256": "1fe813a8af7b3173b10a912ad2a6ea4faf216c359cdfc01ab1d235d198cbc1ec"
+    },
+    {
+      "path": "backend/src/data/rulesV2.json",
+      "sha256": "d0fba077e3c00e1f7e114184a3de022985b0e460c31deab1ae351690905a4858"
+    },
+    {
+      "path": "backend/src/data/starStatus.json",
+      "sha256": "2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f"
+    },
+    {
+      "path": "backend/src/data/tsArray.json",
+      "sha256": "5c9e18c4d0a775bad68ada00bb89cedc563b7388f34306e91494660aee840d26"
+    },
+    {
+      "path": "backend/src/data/tuHoaMap.json",
+      "sha256": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494"
+    },
+    {
+      "path": "backend/src/data/tuviRing.json",
+      "sha256": "19e4f6f5c27de6d92aad3cc5323b8f3b13b7ec2ffa69de5e884fa567e9eb8fcb"
+    },
+    {
+      "path": "backend/src/data/vietMap.json",
+      "sha256": "f8a2727d255a3a5bb7a481bf698001819cd5660553adeba6ee351e3e4d4f0b26"
+    },
+    {
+      "path": "backend/src/db/sqlite.js",
+      "sha256": "1da17e7281aacad4c6fba8ef820b2fd242db853d7667e70f88a7755c62cc2591"
+    },
+    {
+      "path": "backend/src/engine/chartInput.js",
+      "sha256": "f8dd5bb4dfe0c556794fce189abbea9cf134e934beb5f4e6c17a5980ae25bf54"
+    },
+    {
+      "path": "backend/src/engine/chartQuery.js",
+      "sha256": "5471e8ccf436aa6b2c2c4194934766d104edbcfb42b05e224df974df66db7b47"
+    },
+    {
+      "path": "backend/src/engine/combinationMatch.js",
+      "sha256": "d524b699254af55ed72bc68c8b7f827bc4d4f8d8ea8a27252fc86f285208b758"
+    },
+    {
+      "path": "backend/src/engine/combinationPublic.js",
+      "sha256": "c1231346511b80aee9b69f254c5875cbb02e45bed026b024f9656040a8339707"
+    },
+    {
+      "path": "backend/src/engine/conditionEval.js",
+      "sha256": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4"
+    },
+    {
+      "path": "backend/src/engine/constants.js",
+      "sha256": "849e69d15a2709e7350f09b673fe558774db9eb3d02116a1b5c23a0d38da18ef"
+    },
+    {
+      "path": "backend/src/engine/contradiction.js",
+      "sha256": "2251e5b3366dc8cfa1c7d9ba3e82b0327ccd68f02adc4bec67ad0e9fca086e76"
+    },
+    {
+      "path": "backend/src/engine/evidenceV3.js",
+      "sha256": "cf487b664105b3049995676f45ea66dbcda1394d7eff69b6d57ef422dfc47941"
+    },
+    {
+      "path": "backend/src/engine/hourBranch.js",
+      "sha256": "c9e4c30c2939c64bdab3a98d378200f2be8ecbf801bb33446a74fc262827d625"
+    },
+    {
+      "path": "backend/src/engine/lunar.js",
+      "sha256": "16324a19bc725173d0a498e2fd55d37b138986ff0f82c5ecf7eeba8ceb0d02ae"
+    },
+    {
+      "path": "backend/src/engine/normalizeChart.js",
+      "sha256": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b"
+    },
+    {
+      "path": "backend/src/engine/palaceCatalog.js",
+      "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9"
+    },
+    {
+      "path": "backend/src/engine/palaceRelation.js",
+      "sha256": "91ed9232b41866b74abbddb470e7bbfed48e9e5c509f5e3a7daaf229a5fe88d5"
+    },
+    {
+      "path": "backend/src/engine/ruleEngine.js",
+      "sha256": "231aa3318d7a99061fc9b465af110a38ef4286c892cbfc29fbc9f6b8dc032dba"
+    },
+    {
+      "path": "backend/src/engine/schoolProfile.js",
+      "sha256": "a828a2a63abd5ffb9b17fb84b07e5a339510205a4be41eab44fa763f76be6890"
+    },
+    {
+      "path": "backend/src/engine/starCatalog.js",
+      "sha256": "5fc308599204b76e6a801a8ecbef1967b297f14514fde8d67c03be4f17188317"
+    },
+    {
+      "path": "backend/src/engine/starNames.js",
+      "sha256": "e2e57372c9df9e4c5bce9c6082260421901bb8d9cbb09341d08e1a37b9586417"
+    },
+    {
+      "path": "backend/src/engine/tuviRules.mjs",
+      "sha256": "d9f2fbcd3a3877eccfe10ce83485d9c50d1ab63b1bfdab93da4a6f6876c8b343"
+    },
+    {
+      "path": "backend/src/http/apiErrors.js",
+      "sha256": "94c13350f8219205d16c1a54a9ac59693ccefa62e92d30af6682a8353e0766de"
+    },
+    {
+      "path": "backend/src/http/hardening.js",
+      "sha256": "8e94a8c31434c1978e3cc9aaf465233660406d1af3cceec3ce69fe4fd51341cb"
+    },
+    {
+      "path": "backend/src/http/numerologyRateLimit.js",
+      "sha256": "5687ae5de06e96b30b61557322f914476d6fc046904980cf7f7d158ecd990616"
+    },
+    {
+      "path": "backend/src/http/publicRateConfig.js",
+      "sha256": "c3ef825d771b4a94a41938d6e377eb6a4bcc2929b723434540082b62e82de143"
+    },
+    {
+      "path": "backend/src/http/requestLog.js",
+      "sha256": "a21e5a5d58473abe641318ce74ebd69d06afed3a89c03bf094b8330a72afd1d2"
+    },
+    {
+      "path": "backend/src/http/safeErrorLog.js",
+      "sha256": "844369b82a044855199837670c688b4e2cb9f73fa11af8ea614b06cd70339273"
+    },
+    {
+      "path": "backend/src/interpretation/analyze.js",
+      "sha256": "e5ee7a4e02d4d0a5e1726abbc5cc7fd214a76e5e390e1f83b497d2e075f4038e"
+    },
+    {
+      "path": "backend/src/interpretation/eligibility.js",
+      "sha256": "19c8f7733eed8b2715e566448fac59172dc57975e23cbb7d0e93d7dc831a6a99"
+    },
+    {
+      "path": "backend/src/interpretation/pipeline.js",
+      "sha256": "3443d5007b5c3dd2c1377cf041c98ffef121cc7fc76dae3904d3c5610fa95023"
+    },
+    {
+      "path": "backend/src/interpretation/publicAnalysis.js",
+      "sha256": "4d8feb45ffc17b7eb2277fe1b023d070afef4c94b7c5cdf0c3236aa9b600de1d"
+    },
+    {
+      "path": "backend/src/interpretation/synthesis.js",
+      "sha256": "b26b4e9fc36317cde00a39f34ebff223d278542a6eb4b6f6c5c11095b2026fcb"
+    },
+    {
+      "path": "backend/src/interpretation/wholeChart.js",
+      "sha256": "73bcfeebffb1a9803dcba022ce78a83999ec0411954cdde8c0d71c990191fbe7"
+    },
+    {
+      "path": "backend/src/knowledge/combinationBatch.js",
+      "sha256": "918ce2675fee96bd6b9fcb6d5deaef2614c9303c4f1709a96cce7e5e724281ef"
+    },
+    {
+      "path": "backend/src/knowledge/conditional/chartFacts.js",
+      "sha256": "176577319bf7021f63e396904ddbb7deab88bb1091f22f1ad4b6ee8d02770240"
+    },
+    {
+      "path": "backend/src/knowledge/conditional/contract.js",
+      "sha256": "0541193d9f7d47ab5026505558f2db6d4b89312d72af939a06c357c04da7fbe4"
+    },
+    {
+      "path": "backend/src/knowledge/contextualRelease/contextual-release.v1.json",
+      "sha256": "da8e1f70593ede78d29b44dd593c61335163f4c995664fc596987e0c5b702c58"
+    },
+    {
+      "path": "backend/src/knowledge/contextualRelease/contextualContent.js",
+      "sha256": "f4ac3c5d31f7ed1bbbaea6bca37ec6ea9f55b7d6e7f4b0376ea7b1489067fdeb"
+    },
+    {
+      "path": "backend/src/knowledge/contextualRelease/contextualReleasePolicy.js",
+      "sha256": "b71288bcf7db51cd40cf6a3956b565487325f1fe210032349200d606545e5138"
+    },
+    {
+      "path": "backend/src/knowledge/contextualRelease/contextualReleaseRuntime.js",
+      "sha256": "30f0903d62db8d1bfb90a88a3109f528f0b359445ec8922f6783c44b7f27bc6d"
+    },
+    {
+      "path": "backend/src/knowledge/crossReview.js",
+      "sha256": "1ad3c4a131cdbf46aa85c943c9b09d12abdc073aff3d609806894885851b4796"
+    },
+    {
+      "path": "backend/src/knowledge/decisionIntegrity.js",
+      "sha256": "112cdd2c357d5ea805e2f7c22e8fb7817289bc02be1ed4aacfaa3b6e61336efd"
+    },
+    {
+      "path": "backend/src/knowledge/decisionRegistry.js",
+      "sha256": "ce4cb9cddc97d9390afde7201ddacd0e421f618368815292967900827438d834"
+    },
+    {
+      "path": "backend/src/knowledge/extractionBaseline.js",
+      "sha256": "f0e7d52737f1fdb17fb3f0b81a3a480785f5cc0b2ae3558ff04950e0d8c9594d"
+    },
+    {
+      "path": "backend/src/knowledge/interpretationBinding.js",
+      "sha256": "e05f2f0aba0224e2dd47f3f0cddea4eecb55bacfcb39e4f88fc8930f1360d376"
+    },
+    {
+      "path": "backend/src/knowledge/modernMajorBinding.js",
+      "sha256": "94b74229f026114dc7d955c2c276422f9a65064992d48a7777520b72d0fcf07f"
+    },
+    {
+      "path": "backend/src/knowledge/modernMajorMutagenBinding.js",
+      "sha256": "b569002cc84306793b8bf667f2a526232596e415041059d51428f9cb69e9e044"
+    },
+    {
+      "path": "backend/src/knowledge/modernMajorStemBinding.js",
+      "sha256": "86d1344de7d199e4dcab1a4c126ae88b88d2fc40d3af55be737f68a513bddaa0"
+    },
+    {
+      "path": "backend/src/knowledge/modernMinorBinding.js",
+      "sha256": "e3509065270dfd2f17e3c37e9929109a3862cdf87050a7616459e344a806d58d"
+    },
+    {
+      "path": "backend/src/knowledge/provenance.js",
+      "sha256": "ff83fbb822296423ecd28ba8e7ca90824f3068574832c25e3bc4cd257937816e"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/candidateProfile.js",
+      "sha256": "d4110ae24dcc5683455dfd388106a218faed9aeffe70e0edb8ea4311d7c86d49"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/condition.js",
+      "sha256": "3761e7982a1b2ea5af31e438ada963fb96ed309f85ef9fa995e5c576f9459ede"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/contextualLeaves.js",
+      "sha256": "c25183956b3c9dbcec0f8204e2aa577b33f9d71adc2abfd45147921e883c4c25"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/contextualProfile.js",
+      "sha256": "01c26cbc7213ce4c3d4135e441973d4a656beb7ea1b05028dd3e811509b36d40"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/contextualQuality.js",
+      "sha256": "6309f3ce192ba3cc059e945491dc9c3208b616570a74537360da887f89c0b2bb"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/alternatives.js",
+      "sha256": "fe843d90d764fda8f1cd30557432266e7c80ca62ed28d313e500754274271eb7"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/applicability.js",
+      "sha256": "0965e4f12e34a4fa4145cea85e4af813ab51960d8bb51061fcd24db7c5d14c11"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/applicabilityReport.js",
+      "sha256": "340048d2eff9bb0dd18529889681f0ae1f8c6cc6b6c7195944a0e8f7e6104466"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/contextualMigration.js",
+      "sha256": "60949bcf1108a1daea3c7bd1aab913567d831ab11c32db8198e682b53e0e62b1"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/migration.js",
+      "sha256": "b12b3cc4b09401adfac90876f6a0ace22cef4c06460559ddbcacbe0c68e7134b"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/p2Corpus.js",
+      "sha256": "bf542dd1089d9ac3c9d0d31c4477bbe5cf2788d2c0af53cd5f104c1b7059fdca"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
+      "sha256": "d25e27bb76d122b5ddcb06512fdebb493df9038cfc7d7a7fd04487066884ee33"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/p2ExecutionPlan.js",
+      "sha256": "e61571f4175c3d231709ad203655292fb06e03badbf2c4a638be14eb4192ff5d"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/p2Preparation.js",
+      "sha256": "67a73833172ed7d72674aba41ff6666a525227164478498933503c3374bfe808"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/p2Report.js",
+      "sha256": "e7b05a6a61cf77f6397c382607c858792807a41091b9c626a9695a6d38d08309"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/p3Runtime.js",
+      "sha256": "886095dc338d106a894c27a6bfbfe065549817d8ad432349919f73ec529a5062"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/palaceDossiers.js",
+      "sha256": "3b95343865668fe406d70b9a3d05f792edcb18f62ea9eb794ed5f4e74cea0f4b"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/peers.js",
+      "sha256": "9607922ed1878d6da33f543719a8620dcbaf9427c0bc19b80b8547131595dadd"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js",
+      "sha256": "efb58b65ebb5f72246feaf22b47dea97bc6e2c04b5de1d2469d98b80e946a07b"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/preview/transport.js",
+      "sha256": "51467588cb8899f727b3781f6cdb0d07f8fe18154238feefcbb4256dc50f6d33"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/reviewedPacket.js",
+      "sha256": "b2508f0407d55ae90427be410d723c5fce09f45cc1489bf2f20b3af2a6011195"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/reviewedV2.js",
+      "sha256": "5ce8eb2f326aab87207a2fcbc55aed617d63b58ab0f50c219f3e2a0f914e5718"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/schemas/common.v1.schema.json",
+      "sha256": "196d40b7da0e983484231e96aa75842da0418e727606c001945cbd33fd5d20cd"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/schemas/common.v2.schema.json",
+      "sha256": "98c862d25e4b8746c2d011cb275c72c3a5f55a4b26089c1ca6de00334d395604"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/schemas/interpretation-unit.v1.schema.json",
+      "sha256": "2e14dad790b081fcf06ba908707271f9cfca7eb179d63f3f5c49365027956048"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/schemas/interpretation-unit.v2.schema.json",
+      "sha256": "1326bc7787fa18d05c5802f14895861cb8dc77b648ba5257b2cb1047ef67ab74"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/schemas/interpretation-unit.v3.schema.json",
+      "sha256": "0bf2cc3c6692643f9ce19ae779e0e65f8a1c42cd9f04849e7a3fdfa7c11a27c9"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/schemas/natal-fact.v1.schema.json",
+      "sha256": "2e3372d4af817e5a0012283f7b3cd798a094ae1e406349fa5be24c198046be43"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/schemas/synthesis.v1.schema.json",
+      "sha256": "a0fd39ec034e6b683939e65164e0262c3dc9c3c81240657530d4c02deb2cb34e"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/validate.js",
+      "sha256": "7ad98873af0c0ff212cc62a08885954b0473a088727adc237f33c481787dedb2"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/plainSnapshot.js",
+      "sha256": "96709e35183db7e01839a22fff985c1e800ae8158ee54bb5c3914a043ef2765d"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json",
+      "sha256": "1b690f0386e59a9a7d182be124ae3e238c95e20628be21fad524bbb8dad3a204"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/profiles/b3-domain-candidates.v1.json",
+      "sha256": "4d82b4b08630b37aa218b340cb04ed545399f1bb88e64eca5515bce789e99acf"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/profiles/tu-hoa-school-tables.v1.json",
+      "sha256": "fe8be5ed8109c1b35a4c6a261c256588dfd2fd214296f14ccb3d837b1b3c7aac"
+    },
+    {
+      "path": "backend/src/knowledge/sourceBinding.js",
+      "sha256": "517b38dd4e8490c2fc9b2f57329d8406d83967050702b5b595ac3f035a0f825b"
+    },
+    {
+      "path": "backend/src/knowledge/sourcePalaceBinding.js",
+      "sha256": "34dc7d54996918227ba8ab1bb88ac4904be3fa9f3e4b104e563b0a685e343e31"
+    },
+    {
+      "path": "backend/src/knowledge/stars/aiReleasePolicy.js",
+      "sha256": "32aede6414a4cff1022418e39c16e47818bd7c4c58b45871a1d5207f2b5ffda8"
+    },
+    {
+      "path": "backend/src/knowledge/stars/recordRevisions.js",
+      "sha256": "3c3539d247f71083ade210ccee94a57ecfbd8351dd3165ba9e230b5630965000"
+    },
+    {
+      "path": "backend/src/knowledge/stars/star-release.v2.json",
+      "sha256": "b598ecef2a8bdbce2df32e247b9356fa82df9d8f7966480bfa0f10edcacd461c"
+    },
+    {
+      "path": "backend/src/knowledge/stars/starContent.js",
+      "sha256": "d9f34fd4be041f1e9d7f589398f086ed23cae25e33a191ebd1504559e06e0a1d"
+    },
+    {
+      "path": "backend/src/knowledge/stars/starReleaseGates.js",
+      "sha256": "274f1eff2281f257f69846673e4ee8850b7496e88c41f05fb9406171adcd7332"
+    },
+    {
+      "path": "backend/src/knowledge/stars/starReleaseV2.js",
+      "sha256": "f545078a046a8adcb75fc2b5dac9811181a4af15cc10881a16993d85e303f16f"
+    },
+    {
+      "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+      "sha256": "d5a4091058c4115175874648ca637a980fe1306fffdf62b1e95bfe816006967a"
+    },
+    {
+      "path": "backend/src/knowledge/stars/supportingStarContent.js",
+      "sha256": "e07b163c761bc9e6de7839431b17a5afb6db23b78fcb740f86551a40d5519173"
+    },
+    {
+      "path": "backend/src/knowledge/stars/supportingStarRelease.js",
+      "sha256": "2d57adf301bf0c6f1e73907be72aee53eab3e052b3c852e21d9eb86d85016474"
+    },
+    {
+      "path": "backend/src/knowledge/validateKnowledge.js",
+      "sha256": "a4d749cf8d32dee8190dc7048c93af1f7d39c12d8a13dca2de47ccbee98e207c"
+    },
+    {
+      "path": "backend/src/numerology/birthGrid.js",
+      "sha256": "c35d0f67b90b29f8a2fe07230f064cdfb3cb62141e9961c4876078702050908d"
+    },
+    {
+      "path": "backend/src/numerology/calculate.js",
+      "sha256": "7fdde525d793a7fb2050f4c781d612744e3213ce978646727803af047566e511"
+    },
+    {
+      "path": "backend/src/numerology/charts.js",
+      "sha256": "4016be71c573f010869239429bb480562245c4488c595f548804a20b33843999"
+    },
+    {
+      "path": "backend/src/numerology/content.js",
+      "sha256": "f09fe4621eb85873f97e86754d6f8160c76ce878b1d6ea42d59c389491193eb4"
+    },
+    {
+      "path": "backend/src/numerology/cycles.js",
+      "sha256": "65c8895f0d5a422e0416819adb854f6c4e8512e703b03fb4ca00a4bb52b03c28"
+    },
+    {
+      "path": "backend/src/numerology/data/catalog.vi.json",
+      "sha256": "bf4324e8cd798fd876259f9514bd6d54c5731cb3444b9fa2aec973b33605e2e3"
+    },
+    {
+      "path": "backend/src/numerology/data/sources.json",
+      "sha256": "45fc0fe1852866b0211132d2d8f182f040f515f2b41048bfbec69f8994bc0104"
+    },
+    {
+      "path": "backend/src/numerology/data/stageCopy.vi.json",
+      "sha256": "cf2797d4fd914372b4e0d507b04ca2d302e89dcfbcbd706b8f1f6346dd827056"
+    },
+    {
+      "path": "backend/src/numerology/indicators.js",
+      "sha256": "e135130ff698f23fd4b3b1650c5dd128fe5d924dc1e995991ef6d69985ad43c6"
+    },
+    {
+      "path": "backend/src/numerology/input.js",
+      "sha256": "fa8a53eff53f4b22a297eca7a08dd336311e7655d162c9a09530096ee9cdff28"
+    },
+    {
+      "path": "backend/src/numerology/pinnacles.js",
+      "sha256": "315f773f9c41d713d42de036b769830a63e150c0c5740bd76b94053d06388d8b"
+    },
+    {
+      "path": "backend/src/numerology/profile.js",
+      "sha256": "6b5a59e840efc8c497d0a20e0370da54e64920e4c19e8ce528c210e428408060"
+    },
+    {
+      "path": "backend/src/numerology/reduction.js",
+      "sha256": "e015fce2d446a40de8e1c55cfcf61d284a5b7fda1fda84f6aa80dc34122950a2"
+    },
+    {
+      "path": "backend/src/routes/chartRoutes.js",
+      "sha256": "33b0a5f335b1c5a3fb4cf52bd020ff80885969ca2ef87df47a5b18254f98a9bb"
+    },
+    {
+      "path": "backend/src/routes/combinationRoutes.js",
+      "sha256": "797fdf1bd2c7bb51f8ba8001b47b0fc356d823c4ac157e5a9c96fc21f6d260a9"
+    },
+    {
+      "path": "backend/src/routes/contextualRoutes.js",
+      "sha256": "a247ff624e7e9b898feaf21a8ea0a4ff61ac173574cec9f70aa556dc4dc94a59"
+    },
+    {
+      "path": "backend/src/routes/interpretationRoutes.js",
+      "sha256": "eb2c9253debb57930fcf2ea7244429c93b8e5b2694c3474e44dfb7efdbbf8e16"
+    },
+    {
+      "path": "backend/src/routes/numerologyRoutes.js",
+      "sha256": "0694a285f459c998c7cf35836e21ee200877b1a73c3e4f061078dc70f7df7c39"
+    },
+    {
+      "path": "backend/src/routes/starRoutes.js",
+      "sha256": "9b12637baac64fd485054771d1ada17b07e205544b8972f21507e2eac7e9a257"
+    },
+    {
+      "path": "backend/src/time/modernMajor.js",
+      "sha256": "4ce025aec91a7c9de277ff29202bca2bbf2ac250e9a2d8c2bc02b7419a0ede7c"
+    },
+    {
+      "path": "backend/src/time/modernMinor.js",
+      "sha256": "b02aecf753c0df8ce8653d9def38f7a0fede3b2fd490811c210e65d032394d85"
+    },
+    {
+      "path": "backend/src/time/thienDuc.js",
+      "sha256": "52f2f896a4af98bc8e751f46832e9edbcfb587cd5bf65de499ba0fa54310446c"
+    },
+    {
+      "path": "backend/src/time/timeEngine.js",
+      "sha256": "7ca8e2e705c0d44f8d07c095043736fd1fedf8cb4ffc595ff9a9c65a137e0d3c"
+    },
+    {
+      "path": "backend/test/contextualRelease.test.mjs",
+      "sha256": "9b892a614c3666e9a9bdbb7f835d15ccda46f5ef75a7e39414a2feeb9bd737c7"
+    },
+    {
+      "path": "backend/test/fixtures/aiReleaseFixtures.mjs",
+      "sha256": "f5dc82d16147f3b4307d423d895c2f70909700da840908ddb14fdffde18d4583"
+    },
+    {
+      "path": "backend/test/starRuntimePackaging.test.mjs",
+      "sha256": "ebe0f82ab3a57fc24ae6ca1a4ed700de61ee449a52daca1ddbe321472afa7970"
+    },
+    {
+      "path": "docs/engineering/CONTEXTUAL_PUBLICATION_CODEX_HANDOFF.md",
+      "sha256": "2ecc4eb15a2eb7c9812846c60675c7ca00369914cb22747150b2c68d2fb7bf68"
+    },
+    {
+      "path": "docs/engineering/INTERPRETATION_C2_EXECUTION.md",
+      "sha256": "1ccd9951fcee5d9869a9280ad9180a7bc7104f1d6869e2377b6fbb6c68a4e000"
+    },
+    {
+      "path": "docs/engineering/INTERPRETATION_D1_P3_RUNTIME.md",
+      "sha256": "409ae1e85ff08642b251e11f5019d46b06df383698a2d549fe56a7ee1435c9ad"
+    },
+    {
+      "path": "docs/engineering/INTERPRETATION_D2_PALACE_DOSSIERS.md",
+      "sha256": "e5c551b981953c939d61a9eafd214153104930fff0a89989f2b8f1547bb78232"
+    },
+    {
+      "path": "docs/engineering/PUBLIC_API_CONTRACT_V1.md",
+      "sha256": "bf9bfdc76b2b3de1cde8dd5abbfeccc4b6c7b16bb268d5a38b8bb5380ccb1131"
+    },
+    {
+      "path": "docs/engineering/quality/V3_MIGRATION_RECONCILIATION.json",
+      "sha256": "510810356ba648e3d3ae2047d9ac962490fc50045b2221b1e7fa06c5a4e59e5a"
+    },
+    {
+      "path": "docs/engineering/quality/V3_P2_EXECUTION_REF001.json",
+      "sha256": "b91f9ac3f53b29da5f14bbdb21c426912305e20dc90734d1f8d49e872d37765b"
+    },
+    {
+      "path": "docs/engineering/quality/V3_P3_RUNTIME_REF001.json",
+      "sha256": "58d644693a732e5bd0451b49f18bc3376eb6e418b71ad5aa9c9ba2e612e7ed38"
+    },
+    {
+      "path": "docs/engineering/quality/V3_P4_DOSSIERS_REF001.json",
+      "sha256": "d232cf142921d572a0398627b8c5811a0258120ddec23423392128c17c2ca8cd"
+    },
+    {
+      "path": "docs/knowledge/combination-source-matrix.json",
+      "sha256": "257823a28f85c1f84eb8080a470de1fa1767eecf5de5df6ce1823bb22119470e"
+    },
+    {
+      "path": "docs/knowledge/interpretation-claims.json",
+      "sha256": "3b3f4587a8850c44b57953a783f404663bdd429aaa5fc75e518241e614ec4b7d"
+    },
+    {
+      "path": "docs/knowledge/pilotClaims.json",
+      "sha256": "a5d24345c851d404f932c25fa7e8fa7f7bfa840b8b53da3a443e9bf82395c95a"
+    },
+    {
+      "path": "docs/knowledge/provenance-contract.json",
+      "sha256": "184bc8b3003f136ce1a2fb01706e4bece7ce4fb97859b33532368bf82c9b4b56"
+    },
+    {
+      "path": "docs/knowledge/releases/ai-reviewers.json",
+      "sha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef"
+    },
+    {
+      "path": "docs/knowledge/releases/authorized-reviewers.json",
+      "sha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3"
+    },
+    {
+      "path": "docs/knowledge/releases/contextual-stars-v2/ai-release-ledger.json",
+      "sha256": "d6119cb266f5984ce31d42932f2d6a1e81b0a5baa6858f20c59d936e85fbac0c"
+    },
+    {
+      "path": "docs/knowledge/releases/star-library-v2/ai-release-ledger.json",
+      "sha256": "542b05c5313a37d52ba5e3eb36e654629a880cca3294c6bd66cd00d90d518a8a"
+    },
+    {
+      "path": "docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-99b7f5b1dab3.json",
+      "sha256": "e96707bd4bed6e320893125ce3bc0cfa67d7cd329b8ed15225061b9a718f4efb"
+    },
+    {
+      "path": "docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-bac0934f590e.json",
+      "sha256": "937d84938031b7fa71ea176efffd7dbe5981aabe49a32afc77da5a5a5ffb498a"
+    },
+    {
+      "path": "docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-c1dfb41caa80.json",
+      "sha256": "d17fb2161db059a9d88be13dab968869ffee5d6d4d6bc4c3b59faa56a678fde7"
+    },
+    {
+      "path": "docs/knowledge/releases/star-library-v2/review-ledger.json",
+      "sha256": "c8d3de27b0ca0fae158578ff5aaea341ccca5a4ec7f882987602134cd833afcf"
+    },
+    {
+      "path": "docs/knowledge/releases/star-library-v2/revisions/REVISIONS-1.json",
+      "sha256": "40c0fa4b87b4495111b410a4b54bb379a084fdc21bebf397aae982cb7ac58830"
+    },
+    {
+      "path": "docs/knowledge/releases/star-library-v2/revisions/REVISIONS-2.json",
+      "sha256": "aed7eca1a24d93d5abea83f1ada4fec5a527c79227d2796135889c7cb5b9f044"
+    },
+    {
+      "path": "docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json",
+      "sha256": "7827f806e6c8ba4afcc27e37cbdfc00201452f96e0b6e6672ba846eb915a19c3"
+    },
+    {
+      "path": "docs/knowledge/releases/supporting-stars-v1/review-ledger.json",
+      "sha256": "e85ffe5bc26d1ba7ce1debdbf1f927016a30f71b6c732b2a4c955b2e3c7ba507"
+    },
+    {
+      "path": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
+      "sha256": "6184a40ef71997fdb294ec1ee1e820f8f5677dec136f1de29edaa7842444ac0a"
+    },
+    {
+      "path": "docs/knowledge/research/contextual-stars-v2/inputs/editorial-vi.json",
+      "sha256": "66f9ac7016fcc0abd0755927e7010133c6e436aac514f2153b6cbe0821b1cec9"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "sha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-10/qa-phu-excerpt.txt",
+      "sha256": "ab1809a869bc0f5b4e477a67a4e282add27a9f78cf2507e10df8d1acd2a47cbe"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt",
+      "sha256": "a527e1ee5669a11444a2ea11b3cf9f4e1913de3a8b961ab98d422195e6d03867"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "sha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6"
+    },
+    {
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+      "sha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875"
+    },
+    {
+      "path": "docs/knowledge/research/star-library-v2/STAR_LIBRARY.json",
+      "sha256": "b575e657282bfdd99f32a18d23db887c2133695cb6bf1f8fa27205cdda6bec1a"
+    },
+    {
+      "path": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+      "sha256": "35400b8339b7b19e7a25b7888e318aed3bd6a15b788b7c8d44b32e245406f959"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md",
+      "sha256": "284d26fc958100e3b52d17e3ece3a54aa2fc466e71811d28f62a7235780106c3"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+      "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/migration-register.json",
+      "sha256": "33c8f16a3f07a34115d9881db6d4845909262018ec59890b80e24dd754a19ca8"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/migration-rulings.json",
+      "sha256": "cd38078a69833d9129224bebc0dbd42ef080474812ed3eebfc6e3e507dffbb9d"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/node-origins.json",
+      "sha256": "cddcc2737a3f94d54463f73199a7289f56bbcf3628c6df20fec165c9b31c230f"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/ref001-decisiveness.json",
+      "sha256": "cd1357d1a7e73f29a34f1876b85a10dd7c5da4bb5c8b5c79d6a47607d5623804"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relation-rulings.json",
+      "sha256": "82abe6a3b96d958d92dbe984ee02e179034450dbfc9d61d1aa87c47b822624dd"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+      "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/rule-classes.json",
+      "sha256": "c7e3283a6b0937b5b2b60393b93ac4321341ac900c6f38c22766997c05c7d29c"
+    },
+    {
+      "path": "docs/knowledge/research/v3-f01-independent-placement-audit/ENGINEERING_HANDOFF.md",
+      "sha256": "1041b5b0d164e6b5b92dff720904fd5999bfef876bb52524fe8c5ec6bcabb7ba"
+    },
+    {
+      "path": "docs/knowledge/research/v3-f01-independent-placement-audit/audit.json",
+      "sha256": "8d17c1a4fffe5738cc1ce23bcb73566cc60082446b5a983794f574061a61f5e7"
+    },
+    {
+      "path": "docs/knowledge/research/v3-f01-independent-placement-audit/fixtures.authored.json",
+      "sha256": "aca04d170ad82a8dff64767c4df4ff4dfb40910306eb127e38b8f5371e16e1aa"
+    },
+    {
+      "path": "docs/knowledge/research/v3-f01-independent-placement-audit/rules.authored.json",
+      "sha256": "05b621c8acb899c225ff6cfec5ecfca74c8f779dd90662e43733247fe33a3ae7"
+    },
+    {
+      "path": "docs/knowledge/research/v3-f01-independent-placement-audit/sources.authored.json",
+      "sha256": "cd1a2d7474f2c5d679ffa914ae8f7c3fd31a5b3f993a42de4485e68c75c2bba6"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-domain-unblocking/CONTRACT_PROPOSALS.md",
+      "sha256": "e989b1b1ae53620784bc1dabb437d3ca33f7a156cfb791f00cd6c80120f64553"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-domain-unblocking/SOURCE_RULINGS.md",
+      "sha256": "43f7019dcd0293e9a9a429ff7a3e19e6b8ca7a389830695a7abdd612908527bf"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-domain-unblocking/rulings.authored.json",
+      "sha256": "9ac6503a02ded58ff264679519433bfb6db89b90db559682a3b0239f17b08ce9"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-domain-unblocking/unblocking.json",
+      "sha256": "d935abe2df5bb43243d8411455d070aafdf4c5066ad244c7ab73be70d4833027"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+      "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/ref001-verification.json",
+      "sha256": "fd1133747756a0facc875bd97290b58a8574fe36aa9ec23b1e3f46a349228d99"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "sha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/tools/verify-lib.mjs",
+      "sha256": "9ed53a9b6567f1773463796d00317909ca2c0daafb4ce90268d144a5d035c42a"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+      "sha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+      "sha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-ref001-interactions/research-index.json",
+      "sha256": "2fbabc570357359e599b0852006d432e283d04bc5d4912fc46144a05366e6cd6"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/ENGINEERING_HANDOFF.md",
+      "sha256": "db00dec1f5428bc11a6f6046bf97cee2a38c5fd326bee640811772827422e31f"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+      "sha256": "5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/research.authored.json",
+      "sha256": "22c6ead42266095bbed02d5008d04accfb702a7edfa45898a66bb3adef89661c"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/verification.json",
+      "sha256": "025ed97120582ca99d830fab59ce0d139312ec47967e953d2988cf1e0bc13b83"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/ENGINEERING_HANDOFF.md",
+      "sha256": "a772ddd6c1afd3f1bdabebf8f7b654d246b26a7fb1cbc242723ce3a1d81ea027"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/compact.mjs",
+      "sha256": "96cf18f8ab8d4df1786f86a20accdc088b71111ec43c176dfe6ac8f7e205a4b8"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/counterexamples.authored.json",
+      "sha256": "53f7073cc1a8af9eb5d301d3075c3ce06a3a0ab936a9608e8b03ae104b2adfca"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+      "sha256": "70e3c606c3e6807d17653b228129c7f8830eb646a2af25b7dfa2e5997801cfa7"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+      "sha256": "5da4d9bce9fbdb674db267d50e80d63a21639f376688d524afc49a4e3d653731"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palaces.authored.json",
+      "sha256": "22b84b84d1338462d989fe97ddc3650ec9abc114f4df32cab26d05fd0d8a4946"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/reconciliation.authored.json",
+      "sha256": "e4e0f044fe117b55d90006119cad418c45bc6ee67425c823b29d048da96991f1"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/ENGINEERING_HANDOFF.md",
+      "sha256": "c3f0388457dddc230a10d7ae776126aba80941da7011310582026f58e8521c4e"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/chart-synthesis.json",
+      "sha256": "ca546f241cb9bf5843590a46c803538000655c103d0f69535c6431dd606804dd"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "sha256": "01e87cf81062066ff2c029088686c91e280f4f33a49aa343d4e3454bf4d05be1"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p6-editorial-presentation/ENGINEERING_HANDOFF.md",
+      "sha256": "940e964c636d01a0f334cdca4f02b0af0de35e3c15226c70b8215aa61cb232ac"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p6-editorial-presentation/RELEASE_READINESS_MATRIX.md",
+      "sha256": "34593655542327277450b383dda4322fe48d2a87b482c4d08eb790241562e88f"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p6-editorial-presentation/capture-release.mjs",
+      "sha256": "6802f05492b50b51273c33fe4b9034db34bc0c88415eeb193ad58ab6d811dcfe"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p6-editorial-presentation/editorial.json",
+      "sha256": "a0bf3be785138c67505750049545277a1ca804295fd4418771ae90505c9764ec"
+    },
+    {
+      "path": "docs/knowledge/schools.json",
+      "sha256": "b1cbabc3a87195073ed6ae3c5b4d1116f68d92824d32148c92336c8d3dc483ce"
+    },
+    {
+      "path": "docs/knowledge/sources.json",
+      "sha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671"
+    },
+    {
+      "path": "docs/planning/TUVI_INTERPRETATION_ROADMAP_V3.md",
+      "sha256": "dc7d0a5fc8242f1e13b9e83ba78839385db771a8257f5789ad18ec45bf1dbcd8"
+    },
+    {
+      "path": "docs/tuvi/CONTEXTUAL_PUBLICATION_V1.md",
+      "sha256": "b2d42879ca4b72db5face212b2bf0d98344f1dc456ee32a9e048ec8079f2a4bf"
+    },
+    {
+      "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+      "sha256": "c8540e79e0c6cdb46bad742505e974bf50bcadcb43b54de2960215daf1c2d3c1"
+    },
+    {
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624"
+    },
+    {
+      "path": "docs/tuvi/RELEASE_GOVERNANCE_V2.md",
+      "sha256": "1f4d8818bee55cddacbf142e0df30c6268cfc1b9adc9aeeff7c12f5ca5974374"
+    },
+    {
+      "path": "frontend/src/components/ChartInspector.jsx",
+      "sha256": "18549782788c092b5ccfe2ab5b8a842d9db7edd44501d5cbc09f82f35b787edc"
+    },
+    {
+      "path": "frontend/src/components/StarQuickView.jsx",
+      "sha256": "dc6953988d07186b7c204acd243f0fb8dba918a3f210e473925701251761fe0c"
+    },
+    {
+      "path": "frontend/src/preview/InternalV3PalaceInspector.jsx",
+      "sha256": "214884770cab43b20d67615fa300b49176733ced07838ca0e8f40827809d3cb5"
+    },
+    {
+      "path": "frontend/src/preview/V3InterpretationPanel.jsx",
+      "sha256": "f6888d09e4efc25e79246dd8a312762a114da97d4b92d556a3c212669bb2fe20"
+    },
+    {
+      "path": "frontend/src/tuvi/contextualInterpretations.js",
+      "sha256": "3240e4054cc90ba25ad226b8be84c73f0a8c9eb75c1854b9cf97b340027b82bc"
+    },
+    {
+      "path": "frontend/src/tuvi/v3PalacePreview.js",
+      "sha256": "e6da5ad9ab1bd892530cdd59331500504307f7bc1cc8c12737d8373c0c52e9fd"
+    },
+    {
+      "path": "frontend/src/tuvi/v3Preview.js",
+      "sha256": "056e0d022ce0b22aee4c8f1f98cff277c58991f1690b40c4bf427d6c79e3b8fa"
+    },
+    {
+      "path": "scripts/release/prepare-ai-review.mjs",
+      "sha256": "f38a1ec87afd30a18fdb5edaab711806745f82d55a3050d13a98d7900442945a"
+    }
+  ]
+}
