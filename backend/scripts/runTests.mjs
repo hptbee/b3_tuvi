@@ -7,6 +7,8 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
     'test/interpretationV3P2Encoding.test.mjs',
+    'test/interpretationV3P2Preparation.test.mjs',
+    'test/interpretationV3P2Execution.test.mjs',
     'test/interpretationV3Peers.test.mjs',
     'test/interpretationV3Applicability.test.mjs',
     'test/interpretationV3Alternatives.test.mjs',
@@ -176,12 +178,15 @@ export const unitTests = [
 // from sibling files cannot turn a performance assertion into a flaky failure. (First CI run: semanticHardening's
 // "2000 lookups ... budget 6000 ms" failed on a loaded 4 vCPU Windows runner.) test/runTestsPool.test.mjs scans for new ones.
 export const serialTests = [
+    // Worker bootstrap and response deadlines are real transport limits; avoid sibling CPU contention.
+    'test/interpretationV3LocalPreview.test.mjs',
     'test/semanticHardening.test.mjs',
     'test/backendHardening.test.mjs',
     'test/perfSmoke.test.mjs',
 ];
 
 export const integrationTests = [
+    'test/interpretationV3LocalPreview.test.mjs',
     'test/referenceChart001.integration.test.mjs',
     'test/semanticShadowIsolation.integration.test.mjs',
     'test/contextualRoutes.integration.test.mjs',

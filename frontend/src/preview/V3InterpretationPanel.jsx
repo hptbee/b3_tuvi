@@ -75,7 +75,7 @@ export default function V3InterpretationPanel({ enabled = false, selection, star
     <Group title="Diễn giải áp dụng" units={applicable} />
     <Group title="Diễn giải còn tranh luận" units={units.filter(unit => unit.status === 'CONTESTED')} note="Các cách đọc nguồn còn tranh luận; không chọn một bên thắng." />
     <Group title="Diễn giải chưa xác định" units={units.filter(unit => unit.status === 'UNRESOLVED')} note="Chưa thể kết luận áp dụng; đây không phải dự đoán." />
-    <Group title="Diễn giải không thể đánh giá" units={units.filter(unit => unit.status === 'NOT_EVALUABLE')} note="Thiếu dữ liệu lá số bắt buộc; chưa thể thực hiện đánh giá." />
+    <Group title="Diễn giải không thể đánh giá" units={units.filter(unit => unit.status === 'NOT_EVALUABLE')} note="Thiếu dữ liệu hoặc mã hóa bắt buộc; xem lý do để biết giới hạn đánh giá." />
     {excluded.length > 0 && <details><summary>Giải thích kỹ thuật: không áp dụng / bị loại trừ</summary><Group title="Không áp dụng hoặc bị loại trừ" units={excluded} /></details>}
   </section>;
 }

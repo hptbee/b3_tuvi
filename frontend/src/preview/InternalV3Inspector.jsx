@@ -1,9 +1,10 @@
-/* global __V3_LOCAL_PREVIEW__ */
+/* global __V3_LOCAL_PREVIEW__, __V3_REAL_TRANSPORT__ */
 import { CONTEXT_STAR_NAMES } from '../tuvi/publicStarIdentities';
 import { functionPalaceId } from '../tuvi/contextualInterpretations';
 import { committedRevision } from './committedRevision';
 import useV3PreviewResource from './useV3PreviewResource';
 import V3InterpretationPanel from './V3InterpretationPanel';
+import realLocalProvider from './localProvider';
 
 // Only loaded by the special loopback-only Vite workflow. No file ships by default.
 // Developers may supply an authorized provider in this ignored local file.
@@ -11,7 +12,7 @@ const localProviders = import.meta.glob('/.v3-preview/provider.js', { eager: tru
 const localProvider = localProviders['/.v3-preview/provider.js'];
 const MAIN_IDS = new Set(Object.keys(CONTEXT_STAR_NAMES).slice(0, 14));
 function SelectedPreview({ star, palace, context, selection }) {
-  const resource = useV3PreviewResource(selection, { chart: context.chartData, input: context.userInfo }, context.provider ?? localProvider);
+  const resource = useV3PreviewResource(selection, { chart: context.chartData, input: context.userInfo }, context.provider ?? localProvider ?? (__V3_REAL_TRANSPORT__ ? realLocalProvider : undefined));
   return <V3InterpretationPanel enabled selection={selection} star={star} palace={palace} resource={resource} />;
 }
 export default function InternalV3Inspector({ star, palace, context }) {

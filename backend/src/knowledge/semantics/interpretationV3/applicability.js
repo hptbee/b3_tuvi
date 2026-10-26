@@ -9,6 +9,8 @@ import { hourBranchIndex } from '../../../engine/hourBranch.js';
 import { DEFAULT_SCHOOL } from '../../../engine/schoolProfile.js';
 import { conventionAlternatives } from './alternatives.js';
 import { resolveRuleE } from './peers.js';
+import { preparedP2Data } from './p2Preparation.js';
+import { transformedDependency } from './p2ExecutionPlan.js';
 
 const units = new WeakMap(), charts = new WeakMap();
 // Keys are immutable prepared AST nodes, never charts or birth inputs. Collection follows the unit handle.
@@ -60,7 +62,7 @@ export function classifyApplicability(condition, exclusion, requiredInputMissing
 }
 
 /** Bounded V3 logic over the SAME existing structural and school-aware leaf evaluators. */
-function runTree(tree, side, chart, { overrides = new Map(), constants = false } = {}) {
+function runTree(tree, side, chart, { overrides = new Map(), constants = false, schoolGuard = false, unitId = null } = {}) {
     if (tree === null) return { status: N, trace: [], invalid: false };
     let count = 0, invalid = false; const trace = [];
     const discloseUnresolved = (row, operand) => {
@@ -89,6 +91,13 @@ function runTree(tree, side, chart, { overrides = new Map(), constants = false }
             status = U;
             discloseUnresolved(row, node.operand && typeof node.operand === 'object' ? node.operand
                 : { operand: node.operand ?? 'unresolved', reasonCode: 'PREDICATE_UNSUPPORTED', blocker: 'PREDICATE_UNSUPPORTED', additionalReasons: [] });
+        }
+        else if (schoolGuard && transformedDependency(node, {})) {
+            status = U;
+            const dependency = transformedDependency(node, { unitId, side, path, alternativeOrdinal: node.originRef?.alternativeOrdinal ?? null });
+            row.dependency = dependency; row.operandIdentity = dependency.originalOperand;
+            discloseUnresolved(row, { operand: node.op, reasonCode: 'TU_HOA_BINDING_UNRESOLVED',
+                blocker: 'TU_HOA_BINDING_UNRESOLVED', additionalReasons: [] });
         }
         else {
             let expression = expressions.get(node);
@@ -124,6 +133,13 @@ export function evaluateV3Condition(tree, chartHandle) {
     const chart = charts.get(chartHandle), snap = snapshot(tree);
     if (!chart || !snap.ok) return freeze({ status: U, trace: [], invalid: true });
     return freeze(runTree(snap.value, 'condition', chart));
+}
+
+/** Internal diagnostic primitive for C001 synthetic structural experiments; never an execution grant. */
+export function evaluateUnboundV3Condition(tree, chartHandle, side = 'condition') {
+    const chart = charts.get(chartHandle), snap = snapshot(tree);
+    if (!chart || !snap.ok || !['condition', 'exclusion'].includes(side)) return freeze({ status: U, trace: [], invalid: true });
+    return freeze(runTree(snap.value, side, chart, { schoolGuard: true, unitId: 'SYNTHETIC_DIAGNOSTIC' }));
 }
 
 /** Only reviewed /2 units enter execution; callers cannot mark a raw object 'validated'. */
@@ -180,9 +196,9 @@ export function prepareV3Chart(input, ref) {
     return freeze({ valid: true, errors: [], handle });
 }
 
-function intrinsic(unit, chart, trees = unit, overrides = new Map(), constants = false) {
-    const condition = runTree(trees.condition, 'condition', chart, { overrides, constants });
-    const exclusion = runTree(trees.exclusion, 'exclusion', chart, { overrides, constants });
+function intrinsic(unit, chart, trees = unit, overrides = new Map(), constants = false, schoolGuard = false) {
+    const condition = runTree(trees.condition, 'condition', chart, { overrides, constants, schoolGuard, unitId: unit.unitId });
+    const exclusion = runTree(trees.exclusion, 'exclusion', chart, { overrides, constants, schoolGuard, unitId: unit.unitId });
     const target = unit.anchors.palace.functionPalaceId, starId = unit.anchors.stars.find(s => s.role === 'host').starId;
     const cacheKey = `anchor:${target}:${starId}`;
     let anchor = chart.leafCache.get(cacheKey);
@@ -204,17 +220,19 @@ function supports(tree, side, trace, path = '$', out = []) {
 }
 
 export function evaluateV3Applicability(unitHandle, chartHandle) {
-    const data = units.get(unitHandle), chart = charts.get(chartHandle);
+    const data = units.get(unitHandle) ?? preparedP2Data(unitHandle), chart = charts.get(chartHandle);
     const base = { unitId: data?.unit.unitId ?? null, result: 'NOT_EVALUABLE', determiningNodes: [], unresolved: [], maskedUnresolved: [], conventions: [], nonDecisiveConventions: [], peers: [],
         chartRef: chart?.chartRef ?? null, alternativeChecks: [], uncomputableAlternatives: [], errors: [] };
     if (!data || !chart) return freeze({ ...base, errors: [fault('/', 'UNPREPARED_INPUT')] });
     const { unit } = data;
-    if (unit.provenance.migration.disposition === 'BLOCKED_SOURCE_OR_DOMAIN' || unit.provenance.migration.blockers.length) return freeze({ ...base, errors: unit.provenance.migration.blockers.map(code => fault('/provenance/migration/blockers', code)) });
-    const current = intrinsic(unit, chart); base.result = current.result;
+    const blockers = data.executionBlockers ?? unit.provenance.migration.blockers;
+    if (blockers.length || unit.provenance.migration?.disposition === 'BLOCKED_SOURCE_OR_DOMAIN') return freeze({ ...base, errors: blockers.map(code => fault('/provenance/migration/blockers', code)) });
+    const execute = (trees = unit, overrides = new Map(), constants = false) => intrinsic(unit, chart, trees, overrides, constants, data.schoolGuard === true);
+    const current = execute(); base.result = current.result;
     if (chart.missing) return freeze({ ...base, errors: [fault('/chart/input', 'REQUIRED_INPUT_MISSING')] });
     const trace = [...current.condition.trace, ...current.exclusion.trace];
     for (const row of trace.filter(r => r.status === U && !['and', 'or', 'not'].includes(r.op))) {
-        const outcomes = [M, N].map(status => intrinsic(unit, chart, unit, new Map([[key(row.side, row.path), status]])).result);
+        const outcomes = [M, N].map(status => execute(unit, new Map([[key(row.side, row.path), status]])).result);
         (outcomes.some(r => r !== current.result) ? base.unresolved : base.maskedUnresolved).push(row);
     }
     const sides = current.result === 'DOES_NOT_APPLY' ? ['condition'] : current.result === 'EXCLUDED' ? ['exclusion'] : ['condition', 'exclusion'];
@@ -222,12 +240,15 @@ export function evaluateV3Applicability(unitHandle, chartHandle) {
     const decisive = new Set(), nonDecisive = new Set(), unknown = new Set();
     for (const experiment of data.plan) {
                 const { id, generated } = experiment;
-                const check = { convention: id, alternative: experiment.alternative, side: experiment.side, path: experiment.path, alternativeMissing: experiment.alternativeMissing };
-                const outcomes = generated.variants.map(trees => intrinsic(unit, chart, trees, new Map(), true).result);
+                const check = { convention: id, alternative: experiment.alternative, side: experiment.side, path: experiment.path, alternativeMissing: experiment.alternativeMissing,
+                    ...(data.schoolGuard ? { scopes: experiment.scopes, alternativeOrdinal: experiment.alternativeOrdinal } : {}) };
+                const executions = generated.variants.map(trees => execute(trees, new Map(), true));
+                const outcomes = executions.map(r => r.result);
                 const computable = generated.status === 'ADMISSIBLE' && !outcomes.includes('NOT_EVALUABLE');
                 const changed = computable && outcomes.some(result => result !== current.result);
                 base.alternativeChecks.push({ ...check, status: computable ? generated.status : generated.status === 'ADMISSIBLE' ? 'UNCOMPUTABLE' : generated.status,
-                    results: outcomes, decisive: changed, reason: generated.reason });
+                    results: outcomes, decisive: changed, reason: generated.reason,
+                    ...(data.schoolGuard ? { dependencyTraces: executions.flatMap(r => [...r.condition.trace, ...r.exclusion.trace].filter(row => row.dependency)) } : {}) });
                 if (generated.status === 'UNCOMPUTABLE' || generated.status === 'ADMISSIBLE' && !computable) {
                     unknown.add(id); base.uncomputableAlternatives.push({ ...check, reasonCode: generated.reason ?? 'ALTERNATIVE_RESOURCE_LIMIT' });
                 } else if (experiment.origin === 'PROJECT_CONVENTION') { if (changed) decisive.add(id); else nonDecisive.add(id); }
@@ -258,7 +279,7 @@ export function evaluateV3Batch(handles, chartHandle) {
     }
     const rows = [], byId = new Map();
     for (const handle of batchHandles) {
-        const data = units.get(handle);
+        const data = units.get(handle) ?? preparedP2Data(handle);
         if (!data) return fail('UNPREPARED_UNIT');
         if (byId.has(data.unit.unitId)) return fail('DUPLICATE_UNIT');
         const row = { data, intrinsic: evaluateV3Applicability(handle, chartHandle) };
