@@ -13,7 +13,7 @@ for (const file of ['common.v2', 'interpretation-unit.v3']) ajv.addSchema(JSON.p
 const schema = ajv.getSchema('urn:b3:interpretation-v3:interpretation-unit:3');
 const packetRef = 'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json';
 const freeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
-const snap = x => {
+export const snapshotP2Data = x => {
     const s = snapshotData(x, { nodes: 65536, depth: 48, keys: 1024, string: 1 << 20 });
     if (!s.ok) throw Error('INVALID_DATA');
     // Bound aggregate text before canonical digest serialization or Ajv; repeated strings count at every occurrence.
@@ -26,6 +26,7 @@ const snap = x => {
     visit(s.value);
     return s.value;
 };
+const snap = snapshotP2Data;
 const hash = text => createHash('sha256').update(text).digest('hex');
 const fail = code => { throw Error(code); };
 function checkedContext(input) {

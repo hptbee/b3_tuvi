@@ -1,0 +1,3038 @@
+{
+  "schema": "b3.p2-execution-acceptance/1",
+  "publication": "INTERNAL_ONLY_WITHHELD",
+  "rows": [
+    {
+      "unitId": "P2:pha_quan:phu_the:1",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [
+        "SCOPE-1"
+      ],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": [
+          "SCOPE-1"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:pha_quan:phu_the:2",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:pha_quan:phu_the:3",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:1",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:2",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:3",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:4",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:1a",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "EXCLUDED",
+      "conventions": [
+        "EX-1"
+      ],
+      "researchExpected": {
+        "result": "EXCLUDED",
+        "decisive": [
+          "EX-1"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:1b",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:3",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:4",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:5",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:6",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:2",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES_UNDER_CONVENTION",
+      "conventions": [
+        "EX-1"
+      ],
+      "researchExpected": {
+        "result": "APPLIES_UNDER_CONVENTION",
+        "decisive": [
+          "EX-1"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thien_luong:no_boc:2",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:1",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [
+        "SCOPE-1"
+      ],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": [
+          "SCOPE-1"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:4",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:2",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES",
+      "conventions": [],
+      "researchExpected": {
+        "result": "APPLIES",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:3",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [
+        "B3-ADJ-v1-016"
+      ],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": [
+          "B3-ADJ-v1-016"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:1",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [
+        "SCOPE-1"
+      ],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": [
+          "SCOPE-1"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:2",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES_UNDER_CONVENTION",
+      "conventions": [
+        "B3-ADJ-v1-016"
+      ],
+      "researchExpected": {
+        "result": "APPLIES_UNDER_CONVENTION",
+        "decisive": [
+          "B3-ADJ-v1-016"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:4",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:5",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:3",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [
+        "B3-ADJ-v1-016"
+      ],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": [
+          "B3-ADJ-v1-016"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thai_duong:tat_ach:1",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "APPLIES",
+      "conventions": [],
+      "researchExpected": {
+        "result": "APPLIES",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thai_duong:tat_ach:3",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "C001_TRANSFORMED_OPERAND_GUARD",
+      "errors": [],
+      "dependencyPaths": [
+        {
+          "side": "condition",
+          "path": "$.items[2].items[0]",
+          "blocker": "TU_HOA_BINDING_UNRESOLVED"
+        }
+      ]
+    },
+    {
+      "unitId": "P2:thai_duong:tat_ach:2",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:1",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:3",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:4a",
+      "disposition": "BLOCKED_SOURCE",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_SOURCE",
+      "errors": [
+        {
+          "path": "/",
+          "code": "RB607_RESEARCH_BLOCKED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:4b",
+      "disposition": "BLOCKED_SOURCE",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_SOURCE",
+      "errors": [
+        {
+          "path": "/",
+          "code": "RB607_RESEARCH_BLOCKED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:5",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:6",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:1",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:2",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [
+        "B3-ADJ-v1-016"
+      ],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": [
+          "B3-ADJ-v1-016"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:3",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:4",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:5",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:tham_lang:phuc_duc:1",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [
+        "SCOPE-1"
+      ],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": [
+          "SCOPE-1"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:tham_lang:phuc_duc:2",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES",
+      "conventions": [],
+      "researchExpected": {
+        "result": "APPLIES",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:tham_lang:phuc_duc:3",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:1",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:3",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:4",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:5",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:2",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [
+        "EX-1"
+      ],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": [
+          "EX-1"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:van_xuong:tat_ach:1",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:van_xuong:tat_ach:2",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES",
+      "conventions": [],
+      "researchExpected": {
+        "result": "APPLIES",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:van_xuong:tat_ach:3",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "EXCLUDED",
+      "conventions": [
+        "EX-1"
+      ],
+      "researchExpected": {
+        "result": "EXCLUDED",
+        "decisive": [
+          "EX-1"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:linh_tinh:tat_ach:1",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:kinh_duong:quan_loc:1",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:kinh_duong:quan_loc:2",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:kinh_duong:quan_loc:3",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:loc_ton:dien_trach:1",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES",
+      "conventions": [],
+      "researchExpected": {
+        "result": "APPLIES",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:loc_ton:dien_trach:3",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:loc_ton:dien_trach:2",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:1",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:2",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:3",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:4",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:van_khuc:phu_mau:1",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:van_khuc:phu_mau:2",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [
+        "B3-ADJ-v1-016"
+      ],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": [
+          "B3-ADJ-v1-016"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2S:ta_phu:tai_bach:1",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "EXCLUDED",
+      "conventions": [
+        "DSP-12",
+        "EX-1"
+      ],
+      "researchExpected": {
+        "result": "EXCLUDED",
+        "decisive": [
+          "DSP-12",
+          "EX-1"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": [
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[6]",
+          "blocker": "TU_HOA_BINDING_UNRESOLVED"
+        }
+      ]
+    },
+    {
+      "unitId": "P2S:ta_phu:tai_bach:3",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "EXCLUDED",
+      "conventions": [
+        "DSP-12",
+        "EX-1"
+      ],
+      "researchExpected": {
+        "result": "EXCLUDED",
+        "decisive": [
+          "DSP-12",
+          "EX-1"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": [
+        {
+          "side": "exclusion",
+          "path": "$.items[0].items[6]",
+          "blocker": "TU_HOA_BINDING_UNRESOLVED"
+        }
+      ]
+    },
+    {
+      "unitId": "P2S:ta_phu:tai_bach:2",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "APPLIES_UNDER_CONVENTION",
+      "conventions": [
+        "DSP-12"
+      ],
+      "researchExpected": {
+        "result": "APPLIES_UNDER_CONVENTION",
+        "decisive": [
+          "DSP-12"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": [
+        {
+          "side": "condition",
+          "path": "$.items[1].items[0].items[6]",
+          "blocker": "TU_HOA_BINDING_UNRESOLVED"
+        }
+      ]
+    },
+    {
+      "unitId": "P2S:thien_viet:tai_bach:1",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES",
+      "conventions": [],
+      "researchExpected": {
+        "result": "APPLIES",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:tu_tuc:section:malefics",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_DOMAIN",
+      "errors": [
+        {
+          "path": "/",
+          "code": "SECTION_ANCHOR_NOT_DEFINED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:tu_tuc:section:dipper",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_DOMAIN",
+      "errors": [
+        {
+          "path": "/",
+          "code": "SECTION_ANCHOR_NOT_DEFINED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:tu_tuc:section:no_descendants",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_DOMAIN",
+      "errors": [
+        {
+          "path": "/",
+          "code": "SECTION_ANCHOR_NOT_DEFINED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:phu_mau:section:sun_moon",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_DOMAIN",
+      "errors": [
+        {
+          "path": "/",
+          "code": "SECTION_ANCHOR_NOT_DEFINED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:tu_tuc:section:borrow",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_DOMAIN",
+      "errors": [
+        {
+          "path": "/",
+          "code": "SECTION_ANCHOR_NOT_DEFINED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:tu_tuc:section:good_stars",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_DOMAIN",
+      "errors": [
+        {
+          "path": "/",
+          "code": "SECTION_ANCHOR_NOT_DEFINED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:tu_tuc:section:bad_stars",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_DOMAIN",
+      "errors": [
+        {
+          "path": "/",
+          "code": "SECTION_ANCHOR_NOT_DEFINED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:tu_tuc:section:sun_first_son",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_DOMAIN",
+      "errors": [
+        {
+          "path": "/",
+          "code": "SECTION_ANCHOR_NOT_DEFINED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:tu_tuc:section:moon_first_daughter",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_DOMAIN",
+      "errors": [
+        {
+          "path": "/",
+          "code": "SECTION_ANCHOR_NOT_DEFINED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:tu_tuc:section:day_night_birth",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_DOMAIN",
+      "errors": [
+        {
+          "path": "/",
+          "code": "SECTION_ANCHOR_NOT_DEFINED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:phu_mau:section:both_fallen",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_DOMAIN",
+      "errors": [
+        {
+          "path": "/",
+          "code": "SECTION_ANCHOR_NOT_DEFINED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:phu_mau:section:night_moon",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_DOMAIN",
+      "errors": [
+        {
+          "path": "/",
+          "code": "SECTION_ANCHOR_NOT_DEFINED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "P2:phu_mau:section:day_sun",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "BLOCKED_DOMAIN",
+      "errors": [
+        {
+          "path": "/",
+          "code": "SECTION_ANCHOR_NOT_DEFINED"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "interp-quanshu-no-boc-thien-luong-host",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES_UNDER_CONVENTION",
+      "conventions": [
+        "SCOPE-1"
+      ],
+      "researchExpected": {
+        "result": "APPLIES_UNDER_CONVENTION",
+        "decisive": [
+          "SCOPE-1"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-01",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [
+        "SCOPE-1"
+      ],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": [
+          "SCOPE-1"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-02",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-03",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "MIGRATION_BLOCKER_PRESERVED",
+      "errors": [
+        {
+          "path": "/provenance/migration/blockers",
+          "code": "SPEC_ONLY_NOT_EVALUABLE"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-04",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-05",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "CONTESTED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "CONTESTED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-06",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "CONTESTED",
+      "conventions": [],
+      "researchExpected": {
+        "result": "CONTESTED",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-07",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "MIGRATION_BLOCKER_PRESERVED",
+      "errors": [
+        {
+          "path": "/provenance/migration/blockers",
+          "code": "SPEC_ONLY_NOT_EVALUABLE"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-08",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-09",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": [
+          "B3-ADJ-v1-016"
+        ]
+      },
+      "parity": false,
+      "difference": "MIGRATION_BLOCKER_PRESERVED",
+      "errors": [
+        {
+          "path": "/provenance/migration/blockers",
+          "code": "SPEC_ONLY_NOT_EVALUABLE"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-01",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-02",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-03",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-04",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-05",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-06",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-07",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-08",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-09",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "MIGRATION_BLOCKER_PRESERVED",
+      "errors": [
+        {
+          "path": "/provenance/migration/blockers",
+          "code": "SPEC_ONLY_NOT_EVALUABLE"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-10",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-11",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-12",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "APPLIES_UNDER_CONVENTION",
+      "conventions": [
+        "DSP-59"
+      ],
+      "researchExpected": {
+        "result": "APPLIES_UNDER_CONVENTION",
+        "decisive": [
+          "DSP-59"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-13",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-14",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "UNRESOLVED",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "MIGRATION_BLOCKER_PRESERVED",
+      "errors": [
+        {
+          "path": "/provenance/migration/blockers",
+          "code": "SPEC_ONLY_NOT_EVALUABLE"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-15",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "MIGRATION_BLOCKER_PRESERVED",
+      "errors": [
+        {
+          "path": "/provenance/migration/blockers",
+          "code": "SPEC_ONLY_NOT_EVALUABLE"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-16",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "MIGRATION_BLOCKER_PRESERVED",
+      "errors": [
+        {
+          "path": "/provenance/migration/blockers",
+          "code": "SPEC_ONLY_NOT_EVALUABLE"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-01",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "APPLIES_UNDER_CONVENTION",
+      "conventions": [
+        "DSP-59",
+        "DSP-64"
+      ],
+      "researchExpected": {
+        "result": "APPLIES_UNDER_CONVENTION",
+        "decisive": [
+          "DSP-59",
+          "DSP-64"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-02",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-03",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-04",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-01",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [
+        "SCOPE-1"
+      ],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": [
+          "SCOPE-1"
+        ]
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-02",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "MIGRATION_BLOCKER_PRESERVED",
+      "errors": [
+        {
+          "path": "/provenance/migration/blockers",
+          "code": "SPEC_ONLY_NOT_EVALUABLE"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-03",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "MIGRATION_BLOCKER_PRESERVED",
+      "errors": [
+        {
+          "path": "/provenance/migration/blockers",
+          "code": "SPEC_ONLY_NOT_EVALUABLE"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-04",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "APPLIES",
+      "conventions": [],
+      "researchExpected": {
+        "result": "APPLIES",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-05",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-06",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-07",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "MIGRATION_BLOCKER_PRESERVED",
+      "errors": [
+        {
+          "path": "/provenance/migration/blockers",
+          "code": "SPEC_ONLY_NOT_EVALUABLE"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-08",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": false,
+      "difference": "MIGRATION_BLOCKER_PRESERVED",
+      "errors": [
+        {
+          "path": "/provenance/migration/blockers",
+          "code": "SPEC_ONLY_NOT_EVALUABLE"
+        }
+      ],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-09",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY",
+      "conventions": [],
+      "researchExpected": {
+        "result": "DOES_NOT_APPLY",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-10",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "APPLIES",
+      "conventions": [],
+      "researchExpected": {
+        "result": "APPLIES",
+        "decisive": []
+      },
+      "parity": true,
+      "difference": null,
+      "errors": [],
+      "dependencyPaths": []
+    }
+  ],
+  "dispositions": {
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 52,
+    "EXECUTABLE": 41,
+    "BLOCKED_SOURCE": 2,
+    "BLOCKED_DOMAIN": 13,
+    "BLOCKED_MIGRATION": 11
+  },
+  "statuses": {
+    "UNRESOLVED": 19,
+    "DOES_NOT_APPLY": 54,
+    "EXCLUDED": 4,
+    "APPLIES_UNDER_CONVENTION": 6,
+    "APPLIES": 8,
+    "NOT_EVALUABLE": 26,
+    "CONTESTED": 2
+  },
+  "parity": {
+    "true": 92,
+    "false": 27
+  },
+  "witnesses": {
+    "total": 78,
+    "byKind": {
+      "SYNTHETIC_MUTATION": 72,
+      "ENGINE_CAST": 6
+    },
+    "parity": {
+      "true": 71,
+      "false": 7
+    },
+    "rows": [
+      {
+        "unitId": "P2:pha_quan:phu_the:1",
+        "id": "solo",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:pha_quan:phu_the:1",
+        "id": "absent",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "DOES_NOT_APPLY",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:pha_quan:phu_the:2",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:pha_quan:phu_the:3",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:cu_mon:dien_trach:1",
+        "id": "tail",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "EXCLUDED",
+        "expectedDecisive": null,
+        "result": "EXCLUDED",
+        "conventions": [
+          "EX-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:cu_mon:dien_trach:2",
+        "id": "absent",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "DOES_NOT_APPLY",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:cu_mon:dien_trach:3",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:cu_mon:dien_trach:4",
+        "id": "host",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:cu_mon:dien_trach:4",
+        "id": "opposite",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": [
+          "B3-ADJ-v1-016"
+        ],
+        "result": "DOES_NOT_APPLY",
+        "conventions": [
+          "B3-ADJ-v1-016"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thien_tuong:quan_loc:1a",
+        "id": "no_malefic",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "UNRESOLVED",
+        "expectedDecisive": null,
+        "result": "UNRESOLVED",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thien_tuong:quan_loc:1b",
+        "id": "absent",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "DOES_NOT_APPLY",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thien_tuong:quan_loc:3",
+        "id": "pair_with_tail",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "EXCLUDED",
+        "expectedDecisive": null,
+        "result": "EXCLUDED",
+        "conventions": [
+          "EX-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thien_tuong:quan_loc:4",
+        "id": "one_support",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "EXCLUDED",
+        "expectedDecisive": null,
+        "result": "EXCLUDED",
+        "conventions": [
+          "EX-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thien_tuong:quan_loc:5",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thien_tuong:quan_loc:6",
+        "id": "pair_with_tail",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "EXCLUDED",
+        "expectedDecisive": null,
+        "result": "EXCLUDED",
+        "conventions": [
+          "EX-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thien_tuong:quan_loc:2",
+        "id": "no_malefic",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "DOES_NOT_APPLY",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thien_luong:no_boc:2",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:vu_khuc:thien_di:1",
+        "id": "solo",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:vu_khuc:thien_di:4",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES_UNDER_CONVENTION",
+        "expectedDecisive": [
+          "B3-ADJ-v1-016"
+        ],
+        "result": "APPLIES_UNDER_CONVENTION",
+        "conventions": [
+          "B3-ADJ-v1-016"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:vu_khuc:thien_di:2",
+        "id": "no_cohost",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "DOES_NOT_APPLY",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:vu_khuc:thien_di:2",
+        "id": "cast_with_pha_quan",
+        "kind": "ENGINE_CAST",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:vu_khuc:thien_di:3",
+        "id": "host",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:that_sat:thien_di:1",
+        "id": "solo",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:that_sat:thien_di:2",
+        "id": "tail",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "EXCLUDED",
+        "expectedDecisive": null,
+        "result": "EXCLUDED",
+        "conventions": [
+          "EX-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:that_sat:thien_di:4",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES_UNDER_CONVENTION",
+        "expectedDecisive": [
+          "B3-ADJ-v1-016"
+        ],
+        "result": "APPLIES_UNDER_CONVENTION",
+        "conventions": [
+          "B3-ADJ-v1-016"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:that_sat:thien_di:5",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES_UNDER_CONVENTION",
+        "expectedDecisive": [
+          "B3-ADJ-v1-016"
+        ],
+        "result": "APPLIES_UNDER_CONVENTION",
+        "conventions": [
+          "B3-ADJ-v1-016"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:that_sat:thien_di:3",
+        "id": "host",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thai_duong:tat_ach:1",
+        "id": "cohost",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "UNRESOLVED",
+        "expectedDecisive": null,
+        "result": "UNRESOLVED",
+        "conventions": [
+          "SCOPE-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thai_duong:tat_ach:1",
+        "id": "absent",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "DOES_NOT_APPLY",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thai_duong:tat_ach:1",
+        "id": "cast_cohost",
+        "kind": "ENGINE_CAST",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "UNRESOLVED",
+        "expectedDecisive": null,
+        "result": "UNRESOLVED",
+        "conventions": [
+          "SCOPE-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thai_duong:tat_ach:3",
+        "id": "pair_no_trigger",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "UNRESOLVED",
+        "conventions": [],
+        "parity": false,
+        "factProblems": [],
+        "difference": "C001_TRANSFORMED_OPERAND_GUARD"
+      },
+      {
+        "unitId": "P2:thai_duong:tat_ach:3",
+        "id": "trigger_no_pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "UNRESOLVED",
+        "expectedDecisive": null,
+        "result": "UNRESOLVED",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thai_duong:tat_ach:3",
+        "id": "pair_and_trigger",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thai_duong:tat_ach:3",
+        "id": "cast_hoa_ky",
+        "kind": "ENGINE_CAST",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "UNRESOLVED",
+        "expectedDecisive": [],
+        "result": "UNRESOLVED",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thai_duong:tat_ach:2",
+        "id": "absent",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "DOES_NOT_APPLY",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thien_co:tu_tuc:1",
+        "id": "tail",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "EXCLUDED",
+        "expectedDecisive": null,
+        "result": "EXCLUDED",
+        "conventions": [
+          "EX-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thien_co:tu_tuc:3",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thien_co:tu_tuc:4a",
+        "id": "pair_at_ngo",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "BLOCKED_SOURCE",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "NOT_EVALUABLE",
+        "conventions": [],
+        "parity": false,
+        "factProblems": [],
+        "difference": "BLOCKED_SOURCE"
+      },
+      {
+        "unitId": "P2:thien_co:tu_tuc:4b",
+        "id": "pair_at_ngo",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "BLOCKED_SOURCE",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "NOT_EVALUABLE",
+        "conventions": [],
+        "parity": false,
+        "factProblems": [],
+        "difference": "BLOCKED_SOURCE"
+      },
+      {
+        "unitId": "P2:thien_co:tu_tuc:5",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thien_co:tu_tuc:6",
+        "id": "host",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thai_am:phu_mau:1",
+        "id": "tail",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "EXCLUDED",
+        "expectedDecisive": null,
+        "result": "EXCLUDED",
+        "conventions": [
+          "EX-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thai_am:phu_mau:2",
+        "id": "host",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thai_am:phu_mau:3",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES_UNDER_CONVENTION",
+        "expectedDecisive": [
+          "B3-ADJ-v1-016"
+        ],
+        "result": "APPLIES_UNDER_CONVENTION",
+        "conventions": [
+          "B3-ADJ-v1-016"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thai_am:phu_mau:4",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES_UNDER_CONVENTION",
+        "expectedDecisive": [
+          "B3-ADJ-v1-016"
+        ],
+        "result": "APPLIES_UNDER_CONVENTION",
+        "conventions": [
+          "B3-ADJ-v1-016"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:thai_am:phu_mau:5",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES_UNDER_CONVENTION",
+        "expectedDecisive": [
+          "B3-ADJ-v1-016"
+        ],
+        "result": "APPLIES_UNDER_CONVENTION",
+        "conventions": [
+          "B3-ADJ-v1-016"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:tham_lang:phuc_duc:1",
+        "id": "solo",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:tham_lang:phuc_duc:1",
+        "id": "cast_solo",
+        "kind": "ENGINE_CAST",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:tham_lang:phuc_duc:2",
+        "id": "no_cohost",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "DOES_NOT_APPLY",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:tham_lang:phuc_duc:3",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:1",
+        "id": "solo",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES_UNDER_CONVENTION",
+        "expectedDecisive": [
+          "EX-1"
+        ],
+        "result": "APPLIES_UNDER_CONVENTION",
+        "conventions": [
+          "EX-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:1",
+        "id": "solo_no_malefic",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:1",
+        "id": "cast_solo",
+        "kind": "ENGINE_CAST",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:3",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES_UNDER_CONVENTION",
+        "expectedDecisive": [
+          "EX-1"
+        ],
+        "result": "APPLIES_UNDER_CONVENTION",
+        "conventions": [
+          "EX-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:4",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES_UNDER_CONVENTION",
+        "expectedDecisive": [
+          "EX-1"
+        ],
+        "result": "APPLIES_UNDER_CONVENTION",
+        "conventions": [
+          "EX-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:5",
+        "id": "pair",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:2",
+        "id": "no_malefic",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "DOES_NOT_APPLY",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:2",
+        "id": "pha_with_malefic",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2S:van_xuong:tat_ach:1",
+        "id": "alone",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2S:van_xuong:tat_ach:2",
+        "id": "no_malefic",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "DOES_NOT_APPLY",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2S:van_xuong:tat_ach:3",
+        "id": "no_malefic",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "UNRESOLVED",
+        "expectedDecisive": null,
+        "result": "UNRESOLVED",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2S:linh_tinh:tat_ach:1",
+        "id": "absent",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "DOES_NOT_APPLY",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2S:kinh_duong:quan_loc:1",
+        "id": "absent",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "DOES_NOT_APPLY",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2S:loc_ton:dien_trach:1",
+        "id": "tail",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "EXCLUDED",
+        "expectedDecisive": [
+          "EX-1"
+        ],
+        "result": "EXCLUDED",
+        "conventions": [
+          "EX-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2S:loc_ton:dien_trach:2",
+        "id": "host",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2S:da_la:phuc_duc:1",
+        "id": "alone",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2S:van_khuc:phu_mau:1",
+        "id": "alone",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "UNRESOLVED",
+        "expectedDecisive": null,
+        "result": "UNRESOLVED",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2S:van_khuc:phu_mau:2",
+        "id": "host",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2S:ta_phu:tai_bach:1",
+        "id": "no_malefic",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "UNRESOLVED",
+        "expectedDecisive": null,
+        "result": "UNRESOLVED",
+        "conventions": [
+          "DSP-12",
+          "EX-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2S:ta_phu:tai_bach:2",
+        "id": "no_malefic",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+        "expected": "UNRESOLVED",
+        "expectedDecisive": null,
+        "result": "UNRESOLVED",
+        "conventions": [
+          "DSP-12"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2S:thien_viet:tai_bach:1",
+        "id": "absent",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "DOES_NOT_APPLY",
+        "expectedDecisive": null,
+        "result": "DOES_NOT_APPLY",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "P2:tu_tuc:section:malefics",
+        "id": "opposite",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "BLOCKED_DOMAIN",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "NOT_EVALUABLE",
+        "conventions": [],
+        "parity": false,
+        "factProblems": [],
+        "difference": "BLOCKED_DOMAIN"
+      },
+      {
+        "unitId": "P2:tu_tuc:section:no_descendants",
+        "id": "host",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "BLOCKED_DOMAIN",
+        "expected": "UNRESOLVED",
+        "expectedDecisive": null,
+        "result": "NOT_EVALUABLE",
+        "conventions": [],
+        "parity": false,
+        "factProblems": [],
+        "difference": "BLOCKED_DOMAIN"
+      },
+      {
+        "unitId": "P2:tu_tuc:section:bad_stars",
+        "id": "host",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "BLOCKED_DOMAIN",
+        "expected": "UNRESOLVED",
+        "expectedDecisive": null,
+        "result": "NOT_EVALUABLE",
+        "conventions": [],
+        "parity": false,
+        "factProblems": [],
+        "difference": "BLOCKED_DOMAIN"
+      },
+      {
+        "unitId": "P2:tu_tuc:section:day_night_birth",
+        "id": "moon_in",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "BLOCKED_DOMAIN",
+        "expected": "UNRESOLVED",
+        "expectedDecisive": null,
+        "result": "NOT_EVALUABLE",
+        "conventions": [],
+        "parity": false,
+        "factProblems": [],
+        "difference": "BLOCKED_DOMAIN"
+      },
+      {
+        "unitId": "interp-quanshu-no-boc-thien-luong-host",
+        "id": "opposite_direction",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "EXCLUDED",
+        "expectedDecisive": null,
+        "result": "EXCLUDED",
+        "conventions": [
+          "SCOPE-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "interp-quanshu-no-boc-thien-luong-host",
+        "id": "solo",
+        "kind": "SYNTHETIC_MUTATION",
+        "disposition": "EXECUTABLE",
+        "expected": "APPLIES",
+        "expectedDecisive": null,
+        "result": "APPLIES",
+        "conventions": [],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      },
+      {
+        "unitId": "interp-quanshu-no-boc-thien-luong-host",
+        "id": "cast_co_luong",
+        "kind": "ENGINE_CAST",
+        "disposition": "EXECUTABLE",
+        "expected": "EXCLUDED",
+        "expectedDecisive": [
+          "SCOPE-1"
+        ],
+        "result": "EXCLUDED",
+        "conventions": [
+          "SCOPE-1"
+        ],
+        "parity": true,
+        "factProblems": [],
+        "difference": null
+      }
+    ]
+  }
+}

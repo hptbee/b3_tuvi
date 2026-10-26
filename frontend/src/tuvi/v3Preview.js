@@ -89,7 +89,8 @@ export function adaptV3Preview(response, selection) {
   if (units.size !== response.units.length) return invalid();
   for (const unit of units.values()) {
     if (unit.relatedUnitIds.some(ref => ref === unit.id || !units.has(ref))) return invalid();
-    if (unit.status === 'CONTESTED' && !unit.relatedUnitIds.some(ref => units.get(ref).status === 'CONTESTED'
+    if (unit.status === 'CONTESTED' && !unit.relatedUnitIds.some(ref => (units.get(ref).status === 'CONTESTED' || units.get(ref).status === 'UNRESOLVED'
+        || units.get(ref).status === 'NOT_EVALUABLE' && units.get(ref).reasons.includes('MISSING_ENCODING_OR_BATCH_MEMBER'))
       && units.get(ref).relatedUnitIds.includes(unit.id))) return invalid();
   }
   const state = !units.size ? 'empty' : [...units.values()].every(unit => unit.status === 'UNRESOLVED') ? 'unresolved' : [...units.values()].every(unit => unit.status === 'NOT_EVALUABLE') ? 'not_evaluable' : 'ready';

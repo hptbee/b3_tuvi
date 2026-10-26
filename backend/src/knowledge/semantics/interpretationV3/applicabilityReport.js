@@ -31,7 +31,7 @@ export function loadApplicabilityCorpus(root) {
                 conventions: d.conventions, relations: d.relations, specs: { sources: d.specs.sources }, migrationRegister: { rows: [row] } } };
         const prepared = prepareV3Unit(unit, registry);
         if (!prepared.valid) throw Error(`PREPARE_FAILED:${unit.unitId}:${JSON.stringify(prepared.errors)}`);
-        return { id: unit.unitId, handle: prepared.handle, row };
+        return { id: unit.unitId, handle: prepared.handle, row, unit, source: d.specs.candidates.find(c => c.id === unit.unitId) };
     });
     return { inputs, entries };
 }

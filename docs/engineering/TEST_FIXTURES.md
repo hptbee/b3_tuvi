@@ -291,3 +291,7 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 ## V3 P2 staged encoding
 
 - `interpretationV3P2Encoding.test.mjs`: exact pinned 80-record archives,65 additive /3 staged encodings and15 blockers,39 SPECS links; literal clause/polarity/time/kin preservation, line-span hashes, original/counterfactual transformed-star dependency metadata, source/schema/publication mutations and hostile input rejection. No /3 execution, witness execution or release is claimed.
+
+- `interpretationV3P2Preparation.test.mjs`: synthetic hostile-input/schema/pin mutations and source-comparative registry binding checks for all65 eligible /3 records; preserves15 blockers. C001 catalog identity lists and exact counterfactual scopes, ordinals and joint trees. No publication or source-authentication approval.
+- `interpretationV3P2Execution.test.mjs`: frozen P2 source-comparative expectations and78 declared witnesses (72 synthetic mutation definitions,6 engine-cast definitions). Six blocked definitions remain attempted, not executed; C001 guard differences are asserted explicitly. Synthetic nested NOT/list/exclusion checks establish Kleene guard contracts, not reachable charts.
+- `interpretationV3LocalPreview.test.mjs`: actual Ref001 server cast, prepared /2+/3 evaluator, Rule E, authenticated loopback HTTP and strict presentation-adapter checks; malicious requests are synthetic security cases. These are engineering/source-comparative observations, not expert golden charts or publication grants.

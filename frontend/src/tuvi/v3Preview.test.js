@@ -31,6 +31,15 @@ describe('provisional V3 preview adapter (synthetic UI fixtures only)', () => {
     const b = unit({ id: 'b', status: 'CONTESTED', text: 'Synthetic competing reading', relationLabel: 'Synthetic competing source dispute', relatedUnitIds: ['a'] });
     expect(adapt(envelope([a, b])).units).toEqual([a, b]);
   });
+  it.each(['UNRESOLVED', 'NOT_EVALUABLE'])('preserves a contested unit beside its %s live/missing peer without promoting that peer', status => {
+    const a = unit({ id: 'a', status: 'CONTESTED', relationLabel: 'Explicit live peer', relatedUnitIds: ['b'] });
+    const b = unit({ id: 'b', status, relationLabel: 'Explicit reciprocal peer', relatedUnitIds: ['a'],
+      reasons: [status === 'NOT_EVALUABLE' ? 'MISSING_ENCODING_OR_BATCH_MEMBER' : 'SCHOOL_BINDING_UNRESOLVED'] });
+    expect(adapt(envelope([a, b])).units).toEqual([a, b]);
+    expect(adapt(envelope([a, { ...b, relatedUnitIds: [] }])).state).toBe('invalid_response');
+    expect(adapt(envelope([a, { ...b, status: 'EXCLUDED' }])).state).toBe('invalid_response');
+    if (status === 'NOT_EVALUABLE') expect(adapt(envelope([a, { ...b, reasons: ['REQUIRED_INPUT_MISSING'] }])).state).toBe('invalid_response');
+  });
   it.each([undefined, '', null, 3])('rejects missing or malformed relationship labels %j', relationLabel => {
     const a = unit({ id: 'a', relatedUnitIds: ['b'], relationLabel });
     expect(adapt(envelope([a, unit({ id: 'b' })])).state).toBe('invalid_response');
