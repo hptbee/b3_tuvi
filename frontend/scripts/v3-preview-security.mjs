@@ -1,0 +1,54 @@
+import { request } from 'node:http';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build, createServer } from 'vite';
+import { localRequestAllowed } from '../localPreviewServer.js';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const configFile = resolve(root, 'vite.config.js');
+const statusWithHeaders = (url, headers) => new Promise((resolveStatus, reject) => {
+  const req = request(url, { headers }, res => { res.resume(); resolveStatus(res.statusCode); });
+  req.on('error', reject); req.end();
+});
+test('loopback workflow checks connection, Host and Origin', () => {
+  const local = { socket: { remoteAddress: '127.0.0.1' }, headers: { host: 'localhost:5173' } };
+  assert.equal(localRequestAllowed(local), true);
+  assert.equal(localRequestAllowed({ ...local, socket: { remoteAddress: '10.0.0.1' } }), false);
+  assert.equal(localRequestAllowed({ ...local, headers: { host: 'attacker.example' } }), false);
+  assert.equal(localRequestAllowed({ ...local, headers: { host: 'attacker.example@localhost' } }), false);
+  assert.equal(localRequestAllowed({ ...local, headers: { ...local.headers, origin: 'https://attacker.example' } }), false);
+});
+test('real internal Vite server accepts loopback requests and denies foreign Host/Origin', async () => {
+  const server = await createServer({ root, configFile, mode: 'internal-preview', logLevel: 'error', server: { port: 0, host: '127.0.0.1' } });
+  try {
+    await server.listen();
+    const url = `http://127.0.0.1:${server.httpServer.address().port}/`;
+    assert.equal((await fetch(url)).status, 200);
+    assert.equal(await statusWithHeaders(url, { Host: 'attacker.example' }), 403);
+    assert.equal((await fetch(url, { headers: { Origin: 'https://attacker.example' } })).status, 403);
+  } finally { await server.close(); }
+});
+test('internal workflow rejects an external network bind', async () => {
+  await assert.rejects(createServer({ root, configFile, mode: 'internal-preview', server: { host: '0.0.0.0' }, logLevel: 'error' }), /network binding is forbidden/);
+});
+test('ordinary dev denies direct preview/provider and raw /@fs routes', async () => {
+  const server = await createServer({ root, configFile, mode: 'development', logLevel: 'error', server: { port: 0, host: '127.0.0.1' } });
+  try {
+    await server.listen();
+    const url = `http://127.0.0.1:${server.httpServer.address().port}`;
+    for (const path of ['/src/preview/InternalV3Inspector.jsx', '/.v3-preview/provider.js?raw', `/@fs${root}/.v3-preview/provider.js`, '/%2ev3-preview/provider.js', '/%252ev3-preview/provider.js']) {
+      assert.equal((await fetch(url + path)).status, 403, path);
+    }
+  } finally { await server.close(); }
+});
+for (const mode of ['production', 'internal-preview']) test(`production build removes the preview/provider graph even with mode ${mode}`, async () => {
+  const result = await build({ root, configFile, mode, logLevel: 'error', build: { write: false } });
+  const outputs = Array.isArray(result) ? result.flatMap(r => r.output) : result.output;
+  for (const item of outputs) {
+    if (item.type === 'chunk') {
+      assert.ok(!Object.keys(item.modules).some(id => id.includes('/src/preview/') || id.includes('/.v3-preview/')), item.fileName);
+      assert.doesNotMatch(item.code, /v3-preview\/1|SYNTHETIC:|Xem trước diễn giải V3 nội bộ|virtual:internal-v3/);
+    } else if (typeof item.source === 'string') assert.doesNotMatch(item.source, /\.v3-preview|SYNTHETIC:/);
+  }
+});

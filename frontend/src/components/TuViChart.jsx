@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+/* global __V3_LOCAL_PREVIEW__ */
+import { lazy, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import ChartInspector from './ChartInspector';
 import StarQuickView from './StarQuickView';
 import PalaceBox from './PalaceBox';
@@ -14,6 +15,9 @@ import './Chart.css';
 import './UxSimplification.css';
 import './ChartReading.css';
 import './ChartPrint.css';
+
+// Command-selected compile-time boundary removes the entire preview import graph in production.
+const InternalV3Inspector = __V3_LOCAL_PREVIEW__ ? lazy(() => import('../preview/InternalV3Inspector')) : null;
 
 // Traditional grid order: Tị Ngọ Mùi Thân / Thìn · Dậu / Mão · Tuất / Dần Sửu Tí Hợi.
 const GRID = [6, 7, 8, 9, 5, 'center', 10, 4, 11, 3, 2, 1, 12];
@@ -34,7 +38,7 @@ function relationRoles(relations) {
  * Natal chart grid plus structural palace details. `analysis` (mapAnalysis) and
  * `formations` are optional; the chart stays usable from the chart response alone.
  */
-function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, calendar = null, analysis = null, analysisStatus = 'idle', formations = [], formationsStatus = 'ready', formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, navigation = null, contextualByPalace = NO_CONTEXT }) {
+function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChart = null, userInfo, calendar = null, analysis = null, analysisStatus = 'idle', formations = [], formationsStatus = 'ready', formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, navigation = null, contextualByPalace = NO_CONTEXT }) {
     const chart = useMemo(() => mapChart({ tuviInfo, normalizedChart }), [tuviInfo, normalizedChart]);
     const [mode, setMode] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 600px)').matches ? 'focused' : 'traditional');
     const [interaction, dispatch] = useReducer(chartInteractionReducer, INITIAL_INTERACTION);
@@ -212,6 +216,10 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, cale
                     : <PalaceDetails key={current.palaceId} contextualByPalace={contextualByPalace} chart={chart} palaceId={current.palaceId} analysis={analysis} analysisStatus={analysisStatus}
                         formations={formations} formationsStatus={formationsStatus} onNavigate={select} onSelectStar={selectStar}
                         onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />}
+                {__V3_LOCAL_PREVIEW__ && import.meta.env.MODE === 'internal-preview' && current.starKey && internalPreviewContext &&
+                    <Suspense fallback={<p role="status">Đang mở phần xem trước nội bộ…</p>}>
+                        <InternalV3Inspector context={internalPreviewContext} palace={selectedPalace} star={selectedPalace.stars.find(star => star.key === current.starKey)} />
+                    </Suspense>}
             </ChartInspector>}
 
 

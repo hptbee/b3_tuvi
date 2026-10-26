@@ -2,6 +2,7 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
+  define: { __V3_LOCAL_PREVIEW__: 'true' },
   plugins: [react()],
   test: {
     environment: 'jsdom',

@@ -1,0 +1,20 @@
+import { it, expect } from 'vitest';
+import { createRevisionRegistry } from './committedRevision';
+it('changes opaque memory-only identity only for a new response or changed committed payload', () => {
+  let sequence = 0;
+  const revision = createRevisionRegistry(() => `opaque-${++sequence}`);
+  const chart = { calendar: { convention: 'v1' } };
+  const input = { day: 10, hour: 12 };
+  const first = revision(chart, input);
+  expect(revision(chart, { ...input })).toBe(first);
+  const draft = { ...input, hour: 13 };
+  expect(revision(chart, input)).toBe(first);
+  const committed = revision(chart, draft);
+  expect(committed).not.toBe(first);
+  chart.calendar.convention = 'v2';
+  const convention = revision(chart, draft);
+  expect(convention).not.toBe(committed);
+  expect(revision({ ...chart }, draft)).not.toBe(convention);
+  expect(first).not.toContain('10');
+  expect(first).not.toContain('12');
+});
