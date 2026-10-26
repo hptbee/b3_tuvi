@@ -1,0 +1,2754 @@
+{
+  "schemaVersion": "b3.v3-p5-chart-synthesis/1",
+  "scope": "CHART_SYNTHESIS",
+  "synthesisId": "P5-REF001-EVIDENCE",
+  "anchor": "Reference Chart 001",
+  "method": "NONE",
+  "publication": "WITHHELD",
+  "traditionalValidation": "NONE",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "evidenceClass": "INHERITED_RESEARCH_EXPECTATIONS_NOT_RUNTIME_OUTPUT",
+  "chartRef": {
+    "fixtureId": "Reference Chart 001",
+    "snapshot": {
+      "kind": "P5_PINNED_JSON",
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/chart",
+      "sha256": "c989e60af54d6a976d7e71043ddc5e832c5b08f8e14f4a292b2059a65181b66b"
+    },
+    "engineVersion": "UNVERIFIED_HISTORICAL_SNAPSHOT",
+    "schoolId": "vn-tam-hop-default",
+    "calendarConvention": "b3-vietnamese-utc7/v1",
+    "brightnessProfile": "NONE_APPROVED_D1",
+    "tuHoaTable": "INHERITED_ENGINE_SNAPSHOT_NOT_AUTHORIZATION",
+    "chuMenhBy": "yearChi",
+    "hourBranch": "Ngọ"
+  },
+  "facts": [
+    {
+      "factId": "menhBranch",
+      "value": "Dậu",
+      "factStatus": "CALCULATED",
+      "provenance": "REF001_SECTION2_ENGINE_SNAPSHOT_NOT_ORACLE",
+      "meaningStatus": "NO_UNIT_FOR_GENERAL_MENH_MEANING",
+      "operandEligible": true,
+      "snapshotEvidence": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 42,
+        "endLine": 42,
+        "lfSha256": "ba40a0300f77675f36091d8875bc87c5c1e3c0756e7521f6eaa339bab4533d8b",
+        "role": "CALCULATION_SNAPSHOT_NOT_INTERPRETATION_SOURCE"
+      }
+    },
+    {
+      "factId": "bodyPalace",
+      "value": {
+        "functionPalaceId": "menh",
+        "branch": "Dậu"
+      },
+      "factStatus": "CALCULATED",
+      "provenance": "REF001_SECTION2_ENGINE_SNAPSHOT_NOT_ORACLE",
+      "meaningStatus": "NO_UNIT_FOR_THAN_CU_MENH",
+      "operandEligible": true,
+      "snapshotEvidence": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 42,
+        "endLine": 42,
+        "lfSha256": "ba40a0300f77675f36091d8875bc87c5c1e3c0756e7521f6eaa339bab4533d8b",
+        "role": "CALCULATION_SNAPSHOT_NOT_INTERPRETATION_SOURCE"
+      }
+    },
+    {
+      "factId": "menhElement",
+      "value": {
+        "napAm": "Kiếm Phong Kim",
+        "element": "Kim"
+      },
+      "factStatus": "CALCULATED",
+      "provenance": "REF001_SECTION2_ENGINE_SNAPSHOT_NOT_ORACLE",
+      "meaningStatus": "NO_UNIT_FOR_NAP_AM_MEANING",
+      "operandEligible": true,
+      "snapshotEvidence": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 44,
+        "endLine": 44,
+        "lfSha256": "b3c36dc729311b5764bb8f8961fb8c7576c278be8469f06597c806fe060b2998",
+        "role": "CALCULATION_SNAPSHOT_NOT_INTERPRETATION_SOURCE"
+      }
+    },
+    {
+      "factId": "cuc",
+      "value": {
+        "name": "Mộc tam cục",
+        "element": "Mộc"
+      },
+      "factStatus": "CALCULATED",
+      "provenance": "REF001_SECTION2_ENGINE_SNAPSHOT_NOT_ORACLE",
+      "meaningStatus": "NO_UNIT_FOR_CUC_MEANING",
+      "operandEligible": true,
+      "snapshotEvidence": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 44,
+        "endLine": 44,
+        "lfSha256": "b3c36dc729311b5764bb8f8961fb8c7576c278be8469f06597c806fe060b2998",
+        "role": "CALCULATION_SNAPSHOT_NOT_INTERPRETATION_SOURCE"
+      }
+    },
+    {
+      "factId": "menhCucRelation",
+      "value": "Mệnh khắc Cục",
+      "factStatus": "CALCULATED",
+      "provenance": "REF001_SECTION2_ENGINE_SNAPSHOT_NOT_ORACLE",
+      "meaningStatus": "NO_UNIT_FOR_MENH_KHAC_CUC",
+      "operandEligible": true,
+      "snapshotEvidence": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 44,
+        "endLine": 44,
+        "lfSha256": "b3c36dc729311b5764bb8f8961fb8c7576c278be8469f06597c806fe060b2998",
+        "role": "CALCULATION_SNAPSHOT_NOT_INTERPRETATION_SOURCE"
+      }
+    },
+    {
+      "factId": "yinYangSex",
+      "value": "Âm Nam",
+      "factStatus": "CALCULATED",
+      "provenance": "REF001_SECTION2_ENGINE_SNAPSHOT_NOT_ORACLE",
+      "meaningStatus": "NO_UNIT_FOR_YIN_MALE_NATAL_MEANING",
+      "operandEligible": true,
+      "calculationOperands": [
+        "yearStemPolarity",
+        "nativeSex"
+      ],
+      "snapshotEvidence": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 43,
+        "endLine": 43,
+        "lfSha256": "d8a8d9cd44af63442734bd514de9a9f73716c59a7b7eef9b733cbf021b445a6c",
+        "role": "CALCULATION_SNAPSHOT_NOT_INTERPRETATION_SOURCE"
+      }
+    },
+    {
+      "factId": "thuanLy",
+      "value": "Âm Dương thuận lý",
+      "factStatus": "CALCULATED",
+      "provenance": "REF001_SECTION2_ENGINE_SNAPSHOT_NOT_ORACLE",
+      "meaningStatus": "NO_UNIT_FOR_ENGINE_CLASSIFICATION_MEANING",
+      "operandEligible": true,
+      "calculationOperands": [
+        "yearStemPolarity",
+        "menhBranchParity"
+      ],
+      "snapshotEvidence": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 43,
+        "endLine": 43,
+        "lfSha256": "d8a8d9cd44af63442734bd514de9a9f73716c59a7b7eef9b733cbf021b445a6c",
+        "role": "CALCULATION_SNAPSHOT_NOT_INTERPRETATION_SOURCE"
+      }
+    },
+    {
+      "factId": "chuMenh",
+      "value": "Văn Khúc",
+      "factStatus": "SCHOOL_SPECIFIC",
+      "provenance": "REF001_SECTION2_ENGINE_SNAPSHOT_NOT_ORACLE",
+      "meaningStatus": "NO_LORD_INTERPRETATION_UNIT",
+      "operandEligible": true,
+      "snapshotEvidence": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 45,
+        "endLine": 45,
+        "lfSha256": "00c6c8e43388d7e92b3bf9afa0c795be821dd440264baa16b48f5ed97d7f096a",
+        "role": "CALCULATION_SNAPSHOT_NOT_INTERPRETATION_SOURCE"
+      }
+    },
+    {
+      "factId": "chuThan",
+      "value": "Thiên Đồng",
+      "factStatus": "SCHOOL_SPECIFIC",
+      "provenance": "REF001_SECTION2_ENGINE_SNAPSHOT_NOT_ORACLE",
+      "meaningStatus": "NO_LORD_INTERPRETATION_UNIT",
+      "operandEligible": true,
+      "snapshotEvidence": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 45,
+        "endLine": 45,
+        "lfSha256": "00c6c8e43388d7e92b3bf9afa0c795be821dd440264baa16b48f5ed97d7f096a",
+        "role": "CALCULATION_SNAPSHOT_NOT_INTERPRETATION_SOURCE"
+      }
+    },
+    {
+      "factId": "mainStarBrightness",
+      "value": "INHERITED_T1_ENGINE_TABLE_UNAPPROVED",
+      "factStatus": "SCHOOL_SPECIFIC",
+      "provenance": "REF001_SECTION2_ENGINE_SNAPSHOT_NOT_ORACLE",
+      "meaningStatus": "D-1",
+      "operandEligible": false,
+      "operandHold": "D-1_PROFILE_UNAPPROVED",
+      "snapshotEvidence": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 62,
+        "endLine": 63,
+        "lfSha256": "a7fe294a2d1a72f20ff5a98bae4adce7b8759d2290f409f953ab10d140410107",
+        "role": "CALCULATION_SNAPSHOT_NOT_INTERPRETATION_SOURCE"
+      }
+    },
+    {
+      "factId": "tuHoaTable",
+      "value": "INHERITED_ENGINE_QUY_ROW",
+      "factStatus": "SCHOOL_SPECIFIC",
+      "provenance": "REF001_SECTION2_ENGINE_SNAPSHOT_NOT_ORACLE",
+      "meaningStatus": "D-3_WHERE_VARIANT",
+      "operandEligible": true,
+      "operandHold": "SOURCE_SCHOOL_BINDING_REQUIRED_VARIANT_LEAVES_STAY_UNRESOLVED",
+      "snapshotEvidence": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 29,
+        "endLine": 29,
+        "lfSha256": "7b4705b2e16333fcccd46bab0a55794d9f36c8f151ac480f084856b488ec9a5b",
+        "role": "CALCULATION_SNAPSHOT_NOT_INTERPRETATION_SOURCE"
+      }
+    },
+    {
+      "factId": "hoaBrightness",
+      "value": "ENGINE_PRINTED_UNSOURCED_ROWS",
+      "factStatus": "UNSOURCED",
+      "provenance": "REF001_SECTION2_ENGINE_SNAPSHOT_NOT_ORACLE",
+      "meaningStatus": "NEVER_AN_OPERAND",
+      "operandEligible": false,
+      "snapshotEvidence": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 64,
+        "endLine": 64,
+        "lfSha256": "df3b35edebb36924fde82a6712abb34781d56b5ced9b388cd27bcb0c28fca5e2",
+        "role": "CALCULATION_SNAPSHOT_NOT_INTERPRETATION_SOURCE"
+      }
+    }
+  ],
+  "calculationAudit": [
+    {
+      "path": "backend/src/engine/tuviRules.mjs",
+      "sha256": "d9f2fbcd3a3877eccfe10ce83485d9c50d1ab63b1bfdab93da4a6f6876c8b343",
+      "usage": "READ_ONLY_IMPLEMENTATION_AUDIT_NOT_DOMAIN_SOURCE"
+    },
+    {
+      "path": "backend/src/engine/schoolProfile.js",
+      "sha256": "a828a2a63abd5ffb9b17fb84b07e5a339510205a4be41eab44fa763f76be6890",
+      "usage": "READ_ONLY_IMPLEMENTATION_AUDIT_NOT_DOMAIN_SOURCE"
+    },
+    {
+      "path": "backend/src/engine/normalizeChart.js",
+      "sha256": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b",
+      "usage": "READ_ONLY_IMPLEMENTATION_AUDIT_NOT_DOMAIN_SOURCE"
+    },
+    {
+      "path": "backend/src/interpretation/wholeChart.js",
+      "sha256": "73bcfeebffb1a9803dcba022ce78a83999ec0411954cdde8c0d71c990191fbe7",
+      "usage": "READ_ONLY_IMPLEMENTATION_AUDIT_NOT_DOMAIN_SOURCE"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "P5-C-HOUR-PARITY",
+      "scope": "WHOLE_CHART_CANDIDATE",
+      "sourceRefs": [
+        "P5-S-HOUR"
+      ],
+      "statementEnglish": "The passage calls a chart favourable when its birth hour and Mệnh placement both belong to the six yang branches or both to the six yin branches; it calls the reverse less successful (少遂). This is a traditional claim, not an empirical prediction.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "anchors": {
+        "palaces": [
+          "menh"
+        ],
+        "facts": [
+          "hourBranch",
+          "menhBranch"
+        ]
+      },
+      "condition": {
+        "op": "unresolved",
+        "operand": "SOURCE_DEFINED_HOUR_AND_MENH_BRANCH_PARITY",
+        "origin": "RESEARCH_UNRESOLVED",
+        "evidence": [
+          "P5-S-HOUR"
+        ]
+      },
+      "exclusion": null,
+      "schoolBinding": "SOURCE_SPECIFIC_NOT_CALCULATING_PROFILE",
+      "competingReadings": [
+        "The engine Âm Nam label uses year polarity and sex; its thuận lý label compares year polarity and Mệnh-branch parity. This source instead compares birth-hour and Mệnh-branch parity. Agreement or disagreement cannot be inferred across these different operands.",
+        "The transcription retains [己/巳]; do not silently emend it."
+      ],
+      "limitations": [
+        "TRANSCRIPTION_AMBIGUITY",
+        "NEW_PREDICATE_AND_WITNESSES_NOT_IMPLEMENTED",
+        "NO_ENGINE_LABEL_EQUIVALENCE"
+      ],
+      "ref001ResearchExpectation": {
+        "result": "UNRESOLVED",
+        "structuralObservation": "Ngọ hour is in the stated yang list; Dậu Mệnh is in the yin list, so the same-parity positive branch is false. The reverse textual branch is research context only, not an overall verdict."
+      },
+      "executableUnit": false,
+      "publication": "WITHHELD",
+      "sourceFidelity": "NOT_REVIEWED",
+      "traditionalValidation": "NONE"
+    },
+    {
+      "candidateId": "P5-C-TIGHT-LOOSE",
+      "scope": "WHOLE_CHART_CANDIDATE",
+      "sourceRefs": [
+        "P5-S-TIGHT"
+      ],
+      "statementEnglish": "The passage says that when the Mệnh/Thân stars are one tight and one loose, disposition is inconstant, joy and anger are inconsistent, and good and evil follow circumstances; it then contrasts benevolent stars and adverse stars at Mệnh and asks for five-element generating/overcoming analysis.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "anchors": {
+        "palaces": [
+          "menh",
+          "BODY_PALACE"
+        ],
+        "stars": []
+      },
+      "condition": {
+        "op": "unresolved",
+        "operand": "TIGHT_LOOSE_STAR_MEANING_AND_MENH_THAN_SUBJECT",
+        "origin": "RESEARCH_UNRESOLVED",
+        "evidence": [
+          "P5-S-TIGHT"
+        ]
+      },
+      "exclusion": null,
+      "schoolBinding": "SOURCE_SPECIFIC_NOT_CALCULATING_PROFILE",
+      "competingReadings": [
+        "身命一星緊一星緩 is not a statement about Thân cư Mệnh.",
+        "The following 金木水火土生尅制化 does not identify natal nạp âm versus Cục as operands."
+      ],
+      "limitations": [
+        "TIGHT_LOOSE_UNDEFINED",
+        "SUBJECT_AND_ELEMENT_OPERANDS_UNRESOLVED",
+        "FOLLOWING_ADVERSE_CHARACTER_TEXT_HAS_UNREADABLE_CHARACTERS"
+      ],
+      "ref001ResearchExpectation": {
+        "result": "UNRESOLVED",
+        "structuralObservation": "Mệnh and Thân coincide; no source rule converts coincidence into the tight/loose condition."
+      },
+      "executableUnit": false,
+      "publication": "WITHHELD",
+      "sourceFidelity": "NOT_REVIEWED",
+      "traditionalValidation": "NONE"
+    },
+    {
+      "candidateId": "P5-C-SEX-METHOD",
+      "scope": "METHOD_CONTEXT",
+      "sourceRefs": [
+        "P5-S-SEX",
+        "P5-S-QING-SEX"
+      ],
+      "statementEnglish": "The male-chart passage examines Mệnh/Thân, then Tài Bạch–Quan Lộc–Thiên Di, then Phúc Đức, with brightness and adverse conditions. The female passage instead discusses Mệnh/Thân, Phúc Đức, husband and children and gives historically gendered status and sexual-morality claims. Both remain source-scoped and unselected.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "anchors": {
+        "palaces": [
+          "menh",
+          "BODY_PALACE",
+          "tai_bach",
+          "quan_loc",
+          "thien_di",
+          "phuc_duc"
+        ]
+      },
+      "condition": {
+        "op": "unresolved",
+        "operand": "UNSELECTED_SOURCE_METHOD_D4",
+        "origin": "RESEARCH_UNRESOLVED",
+        "evidence": [
+          "P5-S-SEX"
+        ]
+      },
+      "exclusion": null,
+      "schoolBinding": "SOURCE_SPECIFIC_NOT_CALCULATING_PROFILE",
+      "competingReadings": [
+        "These sex-specific sequences do not define Âm Dương thuận lý.",
+        "W1-I68–69 reads 空亡為吉 / 諸吉廟旺不佳, whereas Qing local line99 reads 空亡為兇 / 諸吉廟旺則佳. These are opposite assessments of the same female-chart conditions; neither is selected."
+      ],
+      "limitations": [
+        "D-4",
+        "D-1",
+        "GENDERED_HISTORICAL_CLAIMS_NOT_EMPIRICAL",
+        "FEMALE_EDITION_VARIANT_UNRESOLVED"
+      ],
+      "ref001ResearchExpectation": {
+        "result": "UNRESOLVED",
+        "structuralObservation": "Ref001 is male. No source reading order is activated."
+      },
+      "executableUnit": false,
+      "publication": "WITHHELD",
+      "sourceFidelity": "NOT_REVIEWED",
+      "traditionalValidation": "NONE"
+    },
+    {
+      "candidateId": "P5-C-LORD-MENH",
+      "scope": "CALCULATION_RULE_CONTEXT",
+      "sourceRefs": [
+        "P5-S-LORD",
+        "P5-S-MODERN-LORD"
+      ],
+      "statementEnglish": "The Ming placement example identifies Chủ Mệnh from the Mệnh-palace branch; the modern captured instructions explicitly use the birth-year branch. Both map Dậu to Văn Khúc here. A placement rule supplies no interpretation of that lord.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "anchors": {
+        "facts": [
+          "chuMenh",
+          "yearBranch",
+          "menhBranch"
+        ]
+      },
+      "condition": {
+        "op": "unresolved",
+        "operand": "SCHOOL_RULE_CHU_MENH_BY",
+        "origin": "RESEARCH_UNRESOLVED",
+        "evidence": [
+          "P5-S-LORD"
+        ]
+      },
+      "exclusion": null,
+      "schoolBinding": "SOURCE_SPECIFIC_NOT_CALCULATING_PROFILE",
+      "competingReadings": [
+        "Mệnh branch versus year branch are competing lookup inputs.",
+        "Neither 主 nor the lord identity means that Văn Khúc occupies Mệnh; Ref001 places it in Phụ Mẫu."
+      ],
+      "limitations": [
+        "A-32",
+        "F-03_DISCRIMINATING_FIXTURE_REQUIRED",
+        "NO_LORD_INTERPRETATION_UNIT",
+        "W1 retains [己/巳] and [卯?=即]; the explicit 午宮安命 example and 卯酉 table are readable, without silently repairing other cells."
+      ],
+      "ref001ResearchExpectation": {
+        "result": "UNRESOLVED",
+        "structuralObservation": "Both inputs are Dậu, so agreement does not discriminate schools."
+      },
+      "executableUnit": false,
+      "publication": "WITHHELD",
+      "sourceFidelity": "NOT_REVIEWED",
+      "traditionalValidation": "NONE"
+    },
+    {
+      "candidateId": "P5-C-LORD-THAN",
+      "scope": "CALCULATION_RULE_CONTEXT",
+      "sourceRefs": [
+        "P5-S-MODERN-LORD"
+      ],
+      "statementEnglish": "The captured modern rule says 卯酉天同身主是 and explicitly keys the lookup to the birth-year branch. Dậu therefore identifies Thiên Đồng as Chủ Thân in this reported rule; it gives no interpretation of Thân cư Mệnh.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "anchors": {
+        "facts": [
+          "chuThan",
+          "yearBranch"
+        ]
+      },
+      "condition": {
+        "op": "unresolved",
+        "operand": "SCHOOL_RULE_CHU_THAN_YEAR_BRANCH",
+        "origin": "RESEARCH_UNRESOLVED",
+        "evidence": [
+          "P5-S-MODERN-LORD"
+        ]
+      },
+      "exclusion": null,
+      "schoolBinding": "SOURCE_SPECIFIC_NOT_CALCULATING_PROFILE",
+      "competingReadings": [
+        "The Ming-K transcription mentions the 安身主 page but does not transcribe its rule; its heading is not primary evidence for this table.",
+        "The 子午 line has a Linh/Hỏa wording issue outside the Dậu anchor; do not generalize it into an approved complete table."
+      ],
+      "limitations": [
+        "MODERN_RULE_REPORT_NOT_AUTHENTICATED_CLASSICAL_PRIMARY",
+        "NO_LORD_INTERPRETATION_UNIT"
+      ],
+      "ref001ResearchExpectation": {
+        "result": "UNRESOLVED",
+        "structuralObservation": "Dậu → Thiên Đồng is a school-specific identity, not an applicable meaning."
+      },
+      "executableUnit": false,
+      "publication": "WITHHELD",
+      "sourceFidelity": "NOT_REVIEWED",
+      "traditionalValidation": "NONE"
+    },
+    {
+      "candidateId": "P5-C-YIN-MALE-LIMIT",
+      "scope": "TEMPORAL_CONTEXT_NOT_NATAL",
+      "sourceRefs": [
+        "P5-S-TEMPORAL"
+      ],
+      "statementEnglish": "Under its heading about periods and the northern/southern Dippers, the passage says yang males/yin females favour the southern Dipper and yin males/yang females the northern Dipper, then divides period response into halves. It is not a general natal verdict for an Âm Nam chart.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "anchors": {
+        "facts": [
+          "yinYangSex"
+        ],
+        "period": "UNSUPPLIED"
+      },
+      "condition": {
+        "op": "unresolved",
+        "operand": "TEMPORAL_SCOPE_AND_DIPPER_ROSTER",
+        "origin": "RESEARCH_UNRESOLVED",
+        "evidence": [
+          "P5-S-TEMPORAL"
+        ]
+      },
+      "exclusion": null,
+      "schoolBinding": "SOURCE_SPECIFIC_NOT_CALCULATING_PROFILE",
+      "competingReadings": [
+        "Do not relabel this temporal passage as natal interpretation.",
+        "No new temporal IU or runtime predicate is supplied here."
+      ],
+      "limitations": [
+        "P7_TEMPORAL_EVIDENCE_AND_PERIOD_BINDING_REQUIRED",
+        "NO_NATAL_GENERALIZATION"
+      ],
+      "ref001ResearchExpectation": {
+        "result": "NOT_EVALUABLE",
+        "structuralObservation": "The P5 natal dossier supplies no period input; this is excluded from natal synthesis, not converted to UNRESOLVED."
+      },
+      "executableUnit": false,
+      "publication": "WITHHELD",
+      "sourceFidelity": "NOT_REVIEWED",
+      "traditionalValidation": "NONE"
+    }
+  ],
+  "sources": [
+    {
+      "id": "P5-S-HOUR",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "startLine": 90,
+      "endLine": 93,
+      "originalLocator": "Ming Quanshu juan5, NAJ 子060-0001 冊2 frame33R columns1–4; AI transcription",
+      "original": "1 ### ○論人生時安命吉凶\n2 凡男女生在寅午戌申子辰六陽時安命在此六宮者吉生\n3 在[己/巳]酉丑亥卯未六陰時安命在此六陰宮者吉反此則\n4 少遂",
+      "lfSha256": "93fc52919e766eddc05442853cadc672e831cff72f2ce030da4791b59fa78dc4",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceLevel": "LOCAL_CLASSICAL_AI_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "P5-S-TIGHT",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "startLine": 54,
+      "endLine": 57,
+      "originalLocator": "Ming Quanshu juan5, 冊2 frame31L columns1–4; AI transcription",
+      "original": "1 ### ○論人性格何如\n2 如身命一星緊一星緩則禀性不常喜怒不一善惡隨風逐\n3 波若善星守命則賦性仁慈公直凶殺守命禀性惡[屋/?][狂/任]\n4 妄又看金木水火土生尅制化推詳",
+      "lfSha256": "b4f1dbc97768140252adc1ef4c7162b5c001ad4f87f963c5588ba12d7702ffde",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceLevel": "LOCAL_CLASSICAL_AI_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "P5-S-SEX",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "startLine": 58,
+      "endLine": 71,
+      "originalLocator": "Ming Quanshu juan5, 冊2 frame31L columns5–10, frame32R columns1–6; AI transcription",
+      "original": "5 ### ○論男女命同異\n6 男女命不同星辰各別男命先看身命次看財帛官祿遷移\n7 俱要廟旺為吉敗陷聚凶為凶三看福德權祿刼空廟陷\n8 吉忌外看田宅妻妾疾厄宮吉凶[已/己/巳]録于後又看父毋妻\n9 子三宮俱有刼空殺忌則僧道之命否則貧窮孤獨須要\n10 仔細叅詳方可斷人禍福榮枯\n\n== 冊2 frame 32 R (margin: 紫微斗数全書 卷之五, folio 三 back, inferred) ==\n1 女命先看身命吉凶如貪狼七殺擎羊則不美次看福德\n2 宮吉凶若七殺单居福德必為娼婢三看夫君四看子媳\n3 財帛田宅若桃花刑殺要敗絕空亡為吉若諸吉廟旺不\n4 佳雖是艱辛貧困亦不為下賤夭折論女因夫貴女命貴\n5 格反無用以子媳夫君福德為正強田宅財帛為次強以\n6 官祿遷移七宮為陷",
+      "lfSha256": "5a779483b9cf68671eb96613f4734d9136ece1e348729794c2b2d649f50ec8ca",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceLevel": "LOCAL_CLASSICAL_AI_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "P5-S-LORD",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 89,
+      "endLine": 93,
+      "originalLocator": "Ming Quanshu juan3, 冊1 frame80L columns7–10; AI transcription",
+      "original": "7 ### ○安命主\n8 貪狼子宮　巨門亥丑二宮　祿存寅戌宮　文曲卯酉宮\n9 破軍午宮　廉貞申辰宮　武曲未[己/巳]宮\n10 假如午宮安命尋破軍星在何宮[卯?=即]命主星也子宮安命\n   (安命主 included only because it shares the page)",
+      "lfSha256": "c0cc0c60aaf4970caf45adc16153b9674f1b6920c292632ce88a273b1778c240",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceLevel": "LOCAL_CLASSICAL_AI_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "P5-S-MODERN-LORD",
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "startLine": 2442,
+      "endLine": 2456,
+      "originalLocator": "Captured iztro 安星訣 sections6–7; modern explanatory tips, not authenticated classical text",
+      "original": "巳酉丑人未宮始，亥卯未人起丑宮。\n6. 安命主訣 ​\n子屬貪狼丑亥門，\n寅戌生人屬祿存。\n卯酉屬文巳未武，\n辰申廉宿午破軍。\n提示\n按出生年的地支\n7. 安身主訣 ​\n子午安身鈴火宿，\n丑未天相寅申梁，\n卯酉天同身主是，\n巳亥天機辰戌昌。\n提示\n按出生年的地支",
+      "lfSha256": "ffc61c8d76656f14a0976950123cf4ea8ca3af784baaf27ecad7e20c6d8df663",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceLevel": "MODERN_CAPTURED_RULE_REPORT",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "P5-S-TEMPORAL",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "startLine": 149,
+      "endLine": 154,
+      "originalLocator": "Ming Quanshu juan5 冊2 frame35L columns1–4; AI transcription",
+      "original": "== 冊2 frame 35 L (margin: 紫微斗数全書 卷之五, folio 七) ==\n1 ### ○論行限分南北斗\n2 陽男陰女南斗為福　陰男陽女北斗為福\n3 北斗諸星吉凶大限斷上五年應小限斷上半年應\n4 南斗諸星吉凶大限斷下五年應小限斷下半年應\n5 ### ○論流年太歲逢吉凶星殺",
+      "lfSha256": "3ca0de9c0f37678e68ee374a2da7d0bb45255e48a174fcc843c6d17cc99c1c6d",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceLevel": "LOCAL_CLASSICAL_AI_TRANSCRIPTION",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "P5-S-QING-SEX",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "startLine": 93,
+      "endLine": 99,
+      "originalLocator": "Qing transmitted Quanshu juan3 論男女命同異; iztro mirror local lines93–99",
+      "original": "男女命不同，星辰各別。\n男命先看身命，次看財帛宮祿遷移，俱要廟旺為吉，落陷聚兇為兇。\n三看福德，權祿劫空廟陷吉忌。\n又看田宅奴仆疾厄宮吉兇，吉兇已算於後。\n又看父母妻子三宮，俱有劫空殺忌則僧道之命，否則貧窮孤獨。\n須要仔細參詳，方可斷人禍福榮辱。\n女命先看身命吉兇，如貪狼七殺擎羊則不美。 次看福德宮吉兇，若七殺單居福德必為娼婢。 三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。 女因夫貴，女命貴格反為無用，以子媳夫君福德為正強。 田宅財帛為次強。宮祿遷移七殺為陷。",
+      "lfSha256": "19aaa1c96aa3902cc0f7369ac77cc80952972f0f8d7ea7a2f40f11ac515d9a72",
+      "hashMethod": "LF_SPAN_SHA256_NO_TERMINAL_LF",
+      "evidenceLevel": "LOCAL_CLASSICAL_TRANSMITTED_MIRROR",
+      "witnessFamily": "QUANSHU_MING_QING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "gaps": [
+    {
+      "gapId": "P5-G-THAN",
+      "topic": "Thân cư Mệnh interpretation",
+      "status": "NO_UNIT",
+      "sourceRefs": [],
+      "reason": "Located passages mentioning Mệnh/Thân do not establish a meaning for their co-location."
+    },
+    {
+      "gapId": "P5-G-CUC",
+      "topic": "Mệnh khắc Cục interpretation",
+      "status": "NO_UNIT",
+      "sourceRefs": [],
+      "reason": "Generic five-element generation/overcoming is not an operand-specific natal-nạp-âm/Cục rule."
+    },
+    {
+      "gapId": "P5-G-YIN",
+      "topic": "Âm Nam / thuận lý natal meaning",
+      "status": "NO_UNIT",
+      "sourceRefs": [],
+      "reason": "Hour/Mệnh parity and temporal Dipper selection are different concepts."
+    },
+    {
+      "gapId": "P5-G-LORD",
+      "topic": "Chủ Mệnh / Chủ Thân meanings",
+      "status": "NO_UNIT",
+      "sourceRefs": [
+        "P5-S-LORD",
+        "P5-S-MODERN-LORD"
+      ],
+      "reason": "Identity lookups do not establish an interpretive statement."
+    },
+    {
+      "gapId": "P5-G-METHOD",
+      "topic": "Overall synthesis",
+      "status": "UNRESOLVED",
+      "sourceRefs": [],
+      "reason": "D-4 open; inherit all eleven P4 candidates without selecting one."
+    },
+    {
+      "gapId": "P5-G-ORACLE",
+      "topic": "F-02/F-03 natal oracle",
+      "status": "UNRESOLVED",
+      "sourceRefs": [],
+      "reason": "Structural controls below are hand-derived abstractions, not independently audited natal charts."
+    }
+  ],
+  "fixtures": [
+    {
+      "fixtureId": "F-02",
+      "status": "REQUIREMENT_WITH_STRUCTURAL_CONTROLS",
+      "oracleClass": "SOURCE_DERIVED_ABSTRACT_CONTROL_NOT_NATAL_ORACLE",
+      "positive": {
+        "menhBranch": "Dậu",
+        "bodyBranch": "Dậu",
+        "samePalace": true
+      },
+      "negative": {
+        "menhBranch": "Dậu",
+        "bodyBranch": "Mão",
+        "samePalace": false
+      },
+      "unresolved": {
+        "menhBranch": "Dậu",
+        "bodyBranch": null,
+        "comparison": "NOT_EVALUABLE"
+      },
+      "expectedInterpretation": "NO_UNIT_IN_ALL_CONTROLS",
+      "requirements": [
+        "Obtain an attainable chart with Thân outside Mệnh.",
+        "Provide independent placement-rule derivation and calculation profile.",
+        "Do not duplicate or relocate Mệnh units into the distinct body palace.",
+        "Compare to Ref001 without claiming engine snapshots are independent evidence."
+      ]
+    },
+    {
+      "fixtureId": "F-03",
+      "status": "REQUIREMENT_WITH_SOURCE_TABLE_CONTROL",
+      "oracleClass": "SOURCE_DERIVED_ABSTRACT_CONTROL_NOT_NATAL_ORACLE",
+      "control": {
+        "yearBranch": "Tí",
+        "menhBranch": "Ngọ",
+        "yearChiResult": "Tham Lang",
+        "menhChiResult": "Phá Quân"
+      },
+      "nonDiscriminating": {
+        "yearBranch": "Dậu",
+        "menhBranch": "Dậu",
+        "bothResults": "Văn Khúc"
+      },
+      "unresolved": {
+        "yearBranch": null,
+        "menhBranch": "Ngọ",
+        "yearChiResult": "NOT_EVALUABLE",
+        "menhChiResult": "Phá Quân"
+      },
+      "sourceRefs": [
+        "P5-S-LORD",
+        "P5-S-MODERN-LORD"
+      ],
+      "expectedInterpretation": "NO_LORD_INTERPRETATION_UNIT",
+      "requirements": [
+        "Obtain an attainable independently derived natal chart with different lord results.",
+        "Different branches alone are insufficient: opposite lookup branches can map to the same star.",
+        "Run both supported profiles separately and emit chuMenhBy; no mixed-school fact."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "kind": "favourable",
+      "citedUnits": [
+        "P2S:loc_ton:dien_trach:1",
+        "interp-quanshu-no-boc-thien-luong-host",
+        "CSI-v2-thien_dong-no_boc-04",
+        "CSI-v2-thien_dong-no_boc-10",
+        "P2:that_sat:thien_di:2",
+        "P2S:thien_viet:tai_bach:1"
+      ]
+    },
+    {
+      "kind": "unfavourable",
+      "citedUnits": [
+        "CSI-v1-thien_phu-menh-12",
+        "CSI-v2-thien_phu-menh-01",
+        "P2:tham_lang:phuc_duc:2",
+        "P2:thien_tuong:quan_loc:2",
+        "P2:vu_khuc:thien_di:2",
+        "P2:thai_duong:tat_ach:1",
+        "P2S:van_xuong:tat_ach:2",
+        "P2S:ta_phu:tai_bach:2"
+      ]
+    },
+    {
+      "kind": "conditions",
+      "citedUnits": [
+        "CSI-v1-thien_phu-menh-01",
+        "CSI-v1-thien_phu-menh-02",
+        "CSI-v1-thien_phu-menh-03",
+        "CSI-v1-thien_phu-menh-04",
+        "CSI-v1-thien_phu-menh-05",
+        "CSI-v1-thien_phu-menh-06",
+        "CSI-v1-thien_phu-menh-07",
+        "CSI-v1-thien_phu-menh-08",
+        "CSI-v1-thien_phu-menh-09",
+        "CSI-v1-thien_phu-menh-10",
+        "CSI-v1-thien_phu-menh-11",
+        "CSI-v1-thien_phu-menh-12",
+        "CSI-v1-thien_phu-menh-13",
+        "CSI-v1-thien_phu-menh-14",
+        "CSI-v1-thien_phu-menh-15",
+        "CSI-v1-thien_phu-menh-16",
+        "CSI-v2-thien_phu-menh-01",
+        "CSI-v2-thien_phu-menh-02",
+        "CSI-v2-thien_phu-menh-03",
+        "CSI-v2-thien_phu-menh-04",
+        "P2:thai_am:phu_mau:1",
+        "P2:thai_am:phu_mau:2",
+        "P2:thai_am:phu_mau:3",
+        "P2:thai_am:phu_mau:4",
+        "P2:thai_am:phu_mau:5",
+        "P2S:van_khuc:phu_mau:1",
+        "P2S:van_khuc:phu_mau:2",
+        "P2:phu_mau:section:sun_moon",
+        "P2:phu_mau:section:both_fallen",
+        "P2:phu_mau:section:night_moon",
+        "P2:phu_mau:section:day_sun",
+        "P2:tham_lang:phuc_duc:1",
+        "P2:tham_lang:phuc_duc:2",
+        "P2:tham_lang:phuc_duc:3",
+        "P2:liem_trinh:phuc_duc:1",
+        "P2:liem_trinh:phuc_duc:3",
+        "P2:liem_trinh:phuc_duc:4",
+        "P2:liem_trinh:phuc_duc:5",
+        "P2:liem_trinh:phuc_duc:2",
+        "P2S:da_la:phuc_duc:1",
+        "P2S:da_la:phuc_duc:2",
+        "P2S:da_la:phuc_duc:3",
+        "P2S:da_la:phuc_duc:4",
+        "P2:cu_mon:dien_trach:1",
+        "P2:cu_mon:dien_trach:2",
+        "P2:cu_mon:dien_trach:3",
+        "P2:cu_mon:dien_trach:4",
+        "P2S:loc_ton:dien_trach:1",
+        "P2S:loc_ton:dien_trach:3",
+        "P2S:loc_ton:dien_trach:2",
+        "P2:thien_tuong:quan_loc:1a",
+        "P2:thien_tuong:quan_loc:1b",
+        "P2:thien_tuong:quan_loc:3",
+        "P2:thien_tuong:quan_loc:4",
+        "P2:thien_tuong:quan_loc:5",
+        "P2:thien_tuong:quan_loc:6",
+        "P2:thien_tuong:quan_loc:2",
+        "P2S:kinh_duong:quan_loc:1",
+        "P2S:kinh_duong:quan_loc:2",
+        "P2S:kinh_duong:quan_loc:3",
+        "P2:thien_luong:no_boc:2",
+        "interp-quanshu-no-boc-thien-luong-host",
+        "CSI-v2-thien_dong-no_boc-01",
+        "CSI-v2-thien_dong-no_boc-02",
+        "CSI-v2-thien_dong-no_boc-03",
+        "CSI-v2-thien_dong-no_boc-04",
+        "CSI-v2-thien_dong-no_boc-05",
+        "CSI-v2-thien_dong-no_boc-06",
+        "CSI-v2-thien_dong-no_boc-07",
+        "CSI-v2-thien_dong-no_boc-08",
+        "CSI-v2-thien_dong-no_boc-09",
+        "CSI-v2-thien_dong-no_boc-10",
+        "P2:vu_khuc:thien_di:1",
+        "P2:vu_khuc:thien_di:4",
+        "P2:vu_khuc:thien_di:2",
+        "P2:vu_khuc:thien_di:3",
+        "P2:that_sat:thien_di:1",
+        "P2:that_sat:thien_di:2",
+        "P2:that_sat:thien_di:4",
+        "P2:that_sat:thien_di:5",
+        "P2:that_sat:thien_di:3",
+        "P2:thai_duong:tat_ach:1",
+        "P2:thai_duong:tat_ach:3",
+        "P2:thai_duong:tat_ach:2",
+        "P2S:van_xuong:tat_ach:1",
+        "P2S:van_xuong:tat_ach:2",
+        "P2S:van_xuong:tat_ach:3",
+        "P2S:linh_tinh:tat_ach:1",
+        "P2S:ta_phu:tai_bach:1",
+        "P2S:ta_phu:tai_bach:3",
+        "P2S:ta_phu:tai_bach:2",
+        "P2S:thien_viet:tai_bach:1",
+        "P2:thien_co:tu_tuc:1",
+        "P2:thien_co:tu_tuc:3",
+        "P2:thien_co:tu_tuc:4a",
+        "P2:thien_co:tu_tuc:4b",
+        "P2:thien_co:tu_tuc:5",
+        "P2:thien_co:tu_tuc:6",
+        "P2:tu_tuc:section:malefics",
+        "P2:tu_tuc:section:dipper",
+        "P2:tu_tuc:section:no_descendants",
+        "P2:tu_tuc:section:borrow",
+        "P2:tu_tuc:section:good_stars",
+        "P2:tu_tuc:section:bad_stars",
+        "P2:tu_tuc:section:sun_first_son",
+        "P2:tu_tuc:section:moon_first_daughter",
+        "P2:tu_tuc:section:day_night_birth",
+        "P2:pha_quan:phu_the:1",
+        "P2:pha_quan:phu_the:2",
+        "P2:pha_quan:phu_the:3",
+        "CSI-v1-tu_vi-phu_the-01",
+        "CSI-v1-tu_vi-phu_the-02",
+        "CSI-v1-tu_vi-phu_the-03",
+        "CSI-v1-tu_vi-phu_the-04",
+        "CSI-v1-tu_vi-phu_the-05",
+        "CSI-v1-tu_vi-phu_the-06",
+        "CSI-v1-tu_vi-phu_the-07",
+        "CSI-v1-tu_vi-phu_the-08",
+        "CSI-v1-tu_vi-phu_the-09"
+      ]
+    },
+    {
+      "kind": "contested",
+      "citedUnits": [
+        "CSI-v1-tu_vi-phu_the-05",
+        "CSI-v1-tu_vi-phu_the-06"
+      ]
+    },
+    {
+      "kind": "unresolved",
+      "citedUnits": [
+        "CSI-v1-thien_phu-menh-14",
+        "P2:thai_am:phu_mau:1",
+        "P2:phu_mau:section:sun_moon",
+        "P2:phu_mau:section:both_fallen",
+        "P2:phu_mau:section:night_moon",
+        "P2:phu_mau:section:day_sun",
+        "P2:tham_lang:phuc_duc:1",
+        "P2S:da_la:phuc_duc:2",
+        "P2S:da_la:phuc_duc:3",
+        "P2S:da_la:phuc_duc:4",
+        "P2:cu_mon:dien_trach:1",
+        "P2:cu_mon:dien_trach:2",
+        "P2S:loc_ton:dien_trach:3",
+        "P2:thien_tuong:quan_loc:1b",
+        "P2S:kinh_duong:quan_loc:1",
+        "P2S:kinh_duong:quan_loc:2",
+        "P2S:kinh_duong:quan_loc:3",
+        "P2:vu_khuc:thien_di:1",
+        "P2:that_sat:thien_di:1",
+        "P2:thai_duong:tat_ach:2",
+        "P2S:linh_tinh:tat_ach:1",
+        "P2:thien_co:tu_tuc:1",
+        "P2:tu_tuc:section:malefics",
+        "P2:tu_tuc:section:dipper",
+        "P2:tu_tuc:section:no_descendants",
+        "P2:tu_tuc:section:good_stars",
+        "P2:tu_tuc:section:bad_stars",
+        "P2:tu_tuc:section:sun_first_son",
+        "P2:tu_tuc:section:moon_first_daughter",
+        "P2:pha_quan:phu_the:1"
+      ]
+    },
+    {
+      "kind": "not_applicable",
+      "citedUnits": [
+        "CSI-v1-thien_phu-menh-01",
+        "CSI-v1-thien_phu-menh-02",
+        "CSI-v1-thien_phu-menh-03",
+        "CSI-v1-thien_phu-menh-04",
+        "CSI-v1-thien_phu-menh-05",
+        "CSI-v1-thien_phu-menh-06",
+        "CSI-v1-thien_phu-menh-07",
+        "CSI-v1-thien_phu-menh-08",
+        "CSI-v1-thien_phu-menh-09",
+        "CSI-v1-thien_phu-menh-10",
+        "CSI-v1-thien_phu-menh-11",
+        "CSI-v1-thien_phu-menh-13",
+        "CSI-v1-thien_phu-menh-15",
+        "CSI-v1-thien_phu-menh-16",
+        "CSI-v2-thien_phu-menh-02",
+        "CSI-v2-thien_phu-menh-03",
+        "CSI-v2-thien_phu-menh-04",
+        "P2:thai_am:phu_mau:2",
+        "P2:thai_am:phu_mau:3",
+        "P2:thai_am:phu_mau:4",
+        "P2:thai_am:phu_mau:5",
+        "P2S:van_khuc:phu_mau:1",
+        "P2S:van_khuc:phu_mau:2",
+        "P2:tham_lang:phuc_duc:3",
+        "P2:liem_trinh:phuc_duc:1",
+        "P2:liem_trinh:phuc_duc:3",
+        "P2:liem_trinh:phuc_duc:4",
+        "P2:liem_trinh:phuc_duc:5",
+        "P2:liem_trinh:phuc_duc:2",
+        "P2S:da_la:phuc_duc:1",
+        "P2:cu_mon:dien_trach:3",
+        "P2:cu_mon:dien_trach:4",
+        "P2S:loc_ton:dien_trach:2",
+        "P2:thien_tuong:quan_loc:1a",
+        "P2:thien_tuong:quan_loc:3",
+        "P2:thien_tuong:quan_loc:4",
+        "P2:thien_tuong:quan_loc:5",
+        "P2:thien_tuong:quan_loc:6",
+        "P2:thien_luong:no_boc:2",
+        "CSI-v2-thien_dong-no_boc-01",
+        "CSI-v2-thien_dong-no_boc-02",
+        "CSI-v2-thien_dong-no_boc-03",
+        "CSI-v2-thien_dong-no_boc-05",
+        "CSI-v2-thien_dong-no_boc-06",
+        "CSI-v2-thien_dong-no_boc-07",
+        "CSI-v2-thien_dong-no_boc-08",
+        "CSI-v2-thien_dong-no_boc-09",
+        "P2:vu_khuc:thien_di:4",
+        "P2:vu_khuc:thien_di:3",
+        "P2:that_sat:thien_di:4",
+        "P2:that_sat:thien_di:5",
+        "P2:that_sat:thien_di:3",
+        "P2:thai_duong:tat_ach:3",
+        "P2S:van_xuong:tat_ach:1",
+        "P2S:van_xuong:tat_ach:3",
+        "P2S:ta_phu:tai_bach:1",
+        "P2S:ta_phu:tai_bach:3",
+        "P2:thien_co:tu_tuc:3",
+        "P2:thien_co:tu_tuc:4a",
+        "P2:thien_co:tu_tuc:4b",
+        "P2:thien_co:tu_tuc:5",
+        "P2:thien_co:tu_tuc:6",
+        "P2:tu_tuc:section:borrow",
+        "P2:tu_tuc:section:day_night_birth",
+        "P2:pha_quan:phu_the:2",
+        "P2:pha_quan:phu_the:3",
+        "CSI-v1-tu_vi-phu_the-01",
+        "CSI-v1-tu_vi-phu_the-02",
+        "CSI-v1-tu_vi-phu_the-03",
+        "CSI-v1-tu_vi-phu_the-04",
+        "CSI-v1-tu_vi-phu_the-07",
+        "CSI-v1-tu_vi-phu_the-08",
+        "CSI-v1-tu_vi-phu_the-09"
+      ]
+    }
+  ],
+  "unitRefs": [
+    {
+      "unitId": "P2:pha_quan:phu_the:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/0",
+        "sha256": "3ff7be911c6bce3370293e9634e66769a677c1d72eb1c34fd1be1e61265ad2ef"
+      }
+    },
+    {
+      "unitId": "P2:pha_quan:phu_the:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/1",
+        "sha256": "ac6e91b4fd34dea6280cea18b23d7e57ff6dc97b99226a6822ac8281dfbe68f6"
+      }
+    },
+    {
+      "unitId": "P2:pha_quan:phu_the:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/2",
+        "sha256": "26ca86982634fd4a02a7a7dc09efde4f72e86864f035b74f480af5470f83ba5e"
+      }
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/3",
+        "sha256": "8eb2d82313b1849bf0fd15fe3f74ef6ae84ba55158a900e5d9b80ab43fa821bd"
+      }
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/4",
+        "sha256": "46fa6441b1ec45bd403c82a4b6d3467c694ed931eb8095e8dac5ef3cc3227e34"
+      }
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/5",
+        "sha256": "721dc94cc2afc8458c4960a67cda6dfaaebaf2b395d61bc5a5f0db000e210c8d"
+      }
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:4",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/6",
+        "sha256": "6291f2d3f3d9f706b89cec4c3a937987e689bf78b67752453b902b70a456bde7"
+      }
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:1a",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/7",
+        "sha256": "57020507cebafa2e4ca7ea300040985f1165813466a80a7d67c4236869c4215c"
+      }
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:1b",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/8",
+        "sha256": "3fbb93b08c5e3a770ff831df38c9efc8f70baf1c6d558395ff0fbe51a389a7b4"
+      }
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/9",
+        "sha256": "f0ab14b8e25b01a710689686edf7b813ecd34e9a1eddf79c22b3c235c30f8ac6"
+      }
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:4",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/10",
+        "sha256": "0b524895bd70db2dfead7cb721faf0fe7c8968cb0ef56566979852d600a20b8d"
+      }
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:5",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/11",
+        "sha256": "8f6edbf668ca11d2fc6e901c79b919d7ae1d5ccce70bccdfa04c295e29a6fd7d"
+      }
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:6",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/12",
+        "sha256": "38b00b41d1f4cc56885ff6328c2fc958ce6e18552e7ffd1eb7270c7a92daa3d6"
+      }
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/13",
+        "sha256": "864a63a1063fcce627d42672dea89bfeb95435269179c3692886a4fddb3cc3c0"
+      }
+    },
+    {
+      "unitId": "P2:thien_luong:no_boc:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/14",
+        "sha256": "96b81e80853c23d501abb663df78e334db03ca5796de5d0209618286d18695f1"
+      }
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/15",
+        "sha256": "5111bf1eb9e9634cd50b335248913e7271e95d8b1ced37eeb0f7206e6b0bd6bd"
+      }
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:4",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/16",
+        "sha256": "d9c11fbc0fae4e6cd8b42c9d1912267bfa88b78c006b6131bd0e14371e830823"
+      }
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/17",
+        "sha256": "4289d2a46b647ccf4d66ddab7649e72939e5a86a239835430c0e163c6a0c8132"
+      }
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/18",
+        "sha256": "9254033035a9240fc8f5a247922a64ae41ae2d0ffd967a3665df8e8f04ad52cf"
+      }
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/19",
+        "sha256": "162b79bef7966e48db53cbf55fced847bf3e8ecdb0e9489570dc61b1fda9e005"
+      }
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/20",
+        "sha256": "5caa279c087e0e8c7f6450e3269701a0b0db842befdc779c2d6f5d1b405d34b3"
+      }
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:4",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/21",
+        "sha256": "decedad08e5f7ba94c12faa294a6d9c6498ad8aacf9336b08211d3746f33e0e3"
+      }
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:5",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/22",
+        "sha256": "42110113a50f2b325a4af3c002f1dfe9864486cb113e05d8f033d473fc39b76f"
+      }
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/23",
+        "sha256": "d5d5d7ca6199921e5b9b2952fc0085559375b3cfdb176d294862ba5cef0fee53"
+      }
+    },
+    {
+      "unitId": "P2:thai_duong:tat_ach:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/24",
+        "sha256": "9eb4ec49bee6bc1c3416b400c64a755530e6832dafe12477ad20fbfd732dfe68"
+      }
+    },
+    {
+      "unitId": "P2:thai_duong:tat_ach:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/25",
+        "sha256": "2a5ae7c12c9bdd543d1f3171fd1f58192db5a1ffc1043cf101a9dc31aa82f7b5"
+      }
+    },
+    {
+      "unitId": "P2:thai_duong:tat_ach:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/26",
+        "sha256": "a0f0c103929a6cc6f3b9a87652b0ea8739b7d5807028de7cc9164c2edf5d7a9f"
+      }
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/27",
+        "sha256": "39fb1b8c39ae701d6896e6010b77c0224be18b3b89af46025001490304a77432"
+      }
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/28",
+        "sha256": "8add42c15ef7a26a9a1c43a2e16077be58d8756231dd50fd4daa232fa0f4023d"
+      }
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:4a",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/29",
+        "sha256": "42107ba8a19a3b51500f2cae1278c3841ae01d689d81edbd34c3a680b7093514"
+      }
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:4b",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/30",
+        "sha256": "38b9da257468b841413950d3af1cfeda0f2e0db2fee57839f030187650335b47"
+      }
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:5",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/31",
+        "sha256": "fafee12d889f50728e0123644e51ec43f1321282d67b9a9d2b12e8d4a22d67ee"
+      }
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:6",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/32",
+        "sha256": "7e30c9f419157b31fb400175d15446ff55d6f4eeff700fa3de7c85d5bbd274da"
+      }
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/33",
+        "sha256": "f07a7aa7371181e108da4a566fafa087e26284ab6e9330f0e95e50b6b3f96f38"
+      }
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/34",
+        "sha256": "62f1e813ac83d5256de94cf2bececbee1d20d713ec57c8713bc8552de344f04d"
+      }
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/35",
+        "sha256": "bcc02286ccd50511941f48e8d31921c567eb9e70dfe21734f0daab153fe297bc"
+      }
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:4",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/36",
+        "sha256": "408d130e75e3a2dfd14c30bcadb56ca730701cd6ae110c4c21587502252d583c"
+      }
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:5",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/37",
+        "sha256": "3bf0f54af5f3ab03ff7a511b506c9db8e387d538213ed93aea54e61255c07156"
+      }
+    },
+    {
+      "unitId": "P2:tham_lang:phuc_duc:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/38",
+        "sha256": "519d78a3f76802dae6cbf35306087f5f842ee26b003ea69f2d132eade90f173d"
+      }
+    },
+    {
+      "unitId": "P2:tham_lang:phuc_duc:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/39",
+        "sha256": "3de3a5ce8cd66880f823a60d74b7b7324936c61b90143f7f151b4e1f680488fe"
+      }
+    },
+    {
+      "unitId": "P2:tham_lang:phuc_duc:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/40",
+        "sha256": "b1472b3fbc31c0964e34e30a17b0f2b6a5f7a06fa16bbd20d047ee3ae2dfe5f8"
+      }
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/41",
+        "sha256": "204bfaff61221f6f1af98b9612ce716a856803b786ff0ec2041587ab080ce74e"
+      }
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/42",
+        "sha256": "e3b6e6e3785b3beb65e62481d8e3e9082a0f9c7d24331314dd5d7dd9cd287211"
+      }
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:4",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/43",
+        "sha256": "0644aaad6bb8b2af4f096b7195ec3fe616188de6bf8e56ad8d22eb297e1fec60"
+      }
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:5",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/44",
+        "sha256": "1ec269977ebaf84586d48cd366a365f1c6fc69f71d9f259ec90a334c0ad0f847"
+      }
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/45",
+        "sha256": "e23c7087e8bc853c4284301da6ea0b9115680470bd706043a12c3ed23c118dfa"
+      }
+    },
+    {
+      "unitId": "P2S:van_xuong:tat_ach:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/46",
+        "sha256": "2df8105ca32cfb9036e7a81a0ae414b9fb4490feee148530862a65a7e9e88aca"
+      }
+    },
+    {
+      "unitId": "P2S:van_xuong:tat_ach:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/47",
+        "sha256": "d09d13bada6cd9cfc542efadda93e7e068a7d3b7180aa62279eb84a6965da2da"
+      }
+    },
+    {
+      "unitId": "P2S:van_xuong:tat_ach:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/48",
+        "sha256": "3e95ac925efa62c8a3dc1d37229a4eb75a67432cfea11db1c2230e1e5f7136ce"
+      }
+    },
+    {
+      "unitId": "P2S:linh_tinh:tat_ach:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/49",
+        "sha256": "38e7a9fd7937d3d8907f5b2e39b5fc75f7fab58216f5437bd23a3fe997d427ab"
+      }
+    },
+    {
+      "unitId": "P2S:kinh_duong:quan_loc:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/50",
+        "sha256": "3399876581e86e31efce4cc6df8e331c46dbac314d5d5c800ed03d4f41d1dbd8"
+      }
+    },
+    {
+      "unitId": "P2S:kinh_duong:quan_loc:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/51",
+        "sha256": "62cfa1895db2e39cfef543c4471d01a7f228861c52d7c4c35abf237fbee1057d"
+      }
+    },
+    {
+      "unitId": "P2S:kinh_duong:quan_loc:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/52",
+        "sha256": "ea6e8e17e167745f18bcc7c0391be5b1ff4577743113cbad79c2f3e3b98e8be5"
+      }
+    },
+    {
+      "unitId": "P2S:loc_ton:dien_trach:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/53",
+        "sha256": "9797d6e52917262d0d014fbdfd6b07a11c3a833c1caa549e03125f8100525106"
+      }
+    },
+    {
+      "unitId": "P2S:loc_ton:dien_trach:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/54",
+        "sha256": "552546e4dfde10cf8372aad8f7e25c2dd030c61cc7e16d057c0ae2419fe965d6"
+      }
+    },
+    {
+      "unitId": "P2S:loc_ton:dien_trach:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/55",
+        "sha256": "f257147374bf9490e19f8e157c48f2504f524882cc89930fd756f09d59e16f93"
+      }
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/56",
+        "sha256": "728b51a9d3040654e98b1098b449e58f7354725da73a8148bab5b479751e52f8"
+      }
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/57",
+        "sha256": "c97444a965d612d816363f54694ecab1b389f4fe614235dd65bc6ca21d9482d6"
+      }
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/58",
+        "sha256": "7294dbf6a9f425ce525aa0ff0329c3dde027d14956f17c344e57bfcfb7f03439"
+      }
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:4",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/59",
+        "sha256": "5cfb49a030fb537341aecf786072492a92093a792b4b917190d89e5b27730578"
+      }
+    },
+    {
+      "unitId": "P2S:van_khuc:phu_mau:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/60",
+        "sha256": "c4e83a261fde7c5dbc98fbc39a33db77c75b56b106a01329352209f9b4f33832"
+      }
+    },
+    {
+      "unitId": "P2S:van_khuc:phu_mau:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/61",
+        "sha256": "ec5617eb54fbada065517ef5f74f058e7539c3bd284ce58c0d91e38232637190"
+      }
+    },
+    {
+      "unitId": "P2S:ta_phu:tai_bach:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/62",
+        "sha256": "5db06c8161eba8653f73de7346272e575dac6793c8e3823a44108cebe416be2d"
+      }
+    },
+    {
+      "unitId": "P2S:ta_phu:tai_bach:3",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/63",
+        "sha256": "f19fa67955a35c250c15a6c0a7d659ce48161b77adaecba5e218e4bff4d3f2c0"
+      }
+    },
+    {
+      "unitId": "P2S:ta_phu:tai_bach:2",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/64",
+        "sha256": "b679ea38f8f3c54904cb2c85fd836aa2cf43c94adb14cae3eb49fb6e2f27dc38"
+      }
+    },
+    {
+      "unitId": "P2S:thien_viet:tai_bach:1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/65",
+        "sha256": "6e9257b930d42e6f754f82b2444cabacb6ed62d6d39d5816af222f2f924ef06d"
+      }
+    },
+    {
+      "unitId": "P2:tu_tuc:section:malefics",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/66",
+        "sha256": "e3bc31b7a26c8e4c8b4285882374c8a9e5087a28faf9a2811a558b425762ff0b"
+      }
+    },
+    {
+      "unitId": "P2:tu_tuc:section:dipper",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/67",
+        "sha256": "814f8029bc02f627f76f978bc09d8ff288d2bda01a6f98f74aab580ff6666c89"
+      }
+    },
+    {
+      "unitId": "P2:tu_tuc:section:no_descendants",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/68",
+        "sha256": "a81cbdae0660551ddf27f0535972de44145ea2849e42d230e41dcff4998eaa22"
+      }
+    },
+    {
+      "unitId": "P2:phu_mau:section:sun_moon",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/69",
+        "sha256": "48fe916991bb89ee79e3bde064cddb6aa04167555ca82e70735e69bc8d2e4214"
+      }
+    },
+    {
+      "unitId": "P2:tu_tuc:section:borrow",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/70",
+        "sha256": "d308691ca774703da15d340f2a6039efd70259cee5536e9d5ecf52f54b739445"
+      }
+    },
+    {
+      "unitId": "P2:tu_tuc:section:good_stars",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/71",
+        "sha256": "1721f2f812b763f8220ccd20ee3939eb41aa5d2b2683f6a290d8a6e3aa1cf023"
+      }
+    },
+    {
+      "unitId": "P2:tu_tuc:section:bad_stars",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/72",
+        "sha256": "e0e0edee234da73876fe1034236379b57b1b1b7f98cd49d27df60c26f2870203"
+      }
+    },
+    {
+      "unitId": "P2:tu_tuc:section:sun_first_son",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/73",
+        "sha256": "8fc1b0d8add8c9adb5048d475af0b13cab54e40f44d3446c1d717e46ef42e7c4"
+      }
+    },
+    {
+      "unitId": "P2:tu_tuc:section:moon_first_daughter",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/74",
+        "sha256": "41b6d2f962d45ab7187819eeb2e885f577c8eec86a35a20a9083562c6cbd3214"
+      }
+    },
+    {
+      "unitId": "P2:tu_tuc:section:day_night_birth",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/75",
+        "sha256": "715af746ad4ab9e3f08ab749c24736740d85ebb979c64b9fe27778173fd5dc23"
+      }
+    },
+    {
+      "unitId": "P2:phu_mau:section:both_fallen",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/76",
+        "sha256": "0f9e8824dbbe994e0883679435cee270dd2abc52c8d66bb78340a51e6bfb09b0"
+      }
+    },
+    {
+      "unitId": "P2:phu_mau:section:night_moon",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/77",
+        "sha256": "b0abb35af555e493de0398de5928d2465549b421eaeba995f8aeed305a4439d6"
+      }
+    },
+    {
+      "unitId": "P2:phu_mau:section:day_sun",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/78",
+        "sha256": "22a5f291d68a0b0fbffb3a37fbbbee135507c223775c6dc19689e13424fcfe67"
+      }
+    },
+    {
+      "unitId": "interp-quanshu-no-boc-thien-luong-host",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/79",
+        "sha256": "024993a91544de64059a6532a7bb64ad00363a5549685d27feb5ff7096b4678f"
+      }
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-01",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/80",
+        "sha256": "1aa41861e871b70e6ffdacb7b9b0871392dfc4f7b244bbecc92660b6721f4319"
+      }
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-02",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/81",
+        "sha256": "6a98649202bc67577db8cd7ecd51f9750cfe4b3254f21e6d5162c4b077611f17"
+      }
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-03",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/82",
+        "sha256": "e02241778d99a2925be9b9e715b1512ef16428504693361bf7b1034bb0c44519"
+      }
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-04",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/83",
+        "sha256": "f4492a29dcfdc345620f7192dbcd39828be6706bb4ffe158afe261d65b05cded"
+      }
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-05",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/84",
+        "sha256": "0a610c5bb491164354906326195d38207733bd66a30ed61fa333a0ab1cd7ea90"
+      }
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-06",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/85",
+        "sha256": "7f1f24e91105f5e21fc18e5d1038301995ea44a2e1900f09fe1d20454c14dc37"
+      }
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-07",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/86",
+        "sha256": "c6d6e84098cd4368352b483cae98a671add41e8e5fd569d0ffed67c437343c15"
+      }
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-08",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/87",
+        "sha256": "eb4d09b4bd8eca0e46b83d48cb03b63ac70fb076979804a1a68a313927f5dece"
+      }
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-09",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/88",
+        "sha256": "f43731d4cbe21c1c778125d34f4d4a74f92713c5a6673e136e83311a393479f8"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-01",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/89",
+        "sha256": "2564cae1a5c8661edb947ab9afc9ebf130eb57a1c65bea8adf0fa66e7c5b6a84"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-02",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/90",
+        "sha256": "7acfb8d3b749818ea57afd55ef22a7d07005573d288689e2dd6c3cf3dc68353c"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-03",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/91",
+        "sha256": "1141ee54c244a74d25ed149af1d432fd1f9a45832476f9cc3080b254abc7d1f4"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-04",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/92",
+        "sha256": "81441351fde5af4cec9ed8d3d035f951342d3ad1a017ffe7daf1cc5a930ab0c7"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-05",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/93",
+        "sha256": "8442bbc20e2363a108900b6b9539d584d09f875456ebc3b5ba0695c43a020418"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-06",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/94",
+        "sha256": "b466af300db4efcfd4a64fd4a7c8d81049d8c576f81643b170f90f453c30ad94"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-07",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/95",
+        "sha256": "366e5379437cec6a6c04be25f665a4159e9c48f246e21923ab043875bed91e7f"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-08",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/96",
+        "sha256": "9fc0d5d968d21e92ee6131152c4d675dc3a6557fcf08de51a7ed995f0ef25790"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-09",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/97",
+        "sha256": "739ceb1ac5bd58b981783772530668a1b92f66f1abc1b8537c647273d94e465d"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-10",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/98",
+        "sha256": "141435e8484c1b9292d58c9a585e135eb1505d4d3a8cea9b0503d66e16b480b1"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-11",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/99",
+        "sha256": "7ad8734dbae688d04b506fb826b3ec0287bd3076bb83eb1d668d592b58529d94"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-12",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/100",
+        "sha256": "1a157e5501502ed2d70650df2a91fad2833659eea25602816eb362e29474b355"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-13",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/101",
+        "sha256": "19cd9826e0904ae8a764d224216f25b01710a67845726b8ef38f907ec74ff7a3"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-14",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/102",
+        "sha256": "dcd9ddf00acf3f190d1bd5a0ac19f613e6cb6d7d719642c1881325663c17586f"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-15",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/103",
+        "sha256": "366f571eed34db1f3f08436166226a5d3716a03885cf271a45a1d904b98cf310"
+      }
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-16",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/104",
+        "sha256": "be5c7c209fe0980577094c414fad178b30e871a5e8ac8e3fa1c100e4dbcf450e"
+      }
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-01",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/105",
+        "sha256": "9ead96073bae745482989df1e2a79d778d4c4e8f0c099ca22a116a61ab314ff1"
+      }
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-02",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/106",
+        "sha256": "b78205d2a260075e2fd354eb9b8eb35775c296f44480c68e982ce3cc432c41e5"
+      }
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-03",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/107",
+        "sha256": "0debb010361ddd3e10c5a0deaa1ff0bd120db8bf51fdfc99f06f5f64d1547eb3"
+      }
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-04",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/108",
+        "sha256": "11bcb2859c423f6c346e8d6e4a362611125969c19b03cd3d959eb2e517cf1d05"
+      }
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-01",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/109",
+        "sha256": "9c1d3e1328fd71e4eac5301711a3a0194aefdde74ac461941246938a0eda823f"
+      }
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-02",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/110",
+        "sha256": "7cf5bb86ccdbfb769894dd03baea33473f059a0dd4ac1e862411427df109fbcc"
+      }
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-03",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/111",
+        "sha256": "62342da6bfa25c2e6f7542492c58c4568b4359354d0a1792c98cf0bf0819325b"
+      }
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-04",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/112",
+        "sha256": "3084622db1a6fb45d9c101db67aeeaead5ced18a6356ad22f772d17225730727"
+      }
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-05",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/113",
+        "sha256": "5330ca5b47ac90c9bafef63c416d23ed5629858fa8eb229ddc021cc18bff7aad"
+      }
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-06",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/114",
+        "sha256": "ac5aa6cecb69faacbf9124afb65cc39fe684b2b798629865474a976fa703f8a5"
+      }
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-07",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/115",
+        "sha256": "cbe1720688a0823a0630f89aff47d77ac343596ec2ca5bb6248b7caddf174e74"
+      }
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-08",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/116",
+        "sha256": "72ca33ad00bbab2e813367b59b325cb3d67e30b518b812e7fe8c93edd4c7cdbf"
+      }
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-09",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/117",
+        "sha256": "e310927049313270cfd6b38917316880a73f91bd8cb5392956f4ae813b0e26d4"
+      }
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-10",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/118",
+        "sha256": "17bd143f45f8d72f2f4bbfd4af4a59ae75fedd598a627f9a162efcb0f8dfcbf7"
+      }
+    }
+  ],
+  "palaces": [
+    {
+      "palaceId": "menh",
+      "dossier": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/0",
+        "sha256": "ae5a52cd5c57ed3c22881589ad0acc56d9ec7cadc809a140445bce9f363bb7b3"
+      },
+      "crossRefs": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/0/crossRefs",
+        "sha256": "39e2a071bb9f9532e1b97d310148a07fecc1c86a07a3552cd75f981921ad9e50"
+      },
+      "unitIds": [
+        "CSI-v1-thien_phu-menh-01",
+        "CSI-v1-thien_phu-menh-02",
+        "CSI-v1-thien_phu-menh-03",
+        "CSI-v1-thien_phu-menh-04",
+        "CSI-v1-thien_phu-menh-05",
+        "CSI-v1-thien_phu-menh-06",
+        "CSI-v1-thien_phu-menh-07",
+        "CSI-v1-thien_phu-menh-08",
+        "CSI-v1-thien_phu-menh-09",
+        "CSI-v1-thien_phu-menh-10",
+        "CSI-v1-thien_phu-menh-11",
+        "CSI-v1-thien_phu-menh-12",
+        "CSI-v1-thien_phu-menh-13",
+        "CSI-v1-thien_phu-menh-14",
+        "CSI-v1-thien_phu-menh-15",
+        "CSI-v1-thien_phu-menh-16",
+        "CSI-v2-thien_phu-menh-01",
+        "CSI-v2-thien_phu-menh-02",
+        "CSI-v2-thien_phu-menh-03",
+        "CSI-v2-thien_phu-menh-04"
+      ]
+    },
+    {
+      "palaceId": "phu_mau",
+      "dossier": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/1",
+        "sha256": "02e1676f69d085d9edcfb66edb83efdd41542c16fa4faaa532f2dc4e86638550"
+      },
+      "crossRefs": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/1/crossRefs",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "unitIds": [
+        "P2:thai_am:phu_mau:1",
+        "P2:thai_am:phu_mau:2",
+        "P2:thai_am:phu_mau:3",
+        "P2:thai_am:phu_mau:4",
+        "P2:thai_am:phu_mau:5",
+        "P2S:van_khuc:phu_mau:1",
+        "P2S:van_khuc:phu_mau:2",
+        "P2:phu_mau:section:sun_moon",
+        "P2:phu_mau:section:both_fallen",
+        "P2:phu_mau:section:night_moon",
+        "P2:phu_mau:section:day_sun"
+      ]
+    },
+    {
+      "palaceId": "phuc_duc",
+      "dossier": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/2",
+        "sha256": "d370f9c3a7a06bf906748f033c0c1aad5aadc78cb1ec47dcca3d194d0505bd3e"
+      },
+      "crossRefs": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/2/crossRefs",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "unitIds": [
+        "P2:tham_lang:phuc_duc:1",
+        "P2:tham_lang:phuc_duc:2",
+        "P2:tham_lang:phuc_duc:3",
+        "P2:liem_trinh:phuc_duc:1",
+        "P2:liem_trinh:phuc_duc:3",
+        "P2:liem_trinh:phuc_duc:4",
+        "P2:liem_trinh:phuc_duc:5",
+        "P2:liem_trinh:phuc_duc:2",
+        "P2S:da_la:phuc_duc:1",
+        "P2S:da_la:phuc_duc:2",
+        "P2S:da_la:phuc_duc:3",
+        "P2S:da_la:phuc_duc:4"
+      ]
+    },
+    {
+      "palaceId": "dien_trach",
+      "dossier": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/3",
+        "sha256": "cea3669d8462998d4307359a83fe2bb2a9d5c4f955ff0ed2252a771a0f30837d"
+      },
+      "crossRefs": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/3/crossRefs",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "unitIds": [
+        "P2:cu_mon:dien_trach:1",
+        "P2:cu_mon:dien_trach:2",
+        "P2:cu_mon:dien_trach:3",
+        "P2:cu_mon:dien_trach:4",
+        "P2S:loc_ton:dien_trach:1",
+        "P2S:loc_ton:dien_trach:3",
+        "P2S:loc_ton:dien_trach:2"
+      ]
+    },
+    {
+      "palaceId": "quan_loc",
+      "dossier": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/4",
+        "sha256": "9205824e4e2400e715c5b172ae2208810b0fe670cec94f6eb59c07209d6966f4"
+      },
+      "crossRefs": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/4/crossRefs",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "unitIds": [
+        "P2:thien_tuong:quan_loc:1a",
+        "P2:thien_tuong:quan_loc:1b",
+        "P2:thien_tuong:quan_loc:3",
+        "P2:thien_tuong:quan_loc:4",
+        "P2:thien_tuong:quan_loc:5",
+        "P2:thien_tuong:quan_loc:6",
+        "P2:thien_tuong:quan_loc:2",
+        "P2S:kinh_duong:quan_loc:1",
+        "P2S:kinh_duong:quan_loc:2",
+        "P2S:kinh_duong:quan_loc:3"
+      ]
+    },
+    {
+      "palaceId": "no_boc",
+      "dossier": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/5",
+        "sha256": "5df68712c260d95210a6eb8e774e84e26a88b649ab586c7500b239c49d36e430"
+      },
+      "crossRefs": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/5/crossRefs",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "unitIds": [
+        "P2:thien_luong:no_boc:2",
+        "interp-quanshu-no-boc-thien-luong-host",
+        "CSI-v2-thien_dong-no_boc-01",
+        "CSI-v2-thien_dong-no_boc-02",
+        "CSI-v2-thien_dong-no_boc-03",
+        "CSI-v2-thien_dong-no_boc-04",
+        "CSI-v2-thien_dong-no_boc-05",
+        "CSI-v2-thien_dong-no_boc-06",
+        "CSI-v2-thien_dong-no_boc-07",
+        "CSI-v2-thien_dong-no_boc-08",
+        "CSI-v2-thien_dong-no_boc-09",
+        "CSI-v2-thien_dong-no_boc-10"
+      ]
+    },
+    {
+      "palaceId": "thien_di",
+      "dossier": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/6",
+        "sha256": "1797fdda4295c0d4554b6bf7c3d8148f01a562f9b657b54c1ac220edf4819225"
+      },
+      "crossRefs": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/6/crossRefs",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "unitIds": [
+        "P2:vu_khuc:thien_di:1",
+        "P2:vu_khuc:thien_di:4",
+        "P2:vu_khuc:thien_di:2",
+        "P2:vu_khuc:thien_di:3",
+        "P2:that_sat:thien_di:1",
+        "P2:that_sat:thien_di:2",
+        "P2:that_sat:thien_di:4",
+        "P2:that_sat:thien_di:5",
+        "P2:that_sat:thien_di:3"
+      ]
+    },
+    {
+      "palaceId": "tat_ach",
+      "dossier": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/7",
+        "sha256": "1954e168eff9be9b98e2a7da7f208f09bad0bfb6d5e0c188c23122a58f14d978"
+      },
+      "crossRefs": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/7/crossRefs",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "unitIds": [
+        "P2:thai_duong:tat_ach:1",
+        "P2:thai_duong:tat_ach:3",
+        "P2:thai_duong:tat_ach:2",
+        "P2S:van_xuong:tat_ach:1",
+        "P2S:van_xuong:tat_ach:2",
+        "P2S:van_xuong:tat_ach:3",
+        "P2S:linh_tinh:tat_ach:1"
+      ]
+    },
+    {
+      "palaceId": "tai_bach",
+      "dossier": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/8",
+        "sha256": "f9c7712b6cea8dd5598c6748034219f7320cd7ee6d8663be6335767767eff3eb"
+      },
+      "crossRefs": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/8/crossRefs",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "unitIds": [
+        "P2S:ta_phu:tai_bach:1",
+        "P2S:ta_phu:tai_bach:3",
+        "P2S:ta_phu:tai_bach:2",
+        "P2S:thien_viet:tai_bach:1"
+      ]
+    },
+    {
+      "palaceId": "tu_tuc",
+      "dossier": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/9",
+        "sha256": "5091f560958692b035991fdbc1ad004b2ade5634e933d1f59811f80d3307baef"
+      },
+      "crossRefs": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/9/crossRefs",
+        "sha256": "f53e721e105a9e2c82a98c5d97a6db77ffd6d5e5bf99360e9f6ffc9a14353681"
+      },
+      "unitIds": [
+        "P2:thien_co:tu_tuc:1",
+        "P2:thien_co:tu_tuc:3",
+        "P2:thien_co:tu_tuc:4a",
+        "P2:thien_co:tu_tuc:4b",
+        "P2:thien_co:tu_tuc:5",
+        "P2:thien_co:tu_tuc:6",
+        "P2:tu_tuc:section:malefics",
+        "P2:tu_tuc:section:dipper",
+        "P2:tu_tuc:section:no_descendants",
+        "P2:tu_tuc:section:borrow",
+        "P2:tu_tuc:section:good_stars",
+        "P2:tu_tuc:section:bad_stars",
+        "P2:tu_tuc:section:sun_first_son",
+        "P2:tu_tuc:section:moon_first_daughter",
+        "P2:tu_tuc:section:day_night_birth"
+      ]
+    },
+    {
+      "palaceId": "phu_the",
+      "dossier": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/10",
+        "sha256": "dba4d0119526a6ec4de90ac1eff6beb4148ffe3140883721faf2132870d7a787"
+      },
+      "crossRefs": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/10/crossRefs",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "unitIds": [
+        "P2:pha_quan:phu_the:1",
+        "P2:pha_quan:phu_the:2",
+        "P2:pha_quan:phu_the:3",
+        "CSI-v1-tu_vi-phu_the-01",
+        "CSI-v1-tu_vi-phu_the-02",
+        "CSI-v1-tu_vi-phu_the-03",
+        "CSI-v1-tu_vi-phu_the-04",
+        "CSI-v1-tu_vi-phu_the-05",
+        "CSI-v1-tu_vi-phu_the-06",
+        "CSI-v1-tu_vi-phu_the-07",
+        "CSI-v1-tu_vi-phu_the-08",
+        "CSI-v1-tu_vi-phu_the-09"
+      ]
+    },
+    {
+      "palaceId": "huynh_de",
+      "dossier": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/11",
+        "sha256": "8dbd46c41c57325213c549090f206379b1688c1327d1d3e92858d93ee10d116d"
+      },
+      "crossRefs": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+        "pointer": "/dossiers/11/crossRefs",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "unitIds": []
+    }
+  ],
+  "methodComparison": {
+    "selection": "NONE",
+    "ownerDecision": "D-4",
+    "candidates": [
+      {
+        "methodId": "P4-M-TAT-ORDER",
+        "source": {
+          "kind": "P5_PINNED_JSON",
+          "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+          "pointer": "/methods/0",
+          "sha256": "3f3cb8604023eba1288c0782f4a0b74e9ead1ff08150d636fb3e907a62b5987c"
+        }
+      },
+      {
+        "methodId": "P4-M-CHILD-ORDER",
+        "source": {
+          "kind": "P5_PINNED_JSON",
+          "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+          "pointer": "/methods/1",
+          "sha256": "5c2f89ad1c982c0b1c553537f3044807b691bf32c8bb2b96b0a41999b6f9c556"
+        }
+      },
+      {
+        "methodId": "P4-M-FORM-FIRST",
+        "source": {
+          "kind": "P5_PINNED_JSON",
+          "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+          "pointer": "/methods/2",
+          "sha256": "afe19a84cfb96c5c50a589d2e1ef63af385685f9a494a196d2e75b69c6e02630"
+        }
+      },
+      {
+        "methodId": "P4-M-PHUC-FIRST",
+        "source": {
+          "kind": "P5_PINNED_JSON",
+          "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+          "pointer": "/methods/3",
+          "sha256": "8dfe08a36fccf6b444a59e098ff814b817a8d145dc9216137dad62beeb0ec534"
+        }
+      },
+      {
+        "methodId": "P4-M-HOST-FIRST",
+        "source": {
+          "kind": "P5_PINNED_JSON",
+          "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+          "pointer": "/methods/4",
+          "sha256": "1affd3d8ca11a8c0f9fde6fa6db7902bfa7870980e89bbe0ad193a171d029dd6"
+        }
+      },
+      {
+        "methodId": "P4-M-FORM-QUALIFY",
+        "source": {
+          "kind": "P5_PINNED_JSON",
+          "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+          "pointer": "/methods/5",
+          "sha256": "1974b7d7101d10c8ac410be5da10ceddc20ea7c3254cd649b67ee20aa53082f8"
+        }
+      },
+      {
+        "methodId": "P4-M-GIAP-EXCEPT",
+        "source": {
+          "kind": "P5_PINNED_JSON",
+          "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+          "pointer": "/methods/6",
+          "sha256": "281e832f49e3ecc25c328bfec3f3354832f05c65b557dcecfe06809d89bf9f80"
+        }
+      },
+      {
+        "methodId": "P4-M-LOCAL-CLAUSES",
+        "source": {
+          "kind": "P5_PINNED_JSON",
+          "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+          "pointer": "/methods/7",
+          "sha256": "d7b6e5ddc44f1576697389ff3ea36dfcab5a3e4261a0688998e8f7a25f782229"
+        }
+      },
+      {
+        "methodId": "P4-M-T1-V1-REPORTED",
+        "source": {
+          "kind": "P5_PINNED_JSON",
+          "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+          "pointer": "/methods/8",
+          "sha256": "2a88d2e877d166690698f8a4507062dcbe1a2d857198b0222084aa953e3554ad"
+        }
+      },
+      {
+        "methodId": "P4-M-MAIN-PRESENCE",
+        "source": {
+          "kind": "P5_PINNED_JSON",
+          "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+          "pointer": "/methods/9",
+          "sha256": "35a4fe9cd106f9021fcd715aef7f78baa31030525640b28bff981c1c9302b98a"
+        }
+      },
+      {
+        "methodId": "P4-M-PHUMAU-CLOSING",
+        "source": {
+          "kind": "P5_PINNED_JSON",
+          "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+          "pointer": "/methods/10",
+          "sha256": "00d7c4da72208562eb851fb47abd02efa50f936e0a616822821cdac662e0c5f3"
+        }
+      }
+    ],
+    "dimensionFindings": {
+      "kind": "P5_PINNED_JSON",
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+      "pointer": "/dimensionFindings",
+      "sha256": "6104f22f501f562630e8a6a2ebc2fad38f8d73312fc38c9ad209d5831ef5eccc"
+    },
+    "surveyGaps": {
+      "kind": "P5_PINNED_JSON",
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+      "pointer": "/surveyGaps",
+      "sha256": "f5fb6d03a594cb2bfae000695e5fe29050f0d89c9b4acaf91df65fc6c709043d"
+    }
+  },
+  "formations": [
+    {
+      "ruleId": "P3-F-PT-REGISTRY",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+        "pointer": "/rules/0",
+        "sha256": "153dcddf1d9a2d7264569e45e863f21076aadc4aacbe5e4a2c112b965a459db3"
+      },
+      "expected": "UNRESOLVED",
+      "usage": "RESEARCH_CONTEXT_ONLY_NOT_CITED_INTERPRETATION"
+    },
+    {
+      "ruleId": "P3-F-PT-T1",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+        "pointer": "/rules/1",
+        "sha256": "86a193f97f57430d1d007179e8c1ece9350de43e692ad6eec7846bf5b5d21389"
+      },
+      "expected": "UNRESOLVED",
+      "usage": "RESEARCH_CONTEXT_ONLY_NOT_CITED_INTERPRETATION"
+    },
+    {
+      "ruleId": "P3-F-PT-QING",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+        "pointer": "/rules/2",
+        "sha256": "0a9d8e4d0dd5b6e32a7105a2df16a3b9e7c6c930f5892d52eb42682cec5baa9a"
+      },
+      "expected": "DOES_NOT_APPLY",
+      "usage": "RESEARCH_CONTEXT_ONLY_NOT_CITED_INTERPRETATION"
+    },
+    {
+      "ruleId": "P3-F-PT-MING-MODIFIERS",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+        "pointer": "/rules/3",
+        "sha256": "6aac9868935c5bcedf9fa48acb629fd01e77f55aa575acccdb883b0c0f5d1e76"
+      },
+      "expected": "DOES_NOT_APPLY",
+      "usage": "RESEARCH_CONTEXT_ONLY_NOT_CITED_INTERPRETATION"
+    },
+    {
+      "ruleId": "P3-F-TA-REGISTRY",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+        "pointer": "/rules/4",
+        "sha256": "ac3358dd198ababc7531b21e5afd8e3b07276117c920b51b33697aa3fa2aa288"
+      },
+      "expected": "UNRESOLVED",
+      "usage": "RESEARCH_CONTEXT_ONLY_NOT_CITED_INTERPRETATION"
+    },
+    {
+      "ruleId": "P3-F-KV-GIAP",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+        "pointer": "/rules/5",
+        "sha256": "55bbb68c7ca76d680e0f0dd5045531c4e3b09d6b8ffebbe81bbb33ceef896a92"
+      },
+      "expected": "DOES_NOT_APPLY",
+      "usage": "RESEARCH_CONTEXT_ONLY_NOT_CITED_INTERPRETATION"
+    },
+    {
+      "ruleId": "P3-F-KV-ZUO",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+        "pointer": "/rules/6",
+        "sha256": "d8dcbc16203abc8fe32e447746401f763d06e3ba40ddcc9dd7d06ce0a032a74a"
+      },
+      "expected": "DOES_NOT_APPLY",
+      "usage": "RESEARCH_CONTEXT_ONLY_NOT_CITED_INTERPRETATION"
+    },
+    {
+      "ruleId": "P3-F-KV-ZUO-W1-OPPOSITE",
+      "source": {
+        "kind": "P5_PINNED_JSON",
+        "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+        "pointer": "/rules/7",
+        "sha256": "7e64a3c29c1374d88cdbc5ac8828b93efd272e3bdafd1f4d5370144ebe22ee36"
+      },
+      "expected": "DOES_NOT_APPLY",
+      "usage": "RESEARCH_CONTEXT_ONLY_NOT_CITED_INTERPRETATION"
+    }
+  ],
+  "lineage": {
+    "p1Relations": {
+      "kind": "P5_PINNED_JSON",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+      "pointer": "",
+      "sha256": "e3646475726b907780c236a2e4ae08e24a9d205735a879ef2c0292ff8b39babd"
+    },
+    "p3Interactions": {
+      "kind": "P5_PINNED_JSON",
+      "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+      "pointer": "",
+      "sha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+    },
+    "p3Inventory": {
+      "kind": "P5_PINNED_JSON",
+      "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+      "pointer": "/inventory",
+      "sha256": "7b3a1e98859f9abbbf3f3cbc4c3051e550b4e19863569c7f661667af60086c8b"
+    },
+    "p4Corrections": {
+      "kind": "P5_PINNED_JSON",
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/reconciliation.authored.json",
+      "pointer": "",
+      "sha256": "e4e0f044fe117b55d90006119cad418c45bc6ee67425c823b29d048da96991f1"
+    },
+    "p4Counterexamples": {
+      "kind": "P5_PINNED_JSON",
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/counterexamples.authored.json",
+      "pointer": "",
+      "sha256": "53f7073cc1a8af9eb5d301d3075c3ce06a3a0ab936a9608e8b03ae104b2adfca"
+    }
+  },
+  "searchLimits": {
+    "scope": "Committed local P1/P2/P3/P4, Wave2 transcriptions/comparison, Qing juan2/3 captures and existing audit; no external book access or authentication.",
+    "searchedTerms": [
+      "身命同宮",
+      "命身同宮",
+      "身宮 命宮",
+      "命克局",
+      "命剋局",
+      "局克命",
+      "Thân cư Mệnh",
+      "Mệnh khắc Cục",
+      "安命主",
+      "安身主",
+      "陰男",
+      "陰陽"
+    ],
+    "absenceClaim": "No directly operand-bound interpretation located in this surveyed corpus; not a claim that no tradition contains one."
+  },
+  "inputs": [
+    {
+      "path": "backend/src/engine/normalizeChart.js",
+      "sha256": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b"
+    },
+    {
+      "path": "backend/src/engine/schoolProfile.js",
+      "sha256": "a828a2a63abd5ffb9b17fb84b07e5a339510205a4be41eab44fa763f76be6890"
+    },
+    {
+      "path": "backend/src/engine/tuviRules.mjs",
+      "sha256": "d9f2fbcd3a3877eccfe10ce83485d9c50d1ab63b1bfdab93da4a6f6876c8b343"
+    },
+    {
+      "path": "backend/src/interpretation/wholeChart.js",
+      "sha256": "73bcfeebffb1a9803dcba022ce78a83999ec0411954cdde8c0d71c990191fbe7"
+    },
+    {
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "sha256": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09"
+    },
+    {
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "sha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md",
+      "sha256": "97c374e54f9100df437b920f541a600b1cac85d1d75b50c5576bb1e2e84aa66b"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "sha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "sha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+      "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/node-origins.json",
+      "sha256": "cddcc2737a3f94d54463f73199a7289f56bbcf3628c6df20fec165c9b31c230f"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+      "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "sha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+      "sha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+      "sha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-ref001-interactions/research-index.json",
+      "sha256": "2fbabc570357359e599b0852006d432e283d04bc5d4912fc46144a05366e6cd6"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/counterexamples.authored.json",
+      "sha256": "53f7073cc1a8af9eb5d301d3075c3ce06a3a0ab936a9608e8b03ae104b2adfca"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/methods.authored.json",
+      "sha256": "70e3c606c3e6807d17653b228129c7f8830eb646a2af25b7dfa2e5997801cfa7"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+      "sha256": "5da4d9bce9fbdb674db267d50e80d63a21639f376688d524afc49a4e3d653731"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palaces.authored.json",
+      "sha256": "22b84b84d1338462d989fe97ddc3650ec9abc114f4df32cab26d05fd0d8a4946"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/reconciliation.authored.json",
+      "sha256": "e4e0f044fe117b55d90006119cad418c45bc6ee67425c823b29d048da96991f1"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "sha256": "01e87cf81062066ff2c029088686c91e280f4f33a49aa343d4e3454bf4d05be1"
+    },
+    {
+      "path": "docs/tuvi/INTERPRETATION_DOMAIN_AUDIT_V3.md",
+      "sha256": "add3ec8835b4ede98ac9f2d5ec7d4d45bc5845dd7b38dfb8c1e3e94bd6c22cad"
+    },
+    {
+      "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+      "sha256": "c8540e79e0c6cdb46bad742505e974bf50bcadcb43b54de2960215daf1c2d3c1"
+    },
+    {
+      "path": "docs/tuvi/REFERENCE_CHART_001.md",
+      "sha256": "c2a74b5f2a53ef514b599e577cc861be6b126465c71683f553e76568adfeb562"
+    },
+    {
+      "path": "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+      "sha256": "ad7b2d1bc213dac4448d7e06ca11b9f93094b5bb369b9e6c37b7c5a81f004074"
+    }
+  ]
+}
