@@ -1,0 +1,198 @@
+[
+  {
+    "path": "backend/src/calendar/b3Calendar.js",
+    "sha256": "6840c7c9a3031af860d05362d6e8131c0940dd7ce0b1aff14ea41eec344b43ee"
+  },
+  {
+    "path": "backend/src/calendar/b3Range.js",
+    "sha256": "6ccf139614d0e5b26fe4ac5a09bcdbfe28acb1b07d430fa330b2a5c0ab2be01f"
+  },
+  {
+    "path": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
+    "sha256": "ea72c43fcc971adb481af207012ab966d725d342f406b2ffc3873add84961a16"
+  },
+  {
+    "path": "backend/src/data/NAP_AM_MAP.json",
+    "sha256": "7b51e01db0da1d03e1c3050de3c3c82054669ddfc5d6b98eeec1ad71cae3f44a"
+  },
+  {
+    "path": "backend/src/data/bsArray.json",
+    "sha256": "e6b34abbb232f315400d1cd3bfb8873b25c3dc6e4b2725279d0e202915ebcfd6"
+  },
+  {
+    "path": "backend/src/data/khoiMap.json",
+    "sha256": "4f8aca679c2fb977a64dad35e64a348815a7f68918482a6ec0e14c0a6ead96e7"
+  },
+  {
+    "path": "backend/src/data/locMap.json",
+    "sha256": "51428adc15f8664a955bda2fd78510e03037d5e565aeab3185bca38ed8f4b16f"
+  },
+  {
+    "path": "backend/src/data/meanings/legacy-stars.v1.json",
+    "sha256": "2cdcd9f61d4bcfa9b3ac53bd817fa37f7e5a50796f181409a38c3f2798a651be"
+  },
+  {
+    "path": "backend/src/data/phuRing.json",
+    "sha256": "1fe813a8af7b3173b10a912ad2a6ea4faf216c359cdfc01ab1d235d198cbc1ec"
+  },
+  {
+    "path": "backend/src/data/starStatus.json",
+    "sha256": "2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f"
+  },
+  {
+    "path": "backend/src/data/tsArray.json",
+    "sha256": "5c9e18c4d0a775bad68ada00bb89cedc563b7388f34306e91494660aee840d26"
+  },
+  {
+    "path": "backend/src/data/tuHoaMap.json",
+    "sha256": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494"
+  },
+  {
+    "path": "backend/src/data/tuviRing.json",
+    "sha256": "19e4f6f5c27de6d92aad3cc5323b8f3b13b7ec2ffa69de5e884fa567e9eb8fcb"
+  },
+  {
+    "path": "backend/src/data/vietMap.json",
+    "sha256": "f8a2727d255a3a5bb7a481bf698001819cd5660553adeba6ee351e3e4d4f0b26"
+  },
+  {
+    "path": "backend/src/engine/chartInput.js",
+    "sha256": "f8dd5bb4dfe0c556794fce189abbea9cf134e934beb5f4e6c17a5980ae25bf54"
+  },
+  {
+    "path": "backend/src/engine/constants.js",
+    "sha256": "849e69d15a2709e7350f09b673fe558774db9eb3d02116a1b5c23a0d38da18ef"
+  },
+  {
+    "path": "backend/src/engine/hourBranch.js",
+    "sha256": "c9e4c30c2939c64bdab3a98d378200f2be8ecbf801bb33446a74fc262827d625"
+  },
+  {
+    "path": "backend/src/engine/lunar.js",
+    "sha256": "16324a19bc725173d0a498e2fd55d37b138986ff0f82c5ecf7eeba8ceb0d02ae"
+  },
+  {
+    "path": "backend/src/engine/normalizeChart.js",
+    "sha256": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b"
+  },
+  {
+    "path": "backend/src/engine/palaceCatalog.js",
+    "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9"
+  },
+  {
+    "path": "backend/src/engine/schoolProfile.js",
+    "sha256": "a828a2a63abd5ffb9b17fb84b07e5a339510205a4be41eab44fa763f76be6890"
+  },
+  {
+    "path": "backend/src/engine/starCatalog.js",
+    "sha256": "5fc308599204b76e6a801a8ecbef1967b297f14514fde8d67c03be4f17188317"
+  },
+  {
+    "path": "backend/src/engine/starNames.js",
+    "sha256": "e2e57372c9df9e4c5bce9c6082260421901bb8d9cbb09341d08e1a37b9586417"
+  },
+  {
+    "path": "backend/src/engine/tuviRules.mjs",
+    "sha256": "d9f2fbcd3a3877eccfe10ce83485d9c50d1ab63b1bfdab93da4a6f6876c8b343"
+  },
+  {
+    "path": "backend/test/fixtures/b3Utc7References.mjs",
+    "sha256": "0050ad9e651c151244db4b79568e170da4acb1a2664f3053d91f88041d99b224"
+  },
+  {
+    "path": "backend/test/fixtures/de441Utc7Events.mjs",
+    "sha256": "f00e7b6f50c70b697e2909f09e29c13fadf7c79cc01617252a0fc79be9c86930"
+  },
+  {
+    "path": "backend/test/fixtures/publishedNewMoons.mjs",
+    "sha256": "fb35a2be3ab740906c13d1b4278ff6cbdc4d09022a3c16bba4ccaa936a347ed1"
+  },
+  {
+    "path": "backend/test/fixtures/reference-chart-001.baseline.json",
+    "sha256": "b8ae2b1c6eb1cdbf57aaff0f7a1569edd5b4e76198256ec51f35b1d744cee66b"
+  },
+  {
+    "path": "docs/engineering/INTERPRETATION_C2_EXECUTION.md",
+    "sha256": "1ccd9951fcee5d9869a9280ad9180a7bc7104f1d6869e2377b6fbb6c68a4e000"
+  },
+  {
+    "path": "docs/engineering/quality/REFERENCE_CHART_001_BASELINE.md",
+    "sha256": "46964380274b5f1f9ba61ecc42ebf684003992d81b0558690efb24c157039e91"
+  },
+  {
+    "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+    "sha256": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09"
+  },
+  {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+    "path": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.json",
+    "sha256": "1b9a65110fb8a051978d96786902af6b6f56cfc92d1868ab56b130e89d8fca86"
+  },
+  {
+    "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+    "sha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6"
+  },
+  {
+    "path": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "sha256": "4212d5df49abe26b5afd3b3a64890f62b5f08c6add88eaa91ccbcb0be867d094"
+  },
+  {
+    "path": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "sha256": "e2732d56241176e51bafcfb7bdedb422c1ccb7178d3fe91a6ae142eb6169e225"
+  },
+  {
+    "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+    "sha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/t1-calculation-spans.txt",
+    "sha256": "c44b78eebe208ed7d3d97df429d7a638ef3eb7ea19ce8a06f66bafe5c15526e9"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p2-domain-unblocking/rulings.authored.json",
+    "sha256": "9ac6503a02ded58ff264679519433bfb6db89b90db559682a3b0239f17b08ce9"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-source-fixture-verification/derive.mjs",
+    "sha256": "356a16a9c6138b24e1f50fb4da9247c75ea3e87f9e2406425cb7f0150595bece"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-source-fixture-verification/evidence/acquisition.json",
+    "sha256": "04224efc2dede49f34092d8d57377d9bf69c3ff1a30bdbb6d4515de4ccb1ce9f"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-source-fixture-verification/evidence/calendar-checks.json",
+    "sha256": "4cd5a76e735b23d84ede6812f68e9be8487f9e10d5879a7968beea84ea099b20"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-source-fixture-verification/evidence/iztro-package-lock.json",
+    "sha256": "a82628b5c38a5827843e7e7874a48ccff0543a32ac725bc0f7fb8d464e2b45e1"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+    "sha256": "5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0"
+  },
+  {
+    "path": "docs/planning/TUVI_INTERPRETATION_ROADMAP_V3.md",
+    "sha256": "dc7d0a5fc8242f1e13b9e83ba78839385db771a8257f5789ad18ec45bf1dbcd8"
+  },
+  {
+    "path": "docs/tuvi/ENGINE_CALENDAR_CONVENTIONS.md",
+    "sha256": "16bb121462f3495c4f05fccdb7b25724a72bc8cacae9cfea8b81daee41e47dc2"
+  },
+  {
+    "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+    "sha256": "c8540e79e0c6cdb46bad742505e974bf50bcadcb43b54de2960215daf1c2d3c1"
+  },
+  {
+    "path": "docs/tuvi/REFERENCE_CHART_001.md",
+    "sha256": "c2a74b5f2a53ef514b599e577cc861be6b126465c71683f553e76568adfeb562"
+  },
+  {
+    "path": "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+    "sha256": "ad7b2d1bc213dac4448d7e06ca11b9f93094b5bb369b9e6c37b7c5a81f004074"
+  }
+]
