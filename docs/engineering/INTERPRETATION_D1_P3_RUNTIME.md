@@ -1,6 +1,8 @@
 # D1: P3 runtime evidence
 
-Baseline: `06434ca` (main, merged #215/#216). P2 C2 is reused unchanged.
+Baseline: `69989da` (main, merged #215–#218), reconciled from initial
+`06434ca`. P2 C2 is reused unchanged. #217/#218 add independent source/fixture
+evidence without changing pinned runtime inputs. Their proposals are not activated.
 This is private interpretation evidence, never publication or source approval.
 
 `p3Runtime.js` pins the P3 index/documents and verifies all22 actual indexed
@@ -64,3 +66,8 @@ D-1/D-2/D-3, source-profile activation, source authenticity/rights and unresolve
 operand definitions remain open. `method: NONE`; no P5/P7 runtime, numeric verdict,
 VCD borrowing, source rewrite or release decision is introduced. D2 consumes this
 layer as evidence only. Public release and runtime read APIs remain unchanged.
+
+After rebasing onto69989da, focused P3 tests6/6 PASS (650.93ms test body)
+and `node backend/scripts/p3RuntimeAcceptance.mjs --check` PASS at7b7360e.
+The full-suite result above belongs to the original implementation tree; it is
+not a fresh hosted CI result or a claim that all independent placement gaps closed.
