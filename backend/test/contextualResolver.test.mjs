@@ -452,9 +452,21 @@ test('isolation: unreachable from server, app, pipeline, eligibility, publicAnal
     // Contextual publication V1 modules that name the profile or its modules: the runtime (pinned in
     // backendHardening.test.mjs), the build-time release policy and its build script.
     const PUBLICATION = [RUNTIME, ...['contextualReleasePolicy.js', 'contextualContent.js'].map((f) => path.join(BACKEND, 'src', 'knowledge', 'contextualRelease', f)), path.join(BACKEND, 'scripts', 'buildContextualRelease.mjs')];
+    // V3 reuses the leaf primitives as a private consumer. Pin the exact dependency; every other
+    // contextual reference remains forbidden, and the complete V3 namespace must remain unserved.
+    const V3_ROOT = path.join(SEM, 'interpretationV3');
+    const V3_APPLICABILITY = path.join(V3_ROOT, 'applicability.js');
+    for (const entryFile of entries) for (const file of reachableFiles(entryFile)) assert.ok(!file.startsWith(`${V3_ROOT}${path.sep}`), `private V3 module ${file} is reachable from ${entryFile}`);
     const allowed = new Set([...OWN, ...SCRIPTS, ...PUBLICATION, RELEASE_POLICY_V2, path.join(BACKEND, 'scripts', 'runTests.mjs')]);
     for (const f of [...scan(path.join(BACKEND, 'src')), ...scan(path.join(BACKEND, 'scripts')), path.join(BACKEND, 'server.js')].filter((x) => /\.(m?js)$/.test(x))) {
         if (allowed.has(f)) continue;
+        if (f === V3_APPLICABILITY) {
+            const text = readFileSync(f, 'utf8'), statement = "import { makeLeafContext, chartContextOf } from '../contextualLeaves.js';";
+            assert.equal(text.split(statement).length, 2, 'V3 has exactly its reviewed shared-leaf import');
+            assert.ok(!MARK.test(text.replace(statement, '')), 'V3 must not gain any other contextual dependency');
+            for (const token of [/\bfetch\s*\(/, /node:https?/, /anthropic|openai|langchain|@ai-sdk|node:net|child_process/i, /process\.env/, /writeFileSync|appendFileSync/]) assert.ok(!token.test(text), `private V3 matches ${token}`);
+            continue;
+        }
         assert.ok(!MARK.test(readFileSync(f, 'utf8')), `${f} refers to the contextual resolver`);
     }
     // Pinned imports: catalogs, the unchanged pipeline (read only), the semantic engine and the shared core. No network, no model.

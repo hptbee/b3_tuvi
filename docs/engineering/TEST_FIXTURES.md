@@ -276,3 +276,18 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 - `interpretationV3ReviewedContract.test.mjs`: additive V2 contract and V1 compatibility, real source-span hashes, synthetic mapping/status/provenance attacks; no publication or expert attestation.
 - `interpretationV3Migration.test.mjs`: complete record archival, deterministic offline staging, explicit mapping failures and source-integrity mutations; regeneration is an engineering consistency check.
 - `interpretationV3MigrationParity.test.mjs`: actual contextual adapter reconciliation and projected legacy behavior on Reference Chart 001 plus six existing valid civil-input counterexamples; reviewed decisive/uncomputable metadata retained, not a V3 evaluator or proof of source correctness.
+
+## V3 intrinsic applicability
+
+- `interpretationV3Applicability.test.mjs`: literal contract7.1 ordering, Kleene masking, V3 tree/resource bounds, exact P1 decisive nodes, unknown operands, pinned-blocker and profile/hostile-input attacks; engine-derived charts, no expert/source authenticity claim.
+- `interpretationV3Alternatives.test.mjs`: independent literal side/list conditions and reviewed AST tuples, quorum guard retention and direct host/opposite semantics; synthetic star moves are predicate witnesses, never engine-reachable chart claims.
+- `interpretationV3ApplicabilityParity.test.mjs`: P1/P2 accounting, frozen verification/specs hash binding, all158evaluable units on1152fixedcivilinputs (182016decisions); legacy behavior comparison with explicitly justified7.1/anchor differences, not independent domain truth.
+- `interpretationV3ApplicabilityMutation.test.mjs`: five selected in-memory source mutations (ordering, exclusion, node bound, required blocker, unapproved profile) with literal failing witnesses; no source file edited and no claim of exhaustive coverage.
+
+## V3 Rule E
+
+- `interpretationV3Peers.test.mjs`: literal peer-effect/status matrix, engine-derived Ref001 and real cross-host compatibility counterexample, unresolved CSI-D-027, nonlive lint, missing encoding, immutable two-pass order independence and hostile batch bounds. Synthetic cross-star LIVE logic is labelled; it is not a production relation, independent chart oracle or publication grant.
+
+## V3 P2 staged encoding
+
+- `interpretationV3P2Encoding.test.mjs`: exact pinned 80-record archives,65 additive /3 staged encodings and15 blockers,39 SPECS links; literal clause/polarity/time/kin preservation, line-span hashes, original/counterfactual transformed-star dependency metadata, source/schema/publication mutations and hostile input rejection. No /3 execution, witness execution or release is claimed.

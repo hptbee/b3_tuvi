@@ -1,0 +1,128 @@
+// Offline staged P2 encoding only. /3 is deliberately rejected by the existing /2 executor.
+import Ajv from 'ajv';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
+import { snapshotData } from '../plainSnapshot.js';
+import { reviewedDigest, REVIEWED_TREE_LIMITS } from './reviewedPacket.js';
+import { getStarById } from '../../../engine/starCatalog.js';
+const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', import.meta.url), 'utf8'));
+const ajv = new Ajv({ strict: true, allErrors: true, ownProperties: true });
+for (const file of ['common.v2', 'interpretation-unit.v3']) ajv.addSchema(JSON.parse(readFileSync(new URL(`./schemas/${file}.schema.json`, import.meta.url), 'utf8')));
+const schema = ajv.getSchema('urn:b3:interpretation-v3:interpretation-unit:3');
+const packetRef = 'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json';
+const freeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
+const snap = x => {
+    const s = snapshotData(x, { nodes: 65536, depth: 48, keys: 1024, string: 1 << 20 });
+    if (!s.ok) throw Error('INVALID_DATA');
+    // Bound aggregate text before canonical digest serialization or Ajv; repeated strings count at every occurrence.
+    let textBytes = 0;
+    const add = text => { textBytes += Buffer.byteLength(text, 'utf8'); if (textBytes > (4 << 20)) throw Error('AGGREGATE_TEXT_LIMIT'); };
+    const visit = value => {
+        if (typeof value === 'string') add(value);
+        else if (value && typeof value === 'object') for (const [key, child] of Object.entries(value)) { add(key); visit(child); }
+    };
+    visit(s.value);
+    return s.value;
+};
+const hash = text => createHash('sha256').update(text).digest('hex');
+const fail = code => { throw Error(code); };
+function checkedContext(input) {
+    const c = snap(input), { raw, source } = c;
+    if (!raw || reviewedDigest(raw) !== pins.units[raw.unitId] || reviewedDigest(source) !== pins.source
+        || reviewedDigest(c.p1Conventions) !== pins.p1Conventions || reviewedDigest(c.p2Conventions) !== pins.p2Conventions) fail('P2_REGISTRY_MISMATCH');
+    const text = typeof c.sourceText === 'string' ? c.sourceText.replace(/\r\n/g, '\n') : null;
+    if (text === null || hash(text) !== source.fileLfSha256) fail('SOURCE_INTEGRITY_FAILURE');
+    const line = text.split('\n')[raw.locator.line - 1];
+    if (!line || source.path !== raw.locator.path || raw.locator.source !== 'J2' || hash(line) !== raw.locator.lfLineSha256 || !line.includes(raw.clause)) fail('SOURCE_INTEGRITY_FAILURE');
+    return c;
+}
+function compile(c) {
+    const { raw: r, source } = c;
+    if (!r.starId || r.encodeStatus === 'BLOCKED_RESEARCH') fail(!r.starId ? 'SECTION_ANCHOR_NOT_DEFINED' : 'RB607_RESEARCH_BLOCKED');
+    if (!getStarById(r.starId)) fail('INVALID_STAR_IDENTITY');
+    const locator = { file: source.path, startLine: r.locator.line, endLine: r.locator.line, hash: r.locator.lfLineSha256, hashMethod: 'LF_SPAN_SHA256' };
+    const known = new Set([...c.p1Conventions.conventions, ...c.p2Conventions.conventions].map(v => v.id));
+    const visited = new Set();
+    function annotate(node, side, path = '$', depth = 1, state = { count: 0 }) {
+        if (node === null) return null;
+        if (++state.count > REVIEWED_TREE_LIMITS.nodes || depth > REVIEWED_TREE_LIMITS.depth) fail('TREE_RESOURCE_LIMIT');
+        const matches = r.nodes.filter(n => n.side === side && n.path === path);
+        if (matches.length !== 1 || matches[0].op !== node.op) fail('INVALID_NODE_MAPPING');
+        const record = matches[0]; visited.add(`${side}:${path}`);
+        if ([...record.conventions, ...(record.withinConventions ?? [])].some(id => !known.has(id))) fail('UNKNOWN_CONVENTION');
+        const out = { ...node, origin: record.origin, originRef: { unit: r.unitId, side, path }, ruleCode: `P2-ENCODING:${side}:${path}`,
+            evidence: [locator], conventions: record.conventions, withinConventions: record.withinConventions ?? [] };
+        if (node.items) out.items = node.items.map((child, i) => annotate(child, side, `${path}.items[${i}]`, depth + 1, state));
+        if (node.item) out.item = annotate(node.item, side, `${path}.item`, depth + 1, state);
+        if (node.op === 'unresolved') out.operand = { operand: node.operand,
+            reasonCode: record.origin === 'PROJECT_CONVENTION' ? 'CONVENTION_OPEN' : record.conventions.includes('RU.READING_OPEN') ? 'READING_OPEN' : 'FORMATION_UNDEFINED',
+            blocker: 'P2_RESEARCH_GAP', additionalReasons: [] };
+        return out;
+    }
+    const condition = annotate(r.condition, 'condition'), exclusion = annotate(r.exclusion, 'exclusion');
+    if (visited.size !== r.nodes.length) fail('INVALID_NODE_MAPPING');
+    const dependencies = [];
+    function inspect(node, side, path = '$', alternativeOrdinal = null) {
+        if (!node) return;
+        const ids = [node.starId, node.star, ...(node.starIds ?? []), ...(node.stars ?? [])].filter(Boolean);
+        if (ids.some(id => !getStarById(id))) fail('INVALID_STAR_IDENTITY');
+        const transformed = ids.filter(id => getStarById(id).category === 'tu_hoa');
+        if (transformed.length) dependencies.push({ unitId: r.unitId, side, path, alternativeOrdinal,
+            originalOperand: { op: node.op, starId: node.starId ?? null, star: node.star ?? null, starIds: node.starIds ?? [], stars: node.stars ?? [] },
+            catalogCategory: 'tu_hoa', identities: transformed, schoolBindingStatus: 'UNSPECIFIED_IN_PACKET', carrier: null,
+            reasonCode: 'TU_HOA_SCHOOL_VARIANT', blocker: 'TU_HOA_BINDING_UNRESOLVED' });
+        node.items?.forEach((n, i) => inspect(n, side, `${path}.items[${i}]`, alternativeOrdinal));
+        if (node.item) inspect(node.item, side, `${path}.item`, alternativeOrdinal);
+    }
+    inspect(r.condition, 'condition'); inspect(r.exclusion, 'exclusion');
+    r.alternatives.forEach((alternative, i) => { if (Object.hasOwn(alternative, 'condition')) inspect(alternative.condition, 'condition', '$', i); if (Object.hasOwn(alternative, 'exclusion')) inspect(alternative.exclusion, 'exclusion', '$', i); });
+    const unit = { schemaVersion: 'b3.interpretation-v3/3', unitId: r.unitId, scope: 'STAR_PLACEMENT', executionStatus: 'STAGED_NOT_EXECUTABLE', calculationLayer: 'NATAL',
+        anchors: { stars: [{ starId: r.starId, role: 'host' }], palace: { functionPalaceId: r.palace } },
+        binding: { school: null, schoolBindingStatus: 'UNSPECIFIED_IN_PACKET', sources: [{ sourceId: source.sourceId, editionId: source.editionId, locator, role: 'primary', witnessFamily: source.sourceId }], witnessIndependence: 'UNKNOWN' },
+        statement: { clause: r.clause, gloss: r.gloss, valence: r.valence, domains: r.domains, kinRole: r.kinRole ?? null,
+            sourceStrength: { wording: null, gloss: null }, timing: r.timing === 'NATAL' ? 'UNSPECIFIED' : r.timing,
+            nature: 'TRADITIONAL_SYMBOLIC', editorialRefs: ['v3-p2-ref001-star-specs'], notes: r.notes }, condition, exclusion,
+        status: { sourceFidelity: 'NOT_REVIEWED', editorialRelease: { state: 'WITHHELD' }, traditionalValidation: 'NONE', sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
+        provenance: { packetRef, unitDigest: pins.units[r.unitId], packetDigest: pins.packet, sourceArchiveId: `archive:${r.unitId}`,
+            encodeStatus: r.encodeStatus, blockers: r.blockers, unresolvedFields: ['binding.school', 'statement.sourceStrength', 'alternativePlan'],
+            alternativePlanStatus: 'NOT_IMPLEMENTED', dependencyDigest: reviewedDigest(dependencies) } };
+    return { unit, dependencies };
+}
+export function validateP2EncodedUnit(input, context) {
+    try {
+        const unit = snap(input), c = checkedContext(context), expected = compile(c);
+        if (!schema(unit)) fail('SCHEMA_VIOLATION');
+        if (!isDeepStrictEqual(unit, expected.unit)) fail('P2_ENCODING_MISMATCH');
+        return freeze({ valid: true, errors: [] });
+    } catch (e) { return freeze({ valid: false, errors: [{ path: '/', code: e.message }] }); }
+}
+export function compileP2Placement(context) {
+    try {
+        const c = checkedContext(context), output = compile(c);
+        if (!schema(output.unit)) fail(`SCHEMA_VIOLATION:${JSON.stringify(schema.errors)}`);
+        return freeze({ valid: true, errors: [], ...output, sourceArchive: c.raw });
+    } catch (e) { return freeze({ valid: false, errors: [{ path: '/', code: e.message }], unit: null, dependencies: [], sourceArchive: null }); }
+}
+export function loadP2EncodingInputs(root) {
+    const read = file => JSON.parse(readFileSync(resolve(root, file), 'utf8'));
+    const packet = read(packetRef);
+    if (reviewedDigest(packet) !== pins.packet) fail('P2_PACKET_MISMATCH');
+    const source = read('docs/knowledge/research/contextual-stars-v2/SPECS.json').sources.J2;
+    if (reviewedDigest(source) !== pins.source) fail('P2_SOURCE_DESCRIPTOR_MISMATCH');
+    return { packet, source, sourceText: readFileSync(resolve(root, source.path), 'utf8'),
+        p1Conventions: read('docs/knowledge/research/v3-domain-rulings-p1/conventions.json'),
+        p2Conventions: read('docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json') };
+}
+
+export function buildP2Staging(root) {
+    const { packet, ...context } = loadP2EncodingInputs(root);
+    const records = packet.units.filter(raw => raw.source !== 'SPECS').map(raw => {
+        const result = compileP2Placement({ ...context, raw });
+        return { unitId: raw.unitId, ...result, sourceArchive: raw };
+    });
+    return freeze({ schema: 'b3.p2-staging/1', executionStatus: 'STAGED_NOT_EXECUTABLE',
+        records, specsLinks: packet.units.filter(raw => raw.source === 'SPECS').map(raw => raw.unitId),
+        witnesses: { total: packet.counts.witnesses, byKind: packet.counts.witnessesByKind, status: 'NOT_EXECUTED_BY_STAGING' } });
+}

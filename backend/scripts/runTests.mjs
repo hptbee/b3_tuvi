@@ -6,6 +6,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
+    'test/interpretationV3P2Encoding.test.mjs',
+    'test/interpretationV3Peers.test.mjs',
+    'test/interpretationV3Applicability.test.mjs',
+    'test/interpretationV3Alternatives.test.mjs',
+    'test/interpretationV3ApplicabilityParity.test.mjs',
+    'test/interpretationV3ApplicabilityMutation.test.mjs',
     'test/interpretationV3ReviewedPacket.test.mjs',
     'test/interpretationV3ReviewedContract.test.mjs',
     'test/interpretationV3Migration.test.mjs',
