@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'vite';
 import { fileURLToPath } from 'node:url';
 import { castLocalChart } from '../../backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js';
+import localPalaceProvider from '../src/preview/localPalaceProvider.js';
 import localProvider from '../src/preview/localProvider.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 test('explicit local workflow executes actual provider and proxy; rejects unauthorized origin/header/budget',async()=>{
@@ -18,6 +19,8 @@ test('explicit local workflow executes actual provider and proxy; rejects unauth
         const selection={chartId:'v3-real-proxy',starId:'thien_phu',palaceId:'menh'};
         const result=await localProvider({selection,committed:{chart,input},signal:new AbortController().signal}).catch(error=>{throw new Error(`${error.message}: ${JSON.stringify(seen)}`);});
         assert.equal(result.units.find(u=>u.id==='CSI-v1-thien_phu-menh-12').status,'APPLIES_UNDER_CONVENTION');
+        const palace=await localPalaceProvider({selection:{kind:'palace',chartId:selection.chartId,palaceId:'menh'},committed:{chart,input},signal:new AbortController().signal});
+        assert.equal(palace.dossier.unitIds.length,20);assert.equal(palace.method,'NONE');
         for(const headers of [{'content-type':'application/json',origin},{'content-type':'application/json',origin:'https://attacker.example','x-b3-v3-preview':'1'}]) {
             const denied=await nativeFetch(origin+'/__internal/v3-preview',{method:'POST',headers,body:'{}'}); assert.equal(denied.status,403);
         }

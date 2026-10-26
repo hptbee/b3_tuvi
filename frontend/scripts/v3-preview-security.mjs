@@ -47,8 +47,8 @@ for (const mode of ['production', 'internal-preview']) test(`production build re
   const outputs = Array.isArray(result) ? result.flatMap(r => r.output) : result.output;
   for (const item of outputs) {
     if (item.type === 'chunk') {
-      assert.ok(!Object.keys(item.modules).some(id => id.includes('/src/preview/') || id.includes('/.v3-preview/')), item.fileName);
-      assert.doesNotMatch(item.code, /v3-preview\/1|SYNTHETIC:|Xem trước diễn giải V3 nội bộ|virtual:internal-v3/);
+      assert.ok(!Object.keys(item.modules).some(id => id.includes('/src/preview/') || id.includes('/.v3-preview/') || id.endsWith('/v3PalacePreview.js') || id.endsWith('/v3PreviewHostIds.js')), item.fileName);
+      assert.doesNotMatch(item.code, /v3-palace-preview\/1|Chứng cứ cung V3|v3-preview\/1|SYNTHETIC:|Xem trước diễn giải V3 nội bộ|virtual:internal-v3/);
     } else if (typeof item.source === 'string') assert.doesNotMatch(item.source, /\.v3-preview|SYNTHETIC:/);
   }
 });

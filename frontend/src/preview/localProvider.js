@@ -12,7 +12,7 @@ export async function createPreviewRequest({ selection, committed }) {
     profile: { engineVersion: 'b3-normalized-natal-v1', schoolId: chart.schoolId, calendarConvention: committed.chart.calendar.convention,
       brightnessProfile: null, tuHoaTable: 'RUNTIME_ENGINE', chuMenhBy: 'yearChi' } };
 }
-export default async function localProvider({ selection, committed, signal }) {
+export async function fetchLocalPreview({ selection, committed, signal }) {
   const request = await createPreviewRequest({ selection, committed });
   if (signal?.aborted) throw new Error('Cancelled');
   const response = await fetch('/__internal/v3-preview', { method: 'POST', headers: { 'content-type': 'application/json', 'x-b3-v3-preview': '1' },
@@ -22,6 +22,11 @@ export default async function localProvider({ selection, committed, signal }) {
   let bytes = 0;
   while (true) { const { done, value } = await reader.read(); if (done) break; bytes += value.byteLength; if (bytes > 256 * 1024) { await reader.cancel(); throw new Error('Response limit'); } parts.push(value); }
   const data = JSON.parse(await new Blob(parts).text());
-  if (adaptV3Preview(data, selection).state === 'invalid_response') throw new Error('Invalid preview response');
+  return data;
+}
+
+export default async function localProvider(args) {
+  const data = await fetchLocalPreview(args);
+  if (adaptV3Preview(data, args.selection).state === 'invalid_response') throw new Error('Invalid preview response');
   return data;
 }

@@ -297,3 +297,7 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 - `interpretationV3LocalPreview.test.mjs`: actual Ref001 server cast, prepared /2+/3 evaluator, Rule E, authenticated loopback HTTP and strict presentation-adapter checks; malicious requests are synthetic security cases. These are engineering/source-comparative observations, not expert golden charts or publication grants.
 
 - `interpretationV3P3Runtime.test.mjs`: P3 source-comparative Ref001 expectations and synthetic ring-geometry controls;25 projections reuse existing P2 identities/results. Positive giáp/distributed/body-opposite geometry never grants interpretation under unresolved source/owner holds. Pin/origin/blocker mutations and forged-index cases are synthetic engineering regressions, not source approval or independent natal/golden charts.
+
+- `interpretationV3PalaceDossiers.test.mjs`: source-comparative P4 membership, real runtime evidence organization, inherited synthetic mutations and validator rejection; not independently verified natal/golden evidence.
+
+- `interpretationV3PalacePreview.test.mjs`: real authenticated local HTTP and strict presentation contract regression; Ref001 is engine-cast, not an independent natal oracle.
