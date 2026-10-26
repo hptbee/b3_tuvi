@@ -1,0 +1,2554 @@
+{
+  "schema": "b3.v3-peer-report/1",
+  "phase": "H-P1-5",
+  "publication": "INTERNAL_ONLY_WITHHELD",
+  "counts": {
+    "DOES_NOT_APPLY": 152,
+    "NOT_EVALUABLE": 84,
+    "CONTESTED": 2,
+    "APPLIES_UNDER_CONVENTION": 2,
+    "APPLIES": 2
+  },
+  "p2": {
+    "total": 119,
+    "counts": {
+      "NOT_EVALUABLE": 91,
+      "DOES_NOT_APPLY": 22,
+      "CONTESTED": 2,
+      "APPLIES_UNDER_CONVENTION": 2,
+      "APPLIES": 2
+    },
+    "rows": [
+      {
+        "unitId": "P2:pha_quan:phu_the:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:pha_quan:phu_the:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:pha_quan:phu_the:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:cu_mon:dien_trach:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:cu_mon:dien_trach:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:cu_mon:dien_trach:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:cu_mon:dien_trach:4",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thien_tuong:quan_loc:1a",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "EXCLUDED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thien_tuong:quan_loc:1b",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thien_tuong:quan_loc:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thien_tuong:quan_loc:4",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thien_tuong:quan_loc:5",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thien_tuong:quan_loc:6",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thien_tuong:quan_loc:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "APPLIES_UNDER_CONVENTION",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thien_luong:no_boc:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:vu_khuc:thien_di:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:vu_khuc:thien_di:4",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:vu_khuc:thien_di:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "APPLIES",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:vu_khuc:thien_di:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:that_sat:thien_di:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:that_sat:thien_di:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "APPLIES_UNDER_CONVENTION",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:that_sat:thien_di:4",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:that_sat:thien_di:5",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:that_sat:thien_di:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thai_duong:tat_ach:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "APPLIES",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thai_duong:tat_ach:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thai_duong:tat_ach:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thien_co:tu_tuc:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thien_co:tu_tuc:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thien_co:tu_tuc:4a",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thien_co:tu_tuc:4b",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thien_co:tu_tuc:5",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thien_co:tu_tuc:6",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thai_am:phu_mau:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thai_am:phu_mau:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thai_am:phu_mau:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thai_am:phu_mau:4",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:thai_am:phu_mau:5",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:tham_lang:phuc_duc:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:tham_lang:phuc_duc:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "APPLIES",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:tham_lang:phuc_duc:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:4",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:5",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:liem_trinh:phuc_duc:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:van_xuong:tat_ach:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:van_xuong:tat_ach:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "APPLIES",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:van_xuong:tat_ach:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "EXCLUDED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:linh_tinh:tat_ach:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:kinh_duong:quan_loc:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:kinh_duong:quan_loc:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:kinh_duong:quan_loc:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:loc_ton:dien_trach:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "APPLIES",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:loc_ton:dien_trach:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:loc_ton:dien_trach:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:da_la:phuc_duc:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:da_la:phuc_duc:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:da_la:phuc_duc:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:da_la:phuc_duc:4",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:van_khuc:phu_mau:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:van_khuc:phu_mau:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:ta_phu:tai_bach:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "EXCLUDED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:ta_phu:tai_bach:3",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "EXCLUDED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:ta_phu:tai_bach:2",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "APPLIES_UNDER_CONVENTION",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2S:thien_viet:tai_bach:1",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "APPLIES",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:tu_tuc:section:malefics",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:tu_tuc:section:dipper",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:tu_tuc:section:no_descendants",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:phu_mau:section:sun_moon",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:tu_tuc:section:borrow",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:tu_tuc:section:good_stars",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:tu_tuc:section:bad_stars",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:tu_tuc:section:sun_first_son",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:tu_tuc:section:moon_first_daughter",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:tu_tuc:section:day_night_birth",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:phu_mau:section:both_fallen",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:phu_mau:section:night_moon",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "P2:phu_mau:section:day_sun",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "interp-quanshu-no-boc-thien-luong-host",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "APPLIES_UNDER_CONVENTION",
+        "difference": "P2_ENCODING_PENDING_SPRINT_C"
+      },
+      {
+        "unitId": "CSI-v1-tu_vi-phu_the-01",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-tu_vi-phu_the-02",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-tu_vi-phu_the-03",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "MIGRATION_BLOCKER_PRESERVED"
+      },
+      {
+        "unitId": "CSI-v1-tu_vi-phu_the-04",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-tu_vi-phu_the-05",
+        "result": "CONTESTED",
+        "researchExpected": "CONTESTED",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-tu_vi-phu_the-06",
+        "result": "CONTESTED",
+        "researchExpected": "CONTESTED",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-tu_vi-phu_the-07",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "MIGRATION_BLOCKER_PRESERVED"
+      },
+      {
+        "unitId": "CSI-v1-tu_vi-phu_the-08",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-tu_vi-phu_the-09",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "MIGRATION_BLOCKER_PRESERVED"
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-01",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-02",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-03",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-04",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-05",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-06",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-07",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-08",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-09",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "MIGRATION_BLOCKER_PRESERVED"
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-10",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-11",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-12",
+        "result": "APPLIES_UNDER_CONVENTION",
+        "researchExpected": "APPLIES_UNDER_CONVENTION",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-13",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-14",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "UNRESOLVED",
+        "difference": "MIGRATION_BLOCKER_PRESERVED"
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-15",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "MIGRATION_BLOCKER_PRESERVED"
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-16",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "MIGRATION_BLOCKER_PRESERVED"
+      },
+      {
+        "unitId": "CSI-v2-thien_phu-menh-01",
+        "result": "APPLIES_UNDER_CONVENTION",
+        "researchExpected": "APPLIES_UNDER_CONVENTION",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v2-thien_phu-menh-02",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v2-thien_phu-menh-03",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v2-thien_phu-menh-04",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v2-thien_dong-no_boc-01",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v2-thien_dong-no_boc-02",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "MIGRATION_BLOCKER_PRESERVED"
+      },
+      {
+        "unitId": "CSI-v2-thien_dong-no_boc-03",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "MIGRATION_BLOCKER_PRESERVED"
+      },
+      {
+        "unitId": "CSI-v2-thien_dong-no_boc-04",
+        "result": "APPLIES",
+        "researchExpected": "APPLIES",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v2-thien_dong-no_boc-05",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v2-thien_dong-no_boc-06",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v2-thien_dong-no_boc-07",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "MIGRATION_BLOCKER_PRESERVED"
+      },
+      {
+        "unitId": "CSI-v2-thien_dong-no_boc-08",
+        "result": "NOT_EVALUABLE",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": "MIGRATION_BLOCKER_PRESERVED"
+      },
+      {
+        "unitId": "CSI-v2-thien_dong-no_boc-09",
+        "result": "DOES_NOT_APPLY",
+        "researchExpected": "DOES_NOT_APPLY",
+        "difference": null
+      },
+      {
+        "unitId": "CSI-v2-thien_dong-no_boc-10",
+        "result": "APPLIES",
+        "researchExpected": "APPLIES",
+        "difference": null
+      }
+    ]
+  },
+  "relations": [
+    {
+      "relationId": "REL-0001",
+      "left": "CSI-v1-thien_phu-tai_bach-02",
+      "right": "B3-DC-v1-007",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0002",
+      "left": "CSI-v1-tu_vi-tai_bach-01",
+      "right": "B3-DC-v1-007",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0003",
+      "left": "CSI-v1-thien_phu-dien_trach-03",
+      "right": "CSI-v1-thien_phu-dien_trach-04",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0004",
+      "left": "CSI-v1-thien_phu-dien_trach-05",
+      "right": "CSI-v1-thien_phu-dien_trach-06",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0005",
+      "left": "CSI-v1-thien_phu-menh-01",
+      "right": "CSI-v1-thien_phu-menh-12",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0006",
+      "left": "CSI-v1-thien_phu-menh-01",
+      "right": "CSI-v1-thien_phu-menh-13",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0007",
+      "left": "CSI-v1-thien_phu-menh-01",
+      "right": "CSI-v2-thien_phu-menh-01",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0008",
+      "left": "CSI-v1-thien_phu-menh-01",
+      "right": "CSI-v2-thien_phu-menh-04",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0009",
+      "left": "CSI-v1-thien_phu-menh-02",
+      "right": "CSI-v1-thien_phu-menh-12",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0010",
+      "left": "CSI-v1-thien_phu-menh-02",
+      "right": "CSI-v1-thien_phu-menh-13",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0011",
+      "left": "CSI-v1-thien_phu-menh-02",
+      "right": "CSI-v2-thien_phu-menh-01",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0012",
+      "left": "CSI-v1-thien_phu-menh-02",
+      "right": "CSI-v2-thien_phu-menh-04",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0013",
+      "left": "CSI-v1-thien_phu-menh-03",
+      "right": "CSI-v1-thien_phu-menh-08",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0014",
+      "left": "CSI-v1-thien_phu-menh-03",
+      "right": "CSI-v1-thien_phu-menh-11",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0015",
+      "left": "CSI-v1-thien_phu-menh-03",
+      "right": "CSI-v2-thien_phu-menh-02",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0016",
+      "left": "CSI-v1-thien_phu-menh-04",
+      "right": "CSI-v1-thien_phu-menh-10",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0017",
+      "left": "CSI-v1-thien_phu-menh-04",
+      "right": "CSI-v1-thien_phu-menh-12",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0018",
+      "left": "CSI-v1-thien_phu-menh-04",
+      "right": "CSI-v1-thien_phu-menh-13",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0019",
+      "left": "CSI-v1-thien_phu-menh-04",
+      "right": "CSI-v2-thien_phu-menh-01",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0020",
+      "left": "CSI-v1-thien_phu-menh-04",
+      "right": "CSI-v2-thien_phu-menh-04",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0021",
+      "left": "CSI-v1-thien_phu-menh-05",
+      "right": "CSI-v1-thien_phu-menh-12",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0022",
+      "left": "CSI-v1-thien_phu-menh-05",
+      "right": "CSI-v1-thien_phu-menh-13",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0023",
+      "left": "CSI-v1-thien_phu-menh-05",
+      "right": "CSI-v2-thien_phu-menh-01",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0024",
+      "left": "CSI-v1-thien_phu-menh-05",
+      "right": "CSI-v2-thien_phu-menh-04",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0025",
+      "left": "CSI-v1-thien_phu-menh-06",
+      "right": "CSI-v1-thien_phu-menh-12",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0026",
+      "left": "CSI-v1-thien_phu-menh-06",
+      "right": "CSI-v1-thien_phu-menh-13",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0027",
+      "left": "CSI-v1-tu_vi-menh-06",
+      "right": "CSI-v1-thien_phu-menh-06",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0028",
+      "left": "CSI-v1-thien_phu-menh-06",
+      "right": "CSI-v2-thien_phu-menh-01",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0029",
+      "left": "CSI-v1-thien_phu-menh-06",
+      "right": "CSI-v2-thien_phu-menh-04",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0030",
+      "left": "CSI-v1-thien_phu-menh-06",
+      "right": "interp-tu-phu-dong-cung-giap-menh",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0031",
+      "left": "CSI-v1-thien_phu-menh-07",
+      "right": "CSI-v1-thien_phu-menh-12",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0032",
+      "left": "CSI-v1-thien_phu-menh-07",
+      "right": "CSI-v1-thien_phu-menh-13",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0033",
+      "left": "CSI-v1-thien_phu-menh-07",
+      "right": "CSI-v2-thien_phu-menh-01",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0034",
+      "left": "CSI-v1-thien_phu-menh-07",
+      "right": "CSI-v2-thien_phu-menh-04",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0035",
+      "left": "CSI-v1-thien_phu-menh-08",
+      "right": "CSI-v1-thien_phu-menh-11",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0036",
+      "left": "CSI-v1-thien_phu-menh-08",
+      "right": "CSI-v1-thien_phu-menh-12",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0037",
+      "left": "CSI-v1-thien_phu-menh-08",
+      "right": "CSI-v1-thien_phu-menh-13",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0038",
+      "left": "CSI-v1-thien_phu-menh-08",
+      "right": "CSI-v2-thien_phu-menh-01",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0039",
+      "left": "CSI-v1-thien_phu-menh-08",
+      "right": "CSI-v2-thien_phu-menh-04",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0040",
+      "left": "CSI-v1-thien_phu-menh-10",
+      "right": "CSI-v1-thien_phu-menh-12",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0041",
+      "left": "CSI-v1-thien_phu-menh-10",
+      "right": "CSI-v1-thien_phu-menh-13",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0042",
+      "left": "CSI-v1-thien_phu-menh-10",
+      "right": "CSI-v2-thien_phu-menh-01",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0043",
+      "left": "CSI-v1-thien_phu-menh-10",
+      "right": "CSI-v2-thien_phu-menh-04",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0044",
+      "left": "CSI-v1-thien_phu-menh-11",
+      "right": "CSI-v1-thien_phu-menh-12",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0045",
+      "left": "CSI-v1-thien_phu-menh-11",
+      "right": "CSI-v1-thien_phu-menh-13",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0046",
+      "left": "CSI-v1-thien_phu-menh-11",
+      "right": "CSI-v2-thien_phu-menh-01",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0047",
+      "left": "CSI-v1-thien_phu-menh-11",
+      "right": "CSI-v2-thien_phu-menh-04",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-R-05",
+      "left": "CSI-v2-thien_phu-menh-01",
+      "right": "CSI-v1-thien_phu-menh-12",
+      "relationStatus": "DOMAIN_OWNER_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "APPLIES_UNDER_CONVENTION",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0049",
+      "left": "CSI-v2-thien_phu-menh-02",
+      "right": "CSI-v1-thien_phu-menh-12",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0050",
+      "left": "CSI-v2-thien_phu-menh-03",
+      "right": "CSI-v1-thien_phu-menh-12",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0051",
+      "left": "CSI-v2-thien_phu-menh-02",
+      "right": "CSI-v1-thien_phu-menh-13",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0052",
+      "left": "CSI-v2-thien_phu-menh-03",
+      "right": "CSI-v1-thien_phu-menh-13",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-R-06",
+      "left": "CSI-v1-thien_phu-menh-14",
+      "right": "CSI-v2-thien_phu-menh-01",
+      "relationStatus": "COMPATIBLE_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "NOT_EVALUABLE",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0054",
+      "left": "CSI-v1-thien_phu-no_boc-03",
+      "right": "CSI-v1-thien_phu-no_boc-04",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0055",
+      "left": "CSI-v1-thien_phu-no_boc-04",
+      "right": "CSI-v1-thien_phu-no_boc-05",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0056",
+      "left": "CSI-v1-tu_vi-phuc_duc-02",
+      "right": "CSI-v1-thien_phu-phuc_duc-02",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0057",
+      "left": "CSI-v1-thien_phu-phuc_duc-03",
+      "right": "CSI-v1-thien_phu-phuc_duc-04",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0058",
+      "left": "CSI-v1-thien_phu-phuc_duc-04",
+      "right": "CSI-v1-thien_phu-phuc_duc-06",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0059",
+      "left": "CSI-v1-tu_vi-quan_loc-03",
+      "right": "CSI-v1-thien_phu-quan_loc-02",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0060",
+      "left": "CSI-v1-thien_phu-quan_loc-03",
+      "right": "CSI-v1-thien_phu-quan_loc-04",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0061",
+      "left": "CSI-v1-thien_phu-tai_bach-01",
+      "right": "CSI-v1-thien_phu-tai_bach-02",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0062",
+      "left": "CSI-v1-tu_vi-tai_bach-04",
+      "right": "CSI-v1-thien_phu-tai_bach-03",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0063",
+      "left": "CSI-v1-tu_vi-tai_bach-05",
+      "right": "CSI-v1-thien_phu-tai_bach-03",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0064",
+      "left": "CSI-v1-tu_vi-thien_di-02",
+      "right": "CSI-v1-thien_phu-thien_di-02",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0065",
+      "left": "CSI-v1-tu_vi-dien_trach-02",
+      "right": "CSI-v1-tu_vi-dien_trach-03",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0066",
+      "left": "CSI-v1-tu_vi-dien_trach-04",
+      "right": "CSI-v1-tu_vi-dien_trach-05",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0067",
+      "left": "CSI-v1-tu_vi-huynh_de-03",
+      "right": "CSI-v1-tu_vi-huynh_de-07",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0068",
+      "left": "CSI-v1-tu_vi-menh-01",
+      "right": "CSI-v1-tu_vi-menh-16",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0069",
+      "left": "CSI-v1-tu_vi-menh-02",
+      "right": "CSI-v1-tu_vi-menh-10",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0070",
+      "left": "CSI-v1-tu_vi-menh-03",
+      "right": "CSI-v1-tu_vi-menh-16",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0071",
+      "left": "CSI-v1-tu_vi-menh-10",
+      "right": "CSI-v1-tu_vi-menh-04",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0072",
+      "left": "CSI-v1-tu_vi-menh-05",
+      "right": "CSI-v1-tu_vi-menh-21",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0073",
+      "left": "CSI-v1-tu_vi-menh-06",
+      "right": "CSI-v1-tu_vi-menh-16",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0074",
+      "left": "CSI-v1-tu_vi-menh-06",
+      "right": "interp-tu-phu-dong-cung-giap-menh",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0075",
+      "left": "CSI-v1-tu_vi-menh-07",
+      "right": "CSI-v1-tu_vi-menh-16",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0076",
+      "left": "CSI-v1-tu_vi-menh-07",
+      "right": "CSI-v1-tu_vi-menh-20",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0077",
+      "left": "CSI-v1-tu_vi-menh-07",
+      "right": "CSI-v1-tu_vi-menh-24",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0078",
+      "left": "CSI-v1-tu_vi-menh-08",
+      "right": "CSI-v1-tu_vi-menh-16",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0079",
+      "left": "CSI-v1-tu_vi-menh-08",
+      "right": "CSI-v1-tu_vi-menh-18",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0080",
+      "left": "CSI-v1-tu_vi-menh-08",
+      "right": "CSI-v1-tu_vi-menh-23",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0081",
+      "left": "CSI-v1-tu_vi-menh-09",
+      "right": "CSI-v1-tu_vi-menh-11",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0082",
+      "left": "CSI-v1-tu_vi-menh-09",
+      "right": "CSI-v1-tu_vi-menh-16",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0083",
+      "left": "CSI-v1-tu_vi-menh-09",
+      "right": "CSI-v1-tu_vi-menh-25",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0084",
+      "left": "CSI-v1-tu_vi-menh-09",
+      "right": "CSI-v2-tu_vi-menh-01",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0085",
+      "left": "CSI-v1-tu_vi-menh-10",
+      "right": "CSI-v1-tu_vi-menh-11",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0086",
+      "left": "CSI-v1-tu_vi-menh-10",
+      "right": "CSI-v1-tu_vi-menh-16",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0087",
+      "left": "CSI-v1-tu_vi-menh-10",
+      "right": "CSI-v1-tu_vi-menh-19",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0088",
+      "left": "CSI-v1-tu_vi-menh-10",
+      "right": "CSI-v1-tu_vi-menh-20",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0089",
+      "left": "CSI-v1-tu_vi-menh-10",
+      "right": "CSI-v2-tu_vi-menh-01",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0090",
+      "left": "CSI-v1-tu_vi-menh-11",
+      "right": "CSI-v1-tu_vi-menh-25",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0091",
+      "left": "CSI-v1-tu_vi-menh-21",
+      "right": "CSI-v1-tu_vi-menh-16",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0092",
+      "left": "CSI-v1-tu_vi-menh-16",
+      "right": "CSI-v1-tu_vi-menh-22",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0093",
+      "left": "CSI-v1-tu_vi-menh-23",
+      "right": "CSI-v1-tu_vi-menh-16",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0094",
+      "left": "CSI-v1-tu_vi-menh-24",
+      "right": "CSI-v1-tu_vi-menh-16",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0095",
+      "left": "CSI-v1-tu_vi-menh-25",
+      "right": "CSI-v1-tu_vi-menh-16",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0096",
+      "left": "CSI-v1-tu_vi-menh-18",
+      "right": "CSI-v1-tu_vi-menh-23",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0097",
+      "left": "CSI-v1-tu_vi-menh-19",
+      "right": "CSI-v1-tu_vi-menh-21",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0098",
+      "left": "CSI-v1-tu_vi-menh-19",
+      "right": "CSI-v1-tu_vi-menh-22",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0099",
+      "left": "CSI-v1-tu_vi-menh-24",
+      "right": "CSI-v1-tu_vi-menh-20",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0100",
+      "left": "CSI-v1-tu_vi-menh-21",
+      "right": "CSI-v1-tu_vi-menh-22",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0101",
+      "left": "CSI-v1-tu_vi-menh-25",
+      "right": "CSI-v2-tu_vi-menh-01",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0102",
+      "left": "CSI-v1-tu_vi-no_boc-03",
+      "right": "CSI-v1-tu_vi-no_boc-05",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0103",
+      "left": "CSI-v1-tu_vi-phu_the-04",
+      "right": "interp-quanshu-phu-the-thien-tuong-host",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-R-01",
+      "left": "CSI-v1-tu_vi-phu_the-05",
+      "right": "CSI-v1-tu_vi-phu_the-06",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "CONTESTED",
+      "rightResult": "CONTESTED"
+    },
+    {
+      "relationId": "REL-0105",
+      "left": "CSI-v1-tu_vi-phuc_duc-03",
+      "right": "CSI-v1-tu_vi-phuc_duc-07",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0106",
+      "left": "CSI-v1-tu_vi-phuc_duc-04",
+      "right": "CSI-v1-tu_vi-phuc_duc-05",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0107",
+      "left": "CSI-v1-tu_vi-quan_loc-04",
+      "right": "CSI-v1-tu_vi-quan_loc-05",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "NOT_EVALUABLE",
+      "rightResult": "NOT_EVALUABLE"
+    },
+    {
+      "relationId": "REL-0108",
+      "left": "CSI-v1-tu_vi-quan_loc-06",
+      "right": "CSI-v1-tu_vi-quan_loc-07",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0109",
+      "left": "CSI-v1-tu_vi-tai_bach-01",
+      "right": "CSI-v1-tu_vi-tai_bach-10",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0110",
+      "left": "CSI-v1-tu_vi-tai_bach-01",
+      "right": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0111",
+      "left": "CSI-v1-tu_vi-tai_bach-02",
+      "right": "CSI-v1-tu_vi-tai_bach-03",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0112",
+      "left": "CSI-v1-tu_vi-tai_bach-02",
+      "right": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0113",
+      "left": "CSI-v1-tu_vi-tai_bach-04",
+      "right": "CSI-v1-tu_vi-tai_bach-05",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0114",
+      "left": "CSI-v1-tu_vi-tai_bach-08",
+      "right": "interp-quanshu-tai-tuvi-pha-quan-host",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "NOT_EVALUABLE",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0115",
+      "left": "CSI-v1-tu_vi-thien_di-03",
+      "right": "CSI-v1-tu_vi-thien_di-06",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0116",
+      "left": "CSI-v1-tu_vi-thien_di-06",
+      "right": "CSI-v1-tu_vi-thien_di-07",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0117",
+      "left": "CSI-v2-thien_dong-dien_trach-01",
+      "right": "CSI-v2-thien_dong-dien_trach-05",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0118",
+      "left": "CSI-v2-thien_dong-dien_trach-03",
+      "right": "CSI-v2-thien_dong-dien_trach-06",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "NOT_EVALUABLE",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0119",
+      "left": "CSI-v2-thien_dong-dien_trach-04",
+      "right": "CSI-v2-thien_dong-dien_trach-07",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "NOT_EVALUABLE",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0120",
+      "left": "CSI-v2-thien_dong-dien_trach-06",
+      "right": "CSI-v2-thien_dong-dien_trach-05",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0121",
+      "left": "CSI-v2-thien_dong-dien_trach-05",
+      "right": "CSI-v2-thien_dong-dien_trach-07",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0122",
+      "left": "CSI-v2-thien_dong-menh-02",
+      "right": "CSI-v2-thien_dong-menh-08",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0123",
+      "left": "CSI-v2-thien_dong-menh-05",
+      "right": "CSI-v2-thien_dong-menh-22",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0124",
+      "left": "CSI-v2-thien_dong-menh-05",
+      "right": "CSI-v2-thien_dong-menh-33",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0125",
+      "left": "CSI-v2-thien_dong-menh-06",
+      "right": "CSI-v2-thien_dong-menh-22",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0126",
+      "left": "CSI-v2-thien_dong-menh-33",
+      "right": "CSI-v2-thien_dong-menh-06",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0127",
+      "left": "CSI-v2-thien_dong-menh-08",
+      "right": "CSI-v2-thien_dong-menh-12",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0128",
+      "left": "CSI-v2-thien_dong-menh-08",
+      "right": "CSI-v2-thien_dong-menh-22",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0129",
+      "left": "CSI-v2-thien_dong-menh-08",
+      "right": "CSI-v2-thien_dong-menh-33",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0130",
+      "left": "CSI-v2-thien_dong-menh-11",
+      "right": "CSI-v2-thien_dong-menh-32",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0131",
+      "left": "CSI-v2-thien_dong-menh-13",
+      "right": "CSI-v2-thien_dong-menh-28",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0132",
+      "left": "CSI-v2-thien_dong-menh-14",
+      "right": "CSI-v2-thien_dong-menh-22",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0133",
+      "left": "CSI-v2-thien_dong-menh-14",
+      "right": "CSI-v2-thien_dong-menh-33",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0134",
+      "left": "CSI-v2-thien_dong-menh-22",
+      "right": "CSI-v2-thien_dong-menh-23",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0135",
+      "left": "CSI-v2-thien_dong-menh-22",
+      "right": "CSI-v2-thien_dong-menh-28",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0136",
+      "left": "CSI-v2-thien_dong-menh-22",
+      "right": "CSI-v2-thien_dong-menh-32",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0137",
+      "left": "CSI-v2-thien_dong-menh-33",
+      "right": "CSI-v2-thien_dong-menh-23",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0138",
+      "left": "CSI-v2-thien_dong-menh-24",
+      "right": "CSI-v2-thien_dong-menh-32",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0139",
+      "left": "CSI-v2-thien_dong-menh-28",
+      "right": "CSI-v2-thien_dong-menh-29",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0140",
+      "left": "CSI-v2-thien_dong-menh-28",
+      "right": "CSI-v2-thien_dong-menh-33",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0141",
+      "left": "CSI-v2-thien_dong-menh-33",
+      "right": "CSI-v2-thien_dong-menh-32",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0142",
+      "left": "CSI-v2-thien_dong-no_boc-03",
+      "right": "CSI-v2-thien_dong-no_boc-08",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "NOT_EVALUABLE",
+      "rightResult": "NOT_EVALUABLE"
+    },
+    {
+      "relationId": "REL-R-08",
+      "left": "CSI-v2-thien_dong-no_boc-10",
+      "right": "CSI-v2-thien_dong-no_boc-04",
+      "relationStatus": "DOMAIN_OWNER_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "APPLIES",
+      "rightResult": "APPLIES"
+    },
+    {
+      "relationId": "REL-0144",
+      "left": "CSI-v2-thien_dong-no_boc-04",
+      "right": "interp-quanshu-no-boc-thien-luong-host",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "APPLIES",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0145",
+      "left": "CSI-v2-thien_dong-no_boc-05",
+      "right": "CSI-v2-thien_dong-no_boc-09",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0146",
+      "left": "CSI-v2-thien_dong-no_boc-05",
+      "right": "CSI-v2-thien_dong-no_boc-10",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES"
+    },
+    {
+      "relationId": "REL-0147",
+      "left": "CSI-v2-thien_dong-no_boc-06",
+      "right": "CSI-v2-thien_dong-no_boc-09",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0148",
+      "left": "CSI-v2-thien_dong-no_boc-06",
+      "right": "CSI-v2-thien_dong-no_boc-10",
+      "relationStatus": "UNVERIFIED_LINT",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES"
+    },
+    {
+      "relationId": "REL-0149",
+      "left": "CSI-v2-thien_dong-no_boc-10",
+      "right": "interp-quanshu-no-boc-thien-luong-host",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "APPLIES",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0150",
+      "left": "CSI-v2-thien_dong-phu_the-05",
+      "right": "CSI-v2-thien_dong-phu_the-08",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0151",
+      "left": "CSI-v2-thien_dong-phu_the-05",
+      "right": "interp-quanshu-phu-the-thien-luong-host",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0152",
+      "left": "CSI-v2-thien_dong-phu_the-08",
+      "right": "interp-quanshu-phu-the-thien-luong-host",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0153",
+      "left": "CSI-v2-thien_dong-phuc_duc-01",
+      "right": "CSI-v2-thien_dong-phuc_duc-02",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0154",
+      "left": "CSI-v2-thien_dong-phuc_duc-03",
+      "right": "CSI-v2-thien_dong-phuc_duc-06",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0155",
+      "left": "CSI-v2-thien_dong-phuc_duc-03",
+      "right": "interp-quanshu-phuc-duc-dong-luong-host",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0156",
+      "left": "CSI-v2-thien_dong-phuc_duc-04",
+      "right": "CSI-v2-thien_dong-phuc_duc-05",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0157",
+      "left": "CSI-v2-thien_dong-tai_bach-02",
+      "right": "CSI-v2-thien_dong-tai_bach-06",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "NOT_EVALUABLE",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0158",
+      "left": "CSI-v2-thien_dong-tai_bach-03",
+      "right": "CSI-v2-thien_dong-tai_bach-07",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "NOT_EVALUABLE",
+      "rightResult": "NOT_EVALUABLE"
+    },
+    {
+      "relationId": "REL-0159",
+      "left": "CSI-v2-thien_dong-thien_di-04",
+      "right": "CSI-v2-thien_dong-thien_di-07",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0160",
+      "left": "CSI-v2-thien_dong-thien_di-04",
+      "right": "interp-quanshu-thien-di-thien-luong-host",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0161",
+      "left": "CSI-v2-thien_dong-thien_di-05",
+      "right": "CSI-v2-thien_dong-thien_di-07",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "LIVE_PEER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0162",
+      "left": "CSI-v2-thien_dong-thien_di-07",
+      "right": "interp-quanshu-thien-di-thien-luong-host",
+      "relationStatus": "PACKET_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-0163",
+      "left": "CSI-v2-thien_phu-menh-02",
+      "right": "CSI-v2-thien_phu-menh-01",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0164",
+      "left": "CSI-v2-thien_phu-menh-03",
+      "right": "CSI-v2-thien_phu-menh-01",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "relationId": "REL-0165",
+      "left": "CSI-v2-thien_phu-menh-02",
+      "right": "CSI-v2-thien_phu-menh-04",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-0166",
+      "left": "CSI-v2-thien_phu-menh-03",
+      "right": "CSI-v2-thien_phu-menh-04",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "DOES_NOT_APPLY",
+      "rightResult": "DOES_NOT_APPLY"
+    },
+    {
+      "relationId": "REL-R-04",
+      "left": "P2:liem_trinh:phuc_duc:1",
+      "right": "P2:tham_lang:phuc_duc:2",
+      "relationStatus": "DISJOINT_NO_RELATION",
+      "peerEffect": "NONE",
+      "leftResult": "MISSING_ENCODING",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-R-03",
+      "left": "P2:tham_lang:phuc_duc:2",
+      "right": "P2:tham_lang:phuc_duc:1",
+      "relationStatus": "DOMAIN_OWNER_RULED",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "MISSING_ENCODING",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-R-02",
+      "left": "P2:vu_khuc:thien_di:2",
+      "right": "P2:that_sat:thien_di:2",
+      "relationStatus": "COMPATIBLE_NO_RELATION",
+      "peerEffect": "SHOWN_TOGETHER",
+      "leftResult": "MISSING_ENCODING",
+      "rightResult": "MISSING_ENCODING"
+    },
+    {
+      "relationId": "REL-R-07",
+      "left": "P2:thien_tuong:quan_loc:2",
+      "right": "P2:thien_tuong:quan_loc:1",
+      "relationStatus": "DOMAIN_OWNER_RULED",
+      "peerEffect": "NONE",
+      "leftResult": "MISSING_ENCODING",
+      "rightResult": "MISSING_ENCODING"
+    }
+  ],
+  "cellDisputes": [
+    "CSI-D-001",
+    "CSI-D-002",
+    "CSI-D-003",
+    "CSI-D-004",
+    "CSI-D-005",
+    "CSI-D-006",
+    "CSI-D-007",
+    "CSI-D-008",
+    "CSI-D-009",
+    "CSI-D-010",
+    "CSI-D-011",
+    "CSI-D-012",
+    "CSI-D-013",
+    "CSI-D-014",
+    "CSI-D-015",
+    "CSI-D-016",
+    "CSI-D-017",
+    "CSI-D-018",
+    "CSI-D-019",
+    "CSI-D-020",
+    "CSI-D-073",
+    "CSI-D-074",
+    "CSI-D-022",
+    "CSI-D-023",
+    "CSI-D-024",
+    "CSI-D-025",
+    "CSI-D-027",
+    "CSI-D-028",
+    "CSI-D-029",
+    "CSI-D-030",
+    "CSI-D-031",
+    "CSI-D-032",
+    "CSI-D-033",
+    "CSI-D-034",
+    "CSI-D-035",
+    "CSI-D-036",
+    "CSI-D-037",
+    "CSI-D-038",
+    "CSI-D-039",
+    "CSI-D-040",
+    "CSI-D-041",
+    "CSI-D-042",
+    "CSI-D-043",
+    "CSI-D-044",
+    "CSI-D-045",
+    "CSI-D-046",
+    "CSI-D-047",
+    "CSI-D-048",
+    "CSI-D-049",
+    "CSI-D-050",
+    "CSI-D-051",
+    "CSI-D-052",
+    "CSI-D-053",
+    "CSI-D-054",
+    "CSI-D-055",
+    "CSI-D-056",
+    "CSI-D-057",
+    "CSI-D-058",
+    "CSI-D-059",
+    "CSI-D-060",
+    "CSI-D-061",
+    "CSI-D-063",
+    "CSI-D-064",
+    "CSI-D-065",
+    "CSI-D-066",
+    "CSI-D-067",
+    "CSI-D-068",
+    "CSI-D-069",
+    "CSI-D-070",
+    "CSI-D-071",
+    "CSI-D-072"
+  ],
+  "contested": [
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-05",
+      "intrinsicResult": "APPLIES",
+      "conventions": [],
+      "peers": [
+        {
+          "relationId": "REL-R-01",
+          "unitId": "CSI-v1-tu_vi-phu_the-06",
+          "result": "APPLIES",
+          "availability": "EVALUATED",
+          "live": true,
+          "peerEffect": "LIVE_PEER",
+          "relationStatus": "UNRESOLVED",
+          "relationType": null,
+          "relation": {
+            "id": "REL-R-01",
+            "left": "CSI-v1-tu_vi-phu_the-05",
+            "right": "CSI-v1-tu_vi-phu_the-06",
+            "type": null,
+            "status": "UNRESOLVED",
+            "peerEffect": "LIVE_PEER",
+            "anchors": {
+              "functionPalace": "phu_the",
+              "stars": [
+                "tu_vi",
+                "pha_quan"
+              ]
+            },
+            "scope": "CONDITIONAL: both require Tử Vi with Phá Quân in Phu Thê; -06 also a male chart (RD-10).",
+            "evidence": [
+              {
+                "source": "J2",
+                "startLine": 577,
+                "endLine": 577,
+                "quote": "破軍同刑克"
+              },
+              {
+                "source": "J2",
+                "startLine": 591,
+                "endLine": 591,
+                "quote": "紫微同宜年長之妻"
+              },
+              {
+                "source": "J2",
+                "startLine": 591,
+                "endLine": 591,
+                "quote": "廉貞亦克且欠和"
+              },
+              {
+                "source": "J2",
+                "startLine": 577,
+                "endLine": 577,
+                "quote": "貪狼同有吉星免刑"
+              }
+            ],
+            "packetRefs": [
+              "CSI-D-027 (reciprocal_divergence, soft)"
+            ],
+            "rationale": "The Tử Vi entry states harm for the pair (破軍同刑克). The Phá Quân entry's pair clause gives advice (an older wife is suitable) and neither restates nor negates harm. The same entry restates harm explicitly for Liêm Trinh (亦克), and the Tử Vi entry marks avoidance explicitly where it exists (貪狼同有吉星免刑). That argues against reading 宜年長之妻 as 'no harm'. It does not prove that the two clauses contradict: 'an older wife is suitable' may be a remedy for the harm, or a different reading. Two options: contradicts (the Phá Quân entry's pair clause replaces its base harm and states none), or qualifies (the advice presupposes the harm).",
+            "verdict": "UNRESOLVED. Evaluated fail-closed as a live peer: both units CONTESTED where both apply, so both are shown with the dispute and neither is dropped.",
+            "ownerDecision": null,
+            "rulingRef": "R-P2-2",
+            "source": "REL-R-01",
+            "supersedesDerived": null
+          }
+        }
+      ],
+      "cellDisputes": [
+        {
+          "id": "CSI-D-027",
+          "kind": "reciprocal_divergence",
+          "severity": "soft",
+          "cells": [
+            "tu_vi:phu_the",
+            "pha_quan:phu_the"
+          ],
+          "summary": "Tử Phá in Phu Thê: harm in the Tử Vi entry; an older wife (no harm stated) in the Phá Quân entry.",
+          "locators": [
+            {
+              "source": "J2",
+              "startLine": 577,
+              "endLine": 577,
+              "lfSha256": "0283dcbe613ebda2617200c8509249c718b46a94071ef0a402ff11fbdfd432e0"
+            },
+            {
+              "source": "J2",
+              "startLine": 591,
+              "endLine": 591,
+              "lfSha256": "ea22e0c967cc93de13b97ae477c946b3a4e0b5604f3a47b81b3866b35d849e1c"
+            }
+          ],
+          "proposedHandling": "UNRESOLVED: rule per unit (never contradicts by default)"
+        }
+      ]
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-06",
+      "intrinsicResult": "APPLIES",
+      "conventions": [],
+      "peers": [
+        {
+          "relationId": "REL-R-01",
+          "unitId": "CSI-v1-tu_vi-phu_the-05",
+          "result": "APPLIES",
+          "availability": "EVALUATED",
+          "live": true,
+          "peerEffect": "LIVE_PEER",
+          "relationStatus": "UNRESOLVED",
+          "relationType": null,
+          "relation": {
+            "id": "REL-R-01",
+            "left": "CSI-v1-tu_vi-phu_the-05",
+            "right": "CSI-v1-tu_vi-phu_the-06",
+            "type": null,
+            "status": "UNRESOLVED",
+            "peerEffect": "LIVE_PEER",
+            "anchors": {
+              "functionPalace": "phu_the",
+              "stars": [
+                "tu_vi",
+                "pha_quan"
+              ]
+            },
+            "scope": "CONDITIONAL: both require Tử Vi with Phá Quân in Phu Thê; -06 also a male chart (RD-10).",
+            "evidence": [
+              {
+                "source": "J2",
+                "startLine": 577,
+                "endLine": 577,
+                "quote": "破軍同刑克"
+              },
+              {
+                "source": "J2",
+                "startLine": 591,
+                "endLine": 591,
+                "quote": "紫微同宜年長之妻"
+              },
+              {
+                "source": "J2",
+                "startLine": 591,
+                "endLine": 591,
+                "quote": "廉貞亦克且欠和"
+              },
+              {
+                "source": "J2",
+                "startLine": 577,
+                "endLine": 577,
+                "quote": "貪狼同有吉星免刑"
+              }
+            ],
+            "packetRefs": [
+              "CSI-D-027 (reciprocal_divergence, soft)"
+            ],
+            "rationale": "The Tử Vi entry states harm for the pair (破軍同刑克). The Phá Quân entry's pair clause gives advice (an older wife is suitable) and neither restates nor negates harm. The same entry restates harm explicitly for Liêm Trinh (亦克), and the Tử Vi entry marks avoidance explicitly where it exists (貪狼同有吉星免刑). That argues against reading 宜年長之妻 as 'no harm'. It does not prove that the two clauses contradict: 'an older wife is suitable' may be a remedy for the harm, or a different reading. Two options: contradicts (the Phá Quân entry's pair clause replaces its base harm and states none), or qualifies (the advice presupposes the harm).",
+            "verdict": "UNRESOLVED. Evaluated fail-closed as a live peer: both units CONTESTED where both apply, so both are shown with the dispute and neither is dropped.",
+            "ownerDecision": null,
+            "rulingRef": "R-P2-2",
+            "source": "REL-R-01",
+            "supersedesDerived": null
+          }
+        }
+      ],
+      "cellDisputes": [
+        {
+          "id": "CSI-D-027",
+          "kind": "reciprocal_divergence",
+          "severity": "soft",
+          "cells": [
+            "tu_vi:phu_the",
+            "pha_quan:phu_the"
+          ],
+          "summary": "Tử Phá in Phu Thê: harm in the Tử Vi entry; an older wife (no harm stated) in the Phá Quân entry.",
+          "locators": [
+            {
+              "source": "J2",
+              "startLine": 577,
+              "endLine": 577,
+              "lfSha256": "0283dcbe613ebda2617200c8509249c718b46a94071ef0a402ff11fbdfd432e0"
+            },
+            {
+              "source": "J2",
+              "startLine": 591,
+              "endLine": 591,
+              "lfSha256": "ea22e0c967cc93de13b97ae477c946b3a4e0b5604f3a47b81b3866b35d849e1c"
+            }
+          ],
+          "proposedHandling": "UNRESOLVED: rule per unit (never contradicts by default)"
+        }
+      ]
+    }
+  ],
+  "missingPeers": [
+    "B3-DC-v1-007",
+    "CSI-v1-tu_vi-tai_bach-10",
+    "interp-quanshu-no-boc-thien-luong-host",
+    "interp-quanshu-phu-the-thien-luong-host",
+    "interp-quanshu-phu-the-thien-tuong-host",
+    "interp-quanshu-phuc-duc-dong-luong-host",
+    "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+    "interp-quanshu-tai-tuvi-pha-quan-host",
+    "interp-quanshu-thien-di-thien-luong-host",
+    "interp-tu-phu-dong-cung-giap-menh"
+  ],
+  "limitations": [
+    "Results use engine-derived Reference Chart 001, not a source-verified golden chart.",
+    "Missing peers remain explicit unknowns; no duplicate-provenance alias or P2-prefixed endpoint is inferred.",
+    "No reviewed replacement relation exists; replacement activation needs a reviewed history contract.",
+    "P2 authored/claim encoding remains Sprint C; cell-dispute records disclose evidence without asserting every cell contradicts.",
+    "Research comparison does not grant public publication or authenticate sources."
+  ]
+}
