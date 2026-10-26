@@ -1,0 +1,3840 @@
+{
+  "schemaVersion": "b3.v3-p4-reconciliation.authored/1",
+  "baselineCommit": "0ae6b43",
+  "precedence": [
+    "Recorded owner decisions",
+    "Current V3 domain contract",
+    "Latest applicable reviewed successor research (P2/P3)",
+    "Earlier research packets (including P1 consequences when superseded)",
+    "Historical REFERENCE_CHART_001 planning expectations"
+  ],
+  "about": "Authored reconciliation of the complete historical §6 rows against exact current P2/P3 research identities. Status lists are copied from authored research, not derived by executing an evaluator. Inventory counts are not interpretive scoring. No frozen record, source reading, owner gate or release state is changed. PR #208 is not used.",
+  "rows": [
+    {
+      "palaceId": "menh",
+      "palaceName": "Mệnh",
+      "original": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 251,
+        "endLine": 251,
+        "original": "| Mệnh (Dậu, Thân cư) | 4.3 -12, v2-01 (under convention) | DSP-59, DSP-64, DSP-11, DSP-12 shown as conventions | 4.3 -14 (brightness); Thân cư Mệnh (no unit) | 4.3 -15, -05, -02, -03, -13 and the other 11 |",
+        "lfSha256": "f678d51507bf2fe2660a86762f2e6e58097398c5e8c4d9e538e5f797a4627dac",
+        "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+      },
+      "originalColumns": {
+        "palace": "Mệnh (Dậu, Thân cư)",
+        "applicable": "4.3 -12, v2-01 (under convention)",
+        "disputes": "DSP-59, DSP-64, DSP-11, DSP-12 shown as conventions",
+        "unresolved": "4.3 -14 (brightness); Thân cư Mệnh (no unit)",
+        "notApplicable": "4.3 -15, -05, -02, -03, -13 and the other 11"
+      },
+      "latest": {
+        "basis": "INHERITED_AUTHORED_P2_P3_EXPECTATIONS_NOT_P4_RUNTIME_OUTPUT",
+        "unitIds": [
+          "CSI-v1-thien_phu-menh-01",
+          "CSI-v1-thien_phu-menh-02",
+          "CSI-v1-thien_phu-menh-03",
+          "CSI-v1-thien_phu-menh-04",
+          "CSI-v1-thien_phu-menh-05",
+          "CSI-v1-thien_phu-menh-06",
+          "CSI-v1-thien_phu-menh-07",
+          "CSI-v1-thien_phu-menh-08",
+          "CSI-v1-thien_phu-menh-09",
+          "CSI-v1-thien_phu-menh-10",
+          "CSI-v1-thien_phu-menh-11",
+          "CSI-v1-thien_phu-menh-12",
+          "CSI-v1-thien_phu-menh-13",
+          "CSI-v1-thien_phu-menh-14",
+          "CSI-v1-thien_phu-menh-15",
+          "CSI-v1-thien_phu-menh-16",
+          "CSI-v2-thien_phu-menh-01",
+          "CSI-v2-thien_phu-menh-02",
+          "CSI-v2-thien_phu-menh-03",
+          "CSI-v2-thien_phu-menh-04"
+        ],
+        "units": [
+          {
+            "unitId": "CSI-v1-thien_phu-menh-01",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/89",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-02",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/90",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-03",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/91",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-04",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/92",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-05",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/93",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-06",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/94",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-07",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/95",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-08",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/96",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-09",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/97",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-10",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/98",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-11",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/99",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-12",
+            "expected": {
+              "result": "APPLIES_UNDER_CONVENTION",
+              "decisive": [
+                "DSP-59"
+              ]
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/100",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-13",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/101",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-14",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/102",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-15",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/103",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-thien_phu-menh-16",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/104",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v2-thien_phu-menh-01",
+            "expected": {
+              "result": "APPLIES_UNDER_CONVENTION",
+              "decisive": [
+                "DSP-59",
+                "DSP-64"
+              ]
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/105",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v2-thien_phu-menh-02",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/106",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v2-thien_phu-menh-03",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/107",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v2-thien_phu-menh-04",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/108",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          }
+        ],
+        "statusCounts": {
+          "DOES_NOT_APPLY": 17,
+          "APPLIES_UNDER_CONVENTION": 2,
+          "UNRESOLVED": 1
+        },
+        "p3ProjectionRefs": [
+          {
+            "reviewId": "P3-I-016",
+            "sourceUnitId": "CSI-v1-thien_phu-menh-12",
+            "expected": {
+              "result": "APPLIES_UNDER_CONVENTION",
+              "decisive": [
+                "DSP-59"
+              ]
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/15",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-017",
+            "sourceUnitId": "CSI-v2-thien_phu-menh-01",
+            "expected": {
+              "result": "APPLIES_UNDER_CONVENTION",
+              "decisive": [
+                "DSP-59",
+                "DSP-64"
+              ]
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/16",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-018",
+            "sourceUnitId": "CSI-v1-thien_phu-menh-09",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/17",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-019",
+            "sourceUnitId": "CSI-v1-thien_phu-menh-13",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/18",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          }
+        ],
+        "formationResearchRefs": [
+          {
+            "reviewId": "P3-F-PT-REGISTRY",
+            "expected": {
+              "result": "UNRESOLVED",
+              "why": "Ref001 §7 requires definition dispute to remain unresolved; no live contradiction peer is inferred from polarity."
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/0",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            "countedAsNewExecutableUnit": false
+          },
+          {
+            "reviewId": "P3-F-PT-T1",
+            "expected": {
+              "result": "UNRESOLVED",
+              "why": "Ref001 has Tuong at Quan and Phu at Menh, but brightness/source relation and breaking scope are not authorized."
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/1",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            "countedAsNewExecutableUnit": false
+          },
+          {
+            "reviewId": "P3-F-PT-QING",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "why": "On Ref001 Phu occupies Menh, not Tai/Quan. This false structural condition is independent of the aggregate catalog D-2 hold."
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/2",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            "countedAsNewExecutableUnit": false
+          },
+          {
+            "reviewId": "P3-F-PT-MING-MODIFIERS",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "why": "Ref001 fails the source-stated both-facing tam hợp geometry before unresolved modifiers; no polarity-derived contradiction."
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/3",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            "countedAsNewExecutableUnit": false
+          },
+          {
+            "reviewId": "P3-F-TA-REGISTRY",
+            "expected": {
+              "result": "UNRESOLVED",
+              "why": "Ref001 structural match reported under modern108s but catalog binding has PASSAGE_NOT_LOCATED/SOURCE_INACCESSIBLE."
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/4",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            "countedAsNewExecutableUnit": false
+          },
+          {
+            "reviewId": "P3-F-KV-GIAP",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "why": "Ref001 Menh Dau has flank branches Than/Tuat; Khoi Mao and Viet Ti are not its flanks."
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/5",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            "countedAsNewExecutableUnit": false
+          },
+          {
+            "reviewId": "P3-F-KV-ZUO",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "why": "Ref001 neither Khoi nor Viet occupies Menh; the host requirement fails regardless of the unsettled 拱 zone."
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/6",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            "countedAsNewExecutableUnit": false
+          },
+          {
+            "reviewId": "P3-F-KV-ZUO-W1-OPPOSITE",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "why": "Ref001 Mệnh and Thân both at Dậu; neither hosts Khôi/Mão nor Việt/Tị, so explicit host/opposite geometry is false before unknown 吉化."
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/7",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            "countedAsNewExecutableUnit": false
+          }
+        ]
+      },
+      "differences": [
+        {
+          "id": "P4-R-menh-01",
+          "kind": "CONVENTION_CLARIFICATION",
+          "unitIds": [
+            "CSI-v1-thien_phu-menh-12",
+            "CSI-v2-thien_phu-menh-01"
+          ],
+          "descriptionVi": "Hai lời bất lợi vẫn APPLIES_UNDER_CONVENTION. Phải tách quy ước quyết định khỏi quy ước được nhắc đến: -12 quyết định bởi DSP-59; v2-01 bởi DSP-59 và DSP-64. Việc §6 nhắc DSP-11/DSP-12 không khiến chúng tự động thành quyết định cho cả hai đơn vị.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/100",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/105",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/15",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/16",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          ],
+          "remainingBlockers": [
+            "D-8",
+            "D-8a"
+          ]
+        },
+        {
+          "id": "P4-R-menh-02",
+          "kind": "COMPLETE_ENUMERATION",
+          "unitIds": [],
+          "descriptionVi": "Thay cách viết tắt “and the other 11” bằng đúng 20 định danh P2: 17 DOES_NOT_APPLY, hai APPLIES_UNDER_CONVENTION và một UNRESOLVED. Đây là danh sách đầy đủ kế thừa, không suy một biến đổi trạng thái cho định danh mà §6 không liệt kê.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/chart/palaces/menh",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-1"
+          ]
+        },
+        {
+          "id": "P4-R-menh-03",
+          "kind": "FORMATION_AND_FACT_SEPARATION",
+          "unitIds": [],
+          "descriptionVi": "Phủ Tướng Triều Viên và Thiên Ất Củng Mệnh chỉ là hồ sơ cách cục UNRESOLVED dù có structural match được báo cáo; các biến thể hình học nguồn khác giữ riêng. Thân cư Mệnh là dữ kiện tính toán, chưa có đơn vị lời luận; không thêm thành lời luận Mệnh.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/gaps",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/chart/palaces/menh",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/0",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/1",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/2",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/3",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/4",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/5",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/6",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/7",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            }
+          ],
+          "remainingBlockers": [
+            "D-2",
+            "D-4"
+          ]
+        },
+        {
+          "id": "P4-R-menh-04",
+          "kind": "SOURCE_CLAUSE_GAP",
+          "unitIds": [
+            "CSI-v1-thien_phu-menh-16"
+          ],
+          "descriptionVi": "P2 giữ SPEC_ONLY với clause:null. Locator trỏ J2:237 và anchor 六親相背 nhưng L237 không chứa anchor ấy; gloss lại nói câu nữ mệnh L248, còn 六親相背 ở L249. Giữ nguyên metadata lịch sử và kỳ vọng DOES_NOT_APPLY trên Ref001 nam; ghi blocker nguồn, không tự thay locator, polarity hoặc ghép câu L248/L249 để chế ra lời luận mới. Không thể tuyên bố cả 119 đơn vị đều đã có clause đầy đủ.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/104",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+              "startLine": 237,
+              "endLine": 237,
+              "original": "天府土，南鬥化令星，為財帛主。為人面方圓，容紅齒白，心性溫和，聰明俊秀，博學機變，能解一切災厄。 喜紫微昌曲左右祿存魁鉞權祿，居廟旺必中高第。羊陀火鈴會合好詐。 命坐寅午戌亥卯未，六己生人貴格。 若居巳酉丑宮，乙丙戊辛生人，文武財官格，如亥卯未辰酉宮安命者，甲庚生人不貴，先大後小，有始無終。 女命清白機巧，旺夫益子，遇紫微左右同垣極美，作命婦論。",
+              "lfSha256": "97272c0d484337e91dd1e134b3654584be350e3cf6cc11a278f8714de382f27a",
+              "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+              "startLine": 248,
+              "endLine": 249,
+              "original": "女人天府命身宮，性格聰明花樣容，更得紫微三合照，金冠霞佩受皇封。\n火鈴羊陀來沖會，性格庸常多蹇昧，六親相背子難招，只好空門為尼計。",
+              "lfSha256": "3e69e76fb186bab337ea8fa1e617dfb83a67ad509dcb15934e5e18bafcf38e31",
+              "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+            }
+          ],
+          "remainingBlockers": [
+            "P4-SOURCE-CLAUSE-CSI16"
+          ]
+        }
+      ],
+      "treatment": {
+        "method": "NONE",
+        "overallVerdict": null,
+        "newExecutableUnits": [],
+        "classificationPolicy": "Keep actual per-unit applicability; P3 projections annotate existing P2 identities. Formation research is separate evidence, not newly executable units. Gap records are not interpretation units.",
+        "vcdBorrowing": "NOT_ACTIVATED"
+      },
+      "blockers": [
+        "D-4",
+        "D-8",
+        "D-8a",
+        "D-1",
+        "D-2",
+        "P4-SOURCE-CLAUSE-CSI16"
+      ]
+    },
+    {
+      "palaceId": "phu_mau",
+      "palaceName": "Phụ Mẫu",
+      "original": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 262,
+        "endLine": 262,
+        "original": "| Phụ Mẫu (Tuất) | — | — | 4.12 unit 1; Tuần; Hóa Khoa | 4.12 unit 2 |",
+        "lfSha256": "459e293bfdef867893caff169e392877a7e068cd7e5abcdd9634ee993eff7f45",
+        "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+      },
+      "originalColumns": {
+        "palace": "Phụ Mẫu (Tuất)",
+        "applicable": "—",
+        "disputes": "—",
+        "unresolved": "4.12 unit 1; Tuần; Hóa Khoa",
+        "notApplicable": "4.12 unit 2"
+      },
+      "latest": {
+        "basis": "INHERITED_AUTHORED_P2_P3_EXPECTATIONS_NOT_P4_RUNTIME_OUTPUT",
+        "unitIds": [
+          "P2:thai_am:phu_mau:1",
+          "P2:thai_am:phu_mau:2",
+          "P2:thai_am:phu_mau:3",
+          "P2:thai_am:phu_mau:4",
+          "P2:thai_am:phu_mau:5",
+          "P2S:van_khuc:phu_mau:1",
+          "P2S:van_khuc:phu_mau:2",
+          "P2:phu_mau:section:sun_moon",
+          "P2:phu_mau:section:both_fallen",
+          "P2:phu_mau:section:night_moon",
+          "P2:phu_mau:section:day_sun"
+        ],
+        "units": [
+          {
+            "unitId": "P2:thai_am:phu_mau:1",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/33",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thai_am:phu_mau:2",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": [
+                "B3-ADJ-v1-016"
+              ]
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/34",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thai_am:phu_mau:3",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/35",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thai_am:phu_mau:4",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/36",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thai_am:phu_mau:5",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/37",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:van_khuc:phu_mau:1",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/60",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:van_khuc:phu_mau:2",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": [
+                "B3-ADJ-v1-016"
+              ]
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/61",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:phu_mau:section:sun_moon",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/69",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:phu_mau:section:both_fallen",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "MIXED",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/76",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:phu_mau:section:night_moon",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "MIXED",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/77",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:phu_mau:section:day_sun",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "MIXED",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/78",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          }
+        ],
+        "statusCounts": {
+          "UNRESOLVED": 5,
+          "DOES_NOT_APPLY": 6
+        },
+        "p3ProjectionRefs": [],
+        "formationResearchRefs": []
+      },
+      "differences": [
+        {
+          "id": "P4-R-phu_mau-01",
+          "kind": "COVERAGE_EXPANSION",
+          "unitIds": [
+            "P2S:van_khuc:phu_mau:1",
+            "P2S:van_khuc:phu_mau:2"
+          ],
+          "descriptionVi": "§6 chủ yếu dẫn mục Thái Âm. P2 hiện có cả hai đơn vị Văn Khúc: câu độc thủ không áp dụng vì có Thái Âm cùng cung; phần đuôi sát tinh cũng DOES_NOT_APPLY. Không bỏ các câu bất lợi chỉ vì Ref001 không khớp.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/60",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/61",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-1",
+            "H-P2-1 solo_host definition"
+          ]
+        },
+        {
+          "id": "P4-R-phu_mau-02",
+          "kind": "SECTION_CLAUSE_EXPANSION",
+          "unitIds": [
+            "P2:phu_mau:section:sun_moon",
+            "P2:phu_mau:section:both_fallen",
+            "P2:phu_mau:section:night_moon",
+            "P2:phu_mau:section:day_sun"
+          ],
+          "descriptionVi": "Bốn câu cấp mục L818 được liệt kê riêng, đều UNRESOLVED do độ sáng, ngày/đêm, 反背 hoặc phạm vi cách đọc chưa đủ định nghĩa. Phần kết L818 về cách phán là ứng viên phương pháp D-4, không phải điều kiện ẩn thêm vào từng câu Thái Âm.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/69",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/76",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/77",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/78",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-1",
+            "D-4",
+            "H-P2-1 brightness_any_palace",
+            "H-P2-1 day_night_birth"
+          ]
+        },
+        {
+          "id": "P4-R-phu_mau-03",
+          "kind": "UNCHANGED_BLOCKERS",
+          "unitIds": [
+            "P2:thai_am:phu_mau:1",
+            "P2:thai_am:phu_mau:2"
+          ],
+          "descriptionVi": "Giữ câu nhập miếu UNRESOLVED và câu thêm sát tinh DOES_NOT_APPLY (quy ước B3-ADJ-v1-016 quyết định kết quả âm); Hóa Khoa và Tuần là khoảng trống lời luận, không lấp bằng ý nghĩa tên sao.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/33",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/34",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-1",
+            "A-50",
+            "A-17"
+          ]
+        }
+      ],
+      "treatment": {
+        "method": "NONE",
+        "overallVerdict": null,
+        "newExecutableUnits": [],
+        "classificationPolicy": "Keep actual per-unit applicability; P3 projections annotate existing P2 identities. Formation research is separate evidence, not newly executable units. Gap records are not interpretation units.",
+        "vcdBorrowing": "NOT_ACTIVATED"
+      },
+      "blockers": [
+        "D-4",
+        "D-1",
+        "H-P2-1 solo_host definition",
+        "H-P2-1 brightness_any_palace",
+        "H-P2-1 day_night_birth",
+        "A-50",
+        "A-17"
+      ]
+    },
+    {
+      "palaceId": "phuc_duc",
+      "palaceName": "Phúc Đức",
+      "original": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 261,
+        "endLine": 261,
+        "original": "| Phúc Đức (Hợi) | 4.13 unit 2 | — | 4.13 unit 1 (R-P2-1); Hóa Kỵ; Tuần | 4.14 |",
+        "lfSha256": "36aecf7ac280762a2776ebc2bbbe6001be0a29ba3b5955b44353702610214588",
+        "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+      },
+      "originalColumns": {
+        "palace": "Phúc Đức (Hợi)",
+        "applicable": "4.13 unit 2",
+        "disputes": "—",
+        "unresolved": "4.13 unit 1 (R-P2-1); Hóa Kỵ; Tuần",
+        "notApplicable": "4.14"
+      },
+      "latest": {
+        "basis": "INHERITED_AUTHORED_P2_P3_EXPECTATIONS_NOT_P4_RUNTIME_OUTPUT",
+        "unitIds": [
+          "P2:tham_lang:phuc_duc:1",
+          "P2:tham_lang:phuc_duc:2",
+          "P2:tham_lang:phuc_duc:3",
+          "P2:liem_trinh:phuc_duc:1",
+          "P2:liem_trinh:phuc_duc:3",
+          "P2:liem_trinh:phuc_duc:4",
+          "P2:liem_trinh:phuc_duc:5",
+          "P2:liem_trinh:phuc_duc:2",
+          "P2S:da_la:phuc_duc:1",
+          "P2S:da_la:phuc_duc:2",
+          "P2S:da_la:phuc_duc:3",
+          "P2S:da_la:phuc_duc:4"
+        ],
+        "units": [
+          {
+            "unitId": "P2:tham_lang:phuc_duc:1",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": [
+                "SCOPE-1"
+              ]
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/38",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:tham_lang:phuc_duc:2",
+            "expected": {
+              "result": "APPLIES",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/39",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:tham_lang:phuc_duc:3",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/40",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:liem_trinh:phuc_duc:1",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/41",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:liem_trinh:phuc_duc:3",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/42",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:liem_trinh:phuc_duc:4",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/43",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:liem_trinh:phuc_duc:5",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/44",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:liem_trinh:phuc_duc:2",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": [
+                "EX-1"
+              ]
+            },
+            "traditionalPolarity": "MIXED",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/45",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:da_la:phuc_duc:1",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/56",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:da_la:phuc_duc:2",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/57",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:da_la:phuc_duc:3",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/58",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:da_la:phuc_duc:4",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/59",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          }
+        ],
+        "statusCounts": {
+          "UNRESOLVED": 4,
+          "APPLIES": 1,
+          "DOES_NOT_APPLY": 7
+        },
+        "p3ProjectionRefs": [
+          {
+            "reviewId": "P3-I-011",
+            "sourceUnitId": "P2:tham_lang:phuc_duc:2",
+            "expected": {
+              "result": "APPLIES",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/10",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-012",
+            "sourceUnitId": "P2:liem_trinh:phuc_duc:2",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": [
+                "EX-1"
+              ]
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/11",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-013",
+            "sourceUnitId": "P2:liem_trinh:phuc_duc:3",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/12",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-014",
+            "sourceUnitId": "P2:liem_trinh:phuc_duc:4",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/13",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-015",
+            "sourceUnitId": "P2:liem_trinh:phuc_duc:5",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/14",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-021",
+            "sourceUnitId": "P2:tham_lang:phuc_duc:1",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": [
+                "SCOPE-1"
+              ]
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/20",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-025",
+            "sourceUnitId": "P2S:da_la:phuc_duc:4",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/24",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          }
+        ],
+        "formationResearchRefs": []
+      },
+      "differences": [
+        {
+          "id": "P4-R-phuc_duc-01",
+          "kind": "UNCHANGED_PAIR_AND_OPENING",
+          "unitIds": [
+            "P2:tham_lang:phuc_duc:2",
+            "P2:tham_lang:phuc_duc:1",
+            "P2:liem_trinh:phuc_duc:1"
+          ],
+          "descriptionVi": "Câu 廉貞同福薄 vẫn APPLIES; câu mở đầu Tham Lang vẫn UNRESOLVED theo SCOPE-1. Câu Liêm Trinh 獨守 không áp dụng vì Tham Lang cùng cung. Không bịa một câu 貪狼同 trong mục Liêm Trinh.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/39",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/38",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/41",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/10",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/20",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          ],
+          "remainingBlockers": [
+            "D-8a"
+          ]
+        },
+        {
+          "id": "P4-R-phuc_duc-02",
+          "kind": "SUCCESSOR_CORRECTION",
+          "unitIds": [
+            "P2:liem_trinh:phuc_duc:2"
+          ],
+          "descriptionVi": "§6 chỉ ghi gọn 4.14 không áp dụng, nhưng P1 P2_RULINGS/ATT-04 cũ từng cho phần đuôi L797 APPLIES_UNDER_CONVENTION. P2 cuối cùng và P3-I-012 sửa thành DOES_NOT_APPLY, quyết định EX-1: 再加 gắn với câu Phá Quân liền trước, mà Phá Quân không ở Hợi. Cách gắn toàn mục vẫn được giữ như alternative; không chọn nó để tạo kết quả dương.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/45",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/11",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          ],
+          "remainingBlockers": [
+            "D-8"
+          ]
+        },
+        {
+          "id": "P4-R-phuc_duc-03",
+          "kind": "COVERAGE_EXPANSION",
+          "unitIds": [
+            "P2S:da_la:phuc_duc:1",
+            "P2S:da_la:phuc_duc:2",
+            "P2S:da_la:phuc_duc:3",
+            "P2S:da_la:phuc_duc:4"
+          ],
+          "descriptionVi": "Bổ sung bốn câu Đà La thực có nguồn: độc thủ DOES_NOT_APPLY; hai câu độ sáng và câu thêm cát tinh UNRESOLVED. Hóa Kỵ, Tuần, Thiên Mã vẫn là khoảng trống nghiên cứu riêng.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/56",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/57",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/58",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/59",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/24",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          ],
+          "remainingBlockers": [
+            "D-1",
+            "research RU.UNDEFINED_SET",
+            "A-50",
+            "A-17"
+          ]
+        }
+      ],
+      "treatment": {
+        "method": "NONE",
+        "overallVerdict": null,
+        "newExecutableUnits": [],
+        "classificationPolicy": "Keep actual per-unit applicability; P3 projections annotate existing P2 identities. Formation research is separate evidence, not newly executable units. Gap records are not interpretation units.",
+        "vcdBorrowing": "NOT_ACTIVATED"
+      },
+      "blockers": [
+        "D-4",
+        "D-8a",
+        "D-8",
+        "D-1",
+        "research RU.UNDEFINED_SET",
+        "A-50",
+        "A-17"
+      ]
+    },
+    {
+      "palaceId": "dien_trach",
+      "palaceName": "Điền Trạch",
+      "original": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 260,
+        "endLine": 260,
+        "original": "| Điền Trạch (Tí) | — | — | 4.4; Triệt; Hóa Quyền | — |",
+        "lfSha256": "a7df15fa8a8a3c2bf85c740a70f41f88c9070f5b8d1a63f2c9d08fa90f14abf0",
+        "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+      },
+      "originalColumns": {
+        "palace": "Điền Trạch (Tí)",
+        "applicable": "—",
+        "disputes": "—",
+        "unresolved": "4.4; Triệt; Hóa Quyền",
+        "notApplicable": "—"
+      },
+      "latest": {
+        "basis": "INHERITED_AUTHORED_P2_P3_EXPECTATIONS_NOT_P4_RUNTIME_OUTPUT",
+        "unitIds": [
+          "P2:cu_mon:dien_trach:1",
+          "P2:cu_mon:dien_trach:2",
+          "P2:cu_mon:dien_trach:3",
+          "P2:cu_mon:dien_trach:4",
+          "P2S:loc_ton:dien_trach:1",
+          "P2S:loc_ton:dien_trach:3",
+          "P2S:loc_ton:dien_trach:2"
+        ],
+        "units": [
+          {
+            "unitId": "P2:cu_mon:dien_trach:1",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/3",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:cu_mon:dien_trach:2",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/4",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:cu_mon:dien_trach:3",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "MIXED",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/5",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:cu_mon:dien_trach:4",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/6",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:loc_ton:dien_trach:1",
+            "expected": {
+              "result": "APPLIES",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/53",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:loc_ton:dien_trach:3",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/54",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:loc_ton:dien_trach:2",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/55",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          }
+        ],
+        "statusCounts": {
+          "UNRESOLVED": 3,
+          "DOES_NOT_APPLY": 3,
+          "APPLIES": 1
+        },
+        "p3ProjectionRefs": [],
+        "formationResearchRefs": []
+      },
+      "differences": [
+        {
+          "id": "P4-R-dien_trach-01",
+          "kind": "UNCHANGED_MAIN_STAR",
+          "unitIds": [
+            "P2:cu_mon:dien_trach:1",
+            "P2:cu_mon:dien_trach:2"
+          ],
+          "descriptionVi": "Hai câu Cự Môn theo độ sáng vẫn UNRESOLVED; không dùng độ sáng engine như sự phê duyệt D-1.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/3",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/4",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-1"
+          ]
+        },
+        {
+          "id": "P4-R-dien_trach-02",
+          "kind": "COVERAGE_EXPANSION",
+          "unitIds": [
+            "P2S:loc_ton:dien_trach:1",
+            "P2S:loc_ton:dien_trach:3",
+            "P2S:loc_ton:dien_trach:2"
+          ],
+          "descriptionVi": "§6 không có lời áp dụng, còn P2 mở rộng hỗ trợ Lộc Tồn: câu tự tạo điền viên APPLIES, câu hội cát tinh UNRESOLVED, câu thêm sát tinh DOES_NOT_APPLY. Đây là đơn vị hỗ trợ có nguồn mới trong phạm vi P2, không biến câu Cự Môn chưa rõ thành APPLIES.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/53",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/54",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/55",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "research RU.UNDEFINED_SET"
+          ]
+        },
+        {
+          "id": "P4-R-dien_trach-03",
+          "kind": "UNCHANGED_GAPS",
+          "unitIds": [],
+          "descriptionVi": "Triệt và Hóa Quyền vẫn thiếu lời luận được đối chiếu trong phạm vi này; giữ là gap, không dùng làm điều kiện hoặc lời tổng kết.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/gaps",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/chart/palaces/dien_trach",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "A-17",
+            "A-50"
+          ]
+        }
+      ],
+      "treatment": {
+        "method": "NONE",
+        "overallVerdict": null,
+        "newExecutableUnits": [],
+        "classificationPolicy": "Keep actual per-unit applicability; P3 projections annotate existing P2 identities. Formation research is separate evidence, not newly executable units. Gap records are not interpretation units.",
+        "vcdBorrowing": "NOT_ACTIVATED"
+      },
+      "blockers": [
+        "D-4",
+        "D-1",
+        "research RU.UNDEFINED_SET",
+        "A-17",
+        "A-50"
+      ]
+    },
+    {
+      "palaceId": "quan_loc",
+      "palaceName": "Quan Lộc",
+      "original": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 259,
+        "endLine": 259,
+        "original": "| Quan Lộc (Sửu) | 4.5 unit 2 (under convention) | Phủ Tướng Triều Viên definition conflict (§7) | 4.5 unit 1 (brightness); Triệt / 空 alias | — |",
+        "lfSha256": "b5ec23fe4038f1d2a7e1176fd093c3237fd4daad8110de1ac40901328a5000d1",
+        "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+      },
+      "originalColumns": {
+        "palace": "Quan Lộc (Sửu)",
+        "applicable": "4.5 unit 2 (under convention)",
+        "disputes": "Phủ Tướng Triều Viên definition conflict (§7)",
+        "unresolved": "4.5 unit 1 (brightness); Triệt / 空 alias",
+        "notApplicable": "—"
+      },
+      "latest": {
+        "basis": "INHERITED_AUTHORED_P2_P3_EXPECTATIONS_NOT_P4_RUNTIME_OUTPUT",
+        "unitIds": [
+          "P2:thien_tuong:quan_loc:1a",
+          "P2:thien_tuong:quan_loc:1b",
+          "P2:thien_tuong:quan_loc:3",
+          "P2:thien_tuong:quan_loc:4",
+          "P2:thien_tuong:quan_loc:5",
+          "P2:thien_tuong:quan_loc:6",
+          "P2:thien_tuong:quan_loc:2",
+          "P2S:kinh_duong:quan_loc:1",
+          "P2S:kinh_duong:quan_loc:2",
+          "P2S:kinh_duong:quan_loc:3"
+        ],
+        "units": [
+          {
+            "unitId": "P2:thien_tuong:quan_loc:1a",
+            "expected": {
+              "result": "EXCLUDED",
+              "decisive": [
+                "EX-1"
+              ]
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/7",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thien_tuong:quan_loc:1b",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/8",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thien_tuong:quan_loc:3",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/9",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thien_tuong:quan_loc:4",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/10",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thien_tuong:quan_loc:5",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "MIXED",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/11",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thien_tuong:quan_loc:6",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/12",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thien_tuong:quan_loc:2",
+            "expected": {
+              "result": "APPLIES_UNDER_CONVENTION",
+              "decisive": [
+                "EX-1"
+              ]
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/13",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:kinh_duong:quan_loc:1",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/50",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:kinh_duong:quan_loc:2",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/51",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:kinh_duong:quan_loc:3",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/52",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          }
+        ],
+        "statusCounts": {
+          "EXCLUDED": 1,
+          "UNRESOLVED": 4,
+          "DOES_NOT_APPLY": 4,
+          "APPLIES_UNDER_CONVENTION": 1
+        },
+        "p3ProjectionRefs": [
+          {
+            "reviewId": "P3-I-022",
+            "sourceUnitId": "P2:thien_tuong:quan_loc:1a",
+            "expected": {
+              "result": "EXCLUDED",
+              "decisive": [
+                "EX-1"
+              ]
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/21",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-023",
+            "sourceUnitId": "P2:thien_tuong:quan_loc:2",
+            "expected": {
+              "result": "APPLIES_UNDER_CONVENTION",
+              "decisive": [
+                "EX-1"
+              ]
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/22",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-024",
+            "sourceUnitId": "P2:thien_tuong:quan_loc:4",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/23",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          }
+        ],
+        "formationResearchRefs": [
+          {
+            "reviewId": "P3-F-PT-REGISTRY",
+            "expected": {
+              "result": "UNRESOLVED",
+              "why": "Ref001 §7 requires definition dispute to remain unresolved; no live contradiction peer is inferred from polarity."
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/0",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            "countedAsNewExecutableUnit": false
+          },
+          {
+            "reviewId": "P3-F-PT-T1",
+            "expected": {
+              "result": "UNRESOLVED",
+              "why": "Ref001 has Tuong at Quan and Phu at Menh, but brightness/source relation and breaking scope are not authorized."
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/1",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            "countedAsNewExecutableUnit": false
+          }
+        ]
+      },
+      "differences": [
+        {
+          "id": "P4-R-quan_loc-01",
+          "kind": "EXCLUSION_PRECEDENCE",
+          "unitIds": [
+            "P2:thien_tuong:quan_loc:1a",
+            "P2:thien_tuong:quan_loc:1b",
+            "P2:thien_tuong:quan_loc:2"
+          ],
+          "descriptionVi": "§6 gộp câu mở đầu 4.5 unit 1 vào UNRESOLVED vì độ sáng. P2 tách nhập miếu và hãm địa: nhập miếu EXCLUDED bởi phần đuôi sát tinh khớp (Kình Dương cùng cung), EX-1 quyết định, dù độ sáng chưa được duyệt; hãm địa vẫn UNRESOLVED. Phần đuôi biếm trích APPLIES_UNDER_CONVENTION, không bị làm nhẹ nội dung.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/7",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/8",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/13",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/21",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/22",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          ],
+          "remainingBlockers": [
+            "D-1",
+            "D-8"
+          ]
+        },
+        {
+          "id": "P4-R-quan_loc-02",
+          "kind": "COVERAGE_EXPANSION",
+          "unitIds": [
+            "P2S:kinh_duong:quan_loc:1",
+            "P2S:kinh_duong:quan_loc:2",
+            "P2S:kinh_duong:quan_loc:3"
+          ],
+          "descriptionVi": "Ba câu riêng về Kình Dương ở Quan Lộc đều UNRESOLVED (độ sáng hoặc tập cát tinh); vai trò Kình Dương làm điều kiện của Thiên Tướng không tự giải quyết ba câu riêng ấy.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/50",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/51",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/52",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-1",
+            "research RU.UNDEFINED_SET"
+          ]
+        },
+        {
+          "id": "P4-R-quan_loc-03",
+          "kind": "DISPUTE_KIND_CLARIFICATION",
+          "unitIds": [],
+          "descriptionVi": "Phủ Tướng Triều Viên ở cột disputes của §6 là tranh chấp định nghĩa cách cục: giữ UNRESOLVED, không gọi CONTESTED nếu không có peer contradicts sống. Triệt / 空 alias vẫn là gap riêng.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/gaps",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/chart/palaces/quan_loc",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/0",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+              "pointer": "/rules/1",
+              "fileSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a"
+            }
+          ],
+          "remainingBlockers": [
+            "D-2",
+            "A-17"
+          ]
+        }
+      ],
+      "treatment": {
+        "method": "NONE",
+        "overallVerdict": null,
+        "newExecutableUnits": [],
+        "classificationPolicy": "Keep actual per-unit applicability; P3 projections annotate existing P2 identities. Formation research is separate evidence, not newly executable units. Gap records are not interpretation units.",
+        "vcdBorrowing": "NOT_ACTIVATED"
+      },
+      "blockers": [
+        "D-4",
+        "D-1",
+        "D-8",
+        "research RU.UNDEFINED_SET",
+        "D-2",
+        "A-17"
+      ]
+    },
+    {
+      "palaceId": "no_boc",
+      "palaceName": "Nô Bộc",
+      "original": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 258,
+        "endLine": 258,
+        "original": "| Nô Bộc (Dần) | 4.6 -04, -10; 4.7 | DSP-60 (disclosed, not live) | 4.6 base (R-P2-1) | 4.6 -05, -06 |",
+        "lfSha256": "4b3c26d63d3582ffcf96d8e992460f7ad2000ed52fcb3025258feb5424b2c21d",
+        "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+      },
+      "originalColumns": {
+        "palace": "Nô Bộc (Dần)",
+        "applicable": "4.6 -04, -10; 4.7",
+        "disputes": "DSP-60 (disclosed, not live)",
+        "unresolved": "4.6 base (R-P2-1)",
+        "notApplicable": "4.6 -05, -06"
+      },
+      "latest": {
+        "basis": "INHERITED_AUTHORED_P2_P3_EXPECTATIONS_NOT_P4_RUNTIME_OUTPUT",
+        "unitIds": [
+          "P2:thien_luong:no_boc:2",
+          "interp-quanshu-no-boc-thien-luong-host",
+          "CSI-v2-thien_dong-no_boc-01",
+          "CSI-v2-thien_dong-no_boc-02",
+          "CSI-v2-thien_dong-no_boc-03",
+          "CSI-v2-thien_dong-no_boc-04",
+          "CSI-v2-thien_dong-no_boc-05",
+          "CSI-v2-thien_dong-no_boc-06",
+          "CSI-v2-thien_dong-no_boc-07",
+          "CSI-v2-thien_dong-no_boc-08",
+          "CSI-v2-thien_dong-no_boc-09",
+          "CSI-v2-thien_dong-no_boc-10"
+        ],
+        "units": [
+          {
+            "unitId": "P2:thien_luong:no_boc:2",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/14",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "interp-quanshu-no-boc-thien-luong-host",
+            "expected": {
+              "result": "APPLIES_UNDER_CONVENTION",
+              "decisive": [
+                "SCOPE-1"
+              ]
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/79",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v2-thien_dong-no_boc-01",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": [
+                "SCOPE-1"
+              ]
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/109",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v2-thien_dong-no_boc-02",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/110",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v2-thien_dong-no_boc-03",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/111",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v2-thien_dong-no_boc-04",
+            "expected": {
+              "result": "APPLIES",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/112",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v2-thien_dong-no_boc-05",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/113",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v2-thien_dong-no_boc-06",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/114",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v2-thien_dong-no_boc-07",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/115",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v2-thien_dong-no_boc-08",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/116",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v2-thien_dong-no_boc-09",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/117",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v2-thien_dong-no_boc-10",
+            "expected": {
+              "result": "APPLIES",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/118",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          }
+        ],
+        "statusCounts": {
+          "DOES_NOT_APPLY": 9,
+          "APPLIES_UNDER_CONVENTION": 1,
+          "APPLIES": 2
+        },
+        "p3ProjectionRefs": [
+          {
+            "reviewId": "P3-I-007",
+            "sourceUnitId": "CSI-v2-thien_dong-no_boc-04",
+            "expected": {
+              "result": "APPLIES",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/6",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-008",
+            "sourceUnitId": "CSI-v2-thien_dong-no_boc-10",
+            "expected": {
+              "result": "APPLIES",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/7",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-009",
+            "sourceUnitId": "CSI-v2-thien_dong-no_boc-05",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/8",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-010",
+            "sourceUnitId": "CSI-v2-thien_dong-no_boc-06",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/9",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          }
+        ],
+        "formationResearchRefs": []
+      },
+      "differences": [
+        {
+          "id": "P4-R-no_boc-01",
+          "kind": "OPENING_STATUS_CORRECTION",
+          "unitIds": [
+            "CSI-v2-thien_dong-no_boc-01"
+          ],
+          "descriptionVi": "§6 còn để câu mở đầu Thiên Đồng UNRESOLVED theo R-P2-1. Kỳ vọng P2 hiện hành là DOES_NOT_APPLY, quyết định SCOPE-1; giữ nguyên điều kiện và alternative, không dùng kết quả cũ để lấp danh sách chưa xác định.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/109",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-8a"
+          ]
+        },
+        {
+          "id": "P4-R-no_boc-02",
+          "kind": "CONVENTION_CLASSIFICATION",
+          "unitIds": [
+            "interp-quanshu-no-boc-thien-luong-host"
+          ],
+          "descriptionVi": "§6 ghi 4.7 trong nhóm áp dụng chung. Câu chủ Thiên Lương hiện APPLIES_UNDER_CONVENTION, quyết định SCOPE-1, nên không được hiện như lời trực tiếp không phụ thuộc quy ước.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/79",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-8a"
+          ]
+        },
+        {
+          "id": "P4-R-no_boc-03",
+          "kind": "PEER_DISCLOSURE_NOT_PROMOTION",
+          "unitIds": [
+            "CSI-v2-thien_dong-no_boc-04",
+            "CSI-v2-thien_dong-no_boc-10",
+            "CSI-v2-thien_dong-no_boc-05",
+            "CSI-v2-thien_dong-no_boc-06"
+          ],
+          "descriptionVi": "Giữ hai câu 助主 / 衛家 APPLIES và hai nhánh bất lợi DOES_NOT_APPLY. DSP-60 được công khai như quan hệ chưa phân định nhưng không phải peer sống trên Ref001 khi các câu bất lợi không áp dụng. P3 chỉ chiếu lại các định danh P2, không thêm bốn đơn vị mới.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/112",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/118",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/113",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/114",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/6",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/7",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/8",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/9",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          ],
+          "remainingBlockers": [
+            "DSP-60"
+          ]
+        }
+      ],
+      "treatment": {
+        "method": "NONE",
+        "overallVerdict": null,
+        "newExecutableUnits": [],
+        "classificationPolicy": "Keep actual per-unit applicability; P3 projections annotate existing P2 identities. Formation research is separate evidence, not newly executable units. Gap records are not interpretation units.",
+        "vcdBorrowing": "NOT_ACTIVATED"
+      },
+      "blockers": [
+        "D-4",
+        "D-8a",
+        "DSP-60"
+      ]
+    },
+    {
+      "palaceId": "thien_di",
+      "palaceName": "Thiên Di",
+      "original": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 257,
+        "endLine": 257,
+        "original": "| Thiên Di (Mão) | 4.8 unit 2, 4.9 unit 2 (unless R-P2-4 makes them CONTESTED) | CSI-D-042 (R-P2-4) | 4.8 unit 1, 4.9 unit 1 (R-P2-1) | — |",
+        "lfSha256": "c58592726546dae0773dfe78a5e1935b2fc697d0e7688d73c5ec6051ff7171b2",
+        "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+      },
+      "originalColumns": {
+        "palace": "Thiên Di (Mão)",
+        "applicable": "4.8 unit 2, 4.9 unit 2 (unless R-P2-4 makes them CONTESTED)",
+        "disputes": "CSI-D-042 (R-P2-4)",
+        "unresolved": "4.8 unit 1, 4.9 unit 1 (R-P2-1)",
+        "notApplicable": "—"
+      },
+      "latest": {
+        "basis": "INHERITED_AUTHORED_P2_P3_EXPECTATIONS_NOT_P4_RUNTIME_OUTPUT",
+        "unitIds": [
+          "P2:vu_khuc:thien_di:1",
+          "P2:vu_khuc:thien_di:4",
+          "P2:vu_khuc:thien_di:2",
+          "P2:vu_khuc:thien_di:3",
+          "P2:that_sat:thien_di:1",
+          "P2:that_sat:thien_di:2",
+          "P2:that_sat:thien_di:4",
+          "P2:that_sat:thien_di:5",
+          "P2:that_sat:thien_di:3"
+        ],
+        "units": [
+          {
+            "unitId": "P2:vu_khuc:thien_di:1",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": [
+                "SCOPE-1"
+              ]
+            },
+            "traditionalPolarity": "MIXED",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/15",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:vu_khuc:thien_di:4",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/16",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:vu_khuc:thien_di:2",
+            "expected": {
+              "result": "APPLIES",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/17",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:vu_khuc:thien_di:3",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": [
+                "B3-ADJ-v1-016"
+              ]
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/18",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:that_sat:thien_di:1",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": [
+                "SCOPE-1"
+              ]
+            },
+            "traditionalPolarity": "NEUTRAL",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/19",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:that_sat:thien_di:2",
+            "expected": {
+              "result": "APPLIES_UNDER_CONVENTION",
+              "decisive": [
+                "B3-ADJ-v1-016"
+              ]
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/20",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:that_sat:thien_di:4",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/21",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:that_sat:thien_di:5",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/22",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:that_sat:thien_di:3",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": [
+                "B3-ADJ-v1-016"
+              ]
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/23",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          }
+        ],
+        "statusCounts": {
+          "UNRESOLVED": 2,
+          "DOES_NOT_APPLY": 5,
+          "APPLIES": 1,
+          "APPLIES_UNDER_CONVENTION": 1
+        },
+        "p3ProjectionRefs": [
+          {
+            "reviewId": "P3-I-003",
+            "sourceUnitId": "P2:vu_khuc:thien_di:2",
+            "expected": {
+              "result": "APPLIES",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/2",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-004",
+            "sourceUnitId": "P2:that_sat:thien_di:2",
+            "expected": {
+              "result": "APPLIES_UNDER_CONVENTION",
+              "decisive": [
+                "B3-ADJ-v1-016"
+              ]
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/3",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-005",
+            "sourceUnitId": "P2:vu_khuc:thien_di:3",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": [
+                "B3-ADJ-v1-016"
+              ]
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/4",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-006",
+            "sourceUnitId": "P2:that_sat:thien_di:3",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": [
+                "B3-ADJ-v1-016"
+              ]
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/5",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          }
+        ],
+        "formationResearchRefs": []
+      },
+      "differences": [
+        {
+          "id": "P4-R-thien_di-01",
+          "kind": "RELATION_RESOLVED_COMPATIBLE",
+          "unitIds": [
+            "P2:vu_khuc:thien_di:2",
+            "P2:that_sat:thien_di:2"
+          ],
+          "descriptionVi": "§6 để ngỏ khả năng R-P2-4 làm hai câu thành CONTESTED. R-P2-4 và P3 hiện giữ 身心不得靜守 với 動中則吉 tương thích, hiển thị cạnh nhau, không suy mâu thuẫn từ trái dấu. Câu Vũ Khúc APPLIES; câu Thất Sát APPLIES_UNDER_CONVENTION bởi B3-ADJ-v1-016 qua exclusion.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/17",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/20",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/2",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/3",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          ],
+          "remainingBlockers": [
+            "D-8"
+          ]
+        },
+        {
+          "id": "P4-R-thien_di-02",
+          "kind": "UNCHANGED_BASE_SCOPE",
+          "unitIds": [
+            "P2:vu_khuc:thien_di:1",
+            "P2:that_sat:thien_di:1"
+          ],
+          "descriptionVi": "Hai câu mở đầu vẫn UNRESOLVED theo SCOPE-1. Không thay thế lời cung bằng tri thức sao chung.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/15",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/19",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-8a"
+          ]
+        },
+        {
+          "id": "P4-R-thien_di-03",
+          "kind": "COMPLETE_NEGATIVE_BRANCHES",
+          "unitIds": [
+            "P2:vu_khuc:thien_di:3",
+            "P2:that_sat:thien_di:3"
+          ],
+          "descriptionVi": "§6 chưa liệt kê phần âm; P2 liệt kê đầy đủ hai đuôi sát tinh DOES_NOT_APPLY, quyết định B3-ADJ-v1-016, cùng các biến thể cohost khác không khớp. Thiên Khôi ở Thiên Di chưa có câu riêng trong mục J2 này.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/18",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/23",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/4",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/5",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          ],
+          "remainingBlockers": [
+            "B3-ADJ-v1-016",
+            "SOURCE_GAP_THIEN_KHOI"
+          ]
+        }
+      ],
+      "treatment": {
+        "method": "NONE",
+        "overallVerdict": null,
+        "newExecutableUnits": [],
+        "classificationPolicy": "Keep actual per-unit applicability; P3 projections annotate existing P2 identities. Formation research is separate evidence, not newly executable units. Gap records are not interpretation units.",
+        "vcdBorrowing": "NOT_ACTIVATED"
+      },
+      "blockers": [
+        "D-4",
+        "D-8",
+        "D-8a",
+        "B3-ADJ-v1-016",
+        "SOURCE_GAP_THIEN_KHOI"
+      ]
+    },
+    {
+      "palaceId": "tat_ach",
+      "palaceName": "Tật Ách",
+      "original": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 256,
+        "endLine": 256,
+        "original": "| Tật Ách (Thìn) | 4.10 if R-P2-3 holds | — | 4.10 otherwise | — |",
+        "lfSha256": "38d3156d9560396fae58406ba44a2a1574efbb9f5c0460695f3c0e7c235c4928",
+        "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+      },
+      "originalColumns": {
+        "palace": "Tật Ách (Thìn)",
+        "applicable": "4.10 if R-P2-3 holds",
+        "disputes": "—",
+        "unresolved": "4.10 otherwise",
+        "notApplicable": "—"
+      },
+      "latest": {
+        "basis": "INHERITED_AUTHORED_P2_P3_EXPECTATIONS_NOT_P4_RUNTIME_OUTPUT",
+        "unitIds": [
+          "P2:thai_duong:tat_ach:1",
+          "P2:thai_duong:tat_ach:3",
+          "P2:thai_duong:tat_ach:2",
+          "P2S:van_xuong:tat_ach:1",
+          "P2S:van_xuong:tat_ach:2",
+          "P2S:van_xuong:tat_ach:3",
+          "P2S:linh_tinh:tat_ach:1"
+        ],
+        "units": [
+          {
+            "unitId": "P2:thai_duong:tat_ach:1",
+            "expected": {
+              "result": "APPLIES",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/24",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thai_duong:tat_ach:3",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/25",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thai_duong:tat_ach:2",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/26",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:van_xuong:tat_ach:1",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/46",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:van_xuong:tat_ach:2",
+            "expected": {
+              "result": "APPLIES",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/47",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:van_xuong:tat_ach:3",
+            "expected": {
+              "result": "EXCLUDED",
+              "decisive": [
+                "EX-1"
+              ]
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/48",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:linh_tinh:tat_ach:1",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/49",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          }
+        ],
+        "statusCounts": {
+          "APPLIES": 2,
+          "DOES_NOT_APPLY": 2,
+          "UNRESOLVED": 2,
+          "EXCLUDED": 1
+        },
+        "p3ProjectionRefs": [],
+        "formationResearchRefs": []
+      },
+      "differences": [
+        {
+          "id": "P4-R-tat_ach-01",
+          "kind": "METHOD_NOT_HIDDEN_PREDICATE",
+          "unitIds": [
+            "P2:thai_duong:tat_ach:1"
+          ],
+          "descriptionVi": "§6 cho 4.10 áp dụng nếu R-P2-3 cho phép, hoặc chưa xác định nếu không. R-P2-3/P2 đã tách L664 thành ứng viên phương pháp thứ tự Mệnh → Tật Ách (D-4), không phải điều kiện ẩn. Vì Thái Dương không có chính tinh đồng cung ở Ref001, L667 太陽頭風 là APPLIES với decisive rỗng; vẫn là hình tượng bệnh truyền thống, không chẩn đoán.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/24",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md",
+              "startLine": 86,
+              "endLine": 115,
+              "original": "## R-P2-3: section-preamble conditions (Tật Ách, Tử Tức, Phụ Mẫu)\n\nThe section openings hold two kinds of text.\n\n**Method (a reading order, not an outcome):**\n- L664 (Tật Ách) 先看命宮星曜落陷加羊陀火鈴空劫化忌守照如何，又看疾厄宮星曜善惡廟旺落陷如何斷之: first the Mệnh stars, then the Tật Ách stars.\n\n**Section-wide clauses (outcomes):**\n- L601 若加羊陀火玲空劫殺忌主生子女有刑克: malefics in Tử Tức, harm to children. The same line adds 次看對宮有沖刑否 (next, look at the opposite palace). That is a source-stated host-then-opposite step (cf. B3-ADJ-v1-016's W2:601 reading).\n- L602 如本宮無星曜專看對宮有何星宿主有幾子: an empty Tử Tức palace, read the opposite palace.\n- L603 又看三方四正得南鬥星多主生男，北鬥星多主生女: more south-dipper stars in the four directions, sons; more north-dipper stars, daughters. *Correction (review): the first draft called this method; it states outcomes.*\n- L604 專看刑殺守本宮無製化相生，必然絕祀: punishing malefics guarding the palace without mitigation, no descendants. *Added (review).*\n- L818 太陽在陷宮主先克父，太陰星在陷宮主先克母 … 日生者主父存，夜生者主母在: Phụ Mẫu. With the Sun fallen, the father is harmed first (先克父); with the Moon fallen, the mother first (先克母); when both are fallen, a day birth keeps the father and a night birth the mother. A traditional kin image under Rule G, never a prediction about a parent's life.\n\n**Ruling (DOMAIN_OWNER_RULED):**\n1. **A preamble adds no hidden condition to a star clause.** Each star clause is evaluated on its own stated conditions. The COVERAGE_MATRIX `section_preamble` condition kind is resolved accordingly.\n2. **Method statements become P4/P5 method candidates.** L664 is recorded with D-4, never as a leaf. Disclosure: L664 puts the Mệnh stars before the Tật Ách stars; a P4 dossier must show that order, and the Tật Ách unit L667 does not inherit it as a condition.\n3. **Section-wide clauses become their own units** with source-stated conditions:\n   - L601 → `P2:tu_tuc:section:malefics` (UNFAVOURABLE, CHILDREN, Rule G; host, then the opposite palace, as the line states);\n   - L603 → `P2:tu_tuc:section:dipper` (CHILDREN; its \"south / north dipper star\" sets need a source definition first: UNRESOLVED, RU.UNDEFINED_SET);\n   - L604 → `P2:tu_tuc:section:no_descendants` (UNFAVOURABLE, CHILDREN; 製化相生 is undefined, so the clause stays UNRESOLVED until it is defined). The text is kept whole and never euphemised (OD-INTERP-02), and it is **never a fertility prediction** (Rule G, contract §12);\n   - L818 → `P2:phu_mau:section:sun_moon` (brightness-keyed, D-1);\n   - L602 → **evidence for D-5**: borrowing is stated in the Tử Tức section only. The source is **silent** elsewhere, which is not a prohibition.\n\n**Effect on Reference Chart 001 (hand):**\n- **Thái Dương in Tật Ách:**\n  - L667 太陽頭風: **APPLIES**. Solo, with no preamble condition. Under Rule G it is a traditional symbolic image (\"head wind\"), never a diagnosis.\n  - 陷宮亦主目疾欠光明: **UNRESOLVED** (D-1). Under T1 Thìn is V, so the would-be result is DOES_NOT_APPLY.\n  - 太陰同加化忌，羊陀主眼目有傷: **DOES_NOT_APPLY** (Thái Âm is not in Tật Ách).\n- **L601:** DOES_NOT_APPLY. There is no malefic in Tử Tức (Ngọ) or in the opposite palace (Tí). Disclosure: Triệt is at Tí, and whether 空 can also be read as Tuần/Triệt is an open COVERAGE_MATRIX alias (as in 4.5). Under that reading the opposite-palace step would be UNRESOLVED.",
+              "lfSha256": "1deccd3d67281426c4e8c0b9f9426ec6c634736621364e48dd64b5d50e485744",
+              "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+            }
+          ],
+          "remainingBlockers": [
+            "D-4",
+            "D-8a"
+          ]
+        },
+        {
+          "id": "P4-R-tat_ach-02",
+          "kind": "COVERAGE_AND_EXCLUSION",
+          "unitIds": [
+            "P2S:van_xuong:tat_ach:1",
+            "P2S:van_xuong:tat_ach:2",
+            "P2S:van_xuong:tat_ach:3"
+          ],
+          "descriptionVi": "Ba câu Văn Xương thêm vào phạm vi rõ ràng: độc thủ DOES_NOT_APPLY; đuôi 災多 APPLIES do Linh Tinh cùng cung; lời 一生無災 EXCLUDED bởi đuôi khớp dù tập cát tinh chưa rõ. Không chỉ giữ nửa thuận lợi.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/46",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/47",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/48",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "EX-1",
+            "research RU.UNDEFINED_SET"
+          ]
+        },
+        {
+          "id": "P4-R-tat_ach-03",
+          "kind": "OPEN_READINGS",
+          "unitIds": [
+            "P2:thai_duong:tat_ach:2",
+            "P2:thai_duong:tat_ach:3",
+            "P2S:linh_tinh:tat_ach:1"
+          ],
+          "descriptionVi": "Câu độ sáng vẫn UNRESOLVED; câu 太陰同…眼目有傷 DOES_NOT_APPLY trên Ref001 theo kỳ vọng P2 (chủ thể/cách gắn còn có alternative được giữ); câu 羊鈴 vẫn UNRESOLVED vì nghĩa chưa chốt. Không lấy đoạn mở đầu để xóa các khoảng trống này.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/26",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/25",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/49",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-1",
+            "research RU.READING_OPEN"
+          ]
+        }
+      ],
+      "treatment": {
+        "method": "NONE",
+        "overallVerdict": null,
+        "newExecutableUnits": [],
+        "classificationPolicy": "Keep actual per-unit applicability; P3 projections annotate existing P2 identities. Formation research is separate evidence, not newly executable units. Gap records are not interpretation units.",
+        "vcdBorrowing": "NOT_ACTIVATED"
+      },
+      "blockers": [
+        "D-4",
+        "D-8a",
+        "EX-1",
+        "research RU.UNDEFINED_SET",
+        "D-1",
+        "research RU.READING_OPEN"
+      ]
+    },
+    {
+      "palaceId": "tai_bach",
+      "palaceName": "Tài Bạch",
+      "original": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 255,
+        "endLine": 255,
+        "original": "| Tài Bạch (Tị, VCD) | — | — | VCD borrowing; Không–Kiếp in VCD | Every encoded Tài Bạch candidate |",
+        "lfSha256": "ca0ed2ac14bffed3dd6d446ced7892290e219abcd2c133b6bfda800e418effda",
+        "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+      },
+      "originalColumns": {
+        "palace": "Tài Bạch (Tị, VCD)",
+        "applicable": "—",
+        "disputes": "—",
+        "unresolved": "VCD borrowing; Không–Kiếp in VCD",
+        "notApplicable": "Every encoded Tài Bạch candidate"
+      },
+      "latest": {
+        "basis": "INHERITED_AUTHORED_P2_P3_EXPECTATIONS_NOT_P4_RUNTIME_OUTPUT",
+        "unitIds": [
+          "P2S:ta_phu:tai_bach:1",
+          "P2S:ta_phu:tai_bach:3",
+          "P2S:ta_phu:tai_bach:2",
+          "P2S:thien_viet:tai_bach:1"
+        ],
+        "units": [
+          {
+            "unitId": "P2S:ta_phu:tai_bach:1",
+            "expected": {
+              "result": "EXCLUDED",
+              "decisive": [
+                "DSP-12",
+                "EX-1"
+              ]
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/62",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:ta_phu:tai_bach:3",
+            "expected": {
+              "result": "EXCLUDED",
+              "decisive": [
+                "DSP-12",
+                "EX-1"
+              ]
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/63",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:ta_phu:tai_bach:2",
+            "expected": {
+              "result": "APPLIES_UNDER_CONVENTION",
+              "decisive": [
+                "DSP-12"
+              ]
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/64",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2S:thien_viet:tai_bach:1",
+            "expected": {
+              "result": "APPLIES",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/65",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          }
+        ],
+        "statusCounts": {
+          "EXCLUDED": 2,
+          "APPLIES_UNDER_CONVENTION": 1,
+          "APPLIES": 1
+        },
+        "p3ProjectionRefs": [],
+        "formationResearchRefs": []
+      },
+      "differences": [
+        {
+          "id": "P4-R-tai_bach-01",
+          "kind": "SUPPORTING_COVERAGE_NOT_BORROWING",
+          "unitIds": [
+            "P2S:ta_phu:tai_bach:1",
+            "P2S:ta_phu:tai_bach:3",
+            "P2S:ta_phu:tai_bach:2",
+            "P2S:thien_viet:tai_bach:1"
+          ],
+          "descriptionVi": "§6 ghi không có lời áp dụng và mọi encoded Tài Bạch candidate không áp dụng. P2 hiện chọn bốn câu hỗ trợ thực ở Tài Bạch: Thiên Việt APPLIES, đuôi Tả Phù APPLIES_UNDER_CONVENTION (DSP-12), mở đầu và hội cát tinh Tả Phù EXCLUDED (DSP-12/EX-1). Đây là mở rộng phạm vi hỗ trợ có nguồn, không nói rằng các main-star candidate lịch sử đã đổi điều kiện hay kết quả.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/62",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/63",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/64",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/65",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "DSP-12",
+            "EX-1"
+          ]
+        },
+        {
+          "id": "P4-R-tai_bach-02",
+          "kind": "VCD_UNCHANGED",
+          "unitIds": [],
+          "descriptionVi": "Không có chính tinh thực tọa thủ; không mượn chính tinh đối cung và không sinh đơn vị lời luận mượn sao. D-5 giữ UNRESOLVED; Không/Kiếp chỉ là operands của các đuôi đã dẫn, thiếu câu riêng trong mục này.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/gaps",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/chart/palaces/tai_bach",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-5",
+            "SOURCE_SILENT_KHONG_KIEP"
+          ]
+        }
+      ],
+      "treatment": {
+        "method": "NONE",
+        "overallVerdict": null,
+        "newExecutableUnits": [],
+        "classificationPolicy": "Keep actual per-unit applicability; P3 projections annotate existing P2 identities. Formation research is separate evidence, not newly executable units. Gap records are not interpretation units.",
+        "vcdBorrowing": "UNRESOLVED_D5_NO_BORROWED_UNITS"
+      },
+      "blockers": [
+        "D-4",
+        "DSP-12",
+        "EX-1",
+        "D-5",
+        "SOURCE_SILENT_KHONG_KIEP"
+      ]
+    },
+    {
+      "palaceId": "tu_tuc",
+      "palaceName": "Tử Tức",
+      "original": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 254,
+        "endLine": 254,
+        "original": "| Tử Tức (Ngọ) | — | — | 4.11 | — |",
+        "lfSha256": "0654b7f7d916c89806dc43d598defe1208acdf453f71f95420a72627473f796b",
+        "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+      },
+      "originalColumns": {
+        "palace": "Tử Tức (Ngọ)",
+        "applicable": "—",
+        "disputes": "—",
+        "unresolved": "4.11",
+        "notApplicable": "—"
+      },
+      "latest": {
+        "basis": "INHERITED_AUTHORED_P2_P3_EXPECTATIONS_NOT_P4_RUNTIME_OUTPUT",
+        "unitIds": [
+          "P2:thien_co:tu_tuc:1",
+          "P2:thien_co:tu_tuc:3",
+          "P2:thien_co:tu_tuc:4a",
+          "P2:thien_co:tu_tuc:4b",
+          "P2:thien_co:tu_tuc:5",
+          "P2:thien_co:tu_tuc:6",
+          "P2:tu_tuc:section:malefics",
+          "P2:tu_tuc:section:dipper",
+          "P2:tu_tuc:section:no_descendants",
+          "P2:tu_tuc:section:borrow",
+          "P2:tu_tuc:section:good_stars",
+          "P2:tu_tuc:section:bad_stars",
+          "P2:tu_tuc:section:sun_first_son",
+          "P2:tu_tuc:section:moon_first_daughter",
+          "P2:tu_tuc:section:day_night_birth"
+        ],
+        "units": [
+          {
+            "unitId": "P2:thien_co:tu_tuc:1",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/27",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thien_co:tu_tuc:3",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "NEUTRAL",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/28",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thien_co:tu_tuc:4a",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "NEUTRAL",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/29",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thien_co:tu_tuc:4b",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "NEUTRAL",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/30",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thien_co:tu_tuc:5",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "NEUTRAL",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/31",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:thien_co:tu_tuc:6",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/32",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:tu_tuc:section:malefics",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/66",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:tu_tuc:section:dipper",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "NEUTRAL",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/67",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:tu_tuc:section:no_descendants",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/68",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:tu_tuc:section:borrow",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "NEUTRAL",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/70",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:tu_tuc:section:good_stars",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/71",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:tu_tuc:section:bad_stars",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/72",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:tu_tuc:section:sun_first_son",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "NEUTRAL",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/73",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:tu_tuc:section:moon_first_daughter",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "traditionalPolarity": "NEUTRAL",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/74",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:tu_tuc:section:day_night_birth",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/75",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          }
+        ],
+        "statusCounts": {
+          "UNRESOLVED": 8,
+          "DOES_NOT_APPLY": 7
+        },
+        "p3ProjectionRefs": [
+          {
+            "reviewId": "P3-I-020",
+            "sourceUnitId": "P2:tu_tuc:section:malefics",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/19",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          }
+        ],
+        "formationResearchRefs": []
+      },
+      "differences": [
+        {
+          "id": "P4-R-tu_tuc-01",
+          "kind": "SECTION_COVERAGE_EXPANSION",
+          "unitIds": [],
+          "descriptionVi": "§6 chỉ ghi chung 4.11 UNRESOLVED. P2 hiện liệt kê 15 đơn vị: tám UNRESOLVED và bảy DOES_NOT_APPLY, gồm câu Thiên Cơ, các cohost và câu cấp mục. Không tạo câu dự đoán số con hay khả năng sinh sản từ danh mục kết quả này.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/chart/palaces/tu_tuc",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-1",
+            "research RU.UNDEFINED_SET",
+            "research RU.READING_OPEN"
+          ]
+        },
+        {
+          "id": "P4-R-tu_tuc-02",
+          "kind": "SUCCESSOR_CORRECTION",
+          "unitIds": [
+            "P2:tu_tuc:section:malefics"
+          ],
+          "descriptionVi": "P1 R-P2-3 cũ từng ghi L601 DOES_NOT_APPLY vì không thấy sát tinh định danh ở chủ/đối cung. P2 hardening và P3-I-020 giữ UNRESOLVED: 殺 là lớp chưa định nghĩa, không được giả là tập rỗng hoặc gói thành bốn sát. Giữ cả bước xem đối cung có xung hình; không suy quyền mượn lời luận chính tinh từ đó.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/66",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/19",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          ],
+          "remainingBlockers": [
+            "research RU.READING_OPEN",
+            "A-17"
+          ]
+        },
+        {
+          "id": "P4-R-tu_tuc-03",
+          "kind": "VCD_SCOPE_AND_UNREACHABILITY",
+          "unitIds": [
+            "P2:tu_tuc:section:borrow",
+            "P2:thien_co:tu_tuc:4a",
+            "P2:thien_co:tu_tuc:4b"
+          ],
+          "descriptionVi": "L602 về cung không có sao không áp dụng cho Tử Tức Ref001 vì Thiên Cơ thực tọa thủ; không tổng quát hóa sang Huynh Đệ/Tài Bạch. Hai nhánh Thiên Cơ–Thiên Lương tại Dần/Thân giữ DOES_NOT_APPLY và blocker RB-607, không sửa công thức an sao để tạo witness dương.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/70",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/29",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/30",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-5",
+            "RB-607"
+          ]
+        }
+      ],
+      "treatment": {
+        "method": "NONE",
+        "overallVerdict": null,
+        "newExecutableUnits": [],
+        "classificationPolicy": "Keep actual per-unit applicability; P3 projections annotate existing P2 identities. Formation research is separate evidence, not newly executable units. Gap records are not interpretation units.",
+        "vcdBorrowing": "NOT_ACTIVATED"
+      },
+      "blockers": [
+        "D-4",
+        "D-1",
+        "research RU.UNDEFINED_SET",
+        "research RU.READING_OPEN",
+        "A-17",
+        "D-5",
+        "RB-607"
+      ]
+    },
+    {
+      "palaceId": "phu_the",
+      "palaceName": "Phu Thê",
+      "original": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 253,
+        "endLine": 253,
+        "original": "| Phu Thê (Mùi) | 4.1 -05, -06 | CSI-D-027 (R-P2-2) | 4.2 unit 1 (R-P2-1); Hóa Lộc | 4.1 -01 |",
+        "lfSha256": "b563941199dbedcc6e43383a13ebe223847bc5c32fab49cc64728144d1671fd7",
+        "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+      },
+      "originalColumns": {
+        "palace": "Phu Thê (Mùi)",
+        "applicable": "4.1 -05, -06",
+        "disputes": "CSI-D-027 (R-P2-2)",
+        "unresolved": "4.2 unit 1 (R-P2-1); Hóa Lộc",
+        "notApplicable": "4.1 -01"
+      },
+      "latest": {
+        "basis": "INHERITED_AUTHORED_P2_P3_EXPECTATIONS_NOT_P4_RUNTIME_OUTPUT",
+        "unitIds": [
+          "P2:pha_quan:phu_the:1",
+          "P2:pha_quan:phu_the:2",
+          "P2:pha_quan:phu_the:3",
+          "CSI-v1-tu_vi-phu_the-01",
+          "CSI-v1-tu_vi-phu_the-02",
+          "CSI-v1-tu_vi-phu_the-03",
+          "CSI-v1-tu_vi-phu_the-04",
+          "CSI-v1-tu_vi-phu_the-05",
+          "CSI-v1-tu_vi-phu_the-06",
+          "CSI-v1-tu_vi-phu_the-07",
+          "CSI-v1-tu_vi-phu_the-08",
+          "CSI-v1-tu_vi-phu_the-09"
+        ],
+        "units": [
+          {
+            "unitId": "P2:pha_quan:phu_the:1",
+            "expected": {
+              "result": "UNRESOLVED",
+              "decisive": [
+                "SCOPE-1"
+              ]
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/0",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:pha_quan:phu_the:2",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/1",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "P2:pha_quan:phu_the:3",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/2",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-tu_vi-phu_the-01",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": [
+                "SCOPE-1"
+              ]
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/80",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-tu_vi-phu_the-02",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/81",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-tu_vi-phu_the-03",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "NEUTRAL",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/82",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-tu_vi-phu_the-04",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/83",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-tu_vi-phu_the-05",
+            "expected": {
+              "result": "CONTESTED",
+              "decisive": []
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/84",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-tu_vi-phu_the-06",
+            "expected": {
+              "result": "CONTESTED",
+              "decisive": []
+            },
+            "traditionalPolarity": "MIXED",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/85",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-tu_vi-phu_the-07",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "FAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/86",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-tu_vi-phu_the-08",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": []
+            },
+            "traditionalPolarity": "MIXED",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/87",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          },
+          {
+            "unitId": "CSI-v1-tu_vi-phu_the-09",
+            "expected": {
+              "result": "DOES_NOT_APPLY",
+              "decisive": [
+                "B3-ADJ-v1-016"
+              ]
+            },
+            "traditionalPolarity": "UNFAVOURABLE",
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/88",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          }
+        ],
+        "statusCounts": {
+          "UNRESOLVED": 1,
+          "DOES_NOT_APPLY": 9,
+          "CONTESTED": 2
+        },
+        "p3ProjectionRefs": [
+          {
+            "reviewId": "P3-I-001",
+            "sourceUnitId": "CSI-v1-tu_vi-phu_the-05",
+            "expected": {
+              "result": "CONTESTED",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/0",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          },
+          {
+            "reviewId": "P3-I-002",
+            "sourceUnitId": "CSI-v1-tu_vi-phu_the-06",
+            "expected": {
+              "result": "CONTESTED",
+              "decisive": []
+            },
+            "sourceRef": {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/1",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          }
+        ],
+        "formationResearchRefs": []
+      },
+      "differences": [
+        {
+          "id": "P4-R-phu_the-01",
+          "kind": "CONTESTED_PRECEDENCE",
+          "unitIds": [
+            "CSI-v1-tu_vi-phu_the-05",
+            "CSI-v1-tu_vi-phu_the-06"
+          ],
+          "descriptionVi": "§6 đặt -05/-06 ở cột áp dụng và CSI-D-027 ở cột disputes. Kỳ vọng P2/P3 hiện hành cho cả hai là CONTESTED: phải hiện cùng nhau và đầy đủ điều kiện, không xếp lẫn vào lời APPLIES rồi chỉ thêm nhãn tranh chấp.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/84",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/85",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/0",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p3-ref001-interactions/interactions.authored.json",
+              "pointer": "/rules/1",
+              "fileSha256": "3dc608f2e821e0fa20393d57239186fc979a4f20276348cfbe403c3bd175ee7f"
+            }
+          ],
+          "remainingBlockers": [
+            "R-P2-2",
+            "CSI-D-027"
+          ]
+        },
+        {
+          "id": "P4-R-phu_the-02",
+          "kind": "UNCHANGED_OPENING_SCOPE",
+          "unitIds": [
+            "P2:pha_quan:phu_the:1",
+            "CSI-v1-tu_vi-phu_the-01"
+          ],
+          "descriptionVi": "Câu mở đầu Phá Quân vẫn UNRESOLVED theo SCOPE-1; câu mở đầu Tử Vi DOES_NOT_APPLY với SCOPE-1 quyết định. Mọi nhánh cohost/đuôi âm đều được liệt kê trong 12 định danh, không bỏ vì thiếu trong dòng tóm tắt §6.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/0",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/units/80",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-8a"
+          ]
+        },
+        {
+          "id": "P4-R-phu_the-03",
+          "kind": "UNCHANGED_GAPS",
+          "unitIds": [],
+          "descriptionVi": "Hóa Lộc trên Phá Quân có vị trí tính toán nhưng chưa có nghiên cứu lời luận Hóa trong phạm vi hiện hành; không bù bằng suy từ tên Hóa Lộc.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/gaps",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/chart/palaces/phu_the",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "A-50"
+          ]
+        }
+      ],
+      "treatment": {
+        "method": "NONE",
+        "overallVerdict": null,
+        "newExecutableUnits": [],
+        "classificationPolicy": "Keep actual per-unit applicability; P3 projections annotate existing P2 identities. Formation research is separate evidence, not newly executable units. Gap records are not interpretation units.",
+        "vcdBorrowing": "NOT_ACTIVATED"
+      },
+      "blockers": [
+        "D-4",
+        "R-P2-2",
+        "CSI-D-027",
+        "D-8a",
+        "A-50"
+      ]
+    },
+    {
+      "palaceId": "huynh_de",
+      "palaceName": "Huynh Đệ",
+      "original": {
+        "path": "docs/tuvi/REFERENCE_CHART_001.md",
+        "startLine": 252,
+        "endLine": 252,
+        "original": "| Huynh Đệ (Thân, VCD) | — | — | VCD borrowing (A-43, D-5) | — |",
+        "lfSha256": "e5f2aaef9eb65f0eb314dffe4672f409d54b57d1b0d7a14f79703bc9ba81d3cb",
+        "hashMethod": "UTF-8 selected lines joined with LF, without terminal LF; one-based inclusive"
+      },
+      "originalColumns": {
+        "palace": "Huynh Đệ (Thân, VCD)",
+        "applicable": "—",
+        "disputes": "—",
+        "unresolved": "VCD borrowing (A-43, D-5)",
+        "notApplicable": "—"
+      },
+      "latest": {
+        "basis": "INHERITED_AUTHORED_P2_P3_EXPECTATIONS_NOT_P4_RUNTIME_OUTPUT",
+        "unitIds": [],
+        "units": [],
+        "statusCounts": {},
+        "p3ProjectionRefs": [],
+        "formationResearchRefs": []
+      },
+      "differences": [
+        {
+          "id": "P4-R-huynh_de-01",
+          "kind": "EXPLICIT_NO_UNITS",
+          "unitIds": [],
+          "descriptionVi": "Giữ nguyên VCD và khoảng trống mượn sao D-5. Bộ 119 đơn vị P2 không có đơn vị nào neo Huynh Đệ; P4 phải nêu coverage gap, không thêm đơn vị giả chỉ để các mục có lời luận.",
+          "evidenceRefs": [
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/gaps",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            },
+            {
+              "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+              "pointer": "/chart/palaces/huynh_de",
+              "fileSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+            }
+          ],
+          "remainingBlockers": [
+            "D-5",
+            "A-43"
+          ]
+        }
+      ],
+      "treatment": {
+        "method": "NONE",
+        "overallVerdict": null,
+        "newExecutableUnits": [],
+        "classificationPolicy": "Keep actual per-unit applicability; P3 projections annotate existing P2 identities. Formation research is separate evidence, not newly executable units. Gap records are not interpretation units.",
+        "vcdBorrowing": "UNRESOLVED_D5_NO_BORROWED_UNITS"
+      },
+      "blockers": [
+        "D-4",
+        "D-5",
+        "A-43"
+      ]
+    }
+  ]
+}

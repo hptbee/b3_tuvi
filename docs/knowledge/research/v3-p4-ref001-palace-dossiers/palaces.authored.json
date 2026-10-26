@@ -1,0 +1,1500 @@
+{
+  "schemaVersion": "b3.v3-p4-palaces.authored/1",
+  "evidenceClass": "INHERITED_AUTHORED_EXPECTATIONS_NOT_RUNTIME_OUTPUT",
+  "baselineCommit": "0ae6b43",
+  "activeMethod": "NONE",
+  "ownerDecisionsNotTaken": [
+    "D-1",
+    "D-2",
+    "D-3",
+    "D-4",
+    "D-5",
+    "D-6",
+    "D-7",
+    "D-8",
+    "D-8a"
+  ],
+  "publication": "WITHHELD",
+  "sectionPolicy": {
+    "APPLIES": "by_original_polarity",
+    "APPLIES_UNDER_CONVENTION": "by_original_polarity",
+    "CONTESTED": "contested",
+    "UNRESOLVED": "unresolved",
+    "NOT_EVALUABLE": "unresolved_with_distinct_status",
+    "DOES_NOT_APPLY": "not_applicable",
+    "EXCLUDED": "not_applicable",
+    "conditions": "all_local_units_as_condition_references_only",
+    "emptySections": "omitted_with_explicit_absence_metadata_not_empty_synthesis_sections",
+    "ordering": "display_only_no_interpretive_precedence"
+  },
+  "palaces": [
+    {
+      "palaceId": "menh",
+      "nameVi": "Mệnh",
+      "identity": {
+        "branch": "Dậu",
+        "main": [
+          "thien_phu"
+        ],
+        "supporting": [
+          "huu_bat",
+          "hoa_tinh"
+        ],
+        "tuHoa": [],
+        "markers": []
+      },
+      "isBodyPalace": true,
+      "method": "NONE",
+      "unitIds": [
+        "CSI-v1-thien_phu-menh-01",
+        "CSI-v1-thien_phu-menh-02",
+        "CSI-v1-thien_phu-menh-03",
+        "CSI-v1-thien_phu-menh-04",
+        "CSI-v1-thien_phu-menh-05",
+        "CSI-v1-thien_phu-menh-06",
+        "CSI-v1-thien_phu-menh-07",
+        "CSI-v1-thien_phu-menh-08",
+        "CSI-v1-thien_phu-menh-09",
+        "CSI-v1-thien_phu-menh-10",
+        "CSI-v1-thien_phu-menh-11",
+        "CSI-v1-thien_phu-menh-12",
+        "CSI-v1-thien_phu-menh-13",
+        "CSI-v1-thien_phu-menh-14",
+        "CSI-v1-thien_phu-menh-15",
+        "CSI-v1-thien_phu-menh-16",
+        "CSI-v2-thien_phu-menh-01",
+        "CSI-v2-thien_phu-menh-02",
+        "CSI-v2-thien_phu-menh-03",
+        "CSI-v2-thien_phu-menh-04"
+      ],
+      "sections": [
+        {
+          "kind": "unfavourable",
+          "citedUnits": [
+            "CSI-v1-thien_phu-menh-12",
+            "CSI-v2-thien_phu-menh-01"
+          ]
+        },
+        {
+          "kind": "conditions",
+          "citedUnits": [
+            "CSI-v1-thien_phu-menh-01",
+            "CSI-v1-thien_phu-menh-02",
+            "CSI-v1-thien_phu-menh-03",
+            "CSI-v1-thien_phu-menh-04",
+            "CSI-v1-thien_phu-menh-05",
+            "CSI-v1-thien_phu-menh-06",
+            "CSI-v1-thien_phu-menh-07",
+            "CSI-v1-thien_phu-menh-08",
+            "CSI-v1-thien_phu-menh-09",
+            "CSI-v1-thien_phu-menh-10",
+            "CSI-v1-thien_phu-menh-11",
+            "CSI-v1-thien_phu-menh-12",
+            "CSI-v1-thien_phu-menh-13",
+            "CSI-v1-thien_phu-menh-14",
+            "CSI-v1-thien_phu-menh-15",
+            "CSI-v1-thien_phu-menh-16",
+            "CSI-v2-thien_phu-menh-01",
+            "CSI-v2-thien_phu-menh-02",
+            "CSI-v2-thien_phu-menh-03",
+            "CSI-v2-thien_phu-menh-04"
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "citedUnits": [
+            "CSI-v1-thien_phu-menh-14"
+          ]
+        },
+        {
+          "kind": "not_applicable",
+          "citedUnits": [
+            "CSI-v1-thien_phu-menh-01",
+            "CSI-v1-thien_phu-menh-02",
+            "CSI-v1-thien_phu-menh-03",
+            "CSI-v1-thien_phu-menh-04",
+            "CSI-v1-thien_phu-menh-05",
+            "CSI-v1-thien_phu-menh-06",
+            "CSI-v1-thien_phu-menh-07",
+            "CSI-v1-thien_phu-menh-08",
+            "CSI-v1-thien_phu-menh-09",
+            "CSI-v1-thien_phu-menh-10",
+            "CSI-v1-thien_phu-menh-11",
+            "CSI-v1-thien_phu-menh-13",
+            "CSI-v1-thien_phu-menh-15",
+            "CSI-v1-thien_phu-menh-16",
+            "CSI-v2-thien_phu-menh-02",
+            "CSI-v2-thien_phu-menh-03",
+            "CSI-v2-thien_phu-menh-04"
+          ]
+        }
+      ],
+      "emptySections": [
+        "favourable",
+        "mixed",
+        "contested",
+        "context"
+      ],
+      "p3ProjectionRefs": [
+        {
+          "projectionId": "P3-I-016",
+          "unitId": "CSI-v1-thien_phu-menh-12"
+        },
+        {
+          "projectionId": "P3-I-017",
+          "unitId": "CSI-v2-thien_phu-menh-01"
+        },
+        {
+          "projectionId": "P3-I-018",
+          "unitId": "CSI-v1-thien_phu-menh-09"
+        },
+        {
+          "projectionId": "P3-I-019",
+          "unitId": "CSI-v1-thien_phu-menh-13"
+        }
+      ],
+      "formationResearchRefs": [
+        "P3-F-PT-REGISTRY",
+        "P3-F-PT-T1",
+        "P3-F-PT-QING",
+        "P3-F-PT-MING-MODIFIERS",
+        "P3-F-TA-REGISTRY",
+        "P3-F-KV-GIAP",
+        "P3-F-KV-ZUO",
+        "P3-F-KV-ZUO-W1-OPPOSITE"
+      ],
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE_TO_THIS_PALACE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "gaps": [
+        {
+          "palace": "menh",
+          "topic": "Hữu Bật and Hỏa Tinh own clauses; brightness of Thiên Phủ at Dậu (J2:239 旺 vs T1 B)",
+          "status": "UNRESOLVED",
+          "reason": "Operands of the Thiên Phủ units only; D-1",
+          "sourceRef": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/gaps/6"
+          }
+        },
+        {
+          "id": "P4-GAP-METHOD-menh",
+          "status": "UNRESOLVED",
+          "topic": "Palace synthesis method",
+          "reason": "D-4 not selected; separate source clauses are preserved, not netted into an overall verdict.",
+          "ownerDecision": "D-4",
+          "sourceRef": {
+            "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "section": "8.2"
+          }
+        },
+        {
+          "id": "P4-GAP-THAN-CU-MENH",
+          "status": "UNRESOLVED",
+          "topic": "Thân cư Mệnh interpretation",
+          "reason": "The body-palace fact exists but has no source-bound synthesis unit.",
+          "sourceRef": {
+            "path": "docs/tuvi/REFERENCE_CHART_001.md",
+            "section": "8"
+          }
+        },
+        {
+          "id": "P4-SOURCE-CLAUSE-CSI16",
+          "status": "UNRESOLVED",
+          "topic": "CSI-v1-thien_phu-menh-16 source clause",
+          "reason": "Frozen P2 has clause:null and a J2:237 locator whose anchor is absent; preserve source metadata and Ref001 DOES_NOT_APPLY, do not invent a statement or repair frozen records. Reconciliation records the 248–249 context.",
+          "sourceRef": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "unitId": "CSI-v1-thien_phu-menh-16"
+          }
+        }
+      ],
+      "coverageStatus": "SOURCE_UNITS_ORGANIZED_METHOD_BLOCKED",
+      "runtimeStatus": "NOT_INTEGRATED",
+      "publication": "WITHHELD"
+    },
+    {
+      "palaceId": "phu_mau",
+      "nameVi": "Phụ Mẫu",
+      "identity": {
+        "branch": "Tuất",
+        "main": [
+          "thai_am"
+        ],
+        "supporting": [
+          "van_khuc"
+        ],
+        "tuHoa": [
+          "hoa_khoa (Thái Âm)"
+        ],
+        "markers": [
+          "Tuần"
+        ]
+      },
+      "isBodyPalace": false,
+      "method": "NONE",
+      "unitIds": [
+        "P2:thai_am:phu_mau:1",
+        "P2:thai_am:phu_mau:2",
+        "P2:thai_am:phu_mau:3",
+        "P2:thai_am:phu_mau:4",
+        "P2:thai_am:phu_mau:5",
+        "P2S:van_khuc:phu_mau:1",
+        "P2S:van_khuc:phu_mau:2",
+        "P2:phu_mau:section:sun_moon",
+        "P2:phu_mau:section:both_fallen",
+        "P2:phu_mau:section:night_moon",
+        "P2:phu_mau:section:day_sun"
+      ],
+      "sections": [
+        {
+          "kind": "conditions",
+          "citedUnits": [
+            "P2:thai_am:phu_mau:1",
+            "P2:thai_am:phu_mau:2",
+            "P2:thai_am:phu_mau:3",
+            "P2:thai_am:phu_mau:4",
+            "P2:thai_am:phu_mau:5",
+            "P2S:van_khuc:phu_mau:1",
+            "P2S:van_khuc:phu_mau:2",
+            "P2:phu_mau:section:sun_moon",
+            "P2:phu_mau:section:both_fallen",
+            "P2:phu_mau:section:night_moon",
+            "P2:phu_mau:section:day_sun"
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "citedUnits": [
+            "P2:thai_am:phu_mau:1",
+            "P2:phu_mau:section:sun_moon",
+            "P2:phu_mau:section:both_fallen",
+            "P2:phu_mau:section:night_moon",
+            "P2:phu_mau:section:day_sun"
+          ]
+        },
+        {
+          "kind": "not_applicable",
+          "citedUnits": [
+            "P2:thai_am:phu_mau:2",
+            "P2:thai_am:phu_mau:3",
+            "P2:thai_am:phu_mau:4",
+            "P2:thai_am:phu_mau:5",
+            "P2S:van_khuc:phu_mau:1",
+            "P2S:van_khuc:phu_mau:2"
+          ]
+        }
+      ],
+      "emptySections": [
+        "favourable",
+        "unfavourable",
+        "mixed",
+        "contested",
+        "context"
+      ],
+      "p3ProjectionRefs": [],
+      "formationResearchRefs": [],
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE_TO_THIS_PALACE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "gaps": [
+        {
+          "palace": "phu_mau",
+          "topic": "Hóa Khoa on Thái Âm; Tuần",
+          "status": "UNRESOLVED",
+          "reason": "A-50, A-17",
+          "sourceRef": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/gaps/3"
+          }
+        },
+        {
+          "palace": "phu_mau",
+          "topic": "J2:818 closing note (余試之屢驗矣 … 以刑克斷之)",
+          "status": "UNRESOLVED",
+          "reason": "Method, not a unit (R-P2-3; D-4)",
+          "sourceRef": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/gaps/10"
+          }
+        },
+        {
+          "id": "P4-GAP-METHOD-phu_mau",
+          "status": "UNRESOLVED",
+          "topic": "Palace synthesis method",
+          "reason": "D-4 not selected; separate source clauses are preserved, not netted into an overall verdict.",
+          "ownerDecision": "D-4",
+          "sourceRef": {
+            "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "section": "8.2"
+          }
+        }
+      ],
+      "coverageStatus": "SOURCE_UNITS_ORGANIZED_METHOD_BLOCKED",
+      "runtimeStatus": "NOT_INTEGRATED",
+      "publication": "WITHHELD"
+    },
+    {
+      "palaceId": "phuc_duc",
+      "nameVi": "Phúc Đức",
+      "identity": {
+        "branch": "Hợi",
+        "main": [
+          "tham_lang",
+          "liem_trinh"
+        ],
+        "supporting": [
+          "da_la",
+          "thien_ma"
+        ],
+        "tuHoa": [
+          "hoa_ky (Tham Lang)"
+        ],
+        "markers": [
+          "Tuần"
+        ]
+      },
+      "isBodyPalace": false,
+      "method": "NONE",
+      "unitIds": [
+        "P2:tham_lang:phuc_duc:1",
+        "P2:tham_lang:phuc_duc:2",
+        "P2:tham_lang:phuc_duc:3",
+        "P2:liem_trinh:phuc_duc:1",
+        "P2:liem_trinh:phuc_duc:3",
+        "P2:liem_trinh:phuc_duc:4",
+        "P2:liem_trinh:phuc_duc:5",
+        "P2:liem_trinh:phuc_duc:2",
+        "P2S:da_la:phuc_duc:1",
+        "P2S:da_la:phuc_duc:2",
+        "P2S:da_la:phuc_duc:3",
+        "P2S:da_la:phuc_duc:4"
+      ],
+      "sections": [
+        {
+          "kind": "unfavourable",
+          "citedUnits": [
+            "P2:tham_lang:phuc_duc:2"
+          ]
+        },
+        {
+          "kind": "conditions",
+          "citedUnits": [
+            "P2:tham_lang:phuc_duc:1",
+            "P2:tham_lang:phuc_duc:2",
+            "P2:tham_lang:phuc_duc:3",
+            "P2:liem_trinh:phuc_duc:1",
+            "P2:liem_trinh:phuc_duc:3",
+            "P2:liem_trinh:phuc_duc:4",
+            "P2:liem_trinh:phuc_duc:5",
+            "P2:liem_trinh:phuc_duc:2",
+            "P2S:da_la:phuc_duc:1",
+            "P2S:da_la:phuc_duc:2",
+            "P2S:da_la:phuc_duc:3",
+            "P2S:da_la:phuc_duc:4"
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "citedUnits": [
+            "P2:tham_lang:phuc_duc:1",
+            "P2S:da_la:phuc_duc:2",
+            "P2S:da_la:phuc_duc:3",
+            "P2S:da_la:phuc_duc:4"
+          ]
+        },
+        {
+          "kind": "not_applicable",
+          "citedUnits": [
+            "P2:tham_lang:phuc_duc:3",
+            "P2:liem_trinh:phuc_duc:1",
+            "P2:liem_trinh:phuc_duc:3",
+            "P2:liem_trinh:phuc_duc:4",
+            "P2:liem_trinh:phuc_duc:5",
+            "P2:liem_trinh:phuc_duc:2",
+            "P2S:da_la:phuc_duc:1"
+          ]
+        }
+      ],
+      "emptySections": [
+        "favourable",
+        "mixed",
+        "contested",
+        "context"
+      ],
+      "p3ProjectionRefs": [
+        {
+          "projectionId": "P3-I-011",
+          "unitId": "P2:tham_lang:phuc_duc:2"
+        },
+        {
+          "projectionId": "P3-I-012",
+          "unitId": "P2:liem_trinh:phuc_duc:2"
+        },
+        {
+          "projectionId": "P3-I-013",
+          "unitId": "P2:liem_trinh:phuc_duc:3"
+        },
+        {
+          "projectionId": "P3-I-014",
+          "unitId": "P2:liem_trinh:phuc_duc:4"
+        },
+        {
+          "projectionId": "P3-I-015",
+          "unitId": "P2:liem_trinh:phuc_duc:5"
+        },
+        {
+          "projectionId": "P3-I-021",
+          "unitId": "P2:tham_lang:phuc_duc:1"
+        },
+        {
+          "projectionId": "P3-I-025",
+          "unitId": "P2S:da_la:phuc_duc:4"
+        }
+      ],
+      "formationResearchRefs": [],
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE_TO_THIS_PALACE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "gaps": [
+        {
+          "palace": "phuc_duc",
+          "topic": "Hóa Kỵ on Tham Lang; Tuần; Thiên Mã",
+          "status": "UNRESOLVED",
+          "reason": "A-50, A-17; the J2 Phúc Đức section has no Thiên Mã clause",
+          "sourceRef": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/gaps/4"
+          }
+        },
+        {
+          "id": "P4-GAP-METHOD-phuc_duc",
+          "status": "UNRESOLVED",
+          "topic": "Palace synthesis method",
+          "reason": "D-4 not selected; separate source clauses are preserved, not netted into an overall verdict.",
+          "ownerDecision": "D-4",
+          "sourceRef": {
+            "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "section": "8.2"
+          }
+        }
+      ],
+      "coverageStatus": "SOURCE_UNITS_ORGANIZED_METHOD_BLOCKED",
+      "runtimeStatus": "NOT_INTEGRATED",
+      "publication": "WITHHELD"
+    },
+    {
+      "palaceId": "dien_trach",
+      "nameVi": "Điền Trạch",
+      "identity": {
+        "branch": "Tí",
+        "main": [
+          "cu_mon"
+        ],
+        "supporting": [
+          "loc_ton"
+        ],
+        "tuHoa": [
+          "hoa_quyen (Cự Môn)"
+        ],
+        "markers": [
+          "Triệt"
+        ]
+      },
+      "isBodyPalace": false,
+      "method": "NONE",
+      "unitIds": [
+        "P2:cu_mon:dien_trach:1",
+        "P2:cu_mon:dien_trach:2",
+        "P2:cu_mon:dien_trach:3",
+        "P2:cu_mon:dien_trach:4",
+        "P2S:loc_ton:dien_trach:1",
+        "P2S:loc_ton:dien_trach:3",
+        "P2S:loc_ton:dien_trach:2"
+      ],
+      "sections": [
+        {
+          "kind": "favourable",
+          "citedUnits": [
+            "P2S:loc_ton:dien_trach:1"
+          ]
+        },
+        {
+          "kind": "conditions",
+          "citedUnits": [
+            "P2:cu_mon:dien_trach:1",
+            "P2:cu_mon:dien_trach:2",
+            "P2:cu_mon:dien_trach:3",
+            "P2:cu_mon:dien_trach:4",
+            "P2S:loc_ton:dien_trach:1",
+            "P2S:loc_ton:dien_trach:3",
+            "P2S:loc_ton:dien_trach:2"
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "citedUnits": [
+            "P2:cu_mon:dien_trach:1",
+            "P2:cu_mon:dien_trach:2",
+            "P2S:loc_ton:dien_trach:3"
+          ]
+        },
+        {
+          "kind": "not_applicable",
+          "citedUnits": [
+            "P2:cu_mon:dien_trach:3",
+            "P2:cu_mon:dien_trach:4",
+            "P2S:loc_ton:dien_trach:2"
+          ]
+        }
+      ],
+      "emptySections": [
+        "unfavourable",
+        "mixed",
+        "contested",
+        "context"
+      ],
+      "p3ProjectionRefs": [],
+      "formationResearchRefs": [],
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE_TO_THIS_PALACE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "gaps": [
+        {
+          "palace": "dien_trach",
+          "topic": "Hóa Quyền on Cự Môn; Triệt",
+          "status": "UNRESOLVED",
+          "reason": "A-50; marker predicate refused (A-17)",
+          "sourceRef": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/gaps/1"
+          }
+        },
+        {
+          "id": "P4-GAP-METHOD-dien_trach",
+          "status": "UNRESOLVED",
+          "topic": "Palace synthesis method",
+          "reason": "D-4 not selected; separate source clauses are preserved, not netted into an overall verdict.",
+          "ownerDecision": "D-4",
+          "sourceRef": {
+            "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "section": "8.2"
+          }
+        }
+      ],
+      "coverageStatus": "SOURCE_UNITS_ORGANIZED_METHOD_BLOCKED",
+      "runtimeStatus": "NOT_INTEGRATED",
+      "publication": "WITHHELD"
+    },
+    {
+      "palaceId": "quan_loc",
+      "nameVi": "Quan Lộc",
+      "identity": {
+        "branch": "Sửu",
+        "main": [
+          "thien_tuong"
+        ],
+        "supporting": [
+          "kinh_duong"
+        ],
+        "tuHoa": [],
+        "markers": [
+          "Triệt"
+        ]
+      },
+      "isBodyPalace": false,
+      "method": "NONE",
+      "unitIds": [
+        "P2:thien_tuong:quan_loc:1a",
+        "P2:thien_tuong:quan_loc:1b",
+        "P2:thien_tuong:quan_loc:3",
+        "P2:thien_tuong:quan_loc:4",
+        "P2:thien_tuong:quan_loc:5",
+        "P2:thien_tuong:quan_loc:6",
+        "P2:thien_tuong:quan_loc:2",
+        "P2S:kinh_duong:quan_loc:1",
+        "P2S:kinh_duong:quan_loc:2",
+        "P2S:kinh_duong:quan_loc:3"
+      ],
+      "sections": [
+        {
+          "kind": "unfavourable",
+          "citedUnits": [
+            "P2:thien_tuong:quan_loc:2"
+          ]
+        },
+        {
+          "kind": "conditions",
+          "citedUnits": [
+            "P2:thien_tuong:quan_loc:1a",
+            "P2:thien_tuong:quan_loc:1b",
+            "P2:thien_tuong:quan_loc:3",
+            "P2:thien_tuong:quan_loc:4",
+            "P2:thien_tuong:quan_loc:5",
+            "P2:thien_tuong:quan_loc:6",
+            "P2:thien_tuong:quan_loc:2",
+            "P2S:kinh_duong:quan_loc:1",
+            "P2S:kinh_duong:quan_loc:2",
+            "P2S:kinh_duong:quan_loc:3"
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "citedUnits": [
+            "P2:thien_tuong:quan_loc:1b",
+            "P2S:kinh_duong:quan_loc:1",
+            "P2S:kinh_duong:quan_loc:2",
+            "P2S:kinh_duong:quan_loc:3"
+          ]
+        },
+        {
+          "kind": "not_applicable",
+          "citedUnits": [
+            "P2:thien_tuong:quan_loc:1a",
+            "P2:thien_tuong:quan_loc:3",
+            "P2:thien_tuong:quan_loc:4",
+            "P2:thien_tuong:quan_loc:5",
+            "P2:thien_tuong:quan_loc:6"
+          ]
+        }
+      ],
+      "emptySections": [
+        "favourable",
+        "mixed",
+        "contested",
+        "context"
+      ],
+      "p3ProjectionRefs": [
+        {
+          "projectionId": "P3-I-022",
+          "unitId": "P2:thien_tuong:quan_loc:1a"
+        },
+        {
+          "projectionId": "P3-I-023",
+          "unitId": "P2:thien_tuong:quan_loc:2"
+        },
+        {
+          "projectionId": "P3-I-024",
+          "unitId": "P2:thien_tuong:quan_loc:4"
+        }
+      ],
+      "formationResearchRefs": [
+        "P3-F-PT-REGISTRY",
+        "P3-F-PT-T1"
+      ],
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE_TO_THIS_PALACE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "gaps": [
+        {
+          "palace": "quan_loc",
+          "topic": "Triệt",
+          "status": "UNRESOLVED",
+          "reason": "A-17",
+          "sourceRef": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/gaps/2"
+          }
+        },
+        {
+          "id": "P4-GAP-METHOD-quan_loc",
+          "status": "UNRESOLVED",
+          "topic": "Palace synthesis method",
+          "reason": "D-4 not selected; separate source clauses are preserved, not netted into an overall verdict.",
+          "ownerDecision": "D-4",
+          "sourceRef": {
+            "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "section": "8.2"
+          }
+        }
+      ],
+      "coverageStatus": "SOURCE_UNITS_ORGANIZED_METHOD_BLOCKED",
+      "runtimeStatus": "NOT_INTEGRATED",
+      "publication": "WITHHELD"
+    },
+    {
+      "palaceId": "no_boc",
+      "nameVi": "Nô Bộc",
+      "identity": {
+        "branch": "Dần",
+        "main": [
+          "thien_dong",
+          "thien_luong"
+        ],
+        "supporting": [],
+        "tuHoa": [],
+        "markers": []
+      },
+      "isBodyPalace": false,
+      "method": "NONE",
+      "unitIds": [
+        "P2:thien_luong:no_boc:2",
+        "interp-quanshu-no-boc-thien-luong-host",
+        "CSI-v2-thien_dong-no_boc-01",
+        "CSI-v2-thien_dong-no_boc-02",
+        "CSI-v2-thien_dong-no_boc-03",
+        "CSI-v2-thien_dong-no_boc-04",
+        "CSI-v2-thien_dong-no_boc-05",
+        "CSI-v2-thien_dong-no_boc-06",
+        "CSI-v2-thien_dong-no_boc-07",
+        "CSI-v2-thien_dong-no_boc-08",
+        "CSI-v2-thien_dong-no_boc-09",
+        "CSI-v2-thien_dong-no_boc-10"
+      ],
+      "sections": [
+        {
+          "kind": "favourable",
+          "citedUnits": [
+            "interp-quanshu-no-boc-thien-luong-host",
+            "CSI-v2-thien_dong-no_boc-04",
+            "CSI-v2-thien_dong-no_boc-10"
+          ]
+        },
+        {
+          "kind": "conditions",
+          "citedUnits": [
+            "P2:thien_luong:no_boc:2",
+            "interp-quanshu-no-boc-thien-luong-host",
+            "CSI-v2-thien_dong-no_boc-01",
+            "CSI-v2-thien_dong-no_boc-02",
+            "CSI-v2-thien_dong-no_boc-03",
+            "CSI-v2-thien_dong-no_boc-04",
+            "CSI-v2-thien_dong-no_boc-05",
+            "CSI-v2-thien_dong-no_boc-06",
+            "CSI-v2-thien_dong-no_boc-07",
+            "CSI-v2-thien_dong-no_boc-08",
+            "CSI-v2-thien_dong-no_boc-09",
+            "CSI-v2-thien_dong-no_boc-10"
+          ]
+        },
+        {
+          "kind": "not_applicable",
+          "citedUnits": [
+            "P2:thien_luong:no_boc:2",
+            "CSI-v2-thien_dong-no_boc-01",
+            "CSI-v2-thien_dong-no_boc-02",
+            "CSI-v2-thien_dong-no_boc-03",
+            "CSI-v2-thien_dong-no_boc-05",
+            "CSI-v2-thien_dong-no_boc-06",
+            "CSI-v2-thien_dong-no_boc-07",
+            "CSI-v2-thien_dong-no_boc-08",
+            "CSI-v2-thien_dong-no_boc-09"
+          ]
+        }
+      ],
+      "emptySections": [
+        "unfavourable",
+        "mixed",
+        "contested",
+        "unresolved",
+        "context"
+      ],
+      "p3ProjectionRefs": [
+        {
+          "projectionId": "P3-I-007",
+          "unitId": "CSI-v2-thien_dong-no_boc-04"
+        },
+        {
+          "projectionId": "P3-I-008",
+          "unitId": "CSI-v2-thien_dong-no_boc-10"
+        },
+        {
+          "projectionId": "P3-I-009",
+          "unitId": "CSI-v2-thien_dong-no_boc-05"
+        },
+        {
+          "projectionId": "P3-I-010",
+          "unitId": "CSI-v2-thien_dong-no_boc-06"
+        }
+      ],
+      "formationResearchRefs": [],
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE_TO_THIS_PALACE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "gaps": [
+        {
+          "id": "P4-GAP-METHOD-no_boc",
+          "status": "UNRESOLVED",
+          "topic": "Palace synthesis method",
+          "reason": "D-4 not selected; separate source clauses are preserved, not netted into an overall verdict.",
+          "ownerDecision": "D-4",
+          "sourceRef": {
+            "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "section": "8.2"
+          }
+        }
+      ],
+      "coverageStatus": "SOURCE_UNITS_ORGANIZED_METHOD_BLOCKED",
+      "runtimeStatus": "NOT_INTEGRATED",
+      "publication": "WITHHELD"
+    },
+    {
+      "palaceId": "thien_di",
+      "nameVi": "Thiên Di",
+      "identity": {
+        "branch": "Mão",
+        "main": [
+          "vu_khuc",
+          "that_sat"
+        ],
+        "supporting": [
+          "thien_khoi"
+        ],
+        "tuHoa": [],
+        "markers": []
+      },
+      "isBodyPalace": false,
+      "method": "NONE",
+      "unitIds": [
+        "P2:vu_khuc:thien_di:1",
+        "P2:vu_khuc:thien_di:4",
+        "P2:vu_khuc:thien_di:2",
+        "P2:vu_khuc:thien_di:3",
+        "P2:that_sat:thien_di:1",
+        "P2:that_sat:thien_di:2",
+        "P2:that_sat:thien_di:4",
+        "P2:that_sat:thien_di:5",
+        "P2:that_sat:thien_di:3"
+      ],
+      "sections": [
+        {
+          "kind": "favourable",
+          "citedUnits": [
+            "P2:that_sat:thien_di:2"
+          ]
+        },
+        {
+          "kind": "unfavourable",
+          "citedUnits": [
+            "P2:vu_khuc:thien_di:2"
+          ]
+        },
+        {
+          "kind": "conditions",
+          "citedUnits": [
+            "P2:vu_khuc:thien_di:1",
+            "P2:vu_khuc:thien_di:4",
+            "P2:vu_khuc:thien_di:2",
+            "P2:vu_khuc:thien_di:3",
+            "P2:that_sat:thien_di:1",
+            "P2:that_sat:thien_di:2",
+            "P2:that_sat:thien_di:4",
+            "P2:that_sat:thien_di:5",
+            "P2:that_sat:thien_di:3"
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "citedUnits": [
+            "P2:vu_khuc:thien_di:1",
+            "P2:that_sat:thien_di:1"
+          ]
+        },
+        {
+          "kind": "not_applicable",
+          "citedUnits": [
+            "P2:vu_khuc:thien_di:4",
+            "P2:vu_khuc:thien_di:3",
+            "P2:that_sat:thien_di:4",
+            "P2:that_sat:thien_di:5",
+            "P2:that_sat:thien_di:3"
+          ]
+        }
+      ],
+      "emptySections": [
+        "mixed",
+        "contested",
+        "context"
+      ],
+      "p3ProjectionRefs": [
+        {
+          "projectionId": "P3-I-003",
+          "unitId": "P2:vu_khuc:thien_di:2"
+        },
+        {
+          "projectionId": "P3-I-004",
+          "unitId": "P2:that_sat:thien_di:2"
+        },
+        {
+          "projectionId": "P3-I-005",
+          "unitId": "P2:vu_khuc:thien_di:3"
+        },
+        {
+          "projectionId": "P3-I-006",
+          "unitId": "P2:that_sat:thien_di:3"
+        }
+      ],
+      "formationResearchRefs": [],
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE_TO_THIS_PALACE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "gaps": [
+        {
+          "palace": "thien_di",
+          "topic": "Thiên Khôi",
+          "status": "UNRESOLVED",
+          "reason": "The J2 Thiên Di section has no 魁鉞 clause",
+          "sourceRef": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/gaps/5"
+          }
+        },
+        {
+          "id": "P4-GAP-METHOD-thien_di",
+          "status": "UNRESOLVED",
+          "topic": "Palace synthesis method",
+          "reason": "D-4 not selected; separate source clauses are preserved, not netted into an overall verdict.",
+          "ownerDecision": "D-4",
+          "sourceRef": {
+            "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "section": "8.2"
+          }
+        }
+      ],
+      "coverageStatus": "SOURCE_UNITS_ORGANIZED_METHOD_BLOCKED",
+      "runtimeStatus": "NOT_INTEGRATED",
+      "publication": "WITHHELD"
+    },
+    {
+      "palaceId": "tat_ach",
+      "nameVi": "Tật Ách",
+      "identity": {
+        "branch": "Thìn",
+        "main": [
+          "thai_duong"
+        ],
+        "supporting": [
+          "van_xuong",
+          "linh_tinh"
+        ],
+        "tuHoa": [],
+        "markers": []
+      },
+      "isBodyPalace": false,
+      "method": "NONE",
+      "unitIds": [
+        "P2:thai_duong:tat_ach:1",
+        "P2:thai_duong:tat_ach:3",
+        "P2:thai_duong:tat_ach:2",
+        "P2S:van_xuong:tat_ach:1",
+        "P2S:van_xuong:tat_ach:2",
+        "P2S:van_xuong:tat_ach:3",
+        "P2S:linh_tinh:tat_ach:1"
+      ],
+      "sections": [
+        {
+          "kind": "unfavourable",
+          "citedUnits": [
+            "P2:thai_duong:tat_ach:1",
+            "P2S:van_xuong:tat_ach:2"
+          ]
+        },
+        {
+          "kind": "conditions",
+          "citedUnits": [
+            "P2:thai_duong:tat_ach:1",
+            "P2:thai_duong:tat_ach:3",
+            "P2:thai_duong:tat_ach:2",
+            "P2S:van_xuong:tat_ach:1",
+            "P2S:van_xuong:tat_ach:2",
+            "P2S:van_xuong:tat_ach:3",
+            "P2S:linh_tinh:tat_ach:1"
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "citedUnits": [
+            "P2:thai_duong:tat_ach:2",
+            "P2S:linh_tinh:tat_ach:1"
+          ]
+        },
+        {
+          "kind": "not_applicable",
+          "citedUnits": [
+            "P2:thai_duong:tat_ach:3",
+            "P2S:van_xuong:tat_ach:1",
+            "P2S:van_xuong:tat_ach:3"
+          ]
+        }
+      ],
+      "emptySections": [
+        "favourable",
+        "mixed",
+        "contested",
+        "context"
+      ],
+      "p3ProjectionRefs": [],
+      "formationResearchRefs": [],
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE_TO_THIS_PALACE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "gaps": [
+        {
+          "id": "P4-GAP-METHOD-tat_ach",
+          "status": "UNRESOLVED",
+          "topic": "Palace synthesis method",
+          "reason": "D-4 not selected; separate source clauses are preserved, not netted into an overall verdict.",
+          "ownerDecision": "D-4",
+          "sourceRef": {
+            "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "section": "8.2"
+          }
+        }
+      ],
+      "coverageStatus": "SOURCE_UNITS_ORGANIZED_METHOD_BLOCKED",
+      "runtimeStatus": "NOT_INTEGRATED",
+      "publication": "WITHHELD"
+    },
+    {
+      "palaceId": "tai_bach",
+      "nameVi": "Tài Bạch",
+      "identity": {
+        "branch": "Tị",
+        "main": [],
+        "supporting": [
+          "ta_phu",
+          "thien_viet",
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "tuHoa": [],
+        "markers": []
+      },
+      "isBodyPalace": false,
+      "method": "NONE",
+      "unitIds": [
+        "P2S:ta_phu:tai_bach:1",
+        "P2S:ta_phu:tai_bach:3",
+        "P2S:ta_phu:tai_bach:2",
+        "P2S:thien_viet:tai_bach:1"
+      ],
+      "sections": [
+        {
+          "kind": "favourable",
+          "citedUnits": [
+            "P2S:thien_viet:tai_bach:1"
+          ]
+        },
+        {
+          "kind": "unfavourable",
+          "citedUnits": [
+            "P2S:ta_phu:tai_bach:2"
+          ]
+        },
+        {
+          "kind": "conditions",
+          "citedUnits": [
+            "P2S:ta_phu:tai_bach:1",
+            "P2S:ta_phu:tai_bach:3",
+            "P2S:ta_phu:tai_bach:2",
+            "P2S:thien_viet:tai_bach:1"
+          ]
+        },
+        {
+          "kind": "not_applicable",
+          "citedUnits": [
+            "P2S:ta_phu:tai_bach:1",
+            "P2S:ta_phu:tai_bach:3"
+          ]
+        }
+      ],
+      "emptySections": [
+        "mixed",
+        "contested",
+        "unresolved",
+        "context"
+      ],
+      "p3ProjectionRefs": [],
+      "formationResearchRefs": [],
+      "vcd": {
+        "isVcd": true,
+        "borrowing": "UNRESOLVED_PENDING_D5",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "gaps": [
+        {
+          "palace": "tai_bach",
+          "topic": "Main-star reading of a VCD palace",
+          "status": "UNRESOLVED",
+          "reason": "D-5 (J2 states borrowing for Tử Tức only)",
+          "sourceRef": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/gaps/7"
+          }
+        },
+        {
+          "palace": "tai_bach",
+          "topic": "Địa Không and Địa Kiếp: no own clause in the J2 Tài Bạch section (operands of tails only)",
+          "status": "UNRESOLVED",
+          "reason": "Source silent",
+          "sourceRef": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/gaps/9"
+          }
+        },
+        {
+          "id": "P4-GAP-METHOD-tai_bach",
+          "status": "UNRESOLVED",
+          "topic": "Palace synthesis method",
+          "reason": "D-4 not selected; separate source clauses are preserved, not netted into an overall verdict.",
+          "ownerDecision": "D-4",
+          "sourceRef": {
+            "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "section": "8.2"
+          }
+        },
+        {
+          "id": "P4-GAP-VCD-tai_bach",
+          "status": "UNRESOLVED",
+          "topic": "VCD borrowing",
+          "reason": "D-5 not authorized. No opposite-palace main stars or borrowed interpretation units are inserted. Supporting-star clauses retain independent source scope.",
+          "ownerDecision": "D-5",
+          "sourceRef": {
+            "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "section": "8.2"
+          }
+        }
+      ],
+      "coverageStatus": "SOURCE_UNITS_ORGANIZED_METHOD_BLOCKED",
+      "runtimeStatus": "NOT_INTEGRATED",
+      "publication": "WITHHELD"
+    },
+    {
+      "palaceId": "tu_tuc",
+      "nameVi": "Tử Tức",
+      "identity": {
+        "branch": "Ngọ",
+        "main": [
+          "thien_co"
+        ],
+        "supporting": [],
+        "tuHoa": [],
+        "markers": []
+      },
+      "isBodyPalace": false,
+      "method": "NONE",
+      "unitIds": [
+        "P2:thien_co:tu_tuc:1",
+        "P2:thien_co:tu_tuc:3",
+        "P2:thien_co:tu_tuc:4a",
+        "P2:thien_co:tu_tuc:4b",
+        "P2:thien_co:tu_tuc:5",
+        "P2:thien_co:tu_tuc:6",
+        "P2:tu_tuc:section:malefics",
+        "P2:tu_tuc:section:dipper",
+        "P2:tu_tuc:section:no_descendants",
+        "P2:tu_tuc:section:borrow",
+        "P2:tu_tuc:section:good_stars",
+        "P2:tu_tuc:section:bad_stars",
+        "P2:tu_tuc:section:sun_first_son",
+        "P2:tu_tuc:section:moon_first_daughter",
+        "P2:tu_tuc:section:day_night_birth"
+      ],
+      "sections": [
+        {
+          "kind": "conditions",
+          "citedUnits": [
+            "P2:thien_co:tu_tuc:1",
+            "P2:thien_co:tu_tuc:3",
+            "P2:thien_co:tu_tuc:4a",
+            "P2:thien_co:tu_tuc:4b",
+            "P2:thien_co:tu_tuc:5",
+            "P2:thien_co:tu_tuc:6",
+            "P2:tu_tuc:section:malefics",
+            "P2:tu_tuc:section:dipper",
+            "P2:tu_tuc:section:no_descendants",
+            "P2:tu_tuc:section:borrow",
+            "P2:tu_tuc:section:good_stars",
+            "P2:tu_tuc:section:bad_stars",
+            "P2:tu_tuc:section:sun_first_son",
+            "P2:tu_tuc:section:moon_first_daughter",
+            "P2:tu_tuc:section:day_night_birth"
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "citedUnits": [
+            "P2:thien_co:tu_tuc:1",
+            "P2:tu_tuc:section:malefics",
+            "P2:tu_tuc:section:dipper",
+            "P2:tu_tuc:section:no_descendants",
+            "P2:tu_tuc:section:good_stars",
+            "P2:tu_tuc:section:bad_stars",
+            "P2:tu_tuc:section:sun_first_son",
+            "P2:tu_tuc:section:moon_first_daughter"
+          ]
+        },
+        {
+          "kind": "not_applicable",
+          "citedUnits": [
+            "P2:thien_co:tu_tuc:3",
+            "P2:thien_co:tu_tuc:4a",
+            "P2:thien_co:tu_tuc:4b",
+            "P2:thien_co:tu_tuc:5",
+            "P2:thien_co:tu_tuc:6",
+            "P2:tu_tuc:section:borrow",
+            "P2:tu_tuc:section:day_night_birth"
+          ]
+        }
+      ],
+      "emptySections": [
+        "favourable",
+        "unfavourable",
+        "mixed",
+        "contested",
+        "context"
+      ],
+      "p3ProjectionRefs": [
+        {
+          "projectionId": "P3-I-020",
+          "unitId": "P2:tu_tuc:section:malefics"
+        }
+      ],
+      "formationResearchRefs": [],
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE_TO_THIS_PALACE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "gaps": [
+        {
+          "id": "P4-GAP-METHOD-tu_tuc",
+          "status": "UNRESOLVED",
+          "topic": "Palace synthesis method",
+          "reason": "D-4 not selected; separate source clauses are preserved, not netted into an overall verdict.",
+          "ownerDecision": "D-4",
+          "sourceRef": {
+            "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "section": "8.2"
+          }
+        }
+      ],
+      "coverageStatus": "SOURCE_UNITS_ORGANIZED_METHOD_BLOCKED",
+      "runtimeStatus": "NOT_INTEGRATED",
+      "publication": "WITHHELD"
+    },
+    {
+      "palaceId": "phu_the",
+      "nameVi": "Phu Thê",
+      "identity": {
+        "branch": "Mùi",
+        "main": [
+          "tu_vi",
+          "pha_quan"
+        ],
+        "supporting": [],
+        "tuHoa": [
+          "hoa_loc (Phá Quân)"
+        ],
+        "markers": []
+      },
+      "isBodyPalace": false,
+      "method": "NONE",
+      "unitIds": [
+        "P2:pha_quan:phu_the:1",
+        "P2:pha_quan:phu_the:2",
+        "P2:pha_quan:phu_the:3",
+        "CSI-v1-tu_vi-phu_the-01",
+        "CSI-v1-tu_vi-phu_the-02",
+        "CSI-v1-tu_vi-phu_the-03",
+        "CSI-v1-tu_vi-phu_the-04",
+        "CSI-v1-tu_vi-phu_the-05",
+        "CSI-v1-tu_vi-phu_the-06",
+        "CSI-v1-tu_vi-phu_the-07",
+        "CSI-v1-tu_vi-phu_the-08",
+        "CSI-v1-tu_vi-phu_the-09"
+      ],
+      "sections": [
+        {
+          "kind": "conditions",
+          "citedUnits": [
+            "P2:pha_quan:phu_the:1",
+            "P2:pha_quan:phu_the:2",
+            "P2:pha_quan:phu_the:3",
+            "CSI-v1-tu_vi-phu_the-01",
+            "CSI-v1-tu_vi-phu_the-02",
+            "CSI-v1-tu_vi-phu_the-03",
+            "CSI-v1-tu_vi-phu_the-04",
+            "CSI-v1-tu_vi-phu_the-05",
+            "CSI-v1-tu_vi-phu_the-06",
+            "CSI-v1-tu_vi-phu_the-07",
+            "CSI-v1-tu_vi-phu_the-08",
+            "CSI-v1-tu_vi-phu_the-09"
+          ]
+        },
+        {
+          "kind": "contested",
+          "citedUnits": [
+            "CSI-v1-tu_vi-phu_the-05",
+            "CSI-v1-tu_vi-phu_the-06"
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "citedUnits": [
+            "P2:pha_quan:phu_the:1"
+          ]
+        },
+        {
+          "kind": "not_applicable",
+          "citedUnits": [
+            "P2:pha_quan:phu_the:2",
+            "P2:pha_quan:phu_the:3",
+            "CSI-v1-tu_vi-phu_the-01",
+            "CSI-v1-tu_vi-phu_the-02",
+            "CSI-v1-tu_vi-phu_the-03",
+            "CSI-v1-tu_vi-phu_the-04",
+            "CSI-v1-tu_vi-phu_the-07",
+            "CSI-v1-tu_vi-phu_the-08",
+            "CSI-v1-tu_vi-phu_the-09"
+          ]
+        }
+      ],
+      "emptySections": [
+        "favourable",
+        "unfavourable",
+        "mixed",
+        "context"
+      ],
+      "p3ProjectionRefs": [
+        {
+          "projectionId": "P3-I-001",
+          "unitId": "CSI-v1-tu_vi-phu_the-05"
+        },
+        {
+          "projectionId": "P3-I-002",
+          "unitId": "CSI-v1-tu_vi-phu_the-06"
+        }
+      ],
+      "formationResearchRefs": [],
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE_TO_THIS_PALACE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "gaps": [
+        {
+          "palace": "phu_the",
+          "topic": "Hóa Lộc on Phá Quân",
+          "status": "UNRESOLVED",
+          "reason": "No Hóa-interpretation research (audit A-50)",
+          "sourceRef": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/gaps/0"
+          }
+        },
+        {
+          "id": "P4-GAP-METHOD-phu_the",
+          "status": "UNRESOLVED",
+          "topic": "Palace synthesis method",
+          "reason": "D-4 not selected; separate source clauses are preserved, not netted into an overall verdict.",
+          "ownerDecision": "D-4",
+          "sourceRef": {
+            "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "section": "8.2"
+          }
+        }
+      ],
+      "coverageStatus": "SOURCE_UNITS_ORGANIZED_METHOD_BLOCKED",
+      "runtimeStatus": "NOT_INTEGRATED",
+      "publication": "WITHHELD"
+    },
+    {
+      "palaceId": "huynh_de",
+      "nameVi": "Huynh Đệ",
+      "identity": {
+        "branch": "Thân",
+        "main": [],
+        "supporting": [],
+        "tuHoa": [],
+        "markers": []
+      },
+      "isBodyPalace": false,
+      "method": "NONE",
+      "unitIds": [],
+      "sections": [],
+      "emptySections": [
+        "favourable",
+        "unfavourable",
+        "mixed",
+        "conditions",
+        "contested",
+        "unresolved",
+        "not_applicable",
+        "context"
+      ],
+      "p3ProjectionRefs": [],
+      "formationResearchRefs": [],
+      "vcd": {
+        "isVcd": true,
+        "borrowing": "UNRESOLVED_PENDING_D5",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "gaps": [
+        {
+          "palace": "huynh_de",
+          "topic": "Main-star reading of a VCD palace",
+          "status": "UNRESOLVED",
+          "reason": "D-5",
+          "sourceRef": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/gaps/8"
+          }
+        },
+        {
+          "id": "P4-GAP-METHOD-huynh_de",
+          "status": "UNRESOLVED",
+          "topic": "Palace synthesis method",
+          "reason": "D-4 not selected; separate source clauses are preserved, not netted into an overall verdict.",
+          "ownerDecision": "D-4",
+          "sourceRef": {
+            "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "section": "8.2"
+          }
+        },
+        {
+          "id": "P4-GAP-VCD-huynh_de",
+          "status": "UNRESOLVED",
+          "topic": "VCD borrowing",
+          "reason": "D-5 not authorized. No opposite-palace main stars or borrowed interpretation units are inserted. Supporting-star clauses retain independent source scope.",
+          "ownerDecision": "D-5",
+          "sourceRef": {
+            "path": "docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md",
+            "section": "8.2"
+          }
+        }
+      ],
+      "coverageStatus": "NO_LOCAL_P2_UNIT_VCD_RESEARCH_GAP",
+      "runtimeStatus": "NOT_INTEGRATED",
+      "publication": "WITHHELD"
+    }
+  ]
+}
