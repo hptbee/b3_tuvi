@@ -1,0 +1,232 @@
+// Internal V3 applicability. No route, publication grant, chart calculation or persisted birth data.
+import { snapshotData } from '../plainSnapshot.js';
+import { validateInterpretationUnitV2 } from './validate.js';
+import { REVIEWED_TREE_LIMITS } from './reviewedPacket.js';
+import { evaluateSemanticCondition, factsForChart } from '../condition.js';
+import { makeLeafContext, chartContextOf } from '../contextualLeaves.js';
+import { hourBranchIndex } from '../../../engine/hourBranch.js';
+import { DEFAULT_SCHOOL } from '../../../engine/schoolProfile.js';
+import { conventionAlternatives } from './alternatives.js';
+
+const units = new WeakMap(), charts = new WeakMap();
+// Keys are immutable prepared AST nodes, never charts or birth inputs. Collection follows the unit handle.
+const expressions = new WeakMap();
+const M = 'MATCH', N = 'NO_MATCH', U = 'UNRESOLVED';
+const freeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
+const snapshot = value => snapshotData(value, { nodes: 65536, depth: 48, keys: 1024, string: 24000 });
+const fault = (path, code) => ({ path, code });
+const key = (side, path) => `${side}:${path}`;
+const metadata = new Set(['origin', 'originRef', 'ruleCode', 'evidence', 'conventions', 'withinConventions']);
+function structural(node) {
+    if (node === null) return null;
+    return Object.fromEntries(Object.entries(node).filter(([k]) => !metadata.has(k)).map(([k, v]) => [k,
+        k === 'items' ? v.map(structural) : k === 'item' ? structural(v) : v]));
+}
+function alternativePlan(unit, packet) {
+    const plain = { unitId: unit.unitId, anchors: unit.anchors, condition: structural(unit.condition), exclusion: structural(unit.exclusion) }, out = [];
+    let nodes = 0;
+    const size = n => { if (!n) return; nodes++; n.items?.forEach(size); if (n.item) size(n.item); };
+    const visit = (node, side, path, parent) => {
+        if (!node) return;
+        for (const id of node.conventions) {
+            if (parent?.conventions.includes(id)) continue;
+            const convention = packet.conventions.conventions.find(c => c.id === id);
+            if (!['PROJECT_CONVENTION', 'SCHOOL_RULE'].includes(convention.origin)) continue;
+            const alternatives = convention.alternatives.length ? convention.alternatives : [{ id: 'NEUTRALIZE', rewrite: 'NEUTRALIZE' }];
+            for (const alternative of alternatives) {
+                const generated = conventionAlternatives(plain, side, path, alternative, packet.conventions);
+                for (const variant of generated.variants) { size(variant.condition); size(variant.exclusion); }
+                if (out.length >= 512 || nodes > 16384) throw Error('ALTERNATIVE_RESOURCE_LIMIT');
+                out.push({ id, origin: convention.origin, alternative: alternative.id, side, path, alternativeMissing: !convention.alternatives.length, generated });
+            }
+        }
+        node.items?.forEach((n, i) => visit(n, side, `${path}.items[${i}]`, node));
+        if (node.item) visit(node.item, side, `${path}.item`, node);
+    };
+    for (const side of ['condition', 'exclusion']) visit(unit[side], side, '$', null);
+    return freeze(out);
+}
+
+/** Contract7.1 intrinsic rows. Peer resolution is a separate, reviewed H-P1-5 stage. */
+export function classifyApplicability(condition, exclusion, requiredInputMissing = false) {
+    if (requiredInputMissing) return 'NOT_EVALUABLE';
+    if (![M, N, U].includes(condition) || ![M, N, U, null].includes(exclusion)) return 'NOT_EVALUABLE';
+    if (condition === N) return 'DOES_NOT_APPLY';
+    if (exclusion === M) return 'EXCLUDED';
+    if (condition === U || exclusion === U) return 'UNRESOLVED';
+    return 'APPLIES';
+}
+
+/** Bounded V3 logic over the SAME existing structural and school-aware leaf evaluators. */
+function runTree(tree, side, chart, { overrides = new Map(), constants = false } = {}) {
+    if (tree === null) return { status: N, trace: [], invalid: false };
+    let count = 0, invalid = false; const trace = [];
+    const discloseUnresolved = (row, operand) => {
+        row.unresolvedOperand = { ...operand, additionalReasons: [...(operand.additionalReasons ?? [])] };
+        row.operand = row.unresolvedOperand.operand;
+        row.reasonCode = row.unresolvedOperand.reasonCode;
+        row.blocker = row.unresolvedOperand.blocker;
+        row.additionalReasons = row.unresolvedOperand.additionalReasons;
+    };
+    const visit = (node, path, depth) => {
+        if (++count > REVIEWED_TREE_LIMITS.nodes || depth > REVIEWED_TREE_LIMITS.depth) { invalid = true; return U; }
+        if (!node || typeof node !== 'object' || Array.isArray(node)) { invalid = true; return U; }
+        const row = { side, path, op: node.op, evidence: node.evidence ?? [], status: U, reasonCode: null };
+        trace.push(row);
+        let status;
+        if (node.op === 'and' || node.op === 'or') {
+            if (!Array.isArray(node.items) || !node.items.length || node.items.length > REVIEWED_TREE_LIMITS.children || Object.hasOwn(node, 'item')) { invalid = true; return U; }
+            const statuses = node.items.map((n, i) => visit(n, `${path}.items[${i}]`, depth + 1));
+            status = node.op === 'and' ? statuses.includes(N) ? N : statuses.includes(U) ? U : M : statuses.includes(M) ? M : statuses.includes(U) ? U : N;
+        } else if (node.op === 'not') {
+            if (!node.item || Object.hasOwn(node, 'items')) { invalid = true; return U; }
+            const status = visit(node.item, `${path}.item`, depth + 1); row.status = status === M ? N : status === N ? M : U; return row.status;
+        } else if (Object.hasOwn(node, 'items') || Object.hasOwn(node, 'item')) { invalid = true; return U; }
+        else if (constants && node.op === '__v3_constant' && [M, N].includes(node.value)) status = node.value;
+        else if (node.op === 'unresolved') {
+            status = U;
+            discloseUnresolved(row, node.operand && typeof node.operand === 'object' ? node.operand
+                : { operand: node.operand ?? 'unresolved', reasonCode: 'PREDICATE_UNSUPPORTED', blocker: 'PREDICATE_UNSUPPORTED', additionalReasons: [] });
+        }
+        else {
+            let expression = expressions.get(node);
+            if (!expression) {
+                const leaf = Object.fromEntries(Object.entries(node).filter(([k]) => !metadata.has(k)));
+                expression = { leaf, key: JSON.stringify(leaf) }; expressions.set(node, expression);
+            }
+            const { leaf, key: cacheKey } = expression;
+            let answer = chart.leafCache.get(cacheKey);
+            if (!answer) {
+                const context = makeLeafContext(chart.context), result = evaluateSemanticCondition(leaf, chart.facts, context.ctx);
+                answer = { status: result.status, reasonCode: context.details.at(-1)?.code ?? result.unresolved[0]?.reason ?? null,
+                    invalid: result.unresolved.some(r => ['INVALID_INPUT', 'INVALID_LEAF', 'UNKNOWN_OPERATOR', 'BLOCKED_OPERATOR', 'MALFORMED_NODE'].includes(r.reason)) };
+                if (chart.leafCache.size < 2048) chart.leafCache.set(cacheKey, answer);
+            }
+            status = answer.status; row.reasonCode = answer.reasonCode; if (answer.invalid) invalid = true;
+            if (status === U) {
+                const school = [...(node.conventions ?? []), ...(node.withinConventions ?? [])].find(id => id.startsWith('SCH.'));
+                row.operandIdentity = leaf;
+                discloseUnresolved(row, { operand: node.op, reasonCode: answer.reasonCode ?? 'PREDICATE_UNSUPPORTED',
+                    blocker: school ?? answer.reasonCode ?? 'PREDICATE_UNSUPPORTED', additionalReasons: [] });
+            }
+        }
+        if (overrides.has(key(side, path))) status = overrides.get(key(side, path));
+        row.status = status; return status;
+    };
+    const status = visit(tree, '$', 1);
+    return { status: invalid ? U : status, trace, invalid };
+}
+
+/** Internal condition primitive for independent structural diagnostics; never an applicability or release result. */
+export function evaluateV3Condition(tree, chartHandle) {
+    const chart = charts.get(chartHandle), snap = snapshot(tree);
+    if (!chart || !snap.ok) return freeze({ status: U, trace: [], invalid: true });
+    return freeze(runTree(snap.value, 'condition', chart));
+}
+
+/** Only reviewed /2 units enter execution; callers cannot mark a raw object 'validated'. */
+export function prepareV3Unit(input, registry) {
+    const checked = validateInterpretationUnitV2(input, registry);
+    if (!checked.valid) return freeze({ valid: false, errors: checked.errors, handle: null });
+    const u = snapshot(input), r = snapshot(registry);
+    if (!u.ok || !r.ok) return freeze({ valid: false, errors: [fault('/', 'INVALID_DATA')], handle: null });
+    // Execution blockers come from the pinned research records, never editable provenance alone.
+    const row = r.value.reviewedPacket.migrationRegister.rows.find(row => row.unit === u.value.unitId);
+    const origin = r.value.reviewedPacket.nodeOrigins.units.find(origin => origin.unit === u.value.unitId);
+    const requiredBlockers = [
+        ...(!row.inProfile ? ['SPEC_ONLY_NOT_EVALUABLE'] : []),
+        ...(origin.nodes.some(node => node.conventions.includes('TREE-LIMIT') || node.withinConventions?.includes('TREE-LIMIT')) ? ['ORIGINAL_FULL_TREE_UNAVAILABLE'] : []),
+    ];
+    const migration = u.value.provenance.migration;
+    if (requiredBlockers.some(code => !migration.blockers.includes(code))
+        || requiredBlockers.length && migration.disposition !== 'BLOCKED_SOURCE_OR_DOMAIN') {
+        return freeze({ valid: false, errors: [fault('/provenance/migration', 'MISSING_REQUIRED_MIGRATION_BLOCKER')], handle: null });
+    }
+    const handle = Object.freeze({ unitId: u.value.unitId });
+    let plan;
+    try { plan = alternativePlan(u.value, r.value.reviewedPacket); }
+    catch { return freeze({ valid: false, errors: [fault('/conventions', 'ALTERNATIVE_RESOURCE_LIMIT')], handle: null }); }
+    units.set(handle, { unit: freeze(u.value), plan });
+    return freeze({ valid: true, errors: [], handle });
+}
+
+/** Internal caller supplies an engine-cast normalized chart, never an HTTP/client chart or indexes. */
+export function prepareV3Chart(input, ref) {
+    const c = snapshot(input), r = snapshot(ref);
+    const errors = [], keys = ['engineVersion', 'schoolId', 'calendarConvention', 'brightnessProfile', 'tuHoaTable', 'chuMenhBy', 'hourBranch'];
+    if (!c.ok || !r.ok || !r.value || Array.isArray(r.value) || Object.keys(r.value).sort().join() !== keys.sort().join()) errors.push(fault('/chart', 'INVALID_CHART_CONTEXT'));
+    if (errors.length) return freeze({ valid: false, errors, handle: null });
+    const chart = c.value, chartRef = r.value;
+    if (!chart || chart.ok !== true || typeof chartRef.engineVersion !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(chartRef.engineVersion)
+        || chartRef.schoolId !== DEFAULT_SCHOOL.id || chart.schoolId !== chartRef.schoolId
+        || chartRef.calendarConvention !== 'b3-vietnamese-utc7/v1' || chartRef.brightnessProfile !== null
+        || chartRef.tuHoaTable !== 'RUNTIME_ENGINE' || chartRef.chuMenhBy !== DEFAULT_SCHOOL.chuMenhBy
+        || !Number.isInteger(chartRef.hourBranch) || chartRef.hourBranch < 1 || chartRef.hourBranch > 12) errors.push(fault('/chartRef', 'PROFILE_MISMATCH'));
+    const hour = chart?.input?.hour;
+    if (hour !== null && hour !== undefined && (!Number.isInteger(hour) || hour < 0 || hour > 23 || hourBranchIndex(hour) !== chartRef.hourBranch)) errors.push(fault('/chartRef/hourBranch', 'PROFILE_MISMATCH'));
+    if (errors.length) return freeze({ valid: false, errors, handle: null });
+    const facts = factsForChart(chart);
+    if (!facts.ok) return freeze({ valid: false, errors: [fault('/chart', 'INVALID_CHART_FACTS')], handle: null });
+    const missing = ['day', 'month', 'year', 'hour'].some(k => chart.input?.[k] === null || chart.input?.[k] === undefined);
+    const handle = Object.freeze({ kind: 'v3-chart-context' });
+    charts.set(handle, { facts, context: chartContextOf(chart), chartRef: freeze(chartRef), missing, leafCache: new Map() });
+    return freeze({ valid: true, errors: [], handle });
+}
+
+function intrinsic(unit, chart, trees = unit, overrides = new Map(), constants = false) {
+    const condition = runTree(trees.condition, 'condition', chart, { overrides, constants });
+    const exclusion = runTree(trees.exclusion, 'exclusion', chart, { overrides, constants });
+    const target = unit.anchors.palace.functionPalaceId, starId = unit.anchors.stars.find(s => s.role === 'host').starId;
+    const cacheKey = `anchor:${target}:${starId}`;
+    let anchor = chart.leafCache.get(cacheKey);
+    if (!anchor) { anchor = evaluateSemanticCondition({ op: 'star_present', target, starId }, chart.facts).status; chart.leafCache.set(cacheKey, anchor); }
+    const c = anchor === N || condition.status === N ? N : anchor === U || condition.status === U ? U : M;
+    return { result: condition.invalid || exclusion.invalid ? 'NOT_EVALUABLE' : classifyApplicability(c, trees.exclusion === null ? null : exclusion.status, chart.missing), condition, exclusion };
+}
+
+function supports(tree, side, trace, path = '$', out = []) {
+    if (!tree) return out;
+    const row = trace.find(r => r.path === path); if (!row) return out; out.push(row);
+    if (tree.item) supports(tree.item, side, trace, `${path}.item`, out);
+    for (const [i, n] of (tree.items ?? []).entries()) {
+        const child = trace.find(r => r.path === `${path}.items[${i}]`);
+        if (tree.op === 'and' && row.status === N && child?.status !== N || tree.op === 'or' && row.status === M && child?.status !== M) continue;
+        supports(n, side, trace, `${path}.items[${i}]`, out);
+    }
+    return out;
+}
+
+export function evaluateV3Applicability(unitHandle, chartHandle) {
+    const data = units.get(unitHandle), chart = charts.get(chartHandle);
+    const base = { unitId: data?.unit.unitId ?? null, result: 'NOT_EVALUABLE', determiningNodes: [], unresolved: [], maskedUnresolved: [], conventions: [], nonDecisiveConventions: [], peers: [],
+        chartRef: chart?.chartRef ?? null, alternativeChecks: [], uncomputableAlternatives: [], errors: [] };
+    if (!data || !chart) return freeze({ ...base, errors: [fault('/', 'UNPREPARED_INPUT')] });
+    const { unit } = data;
+    if (unit.provenance.migration.disposition === 'BLOCKED_SOURCE_OR_DOMAIN' || unit.provenance.migration.blockers.length) return freeze({ ...base, errors: unit.provenance.migration.blockers.map(code => fault('/provenance/migration/blockers', code)) });
+    const current = intrinsic(unit, chart); base.result = current.result;
+    if (chart.missing) return freeze({ ...base, errors: [fault('/chart/input', 'REQUIRED_INPUT_MISSING')] });
+    const trace = [...current.condition.trace, ...current.exclusion.trace];
+    for (const row of trace.filter(r => r.status === U && !['and', 'or', 'not'].includes(r.op))) {
+        const outcomes = [M, N].map(status => intrinsic(unit, chart, unit, new Map([[key(row.side, row.path), status]])).result);
+        (outcomes.some(r => r !== current.result) ? base.unresolved : base.maskedUnresolved).push(row);
+    }
+    const sides = current.result === 'DOES_NOT_APPLY' ? ['condition'] : current.result === 'EXCLUDED' ? ['exclusion'] : ['condition', 'exclusion'];
+    for (const side of sides) supports(unit[side], side, current[side].trace, '$', base.determiningNodes);
+    const decisive = new Set(), nonDecisive = new Set(), unknown = new Set();
+    for (const experiment of data.plan) {
+                const { id, generated } = experiment;
+                const check = { convention: id, alternative: experiment.alternative, side: experiment.side, path: experiment.path, alternativeMissing: experiment.alternativeMissing };
+                const outcomes = generated.variants.map(trees => intrinsic(unit, chart, trees, new Map(), true).result);
+                const computable = generated.status === 'ADMISSIBLE' && !outcomes.includes('NOT_EVALUABLE');
+                const changed = computable && outcomes.some(result => result !== current.result);
+                base.alternativeChecks.push({ ...check, status: computable ? generated.status : generated.status === 'ADMISSIBLE' ? 'UNCOMPUTABLE' : generated.status,
+                    results: outcomes, decisive: changed, reason: generated.reason });
+                if (generated.status === 'UNCOMPUTABLE' || generated.status === 'ADMISSIBLE' && !computable) {
+                    unknown.add(id); base.uncomputableAlternatives.push({ ...check, reasonCode: generated.reason ?? 'ALTERNATIVE_RESOURCE_LIMIT' });
+                } else if (experiment.origin === 'PROJECT_CONVENTION') { if (changed) decisive.add(id); else nonDecisive.add(id); }
+    }
+    base.conventions = [...decisive].sort();
+    base.nonDecisiveConventions = [...nonDecisive].filter(id => !decisive.has(id) && !unknown.has(id)).sort();
+    if (base.result === 'APPLIES' && decisive.size) base.result = 'APPLIES_UNDER_CONVENTION';
+    return freeze(base);
+}

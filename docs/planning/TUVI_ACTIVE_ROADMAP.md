@@ -16,7 +16,7 @@
 6. time;
 7. presentation.
 
-It is no longer prioritised around the number of records released. Sequencing, phase scope and acceptance criteria live in [TUVI_INTERPRETATION_ROADMAP_V3.md](TUVI_INTERPRETATION_ROADMAP_V3.md) (§0 below). Roles: **Claude** is the domain owner; **Codex** is the engineering owner.
+It is no longer prioritised around the number of records released. Sequencing, phase scope and acceptance criteria live in [TUVI_INTERPRETATION_ROADMAP_V3.md](TUVI_INTERPRETATION_ROADMAP_V3.md) (§0 below). Roles: **Claude** is the domain owner; **Codex** is the engineering owner. Owner instruction (2026-10-25 autonomous takeover): while Claude is unavailable, Codex is interim domain and engineering maintainer; source specifications and implementation remain separately auditable, and product-owner/release authority is unchanged.
 
 *History, kept as written:* "**Priority — unchanged.** The owner-adopted research-first priority (2026-10-17, see [ROADMAP_KNOWLEDGE_RESEARCH.md](ROADMAP_KNOWLEDGE_RESEARCH.md)) still holds. This roadmap **does not reprioritise**." ROADMAP_KNOWLEDGE_RESEARCH keeps research method.
 - The engineering backlog (§7), including the chart-only release track, is a ready list that starts only on an explicit owner request.
@@ -28,9 +28,9 @@ The V3 phases are named **V3-P0 … V3-P7** to keep them apart from the historic
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
-| V3-P0 Domain audit | **Merged** (#200). Codex engineering baseline for Reference Chart 001 merged (#199; engine capture plus a DE441 calendar comparator; the independent placement oracle F-01 is still open). H-P0-3 not started. | [INTERPRETATION_DOMAIN_AUDIT_V3](../tuvi/INTERPRETATION_DOMAIN_AUDIT_V3.md), [REFERENCE_CHART_001_BASELINE](../engineering/quality/REFERENCE_CHART_001_BASELINE.md) |
-| V3-P1 Domain contract | Contract merged (#200), amended A1–A3 by the P1 rulings. **Domain rulings R-P1-1..3 delivered for review** (node origins, relations, migration decisions). R-P2-1..4 prepared: R-P2-1 and R-P2-2 escalated (SCOPE-1 / D-8a; CSI-D-027). Engineering (H-P1-1..5) not started. | [INTERPRETATION_DOMAIN_CONTRACT](../tuvi/INTERPRETATION_DOMAIN_CONTRACT.md), [v3-domain-rulings-p1](../knowledge/research/v3-domain-rulings-p1/README.md) |
-| V3-P2 Individual star interpretation | **Domain specification prepared for Reference Chart 001:** 119 units for the 14 stars, checked on the engine, with 78 witnesses (for review; nothing released). Engineering (H-P2-1..4) not started. Research records exist (167/168 cells); 3 of 14 stars encoded (internal, withheld). | [STAR_SPECS](../knowledge/research/v3-p2-ref001-star-specs/STAR_SPECS.md), [REFERENCE_CHART_001](../tuvi/REFERENCE_CHART_001.md) §4 |
+| V3-P0 Domain audit | **Merged** (#200). Codex engineering baseline for Reference Chart 001 merged (#199; engine capture plus a DE441 calendar comparator; the independent placement oracle F-01 is still open). H-P0-1..3 engineering evidence merged in #199/#201: independent placement audit and the brightness-comment correction; full source independence remains PARTIAL. | [INTERPRETATION_DOMAIN_AUDIT_V3](../tuvi/INTERPRETATION_DOMAIN_AUDIT_V3.md), [REFERENCE_CHART_001_BASELINE](../engineering/quality/REFERENCE_CHART_001_BASELINE.md) |
+| V3-P1 Domain contract | Contract merged (#200), amended A1–A3 by the P1 rulings. **Domain rulings R-P1-1..3 merged (#202)** (node origins, relations, migration decisions). R-P2-1..4 prepared: R-P2-1 and R-P2-2 escalated (SCOPE-1 / D-8a; CSI-D-027). H-P1-1/2 merged (#201); V2 compatibility and H-P1-3 staging merged (#204):348records accounted,158unresolved/187blocked/3duplicate,242valid staged units, zero fully resolved. H-P1-4 intrinsic evaluator is implemented on the current engineering branch with independent review/full regression in progress; H-P1-5 peers remains next. | [INTERPRETATION_DOMAIN_CONTRACT](../tuvi/INTERPRETATION_DOMAIN_CONTRACT.md), [v3-domain-rulings-p1](../knowledge/research/v3-domain-rulings-p1/README.md) |
+| V3-P2 Individual star interpretation | **Domain specification merged (#203) for Reference Chart 001:** 119 units for the 14 stars, checked on the engine, with 78 witnesses (72 synthetic/6engine-cast; nothing released). Engineering (H-P2-1..4) not started. Research records exist (167/168 cells); 3 of 14 stars encoded (internal, withheld). | [STAR_SPECS](../knowledge/research/v3-p2-ref001-star-specs/STAR_SPECS.md), [REFERENCE_CHART_001](../tuvi/REFERENCE_CHART_001.md) §4 |
 | V3-P3 Star interaction and formations | Not started. Formations are structural only. | Audit A-12, A-33, A-47 |
 | V3-P4 Palace synthesis | Not started; placeholder only | Audit A-15, A-42 |
 | V3-P5 Whole-chart synthesis | Not started; placeholder only | Audit A-15 |
@@ -41,7 +41,9 @@ Owner decisions D-1..D-8 needed by these phases are listed in [TUVI_INTERPRETATI
 
 ## 1. Verified baseline
 
-**Reconciled 2026-10-25:** `main` is at `4f43d6b`. Since the 2026-10-23 baseline below, these merged:
+**V3 continuation baseline 2026-10-25:** `main` is at `92168389fa22218b4f1dfbac1fbe1e5ecec287bf` after #199–#204 merged. See [V3 continuation evidence and next steps](progress/2026-10-25_V3_AUTONOMOUS_CONTINUATION.md).
+
+**Earlier reconciliation 2026-10-25:** `main` was at `4f43d6b`. Since the 2026-10-23 baseline below, these merged:
 - #185 Văn Xương revision proposal;
 - #186 chart UX redesign;
 - #187 Release governance V2;
