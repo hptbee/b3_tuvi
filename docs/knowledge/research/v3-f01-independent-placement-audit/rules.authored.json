@@ -1,0 +1,194 @@
+{
+  "schema": "b3.f01-audit-rules/1",
+  "method": "NONE",
+  "publication": "WITHHELD",
+  "executionAuthorization": "NONE",
+  "ownerDecisions": {
+    "D-1": "OPEN",
+    "D-3": "OPEN"
+  },
+  "f01": "PARTIAL_NOT_COMPLETE",
+  "branchIndex": "ZERO_BASED_TI_0_TO_HOI_11",
+  "profiles": [
+    {
+      "id": "T1_LITERAL",
+      "hlinhStarts": [
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          10
+        ]
+      ],
+      "direction": "SEX_YEAR_POLARITY_OPPOSED",
+      "sources": [
+        "T1-HL-DIRECTION",
+        "T1-HL-START"
+      ],
+      "scope": "Literal working-edition convention; not engine default"
+    },
+    {
+      "id": "MODERN_FORWARD_CANDIDATE",
+      "hlinhStarts": [
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "direction": "BOTH_FORWARD",
+      "sources": [
+        "MODERN-MA-HL-HOA"
+      ],
+      "scope": "Generalization of forward worked example, compared with iztro default; not authenticated universal or sex-independent historical doctrine"
+    }
+  ],
+  "yearGroups": [
+    [
+      0,
+      4,
+      8
+    ],
+    [
+      1,
+      5,
+      9
+    ],
+    [
+      2,
+      6,
+      10
+    ],
+    [
+      3,
+      7,
+      11
+    ]
+  ],
+  "thienMa": [
+    2,
+    11,
+    8,
+    5
+  ],
+  "thienMaSources": [
+    "MODERN-MA-HL-HOA"
+  ],
+  "tuanByGiapStart": {
+    "0": [
+      10,
+      11
+    ],
+    "2": [
+      0,
+      1
+    ],
+    "4": [
+      2,
+      3
+    ],
+    "6": [
+      4,
+      5
+    ],
+    "8": [
+      6,
+      7
+    ],
+    "10": [
+      8,
+      9
+    ]
+  },
+  "tuanSources": [
+    "T1-TUAN",
+    "QING-TUAN-PERIOD"
+  ],
+  "trietByStemPair": [
+    [
+      8,
+      9
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "trietSources": [
+    "T1-TRIET",
+    "MODERN-TRIET"
+  ],
+  "trietCanhAlternative": [
+    8,
+    9
+  ],
+  "hoaProfiles": [
+    "MING_W1_AI",
+    "QING_WS2",
+    "T1_TANBIEN",
+    "IZTRO_DOC"
+  ],
+  "hoaMatrix": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+  "brightnessMatrix": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.json",
+  "brightnessProfiles": [
+    "T1",
+    "W2",
+    "WQC"
+  ],
+  "periodSources": [
+    "T1-DAIHAN",
+    "T1-TIEUHAN",
+    "MODERN-PERIOD",
+    "QING-TUAN-PERIOD"
+  ],
+  "sourceLimits": [
+    "T1_HOI_START_DIFFERS_FROM_MODERN",
+    "T1_MA_PRINTED_TAN_NOT_THAN_EDITORIAL_INFERENCE_ONLY",
+    "T1_CANH_TRIET_TABLE_EXAMPLE_CONTRADICTION",
+    "W1_AI_ONLY_NOT_IMAGE_VERIFIED",
+    "T1_TAN_QUYEN_IMAGE_CONFIRMED_THIEN_LUONG_NOT_ORIGINAL_AUTHENTICATION",
+    "DAIHAN_ALTERNATE_NEXT_PALACE_START_NOT_SELECTED",
+    "BRIGHTNESS_RAW_WORDS_NOT_UNIVERSAL_CROSSWALK",
+    "MODERN_HL_GENERAL_DIRECTION_IS_CANDIDATE"
+  ],
+  "prohibitedClaims": [
+    "F01_COMPLETE",
+    "OWNER_APPROVED",
+    "EXPERT_APPROVED",
+    "RELEASED",
+    "SOURCE_AUTHENTICATED"
+  ]
+}
