@@ -1,0 +1,3222 @@
+{
+  "schema": "b3.p6-release-observation/1",
+  "policy": "b3-release-policy/3",
+  "observedAt": "2026-10-26T14:25:12Z",
+  "baseline": "d8fda03b855be82c8c3a26a8f04d895550905121",
+  "mode": "READ_ONLY_EVALUATION_NO_NEW_DECISIONS",
+  "libraries": [
+    {
+      "libraryId": "star-library-v2",
+      "artifact": "backend/src/knowledge/stars/star-release.v2.json",
+      "records": [
+        {
+          "id": "tu_vi",
+          "recordId": "star-library-v2.tu_vi",
+          "digest": "bac0934f590e5d29f493e133dc82a5b977519fef87de998ee0d74f2ef29ee2a5",
+          "publication": "RELEASED",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": true
+          },
+          "reasons": [],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": {
+            "decision": "approved",
+            "profileId": "claude-opus-editorial",
+            "model": "claude-opus-5-5",
+            "rubricVersion": "b3-ai-editorial-rubric/1",
+            "reviewedAt": "2026-10-24T18:44:41Z",
+            "reviewedDigest": "bac0934f590e5d29f493e133dc82a5b977519fef87de998ee0d74f2ef29ee2a5",
+            "reportPath": "docs/knowledge/releases/star-library-v2/ai-reviews/tu_vi-bac0934f590e.json",
+            "reportSha256": "937d84938031b7fa71ea176efffd7dbe5981aabe49a32afc77da5a5a5ffb498a",
+            "dimensions": {
+              "source_fidelity": "PASS",
+              "conditional_applicability": "PASS",
+              "polarity_preservation": "PASS",
+              "vietnamese_accuracy": "PASS",
+              "disputes_and_gaps": "PASS",
+              "unsupported_assertions": "PASS",
+              "provenance_and_rights_constraints": "PASS"
+            }
+          }
+        },
+        {
+          "id": "thien_co",
+          "recordId": "star-library-v2.thien_co",
+          "digest": "2479e529f7c2705acfc25c4c133f0666b557c89c9038b984bddf8abb05ef2ca9",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "thai_duong",
+          "recordId": "star-library-v2.thai_duong",
+          "digest": "81e5229ab2ac54ad3eaa21f1cff4b1a4b51f6868197cc3e60408a2896a0418fc",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "vu_khuc",
+          "recordId": "star-library-v2.vu_khuc",
+          "digest": "fbfa832866fb767ade8514a04b1c1d41c63b6e5c5c06d61b378180f617e0c29b",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "thien_dong",
+          "recordId": "star-library-v2.thien_dong",
+          "digest": "58fb32306049570056c4067901eea98465bb8f7ab49526fd2d33294bc3ca3b68",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "liem_trinh",
+          "recordId": "star-library-v2.liem_trinh",
+          "digest": "e17cf6c295a844c48a9ee45fe8bc14dff23ae0e1a6d33240ab3d53d5e6104674",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "thien_phu",
+          "recordId": "star-library-v2.thien_phu",
+          "digest": "1572053db3f113557a654e13c57de1b0d2ac3266baccb4f0f4d618c0ff302d66",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "thai_am",
+          "recordId": "star-library-v2.thai_am",
+          "digest": "8ffde51a350a77e0cd01fab5b47d8963f110cd027946a9a4d53627359278ddcc",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "tham_lang",
+          "recordId": "star-library-v2.tham_lang",
+          "digest": "28e436e35128ed6484542a4766d77b7c30ed99ed4614cd89257b82d0c0e05ab0",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "cu_mon",
+          "recordId": "star-library-v2.cu_mon",
+          "digest": "7b9b9f49ea2cd2a57d5ad9a2a8cb9f55e3e231aa51f32660204e156562fd10b5",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "thien_tuong",
+          "recordId": "star-library-v2.thien_tuong",
+          "digest": "e70d5d7aaff17513cd60c8350c8dd882068437073b23ba41e269b22bb0afde82",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "thien_luong",
+          "recordId": "star-library-v2.thien_luong",
+          "digest": "9fcb8e8ac489612ced20f2fa73c3bc10048a374476de9904586ec8cd7cc00c6a",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "that_sat",
+          "recordId": "star-library-v2.that_sat",
+          "digest": "d5e05db57ab9958b32bbe46d63a00e6affece74abb4f3fd384a4c65dbd3e2353",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "pha_quan",
+          "recordId": "star-library-v2.pha_quan",
+          "digest": "d466f97ac51f37d6a7df5cb07eaa0aba3441dd5cd653078f5a0a544e98b21664",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        }
+      ]
+    },
+    {
+      "libraryId": "supporting-stars-v1",
+      "artifact": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+      "records": [
+        {
+          "id": "loc_ton",
+          "recordId": "supporting-stars-v1.loc_ton",
+          "digest": "72b37fb7339d4da3cbfeda4c1753001063cf704cdd10919094b0a66be8c97361",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "kinh_duong",
+          "recordId": "supporting-stars-v1.kinh_duong",
+          "digest": "7a7a1974a5da9db5ed39427652f825e82346ea91d299e03c0909d93c30b79cd2",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "da_la",
+          "recordId": "supporting-stars-v1.da_la",
+          "digest": "abaeecd28b3dc67ad9a6d4799a6ab5dc9a751a9aae34ac66c3d6bfb780cc655b",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "hoa_tinh",
+          "recordId": "supporting-stars-v1.hoa_tinh",
+          "digest": "59da670ffa31503bf457b610f59ff47d1241c15df01090d828356818e040b86b",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "linh_tinh",
+          "recordId": "supporting-stars-v1.linh_tinh",
+          "digest": "c43449aaea7c53bd6b7c6060dec88e089baec710d38b6d6d142f0d3f051b5d04",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "dia_khong",
+          "recordId": "supporting-stars-v1.dia_khong",
+          "digest": "b4077f8174a44b9e36460c2b7e8b44aed13949d9ccbfd416c87a7a48831497fa",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "dia_kiep",
+          "recordId": "supporting-stars-v1.dia_kiep",
+          "digest": "e0685b378f2b55b6923c4a340ee45be4f813dc69e59ec061d44aad73cf62c136",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "van_xuong",
+          "recordId": "supporting-stars-v1.van_xuong",
+          "digest": "3373bf190a4ef073fd17becb41ec1dd491e7ca3e54172cc09182ee7adf8910b3",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "van_khuc",
+          "recordId": "supporting-stars-v1.van_khuc",
+          "digest": "bc69d9fa93e58425856e7fa46571b53ca8b536e1224e83d431021fd79b1a8263",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "thien_ma",
+          "recordId": "supporting-stars-v1.thien_ma",
+          "digest": "92486ac0e6b168dec2502b224feae0664e5293076aca4fa1121aaa66a9a7d7b3",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "ta_phu",
+          "recordId": "supporting-stars-v1.ta_phu",
+          "digest": "60ee5b1f000f174e5942646d1d181f373487022da8098f24721d3d1e1596ca23",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "huu_bat",
+          "recordId": "supporting-stars-v1.huu_bat",
+          "digest": "85aa1fac4124a5d51b96b5d873ef6efd87988d24902641ee89406f2271f5f63d",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        }
+      ]
+    },
+    {
+      "libraryId": "contextual-stars-v2",
+      "artifact": "backend/src/knowledge/contextualRelease/contextual-release.v1.json",
+      "records": [
+        {
+          "id": "CSI-v1-tu_vi-menh-01",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-01",
+          "digest": "415bb6de726fedb8a06399654ee2cbf4139a60924efacace235709c7b08205f1",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-02",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-02",
+          "digest": "b2d6f8e9c8e55fc7f9d674be9f91b882a1f2fbbedb1ec4a6b8f2bab419c24f82",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-03",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-03",
+          "digest": "f0da3d98385211dc6ec6b2f8b95e48335c3cb2d5bf2cfeb48d9edff24b9273d4",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-04",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-04",
+          "digest": "95ccee2513e9ee695c72e014131dbb2897410400135c942a855db143d1423a7d",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-05",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-05",
+          "digest": "511d87e0b5dc015654da1f84e83972b8f66695c73b4d1a02ba7f9ab240a5eb84",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-06",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-06",
+          "digest": "14f9923147d250038afd63b43bd16961f23f75214b0698f0584d99e7a67387fd",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-07",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-07",
+          "digest": "dcc9ec3821f35e2cf20ed0b4e92011d0530b32ef63caaf8fa87aed2f4f84d2ef",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-08",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-08",
+          "digest": "3ff9d7751bb34deeccadc13bd8afcfc87b2de8bed2a75b79bb1790bfa32abd8c",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-09",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-09",
+          "digest": "8b4e7c15376b28486517272edfac5f5f15474b28e927f9c2a2811fa5118a3cca",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-10",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-10",
+          "digest": "c225aa1801566d622b05dce25c9edd1e19b73d638887ea3778bc28cbe6d98e85",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-11",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-11",
+          "digest": "73de99620a59d4a0366db00271436952454e21df1ed280b6c8432060b1f970f6",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-16",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-16",
+          "digest": "5372a2b58ca5f0906da3471e3981725b8ec9eec93b29dfe331b5e5fac7db726d",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-18",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-18",
+          "digest": "8e56801d91c23249c5858a3910940b12c8f2ab8f42fbbacd8e801b763d44c9ac",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-19",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-19",
+          "digest": "681249ed04e7f5a1b048633a539347f1e59141ac26a6ece3f73bbd547fc64b28",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-20",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-20",
+          "digest": "4eb3f354a4bfb5fcefe7fd279d68b491155761810c6941cfecf592d3a8701fa7",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-21",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-21",
+          "digest": "c07adfc85d5e1fc8692c4fdea28800299e852a406a19affb13c998d57cdb1e55",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-22",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-22",
+          "digest": "7e6370571bdd76f4c20fc9b0e4c718053783bcb8ef7db067bc2cd718c0855906",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-23",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-23",
+          "digest": "9462f6367c937f3cac23f55d7a9bef226a3f54e42ad6010edd84279229c3bea4",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-24",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-24",
+          "digest": "fbb6aaaa773095a991abc9acf4e94b49aa38595760332524c29b2393734109aa",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-menh-25",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-menh-25",
+          "digest": "c25942bf413a8e8376e5503677ff39354d59bc0fbf024b8762b6a6a192a94164",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-tu_vi-menh-01",
+          "recordId": "contextual-stars-v2.CSI-v2-tu_vi-menh-01",
+          "digest": "6666a3e4f0e9d830c10935389b2abc85e26097a35b749996ecbed77d003a9ef9",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-huynh_de-02",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-huynh_de-02",
+          "digest": "c189830c30d857171a922a25c3c62a6485f46432638dcf275147c6677c4f7153",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-huynh_de-03",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-huynh_de-03",
+          "digest": "fd20ea74f90299f23713dfda387f2134de8a8e8d0245adc3cb67aa2f23368ee3",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-huynh_de-04",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-huynh_de-04",
+          "digest": "f0eae540e281f9e6a99f6ea0aa2281a14a9afb9d63e71de8632c23eb7ec6a04b",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-huynh_de-05",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-huynh_de-05",
+          "digest": "0c0dcded1153beed3bfb2657ae1f9f77a571de0d76dd1f09dce049c235e130bd",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-huynh_de-07",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-huynh_de-07",
+          "digest": "cb9d7d0311f6bf7857f70f2e7f03c98df52609032cb1371c6b57c96f2bd00a59",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-phu_the-01",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phu_the-01",
+          "digest": "1528afe6b00d41be80d72089d9d7651f5f5ff8a4d75200b1d1589ab05a3c83d4",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-phu_the-02",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phu_the-02",
+          "digest": "63a44b54ed120bc1ee311fd08b5d894d77a268f21ad8c1bfc0f40488e2c8d3e2",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-phu_the-04",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phu_the-04",
+          "digest": "45c1e6a945221445c53bc6f9bce469fe3d2274ca3484993358a2f87931f027c1",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-phu_the-05",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phu_the-05",
+          "digest": "fc727dd40cd9bfad885abc135a5c7766bc81aac28ba2b8b2d514154250d99b02",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-phu_the-06",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phu_the-06",
+          "digest": "d89df0653cd7f92797754debe22952173dd4b01d889fa5e7f7374edf241ea714",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-phu_the-08",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phu_the-08",
+          "digest": "5e965c24abae9b07682db0405c6b5ef161a5c1b8c8a9ee3d18c42128f7964f9c",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-tai_bach-01",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-tai_bach-01",
+          "digest": "7411567a726bd74f6c3f2ffc0b7a1bef34beed1765295535de5490acfa03c86f",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-tai_bach-02",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-tai_bach-02",
+          "digest": "11b386acccd83971ddda4a70ba00b8faa280c85d3b130dabda9c8cde684025f3",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-tai_bach-03",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-tai_bach-03",
+          "digest": "128a631b674e4c84fd0dba44d3ca181168f1e602919b87238e9e72812cb064cb",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-tai_bach-04",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-tai_bach-04",
+          "digest": "b8732bd1ec31091e07d72c2edebe89d4555d1a50ae15ebe4a17c477e2f99034d",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-tai_bach-05",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-tai_bach-05",
+          "digest": "5e976a6a9c34ff12885fa192ba1689b8a176819ec0eb4c90ef354645375b097b",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-thien_di-01",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-thien_di-01",
+          "digest": "ac7fc28b22072586ff4f3bd8b5eb2f921afaa6c7e08f7b2600345daa41f5e416",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-thien_di-02",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-thien_di-02",
+          "digest": "83e5df65f672f28577c196000a94653c78a4179edcabeb3dba1f8aecfb69a98a",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-thien_di-03",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-thien_di-03",
+          "digest": "c066fa6cc226d41d99a7b59e704629803b569b2af026cc377d5d55835e5993ea",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-thien_di-05",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-thien_di-05",
+          "digest": "4baffe5c3b8c15fc0c7f9be3139d4a842a7e7c93d1de2c5f3907896af5e136b3",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-thien_di-06",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-thien_di-06",
+          "digest": "2ea709cffed55c8f7e0b1ec800af3110739f40bb626b1542738e17b9f257ff25",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-thien_di-07",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-thien_di-07",
+          "digest": "01684ef36207e436b3201654c02f0eaa22fca8afd185274b4e59e3a733b965b8",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-no_boc-01",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-no_boc-01",
+          "digest": "11e68c5b07c972cfbc70685254af608e2f07db6c24b4e31aa684614f91f9d6a6",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-no_boc-03",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-no_boc-03",
+          "digest": "b5ef39ea93694d1637242a42330d12c40732537fba9867a873abb1991a175b63",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-no_boc-05",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-no_boc-05",
+          "digest": "1dc5685aa02fdb9f08438fc90a6b7bb9d4e3339b25c8f6da6488ed52f439a242",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-no_boc-07",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-no_boc-07",
+          "digest": "a8ec1d374017e6ee11417428256a7f5596dad37c065b03707a587b6e75e580f9",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-no_boc-08",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-no_boc-08",
+          "digest": "cdc2001c0b0e8b5a29215c7aa11362e1fd27b2fc04625d007091745b6962d670",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-quan_loc-02",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-quan_loc-02",
+          "digest": "1fd5d178ffb2cf01ace17b8a47375d68a52f5bb138bf0236cf4eafc1973e76f8",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-quan_loc-03",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-quan_loc-03",
+          "digest": "1d8e1f4fec01d0351b00d620106027658aad1a87bb937bf5dc3099608c28d14c",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-quan_loc-06",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-quan_loc-06",
+          "digest": "f9faa90dd034f57299513e16dec0f03c6bf7f3c04eefd29173f7aa818899e8a8",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-quan_loc-07",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-quan_loc-07",
+          "digest": "3854f06fe297259e22204550c925cec016092d8fa89f1f9f5f01da2a9bdd5da4",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-dien_trach-01",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-dien_trach-01",
+          "digest": "5158c080d32863adf5ca7ec9f04b88c6473644f07b52ee5691942436dda5c610",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-dien_trach-02",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-dien_trach-02",
+          "digest": "b90b838e3a3666c86fd4a503ce52c8fa33a4aae0bfb9fa845b86f3441cc4daa5",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-dien_trach-03",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-dien_trach-03",
+          "digest": "5eaec7249086ea44ddbaf32a1df24fbcbf41625f4c6032a810bf0d7a0dea8243",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-dien_trach-04",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-dien_trach-04",
+          "digest": "5e2cba5ebac1a8710ffb3a2f63d2e8fcac2e3dc75e490dc5463dbe1535108753",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-dien_trach-05",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-dien_trach-05",
+          "digest": "52d419bf5e999a5c9b2823c3a63a79e9329f2320a000f64a923f5e1c2e1fc49a",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-phuc_duc-01",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-01",
+          "digest": "d2143b734af8530e9818e0d57a63b46a7d9023ffa0a604dd96f96701173856b6",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-phuc_duc-02",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-02",
+          "digest": "377e8b7e5ff98ce6b274cac018ffb1ae3da8f249c7f306bfb33f1dbeb805524f",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-phuc_duc-03",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-03",
+          "digest": "c527fe52b70aa6695f09e37b31932bb22358560e0f06e247b3dfce6e791c4641",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-phuc_duc-04",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-04",
+          "digest": "6d2676bffca44146d00dcbc44357a06f88785da67e61b596f0b0916d17f878e9",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-phuc_duc-05",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-05",
+          "digest": "d249515041dc48f125b49c5e687ae8b14ced7e93911ee7c05b43c472c4daa112",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-phuc_duc-07",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-07",
+          "digest": "12c3ffc8e5de43d8cb0c792bb56408719a0d3715bb8e83b68d9e31052e87ba68",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-phuc_duc-08",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-08",
+          "digest": "e2f0595c0a1634d1bf04e5361c8454f4d1a419c0767a8ce0a3b7d5b6bba1738e",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-tu_vi-phuc_duc-09",
+          "recordId": "contextual-stars-v2.CSI-v1-tu_vi-phuc_duc-09",
+          "digest": "b950fda06721afab31ff82693c9b82c83633c0478fb26e2f4a3a5234a4487eb9",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-menh-01",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-01",
+          "digest": "de3fd0ca749cdb8f28cce03d7604752f6b480367e71dd2b4d3d447ca08428f14",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-menh-02",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-02",
+          "digest": "47f1008953cde1c63b3007f8f05903cce29419b681f9c07c5733cbfeec3fe5fe",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-menh-03",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-03",
+          "digest": "9a8bf931c915e06c5688662b0accafd4ee0a1d969848280f70edd8571c7424ac",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-menh-04",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-04",
+          "digest": "c726474da4539e9b4f478f84501ee6b65bad7129ed767114207526367bf82e6a",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-menh-05",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-05",
+          "digest": "4a662ac48c4f7e125c0458578e11bda6c857224072441a8fa6a40752b9f546cf",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-menh-06",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-06",
+          "digest": "1f99cb60b547c07809589411d35b955cb29dac90911d07727b8813e8420fe6f0",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-menh-07",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-07",
+          "digest": "232b6bddb07e23fbbda15e6efb7df638fdd5c2697c26079bfbc11a46ba418469",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-menh-08",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-08",
+          "digest": "e16579185c6e4d0ea905f6db03931e7c69536ad410416acb954d2af446a7ab9f",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-menh-10",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-10",
+          "digest": "79337ef093fcddae2f28b659a6c3cda550f3d11471405fd1cc1832fa99f7990d",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-menh-11",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-11",
+          "digest": "112dafa7d6fbe6d659cb98d8c6d3ab3ac0d2ea89f082b01f90956ab6635a21eb",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-menh-12",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-12",
+          "digest": "97ce696d5a4aa55731d8a9e012b632f81f725187f583379607c60fc04b5bf005",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-menh-13",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-menh-13",
+          "digest": "681676c0a4daea6c10114fcba943d79973a12ea293a1464ac2abb4890dae34c0",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_phu-menh-01",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_phu-menh-01",
+          "digest": "84356cc8f598159539350e11937a8baa5a1247d204c3c310a1c8473d05583c6e",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_phu-menh-02",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_phu-menh-02",
+          "digest": "912465926affe56a7a76f80acf1764730bfd3223a1dae39f3dcee9b6203a5a55",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_phu-menh-03",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_phu-menh-03",
+          "digest": "ed462f38b475eb1e1b07e8a93dbd9804b16c320b9772cb18e6adaf4a5037c63b",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_phu-menh-04",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_phu-menh-04",
+          "digest": "968e3e407e01116e8613255c645adaba7837a6ce967db6cca27608e23b186d75",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-huynh_de-01",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-huynh_de-01",
+          "digest": "e109351a92979a20d53fc3a820024474ce596dd7c8cd3a97c7f8daf84cbcfa47",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-huynh_de-04",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-huynh_de-04",
+          "digest": "b960d6041ace9a3a15492d04b36b80a4c737ab5b08aa37fe53549b5b43eecf22",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-phu_the-02",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phu_the-02",
+          "digest": "2f8d5c5098c8e0524a6df6982fb280a32e8580a7fadd9190a974a7816b2d2ab7",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-phu_the-03",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phu_the-03",
+          "digest": "c48a16742f8e9226c7c15fba64d9173117382adb7fd67fee555b42581a89bc01",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-tai_bach-01",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-tai_bach-01",
+          "digest": "1dfe0af5afb3cec09fdd47ff6eeef366d776e78fddbb2ed7ed27a5f521a8cf91",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-tai_bach-02",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-tai_bach-02",
+          "digest": "ba881e70255c9958df952e99aa1b3bc0c3314ad12bb294bd8bbe50d87ee8d625",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-tai_bach-03",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-tai_bach-03",
+          "digest": "e41eeb112b24623ba0d2fefc15c9421219059a09ab5f1e3d2fddf3aac47d8f18",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-thien_di-01",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-thien_di-01",
+          "digest": "25565d5e4d2d1d7d9e2579016c78213bbcbae2f5fdaf33b4a51860e49be39830",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-thien_di-02",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-thien_di-02",
+          "digest": "88c6c1953e9d69caffbf65310b2376d2a64788951d3d90756f590b6e25a6dcc1",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-thien_di-03",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-thien_di-03",
+          "digest": "73034dd16dd7e4fbfec66f3bda3c7653f956c3d4c681cefaf224619f3f7da17a",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-thien_di-04",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-thien_di-04",
+          "digest": "9f82f126181a33274b44481f5589a88e9c39b2ed8f3ba86922b996099f43a653",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-no_boc-01",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-no_boc-01",
+          "digest": "6cf49044e949803e5d013d454d9cf5691f7af054c973bf53b9fbd37d621eac85",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-no_boc-02",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-no_boc-02",
+          "digest": "f2f0f7f8223b13e7fc0acd8068967cda215e068833ce989a34f00dde4b60c8ce",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-no_boc-03",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-no_boc-03",
+          "digest": "ff390f6c82f10bc58337268d3a53c9bfbbff03f4090bbbb3f0035495525165d4",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-no_boc-04",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-no_boc-04",
+          "digest": "b872a9379c467e2c1f901539503d26c6d38dbcd0e83e5b4814a192d567c96dac",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-no_boc-05",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-no_boc-05",
+          "digest": "aa1e3e7e326f981c3b4a50f5b107578a72892200c1ca4f33e0428c122d1fd86f",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-quan_loc-02",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-quan_loc-02",
+          "digest": "91501bebc6702540f5a85c8967106ff29e8bd3e1a8e0fc3608acb51fe18b442a",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-quan_loc-03",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-quan_loc-03",
+          "digest": "13da598a641c1054fe4747f947256e6fd2e7e3757fb95de822f50c3c40f2883c",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-quan_loc-04",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-quan_loc-04",
+          "digest": "cccf6cf91908243b8ec55d9dec9f94f7b8552ad07873cb5a3e8234b8c612bbd1",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-dien_trach-01",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-dien_trach-01",
+          "digest": "7b0e6d1d573b1299417e8fefcbd1003f622fa6e775bd14f7ff17c928ae515a9b",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-dien_trach-02",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-dien_trach-02",
+          "digest": "aa4ece360a346499a546167087a1221f242fd884e4baea63310241012f222411",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-dien_trach-03",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-dien_trach-03",
+          "digest": "c4906bce4e71fa11f9d9b9d0e32e9c1e298840666b44e9f4c48231964a5676da",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-dien_trach-04",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-dien_trach-04",
+          "digest": "0cbddc38000565274e67ca919687fc3aad9e54244725cf85d5df910ffecdcb5a",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-dien_trach-05",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-dien_trach-05",
+          "digest": "3815ba6acab86e13ab20eee899b08c5e27b39f36b38a3ff739040d9b4a556039",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-dien_trach-06",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-dien_trach-06",
+          "digest": "177f47a8920a605d8725545b7fa9ce497a483cac08c0260f8d07133aa0781432",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-phuc_duc-01",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phuc_duc-01",
+          "digest": "0947539d6b53bcf60592d86295d2f1e04523d8d2271a1af2d8cf9558324bcf24",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-phuc_duc-02",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phuc_duc-02",
+          "digest": "335046cd8bdf43c519b747f3db936be63a426223707dcf921fcb6c602dad52ee",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-phuc_duc-03",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phuc_duc-03",
+          "digest": "44d3db8638405f50d3f15ca18798b71797d683ac554cb2e706dddbdb45b16f02",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-phuc_duc-04",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phuc_duc-04",
+          "digest": "14b7f77c6d8ed66a0736578a20cc98b425d98159d27b46961ee3e7f37cf151ab",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-phuc_duc-05",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phuc_duc-05",
+          "digest": "d9aa604f0c88566f7b3833e1068f74533e0a2f50eb660e26be2357ac22c53255",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v1-thien_phu-phuc_duc-06",
+          "recordId": "contextual-stars-v2.CSI-v1-thien_phu-phuc_duc-06",
+          "digest": "1abbeb7833cf51d27860ce00e338f164238090358c050f27c6d8fa2aa344f1fa",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-02",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-02",
+          "digest": "e751ab91d4c49fdb58630b231f5cb43301897e35df44fb433ee8e34eb85faf10",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-03",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-03",
+          "digest": "b82912e840c40c947bb8b5a1d4a0f4c275482a3c12da4460e7c86a6a7c8a19ff",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-05",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-05",
+          "digest": "360dde6bd0083f7dfeb6e0c10d35adfe59aa9037500277b933eff1a41d839855",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-06",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-06",
+          "digest": "be753157b650bfeaf7fb1a0d2d053ef9c01a746636a74398ac4a22c7552832d3",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-08",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-08",
+          "digest": "01a45b9eceb11fba78ae70a79f9274670de4b7199b837d50b8fa6d57276cbe51",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-10",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-10",
+          "digest": "f4e2bd2bc54d2193c7467a9a1cbe788c706bd969a19bdb27bbac90c09b0aa83d",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-11",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-11",
+          "digest": "5bcf3a2a51809092578f60cceca6f0546ffe033fa85b33c18fbb83c302ff11fe",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-12",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-12",
+          "digest": "fefd0327beab01ad3dda907e021e88885dc0f8863ed20c06481c0ae490300312",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-13",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-13",
+          "digest": "76b5f712ffda43e8a1f06264270ffccfa956f27c7d5294bb592f20457d9e7062",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-14",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-14",
+          "digest": "58364bb5aa7d90ad07d6fd78a0a065e8b3d28783d278b11469155cdb6f8380a4",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-15",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-15",
+          "digest": "941ddb131075cb581a1456be7f67432fd7471f3acfe23ea21cf90d09dc18b8d8",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-22",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-22",
+          "digest": "c2d2412859f8e43f888d704010bb373a93701fbccc4a7d1929f7c3b0f0bebd37",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-23",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-23",
+          "digest": "21857b56711f141941aa587ce993c6fcb3e0f07fae75da15f067ada4cbca3ce8",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-24",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-24",
+          "digest": "4610dfa4617677c3532bf8c224e750f23a1055d8dcb8cc035d0a1da90454a23f",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-28",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-28",
+          "digest": "2e2e423b911b496f11137e274e6a607be6ac1e176dd8bb167fdb346454378f15",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-29",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-29",
+          "digest": "75f60ed6a379f33154e6173833b0db354584959f75a5b243543e11fbdf5fdbc1",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-32",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-32",
+          "digest": "e6bbc503934ec33d20f4cb3d56afcf0af943f2e8245ca09dd6f705c19e8abc47",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-menh-33",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-menh-33",
+          "digest": "ae7b9406402b17573501414b914a7ad1f4bfaf122bbc403730ea1ac86968bc76",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-huynh_de-06",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-huynh_de-06",
+          "digest": "d7c2df7fe3db9b5378fac1ed4f694c576b64796fc903b715e26fc398793cdabc",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-phu_the-01",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phu_the-01",
+          "digest": "7d698e796254acc4ed0686f00af0d09c08f3e576c3b7bd9b36d9a5d62ba9bf69",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-phu_the-04",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phu_the-04",
+          "digest": "6a53cccfaad94be8afd3c60cc247c34e494ae7ea8e512aa4aadc66fa7ea08a1a",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-phu_the-05",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phu_the-05",
+          "digest": "4d7d5f4cb9dadd7684f12243abf8e35beed5d85c0c2fbcbb9631200c83a631b3",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-phu_the-07",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phu_the-07",
+          "digest": "474c85d10af37b6f410bf7a4b5c077ee9c91c3b6e1a5abd09d2987aaaa923e02",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-phu_the-08",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phu_the-08",
+          "digest": "e628686114896077d85ed920ab86776fa0656e73a68d564488f07162dc98a281",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-tai_bach-01",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-tai_bach-01",
+          "digest": "4f88044e9befa9d56f5b9702d7115b500962bd1c9b8340e6630b9e9716f12d87",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-tai_bach-02",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-tai_bach-02",
+          "digest": "a110365dd6f84d774430d2a665d2a38b06e18723ac217dca6ae9a4d063483dc4",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-tai_bach-06",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-tai_bach-06",
+          "digest": "b71cdb439d86e607fdc5676c84135ec8a5708b82636493d78cadd301d31ea938",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-thien_di-01",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-thien_di-01",
+          "digest": "d5036efd3ebd8cfb850841108c7dd5d561dc11cfd6613261dc0a226b643bd844",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-thien_di-02",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-thien_di-02",
+          "digest": "038b498eb6e2dd19f69a5d38dd75f8e058bc7da5084c0b3ed7a12399e4a61198",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-thien_di-04",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-thien_di-04",
+          "digest": "586ac9a69860efc9075372f23d77c32765666340850740d6fb5b411e7e840429",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-thien_di-05",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-thien_di-05",
+          "digest": "8e5e2bb2c24fde532f616f91e1b0f4faa28932bb364ec0bb7ce8283e460dad10",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-thien_di-07",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-thien_di-07",
+          "digest": "02291dfea38270dbc52515d7769464f9c797638f8d30e63c08117d8b1c2a2625",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-no_boc-01",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-no_boc-01",
+          "digest": "bd32014962d66da74e6efcf4ca77c9118e25e8732cc90e27c6c633207b424a8b",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-no_boc-04",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-no_boc-04",
+          "digest": "9330dd13543731fefdf6bd951f2fcc08787afb29ae16beb75c61df6f2d1fc041",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-no_boc-05",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-no_boc-05",
+          "digest": "9012f39e1e7e1b0163593548effee3b890406869ced5b5a006b6334cb176e250",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-no_boc-06",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-no_boc-06",
+          "digest": "31cfb324cb996d021b39efba68afe05323328e677f63cff70b058189998be2c0",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-no_boc-09",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-no_boc-09",
+          "digest": "8ef7637a2e8172850bf9ddaa6f97d4d63d275c918e93c4c8faa9652148e93954",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-no_boc-10",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-no_boc-10",
+          "digest": "a2b9599e9afbe115b4d9edcd0d9d43aab4f57cef9b29412e8088c51c23300f16",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-quan_loc-07",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-quan_loc-07",
+          "digest": "7732e4d1edfe8f56abf78bc83bc1a756ca1263c397b3ae5a38a7042ce16bb1a6",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-dien_trach-01",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-dien_trach-01",
+          "digest": "94fa52bee5443eb7da50cbedae4bd42987e644ecc84438cdc58e8922e37d97e4",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-dien_trach-05",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-dien_trach-05",
+          "digest": "fd64faa143d774d3b1e845a7634918dc7ea5cb5bc2c0e88e89f7600ea09314c1",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-dien_trach-06",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-dien_trach-06",
+          "digest": "b15df15c8da4680e9bcfcd7ed438043174339d30af2770e6a7883d589771c591",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-dien_trach-07",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-dien_trach-07",
+          "digest": "fedbc1f2bdee11dacb8524fc84df597fd0321a5db87fdb0d92299b302ef98bd9",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-phuc_duc-01",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phuc_duc-01",
+          "digest": "393475dedeb5c92de1ac295c234f87173739e3b4dbcdd82f49b8820c22950866",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-phuc_duc-02",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phuc_duc-02",
+          "digest": "4652cd83f5b6a3169229c56e8b9eef36c20b64552036197439eb4652508d5d80",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-phuc_duc-03",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phuc_duc-03",
+          "digest": "732d8fe406c7504e8dbfc6c61a6a447198125386f84124eea3f4ea37bb4a1f08",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-phuc_duc-04",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phuc_duc-04",
+          "digest": "a56c1db4a6a9c047a0a468cda096db95b299b11a569575ae7bfb9c06331d8dae",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-phuc_duc-05",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phuc_duc-05",
+          "digest": "cada888ac59379f1a99e4f355568e80e99350a9aa1289517b692ca7714980916",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        },
+        {
+          "id": "CSI-v2-thien_dong-phuc_duc-06",
+          "recordId": "contextual-stars-v2.CSI-v2-thien_dong-phuc_duc-06",
+          "digest": "18be496333cd8b3e4f19a587428900a9a04271f613beb3e389d9f2544fa23c6e",
+          "publication": "WITHHELD",
+          "checks": {
+            "integrity": true,
+            "regression": true,
+            "aiVerification": false
+          },
+          "reasons": [
+            "AI_NO_DECISION"
+          ],
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "latestDecision": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "b3.p6-editorial-proposal/1",
+  "status": "PROPOSED_NOT_ADOPTED",
+  "method": "NONE",
+  "publication": "WITHHELD",
+  "executionAuthorization": "NONE",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "traditionalValidation": "NONE",
+  "ownerDecisions": {
+    "D-1": "OPEN",
+    "D-2": "OPEN",
+    "D-3": "OPEN",
+    "D-4": "OPEN",
+    "D-5": "OPEN",
+    "D-6": "OPEN"
+  },
+  "publicResearchPayloadAllowed": false,
+  "releasePolicy": "b3-release-policy/3",
+  "reviewNature": "INDEPENDENT_RESEARCH_REVIEW_NOT_REGISTERED_RELEASE_APPROVAL",
+  "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+  "cohort": {
+    "unitIds": [
+      "P2:tham_lang:phuc_duc:2"
+    ],
+    "stage": "SOURCE_PREDICATE_COMPLETE_REVIEW_PREPARATION_ONLY",
+    "canReleaseNow": false,
+    "requiredBeforeGovernanceEntry": [
+      "CANONICAL_RELEASE_IDENTITY_MAPPING_WITHOUT_DUPLICATE",
+      "CURRENT_CONTENT_DIGEST_AND_VI_EDITORIAL",
+      "REGISTERED_RELEASE_REVIEW_SESSION_WITH_PROVENANCE",
+      "SOURCE_AND_WITNESS_REVIEW",
+      "REGRESSION_VALIDATION"
+    ],
+    "ownerDependencies": [],
+    "recommendation": "Smallest review-preparation cohort, not an activation or publication grant."
+  },
+  "publicPartition": {
+    "publicReleased": "ONLY_CURRENT_DIGEST_RELEASED_CONTENT_AND_ITS_REQUIRED_DISCLOSURES",
+    "internalInspection": "LOCAL_SERVER_AUTHORIZED_UNRELEASED_RESEARCH",
+    "sourceDetails": "ONLY_EVIDENCE_ALLOWED_BY_RELEASED_CONTENT_NO_WITHHELD_PEER_TEXT",
+    "natalFacts": "DISTINCT_CALCULATED_OR_SCHOOL_SPECIFIC_NEVER_INFERRED_MEANING",
+    "researchGaps": "PUBLIC_GENERIC_COVERAGE_ONLY_INTERNAL_UNIT_TEXT_WITHHELD"
+  },
+  "negativeSpace": "No score, overall verdict, palace ranking, implicit VCD borrowing, duplicate publication identity, automatic grade or carrier approval."
+}
