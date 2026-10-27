@@ -1,0 +1,348 @@
+{
+  "evidenceClass": "ENGINE_CAST",
+  "baseline": "530994c35e74dcaec4709ac518e539fcd2c4f384",
+  "observedGitHead": "530994c35e74dcaec4709ac518e539fcd2c4f384",
+  "method": "Read-only current time APIs; expected values loaded from hand/source-derived research; no expected cell generated from runtime",
+  "dependencyResolution": "Installed backend dependency tree selected explicitly; no dependency installation or application edits",
+  "expectedArtifactSha256": "77525702c68a2268b66f3fbe3d99f9ef9abd042eeb8399e7ecc6c7abaa97e9cf",
+  "rows": [
+    {
+      "id": "REF001@3",
+      "kind": "classical_branch",
+      "observed": 8,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "REF001@3",
+      "kind": "modern_branch",
+      "observed": 9,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "REF001@12",
+      "kind": "classical_branch",
+      "observed": 8,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "REF001@12",
+      "kind": "modern_branch",
+      "observed": 9,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "REF001@13",
+      "kind": "classical_branch",
+      "observed": 7,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "REF001@13",
+      "kind": "modern_branch",
+      "observed": 8,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "F02-F03-PT@2",
+      "kind": "classical_branch",
+      "observed": 1,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "F02-F03-PT@2",
+      "kind": "modern_branch",
+      "observed": 2,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "F02-F03-PT@12",
+      "kind": "classical_branch",
+      "observed": 0,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "F02-F03-PT@12",
+      "kind": "modern_branch",
+      "observed": 1,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-FLANK@5",
+      "kind": "classical_branch",
+      "observed": 3,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-FLANK@5",
+      "kind": "modern_branch",
+      "observed": 4,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-FLANK@15",
+      "kind": "classical_branch",
+      "observed": 2,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-FLANK@15",
+      "kind": "modern_branch",
+      "observed": 3,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-OPPOSITE@2",
+      "kind": "classical_branch",
+      "observed": 2,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-OPPOSITE@2",
+      "kind": "modern_branch",
+      "observed": 1,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-OPPOSITE@12",
+      "kind": "classical_branch",
+      "observed": 3,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-OPPOSITE@12",
+      "kind": "modern_branch",
+      "observed": 2,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "CANH-PROFILE@6",
+      "kind": "classical_branch",
+      "observed": 2,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "CANH-PROFILE@6",
+      "kind": "modern_branch",
+      "observed": 1,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "CANH-PROFILE@16",
+      "kind": "classical_branch",
+      "observed": 3,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "CANH-PROFILE@16",
+      "kind": "modern_branch",
+      "observed": 2,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-GONG-CONTRAST@4",
+      "kind": "classical_branch",
+      "observed": 5,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-GONG-CONTRAST@4",
+      "kind": "modern_branch",
+      "observed": 6,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-GONG-CONTRAST@14",
+      "kind": "classical_branch",
+      "observed": 4,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-GONG-CONTRAST@14",
+      "kind": "modern_branch",
+      "observed": 5,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "FEMALE-HL@4",
+      "kind": "classical_branch",
+      "observed": 7,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "FEMALE-HL@4",
+      "kind": "modern_branch",
+      "observed": 6,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "FEMALE-HL@14",
+      "kind": "classical_branch",
+      "observed": 8,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "FEMALE-HL@14",
+      "kind": "modern_branch",
+      "observed": 7,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "NHAM-THAN@3",
+      "kind": "classical_branch",
+      "observed": 2,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "NHAM-THAN@3",
+      "kind": "modern_branch",
+      "observed": 1,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "NHAM-THAN@13",
+      "kind": "classical_branch",
+      "observed": 3,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "NHAM-THAN@13",
+      "kind": "modern_branch",
+      "observed": 2,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "NHAM-FEMALE@3",
+      "kind": "classical_branch",
+      "observed": 0,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "NHAM-FEMALE@3",
+      "kind": "modern_branch",
+      "observed": 1,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "NHAM-FEMALE@13",
+      "kind": "classical_branch",
+      "observed": 11,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "NHAM-FEMALE@13",
+      "kind": "modern_branch",
+      "observed": 0,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "REF001@1",
+      "kind": "minor_branch",
+      "observed": 7,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "REF001@2",
+      "kind": "minor_branch",
+      "observed": 8,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-OPPOSITE@1",
+      "kind": "minor_branch",
+      "observed": 4,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-OPPOSITE@2",
+      "kind": "minor_branch",
+      "observed": 5,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-GONG-CONTRAST@1",
+      "kind": "minor_branch",
+      "observed": 1,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "KV-GONG-CONTRAST@2",
+      "kind": "minor_branch",
+      "observed": 2,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "FEMALE-HL@1",
+      "kind": "minor_branch",
+      "observed": 1,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "FEMALE-HL@2",
+      "kind": "minor_branch",
+      "observed": 0,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "NHAM-THAN@1",
+      "kind": "minor_branch",
+      "observed": 10,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "NHAM-THAN@2",
+      "kind": "minor_branch",
+      "observed": 11,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "NHAM-FEMALE@1",
+      "kind": "minor_branch",
+      "observed": 10,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "NHAM-FEMALE@2",
+      "kind": "minor_branch",
+      "observed": 9,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "REF001",
+      "kind": "engine_menh_observation",
+      "observed": 9,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "TET-BEFORE",
+      "kind": "dated_year_branch",
+      "observed": 3,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "TET-AT",
+      "kind": "dated_year_branch",
+      "observed": 4,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "T01-POSITIVE",
+      "kind": "dated_year_branch",
+      "observed": 9,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "T01-NEGATIVE",
+      "kind": "dated_year_branch",
+      "observed": 4,
+      "comparison": "MATCH"
+    },
+    {
+      "id": "MISSING_YEAR",
+      "kind": "pointer_guard",
+      "observed": "MISSING_VIEW_YEAR_IDENTITY",
+      "comparison": "MATCH"
+    }
+  ],
+  "interpretationReviewed": false,
+  "publicRelease": false
+}
