@@ -115,3 +115,6 @@ engineering review and independent security review found no unresolvedHIGH/MEDIU
 findings. No public source packet, release decision, reviewer registry/report or
 P6 pilot content digest is changed. Future publication of these five identities
 requires separate canonical registration/digests and registered editorial review.
+
+Final command results, actual nine-fixture matrix, review evidence and remaining
+domain/release/hosted-CI limits are in the [Sprint I verification handoff](INTERPRETATION_I_VERIFICATION.md).

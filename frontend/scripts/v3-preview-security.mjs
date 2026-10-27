@@ -37,7 +37,7 @@ test('ordinary dev denies direct preview/provider and raw /@fs routes', async ()
   try {
     await server.listen();
     const url = `http://127.0.0.1:${server.httpServer.address().port}`;
-    for (const path of ['/src/preview/InternalV3Inspector.jsx', '/src/preview/InternalV3ChartInspector.jsx', '/src/preview/p5Registry.js', '/.v3-preview/provider.js?raw', `/@fs${root}/.v3-preview/provider.js`, '/%2ev3-preview/provider.js', '/%252ev3-preview/provider.js']) {
+    for (const path of ['/src/preview/InternalV3Inspector.jsx', '/src/preview/InternalV3ChartInspector.jsx', '/src/preview/p5Registry.js', '/src/preview/natalEvidence.js', '/src/preview/natalRegistry.js', '/src/preview/NatalRelationEvidence.jsx', '/.v3-preview/provider.js?raw', `/@fs${root}/.v3-preview/provider.js`, '/%2ev3-preview/provider.js', '/%252ev3-preview/provider.js']) {
       assert.equal((await fetch(url + path)).status, 403, path);
     }
   } finally { await server.close(); }
