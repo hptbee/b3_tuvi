@@ -113,13 +113,49 @@ test('backend test step parallelises with an explicit, bounded job count', () =>
     assert.match(backend, /buildStarRelease\.mjs --check/);
 });
 
-test('research job runs the base-anchored star ledger check; the image contract excludes star governance', () => {
+test('research ledger checks and image contract keep only the new V3 server governance subset', () => {
     const research = jobBody('research');
     assert.match(research, /node --test scripts\/release\/check-star-ledger\.test\.mjs/);
     assert.match(research, /node scripts\/release\/check-star-ledger\.mjs/);
     assert.match(research, /fetch-depth: 0/, 'the merge-base must be reachable');
     const images = jobBody('images');
     assert.match(images, /test -f \/app\/backend\/src\/knowledge\/stars\/star-release\.v2\.json/);
-    assert.match(images, /\/app\/docs\/knowledge\/releases/);
+    for (const file of ['backend/scripts/buildStarRelease.mjs', 'backend/scripts/buildV3Release.mjs',
+        'docs/knowledge/releases/ai-reviewers.json', 'docs/knowledge/releases/authorized-reviewers.json',
+        'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json',
+        'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
+        'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',
+        'docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json',
+        'docs/knowledge/research/v3-domain-rulings-p1/relations.json',
+        'docs/knowledge/research/v3-domain-rulings-p1/conventions.json',
+        'docs/knowledge/research/contextual-stars-v2/SPECS.json']) assert.ok(images.includes(`test -f /app/${file}`), file);
+    for (const name of ['star-library-v2', 'supporting-stars-v1', 'contextual-stars-v2']) assert.ok(images.includes(`/app/docs/knowledge/releases/${name}`), name);
+    assert.match(images, /find \/app\/backend\/scripts -type f/);
     assert.match(images, /\/app\/docs\/knowledge\/research\/star-library-v2/);
+});
+
+
+test('V3 Docker context admits only exact canonical data and two runtime builders', () => {
+    const ignore = readFileSync(new URL('../../.dockerignore', import.meta.url), 'utf8');
+    const docker = readFileSync(new URL('../../deploy/backend.Dockerfile', import.meta.url), 'utf8');
+    const lines = new Set(ignore.split(/\r?\n/u));
+    for (const file of ['backend/scripts/buildStarRelease.mjs', 'backend/scripts/buildV3Release.mjs',
+        'docs/knowledge/releases/ai-reviewers.json', 'docs/knowledge/releases/authorized-reviewers.json',
+        'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json',
+        'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
+        'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',
+        'docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json',
+        'docs/knowledge/research/v3-domain-rulings-p1/relations.json',
+        'docs/knowledge/research/v3-domain-rulings-p1/conventions.json',
+        'docs/knowledge/research/contextual-stars-v2/SPECS.json']) assert.ok(lines.has(`!${file}`), file);
+    assert.ok(!lines.has('backend/scripts') && !lines.has('docs/knowledge/releases'), 'parent directory exclusions must not hide allowed children');
+    for (const file of ['backend/test', 'frontend/src/test', '.b3', 'scripts']) assert.ok(lines.has(file), file);
+    assert.doesNotMatch(docker, /^COPY docs\/knowledge\/releases \/app\//m, 'do not copy old families or their reviewer reports');
+    assert.match(docker, /RUN --mount=type=secret,id=proxy_ca/);
+    assert.match(docker, /--strict-ssl=true/);
+    assert.doesNotMatch(docker, /^COPY .*proxy_ca/m, 'session CA must never enter an image layer');
+});
+
+test('backend checks the canonical V3 release artifact', () => {
+    assert.match(jobBody('backend'), /node scripts\/buildV3Release\.mjs --check/);
 });

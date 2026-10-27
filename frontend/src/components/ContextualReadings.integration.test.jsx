@@ -12,7 +12,8 @@ const response = body => new Response(JSON.stringify(body));
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 function transport(contextual) {
-  vi.stubGlobal('fetch', vi.fn(async url => {
+  vi.stubGlobal('fetch', vi.fn(async (url, options) => {
+    if (url.endsWith('/api/released-interpretations/v3')) return response({ schema: 'b3.v3-public-interpretations/1', availability: 'none_released', selection: JSON.parse(options.body).selection, interpretations: [] });
     if (url.endsWith('/api/contextual-interpretations')) return response(contextual);
     if (url.endsWith('/api/combinations/match')) return response({ combinations: [] });
     if (url.endsWith('/api/interpretations/analyze')) return response({ ok: true, statements: [], time: { capabilities: {} } });
@@ -98,7 +99,8 @@ it('selected star: only its readings in the selected function palace; general kn
 it('never presents a pending or failed contextual request as "nothing exists" for the selected star', async () => {
   const user = userEvent.setup();
   let finish;
-  vi.stubGlobal('fetch', vi.fn(url => {
+  vi.stubGlobal('fetch', vi.fn((url, options) => {
+    if (url.endsWith('/api/released-interpretations/v3')) return Promise.resolve(response({ schema: 'b3.v3-public-interpretations/1', availability: 'none_released', selection: JSON.parse(options.body).selection, interpretations: [] }));
     if (url.endsWith('/api/contextual-interpretations')) return new Promise(resolve => { finish = resolve; });
     if (url.endsWith('/api/combinations/match')) return Promise.resolve(response({ combinations: [] }));
     if (url.endsWith('/api/interpretations/analyze')) return Promise.resolve(response({ ok: true, statements: [], time: { capabilities: {} } }));

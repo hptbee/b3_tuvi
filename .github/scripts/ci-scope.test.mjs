@@ -73,6 +73,21 @@ test('star knowledge V2 packet and release governance feed the runtime artifact:
     assert.ok(!scoped(['docs/knowledge/research/star-library-v1/README.md']).images, 'frozen V1 is not runtime knowledge');
 });
 
+test('V3 canonical image inputs and runtime builders cannot skip image validation', () => {
+    for (const file of ['backend/scripts/buildStarRelease.mjs', 'backend/scripts/buildV3Release.mjs',
+        'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
+        'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',
+        'docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json',
+        'docs/knowledge/research/v3-domain-rulings-p1/relations.json',
+        'docs/knowledge/research/v3-domain-rulings-p1/conventions.json',
+        'docs/knowledge/research/contextual-stars-v2/SPECS.json']) {
+        const s = scoped([file]);
+        assert.ok(s.backend && s.backend_windows && s.images, file);
+    }
+    assert.ok(!scoped(['backend/scripts/calendarImpactReport.mjs']).images, 'unshipped tooling stays backend-only');
+    assert.ok(!scoped(['docs/knowledge/research/v3-p6-release-candidate-pilot/README.md']).images, 'research prose is not a runtime input');
+});
+
 test('documentation-only PR: no optional job; docs and research still run unconditionally', () => {
     for (const file of ['README.md', 'docs/architecture/overview.md', 'docs/CHANGELOG.md', 'rules/x.md', 'AGENTS.md']) {
         assert.deepEqual(selected(scoped([file])), [], file);

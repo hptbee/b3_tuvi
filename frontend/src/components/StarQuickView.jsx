@@ -2,7 +2,9 @@ import { useId, useRef, useState } from 'react';
 import useStarKnowledge from '../tuvi/useStarKnowledge';
 import { CATEGORY_LABELS, palaceTitle } from '../tuvi/chartModel';
 import { formationMatchesSelection } from '../tuvi/formationModel';
-import { contextualForStar } from '../tuvi/contextualInterpretations';
+import useV3PublicInterpretations from '../tuvi/useV3PublicInterpretations';
+import ReleasedV3Readings from './ReleasedV3Readings';
+import { contextualForStar,contextualStarId,functionPalaceId } from '../tuvi/contextualInterpretations';
 import { contextualStatus } from '../tuvi/useContextualInterpretations';
 import { mapStarKnowledgeIdentity } from '../tuvi/starKnowledge';
 import { ReleasedStarKnowledge } from './StarMeaningPanel';
@@ -34,7 +36,7 @@ const CONTEXT_MESSAGES = Object.freeze({
  * contextual knowledge says about this star in this palace. General star knowledge is an optional reference,
  * loaded only on request. Selection/focus belongs to ChartInspector.
  */
-export default function StarQuickView({ star, palace, client, formations = [], onHighlightFormation, highlightedFormationId = null, contextualByPalace = {} }) {
+export default function StarQuickView({ star, palace, client, formations = [], onHighlightFormation, highlightedFormationId = null, contextualByPalace = {}, committedBirth = null, committedChart = null }) {
   const id = useId();
   const toggle = useRef(null);
   const heading = useRef(null);
@@ -43,11 +45,13 @@ export default function StarQuickView({ star, palace, client, formations = [], o
   if (!sameSelection) setDisclosure({ starKey: star?.key, palaceId: palace?.id, open: false });
   const generalOpen = sameSelection && disclosure.open;
   const setGeneralOpen = open => setDisclosure({ starKey: star?.key, palaceId: palace?.id, open });
+  const v3=useV3PublicInterpretations(committedChart,committedBirth,{starId:contextualStarId(star),palaceId:functionPalaceId(palace)});
   const { knowledge, retry } = useStarKnowledge(star, Boolean(star && palace && generalOpen), client);
   if (!star || !palace) return null;
   const { available, status } = starKnowledgePresentation(star, knowledge);
   const readings = contextualForStar(contextualByPalace, palace, star);
-  const contextState = contextualStatus(contextualByPalace);
+  const legacyContextState=contextualStatus(contextualByPalace);
+  const contextState=v3.status==='error'?'error':legacyContextState==='loading'||v3.status==='loading'?'loading':legacyContextState;
   const hasGeneralLibrary = Boolean(mapStarKnowledgeIdentity(star));
   const classification = CATEGORY_LABELS[star.category] || (star.list === 'major' ? 'Chính tinh' : 'Sao trên lá số');
   const retryable = RETRYABLE.includes(status);
@@ -69,10 +73,11 @@ export default function StarQuickView({ star, palace, client, formations = [], o
       {star.element && <div><dt>Ngũ hành</dt><dd>{star.element}</dd></div>}
       {hoaFacts && <div><dt>Tứ Hóa</dt><dd>{hoaFacts}</dd></div>}
     </dl>}
+    <ReleasedV3Readings interpretations={v3.interpretations} starName={star.name} palaceName={palaceName}/>
     {readings.length > 0
       ? <ContextualReadings interpretations={readings} title={`${star.name} tại cung ${palaceName}`}
         context="Diễn giải theo sách cổ cho sao này tại cung này, kèm điều kiện áp dụng." showStarName={false} />
-      : <section className="star-quick-contextual-empty" aria-label={`${star.name} tại cung ${palaceName}`} aria-busy={contextState === 'loading'}>
+      : !v3.interpretations.length && <section className="star-quick-contextual-empty" aria-label={`${star.name} tại cung ${palaceName}`} aria-busy={contextState === 'loading'}>
         <h3>{star.name} tại cung {palaceName}</h3>
         <p className="star-quick-status" role="status">{CONTEXT_MESSAGES[contextState]}</p>
       </section>}

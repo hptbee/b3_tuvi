@@ -349,3 +349,20 @@ On each of these dates the lunar day shifts by one, and the month (and on 1965-0
   - `provenance`: as in section 12.
 
 **Withheld fields.** No trace, reason code, candidate, entry or claim id, locator, source or edition id, attribution, conflict note, digest, reviewer, model, rights status, unreleased text or birth data appears in any response. The route shares the headers, `no-store`, CORS, JSON body limit and rate budget of section 1. Tests: `contextualRoutes.integration.test.mjs` (status matrix, headers, exact keys, leak scan of responses and logs, request-channel isolation) and `contextualRelease.test.mjs` (runtime, artifact, differential check against the internal resolver).
+
+## 15. Released V3 interpretations (`POST /api/released-interpretations/v3`)
+
+The additive `b3.v3-public-interpretations/1` contract accepts validated natal
+`input` plus canonical selected `{starId, palaceId}`. The server casts the chart,
+checks current policy/3 release permission for the exact V3 family/digest and
+executes existing source-pinned V3 applicability/Rule E independently. All real
+V3 content is currently WITHHELD; the normal response is `none_released` with
+empty `interpretations`. A general-star release grants no placement permission.
+
+Public payloads carry only approved Vietnamese presentation and public identities;
+no private unit/digest/path/reviewer, research batch or unpublished peer is exposed.
+Unknown fields, client chart boxes and unsupported selections fail closed. Existing
+API rate limits, no-store, safe logging and error handling apply. Request/response
+caps are 8/64 KiB. Full shapes, permitted statuses, disclosure limitations and
+release/deployment behavior: [V3 public gateway](INTERPRETATION_F_PUBLIC_GATEWAY.md).
+The authenticated local research preview remains separate and unavailable here.

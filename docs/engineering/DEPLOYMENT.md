@@ -43,8 +43,11 @@ Determined by tracing every module load and `fs` read while exercising all mount
 | `docs/knowledge/{decisions,interpretation-decisions,passages,reviews}/` | Lazily read, hash-checked claim and decision evidence |
 | `docs/knowledge/research/fortune/` | Modern decadal / stem / mutagen / minor profile evidence, replayed by hash on first use |
 | `docs/knowledge/research/juan2-palace/` | Source-palace claim evidence (`sourcePalaceBinding.js`) |
+| Six exact V3 JSON inputs: P6 pilot, P2 units/conventions, P1 relations/conventions, contextual `SPECS.json` | Canonical source definition and existing P2 preparation/Rule E |
+| Shared reviewer registries and `docs/knowledge/releases/v3-interpretation-units/` JSON | Canonical V3 policy/3 validation; old families' ledgers/reports remain excluded |
+| `backend/scripts/{buildStarRelease,buildV3Release}.mjs` | Two shared server-side derivation modules, not general tooling |
 
-All other research packets (`knowledge-first-batch-*`, `knowledge-wave-*`, citation and reproducibility packets, and so on) and `scripts/` are used only by the projection builder and research CI. No mounted route loads them. They are excluded, which keeps about 33 MB of the 45 MB `docs/knowledge` tree out of the image.
+All other research packets (`knowledge-first-batch-*`, `knowledge-wave-*`, citation and reproducibility packets, and so on) and root `scripts/` remain excluded. V3 additions admit exact JSON files only, not their research builder modules. The image contains no ignored review bundle, test fixture or older general/contextual family ledger/report.
 
 **Calendar V4 and classical Đại hạn (PR #164).**
 - **Override table, included.** The default calendar convention reads its override table `backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json`, which ships with `backend/src`. The chart routes need it, and the table's sha is checked at load.
@@ -69,7 +72,7 @@ docker build -f deploy/frontend.Dockerfile --build-arg VITE_API_BASE_URL=http://
 
 Image properties: base images pinned by **tag, not digest** (`node:22.23.2-alpine`, `nginx:1.28.0-alpine`; overridable through the `NODE_IMAGE` / `NGINX_IMAGE` build args). A tag can be re-pushed upstream, so builds are not bit-reproducible until a `@sha256:` digest pin is added. Further properties: `NODE_ENV=production`, `npm ci --omit=dev --ignore-scripts`, root-owned code that the runtime user cannot write, runtime user `node` (backend) and `nginx` (frontend), `HEALTHCHECK` in both, and no secrets or env files in the context.
 
-The backend image copies all of `backend/src`, so it also contains the tooling under `backend/src/scripts/` (for example the `db:seed` migration and combination seeding). No route or startup path runs them. Under the read-only root and tmpfs-only database they could not persist anything, so they are harmless but present. `backend/scripts/` and `backend/test/` are excluded.
+The backend image copies all of `backend/src`, so it also contains the tooling under `backend/src/scripts/` (for example the `db:seed` migration and combination seeding). No route or startup path runs them. Under the read-only root and tmpfs-only database they could not persist anything, so they are harmless but present. Only the two shared V3 derivation modules above are admitted from `backend/scripts/`; every other backend tool and `backend/test/` remains excluded.
 
 ### Frontend build-arg contract
 
@@ -209,3 +212,20 @@ These are listed for Codex (backend/security) and the Lead. None is implemented 
 3. **Trusted ingress identity (Codex security).** If production must not share one backend budget across all clients, define how the backend may trust a client identity from a specific ingress (allowlisted peer plus a runtime-injected secret) for non-numerology routes. Today it is deliberately socket-only.
 4. **CORS (Codex security).** The backend uses `cors()` with any origin. Behind a same-origin proxy no cross-origin access is needed. Restricting it is an `app.js` change and is not made here.
 5. **Readiness (Codex/Lead).** The existing `/api/health` is enough while the service is stateless. If a dependency is ever added, define `/api/ready` separately so probes do not change the health response shape.
+
+### V3 governed presentation inputs
+
+The V3 public gateway verifies a deploy snapshot using the same canonical policy/3
+evaluator as its release builder. The backend image explicitly includes the pilot,
+P2/P1 JSON definitions, source descriptor/text, the shared reviewer registries,
+V3-family ledger/report/revision JSON and exactly two shared builder modules. These server-only inputs are not frontend assets; executable
+research builders and ignored review bundles are excluded. Missing or mismatched
+inputs withhold the unit. After a separately authorized review/decision and artifact
+build, deploy the consistent input/artifact set and restart the backend. See
+[the V3 gateway contract](INTERPRETATION_F_PUBLIC_GATEWAY.md).
+
+For a local build behind a TLS-inspecting proxy, pass its CA with BuildKit's
+`--secret id=proxy_ca,src=<CA file>` option. The optional secret is mounted only
+during dependency installation and `NODE_EXTRA_CA_CERTS` is set only for that
+step. Normal CI needs no secret; npm TLS verification remains enabled. The CA
+is never copied into either image stage.

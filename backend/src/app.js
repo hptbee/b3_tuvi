@@ -7,6 +7,7 @@ import interpretationRoutes from './routes/interpretationRoutes.js';
 import numerologyRoutes, { numerologyNoStore, numerologyErrorHandler } from './routes/numerologyRoutes.js';
 import { createStarRoutes, createSupportingStarRoutes } from './routes/starRoutes.js';
 import { createContextualRoutes } from './routes/contextualRoutes.js';
+import { createV3ReleaseRoutes } from './routes/v3ReleaseRoutes.js';
 import { requestLogLine } from './http/requestLog.js';
 import { createNumerologyRateLimit } from './http/numerologyRateLimit.js';
 import { publicRateConfig } from './http/publicRateConfig.js';
@@ -15,7 +16,7 @@ import { securityHeaders, notFoundHandler } from './http/hardening.js';
 
 // starRelease / supportingStarRelease / contextualRelease: test seams for isolated release runtimes (server.js never
 // passes them; the defaults serve the committed artifacts).
-export function createApp({ publicRateLimit = {}, starRelease, supportingStarRelease, contextualRelease } = {}) {
+export function createApp({ publicRateLimit = {}, starRelease, supportingStarRelease, contextualRelease, v3Release } = {}) {
     const app = express();
     app.disable('x-powered-by');
     // First: every response (rate-limit 429, parser errors, 404s) carries the same headers.
@@ -55,6 +56,7 @@ export function createApp({ publicRateLimit = {}, starRelease, supportingStarRel
     app.use('/api/supporting-stars', createSupportingStarRoutes(supportingStarRelease));
     // Contextual publication V1: released contextual candidates that MATCH a server-cast chart (release policy V2).
     app.use('/api/contextual-interpretations', createContextualRoutes(contextualRelease));
+    app.use('/api/released-interpretations/v3', createV3ReleaseRoutes(v3Release));
     app.use('/api/interpretations', interpretationRoutes);
     app.use('/api/numerology', numerologyRoutes);
     app.get('/api/health', (req, res) => res.json({
