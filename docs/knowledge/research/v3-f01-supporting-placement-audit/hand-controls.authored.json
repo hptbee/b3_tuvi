@@ -1,0 +1,205 @@
+{
+  "evidenceClass": "HAND_DERIVED",
+  "indexing": "TY_ZERO_BASED",
+  "controls": [
+    {
+      "fixtureId": "REF001",
+      "anchor": {
+        "menh": 9,
+        "than": 9,
+        "cuc": 3
+      },
+      "tue": [
+        9,
+        10,
+        11,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "bac": [
+        0,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "other": {
+        "thien_khoc": 9,
+        "thien_hu": 3,
+        "long_tri": 1,
+        "phuong_cac": 1,
+        "thai_phu": 0,
+        "phong_cao": 8,
+        "thien_tai": 6,
+        "thien_tho": 6,
+        "dao_hoa": 6,
+        "hong_loan": 6,
+        "thien_hy": 0,
+        "hoa_cai": 1,
+        "thien_khong": 10
+      },
+      "stageBranches": [
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "trace": "Quý9 Dậu9 male: LocTồnTý0; Yinmale reverse. Mộc3 TràngSinhHợi11 reverse."
+    },
+    {
+      "fixtureId": "K-SI",
+      "anchor": {
+        "menh": 8,
+        "than": 8,
+        "cuc": 6
+      },
+      "tue": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "bac": [
+        9,
+        10,
+        11,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "other": {
+        "thien_khoc": 1,
+        "thien_hu": 11,
+        "long_tri": 9,
+        "phuong_cac": 5,
+        "thai_phu": 6,
+        "phong_cao": 2,
+        "thien_tai": 1,
+        "thien_tho": 1,
+        "dao_hoa": 6,
+        "hong_loan": 10,
+        "thien_hy": 4,
+        "hoa_cai": 1,
+        "thien_khong": 6
+      },
+      "stageBranches": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        0,
+        1
+      ],
+      "trace": "Tân7 Tị5 female: LocTồnDậu9; Yinfemaleforward; lunar7Týhour0 gives MệnhThânThân8; Cục table Thân/Tân Hỏa6. Quan府8 distinct Quan符9."
+    },
+    {
+      "fixtureId": "K-BING",
+      "anchor": {
+        "menh": 0,
+        "than": 6,
+        "cuc": 5
+      },
+      "tue": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "bac": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        0,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "other": {
+        "thien_khoc": 6,
+        "thien_hu": 6,
+        "long_tri": 4,
+        "phuong_cac": 10,
+        "thai_phu": 9,
+        "phong_cao": 5,
+        "thien_tai": 0,
+        "thien_tho": 6,
+        "dao_hoa": 9,
+        "hong_loan": 3,
+        "thien_hy": 9,
+        "hoa_cai": 4,
+        "thien_khong": 1
+      },
+      "stageBranches": [
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0,
+        11,
+        10,
+        9
+      ],
+      "trace": "Bính2 Tý0 female: LocTồnTị5; Yangfemalereverse; lunar2 Mãohour3 gives MệnhTý0 ThânNgọ6; Cục Thổ5. Cohost=0 vs body6 separate."
+    }
+  ],
+  "scope": "Literal counts from bounded source rules, not copied ENGINE_CAST values; full-source positives only for named profile, never interpretation positives"
+}

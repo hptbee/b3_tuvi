@@ -1,0 +1,632 @@
+{
+  "stage": "P3_STRUCTURAL_NAME_RECONCILIATION_AFTER_INITIAL_K1_BEFORE_FINAL_COVERAGE",
+  "initialInventoryUnchanged": true,
+  "limitation": "Exact catalog-name operands in frozen structural formulas only; no prose parsing, no definition approval, no claim that all63 are executable or source-ready. P4/P5 transitive source evidence stays separate.",
+  "rows": [
+    {
+      "starId": "dai_hao",
+      "catalogName": "Đại Hao",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "A",
+      "p3StructuralRefs": [],
+      "finalPriority": "A",
+      "finalSelected": true
+    },
+    {
+      "starId": "tieu_hao",
+      "catalogName": "Tiểu Hao",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "A",
+      "p3StructuralRefs": [],
+      "finalPriority": "A",
+      "finalSelected": true
+    },
+    {
+      "starId": "bac_si",
+      "catalogName": "Bác Sĩ",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "bach_ho",
+      "catalogName": "Bạch Hổ",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "benh_phu",
+      "catalogName": "Bệnh Phù",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "dieu_khach",
+      "catalogName": "Điếu Khách",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "hi_than",
+      "catalogName": "Hỉ Thần",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "long_duc",
+      "catalogName": "Long Đức",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "luc_si",
+      "catalogName": "Lực Sĩ",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "phi_liem",
+      "catalogName": "Phi Liêm",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "phuc_binh",
+      "catalogName": "Phục Binh",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "phuc_duc",
+      "catalogName": "Phúc Đức",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "quan_phu_1ee7",
+      "catalogName": "Quan Phủ",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "quan_phu_f9",
+      "catalogName": "Quan Phù",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "tang_mon",
+      "catalogName": "Tang Môn",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "tau_thu",
+      "catalogName": "Tấu Thư",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "thai_tue",
+      "catalogName": "Thái Tuế",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "thanh_long",
+      "catalogName": "Thanh Long",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "thieu_am",
+      "catalogName": "Thiếu Âm",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "thieu_duong",
+      "catalogName": "Thiếu Dương",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "truc_phu",
+      "catalogName": "Trực Phù",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "tu_phu",
+      "catalogName": "Tử Phù",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "tue_pha",
+      "catalogName": "Tuế Phá",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "tuong_quan",
+      "catalogName": "Tướng Quân",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "B",
+      "p3StructuralRefs": [],
+      "finalPriority": "B",
+      "finalSelected": true
+    },
+    {
+      "starId": "an_quang",
+      "catalogName": "Ân Quang",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "bat_toa",
+      "catalogName": "Bát Tọa",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "co_than",
+      "catalogName": "Cô Thần",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "dao_hoa",
+      "catalogName": "Đào Hoa",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": true
+    },
+    {
+      "starId": "dau_quan",
+      "catalogName": "Đẩu Quân",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "dia_giai",
+      "catalogName": "Địa Giải",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "dia_vong",
+      "catalogName": "Địa Võng",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "duong_phu",
+      "catalogName": "Đường Phù",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "giai_than",
+      "catalogName": "Giải Thần",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "hoa_cai",
+      "catalogName": "Hoa Cái",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [
+        {
+          "formationId": "combo_51",
+          "nodePath": "$.samePalace[0]",
+          "sourceField": "runtimeSnapshot.rule",
+          "evidenceClass": "FROZEN_STRUCTURAL_INVENTORY_NOT_APPLICABLE_INTERPRETATION"
+        }
+      ],
+      "finalPriority": "A",
+      "finalSelected": true
+    },
+    {
+      "starId": "hong_loan",
+      "catalogName": "Hồng Loan",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": true
+    },
+    {
+      "starId": "kiep_sat",
+      "catalogName": "Kiếp Sát",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "long_tri",
+      "catalogName": "Long Trì",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [
+        {
+          "formationId": "combo_59",
+          "nodePath": "$.anyOf[0].clauses[1].stars[6]",
+          "sourceField": "runtimeSnapshot.rule",
+          "evidenceClass": "FROZEN_STRUCTURAL_INVENTORY_NOT_APPLICABLE_INTERPRETATION"
+        },
+        {
+          "formationId": "combo_59",
+          "nodePath": "$.anyOf[1].clauses[1].stars[6]",
+          "sourceField": "runtimeSnapshot.rule",
+          "evidenceClass": "FROZEN_STRUCTURAL_INVENTORY_NOT_APPLICABLE_INTERPRETATION"
+        }
+      ],
+      "finalPriority": "A",
+      "finalSelected": true
+    },
+    {
+      "starId": "luu_ha",
+      "catalogName": "Lưu Hà",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "nguyet_duc",
+      "catalogName": "Nguyệt Đức",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "pha_toai",
+      "catalogName": "Phá Toái",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "phong_cao",
+      "catalogName": "Phong Cáo",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": true
+    },
+    {
+      "starId": "phuong_cac",
+      "catalogName": "Phượng Các",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [
+        {
+          "formationId": "combo_59",
+          "nodePath": "$.anyOf[0].clauses[1].stars[7]",
+          "sourceField": "runtimeSnapshot.rule",
+          "evidenceClass": "FROZEN_STRUCTURAL_INVENTORY_NOT_APPLICABLE_INTERPRETATION"
+        },
+        {
+          "formationId": "combo_59",
+          "nodePath": "$.anyOf[1].clauses[1].stars[7]",
+          "sourceField": "runtimeSnapshot.rule",
+          "evidenceClass": "FROZEN_STRUCTURAL_INVENTORY_NOT_APPLICABLE_INTERPRETATION"
+        }
+      ],
+      "finalPriority": "A",
+      "finalSelected": true
+    },
+    {
+      "starId": "qua_tu",
+      "catalogName": "Quả Tú",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "quoc_an",
+      "catalogName": "Quốc Ấn",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "tam_thai",
+      "catalogName": "Tam Thai",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "thai_phu",
+      "catalogName": "Thai Phụ",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": true
+    },
+    {
+      "starId": "thien_dieu",
+      "catalogName": "Thiên Diêu",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "thien_duc",
+      "catalogName": "Thiên Đức",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "thien_giai",
+      "catalogName": "Thiên Giải",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "thien_hinh",
+      "catalogName": "Thiên Hình",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "thien_hu",
+      "catalogName": "Thiên Hư",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": true
+    },
+    {
+      "starId": "thien_hy",
+      "catalogName": "Thiên Hỷ",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": true
+    },
+    {
+      "starId": "thien_khoc",
+      "catalogName": "Thiên Khốc",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": true
+    },
+    {
+      "starId": "thien_khong",
+      "catalogName": "Thiên Không",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [
+        {
+          "formationId": "combo_63",
+          "nodePath": "$.clauses[0].stars[0]",
+          "sourceField": "runtimeSnapshot.rule",
+          "evidenceClass": "FROZEN_STRUCTURAL_INVENTORY_NOT_APPLICABLE_INTERPRETATION"
+        }
+      ],
+      "finalPriority": "A",
+      "finalSelected": true
+    },
+    {
+      "starId": "thien_la",
+      "catalogName": "Thiên La",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "thien_phuc",
+      "catalogName": "Thiên Phúc",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "thien_quan",
+      "catalogName": "Thiên Quan",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "thien_quy",
+      "catalogName": "Thiên Quý",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "thien_su",
+      "catalogName": "Thiên Sứ",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "thien_tai",
+      "catalogName": "Thiên Tài",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": true
+    },
+    {
+      "starId": "thien_tho",
+      "catalogName": "Thiên Thọ",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": true
+    },
+    {
+      "starId": "thien_thuong",
+      "catalogName": "Thiên Thương",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "thien_tru",
+      "catalogName": "Thiên Trù",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "thien_y",
+      "catalogName": "Thiên Y",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    },
+    {
+      "starId": "van_tinh",
+      "catalogName": "Văn Tinh",
+      "nameEvidence": "ENGINE_CATALOG_IDENTITY_ONLY_NOT_PLACEMENT_EXPECTATION",
+      "initialPriority": "C",
+      "p3StructuralRefs": [],
+      "finalPriority": "C",
+      "finalSelected": false
+    }
+  ]
+}

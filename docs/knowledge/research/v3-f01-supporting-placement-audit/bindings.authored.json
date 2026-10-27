@@ -1,0 +1,426 @@
+[
+  {
+    "family": "THAI_TUE",
+    "profile": "T1_TANBIEN",
+    "primarySource": "K-T1-TUE",
+    "conditionSources": [],
+    "nodes": [
+      {
+        "path": "$.start",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-TUE"
+        ]
+      },
+      {
+        "path": "$.order",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-TUE"
+        ]
+      },
+      {
+        "path": "$.direction",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-TUE"
+        ]
+      }
+    ],
+    "unresolvedNodes": [],
+    "interpretationAuthority": "NONE",
+    "profileAdoption": "NOT_APPROVED",
+    "independence": "MODERN_WORKING_SOURCE_PROJECTION_NOT_HISTORICAL_CORROBORATION"
+  },
+  {
+    "family": "BAC_SI",
+    "profile": "T1_TANBIEN",
+    "primarySource": "K-T1-BAC",
+    "conditionSources": [
+      "K-T1-BAC-ANCHOR"
+    ],
+    "nodes": [
+      {
+        "path": "$.start",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-BAC"
+        ]
+      },
+      {
+        "path": "$.order",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-BAC"
+        ]
+      },
+      {
+        "path": "$.direction",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-BAC"
+        ]
+      },
+      {
+        "path": "$.derivedAnchor",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-BAC-ANCHOR"
+        ]
+      }
+    ],
+    "unresolvedNodes": [
+      {
+        "path": "$.sourceOperand",
+        "origin": "RESEARCH_UNRESOLVED",
+        "evidence": [
+          "K-T1-BAC"
+        ],
+        "targets": [
+          "quan_phu_1ee7"
+        ],
+        "reason": "Final roster name Quan Phù versus Quan Phủ/官府 identity; branch alone cannot authenticate alias"
+      }
+    ],
+    "interpretationAuthority": "NONE",
+    "profileAdoption": "NOT_APPROVED",
+    "independence": "MODERN_WORKING_SOURCE_PROJECTION_NOT_HISTORICAL_CORROBORATION"
+  },
+  {
+    "family": "BAC_SI",
+    "profile": "MODERN_IZTRO_REPORT",
+    "primarySource": "K-M-BAC",
+    "conditionSources": [
+      "K-T1-BAC"
+    ],
+    "nodes": [
+      {
+        "path": "$.start",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-M-BAC"
+        ]
+      },
+      {
+        "path": "$.order",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-M-BAC"
+        ]
+      },
+      {
+        "path": "$.direction",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-M-BAC"
+        ]
+      },
+      {
+        "path": "$.derivedAnchor",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-BAC"
+        ]
+      }
+    ],
+    "unresolvedNodes": [],
+    "interpretationAuthority": "NONE",
+    "profileAdoption": "NOT_APPROVED",
+    "independence": "MODERN_WORKING_SOURCE_PROJECTION_NOT_HISTORICAL_CORROBORATION"
+  },
+  {
+    "family": "KHOC_HU",
+    "profile": "T1_TANBIEN",
+    "primarySource": "K-T1-KHOC",
+    "conditionSources": [],
+    "nodes": [
+      {
+        "path": "$.start",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-KHOC"
+        ]
+      }
+    ],
+    "unresolvedNodes": [],
+    "interpretationAuthority": "NONE",
+    "profileAdoption": "NOT_APPROVED",
+    "independence": "MODERN_WORKING_SOURCE_PROJECTION_NOT_HISTORICAL_CORROBORATION"
+  },
+  {
+    "family": "LONG_PHUONG",
+    "profile": "T1_TANBIEN",
+    "primarySource": "K-T1-LONG",
+    "conditionSources": [],
+    "nodes": [
+      {
+        "path": "$.start",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-LONG"
+        ]
+      }
+    ],
+    "unresolvedNodes": [],
+    "interpretationAuthority": "NONE",
+    "profileAdoption": "NOT_APPROVED",
+    "independence": "MODERN_WORKING_SOURCE_PROJECTION_NOT_HISTORICAL_CORROBORATION"
+  },
+  {
+    "family": "THAI_CAO",
+    "profile": "T1_TANBIEN",
+    "primarySource": "K-T1-THAI-TAI",
+    "conditionSources": [],
+    "nodes": [
+      {
+        "path": "$.start",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-THAI-TAI"
+        ]
+      }
+    ],
+    "unresolvedNodes": [],
+    "interpretationAuthority": "NONE",
+    "profileAdoption": "NOT_APPROVED",
+    "independence": "MODERN_WORKING_SOURCE_PROJECTION_NOT_HISTORICAL_CORROBORATION"
+  },
+  {
+    "family": "TAI_THO",
+    "profile": "T1_TANBIEN",
+    "primarySource": "K-T1-THAI-TAI",
+    "conditionSources": [
+      "K-T1-MENH",
+      "K-T1-CUC"
+    ],
+    "nodes": [
+      {
+        "path": "$.start",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-THAI-TAI"
+        ]
+      },
+      {
+        "path": "$.derivedAnchor",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-MENH",
+          "K-T1-CUC"
+        ]
+      }
+    ],
+    "unresolvedNodes": [],
+    "interpretationAuthority": "NONE",
+    "profileAdoption": "NOT_APPROVED",
+    "independence": "MODERN_WORKING_SOURCE_PROJECTION_NOT_HISTORICAL_CORROBORATION"
+  },
+  {
+    "family": "DAO_HOA",
+    "profile": "T1_TANBIEN",
+    "primarySource": "K-T1-DAO",
+    "conditionSources": [],
+    "nodes": [
+      {
+        "path": "$.start",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-DAO"
+        ]
+      }
+    ],
+    "unresolvedNodes": [],
+    "interpretationAuthority": "NONE",
+    "profileAdoption": "NOT_APPROVED",
+    "independence": "MODERN_WORKING_SOURCE_PROJECTION_NOT_HISTORICAL_CORROBORATION"
+  },
+  {
+    "family": "HONG_HY",
+    "profile": "T1_TANBIEN",
+    "primarySource": "K-T1-HONG",
+    "conditionSources": [],
+    "nodes": [
+      {
+        "path": "$.start",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-HONG"
+        ]
+      }
+    ],
+    "unresolvedNodes": [
+      {
+        "path": "$.sourceOperand",
+        "origin": "RESEARCH_UNRESOLVED",
+        "evidence": [
+          "K-T1-HONG"
+        ],
+        "targets": [
+          "hong_loan",
+          "thien_hy"
+        ],
+        "reason": "Start says Mão counted as birth year, not unambiguously Tý; do not silently repair"
+      }
+    ],
+    "interpretationAuthority": "NONE",
+    "profileAdoption": "NOT_APPROVED",
+    "independence": "MODERN_WORKING_SOURCE_PROJECTION_NOT_HISTORICAL_CORROBORATION"
+  },
+  {
+    "family": "HONG_HY",
+    "profile": "MODERN_IZTRO_REPORT",
+    "primarySource": "K-M-HONG",
+    "conditionSources": [],
+    "nodes": [
+      {
+        "path": "$.start",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-M-HONG"
+        ]
+      }
+    ],
+    "unresolvedNodes": [],
+    "interpretationAuthority": "NONE",
+    "profileAdoption": "NOT_APPROVED",
+    "independence": "MODERN_WORKING_SOURCE_PROJECTION_NOT_HISTORICAL_CORROBORATION"
+  },
+  {
+    "family": "TRANG_SINH",
+    "profile": "T1_TANBIEN",
+    "primarySource": "K-T1-STAGES",
+    "conditionSources": [
+      "K-T1-MENH",
+      "K-T1-CUC"
+    ],
+    "nodes": [
+      {
+        "path": "$.start",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-STAGES"
+        ]
+      },
+      {
+        "path": "$.order",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-STAGES"
+        ]
+      },
+      {
+        "path": "$.direction",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-STAGES"
+        ]
+      },
+      {
+        "path": "$.derivedAnchor",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-MENH",
+          "K-T1-CUC"
+        ]
+      }
+    ],
+    "unresolvedNodes": [
+      {
+        "path": "$.sourceOperand",
+        "origin": "RESEARCH_UNRESOLVED",
+        "evidence": [
+          "K-T1-STAGES"
+        ],
+        "targets": [
+          "ALL_STAGES"
+        ],
+        "reason": "Eleven printed stages omit Suy; start/direction are readable, twelve-stage completion is not stated"
+      }
+    ],
+    "interpretationAuthority": "NONE",
+    "profileAdoption": "NOT_APPROVED",
+    "independence": "MODERN_WORKING_SOURCE_PROJECTION_NOT_HISTORICAL_CORROBORATION"
+  },
+  {
+    "family": "TRANG_SINH",
+    "profile": "MODERN_IZTRO_REPORT",
+    "primarySource": "K-M-STAGES",
+    "conditionSources": [
+      "K-T1-MENH",
+      "K-T1-CUC"
+    ],
+    "nodes": [
+      {
+        "path": "$.start",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-M-STAGES"
+        ]
+      },
+      {
+        "path": "$.order",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-M-STAGES"
+        ]
+      },
+      {
+        "path": "$.direction",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-M-STAGES"
+        ]
+      },
+      {
+        "path": "$.derivedAnchor",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-MENH",
+          "K-T1-CUC"
+        ]
+      }
+    ],
+    "unresolvedNodes": [],
+    "interpretationAuthority": "NONE",
+    "profileAdoption": "NOT_APPROVED",
+    "independence": "MODERN_WORKING_SOURCE_PROJECTION_NOT_HISTORICAL_CORROBORATION"
+  },
+  {
+    "family": "HOA_CAI",
+    "profile": "T1_TANBIEN",
+    "primarySource": "K-T1-HOA-CAI",
+    "conditionSources": [],
+    "nodes": [
+      {
+        "path": "$.start",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-HOA-CAI"
+        ]
+      }
+    ],
+    "unresolvedNodes": [],
+    "interpretationAuthority": "NONE",
+    "profileAdoption": "NOT_APPROVED",
+    "independence": "MODERN_WORKING_SOURCE_PROJECTION_NOT_HISTORICAL_CORROBORATION"
+  },
+  {
+    "family": "THIEN_KHONG",
+    "profile": "T1_TANBIEN",
+    "primarySource": "K-T1-THIEN-KHONG",
+    "conditionSources": [],
+    "nodes": [
+      {
+        "path": "$.start",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "K-T1-THIEN-KHONG"
+        ]
+      }
+    ],
+    "unresolvedNodes": [],
+    "interpretationAuthority": "NONE",
+    "profileAdoption": "NOT_APPROVED",
+    "independence": "MODERN_WORKING_SOURCE_PROJECTION_NOT_HISTORICAL_CORROBORATION"
+  }
+]

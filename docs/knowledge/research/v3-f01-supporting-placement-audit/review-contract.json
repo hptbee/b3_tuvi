@@ -1,0 +1,21 @@
+{
+  "purpose": "Fixed independent review targets; build never refreshes hashes or source pins",
+  "files": {
+    "rules.authored.json": "896bf34956527ed0c7e916ca1ba19598bae9837882b80c97ef4678ecc9418f03",
+    "fixtures.authored.json": "50fe3036fcb070ed06a79788924024d7f3959886f43bf87ca002b61b47bb27b3",
+    "sources.authored.json": "8ae8d641b5d78e851e8cf61fde1b48b6b28d8a2a3794a3b2630a4d50b05e5753",
+    "hand-controls.authored.json": "1686390d210b0d20ec882718b2fbc5ad7cf36acd30cf8d0a77dfdf37f4048690",
+    "governance.authored.json": "bf671e17c7b20f3c1c61ca6b13ba5dd787d924a5c8eb3fe53fee56431ba695bc",
+    "risk-inventory.authored.json": "d72912003dd0093e3cba24612de97dc3a92e245b91f2cdb060bf823a5f218717",
+    "scope.authored.json": "db195b05e7f8ab637da3e43ac3e76a0aa593cffbc623c5ef8ad89730f96eae8f",
+    "impact-addendum.authored.json": "cc1b6887b110f67bd0c9b85d5cdfb65a48bc8f296609b8f643b60688f9bf93a0",
+    "bindings.authored.json": "44409f7dfdc318e3f73899f55507c065dcb8177736033d54ada2929217bb774e",
+    "provenance.authored.json": "b38d3da1e41c841f44dd971e37997ca5f82713f0a52d84fd4c15901159d54f98",
+    "evidence/acquisition.json": "85fbc21f3db678edcd3041d47a7ebbb10328b27829dffc41e6abf0b5065cf869",
+    "evidence/engine-observed.json": "6e86927098bd42357baadf74eb375ddf3286e62ecbe5d910100806755959bb3d",
+    "evidence/external-observed.json": "a5b53f7471b9fc253da229fac7c8721d1430691e8e7a37b1e33488fdf853fb31",
+    "evidence/external-package-lock.json": "819bfafd8ed9a5caf98dcc755b8df9bdd2a49dff3e5a9961230f613eb0f880dd",
+    "derive.mjs": "cb73908c671d5c5e2ebb92aa311c56d118e22f8fb7942e38979f5c15747b6d74",
+    "context.mjs": "278733fab2e913f3b7761b76552b0d908bbced64ba81cad95ed8495e1841f557"
+  }
+}

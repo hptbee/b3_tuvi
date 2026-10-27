@@ -1,0 +1,405 @@
+{
+  "profiles": [
+    "T1_TANBIEN",
+    "MODERN_IZTRO_REPORT"
+  ],
+  "indexing": "TY_ZERO_BASED_INCLUSIVE_ANCHOR_ZERO_STEPS",
+  "locTonByStem": [
+    2,
+    3,
+    5,
+    6,
+    5,
+    6,
+    8,
+    9,
+    11,
+    0
+  ],
+  "cucRows": [
+    {
+      "branches": [
+        0,
+        1
+      ],
+      "values": [
+        2,
+        6,
+        5,
+        3,
+        4
+      ]
+    },
+    {
+      "branches": [
+        2,
+        3,
+        10,
+        11
+      ],
+      "values": [
+        6,
+        5,
+        3,
+        4,
+        2
+      ]
+    },
+    {
+      "branches": [
+        4,
+        5
+      ],
+      "values": [
+        3,
+        4,
+        2,
+        6,
+        5
+      ]
+    },
+    {
+      "branches": [
+        6,
+        7
+      ],
+      "values": [
+        5,
+        3,
+        4,
+        2,
+        6
+      ]
+    },
+    {
+      "branches": [
+        8,
+        9
+      ],
+      "values": [
+        4,
+        2,
+        6,
+        5,
+        3
+      ]
+    }
+  ],
+  "stages": [
+    "Tràng Sinh",
+    "Mộc Dục",
+    "Quan Đới",
+    "Lâm Quan",
+    "Đế Vượng",
+    "Suy",
+    "Bệnh",
+    "Tử",
+    "Mộ",
+    "Tuyệt",
+    "Thai",
+    "Dưỡng"
+  ],
+  "stageStartByCuc": {
+    "2": 8,
+    "3": 11,
+    "4": 5,
+    "5": 8,
+    "6": 2
+  },
+  "tue": [
+    "thai_tue",
+    "thieu_duong",
+    "tang_mon",
+    "thieu_am",
+    "quan_phu_f9",
+    "tu_phu",
+    "tue_pha",
+    "long_duc",
+    "bach_ho",
+    "phuc_duc",
+    "dieu_khach",
+    "truc_phu"
+  ],
+  "bac": [
+    "bac_si",
+    "luc_si",
+    "thanh_long",
+    "tieu_hao",
+    "tuong_quan",
+    "tau_thu",
+    "phi_liem",
+    "hi_than",
+    "benh_phu",
+    "dai_hao",
+    "phuc_binh",
+    "quan_phu_1ee7"
+  ],
+  "daoByYearBranch": [
+    9,
+    6,
+    3,
+    0,
+    9,
+    6,
+    3,
+    0,
+    9,
+    6,
+    3,
+    0
+  ],
+  "families": [
+    {
+      "id": "THAI_TUE",
+      "stars": [
+        "thai_tue",
+        "thieu_duong",
+        "tang_mon",
+        "thieu_am",
+        "quan_phu_f9",
+        "tu_phu",
+        "tue_pha",
+        "long_duc",
+        "bach_ho",
+        "phuc_duc",
+        "dieu_khach",
+        "truc_phu"
+      ],
+      "profiles": [
+        "T1_TANBIEN"
+      ],
+      "evidence": [
+        "K-T1-TUE"
+      ],
+      "operands": [
+        "yearBranch"
+      ]
+    },
+    {
+      "id": "BAC_SI",
+      "stars": [
+        "bac_si",
+        "luc_si",
+        "thanh_long",
+        "tieu_hao",
+        "tuong_quan",
+        "tau_thu",
+        "phi_liem",
+        "hi_than",
+        "benh_phu",
+        "dai_hao",
+        "phuc_binh",
+        "quan_phu_1ee7"
+      ],
+      "profiles": [
+        "T1_TANBIEN",
+        "MODERN_IZTRO_REPORT"
+      ],
+      "evidence": [
+        "K-T1-BAC",
+        "K-T1-BAC-ANCHOR",
+        "K-M-BAC"
+      ],
+      "operands": [
+        "yearStem",
+        "yearBranch",
+        "sex"
+      ]
+    },
+    {
+      "id": "KHOC_HU",
+      "stars": [
+        "thien_khoc",
+        "thien_hu"
+      ],
+      "profiles": [
+        "T1_TANBIEN"
+      ],
+      "evidence": [
+        "K-T1-KHOC"
+      ],
+      "operands": [
+        "yearBranch"
+      ]
+    },
+    {
+      "id": "LONG_PHUONG",
+      "stars": [
+        "long_tri",
+        "phuong_cac"
+      ],
+      "profiles": [
+        "T1_TANBIEN"
+      ],
+      "evidence": [
+        "K-T1-LONG"
+      ],
+      "operands": [
+        "yearBranch"
+      ]
+    },
+    {
+      "id": "THAI_CAO",
+      "stars": [
+        "thai_phu",
+        "phong_cao"
+      ],
+      "profiles": [
+        "T1_TANBIEN"
+      ],
+      "evidence": [
+        "K-T1-THAI-TAI"
+      ],
+      "operands": [
+        "hourIndex"
+      ]
+    },
+    {
+      "id": "TAI_THO",
+      "stars": [
+        "thien_tai",
+        "thien_tho"
+      ],
+      "profiles": [
+        "T1_TANBIEN"
+      ],
+      "evidence": [
+        "K-T1-THAI-TAI",
+        "K-T1-MENH",
+        "K-T1-CUC"
+      ],
+      "operands": [
+        "yearBranch",
+        "lunarMonth",
+        "hourIndex"
+      ]
+    },
+    {
+      "id": "DAO_HOA",
+      "stars": [
+        "dao_hoa"
+      ],
+      "profiles": [
+        "T1_TANBIEN"
+      ],
+      "evidence": [
+        "K-T1-DAO"
+      ],
+      "operands": [
+        "yearBranch"
+      ]
+    },
+    {
+      "id": "HONG_HY",
+      "stars": [
+        "hong_loan",
+        "thien_hy"
+      ],
+      "profiles": [
+        "T1_TANBIEN",
+        "MODERN_IZTRO_REPORT"
+      ],
+      "evidence": [
+        "K-T1-HONG",
+        "K-M-HONG"
+      ],
+      "operands": [
+        "yearBranch"
+      ]
+    },
+    {
+      "id": "TRANG_SINH",
+      "stars": [],
+      "profiles": [
+        "T1_TANBIEN",
+        "MODERN_IZTRO_REPORT"
+      ],
+      "evidence": [
+        "K-T1-STAGES",
+        "K-M-STAGES",
+        "K-T1-CUC"
+      ],
+      "operands": [
+        "yearStem",
+        "yearBranch",
+        "sex",
+        "lunarMonth",
+        "hourIndex"
+      ]
+    },
+    {
+      "id": "HOA_CAI",
+      "stars": [
+        "hoa_cai"
+      ],
+      "profiles": [
+        "T1_TANBIEN"
+      ],
+      "evidence": [
+        "K-T1-HOA-CAI"
+      ],
+      "operands": [
+        "yearBranch"
+      ]
+    },
+    {
+      "id": "THIEN_KHONG",
+      "stars": [
+        "thien_khong"
+      ],
+      "profiles": [
+        "T1_TANBIEN"
+      ],
+      "evidence": [
+        "K-T1-THIEN-KHONG"
+      ],
+      "operands": [
+        "yearBranch"
+      ]
+    }
+  ],
+  "ambiguities": [
+    {
+      "profile": "T1_TANBIEN",
+      "family": "BAC_SI",
+      "targets": [
+        "quan_phu_1ee7"
+      ],
+      "reason": "Final roster name Quan Phù versus Quan Phủ/官府 identity; branch alone cannot authenticate alias"
+    },
+    {
+      "profile": "T1_TANBIEN",
+      "family": "HONG_HY",
+      "targets": [
+        "hong_loan",
+        "thien_hy"
+      ],
+      "reason": "Start says Mão counted as birth year, not unambiguously Tý; do not silently repair"
+    },
+    {
+      "profile": "T1_TANBIEN",
+      "family": "TRANG_SINH",
+      "targets": [
+        "ALL_STAGES"
+      ],
+      "reason": "Eleven printed stages omit Suy; start/direction are readable, twelve-stage completion is not stated"
+    }
+  ],
+  "ownerDecisions": "UNCHANGED_OPEN",
+  "publication": "WITHHELD",
+  "executionAuthorization": "NONE",
+  "hoaCaiByYearBranch": [
+    4,
+    1,
+    10,
+    7,
+    4,
+    1,
+    10,
+    7,
+    4,
+    1,
+    10,
+    7
+  ]
+}

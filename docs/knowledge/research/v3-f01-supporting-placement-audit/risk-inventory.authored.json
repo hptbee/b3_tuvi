@@ -1,0 +1,812 @@
+{
+  "baseline": "2a42d0f36501b2b702e8d5f2ff2b8d26b36ef717",
+  "phase": "K1_BEFORE_NEW_REFERENCE_CALCULATIONS_OR_ENGINE_OBSERVATIONS",
+  "oldAccounting": {
+    "total": 97,
+    "reused": 25,
+    "priorAudited": 7,
+    "unaudited": 65
+  },
+  "selectedStars": [
+    "thai_tue",
+    "thieu_duong",
+    "tang_mon",
+    "thieu_am",
+    "quan_phu_f9",
+    "tu_phu",
+    "tue_pha",
+    "long_duc",
+    "bach_ho",
+    "phuc_duc",
+    "dieu_khach",
+    "truc_phu",
+    "bac_si",
+    "luc_si",
+    "thanh_long",
+    "tieu_hao",
+    "tuong_quan",
+    "tau_thu",
+    "phi_liem",
+    "hi_than",
+    "benh_phu",
+    "dai_hao",
+    "phuc_binh",
+    "quan_phu_1ee7",
+    "thien_khoc",
+    "thien_hu",
+    "long_tri",
+    "phuong_cac",
+    "thai_phu",
+    "phong_cao",
+    "thien_tai",
+    "thien_tho",
+    "dao_hoa",
+    "hong_loan",
+    "thien_hy"
+  ],
+  "rows": [
+    {
+      "starId": "dai_hao",
+      "priority": "A",
+      "p2NodeRefs": [
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-01",
+          "side": "exclusion",
+          "nodePath": "$.items[2].items[1].items[0]",
+          "operandKey": "starId",
+          "op": "star_present"
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-04",
+          "side": "exclusion",
+          "nodePath": "$.items[2].items[1].items[0]",
+          "operandKey": "starId",
+          "op": "star_present"
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-05",
+          "side": "exclusion",
+          "nodePath": "$.items[1].items[1].item.items[2]",
+          "operandKey": "starId",
+          "op": "star_present"
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-06",
+          "side": "exclusion",
+          "nodePath": "$.items[0].items[1].item.items[4]",
+          "operandKey": "starId",
+          "op": "star_present"
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-09",
+          "side": "exclusion",
+          "nodePath": "$.items[0].items[1].items[0]",
+          "operandKey": "starId",
+          "op": "star_present"
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-10",
+          "side": "exclusion",
+          "nodePath": "$.items[1].items[1].items[0]",
+          "operandKey": "starId",
+          "op": "star_present"
+        }
+      ],
+      "selected": true,
+      "family": "BAC_SI",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 1
+    },
+    {
+      "starId": "tieu_hao",
+      "priority": "A",
+      "p2NodeRefs": [
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-01",
+          "side": "exclusion",
+          "nodePath": "$.items[2].items[1].items[1]",
+          "operandKey": "starId",
+          "op": "star_present"
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-04",
+          "side": "exclusion",
+          "nodePath": "$.items[2].items[1].items[1]",
+          "operandKey": "starId",
+          "op": "star_present"
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-05",
+          "side": "exclusion",
+          "nodePath": "$.items[1].items[1].item.items[3]",
+          "operandKey": "starId",
+          "op": "star_present"
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-06",
+          "side": "exclusion",
+          "nodePath": "$.items[0].items[1].item.items[5]",
+          "operandKey": "starId",
+          "op": "star_present"
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-09",
+          "side": "exclusion",
+          "nodePath": "$.items[0].items[1].items[1]",
+          "operandKey": "starId",
+          "op": "star_present"
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-10",
+          "side": "exclusion",
+          "nodePath": "$.items[1].items[1].items[1]",
+          "operandKey": "starId",
+          "op": "star_present"
+        }
+      ],
+      "selected": true,
+      "family": "BAC_SI",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 2
+    },
+    {
+      "starId": "bac_si",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "BAC_SI",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 3
+    },
+    {
+      "starId": "bach_ho",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "THAI_TUE",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 4
+    },
+    {
+      "starId": "benh_phu",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "BAC_SI",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 5
+    },
+    {
+      "starId": "dieu_khach",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "THAI_TUE",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 6
+    },
+    {
+      "starId": "hi_than",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "BAC_SI",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 7
+    },
+    {
+      "starId": "long_duc",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "THAI_TUE",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 8
+    },
+    {
+      "starId": "luc_si",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "BAC_SI",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 9
+    },
+    {
+      "starId": "phi_liem",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "BAC_SI",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 10
+    },
+    {
+      "starId": "phuc_binh",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "BAC_SI",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 11
+    },
+    {
+      "starId": "phuc_duc",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "THAI_TUE",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 12
+    },
+    {
+      "starId": "quan_phu_1ee7",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "BAC_SI",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 13
+    },
+    {
+      "starId": "quan_phu_f9",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "THAI_TUE",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 14
+    },
+    {
+      "starId": "tang_mon",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "THAI_TUE",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 15
+    },
+    {
+      "starId": "tau_thu",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "BAC_SI",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 16
+    },
+    {
+      "starId": "thai_tue",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "THAI_TUE",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 17
+    },
+    {
+      "starId": "thanh_long",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "BAC_SI",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 18
+    },
+    {
+      "starId": "thieu_am",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "THAI_TUE",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 19
+    },
+    {
+      "starId": "thieu_duong",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "THAI_TUE",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 20
+    },
+    {
+      "starId": "truc_phu",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "THAI_TUE",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 21
+    },
+    {
+      "starId": "tu_phu",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "THAI_TUE",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 22
+    },
+    {
+      "starId": "tue_pha",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "THAI_TUE",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 23
+    },
+    {
+      "starId": "tuong_quan",
+      "priority": "B",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "BAC_SI",
+      "evidenceRequired": "SOURCE_ROSTER_START_DIRECTION_INPUTS_AND_REAL_WITNESS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 24
+    },
+    {
+      "starId": "an_quang",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 25
+    },
+    {
+      "starId": "bat_toa",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 26
+    },
+    {
+      "starId": "co_than",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 27
+    },
+    {
+      "starId": "dao_hoa",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "DAO_HOA",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 28
+    },
+    {
+      "starId": "dau_quan",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 29
+    },
+    {
+      "starId": "dia_giai",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 30
+    },
+    {
+      "starId": "dia_vong",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 31
+    },
+    {
+      "starId": "duong_phu",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 32
+    },
+    {
+      "starId": "giai_than",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 33
+    },
+    {
+      "starId": "hoa_cai",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 34
+    },
+    {
+      "starId": "hong_loan",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "HONG_HY",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 35
+    },
+    {
+      "starId": "kiep_sat",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 36
+    },
+    {
+      "starId": "long_tri",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "LONG_PHUONG",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 37
+    },
+    {
+      "starId": "luu_ha",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 38
+    },
+    {
+      "starId": "nguyet_duc",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 39
+    },
+    {
+      "starId": "pha_toai",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 40
+    },
+    {
+      "starId": "phong_cao",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "THAI_CAO",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 41
+    },
+    {
+      "starId": "phuong_cac",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "LONG_PHUONG",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 42
+    },
+    {
+      "starId": "qua_tu",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 43
+    },
+    {
+      "starId": "quoc_an",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 44
+    },
+    {
+      "starId": "tam_thai",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 45
+    },
+    {
+      "starId": "thai_phu",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "THAI_CAO",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 46
+    },
+    {
+      "starId": "thien_dieu",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 47
+    },
+    {
+      "starId": "thien_duc",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 48
+    },
+    {
+      "starId": "thien_giai",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 49
+    },
+    {
+      "starId": "thien_hinh",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 50
+    },
+    {
+      "starId": "thien_hu",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "KHOC_HU",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 51
+    },
+    {
+      "starId": "thien_hy",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "HONG_HY",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 52
+    },
+    {
+      "starId": "thien_khoc",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "KHOC_HU",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 53
+    },
+    {
+      "starId": "thien_khong",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 54
+    },
+    {
+      "starId": "thien_la",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 55
+    },
+    {
+      "starId": "thien_phuc",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 56
+    },
+    {
+      "starId": "thien_quan",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 57
+    },
+    {
+      "starId": "thien_quy",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 58
+    },
+    {
+      "starId": "thien_su",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 59
+    },
+    {
+      "starId": "thien_tai",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "TAI_THO",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 60
+    },
+    {
+      "starId": "thien_tho",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": true,
+      "family": "TAI_THO",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 61
+    },
+    {
+      "starId": "thien_thuong",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 62
+    },
+    {
+      "starId": "thien_tru",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 63
+    },
+    {
+      "starId": "thien_y",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 64
+    },
+    {
+      "starId": "van_tinh",
+      "priority": "C",
+      "p2NodeRefs": [],
+      "selected": false,
+      "family": "DEFERRED",
+      "evidenceRequired": "EXACT_PLACEMENT_RULE_AND_IDENTITY_WITH_INDEPENDENT_OPERANDS",
+      "futureImpact": "Explicit nodes only are identified; named sets/aliases require separate resolver review. P4/P5 inherit affected P2 evidence, not new direct predicates.",
+      "auditOrder": 65
+    }
+  ],
+  "metadataRisks": [
+    {
+      "id": "TRANG_SINH",
+      "priority": "B",
+      "requirement": "Source-complete twelve stages, Cục start and sex/year direction; T1 omission cannot be silently repaired"
+    },
+    {
+      "id": "NAP_AM_RELATION",
+      "priority": "D",
+      "requirement": "Reuse #227 scoped element evidence, no new name audit or interpretation meaning"
+    },
+    {
+      "id": "ALIASES",
+      "priority": "A",
+      "requirement": "Ring-qualified 官府/官符 and Quan Phủ/Quan Phù must not collide"
+    },
+    {
+      "id": "BRIGHTNESS",
+      "priority": "D",
+      "requirement": "D-1 and unsupported supporting grades remain unapproved"
+    },
+    {
+      "id": "BOUNDARIES",
+      "priority": "D",
+      "requirement": "No lunar/23h/leap convention inferred from star arithmetic"
+    }
+  ]
+}
