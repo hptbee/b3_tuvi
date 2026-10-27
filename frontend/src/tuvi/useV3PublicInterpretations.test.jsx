@@ -1,0 +1,22 @@
+import {it,expect,vi} from 'vitest';
+import {renderHook,act,waitFor} from '@testing-library/react';
+import useV3PublicInterpretations from './useV3PublicInterpretations.js';
+import {birth,selection,payload} from '../test/v3PublicFixtures.js';
+const result=()=>({status:'available',...payload()});
+it('keeps late results out of a changed chart/selection and strips names; request lifetime has no shared result cache',async()=>{
+ const calls=[],loader=vi.fn((input,selection,options)=>new Promise(resolve=>calls.push({input,selection,...options,resolve})));
+ const a={},b={};const view=renderHook(({chart,birth,selection})=>useV3PublicInterpretations(chart,birth,selection,loader),{initialProps:{chart:a,birth:{...birth,name:'SYN private name'},selection}});
+ await waitFor(()=>expect(calls).toHaveLength(1));expect(calls[0].input).not.toHaveProperty('name');
+ view.rerender({chart:b,birth:{...birth,hour:2},selection});expect(view.result.current.interpretations).toEqual([]);
+ await waitFor(()=>expect(calls).toHaveLength(2));expect(calls[0].signal.aborted).toBe(true);
+ await act(async()=>calls[0].resolve(result()));expect(view.result.current.status).toBe('loading');
+ await act(async()=>calls[1].resolve(result()));expect(view.result.current.interpretations).toHaveLength(1);
+ view.rerender({chart:b,birth:{...birth,hour:2},selection:{starId:'tu_vi',palaceId:'phu_the'}});expect(view.result.current.interpretations).toEqual([]);view.unmount();
+ expect(calls[1].signal.aborted).toBe(true);
+});
+it('missing input makes no request, empty state stays empty and failures remain distinct',async()=>{
+ const loader=vi.fn(async()=>({status:'available',...payload('none_released',[])}));const chart={};
+ const view=renderHook(({input})=>useV3PublicInterpretations(chart,input,selection,loader),{initialProps:{input:null}});expect(loader).not.toHaveBeenCalled();expect(view.result.current.status).toBe('ready');
+ view.rerender({input:birth});await waitFor(()=>expect(view.result.current.status).toBe('ready'));expect(view.result.current.interpretations).toEqual([]);
+ loader.mockResolvedValue({status:'invalid_response'});view.rerender({input:{...birth,hour:2}});await waitFor(()=>expect(view.result.current.status).toBe('error'));
+});

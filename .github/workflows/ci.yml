@@ -145,6 +145,8 @@ jobs:
       - run: node scripts/buildStarRelease.mjs --check
       # Contextual publication V1: release artifact re-derived from the contextual profile, editorial, AI ledger and reviewers.
       - run: node scripts/buildContextualRelease.mjs --check
+      # V3 canonical identity, current registered review and artifact must agree.
+      - run: node scripts/buildV3Release.mjs --check
 
   frontend:
     needs: scope
@@ -218,7 +220,7 @@ jobs:
           docker run --rm --entrypoint sh "$be" -c '
             set -eu
             test "$(id -u)" != 0
-            for p in /app/backend/test /app/backend/scripts /app/scripts /app/frontend /app/.git /app/backend/.env /app/docs/planning; do
+            for p in /app/backend/test /app/scripts /app/frontend /app/.git /app/.b3 /app/backend/.env /app/docs/planning; do
               if [ -e "$p" ]; then echo "unexpected in image: $p"; exit 1; fi
             done
             if [ -e /app/backend/node_modules/c8 ] || [ -e /app/backend/node_modules/nodemon ]; then echo "dev dependency in image"; exit 1; fi
@@ -226,7 +228,19 @@ jobs:
             test -d /app/docs/knowledge/research/fortune/modern-decadal
             if [ -e /app/docs/knowledge/research/knowledge-wave-2 ]; then echo "non-runtime research packet in image"; exit 1; fi
             test -f /app/backend/src/knowledge/stars/star-release.v2.json
-            for p in /app/docs/knowledge/releases /app/docs/knowledge/research/star-library-v2 /app/docs/knowledge/research/star-library-v1; do
+            test -f /app/backend/scripts/buildStarRelease.mjs
+            test -f /app/backend/scripts/buildV3Release.mjs
+            test "$(find /app/backend/scripts -type f | wc -l)" -eq 2
+            test -f /app/docs/knowledge/releases/ai-reviewers.json
+            test -f /app/docs/knowledge/releases/authorized-reviewers.json
+            test -f /app/docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json
+            test -f /app/docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json
+            test -f /app/docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json
+            test -f /app/docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json
+            test -f /app/docs/knowledge/research/v3-domain-rulings-p1/relations.json
+            test -f /app/docs/knowledge/research/v3-domain-rulings-p1/conventions.json
+            test -f /app/docs/knowledge/research/contextual-stars-v2/SPECS.json
+            for p in /app/docs/knowledge/releases/star-library-v2 /app/docs/knowledge/releases/supporting-stars-v1 /app/docs/knowledge/releases/contextual-stars-v2 /app/docs/knowledge/research/star-library-v2 /app/docs/knowledge/research/star-library-v1 /app/docs/knowledge/research/v3-p6-release-candidate-pilot/build.mjs /app/backend/scripts/buildContextualRelease.mjs; do
               if [ -e "$p" ]; then echo "star governance or packet in image: $p"; exit 1; fi
             done
             if touch /app/backend/probe 2>/dev/null; then echo "app code is writable by the runtime user"; exit 1; fi

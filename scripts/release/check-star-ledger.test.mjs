@@ -441,7 +441,7 @@ test('the committed governance files pass against the real merge-base', () => {
 
 // ---- Contextual publication V1 (docs/tuvi/CONTEXTUAL_PUBLICATION_V1.md): the contextual AI ledger is one more V2 library.
 test('contextual AI ledger: covered by the base-anchored check with exactly the same V2 rules', () => {
-    assert.deepEqual(AI_LIBRARIES.map((lib) => lib.evaluator.libraryId), ['star-library-v2', 'supporting-stars-v1', 'contextual-stars-v2']);
+    assert.deepEqual(AI_LIBRARIES.map((lib) => lib.evaluator.libraryId), ['star-library-v2', 'supporting-stars-v1', 'contextual-stars-v2', 'v3-interpretation-units']);
     assert.equal(CONTEXTUAL_AI_LEDGER_PATH, 'docs/knowledge/releases/contextual-stars-v2/ai-release-ledger.json');
     const packet = CONTEXTUAL_LIBRARY.readInputs(CONTEXTUAL_LIBRARY).packet;
     const ID = 'CSI-v1-tu_vi-menh-01';
@@ -460,4 +460,13 @@ test('contextual AI ledger: covered by the base-anchored check with exactly the 
     // Head validation: a malformed contextual ledger fails the check.
     assert.match(headFileProblems({ contextualPacket: packet, contextualAiLedger: '{"schema":"b3.ai-release-ledger/1","libraryId":"contextual-stars-v2","entries":[{}]}', aiReviewers: empty.aiReviewers, reviewers: empty.reviewers }).join('\n'), /contextual-stars-v2\/ai-release-ledger\.json: AI_LEDGER_MALFORMED/);
     assert.deepEqual(headFileProblems({ contextualPacket: packet, contextualAiLedger: empty.aiLedger, aiReviewers: empty.aiReviewers, reviewers: empty.reviewers }), []);
+});
+
+
+test('V3 family is covered by the same base-anchored ledger and current-content validation', async () => {
+    const {V3_LIBRARY,readV3Inputs}=await import('../../backend/scripts/buildV3Release.mjs');
+    const inputs=readV3Inputs();
+    assert.ok(AI_LIBRARIES.some(lib=>lib.evaluator===V3_LIBRARY.evaluator&&lib.ledgerPath===V3_LIBRARY.paths.aiLedger));
+    assert.deepEqual(headFileProblems({v3Packet:inputs.packet,v3AiLedger:inputs.aiLedger,aiReviewers:inputs.aiReviewers,reviewers:inputs.reviewers}),[]);
+    assert.match(headFileProblems({v3Packet:inputs.packet,v3AiLedger:'{}',aiReviewers:inputs.aiReviewers,reviewers:inputs.reviewers}).join('\n'),/AI_LEDGER_MALFORMED/);
 });

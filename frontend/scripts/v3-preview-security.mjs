@@ -45,10 +45,11 @@ test('ordinary dev denies direct preview/provider and raw /@fs routes', async ()
 for (const mode of ['production', 'internal-preview']) test(`production build removes the preview/provider graph even with mode ${mode}`, async () => {
   const result = await build({ root, configFile, mode, logLevel: 'error', build: { write: false } });
   const outputs = Array.isArray(result) ? result.flatMap(r => r.output) : result.output;
+  assert.ok(outputs.some(item=>item.type==='chunk'&&Object.keys(item.modules).some(id=>id.endsWith('/v3PublicInterpretations.js'))),'public V3 presentation must be built independently of the private graph');
   for (const item of outputs) {
     if (item.type === 'chunk') {
-      assert.ok(!Object.keys(item.modules).some(id => id.includes('/src/preview/') || id.includes('/.v3-preview/') || id.endsWith('/v3PalacePreview.js') || id.endsWith('/v3ChartPreview.js') || id.endsWith('/v3PreviewData.js') || id.endsWith('/v3PreviewHostIds.js')), item.fileName);
-      assert.doesNotMatch(item.code, /v3-chart-preview\/1|P5_SOURCE_BINDING|Tổng quan chứng cứ V3|v3-palace-preview\/1|Chứng cứ cung V3|v3-preview\/1|SYNTHETIC:|Xem trước diễn giải V3 nội bộ|virtual:internal-v3/);
+      assert.ok(!Object.keys(item.modules).some(id => id.includes('/src/test/') || id.includes('/docs/knowledge/research/') || id.includes('/backend/') || id.includes('/src/preview/') || id.includes('/.v3-preview/') || id.endsWith('/v3PalacePreview.js') || id.endsWith('/v3ChartPreview.js') || id.endsWith('/v3PreviewData.js') || id.endsWith('/v3PreviewHostIds.js')), item.fileName);
+      assert.doesNotMatch(item.code, /SYN_F3_FIXTURE_ONLY|廉貞同福薄|Toàn Thư ghi: Tham Lang đồng cung Liêm Trinh|v3-chart-preview\/1|P5_SOURCE_BINDING|Tổng quan chứng cứ V3|v3-palace-preview\/1|Chứng cứ cung V3|v3-preview\/1|SYNTHETIC:|Xem trước diễn giải V3 nội bộ|virtual:internal-v3/);
     } else if (typeof item.source === 'string') assert.doesNotMatch(item.source, /\.v3-preview|SYNTHETIC:/);
   }
 });

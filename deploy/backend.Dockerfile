@@ -13,7 +13,10 @@ WORKDIR /app/backend
 # root package.json, so it must exist one level up. No runtime module imports it.
 COPY package.json /app/package.json
 COPY backend/package.json backend/package-lock.json ./
-RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund \
+# Optional local proxy CA is mounted for npm only; normal CI needs no secret and TLS verification stays enabled.
+RUN --mount=type=secret,id=proxy_ca \
+    if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; \
+    npm ci --omit=dev --ignore-scripts --no-audit --no-fund --strict-ssl=true \
     && npm cache clean --force
 
 FROM ${NODE_IMAGE} AS runtime
@@ -38,10 +41,20 @@ COPY docs/knowledge/reviews /app/docs/knowledge/reviews
 COPY docs/knowledge/research/fortune /app/docs/knowledge/research/fortune
 COPY docs/knowledge/research/juan2-palace /app/docs/knowledge/research/juan2-palace
 
+# V3 publication verifies the same canonical source/review inputs as the release builder.
+# Copy JSON/text inputs only, never research builder modules or local review bundles. These are server-only files.
+COPY backend/scripts/buildStarRelease.mjs backend/scripts/buildV3Release.mjs /app/backend/scripts/
+COPY docs/knowledge/releases/ai-reviewers.json docs/knowledge/releases/authorized-reviewers.json /app/docs/knowledge/releases/
+COPY docs/knowledge/releases/v3-interpretation-units /app/docs/knowledge/releases/v3-interpretation-units
+COPY docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json /app/docs/knowledge/research/v3-p6-release-candidate-pilot/
+COPY docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json /app/docs/knowledge/research/v3-p2-ref001-star-specs/
+COPY docs/knowledge/research/v3-domain-rulings-p1/relations.json docs/knowledge/research/v3-domain-rulings-p1/conventions.json /app/docs/knowledge/research/v3-domain-rulings-p1/
+COPY docs/knowledge/research/contextual-stars-v2/SPECS.json /app/docs/knowledge/research/contextual-stars-v2/
+
 # Code and data stay root-owned and read-only to the process; the app runs as the image's "node" user.
 # Startup (connectDB) creates an empty SQLite schema at SQLITE_PATH and exits if it cannot. No mounted
 # route reads or writes it, so a tmpfs /tmp is enough; no persistent volume is needed.
-RUN mkdir -p /tmp/tuvi && chown node:node /tmp/tuvi
+RUN chmod -R a+rX /app && mkdir -p /tmp/tuvi && chown node:node /tmp/tuvi
 USER node
 
 EXPOSE 5000

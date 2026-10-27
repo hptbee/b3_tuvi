@@ -228,7 +228,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                     <button type="button" onClick={selectWholeChart}>Về tổng quan</button>
                     {current.starKey && <button type="button" onClick={() => selectStar(current.palaceId,null)}>Về cung</button>}
                 </nav>}
-                {current.starKey ? <StarQuickView star={selectedPalace.stars.find(star => star.key === current.starKey)} palace={selectedPalace} contextualByPalace={contextualByPalace}
+                {current.starKey ? <StarQuickView star={selectedPalace.stars.find(star => star.key === current.starKey)} palace={selectedPalace} contextualByPalace={contextualByPalace} committedBirth={userInfo} committedChart={chart}
                     formations={formationsStatus === 'ready' ? formations : []} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />
                     : <PalaceDetails key={current.palaceId} contextualByPalace={contextualByPalace} chart={chart} palaceId={current.palaceId} analysis={analysis} analysisStatus={analysisStatus}
                         formations={formations} formationsStatus={formationsStatus} onNavigate={select} onSelectStar={selectStar}

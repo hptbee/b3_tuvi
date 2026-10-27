@@ -1,0 +1,21 @@
+{
+  "schema": "b3.ai-release-ledger/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "Release policy V2, revision 3 (b3-release-policy/3, docs/tuvi/RELEASE_GOVERNANCE_V2.md). One entry per record: identity fields kept in sync with the packet by backend/scripts/buildV3Release.mjs --sync-ledger (which never touches a decision or a status); an append-only aiVerification list of AI editorial decisions, each bound to the contentDigest it reviewed and to its committed report under ai-reviews/, appended only by scripts/release/record-ai-review.mjs --library v3 from a report produced in a separate review session by a profile registered in ../ai-reviewers.json (an AI review is never a human approval); sourceAuthentication (UNRESOLVED or AUTHENTICATED) and rights (UNRESOLVED, CLEARED or NOT_REQUIRED), which start UNRESOLVED and change only with a basis recorded by the bootstrap owner or an authorized human product owner (recordedBy, recordedAt), never by an AI. Rights stay internal.",
+  "entries": [
+    {
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+      "starId": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+      "contentDigest": "f3bf3757c36c71177fbd1beffa4f08765afa95b034e8ab42e6f9834c87831dc1",
+      "sourceRevision": "1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7",
+      "editorialVersion": "92a7bf4a18b902e3dac64992cded796442bce64cd58e2d3df34b02c2a7e3e001",
+      "aiVerification": [],
+      "sourceAuthentication": {
+        "status": "UNRESOLVED"
+      },
+      "rights": {
+        "status": "UNRESOLVED"
+      }
+    }
+  ]
+}

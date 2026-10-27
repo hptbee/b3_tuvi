@@ -36,7 +36,9 @@ test_user_chart.mjs
 
 # Tests, e2e and tooling scripts
 backend/test
-backend/scripts
+backend/scripts/*
+!backend/scripts/buildStarRelease.mjs
+!backend/scripts/buildV3Release.mjs
 backend/data
 frontend/e2e
 frontend/**/*.test.js
@@ -55,8 +57,35 @@ README.md
 docs/*
 !docs/knowledge
 docs/knowledge/*.md
-# Star Knowledge V2 governance (reviewer list, review ledger): the image ships only the derived artifact in backend/src.
-docs/knowledge/releases
+# General-star/contextual governance stays out; V3 verifies only its family plus shared registries server-side.
+docs/knowledge/releases/*
+!docs/knowledge/releases/ai-reviewers.json
+!docs/knowledge/releases/authorized-reviewers.json
+!docs/knowledge/releases/v3-interpretation-units
+docs/knowledge/releases/v3-interpretation-units/*
+!docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json
+!docs/knowledge/releases/v3-interpretation-units/ai-reviews
+!docs/knowledge/releases/v3-interpretation-units/revisions
+docs/knowledge/releases/v3-interpretation-units/ai-reviews/*
+!docs/knowledge/releases/v3-interpretation-units/ai-reviews/*.json
+docs/knowledge/releases/v3-interpretation-units/revisions/*
+!docs/knowledge/releases/v3-interpretation-units/revisions/*.json
 docs/knowledge/research/*
 !docs/knowledge/research/fortune
 !docs/knowledge/research/juan2-palace
+
+# Exact JSON inputs of the source-pinned V3 publication/execution path; no research builder modules.
+!docs/knowledge/research/v3-p6-release-candidate-pilot
+docs/knowledge/research/v3-p6-release-candidate-pilot/*
+!docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json
+!docs/knowledge/research/v3-p2-ref001-star-specs
+docs/knowledge/research/v3-p2-ref001-star-specs/*
+!docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json
+!docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json
+!docs/knowledge/research/v3-domain-rulings-p1
+docs/knowledge/research/v3-domain-rulings-p1/*
+!docs/knowledge/research/v3-domain-rulings-p1/relations.json
+!docs/knowledge/research/v3-domain-rulings-p1/conventions.json
+!docs/knowledge/research/contextual-stars-v2
+docs/knowledge/research/contextual-stars-v2/*
+!docs/knowledge/research/contextual-stars-v2/SPECS.json

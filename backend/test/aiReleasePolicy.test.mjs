@@ -716,7 +716,8 @@ test('import trace: the public runtime never loads the release evaluator, the V1
     // The build does load the evaluator (and, through it, only the pure text helper of the contextual linter).
     const build = trace('../scripts/buildStarRelease.mjs');
     assert(build.some((url) => url.endsWith('/knowledge/stars/aiReleasePolicy.js')));
-    assert(build.some((url) => url.endsWith('/knowledge/semantics/contextualQuality.js')));
+    assert(build.some((url) => url.endsWith('/knowledge/semantics/personalPrediction.js')));
+    for (const url of build) assert.doesNotMatch(url, /contextualQuality|contextualProfile|candidateProfile/, `build imports private profile diagnostics: ${url}`);
 });
 
 test('every reason code is exercised by this file or the build tests', () => {

@@ -24,6 +24,11 @@ const RUNTIME_KNOWLEDGE = [
     /^docs\/knowledge\/[^/]+\.json$/,
     /^docs\/knowledge\/(?:decisions|interpretation-decisions|passages|reviews)\//,
     /^docs\/knowledge\/research\/(?:fortune|juan2-palace)\//,
+    // Exact canonical JSON inputs of the V3 public gateway and existing P2 compiler.
+    /^docs\/knowledge\/research\/v3-p6-release-candidate-pilot\/candidate\.json$/,
+    /^docs\/knowledge\/research\/v3-p2-ref001-star-specs\/(?:star-specs|p2-conventions)\.json$/,
+    /^docs\/knowledge\/research\/v3-domain-rulings-p1\/(?:relations|conventions)\.json$/,
+    /^docs\/knowledge\/research\/contextual-stars-v2\/SPECS\.json$/,
     // Star Knowledge V2: the packet and the release governance files feed backend/src/knowledge/stars/star-release.v2.json
     // (buildStarRelease.mjs --check in the backend job). The image ships only that artifact, never these files.
     /^docs\/knowledge\/research\/star-library-v2\//,
@@ -49,6 +54,7 @@ export function classifyPath(file) {
         const category = /^backend\/src\/(?:calendar|time|engine|lunar)\//.test(path) ? 'calendar-domain' : 'backend';
         return { category, jobs: withBackend('frontend', 'images') };
     }
+    if (/^backend\/scripts\/(?:buildStarRelease|buildV3Release)\.mjs$/.test(path)) return { category: 'backend-runtime-tool', jobs: withBackend('frontend', 'images') };
     if (/^backend\//.test(path)) return { category: 'backend', jobs: withBackend() }; // test/, scripts/, data/ ...
     // Reverse coupling: four backend tests import this frontend contract file, so it also runs the backend job.
     if (/^frontend\/src\/components\/structuredAnalysisContract[^/]*$/.test(path)) {

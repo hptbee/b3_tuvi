@@ -16,7 +16,7 @@ import { defaultContextualRelease } from '../knowledge/contextualRelease/context
 const FAILED = Object.freeze({ error: 'Không đánh giá được diễn giải theo ngữ cảnh.', code: 'CONTEXTUAL_EVALUATION_FAILED' });
 
 /** The normalized chart of validated birth input (same steps as POST /api/charts/generate), or null. */
-function normalizedChartOf({ name, day, month, year, hour, gender }) {
+export function normalizedChartOf({ name, day, month, year, hour, gender }) {
     const conversion = convertB3({ day, month, year });
     if (!conversion.ok) return null;
     const ld = conversion.lunar;

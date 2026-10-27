@@ -307,3 +307,9 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 - `interpretationV3WholeChart.test.mjs`: existing source-comparative119-unit aggregation, P217 F02/F03 independently justified covered natal subset, P218 externally recorded carrier/branch subset, synthetic pin/provenance/identity/borrowing mutations; no complete F01, source authentication, expert golden or new interpretation approval.
 
 - `interpretationV3ChartPreview.test.mjs`: actual authenticated P5/P4/V3 server cast and lossless source-pinned transport; P217 F02/F03 covered separation and synthetic wire/provenance/graph-amplification attacks. No complete natal oracle or publication approval.
+
+## V3 publication infrastructure
+
+- `v3Publication.test.mjs`: source-comparative pilot identity/content binding; synthetic policy3 approved/rejected/stale/malformed fixtures and isolated recorder/revision lifecycle. No real reviewer session, source authentication or canonical publication decision.
+
+- `v3PublicGateway.test.mjs`: actual public HTTP, real source-pinned three-unit preparation/Rule E and synthetic released/rejected/stale fixtures; negative source cohost mutation, malformed fields and unknown private endpoints. No canonical review/publication decision.

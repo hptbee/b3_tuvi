@@ -21,11 +21,13 @@ import {
     AI_REVIEW_REPORT_SCHEMA, AI_RUBRIC_VERSION, BLOCKING_SEVERITIES, DIMENSIONS, FINDING_SEVERITIES, RELEASE_POLICY, VERDICTS, aiReportPath
 } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
 
+import {V3_LIBRARY} from '../../backend/scripts/buildV3Release.mjs';
+
 export const OUTPUT_DIRECTORY = '.b3/ai-review';
 export const BUNDLE_SCHEMA = 'b3.ai-review-bundle/1';
 /** CLI library names -> buildStarRelease LIBRARIES entries. */
-export const REVIEW_LIBRARIES = Object.freeze({ main: LIBRARIES.starLibraryV2, supporting: LIBRARIES.supportingStarsV1, contextual: CONTEXTUAL_LIBRARY });
-export const LIBRARY_USAGE = 'main|supporting|contextual';
+export const REVIEW_LIBRARIES = Object.freeze({ main: LIBRARIES.starLibraryV2, supporting: LIBRARIES.supportingStarsV1, contextual: CONTEXTUAL_LIBRARY, v3: V3_LIBRARY });
+export const LIBRARY_USAGE = 'main|supporting|contextual|v3';
 /** The raw inputs of a review library (the contextual library derives its packet; the star libraries read a file). */
 export const inputsOf = (library, root) => (library.readInputs ? library.readInputs(library, root) : readLibraryInputs(library, root));
 
@@ -94,6 +96,7 @@ export function buildBundle(libraryName, starId, { root = REPO_ROOT } = {}) {
     const library = REVIEW_LIBRARIES[libraryName];
     if (!library.starIds.includes(starId)) throw new Error(`Unknown star for ${libraryName}`);
     if (library === CONTEXTUAL_LIBRARY) return buildContextualBundle(starId, { root });
+    if (library === V3_LIBRARY) return buildV3Bundle(starId, { root });
     const inputs = readLibraryInputs(library, root);
     let packet;
     try { packet = parseStrictJson(inputs.packet); } catch { throw new Error('Packet missing or malformed'); }
@@ -215,6 +218,32 @@ export function buildContextualBundle(candidateId, { root = REPO_ROOT } = {}) {
     };
 }
 
+/** Current source-derived V3 bundle, never a registered review or release decision. */
+export function buildV3Bundle(token,{root=REPO_ROOT}={}){
+    const inputs=V3_LIBRARY.readInputs(V3_LIBRARY,root);
+    if(inputs.revisionProblem)throw Error('V3 content not derivable; nothing to review');
+    const evaluation=V3_LIBRARY.evaluator.evaluate({...inputs,now:Date.now()});
+    const result=evaluation.records.find(r=>r.starId===token);
+    if(!result?.checks.integrity)throw Error('V3 record is not intact; nothing to review');
+    const record=parseStrictJson(inputs.packet).records.find(r=>r.starId===token);
+    return {schema:BUNDLE_SCHEMA,notice:'INTERNAL REVIEW MATERIAL - NOT PUBLICLY RELEASED. Preparation only; no review was executed and no decision recorded.',
+        policy:RELEASE_POLICY,libraryId:V3_LIBRARY.libraryId,starId:token,recordId:record.recordId,contentDigest:record.contentDigest,
+        sourceRevision:record.sourceRevision,editorialVersion:record.editorialVersion,currentEvaluation:{reasons:result.reasons,checks:result.checks},
+        publicContent:record.publicContent,definition:record.definition,editorialDefinition:record.editorialDefinition,
+        citations:record.definition.lineage.sourceRefs,rubric:RUBRIC,reportPath:aiReportPath(V3_LIBRARY.libraryId,token,record.contentDigest),
+        servingRules:['Publication and chart applicability are independent; neither general-star nor CSI approval transfers.',
+            'Only this exact current unit and digest may be served, with complete conditions, exclusions, adverse polarity and all disclosures.',
+            'The relation disclosure preserves open SCOPE-1 without quoting an unreleased peer. No P3 duplicate or private dossier is public.',
+            'The server adds the canonical unverified-source disclosure; rights and reviewer provenance remain internal.'],
+        reportTemplate:{schema:AI_REVIEW_REPORT_SCHEMA,libraryId:V3_LIBRARY.libraryId,starId:token,reviewedDigest:record.contentDigest,
+            profileId:'<registered default-tier profileId>',model:'<exact registered model id>',rubricVersion:AI_RUBRIC_VERSION,
+            reviewedAt:'<actual UTC review time>',decision:'<approved|rejected>',
+            dimensions:Object.fromEntries(DIMENSIONS.map(key=>[key,{verdict:'<PASS|FAIL|NOT_APPLICABLE>',findings:[]}])),
+            summary:'<actual independent review outcome>',provenanceEvidence:'<actual separate review session and request reference>',
+            unresolved:{sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'}},
+        next:'Obtain a separately authorized independent registered review; do not treat this bundle or the research assessment as a review.'};
+}
+
 function statIfPresent(target) {
     try { return fs.lstatSync(target); } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
 }
@@ -249,8 +278,10 @@ function selection(args) {
     const seen = new Set();
     let libraryName = null;
     let starId = null;
+    let dryRun = false;
     for (let i = 0; i < args.length; i += 1) {
         const flag = args[i];
+        if(flag==='--dry-run'&&!dryRun){dryRun=true;continue;}
         if (!['--library', '--star'].includes(flag) || seen.has(flag) || i + 1 >= args.length) throw new Error(`Usage: prepare-ai-review.mjs --library ${LIBRARY_USAGE} --star <starId>`);
         seen.add(flag);
         if (flag === '--library') libraryName = args[++i]; else starId = args[++i];
@@ -258,18 +289,19 @@ function selection(args) {
     if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName ?? '') || typeof starId !== 'string' || !REVIEW_LIBRARIES[libraryName].starIds.includes(starId)) {
         throw new Error(`Invalid selection: --library ${LIBRARY_USAGE} and a star (or contextual candidate) of that library`);
     }
-    return { libraryName, starId };
+    return { libraryName, starId, dryRun };
 }
 
 export function runPrepare(args, { root = REPO_ROOT } = {}) {
-    const { libraryName, starId } = selection(args);
+    const { libraryName, starId, dryRun } = selection(args);
+    if(dryRun){const b=buildBundle(libraryName,starId,{root});return {libraryId:b.libraryId,recordId:b.recordId,contentDigest:b.contentDigest,reportPath:b.reportPath,currentEvaluation:b.currentEvaluation};}
     return writeBundle(root, libraryName, starId, buildBundle(libraryName, starId, { root }));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     try {
         const written = runPrepare(process.argv.slice(2));
-        console.log(`wrote ${written} (local review bundle; nothing recorded or published)`);
+        console.log(typeof written==='string'?`wrote ${written} (local review bundle; nothing recorded or published)`:JSON.stringify({dryRun:true,...written}));
     } catch (error) {
         console.error(`FAIL ${error.message}`);
         process.exit(1);

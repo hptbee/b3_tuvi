@@ -20,7 +20,16 @@ const output = (selection, units = []) => ({ schemaVersion: 'v3-preview/1', sele
 function show(chart, provider) {
   return <TuViChart {...chart} userInfo={input} internalPreviewContext={{ chartData: chart, userInfo: input, provider }} />;
 }
-beforeEach(() => { vi.stubEnv('MODE', 'internal-preview'); vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('unexpected request')))); });
+beforeEach(() => {
+  vi.stubEnv('MODE', 'internal-preview');
+  vi.stubGlobal('fetch', vi.fn((url, options) => {
+    if (url.endsWith('/api/released-interpretations/v3')) return Promise.resolve(new Response(JSON.stringify({
+      schema: 'b3.v3-public-interpretations/1', availability: 'none_released',
+      selection: JSON.parse(options.body).selection, interpretations: []
+    })));
+    return Promise.reject(new Error('unexpected request'));
+  }));
+});
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 it('uses the existing star selection for all14 identities and retains public quick-view controls', async () => {
   const chart = fixture();
@@ -44,7 +53,13 @@ it('uses the existing star selection for all14 identities and retains public qui
   await waitFor(() => expect(provider).toHaveBeenCalledTimes(15));
   expect(provider.mock.calls.at(-1)[0].selection.chartId).toBe(chartId);
   expect(chartId).toMatch(/^v3-[0-9a-f-]{36}$/);
-  expect(fetch).not.toHaveBeenCalled();
+  // The private provider stays in process; only the separate public released-unit endpoint is fetched.
+  expect(fetch).toHaveBeenCalledTimes(15);
+  fetch.mock.calls.forEach(([url, options], index) => {
+    expect(url).toMatch(/\/api\/released-interpretations\/v3$/);
+    const { selection } = provider.mock.calls[index][0];
+    expect(JSON.parse(options.body)).toEqual({ input, selection: { starId: selection.starId, palaceId: selection.palaceId } });
+  });
 });
 it('clears previous content on star/palace/committed-chart changes and ignores late responses', async () => {
   const pending = [];

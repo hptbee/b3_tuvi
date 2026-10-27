@@ -42,6 +42,8 @@ import {
 } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
 import { contextualAiReleaseEvaluator, deriveContextualPacket } from '../../backend/src/knowledge/contextualRelease/contextualReleasePolicy.js';
 
+import {V3_LIBRARY,V3_PATHS,readV3Inputs} from '../../backend/scripts/buildV3Release.mjs';
+
 export const LEDGER_PATH = 'docs/knowledge/releases/star-library-v2/review-ledger.json';
 export const REVIEWERS_PATH = 'docs/knowledge/releases/authorized-reviewers.json';
 export const PACKET_PATH = 'docs/knowledge/research/star-library-v2/STAR_LIBRARY.json';
@@ -55,10 +57,12 @@ export const SUPPORTING_AI_LEDGER_PATH = aiLedgerPath(supportingAiReleaseEvaluat
 export const CONTEXTUAL_AI_LEDGER_PATH = aiLedgerPath(contextualAiReleaseEvaluator.libraryId);
 export const CONTEXTUAL_PROFILE_PATH = 'backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json';
 export const CONTEXTUAL_EDITORIAL_PATH = 'docs/knowledge/research/contextual-stars-v2/inputs/editorial-vi.json';
+export const V3_AI_LEDGER_PATH=V3_PATHS.aiLedger;
 export const AI_LIBRARIES = Object.freeze([
     Object.freeze({ evaluator: mainAiReleaseEvaluator, packetKey: 'packet', ledgerKey: 'aiLedger', ledgerPath: AI_LEDGER_PATH, reviewsDir: aiReviewsDir(mainAiReleaseEvaluator.libraryId) }),
     Object.freeze({ evaluator: supportingAiReleaseEvaluator, packetKey: 'supportingPacket', ledgerKey: 'supportingAiLedger', ledgerPath: SUPPORTING_AI_LEDGER_PATH, reviewsDir: aiReviewsDir(supportingAiReleaseEvaluator.libraryId) }),
-    Object.freeze({ evaluator: contextualAiReleaseEvaluator, packetKey: 'contextualPacket', ledgerKey: 'contextualAiLedger', ledgerPath: CONTEXTUAL_AI_LEDGER_PATH, reviewsDir: aiReviewsDir(contextualAiReleaseEvaluator.libraryId) })
+    Object.freeze({ evaluator: contextualAiReleaseEvaluator, packetKey: 'contextualPacket', ledgerKey: 'contextualAiLedger', ledgerPath: CONTEXTUAL_AI_LEDGER_PATH, reviewsDir: aiReviewsDir(contextualAiReleaseEvaluator.libraryId) }),
+    Object.freeze({evaluator:V3_LIBRARY.evaluator,packetKey:'v3Packet',ledgerKey:'v3AiLedger',ledgerPath:V3_AI_LEDGER_PATH,reviewsDir:V3_LIBRARY.reviewsDir})
 ]);
 const STATUS_FIELDS = ['sourceAuthentication', 'rights'];
 
@@ -229,7 +233,7 @@ export function compareReports(baseReports = {}, headReports = {}) {
  */
 export function headFileProblems({
     packet, ledger, reviewers, supportingLedger = null, supportingPacket = null, aiReviewers = null, aiLedger = null, supportingAiLedger = null,
-    contextualPacket = null, contextualAiLedger = null, reports = {}, now
+    contextualPacket = null, contextualAiLedger = null, v3Packet=null,v3AiLedger=null, reports = {}, now
 } = {}) {
     const problems = [];
     for (const [text, read, label] of [[ledger, readLedger, LEDGER_PATH], [supportingLedger, supportingStarEvaluator.readLedger, SUPPORTING_LEDGER_PATH]]) {
@@ -241,7 +245,7 @@ export function headFileProblems({
         const { fileReasons } = evaluateStarRelease({ packet, ledger, reviewers });
         for (const reason of fileReasons.filter((r) => r.startsWith('REVIEWERS_'))) problems.push(`${REVIEWERS_PATH}: ${reason}`);
     }
-    const texts = { packet, supportingPacket, aiLedger, supportingAiLedger, contextualPacket, contextualAiLedger };
+    const texts = { packet, supportingPacket, aiLedger, supportingAiLedger, contextualPacket, contextualAiLedger,v3Packet,v3AiLedger };
     for (const lib of AI_LIBRARIES) {
         if (texts[lib.ledgerKey] === null || texts[lib.ledgerKey] === undefined) continue;
         const evaluation = lib.evaluator.evaluate({ packet: texts[lib.packetKey] ?? null, aiLedger: texts[lib.ledgerKey], aiReviewers, reviewers, reports, now });
@@ -342,7 +346,7 @@ export function checkStarLedger({
     const head = {
         packet: lf(read(PACKET_PATH)), ledger: lf(read(LEDGER_PATH)), reviewers: lf(read(REVIEWERS_PATH)), supportingLedger: lf(read(SUPPORTING_LEDGER_PATH)),
         supportingPacket: lf(read(SUPPORTING_PACKET_PATH)), aiReviewers: lf(read(AI_REVIEWERS_PATH)), aiLedger: lf(read(AI_LEDGER_PATH)), supportingAiLedger: lf(read(SUPPORTING_AI_LEDGER_PATH)),
-        contextualPacket: deriveContextualPacket(lf(read(CONTEXTUAL_PROFILE_PATH)), lf(read(CONTEXTUAL_EDITORIAL_PATH))).packetText, contextualAiLedger: lf(read(CONTEXTUAL_AI_LEDGER_PATH))
+        contextualPacket: deriveContextualPacket(lf(read(CONTEXTUAL_PROFILE_PATH)), lf(read(CONTEXTUAL_EDITORIAL_PATH))).packetText, contextualAiLedger: lf(read(CONTEXTUAL_AI_LEDGER_PATH)),v3AiLedger:lf(read(V3_AI_LEDGER_PATH))
     };
     const reports = Object.fromEntries(Object.entries(headReports).filter(([, text]) => text !== null));
     // Per-record revisions: base files immutable, head files applied so record digests are the EFFECTIVE ones.
@@ -369,6 +373,17 @@ export function checkStarLedger({
         supersededByLedger.set(ledgerKey, superseded);
         revisionProblems.push(...orphanRevisionProblems(headTexts, head[ledgerKey], library.paths.aiLedger));
     }
+    // Same effective V3 packet used by the builder and review tools; immutable text-only revisions.
+    const v3BasePaths=range.base?git.lsTree(range.base,[`${V3_LIBRARY.revisionsDir}/`]).filter(p=>p.endsWith('.json')):[];
+    const v3HeadPaths=listRevisions(V3_LIBRARY.revisionsDir);
+    if(v3HeadPaths===null)revisionProblems.push('V3 revisions directory: symlink refused');
+    const v3Revisions=Object.fromEntries((v3HeadPaths??[]).map(p=>[p,lf(read(p))]).filter(([,t])=>t!==null));
+    const v3Compared={...v3Revisions};for(const p of v3BasePaths)if(!Object.hasOwn(v3Compared,p))v3Compared[p]=null;
+    revisionProblems.push(...compareRevisionFiles(Object.fromEntries(v3BasePaths.map(p=>[p,atBase(p)])),v3Compared));
+    const v3=readV3Inputs(V3_LIBRARY,process.cwd(),{read,reports,revisions:v3Revisions});
+    head.v3Packet=v3.packet;
+    if(head.v3AiLedger!==null&&v3.revisionProblem)revisionProblems.push(`V3 effective packet: ${v3.revisionProblem}`);
+    supersededByLedger.set('v3AiLedger',new Map([[V3_LIBRARY.starIds[0],v3.superseded]]));
     const registries = headRegistries(head, now);
     const baseRegistries = headRegistries({ reviewers: atBase(REVIEWERS_PATH), aiReviewers: atBase(AI_REVIEWERS_PATH) }, now);
     const stats = { appended: 0, statusChanges: 0 };
