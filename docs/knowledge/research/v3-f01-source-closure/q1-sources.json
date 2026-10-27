@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "q1-source-audit/v1",
+  "baseline": "152576b00b804730fa014783183081bd768598a6",
+  "createdAt": "2026-10-27T16:19:42Z",
+  "timestampMethod": "New HTTP completion timestamps recorded from downloaded artifact filesystem mtime in UTC, rounded down to seconds. T1 local artifact is reused; its original acquisition is not relabeled as new.",
+  "sources": [
+    {
+      "id": "Q1-ARCHIVE-DV01",
+      "family": "T1_TANBIEN",
+      "title": "Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên",
+      "edition": "Archive2017 split dv01,30pages; modern typeset working witness; historical publication year and publisher unverified",
+      "url": "https://archive.org/download/TuViDdauSoTanBien-VDThaiThuLang-DV/Tử-Vi-Đầu-Số-Tan-Bien-Van-Đằng-Thai-Thứ-Lang-dv01.pdf",
+      "locator": "PDF/printed p12 §8.12–8.14; exact Quang Quý pair §8.13",
+      "acquiredAt": "2026-10-27T16:17:17Z",
+      "containerSha256": "4293562c32502e5b0295897e19b3a212a787e019456a104bd8dd50eed7228c82",
+      "containerBytes": 597465,
+      "artifact": {"path": "evidence/q1-archive-p12.txt", "sha256": "64162497c916c6a955eb91fd8f50cdec2cbd6ce14ba4d55295dd3668a299d8e7", "lineStart": 1, "lineEnd": 17},
+      "image": {"path": "evidence/q1-archive-p12.png", "sha256": "b9ee8b7014864eae353c69f4655cd85f72867c89d23e8f14468bb6c605d5893f", "method": "pdftoppm -f12 -l12 -scale-to1600 -singlefile -png; visually inspected page"},
+      "metadata": {"url": "https://archive.org/metadata/TuViDdauSoTanBien-VDThaiThuLang-DV", "path": "evidence/q1-archive-dv-metadata.json", "sha256": "e57bf2c0e5197c3dbaf27ff8b945eedd2be963126eec7027ef552b743e8b1c2f", "acquiredAt": "2026-10-27T16:17:01Z", "publicdate": "2017-07-31 20:51:39", "note": "publicdate is upload metadata, not book edition year"},
+      "verification": {"text": "pdftotext -layout bounded lines385..401; preserves extracted orthography", "image": "VISUALLY_VERIFIED_WORKING_PAGE", "authentication": "UNRESOLVED_NOT_ORIGINAL_1956_PRINT", "rights": "UNRESOLVED"},
+      "independence": "Same wording, section numbers, pagination, typography and errors as277page T1; source-family overlap, no additional independent historical authority",
+      "conclusion": "Reverse count and final lùi lại one palace retained; ambiguity not resolved"
+    },
+    {
+      "id": "Q1-T1-ANCHORS", "family": "T1_TANBIEN", "title": "Tử Vi đẩu số tân biên", "edition": "tan-bien-retypeset-277-cover-1956", "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf", "locator": "PDF/printed p11 §8.7–8.8", "acquiredAt": "REUSED_LOCAL_ARTIFACT; see frozen SprintN evidence/acquisition.json", "containerSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458", "containerBytes": 2202452,
+      "artifact": {"path": "evidence/q1-t1-p11-anchors.txt", "sha256": "b574354f671bf7ec97f46a667411c07b1e3a7a586616e55a0c8da8c29b045845", "lineStart": 1, "lineEnd": 10},
+      "verification": {"text": "Reused /tmp/h-tan-bien.txt page-delimited extraction checked against rendered p11", "image": "VISUALLY_VERIFIED_P11_NEW_RENDER_NOT_STORED_DUPLICATE", "authentication": "UNRESOLVED", "rights": "UNRESOLVED"}, "independence": "Same T1 family; supports source-bound Xương/Khúc operands", "conclusion": "Xương Tuất reverse by hour; Khúc Thìn forward by hour; day1 inclusive convention explicit onp12"
+    },
+    {
+      "id": "Q1-T1-LANGUAGE", "family": "T1_TANBIEN", "title": "Tử Vi đẩu số tân biên", "edition": "tan-bien-retypeset-277-cover-1956", "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf", "locator": "PDF/printed pp21–22 §10.2 Lưu đại hạn, both diagrams", "acquiredAt": "REUSED_LOCAL_ARTIFACT; new page inspection2026-10-27", "containerSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "artifact": {"path": "evidence/q1-t1-p21.txt", "sha256": "96492f945c8129f9a95b4548e27cfabb90fe881a01b3fc46b1555191cba81f5b", "lineStart": 1, "lineEnd": 18},
+      "relatedArtifacts": [
+        {"path": "evidence/q1-t1-p22.txt", "sha256": "953820f69a3c363b11d616ba919b57bc0af745b854bb693bd91d36724ea809a6"},
+        {"path": "evidence/q1-t1-p21.png", "sha256": "3d535847b83747203e35e41f2920adbbc306b680eb22b9fd14e8be680c0b8953"},
+        {"path": "evidence/q1-t1-p22.png", "sha256": "97e58545a8877d5c5d9edfaf9ac3258c9fde9167fa0b66f054de767497871081"}
+      ],
+      "verification": {"text": "Bounded literal extracted context; source mistakes preserved", "image": "VISUALLY_VERIFIED_BOTH_TEXT_AND_DIAGRAMS", "authentication": "UNRESOLVED", "rights": "UNRESOLVED"}, "independence": "Same edition contextual evidence, not separate authority", "conclusion": "p21 lùi lại one palace diagram Tuất10→Dậu9; p22 nghịch Mão3→Dần2. Supports absolute backward in that section; no definition of p12 retreat after reverse count. Source typographic errors reduce reliability of extrapolation."
+    },
+    {
+      "id": "Q1-ARCHIVE-INDEX", "family": "T1_TANBIEN_DISTRIBUTION_INDEX", "title": "Tử Vi Đẩu Số Tân Biên, Vân Đằng Thái Thứ Lang, Nguồn:xemtuong.net, Thanks-dv", "edition": "Archive2021 single-page index, not another full edition", "url": "https://archive.org/download/tu-vi-dau-so-tan-bien-van-dang-thai-thu-lang/TuViDauSoTanBien-VanDangThaiThuLang.pdf", "locator": "PDF p1, index attribution footer", "acquiredAt": "2026-10-27T16:17:23Z", "containerSha256": "bb77bf2e08e0faa42d6b500294a2c3a9375db963ef9a6072bfa11aded8d51ab2", "containerBytes": 19056,
+      "artifact": {"path": "evidence/q1-archive-index.txt", "sha256": "486b096c75f4ebe32de6d82a79a5a190d9bd069d0e5e92edbf9e4220097637a9"},
+      "metadata": {"path": "evidence/q1-archive-index-metadata.json", "sha256": "b2a9f7d4d4b0030a068b9479196c012b39f063a76023c38132a1d4d96bcde9ad", "acquiredAt": "2026-10-27T16:17:01Z", "publicdate": "2021-02-14 01:00:56"},
+      "verification": {"text": "PDF text layer only", "image": "NOT_VISUALLY_VERIFIED", "authentication": "UNRESOLVED", "rights": "UNRESOLVED"}, "independence": "Index only; does not establish origin of DV01 nor1956 print", "conclusion": "No Thiên Quý passage, no new rule evidence"
+    },
+    {
+      "id": "Q1-WS2", "family": "QUANSHU_WIKISOURCE_TRANSCRIPTION", "title": "紫微斗數全書/卷二", "edition": "fixed Wikisource revision1963110, modern transcription", "url": "https://zh.wikisource.org/w/index.php?oldid=1963110&action=raw", "locator": "安文昌文曲星诀 lines34–42; full fixed text searched for恩光/天貴/天贵", "acquiredAt": "2026-10-27T16:16:30Z", "containerSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+      "artifact": {"path": "evidence/q1-ws2-directions.txt", "sha256": "7f4b7a9621518a579f9cb99b7da89df966346935cd8ceadc139d2a1ba680ca43"},
+      "verification": {"text": "Fresh fixed-revision bytes match prior SprintO pin; bounded raw-text search and surrounding context", "image": "NO_CLASSICAL_FACSIMILE_VERIFIED", "authentication": "UNRESOLVED", "rights": "WIKISOURCE_ATTRIBUTION_REUSE_EXISTING_LICENSE_RECORD"}, "independence": "Classical-source tradition distinct from T1; this accessible text has no exact paired-star rule", "conclusion": "Explicit 文曲辰→巳 under順 supports branch direction convention; no 天貴 placement rule recovered. Local prior fixed juan1/3 also searched, no exact天貴/天贵 pair. Does not prove absence across classical editions."
+    },
+    {
+      "id": "Q1-MODERN-REUSED", "family": "QING_IZTRO", "title": "安星訣 §38 安恩光天貴訣", "edition": "iztro-modern-2f00e2ab0c80; previously captured prose source", "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/zh_TW/learn/setup.html", "locator": "docs/knowledge/research/fortune/modern-minor/review-context.txt lines2606–2610; N-M-QUY existing source binding", "acquiredAt": "REUSED_FROZEN_CAPTURE_NOT_NEW_AUTHORITY",
+      "artifact": {"path": "docs/knowledge/research/fortune/modern-minor/review-context.txt", "sha256": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09", "lineStart": 2606, "lineEnd": 2610, "spanSha256": "7e616825f1fbff8dabdb858320cfc1238bfbd6102075a97d0a4ed155a5e39f38"},
+      "verification": {"text": "Previously captured source prose, not expectation derived from package execution", "image": "NO_HISTORICAL_IMAGE", "authentication": "UNRESOLVED", "rights": "UNRESOLVED"}, "independence": "Same family as pinned modern implementation; no extra authority count; cannot interpret T1 intent", "conclusion": "Both paired stars explicitly forward to birthday, then retreat1; preserve as separate modern source projection already documented in SprintN"
+    }
+  ],
+  "searches": [
+    {"id": "Q1-SEARCH-ARCHIVE", "url": "https://archive.org/advancedsearch.php?q=title%3A%28%22T%E1%BB%AD+vi%22%29+AND+title%3A%28%22t%C3%A2n+bi%C3%AAn%22%29&output=json&rows=20&fl%5B%5D=identifier&fl%5B%5D=title", "acquiredAt": "2026-10-27T16:16:46Z", "artifact": {"path": "evidence/q1-archive-title-search.json", "sha256": "73b67a14ff162d5aabba2a066929a995a86d931b4948fdc0b3c622796c5509e0"}, "outcome": "Three title hits; DV01 acquired,2021 index acquired, third item metadata describesPhú Tử Vi Lê Quí Đôn and not an authenticated original print; no title hit counts as authentication"},
+    {"id": "Q1-SEARCH-GOOGLE", "url": "https://www.google.com/search?q=%22Thi%C3%AAn+Qu%C3%BD%22+%22l%C3%B9i%22+%22T%C3%A2n+Bi%C3%AAn%22", "acquiredAt": "2026-10-27T16:15:40Z", "responseSha256": "9332ea4fae8223dc1c6e232864017e1701f712a269ac3d23a3a737659fb4be21", "outcome": "JS retry/interstitial, no source evidence; noisy search HTML not preserved"},
+    {"id": "Q1-SEARCH-API", "url": "https://hoc.kabala.vn/wp-json/wp/v2/search?search=quang%20qu%C3%BD&per_page=5", "acquiredAt": "2026-10-27T16:16:31Z", "artifact": {"path": "evidence/q1-search-api-denied.json", "sha256": "83b45a0fc411142f1984af018fb9cb572236f9e494f3a4744e0fa9b9fd443c4c"}, "outcome": "rest_forbidden401, not source evidence; related section pages lacked exact pair in fetched bounded content"},
+    {"id": "Q1-SEARCH-LIBRARY", "url": "https://thuviensach.vn/tu-vi-dau-so-tan-bien-1370.html", "acquiredAt": "2026-10-27T16:16:31Z", "responseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "outcome": "Empty response at attempted candidate URL; no bibliographic claim or evidence of edition absence"}
+  ],
+  "readiness": "SOURCE_AMBIGUOUS_NOT_VERIFIED",
+  "uniquePlacementCoverageDelta": 0
+}

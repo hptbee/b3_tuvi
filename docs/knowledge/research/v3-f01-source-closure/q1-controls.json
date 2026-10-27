@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "q1-source-controls/v1",
+  "baseline": "152576b00b804730fa014783183081bd768598a6",
+  "authoredAt": "2026-10-27T16:19:42Z",
+  "authoredBeforeNewEngineObservation": true,
+  "blindingLimit": "Prior packet results were known. These are independent source arithmetic, not a claim of a blinded reviewer or fresh engine run.",
+  "branchOrder": ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"],
+  "operandContract": {"hourIndex": "integer 0..11, Tý=0, source branch-hour already resolved", "lunarDay": "integer 1..30 under identified calendar profile", "calendarProfile": "explicit; real REF001 reuses independent UTC+7 regular-month calendar witness", "chartRevision": "observation must match its own declared baseline and capture pins; research baseline is not the historical capture"},
+  "profiles": {
+    "T1_RETRACE_CANDIDATE": {"sourceIds": ["Q1-T1-ANCHORS", "Q1-ARCHIVE-DV01"], "formula": "K=(4+h) mod12; E=(K-(d-1)) mod12; result=(E+1) mod12", "status": "CANDIDATE_NOT_VERIFIED"},
+    "T1_ABSOLUTE_BACKWARD_CANDIDATE": {"sourceIds": ["Q1-T1-ANCHORS", "Q1-ARCHIVE-DV01", "Q1-T1-LANGUAGE"], "formula": "K=(4+h) mod12; E=(K-(d-1)) mod12; result=(E-1) mod12", "status": "CANDIDATE_NOT_VERIFIED"},
+    "MODERN_FORWARD_REUSED": {"sourceIds": ["Q1-MODERN-REUSED"], "formula": "K=(4+h) mod12; result=(K+(d-1)-1) mod12", "status": "EXISTING_NAMED_SOURCE_PROFILE_NOT_T1_AUTHORITY"}
+  },
+  "controls": [
+    {"id": "Q1-REF001", "kind": "REAL_REUSED_REGULAR_INPUT", "sourceIds": ["Q1-T1-ANCHORS", "Q1-ARCHIVE-DV01", "Q1-MODERN-REUSED"], "operands": {"solar": "1993-03-10", "civilHour": 12, "hourIndex": 6, "lunarDay": 18, "calendarProfile": "b3-vietnamese-utc7/v1", "calendarWitness": "v3-f01-final-placement-and-boundary-audit/hand-controls.authored.json REF001 and prior independent regular fixture"}, "steps": ["Khúc: Thìn4 plus6 inclusive hour steps =Tuất10", "Count Tuất as day1; reverse17 transitions: E=(10-17) mod12=Tỵ5", "Retrace reverse count: E+1=Ngọ6; absolute backward: E-1=Thìn4", "Modern forward source: (10+17-1) mod12=Dần2", "Paired Ân Quang: Xương=(10-6)=Thìn4; (4+17-1) mod12=Thân8"], "expected": {"khuc": 10, "reverseEndpoint": 5, "T1_RETRACE_CANDIDATE": 6, "T1_ABSOLUTE_BACKWARD_CANDIDATE": 4, "MODERN_FORWARD_REUSED": 2, "an_quang": 8, "thien_quy": null, "classification": "SOURCE_AMBIGUOUS_NOT_VERIFIED"}, "limits": "No new unique star verified; real natal identity reused, not a new full natal golden."},
+    {"id": "Q1-DAY1", "kind": "SYNTHETIC_ARITHMETIC_ONLY", "sourceIds": ["Q1-T1-ANCHORS", "Q1-ARCHIVE-DV01", "Q1-MODERN-REUSED"], "operands": {"hourIndex": 0, "lunarDay": 1}, "steps": ["Khúc=Thìn4; zero day transitions; E=4", "Retrace5; absolute3; modern3"], "expected": {"khuc": 4, "reverseEndpoint": 4, "T1_RETRACE_CANDIDATE": 5, "T1_ABSOLUTE_BACKWARD_CANDIDATE": 3, "MODERN_FORWARD_REUSED": 3, "thien_quy": null}, "limits": "Coincidence absolute=modern at day1 cannot authenticate either profile; no calendar input asserted."},
+    {"id": "Q1-DAY3", "kind": "SYNTHETIC_ARITHMETIC_ONLY", "sourceIds": ["Q1-T1-ANCHORS", "Q1-ARCHIVE-DV01", "Q1-MODERN-REUSED"], "operands": {"hourIndex": 0, "lunarDay": 3}, "steps": ["Khúc=Thìn4; reverse two transitions: Mão3 then Dần2", "Retrace3; absolute1; modern=(4+2-1)=5"], "expected": {"khuc": 4, "reverseEndpoint": 2, "T1_RETRACE_CANDIDATE": 3, "T1_ABSOLUTE_BACKWARD_CANDIDATE": 1, "MODERN_FORWARD_REUSED": 5, "thien_quy": null}, "limits": "Distinguishes all three projections; does not choose intended T1 semantics."},
+    {"id": "Q1-WRAP", "kind": "SYNTHETIC_ARITHMETIC_ONLY", "sourceIds": ["Q1-T1-ANCHORS", "Q1-ARCHIVE-DV01", "Q1-MODERN-REUSED"], "operands": {"hourIndex": 11, "lunarDay": 30}, "steps": ["Khúc=(4+11) mod12=Mão3", "Reverse29 transitions: E=(3-29) mod12=Tuất10", "Retrace11; absolute9; modern=(3+29-1) mod12=7"], "expected": {"khuc": 3, "reverseEndpoint": 10, "T1_RETRACE_CANDIDATE": 11, "T1_ABSOLUTE_BACKWARD_CANDIDATE": 9, "MODERN_FORWARD_REUSED": 7, "thien_quy": null}, "limits": "Modulo wrap only, no fabricated real birth."},
+    {"id": "Q1-SAME-EDITION-LANGUAGE", "kind": "SOURCE_DIAGRAM_CONTROL", "sourceIds": ["Q1-T1-LANGUAGE"], "operands": {"section": "10.2", "ageFrom": 24, "ageTo": 25}, "steps": ["p21 diagram age24 right-middle-lower=Tuất10; age25 immediately above=Dậu9", "The phrase lùi lại một cung here therefore means10→9", "p22 age37=Mão3 to age38=Dần2 explicitly says lùi xuống một cung theo chiều nghịch"], "expected": {"p21From": 10, "p21To": 9, "p22From": 3, "p22To": 2, "direction": -1, "thien_quy": null}, "limits": "Lưu đại hạn context; not a universal definition of retreat after a reverse birthday count."}
+  ],
+  "negativeControls": [
+    {"id": "Q1-N-POSITIVE-SELECTION", "mutation": "Select one T1 candidate solely because a branch matches an implementation", "expectedDisposition": "SOURCE_AMBIGUOUS_NOT_VERIFIED"},
+    {"id": "Q1-N-MISSING", "mutation": "Missing lunarDay or hourIndex", "expectedDisposition": "INPUT_NOT_EVALUABLE"},
+    {"id": "Q1-N-DAY-RANGE", "mutation": "lunarDay=0 or31", "expectedDisposition": "INPUT_NOT_EVALUABLE"},
+    {"id": "Q1-N-SOURCE-PROFILE", "mutation": "Treat modern forward rule as T1 reverse rule", "expectedDisposition": "INCORRECT_SOURCE_PROFILE"},
+    {"id": "Q1-N-CALENDAR", "mutation": "Substitute incompatible lunar day or unresolved late-Tý conversion without source policy", "expectedDisposition": "INPUT_NOT_EVALUABLE"},
+    {"id": "Q1-N-INVERSION", "mutation": "Read T1 nghịch as forward; REF001 endpoint becomes3 instead of5", "expectedDisposition": "BRANCH_INDEX_INVERSION_REJECTED"},
+    {"id": "Q1-N-SPAN", "mutation": "Replace nghịch with thuận in captured p12 span", "expectedDisposition": "ALTERED_SOURCE_SPAN_REJECTED"},
+    {"id": "Q1-N-HASH", "mutation": "Change evidence bytes or declared SHA256", "expectedDisposition": "ALTERED_EVIDENCE_HASH_REJECTED"},
+    {"id": "Q1-N-REVISION", "mutation": "Use reused ENGINE_CAST with an incompatible natal identity or chart revision", "expectedDisposition": "INCOMPATIBLE_CHART_REVISION_REJECTED"},
+    {"id": "Q1-N-DEPENDENCE", "mutation": "Count Archive DV01 and T1 as two independent historical authorities", "expectedDisposition": "SOURCE_FAMILY_OVERLAP_REJECTED"}
+  ],
+  "engineComparison": {"evidenceClass": "REUSED_ENGINE_OBSERVATION", "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/engine-observed.json", "sha256": "41cf1f0873a439b4bb3a4adffe6f4d532038c80f3bec9e0922c467922657f61e", "results": [], "status": "NO_NEW_ENGINE_RUN; inherited observation comparison belongs to THIEN_QUY_SOURCE_AUDIT.md"},
+  "readiness": "SOURCE_AMBIGUOUS_NOT_VERIFIED"
+}
