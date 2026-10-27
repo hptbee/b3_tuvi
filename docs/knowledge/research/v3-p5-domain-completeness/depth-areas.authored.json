@@ -1,0 +1,187 @@
+[
+  {
+    "id": "CHARACTER",
+    "domains": [
+      "CHARACTER",
+      "MORALITY"
+    ],
+    "palaces": [
+      "menh"
+    ],
+    "facts": [
+      "Mệnh/Thân positions"
+    ],
+    "unknowns": [
+      "SCOPE-1 cohost openings",
+      "TIGHT_LOOSE"
+    ],
+    "missing": [
+      "General Thân cư Mệnh meaning",
+      "Lord-character interpretation"
+    ],
+    "assumptionsToReject": [
+      "Lord identity equals occupant",
+      "Polarity implies moral facts"
+    ]
+  },
+  {
+    "id": "CAREER_STATUS",
+    "domains": [
+      "OFFICE",
+      "STATUS",
+      "VOCATION"
+    ],
+    "palaces": [
+      "quan_loc",
+      "menh",
+      "thien_di"
+    ],
+    "facts": [
+      "Stars at actual Quan/Di/Mệnh"
+    ],
+    "unknowns": [
+      "Brightness",
+      "Source meeting zones"
+    ],
+    "missing": [
+      "Universal body-at-career meaning"
+    ],
+    "assumptionsToReject": [
+      "Navigation Quan–Di links imply causal career influence",
+      "Governance equals occupancy"
+    ]
+  },
+  {
+    "id": "WEALTH_PROPERTY",
+    "domains": [
+      "WEALTH",
+      "PROPERTY"
+    ],
+    "palaces": [
+      "tai_bach",
+      "dien_trach"
+    ],
+    "facts": [
+      "VCD Tài Bạch",
+      "Source nạp âm/Cục elements"
+    ],
+    "unknowns": [
+      "D-5 borrowing",
+      "D-3 carriers"
+    ],
+    "missing": [
+      "Cục khắc Mệnh/đồng hành meanings"
+    ],
+    "assumptionsToReject": [
+      "VCD automatically borrows opposite main stars",
+      "Five-element relationship alone proves wealth"
+    ]
+  },
+  {
+    "id": "FAMILY_RELATIONSHIPS",
+    "domains": [
+      "KIN",
+      "MARRIAGE",
+      "CHILDREN"
+    ],
+    "palaces": [
+      "phu_the",
+      "tu_tuc",
+      "phu_mau",
+      "huynh_de"
+    ],
+    "facts": [
+      "Named natal palaces",
+      "Symbolic Sun/Moon roles"
+    ],
+    "unknowns": [
+      "Phu Thê live peers",
+      "Day/night definition",
+      "Section anchors"
+    ],
+    "missing": [
+      "Huynh Đệ local P2 coverage"
+    ],
+    "assumptionsToReject": [
+      "Opposite valence means contradiction",
+      "Symbolic parent means luminary occupies Phụ Mẫu"
+    ]
+  },
+  {
+    "id": "CHART_AXES",
+    "domains": [
+      "FATE",
+      "WELLBEING"
+    ],
+    "palaces": [
+      "menh",
+      "tai_bach",
+      "quan_loc",
+      "thien_di",
+      "phuc_duc"
+    ],
+    "facts": [
+      "Source-defined triad/opposition geometry",
+      "Body function"
+    ],
+    "unknowns": [
+      "D-4 methods",
+      "Source-specific cross-palace scopes"
+    ],
+    "missing": [
+      "Universal source-free synthesis"
+    ],
+    "assumptionsToReject": [
+      "Sum polarity into a chart verdict",
+      "Import temporal half-period rules into natal meaning"
+    ]
+  },
+  {
+    "id": "FORMATIONS",
+    "domains": [],
+    "palaces": [],
+    "facts": [
+      "63 formation inventory identities",
+      "8 source-scoped variants"
+    ],
+    "unknowns": [
+      "D-2",
+      "Phủ Tướng/Thiên Ất source definitions"
+    ],
+    "missing": [
+      "Authenticated named definitions where blocked"
+    ],
+    "assumptionsToReject": [
+      "Structural match authorizes interpretation"
+    ]
+  },
+  {
+    "id": "MODIFIERS",
+    "domains": [
+      "HEALTH",
+      "LONGEVITY",
+      "TRAVEL",
+      "PATRONS",
+      "SERVANTS"
+    ],
+    "palaces": [
+      "tat_ach",
+      "no_boc",
+      "thien_di"
+    ],
+    "facts": [
+      "Named star/marker placements"
+    ],
+    "unknowns": [
+      "Full exclusion ASTs",
+      "Brightness/undefined rosters"
+    ],
+    "missing": [
+      "Generic favourable/adverse modifier substitution"
+    ],
+    "assumptionsToReject": [
+      "Remove adverse wording by topic",
+      "Treat absence of a blocked operand as false"
+    ]
+  }
+]

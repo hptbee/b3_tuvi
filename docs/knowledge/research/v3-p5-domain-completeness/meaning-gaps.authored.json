@@ -1,0 +1,137 @@
+[
+  {
+    "group": "THAN_MENH_THAN",
+    "currentRuntime": "NO_UNIT_UNCHANGED",
+    "evidenceGained": [
+      "T1-BODY-CONTEXT",
+      "T1-DEFINITIONS",
+      "H-Q-BODY-NAP"
+    ],
+    "subcases": [
+      {
+        "topic": "General unconditional Thân cư Mệnh",
+        "status": "NO_UNIT",
+        "reason": "T1 supplies qualified Tứ Mộ/VCD and Tý/Ngọ cases; no unconditional reading"
+      },
+      {
+        "topic": "Qualified Thân cư Mệnh",
+        "status": "SOURCE_COMPLETE_PREDICATE_BLOCKED",
+        "proposal": "H-BODY-02"
+      },
+      {
+        "topic": "Thân outside Mệnh and Mệnh–Thân comparison",
+        "status": "SOURCE_LOCATED_OPERANDS_UNDEFINED",
+        "reason": "T1 good/bad/strong/weak chart quality lacks a reviewed grade/roster; classical 緊/緩 not defined"
+      },
+      {
+        "topic": "Body functional palaces",
+        "status": "SOURCE_COMPLETE_CONDITIONAL_CANDIDATES",
+        "proposal": "H-BODY-01",
+        "reason": "T1 Di/Phu/Tài/Quan/Phúc cases located; only spouse/Moon and qualified co-location formalized, others retain their grade/marker/roster conditions"
+      }
+    ],
+    "generalConclusion": "Source-complete conditional proposals now possible, but no predicate-ready body interpretation is claimed."
+  },
+  {
+    "group": "MENH_CUC_NAP_AM",
+    "currentRuntime": "NO_UNIT_UNCHANGED",
+    "evidenceGained": [
+      "T1-MENH-CUC",
+      "T1-ELEMENT-CYCLES",
+      "T1-DEFINITIONS",
+      "H-Q-BODY-NAP"
+    ],
+    "subcases": [
+      {
+        "topic": "Mệnh sinh Cục",
+        "status": "SOURCE_COMPLETE_PREDICATE_READY",
+        "proposal": "H-MC-01"
+      },
+      {
+        "topic": "Cục sinh Mệnh",
+        "status": "SOURCE_COMPLETE_PREDICATE_READY",
+        "proposal": "H-MC-02"
+      },
+      {
+        "topic": "Mệnh khắc Cục",
+        "status": "SOURCE_COMPLETE_PREDICATE_READY",
+        "proposal": "H-MC-03"
+      },
+      {
+        "topic": "Cục khắc Mệnh",
+        "status": "NO_UNIT",
+        "reason": "No exact interpretation clause located in bounded source search"
+      },
+      {
+        "topic": "Đồng hành",
+        "status": "NO_UNIT",
+        "reason": "No equal-element meaning invented from cycle identity"
+      }
+    ],
+    "generalConclusion": "Three named-modern T1 meanings source-complete; classical generic 生尅 does not prove these specific operands."
+  },
+  {
+    "group": "YIN_YANG_SEX_THUAN_LY",
+    "currentRuntime": "NO_UNIT_UNCHANGED",
+    "evidenceGained": [
+      "T1-HOUR-PARITY",
+      "T1-YEAR-PARITY",
+      "T1-DEFINITIONS",
+      "H-Q-HOUR",
+      "P5-S-SEX",
+      "P5-S-QING-SEX"
+    ],
+    "subcases": [
+      {
+        "topic": "Âm/Dương Nam/Nữ",
+        "status": "CALCULATION_ONLY_NO_UNIT",
+        "reason": "T1 p6 defines year polarity×sex identities, not four general natal fortunes"
+      },
+      {
+        "topic": "Year versus Mệnh parity",
+        "status": "SOURCE_LOCATED_TEXTUAL_DISAGREEMENT",
+        "reason": "p31 Tý/Dần example defines thuận; p52 Dương heading with Âm/Âm parenthetical is retained, not silently corrected"
+      },
+      {
+        "topic": "Birth-hour versus Mệnh parity",
+        "status": "SOURCE_COMPLETE_PREDICATE_READY",
+        "proposals": [
+          "H-HOUR-01",
+          "H-HOUR-02"
+        ]
+      },
+      {
+        "topic": "Sex-specific natal method",
+        "status": "METHOD_UNSELECTED_SOURCE_CONFLICT",
+        "reason": "Preserve Ming/Qing female polarity reversal; D-4 OPEN"
+      },
+      {
+        "topic": "Dipper preference",
+        "status": "TEMPORAL_NOT_NATAL",
+        "reason": "No general natal inference from 陰男陽女北斗為福"
+      }
+    ],
+    "generalConclusion": "The exact hour/Mệnh claim can be proposed under Qing; engine year/Mệnh label and four sex classes retain no general meaning unit."
+  },
+  {
+    "group": "CHU_MENH_CHU_THAN",
+    "currentRuntime": "NO_UNIT_UNCHANGED",
+    "evidenceGained": [
+      "P5-S-LORD",
+      "P5-S-MODERN-LORD"
+    ],
+    "subcases": [
+      {
+        "topic": "Lord lookup and placement",
+        "status": "CALCULATION_ONLY",
+        "reason": "#217/#218 distinguish year versus Mệnh branch; identity/occupancy/governs remain different"
+      },
+      {
+        "topic": "Lord interpretive meaning or interactions",
+        "status": "NO_UNIT",
+        "reason": "No exact rule binding a meaning to lookup-selected lord was located; mentions of 命主/身主 in reading order or star occupancy are insufficient"
+      }
+    ],
+    "generalConclusion": "No source-complete lord interpretation proposed; source search is bounded, not a universal absence claim."
+  }
+]

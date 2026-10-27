@@ -1,0 +1,202 @@
+[
+  {
+    "unitId": "CSI-v1-thien_phu-menh-16",
+    "originalUnitRef": {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/units/104",
+      "sha256": "a6081029f0d42c1d480e791b98d3727a6eb85f561f5a423dff00e5c8100d8a61"
+    },
+    "priorRulingRef": {
+      "path": "docs/knowledge/research/v3-p2-domain-unblocking/rulings.authored.json",
+      "pointer": "/rulings/1",
+      "sha256": "7da2c888e1ef1714e29889050236602a63765b18f273129078c49b1c2860a34d"
+    },
+    "sourceEvidence": [
+      "J2-237"
+    ],
+    "originalValence": "FAVOURABLE",
+    "originalConditionRef": {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/units/104/condition",
+      "sha256": "1f79dd150a0b9e5115854129948d9eed0e17217fb2e736bd3f5af41b5065eeaa"
+    },
+    "originalExclusionRef": {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/units/104/exclusion",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "nodeTargets": [
+      {
+        "unitId": "CSI-v1-thien_phu-menh-16",
+        "side": "condition",
+        "path": "$",
+        "action": "REQUIRES_SUCCESSOR_FULL_BINDING"
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-16",
+        "side": "condition",
+        "path": "$.items[0]",
+        "action": "REQUIRES_SUCCESSOR_FULL_BINDING"
+      },
+      {
+        "unitId": "CSI-v1-thien_phu-menh-16",
+        "side": "condition",
+        "path": "$.items[1]",
+        "action": "REQUIRES_SUCCESSOR_FULL_BINDING"
+      }
+    ],
+    "conventionAlternativeRef": {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/units/104/disputes",
+      "sha256": "4837b858b58d7a4beab566cb3d20cf255ffbde405763177dbca760563e461e5c"
+    },
+    "alternativeCarrierField": "disputes",
+    "peerRefs": [],
+    "changeStatus": "UNCHANGED_PREVIOUS_SOURCE_RECOVERY_NOT_RECOUNTED",
+    "currentExecutionDisposition": "BLOCKED_MIGRATION",
+    "currentRef001Result": "NOT_EVALUABLE",
+    "frozenResearchExpected": "DOES_NOT_APPLY",
+    "ownerDependencies": [
+      "D-8"
+    ],
+    "sourceChange": "NONE_TO_FROZEN_RECORD",
+    "successorExpectations": {
+      "positive": "NO_FULL_POSITIVE_CLAIM_WHILE_BLOCKED",
+      "negative": "Source-false base gate would be DOES_NOT_APPLY only after adoption; current blocked runtime remains NOT_EVALUABLE",
+      "unknown": "Matching base without defined source semantics remains UNRESOLVED after a valid adopted preparation; missing chart facts NOT_EVALUABLE"
+    },
+    "nextAction": "Recover exact whole line248 for this identity; expose the first two verse clauses as character/appearance and the additional 紫微三合照 pair as conditional imperial honours. This is a proposed successor citation/domain/condition correction, not a locator-only runtime patch."
+  },
+  {
+    "unitId": "CSI-v1-tu_vi-phu_the-07",
+    "originalUnitRef": {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/units/86",
+      "sha256": "b912df3b2427ac21c6382c53aa03aaa19b2f85465a79563f30ca0484671ce7f6"
+    },
+    "priorRulingRef": {
+      "path": "docs/knowledge/research/v3-p2-domain-unblocking/rulings.authored.json",
+      "pointer": "/rulings/2",
+      "sha256": "61235a679c4a1515bb0332eeb8e85182991ca8e432aa63fdeedfdb0b1da8458a"
+    },
+    "sourceEvidence": [
+      "J2-577"
+    ],
+    "originalValence": "FAVOURABLE",
+    "originalConditionRef": {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/units/86/condition",
+      "sha256": "4a8a20e7974b9c679f7ffb24fde5e2617aa456edf18f0ca762017c9321a7b9cb"
+    },
+    "originalExclusionRef": {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/units/86/exclusion",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "nodeTargets": [
+      {
+        "unitId": "CSI-v1-tu_vi-phu_the-07",
+        "side": "condition",
+        "path": "$.items[2]",
+        "action": "PROPOSE_NEW_UNRESOLVED_LEAF",
+        "parentPath": "$",
+        "sourceToken": "有吉星"
+      }
+    ],
+    "conventionAlternativeRef": {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/units/86/disputes",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "alternativeCarrierField": "disputes",
+    "peerRefs": [],
+    "changeStatus": "NARROWED_BY_REAL_BASE_GATE_WITNESS",
+    "currentExecutionDisposition": "BLOCKED_MIGRATION",
+    "currentRef001Result": "NOT_EVALUABLE",
+    "frozenResearchExpected": "DOES_NOT_APPLY",
+    "ownerDependencies": [
+      "D-8"
+    ],
+    "sourceChange": "NONE_TO_FROZEN_RECORD",
+    "successorExpectations": {
+      "positive": "NO_FULL_POSITIVE_CLAIM_WHILE_BLOCKED",
+      "negative": "Source-false base gate would be DOES_NOT_APPLY only after adoption; current blocked runtime remains NOT_EVALUABLE",
+      "unknown": "Matching base without defined source semantics remains UNRESOLVED after a valid adopted preparation; missing chart facts NOT_EVALUABLE"
+    },
+    "nextAction": "A successor cannot execute that tree as the full claim: add an explicit unknown 吉星 condition (origin RESEARCH_UNRESOLVED with clause evidence) until its source-defined roster/quorum/zone exists."
+  },
+  {
+    "unitId": "P2:phu_mau:section:sun_moon",
+    "originalUnitRef": {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/units/69",
+      "sha256": "27fad46259093c20db9a7c540db36d071f3e87948bff2140f15e296d3293fafb"
+    },
+    "priorRulingRef": {
+      "path": "docs/knowledge/research/v3-p2-domain-unblocking/rulings.authored.json",
+      "pointer": "/rulings/3",
+      "sha256": "a523f137ecab7c8df6122dc83940a8dd78d314f2980f69f52e789b80fefce780"
+    },
+    "sourceEvidence": [
+      "J2-817"
+    ],
+    "originalValence": "UNFAVOURABLE",
+    "originalConditionRef": {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/units/69/condition",
+      "sha256": "315663da890a74952cee941d2a9f8d4849154b466e64bc87bdd9fa3b62170db9"
+    },
+    "originalExclusionRef": {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/units/69/exclusion",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "nodeTargets": [
+      {
+        "unitId": "P2:phu_mau:section:sun_moon",
+        "side": "condition",
+        "path": "$.items[0].items[0]",
+        "action": "REPLACE_CHART_SPECIFIC_LOCATION_AFTER_REVIEW"
+      },
+      {
+        "unitId": "P2:phu_mau:section:sun_moon",
+        "side": "condition",
+        "path": "$.items[0].items[1]",
+        "action": "REPLACE_CHART_SPECIFIC_LOCATION_AFTER_REVIEW"
+      },
+      {
+        "unitId": "P2:phu_mau:section:sun_moon",
+        "side": "condition",
+        "path": "$.items[1].items[0]",
+        "action": "REPLACE_CHART_SPECIFIC_LOCATION_AFTER_REVIEW"
+      },
+      {
+        "unitId": "P2:phu_mau:section:sun_moon",
+        "side": "condition",
+        "path": "$.items[1].items[1]",
+        "action": "REPLACE_CHART_SPECIFIC_LOCATION_AFTER_REVIEW"
+      }
+    ],
+    "conventionAlternativeRef": {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/units/69/alternatives",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "alternativeCarrierField": "alternatives",
+    "peerRefs": [],
+    "changeStatus": "UNCHANGED_D1_AND_SECTION_CONTRACT_HOLD",
+    "currentExecutionDisposition": "BLOCKED_DOMAIN",
+    "currentRef001Result": "NOT_EVALUABLE",
+    "frozenResearchExpected": "UNRESOLVED",
+    "ownerDependencies": [
+      "D-1"
+    ],
+    "sourceChange": "NONE_TO_FROZEN_RECORD",
+    "successorExpectations": {
+      "positive": "NO_FULL_POSITIVE_CLAIM_WHILE_BLOCKED",
+      "negative": "Source-false base gate would be DOES_NOT_APPLY only after adoption; current blocked runtime remains NOT_EVALUABLE",
+      "unknown": "Matching base without defined source semantics remains UNRESOLVED after a valid adopted preparation; missing chart facts NOT_EVALUABLE"
+    },
+    "nextAction": "Use actual luminary placement via proposed brightness_at_star; symbolic father/mother is not occupation of Phụ Mẫu. Preserve raw source records and all D-1 holds."
+  }
+]
