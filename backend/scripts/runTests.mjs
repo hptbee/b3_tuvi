@@ -192,6 +192,7 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
+    'test/v3PublicGateway.test.mjs',
     'test/interpretationV3LocalPreview.test.mjs',
     'test/interpretationV3PalacePreview.test.mjs',
     'test/interpretationV3ChartPreview.test.mjs',

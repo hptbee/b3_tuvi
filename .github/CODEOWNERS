@@ -28,7 +28,7 @@
 /scripts/research/frozen-research-manifest.json    @hptbee
 
 # Code the release controls depend on: the base-anchoring used by the append-only ledger check, the app mount and
-# test seam, test registration, and the image build that keeps governance files out of the runtime.
+# test seam, test registration, and the image build that controls server-only governance inputs.
 /scripts/research/                                 @hptbee
 /backend/src/app.js                                @hptbee
 /backend/scripts/runTests.mjs                      @hptbee
@@ -38,3 +38,8 @@
 # CI, workflows and this file.
 /.github/                                          @hptbee
 /.github/CODEOWNERS                                @hptbee
+
+# Additive V3 publication family: same owner review boundary, no new reviewer or publication authority.
+/backend/src/knowledge/v3Release/                  @hptbee
+/backend/scripts/buildV3Release.mjs                @hptbee
+/backend/src/routes/v3ReleaseRoutes.js             @hptbee

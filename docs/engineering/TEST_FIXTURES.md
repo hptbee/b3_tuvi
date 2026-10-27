@@ -311,3 +311,5 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 ## V3 publication infrastructure
 
 - `v3Publication.test.mjs`: source-comparative pilot identity/content binding; synthetic policy3 approved/rejected/stale/malformed fixtures and isolated recorder/revision lifecycle. No real reviewer session, source authentication or canonical publication decision.
+
+- `v3PublicGateway.test.mjs`: actual public HTTP, real source-pinned three-unit preparation/Rule E and synthetic released/rejected/stale fixtures; negative source cohost mutation, malformed fields and unknown private endpoints. No canonical review/publication decision.
