@@ -1,0 +1,366 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "b3.interpretation-v3/4"
+    },
+    "unitId": {
+      "enum": [
+        "H-MC-01",
+        "H-MC-02",
+        "H-MC-03",
+        "H-HOUR-01",
+        "H-HOUR-02"
+      ]
+    },
+    "scope": {
+      "const": "NATAL_RELATION"
+    },
+    "calculationLayer": {
+      "const": "NATAL"
+    },
+    "anchors": {
+      "type": "object",
+      "properties": {
+        "facts": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "BIRTH_YEAR_NAP_AM_ELEMENT",
+              "CUC_ELEMENT",
+              "NATIVE_HOUR_BRANCH",
+              "MENH_BRANCH"
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "palace": {
+          "type": "object",
+          "properties": {
+            "functionPalaceId": {
+              "const": "menh"
+            }
+          },
+          "required": [
+            "functionPalaceId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "facts"
+      ],
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "sourceProfile": {
+          "enum": [
+            "T1_TANBIEN",
+            "QING_QUANSHU"
+          ]
+        },
+        "calculationProfile": {
+          "type": "object",
+          "properties": {
+            "engineVersion": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "schoolId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "calendarConvention": {
+              "const": "b3-vietnamese-utc7/v1"
+            }
+          },
+          "required": [
+            "engineVersion",
+            "schoolId",
+            "calendarConvention"
+          ],
+          "additionalProperties": false
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "witnessIndependence": {
+          "const": "ONE_SOURCE_FAMILY_NOT_CORROBORATION"
+        }
+      },
+      "required": [
+        "sourceProfile",
+        "calculationProfile",
+        "sources",
+        "witnessIndependence"
+      ],
+      "additionalProperties": false
+    },
+    "statement": {
+      "type": "object",
+      "properties": {
+        "original": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24000
+        },
+        "vietnameseGloss": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24000
+        },
+        "nature": {
+          "const": "TRADITIONAL_SYMBOLIC"
+        },
+        "valence": {
+          "enum": [
+            "FAVOURABLE",
+            "UNFAVOURABLE"
+          ]
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "FATE",
+              "WELLBEING"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "timing": {
+          "const": "NATAL_SOURCE_SCOPED"
+        }
+      },
+      "required": [
+        "original",
+        "vietnameseGloss",
+        "nature",
+        "valence",
+        "domains",
+        "timing"
+      ],
+      "additionalProperties": false
+    },
+    "condition": {
+      "$ref": "#/$defs/node"
+    },
+    "exclusion": {
+      "$ref": "#/$defs/node"
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24000
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "relations": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "disputes": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "preparationDisposition": {
+      "const": "EXECUTABLE"
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "sourceFidelity": {
+          "const": "NOT_REVIEWED"
+        },
+        "editorialRelease": {
+          "const": "WITHHELD"
+        },
+        "traditionalValidation": {
+          "const": "NONE"
+        },
+        "sourceAuthentication": {
+          "const": "UNRESOLVED"
+        },
+        "rights": {
+          "const": "UNRESOLVED"
+        }
+      },
+      "required": [
+        "sourceFidelity",
+        "editorialRelease",
+        "traditionalValidation",
+        "sourceAuthentication",
+        "rights"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "packetRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24000
+        },
+        "recordId": {
+          "enum": [
+            "H-MC-01",
+            "H-MC-02",
+            "H-MC-03",
+            "H-HOUR-01",
+            "H-HOUR-02"
+          ]
+        },
+        "adoptionRef": {
+          "const": "AM-H-FACT/1"
+        },
+        "originalProposal": {
+          "type": "object"
+        },
+        "sourceInputs": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "packetRef",
+        "recordId",
+        "adoptionRef",
+        "originalProposal",
+        "sourceInputs"
+      ],
+      "additionalProperties": false
+    },
+    "contentDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "unitId",
+    "scope",
+    "calculationLayer",
+    "anchors",
+    "binding",
+    "statement",
+    "condition",
+    "exclusion",
+    "alternatives",
+    "relations",
+    "disputes",
+    "preparationDisposition",
+    "status",
+    "provenance",
+    "contentDigest"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:b3:interpretation-v3:interpretation-unit:4",
+  "title": "AM-H-FACT/1 source-bound natal relation unit; preparation is separate from publication",
+  "$defs": {
+    "node": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "enum": [
+            "element_relation",
+            "source_branch_class_pair",
+            "none_stated"
+          ]
+        },
+        "origin": {
+          "const": "SOURCE_STATED"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "originRef": {
+          "type": "object",
+          "properties": {
+            "recordId": {
+              "enum": [
+                "H-MC-01",
+                "H-MC-02",
+                "H-MC-03",
+                "H-HOUR-01",
+                "H-HOUR-02"
+              ]
+            },
+            "side": {
+              "enum": [
+                "condition",
+                "exclusion"
+              ]
+            },
+            "path": {
+              "const": "$"
+            }
+          },
+          "required": [
+            "recordId",
+            "side",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "left": {
+          "enum": [
+            "BIRTH_YEAR_NAP_AM_ELEMENT",
+            "CUC_ELEMENT",
+            "NATIVE_HOUR_BRANCH",
+            "MENH_BRANCH"
+          ]
+        },
+        "right": {
+          "enum": [
+            "BIRTH_YEAR_NAP_AM_ELEMENT",
+            "CUC_ELEMENT",
+            "NATIVE_HOUR_BRANCH",
+            "MENH_BRANCH"
+          ]
+        },
+        "relation": {
+          "enum": [
+            "GENERATES",
+            "GENERATED_BY",
+            "OVERCOMES",
+            "SAME_CLASS",
+            "OPPOSITE_CLASS"
+          ]
+        },
+        "tableRef": {
+          "const": "QING_SIX_YANG_YIN_BRANCHES"
+        }
+      },
+      "required": [
+        "op",
+        "origin",
+        "evidence",
+        "originRef"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

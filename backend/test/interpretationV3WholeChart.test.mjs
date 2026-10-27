@@ -27,7 +27,9 @@ test('Ref001: CHART_SYNTHESIS119 unique existing units,26 canonical blockers,12 
  assert.deepEqual(Object.values(dossier.units).reduce((out,u)=>{out[u.disposition]=(out[u.disposition]??0)+1;return out;},{}),
   {EXECUTABLE:41,EXECUTABLE_WITH_UNRESOLVED_OPERANDS:52,BLOCKED_MIGRATION:11,BLOCKED_SOURCE:2,BLOCKED_DOMAIN:13});
  for(const section of dossier.sections){assert.ok(section.citedUnits.length);assert.equal(new Set(section.citedUnits).size,section.citedUnits.length);for(const id of section.citedUnits)assert.ok(dossier.units[id]);assert.equal(Object.hasOwn(section,'text'),false);}
- assert.equal(dossier.gaps.filter(g=>g.status==='NO_UNIT').length,4);assert.equal(dossier.candidates.length,6);
+ assert.equal(dossier.gaps.filter(g=>g.status==='NO_UNIT').length,3);
+ assert.deepEqual(dossier.gaps.find(g=>g.gapId==='P5-G-CUC').coveredUnitIds,['H-MC-01','H-MC-02','H-MC-03']);
+ assert.equal(dossier.gaps.find(g=>g.gapId==='P5-G-CUC').status,'PARTIAL_SOURCE_COVERAGE');assert.equal(dossier.candidates.length,6);
  assert.ok(dossier.candidates.every(c=>!c.executableUnit&&['UNRESOLVED','NOT_EVALUABLE'].includes(c.result)));
  assert.ok(!('score' in dossier));assert.ok(!('overallVerdict' in dossier));
  assert.equal(dossier.units['CSI-v1-tu_vi-phu_the-05'].applicability.result,'CONTESTED');
@@ -82,7 +84,7 @@ test('missing calculation metadata is NOT_EVALUABLE per fact; known Mệnh remai
  const d=buildWholeChartDossier(runtime,prepare(missing));
  for(const id of ['chuMenh','chuThan','menhElement']){assert.equal(fact(d,id).availability,'NOT_EVALUABLE');assert.equal(fact(d,id).value,null);}
  assert.equal(fact(d,'menhBranch').availability,'AVAILABLE');assert.equal(fact(d,'cuc').availability,'AVAILABLE');
- assert.ok(d.gaps.some(g=>g.gapId==='P5-G-CUC'&&g.status==='NO_UNIT'));
+ assert.ok(d.gaps.some(g=>g.gapId==='P5-G-CUC'&&g.status==='PARTIAL_SOURCE_COVERAGE'));
 });
 test('source/condition/ruling/nested provenance, duplicated/missing citations, scores, borrowed stars and cross-chart forgeries reject',()=>{
  const id=Object.keys(dossier.units)[0];

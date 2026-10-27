@@ -1,3 +1,5 @@
+import {adaptNatalEvidence} from '../preview/natalEvidence.js';
+import {NATAL_CUC_GAP_FINGERPRINT} from '../preview/natalRegistry.js';
 import {CONTEXT_STAR_NAMES} from './publicStarIdentities.js';
 import {snapshotPreviewData,exactPreviewKeys as exact,validPreviewChartRef} from './v3PreviewData.js';
 import {P5_UNIT_BINDINGS,P5_SOURCE_BINDING,P5_RELATION_FINGERPRINTS,P5_DISPUTE_FINGERPRINTS,P5_FORMATION_FINGERPRINTS} from '../preview/p5Registry.js';
@@ -94,10 +96,11 @@ function validFormationAxes(f){
  return profile?exact(f.legacyRecognition,['profile','result','basis'])&&f.legacyRecognition.profile===profile
   &&['MATCH','NO_MATCH'].includes(f.legacyRecognition.result)&&f.legacyRecognition.basis==='LEGACY_IDENTITY_ONLY_NOT_SOURCE_APPROVAL':f.legacyRecognition===null;
 }
-async function validGaps(d){
+async function validGaps(d,version2=false){
+ const gapFingerprints=version2?{...staticGapFingerprints,'P5-G-CUC':NATAL_CUC_GAP_FINGERPRINT}:staticGapFingerprints;
  const ids=d.gaps.map(g=>g.gapId??g.id);if(new Set(ids).size!==ids.length)return false;
- for(const [id,hash] of Object.entries(staticGapFingerprints)){const gap=d.gaps.find(g=>g.gapId===id);if(!gap||await digest(gap)!==hash)return false;}
- const expectedIds=new Set(Object.keys(staticGapFingerprints));
+ for(const [id,hash] of Object.entries(gapFingerprints)){const gap=d.gaps.find(g=>g.gapId===id);if(!gap||await digest(gap)!==hash)return false;}
+ const expectedIds=new Set(Object.keys(gapFingerprints));
  for(const p of d.palaces){
   expectedIds.add(`D4-${p.palaceId}`);if(p.vcd.isVcd)expectedIds.add(`D5-${p.palaceId}`);if(!p.unitIds.length)expectedIds.add(`NO_LOCAL_P2_UNIT:${p.palaceId}`);
  }
@@ -123,8 +126,8 @@ async function validGaps(d){
 /** Strict source/citation fingerprints plus presentation schema. Does not evaluate a predicate or choose a school. */
 export async function adaptChartPreview(input,selection){
  try{
-  const d=snapshotPreviewData(input);
-  if(!exact(d,rootKeys)||d.schemaVersion!=='v3-chart-preview/1'||d.state!=='ready'||d.scope!=='CHART_SYNTHESIS'||d.method!=='NONE'
+  const d=snapshotPreviewData(input),version2=d.schemaVersion==='v3-chart-preview/2';
+  if(!exact(d,version2?[...rootKeys,'natalRelations']:rootKeys)||!['v3-chart-preview/1','v3-chart-preview/2'].includes(d.schemaVersion)||d.state!=='ready'||d.scope!=='CHART_SYNTHESIS'||d.method!=='NONE'
    ||d.publication!=='WITHHELD'||d.traditionalValidation!=='NONE'||d.sourceAuthentication!=='UNRESOLVED'||d.rights!=='UNRESOLVED'
    ||!exact(d.selection,['kind','chartId'])||d.selection.kind!=='chart'||!equal(d.selection,selection)||typeof selection.chartId!=='string'||!selection.chartId
    ||!validPreviewChartRef(d.chartRef)||!equal(d.sourceBinding,P5_SOURCE_BINDING)||typeof d.calculationRevision!=='string'||!d.calculationRevision)throw Error();
@@ -187,8 +190,8 @@ export async function adaptChartPreview(input,selection){
    const metadata={...f};for(const key of ['value','availability','provenance'])delete metadata[key];
    if(await digest(metadata)!==factMetadataFingerprints[f.factId])throw Error();
   }
-  if(d.gaps.filter(g=>g.status==='NO_UNIT').length!==4||!['P5-G-THAN','P5-G-CUC','P5-G-YIN','P5-G-LORD'].every(id=>d.gaps.some(g=>g.gapId===id&&g.status==='NO_UNIT')))throw Error();
-  if(await digest(d.candidates)!==candidateFingerprint||await digest(d.researchSources)!==researchSourceFingerprint||!await validGaps(d))throw Error();
+  if(d.gaps.filter(g=>g.status==='NO_UNIT').length!==(version2?3:4)||!(version2?['P5-G-THAN','P5-G-YIN','P5-G-LORD']:['P5-G-THAN','P5-G-CUC','P5-G-YIN','P5-G-LORD']).every(id=>d.gaps.some(g=>g.gapId===id&&g.status==='NO_UNIT')))throw Error();
+  if(await digest(d.candidates)!==candidateFingerprint||await digest(d.researchSources)!==researchSourceFingerprint||!await validGaps(d,version2))throw Error();
   for(const [id,r] of Object.entries(d.relations)){
    const {evidenceRefs,...fields}=r;
    if(!P5_RELATION_FINGERPRINTS[id]||!Array.isArray(evidenceRefs)||evidenceRefs.some(i=>!Number.isInteger(i)||!d.relationEvidence[i])
@@ -229,6 +232,7 @@ export async function adaptChartPreview(input,selection){
   }
   if(nodeRefs.size!==d.relationNodes.length||d.relationNodes.some((_,i)=>!nodeRefs.has(i))
    ||await digest(expandedRefs.sort(sourceOrder))!==P5_CROSS_REFERENCE_SHA256)throw Error();
+  if(version2)d.natalRelations=await adaptNatalEvidence(d.natalRelations,d);
   return d;
  }catch{return {state:'invalid_response'};}
 }

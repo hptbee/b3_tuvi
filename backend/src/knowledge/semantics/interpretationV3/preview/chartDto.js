@@ -1,6 +1,7 @@
 // Private wire projection. Full original node traces/alternatives remain in the authenticated palace inspector.
 import {validateWholeChartDossier} from '../wholeChartDossier.js';
 import {isDeepStrictEqual} from 'node:util';
+import {gzipSync} from 'node:zlib';
 const resultTypes=['APPLIES','APPLIES_UNDER_CONVENTION','CONTESTED','UNRESOLVED','NOT_EVALUABLE','DOES_NOT_APPLY','EXCLUDED'];
 const dispositionTypes=['EXECUTABLE','EXECUTABLE_WITH_UNRESOLVED_OPERANDS','BLOCKED_MIGRATION','BLOCKED_SOURCE','BLOCKED_DOMAIN'];
 const pick=(v,keys)=>Object.fromEntries(keys.filter(k=>Object.hasOwn(v,k)).map(k=>[k,v[k]]));
@@ -20,7 +21,25 @@ export function createChartPreview(dossier,selection,chartHandle){
   reasons:[...(u.applicability.errors??[]).map(e=>({code:e.code,path:e.path??null})),...u.applicability.unresolved.map(r=>pick(r,['side','path','reasonCode','blocker','dependency','originalOperand']))],
   peers:u.applicability.peers.map(p=>[p.relationRef,p.unitId,resultTypes.indexOf(p.result),p.availability,p.live,p.libraryBinding]),cellDisputeRefs:u.applicability.cellDisputeRefs,cautions:u.cautions.filter(note=>note!==u.statement.notes)}]));
  const relationIds=[...new Set(Object.values(units).flatMap(u=>u.peers.map(p=>p[0])))];
- const dto={schemaVersion:'v3-chart-preview/1',selection:{...selection},state:'ready',scope:'CHART_SYNTHESIS',calculationRevision:dossier.calculationRevision,chartRef:dossier.chartRef,
+ const natal=dossier.natalRelations;
+ const natalSources=[],sourceInputs=Object.values(natal.units)[0].unit.provenance.sourceInputs;
+ const natalTrace=rows=>rows.map(row=>{
+  if(!row.operands)return row;
+  if(!isDeepStrictEqual(row.operands,natal.facts))throw Error('NATAL_OPERAND_BINDING');
+  const {operands,...fields}=row;return {...fields,operandsRef:'facts'};
+ });
+ const natalRelations={...natal,schemaVersion:'b3.natal-relation-preview/1',sources:natalSources,sourceInputs,units:Object.fromEntries(Object.entries(natal.units).map(([id,row])=>{
+  const {originalProposal,sourceInputs:inputs,...provenance}=row.unit.provenance;
+  const {sources,...binding}=row.unit.binding;
+  const {chartRef,...result}=row.applicability;
+  if(!isDeepStrictEqual(inputs,sourceInputs)||!isDeepStrictEqual(chartRef,dossier.chartRef))throw Error('NATAL_PROFILE_BINDING');
+  const applicability={...result,chartRefRef:'chartRef',determiningNodes:natalTrace(result.determiningNodes),unresolved:natalTrace(result.unresolved),maskedUnresolved:natalTrace(result.maskedUnresolved)};
+  return [id,{...row,applicability,unit:{...row.unit,binding:{...binding,sourceRefs:sources.map(s=>intern(natalSources,s))},provenance:{...provenance,sourceInputsRef:'sourceInputs'}}}];
+ }))};
+ const natalText=JSON.stringify(natalRelations),natalBytes=Buffer.byteLength(natalText),natalZip=gzipSync(natalText);
+ if(natalBytes>32*1024||natalZip.length>8*1024)throw Error('NATAL_RESPONSE_BUDGET_EXCEEDED');
+ const natalWire={schemaVersion:'b3.natal-relation-wire/1',encoding:'gzip-base64',uncompressedBytes:natalBytes,data:natalZip.toString('base64')};
+ const dto={schemaVersion:'v3-chart-preview/2',selection:{...selection},state:'ready',scope:'CHART_SYNTHESIS',calculationRevision:dossier.calculationRevision,chartRef:dossier.chartRef,natalRelations:natalWire,
   method:'NONE',resultTypes,dispositionTypes,publication:dossier.publication,traditionalValidation:dossier.traditionalValidation,sourceAuthentication:dossier.sourceAuthentication,rights:dossier.rights,
   referencePalaces:dossier.referencePalaces,facts:dossier.facts.map(f=>({...f,provenance:{kind:f.provenance.kind,calculationRevision:f.provenance.calculationRevision,profileRef:'chartRef',...(f.provenance.operands?{operands:f.provenance.operands}:{})}})),sections:dossier.sections,units,sources,statuses,predicateNodes,formations:dossier.formations,
   palaces:dossier.palaces.map(p=>({palaceId:p.palaceId,name:p.name,branchId:p.facts.branch.id,isBodyPalace:p.facts.isBodyPalace.value,unitIds:p.unitIds,vcd:p.vcd})),

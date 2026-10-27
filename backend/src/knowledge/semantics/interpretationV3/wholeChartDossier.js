@@ -6,7 +6,9 @@ import {isDeepStrictEqual} from 'node:util';
 import {pointer,serialize} from '../../../../../docs/knowledge/research/v3-p5-ref001-whole-chart/build.mjs';
 import {snapshotP2Data} from './p2Encoding.js';
 import {loadPalaceDossierRuntime,buildPalaceDossiers} from './palaceDossiers.js';
-import {inspectV3Chart} from './applicability.js';
+import {inspectV3Chart,evaluateV3Batch} from './applicability.js';
+import {loadNatalRelationCorpus} from './natalRelationCorpus.js';
+import {inspectNatalOperands} from './natalRelationUnit.js';
 const pins=JSON.parse(readFileSync(new URL('./p5-runtime-pins.v1.json',import.meta.url)));
 const path='docs/knowledge/research/v3-p5-ref001-whole-chart/chart-synthesis.json';
 const registries=new WeakMap(),origins=new WeakMap();
@@ -36,7 +38,27 @@ export function loadWholeChartRuntime(root,corpus,existingPalaceRuntime){
  visit(specification);
  const palaceRuntime=existingPalaceRuntime??loadPalaceDossierRuntime(root,corpus);
  const handle=Object.freeze({kind:'p5-evidence-runtime'});
- registries.set(handle,freeze({specification,resolved,palaceRuntime}));return handle;
+ const natalCorpus=loadNatalRelationCorpus(root);
+ registries.set(handle,freeze({specification,resolved,palaceRuntime,natalCorpus}));return handle;
+}
+const natalSection=result=>({CONTESTED:'contested',UNRESOLVED:'unresolved',NOT_EVALUABLE:'unresolved',DOES_NOT_APPLY:'not_applicable',EXCLUDED:'not_applicable'})[result];
+function natalEvidence(corpus,chartHandle,context){
+ const batch=evaluateV3Batch(corpus.entries.map(e=>e.handle),chartHandle);if(!batch.valid)throw Error('NATAL_BATCH_FAILED');
+ const results=new Map(batch.results.map(r=>[r.unitId,r]));
+ const units=Object.fromEntries(corpus.entries.map(e=>[e.id,{unit:e.unit,applicability:results.get(e.id),calculationRevision:context.contextId}]));
+ if(Object.keys(units).length!==5)throw Error('NATAL_UNIT_ACCOUNTING');
+ const kinds=['favourable','unfavourable','mixed','conditions','contested','unresolved','not_applicable','context'];
+ const sections=kinds.map(kind=>({kind,citedUnits:Object.entries(units).filter(([,e])=>kind==='conditions'||(natalSection(e.applicability.result)??({FAVOURABLE:'favourable',UNFAVOURABLE:'unfavourable'})[e.unit.statement.valence])===kind).map(([id])=>id)})).filter(s=>s.citedUnits.length);
+ return {schemaVersion:'b3.natal-relation-evidence/1',unitIds:corpus.entries.map(e=>e.id),sourcePassageCount:2,
+  calculationRevision:context.contextId,method:'NONE',publication:'WITHHELD',units,sections,
+  facts:inspectNatalOperands({...context,normalized:context.chart}),
+  missingMeanings:[{sourceProfile:'T1_TANBIEN',relation:'SAME',status:'NO_UNIT',meaning:'UNRESOLVED'},
+   {sourceProfile:'T1_TANBIEN',relation:'OVERCOME_BY',status:'NO_UNIT',meaning:'UNRESOLVED'}]};
+}
+export function natalCoveredGap(g){
+ return g.gapId==='P5-G-CUC'?{...g,status:'PARTIAL_SOURCE_COVERAGE',researchStatus:g.status,researchReason:g.reason,
+  reason:'Three T1 source-bound branches implemented; SAME and OVERCOME_BY meanings remain NO_UNIT. No generic Mệnh–Cục verdict.',
+  coveredUnitIds:['H-MC-01','H-MC-02','H-MC-03'],remainingRelations:['SAME','OVERCOME_BY']}:g;
 }
 function factsFor(context,spec){
  const {chart,natal,chartRef}=context,menh=chart.palaces.find(p=>p.functionId==='menh'),body=chart.palaces.find(p=>p.isThan);
@@ -79,12 +101,12 @@ export function buildWholeChartDossier(handle,chartHandle){
  for(const palace of spec.palaces)if(!isDeepStrictEqual(palace.unitIds,p4.dossiers.find(d=>d.palaceId===palace.palaceId)?.unitIds))throw Error('P5_PALACE_ACCOUNTING');
  const kinds=['favourable','unfavourable','mixed','conditions','contested','unresolved','not_applicable','context'];
  const sections=kinds.map(kind=>({kind,citedUnits:p4.dossiers.flatMap(d=>d.sections.filter(s=>s.kind===kind).flatMap(s=>s.citedUnits))})).filter(s=>s.citedUnits.length);
- const dossier=freeze({schemaVersion:'b3.chart-evidence/1',scope:'CHART_SYNTHESIS',synthesisId:`P5:${context.contextId}`,calculationRevision:context.contextId,
+ const dossier=freeze({schemaVersion:'b3.chart-evidence/2',scope:'CHART_SYNTHESIS',synthesisId:`P5:${context.contextId}`,calculationRevision:context.contextId,
   chartRef:context.chartRef,method:'NONE',publication:'WITHHELD',traditionalValidation:'NONE',sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED',
-  facts:factsFor(context,spec),units:p4.units,sections,palaces:p4.dossiers,crossRefs:p4.dossiers.flatMap(d=>d.crossRefs.map(r=>({fromPalaceId:d.palaceId,...r}))),
+  facts:factsFor(context,spec),units:p4.units,sections,natalRelations:natalEvidence(data.natalCorpus,chartHandle,context),palaces:p4.dossiers,crossRefs:p4.dossiers.flatMap(d=>d.crossRefs.map(r=>({fromPalaceId:d.palaceId,...r}))),
   referencePalaces:['menh','tai_bach','quan_loc','thien_di','phuc_duc'].map(palaceId=>({palaceId,purpose:'NAVIGATION_CONTEXT_ONLY_NO_INFERRED_INFLUENCE'})),
   formations:p4.formations,interactions:p4.interactions,relations:p4.relations,disputes:p4.disputes,
-  gaps:[...spec.gaps.map(g=>({...g,...(g.gapId==='P5-G-ORACLE'?{researchReason:g.reason,reason:'Independent fixtures cover declared subsets only; no complete natal F-01 or source-authentication claim.'}:{})})),
+  gaps:[...spec.gaps.map(natalCoveredGap).map(g=>({...g,...(g.gapId==='P5-G-ORACLE'?{researchReason:g.reason,reason:'Independent fixtures cover declared subsets only; no complete natal F-01 or source-authentication claim.'}:{})})),
    ...p4.dossiers.flatMap(d=>d.gaps.map(g=>({palaceId:d.palaceId,...g})))],
   candidates:spec.candidates.map(c=>({candidateId:c.candidateId,scope:c.scope,executableUnit:false,result:c.scope==='TEMPORAL_CONTEXT_NOT_NATAL'?'NOT_EVALUABLE':'UNRESOLVED',
    sourceRefs:c.sourceRefs,condition:c.condition,exclusion:c.exclusion,limitations:c.limitations,competingReadings:c.competingReadings,usage:'RESEARCH_CONTEXT_NOT_IU'})),

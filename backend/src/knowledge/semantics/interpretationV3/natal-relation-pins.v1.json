@@ -1,0 +1,18 @@
+{
+  "schema": "b3.natal-relation-adoption/1",
+  "amendment": "AM-H-FACT/1",
+  "unitIds": [
+    "H-MC-01",
+    "H-MC-02",
+    "H-MC-03",
+    "H-HOUR-01",
+    "H-HOUR-02"
+  ],
+  "inputs": {
+    "docs/knowledge/research/v3-p5-domain-completeness/units.authored.json": "811d7ad6d13181b92372c3a52e47b7cf2890da4032020bfee8b07c6a0972cdda",
+    "docs/knowledge/research/v3-p5-domain-completeness/sources.authored.json": "5ed67a7d3e7e3f6c8f7d36a7927321dfd3942a5431aba5dd9e2bb758e3d8c152",
+    "docs/knowledge/research/v3-p5-domain-completeness/contract-proposals.authored.json": "6e433a8e04e82b421262eae983ff8994b25749a655b11822bec8a266dfe70a85",
+    "docs/knowledge/research/v3-p5-domain-completeness/derive.mjs": "45c33ac7bd111dfcf31523457c854852b4d990e4bc39eea73a76dd6b1d3309c6",
+    "docs/tuvi/INTERPRETATION_NATAL_RELATION_CONTRACT_V1.md": "c04989f91ed9e7e734c9472a0d201450e3a3973affe42d2ea228374236e530a1"
+  }
+}
