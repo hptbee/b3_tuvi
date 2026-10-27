@@ -326,6 +326,36 @@
         "lunarMonth",
         "hourIndex"
       ]
+    },
+    {
+      "id": "HOA_CAI",
+      "stars": [
+        "hoa_cai"
+      ],
+      "profiles": [
+        "T1_TANBIEN"
+      ],
+      "evidence": [
+        "K-T1-HOA-CAI"
+      ],
+      "operands": [
+        "yearBranch"
+      ]
+    },
+    {
+      "id": "THIEN_KHONG",
+      "stars": [
+        "thien_khong"
+      ],
+      "profiles": [
+        "T1_TANBIEN"
+      ],
+      "evidence": [
+        "K-T1-THIEN-KHONG"
+      ],
+      "operands": [
+        "yearBranch"
+      ]
     }
   ],
   "ambiguities": [
@@ -357,5 +387,19 @@
   ],
   "ownerDecisions": "UNCHANGED_OPEN",
   "publication": "WITHHELD",
-  "executionAuthorization": "NONE"
+  "executionAuthorization": "NONE",
+  "hoaCaiByYearBranch": [
+    4,
+    1,
+    10,
+    7,
+    4,
+    1,
+    10,
+    7,
+    4,
+    1,
+    10,
+    7
+  ]
 }

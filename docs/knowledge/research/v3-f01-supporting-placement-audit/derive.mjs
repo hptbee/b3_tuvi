@@ -24,6 +24,8 @@ export function calculate(f,r,familyId,profile){
  case'THAI_CAO':req(f.hourIndex,12,'hour');values={thai_phu:mod(6+f.hourIndex),phong_cao:mod(2+f.hourIndex)};break;
  case'TAI_THO':{const a=anchors(f,r);values={thien_tai:mod(a.menh+year()),thien_tho:mod(a.than+year())};trace=a;break;}
  case'DAO_HOA':values={dao_hoa:r.daoByYearBranch[year()]};break;
+ case'HOA_CAI':values={hoa_cai:r.hoaCaiByYearBranch[year()]};break;
+ case'THIEN_KHONG':values={thien_khong:mod(year()+1)};break;
  case'HONG_HY':year();if(profile==='T1_TANBIEN'){values={hong_loan:null,thien_hy:null};ambiguous=family.stars;}else{const hong=mod(3-f.branch);values={hong_loan:hong,thien_hy:mod(hong+6)};}break;
  case'TRANG_SINH':{sign=direction(f);const a=anchors(f,r);start=r.stageStartByCuc[a.cuc];trace=a;
   if(profile==='T1_TANBIEN'){values=Object.fromEntries(r.stages.map(s=>[s,null]));ambiguous=[...r.stages];}

@@ -1,0 +1,17 @@
+{
+  "purpose": "Fixed independent review targets; build never refreshes these hashes or source pins",
+  "files": {
+    "rules.authored.json": "3fe49cf99e41ded6e1c511e9a62249fe784fce41eeda058aece0ec53ad20634b",
+    "fixtures.authored.json": "50fe3036fcb070ed06a79788924024d7f3959886f43bf87ca002b61b47bb27b3",
+    "sources.authored.json": "7febb221510d4987aa2161b964c5cd831b48c11620bb2b44af4c37f607dee918",
+    "hand-controls.authored.json": "9c03f667bd672eab13bfbb519dfd8ed762d20be1b4375f6f6ea1c474254ad200",
+    "governance.authored.json": "bf671e17c7b20f3c1c61ca6b13ba5dd787d924a5c8eb3fe53fee56431ba695bc",
+    "risk-inventory.authored.json": "d72912003dd0093e3cba24612de97dc3a92e245b91f2cdb060bf823a5f218717",
+    "provenance.authored.json": "7f1da49eb38535116b2c0f5d4fefdadebf1bb98a9370c57aa63f52965eb19965",
+    "evidence/acquisition.json": "490f92aa51d48e87922c8fa38bb8c9e813a83ef0ee45dd7d2ed33fb98f73917f",
+    "evidence/engine-observed.json": "e635cd07c5b4fe9e03d218046152ae782a82b37ee45418dc62ddb6cc791ff410",
+    "evidence/external-observed.json": "e03c85d4dc2c9a5edf26c306d7a0d12dde4629af16543ad2cff9889b09bfe4fc",
+    "derive.mjs": "810beecc36522adc988b7c077f7e25b4b579332bbe1652858ddda5bf50e5b185",
+    "context.mjs": "278733fab2e913f3b7761b76552b0d908bbced64ba81cad95ed8495e1841f557"
+  }
+}
