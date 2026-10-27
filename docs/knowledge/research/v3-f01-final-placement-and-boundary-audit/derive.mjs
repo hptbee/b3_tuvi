@@ -10,7 +10,17 @@ export function inputs(f,anchorRules,{monthConvention}={}){
  return{...a,month,day:f.lunar.day,hour:f.hourIndex,year:f.branch,stem:f.stem,ta,huu,xuong,khuc,loc,sourceMonthClass:monthConvention?'CONVENTION_CONDITIONAL':'REGULAR_SOURCE_INPUT'};
 }
 export function calculate(f,r,anchorRules,familyId,profile,options){
- const fam=r.families.find(f=>f.id===familyId);if(!fam?.profiles.includes(profile))throw Error('SOURCE_AMBIGUOUS:source_profile');const a=inputs(f,anchorRules,options),{day:d,month:m,year:b,stem:s,hour:h}=a;let values={},ambiguous=[];
+ const fam=r.families.find(f=>f.id===familyId);if(!fam?.profiles.includes(profile))throw Error('SOURCE_AMBIGUOUS:source_profile');
+ const a={},needMonth=['THAI_TOA','HINH_DIEU_Y','GIAI','THUONG_SU','DAU_QUAN'].includes(familyId),needDay=['THAI_TOA','QUANG_QUY'].includes(familyId),needHour=['QUANG_QUY','THUONG_SU','DAU_QUAN'].includes(familyId),needStem=['AN_PHU','QUAN_PHUC','LUU_HA','THIEN_TRU','VAN_TINH'].includes(familyId),needYear=['DUC','GIAI','CO_QUA','KIEP_SAT','PHA_TOAI','DAU_QUAN'].includes(familyId);
+ if(needMonth){req(f?.lunar?.month,1,12,'month');if(typeof f.lunar.leap!=='boolean')throw Error('INPUT_NOT_EVALUABLE:leap');if(f.lunar.leap&&!options?.monthConvention)throw Error('SOURCE_AMBIGUOUS:unselected_leap_month');a.month=options?.monthConvention?monthFor(f,options.monthConvention):f.lunar.month;}
+ if(needDay){req(f?.lunar?.day,1,30,'day');a.day=f.lunar.day;}
+ if(needHour){req(f?.hourIndex,0,11,'hour');a.hour=f.hourIndex;}
+ if(needStem){req(f?.stem,0,9,'stem');a.stem=f.stem;a.loc=anchorRules.locTonByStem[f.stem];}
+ if(needYear){req(f?.branch,0,11,'year_branch');a.year=f.branch;}
+ if(familyId==='THAI_TOA'){a.ta=mod(4+a.month-1);a.huu=mod(10-a.month+1);}
+ if(familyId==='QUANG_QUY'){a.xuong=mod(10-a.hour);a.khuc=mod(4+a.hour);}
+ if(familyId==='THUONG_SU')a.menh=mod(a.month+1-a.hour);
+ const{day:d,month:m,year:b,stem:s,hour:h}=a;let values={},ambiguous=[];
  switch(familyId){
  case'THAI_TOA':values={tam_thai:mod(a.ta+d-1),bat_toa:mod(a.huu-d+1)};break;
  case'QUANG_QUY':values={an_quang:mod(a.xuong+d-2),thien_quy:profile==='MODERN_SETUP'?mod(a.khuc+d-2):null};if(profile==='T1_TANBIEN')ambiguous=['thien_quy'];break;

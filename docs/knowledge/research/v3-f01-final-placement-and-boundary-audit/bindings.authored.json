@@ -1,0 +1,253 @@
+[
+  {
+    "family": "THAI_TOA",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-P12",
+    "requiredOperands": [
+      "effectiveLunarMonth",
+      "lunarDay"
+    ],
+    "conditionSources": [
+      "N-T1-ANCHORS"
+    ],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "QUANG_QUY",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-P12",
+    "requiredOperands": [
+      "hourIndex",
+      "lunarDay"
+    ],
+    "conditionSources": [
+      "N-T1-ANCHORS"
+    ],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [
+      "thien_quy:REVERSE_THEN_RETREAT_AMBIGUOUS"
+    ],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "QUANG_QUY",
+    "profile": "MODERN_SETUP",
+    "primary": "N-M-QUY",
+    "requiredOperands": [
+      "hourIndex",
+      "lunarDay"
+    ],
+    "conditionSources": [
+      "N-T1-ANCHORS"
+    ],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "DUC",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-P12",
+    "requiredOperands": [
+      "birthYearBranch"
+    ],
+    "conditionSources": [],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "HINH_DIEU_Y",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-P12",
+    "requiredOperands": [
+      "effectiveLunarMonth"
+    ],
+    "conditionSources": [],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "AN_PHU",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-AN-GIAI",
+    "requiredOperands": [
+      "birthYearStem"
+    ],
+    "conditionSources": [
+      "N-T1-LOC"
+    ],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "GIAI",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-AN-GIAI",
+    "requiredOperands": [
+      "effectiveLunarMonth",
+      "birthYearBranch"
+    ],
+    "conditionSources": [],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "THUONG_SU",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-PALACE",
+    "requiredOperands": [
+      "effectiveLunarMonth",
+      "hourIndex"
+    ],
+    "conditionSources": [
+      "N-M-FUNCTIONS"
+    ],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "LA_VONG",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-PALACE",
+    "requiredOperands": [],
+    "conditionSources": [],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "QUAN_PHUC",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-QUAN-CO",
+    "requiredOperands": [
+      "birthYearStem"
+    ],
+    "conditionSources": [],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "CO_QUA",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-QUAN-CO",
+    "requiredOperands": [
+      "birthYearBranch"
+    ],
+    "conditionSources": [],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "KIEP_SAT",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-KIEP-PHA",
+    "requiredOperands": [
+      "birthYearBranch"
+    ],
+    "conditionSources": [],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "PHA_TOAI",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-KIEP-PHA",
+    "requiredOperands": [
+      "birthYearBranch"
+    ],
+    "conditionSources": [],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "LUU_HA",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-STEM",
+    "requiredOperands": [
+      "birthYearStem"
+    ],
+    "conditionSources": [],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "THIEN_TRU",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-STEM",
+    "requiredOperands": [
+      "birthYearStem"
+    ],
+    "conditionSources": [],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "THIEN_TRU",
+    "profile": "MODERN_SETUP",
+    "primary": "N-M-TRU",
+    "requiredOperands": [
+      "birthYearStem"
+    ],
+    "conditionSources": [],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "VAN_TINH",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-STEM",
+    "requiredOperands": [
+      "birthYearStem"
+    ],
+    "conditionSources": [],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  },
+  {
+    "family": "DAU_QUAN",
+    "profile": "T1_TANBIEN",
+    "primary": "N-T1-DAU",
+    "requiredOperands": [
+      "birthYearBranch",
+      "effectiveLunarMonth",
+      "hourIndex"
+    ],
+    "conditionSources": [],
+    "sourceOperandProvenance": "SOURCE_STATED_EXCEPT_EXPLICIT_IDENTITY_MAPPING",
+    "unresolved": [],
+    "profileAdoption": "NOT_APPROVED",
+    "interpretationAuthority": "NONE"
+  }
+]
