@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "evidenceClass": "SOURCE_ONLY_CONDITIONAL_PARTIAL",
+  "derivationOrder": "Authored before any current B3 runtime outputs inspected; prior N narrative discloses some same anchor values, so this is source recalculation, not a fresh blind experiment.",
+  "branchOrder": [
+    "Tý",
+    "Sửu",
+    "Dần",
+    "Mão",
+    "Thìn",
+    "Tị",
+    "Ngọ",
+    "Mùi",
+    "Thân",
+    "Dậu",
+    "Tuất",
+    "Hợi"
+  ],
+  "derivation": {
+    "formula": "base=(2+effectiveMonth-1) mod12; menh=(base-hourBranchIndex) mod12; than=(base+hourBranchIndex) mod12",
+    "sourceIds": [
+      "Q2-T1-ANCHORS"
+    ],
+    "origin": "Inclusive Dần month1 and inclusive Tý hour0; positive branch order from Tý to Sửu."
+  },
+  "calendarReuse": {
+    "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/REAL_FIXTURES.md",
+    "sha256": "e90140d54794c5b31a76a4ac3448f43e3d2805a500dede7cf6e58cf9c27bd313",
+    "limits": "Prior DE441 UTC+7 oracle shares astronomical lineage with production; no claim of independent observational instrument."
+  },
+  "controls": [
+    {
+      "id": "Q2-LEAP14",
+      "solar": "2023-04-04",
+      "clock": "06:00",
+      "calendarProfile": "b3-vietnamese-utc7/v1:REUSED_PUBLISHED_ASTRONOMY_CONTROL",
+      "lunar": {
+        "year": 2023,
+        "month": 2,
+        "day": 14,
+        "leap": true
+      },
+      "effectiveMonth": 2,
+      "sourceProfile": "T1_ANCHORS_CONDITIONAL_EFFECTIVE_MONTH_2",
+      "hourBranchIndex": 3,
+      "expected": {
+        "menh": 0,
+        "than": 6
+      },
+      "status": "SOURCE_PROFILE_MATCH",
+      "fullGolden": false,
+      "conditions": [
+        "Calendar conversion reused from N independent controls; not newly derived from B3 runtime.",
+        "Leap effective month is a named policy operand, not T1 historical authority.",
+        "Only T1 month/hour anchor geometry projected; not all stars."
+      ]
+    },
+    {
+      "id": "Q2-LEAP15-STAYS",
+      "solar": "2023-04-05",
+      "clock": "06:00",
+      "calendarProfile": "b3-vietnamese-utc7/v1:REUSED_PUBLISHED_ASTRONOMY_CONTROL",
+      "lunar": {
+        "year": 2023,
+        "month": 2,
+        "day": 15,
+        "leap": true
+      },
+      "effectiveMonth": 2,
+      "sourceProfile": "T1_ANCHORS_PLUS_MODERN_HELPER_AFTER15",
+      "hourBranchIndex": 3,
+      "expected": {
+        "menh": 0,
+        "than": 6
+      },
+      "status": "SOURCE_PROFILE_MATCH",
+      "fullGolden": false,
+      "conditions": [
+        "Calendar conversion reused from N independent controls; not newly derived from B3 runtime.",
+        "Leap effective month is a named policy operand, not T1 historical authority.",
+        "Only T1 month/hour anchor geometry projected; not all stars."
+      ]
+    },
+    {
+      "id": "Q2-LEAP15-NEXT",
+      "solar": "2023-04-05",
+      "clock": "06:00",
+      "calendarProfile": "b3-vietnamese-utc7/v1:REUSED_PUBLISHED_ASTRONOMY_CONTROL",
+      "lunar": {
+        "year": 2023,
+        "month": 2,
+        "day": 15,
+        "leap": true
+      },
+      "effectiveMonth": 3,
+      "sourceProfile": "T1_ANCHORS_CONDITIONAL_PRODUCT_DAY15_POLICY",
+      "hourBranchIndex": 3,
+      "expected": {
+        "menh": 1,
+        "than": 7
+      },
+      "status": "NOT_VERIFIED",
+      "fullGolden": false,
+      "conditions": [
+        "Calendar conversion reused from N independent controls; not newly derived from B3 runtime.",
+        "Leap effective month is a named policy operand, not T1 historical authority.",
+        "Only T1 month/hour anchor geometry projected; not all stars.",
+        "Existing product >=15 convention is supplied as a hypothesis; not source-certified."
+      ]
+    },
+    {
+      "id": "Q2-LEAP16",
+      "solar": "2023-04-06",
+      "clock": "06:00",
+      "calendarProfile": "b3-vietnamese-utc7/v1:REUSED_PUBLISHED_ASTRONOMY_CONTROL",
+      "lunar": {
+        "year": 2023,
+        "month": 2,
+        "day": 16,
+        "leap": true
+      },
+      "effectiveMonth": 3,
+      "sourceProfile": "T1_ANCHORS_PLUS_MODERN_HELPER_AFTER15",
+      "hourBranchIndex": 3,
+      "expected": {
+        "menh": 1,
+        "than": 7
+      },
+      "status": "SOURCE_PROFILE_MATCH",
+      "fullGolden": false,
+      "conditions": [
+        "Calendar conversion reused from N independent controls; not newly derived from B3 runtime.",
+        "Leap effective month is a named policy operand, not T1 historical authority.",
+        "Only T1 month/hour anchor geometry projected; not all stars."
+      ]
+    },
+    {
+      "id": "Q2-LEAP16-LATE-HELPER",
+      "solar": "2023-04-06",
+      "clock": "23:00",
+      "calendarProfile": "b3-vietnamese-utc7/v1:REUSED_PUBLISHED_ASTRONOMY_CONTROL",
+      "lunar": {
+        "year": 2023,
+        "month": 2,
+        "day": 16,
+        "leap": true
+      },
+      "effectiveMonth": 2,
+      "sourceProfile": "T1_ANCHORS_PLUS_MODERN_RAW_HELPER_INDEX12",
+      "hourBranchIndex": 0,
+      "expected": {
+        "menh": 3,
+        "than": 3
+      },
+      "status": "SOURCE_PROFILE_MATCH",
+      "fullGolden": false,
+      "conditions": [
+        "Calendar conversion reused from N independent controls; not newly derived from B3 runtime.",
+        "Leap effective month is a named policy operand, not T1 historical authority.",
+        "Only T1 month/hour anchor geometry projected; not all stars.",
+        "Additional hour on reused April6 date; conditional raw helper timeIndex12 and fixLeap=true.",
+        "Modern full astrolabe configuration may remap 12 to 0; no full software chart expectation."
+      ]
+    },
+    {
+      "id": "Q2-TET-EVE22",
+      "solar": "2023-01-21",
+      "clock": "22:00",
+      "calendarProfile": "b3-vietnamese-utc7/v1:REUSED_PUBLISHED_ASTRONOMY_CONTROL",
+      "lunar": {
+        "year": 2022,
+        "month": 12,
+        "day": 30,
+        "leap": false
+      },
+      "effectiveMonth": 12,
+      "sourceProfile": "T1_ANCHORS_CIVIL_LUNAR_INPUT",
+      "hourBranchIndex": 11,
+      "expected": {
+        "menh": 2,
+        "than": 0
+      },
+      "status": "SOURCE_PROFILE_MATCH",
+      "fullGolden": false,
+      "conditions": [
+        "Published UTC+7 lunar tuple reused.",
+        "T1 table Hợi21–23; no disputed turnover operand used."
+      ]
+    },
+    {
+      "id": "Q2-TET-EVE23-RETAIN",
+      "solar": "2023-01-21",
+      "clock": "23:00",
+      "calendarProfile": "b3-vietnamese-utc7/v1:REUSED_PUBLISHED_ASTRONOMY_CONTROL",
+      "lunar": {
+        "year": 2022,
+        "month": 12,
+        "day": 30,
+        "leap": false
+      },
+      "effectiveMonth": 12,
+      "sourceProfile": "T1_ANCHORS_CONDITIONAL_CIVIL_RETENTION",
+      "hourBranchIndex": 0,
+      "expected": {
+        "menh": 1,
+        "than": 1
+      },
+      "status": "NOT_VERIFIED",
+      "fullGolden": false,
+      "conditions": [
+        "T1 supports Tý branch only.",
+        "Retaining lunar2022/12/30 at23:00 is explicit conditional policy, not recovered T1 rule."
+      ]
+    },
+    {
+      "id": "Q2-TET-EVE23-ADVANCE",
+      "solar": "2023-01-21",
+      "clock": "23:00",
+      "calendarProfile": "b3-vietnamese-utc7/v1:REUSED_PUBLISHED_ASTRONOMY_CONTROL",
+      "lunar": {
+        "year": 2023,
+        "month": 1,
+        "day": 1,
+        "leap": false
+      },
+      "effectiveMonth": 1,
+      "sourceProfile": "T1_ANCHORS_CONDITIONAL_NEXT_DATE",
+      "hourBranchIndex": 0,
+      "expected": {
+        "menh": 2,
+        "than": 2
+      },
+      "status": "NOT_VERIFIED",
+      "fullGolden": false,
+      "conditions": [
+        "Hypothetical advancement of all year/month/day operands to independently known Jan22 tuple.",
+        "No claim every late-Tý school advances all three; not a source-authorized full policy."
+      ]
+    },
+    {
+      "id": "Q2-TET-DAY00",
+      "solar": "2023-01-22",
+      "clock": "00:00",
+      "calendarProfile": "b3-vietnamese-utc7/v1:REUSED_PUBLISHED_ASTRONOMY_CONTROL",
+      "lunar": {
+        "year": 2023,
+        "month": 1,
+        "day": 1,
+        "leap": false
+      },
+      "effectiveMonth": 1,
+      "sourceProfile": "T1_ANCHORS_CIVIL_LUNAR_INPUT",
+      "hourBranchIndex": 0,
+      "expected": {
+        "menh": 2,
+        "than": 2
+      },
+      "status": "SOURCE_PROFILE_MATCH",
+      "fullGolden": false,
+      "conditions": [
+        "Published UTC+7 lunar2023/1/1 reused.",
+        "Same Tý branch as23:00 does not imply same effective month/year."
+      ]
+    }
+  ],
+  "blockedComponents": [
+    "Historical natal leap split including exact day15 and hour dependence",
+    "Historical 23:00 civil/lunar/day/year rollover authority",
+    "Source-complete main-star day/Cục cells at these leap and late-Tý inputs",
+    "Thiên Quý semantic ambiguity and unresolved source/default discrepancies",
+    "Full source-profile specification and all97 star-instance independent expectations"
+  ],
+  "negativeControls": [
+    {
+      "id": "Q2-NEG-MISSING-MONTH",
+      "mutation": "effectiveMonth=null",
+      "expected": "INPUT_NOT_EVALUABLE"
+    },
+    {
+      "id": "Q2-NEG-MISSING-HOUR",
+      "mutation": "hourBranchIndex=null",
+      "expected": "INPUT_NOT_EVALUABLE"
+    },
+    {
+      "id": "Q2-NEG-PROFILE",
+      "mutation": "Relabel modern >15 day15 as product >=15",
+      "expected": "SOURCE_VARIANT_NOT_SUBSTITUTABLE"
+    },
+    {
+      "id": "Q2-NEG-CALENDAR",
+      "mutation": "Relabel UTC+7 controls as generic Chinese calendar",
+      "expected": "INPUT_NOT_EVALUABLE"
+    },
+    {
+      "id": "Q2-NEG-INDEX",
+      "mutation": "Reverse branch direction",
+      "expected": "Q2-LEAP14 anchor pair must fail (0,6)"
+    },
+    {
+      "id": "Q2-NEG-SPAN",
+      "mutation": "Change source originalText without digest update",
+      "expected": "REJECT_EVIDENCE_INTEGRITY"
+    },
+    {
+      "id": "Q2-NEG-HASH",
+      "mutation": "Change source digest",
+      "expected": "REJECT_EVIDENCE_INTEGRITY"
+    },
+    {
+      "id": "Q2-NEG-REVISION",
+      "mutation": "Reuse controls as full-chart proof at incompatible natal/profile revision",
+      "expected": "INPUT_NOT_EVALUABLE"
+    }
+  ],
+  "fullGoldenStatus": "NOT_VERIFIED"
+}

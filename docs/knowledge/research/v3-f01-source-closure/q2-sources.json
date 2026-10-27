@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "baseline": "152576b00b804730fa014783183081bd768598a6",
+  "sources": [
+    {
+      "id": "Q2-T1-ANCHORS",
+      "family": "T1_TANBIEN",
+      "edition": "tan-bien-retypeset-277-cover-1956",
+      "locator": "PDF printed pp6–7 §§4 ĐỊNH GIỜ /5 AN MỆNH /6 AN THÂN",
+      "path": "docs/knowledge/research/v3-f01-source-closure/evidence/q2-t1-anchors.txt",
+      "sha256": "92ed620fe46b10ce9368aacc968c082f2288fc0f5fd02ce738d3372e97583130",
+      "acquiredAt": "2026-10-27T16:17:40.453450+00:00",
+      "acquisitionKind": "LOCAL_REEXTRACTION_OR_HTTP_AS_STATED",
+      "originalText": "23 giờ - 1 giờ Tý",
+      "context": "Hour table, Mệnh paragraph and opening Thân paragraph; printed page7 header retained; direct PDF extraction replayed.",
+      "imageVerification": "VISUALLY_VERIFIED_RENDERED_WORKING_RETYPE_PP6_7",
+      "status": "SOURCE_PROFILE_MATCH",
+      "authorityScope": "Hour branch and month/hour anchor geometry only; no leap split or date/year rollover authority",
+      "origin": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "authentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "historicalOriginal": false,
+      "extractor": "pypdf 6.10.0: pages5/6 zero-based; join LF; substring from 4. ĐỊNH GIỜ to before Thân chỉ có thể",
+      "startLine": 1,
+      "endLine": 21
+    },
+    {
+      "id": "Q2-QING-HOUR",
+      "family": "QING_IZTRO_TRANSCRIPTION",
+      "edition": "QING_IZTRO_TRANSCRIPTION",
+      "locator": "卷三 論人生時安命吉兇 / 論人生時要審的確; existing derived-juan3.txt inclusive lines109–113",
+      "path": "docs/knowledge/research/v3-f01-source-closure/evidence/q2-qing-hour.txt",
+      "sha256": "9f2d6211a5acc8122ff323f84197060fc84798d542c4138300df95d6fa0893f6",
+      "acquiredAt": "2026-10-27T16:17:40.453450+00:00",
+      "acquisitionKind": "LOCAL_REEXTRACTION_OR_HTTP_AS_STATED",
+      "originalText": "如人生子亥二時最難定，準要仔細推祥，如子時有十刻，上午刻屬昨夜亥時，下午刻屬今日子時，如天氣陰雨之際，必須羅經以定真確時候，若差訛則命不準矣。",
+      "context": "Retain exact 上午刻/下午刻 spelling; do not silently emend into 上五刻/下五刻.",
+      "imageVerification": "TEXT_ONLY_NOT_VISUALLY_VERIFIED",
+      "status": "SOURCE_AMBIGUOUS",
+      "authorityScope": "Warns about identifying 子/亥; no operational Gregorian 23:00 or lunar/year rollover proof",
+      "origin": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "authentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "startLine": 1,
+      "endLine": 5
+    },
+    {
+      "id": "Q2-MODERN-HELPER",
+      "family": "QING_IZTRO_MODERN_SOFTWARE",
+      "edition": "iztro-modern-2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "locator": "src/utils/index.ts fixLunarMonthIndex, fixLunarDayIndex, timeToIndex; existing source-span lines509–579",
+      "path": "docs/knowledge/research/v3-f01-source-closure/evidence/q2-modern-helper.txt",
+      "sha256": "f0590faab503493244ae4a8c33beac6643516848bcfbef332c9117d72c7b79a7",
+      "acquiredAt": "2026-10-27T16:17:40.453450+00:00",
+      "acquisitionKind": "LOCAL_REEXTRACTION_OR_HTTP_AS_STATED",
+      "originalText": "const needToAdd = isLeap && fixLeap && lunarDay > 15 && timeIndex !== 12;",
+      "context": "Includes Chinese comment explicitly saying leap二月十五(含) remains二月, day-index helper and 0/12 API hour split.",
+      "imageVerification": "TEXT_ONLY_NOT_VISUALLY_VERIFIED",
+      "status": "SOURCE_PROFILE_MATCH",
+      "authorityScope": "Precisely defines named modern helper; no historical authority and no full astrolabe claim",
+      "origin": "docs/knowledge/research/fortune/modern-decadal-mutagen/source-span.txt",
+      "authentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "upstreamRepository": "https://github.com/SylarLong/iztro",
+      "upstreamPin": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "upstreamUtilsSha256": "9f3699115c9c149dc261f9a293e6c7ad40ac4f744884dba21b367b96d9bbfe16",
+      "sourceFamilyDependence": "Software and iztro prose are one attributed modern lineage, not independent authorities.",
+      "startLine": 1,
+      "endLine": 71
+    },
+    {
+      "id": "Q2-MODERN-HOURS",
+      "family": "QING_IZTRO_MODERN_SOFTWARE",
+      "edition": "iztro-docs c409841b3fdf19221adad6f075cf969fa6514fa2",
+      "locator": "learn/basis.md 十二时辰 lines348–366",
+      "path": "docs/knowledge/research/v3-f01-source-closure/evidence/q2-modern-hours.txt",
+      "sha256": "b59c0192dcfe7d91873d0883b74a923d80570bcec1cc96be6389f99f0213cbee",
+      "acquiredAt": "2026-10-27T16:17:40.453450+00:00",
+      "acquisitionKind": "LOCAL_REEXTRACTION_OR_HTTP_AS_STATED",
+      "originalText": "|早子时|00:00～01:00|",
+      "context": "Modern explainer identifies two civil-clock intervals; it does not say how natal year/month/day must change.",
+      "imageVerification": "TEXT_ONLY_NOT_VISUALLY_VERIFIED",
+      "status": "SOURCE_PROFILE_MATCH",
+      "authorityScope": "Modern early/late Zi labels only",
+      "origin": "https://raw.githubusercontent.com/SylarLong/iztro-docs/c409841b3fdf19221adad6f075cf969fa6514fa2/learn/basis.md",
+      "authentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFetchedSha256": "e31eca2d2bc5cedfb6b88318ea12b567b30807cf0a7d7c5b903ba837630b9aa6",
+      "independentAuthorityCount": 0,
+      "pinnedFetchEqualsInitialMainFetch": true,
+      "startLine": 1,
+      "endLine": 20
+    }
+  ],
+  "searchLimits": [
+    {
+      "target": "T1 working text 277 pages",
+      "method": "Literal nhuận search plus boundary §§4–6 inspection",
+      "result": "Prior N no leap rule finding preserved; no historical-original authentication; cannot prove absence in other editions."
+    },
+    {
+      "target": "Local Qing/iztro 卷二/卷三 transcriptions",
+      "method": "Literal 閏/闰/早子/晚子/子初/子正 and 子/亥 time context",
+      "result": "No relevant leap split passage found; 晚子貴 in 太陽子女 is late-born child language, excluded as false hit."
+    },
+    {
+      "target": "Current iztro docs learn/setup.md and learn/basis.md",
+      "method": "Fresh HTTP fetch and keyword search",
+      "result": "Early/late clock labels found, no leap-half authority in those two pages; docs and software same modern family."
+    }
+  ]
+}
