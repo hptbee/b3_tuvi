@@ -338,3 +338,5 @@ It establishes neither new classical meanings nor permission to publish.
 `backend/test/temporalPreview.test.mjs` reuses the frozen P7 source-derived19major/12minor/four dated expectations as the expected side; no temporal predicate applicability is inferred. Source-only metadata fingerprints are contract pins, not calculation oracles. Malformed/stale/profile controls are synthetic.
 
 `backend/test/temporalPreview.integration.test.mjs` exercises the actual existing authenticated loopback worker, Ref001 source-derived contrast positions and independent Tết year boundaries; authorization, input tampering, withholding and legacy-protocol checks are engineering security regressions. No expert/source-authentication/publication approval is claimed.
+
+`backend/test/temporalClauseContract.test.mjs` checks the pinned T01/T05 preparation trees and neutral claim scope, with synthetic mutations and isolated copies of source spans to test drift and removal. It does not assert temporal applicability or source authentication.
