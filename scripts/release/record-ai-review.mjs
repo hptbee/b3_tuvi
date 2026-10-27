@@ -119,9 +119,10 @@ export function runRecord(argv, options = {}) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     try {
         const { status, reportPath, starId } = runRecord(process.argv.slice(2));
-        const build = args(process.argv.slice(2)).library.readInputs ? 'buildContextualRelease.mjs' : 'buildStarRelease.mjs';
+        const library = args(process.argv.slice(2)).library;
+        const build = library.buildCommand ?? (library.readInputs ? 'backend/scripts/buildContextualRelease.mjs' : 'backend/scripts/buildStarRelease.mjs');
         console.log(status === 'recorded'
-            ? `recorded ${starId}: ${reportPath} and one appended decision. Next: node backend/scripts/${build} --write, then --check.`
+            ? `recorded ${starId}: ${reportPath} and one appended decision. Next: node ${build} --write, then --check.`
             : `${starId}: this report is already recorded (${reportPath}); nothing changed.`);
     } catch (error) {
         console.error(`FAIL ${error.message}`);

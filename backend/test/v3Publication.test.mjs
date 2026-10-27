@@ -1,0 +1,94 @@
+// Source-comparative integrity and isolated SYNTHETIC release lifecycle. No real reviewer session/decision.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {V3_LIBRARY,V3_PATHS,readV3Inputs,deriveV3Release,v3CheckProblems} from '../scripts/buildV3Release.mjs';
+import {PILOT_TOKEN,PILOT_UNIT_ID,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent} from '../src/knowledge/v3Release/v3Content.js';
+import {deriveV3Packet,V3_SOURCE_PATHS} from '../src/knowledge/v3Release/v3Inputs.js';
+import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
+import {buildBundle,runPrepare} from '../../scripts/release/prepare-ai-review.mjs';
+import {recordReview} from '../../scripts/release/record-ai-review.mjs';
+import {compareAiLedgers,compareRevisionFiles,headRegistries} from '../../scripts/release/check-star-ledger.mjs';
+import {syncAiLedger,serialize} from '../scripts/buildStarRelease.mjs';
+import {aiFixtureTexts,fixtureReview} from './fixtures/aiReleaseFixtures.mjs';
+const NOW=Date.parse('2026-10-27T00:00:00Z');
+const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
+const real=readV3Inputs(V3_LIBRARY,root),record=JSON.parse(real.packet).records[0];
+const evaluate=x=>v3AiReleaseEvaluator.evaluate({...x,now:NOW}).records[0];
+const clone=x=>structuredClone(x);
+test('canonical V3 token is exact and separate from same-line CSI/general/P3 identities; real pilot stays withheld',()=>{
+ assert.equal(unitIdOf(tokenOf(PILOT_UNIT_ID)),PILOT_UNIT_ID);
+ for(const v of ['CSI-v1-tu_vi-phuc_duc-08','tham_lang','P3-I-011','../evil'])assert.throws(()=>tokenOf(v));
+ for(const t of [PILOT_TOKEN+'=',PILOT_TOKEN+'A','v3u-%%%','v3u-'])assert.throws(()=>unitIdOf(t));
+ assert.match(V3_LIBRARY.aiPolicy,/backend\/scripts\/buildV3Release\.mjs --sync-ledger/);
+ assert.doesNotMatch(V3_LIBRARY.aiPolicy,/backend\/scripts\/buildStarRelease\.mjs --sync-ledger/);
+ assert.match(V3_LIBRARY.aiPolicy,/record-ai-review\.mjs --library v3/);
+ assert.equal(JSON.parse(real.aiLedger).policy,V3_LIBRARY.aiPolicy);
+ assert.equal(real.revisionProblem,null);const {artifact,evaluation}=deriveV3Release(real);
+ assert.deepEqual(evaluation.records[0].reasons,['AI_NO_DECISION']);assert.deepEqual(artifact.candidates,[{candidateId:PILOT_TOKEN,publication:'withheld'}]);
+ assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
+ assert.equal(record.definition.lineage.relations.length,2);assert.ok(JSON.stringify(record.definition.lineage.relations).includes('SHOWN_TOGETHER'));
+ assert.ok(record.publicContent.relationNoticeVi.includes('chưa thống nhất'));
+});
+test('current bundle/dry-run is complete and grants nothing; current exact digest changes with all meaningful definition/editorial changes',()=>{
+ const bundle=buildBundle('v3',PILOT_TOKEN,{root});assert.equal(bundle.schema,'b3.ai-review-bundle/1');assert.equal(bundle.contentDigest,record.contentDigest);
+ assert.equal(bundle.currentEvaluation.checks.aiVerification,false);assert.equal(bundle.citations.length,3);assert.ok(bundle.reportTemplate.provenanceEvidence.includes('<actual'));
+ const before=read(V3_PATHS.aiLedger);const result=runPrepare(['--library','v3','--star',PILOT_TOKEN,'--dry-run'],{root});assert.equal(result.contentDigest,record.contentDigest);assert.equal(read(V3_PATHS.aiLedger),before);
+ assert.throws(()=>buildBundle('contextual',PILOT_TOKEN,{root}));assert.throws(()=>buildBundle('v3','CSI-v1-tu_vi-phuc_duc-08',{root}));
+ const changes=[r=>r.definition.clause+='X',r=>r.definition.anchors.cohostStarIds=[],r=>r.definition.anchors.functionPalaceId='menh',r=>r.definition.condition={op:'true'},r=>r.definition.exclusion={op:'false'},r=>r.definition.attributes.valence='FAVOURABLE',r=>r.definition.conventions.push('invented'),r=>r.definition.lineage.relations.pop(),r=>r.definition.lineage.sourceRefs[0].editionId+='x',
+  ...EDITORIAL_FIELDS.map(k=>r=>{if(k==='paragraphs')r.editorialDefinition.editorial[k].push('Lời khác.');else r.editorialDefinition.editorial[k]+=' Lời khác.';})];
+ for(const change of changes){const r=clone(record);change(r);const next=recordOf(r.definition,r.editorialDefinition);assert.notEqual(next.contentDigest,record.contentDigest);}
+ for(const field of ['conditionVi','exclusionVi','cautionVi','attributionVi','relationNoticeVi']){const packet=JSON.parse(real.packet);delete packet.records[0].publicContent[field];assert.equal(evaluate({...real,packet:JSON.stringify(packet)}).eligible,false);}
+});
+test('source, clause, identity, relation and nested definition corruption fails source derivation or exact current digest',()=>{
+ for(const target of [V3_SOURCE_PATHS.pilot,V3_SOURCE_PATHS.units,V3_SOURCE_PATHS.relations,record.definition.lineage.sourceRefs[0].path]){
+  const d=deriveV3Packet(p=>p===target?(target.endsWith('.txt')?read(p).split('\n').map((line,i)=>i===799?line+'改':line).join('\n'):read(p)+'\n'):read(p));assert.equal(d.packet,null,target);
+ }
+ const privateTexts=["backend/src/private.js", "scripts/release/private.json", "frontend/src/private.js", "src/private.json", ".b3/review.json", "../private/review.json", "/workspace/review.json", "/etc/private.json", "/private", "C:\\private\\review.json", "C:/private/review.json", "\\\\server\\private\\review.json", "\\private\\review.json", "file:///workspace/review.json", "P3-I-011", "LuậnP3-I-011", "P3-F-PRIVATE", "P5-C-HOUR-PARITY", "P5-G-PRIVATE", "P1:private", "P7:private", "REL-R-03", "CSI-v1-private", "v3u-private"];
+ for(const privateText of privateTexts){
+  for(const field of EDITORIAL_FIELDS){const e=clone(record.editorialDefinition.editorial),text=`Tham khảo ${privateText} trong hồ sơ.`;e[field]=field==='paragraphs'?[text]:text;
+   assert.equal(validEditorial(e),false,`${field}: ${privateText}`);assert.throws(()=>recordOf(record.definition,{...record.editorialDefinition,editorial:e}),/V3_EDITORIAL_SHAPE/);}
+  for(const field of ['paragraphs',...PUBLIC_FIELDS.filter(k=>k.endsWith('Vi'))]){const c=clone(record.publicContent),text=`Tham khảo ${privateText} trong hồ sơ.`;c[field]=field==='paragraphs'?[text]:text;
+   assert.equal(validPublicContent(c),false,`${field}: ${privateText}`);}
+ }
+ const ordinary='Theo sách cổ, cát/hung và “phúc mỏng” giữ nguyên sắc thái.';
+ const e=clone(record.editorialDefinition.editorial),c=clone(record.publicContent);
+ for(const field of EDITORIAL_FIELDS)e[field]=field==='paragraphs'?[ordinary]:ordinary;
+ for(const field of ['paragraphs',...PUBLIC_FIELDS.filter(k=>k.endsWith('Vi'))])c[field]=field==='paragraphs'?[ordinary]:ordinary;
+ assert.equal(validEditorial(e),true);assert.equal(validPublicContent(c),true);
+ assert.equal(recordOf(record.definition,record.editorialDefinition).contentDigest,record.contentDigest);
+ const stale=JSON.parse(real.packet);stale.records[0].publicContent.cautionVi='Một lời khác.';assert.equal(evaluate({...real,packet:JSON.stringify(stale)}).eligible,false);
+});
+test('one canonical policy evaluator rejects missing/rejected/stale/malformed/reused general or CSI decisions; released fixtures are isolated',()=>{
+ const approved=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[PILOT_TOKEN]});assert.equal(evaluate(approved).eligible,true);
+ for(const edit of [x=>x.aiLedger=null,x=>x.reports={},x=>x.aiReviewers='{}',x=>{const l=JSON.parse(x.aiLedger);l.entries[0].aiVerification[0].reviewedDigest='a'.repeat(64);x.aiLedger=JSON.stringify(l);},x=>{const l=JSON.parse(x.aiLedger);l.libraryId='star-library-v2';x.aiLedger=JSON.stringify(l);},x=>{const l=JSON.parse(x.aiLedger);l.entries[0].starId='CSI-v1-tu_vi-phuc_duc-08';x.aiLedger=JSON.stringify(l);},x=>{x.packet='{"schema":1,"schema":2}';}]){const x=clone(approved);edit(x);assert.equal(evaluate(x).eligible,false);}
+ const rejected=aiFixtureTexts(V3_LIBRARY,real.packet,{edit({entry,reports}){const r=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,record.contentDigest,{decision:'rejected'});entry(PILOT_TOKEN).aiVerification=[r.decision];reports[r.path]=r.text;}});
+ assert.equal(evaluate(rejected).eligible,false);assert.ok(evaluate(rejected).reasons.includes('AI_REJECTED'));
+ assert.equal(deriveV3Release(approved,{now:NOW}).artifact.candidates[0].publication,'released');
+ assert.equal(deriveV3Release(real).artifact.candidates[0].publication,'withheld');
+});
+test('existing report recorder and revision lifecycle work only in a scratch repository; stale report and unregistered motivation denied',t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'b3-v3-review-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const put=(p,text)=>{const file=path.join(dir,p);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);return file;};
+ const pilot=JSON.parse(read(V3_SOURCE_PATHS.pilot));for(const p of [...Object.values(V3_SOURCE_PATHS),...pilot.sourceRefs.map(s=>s.path)])put(p,read(p));
+ const initial=aiFixtureTexts(V3_LIBRARY,real.packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
+ const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,record.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
+ assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'recorded');assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'already-recorded');
+ const before=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');
+ const editorial=clone(record.editorialDefinition.editorial);editorial.cautionVi+=' Lời luận cần được đọc cùng nguồn.';
+ const revision={schema:'b3.v3-editorial-revisions/1',libraryId:V3_LIBRARY_ID,policy:'b3-release-policy/3',revisions:[{starId:PILOT_TOKEN,baseDigest:record.contentDigest,revision:1,motivatedBy:rejected.path,editorial,
+  sentenceMap:EDITORIAL_FIELDS.map(field=>({field,sha256:digestOf(editorial[field]),sourceIds:[]})),rationale:'SYNTHETIC FIXTURE: exercise changed wording after a rejection.'}]};
+ const revisionPath=`${V3_LIBRARY.revisionsDir}/REVISIONS-1.json`;put(revisionPath,serialize(revision));
+ const revised=readV3Inputs(V3_LIBRARY,dir);assert.equal(revised.revisionProblem,null);const next=JSON.parse(revised.packet).records[0];assert.notEqual(next.contentDigest,record.contentDigest);
+ put(V3_PATHS.aiLedger,serialize(syncAiLedger(V3_LIBRARY,revised.packet,before)));
+ const current=readV3Inputs(V3_LIBRARY,dir);assert.equal(evaluate(current).eligible,false);assert.ok(evaluate(current).reasons.includes('AI_NO_DECISION'));
+ assert.throws(()=>recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}));
+ const registries=headRegistries({...initial},NOW),records=new Map([[PILOT_TOKEN,next.contentDigest]]),head=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');
+ assert.deepEqual(compareAiLedgers(before,head,V3_PATHS.aiLedger,{libraryId:V3_LIBRARY_ID,records,registries,baseRegistries:registries,reports:{[rejected.path]:rejected.text},now:NOW,superseded:new Map([[PILOT_TOKEN,revised.superseded]])}),[]);
+ assert.ok(compareRevisionFiles({[revisionPath]:serialize(revision)},{[revisionPath]:'{}'}).length);
+ put(V3_PATHS.aiLedger,initial.aiLedger);assert.ok(readV3Inputs(V3_LIBRARY,dir).revisionProblem);
+ assert.equal(read(V3_PATHS.aiLedger),real.aiLedger,'canonical decisions remain untouched');
+});

@@ -1,0 +1,61 @@
+// Policy/3 V3 family builder. Default is read-only; no reviewer execution. Writes require explicit CLI flags.
+import fs from 'node:fs';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {RELEASE_POLICY,publicProvenance,sha256Hex} from '../src/knowledge/stars/starContent.js';
+import {AI_REVIEWERS_PATH,aiLedgerPath,aiReviewsDir,decisionProblem} from '../src/knowledge/stars/aiReleasePolicy.js';
+import {V3_LIBRARY_ID,V3_ARTIFACT_SCHEMA,V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
+import {deriveV3Packet} from '../src/knowledge/v3Release/v3Inputs.js';
+import {revisionFilesProblem} from '../src/knowledge/stars/recordRevisions.js';
+import {applyV3Revisions} from '../src/knowledge/v3Release/v3Revisions.js';
+import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
+import {REPO_ROOT,AI_LEDGER_POLICY,readReports,readRevisions,symlinkedUnder,serialize,syncAiLedger,aiLedgerDrift,reportsSha256,futureTimestamps} from './buildStarRelease.mjs';
+export const V3_PATHS=Object.freeze({reviewers:'docs/knowledge/releases/authorized-reviewers.json',aiReviewers:AI_REVIEWERS_PATH,
+ aiLedger:aiLedgerPath(V3_LIBRARY_ID),artifact:'backend/src/knowledge/v3Release/v3-release.v1.json'});
+export const readV3Text=(root,p)=>{try{if(symlinkedUnder(root,p))return null;const f=path.join(root,p);return fs.lstatSync(f).isFile()?fs.readFileSync(f,'utf8').replaceAll('\r\n','\n'):null;}catch{return null;}};
+export const V3_AI_LEDGER_POLICY=AI_LEDGER_POLICY
+ .replace('backend/scripts/buildStarRelease.mjs --sync-ledger','backend/scripts/buildV3Release.mjs --sync-ledger')
+ .replace('scripts/release/record-ai-review.mjs from','scripts/release/record-ai-review.mjs --library v3 from');
+export const V3_LIBRARY=Object.freeze({libraryId:V3_LIBRARY_ID,contentVersion:'v3-interpretation-units/1',starIds:V3_RECORD_IDS,paths:V3_PATHS,
+ reviewsDir:aiReviewsDir(V3_LIBRARY_ID),revisionsDir:`docs/knowledge/releases/${V3_LIBRARY_ID}/revisions`,aiPolicy:V3_AI_LEDGER_POLICY,
+ evaluator:v3AiReleaseEvaluator,buildCommand:'backend/scripts/buildV3Release.mjs',readInputs:(library,root)=>readV3Inputs(library,root)});
+export function readV3Inputs(library=V3_LIBRARY,root=REPO_ROOT,options={}){
+ const read=options.read??(p=>readV3Text(root,p)),reports=options.reports??readReports(library,root),revisions=options.revisions??readRevisions(library,root),derivation=deriveV3Packet(read);
+ let packet=derivation.packet,revisionProblem=null,superseded=new Set();
+ try{if(symlinkedUnder(root,library.revisionsDir)||symlinkedUnder(root,library.reviewsDir))throw Error('V3_SYMLINKED_INPUT');
+  const names=revisionFilesProblem(Object.keys(revisions));if(names)throw Error(names);if(!packet)throw Error(derivation.problem);const registries=v3AiReleaseEvaluator.readRegistries({aiReviewers:read(library.paths.aiReviewers),reviewers:read(library.paths.reviewers),now:Date.now()});
+  const ledger=v3AiReleaseEvaluator.readLedger(read(library.paths.aiLedger));
+  const verify=(reportPath,digest)=>{const entry=ledger.value?.get(V3_RECORD_IDS[0]),d=entry?.aiVerification.find(d=>d.reportPath===reportPath);return Boolean(d)&&!registries.reason&&!decisionProblem(d,{libraryId:V3_LIBRARY_ID,starId:V3_RECORD_IDS[0],contentDigest:digest,profiles:registries.profiles,reports,now:Date.now(),requireApproval:false});};
+  const applied=applyV3Revisions(packet,Object.values(revisions),reports,verify);packet=applied.packet;superseded=applied.superseded;}catch(e){revisionProblem=e.message;packet=null;}
+ return {packet:packet?JSON.stringify(packet):'{}',derivation,revisionProblem,superseded,revisions,reports,
+  aiLedger:read(library.paths.aiLedger),aiReviewers:read(library.paths.aiReviewers),reviewers:read(library.paths.reviewers)};
+}
+export function deriveV3Release(inputs,{now=Date.now()}={}){
+ const evaluation=v3AiReleaseEvaluator.evaluate({...inputs,now});let packet=null;try{packet=JSON.parse(inputs.packet);}catch{}
+ const records=new Map((packet?.records??[]).map(r=>[r.starId,r]));
+ const artifact={schema:V3_ARTIFACT_SCHEMA,libraryId:V3_LIBRARY_ID,policy:RELEASE_POLICY,contentVersion:V3_LIBRARY.contentVersion,
+  derivedFrom:{packetSha256:sha256Hex(inputs.packet??''),aiLedgerSha256:sha256Hex(inputs.aiLedger??''),aiReviewersSha256:sha256Hex(inputs.aiReviewers??''),reviewersSha256:sha256Hex(inputs.reviewers??''),reportsSha256:reportsSha256(inputs.reports)},
+  candidates:evaluation.records.map(r=>r.eligible?{candidateId:r.starId,publication:'released',contentDigest:r.contentDigest,publicContent:records.get(r.starId).publicContent,provenance:publicProvenance(r.provenance.sourceAuthentication)}:{candidateId:r.starId,publication:'withheld'})};
+ return {artifact,evaluation};
+}
+export function v3CheckProblems(inputs,artifact,committed,{root=REPO_ROOT,now=Date.now()}={}){
+ return [...futureTimestamps(inputs,now),...(inputs.revisionProblem?[inputs.revisionProblem]:[]),
+  ...Object.values(V3_PATHS).filter(p=>symlinkedUnder(root,p)).map(()=> 'V3_SYMLINKED_INPUT'),
+  ...aiLedgerDrift(V3_LIBRARY,inputs.packet,inputs.aiLedger),...(committed!==serialize(artifact)?['V3_ARTIFACT_STALE']:[])];
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const args=process.argv.slice(2);if(args.length>1||args.some(a=>!['--check','--write','--sync-ledger'].includes(a)))throw Error('Use --check, --write or --sync-ledger');
+ const inputs=readV3Inputs(),{artifact,evaluation}=deriveV3Release(inputs);
+ if(args.includes('--sync-ledger')){
+  if(inputs.revisionProblem)throw Error(inputs.revisionProblem);
+  fs.mkdirSync(path.dirname(path.join(REPO_ROOT,V3_PATHS.aiLedger)),{recursive:true});
+  if(symlinkedUnder(REPO_ROOT,V3_PATHS.aiLedger))throw Error('V3_SYMLINKED_INPUT');
+  fs.writeFileSync(path.join(REPO_ROOT,V3_PATHS.aiLedger),serialize(syncAiLedger(V3_LIBRARY,inputs.packet,inputs.aiLedger)));
+ }else if(args.includes('--write')){
+  const problems=v3CheckProblems(inputs,artifact,serialize(artifact));if(problems.length)throw Error(problems.join(', '));
+  fs.writeFileSync(path.join(REPO_ROOT,V3_PATHS.artifact),serialize(artifact));
+ }else if(args.includes('--check')){
+  const problems=v3CheckProblems(inputs,artifact,readV3Text(REPO_ROOT,V3_PATHS.artifact));if(problems.length)throw Error(problems.join(', '));
+ }
+ console.log(JSON.stringify({libraryId:V3_LIBRARY_ID,records:evaluation.records.map(r=>({id:r.starId,publication:r.eligible?'RELEASED':'WITHHELD',reasons:r.reasons}))}));
+}

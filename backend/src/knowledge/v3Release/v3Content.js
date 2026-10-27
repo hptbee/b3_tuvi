@@ -1,0 +1,46 @@
+// Canonical publication identity. No applicability evaluation or publication decision lives here.
+import {canonicalJson,sha256Hex,PROVENANCE_NOTE_VI} from '../stars/starContent.js';
+export const V3_LIBRARY_ID='v3-interpretation-units';
+export const V3_PACKET_SCHEMA='b3.v3-publication-packet/1';
+export const V3_CONTENT_SCHEMA='b3.v3-publication-content/1';
+export const V3_ARTIFACT_SCHEMA='b3.v3-release/1';
+export const PILOT_UNIT_ID='P2:tham_lang:phuc_duc:2';
+export function tokenOf(unitId){
+ if(typeof unitId!=='string'||!/^P2:[a-z][a-z0-9_]*:[a-z][a-z0-9_]*:[1-9][0-9]*$/.test(unitId)||Buffer.byteLength(unitId)>128)throw Error('V3_INVALID_UNIT_ID');
+ return 'v3u-'+Buffer.from(unitId,'utf8').toString('base64url');
+}
+export function unitIdOf(token){
+ if(typeof token!=='string'||!/^v3u-[A-Za-z0-9_-]+$/.test(token)||token.length>176)throw Error('V3_INVALID_TOKEN');
+ const id=new TextDecoder('utf-8',{fatal:true}).decode(Buffer.from(token.slice(4),'base64url'));
+ if(tokenOf(id)!==token)throw Error('V3_NONCANONICAL_TOKEN');return id;
+}
+export const PILOT_TOKEN=tokenOf(PILOT_UNIT_ID);
+export const V3_RECORD_IDS=Object.freeze([PILOT_TOKEN]);
+export const digestOf=value=>sha256Hex(canonicalJson(value));
+export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);
+export const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
+export const EDITORIAL_FIELDS=Object.freeze(['paragraphs','conditionVi','exclusionVi','cautionVi','detailVi','relationNoticeVi','attributionVi','sourceDisclosureVi']);
+export const PUBLIC_FIELDS=Object.freeze(['starId','palace','cohostStarIds','polarity','paragraphs','conditionVi','exclusionVi','cautionVi','sourceExplanationVi','relationNoticeVi','attributionVi','sourceDisclosureVi']);
+// Reject private identifiers and filesystem syntax in public prose, while retaining ordinary cát/hung wording.
+const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-v[0-9]+-|v3u-)|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
+const text=v=>typeof v==='string'&&v.trim().length>0&&v.length<=4000&&!PRIVATE_PUBLIC_TEXT.test(v);
+export function validEditorial(e){return exact(e,EDITORIAL_FIELDS)&&Array.isArray(e.paragraphs)&&e.paragraphs.length>0&&e.paragraphs.length<=8&&e.paragraphs.every(text)&&EDITORIAL_FIELDS.filter(k=>k!=='paragraphs').every(k=>text(e[k]));}
+export function publicContentOf(definition,editorialDefinition){
+ const a=definition.anchors,e=editorialDefinition.editorial;
+ if(!validEditorial(e))throw Error('V3_EDITORIAL_SHAPE');
+ return {starId:a.hostStarId,palace:a.functionPalaceId,cohostStarIds:a.cohostStarIds,polarity:definition.attributes.valence.toLowerCase(),
+  paragraphs:e.paragraphs,conditionVi:e.conditionVi,exclusionVi:e.exclusionVi,cautionVi:e.cautionVi,sourceExplanationVi:e.detailVi,
+  relationNoticeVi:e.relationNoticeVi,attributionVi:e.attributionVi,sourceDisclosureVi:e.sourceDisclosureVi};
+}
+export function validPublicContent(c){
+ return exact(c,PUBLIC_FIELDS)&&c.starId==='tham_lang'&&c.palace==='phuc_duc'&&equal(c.cohostStarIds,['liem_trinh'])&&c.polarity==='unfavourable'
+  &&Array.isArray(c.paragraphs)&&c.paragraphs.length>0&&c.paragraphs.length<=8&&c.paragraphs.every(text)
+  &&PUBLIC_FIELDS.filter(k=>k.endsWith('Vi')).every(k=>text(c[k]));
+}
+export function recordOf(definition,editorialDefinition){
+ const starId=tokenOf(definition.unitId),recordId=`${V3_LIBRARY_ID}.${starId}`;
+ const publicContent=publicContentOf(definition,editorialDefinition),sourceRevision=digestOf(definition),editorialVersion=digestOf(editorialDefinition);
+ const contentDigest=digestOf({schema:V3_CONTENT_SCHEMA,libraryId:V3_LIBRARY_ID,recordId,unitId:definition.unitId,sourceRevision,editorialVersion,publicContent,provenanceDisclosureVi:PROVENANCE_NOTE_VI});
+ return {recordId,starId,contentDigest,sourceRevision,editorialVersion,definition,editorialDefinition,publicContent};
+}
+export function servedTexts(c){return [...(c?.paragraphs??[]),...PUBLIC_FIELDS.filter(k=>k.endsWith('Vi')).map(k=>c?.[k]),PROVENANCE_NOTE_VI];}

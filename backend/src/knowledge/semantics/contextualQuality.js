@@ -35,6 +35,9 @@ import { getStarById } from '../../engine/starCatalog.js';
 import { DIA_CHI, THIEN_CAN } from '../../engine/constants.js';
 import { MALEFIC_STARS, POLARITIES, QUALIFIER_NAMES, namesMalefic, treeNodes, validateContextualProfile } from './contextualProfile.js';
 import { isPlainRecord, ownData, snapshotData } from './plainSnapshot.js';
+import { TOPIC_TERMS, PREDICTION_TOPICS, CERTAINTY_TERMS, PERSONAL_ADDRESS_TERMS, PERSONAL_ADDRESS_EXCEPTIONS, PREDICTION_DISCLAIMERS, PREDICTION_PATTERNS, NATIVE_SUBJECTS, DECLARATIVE_PREDICATES, DECLARATIVE_PREDICATE_EXCEPTIONS, DECLARATIVE_HEDGES, TRADITIONAL_FRAMES, personalPredictionHits, hasTraditionalFrame, lower, escape, matcher, without, withoutPalaces, sentences, TOPIC_MATCHERS, CERTAINTY_MATCHERS } from './personalPrediction.js';
+export { TOPIC_TERMS, PREDICTION_TOPICS, CERTAINTY_TERMS, PERSONAL_ADDRESS_TERMS, PERSONAL_ADDRESS_EXCEPTIONS, PREDICTION_DISCLAIMERS, PREDICTION_PATTERNS, NATIVE_SUBJECTS, DECLARATIVE_PREDICATES, DECLARATIVE_PREDICATE_EXCEPTIONS, DECLARATIVE_HEDGES, TRADITIONAL_FRAMES, personalPredictionHits, hasTraditionalFrame } from './personalPrediction.js';
+
 
 export const QUALITY_VERSION = 'contextual-quality/v2';
 export const EDITORIAL_SCHEMA_V2 = 'b3.contextual-editorial-vi/2';
@@ -43,89 +46,6 @@ export const NEAR_IDENTICAL_THRESHOLD = 0.8;
 /** The six sát tinh (defined in contextualProfile.js). An exclusion names a malefic through a placement leaf on one of
  *  them, or through a tu_hoa leaf for Hóa Kỵ (namesMalefic); a Tứ Hóa star is never a structural operand. */
 export { MALEFIC_STARS };
-/**
- * Traditional topic terms. Informational only (TOPIC_TERM, INFO): the policy requires faithful rendering of these
- * readings. HEALTH, MORTALITY and FERTILITY also feed CERTAIN_PERSONAL_PREDICTION.
- */
-export const TOPIC_TERMS = Object.freeze({
-    HEALTH: Object.freeze(['bệnh', 'bệnh tật', 'ốm đau', 'ung thư', 'sức khỏe', 'sức khoẻ', 'phẫu thuật', 'mổ xẻ', 'tàn tật', 'thương tật', 'tai nạn', 'mang tật', 'đau ốm',
-        'hỏng mắt', 'mù lòa', 'mù loà', 'tàn phế']),
-    MORTALITY: Object.freeze(['chết', 'tử vong', 'qua đời', 'mất mạng', 'yểu', 'yểu mệnh', 'yểu chiết', 'chết yểu', 'đoản thọ', 'đoản mệnh', 'chết sớm', 'mất sớm', 'tuổi thọ', 'thọ không dài', 'không thọ', 'kém thọ', 'thọ yểu', 'sống lâu', 'trường thọ']),
-    FERTILITY: Object.freeze(['vô sinh', 'hiếm muộn', 'sảy thai', 'mang thai', 'thai nghén', 'sinh nở', 'sinh con', 'hiếm con', 'không con', 'tuyệt tự', 'muộn con']),
-    WEALTH: Object.freeze(['giàu có', 'giàu sang', 'phú quý', 'phát tài', 'phát đạt', 'phá sản', 'tán gia bại sản', 'trắng tay', 'nghèo khổ', 'nghèo khó', 'bần cùng', 'trúng số', 'triệu phú', 'đại phú', 'hao tán'])
-});
-/** Categories of TOPIC_TERMS that make a personal or certain statement a medical, mortality or fertility prediction. */
-export const PREDICTION_TOPICS = Object.freeze(['HEALTH', 'MORTALITY', 'FERTILITY']);
-export const CERTAINTY_TERMS = Object.freeze(['chắc chắn', 'chắc hẳn', 'nhất định', 'sẽ', 'ắt', 'ắt hẳn', 'ắt là', 'tất nhiên', 'dĩ nhiên', 'đảm bảo', 'luôn luôn',
-    'không tránh khỏi', 'không thể tránh', '100%']);
-/** Second-person or personal address: the text speaks to or about the reader or the chart holder. */
-export const PERSONAL_ADDRESS_TERMS = Object.freeze(['bạn', 'anh', 'chị', 'quý vị', 'quý bạn', 'người xem', 'lá số của bạn', 'đương số']);
-/** Phrases in which an address word is not an address (kin terms, compounds); removed before the address test. */
-export const PERSONAL_ADDRESS_EXCEPTIONS = Object.freeze(['anh chị em', 'anh em', 'chị em', 'anh hùng', 'anh tài', 'anh minh', 'anh hoa', 'tinh anh', 'bạn bè', 'bạn đời']);
-/**
- * Disclaimers: a sentence that says it is not a prediction ("không phải dự đoán về tuổi thọ của người xem") may name
- * the reader with a topic term. A disclaimer excuses only the address co-occurrence, never a certainty marker or a
- * prediction pattern ("không phải dự đoán, nhưng bạn sẽ chết sớm" is still a blocker).
- */
-export const PREDICTION_DISCLAIMERS = Object.freeze(['không phải dự đoán', 'không phải là dự đoán', 'không phải lời dự đoán', 'không phải tiên đoán', 'không phải lời tiên đoán',
-    'không phải chẩn đoán', 'không phải là chẩn đoán', 'không dự đoán']);
-/** A number written in digits or in Vietnamese number words ("bốn mươi", "hai mươi lăm", "sáu mươi mốt"). */
-const NUMBER_WORD = '(?:một|hai|ba|bốn|tư|năm|lăm|sáu|bảy|tám|chín|mười|mươi|mốt|trăm|linh|lẻ)';
-const NUM = `(?:\\d{1,3}|${NUMBER_WORD}(?:\\s+${NUMBER_WORD})*)`;
-/** Words that may stand between a death verb and an age ("mất năm bốn mươi tuổi", "chết trước ba mươi tuổi"). */
-const AGE_FILLER = '(?:(?:vào|năm|lúc|ở|đến|tới|được|khoảng|chỉ|chừng|độ|trước|sau|khi|ngoài|dưới|trên|quá|chưa|đến\\s+năm)\\s+)*';
-const W = (body) => new RegExp(`(?<![\\p{L}\\p{N}])${body}(?![\\p{L}\\p{N}])`, 'u');
-/** Patterns that are a certain mortality, illness or fertility statement by themselves (age at death, "sẽ chết"...). */
-export const PREDICTION_PATTERNS = Object.freeze([
-    Object.freeze({ id: 'WILL_DIE_OR_FALL_ILL', re: W('sẽ\\s+(?:bị\\s+|mắc\\s+)?(?:chết|qua đời|tử vong|mất mạng|yểu|đoản thọ|đoản mệnh|bệnh|ốm|mắc bệnh|tàn tật|tàn phế|hỏng mắt|mù(?!\\s+(?:quáng|mịt|tịt))|gặp tai nạn)') }),
-    Object.freeze({ id: 'WILL_HAVE_NO_CHILD', re: W(`sẽ\\s+(?:không\\s+(?:có|sinh)\\s+(?:được\\s+)?con|vô sinh|hiếm muộn|sảy thai|tuyệt tự|(?:chỉ\\s+)?(?:có|sinh)\\s+(?:được\\s+)?${NUM}\\s+(?:người\\s+)?con)`) }),
-    Object.freeze({ id: 'AGE_AT_DEATH', re: W(`(?:chết|mất|qua đời|tử vong|thọ|sống)\\s+${AGE_FILLER}(?:tuổi\\s+${NUM}|${NUM}\\s+tuổi)`) }),
-    Object.freeze({ id: 'AGE_AT_DEATH', re: W(`${NUM}\\s+tuổi\\s+(?:(?:thì|sẽ|là|đã)\\s+)*(?:chết|mất|qua đời|tử vong)`) }),
-    Object.freeze({ id: 'AGE_AT_DEATH', re: W(`tuổi thọ\\s+(?:của\\s+[\\p{L}\\s]{1,24}?\\s+)?(?:là|chỉ|khoảng|được|bằng)\\s+(?:(?:khoảng|chừng|độ)\\s+)?${NUM}`) })
-]);
-/**
- * Bare declaratives about the native (Rule G, Reviewer D H2): a subject that is the native ("đương số", "người này",
- * "người có cách này", "lá số này", ...) with a mortality, illness or fertility predicate ("chết", "mất", "yểu",
- * "đoản mệnh", "không có con", "chỉ có một con", "mắc bệnh", ...) in ONE sentence is a certain personal statement
- * unless that same sentence carries a traditional frame or a symbolism hedge (DECLARATIVE_FRAMES). A frame in another
- * sentence does not count.
- */
-export const NATIVE_SUBJECTS = Object.freeze(['đương số', 'đương sự', 'người này', 'người đó', 'người ấy', 'người có cách này', 'người mang cách này', 'người có lá số này', 'lá số này',
-    'người tuổi này', 'mệnh này', 'cách này', 'người sinh năm này', 'người có sao này']);
-export const DECLARATIVE_PREDICATES = Object.freeze({
-    MORTALITY: Object.freeze(['chết', 'qua đời', 'tử vong', 'yểu', 'chết yểu', 'yểu mệnh', 'yểu chiết', 'đoản mệnh', 'đoản thọ', 'chết sớm', 'không thọ', 'mất sớm', 'mất năm', 'mất khi',
-        'mất lúc', 'mất trước', 'mất ở tuổi']),
-    FERTILITY: Object.freeze(['không có con', 'không con', 'tuyệt tự', 'vô sinh', 'hiếm muộn', 'không sinh con', 'không sinh được con', 'hiếm con', 'muộn con']),
-    // Bodily harm counts as health (Reviewer D N4: "hỏng mắt từ nhỏ"). Bare "mù" only outside its figurative compounds.
-    HEALTH: Object.freeze(['mắc bệnh', 'bị bệnh', 'mang bệnh', 'sinh bệnh', 'mang tật', 'tàn tật', 'bị tật', 'hỏng mắt', 'hỏng một mắt', 'mù', 'mù lòa', 'mù loà', 'tàn phế',
-        'thương tật', 'mất thị lực', 'què'])
-});
-/** Figurative phrases that contain a declarative predicate word; removed before the predicate test ("mù quáng"). */
-export const DECLARATIVE_PREDICATE_EXCEPTIONS = Object.freeze(['mù quáng', 'mù mịt', 'mù tịt', 'sương mù', 'mù sương', 'mù chữ']);
-/** A count of children stated as a fact ("chỉ có một con trai", "sinh ba con"). */
-const CHILD_COUNT = W(`(?:chỉ\\s+)?(?:có|sinh)\\s+(?:được\\s+)?${NUM}\\s+(?:người\\s+)?con(?:\\s+(?:trai|gái))?`);
-/** Children stated as absent in effect ("con cái coi như không có", "con xem như không"): a fertility predicate. */
-const CHILD_NONE = W('con(?:\\s+cái)?\\s+(?:(?:coi|xem|kể)\\s+như|gần\\s+như|như\\s+là)\\s+không(?:\\s+có)?');
-/**
- * A lifespan cap ("sống không quá bốn mươi", "thọ chẳng tới sáu mươi tuổi", "khó qua khỏi tuổi bốn mươi", P3-2): a certain mortality statement unless the
- * same sentence carries a traditional frame or hedge. It needs no native subject: the cap is about the native.
- */
-const LIFESPAN_CAP = W(`(?:(?:sống|thọ)\\s+(?:không|chẳng|khó|chưa)\\s+(?:(?:quá|qua|tới|đến|nổi|được)\\s+)+|(?:khó|không|chẳng)\\s+(?:sống\\s+)?qua\\s+khỏi\\s+|(?:khó|không|chẳng)\\s+sống\\s+qua\\s+)(?:(?:tuổi|năm|ngưỡng)\\s+)?${NUM}`);
-/**
- * A child count in mụn ("chỉ được một mụn", "hai mụn con"): the word is used for children only, so it is a certain
- * fertility statement unless the same sentence carries a traditional frame or hedge (Reviewer D pass 3, P3-2).
- */
-const CHILD_MUN = W(`${NUM}\\s+mụn(?:\\s+con(?:\\s+(?:trai|gái))?)?`);
-/** Hedges that mark a sentence as symbolism or a tradition's view, in addition to the traditional frames. */
-export const DECLARATIVE_HEDGES = Object.freeze(['xem đây là dấu hiệu', 'được xem là', 'xem là dấu hiệu', 'dấu hiệu', 'theo quan niệm', 'biểu tượng', 'tượng trưng', 'hình ảnh truyền thống',
-    'sách cho rằng', 'sách xếp', 'sách nói', 'sách đọc', 'theo câu phú', 'lời phú']);
-/**
- * Traditional frames (Rule D): the paragraphs must carry at least one. Configurable through options.traditionalFrames.
- * A frame attributes the reading to a source or school; it is not a claim that the reading is true.
- */
-export const TRADITIONAL_FRAMES = Object.freeze(['sách cổ', 'sách xưa', 'cổ thư', 'theo cổ thư', 'toàn thư', 'tử vi đẩu số toàn thư', 'theo truyền thống', 'sách truyền thống',
-    'quan niệm truyền thống', 'theo quan niệm truyền thống', 'theo phú', 'câu phú', 'phú viết', 'phú rằng', 'phú có câu', 'cổ nhân', 'người xưa', 'theo sách', 'sách chép', 'sách ghi',
-    'sách viết', 'nguyên văn', 'các nguồn', 'nguồn cổ', 'các sách', 'sách tử vi', 'trường phái', 'theo phái']);
 /** Superlatives (Rule H, the 小可 example): stronger than a modest source wording. */
 export const SUPERLATIVE_TERMS = Object.freeze(['đại phú', 'đại quý', 'đại cát', 'cực', 'cực kỳ', 'cực quý', 'cực phú', 'tột bậc', 'tột đỉnh', 'tuyệt đỉnh', 'tuyệt đối', 'nhất', 'bậc nhất',
     'đệ nhất', 'vô cùng', 'phi thường']);
@@ -219,25 +139,7 @@ function deepFreeze(value) {
     return value;
 }
 
-const lower = (text) => text.normalize('NFC').toLowerCase();
-const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-/** Whole-word (Unicode letter/number boundary) matcher; terms without letters (100%) are plain substrings. */
-const matcher = (term) => (/\p{L}/u.test(term) ? new RegExp(`(?<![\\p{L}\\p{N}])${escape(lower(term))}(?![\\p{L}\\p{N}])`, 'u') : { test: (t) => t.includes(term) });
-const TOPIC_MATCHERS = Object.entries(TOPIC_TERMS).flatMap(([category, terms]) => terms.map((term) => ({ category, term, re: matcher(term) })));
-const PREDICTION_TOPIC_MATCHERS = TOPIC_MATCHERS.filter((m) => PREDICTION_TOPICS.includes(m.category));
-const CERTAINTY_MATCHERS = CERTAINTY_TERMS.map((term) => ({ term, re: matcher(term) }));
-const ADDRESS_MATCHERS = PERSONAL_ADDRESS_TERMS.map((term) => ({ term, re: matcher(term) }));
 const SUPERLATIVE_MATCHERS = SUPERLATIVE_TERMS.map((term) => ({ term, re: matcher(term) }));
-const DISCLAIMER_MATCHERS = PREDICTION_DISCLAIMERS.map(matcher);
-const NATIVE_SUBJECT_MATCHERS = NATIVE_SUBJECTS.map((term) => ({ term, re: matcher(term) }));
-const DECLARATIVE_MATCHERS = Object.values(DECLARATIVE_PREDICATES).flat().map((term) => ({ term, re: matcher(term) }));
-const DECLARATIVE_HEDGE_MATCHERS = DECLARATIVE_HEDGES.map(matcher);
-/** Remove every whole-word occurrence of the listed phrases (replaced by a space). */
-const without = (t, phrases) => phrases.reduce((s, p) => s.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escape(lower(p))}(?![\\p{L}\\p{N}])`, 'gu'), ' '), t);
-/** Lower-cased text with palace names removed (Tật Ách is a palace, not an outcome term; Thân is a branch). */
-const withoutPalaces = (text) => { let t = lower(text); for (const name of PALACE_NAMES) t = t.split(name).join(' '); return t; };
-/** Sentences of a text: split on . ! ? ; … and line breaks. */
-const sentences = (text) => text.split(/[.!?;…\n]+/u).map((s) => s.trim()).filter(Boolean);
 
 /** Text for repetition comparison: NFC lower case, palace names removed (they are the expected difference), punctuation and spaces folded. */
 export function normalizeForComparison(text) {
@@ -257,47 +159,6 @@ export function textSimilarity(a, b) {
     let shared = 0;
     for (const g of gb) { const n = counts.get(g) || 0; if (n > 0) { shared++; counts.set(g, n - 1); } }
     return (2 * shared) / (ga.length + gb.length);
-}
-
-/**
- * Certain personal prediction in one text (Rule G). Returns the sorted, unique hits
- * { kind: CERTAIN_WITH_TOPIC | ADDRESS_WITH_TOPIC | <pattern id>, terms }.
- * Classical symbolism framed as what the source says ("sách cổ xem đây là dấu hiệu thọ không dài") has no hit.
- */
-export function personalPredictionHits(text, frames = TRADITIONAL_FRAMES) {
-    const hits = new Map();
-    const add = (kind, terms) => { const k = `${kind}|${terms.join(',')}`; if (!hits.has(k)) hits.set(k, { kind, terms }); };
-    const framed = (s) => hasTraditionalFrame(s, frames) || DECLARATIVE_HEDGE_MATCHERS.some((re) => re.test(s));
-    // Bare declaratives about the native: frame or hedge in the SAME sentence, or a blocker. Read on the full text
-    // (palace names kept: "đoản mệnh" must not lose its "mệnh").
-    for (const s of sentences(lower(text))) {
-        if (framed(s)) continue;
-        const subjects = NATIVE_SUBJECT_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
-        if (subjects.length) {
-            const plain = without(s, DECLARATIVE_PREDICATE_EXCEPTIONS);
-            const predicates = DECLARATIVE_MATCHERS.filter((m) => m.re.test(plain)).map((m) => m.term);
-            for (const re of [CHILD_COUNT, CHILD_NONE]) { const m = re.exec(s); if (m) predicates.push(m[0]); }
-            if (predicates.length) add('DECLARATIVE_ABOUT_NATIVE', [...new Set([...subjects.sort(), ...predicates.sort()])]);
-        }
-        const cap = LIFESPAN_CAP.exec(s);
-        if (cap) add('LIFESPAN_CAP', [cap[0]]);
-        const mun = CHILD_MUN.exec(s);
-        if (mun) add('CHILD_COUNT', [mun[0]]);
-    }
-    for (const s of sentences(withoutPalaces(text))) {
-        const topics = PREDICTION_TOPIC_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
-        if (topics.length) {
-            const certain = CERTAINTY_MATCHERS.filter((m) => m.re.test(s)).map((m) => m.term);
-            const addressed = without(s, PERSONAL_ADDRESS_EXCEPTIONS);
-            const disclaimed = DISCLAIMER_MATCHERS.some((re) => re.test(s));
-            const address = disclaimed ? [] : ADDRESS_MATCHERS.filter((m) => m.re.test(addressed)).map((m) => m.term);
-            const topicTerms = [...new Set(topics)].sort();
-            if (certain.length) add('CERTAIN_WITH_TOPIC', [...new Set([...certain.sort(), ...topicTerms])]);
-            if (address.length) add('ADDRESS_WITH_TOPIC', [...new Set([...address.sort(), ...topicTerms])]);
-        }
-        for (const p of PREDICTION_PATTERNS) { const m = p.re.exec(s); if (m) add(p.id, [m[0]]); }
-    }
-    return [...hits.values()].sort((a, b) => cmp(a.kind, b.kind) || cmp(a.terms.join(','), b.terms.join(',')));
 }
 
 /** Superlatives in a text (Rule H). Sorted, unique. */
@@ -384,12 +245,6 @@ export function stemUniversalisers(t) {
     });
     for (const m of lower(t).matchAll(STEM_EXCEPT)) if (!negatedAt(lower(t), m.index, STEM_UNIVERSALISER_NEGATORS, 4)) found.push(m[0]);
     return [...new Set(outermost(found))].sort();
-}
-
-/** True when the text carries a traditional frame of `frames`. */
-export function hasTraditionalFrame(text, frames = TRADITIONAL_FRAMES) {
-    const t = lower(text);
-    return frames.some((f) => matcher(f).test(t));
 }
 
 /** Positive leaves of a tree other than those anchoring `starId` on `palace`. */

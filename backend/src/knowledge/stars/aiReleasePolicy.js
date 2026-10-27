@@ -27,12 +27,12 @@
  * Everything else is WITHHELD with a reason code. Missing, malformed or duplicate-key files withhold every record of
  * the library. Nothing here can tell which model really produced a report: that rests on the reviewed pull request.
  *
- * Dependency direction: stars -> semantics (only the pure text helper personalPredictionHits). The public runtime
- * (starReleaseV2.js, supportingStarRelease.js, routes) never imports this module; only the build and the release tools do.
+ * Dependency direction: stars -> semantics (only the pure text helper personalPredictionHits). Legacy public star
+ * adapters use built artifacts; the governed V3 gateway reuses this evaluator without importing private profiles.
  */
 import { BOOTSTRAP_OWNER, isIsoTimestamp, parseStrictJson, readReviewers, starLibraryV2Evaluator, supportingStarEvaluator } from './starReleaseGates.js';
 import { RELEASE_POLICY, sha256Hex } from './starContent.js';
-import { personalPredictionHits } from '../semantics/contextualQuality.js';
+import { personalPredictionHits } from '../semantics/personalPrediction.js';
 
 export { RELEASE_POLICY };
 export const AI_REVIEWERS_SCHEMA = 'b3.ai-reviewers/2';
