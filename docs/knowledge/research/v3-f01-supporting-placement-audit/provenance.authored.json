@@ -1,7 +1,7 @@
 {
   "sourceAndExpectationCommit": "e7420914dacef49836aad0eb8525c431cc6abbe4",
   "engineBaseline": "2a42d0f36501b2b702e8d5f2ff2b8d26b36ef717",
-  "expectationIndependence": "REFERENCE_SOURCE_CALCULATIONS_AND_HAND_CONTROLS_COMMITTED_BEFORE_CAPTURE",
+  "expectationIndependence": "Initial35 source expectations committed in e742091 before first capture; supplementary HoaCai/ThienKhong source rules committed in d1fdbc2 before expanded37 capture. Engine observations never define expected values.",
   "calendarAncestry": "Published DE441 UTC+7 oracle; same convention/some observations also inform B3, not wholly unrelated calendar lineage",
   "externalPlacementAncestry": "iztro2.6.3 separate code, shares documented traditional formulas/modern setup family; lunar-typescript/6tail calendar family",
   "stageSpellingAlias": {
@@ -25,5 +25,6 @@
   },
   "externalNotCompared": "iztro suiqian12 is not T1 natal ThaiTue ring",
   "sourceAuthentication": "UNRESOLVED",
-  "rights": "UNRESOLVED"
+  "rights": "UNRESOLVED",
+  "supplementarySourceCommit": "d1fdbc2b1b10d9143e90ae87f0cc42ee63280023"
 }

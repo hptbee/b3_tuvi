@@ -1,8 +1,8 @@
 # Remaining F-01 gaps
 
-F-01 remains **PARTIAL_NOT_COMPLETE**. Before:97instances =25reused +7prior audited +65unaudited. After:25reused +7prior audited +35new source-profile audited +30remaining. Source coverage is67/97 for named placement profiles, not a scientific accuracy rate or whole-chart certification.
+F-01 remains **PARTIAL_NOT_COMPLETE**. Before:97instances =25reused +7prior audited +65unaudited. After:25reused +7prior audited +37new source-profile audited +28remaining. Source coverage is69/97 for named placement profiles, not a scientific accuracy rate or whole-chart certification.
 
-Remaining star IDs: `giai_than`, `hoa_cai`, `thien_y`, `nguyet_duc`, `thien_dieu`, `dau_quan`, `thien_thuong`, `luu_ha`, `kiep_sat`, `van_tinh`, `bat_toa`, `thien_su`, `thien_la`, `duong_phu`, `thien_phuc`, `pha_toai`, `thien_quy`, `thien_quan`, `thien_duc`, `qua_tu`, `quoc_an`, `dia_giai`, `an_quang`, `thien_giai`, `tam_thai`, `thien_tru`, `thien_hinh`, `thien_khong`, `dia_vong`, `co_than`. These require exact placement rules, identity/source-profile checks and independent real witnesses; a known-looking engine formula is insufficient.
+Remaining star IDs: `giai_than`, `thien_y`, `nguyet_duc`, `thien_dieu`, `dau_quan`, `thien_thuong`, `luu_ha`, `kiep_sat`, `van_tinh`, `bat_toa`, `thien_su`, `thien_la`, `duong_phu`, `thien_phuc`, `pha_toai`, `thien_quy`, `thien_quan`, `thien_duc`, `qua_tu`, `quoc_an`, `dia_giai`, `an_quang`, `thien_giai`, `tam_thai`, `thien_tru`, `thien_hinh`, `dia_vong`, `co_than`. These require exact placement rules, identity/source-profile checks and independent real witnesses; a known-looking engine formula is insufficient.
 
 Unchanged holds: D-1 brightness/supporting display grades; D-3 transformations; Hỏa/Linh hybrid convention; T1 Thiên Mã Tân/Thân anomaly; Canh Triệt table/example contradiction. T1 Hồng start, incomplete stage list and Bác Sĩ final identity remain explicit SOURCE_AMBIGUOUS despite separately supported modern profiles. No profile is approved here.
 
