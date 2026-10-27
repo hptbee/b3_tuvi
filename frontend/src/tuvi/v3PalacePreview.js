@@ -1,3 +1,4 @@
+import { snapshotPreviewData } from './v3PreviewData.js';
 import { PALACE_LABELS } from '../components/structuredAnalysisContract.js';
 const statuses = new Set(['APPLIES','APPLIES_UNDER_CONVENTION','CONTESTED','UNRESOLVED','NOT_EVALUABLE','DOES_NOT_APPLY','EXCLUDED']);
 const sections = ['favourable','unfavourable','mixed','context','contested','unresolved','not_applicable','conditions'];
@@ -8,22 +9,7 @@ const sectionFor = u => ({CONTESTED:'contested',UNRESOLVED:'unresolved',NOT_EVAL
 /** Local-only presentation validation; source/evaluator verification remains on the server. No applicability inference. */
 export function adaptPalacePreview(input, selection) {
   try {
-    let nodes = 0, bytes = 0;
-    function copy(v, depth = 0) {
-      if (++nodes > 30000 || depth > 48) throw Error();
-      if (v === null || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))) { bytes += 8; return v; }
-      if (typeof v === 'string') { bytes += new TextEncoder().encode(JSON.stringify(v)).length; if (bytes > 300000) throw Error(); return v; }
-      if (!v || typeof v !== 'object' || ![Object.prototype,Array.prototype,null].includes(Object.getPrototypeOf(v))) throw Error();
-      const out = Array.isArray(v) ? [] : Object.create(null);
-      for (const key of Reflect.ownKeys(v)) {
-        if (Array.isArray(v) && key === 'length') continue;
-        if (typeof key !== 'string' || ['__proto__','prototype','constructor','score','weight','rank','prediction','overallVerdict'].includes(key)) throw Error();
-        const d = Object.getOwnPropertyDescriptor(v,key); if (!d || !Object.hasOwn(d,'value')) throw Error();
-        bytes += key.length + 4; out[key] = copy(d.value,depth+1);
-      }
-      return out;
-    }
-    const data = copy(input);
+    const data = snapshotPreviewData(input);
     if (new TextEncoder().encode(JSON.stringify(data)).length > 256*1024 || !exact(data,rootKeys)
       || data.schemaVersion !== 'v3-palace-preview/1' || data.state !== 'ready' || data.method !== 'NONE' || data.publication !== 'WITHHELD'
       || !exact(data.selection,['kind','chartId','palaceId']) || data.selection.kind !== 'palace'

@@ -22,15 +22,21 @@ export function chartInteractionReducer(state, action) {
   if (action.type === 'close' || action.type === 'clear_selection') {
     if (!action.chart || action.chart !== state.chart) return state;
     if (action.type === 'close') return state.open || state.knowledgeOpen ? { ...state, open: false, knowledgeOpen: false } : state;
-    return state.palaceId !== null || state.starKey !== null || state.open
-      ? { ...state, palaceId: null, starKey: null, open: false, knowledgeOpen: false } : state;
+    return state.palaceId !== null || state.starKey !== null || state.open || state.wholeChart
+      ? { ...state, palaceId: null, starKey: null, open: false, knowledgeOpen: false, ...(state.wholeChart ? {wholeChart:false} : {}) } : state;
+  }
+  if (action.type === 'select_chart') {
+    if (!action.chart?.palaces || Object.keys(action.chart.palaces).length !== 12) return state;
+    const base = action.chart === state.chart ? state : { ...INITIAL_INTERACTION, chart: action.chart };
+    return { ...base, palaceId: null, starKey: null, wholeChart: true, open: true, knowledgeOpen: false };
   }
   if (action.type !== 'select' && action.type !== 'focus') return state;
   const palace = palaceAt(action.chart, action.palaceId);
   if (!palace) return state;
-  const base = action.chart === state.chart ? state : { ...INITIAL_INTERACTION, chart: action.chart };
+  let base = action.chart === state.chart ? state : { ...INITIAL_INTERACTION, chart: action.chart };
   if (action.type === 'focus') return base.focusedPosition === action.palaceId
     ? base : { ...base, focusedPosition: action.palaceId };
+  if (base.wholeChart) { base = { ...base }; delete base.wholeChart; }
   const starKey = action.starKey ?? null;
   if (starKey !== null && !palace.stars?.some(star => star.key === starKey)) return state;
   const open = action.open !== false;

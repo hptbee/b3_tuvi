@@ -69,3 +69,17 @@ it('palace protocol aborts and hides late cross-palace and cross-chart responses
   }
   view.unmount();expect(pending.at(-1).signal.aborted).toBe(true);
 });
+
+it('chart protocol has no fabricated palace/star and ignores late responses across chart and protocol changes',async()=>{
+ const pending=[],provider=vi.fn(request=>new Promise(resolve=>pending.push({...request,resolve})));
+ const selected={kind:'chart',chartId:'chart-A'};
+ const view=renderHook(({selection})=>useV3PreviewResource(selection,committed,provider),{initialProps:{selection:selected}});
+ await waitFor(()=>expect(pending).toHaveLength(1));expect(pending[0].selection).toEqual(selected);
+ for(const selection of [{kind:'palace',chartId:'chart-A',palaceId:'menh'},{kind:'chart',chartId:'chart-B'}]){
+  const old=pending.at(-1);view.rerender({selection});await waitFor(()=>expect(pending.at(-1).selection).toEqual(selection));
+  expect(old.signal.aborted).toBe(true);await act(async()=>old.resolve({schemaVersion:'v3-chart-preview/1',selection:old.selection,state:'ready'}));
+  expect(view.result.current.state).toBe('loading');
+ }
+ expect(pending.at(-1).selection).not.toHaveProperty('palaceId');expect(pending.at(-1).selection).not.toHaveProperty('starId');
+ view.unmount();expect(pending.at(-1).signal.aborted).toBe(true);
+});

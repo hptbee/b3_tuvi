@@ -17,6 +17,7 @@ import './ChartReading.css';
 import './ChartPrint.css';
 
 // Command-selected compile-time boundary removes the entire preview import graph in production.
+const InternalV3ChartInspector = __V3_LOCAL_PREVIEW__ ? lazy(() => import('../preview/InternalV3ChartInspector')) : null;
 const InternalV3PalaceInspector = __V3_LOCAL_PREVIEW__ ? lazy(() => import('../preview/InternalV3PalaceInspector')) : null;
 const InternalV3Inspector = __V3_LOCAL_PREVIEW__ ? lazy(() => import('../preview/InternalV3Inspector')) : null;
 
@@ -51,7 +52,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
     const consumedTimeFocus = useRef(null);
     const chartElement = useRef(null);
     const owned = interaction.chart === chart ? interaction : INITIAL_INTERACTION;
-    const current = owned.palaceId ? owned : null;
+    const current = owned.wholeChart || owned.palaceId ? owned : null;
     const isOpen = owned.open && Boolean(current);
     const selectionRuntime = useRef({ isOpen, reading: mode === 'reading', palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus });
     useEffect(() => { selectionRuntime.current = { isOpen, reading: mode === 'reading', palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus }; }, [isOpen, mode, current?.palaceId, onSelectionChange, onClearTimeFocus]);
@@ -82,6 +83,12 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
         runtime.onSelectionChange?.({ palaceId, star });
         if (starKey === null) runtime.onClearTimeFocus?.();
     }, [chart]);
+    const selectWholeChart = useCallback(() => {
+        trigger.current = document.activeElement;
+        triggerPalace.current = null;
+        dispatch({ type: 'select_chart', chart });
+        onSelectionChange?.(null);
+    }, [chart, onSelectionChange]);
     const selectStar = useCallback((palaceId, starKey) => {
         if (starKey !== null) { select(palaceId, starKey); return; }
         // Removing a star filter must not navigate or clear an independent time focus.
@@ -189,6 +196,8 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                 </div>}
             </div>
             {available.length < 12 && <p className="chart-partial-notice" role="status">Dữ liệu lá số chưa đủ 12 cung. Chỉ hiển thị và in những cung đã được cung cấp.</p>}
+            {__V3_LOCAL_PREVIEW__ && import.meta.env.MODE === 'internal-preview' && internalPreviewContext &&
+                <button type="button" onClick={selectWholeChart}>Tổng quan lá số</button>}
             <StarExplorer chart={chart} selectedPalaceId={current?.palaceId} selectedStarKey={current?.starKey} onSelect={select} />
             {timePalace && <div className="chart-time-focus" role="status">
                 <p>Đang đánh dấu thời gian: <strong>{timeFocus.label}</strong> — {timeFocus.detail}, cung {palaceTitle(palaces[timePalace])}.</p>
@@ -208,10 +217,17 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                 {formation && <p>Đang đánh dấu cách cục <strong>{formation.name}</strong> trên lá số.{' '}
                     {onClearFormation && <button type="button" className="text-button" onClick={() => { onClearFormation(); const target = document.getElementById('cach-cuc-heading'); const tools = target?.closest('.chart-more-tools'); if (tools) tools.open = true; target?.focus(); }}>Bỏ đánh dấu</button>}</p>}
             </div>}
-            {isOpen && <ChartInspector kind={current.starKey ? 'star' : 'palace'} title={current.starKey
+            {isOpen && <ChartInspector kind={current.wholeChart ? 'chart' : current.starKey ? 'star' : 'palace'} title={current.wholeChart ? 'Tổng quan lá số' : current.starKey
                 ? selectedPalace.stars.find(star => star.key === current.starKey)?.name
                 : `Cung ${palaceTitle(selectedPalace)}`}
-                selection={`${current.palaceId}:${current.starKey || ''}`} onClose={closeInfo}>
+                selection={current.wholeChart ? 'chart' : `${current.palaceId}:${current.starKey || ''}`} onClose={closeInfo}>
+                {__V3_LOCAL_PREVIEW__ && current.wholeChart && internalPreviewContext ? <Suspense fallback={<p role="status">Đang mở tổng quan nội bộ…</p>}>
+                    <InternalV3ChartInspector context={internalPreviewContext} onNavigate={select} />
+                </Suspense> : <>
+                {__V3_LOCAL_PREVIEW__ && import.meta.env.MODE === 'internal-preview' && internalPreviewContext && <nav aria-label="Điều hướng chứng cứ">
+                    <button type="button" onClick={selectWholeChart}>Về tổng quan</button>
+                    {current.starKey && <button type="button" onClick={() => selectStar(current.palaceId,null)}>Về cung</button>}
+                </nav>}
                 {current.starKey ? <StarQuickView star={selectedPalace.stars.find(star => star.key === current.starKey)} palace={selectedPalace} contextualByPalace={contextualByPalace}
                     formations={formationsStatus === 'ready' ? formations : []} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />
                     : <PalaceDetails key={current.palaceId} contextualByPalace={contextualByPalace} chart={chart} palaceId={current.palaceId} analysis={analysis} analysisStatus={analysisStatus}
@@ -225,6 +241,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                     <Suspense fallback={<p role="status">Đang mở phần xem trước nội bộ…</p>}>
                         <InternalV3Inspector context={internalPreviewContext} palace={selectedPalace} star={selectedPalace.stars.find(star => star.key === current.starKey)} />
                     </Suspense>}
+                </>}
             </ChartInspector>}
 
 
