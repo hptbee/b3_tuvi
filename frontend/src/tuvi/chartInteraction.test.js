@@ -105,3 +105,15 @@ it('whole-chart mode rejects partial charts and resets when the committed chart 
  const current=reduce(old,{type:'select_chart',chart:nextChart});expect(current.chart).toBe(nextChart);
  expect(reduce(current,{type:'close',chart})).toBe(current);
 });
+
+it('keeps private period inputs in the same chart owner across palace navigation and drops them on a new chart',()=>{
+ const overview=reduce(INITIAL_INTERACTION,{type:'select_chart',chart});
+ const value={chartId:'opaque-revision',draft:{profile:'explicit-profile',age:'13',date:''},selection:{requestId:'request-1'}};
+ const chosen=reduce(overview,{type:'internal_period_selection',chart,value});
+ expect(chosen.internalPeriod).toBe(value);
+ const palace=reduce(chosen,act('select',3));expect(palace.internalPeriod).toBe(value);
+ expect(reduce(palace,{type:'internal_period_selection',chart,value:{}})).toBe(palace);
+ expect(reduce(palace,{type:'select_chart',chart}).internalPeriod).toBe(value);
+ const other={palaces:chart.palaces};expect(reduce(chosen,{type:'select_chart',chart:other})).not.toHaveProperty('internalPeriod');
+ expect(reduce(overview,{type:'internal_period_selection',chart:other,value})).toBe(overview);
+});
