@@ -1,0 +1,13 @@
+{
+  "amendmentId": "AM-H-FACT",
+  "status": "PROPOSED_NOT_ADOPTED",
+  "scope": "NATAL_RELATION_PROPOSAL",
+  "meaning": "A source-bound clause about certified natal fact relationships, distinct from calculated facts and chart synthesis.",
+  "anchorFacts": ["BIRTH_YEAR_NAP_AM_ELEMENT", "CUC_ELEMENT", "NATIVE_HOUR_BRANCH", "MENH_BRANCH", "BODY_PALACE_FROM_CHART"],
+  "leaves": ["element_relation", "source_branch_class_pair"],
+  "reuse": ["V3 binding and original statement", "node-level origins/evidence", "conditions and exclusions", "canonical applicability precedence", "Rule E declared peerEffect", "counterfactual alternatives and masked unknowns"],
+  "bodySelector": "Reuse the unadopted #215 AM-BODY proposal; do not silently adopt it.",
+  "method": "NONE",
+  "executionAuthorization": "NONE",
+  "publication": "WITHHELD"
+}

@@ -1,0 +1,271 @@
+[
+  {
+    "candidateId": "P5-C-HOUR-PARITY",
+    "candidateRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/0",
+      "sha256": "2d170873eac0fb35b71b533c402673857d822d776219bf531ae8c59e517eafa8"
+    },
+    "sourceRefs": [
+      "P5-S-HOUR"
+    ],
+    "oldConditionRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/0/condition",
+      "sha256": "24f8ab312cda69550775f11cf14bedc16ba76b3785862ba069fab5b7223adc40"
+    },
+    "oldExclusionRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/0/exclusion",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "before": {
+      "source": "SOURCE_INCOMPLETE",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "CALCULATION_BLOCKED",
+      "owner": "NOT_REQUIRED",
+      "witness": "MISSING",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "after": {
+      "source": "SOURCE_COMPLETE",
+      "predicate": "PREDICATE_READY",
+      "calculation": "CALCULATION_READY",
+      "owner": "NOT_REQUIRED",
+      "witness": "INDEPENDENT_WITNESS_READY",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "newProposalIds": [
+      "H-HOUR-01",
+      "H-HOUR-02"
+    ],
+    "notes": [
+      "After applies only to the separately bound unambiguous Qing source successor, not an emendation or activation of the frozen W1 candidate.",
+      "Missing hour/Mệnh input remains NOT_EVALUABLE. Year/Mệnh and day/night are not this predicate."
+    ],
+    "oldExpectations": "UNCHANGED",
+    "disputesAndAlternatives": "LOSSLESS_AT_PINNED_CANDIDATE_REFERENCE"
+  },
+  {
+    "candidateId": "P5-C-TIGHT-LOOSE",
+    "candidateRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/1",
+      "sha256": "1f04b4c607097d10ceacaf3cb290ff62a282d0087b1ccca702fc32a503799ec1"
+    },
+    "sourceRefs": [
+      "P5-S-TIGHT"
+    ],
+    "oldConditionRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/1/condition",
+      "sha256": "07142ad89a743dfe7cee70d6470f707143cf0ea23aab4a7bd6d79faf617f2983"
+    },
+    "oldExclusionRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/1/exclusion",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "before": {
+      "source": "SOURCE_INCOMPLETE",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "CALCULATION_BLOCKED",
+      "owner": "NOT_REQUIRED",
+      "witness": "MISSING",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "after": {
+      "source": "SOURCE_INCOMPLETE",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "CALCULATION_BLOCKED",
+      "owner": "NOT_REQUIRED",
+      "witness": "MISSING",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "newProposalIds": [],
+    "notes": [
+      "New T1 body-function/co-location clauses do not define 緊/緩.",
+      "Unresolved subject/tight-loose terms and unreadable characters remain. No claim that co-location means tight/loose."
+    ],
+    "oldExpectations": "UNCHANGED",
+    "disputesAndAlternatives": "LOSSLESS_AT_PINNED_CANDIDATE_REFERENCE"
+  },
+  {
+    "candidateId": "P5-C-SEX-METHOD",
+    "candidateRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/2",
+      "sha256": "fcf47354fc68a243c51bbaa506f1de117bb3f148224538c8e470084f66b30698"
+    },
+    "sourceRefs": [
+      "P5-S-SEX",
+      "P5-S-QING-SEX"
+    ],
+    "oldConditionRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/2/condition",
+      "sha256": "0a8608a3137e558ba2177a034d8fd8b08b0d4e0fd61ffaae7946a1fdd4fcd9c4"
+    },
+    "oldExclusionRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/2/exclusion",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "before": {
+      "source": "SOURCE_COMPLETE",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "CALCULATION_BLOCKED",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "witness": "MISSING",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "after": {
+      "source": "SOURCE_COMPLETE",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "CALCULATION_BLOCKED",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "witness": "MISSING",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "newProposalIds": [],
+    "notes": [
+      "Exact Ming/Qing female polarity reversals persist.",
+      "D-4 method choice and D-1 grades remain open; preserve whole conditions/exclusions and source-specific reading order."
+    ],
+    "oldExpectations": "UNCHANGED",
+    "disputesAndAlternatives": "LOSSLESS_AT_PINNED_CANDIDATE_REFERENCE"
+  },
+  {
+    "candidateId": "P5-C-LORD-MENH",
+    "candidateRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/3",
+      "sha256": "2689873178ca121816975ed7c0cc4efcd02503241543a4fcbc0a68c109e5eb17"
+    },
+    "sourceRefs": [
+      "P5-S-LORD",
+      "P5-S-MODERN-LORD"
+    ],
+    "oldConditionRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/3/condition",
+      "sha256": "59c73a4c1ab80b8e56b177d9841a54a5ca8a02db43c060a27a0cdc36ce27cdf9"
+    },
+    "oldExclusionRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/3/exclusion",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "before": {
+      "source": "SOURCE_INCOMPLETE",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "CALCULATION_BLOCKED",
+      "owner": "NOT_REQUIRED",
+      "witness": "MISSING",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "after": {
+      "source": "SOURCE_INCOMPLETE",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "CALCULATION_READY",
+      "owner": "NOT_REQUIRED",
+      "witness": "INDEPENDENT_WITNESS_READY",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "newProposalIds": [],
+    "notes": [
+      "Known-cell lookup and yearChi/menhChi discrimination are already independently supported by #217/#218; no lord meaning is supplied.",
+      "Calculation-ready is scoped to witnessed cells, not authentication of the complete ambiguous table; no interpretation unit becomes ready."
+    ],
+    "oldExpectations": "UNCHANGED",
+    "disputesAndAlternatives": "LOSSLESS_AT_PINNED_CANDIDATE_REFERENCE"
+  },
+  {
+    "candidateId": "P5-C-LORD-THAN",
+    "candidateRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/4",
+      "sha256": "9c818f9d0a375632e6da73e1fb82529be6daf788cb38ed7f7e302cb01e3328e7"
+    },
+    "sourceRefs": [
+      "P5-S-MODERN-LORD"
+    ],
+    "oldConditionRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/4/condition",
+      "sha256": "e136a8481fb0e6edc9c2af2ec5f25834ead0483c8acf386308b98ca86998c5af"
+    },
+    "oldExclusionRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/4/exclusion",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "before": {
+      "source": "SOURCE_INCOMPLETE",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "CALCULATION_BLOCKED",
+      "owner": "NOT_REQUIRED",
+      "witness": "MISSING",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "after": {
+      "source": "SOURCE_INCOMPLETE",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "CALCULATION_READY",
+      "owner": "NOT_REQUIRED",
+      "witness": "MISSING",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "newProposalIds": [],
+    "notes": [
+      "Dậu→Thiên Đồng modern lookup is available; 子午 Linh/Hỏa wording remains unresolved elsewhere.",
+      "A calculation context supplies no source-defined meaning; interpretation positive/negative witnesses remain MISSING."
+    ],
+    "oldExpectations": "UNCHANGED",
+    "disputesAndAlternatives": "LOSSLESS_AT_PINNED_CANDIDATE_REFERENCE"
+  },
+  {
+    "candidateId": "P5-C-YIN-MALE-LIMIT",
+    "candidateRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/5",
+      "sha256": "e035bbb525e10d835a8780a5146341229f20234f4a55af8e51d7809cd6382132"
+    },
+    "sourceRefs": [
+      "P5-S-TEMPORAL"
+    ],
+    "oldConditionRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/5/condition",
+      "sha256": "6de260f3752032409358b53f01e7356e35d725d575808ca127fd29b16e190284"
+    },
+    "oldExclusionRef": {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+      "pointer": "/candidates/5/exclusion",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "before": {
+      "source": "SOURCE_COMPLETE",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "CALCULATION_BLOCKED",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "witness": "MISSING",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "after": {
+      "source": "SOURCE_COMPLETE",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "CALCULATION_BLOCKED",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "witness": "MISSING",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "newProposalIds": [],
+    "notes": [
+      "P7#223/#226 narrowed calculation/profile contracts but did not define dipper membership/half-year interpretation.",
+      "P5 has no period anchor; remain NOT_EVALUABLE in natal synthesis; do not generalize Âm Nam to a natal verdict."
+    ],
+    "oldExpectations": "UNCHANGED",
+    "disputesAndAlternatives": "LOSSLESS_AT_PINNED_CANDIDATE_REFERENCE"
+  }
+]

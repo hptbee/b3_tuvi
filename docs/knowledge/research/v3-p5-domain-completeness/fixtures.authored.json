@@ -1,0 +1,90 @@
+{
+  "reuseNine": "docs/knowledge/research/v3-p7-temporal-domain/temporal-evidence.json",
+  "napAmByBirthYear": {
+    "1990": "EARTH",
+    "1991": "EARTH",
+    "1992": "METAL",
+    "1993": "METAL",
+    "1994": "FIRE"
+  },
+  "napAmEvidence": "T1-DEFINITIONS p5–6; explicit named year rows, not ordinary stem element",
+  "extraInputs": [
+    {
+      "id": "H-PAIR-BASE",
+      "solar": "1993-03-02",
+      "hourIndex": 10,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 10,
+        "leap": false
+      },
+      "menh": 5,
+      "than": 1,
+      "cuc": 5,
+      "pairBranch": 3,
+      "purpose": "CSI07 pair/branch gate matches but undefined 吉 keeps interpretation unresolved"
+    },
+    {
+      "id": "H-BODY-MOON-BASE",
+      "solar": "1993-03-02",
+      "hourIndex": 11,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 10,
+        "leap": false
+      },
+      "menh": 4,
+      "than": 2,
+      "cuc": 5,
+      "moonBranch": 2,
+      "purpose": "Real body-at-spouse with Moon, not a resolved sex-scope interpretation"
+    }
+  ],
+  "acceptance": [
+    {
+      "unitId": "H-MC-01",
+      "positive": "F02-F03-PT",
+      "negative": "REF001",
+      "unknown": "MISSING_REQUIRED_FACT",
+      "evidenceClass": "SOURCE_RULE_DERIVED_HAND_EXPECTATION"
+    },
+    {
+      "unitId": "H-MC-02",
+      "positive": "KV-FLANK",
+      "negative": "REF001",
+      "unknown": "MISSING_REQUIRED_FACT",
+      "evidenceClass": "SOURCE_RULE_DERIVED_HAND_EXPECTATION"
+    },
+    {
+      "unitId": "H-MC-03",
+      "positive": "REF001",
+      "negative": "F02-F03-PT",
+      "unknown": "MISSING_REQUIRED_FACT",
+      "evidenceClass": "SOURCE_RULE_DERIVED_HAND_EXPECTATION"
+    },
+    {
+      "unitId": "H-HOUR-01",
+      "positive": "KV-OPPOSITE",
+      "negative": "REF001",
+      "unknown": "MISSING_REQUIRED_FACT",
+      "evidenceClass": "SOURCE_RULE_DERIVED_HAND_EXPECTATION"
+    },
+    {
+      "unitId": "H-HOUR-02",
+      "positive": "REF001",
+      "negative": "KV-OPPOSITE",
+      "unknown": "MISSING_REQUIRED_FACT",
+      "evidenceClass": "SOURCE_RULE_DERIVED_HAND_EXPECTATION"
+    }
+  ],
+  "limitations": [
+    "Covered natal subset only; no full F-01 or event golden.",
+    "No new engine observations; inherited ENGINE_CAST remains separate.",
+    "BODY/SPEC07 base geometry does not supply unknown gender/rescue/吉 semantics.",
+    "Synthetic null/profile/source/AST mutations are not natal inputs."
+  ]
+}

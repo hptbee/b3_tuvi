@@ -1,0 +1,45 @@
+{
+  "title": "Tử Vi đẩu số tân biên",
+  "author": "Vân Đằng Thái Thứ Lang",
+  "edition": "tan-bien-retypeset-277-cover-1956",
+  "sourceClass": "MODERN_VIETNAMESE_WORKING_EDITION_NOT_AUTHENTICATED_ORIGINAL",
+  "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "httpStatus": 200,
+  "pdfBytes": 2202452,
+  "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "extractor": "pypdf 6.10.0; exact section substrings; LF; trim trailing whitespace per line",
+  "authentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "spans": [
+    {
+      "id": "T1-DEFINITIONS",
+      "file": "t1-definitions.txt",
+      "locator": "pp5–7 §§2/3/6/7"
+    },
+    {
+      "id": "T1-ELEMENT-CYCLES",
+      "file": "t1-element-cycles.txt",
+      "locator": "p24 §§11.1.1–11.1.2"
+    },
+    {
+      "id": "T1-MENH-CUC",
+      "file": "t1-menh-cuc.txt",
+      "locator": "p31 §1.4, context §1.5"
+    },
+    {
+      "id": "T1-YEAR-PARITY",
+      "file": "t1-year-parity.txt",
+      "locator": "p52 §4.1.2"
+    },
+    {
+      "id": "T1-BODY-CONTEXT",
+      "file": "t1-body-context.txt",
+      "locator": "pp53–55 §4.1 (body comparison/co-location/functions)"
+    },
+    {
+      "id": "T1-HOUR-PARITY",
+      "file": "t1-hour-parity.txt",
+      "locator": "p225 §16.3.1"
+    }
+  ]
+}

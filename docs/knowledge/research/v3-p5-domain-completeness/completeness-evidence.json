@@ -1,0 +1,2666 @@
+{
+  "schema": "b3.sprint-h-evidence/1",
+  "governance": {
+    "schema": "b3.sprint-h-domain-completeness/1",
+    "baseline": "878d8d28072aaa3bbc6190150a237839df0885f2",
+    "method": "NONE",
+    "executionAuthorization": "NONE",
+    "publication": "WITHHELD",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "traditionalValidation": "NONE",
+    "registeredEditorialReview": "NOT_PERFORMED",
+    "ownerDecisionsNotTaken": [
+      "D-1",
+      "D-2",
+      "D-3",
+      "D-4",
+      "D-5",
+      "D-6",
+      "D-7",
+      "D-8",
+      "D-8a"
+    ],
+    "originalP2Accounting": {
+      "total": 119,
+      "executable": 41,
+      "withUnresolvedOperands": 52,
+      "blocked": 26
+    }
+  },
+  "counts": {
+    "proposedUnits": 7,
+    "predicateReady": 5,
+    "blockedProposals": 2,
+    "existingP5Candidates": 6,
+    "selectedP2Identities": 3,
+    "resolvedP2RuntimeBlockers": 0,
+    "reusedIndependentNatals": 9,
+    "additionalIndependentBaseInputs": 2,
+    "newExecutableUnits": 0,
+    "newReleasedUnits": 0
+  },
+  "contexts": [
+    {
+      "id": "REF001",
+      "solar": "1993-03-10",
+      "sex": "male",
+      "hourIndex": 6,
+      "lunarYear": 1993,
+      "menh": 9,
+      "than": 9,
+      "cuc": 3,
+      "birthElement": "METAL",
+      "cucElement": "WOOD",
+      "elementRelation": "OVERCOMES",
+      "hourClass": "YANG",
+      "menhClass": "YIN",
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "scope": "COVERED_NATAL_SUBSET_NOT_FULL_F01",
+      "cucTableCheck": "MATCH_T1_P7_TABLE"
+    },
+    {
+      "id": "F02-F03-PT",
+      "solar": "1993-03-10",
+      "sex": "male",
+      "hourIndex": 1,
+      "lunarYear": 1993,
+      "menh": 2,
+      "than": 4,
+      "cuc": 2,
+      "birthElement": "METAL",
+      "cucElement": "WATER",
+      "elementRelation": "GENERATES",
+      "hourClass": "YIN",
+      "menhClass": "YANG",
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "scope": "COVERED_NATAL_SUBSET_NOT_FULL_F01",
+      "cucTableCheck": "MATCH_T1_P7_TABLE"
+    },
+    {
+      "id": "KV-FLANK",
+      "solar": "1993-03-12",
+      "sex": "male",
+      "hourIndex": 11,
+      "lunarYear": 1993,
+      "menh": 4,
+      "than": 2,
+      "cuc": 5,
+      "birthElement": "METAL",
+      "cucElement": "EARTH",
+      "elementRelation": "GENERATED_BY",
+      "hourClass": "YIN",
+      "menhClass": "YANG",
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "scope": "COVERED_NATAL_SUBSET_NOT_FULL_F01",
+      "cucTableCheck": "MATCH_T1_P7_TABLE"
+    },
+    {
+      "id": "KV-OPPOSITE",
+      "solar": "1994-02-11",
+      "sex": "male",
+      "hourIndex": 1,
+      "lunarYear": 1994,
+      "menh": 1,
+      "than": 3,
+      "cuc": 2,
+      "birthElement": "FIRE",
+      "cucElement": "WATER",
+      "elementRelation": "OVERCOME_BY",
+      "hourClass": "YIN",
+      "menhClass": "YIN",
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "scope": "COVERED_NATAL_SUBSET_NOT_FULL_F01",
+      "cucTableCheck": "MATCH_T1_P7_TABLE"
+    },
+    {
+      "id": "CANH-PROFILE",
+      "solar": "1990-02-01",
+      "sex": "male",
+      "hourIndex": 1,
+      "lunarYear": 1990,
+      "menh": 1,
+      "than": 3,
+      "cuc": 6,
+      "birthElement": "EARTH",
+      "cucElement": "FIRE",
+      "elementRelation": "GENERATED_BY",
+      "hourClass": "YIN",
+      "menhClass": "YIN",
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "scope": "COVERED_NATAL_SUBSET_NOT_FULL_F01",
+      "cucTableCheck": "MATCH_T1_P7_TABLE"
+    },
+    {
+      "id": "KV-GONG-CONTRAST",
+      "solar": "1991-02-18",
+      "sex": "male",
+      "hourIndex": 8,
+      "lunarYear": 1991,
+      "menh": 6,
+      "than": 10,
+      "cuc": 4,
+      "birthElement": "EARTH",
+      "cucElement": "METAL",
+      "elementRelation": "GENERATES",
+      "hourClass": "YANG",
+      "menhClass": "YANG",
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "scope": "COVERED_NATAL_SUBSET_NOT_FULL_F01",
+      "cucTableCheck": "MATCH_T1_P7_TABLE"
+    },
+    {
+      "id": "NHAM-THAN",
+      "solar": "1992-02-06",
+      "sex": "male",
+      "hourIndex": 1,
+      "lunarYear": 1992,
+      "menh": 1,
+      "than": 3,
+      "cuc": 3,
+      "birthElement": "METAL",
+      "cucElement": "WOOD",
+      "elementRelation": "OVERCOMES",
+      "hourClass": "YIN",
+      "menhClass": "YIN",
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "scope": "COVERED_NATAL_SUBSET_NOT_FULL_F01",
+      "cucTableCheck": "MATCH_T1_P7_TABLE"
+    },
+    {
+      "id": "FEMALE-HL",
+      "solar": "1991-02-18",
+      "sex": "female",
+      "hourIndex": 8,
+      "lunarYear": 1991,
+      "menh": 6,
+      "than": 10,
+      "cuc": 4,
+      "birthElement": "EARTH",
+      "cucElement": "METAL",
+      "elementRelation": "GENERATES",
+      "hourClass": "YANG",
+      "menhClass": "YANG",
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "scope": "COVERED_NATAL_SUBSET_NOT_FULL_F01",
+      "cucTableCheck": "MATCH_T1_P7_TABLE"
+    },
+    {
+      "id": "NHAM-FEMALE",
+      "solar": "1992-02-06",
+      "sex": "female",
+      "hourIndex": 1,
+      "lunarYear": 1992,
+      "menh": 1,
+      "than": 3,
+      "cuc": 3,
+      "birthElement": "METAL",
+      "cucElement": "WOOD",
+      "elementRelation": "OVERCOMES",
+      "hourClass": "YIN",
+      "menhClass": "YIN",
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "scope": "COVERED_NATAL_SUBSET_NOT_FULL_F01",
+      "cucTableCheck": "MATCH_T1_P7_TABLE"
+    }
+  ],
+  "extraInputs": [
+    {
+      "id": "H-PAIR-BASE",
+      "solar": "1993-03-02",
+      "hourIndex": 10,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 10,
+        "leap": false
+      },
+      "menh": 5,
+      "than": 1,
+      "cuc": 5,
+      "pairBranch": 3,
+      "purpose": "CSI07 pair/branch gate matches but undefined 吉 keeps interpretation unresolved",
+      "evidenceClass": "SOURCE_RULE_DERIVED_PARTIAL_BASE_ONLY",
+      "interpretationTruth": "UNRESOLVED_SEMANTICS_NOT_MATCH",
+      "mainSubset": {
+        "tu_vi": 3,
+        "tham_lang": 3,
+        "thai_am": 2
+      },
+      "palaceSubset": {
+        "phu_the": 3
+      }
+    },
+    {
+      "id": "H-BODY-MOON-BASE",
+      "solar": "1993-03-02",
+      "hourIndex": 11,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 10,
+        "leap": false
+      },
+      "menh": 4,
+      "than": 2,
+      "cuc": 5,
+      "moonBranch": 2,
+      "purpose": "Real body-at-spouse with Moon, not a resolved sex-scope interpretation",
+      "evidenceClass": "SOURCE_RULE_DERIVED_PARTIAL_BASE_ONLY",
+      "interpretationTruth": "UNRESOLVED_SEMANTICS_NOT_MATCH",
+      "mainSubset": {
+        "tu_vi": 3,
+        "tham_lang": 3,
+        "thai_am": 2
+      },
+      "palaceSubset": {
+        "phu_the": 2
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "unitId": "H-MC-01",
+      "positive": "F02-F03-PT",
+      "negative": "REF001",
+      "unknown": "MISSING_REQUIRED_FACT",
+      "evidenceClass": "SOURCE_RULE_DERIVED_HAND_EXPECTATION",
+      "positiveTruth": "MATCH",
+      "negativeTruth": "NO_MATCH",
+      "unknownTruth": "NOT_EVALUABLE",
+      "executionAuthorization": "NONE"
+    },
+    {
+      "unitId": "H-MC-02",
+      "positive": "KV-FLANK",
+      "negative": "REF001",
+      "unknown": "MISSING_REQUIRED_FACT",
+      "evidenceClass": "SOURCE_RULE_DERIVED_HAND_EXPECTATION",
+      "positiveTruth": "MATCH",
+      "negativeTruth": "NO_MATCH",
+      "unknownTruth": "NOT_EVALUABLE",
+      "executionAuthorization": "NONE"
+    },
+    {
+      "unitId": "H-MC-03",
+      "positive": "REF001",
+      "negative": "F02-F03-PT",
+      "unknown": "MISSING_REQUIRED_FACT",
+      "evidenceClass": "SOURCE_RULE_DERIVED_HAND_EXPECTATION",
+      "positiveTruth": "MATCH",
+      "negativeTruth": "NO_MATCH",
+      "unknownTruth": "NOT_EVALUABLE",
+      "executionAuthorization": "NONE"
+    },
+    {
+      "unitId": "H-HOUR-01",
+      "positive": "KV-OPPOSITE",
+      "negative": "REF001",
+      "unknown": "MISSING_REQUIRED_FACT",
+      "evidenceClass": "SOURCE_RULE_DERIVED_HAND_EXPECTATION",
+      "positiveTruth": "MATCH",
+      "negativeTruth": "NO_MATCH",
+      "unknownTruth": "NOT_EVALUABLE",
+      "executionAuthorization": "NONE"
+    },
+    {
+      "unitId": "H-HOUR-02",
+      "positive": "REF001",
+      "negative": "KV-OPPOSITE",
+      "unknown": "MISSING_REQUIRED_FACT",
+      "evidenceClass": "SOURCE_RULE_DERIVED_HAND_EXPECTATION",
+      "positiveTruth": "MATCH",
+      "negativeTruth": "NO_MATCH",
+      "unknownTruth": "NOT_EVALUABLE",
+      "executionAuthorization": "NONE"
+    }
+  ],
+  "predicateMatrix": [
+    {
+      "unitId": "H-MC-01",
+      "sourceProfile": "T1_TANBIEN",
+      "cells": [
+        {
+          "fixtureId": "REF001",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "F02-F03-PT",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "KV-FLANK",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "KV-OPPOSITE",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "CANH-PROFILE",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "KV-GONG-CONTRAST",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "NHAM-THAN",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "FEMALE-HL",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "NHAM-FEMALE",
+          "sourcePredicateTruth": "NO_MATCH"
+        }
+      ]
+    },
+    {
+      "unitId": "H-MC-02",
+      "sourceProfile": "T1_TANBIEN",
+      "cells": [
+        {
+          "fixtureId": "REF001",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "F02-F03-PT",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "KV-FLANK",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "KV-OPPOSITE",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "CANH-PROFILE",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "KV-GONG-CONTRAST",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "NHAM-THAN",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "FEMALE-HL",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "NHAM-FEMALE",
+          "sourcePredicateTruth": "NO_MATCH"
+        }
+      ]
+    },
+    {
+      "unitId": "H-MC-03",
+      "sourceProfile": "T1_TANBIEN",
+      "cells": [
+        {
+          "fixtureId": "REF001",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "F02-F03-PT",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "KV-FLANK",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "KV-OPPOSITE",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "CANH-PROFILE",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "KV-GONG-CONTRAST",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "NHAM-THAN",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "FEMALE-HL",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "NHAM-FEMALE",
+          "sourcePredicateTruth": "MATCH"
+        }
+      ]
+    },
+    {
+      "unitId": "H-HOUR-01",
+      "sourceProfile": "QING_QUANSHU",
+      "cells": [
+        {
+          "fixtureId": "REF001",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "F02-F03-PT",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "KV-FLANK",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "KV-OPPOSITE",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "CANH-PROFILE",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "KV-GONG-CONTRAST",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "NHAM-THAN",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "FEMALE-HL",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "NHAM-FEMALE",
+          "sourcePredicateTruth": "MATCH"
+        }
+      ]
+    },
+    {
+      "unitId": "H-HOUR-02",
+      "sourceProfile": "QING_QUANSHU",
+      "cells": [
+        {
+          "fixtureId": "REF001",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "F02-F03-PT",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "KV-FLANK",
+          "sourcePredicateTruth": "MATCH"
+        },
+        {
+          "fixtureId": "KV-OPPOSITE",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "CANH-PROFILE",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "KV-GONG-CONTRAST",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "NHAM-THAN",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "FEMALE-HL",
+          "sourcePredicateTruth": "NO_MATCH"
+        },
+        {
+          "fixtureId": "NHAM-FEMALE",
+          "sourcePredicateTruth": "NO_MATCH"
+        }
+      ]
+    }
+  ],
+  "nodeEvidence": [
+    {
+      "unitId": "H-MC-01",
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "element_relation",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "T1-MENH-CUC",
+            "T1-ELEMENT-CYCLES"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "none_stated",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "T1-MENH-CUC"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "H-MC-02",
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "element_relation",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "T1-MENH-CUC",
+            "T1-ELEMENT-CYCLES"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "none_stated",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "T1-MENH-CUC"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "H-MC-03",
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "element_relation",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "T1-MENH-CUC",
+            "T1-ELEMENT-CYCLES"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "none_stated",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "T1-MENH-CUC"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "H-HOUR-01",
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "source_branch_class_pair",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "H-Q-HOUR"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "none_stated",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "H-Q-HOUR"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "H-HOUR-02",
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "source_branch_class_pair",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "H-Q-HOUR"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "none_stated",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "H-Q-HOUR"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "H-BODY-01",
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "all",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "T1-BODY-CONTEXT"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "body_at_function",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "T1-BODY-CONTEXT"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "star_present",
+          "origin": "PROJECT_CONVENTION",
+          "evidence": [
+            "T1-BODY-CONTEXT"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "T1-BODY-CONTEXT"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "none_stated",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "T1-BODY-CONTEXT"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "H-BODY-02",
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "all",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "T1-BODY-CONTEXT"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "body_equals_menh",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "T1-BODY-CONTEXT"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch_in_set",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "T1-BODY-CONTEXT"
+          ]
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "vo_chinh_dieu",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "T1-BODY-CONTEXT"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "T1-BODY-CONTEXT"
+          ]
+        }
+      ]
+    }
+  ],
+  "p5Assessments": [
+    {
+      "candidateId": "P5-C-HOUR-PARITY",
+      "candidateRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/0",
+        "sha256": "2d170873eac0fb35b71b533c402673857d822d776219bf531ae8c59e517eafa8"
+      },
+      "sourceRefs": [
+        "P5-S-HOUR"
+      ],
+      "oldConditionRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/0/condition",
+        "sha256": "24f8ab312cda69550775f11cf14bedc16ba76b3785862ba069fab5b7223adc40"
+      },
+      "oldExclusionRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/0/exclusion",
+        "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      "before": {
+        "source": "SOURCE_INCOMPLETE",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "CALCULATION_BLOCKED",
+        "owner": "NOT_REQUIRED",
+        "witness": "MISSING",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "after": {
+        "source": "SOURCE_COMPLETE",
+        "predicate": "PREDICATE_READY",
+        "calculation": "CALCULATION_READY",
+        "owner": "NOT_REQUIRED",
+        "witness": "INDEPENDENT_WITNESS_READY",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "newProposalIds": [
+        "H-HOUR-01",
+        "H-HOUR-02"
+      ],
+      "notes": [
+        "After applies only to the separately bound unambiguous Qing source successor, not an emendation or activation of the frozen W1 candidate.",
+        "Missing hour/Mệnh input remains NOT_EVALUABLE. Year/Mệnh and day/night are not this predicate."
+      ],
+      "oldExpectations": "UNCHANGED",
+      "disputesAndAlternatives": "LOSSLESS_AT_PINNED_CANDIDATE_REFERENCE"
+    },
+    {
+      "candidateId": "P5-C-TIGHT-LOOSE",
+      "candidateRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/1",
+        "sha256": "1f04b4c607097d10ceacaf3cb290ff62a282d0087b1ccca702fc32a503799ec1"
+      },
+      "sourceRefs": [
+        "P5-S-TIGHT"
+      ],
+      "oldConditionRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/1/condition",
+        "sha256": "07142ad89a743dfe7cee70d6470f707143cf0ea23aab4a7bd6d79faf617f2983"
+      },
+      "oldExclusionRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/1/exclusion",
+        "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      "before": {
+        "source": "SOURCE_INCOMPLETE",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "CALCULATION_BLOCKED",
+        "owner": "NOT_REQUIRED",
+        "witness": "MISSING",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "after": {
+        "source": "SOURCE_INCOMPLETE",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "CALCULATION_BLOCKED",
+        "owner": "NOT_REQUIRED",
+        "witness": "MISSING",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "newProposalIds": [],
+      "notes": [
+        "New T1 body-function/co-location clauses do not define 緊/緩.",
+        "Unresolved subject/tight-loose terms and unreadable characters remain. No claim that co-location means tight/loose."
+      ],
+      "oldExpectations": "UNCHANGED",
+      "disputesAndAlternatives": "LOSSLESS_AT_PINNED_CANDIDATE_REFERENCE"
+    },
+    {
+      "candidateId": "P5-C-SEX-METHOD",
+      "candidateRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/2",
+        "sha256": "fcf47354fc68a243c51bbaa506f1de117bb3f148224538c8e470084f66b30698"
+      },
+      "sourceRefs": [
+        "P5-S-SEX",
+        "P5-S-QING-SEX"
+      ],
+      "oldConditionRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/2/condition",
+        "sha256": "0a8608a3137e558ba2177a034d8fd8b08b0d4e0fd61ffaae7946a1fdd4fcd9c4"
+      },
+      "oldExclusionRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/2/exclusion",
+        "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      "before": {
+        "source": "SOURCE_COMPLETE",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "CALCULATION_BLOCKED",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "witness": "MISSING",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "after": {
+        "source": "SOURCE_COMPLETE",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "CALCULATION_BLOCKED",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "witness": "MISSING",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "newProposalIds": [],
+      "notes": [
+        "Exact Ming/Qing female polarity reversals persist.",
+        "D-4 method choice and D-1 grades remain open; preserve whole conditions/exclusions and source-specific reading order."
+      ],
+      "oldExpectations": "UNCHANGED",
+      "disputesAndAlternatives": "LOSSLESS_AT_PINNED_CANDIDATE_REFERENCE"
+    },
+    {
+      "candidateId": "P5-C-LORD-MENH",
+      "candidateRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/3",
+        "sha256": "2689873178ca121816975ed7c0cc4efcd02503241543a4fcbc0a68c109e5eb17"
+      },
+      "sourceRefs": [
+        "P5-S-LORD",
+        "P5-S-MODERN-LORD"
+      ],
+      "oldConditionRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/3/condition",
+        "sha256": "59c73a4c1ab80b8e56b177d9841a54a5ca8a02db43c060a27a0cdc36ce27cdf9"
+      },
+      "oldExclusionRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/3/exclusion",
+        "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      "before": {
+        "source": "SOURCE_INCOMPLETE",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "CALCULATION_BLOCKED",
+        "owner": "NOT_REQUIRED",
+        "witness": "MISSING",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "after": {
+        "source": "SOURCE_INCOMPLETE",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "CALCULATION_READY",
+        "owner": "NOT_REQUIRED",
+        "witness": "INDEPENDENT_WITNESS_READY",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "newProposalIds": [],
+      "notes": [
+        "Known-cell lookup and yearChi/menhChi discrimination are already independently supported by #217/#218; no lord meaning is supplied.",
+        "Calculation-ready is scoped to witnessed cells, not authentication of the complete ambiguous table; no interpretation unit becomes ready."
+      ],
+      "oldExpectations": "UNCHANGED",
+      "disputesAndAlternatives": "LOSSLESS_AT_PINNED_CANDIDATE_REFERENCE"
+    },
+    {
+      "candidateId": "P5-C-LORD-THAN",
+      "candidateRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/4",
+        "sha256": "9c818f9d0a375632e6da73e1fb82529be6daf788cb38ed7f7e302cb01e3328e7"
+      },
+      "sourceRefs": [
+        "P5-S-MODERN-LORD"
+      ],
+      "oldConditionRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/4/condition",
+        "sha256": "e136a8481fb0e6edc9c2af2ec5f25834ead0483c8acf386308b98ca86998c5af"
+      },
+      "oldExclusionRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/4/exclusion",
+        "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      "before": {
+        "source": "SOURCE_INCOMPLETE",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "CALCULATION_BLOCKED",
+        "owner": "NOT_REQUIRED",
+        "witness": "MISSING",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "after": {
+        "source": "SOURCE_INCOMPLETE",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "CALCULATION_READY",
+        "owner": "NOT_REQUIRED",
+        "witness": "MISSING",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "newProposalIds": [],
+      "notes": [
+        "Dậu→Thiên Đồng modern lookup is available; 子午 Linh/Hỏa wording remains unresolved elsewhere.",
+        "A calculation context supplies no source-defined meaning; interpretation positive/negative witnesses remain MISSING."
+      ],
+      "oldExpectations": "UNCHANGED",
+      "disputesAndAlternatives": "LOSSLESS_AT_PINNED_CANDIDATE_REFERENCE"
+    },
+    {
+      "candidateId": "P5-C-YIN-MALE-LIMIT",
+      "candidateRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/5",
+        "sha256": "e035bbb525e10d835a8780a5146341229f20234f4a55af8e51d7809cd6382132"
+      },
+      "sourceRefs": [
+        "P5-S-TEMPORAL"
+      ],
+      "oldConditionRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/5/condition",
+        "sha256": "6de260f3752032409358b53f01e7356e35d725d575808ca127fd29b16e190284"
+      },
+      "oldExclusionRef": {
+        "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+        "pointer": "/candidates/5/exclusion",
+        "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      "before": {
+        "source": "SOURCE_COMPLETE",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "CALCULATION_BLOCKED",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "witness": "MISSING",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "after": {
+        "source": "SOURCE_COMPLETE",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "CALCULATION_BLOCKED",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "witness": "MISSING",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "newProposalIds": [],
+      "notes": [
+        "P7#223/#226 narrowed calculation/profile contracts but did not define dipper membership/half-year interpretation.",
+        "P5 has no period anchor; remain NOT_EVALUABLE in natal synthesis; do not generalize Âm Nam to a natal verdict."
+      ],
+      "oldExpectations": "UNCHANGED",
+      "disputesAndAlternatives": "LOSSLESS_AT_PINNED_CANDIDATE_REFERENCE"
+    }
+  ],
+  "meaningGaps": [
+    {
+      "group": "THAN_MENH_THAN",
+      "currentRuntime": "NO_UNIT_UNCHANGED",
+      "evidenceGained": [
+        "T1-BODY-CONTEXT",
+        "T1-DEFINITIONS",
+        "H-Q-BODY-NAP"
+      ],
+      "subcases": [
+        {
+          "topic": "General unconditional Thân cư Mệnh",
+          "status": "NO_UNIT",
+          "reason": "T1 supplies qualified Tứ Mộ/VCD and Tý/Ngọ cases; no unconditional reading"
+        },
+        {
+          "topic": "Qualified Thân cư Mệnh",
+          "status": "SOURCE_COMPLETE_PREDICATE_BLOCKED",
+          "proposal": "H-BODY-02"
+        },
+        {
+          "topic": "Thân outside Mệnh and Mệnh–Thân comparison",
+          "status": "SOURCE_LOCATED_OPERANDS_UNDEFINED",
+          "reason": "T1 good/bad/strong/weak chart quality lacks a reviewed grade/roster; classical 緊/緩 not defined"
+        },
+        {
+          "topic": "Body functional palaces",
+          "status": "SOURCE_COMPLETE_CONDITIONAL_CANDIDATES",
+          "proposal": "H-BODY-01",
+          "reason": "T1 Di/Phu/Tài/Quan/Phúc cases located; only spouse/Moon and qualified co-location formalized, others retain their grade/marker/roster conditions"
+        }
+      ],
+      "generalConclusion": "Source-complete conditional proposals now possible, but no predicate-ready body interpretation is claimed."
+    },
+    {
+      "group": "MENH_CUC_NAP_AM",
+      "currentRuntime": "NO_UNIT_UNCHANGED",
+      "evidenceGained": [
+        "T1-MENH-CUC",
+        "T1-ELEMENT-CYCLES",
+        "T1-DEFINITIONS",
+        "H-Q-BODY-NAP"
+      ],
+      "subcases": [
+        {
+          "topic": "Mệnh sinh Cục",
+          "status": "SOURCE_COMPLETE_PREDICATE_READY",
+          "proposal": "H-MC-01"
+        },
+        {
+          "topic": "Cục sinh Mệnh",
+          "status": "SOURCE_COMPLETE_PREDICATE_READY",
+          "proposal": "H-MC-02"
+        },
+        {
+          "topic": "Mệnh khắc Cục",
+          "status": "SOURCE_COMPLETE_PREDICATE_READY",
+          "proposal": "H-MC-03"
+        },
+        {
+          "topic": "Cục khắc Mệnh",
+          "status": "NO_UNIT",
+          "reason": "No exact interpretation clause located in bounded source search"
+        },
+        {
+          "topic": "Đồng hành",
+          "status": "NO_UNIT",
+          "reason": "No equal-element meaning invented from cycle identity"
+        }
+      ],
+      "generalConclusion": "Three named-modern T1 meanings source-complete; classical generic 生尅 does not prove these specific operands."
+    },
+    {
+      "group": "YIN_YANG_SEX_THUAN_LY",
+      "currentRuntime": "NO_UNIT_UNCHANGED",
+      "evidenceGained": [
+        "T1-HOUR-PARITY",
+        "T1-YEAR-PARITY",
+        "T1-DEFINITIONS",
+        "H-Q-HOUR",
+        "P5-S-SEX",
+        "P5-S-QING-SEX"
+      ],
+      "subcases": [
+        {
+          "topic": "Âm/Dương Nam/Nữ",
+          "status": "CALCULATION_ONLY_NO_UNIT",
+          "reason": "T1 p6 defines year polarity×sex identities, not four general natal fortunes"
+        },
+        {
+          "topic": "Year versus Mệnh parity",
+          "status": "SOURCE_LOCATED_TEXTUAL_DISAGREEMENT",
+          "reason": "p31 Tý/Dần example defines thuận; p52 Dương heading with Âm/Âm parenthetical is retained, not silently corrected"
+        },
+        {
+          "topic": "Birth-hour versus Mệnh parity",
+          "status": "SOURCE_COMPLETE_PREDICATE_READY",
+          "proposals": [
+            "H-HOUR-01",
+            "H-HOUR-02"
+          ]
+        },
+        {
+          "topic": "Sex-specific natal method",
+          "status": "METHOD_UNSELECTED_SOURCE_CONFLICT",
+          "reason": "Preserve Ming/Qing female polarity reversal; D-4 OPEN"
+        },
+        {
+          "topic": "Dipper preference",
+          "status": "TEMPORAL_NOT_NATAL",
+          "reason": "No general natal inference from 陰男陽女北斗為福"
+        }
+      ],
+      "generalConclusion": "The exact hour/Mệnh claim can be proposed under Qing; engine year/Mệnh label and four sex classes retain no general meaning unit."
+    },
+    {
+      "group": "CHU_MENH_CHU_THAN",
+      "currentRuntime": "NO_UNIT_UNCHANGED",
+      "evidenceGained": [
+        "P5-S-LORD",
+        "P5-S-MODERN-LORD"
+      ],
+      "subcases": [
+        {
+          "topic": "Lord lookup and placement",
+          "status": "CALCULATION_ONLY",
+          "reason": "#217/#218 distinguish year versus Mệnh branch; identity/occupancy/governs remain different"
+        },
+        {
+          "topic": "Lord interpretive meaning or interactions",
+          "status": "NO_UNIT",
+          "reason": "No exact rule binding a meaning to lookup-selected lord was located; mentions of 命主/身主 in reading order or star occupancy are insufficient"
+        }
+      ],
+      "generalConclusion": "No source-complete lord interpretation proposed; source search is bounded, not a universal absence claim."
+    }
+  ],
+  "p2Priorities": [
+    {
+      "unitId": "CSI-v1-thien_phu-menh-16",
+      "originalUnitRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/104",
+        "sha256": "a6081029f0d42c1d480e791b98d3727a6eb85f561f5a423dff00e5c8100d8a61"
+      },
+      "priorRulingRef": {
+        "path": "docs/knowledge/research/v3-p2-domain-unblocking/rulings.authored.json",
+        "pointer": "/rulings/1",
+        "sha256": "7da2c888e1ef1714e29889050236602a63765b18f273129078c49b1c2860a34d"
+      },
+      "sourceEvidence": [
+        "J2-237"
+      ],
+      "originalValence": "FAVOURABLE",
+      "originalConditionRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/104/condition",
+        "sha256": "1f79dd150a0b9e5115854129948d9eed0e17217fb2e736bd3f5af41b5065eeaa"
+      },
+      "originalExclusionRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/104/exclusion",
+        "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      "nodeTargets": [
+        {
+          "unitId": "CSI-v1-thien_phu-menh-16",
+          "side": "condition",
+          "path": "$",
+          "action": "REQUIRES_SUCCESSOR_FULL_BINDING"
+        },
+        {
+          "unitId": "CSI-v1-thien_phu-menh-16",
+          "side": "condition",
+          "path": "$.items[0]",
+          "action": "REQUIRES_SUCCESSOR_FULL_BINDING"
+        },
+        {
+          "unitId": "CSI-v1-thien_phu-menh-16",
+          "side": "condition",
+          "path": "$.items[1]",
+          "action": "REQUIRES_SUCCESSOR_FULL_BINDING"
+        }
+      ],
+      "conventionAlternativeRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/104/disputes",
+        "sha256": "4837b858b58d7a4beab566cb3d20cf255ffbde405763177dbca760563e461e5c"
+      },
+      "alternativeCarrierField": "disputes",
+      "peerRefs": [],
+      "changeStatus": "UNCHANGED_PREVIOUS_SOURCE_RECOVERY_NOT_RECOUNTED",
+      "currentExecutionDisposition": "BLOCKED_MIGRATION",
+      "currentRef001Result": "NOT_EVALUABLE",
+      "frozenResearchExpected": "DOES_NOT_APPLY",
+      "ownerDependencies": [
+        "D-8"
+      ],
+      "sourceChange": "NONE_TO_FROZEN_RECORD",
+      "successorExpectations": {
+        "positive": "NO_FULL_POSITIVE_CLAIM_WHILE_BLOCKED",
+        "negative": "Source-false base gate would be DOES_NOT_APPLY only after adoption; current blocked runtime remains NOT_EVALUABLE",
+        "unknown": "Matching base without defined source semantics remains UNRESOLVED after a valid adopted preparation; missing chart facts NOT_EVALUABLE"
+      },
+      "nextAction": "Recover exact whole line248 for this identity; expose the first two verse clauses as character/appearance and the additional 紫微三合照 pair as conditional imperial honours. This is a proposed successor citation/domain/condition correction, not a locator-only runtime patch."
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-07",
+      "originalUnitRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/86",
+        "sha256": "b912df3b2427ac21c6382c53aa03aaa19b2f85465a79563f30ca0484671ce7f6"
+      },
+      "priorRulingRef": {
+        "path": "docs/knowledge/research/v3-p2-domain-unblocking/rulings.authored.json",
+        "pointer": "/rulings/2",
+        "sha256": "61235a679c4a1515bb0332eeb8e85182991ca8e432aa63fdeedfdb0b1da8458a"
+      },
+      "sourceEvidence": [
+        "J2-577"
+      ],
+      "originalValence": "FAVOURABLE",
+      "originalConditionRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/86/condition",
+        "sha256": "4a8a20e7974b9c679f7ffb24fde5e2617aa456edf18f0ca762017c9321a7b9cb"
+      },
+      "originalExclusionRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/86/exclusion",
+        "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      "nodeTargets": [
+        {
+          "unitId": "CSI-v1-tu_vi-phu_the-07",
+          "side": "condition",
+          "path": "$.items[2]",
+          "action": "PROPOSE_NEW_UNRESOLVED_LEAF",
+          "parentPath": "$",
+          "sourceToken": "有吉星"
+        }
+      ],
+      "conventionAlternativeRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/86/disputes",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "alternativeCarrierField": "disputes",
+      "peerRefs": [],
+      "changeStatus": "NARROWED_BY_REAL_BASE_GATE_WITNESS",
+      "currentExecutionDisposition": "BLOCKED_MIGRATION",
+      "currentRef001Result": "NOT_EVALUABLE",
+      "frozenResearchExpected": "DOES_NOT_APPLY",
+      "ownerDependencies": [
+        "D-8"
+      ],
+      "sourceChange": "NONE_TO_FROZEN_RECORD",
+      "successorExpectations": {
+        "positive": "NO_FULL_POSITIVE_CLAIM_WHILE_BLOCKED",
+        "negative": "Source-false base gate would be DOES_NOT_APPLY only after adoption; current blocked runtime remains NOT_EVALUABLE",
+        "unknown": "Matching base without defined source semantics remains UNRESOLVED after a valid adopted preparation; missing chart facts NOT_EVALUABLE"
+      },
+      "nextAction": "A successor cannot execute that tree as the full claim: add an explicit unknown 吉星 condition (origin RESEARCH_UNRESOLVED with clause evidence) until its source-defined roster/quorum/zone exists."
+    },
+    {
+      "unitId": "P2:phu_mau:section:sun_moon",
+      "originalUnitRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/69",
+        "sha256": "27fad46259093c20db9a7c540db36d071f3e87948bff2140f15e296d3293fafb"
+      },
+      "priorRulingRef": {
+        "path": "docs/knowledge/research/v3-p2-domain-unblocking/rulings.authored.json",
+        "pointer": "/rulings/3",
+        "sha256": "a523f137ecab7c8df6122dc83940a8dd78d314f2980f69f52e789b80fefce780"
+      },
+      "sourceEvidence": [
+        "J2-817"
+      ],
+      "originalValence": "UNFAVOURABLE",
+      "originalConditionRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/69/condition",
+        "sha256": "315663da890a74952cee941d2a9f8d4849154b466e64bc87bdd9fa3b62170db9"
+      },
+      "originalExclusionRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/69/exclusion",
+        "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      "nodeTargets": [
+        {
+          "unitId": "P2:phu_mau:section:sun_moon",
+          "side": "condition",
+          "path": "$.items[0].items[0]",
+          "action": "REPLACE_CHART_SPECIFIC_LOCATION_AFTER_REVIEW"
+        },
+        {
+          "unitId": "P2:phu_mau:section:sun_moon",
+          "side": "condition",
+          "path": "$.items[0].items[1]",
+          "action": "REPLACE_CHART_SPECIFIC_LOCATION_AFTER_REVIEW"
+        },
+        {
+          "unitId": "P2:phu_mau:section:sun_moon",
+          "side": "condition",
+          "path": "$.items[1].items[0]",
+          "action": "REPLACE_CHART_SPECIFIC_LOCATION_AFTER_REVIEW"
+        },
+        {
+          "unitId": "P2:phu_mau:section:sun_moon",
+          "side": "condition",
+          "path": "$.items[1].items[1]",
+          "action": "REPLACE_CHART_SPECIFIC_LOCATION_AFTER_REVIEW"
+        }
+      ],
+      "conventionAlternativeRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/69/alternatives",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "alternativeCarrierField": "alternatives",
+      "peerRefs": [],
+      "changeStatus": "UNCHANGED_D1_AND_SECTION_CONTRACT_HOLD",
+      "currentExecutionDisposition": "BLOCKED_DOMAIN",
+      "currentRef001Result": "NOT_EVALUABLE",
+      "frozenResearchExpected": "UNRESOLVED",
+      "ownerDependencies": [
+        "D-1"
+      ],
+      "sourceChange": "NONE_TO_FROZEN_RECORD",
+      "successorExpectations": {
+        "positive": "NO_FULL_POSITIVE_CLAIM_WHILE_BLOCKED",
+        "negative": "Source-false base gate would be DOES_NOT_APPLY only after adoption; current blocked runtime remains NOT_EVALUABLE",
+        "unknown": "Matching base without defined source semantics remains UNRESOLVED after a valid adopted preparation; missing chart facts NOT_EVALUABLE"
+      },
+      "nextAction": "Use actual luminary placement via proposed brightness_at_star; symbolic father/mother is not occupation of Phụ Mẫu. Preserve raw source records and all D-1 holds."
+    }
+  ],
+  "depthAudit": [
+    {
+      "id": "CHARACTER",
+      "domains": [
+        "CHARACTER",
+        "MORALITY"
+      ],
+      "palaces": [
+        "menh"
+      ],
+      "facts": [
+        "Mệnh/Thân positions"
+      ],
+      "unknowns": [
+        "SCOPE-1 cohost openings",
+        "TIGHT_LOOSE"
+      ],
+      "missing": [
+        "General Thân cư Mệnh meaning",
+        "Lord-character interpretation"
+      ],
+      "assumptionsToReject": [
+        "Lord identity equals occupant",
+        "Polarity implies moral facts"
+      ],
+      "inventoryClass": "INHERITED_SOURCE_RECORDS_NOT_APPLICABLE_COUNTS",
+      "unitRefs": [
+        {
+          "unitId": "P2S:linh_tinh:tat_ach:1",
+          "palace": "tat_ach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/49",
+            "sha256": "7821a28e1c0fb610dcacf62fc1bcea5be6d051f01674f3ffbe2d43b5b257f0c1"
+          }
+        },
+        {
+          "unitId": "CSI-v1-thien_phu-menh-12",
+          "palace": "menh",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/100",
+            "sha256": "5c8d5ef0968afd203f816813b7b7a4193df71ec656e046b94f5c0e876ec29b58"
+          }
+        },
+        {
+          "unitId": "CSI-v2-thien_phu-menh-01",
+          "palace": "menh",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/105",
+            "sha256": "feb9ae6887579d9546298c1c1abd1188232e7090a4aaab11e5938679cf94cfbd"
+          }
+        }
+      ],
+      "recordCount": 3
+    },
+    {
+      "id": "CAREER_STATUS",
+      "domains": [
+        "OFFICE",
+        "STATUS",
+        "VOCATION"
+      ],
+      "palaces": [
+        "quan_loc",
+        "menh",
+        "thien_di"
+      ],
+      "facts": [
+        "Stars at actual Quan/Di/Mệnh"
+      ],
+      "unknowns": [
+        "Brightness",
+        "Source meeting zones"
+      ],
+      "missing": [
+        "Universal body-at-career meaning"
+      ],
+      "assumptionsToReject": [
+        "Navigation Quan–Di links imply causal career influence",
+        "Governance equals occupancy"
+      ],
+      "inventoryClass": "INHERITED_SOURCE_RECORDS_NOT_APPLICABLE_COUNTS",
+      "unitRefs": [
+        {
+          "unitId": "P2:thien_tuong:quan_loc:1a",
+          "palace": "quan_loc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/7",
+            "sha256": "f73b2942995c3793eb995d5073feb1dc806fde0d95a864adb14b575c59e49201"
+          }
+        },
+        {
+          "unitId": "P2:thien_tuong:quan_loc:1b",
+          "palace": "quan_loc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/8",
+            "sha256": "7357d972cc6d88eaa2ffddb18e3f2e9d84c7f2ee29bb53fa245c854c42261077"
+          }
+        },
+        {
+          "unitId": "P2:thien_tuong:quan_loc:3",
+          "palace": "quan_loc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/9",
+            "sha256": "c7c3a8f8cd9a4219b46bb03119b0d930f086e58e0af13185ee0bc2cc74036a1f"
+          }
+        },
+        {
+          "unitId": "P2:thien_tuong:quan_loc:4",
+          "palace": "quan_loc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/10",
+            "sha256": "af20c58dc6f15875c430f7d1bc421476d87b48de4c2dc891671d389a5c74d865"
+          }
+        },
+        {
+          "unitId": "P2:thien_tuong:quan_loc:5",
+          "palace": "quan_loc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/11",
+            "sha256": "8410e4dbb053097678bcef7674f08ce676c8ca02a7ac380b6a4090b4c348ab5b"
+          }
+        },
+        {
+          "unitId": "P2:thien_tuong:quan_loc:6",
+          "palace": "quan_loc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/12",
+            "sha256": "af9bdb0ad1d7dbd1126203f0fa5d042cd7b887b8cb5ad1dd2e75889e481abe28"
+          }
+        },
+        {
+          "unitId": "P2:thien_tuong:quan_loc:2",
+          "palace": "quan_loc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/13",
+            "sha256": "0ceb13ee50d066bbf41d29d83d407542d82b82761f3090585d0a0d7d22cf1bc1"
+          }
+        },
+        {
+          "unitId": "P2:that_sat:thien_di:5",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/22",
+            "sha256": "4407da6be9f7c3b46f15a6580abe3f6eb156be15eba32bcfcb2d7bd0aa09c94d"
+          }
+        },
+        {
+          "unitId": "P2S:kinh_duong:quan_loc:1",
+          "palace": "quan_loc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/50",
+            "sha256": "cdbe1c885d72f7312bfac7111f693e6b6ec0f7e883a0bd4945d6be4fb28f832c"
+          }
+        },
+        {
+          "unitId": "P2S:kinh_duong:quan_loc:2",
+          "palace": "quan_loc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/51",
+            "sha256": "a7ecbf1471d9ca66c5c0071116920d09a140fe2f6c0f5fab1eed4ebd43e02603"
+          }
+        },
+        {
+          "unitId": "P2S:kinh_duong:quan_loc:3",
+          "palace": "quan_loc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/52",
+            "sha256": "e4b33fd3bd87af032db51b1b6e9ef21789e0d056d780e573a42875abf404cfad"
+          }
+        },
+        {
+          "unitId": "CSI-v1-thien_phu-menh-14",
+          "palace": "menh",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/102",
+            "sha256": "614bc1fe36ce05c2495d5d86812555ea1643b7d038d3180e4600153f95bb8cbb"
+          }
+        },
+        {
+          "unitId": "CSI-v1-thien_phu-menh-15",
+          "palace": "menh",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/103",
+            "sha256": "2e0c79a7c14860c5e23e76d45d243675f37f09ab592e3e84e082d5c0d82124f8"
+          }
+        },
+        {
+          "unitId": "CSI-v2-thien_phu-menh-03",
+          "palace": "menh",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/107",
+            "sha256": "86f1944256a038dcc9f60ef25e966b0113207fbfcbc5cf3d9b88dd71c8b27609"
+          }
+        }
+      ],
+      "recordCount": 14
+    },
+    {
+      "id": "WEALTH_PROPERTY",
+      "domains": [
+        "WEALTH",
+        "PROPERTY"
+      ],
+      "palaces": [
+        "tai_bach",
+        "dien_trach"
+      ],
+      "facts": [
+        "VCD Tài Bạch",
+        "Source nạp âm/Cục elements"
+      ],
+      "unknowns": [
+        "D-5 borrowing",
+        "D-3 carriers"
+      ],
+      "missing": [
+        "Cục khắc Mệnh/đồng hành meanings"
+      ],
+      "assumptionsToReject": [
+        "VCD automatically borrows opposite main stars",
+        "Five-element relationship alone proves wealth"
+      ],
+      "inventoryClass": "INHERITED_SOURCE_RECORDS_NOT_APPLICABLE_COUNTS",
+      "unitRefs": [
+        {
+          "unitId": "P2:cu_mon:dien_trach:1",
+          "palace": "dien_trach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/3",
+            "sha256": "0910ebbd422815d742db4937d24993df70c1134484746346dd40b4f40593f3c4"
+          }
+        },
+        {
+          "unitId": "P2:cu_mon:dien_trach:2",
+          "palace": "dien_trach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/4",
+            "sha256": "5044e0cf44c8c32066d7bd505505483a3138e2f29b11c4f1a391c5307acccba4"
+          }
+        },
+        {
+          "unitId": "P2:cu_mon:dien_trach:3",
+          "palace": "dien_trach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/5",
+            "sha256": "6ed04d3d66016d7c047a5244c82ee0c437063d9bdabdefd40d9a65b95440cecf"
+          }
+        },
+        {
+          "unitId": "P2:cu_mon:dien_trach:4",
+          "palace": "dien_trach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/6",
+            "sha256": "900464ef3b3b196ce2e9774ae8410c94cdaa79211e0e752353b47dda7646e7de"
+          }
+        },
+        {
+          "unitId": "P2:vu_khuc:thien_di:1",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/15",
+            "sha256": "146684cd37b65fc7ad8a49afb4d767e3bad5d6b484b236bb6535404fbf5347a1"
+          }
+        },
+        {
+          "unitId": "P2:vu_khuc:thien_di:4",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/16",
+            "sha256": "99b3c575c655f88f18524cb3b65f28a6633bbb7c739f37de0dba5c9b559d686f"
+          }
+        },
+        {
+          "unitId": "P2:that_sat:thien_di:4",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/21",
+            "sha256": "fbeb3027bd5d3a24ad5943049ed95a9b8fe3b0d4cc5482512120c02434d67d10"
+          }
+        },
+        {
+          "unitId": "P2S:loc_ton:dien_trach:1",
+          "palace": "dien_trach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/53",
+            "sha256": "f3c90ca185727cbbd6cda625c62971c3dde4c5a367671f521ab664cfa7222024"
+          }
+        },
+        {
+          "unitId": "P2S:loc_ton:dien_trach:3",
+          "palace": "dien_trach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/54",
+            "sha256": "21140e983c80867ce89d8b62edad432a41e33d69a65ae505a0e7da565d9aa875"
+          }
+        },
+        {
+          "unitId": "P2S:loc_ton:dien_trach:2",
+          "palace": "dien_trach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/55",
+            "sha256": "53c3825518f50917e57470728df6ab2146a9b2350802faadca90fea365c7becc"
+          }
+        },
+        {
+          "unitId": "P2S:ta_phu:tai_bach:1",
+          "palace": "tai_bach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/62",
+            "sha256": "9a4269adf90e09bc21938c4903b9f246ca031d40f658f13ee54a871ed83e5256"
+          }
+        },
+        {
+          "unitId": "P2S:ta_phu:tai_bach:3",
+          "palace": "tai_bach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/63",
+            "sha256": "bad2f669ddbe3dc4457412a7815be7d78b0363dc4384072d79f4303d1efb2f5d"
+          }
+        },
+        {
+          "unitId": "P2S:ta_phu:tai_bach:2",
+          "palace": "tai_bach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/64",
+            "sha256": "53cccda06e0176bb7f865342e4cf7054128b6fd52dd5df4551af40d327153bd7"
+          }
+        },
+        {
+          "unitId": "P2S:thien_viet:tai_bach:1",
+          "palace": "tai_bach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/65",
+            "sha256": "3fe78e580e71465e0ea4b300c9f5244d455dd18020ad08f7f5c59d00107cdb41"
+          }
+        }
+      ],
+      "recordCount": 14
+    },
+    {
+      "id": "FAMILY_RELATIONSHIPS",
+      "domains": [
+        "KIN",
+        "MARRIAGE",
+        "CHILDREN"
+      ],
+      "palaces": [
+        "phu_the",
+        "tu_tuc",
+        "phu_mau",
+        "huynh_de"
+      ],
+      "facts": [
+        "Named natal palaces",
+        "Symbolic Sun/Moon roles"
+      ],
+      "unknowns": [
+        "Phu Thê live peers",
+        "Day/night definition",
+        "Section anchors"
+      ],
+      "missing": [
+        "Huynh Đệ local P2 coverage"
+      ],
+      "assumptionsToReject": [
+        "Opposite valence means contradiction",
+        "Symbolic parent means luminary occupies Phụ Mẫu"
+      ],
+      "inventoryClass": "INHERITED_SOURCE_RECORDS_NOT_APPLICABLE_COUNTS",
+      "unitRefs": [
+        {
+          "unitId": "P2:pha_quan:phu_the:1",
+          "palace": "phu_the",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/0",
+            "sha256": "34122ff3bb2fdb3726dce71508ceeafab3c5a56092f411ace5b8f585e705bb05"
+          }
+        },
+        {
+          "unitId": "P2:pha_quan:phu_the:2",
+          "palace": "phu_the",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/1",
+            "sha256": "bae34734219ba922cad1335d6b9f4638b71180795c918fbf742757187e528853"
+          }
+        },
+        {
+          "unitId": "P2:pha_quan:phu_the:3",
+          "palace": "phu_the",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/2",
+            "sha256": "23d3c19f0f1a6383b3b10c82ecbdf08eb9f8ecf0c25fc5b51178af140a2b70fa"
+          }
+        },
+        {
+          "unitId": "P2:thien_co:tu_tuc:1",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/27",
+            "sha256": "cd655030bdbfa80b4bfb4eb55556a31524064ee223429ea4ba5f329b78000eff"
+          }
+        },
+        {
+          "unitId": "P2:thien_co:tu_tuc:3",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/28",
+            "sha256": "4dc686d86f28273b7ff8754941a6372b04e70a27514ea5c4e17eb6f67bad8c97"
+          }
+        },
+        {
+          "unitId": "P2:thien_co:tu_tuc:4a",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/29",
+            "sha256": "4f1f835f5c7fd21aea7abac424cfefc55a84a4684395971300000623e6d67551"
+          }
+        },
+        {
+          "unitId": "P2:thien_co:tu_tuc:4b",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/30",
+            "sha256": "5a04a196702cfa672bbb502a7534bdc8b1b29c884caba54c0721561c9694b00f"
+          }
+        },
+        {
+          "unitId": "P2:thien_co:tu_tuc:5",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/31",
+            "sha256": "e4dc5033bbc2fe1f4de4b0f35a8856a4910aa5a64562cf24c1b0d7f6e19e690d"
+          }
+        },
+        {
+          "unitId": "P2:thien_co:tu_tuc:6",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/32",
+            "sha256": "e795f4cab6afb28de7c5097077601d245302098d01d99bf5bf131c79e29c4807"
+          }
+        },
+        {
+          "unitId": "P2:thai_am:phu_mau:1",
+          "palace": "phu_mau",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/33",
+            "sha256": "d1bbc33630a7cb946c9dcae658ebd645ff3e07dcd9ccef1d0652412f2ba4d6a9"
+          }
+        },
+        {
+          "unitId": "P2:thai_am:phu_mau:2",
+          "palace": "phu_mau",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/34",
+            "sha256": "2806bf69058333009bb7fff0b1945dc41290e5d8ba568e898cc3eeae4c81ce92"
+          }
+        },
+        {
+          "unitId": "P2:thai_am:phu_mau:3",
+          "palace": "phu_mau",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/35",
+            "sha256": "b9fc4eb800512f0f5cde95c4c503c1a698eb051361c19bdb10f7dc91143a0002"
+          }
+        },
+        {
+          "unitId": "P2:thai_am:phu_mau:4",
+          "palace": "phu_mau",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/36",
+            "sha256": "00ea80e97be285f1a61048d1f1d69248bc2e2da98e8213d4146fa5c2e68cef24"
+          }
+        },
+        {
+          "unitId": "P2:thai_am:phu_mau:5",
+          "palace": "phu_mau",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/37",
+            "sha256": "0c5e70cb927e537d2d3c2e7e36b77d96a39105c5a7b04ee4ac71c22128963533"
+          }
+        },
+        {
+          "unitId": "P2S:van_khuc:phu_mau:1",
+          "palace": "phu_mau",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/60",
+            "sha256": "39750589e76f5fa69ff3501654d6b2ad9b2c3dcbcbc7fdfc053fc8cf800dccbe"
+          }
+        },
+        {
+          "unitId": "P2S:van_khuc:phu_mau:2",
+          "palace": "phu_mau",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/61",
+            "sha256": "bad14f3ba5ed57234b9c6b8ad48ea4c72e2753fe1bd8e65e0fe11142a3246cf1"
+          }
+        },
+        {
+          "unitId": "P2:tu_tuc:section:malefics",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/66",
+            "sha256": "134c855e65d21d6a11124f279befc6da5069a6290ec2525931cde3549cc1b1cd"
+          }
+        },
+        {
+          "unitId": "P2:tu_tuc:section:dipper",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/67",
+            "sha256": "6d924a05e9c59c37919c78c24e35f6fe9fec5275a93d10c1a8ad508ddce55f82"
+          }
+        },
+        {
+          "unitId": "P2:tu_tuc:section:no_descendants",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/68",
+            "sha256": "f50b4919d3a23241d7ef4407055b8f0ec8b826bbd6899d2de277f22f7696121e"
+          }
+        },
+        {
+          "unitId": "P2:phu_mau:section:sun_moon",
+          "palace": "phu_mau",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/69",
+            "sha256": "27fad46259093c20db9a7c540db36d071f3e87948bff2140f15e296d3293fafb"
+          }
+        },
+        {
+          "unitId": "P2:tu_tuc:section:borrow",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/70",
+            "sha256": "22b5b049c9c10fe7bade28eee83448d1282d26b1900260549a2546f1316cb79a"
+          }
+        },
+        {
+          "unitId": "P2:tu_tuc:section:good_stars",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/71",
+            "sha256": "33d30f2f4534b0dccf0ed1174fe7077c3fbb68de921771efb0c03b7189e351b7"
+          }
+        },
+        {
+          "unitId": "P2:tu_tuc:section:bad_stars",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/72",
+            "sha256": "2f0d43fa37e88aaaa9b7c3105e35a54ec70896694cb59e7c96eab511b585d103"
+          }
+        },
+        {
+          "unitId": "P2:tu_tuc:section:sun_first_son",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/73",
+            "sha256": "28299b6f5138555d168bab72b5c75550f2a7820ded55bee6e81027d8c87487dd"
+          }
+        },
+        {
+          "unitId": "P2:tu_tuc:section:moon_first_daughter",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/74",
+            "sha256": "ca5632b32d6dcd70037ef666d30e4faf44d7cbf2be4eadcc5e67cc7e61535be2"
+          }
+        },
+        {
+          "unitId": "P2:tu_tuc:section:day_night_birth",
+          "palace": "tu_tuc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/75",
+            "sha256": "601c8137fa599b6fd3252b1a600d324c5a39f9797c612c8567273ab4ffd54ead"
+          }
+        },
+        {
+          "unitId": "P2:phu_mau:section:both_fallen",
+          "palace": "phu_mau",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/76",
+            "sha256": "891171251ca8396a5ea5d458f413aa5e641d6c82c7bc7cd894e5fc36e75a9352"
+          }
+        },
+        {
+          "unitId": "P2:phu_mau:section:night_moon",
+          "palace": "phu_mau",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/77",
+            "sha256": "edb21f476cf46fc84ea55a42b813fe2fac877f7dc00fa8e73f0aca128cc6f808"
+          }
+        },
+        {
+          "unitId": "P2:phu_mau:section:day_sun",
+          "palace": "phu_mau",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/78",
+            "sha256": "3f9db15740fad1adc34d4e750bf095edb36957feda639324416caabca1e4b096"
+          }
+        },
+        {
+          "unitId": "CSI-v1-tu_vi-phu_the-01",
+          "palace": "phu_the",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/80",
+            "sha256": "72dd3866b71bd48f0a104c84dccfef9097ad88ce49f272afa8eb556b2a4bc75a"
+          }
+        },
+        {
+          "unitId": "CSI-v1-tu_vi-phu_the-02",
+          "palace": "phu_the",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/81",
+            "sha256": "405dc607ff0a75aacaaed3a52842fe62b509d3bfb734962b6a924bf62ab14f2c"
+          }
+        },
+        {
+          "unitId": "CSI-v1-tu_vi-phu_the-03",
+          "palace": "phu_the",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/82",
+            "sha256": "e2195b5c2666ec86464b0194b5225a196486e3f3d894fe5d16104e7fba5d1c81"
+          }
+        },
+        {
+          "unitId": "CSI-v1-tu_vi-phu_the-04",
+          "palace": "phu_the",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/83",
+            "sha256": "8de40ec6f499ae330a9cd92dda68e53e4acaec2c83b8bc1e5992e309a47a9166"
+          }
+        },
+        {
+          "unitId": "CSI-v1-tu_vi-phu_the-05",
+          "palace": "phu_the",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/84",
+            "sha256": "b7afc43ae8341c76d0f7476dfc74d9ea4f3446972f7f9a33df2b6b12332d9523"
+          }
+        },
+        {
+          "unitId": "CSI-v1-tu_vi-phu_the-06",
+          "palace": "phu_the",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/85",
+            "sha256": "36105481ab790d28a1db9733fa076094d3f8134a95625b824767297313d73ec0"
+          }
+        },
+        {
+          "unitId": "CSI-v1-tu_vi-phu_the-07",
+          "palace": "phu_the",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/86",
+            "sha256": "b912df3b2427ac21c6382c53aa03aaa19b2f85465a79563f30ca0484671ce7f6"
+          }
+        },
+        {
+          "unitId": "CSI-v1-tu_vi-phu_the-08",
+          "palace": "phu_the",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/87",
+            "sha256": "849d64fe72f6198041bcd25b8031803bb2feb3536c2ff32bf93f907076acb4d2"
+          }
+        },
+        {
+          "unitId": "CSI-v1-tu_vi-phu_the-09",
+          "palace": "phu_the",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/88",
+            "sha256": "18025ea1a2993ce758c08557956185ed012d6d4b8391895b17635dbc48e8292c"
+          }
+        },
+        {
+          "unitId": "CSI-v1-thien_phu-menh-16",
+          "palace": "menh",
+          "textLocated": false,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/104",
+            "sha256": "a6081029f0d42c1d480e791b98d3727a6eb85f561f5a423dff00e5c8100d8a61"
+          }
+        }
+      ],
+      "recordCount": 39
+    },
+    {
+      "id": "CHART_AXES",
+      "domains": [
+        "FATE",
+        "WELLBEING"
+      ],
+      "palaces": [
+        "menh",
+        "tai_bach",
+        "quan_loc",
+        "thien_di",
+        "phuc_duc"
+      ],
+      "facts": [
+        "Source-defined triad/opposition geometry",
+        "Body function"
+      ],
+      "unknowns": [
+        "D-4 methods",
+        "Source-specific cross-palace scopes"
+      ],
+      "missing": [
+        "Universal source-free synthesis"
+      ],
+      "assumptionsToReject": [
+        "Sum polarity into a chart verdict",
+        "Import temporal half-period rules into natal meaning"
+      ],
+      "inventoryClass": "INHERITED_SOURCE_RECORDS_NOT_APPLICABLE_COUNTS",
+      "unitRefs": [
+        {
+          "unitId": "P2:vu_khuc:thien_di:2",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/17",
+            "sha256": "eb401fbd9cebac1c111a4f61d49c5c1faca76b34bbfc89709cbbcb6faf2fd468"
+          }
+        },
+        {
+          "unitId": "P2:that_sat:thien_di:3",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/23",
+            "sha256": "bd05f4b03754ee9399cc670a87d5b90d61cfc9acd6efb30be90759f65688d39a"
+          }
+        },
+        {
+          "unitId": "P2:tham_lang:phuc_duc:1",
+          "palace": "phuc_duc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/38",
+            "sha256": "b722fd84b5b129d7a91975a529875b28263c449ec46d0daf92e582e3c1dbbe3c"
+          }
+        },
+        {
+          "unitId": "P2:tham_lang:phuc_duc:3",
+          "palace": "phuc_duc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/40",
+            "sha256": "12b78b7748674c51a95c61d2339387c7c14ac76bd92d330521063d3faf256a10"
+          }
+        },
+        {
+          "unitId": "P2:liem_trinh:phuc_duc:4",
+          "palace": "phuc_duc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/43",
+            "sha256": "440cbb44d464ae1c7b72aa9c9a78723adeb266e98f3c1492aebe2d7412bf47bf"
+          }
+        },
+        {
+          "unitId": "P2:liem_trinh:phuc_duc:5",
+          "palace": "phuc_duc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/44",
+            "sha256": "3f2a710a34ba34cccf0c440ed47ceed366a8e2fc6679f487247ae5226ba8bc59"
+          }
+        },
+        {
+          "unitId": "P2:liem_trinh:phuc_duc:2",
+          "palace": "phuc_duc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/45",
+            "sha256": "010365bffe45ad865eed49b127bddaf8f34e7ce3f432fe6173659870501eae7a"
+          }
+        },
+        {
+          "unitId": "P2S:da_la:phuc_duc:1",
+          "palace": "phuc_duc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/56",
+            "sha256": "a7c0c1e70f7c51094f9b055c5cb7ed715f44232da7ef1d2089dd110584612ce6"
+          }
+        },
+        {
+          "unitId": "P2S:da_la:phuc_duc:3",
+          "palace": "phuc_duc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/58",
+            "sha256": "96037c5eae247d84e341a9df3533279a08742d2498a853778e7ca6090174da77"
+          }
+        }
+      ],
+      "recordCount": 9
+    },
+    {
+      "id": "FORMATIONS",
+      "domains": [],
+      "palaces": [],
+      "facts": [
+        "63 formation inventory identities",
+        "8 source-scoped variants"
+      ],
+      "unknowns": [
+        "D-2",
+        "Phủ Tướng/Thiên Ất source definitions"
+      ],
+      "missing": [
+        "Authenticated named definitions where blocked"
+      ],
+      "assumptionsToReject": [
+        "Structural match authorizes interpretation"
+      ],
+      "inventoryClass": "INHERITED_SOURCE_RECORDS_NOT_APPLICABLE_COUNTS",
+      "unitRefs": [],
+      "recordCount": 0
+    },
+    {
+      "id": "MODIFIERS",
+      "domains": [
+        "HEALTH",
+        "LONGEVITY",
+        "TRAVEL",
+        "PATRONS",
+        "SERVANTS"
+      ],
+      "palaces": [
+        "tat_ach",
+        "no_boc",
+        "thien_di"
+      ],
+      "facts": [
+        "Named star/marker placements"
+      ],
+      "unknowns": [
+        "Full exclusion ASTs",
+        "Brightness/undefined rosters"
+      ],
+      "missing": [
+        "Generic favourable/adverse modifier substitution"
+      ],
+      "assumptionsToReject": [
+        "Remove adverse wording by topic",
+        "Treat absence of a blocked operand as false"
+      ],
+      "inventoryClass": "INHERITED_SOURCE_RECORDS_NOT_APPLICABLE_COUNTS",
+      "unitRefs": [
+        {
+          "unitId": "P2:thien_luong:no_boc:2",
+          "palace": "no_boc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/14",
+            "sha256": "5c867b40e5b45e90af461d1a567d689a5bbbe1eb65feef00f9837298be524646"
+          }
+        },
+        {
+          "unitId": "P2:vu_khuc:thien_di:1",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/15",
+            "sha256": "146684cd37b65fc7ad8a49afb4d767e3bad5d6b484b236bb6535404fbf5347a1"
+          }
+        },
+        {
+          "unitId": "P2:vu_khuc:thien_di:4",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/16",
+            "sha256": "99b3c575c655f88f18524cb3b65f28a6633bbb7c739f37de0dba5c9b559d686f"
+          }
+        },
+        {
+          "unitId": "P2:vu_khuc:thien_di:2",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/17",
+            "sha256": "eb401fbd9cebac1c111a4f61d49c5c1faca76b34bbfc89709cbbcb6faf2fd468"
+          }
+        },
+        {
+          "unitId": "P2:vu_khuc:thien_di:3",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/18",
+            "sha256": "6e3005a4cc861113e6788d3e999328298cb66a2dd3661d7dce21f2d782df58c5"
+          }
+        },
+        {
+          "unitId": "P2:that_sat:thien_di:1",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/19",
+            "sha256": "0e292b95e2020ea54c4448d1655795d342508c6a9eb1abcd5ee7434fb67ccb64"
+          }
+        },
+        {
+          "unitId": "P2:that_sat:thien_di:2",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/20",
+            "sha256": "1d60d6565c7bd8c5571679dcb01e021b9ade34f576eabcb5b0bc37af24fe9426"
+          }
+        },
+        {
+          "unitId": "P2:that_sat:thien_di:4",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/21",
+            "sha256": "fbeb3027bd5d3a24ad5943049ed95a9b8fe3b0d4cc5482512120c02434d67d10"
+          }
+        },
+        {
+          "unitId": "P2:that_sat:thien_di:5",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/22",
+            "sha256": "4407da6be9f7c3b46f15a6580abe3f6eb156be15eba32bcfcb2d7bd0aa09c94d"
+          }
+        },
+        {
+          "unitId": "P2:that_sat:thien_di:3",
+          "palace": "thien_di",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/23",
+            "sha256": "bd05f4b03754ee9399cc670a87d5b90d61cfc9acd6efb30be90759f65688d39a"
+          }
+        },
+        {
+          "unitId": "P2:thai_duong:tat_ach:1",
+          "palace": "tat_ach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/24",
+            "sha256": "5d88f793690f90c44c02405c3f09d7817a449252ff4189f820018d3cb9f40fc4"
+          }
+        },
+        {
+          "unitId": "P2:thai_duong:tat_ach:3",
+          "palace": "tat_ach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/25",
+            "sha256": "3e12cba16a1d985c87a72d48079f1dfd83c3d52a508cea5feafabed1cde57f70"
+          }
+        },
+        {
+          "unitId": "P2:thai_duong:tat_ach:2",
+          "palace": "tat_ach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/26",
+            "sha256": "09bfe625722c645695a7b6ac211a597b55f13d1ab8d142cbe3a17bc5f05dcb73"
+          }
+        },
+        {
+          "unitId": "P2:liem_trinh:phuc_duc:3",
+          "palace": "phuc_duc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/42",
+            "sha256": "20ecf1deb37992cedb41d7c055f5768784a6f4c598c69df479c9187749c2cdc9"
+          }
+        },
+        {
+          "unitId": "P2S:van_xuong:tat_ach:1",
+          "palace": "tat_ach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/46",
+            "sha256": "63a85f02f2284ba85b304e09c0033b21f371ebe998259e9b27211b8a751642eb"
+          }
+        },
+        {
+          "unitId": "P2S:van_xuong:tat_ach:2",
+          "palace": "tat_ach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/47",
+            "sha256": "1cd807a584b94d6ae7b3ac0c942e7a3b7b21ebcf6619b6dc0faaadde262b380a"
+          }
+        },
+        {
+          "unitId": "P2S:van_xuong:tat_ach:3",
+          "palace": "tat_ach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/48",
+            "sha256": "17943d00c803f1dd2ddb885811a51d464063dd7394a21ca7cffa563b34dfc2b5"
+          }
+        },
+        {
+          "unitId": "P2S:linh_tinh:tat_ach:1",
+          "palace": "tat_ach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/49",
+            "sha256": "7821a28e1c0fb610dcacf62fc1bcea5be6d051f01674f3ffbe2d43b5b257f0c1"
+          }
+        },
+        {
+          "unitId": "P2S:ta_phu:tai_bach:3",
+          "palace": "tai_bach",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/63",
+            "sha256": "bad2f669ddbe3dc4457412a7815be7d78b0363dc4384072d79f4303d1efb2f5d"
+          }
+        },
+        {
+          "unitId": "interp-quanshu-no-boc-thien-luong-host",
+          "palace": "no_boc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/79",
+            "sha256": "f73a888b65423c2c1887758fcee13f2bc99c04b44603f72709866252ad7788bc"
+          }
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-01",
+          "palace": "no_boc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/109",
+            "sha256": "994a185a002466aa7003805978085ae1c2a6140d7cee5bc1e81cf99b530e0ec7"
+          }
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-02",
+          "palace": "no_boc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/110",
+            "sha256": "38289a9cb6f9677687178ffe098de139213d4fd609e0ffee772c9fb1a7ed2343"
+          }
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-03",
+          "palace": "no_boc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/111",
+            "sha256": "4a68130f3f32fbd3a0a02b95a44fde04d7cc8e6e9386940c783f27471a443a26"
+          }
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-04",
+          "palace": "no_boc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/112",
+            "sha256": "d87f0b82256ab7c6533d69d5e46350f31be9f713c0126417cab0d7a069656910"
+          }
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-05",
+          "palace": "no_boc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/113",
+            "sha256": "426b566c72a084fb13dd72fffd0acde2870c0caf2529f56fca8ee14adb737ca9"
+          }
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-06",
+          "palace": "no_boc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/114",
+            "sha256": "1faabd18844a0a3fdbf3a3afb6223a9b67df0c64250fd890a7255857b30e997b"
+          }
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-07",
+          "palace": "no_boc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/115",
+            "sha256": "1e146fbda34aca781fee43a592642743ac3dff772801b304f466aa746b9f8283"
+          }
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-08",
+          "palace": "no_boc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/116",
+            "sha256": "f84e8d87f3be51986430ed250860cfaaf87dbb3f23184174481c747982ea1c6b"
+          }
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-09",
+          "palace": "no_boc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/117",
+            "sha256": "0b7496cc1916723461b66b5313fbf3ab1a054a9150d478b86440e3f3c00c31b2"
+          }
+        },
+        {
+          "unitId": "CSI-v2-thien_dong-no_boc-10",
+          "palace": "no_boc",
+          "textLocated": true,
+          "ref": {
+            "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+            "pointer": "/units/118",
+            "sha256": "3ea3191e79b6d309f29079d47c9cf7dd65ceaab5de077f085fa64b96717e7be2"
+          }
+        }
+      ],
+      "recordCount": 30
+    }
+  ]
+}
