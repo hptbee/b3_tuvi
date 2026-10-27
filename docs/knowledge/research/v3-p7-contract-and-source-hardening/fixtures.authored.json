@@ -1,0 +1,63 @@
+{
+  "reuse": {
+    "path": "docs/knowledge/research/v3-p7-temporal-domain/temporal-evidence.json",
+    "natalInputs": 9,
+    "majorCells": 19,
+    "minorCells": 12,
+    "views": 4,
+    "classification": "SOURCE_RULE_DERIVED"
+  },
+  "newViews": [
+    {
+      "id": "G-T01-POS",
+      "natalId": "F02-F03-PT",
+      "solar": "2022-07-01",
+      "yearBranch": 2,
+      "result": "MATCH",
+      "selectedBranch": 2
+    },
+    {
+      "id": "G-T01-NEG",
+      "natalId": "F02-F03-PT",
+      "solar": "2023-07-01",
+      "yearBranch": 3,
+      "result": "NO_MATCH",
+      "selectedBranch": 2
+    },
+    {
+      "id": "G-T05-CHANGE",
+      "natalId": "REF001",
+      "solar": "2025-07-01",
+      "yearBranch": 5,
+      "maBranch": 11,
+      "functionId": "phuc_duc",
+      "oldSelectedBranch": 2,
+      "oldSelectionResult": "NO_MATCH",
+      "newSelectionResult": "MATCH"
+    }
+  ],
+  "unknownControls": [
+    {
+      "id": "G-MISSING-AGE",
+      "kind": "MISSING_REQUIRED_OPERAND",
+      "expected": "NOT_EVALUABLE"
+    },
+    {
+      "id": "G-MISSING-YEAR",
+      "kind": "MISSING_REQUIRED_OPERAND",
+      "expected": "NOT_EVALUABLE"
+    },
+    {
+      "id": "G-PROFILE-MISMATCH",
+      "kind": "CONTEXT_INCOMPATIBILITY",
+      "expected": "NOT_EVALUABLE"
+    },
+    {
+      "id": "G-SOURCE-CONTACT-UNDEFINED",
+      "kind": "UNDEFINED_SOURCE_SEMANTICS",
+      "expected": "UNRESOLVED"
+    }
+  ],
+  "leap": "Reuse real2023-03-22 gate-only BLOCKED independent natal core; no new natal golden",
+  "syntheticControls": "Metadata mutations only; never synthetic star moves presented as reachable charts"
+}

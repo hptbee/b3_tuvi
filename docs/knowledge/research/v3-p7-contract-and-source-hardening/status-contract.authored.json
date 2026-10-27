@@ -1,0 +1,57 @@
+{
+  "source": "INTERPRETATION_DOMAIN_CONTRACT §§5.3/6.3/7.1/7.2/10/13",
+  "rows": [
+    [
+      "REQUIRED_INPUT_ABSENT",
+      "ANY",
+      "ANY",
+      "NOT_EVALUABLE"
+    ],
+    [
+      "NO_MATCH",
+      "ANY",
+      "ANY",
+      "DOES_NOT_APPLY"
+    ],
+    [
+      "MATCH_OR_UNRESOLVED",
+      "MATCH",
+      "ANY",
+      "EXCLUDED"
+    ],
+    [
+      "UNRESOLVED",
+      "NO_MATCH_OR_UNRESOLVED",
+      "ANY",
+      "UNRESOLVED"
+    ],
+    [
+      "MATCH",
+      "UNRESOLVED",
+      "ANY",
+      "UNRESOLVED"
+    ],
+    [
+      "MATCH",
+      "NO_MATCH",
+      "LIVE_PEER_APPLIES_OR_UNRESOLVED",
+      "CONTESTED"
+    ],
+    [
+      "MATCH",
+      "NO_MATCH",
+      "NO_LIVE_PEER_DECISIVE_CONVENTION",
+      "APPLIES_UNDER_CONVENTION"
+    ],
+    [
+      "MATCH",
+      "NO_MATCH",
+      "NO_LIVE_PEER_NO_DECISIVE_CONVENTION",
+      "APPLIES"
+    ]
+  ],
+  "unknownSex": "UNRESOLVED on sex-gated node, not missing-input preflight",
+  "counterfactuals": "Recorded admissible alternatives; otherwise side-aware NEUTRALIZE, mark alternativeMissing. Preserve decisive/nondecisive conventions for every result; no invented alternatives.",
+  "ruleE": "Use declared peerEffect; never infer contradiction from valence; keep disclosed inactive peers. LIVE_PEER applies across overlapping function anchors, including different stars.",
+  "publication": "Independent WITHHELD; no result confers permission"
+}

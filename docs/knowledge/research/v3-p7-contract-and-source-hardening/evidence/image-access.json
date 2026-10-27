@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-27",
+  "source": "NAJ 子060-0001 冊2",
+  "method": "Direct HTTPS GET via Python urllib; no browser tool configured",
+  "urlAuthority": "Viewer URL pinned in Classical V1 spec; image URLs expanded from that spec pattern, resource mapping not verified because access failed",
+  "attempts": [
+    {
+      "id": "viewer",
+      "url": "https://www.digital.archives.go.jp/img/4469314",
+      "status": 403,
+      "contentType": "text/html",
+      "responseBytes": 919,
+      "responseSha256": "d8d0efea43d14af7c251d8d14c2cc702de9b76dc40616e34de36470051283e2f",
+      "imageObtained": false,
+      "responseClass": "HTTP_ERROR_DOCUMENT_NOT_A_SCAN"
+    },
+    {
+      "id": "100",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C1028121201200/iiif/M2019050811103949308_0100.jp2/full/3000,/0/default.jpg",
+      "status": 403,
+      "contentType": "text/html",
+      "responseBytes": 919,
+      "responseSha256": "ffca40b1fe24e9e8765ec94b5a534e0af90abfd9e35aee56a69a23e3dac99318",
+      "imageObtained": false,
+      "responseClass": "HTTP_ERROR_DOCUMENT_NOT_A_SCAN"
+    },
+    {
+      "id": "101",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C1028121201300/iiif/M2019050811103949308_0101.jp2/full/3000,/0/default.jpg",
+      "status": 403,
+      "contentType": "text/html",
+      "responseBytes": 919,
+      "responseSha256": "a22f782d65d51d1506d881320951fb73734c93306ea109b810afa5fd6afba8ce",
+      "imageObtained": false,
+      "responseClass": "HTTP_ERROR_DOCUMENT_NOT_A_SCAN"
+    },
+    {
+      "id": "102",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C1028121201400/iiif/M2019050811103949308_0102.jp2/full/3000,/0/default.jpg",
+      "status": 403,
+      "contentType": "text/html",
+      "responseBytes": 919,
+      "responseSha256": "3dc77adb168fc2a391e0cea912e0f00796142371ab209cf055eeec14fcf6385f",
+      "imageObtained": false,
+      "responseClass": "HTTP_ERROR_DOCUMENT_NOT_A_SCAN"
+    },
+    {
+      "id": "103",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C1028121201500/iiif/M2019050811103949308_0103.jp2/full/3000,/0/default.jpg",
+      "status": 403,
+      "contentType": "text/html",
+      "responseBytes": 919,
+      "responseSha256": "85d4b4d5a72c2659351fb79107b6c4c767ed4ddf95c370ec5a14ba32a131c1ab",
+      "imageObtained": false,
+      "responseClass": "HTTP_ERROR_DOCUMENT_NOT_A_SCAN"
+    },
+    {
+      "id": "105",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C1028121201700/iiif/M2019050811103949308_0105.jp2/full/3000,/0/default.jpg",
+      "status": 403,
+      "contentType": "text/html",
+      "responseBytes": 919,
+      "responseSha256": "22ba995fc8e1889a9df0ae67ca85cfb6f3867012e9054f959342bb526bef93f6",
+      "imageObtained": false,
+      "responseClass": "HTTP_ERROR_DOCUMENT_NOT_A_SCAN"
+    },
+    {
+      "id": "118",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C1028121203000/iiif/M2019050811103949308_0118.jp2/full/3000,/0/default.jpg",
+      "status": 403,
+      "contentType": "text/html",
+      "responseBytes": 919,
+      "responseSha256": "dff026b6db1550040e66db86f324253567e156553a0c1a0c0cbd1375157aed98",
+      "imageObtained": false,
+      "responseClass": "HTTP_ERROR_DOCUMENT_NOT_A_SCAN"
+    }
+  ],
+  "historicalAuthentication": "NOT_CLAIMED"
+}
