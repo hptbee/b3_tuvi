@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "sourceOnlyControls": [
+    {
+      "id": "Q3-NAP-POS",
+      "kind": "FULL_NAME",
+      "sourceProfile": "Q3-T1-NAPAM",
+      "input": {
+        "can": "Giáp",
+        "chi": "Tý"
+      },
+      "expected": {
+        "fullName": "Hải Trung Kim",
+        "element": "METAL",
+        "status": "SOURCE_PROFILE_MATCH"
+      }
+    },
+    {
+      "id": "Q3-NAP-NEG-SAME-ELEMENT",
+      "kind": "FULL_NAME",
+      "sourceProfile": "Q3-T1-NAPAM",
+      "input": {
+        "can": "Nhâm",
+        "chi": "Thân",
+        "candidateFullName": "Hải Trung Kim"
+      },
+      "expected": {
+        "fullName": "Kiếm Phong Kim",
+        "element": "METAL",
+        "candidateResult": "NOT_FULL_NAME_MATCH"
+      }
+    },
+    {
+      "id": "Q3-NAP-AMBIG-IDENTITY",
+      "kind": "IDENTITY",
+      "sourceProfile": "Q3-T1-NAPAM",
+      "input": {
+        "can": "Kỷ",
+        "chi": "Mùi"
+      },
+      "expected": {
+        "rawPair": "Mậu Ngọ Kỵ Mùi",
+        "fullName": "Thiên Thượng Hỏa",
+        "status": "SOURCE_AMBIGUOUS"
+      }
+    },
+    {
+      "id": "Q3-GRADE-POS",
+      "kind": "GRADE",
+      "sourceProfile": "Q3-T1-XUONG-KHUC",
+      "input": {
+        "starId": "van_xuong",
+        "branch": "Thìn"
+      },
+      "expected": {
+        "gradeLabel": "Đắc địa",
+        "predicateEligible": false
+      }
+    },
+    {
+      "id": "Q3-GRADE-NEG",
+      "kind": "GRADE",
+      "sourceProfile": "Q3-T1-XUONG-KHUC",
+      "input": {
+        "starId": "van_xuong",
+        "branch": "Dần"
+      },
+      "expected": {
+        "gradeLabel": null,
+        "status": "UNSOURCED",
+        "predicateEligible": false
+      }
+    },
+    {
+      "id": "Q3-GRADE-NO-SCHEME",
+      "kind": "GRADE",
+      "sourceProfile": "Q3-T1-LOC-HOA",
+      "input": {
+        "starId": "hoa_loc",
+        "branch": "Mùi"
+      },
+      "expected": {
+        "gradeLabel": null,
+        "status": "UNSOURCED",
+        "predicateEligible": false
+      }
+    }
+  ],
+  "comparison": {
+    "status": "NOT_YET_INSPECTED_SOURCE_DRAFT_MUST_BE_COMMITTED_FIRST"
+  },
+  "consumerScan": {
+    "status": "PENDING_BOUNDED_SCAN_NOT_ZERO_EFFECT"
+  }
+}
