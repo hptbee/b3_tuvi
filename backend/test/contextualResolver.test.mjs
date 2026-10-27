@@ -464,7 +464,7 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
     // synthesis or authenticated local-preview transports. Pin the complete evaluator closure, not the namespace.
     const v3Closure = [...reachableFiles(V3_RUNTIME, { skip: new Set([RUNTIME]) })];
     assert.deepEqual(v3Closure.filter(f => f.startsWith(`${V3_ROOT}${path.sep}`)).map(f => path.relative(V3_ROOT, f).replaceAll('\\', '/')).sort(), [
-        'alternatives.js', 'applicability.js', 'p2Encoding.js', 'p2ExecutionPlan.js', 'p2Preparation.js', 'peers.js', 'reviewedPacket.js', 'reviewedV2.js', 'validate.js'
+        'alternatives.js', 'applicability.js', 'natalRelationUnit.js', 'p2Encoding.js', 'p2ExecutionPlan.js', 'p2Preparation.js', 'peers.js', 'reviewedPacket.js', 'reviewedV2.js', 'validate.js'
     ]);
     assert.deepEqual(v3Closure.filter(f => MARK.test(f)).map(f => path.relative(SEM, f).replaceAll('\\', '/')).sort(), ['contextualLeaves.js', 'profiles/tu-hoa-school-tables.v1.json']);
     assert.deepEqual(v3Closure.filter(f => NEVER_SERVED.test(f)).map(f => path.relative(BACKEND, f).replaceAll('\\', '/')).sort(), [

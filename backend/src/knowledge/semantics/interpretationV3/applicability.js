@@ -13,6 +13,7 @@ import { conventionAlternatives } from './alternatives.js';
 import { resolveRuleE } from './peers.js';
 import { preparedP2Data } from './p2Preparation.js';
 import { transformedDependency } from './p2ExecutionPlan.js';
+import {preparedNatalRelationData,evaluateNatalRelationLeaf} from './natalRelationUnit.js';
 
 const units = new WeakMap(), charts = new WeakMap();
 // Keys are immutable prepared AST nodes, never charts or birth inputs. Collection follows the unit handle.
@@ -64,9 +65,9 @@ export function classifyApplicability(condition, exclusion, requiredInputMissing
 }
 
 /** Bounded V3 logic over the SAME existing structural and school-aware leaf evaluators. */
-function runTree(tree, side, chart, { overrides = new Map(), constants = false, schoolGuard = false, unitId = null } = {}) {
+function runTree(tree, side, chart, { overrides = new Map(), constants = false, schoolGuard = false, unitId = null, natalUnit = null } = {}) {
     if (tree === null) return { status: N, trace: [], invalid: false };
-    let count = 0, invalid = false; const trace = [];
+    let count = 0, invalid = false, requiredInputMissing = false; const trace = [];
     const discloseUnresolved = (row, operand) => {
         row.unresolvedOperand = { ...operand, additionalReasons: [...(operand.additionalReasons ?? [])] };
         row.operand = row.unresolvedOperand.operand;
@@ -93,6 +94,12 @@ function runTree(tree, side, chart, { overrides = new Map(), constants = false, 
             status = U;
             discloseUnresolved(row, node.operand && typeof node.operand === 'object' ? node.operand
                 : { operand: node.operand ?? 'unresolved', reasonCode: 'PREDICATE_UNSUPPORTED', blocker: 'PREDICATE_UNSUPPORTED', additionalReasons: [] });
+        }
+        else if (natalUnit && ['element_relation','source_branch_class_pair','none_stated'].includes(node.op)) {
+            const answer=evaluateNatalRelationLeaf(node,chart,natalUnit);
+            status=answer.status;requiredInputMissing ||= answer.requiredInputMissing;
+            Object.assign(row,{reasonCode:answer.reasonCode,origin:node.origin,originRef:node.originRef,
+                ...(answer.operands?{operands:answer.operands}:{}),...(answer.relation?{relation:answer.relation}:{})});
         }
         else if (schoolGuard && transformedDependency(node, {})) {
             status = U;
@@ -127,7 +134,7 @@ function runTree(tree, side, chart, { overrides = new Map(), constants = false, 
         row.status = status; return status;
     };
     const status = visit(tree, '$', 1);
-    return { status: invalid ? U : status, trace, invalid };
+    return { status: invalid ? U : status, trace, invalid, ...(natalUnit?{requiredInputMissing}:{}) };
 }
 
 /** Internal condition primitive for independent structural diagnostics; never an applicability or release result. */
@@ -210,8 +217,10 @@ export function inspectV3Chart(handle) {
 }
 
 function intrinsic(unit, chart, trees = unit, overrides = new Map(), constants = false, schoolGuard = false) {
-    const condition = runTree(trees.condition, 'condition', chart, { overrides, constants, schoolGuard, unitId: unit.unitId });
-    const exclusion = runTree(trees.exclusion, 'exclusion', chart, { overrides, constants, schoolGuard, unitId: unit.unitId });
+    const natalUnit=unit.scope==='NATAL_RELATION'?unit:null;
+    const condition = runTree(trees.condition, 'condition', chart, { overrides, constants, schoolGuard, unitId: unit.unitId, natalUnit });
+    const exclusion = runTree(trees.exclusion, 'exclusion', chart, { overrides, constants, schoolGuard, unitId: unit.unitId, natalUnit });
+    if(natalUnit)return {result:condition.invalid||exclusion.invalid?'NOT_EVALUABLE':classifyApplicability(condition.status,exclusion.status,chart.missing||condition.requiredInputMissing||exclusion.requiredInputMissing),condition,exclusion};
     const target = unit.anchors.palace.functionPalaceId, starId = unit.anchors.stars.find(s => s.role === 'host').starId;
     const cacheKey = `anchor:${target}:${starId}`;
     let anchor = chart.leafCache.get(cacheKey);
@@ -233,7 +242,7 @@ function supports(tree, side, trace, path = '$', out = []) {
 }
 
 export function evaluateV3Applicability(unitHandle, chartHandle) {
-    const data = units.get(unitHandle) ?? preparedP2Data(unitHandle), chart = charts.get(chartHandle);
+    const data = units.get(unitHandle) ?? preparedP2Data(unitHandle) ?? preparedNatalRelationData(unitHandle), chart = charts.get(chartHandle);
     const base = { unitId: data?.unit.unitId ?? null, result: 'NOT_EVALUABLE', determiningNodes: [], unresolved: [], maskedUnresolved: [], conventions: [], nonDecisiveConventions: [], peers: [],
         chartRef: chart?.chartRef ?? null, alternativeChecks: [], uncomputableAlternatives: [], errors: [] };
     if (!data || !chart) return freeze({ ...base, errors: [fault('/', 'UNPREPARED_INPUT')] });
@@ -242,6 +251,7 @@ export function evaluateV3Applicability(unitHandle, chartHandle) {
     if (blockers.length || unit.provenance.migration?.disposition === 'BLOCKED_SOURCE_OR_DOMAIN') return freeze({ ...base, errors: blockers.map(code => fault('/provenance/migration/blockers', code)) });
     const execute = (trees = unit, overrides = new Map(), constants = false) => intrinsic(unit, chart, trees, overrides, constants, data.schoolGuard === true);
     const current = execute(); base.result = current.result;
+    if(data.natalRelation&&(current.condition.requiredInputMissing||current.exclusion.requiredInputMissing))base.errors.push(fault('/chart/facts','NATAL_REQUIRED_FACT_MISSING'));
     if (chart.missing) return freeze({ ...base, errors: [fault('/chart/input', 'REQUIRED_INPUT_MISSING')] });
     const trace = [...current.condition.trace, ...current.exclusion.trace];
     for (const row of trace.filter(r => r.status === U && !['and', 'or', 'not'].includes(r.op))) {
@@ -292,7 +302,7 @@ export function evaluateV3Batch(handles, chartHandle) {
     }
     const rows = [], byId = new Map();
     for (const handle of batchHandles) {
-        const data = units.get(handle) ?? preparedP2Data(handle);
+        const data = units.get(handle) ?? preparedP2Data(handle) ?? preparedNatalRelationData(handle);
         if (!data) return fail('UNPREPARED_UNIT');
         if (byId.has(data.unit.unitId)) return fail('DUPLICATE_UNIT');
         const row = { data, intrinsic: evaluateV3Applicability(handle, chartHandle) };
