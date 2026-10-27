@@ -43,7 +43,7 @@ All commands here run from the repository root unless noted.
 | `node scripts/release/check-star-ledger.mjs --base 530994c` | PASS; 2.20 s |
 | `node backend/scripts/buildStarRelease.mjs --check` | PASS; 1 existing main-star release, 13 main/12 supporting withheld; 1.00 s |
 | `node backend/scripts/buildContextualRelease.mjs --check` | PASS; 0 released, 161 withheld; 1.08 s |
-| `node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs scripts/research/wave2-integrity.test.mjs` | Initial 78/79: one stalled nested freeze subprocess was terminated after its identical fixture command passed separately in 0.26 s. See successful affected-file replay below. Other 29-file-group assertions passed. |
+| `node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs scripts/research/wave2-integrity.test.mjs` | Initial 78/79: one stalled nested freeze subprocess was terminated after its identical fixture command passed separately in 0.26 s. See successful affected-file replay below. The other two files passed their 29 assertions. |
 | `node --test scripts/research/validate-research.test.mjs` | Successful affected-file replay: 50/50; 103.16 s. All 79 distinct shared research assertions passed across these runs; the initial combined run is not described as passing. |
 | `node --test scripts/research/citation-remediation/planner.test.mjs scripts/research/citation-remediation/plan.integration.test.mjs` | PASS: 22/22; 48.43 s |
 | `node --test scripts/release/check-star-ledger.test.mjs scripts/release/ai-review-tools.test.mjs` | PASS: 24/24; 29.75 s |
