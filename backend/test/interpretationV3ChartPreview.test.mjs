@@ -4,6 +4,11 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {gzipSync,gunzipSync} from 'node:zlib';
+import {loadNatalRelationCorpus} from '../src/knowledge/semantics/interpretationV3/natalRelationCorpus.js';
+import {natalDigest} from '../src/knowledge/semantics/interpretationV3/natalRelationUnit.js';
+import {natalCoveredGap} from '../src/knowledge/semantics/interpretationV3/wholeChartDossier.js';
+import {NATAL_UNIT_FINGERPRINTS,NATAL_CUC_GAP_FINGERPRINT} from '../../frontend/src/preview/natalRegistry.js';
 import {startLocalPreview} from '../src/knowledge/semantics/interpretationV3/preview/transport.js';
 import {castLocalChart,chartDigest,LOCAL_PROFILE} from '../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
 import {adaptChartPreview,P5_PREPARATION_METADATA_SHA256,P5_CROSS_REFERENCE_SHA256} from '../../frontend/src/tuvi/v3ChartPreview.js';
@@ -41,6 +46,13 @@ test('private P5 presentation pins preserve preparation identities and complete 
  assert.equal(graph.length,48);assert.equal(sha(graph.sort(order)),P5_CROSS_REFERENCE_SHA256);
 });
 
+test('natal presentation pins bind exact prepared source metadata, not expected applicability',()=>{
+ const corpus=loadNatalRelationCorpus(root);
+ for(const e of corpus.entries){const {originalProposal,...provenance}=e.unit.provenance;assert.equal(natalDigest({...e.unit,provenance}),NATAL_UNIT_FINGERPRINTS[e.id]);}
+ const spec=JSON.parse(readFileSync(new URL('../../docs/knowledge/research/v3-p5-ref001-whole-chart/chart-synthesis.json',import.meta.url)));
+ assert.equal(natalDigest(natalCoveredGap(spec.gaps.find(g=>g.gapId==='P5-G-CUC'))),NATAL_CUC_GAP_FINGERPRINT);
+});
+
 test('private P5 HTTP:119 lossless clauses/predicates, exact citations, all12 palaces, blockers, schema attacks and real F02 separation',async()=>{
  const service=await startLocalPreview(root),selection={kind:'chart',chartId:'real-p5-ref001'};
  const request=(birth=input,selected=selection)=>({selection:selected,input:birth,profile:{...LOCAL_PROFILE},chartDigest:chartDigest(castLocalChart(birth).normalizedChart)});
@@ -48,7 +60,9 @@ test('private P5 HTTP:119 lossless clauses/predicates, exact citations, all12 pa
  try{
   const response=await post(request());assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
   const wire=await response.json();assert.ok(Buffer.byteLength(JSON.stringify(wire))<=256*1024);
-  const model=await adaptChartPreview(wire,selection);assert.equal(model.state,'ready');assert.equal(model.palaces.length,12);assert.equal(Object.keys(model.units).length,119);
+  const model=await adaptChartPreview(wire,selection);assert.equal(model.state,'ready');
+  assert.equal(model.natalRelations.unitIds.length,5);assert.equal(model.natalRelations.units['H-MC-03'].applicability.result,'APPLIES');
+  assert.equal(model.natalRelations.units['H-HOUR-02'].applicability.result,'APPLIES');assert.equal(model.palaces.length,12);assert.equal(Object.keys(model.units).length,119);
   const packet=JSON.parse(readFileSync(new URL('../../docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',import.meta.url)));
   for(const raw of packet.units){
    const unit=model.units[raw.unitId],statement=Object.fromEntries(['clause','gloss','valence','domains','kinRole','timing','notes'].filter(k=>Object.hasOwn(raw,k)).map(k=>[k,raw[k]]));
@@ -57,6 +71,22 @@ test('private P5 HTTP:119 lossless clauses/predicates, exact citations, all12 pa
   }
   assert.equal(Object.values(model.units).filter(u=>u.disposition.startsWith('BLOCKED_')).length,26);
   assert.equal(model.units['CSI-v1-tu_vi-phu_the-05'].result,'CONTESTED');assert.equal(model.units['CSI-v1-tu_vi-phu_the-06'].result,'CONTESTED');
+  for(const change of [n=>delete n.units['H-MC-01'],n=>n.units['H-MC-03'].unit.statement.original='fabricated',
+   n=>n.units['H-MC-03'].unit.condition.origin='PROJECT_CONVENTION',n=>n.units['H-MC-03'].unit.binding.sourceRefs=[],
+   n=>n.units['H-HOUR-01'].unit.binding.sourceRefs[0]=999,n=>n.sources[0].lfSha256='0'.repeat(64),
+   n=>n.units['H-MC-03'].unit.binding.sourceProfile='QING_QUANSHU',n=>n.facts.values.BIRTH_YEAR_NAP_AM_ELEMENT='WOOD',
+   // I3-R001: synthetic duplicated-operand attacks on the actual compressed server wire.
+   n=>n.facts.provenance.operands.yearStemIndex=0,n=>n.facts.provenance.operands.yearBranchId=11,
+   n=>n.facts.provenance.operands.yearStemIndex=null,n=>n.facts.provenance.operands.yearBranchId=null,
+   n=>delete n.facts.provenance.operands.yearStemIndex,n=>delete n.facts.provenance.operands.yearBranchId,
+   n=>n.units['H-HOUR-02'].calculationRevision='stale',n=>n.facts.provenance.calculationRevision='stale',
+   n=>n.units['H-MC-01'].applicability.result='APPLIES',n=>n.units['H-MC-03'].applicability.result='CONTESTED',
+   n=>n.units['H-HOUR-02'].applicability.determiningNodes[0].originRef.path='$.item',
+   n=>n.units['H-MC-03'].unit.status.editorialRelease='RELEASED',n=>n.missingMeanings=[]]){
+   const bad=plain(wire),n=JSON.parse(gunzipSync(Buffer.from(bad.natalRelations.data,'base64')));change(n);
+   const text=JSON.stringify(n);bad.natalRelations.data=gzipSync(text).toString('base64');bad.natalRelations.uncompressedBytes=Buffer.byteLength(text);
+   assert.equal((await adaptChartPreview(bad,selection)).state,'invalid_response');
+  }
   const id=Object.keys(wire.units)[0],relationId=Object.keys(wire.relations)[0];
   const provenanceBefore=plain(P5_UNIT_BINDINGS[id].provenance);
   assert.notStrictEqual(model.units[id].provenance,P5_UNIT_BINDINGS[id].provenance);

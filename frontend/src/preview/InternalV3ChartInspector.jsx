@@ -3,8 +3,9 @@ import {committedRevision} from './committedRevision';
 import useV3PreviewResource from './useV3PreviewResource';
 import realProvider from './localChartProvider';
 import {CONTEXT_STAR_NAMES} from '../tuvi/publicStarIdentities';
+import NatalRelationEvidence from './NatalRelationEvidence';
 const labels={favourable:'Luận điểm thuận lợi',unfavourable:'Luận điểm bất lợi',mixed:'Luận điểm hỗn hợp',context:'Bối cảnh nguồn',contested:'Luận điểm tranh chấp',unresolved:'Chưa xác định / chưa thể đánh giá',not_applicable:'Không áp dụng / bị loại trừ'};
-const factNames={menhBranch:'Mệnh',bodyPalace:'Thân',menhElement:'Ngũ hành bản Mệnh',cuc:'Cục',menhCucRelation:'Quan hệ Mệnh–Cục',yinYangSex:'Âm/Dương và giới tính',thuanLy:'Thuận lý của engine',chuMenh:'Chủ Mệnh',chuThan:'Chủ Thân',mainStarBrightness:'Độ sáng chính tinh',tuHoaTable:'Tứ Hóa theo bảng engine',hoaBrightness:'Độ sáng Hóa chưa có nguồn',menhThanColocation:'Mệnh và Thân đồng cung',hourMenhBranches:'Chi giờ và chi Mệnh — chưa thực thi nghĩa nguồn'};
+const factNames={menhBranch:'Mệnh',bodyPalace:'Thân',menhElement:'Ngũ hành bản Mệnh',cuc:'Cục',menhCucRelation:'Nhãn quan hệ Mệnh–Cục của engine — không phải lời luận nguồn',yinYangSex:'Âm/Dương và giới tính',thuanLy:'Thuận lý của engine',chuMenh:'Chủ Mệnh',chuThan:'Chủ Thân',mainStarBrightness:'Độ sáng chính tinh',tuHoaTable:'Tứ Hóa theo bảng engine',hoaBrightness:'Độ sáng Hóa chưa có nguồn',menhThanColocation:'Mệnh và Thân đồng cung',hourMenhBranches:'Chi giờ và chi Mệnh — dữ kiện, tách khỏi lời luận theo nguồn'};
 const Evidence=({value})=><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{JSON.stringify(value,null,2)}</pre>;
 export function ChartEvidencePanel({resource,onNavigate}){
  if(resource?.state==='loading')return <p role="status">Đang tính chứng cứ tổng quan…</p>;
@@ -18,6 +19,7 @@ export function ChartEvidencePanel({resource,onNavigate}){
    {d.facts.map(f=><details key={f.factId}><summary>{factNames[f.factId]} · {f.factStatus} · {f.availability}</summary><Evidence value={f} /></details>)}
    <p>Chủ Mệnh/Chủ Thân là vai trò chủ quản, không phải vị trí cư cung. Dữ kiện trường phái không tự cấp phép dùng làm điều kiện diễn giải; độ sáng UNSOURCED không là toán hạng.</p>
   </section>
+  <NatalRelationEvidence evidence={d.natalRelations} onNavigate={onNavigate} menhBranchId={palaceById.menh.branchId} />
   <nav aria-label="Mười hai cung"><h4>Đi tới chứng cứ cung</h4>{d.palaces.map(p=><button type="button" key={p.palaceId} onClick={()=>onNavigate(p.branchId)}>
    {p.name}{p.isBodyPalace?' · Thân':''}{p.vcd.isVcd?' · Vô Chính Diệu':''}
   </button>)}</nav>

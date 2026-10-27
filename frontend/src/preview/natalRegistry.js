@@ -1,0 +1,9 @@
+// Private source-only presentation pins. No expected chart outcomes or source clauses.
+export const NATAL_UNIT_FINGERPRINTS={
+  "H-MC-01": "53432550989654a86089af8c11c4131b74ea7f37395d24073e31e314825833df",
+  "H-MC-02": "34ad171654ca3f5a830e6672c6fdd5b08d266d05c37bb93a580001da9c3e720d",
+  "H-MC-03": "27f9efe77c5e5584ed61ba6d1615cbe3819487c7f2ba7d01b413a68fa3b5af06",
+  "H-HOUR-01": "cd16d0504882471d936c2bc431a68e870f2c831eb066b66943477cc29644770d",
+  "H-HOUR-02": "41c36f3efe8e6afc2616b94487633e5ff6c019392838aaa48e67795b961a4a25"
+};
+export const NATAL_CUC_GAP_FINGERPRINT="804846afdf7a0702bebc5f42b1f02d963a2dafcf0276eaddb49d0ab97a6c0140";
