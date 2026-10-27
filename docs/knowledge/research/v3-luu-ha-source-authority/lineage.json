@@ -1,0 +1,30 @@
+{
+  "historyShallow": false,
+  "commits": {
+    "aae34c8e9357475bdbe567a8507a1b06dd1e99bd": [
+      {
+        "path": "backend/src/engine/tuviRules.mjs",
+        "sha256": "fc1c8c7968cc9dd9f464957d3d61f41a23261f1704549356182158cdacce31c5"
+      },
+      {
+        "path": "README.md",
+        "sha256": "83f1fd0760fa9110ad191286f03b2f3378da336b065950ef16f4e839fed48b93"
+      },
+      {
+        "path": "docs/DOMAIN_KNOWLEDGE.md",
+        "sha256": "59b976c6380d0d71fcf8ead7b23a37722f9c3f218d575a3aa6a688b1dedaaf6b"
+      }
+    ],
+    "c93e23be184446bfd6f27942cdf802d0461dc969": [
+      {
+        "path": "docs/TU_VI_SCHOOL_VARIANTS.md",
+        "sha256": "a84e8881102bd7d659d45b256f45e004316b158c3d548065b71313d70039193e"
+      }
+    ]
+  },
+  "introduction": "Initial commit tuviRules.mjs lines247–248; one-based map identical to baseline lines240–241",
+  "sourceCitationAtIntroduction": null,
+  "preRepositoryAuthority": "UNKNOWN_NO_PREHISTORY_IN_REPOSITORY",
+  "laterRetention": "c93e23b records P1 open issue; ESC-A1-03 preserves current values for continuity, not classical support",
+  "warning": "Cursor co-authorship or commit author identity is not source authority; 3-cell permutation does not prove a transcription error"
+}

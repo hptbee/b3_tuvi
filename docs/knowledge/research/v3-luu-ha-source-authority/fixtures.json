@@ -1,0 +1,307 @@
+[
+  {
+    "id": "KV-OPPOSITE",
+    "solar": "1994-02-11",
+    "hourIndex": 1,
+    "civilHour": 2,
+    "sex": "male",
+    "origin": "REUSED_P234_REGULAR",
+    "timezone": "UTC+07:00",
+    "calendarConvention": "b3-vietnamese-utc7/v1",
+    "yearBoundary": "LUNAR_NEW_YEAR",
+    "personalData": "NON_PERSONAL_CONSTRUCTED_INPUT",
+    "lunar": {
+      "year": 1994,
+      "month": 1,
+      "day": 2,
+      "leap": false
+    },
+    "certainty": "DECIDED",
+    "calendarEvidence": "PUBLISHED_ASTRONOMY",
+    "stem": 0,
+    "branch": 10,
+    "expectation": {
+      "status": "SOURCE_DEFINED",
+      "branch": 9
+    },
+    "evidenceClass": "SOURCE_DERIVED_EXPECTATION",
+    "placementSource": "T1:PDF16:8.31",
+    "calendarEvidenceReuse": "N contexts / b3Utc7References / DE441 published event inputs",
+    "limitation": "Independent of B3 natal engine; not an independent historical authentication or full natal-placement audit"
+  },
+  {
+    "id": "K-YI",
+    "solar": "1995-03-10",
+    "hourIndex": 2,
+    "civilHour": 4,
+    "sex": "male",
+    "origin": "REUSED_P234_REGULAR",
+    "purpose": "Ất/Hợi missing stem/year branch",
+    "timezone": "UTC+07:00",
+    "calendarConvention": "b3-vietnamese-utc7/v1",
+    "yearBoundary": "LUNAR_NEW_YEAR",
+    "personalData": "NON_PERSONAL_CONSTRUCTED_INPUT",
+    "lunar": {
+      "year": 1995,
+      "month": 2,
+      "day": 10,
+      "leap": false
+    },
+    "certainty": "DECIDED",
+    "calendarEvidence": "PUBLISHED_ASTRONOMY",
+    "stem": 1,
+    "branch": 11,
+    "expectation": {
+      "status": "SOURCE_DEFINED",
+      "branch": 10
+    },
+    "evidenceClass": "SOURCE_DERIVED_EXPECTATION",
+    "placementSource": "T1:PDF16:8.31",
+    "calendarEvidenceReuse": "N contexts / b3Utc7References / DE441 published event inputs",
+    "limitation": "Independent of B3 natal engine; not an independent historical authentication or full natal-placement audit"
+  },
+  {
+    "id": "K-BING",
+    "solar": "1996-04-10",
+    "hourIndex": 3,
+    "civilHour": 6,
+    "sex": "female",
+    "origin": "REUSED_P234_REGULAR",
+    "purpose": "Bính/Tý stem + yang female reverse",
+    "timezone": "UTC+07:00",
+    "calendarConvention": "b3-vietnamese-utc7/v1",
+    "yearBoundary": "LUNAR_NEW_YEAR",
+    "personalData": "NON_PERSONAL_CONSTRUCTED_INPUT",
+    "lunar": {
+      "year": 1996,
+      "month": 2,
+      "day": 23,
+      "leap": false
+    },
+    "certainty": "DECIDED",
+    "calendarEvidence": "PUBLISHED_ASTRONOMY",
+    "stem": 2,
+    "branch": 0,
+    "expectation": {
+      "status": "SOURCE_DEFINED",
+      "branch": 7
+    },
+    "evidenceClass": "SOURCE_DERIVED_EXPECTATION",
+    "placementSource": "T1:PDF16:8.31",
+    "calendarEvidenceReuse": "N contexts / b3Utc7References / DE441 published event inputs",
+    "limitation": "Independent of B3 natal engine; not an independent historical authentication or full natal-placement audit"
+  },
+  {
+    "id": "K-DING",
+    "solar": "1997-05-10",
+    "hourIndex": 4,
+    "civilHour": 8,
+    "sex": "male",
+    "origin": "REUSED_P234_REGULAR",
+    "purpose": "Đinh/Sửu stem + month4",
+    "timezone": "UTC+07:00",
+    "calendarConvention": "b3-vietnamese-utc7/v1",
+    "yearBoundary": "LUNAR_NEW_YEAR",
+    "personalData": "NON_PERSONAL_CONSTRUCTED_INPUT",
+    "lunar": {
+      "year": 1997,
+      "month": 4,
+      "day": 4,
+      "leap": false
+    },
+    "certainty": "DECIDED",
+    "calendarEvidence": "PUBLISHED_ASTRONOMY",
+    "stem": 3,
+    "branch": 1,
+    "expectation": {
+      "status": "SOURCE_DEFINED",
+      "branch": 4
+    },
+    "evidenceClass": "SOURCE_DERIVED_EXPECTATION",
+    "placementSource": "T1:PDF16:8.31",
+    "calendarEvidenceReuse": "N contexts / b3Utc7References / DE441 published event inputs",
+    "limitation": "Independent of B3 natal engine; not an independent historical authentication or full natal-placement audit"
+  },
+  {
+    "id": "K-WU",
+    "solar": "1998-06-10",
+    "hourIndex": 5,
+    "civilHour": 10,
+    "sex": "male",
+    "origin": "REUSED_P234_REGULAR",
+    "purpose": "Mậu/Dần stem + month5",
+    "timezone": "UTC+07:00",
+    "calendarConvention": "b3-vietnamese-utc7/v1",
+    "yearBoundary": "LUNAR_NEW_YEAR",
+    "personalData": "NON_PERSONAL_CONSTRUCTED_INPUT",
+    "lunar": {
+      "year": 1998,
+      "month": 5,
+      "day": 16,
+      "leap": false
+    },
+    "certainty": "DECIDED",
+    "calendarEvidence": "PUBLISHED_ASTRONOMY",
+    "stem": 4,
+    "branch": 2,
+    "expectation": {
+      "status": "SOURCE_DEFINED",
+      "branch": 5
+    },
+    "evidenceClass": "SOURCE_DERIVED_EXPECTATION",
+    "placementSource": "T1:PDF16:8.31",
+    "calendarEvidenceReuse": "N contexts / b3Utc7References / DE441 published event inputs",
+    "limitation": "Independent of B3 natal engine; not an independent historical authentication or full natal-placement audit"
+  },
+  {
+    "id": "K-JI",
+    "solar": "1999-07-10",
+    "hourIndex": 7,
+    "civilHour": 14,
+    "sex": "male",
+    "origin": "REUSED_P234_REGULAR",
+    "purpose": "Kỷ/Mão stem + hourMùi",
+    "timezone": "UTC+07:00",
+    "calendarConvention": "b3-vietnamese-utc7/v1",
+    "yearBoundary": "LUNAR_NEW_YEAR",
+    "personalData": "NON_PERSONAL_CONSTRUCTED_INPUT",
+    "lunar": {
+      "year": 1999,
+      "month": 5,
+      "day": 27,
+      "leap": false
+    },
+    "certainty": "DECIDED",
+    "calendarEvidence": "PUBLISHED_ASTRONOMY",
+    "stem": 5,
+    "branch": 3,
+    "expectation": {
+      "status": "SOURCE_DEFINED",
+      "branch": 6
+    },
+    "evidenceClass": "SOURCE_DERIVED_EXPECTATION",
+    "placementSource": "T1:PDF16:8.31",
+    "calendarEvidenceReuse": "N contexts / b3Utc7References / DE441 published event inputs",
+    "limitation": "Independent of B3 natal engine; not an independent historical authentication or full natal-placement audit"
+  },
+  {
+    "id": "CANH-PROFILE",
+    "solar": "1990-02-01",
+    "hourIndex": 1,
+    "civilHour": 2,
+    "sex": "male",
+    "origin": "REUSED_P234_REGULAR",
+    "timezone": "UTC+07:00",
+    "calendarConvention": "b3-vietnamese-utc7/v1",
+    "yearBoundary": "LUNAR_NEW_YEAR",
+    "personalData": "NON_PERSONAL_CONSTRUCTED_INPUT",
+    "lunar": {
+      "year": 1990,
+      "month": 1,
+      "day": 6,
+      "leap": false
+    },
+    "certainty": "DECIDED",
+    "calendarEvidence": "PUBLISHED_ASTRONOMY",
+    "stem": 6,
+    "branch": 6,
+    "expectation": {
+      "status": "SOURCE_DEFINED",
+      "branch": 8
+    },
+    "evidenceClass": "SOURCE_DERIVED_EXPECTATION",
+    "placementSource": "T1:PDF16:8.31",
+    "calendarEvidenceReuse": "N contexts / b3Utc7References / DE441 published event inputs",
+    "limitation": "Independent of B3 natal engine; not an independent historical authentication or full natal-placement audit"
+  },
+  {
+    "id": "KV-GONG-CONTRAST",
+    "solar": "1991-02-18",
+    "hourIndex": 8,
+    "civilHour": 16,
+    "sex": "male",
+    "origin": "REUSED_P234_REGULAR",
+    "timezone": "UTC+07:00",
+    "calendarConvention": "b3-vietnamese-utc7/v1",
+    "yearBoundary": "LUNAR_NEW_YEAR",
+    "personalData": "NON_PERSONAL_CONSTRUCTED_INPUT",
+    "lunar": {
+      "year": 1991,
+      "month": 1,
+      "day": 4,
+      "leap": false
+    },
+    "certainty": "DECIDED",
+    "calendarEvidence": "PUBLISHED_ASTRONOMY",
+    "stem": 7,
+    "branch": 7,
+    "expectation": {
+      "status": "SOURCE_DEFINED",
+      "branch": 3
+    },
+    "evidenceClass": "SOURCE_DERIVED_EXPECTATION",
+    "placementSource": "T1:PDF16:8.31",
+    "calendarEvidenceReuse": "N contexts / b3Utc7References / DE441 published event inputs",
+    "limitation": "Independent of B3 natal engine; not an independent historical authentication or full natal-placement audit"
+  },
+  {
+    "id": "NHAM-THAN",
+    "solar": "1992-02-06",
+    "hourIndex": 1,
+    "civilHour": 2,
+    "sex": "male",
+    "origin": "REUSED_P234_REGULAR",
+    "timezone": "UTC+07:00",
+    "calendarConvention": "b3-vietnamese-utc7/v1",
+    "yearBoundary": "LUNAR_NEW_YEAR",
+    "personalData": "NON_PERSONAL_CONSTRUCTED_INPUT",
+    "lunar": {
+      "year": 1992,
+      "month": 1,
+      "day": 3,
+      "leap": false
+    },
+    "certainty": "DECIDED",
+    "calendarEvidence": "PUBLISHED_ASTRONOMY",
+    "stem": 8,
+    "branch": 8,
+    "expectation": {
+      "status": "SOURCE_DEFINED",
+      "branch": 11
+    },
+    "evidenceClass": "SOURCE_DERIVED_EXPECTATION",
+    "placementSource": "T1:PDF16:8.31",
+    "calendarEvidenceReuse": "N contexts / b3Utc7References / DE441 published event inputs",
+    "limitation": "Independent of B3 natal engine; not an independent historical authentication or full natal-placement audit"
+  },
+  {
+    "id": "REF001",
+    "solar": "1993-03-10",
+    "hourIndex": 6,
+    "civilHour": 12,
+    "sex": "male",
+    "origin": "REUSED_P234_REGULAR",
+    "timezone": "UTC+07:00",
+    "calendarConvention": "b3-vietnamese-utc7/v1",
+    "yearBoundary": "LUNAR_NEW_YEAR",
+    "personalData": "NON_PERSONAL_CONSTRUCTED_INPUT",
+    "lunar": {
+      "year": 1993,
+      "month": 2,
+      "day": 18,
+      "leap": false
+    },
+    "certainty": "DECIDED",
+    "calendarEvidence": "PUBLISHED_ASTRONOMY",
+    "stem": 9,
+    "branch": 9,
+    "expectation": {
+      "status": "SOURCE_DEFINED",
+      "branch": 2
+    },
+    "evidenceClass": "SOURCE_DERIVED_EXPECTATION",
+    "placementSource": "T1:PDF16:8.31",
+    "calendarEvidenceReuse": "N contexts / b3Utc7References / DE441 published event inputs",
+    "limitation": "Independent of B3 natal engine; not an independent historical authentication or full natal-placement audit"
+  }
+]
