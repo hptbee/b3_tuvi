@@ -1,0 +1,275 @@
+{
+  "schema": "b3.p6-editorial-cohort-identity-proposals/1",
+  "status": "PROPOSED",
+  "records": [
+    {
+      "unitId": "P2:vu_khuc:thien_di:2",
+      "status": "PROPOSED",
+      "libraryId": "v3-interpretation-units",
+      "proposedToken": "v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy",
+      "proposedRecordId": "v3-interpretation-units.v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy",
+      "sourceUnitRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/17",
+        "sha256": "eb401fbd9cebac1c111a4f61d49c5c1faca76b34bbfc89709cbbcb6faf2fd468",
+        "hashMethod": "COMPACT_JSON_STRINGIFY_UTF8"
+      },
+      "sourceDefinitionRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/17",
+        "semanticProjection": "Omit expected, witnesses, coverage; retain exact original unit, clauses, locator, all predicates, conventions, alternatives and attributes; add verified spans and complete relation lineage from this packet before canonical adoption."
+      },
+      "editorialProposalRef": {
+        "path": "docs/knowledge/research/v3-p6-editorial-cohort/candidates.authored.json",
+        "unitId": "P2:vu_khuc:thien_di:2"
+      },
+      "requiredEditorialVersion": "cohort-vi/1 plus canonical hash of complete editorial definition and sentence/source mapping upon adoption",
+      "anchors": {
+        "hostStarId": "vu_khuc",
+        "functionPalaceId": "thien_di",
+        "cohostRequirement": {
+          "op": "ANY_OF",
+          "starIds": [
+            "that_sat",
+            "pha_quan"
+          ]
+        }
+      },
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "thien_di",
+            "starId": "vu_khuc"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "same_palace",
+                "target": "thien_di",
+                "starIds": [
+                  "vu_khuc",
+                  "that_sat"
+                ]
+              },
+              {
+                "op": "same_palace",
+                "target": "thien_di",
+                "starIds": [
+                  "vu_khuc",
+                  "pha_quan"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "valence": "UNFAVOURABLE",
+      "sourceDisclosure": "Source transcription authentication UNRESOLVED; rights UNRESOLVED internally. Exact source and relationship disclosures remain required.",
+      "sourceRevision": null,
+      "editorialVersion": null,
+      "contentDigest": null,
+      "digestStatus": "RECIPE_INPUTS_PROPOSED_NOT_CANONICAL",
+      "digestRecipe": {
+        "canonicalization": "backend/src/knowledge/stars/starContent.js canonicalJson (recursive sorted keys), UTF8 SHA256",
+        "sourceRevision": "digestOf(adopted b3.v3-publication-definition/1 including semantic source unit, exact clause/hash, anchors, conditions/exclusions, source-family/edition, source spans and all relations)",
+        "editorialVersion": "digestOf(adopted full editorialDefinition including candidateVersion, eight Vietnamese editorial fields and sentence/source mappings)",
+        "contentDigestInputs": [
+          "schema=b3.v3-publication-content/1",
+          "libraryId=v3-interpretation-units",
+          "recordId",
+          "unitId",
+          "sourceRevision",
+          "editorialVersion",
+          "publicContent",
+          "provenanceDisclosureVi"
+        ]
+      },
+      "checksRequired": [
+        "source and context hash verification",
+        "complete source-specific predicates and exclusions",
+        "all source/peer disclosures and statement mappings",
+        "independent positive/negative/missing-input controls",
+        "canonical identity/source definition registration",
+        "current-content integrity and editorial regression",
+        "actual registered independent AI review under policy/3",
+        "append-only ledger/report/artifact checks and deployed gateway selection tests"
+      ],
+      "registeredReviewCompleted": false,
+      "publicationAuthorized": false
+    },
+    {
+      "unitId": "P2:thien_luong:no_boc:2",
+      "status": "PROPOSED",
+      "libraryId": "v3-interpretation-units",
+      "proposedToken": "v3u-UDI6dGhpZW5fbHVvbmc6bm9fYm9jOjI",
+      "proposedRecordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fbHVvbmc6bm9fYm9jOjI",
+      "sourceUnitRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/14",
+        "sha256": "5c867b40e5b45e90af461d1a567d689a5bbbe1eb65feef00f9837298be524646",
+        "hashMethod": "COMPACT_JSON_STRINGIFY_UTF8"
+      },
+      "sourceDefinitionRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/14",
+        "semanticProjection": "Omit expected, witnesses, coverage; retain exact original unit, clauses, locator, all predicates, conventions, alternatives and attributes; add verified spans and complete relation lineage from this packet before canonical adoption."
+      },
+      "editorialProposalRef": {
+        "path": "docs/knowledge/research/v3-p6-editorial-cohort/candidates.authored.json",
+        "unitId": "P2:thien_luong:no_boc:2"
+      },
+      "requiredEditorialVersion": "cohort-vi/1 plus canonical hash of complete editorial definition and sentence/source mapping upon adoption",
+      "anchors": {
+        "hostStarId": "thien_luong",
+        "functionPalaceId": "no_boc",
+        "cohostRequirement": {
+          "op": "ALL_OF",
+          "starIds": [
+            "thien_co"
+          ]
+        }
+      },
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "no_boc",
+            "starId": "thien_luong"
+          },
+          {
+            "op": "same_palace",
+            "target": "no_boc",
+            "starIds": [
+              "thien_luong",
+              "thien_co"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "valence": "UNFAVOURABLE",
+      "sourceDisclosure": "Source transcription authentication UNRESOLVED; rights UNRESOLVED internally. Exact source and relationship disclosures remain required.",
+      "sourceRevision": null,
+      "editorialVersion": null,
+      "contentDigest": null,
+      "digestStatus": "RECIPE_INPUTS_PROPOSED_NOT_CANONICAL",
+      "digestRecipe": {
+        "canonicalization": "backend/src/knowledge/stars/starContent.js canonicalJson (recursive sorted keys), UTF8 SHA256",
+        "sourceRevision": "digestOf(adopted b3.v3-publication-definition/1 including semantic source unit, exact clause/hash, anchors, conditions/exclusions, source-family/edition, source spans and all relations)",
+        "editorialVersion": "digestOf(adopted full editorialDefinition including candidateVersion, eight Vietnamese editorial fields and sentence/source mappings)",
+        "contentDigestInputs": [
+          "schema=b3.v3-publication-content/1",
+          "libraryId=v3-interpretation-units",
+          "recordId",
+          "unitId",
+          "sourceRevision",
+          "editorialVersion",
+          "publicContent",
+          "provenanceDisclosureVi"
+        ]
+      },
+      "checksRequired": [
+        "source and context hash verification",
+        "complete source-specific predicates and exclusions",
+        "all source/peer disclosures and statement mappings",
+        "independent positive/negative/missing-input controls",
+        "canonical identity/source definition registration",
+        "current-content integrity and editorial regression",
+        "actual registered independent AI review under policy/3",
+        "append-only ledger/report/artifact checks and deployed gateway selection tests"
+      ],
+      "registeredReviewCompleted": false,
+      "publicationAuthorized": false
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:5",
+      "status": "PROPOSED",
+      "libraryId": "v3-interpretation-units",
+      "proposedToken": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",
+      "proposedRecordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",
+      "sourceUnitRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/11",
+        "sha256": "8410e4dbb053097678bcef7674f08ce676c8ca02a7ac380b6a4090b4c348ab5b",
+        "hashMethod": "COMPACT_JSON_STRINGIFY_UTF8"
+      },
+      "sourceDefinitionRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/11",
+        "semanticProjection": "Omit expected, witnesses, coverage; retain exact original unit, clauses, locator, all predicates, conventions, alternatives and attributes; add verified spans and complete relation lineage from this packet before canonical adoption."
+      },
+      "editorialProposalRef": {
+        "path": "docs/knowledge/research/v3-p6-editorial-cohort/candidates.authored.json",
+        "unitId": "P2:thien_tuong:quan_loc:5"
+      },
+      "requiredEditorialVersion": "cohort-vi/1 plus canonical hash of complete editorial definition and sentence/source mapping upon adoption",
+      "anchors": {
+        "hostStarId": "thien_tuong",
+        "functionPalaceId": "quan_loc",
+        "cohostRequirement": {
+          "op": "ALL_OF",
+          "starIds": [
+            "vu_khuc"
+          ]
+        }
+      },
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "thien_tuong"
+          },
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "thien_tuong",
+              "vu_khuc"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "valence": "MIXED",
+      "sourceDisclosure": "Source transcription authentication UNRESOLVED; rights UNRESOLVED internally. Exact source and relationship disclosures remain required.",
+      "sourceRevision": null,
+      "editorialVersion": null,
+      "contentDigest": null,
+      "digestStatus": "RECIPE_INPUTS_PROPOSED_NOT_CANONICAL",
+      "digestRecipe": {
+        "canonicalization": "backend/src/knowledge/stars/starContent.js canonicalJson (recursive sorted keys), UTF8 SHA256",
+        "sourceRevision": "digestOf(adopted b3.v3-publication-definition/1 including semantic source unit, exact clause/hash, anchors, conditions/exclusions, source-family/edition, source spans and all relations)",
+        "editorialVersion": "digestOf(adopted full editorialDefinition including candidateVersion, eight Vietnamese editorial fields and sentence/source mappings)",
+        "contentDigestInputs": [
+          "schema=b3.v3-publication-content/1",
+          "libraryId=v3-interpretation-units",
+          "recordId",
+          "unitId",
+          "sourceRevision",
+          "editorialVersion",
+          "publicContent",
+          "provenanceDisclosureVi"
+        ]
+      },
+      "checksRequired": [
+        "source and context hash verification",
+        "complete source-specific predicates and exclusions",
+        "all source/peer disclosures and statement mappings",
+        "independent positive/negative/missing-input controls",
+        "canonical identity/source definition registration",
+        "current-content integrity and editorial regression",
+        "actual registered independent AI review under policy/3",
+        "append-only ledger/report/artifact checks and deployed gateway selection tests"
+      ],
+      "registeredReviewCompleted": false,
+      "publicationAuthorized": false
+    }
+  ]
+}

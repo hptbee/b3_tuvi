@@ -1,0 +1,144 @@
+{
+  "schema": "b3.p6-editorial-cohort-readiness/1",
+  "baselineCommit": "6ae2d02cc9f2e12fbbec48eb838e7577782a49bc",
+  "status": "RESEARCH_PREPARATION_ONLY",
+  "axisDefinitions": {
+    "SOURCE_COMPLETE": "Exact pinned transcription, complete selected-clause context and source-unit metadata; historical authentication and rights remain UNRESOLVED.",
+    "PREDICATE_READY": "Selected clause has source-bound host, cohost, functional palace and null exclusion with no unresolved selected-clause convention.",
+    "INDEPENDENT_WITNESS_READY": "Literal hand-derived natal positive/negative acceptance evidence and synthetic mutation contracts authored separately from fresh engine observations; not a claim that prospective mutations have run.",
+    "RUNTIME_EXECUTABLE": "Existing /3 P2 compiler and evaluator support these natal ASTs; canonical publication runtime remains singleton and cannot publish these proposed identities.",
+    "EDITORIAL_PREPARED": "Complete Vietnamese proposal and statement mappings authored for independent research review; not a completed review.",
+    "PUBLICATION_IDENTITY_PROPOSED": "Distinct research token and exact definition reference proposed; no canonical identity or digest adopted.",
+    "GOVERNANCE_READY_FOR_REVIEW": "Canonical identity/definition, current-content digest, preparation/executor dispatch and real registered-review bundle all usable through normal governance.",
+    "REGISTERED_REVIEW_COMPLETED": "Valid actual registered report bound to the current canonical digest.",
+    "PUBLICATION_AUTHORIZED": "Normal policy/3 record authorizes current content after registered review and regression."
+  },
+  "candidates": [
+    {
+      "unitId": "P2:vu_khuc:thien_di:2",
+      "axes": {
+        "SOURCE_COMPLETE": true,
+        "PREDICATE_READY": true,
+        "INDEPENDENT_WITNESS_READY": true,
+        "RUNTIME_EXECUTABLE": true,
+        "EDITORIAL_PREPARED": true,
+        "PUBLICATION_IDENTITY_PROPOSED": true,
+        "GOVERNANCE_READY_FOR_REVIEW": false,
+        "REGISTERED_REVIEW_COMPLETED": false,
+        "PUBLICATION_AUTHORIZED": false
+      },
+      "researchReviewPreparationReady": true,
+      "canonicalPublicationExecutable": false,
+      "freshEngineObservationClaim": "NONE_AT_AUTHORING_CHECKPOINT",
+      "blockers": [
+        "Canonical definition and distinct identity adoption absent",
+        "Singleton canonical content/derive/executor/public gateway require bounded extension",
+        "Canonical sourceRevision/editorialVersion/contentDigest not yet derived",
+        "Actual registered current-content AI report absent; Claude unavailable"
+      ],
+      "evidenceRefs": [
+        "candidates.authored.json",
+        "sources.authored.json",
+        "statement-map.authored.json",
+        "witnesses.authored.json",
+        "identity-proposals.authored.json",
+        "governance.authored.json"
+      ],
+      "runtimeExecutableScope": "P2_INTERNAL_EVALUATOR_ONLY",
+      "publicGovernanceExecution": "NOT_PUBLIC_GOVERNANCE_EXECUTION"
+    },
+    {
+      "unitId": "P2:thien_luong:no_boc:2",
+      "axes": {
+        "SOURCE_COMPLETE": true,
+        "PREDICATE_READY": true,
+        "INDEPENDENT_WITNESS_READY": true,
+        "RUNTIME_EXECUTABLE": true,
+        "EDITORIAL_PREPARED": true,
+        "PUBLICATION_IDENTITY_PROPOSED": true,
+        "GOVERNANCE_READY_FOR_REVIEW": false,
+        "REGISTERED_REVIEW_COMPLETED": false,
+        "PUBLICATION_AUTHORIZED": false
+      },
+      "researchReviewPreparationReady": true,
+      "canonicalPublicationExecutable": false,
+      "freshEngineObservationClaim": "NONE_AT_AUTHORING_CHECKPOINT",
+      "blockers": [
+        "Canonical definition and distinct identity adoption absent",
+        "Singleton canonical content/derive/executor/public gateway require bounded extension",
+        "Canonical sourceRevision/editorialVersion/contentDigest not yet derived",
+        "Actual registered current-content AI report absent; Claude unavailable"
+      ],
+      "evidenceRefs": [
+        "candidates.authored.json",
+        "sources.authored.json",
+        "statement-map.authored.json",
+        "witnesses.authored.json",
+        "identity-proposals.authored.json",
+        "governance.authored.json"
+      ],
+      "runtimeExecutableScope": "P2_INTERNAL_EVALUATOR_ONLY",
+      "publicGovernanceExecution": "NOT_PUBLIC_GOVERNANCE_EXECUTION"
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:5",
+      "axes": {
+        "SOURCE_COMPLETE": true,
+        "PREDICATE_READY": true,
+        "INDEPENDENT_WITNESS_READY": true,
+        "RUNTIME_EXECUTABLE": true,
+        "EDITORIAL_PREPARED": true,
+        "PUBLICATION_IDENTITY_PROPOSED": true,
+        "GOVERNANCE_READY_FOR_REVIEW": false,
+        "REGISTERED_REVIEW_COMPLETED": false,
+        "PUBLICATION_AUTHORIZED": false
+      },
+      "researchReviewPreparationReady": true,
+      "canonicalPublicationExecutable": false,
+      "freshEngineObservationClaim": "NONE_AT_AUTHORING_CHECKPOINT",
+      "blockers": [
+        "Canonical definition and distinct identity adoption absent",
+        "Singleton canonical content/derive/executor/public gateway require bounded extension",
+        "Canonical sourceRevision/editorialVersion/contentDigest not yet derived",
+        "Actual registered current-content AI report absent; Claude unavailable"
+      ],
+      "evidenceRefs": [
+        "candidates.authored.json",
+        "sources.authored.json",
+        "statement-map.authored.json",
+        "witnesses.authored.json",
+        "identity-proposals.authored.json",
+        "governance.authored.json"
+      ],
+      "runtimeExecutableScope": "P2_INTERNAL_EVALUATOR_ONLY",
+      "publicGovernanceExecution": "NOT_PUBLIC_GOVERNANCE_EXECUTION"
+    }
+  ],
+  "axisCounts": {
+    "SOURCE_COMPLETE": 3,
+    "PREDICATE_READY": 3,
+    "INDEPENDENT_WITNESS_READY": 3,
+    "RUNTIME_EXECUTABLE": 3,
+    "EDITORIAL_PREPARED": 3,
+    "PUBLICATION_IDENTITY_PROPOSED": 3,
+    "GOVERNANCE_READY_FOR_REVIEW": 0,
+    "REGISTERED_REVIEW_COMPLETED": 0,
+    "PUBLICATION_AUTHORIZED": 0
+  },
+  "existingPilot": {
+    "unitId": "P2:tham_lang:phuc_duc:2",
+    "includedInCohort": false,
+    "canonicalIdentityRegistered": true,
+    "publication": "WITHHELD",
+    "reason": "AI_NO_DECISION",
+    "registeredReviewCompleted": false,
+    "publicationAuthorized": false
+  },
+  "reviewerRegistryState": "NONEMPTY_CONFIGURED_NOT_EXECUTED",
+  "registeredProfiles": [
+    "claude-opus-editorial",
+    "claude-fable-escalation"
+  ],
+  "registeredReportsForCohort": 0,
+  "publicationsAuthorizedByPacket": 0
+}
