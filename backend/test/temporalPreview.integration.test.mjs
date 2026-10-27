@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { startLocalPreview } from '../src/knowledge/semantics/interpretationV3/preview/transport.js';
+import { castLocalChart, chartDigest, LOCAL_PROFILE } from '../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
+import { temporalPreviewProfiles } from '../src/knowledge/semantics/interpretationV3/temporalContext.js';
+const root=fileURLToPath(new URL('../../',import.meta.url)),input={day:10,month:3,year:1993,hour:12,gender:1};
+const chart=castLocalChart(input).normalizedChart;
+const request=(p,view)=>({input,chartDigest:chartDigest(chart),profile:{...LOCAL_PROFILE},selection:{kind:'temporal',chartId:'committed-Ref001',requestId:'period-1',period:{
+ schemaVersion:'b3.temporal-context-request/1',periodKind:p.periodKind,calculationProfileId:p.calculationProfileId,sourceProfileId:p.sourceProfileId,
+ view:{timezone:'Asia/Ho_Chi_Minh',...view},conventions:{ageConvention:'caller_supplied_nominal_age',yearBoundary:'lunar_new_year',leapMonth:'not_applied'}}}});
+test('existing authenticated worker serves real calculation-only temporal contexts, rejects bypasses and preserves old protocols',{timeout:90000},async()=>{
+ const service=await startLocalPreview(root);
+ const send=(body,extra={})=>fetch(service.url,{method:'POST',headers:{authorization:`Bearer ${service.token}`,'content-type':'application/json',...extra},body:JSON.stringify(body)});
+ try{
+  const profiles=temporalPreviewProfiles(),expected=[7,8,7,4],ids=[];
+  for(const [i,p]of profiles.entries()){
+   const r=request(p,p.periodKind==='luu_thai_tue'?{date:{year:2024,month:2,day:10}}:{nominalAge:13}),response=await send(r);assert.equal(response.status,200);
+   assert.equal(response.headers.get('cache-control'),'no-store');const dto=await response.json();assert.deepEqual(dto.selection,r.selection);assert.equal(dto.context.physicalBranch.index,expected[i]);
+   assert.equal(dto.context.publicRelease,'WITHHELD');assert.equal(dto.context.interpretation,null);assert.equal(dto.context.method,'NONE');assert.equal(dto.context.natal.revision,r.chartDigest);ids.push(dto.context.contextId);
+  }
+  assert.equal(new Set(ids).size,4);
+  for(const [day,index]of [[9,3],[10,4]]){const response=await send(request(profiles[3],{date:{year:2024,month:2,day}}));assert.equal((await response.json()).context.physicalBranch.index,index);}
+  for(const alter of [r=>r.chartDigest='0'.repeat(64),r=>r.profile.schoolId='other',r=>r.selection.period.sourceProfileId='P7-C-T1-MENH',r=>r.selection.period.periodKind='annual_star',r=>r.selection.context={interpretation:'INJECTED'}]){
+   const r=request(profiles[0],{nominalAge:13});alter(r);const response=await send(r);assert.equal(response.status,400);assert.deepEqual(await response.json(),{error:'LOCAL_PREVIEW_UNAVAILABLE'});
+  }
+  for(const headers of [{authorization:'Bearer wrong'},{origin:'http://127.0.0.1'}]){const response=await send(request(profiles[0],{nominalAge:13}),headers);assert.equal(response.status,403);}
+  assert.equal((await fetch(service.url,{headers:{authorization:`Bearer ${service.token}`}})).status,400);
+  const old=await send({input,chartDigest:chartDigest(chart),profile:LOCAL_PROFILE,selection:{chartId:'old-star',starId:'thien_phu',palaceId:'menh'}});
+  assert.equal(old.status,200);assert.equal((await old.json()).schemaVersion,'v3-preview/1');
+ }finally{await service.close();}
+});
