@@ -1,0 +1,107 @@
+{
+  "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "pdfBytes": 2202452,
+  "httpStatus": 200,
+  "extractor": "pypdf 6.10.0, page joins then bounded substring, LF/trailing-space trim",
+  "extracts": [
+    {
+      "id": "K-T1-TUE",
+      "file": "k-t1-tue.txt",
+      "pages": [
+        9
+      ],
+      "start": "8.3. Thái Tuế tinh hệ",
+      "end": "8.4. Lộc Tồn"
+    },
+    {
+      "id": "K-T1-BAC",
+      "file": "k-t1-bac.txt",
+      "pages": [
+        9,
+        10
+      ],
+      "start": "8.4. Lộc Tồn tinh hệ",
+      "end": "8.5. Tràng Sinh"
+    },
+    {
+      "id": "K-T1-STAGES",
+      "file": "k-t1-stages.txt",
+      "pages": [
+        10
+      ],
+      "start": "8.5. Tràng Sinh tinh hệ",
+      "end": "8.6. Bộ sao"
+    },
+    {
+      "id": "K-T1-LONG",
+      "file": "k-t1-long.txt",
+      "pages": [
+        11
+      ],
+      "start": "8.9. Bộ sao Long Phượng",
+      "end": "8.10. Bộ sao"
+    },
+    {
+      "id": "K-T1-KHOC",
+      "file": "k-t1-khoc.txt",
+      "pages": [
+        11,
+        12
+      ],
+      "start": "8.11. Bộ sao Khốc Hư",
+      "end": "8.12. Bộ sao"
+    },
+    {
+      "id": "K-T1-HONG",
+      "file": "k-t1-hong.txt",
+      "pages": [
+        12
+      ],
+      "start": "8.16. Bộ sao Hồng Hỷ",
+      "end": "8.17. Bộ sao"
+    },
+    {
+      "id": "K-T1-THAI-TAI",
+      "file": "k-t1-thai-tai.txt",
+      "pages": [
+        13
+      ],
+      "start": "8.19. Bộ sao Thai Cáo",
+      "end": "8.21. Bộ sao"
+    },
+    {
+      "id": "K-T1-DAO",
+      "file": "k-t1-dao.txt",
+      "pages": [
+        14,
+        15
+      ],
+      "start": "8.26. Sao Đào Hoa",
+      "end": "8.27. Sao Thiên Mã"
+    },
+    {
+      "id": "K-T1-BAC-ANCHOR",
+      "file": "k-t1-bac-anchor.txt",
+      "pages": [
+        16
+      ],
+      "start": "8.34. Sao Bác Sỹ",
+      "end": "8.35. Sao Đẩu Quân"
+    }
+  ],
+  "modernUrl": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/zh_TW/learn/setup.html",
+  "modernHttpStatus": 200,
+  "modernSha256": "9e69805617313e8ae36805941e583f70f6e3a0a9c92411b1675b1e3df3cd9f40",
+  "modernBytes": 61628,
+  "visualInspection": {
+    "type": "MODERN_PDF_RENDER_ONLY",
+    "pages": [
+      10,
+      12
+    ],
+    "historicalOriginal": false
+  },
+  "authentication": "UNRESOLVED",
+  "rights": "UNRESOLVED"
+}
