@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "b3.temporal-evidence-pins/1",
+  "hashMethod": "SHA256_UTF8_LF",
+  "profiles": {
+    "P7-C-CLASSICAL": [
+      {
+        "path": "docs/knowledge/research/v3-p7-temporal-domain/profiles.authored.json",
+        "sha256": "3a373133e942d6e2d7f90731b9bf253b696e40c541a3fa92690074b50a8eccda"
+      },
+      {
+        "path": "docs/engineering/time/classical-dai-han-spec.json",
+        "sha256": "444cf417fd5f4da644018b3e51da02c00322c30b2cc2656509d131b235c01062"
+      },
+      {
+        "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+        "sha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6"
+      },
+      {
+        "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+        "sha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875"
+      },
+      {
+        "path": "docs/knowledge/research/fortune/ziwei-quanshu-juan2-limits.txt",
+        "sha256": "647e465f7e6776823cc0c838b8c7660332cdec0a74b734868e70e36f20409385"
+      },
+      {
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "sha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+      },
+      {
+        "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+        "sha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198"
+      },
+      {
+        "path": "docs/knowledge/research/fortune/modern-decadal/source-span.txt",
+        "sha256": "d5342272cab276bc6d17d1be3e837873a67410d4f961cd22bfc1975a843cc817"
+      }
+    ],
+    "P7-C-IZTRO": [
+      {
+        "path": "docs/knowledge/research/v3-p7-temporal-domain/profiles.authored.json",
+        "sha256": "3a373133e942d6e2d7f90731b9bf253b696e40c541a3fa92690074b50a8eccda"
+      },
+      {
+        "path": "docs/knowledge/research/fortune/modern-decadal/source-span.txt",
+        "sha256": "d5342272cab276bc6d17d1be3e837873a67410d4f961cd22bfc1975a843cc817"
+      },
+      {
+        "path": "docs/knowledge/research/fortune/modern-decadal/review-bundle.json",
+        "sha256": "a2811da20a2d0396c483dcc827b19f8b971e94d85ad57960f1e9ebbf1889def8"
+      }
+    ],
+    "P7-C-MINOR-IZTRO": [
+      {
+        "path": "docs/knowledge/research/v3-p7-temporal-domain/profiles.authored.json",
+        "sha256": "3a373133e942d6e2d7f90731b9bf253b696e40c541a3fa92690074b50a8eccda"
+      },
+      {
+        "path": "docs/knowledge/research/fortune/modern-minor/source-span.txt",
+        "sha256": "d5342272cab276bc6d17d1be3e837873a67410d4f961cd22bfc1975a843cc817"
+      },
+      {
+        "path": "docs/knowledge/research/fortune/modern-minor/review-bundle.json",
+        "sha256": "d721150b9db3d5586171000a4808ce3b3b87c47046aac5fe053a36876e75d54c"
+      }
+    ],
+    "P7-C-TAISUI": [
+      {
+        "path": "docs/knowledge/research/v3-p7-temporal-domain/profiles.authored.json",
+        "sha256": "3a373133e942d6e2d7f90731b9bf253b696e40c541a3fa92690074b50a8eccda"
+      },
+      {
+        "path": "docs/knowledge/research/knowledge-wave-3/temporal/TEMPORAL_MATRIX.md",
+        "sha256": "72e8afd3cddd1dbbe5160354ded198ae13c428d47266de241b9a94e124f4d632"
+      },
+      {
+        "path": "docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/ESCALATION_RULINGS.json",
+        "sha256": "44fddca678aacf7c90fe0597bc426cfb9a8eb84040f8b3b883f5f6c10b2f266c"
+      },
+      {
+        "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+        "sha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875"
+      },
+      {
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "sha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+      },
+      {
+        "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5b_J.txt",
+        "sha256": "977254af62570984acae0a38ef3078d650956e452b4d575a4700dc78f5f01a47"
+      }
+    ]
+  }
+}
