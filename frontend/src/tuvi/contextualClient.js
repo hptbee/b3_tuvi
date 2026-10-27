@@ -4,11 +4,11 @@ import { normalizeContextualInterpretations } from './contextualInterpretations.
 // 200 items * 24000 UTF-16 units, plus JSON and provenance, fits this bounded
 // UTF-8 body. This supports the documented maximum without unbounded streaming.
 const MAX_BODY = 16 * 1024 * 1024;
-async function readJson(response) {
-  if (Number(response.headers?.get?.('content-length')) > MAX_BODY) throw new Error('Response limit');
+export async function readPublicJson(response, maxBody = MAX_BODY) {
+  if (Number(response.headers?.get?.('content-length')) > maxBody) throw new Error('Response limit');
   if (!response.body?.getReader) {
     const text = await response.text();
-    if (new TextEncoder().encode(text).byteLength > MAX_BODY) throw new Error('Response limit');
+    if (new TextEncoder().encode(text).byteLength > maxBody) throw new Error('Response limit');
     return JSON.parse(text);
   }
   const reader = response.body.getReader();
@@ -19,7 +19,7 @@ async function readJson(response) {
       const { done, value } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > MAX_BODY) { await reader.cancel(); throw new Error('Response limit'); }
+      if (size > maxBody) { await reader.cancel(); throw new Error('Response limit'); }
       chunks.push(value);
     }
   } finally { reader.releaseLock(); }
@@ -49,7 +49,7 @@ export async function loadContextualInterpretations(input, { signal, fetcher = g
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(input)
       });
       if (!response.ok || controller.signal.aborted) return { status: 'unavailable' };
-      return normalizeContextualInterpretations(await readJson(response));
+      return normalizeContextualInterpretations(await readPublicJson(response));
     } catch { return { status: 'unavailable' }; }
   })();
   try { return await Promise.race([request, deadline, cancelled]); }
