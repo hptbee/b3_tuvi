@@ -1,0 +1,84 @@
+{
+  "profile": "REGULAR_MONTH_DIVISIBLE_DAY_SOURCE_SUBSET",
+  "inputs": [
+    {
+      "id": "J-CSI-BASE",
+      "solar": "1993-03-02",
+      "hourIndex": 10,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 10,
+        "leap": false
+      },
+      "menh": 5,
+      "than": 1,
+      "cuc": 5,
+      "ziwei": 3,
+      "moon": 2,
+      "spouse": 3
+    },
+    {
+      "id": "J-MOON-BASE",
+      "solar": "1993-03-02",
+      "hourIndex": 11,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 10,
+        "leap": false
+      },
+      "menh": 4,
+      "than": 2,
+      "cuc": 5,
+      "ziwei": 3,
+      "moon": 2,
+      "spouse": 2
+    },
+    {
+      "id": "J-BODY02-BASE",
+      "solar": "1993-01-02",
+      "hourIndex": 6,
+      "sex": "male",
+      "lunar": {
+        "year": 1992,
+        "month": 12,
+        "day": 10,
+        "leap": false
+      },
+      "menh": 7,
+      "than": 7,
+      "cuc": 2,
+      "ziwei": 6,
+      "moon": 11,
+      "spouse": 5
+    },
+    {
+      "id": "REF001",
+      "solar": "1993-03-10",
+      "hourIndex": 6,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 18,
+        "leap": false
+      },
+      "menh": 9,
+      "than": 9,
+      "cuc": 3,
+      "ziwei": 7,
+      "moon": 10,
+      "spouse": 7
+    }
+  ],
+  "unknownControls": [
+    "UNDEFINED_ROLE",
+    "UNDEFINED_RESCUE",
+    "UNDEFINED_JI_XING"
+  ],
+  "negativeWitnessPolicy": "BASE_NEGATIVE_AND_NOT_APPLIES_CONTROL_ONLY; NO FULL SEMANTIC_NEGATIVE_CLAIM",
+  "engineObservations": []
+}

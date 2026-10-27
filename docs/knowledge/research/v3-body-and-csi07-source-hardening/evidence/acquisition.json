@@ -1,0 +1,59 @@
+{
+  "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "pdfBytes": 2202452,
+  "httpStatus": 200,
+  "extractor": "pypdf 6.10.0, bounded substring, LF and trailing line-space trim",
+  "extracts": [
+    {
+      "id": "J-T1-TERMS",
+      "file": "t1-terms.txt",
+      "page": 33,
+      "start": "2.6. Sao tọa thủ",
+      "end": "3. ĐẶC TÍNH CÁC SAO"
+    },
+    {
+      "id": "J-T1-TOMBS",
+      "file": "t1-tombs.txt",
+      "page": 25,
+      "start": "11.3.2. Chia nhóm",
+      "end": "11.3.3. Tam hợp"
+    },
+    {
+      "id": "J-T1-MOON",
+      "file": "t1-moon.txt",
+      "page": 78,
+      "start": "4.2.8. Thái Âm",
+      "end": "+ Cung Mệnh có Nguyệt miếu, vượng địa tọa thủ"
+    },
+    {
+      "id": "J-T1-SPOUSE-NAME",
+      "file": "t1-spouse-name.txt",
+      "page": 6,
+      "start": "5. AN MỆNH",
+      "end": null
+    }
+  ],
+  "visualInspection": {
+    "type": "RENDERED_MODERN_PDF_ONLY",
+    "pages": [
+      6,
+      25,
+      33,
+      54,
+      78
+    ],
+    "historicalScanVerified": false
+  },
+  "qingUrl": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/zh_TW/learn/ancientBook-2.html",
+  "qingHttpStatus": 200,
+  "qingBytes": 131129,
+  "qingSha256": "438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a",
+  "originalScanAttempt": {
+    "url": "https://www.digital.archives.go.jp/img/4469314",
+    "httpStatus": 403,
+    "scope": "Viewer denied; no new original historical scan reading or CSI page alignment"
+  },
+  "authentication": "UNRESOLVED",
+  "rights": "UNRESOLVED"
+}
