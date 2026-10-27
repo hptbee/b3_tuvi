@@ -315,7 +315,10 @@ test('import boundary and packaging: the runtime reads only its artifact; the im
     }
     assert.match(fs.readFileSync(path.join(src, 'routes/starRoutes.js'), 'utf8'), /from '\.\.\/knowledge\/stars\/supportingStarRelease\.js'/);
     const dockerfile = fs.readFileSync(path.join(root, 'deploy/backend.Dockerfile'), 'utf8');
-    assert.doesNotMatch(dockerfile, /supporting-stars-v1|releases/);
+    assert.doesNotMatch(dockerfile, /supporting-stars-v1/);
+    // Sprint F copies only shared reviewer registries and V3 governance; the supporting family still ships
+    // solely through its artifact. starRuntimePackaging.test.mjs pins the complete permitted COPY source list.
+    assert.doesNotMatch(dockerfile, /COPY[^\n]*docs\/knowledge\/releases(?:\s|\/supporting-stars-v1)/i);
     assert.match(dockerfile, /COPY[^\n]*backend\/src/, 'the artifact ships through backend/src');
     assert(fs.existsSync(path.join(root, SUPPORTING_PATHS.artifact)));
     assert.deepEqual(Object.keys(LIBRARIES), ['starLibraryV2', 'supportingStarsV1']);

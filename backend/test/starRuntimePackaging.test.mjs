@@ -1,6 +1,7 @@
 // Static packaging check for the Star Knowledge V2 runtime artifact. deploy/backend.Dockerfile COPY lines are the
 // source of truth: the image must carry the runtime artifact (via backend/src) and must not carry the research
-// packet, the release ledger, the reviewer list or editorial evidence. Docker is never built.
+// general/supporting/contextual packets or ledgers. Sprint F adds only the exact server-side V3 governance inputs
+// needed by the shared canonical release evaluator. This test inspects COPY declarations; it does not build Docker.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -45,23 +46,52 @@ test('the image includes the runtime artifact through backend/src', () => {
     assert(runtime.includes("new URL('./star-release.v2.json', import.meta.url)"), 'the runtime loads the artifact relative to itself');
 });
 
-test('the image carries no star packet, release ledger, reviewer list or editorial evidence', () => {
+test('the image permits only exact V3 governance inputs; no legacy packets/ledgers, private bundles or review tools', () => {
+    const v3Inputs = [
+        'backend/scripts/buildStarRelease.mjs', 'backend/scripts/buildV3Release.mjs',
+        'docs/knowledge/releases/ai-reviewers.json', 'docs/knowledge/releases/authorized-reviewers.json',
+        'docs/knowledge/releases/v3-interpretation-units',
+        'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
+        'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',
+        'docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json',
+        'docs/knowledge/research/v3-domain-rulings-p1/relations.json',
+        'docs/knowledge/research/v3-domain-rulings-p1/conventions.json',
+        'docs/knowledge/research/contextual-stars-v2/SPECS.json'
+    ];
+    const existingInputs = [
+        'backend/package.json', 'backend/server.js', 'backend/src', 'docs/knowledge/*.json',
+        ...['decisions', 'interpretation-decisions', 'passages', 'reviews', 'research/fortune', 'research/juan2-palace'].map(p => `docs/knowledge/${p}`)
+    ];
+    // Exact sources reject a broad docs/releases, backend/scripts or research-directory COPY, even if it
+    // currently contains only approved inputs. Newly required inputs need an explicit contract review.
+    assert.deepEqual(sources.filter(s => !existingInputs.includes(s)).sort(), [...v3Inputs].sort());
     const forbidden = [
-        'docs/knowledge/research/star-library-v2', 'docs/knowledge/research/star-library-v2/STAR_LIBRARY.json',
-        'docs/knowledge/research/star-library-v2/inputs', 'docs/knowledge/research/star-library-v2/inputs/editorial-vi.json',
+        ...['star-library-v1', 'star-library-v2', 'supporting-stars-v1'].map(f => `docs/knowledge/research/${f}`),
+        ...['star-library-v2', 'supporting-stars-v1', 'contextual-stars-v2'].map(f => `docs/knowledge/releases/${f}`),
+        'docs/knowledge/research/star-library-v2/STAR_LIBRARY.json',
+        'docs/knowledge/research/star-library-v2/inputs/editorial-vi.json',
         'docs/knowledge/research/star-library-v2/inputs/source-evidence.json',
-        'docs/knowledge/research/star-library-v1', 'docs/knowledge/research/star-library-v1/STAR_LIBRARY.json',
-        'docs/knowledge/releases', 'docs/knowledge/releases/authorized-reviewers.json',
-        'docs/knowledge/releases/star-library-v2', 'docs/knowledge/releases/star-library-v2/review-ledger.json'
+        'docs/knowledge/research/v3-p6-release-candidate-pilot/build.mjs',
+        'docs/knowledge/research/v3-p2-ref001-star-specs/build.mjs',
+        'scripts/release/record-ai-review.mjs', 'scripts/review', 'backend/test',
+        '.b3', '.b3/ai-review/v3/private.json'
     ];
     for (const target of forbidden) for (const source of sources) assert(!copies(source, target), `COPY ${source} would include ${target}`);
-    for (const source of sources) {
-        assert(!/star-library|releases|authorized-reviewers|review-ledger|editorial/i.test(source), `suspicious COPY source ${source}`);
-        assert(!['.', 'docs', 'docs/knowledge', 'docs/knowledge/research', 'backend'].includes(source), `broad COPY source ${source}`);
-    }
-    const docsSources = sources.filter((s) => s.startsWith('docs/'));
-    assert(docsSources.length > 0);
-    for (const source of docsSources) assert(/^docs\/knowledge(\/\*\.json|\/(decisions|interpretation-decisions|passages|reviews|research\/fortune|research\/juan2-palace))$/.test(source), `unexpected docs source ${source}`);
+    const ignore = fs.readFileSync(path.join(root, '.dockerignore'), 'utf8').replace(/\r\n/g, '\n');
+    // The one V3-family directory COPY is bounded by the build context: only canonical ledger and JSON
+    // review/revision records, never README, local bundles, executable review tools or research builders.
+    for (const line of [
+        '.b3', 'scripts', 'backend/test', 'backend/scripts/*',
+        '!backend/scripts/buildStarRelease.mjs', '!backend/scripts/buildV3Release.mjs',
+        'docs/knowledge/releases/*', '!docs/knowledge/releases/ai-reviewers.json',
+        '!docs/knowledge/releases/authorized-reviewers.json', '!docs/knowledge/releases/v3-interpretation-units',
+        'docs/knowledge/releases/v3-interpretation-units/*',
+        '!docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json',
+        'docs/knowledge/releases/v3-interpretation-units/ai-reviews/*',
+        '!docs/knowledge/releases/v3-interpretation-units/ai-reviews/*.json',
+        'docs/knowledge/releases/v3-interpretation-units/revisions/*',
+        '!docs/knowledge/releases/v3-interpretation-units/revisions/*.json'
+    ]) assert(ignore.split('\n').includes(line), `missing build-context boundary: ${line}`);
 });
 
 test('the runtime artifact contains paragraph text only for the released record (tu_vi); no other runtime file carries any', () => {
