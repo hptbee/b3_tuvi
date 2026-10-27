@@ -1,6 +1,6 @@
 # Temporal calculation context V1 — technical boundary
 
-Version: `b3.temporal-context/1`. Engineering scope: Sprint M / H-P7-1 only. This
+Version: `b3.temporal-context/1`. Calculation contract established in Sprint M / H-P7-1; Sprint P authorizes the private inspection consumer described below. This
 additive private contract leaves the [domain contract](INTERPRETATION_DOMAIN_CONTRACT.md)
 unchanged. P7-A1 clause identity and P7-A2 temporal predicate adoption remain proposed;
 only the narrow P7-A3 calculation-context boundary is implemented here. Merge adopts
@@ -76,7 +76,7 @@ The frozen output contains:
 JSON and compares the complete object with a fresh authoritative derivation. Unknown,
 missing, modified, stale-chart/request, source/profile or release fields fail validation.
 No caller-authored flag can certify a context. Input accessors/proxies are rejected
-without invocation. The representation is headless; it has no HTTP or frontend consumer.
+without invocation. The calculation builder remains headless. The separately authorized Sprint P consumer wraps it through the existing authenticated local preview worker; no public consumer exists.
 
 Major/minor periods require nominal age or the existing explicit dated lunar-year age
 derivation. Missing age yields context availability `NOT_EVALUABLE`, evidence
@@ -97,8 +97,28 @@ Every result, including successful calculations, has `interpretation: null`,
 No applicability field, interpretation text, score, ranking or synthesis verdict exists.
 The context and its natal capability are not V3 executable IU/chart handles. Research
 T01/T05 proposals remain unexecutable. Existing natal placements, five natal relations,
-P2/P3/P4/P5, local endpoints/UI and P6 publication gateway are untouched.
+P2/P3/P4/P5, previous local protocols and the P6 publication gateway keep their behavior. Sprint P adds only the authorized private inspection consumer.
 
 D-7 remains OPEN. Classical implied evidence is not human image verification; software
 pins are not classical authority. Source authentication, rights, D-1/D-3 where invoked,
 future clause contract/review and publication authorization remain separate requirements.
+
+## Sprint P — authenticated private inspection consumer
+
+[Private temporal inspector handoff](../engineering/INTERPRETATION_P_PRIVATE_TEMPORAL_INSPECTOR.md)
+documents the authorized `v3-temporal-preview/1` envelope through the existing loopback
+worker, token/proxy and chart-selection owner. The underlying context schema, digest
+recipe, source bindings and calculations remain unchanged. A read-only source-metadata
+accessor supplies presentation contract fingerprints, never executable units or approvals.
+
+The UI explicitly selects one of the four supported calculation profiles. Its period
+nonce and complete request are bound to the committed chart revision; edits and late
+responses cannot display a prior selection. Nominal-age or dated inputs remain explicit.
+The civil-date range starts1960; an early supported civil1960 date may legitimately
+carry lunar-year1959 in the output. No calendar or placement formula is implemented
+on the client. Metadata/status checks do not select a school or grant publication.
+
+This private calculation-inspection authorization supersedes Sprint M's no-consumer
+implementation scope. It does not adopt P7-A1/A2, D-7, T01/T05 meanings, new annual
+calculations, a public endpoint or any temporal publication decision. Interpretation
+stays null, publicReleaseWITHHELD and methodNONE.
