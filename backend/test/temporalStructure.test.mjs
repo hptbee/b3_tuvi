@@ -211,7 +211,7 @@ test('output is a closed, frozen, structural DTO: ids, branches and enums only',
     assert.deepEqual([leap.view.lunarYear, leap.branch], [2023, 'Mão']);
 });
 
-test('non-interference: default overlay is unchanged, only the internal time context imports the module', () => {
+test('non-interference: default overlay is unchanged, only internal headless time contexts import the module', () => {
     const chart = NATAL.A.chart;
     const overlay = timeOverlay(chart, { viewYearBranch: 'Thìn' });
     assert.deepEqual(overlay.capabilities.luu_nien, { id: 'luu_nien', status: 'blocked', reason: 'no_approved_formula', interpretation: null });
@@ -226,5 +226,5 @@ test('non-interference: default overlay is unchanged, only the internal time con
     const src = fileURLToPath(new URL('../src/', import.meta.url));
     const walk = dir => readdirSync(dir).flatMap(f => { const p = join(dir, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
     const importers = walk(src).filter(p => /\.(m?js)$/.test(p) && !p.endsWith('temporalStructure.js') && /(?:from|import\(?)\s*['"][^'"]*temporalStructure\.js['"]/.test(readFileSync(p, 'utf8')));
-    assert.deepEqual(importers.map(p => p.replace(/\\/g, '/').split('/src/')[1]), ['time/timeContext.js']);
+    assert.deepEqual(importers.map(p => p.replace(/\\/g, '/').split('/src/')[1]), ['knowledge/semantics/interpretationV3/temporalContext.js', 'time/timeContext.js']);
 });

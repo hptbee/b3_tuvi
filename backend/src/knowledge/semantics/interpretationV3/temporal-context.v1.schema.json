@@ -1,0 +1,34 @@
+{
+  "$id": "b3.temporal-context-request/1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "periodKind", "calculationProfileId", "sourceProfileId", "view", "conventions"],
+  "properties": {
+    "schemaVersion": {"const": "b3.temporal-context-request/1"},
+    "periodKind": {"enum": ["dai_han", "tieu_han", "luu_thai_tue", "luu_nien", "annual_star"]},
+    "calculationProfileId": {"type": "string", "minLength": 1, "maxLength": 128},
+    "sourceProfileId": {"type": "string", "minLength": 1, "maxLength": 128},
+    "view": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "nominalAge": {"type": "integer", "minimum": 1, "maximum": 125},
+        "year": {"type": "integer", "minimum": 1960, "maximum": 2199},
+        "yearBranch": {"type": "string", "minLength": 1, "maxLength": 16},
+        "yearStem": {"type": "string", "minLength": 1, "maxLength": 16},
+        "timezone": {"type": "string", "minLength": 1, "maxLength": 64},
+        "date": {
+          "type": "object", "additionalProperties": false, "required": ["day", "month", "year"],
+          "properties": {"day": {"type": "integer", "minimum": 1, "maximum": 31}, "month": {"type": "integer", "minimum": 1, "maximum": 12}, "year": {"type": "integer", "minimum": 1960, "maximum": 2199}}
+        }
+      }
+    },
+    "conventions": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "ageConvention": {"type": "string", "minLength": 1, "maxLength": 128},
+        "yearBoundary": {"type": "string", "minLength": 1, "maxLength": 128},
+        "leapMonth": {"type": "string", "minLength": 1, "maxLength": 128}
+      }
+    }
+  }
+}

@@ -328,3 +328,7 @@ twelve P4 dossiers and P3 outputs against the existing builder (engineering
 regression), checks #227's nine source-derived contexts/45 natal outcomes, private
 wire budgets/lossless projection and source/provenance/stale-chart mutations.
 It establishes neither new classical meanings nor permission to publish.
+
+## Sprint M temporal context
+
+`backend/test/temporalContext.test.mjs` consumes the frozen [P7 source-derived fixtures](../knowledge/research/v3-p7-temporal-domain/fixtures.authored.json): 19 classical/modern comparisons, 12 minor cells and four dated views. These are source-comparative expectations with shared inherited source/calendar ancestry, not expert goldens or event validation. All five Cục values and four sex/polarity directions are covered. Classical implied ages retain the inherited AI-image limitation. The real leap date is a gate-only control, not a full independently certified natal chart. Identity, malformed/proxy/accessor, source/profile, stale-request and release mutations are synthetic engineering controls. No T01/T05 research predicate is asserted as executable or applicable.
