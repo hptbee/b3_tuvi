@@ -1,0 +1,355 @@
+{
+  "evidenceClass": "ENGINE_CAST",
+  "baseline": "bc958263555950a328433e7674640bcaa42f3628",
+  "enginePins": [
+    {
+      "path": "backend/src/engine/chartInput.js",
+      "sha256": "f8dd5bb4dfe0c556794fce189abbea9cf134e934beb5f4e6c17a5980ae25bf54"
+    },
+    {
+      "path": "backend/src/engine/chartQuery.js",
+      "sha256": "5471e8ccf436aa6b2c2c4194934766d104edbcfb42b05e224df974df66db7b47"
+    },
+    {
+      "path": "backend/src/engine/combinationMatch.js",
+      "sha256": "d524b699254af55ed72bc68c8b7f827bc4d4f8d8ea8a27252fc86f285208b758"
+    },
+    {
+      "path": "backend/src/engine/combinationPublic.js",
+      "sha256": "c1231346511b80aee9b69f254c5875cbb02e45bed026b024f9656040a8339707"
+    },
+    {
+      "path": "backend/src/engine/conditionEval.js",
+      "sha256": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4"
+    },
+    {
+      "path": "backend/src/engine/constants.js",
+      "sha256": "849e69d15a2709e7350f09b673fe558774db9eb3d02116a1b5c23a0d38da18ef"
+    },
+    {
+      "path": "backend/src/engine/contradiction.js",
+      "sha256": "2251e5b3366dc8cfa1c7d9ba3e82b0327ccd68f02adc4bec67ad0e9fca086e76"
+    },
+    {
+      "path": "backend/src/engine/evaluationLayers.js",
+      "sha256": "891c0257d8d97c31cf3e9c4d99a2d718352486f930d423f267551c926f3bae28"
+    },
+    {
+      "path": "backend/src/engine/evidenceV3.js",
+      "sha256": "cf487b664105b3049995676f45ea66dbcda1394d7eff69b6d57ef422dfc47941"
+    },
+    {
+      "path": "backend/src/engine/formulaRelations.js",
+      "sha256": "14ff047e606b6af37c782d725524e97d568b0017b613fcf882699ff9389573f2"
+    },
+    {
+      "path": "backend/src/engine/hourBranch.js",
+      "sha256": "c9e4c30c2939c64bdab3a98d378200f2be8ecbf801bb33446a74fc262827d625"
+    },
+    {
+      "path": "backend/src/engine/lunar.js",
+      "sha256": "16324a19bc725173d0a498e2fd55d37b138986ff0f82c5ecf7eeba8ceb0d02ae"
+    },
+    {
+      "path": "backend/src/engine/normalizeChart.js",
+      "sha256": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b"
+    },
+    {
+      "path": "backend/src/engine/palaceCatalog.js",
+      "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9"
+    },
+    {
+      "path": "backend/src/engine/palaceRelation.js",
+      "sha256": "91ed9232b41866b74abbddb470e7bbfed48e9e5c509f5e3a7daaf229a5fe88d5"
+    },
+    {
+      "path": "backend/src/engine/ruleEngine.js",
+      "sha256": "231aa3318d7a99061fc9b465af110a38ef4286c892cbfc29fbc9f6b8dc032dba"
+    },
+    {
+      "path": "backend/src/engine/schoolProfile.js",
+      "sha256": "a828a2a63abd5ffb9b17fb84b07e5a339510205a4be41eab44fa763f76be6890"
+    },
+    {
+      "path": "backend/src/engine/starCatalog.js",
+      "sha256": "5fc308599204b76e6a801a8ecbef1967b297f14514fde8d67c03be4f17188317"
+    },
+    {
+      "path": "backend/src/engine/starNames.js",
+      "sha256": "e2e57372c9df9e4c5bce9c6082260421901bb8d9cbb09341d08e1a37b9586417"
+    },
+    {
+      "path": "backend/src/engine/tuviRules.mjs",
+      "sha256": "d9f2fbcd3a3877eccfe10ce83485d9c50d1ab63b1bfdab93da4a6f6876c8b343"
+    },
+    {
+      "path": "backend/src/calendar/b3Calendar.js",
+      "sha256": "6840c7c9a3031af860d05362d6e8131c0940dd7ce0b1aff14ea41eec344b43ee"
+    },
+    {
+      "path": "backend/src/calendar/b3Range.js",
+      "sha256": "6ccf139614d0e5b26fe4ac5a09bcdbfe28acb1b07d430fa330b2a5c0ab2be01f"
+    },
+    {
+      "path": "backend/src/calendar/calendarProfiles.js",
+      "sha256": "14a715702413eb78a09ff601107b354a2f0c27ad8178584238bbf85e0c30297d"
+    },
+    {
+      "path": "backend/src/calendar/legacyConverterEvidence.js",
+      "sha256": "e024e46a69151850ce14da6571293dc32d90b197cca290e2444262097f8a9541"
+    },
+    {
+      "path": "backend/src/calendar/profiles/astro-hmer-v1.json",
+      "sha256": "b57412075d966ac41085b42803c707bedc8a6b91bbde313d9d94cfaed864a6c7"
+    },
+    {
+      "path": "backend/src/calendar/profiles/astro-utc7-v1.json",
+      "sha256": "fce7dd4a0642ba9392a8bfa9fccea8d893a5572b550bb05a8898f1cd1f724f1b"
+    },
+    {
+      "path": "backend/src/calendar/profiles/astro-utc8-v1.json",
+      "sha256": "1f8db5d91bc4e7d6fe8e8c8f64664e1bd68b37b4192f8b8f237abe3833b2503b"
+    },
+    {
+      "path": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
+      "sha256": "ea72c43fcc971adb481af207012ab966d725d342f406b2ffc3873add84961a16"
+    },
+    {
+      "path": "backend/src/calendar/profiles/vn-historical-experimental-v1.json",
+      "sha256": "3349819ab3948395e96f4eaccab189db2e99b69d643731139bda6ed9d923a8f7"
+    },
+    {
+      "path": "backend/src/calendar/profiles/vn-reference-v1.json",
+      "sha256": "01919d66a8428a532e6a5281ec31dad4e4ee81ba6d8a0c9159fff7a6a10a16d6"
+    },
+    {
+      "path": "backend/src/data/brightness-profiles/rt-engine-convention.v1.json",
+      "sha256": "b6d90e0574d777b243541abd3e83a60d5b8811540a494b65b1fbb69d3d40b63d"
+    },
+    {
+      "path": "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json",
+      "sha256": "854d53a49313f471b3ef9f632b542fe24ec984d139f7474bec5eda094a3b1ef7"
+    },
+    {
+      "path": "backend/src/data/brightness-profiles/wqc-qing-ws2.v1.json",
+      "sha256": "560e7e3dde1fa80c05792e220b347985a4e24e5bc1828d35eec456185b772bdb"
+    },
+    {
+      "path": "backend/src/data/bsArray.json",
+      "sha256": "e6b34abbb232f315400d1cd3bfb8873b25c3dc6e4b2725279d0e202915ebcfd6"
+    },
+    {
+      "path": "backend/src/data/combinations.json",
+      "sha256": "b4851dbd49ad7f51512277fa0580e2d3ccd58c32c92604a79d3489278477a96f"
+    },
+    {
+      "path": "backend/src/data/formulaV1.mjs",
+      "sha256": "c90d37f3a002d1d318f3ab4e9d5324dd35211f7f04b2b69be912dfc373ddcdce"
+    },
+    {
+      "path": "backend/src/data/khoiMap.json",
+      "sha256": "4f8aca679c2fb977a64dad35e64a348815a7f68918482a6ec0e14c0a6ead96e7"
+    },
+    {
+      "path": "backend/src/data/locMap.json",
+      "sha256": "51428adc15f8664a955bda2fd78510e03037d5e565aeab3185bca38ed8f4b16f"
+    },
+    {
+      "path": "backend/src/data/meanings/legacy-palaces.v1.json",
+      "sha256": "3044458073b06405fd7a08c8286c59a6a57ddce9ae35a9724338bc865379c981"
+    },
+    {
+      "path": "backend/src/data/meanings/legacy-stars.v1.json",
+      "sha256": "2cdcd9f61d4bcfa9b3ac53bd817fa37f7e5a50796f181409a38c3f2798a651be"
+    },
+    {
+      "path": "backend/src/data/NAP_AM_MAP.json",
+      "sha256": "7b51e01db0da1d03e1c3050de3c3c82054669ddfc5d6b98eeec1ad71cae3f44a"
+    },
+    {
+      "path": "backend/src/data/phuRing.json",
+      "sha256": "1fe813a8af7b3173b10a912ad2a6ea4faf216c359cdfc01ab1d235d198cbc1ec"
+    },
+    {
+      "path": "backend/src/data/placementReference.json",
+      "sha256": "b2f60cd2fd25fc42114e12650cdbffb8a428c21f1dc6b4f18685244e0f0c0576"
+    },
+    {
+      "path": "backend/src/data/rulesV2.json",
+      "sha256": "d0fba077e3c00e1f7e114184a3de022985b0e460c31deab1ae351690905a4858"
+    },
+    {
+      "path": "backend/src/data/starStatus.json",
+      "sha256": "2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f"
+    },
+    {
+      "path": "backend/src/data/tsArray.json",
+      "sha256": "5c9e18c4d0a775bad68ada00bb89cedc563b7388f34306e91494660aee840d26"
+    },
+    {
+      "path": "backend/src/data/tuHoaMap.json",
+      "sha256": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494"
+    },
+    {
+      "path": "backend/src/data/tuviRing.json",
+      "sha256": "19e4f6f5c27de6d92aad3cc5323b8f3b13b7ec2ffa69de5e884fa567e9eb8fcb"
+    },
+    {
+      "path": "backend/src/data/vietMap.json",
+      "sha256": "f8a2727d255a3a5bb7a481bf698001819cd5660553adeba6ee351e3e4d4f0b26"
+    }
+  ],
+  "expectationFileSha256": "728421647fce08c74503e069e4437c71ce339d380d3c60379fa3d4806d527fe5",
+  "fixtures": [
+    {
+      "fixtureId": "KV-OPPOSITE",
+      "solar": "1994-02-11",
+      "civilHour": 2,
+      "sex": "male",
+      "lunar": {
+        "year": 1994,
+        "month": 1,
+        "day": 2,
+        "leap": false
+      },
+      "stem": 0,
+      "branch": 9,
+      "profile": "vn-tam-hop-default"
+    },
+    {
+      "fixtureId": "K-YI",
+      "solar": "1995-03-10",
+      "civilHour": 4,
+      "sex": "male",
+      "lunar": {
+        "year": 1995,
+        "month": 2,
+        "day": 10,
+        "leap": false
+      },
+      "stem": 1,
+      "branch": 10,
+      "profile": "vn-tam-hop-default"
+    },
+    {
+      "fixtureId": "K-BING",
+      "solar": "1996-04-10",
+      "civilHour": 6,
+      "sex": "female",
+      "lunar": {
+        "year": 1996,
+        "month": 2,
+        "day": 23,
+        "leap": false
+      },
+      "stem": 2,
+      "branch": 7,
+      "profile": "vn-tam-hop-default"
+    },
+    {
+      "fixtureId": "K-DING",
+      "solar": "1997-05-10",
+      "civilHour": 8,
+      "sex": "male",
+      "lunar": {
+        "year": 1997,
+        "month": 4,
+        "day": 4,
+        "leap": false
+      },
+      "stem": 3,
+      "branch": 8,
+      "profile": "vn-tam-hop-default"
+    },
+    {
+      "fixtureId": "K-WU",
+      "solar": "1998-06-10",
+      "civilHour": 10,
+      "sex": "male",
+      "lunar": {
+        "year": 1998,
+        "month": 5,
+        "day": 16,
+        "leap": false
+      },
+      "stem": 4,
+      "branch": 5,
+      "profile": "vn-tam-hop-default"
+    },
+    {
+      "fixtureId": "K-JI",
+      "solar": "1999-07-10",
+      "civilHour": 14,
+      "sex": "male",
+      "lunar": {
+        "year": 1999,
+        "month": 5,
+        "day": 27,
+        "leap": false
+      },
+      "stem": 5,
+      "branch": 6,
+      "profile": "vn-tam-hop-default"
+    },
+    {
+      "fixtureId": "CANH-PROFILE",
+      "solar": "1990-02-01",
+      "civilHour": 2,
+      "sex": "male",
+      "lunar": {
+        "year": 1990,
+        "month": 1,
+        "day": 6,
+        "leap": false
+      },
+      "stem": 6,
+      "branch": 3,
+      "profile": "vn-tam-hop-default"
+    },
+    {
+      "fixtureId": "KV-GONG-CONTRAST",
+      "solar": "1991-02-18",
+      "civilHour": 16,
+      "sex": "male",
+      "lunar": {
+        "year": 1991,
+        "month": 1,
+        "day": 4,
+        "leap": false
+      },
+      "stem": 7,
+      "branch": 4,
+      "profile": "vn-tam-hop-default"
+    },
+    {
+      "fixtureId": "NHAM-THAN",
+      "solar": "1992-02-06",
+      "civilHour": 2,
+      "sex": "male",
+      "lunar": {
+        "year": 1992,
+        "month": 1,
+        "day": 3,
+        "leap": false
+      },
+      "stem": 8,
+      "branch": 11,
+      "profile": "vn-tam-hop-default"
+    },
+    {
+      "fixtureId": "REF001",
+      "solar": "1993-03-10",
+      "civilHour": 12,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 18,
+        "leap": false
+      },
+      "stem": 9,
+      "branch": 2,
+      "profile": "vn-tam-hop-default"
+    }
+  ]
+}

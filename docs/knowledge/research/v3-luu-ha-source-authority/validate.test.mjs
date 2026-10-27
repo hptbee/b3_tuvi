@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {audit} from './validate.mjs';import {read,expected,compare} from './derive.mjs';
+const clone=x=>structuredClone(x);
+test('ten independently expected stem controls: seven agreements, three discrepancies',()=>{const r=audit();assert.equal(r.filter(x=>x.status==='MATCH').length,7);});
+for(const k of ['confirmedUniversalImplementationDefect','authenticatedLegacySchool','defaultChanged','releaseAuthorized','ownerDecisionMade','issueClosureRecommended'])test('reject false promotion '+k,()=>{const c=read('contract.json');c[k]=true;assert.throws(()=>audit({contract:c}));});
+test('reject expected-value laundering from engine',()=>{const e=read('fixtures.json');e[3].expectation.branch=8;assert.throws(()=>audit({expected:e}));});
+test('reject shifted star/stem indexing',()=>{const c=read('contract.json');c.sourceTable=c.sourceTable.map(x=>x+1);assert.throws(()=>audit({contract:c}));});
+test('reject source table permutation',()=>{const s=read('sources.json');s.find(x=>x.id==='kabala').table[3]=8;assert.throws(()=>audit({sources:s}));});
+test('reject fabricated classical support',()=>{const s=read('sources.json');s.find(x=>x.id==='WS1').table=read('contract.json').sourceTable;assert.throws(()=>audit({sources:s}));});
+test('reject wrong source span hash',()=>{const s=read('sources.json');s[0].lfSha256='0'.repeat(64);assert.throws(()=>audit({sources:s}));});
+test('reject fixture/observation cardinality loss',()=>{const o=read('evidence/engine-observed.json');o.fixtures.pop();assert.throws(()=>audit({observed:o}));});
+test('reject snapshot masquerading as independent expectation',()=>{const o=read('evidence/engine-observed.json');o.evidenceClass='SOURCE_DERIVED_EXPECTATION';assert.throws(()=>audit({observed:o}));});
+test('reject changed engine branch even if it happens to match T1',()=>{const o=read('evidence/engine-observed.json');o.fixtures[3].branch=4;assert.throws(()=>audit({observed:o}));});
+for(const key of ['fixtureId','solar','civilHour','sex','stem','lunar','profile','branch'])test('input mismatch cannot pass: '+key,()=>{const f=read('fixtures.json')[0],o=clone(read('evidence/engine-observed.json').fixtures[0]);o[key]=key==='branch'?12:key==='lunar'?{...o.lunar,year:1900}:typeof o[key]==='number'?o[key]+1:'WRONG';assert.equal(compare(f,o).status,'INPUT_NOT_EVALUABLE');});
+test('missing observed operand is not a placement disagreement',()=>assert.equal(compare(read('fixtures.json')[0],null).status,'INPUT_NOT_EVALUABLE'));
+for(const x of [null,undefined,-1,10,3.5,'3',NaN])test('unknown/invalid stem '+String(x),()=>assert.equal(expected(x).status,'INPUT_NOT_EVALUABLE'));
