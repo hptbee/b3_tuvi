@@ -1,0 +1,24 @@
+{
+  "schema":"b3.sprint-q.f01-gates/1",
+  "baseline":"152576b00b804730fa014783183081bd768598a6",
+  "overallStatus":"PARTIAL_NOT_COMPLETE",
+  "coverage":{"verifiedUniqueInstances":96,"totalUniqueInstances":97,"pending":["thien_quy"],"scope":"Reference Chart001 named-source-profile coordinates, not universal chart correctness"},
+  "statusVocabulary":["VERIFIED","SOURCE_PROFILE_MATCH","SOURCE_VARIANT","SOURCE_AMBIGUOUS","NOT_VERIFIED","INPUT_NOT_EVALUABLE","OWNER_DECISION_REQUIRED"],
+  "gates":[
+    {"id":"unique_star_instances","status":"NOT_VERIFIED","evidence":"96/97 reused from PR235; thien_quy stays unverified unless actual source evidence resolves its rule","limits":"No recounting repeated fixtures, profiles, co-located stars or already inventoried major-star cells"},
+    {"id":"named_source_profile_support","status":"SOURCE_PROFILE_MATCH","evidence":"96 definite Ref001 coordinates have named profile evidence; explicit source discrepancies retained","limits":"A matching reference placement is not an all-input or cross-school guarantee"},
+    {"id":"source_text_authenticity","status":"NOT_VERIFIED","evidence":"Working T1 retype and DV split retype bytes/locators; classical modern transcription witnesses kept distinct","limits":"Hashes and visual checks authenticate inspected artifacts, not historical printing, attribution or textual authority"},
+    {"id":"independent_natal_fixtures","status":"NOT_VERIFIED","evidence":"Prior regular/source projections and bounded scalar witnesses reused; successor source-only controls are not full natal goldens","limits":"No independently justified full leap natal golden or 23h natal golden"},
+    {"id":"leap_month_natal","status":"OWNER_DECISION_REQUIRED","evidence":"2023-04-04/05/06 calendar controls reused: leap2 days14/15/16; >=15 versus >15/lateTy exception remain distinct","limits":"Calendar conversion VERIFIED in named UTC+7 controls; effective natal month authority and complete placements NOT_VERIFIED"},
+    {"id":"late_ty_natal","status":"SOURCE_AMBIGUOUS","evidence":"2023-01-21/22 real-input boundary reused; T1 Ty23-01 span does not define every date/year/operand rollover","limits":"Civil clock, lunar date/year, hour API and natal source profile cannot be silently unified"},
+    {"id":"full_nap_am_names","status":"SOURCE_AMBIGUOUS","evidence":"T1 section22 pp241-242 recovered for 30 paired names; 57/60 source identities unambiguous:47 exact case-folded name matches,10 unresolved naming-variant cells;3 source-identity ambiguities22/55/56","limits":"Five differing name pairs remain visible: Lò/Lư, Binh/Bình, Kim Bạc/Kim Bạch, Phú/Phúc, Đại Dịch/Đại Trạch. No full60 verification or alias normalization; see NAP_AM_SOURCE_MATRIX.md"},
+    {"id":"supporting_hoa_grade_authority","status":"NOT_VERIFIED","evidence":"Eight display identities: van_xuong,van_khuc,loc_ton,thien_ma,hoa_loc,hoa_quyen,hoa_khoa,hoa_ky. Four T1 partial Dac lists define18/96 branch cells:7 source-profile matches,11 conflicts,78 unspecified; Ref001 XuongThinD and KhucTuatD are2/8 bounded matches","limits":"All eight complete display-grade tables remain UNSOURCED; other6 Ref001 grades unsupported. No inferred complement grades, global authority or D-1 predicate approval"},
+    {"id":"D1_dependency","status":"OWNER_DECISION_REQUIRED","evidence":"Existing D-1 grade-profile approval remains open; exact P2 Khuc M operand and P3/P7 grade consumers enumerated in q6-consumers.json","limits":"Local source Dac witness does not authorize global grade table or predicate"},
+    {"id":"D3_dependency","status":"OWNER_DECISION_REQUIRED","evidence":"Existing D-3 Tu Hoa source/carrier/profile decision remains open","limits":"Display-grade naming and corrected placement evidence do not select transformation school/carrier"},
+    {"id":"formula_profile_discrepancies","status":"SOURCE_VARIANT","evidence":"Explicit Thien Tru profiles retained; Luu Ha legacy authority unresolved; Thien Quy T1 semantics ambiguous","limits":"SOURCE_VARIANT applies to evidenced variants only; unexplained legacy table is not promoted to authenticated school"},
+    {"id":"historical_rights_authentication","status":"NOT_VERIFIED","evidence":"Working edition rights and original printing authentication unresolved","limits":"Research packet and AI review do not clear public redistribution or historical attribution"},
+    {"id":"incompatible_calendar_or_revision","status":"INPUT_NOT_EVALUABLE","evidence":"UTC+7/Chinese offset, uncertain2175 candidate set, incompatible source/calendar/chart revisions fail closed","limits":"A refused comparison is neither a source disagreement nor a verified placement"}
+  ],
+  "noCombinedPercentage":true,
+  "completionRule":"97/97 coordinates would still leave independent fixture, boundary, naming, grades, decisions and historical rights/authentication gates separate"
+}
