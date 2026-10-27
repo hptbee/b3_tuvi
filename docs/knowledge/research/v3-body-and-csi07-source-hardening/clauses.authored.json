@@ -1,0 +1,1308 @@
+[
+  {
+    "scope": "BODY_RELATION_RESEARCH_PROPOSAL",
+    "version": 1,
+    "sourceText": "SOURCE_COMPLETE",
+    "publication": "WITHHELD",
+    "sourceFidelity": "NOT_REVIEWED",
+    "method": "NONE",
+    "execution": "EXECUTION_NOT_AUTHORIZED",
+    "id": "J-BODY-01",
+    "function": "phu_the",
+    "lineage": [
+      "H-BODY-01"
+    ],
+    "binding": {
+      "profile": "T1_TANBIEN",
+      "primary": "J-T1-BODY",
+      "sourceRefs": [
+        "J-T1-TERMS",
+        "J-T1-TOMBS",
+        "J-T1-MOON",
+        "J-T1-BODY",
+        "J-T1-DEF",
+        "J-T1-SPOUSE-NAME"
+      ],
+      "family": "T1_TANBIEN",
+      "witnessIndependence": "SAME_FAMILY",
+      "sourceRoles": {
+        "J-T1-TERMS": "condition",
+        "J-T1-TOMBS": "condition",
+        "J-T1-MOON": "condition",
+        "J-T1-BODY": "primary",
+        "J-T1-DEF": "condition",
+        "J-T1-SPOUSE-NAME": "condition"
+      }
+    },
+    "statement": {
+      "original": "- Thân cư Thê Thiếp (hay Phu Quân)\n + Nguyệt tọa thủ: sợ vợ, thường phải nhờ vả nhà vợ.",
+      "vietnameseGloss": "Nguồn nêu Thân cư cung hôn phối, Nguyệt tọa thủ: sợ vợ, thường nhờ vả nhà vợ. Giữ nguyên vai vợ; không suy thành sợ/chịu nhờ chồng hay dự đoán quan hệ thực tế.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "valence": "SOURCE_DESCRIPTIVE_UNREGISTERED"
+    },
+    "condition": {
+      "op": "and",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "items": [
+        {
+          "op": "body_function",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "functionPalaceId": "phu_the",
+          "selector": "BODY_PALACE_FROM_CHART"
+        },
+        {
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-TERMS"
+          ],
+          "target": "BODY_PALACE_FROM_CHART",
+          "starId": "thai_am",
+          "identityEvidence": [
+            "J-T1-MOON"
+          ],
+          "identityOrigin": "CONTEXTUAL_RESEARCH_INFERENCE"
+        },
+        {
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "operand": "WIFE_SPECIFIC_ROLE_SCOPE"
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "none_stated",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ]
+    },
+    "blockers": [
+      "WIFE_SPECIFIC_ROLE_SCOPE",
+      "DESCRIPTIVE_VALENCE_REGISTRATION",
+      "AM_BODY_NOT_ADOPTED"
+    ],
+    "ownerDependencies": [
+      "AM-BODY",
+      "D-8"
+    ],
+    "readiness": {
+      "source": "SOURCE_AMBIGUOUS",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "CALCULATION_READY_FOR_BASE_ONLY",
+      "witness": "INDEPENDENT_WITNESS_READY_FOR_BASE_ONLY",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "alternatives": [
+      "p6 expressly calls Phu Quân the female-chart palace name; a both-sex heading is established.",
+      "Male/wife-literal application is plausible but not a source-explicit 男/đàn ông gate.",
+      "Do not apply wife-specific wording to women by substituting husband."
+    ],
+    "engineering": "RESEARCH_ONLY_NOT_RUNTIME_AST",
+    "identityRecommendation": {
+      "alias": "Nguyệt",
+      "starId": "thai_am",
+      "origin": "CONTEXTUAL_RESEARCH_INFERENCE",
+      "sourceRef": "J-T1-MOON",
+      "notExplicitAliasEquation": true
+    }
+  },
+  {
+    "scope": "BODY_RELATION_RESEARCH_PROPOSAL",
+    "version": 1,
+    "sourceText": "SOURCE_COMPLETE",
+    "publication": "WITHHELD",
+    "sourceFidelity": "NOT_REVIEWED",
+    "method": "NONE",
+    "execution": "EXECUTION_NOT_AUTHORIZED",
+    "id": "J-BODY-02",
+    "function": "menh",
+    "lineage": [
+      "H-BODY-02"
+    ],
+    "binding": {
+      "profile": "T1_TANBIEN",
+      "primary": "J-T1-BODY",
+      "sourceRefs": [
+        "J-T1-TERMS",
+        "J-T1-TOMBS",
+        "J-T1-MOON",
+        "J-T1-BODY",
+        "J-T1-DEF",
+        "J-T1-SPOUSE-NAME"
+      ],
+      "family": "T1_TANBIEN",
+      "witnessIndependence": "SAME_FAMILY",
+      "sourceRoles": {
+        "J-T1-TERMS": "condition",
+        "J-T1-TOMBS": "condition",
+        "J-T1-MOON": "condition",
+        "J-T1-BODY": "primary",
+        "J-T1-DEF": "condition",
+        "J-T1-SPOUSE-NAME": "condition"
+      }
+    },
+    "statement": {
+      "original": "- Cung Mệnh và cung Thân đồng nhất gọi là Mệnh Thân đồng cung.\n + Tại Tứ Mộ, vô Chính diệu: cùng khổ và giảm thọ. Đây rất cần phải\nVân Đằng Thái Thứ Lang Tử Vi đẩu số tân biên\n-54-\ncó Tuần, Triệt án ngữ, hay\nnhiều sao sáng sủa tốt đẹp hội hợp cứu giải. Như vậy cũng đỡ lo ngại, suốt đời\ncũng được no cơm ấm áo.",
+      "vietnameseGloss": "Nguồn nói Mệnh Thân đồng cung ở Tứ Mộ, vô Chính diệu: cùng khổ và giảm thọ; cần Tuần, Triệt án ngữ hay nhiều sao sáng sủa tốt đẹp hội hợp cứu giải, khi đó đỡ lo ngại, no cơm ấm áo. Đây là lời truyền thống, không phải dự đoán tuổi thọ chắc chắn.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "valence": "SOURCE_BRANCHES_RETAINED"
+    },
+    "condition": {
+      "op": "and",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "items": [
+        {
+          "op": "body_function",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "functionPalaceId": "menh",
+          "selector": "BODY_PALACE_FROM_CHART"
+        },
+        {
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-TOMBS"
+          ],
+          "target": "BODY_PALACE_FROM_CHART",
+          "branchIndex0": [
+            1,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "op": "vo_chinh_dieu",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "target": "BODY_PALACE_FROM_CHART",
+          "occupancyOnly": true
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "or",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "items": [
+        {
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "operand": "TUAN_TRIET_COMMA_AND_OR",
+          "markerNames": [
+            "tuan",
+            "triet"
+          ],
+          "target": "BODY_PALACE_FROM_CHART"
+        },
+        {
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "items": [
+            {
+              "op": "unresolved",
+              "origin": "RESEARCH_UNRESOLVED",
+              "evidence": [
+                "J-T1-BODY"
+              ],
+              "operand": "MANY_QUORUM"
+            },
+            {
+              "op": "unresolved",
+              "origin": "RESEARCH_UNRESOLVED",
+              "evidence": [
+                "J-T1-BODY"
+              ],
+              "operand": "GOOD_CHARACTERISTIC_ROSTER_OR_SOURCE_GRADE",
+              "definitionRef": "J-T1-TERMS",
+              "definition": "GOOD_CHARACTERISTIC OR MIẾU/VƯỢNG/ĐẮC"
+            },
+            {
+              "op": "unresolved",
+              "origin": "RESEARCH_UNRESOLVED",
+              "evidence": [
+                "J-T1-BODY"
+              ],
+              "operand": "HOI_HOP_ZONE",
+              "definitionRef": "J-T1-TERMS",
+              "definition": "SAME_PALACE OR CHIEU"
+            }
+          ]
+        }
+      ],
+      "effect": "MITIGATION_ATTACHMENT_UNRESOLVED_NOT_CANONICAL_EXCLUDED"
+    },
+    "blockers": [
+      "TUAN_TRIET_COMMA_AND_OR",
+      "MANY_QUORUM",
+      "GOOD_CHARACTERISTIC_ROSTER_OR_SOURCE_GRADE",
+      "HOI_HOP_ZONE",
+      "MITIGATION_NOT_AUTOMATIC_EXCLUSION"
+    ],
+    "ownerDependencies": [
+      "AM-BODY",
+      "D-1",
+      "D-8"
+    ],
+    "readiness": {
+      "source": "SOURCE_AMBIGUOUS",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "CALCULATION_READY_FOR_BASE_ONLY",
+      "witness": "INDEPENDENT_WITNESS_READY_FOR_BASE_ONLY",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "alternatives": [
+      "Outer hay separates marker cluster OR good-star rescue; it does not settle the comma within Tuần, Triệt.",
+      "Rescue mitigates the adverse wording and adds sufficiency of food/clothing; it does not assert full wealth or remove every longevity phrase.",
+      "Canonical EXCLUDED representation requires a reviewed successor split and qualification relation, not silent destructive exclusion."
+    ],
+    "engineering": "RESEARCH_ONLY_NOT_RUNTIME_AST"
+  },
+  {
+    "scope": "BODY_RELATION_RESEARCH_PROPOSAL",
+    "version": 1,
+    "sourceText": "SOURCE_COMPLETE",
+    "publication": "WITHHELD",
+    "sourceFidelity": "NOT_REVIEWED",
+    "method": "NONE",
+    "execution": "EXECUTION_NOT_AUTHORIZED",
+    "id": "J-DI",
+    "function": "thien_di",
+    "lineage": [
+      "P5:NO_UNIT_THAN_MENH_THAN"
+    ],
+    "binding": {
+      "profile": "T1_TANBIEN",
+      "primary": "J-T1-BODY",
+      "sourceRefs": [
+        "J-T1-TERMS",
+        "J-T1-TOMBS",
+        "J-T1-MOON",
+        "J-T1-BODY",
+        "J-T1-DEF",
+        "J-T1-SPOUSE-NAME"
+      ],
+      "family": "T1_TANBIEN",
+      "witnessIndependence": "SAME_FAMILY",
+      "sourceRoles": {
+        "J-T1-TERMS": "condition",
+        "J-T1-TOMBS": "condition",
+        "J-T1-MOON": "condition",
+        "J-T1-BODY": "primary",
+        "J-T1-DEF": "condition",
+        "J-T1-SPOUSE-NAME": "condition"
+      }
+    },
+    "statement": {
+      "original": "- Thân cư Thiên Di\n + Nhiều sao sáng sủa tốt đẹp hội hợp: lập nghiệp ở phương xa, rất\nthịnh vượng. + Tuần, Triệt án ngữ: hay có nhiều Sát tinh hội hợp: chết ở xa nhà",
+      "vietnameseGloss": "Thân cư Di: nhiều sao sáng sủa tốt đẹp hội hợp thì lập nghiệp xa, thịnh vượng; nhánh Tuần, Triệt hoặc nhiều Sát tinh có lời chết xa nhà. Giữ hai nhánh, không dự đoán cái chết cá nhân.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "valence": "SOURCE_BRANCHES_RETAINED"
+    },
+    "condition": {
+      "op": "and",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "items": [
+        {
+          "op": "body_function",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "functionPalaceId": "thien_di",
+          "selector": "BODY_PALACE_FROM_CHART"
+        },
+        {
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "operand": "BRANCH_SPECIFIC_QUALITY_OR_MARKER_OR_MALEFIC_GATE"
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "unresolved",
+      "origin": "RESEARCH_UNRESOLVED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "operand": "BRANCH_INTERACTION_UNDEFINED"
+    },
+    "blockers": [
+      "MANY_QUORUM",
+      "HOI_HOP_ZONE",
+      "SAT_TINH_ROSTER",
+      "TUAN_TRIET_COMMA_AND_OR"
+    ],
+    "ownerDependencies": [
+      "AM-BODY",
+      "D-1",
+      "D-8"
+    ],
+    "readiness": {
+      "source": "SOURCE_AMBIGUOUS",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+      "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "alternatives": [],
+    "engineering": "RESEARCH_ONLY_NOT_RUNTIME_AST"
+  },
+  {
+    "scope": "BODY_RELATION_RESEARCH_PROPOSAL",
+    "version": 1,
+    "sourceText": "SOURCE_COMPLETE",
+    "publication": "WITHHELD",
+    "sourceFidelity": "NOT_REVIEWED",
+    "method": "NONE",
+    "execution": "EXECUTION_NOT_AUTHORIZED",
+    "id": "J-SPOUSE-MARKER",
+    "function": "phu_the",
+    "lineage": [
+      "P5:NO_UNIT_THAN_MENH_THAN"
+    ],
+    "binding": {
+      "profile": "T1_TANBIEN",
+      "primary": "J-T1-BODY",
+      "sourceRefs": [
+        "J-T1-TERMS",
+        "J-T1-TOMBS",
+        "J-T1-MOON",
+        "J-T1-BODY",
+        "J-T1-DEF",
+        "J-T1-SPOUSE-NAME"
+      ],
+      "family": "T1_TANBIEN",
+      "witnessIndependence": "SAME_FAMILY",
+      "sourceRoles": {
+        "J-T1-TERMS": "condition",
+        "J-T1-TOMBS": "condition",
+        "J-T1-MOON": "condition",
+        "J-T1-BODY": "primary",
+        "J-T1-DEF": "condition",
+        "J-T1-SPOUSE-NAME": "condition"
+      }
+    },
+    "statement": {
+      "original": "- Thân cư Thê Thiếp (hay Phu Quân)\n + Nguyệt tọa thủ: sợ vợ, thường phải nhờ vả nhà vợ.\n + Tuần, Triệt án ngữ: trắc trở về hôn phối, buôn thương vị tình.",
+      "vietnameseGloss": "Nhánh riêng Thân cư cung hôn phối gặp Tuần, Triệt: trắc trở hôn phối, buồn thương vì tình; chữ bản chép “buôn thương vị tình” được giữ, không âm thầm sửa.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "valence": "SOURCE_BRANCHES_RETAINED"
+    },
+    "condition": {
+      "op": "and",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "items": [
+        {
+          "op": "body_function",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "functionPalaceId": "phu_the",
+          "selector": "BODY_PALACE_FROM_CHART"
+        },
+        {
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "operand": "TUAN_TRIET_COMMA_AND_OR"
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "none_stated",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ]
+    },
+    "blockers": [
+      "TUAN_TRIET_COMMA_AND_OR",
+      "TEXT_BUON_THUONG_VI_TINH"
+    ],
+    "ownerDependencies": [
+      "AM-BODY",
+      "D-8"
+    ],
+    "readiness": {
+      "source": "SOURCE_AMBIGUOUS",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+      "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "alternatives": [],
+    "engineering": "RESEARCH_ONLY_NOT_RUNTIME_AST"
+  },
+  {
+    "scope": "BODY_RELATION_RESEARCH_PROPOSAL",
+    "version": 1,
+    "sourceText": "SOURCE_COMPLETE",
+    "publication": "WITHHELD",
+    "sourceFidelity": "NOT_REVIEWED",
+    "method": "NONE",
+    "execution": "EXECUTION_NOT_AUTHORIZED",
+    "id": "J-TAI-QUALITY",
+    "function": "tai_bach",
+    "lineage": [
+      "P5:NO_UNIT_THAN_MENH_THAN"
+    ],
+    "binding": {
+      "profile": "T1_TANBIEN",
+      "primary": "J-T1-BODY",
+      "sourceRefs": [
+        "J-T1-TERMS",
+        "J-T1-TOMBS",
+        "J-T1-MOON",
+        "J-T1-BODY",
+        "J-T1-DEF",
+        "J-T1-SPOUSE-NAME"
+      ],
+      "family": "T1_TANBIEN",
+      "witnessIndependence": "SAME_FAMILY",
+      "sourceRoles": {
+        "J-T1-TERMS": "condition",
+        "J-T1-TOMBS": "condition",
+        "J-T1-MOON": "condition",
+        "J-T1-BODY": "primary",
+        "J-T1-DEF": "condition",
+        "J-T1-SPOUSE-NAME": "condition"
+      }
+    },
+    "statement": {
+      "original": "- Thân cư Tài Bạch:\n + Tọa thủ: hay có Cơ, Nguyệt, Đồng, Lương sáng sủa tốt đẹp hội\nhợp: hay có Sát, Phá, Liêm, Tham sáng sủa tốt đẹp hội hợp: có danh giá trước, có\ntiền tài sau.\n-55-\nVân Đằng Thái Thứ Lang Tử Vi đẩu số tân biên\n + Song Hao, Quyền, Lộc, Kiếp, Hỏa hội hợp: buôn bán mà trở nên\ngiàu có. Đây, nếu có thêm Phục, Kinh hội hợp: không nên buôn bông vải và phải\nluôn luôn đề phòng hỏa hoại.\n + Lưu Kiếp hội hợp: nếu kiếm ăn bằng nghề đánh cá hay buôn bán\nqua lại sông nước, thật không thể tránh được thủy nạn.",
+      "vietnameseGloss": "Nhánh Tài Bạch nói danh giá trước, tiền tài sau với các nhóm sao sáng sủa; cụm mở “Tọa thủ: hay có” thiếu chủ ngữ rõ. Không biến mọi Thân cư Tài thành giàu.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "valence": "SOURCE_BRANCHES_RETAINED"
+    },
+    "condition": {
+      "op": "and",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "items": [
+        {
+          "op": "body_function",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "functionPalaceId": "tai_bach",
+          "selector": "BODY_PALACE_FROM_CHART"
+        },
+        {
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "operand": "TOA_THU_MISSING_SUBJECT_OR_NAMED_GROUP"
+        },
+        {
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "operand": "QUALITY_ROSTER_QUORUM_ZONE"
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "unresolved",
+      "origin": "RESEARCH_UNRESOLVED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "operand": "TAI_FOLLOWING_QUALIFICATIONS"
+    },
+    "blockers": [
+      "TOA_THU_MISSING_SUBJECT",
+      "NAMED_GROUP_QUORUM",
+      "HOI_HOP_ZONE",
+      "SOURCE_GRADE"
+    ],
+    "ownerDependencies": [
+      "AM-BODY",
+      "D-1",
+      "D-8"
+    ],
+    "readiness": {
+      "source": "SOURCE_AMBIGUOUS",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+      "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "alternatives": [],
+    "engineering": "RESEARCH_ONLY_NOT_RUNTIME_AST"
+  },
+  {
+    "scope": "BODY_RELATION_RESEARCH_PROPOSAL",
+    "version": 1,
+    "sourceText": "SOURCE_COMPLETE",
+    "publication": "WITHHELD",
+    "sourceFidelity": "NOT_REVIEWED",
+    "method": "NONE",
+    "execution": "EXECUTION_NOT_AUTHORIZED",
+    "id": "J-TAI-TRADE",
+    "function": "tai_bach",
+    "lineage": [
+      "P5:NO_UNIT_THAN_MENH_THAN"
+    ],
+    "binding": {
+      "profile": "T1_TANBIEN",
+      "primary": "J-T1-BODY",
+      "sourceRefs": [
+        "J-T1-TERMS",
+        "J-T1-TOMBS",
+        "J-T1-MOON",
+        "J-T1-BODY",
+        "J-T1-DEF",
+        "J-T1-SPOUSE-NAME"
+      ],
+      "family": "T1_TANBIEN",
+      "witnessIndependence": "SAME_FAMILY",
+      "sourceRoles": {
+        "J-T1-TERMS": "condition",
+        "J-T1-TOMBS": "condition",
+        "J-T1-MOON": "condition",
+        "J-T1-BODY": "primary",
+        "J-T1-DEF": "condition",
+        "J-T1-SPOUSE-NAME": "condition"
+      }
+    },
+    "statement": {
+      "original": "- Thân cư Tài Bạch:\n + Tọa thủ: hay có Cơ, Nguyệt, Đồng, Lương sáng sủa tốt đẹp hội\nhợp: hay có Sát, Phá, Liêm, Tham sáng sủa tốt đẹp hội hợp: có danh giá trước, có\ntiền tài sau.\n-55-\nVân Đằng Thái Thứ Lang Tử Vi đẩu số tân biên\n + Song Hao, Quyền, Lộc, Kiếp, Hỏa hội hợp: buôn bán mà trở nên\ngiàu có. Đây, nếu có thêm Phục, Kinh hội hợp: không nên buôn bông vải và phải\nluôn luôn đề phòng hỏa hoại.\n + Lưu Kiếp hội hợp: nếu kiếm ăn bằng nghề đánh cá hay buôn bán\nqua lại sông nước, thật không thể tránh được thủy nạn.",
+      "vietnameseGloss": "Nguồn liệt kê Song Hao, Quyền, Lộc, Kiếp, Hỏa hội hợp và buôn bán giàu có; nếu thêm Phục, Kinh thì cấm kỵ bông vải, đề phòng hỏa hoạn. Giữ điều kiện thêm, không biến danh sách thành OR mặc định.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "valence": "SOURCE_BRANCHES_RETAINED"
+    },
+    "condition": {
+      "op": "and",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "items": [
+        {
+          "op": "body_function",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "functionPalaceId": "tai_bach",
+          "selector": "BODY_PALACE_FROM_CHART"
+        },
+        {
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "operand": "SONG_HAO_QUYEN_LOC_KIEP_HOA_LIST_QUORUM_ZONE_ALIASES"
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "unresolved",
+      "origin": "RESEARCH_UNRESOLVED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "operand": "PHUC_KINH_TRADE_QUALIFICATION"
+    },
+    "blockers": [
+      "LIST_QUORUM_ZONE_ALIASES",
+      "PHUC_KINH_IDENTITY",
+      "HOI_HOP_ZONE",
+      "TU_HOA_CARRIER"
+    ],
+    "ownerDependencies": [
+      "AM-BODY",
+      "D-3",
+      "D-8"
+    ],
+    "readiness": {
+      "source": "SOURCE_AMBIGUOUS",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+      "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "alternatives": [],
+    "engineering": "RESEARCH_ONLY_NOT_RUNTIME_AST"
+  },
+  {
+    "scope": "BODY_RELATION_RESEARCH_PROPOSAL",
+    "version": 1,
+    "sourceText": "SOURCE_COMPLETE",
+    "publication": "WITHHELD",
+    "sourceFidelity": "NOT_REVIEWED",
+    "method": "NONE",
+    "execution": "EXECUTION_NOT_AUTHORIZED",
+    "id": "J-TAI-LUU-KIEP",
+    "function": "tai_bach",
+    "lineage": [
+      "P5:NO_UNIT_THAN_MENH_THAN"
+    ],
+    "binding": {
+      "profile": "T1_TANBIEN",
+      "primary": "J-T1-BODY",
+      "sourceRefs": [
+        "J-T1-TERMS",
+        "J-T1-TOMBS",
+        "J-T1-MOON",
+        "J-T1-BODY",
+        "J-T1-DEF",
+        "J-T1-SPOUSE-NAME"
+      ],
+      "family": "T1_TANBIEN",
+      "witnessIndependence": "SAME_FAMILY",
+      "sourceRoles": {
+        "J-T1-TERMS": "condition",
+        "J-T1-TOMBS": "condition",
+        "J-T1-MOON": "condition",
+        "J-T1-BODY": "primary",
+        "J-T1-DEF": "condition",
+        "J-T1-SPOUSE-NAME": "condition"
+      }
+    },
+    "statement": {
+      "original": "- Thân cư Tài Bạch:\n + Tọa thủ: hay có Cơ, Nguyệt, Đồng, Lương sáng sủa tốt đẹp hội\nhợp: hay có Sát, Phá, Liêm, Tham sáng sủa tốt đẹp hội hợp: có danh giá trước, có\ntiền tài sau.\n-55-\nVân Đằng Thái Thứ Lang Tử Vi đẩu số tân biên\n + Song Hao, Quyền, Lộc, Kiếp, Hỏa hội hợp: buôn bán mà trở nên\ngiàu có. Đây, nếu có thêm Phục, Kinh hội hợp: không nên buôn bông vải và phải\nluôn luôn đề phòng hỏa hoại.\n + Lưu Kiếp hội hợp: nếu kiếm ăn bằng nghề đánh cá hay buôn bán\nqua lại sông nước, thật không thể tránh được thủy nạn.",
+      "vietnameseGloss": "Nguồn chép Lưu Kiếp hội hợp rồi điều kiện nghề đánh cá hoặc buôn bán đường sông, với lời thủy nạn. Không tự coi Lưu Kiếp là Địa Kiếp hay lưu niên.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "valence": "SOURCE_BRANCHES_RETAINED"
+    },
+    "condition": {
+      "op": "and",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "items": [
+        {
+          "op": "body_function",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "functionPalaceId": "tai_bach",
+          "selector": "BODY_PALACE_FROM_CHART"
+        },
+        {
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "operand": "LUU_KIEP_IDENTITY_AND_TEMPORAL_SCOPE"
+        },
+        {
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "operand": "FISHING_OR_WATER_TRADE_LIFE_CONTEXT"
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "none_stated",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ]
+    },
+    "blockers": [
+      "LUU_KIEP_IDENTITY",
+      "HOI_HOP_ZONE",
+      "LIFE_CONTEXT_NOT_NATAL_CHART_FACT"
+    ],
+    "ownerDependencies": [
+      "AM-BODY",
+      "D-7",
+      "D-8"
+    ],
+    "readiness": {
+      "source": "SOURCE_AMBIGUOUS",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+      "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "alternatives": [],
+    "engineering": "RESEARCH_ONLY_NOT_RUNTIME_AST"
+  },
+  {
+    "scope": "BODY_RELATION_RESEARCH_PROPOSAL",
+    "version": 1,
+    "sourceText": "SOURCE_COMPLETE",
+    "publication": "WITHHELD",
+    "sourceFidelity": "NOT_REVIEWED",
+    "method": "NONE",
+    "execution": "EXECUTION_NOT_AUTHORIZED",
+    "id": "J-QUAN-MALE",
+    "function": "quan_loc",
+    "lineage": [
+      "P5:NO_UNIT_THAN_MENH_THAN"
+    ],
+    "binding": {
+      "profile": "T1_TANBIEN",
+      "primary": "J-T1-BODY",
+      "sourceRefs": [
+        "J-T1-TERMS",
+        "J-T1-TOMBS",
+        "J-T1-MOON",
+        "J-T1-BODY",
+        "J-T1-DEF",
+        "J-T1-SPOUSE-NAME"
+      ],
+      "family": "T1_TANBIEN",
+      "witnessIndependence": "SAME_FAMILY",
+      "sourceRoles": {
+        "J-T1-TERMS": "condition",
+        "J-T1-TOMBS": "condition",
+        "J-T1-MOON": "condition",
+        "J-T1-BODY": "primary",
+        "J-T1-DEF": "condition",
+        "J-T1-SPOUSE-NAME": "condition"
+      }
+    },
+    "statement": {
+      "original": "- Thân cư Quan Lộc\n + Tuần, Triệt án ngữ, Kiếp, Hóa Kỵ hội hợp: đàn ông muộn đường\ncông danh. Nếu có thêm nhiều sao sáng sủa tốt đẹp hội hợp, cũng phải ngoài 40\ntuổi mới nhẹ bước thang mây.\n + Tuần, Triệt án ngữ, nhiều Sát tinh hội hợp: đàn bà khó giữ được\ntoàn danh tiết. Nếu có Tang, Hổ hội hợp, tất phải góa bụa cô đơn. Đây, nếu\nkhông muộn đường chồng con, hay nếu không chịu lấy kế, lấy lẽ, thật không thể\ntránh được mấy độ buồn thương.",
+      "vietnameseGloss": "Nhánh đàn ông: Tuần, Triệt án ngữ, Kiếp, Hóa Kỵ hội hợp thì muộn công danh; thêm nhiều sao tốt vẫn ngoài 40 tuổi mới nhẹ đường danh. Tuổi 40 là chữ nguồn, không là điểm số.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "valence": "SOURCE_BRANCHES_RETAINED"
+    },
+    "condition": {
+      "op": "and",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "items": [
+        {
+          "op": "body_function",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "functionPalaceId": "quan_loc",
+          "selector": "BODY_PALACE_FROM_CHART"
+        },
+        {
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "sex": "male"
+        },
+        {
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "operand": "TUAN_TRIET_AND_KIEP_KY_LIST_ATTACHMENT"
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "unresolved",
+      "origin": "RESEARCH_UNRESOLVED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "operand": "GOOD_STARS_AFTER_40_QUALIFICATION"
+    },
+    "blockers": [
+      "MARKER_LIST_CONNECTIVE",
+      "KIEP_ALIAS",
+      "HOI_HOP_ZONE",
+      "TU_HOA_CARRIER",
+      "MANY_QUORUM"
+    ],
+    "ownerDependencies": [
+      "AM-BODY",
+      "D-1",
+      "D-3",
+      "D-8"
+    ],
+    "readiness": {
+      "source": "SOURCE_AMBIGUOUS",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+      "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "alternatives": [],
+    "engineering": "RESEARCH_ONLY_NOT_RUNTIME_AST"
+  },
+  {
+    "scope": "BODY_RELATION_RESEARCH_PROPOSAL",
+    "version": 1,
+    "sourceText": "SOURCE_COMPLETE",
+    "publication": "WITHHELD",
+    "sourceFidelity": "NOT_REVIEWED",
+    "method": "NONE",
+    "execution": "EXECUTION_NOT_AUTHORIZED",
+    "id": "J-QUAN-FEMALE",
+    "function": "quan_loc",
+    "lineage": [
+      "P5:NO_UNIT_THAN_MENH_THAN"
+    ],
+    "binding": {
+      "profile": "T1_TANBIEN",
+      "primary": "J-T1-BODY",
+      "sourceRefs": [
+        "J-T1-TERMS",
+        "J-T1-TOMBS",
+        "J-T1-MOON",
+        "J-T1-BODY",
+        "J-T1-DEF",
+        "J-T1-SPOUSE-NAME"
+      ],
+      "family": "T1_TANBIEN",
+      "witnessIndependence": "SAME_FAMILY",
+      "sourceRoles": {
+        "J-T1-TERMS": "condition",
+        "J-T1-TOMBS": "condition",
+        "J-T1-MOON": "condition",
+        "J-T1-BODY": "primary",
+        "J-T1-DEF": "condition",
+        "J-T1-SPOUSE-NAME": "condition"
+      }
+    },
+    "statement": {
+      "original": "- Thân cư Quan Lộc\n + Tuần, Triệt án ngữ, Kiếp, Hóa Kỵ hội hợp: đàn ông muộn đường\ncông danh. Nếu có thêm nhiều sao sáng sủa tốt đẹp hội hợp, cũng phải ngoài 40\ntuổi mới nhẹ bước thang mây.\n + Tuần, Triệt án ngữ, nhiều Sát tinh hội hợp: đàn bà khó giữ được\ntoàn danh tiết. Nếu có Tang, Hổ hội hợp, tất phải góa bụa cô đơn. Đây, nếu\nkhông muộn đường chồng con, hay nếu không chịu lấy kế, lấy lẽ, thật không thể\ntránh được mấy độ buồn thương.",
+      "vietnameseGloss": "Nhánh đàn bà giữ lời toàn danh tiết, góa bụa, hôn phối muộn/kế/lẽ và Tang Hổ; không đồng nhất hóa với nam hay chắc chắn hóa lời truyền thống.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "valence": "SOURCE_BRANCHES_RETAINED"
+    },
+    "condition": {
+      "op": "and",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "items": [
+        {
+          "op": "body_function",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "functionPalaceId": "quan_loc",
+          "selector": "BODY_PALACE_FROM_CHART"
+        },
+        {
+          "op": "native_sex",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "sex": "female"
+        },
+        {
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "operand": "TUAN_TRIET_AND_MANY_SAT_TINH"
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "unresolved",
+      "origin": "RESEARCH_UNRESOLVED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "operand": "TANG_HO_AND_LATE_MARRIAGE_SECONDARY_ROLE_QUALIFICATIONS"
+    },
+    "blockers": [
+      "MANY_QUORUM",
+      "SAT_TINH_ROSTER",
+      "MARKER_CONNECTIVE",
+      "LIFE_CONTEXT",
+      "HOI_HOP_ZONE"
+    ],
+    "ownerDependencies": [
+      "AM-BODY",
+      "D-1",
+      "D-8"
+    ],
+    "readiness": {
+      "source": "SOURCE_AMBIGUOUS",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+      "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "alternatives": [],
+    "engineering": "RESEARCH_ONLY_NOT_RUNTIME_AST"
+  },
+  {
+    "scope": "BODY_RELATION_RESEARCH_PROPOSAL",
+    "version": 1,
+    "sourceText": "SOURCE_COMPLETE",
+    "publication": "WITHHELD",
+    "sourceFidelity": "NOT_REVIEWED",
+    "method": "NONE",
+    "execution": "EXECUTION_NOT_AUTHORIZED",
+    "id": "J-PHUC-GOOD",
+    "function": "phuc_duc",
+    "lineage": [
+      "P5:NO_UNIT_THAN_MENH_THAN"
+    ],
+    "binding": {
+      "profile": "T1_TANBIEN",
+      "primary": "J-T1-BODY",
+      "sourceRefs": [
+        "J-T1-TERMS",
+        "J-T1-TOMBS",
+        "J-T1-MOON",
+        "J-T1-BODY",
+        "J-T1-DEF",
+        "J-T1-SPOUSE-NAME"
+      ],
+      "family": "T1_TANBIEN",
+      "witnessIndependence": "SAME_FAMILY",
+      "sourceRoles": {
+        "J-T1-TERMS": "condition",
+        "J-T1-TOMBS": "condition",
+        "J-T1-MOON": "condition",
+        "J-T1-BODY": "primary",
+        "J-T1-DEF": "condition",
+        "J-T1-SPOUSE-NAME": "condition"
+      }
+    },
+    "statement": {
+      "original": "- Thân cư Phúc Đức\n + Sáng sủa tốt đẹp: được hưởng phúc sống lâu. Tránh được nhiều tai\nhọa.\n + Mờ ám xấu xa: khó tránh được tai họa. Giảm thọ, dù cung Mệnh có\nsáng sủa tốt đẹp chăng nữa, cũng không thể sống lâu được.",
+      "vietnameseGloss": "Nguồn đối chiếu Phúc Đức sáng sủa tốt đẹp với mờ ám xấu xa; nhánh xấu giữ cả “dù cung Mệnh có sáng sủa tốt đẹp”. Không quy chất lượng cung thành điểm hay tiên đoán tuổi thọ.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "valence": "SOURCE_BRANCHES_RETAINED"
+    },
+    "condition": {
+      "op": "and",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "items": [
+        {
+          "op": "body_function",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "functionPalaceId": "phuc_duc",
+          "selector": "BODY_PALACE_FROM_CHART"
+        },
+        {
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "operand": "PALACE_GOOD_QUALITY",
+          "starDefinitionInsufficientForPalace": true
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "none_stated",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ]
+    },
+    "blockers": [
+      "PALACE_QUALITY_AGGREGATION_UNDEFINED",
+      "NO_GLOBAL_METHOD_SELECTED"
+    ],
+    "ownerDependencies": [
+      "AM-BODY",
+      "D-1",
+      "D-4",
+      "D-8"
+    ],
+    "readiness": {
+      "source": "SOURCE_AMBIGUOUS",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+      "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "alternatives": [],
+    "engineering": "RESEARCH_ONLY_NOT_RUNTIME_AST"
+  },
+  {
+    "scope": "BODY_RELATION_RESEARCH_PROPOSAL",
+    "version": 1,
+    "sourceText": "SOURCE_COMPLETE",
+    "publication": "WITHHELD",
+    "sourceFidelity": "NOT_REVIEWED",
+    "method": "NONE",
+    "execution": "EXECUTION_NOT_AUTHORIZED",
+    "id": "J-PHUC-BAD",
+    "function": "phuc_duc",
+    "lineage": [
+      "P5:NO_UNIT_THAN_MENH_THAN"
+    ],
+    "binding": {
+      "profile": "T1_TANBIEN",
+      "primary": "J-T1-BODY",
+      "sourceRefs": [
+        "J-T1-TERMS",
+        "J-T1-TOMBS",
+        "J-T1-MOON",
+        "J-T1-BODY",
+        "J-T1-DEF",
+        "J-T1-SPOUSE-NAME"
+      ],
+      "family": "T1_TANBIEN",
+      "witnessIndependence": "SAME_FAMILY",
+      "sourceRoles": {
+        "J-T1-TERMS": "condition",
+        "J-T1-TOMBS": "condition",
+        "J-T1-MOON": "condition",
+        "J-T1-BODY": "primary",
+        "J-T1-DEF": "condition",
+        "J-T1-SPOUSE-NAME": "condition"
+      }
+    },
+    "statement": {
+      "original": "- Thân cư Phúc Đức\n + Sáng sủa tốt đẹp: được hưởng phúc sống lâu. Tránh được nhiều tai\nhọa.\n + Mờ ám xấu xa: khó tránh được tai họa. Giảm thọ, dù cung Mệnh có\nsáng sủa tốt đẹp chăng nữa, cũng không thể sống lâu được.",
+      "vietnameseGloss": "Nguồn đối chiếu Phúc Đức sáng sủa tốt đẹp với mờ ám xấu xa; nhánh xấu giữ cả “dù cung Mệnh có sáng sủa tốt đẹp”. Không quy chất lượng cung thành điểm hay tiên đoán tuổi thọ.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "valence": "SOURCE_BRANCHES_RETAINED"
+    },
+    "condition": {
+      "op": "and",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ],
+      "items": [
+        {
+          "op": "body_function",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "functionPalaceId": "phuc_duc",
+          "selector": "BODY_PALACE_FROM_CHART"
+        },
+        {
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "J-T1-BODY"
+          ],
+          "operand": "PALACE_BAD_QUALITY",
+          "starDefinitionInsufficientForPalace": true
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "none_stated",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-T1-BODY"
+      ]
+    },
+    "blockers": [
+      "PALACE_QUALITY_AGGREGATION_UNDEFINED",
+      "NO_GLOBAL_METHOD_SELECTED"
+    ],
+    "ownerDependencies": [
+      "AM-BODY",
+      "D-1",
+      "D-4",
+      "D-8"
+    ],
+    "readiness": {
+      "source": "SOURCE_AMBIGUOUS",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+      "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "alternatives": [],
+    "engineering": "RESEARCH_ONLY_NOT_RUNTIME_AST"
+  },
+  {
+    "scope": "STAR_PLACEMENT_RESEARCH_SUCCESSOR",
+    "version": 1,
+    "sourceText": "SOURCE_COMPLETE",
+    "publication": "WITHHELD",
+    "sourceFidelity": "NOT_REVIEWED",
+    "method": "NONE",
+    "execution": "EXECUTION_NOT_AUTHORIZED",
+    "id": "J-CSI07",
+    "function": "phu_the",
+    "lineage": [
+      "CSI-v1-tu_vi-phu_the-07",
+      "DU-SPEC-07",
+      "H-PAIR-BASE"
+    ],
+    "binding": {
+      "profile": "quanshu-iztro-2f00e2ab",
+      "primary": "J-Q-CSICONTEXT",
+      "sourceRefs": [
+        "J-Q-CSICONTEXT",
+        "J-Q-GOODMEMBERS",
+        "J-Q-TUVI",
+        "J-Q-KHOIVIET"
+      ],
+      "family": "QING_IZTRO",
+      "witnessIndependence": "SAME_FAMILY",
+      "sourceRoles": {
+        "J-Q-CSICONTEXT": "primary",
+        "J-Q-GOODMEMBERS": "context",
+        "J-Q-TUVI": "context",
+        "J-Q-KHOIVIET": "context"
+      }
+    },
+    "statement": {
+      "original": "貪狼同有吉星免刑",
+      "vietnameseGloss": "Trong mục Phu Thê, nhánh Tử Vi cùng Tham Lang còn phải có 吉星 thì nguồn mới nói miễn hình khắc. Không đồng nghĩa chắc chắn hôn nhân tốt hay không có tổn hại thực tế.",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "valence": "FAVOURABLE"
+    },
+    "originalUnitRef": {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "pointer": "/units/86",
+      "sha256": "b912df3b2427ac21c6382c53aa03aaa19b2f85465a79563f30ca0484671ce7f6"
+    },
+    "condition": {
+      "op": "and",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-Q-CSICONTEXT"
+      ],
+      "items": [
+        {
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "evidence": [
+            "J-Q-CSICONTEXT"
+          ],
+          "target": "phu_the",
+          "starIds": [
+            "tu_vi",
+            "tham_lang"
+          ]
+        },
+        {
+          "op": "branch",
+          "origin": "PROJECT_CONVENTION",
+          "evidence": [
+            "J-Q-CSICONTEXT"
+          ],
+          "target": "phu_the",
+          "branchIds1": [
+            4,
+            10
+          ],
+          "convention": "SI-1_INHERITED_NOT_TEXT_STATED"
+        },
+        {
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "evidence": [
+            "J-Q-CSICONTEXT"
+          ],
+          "operand": "JI_XING_ROSTER_QUORUM_ZONE",
+          "prospectiveNode": "condition:$.items[2]"
+        }
+      ]
+    },
+    "exclusion": {
+      "op": "none_stated",
+      "origin": "SOURCE_STATED",
+      "evidence": [
+        "J-Q-CSICONTEXT"
+      ]
+    },
+    "blockers": [
+      "JI_XING_ROSTER",
+      "JI_XING_QUORUM",
+      "JI_XING_ZONE",
+      "DISTINCT_ADDITIONAL_STAR_SCOPE"
+    ],
+    "ownerDependencies": [
+      "D-8"
+    ],
+    "readiness": {
+      "source": "SOURCE_AMBIGUOUS",
+      "predicate": "PREDICATE_BLOCKED",
+      "calculation": "CALCULATION_READY_FOR_BASE_ONLY",
+      "witness": "INDEPENDENT_WITNESS_READY_FOR_BASE_ONLY",
+      "owner": "OWNER_DECISION_REQUIRED",
+      "execution": "EXECUTION_NOT_AUTHORIZED"
+    },
+    "alternatives": [
+      "L85 explicitly includes 魁鉞天馬 among 吉星; membership is not an exhaustive definition or automatic transplantation into this gate.",
+      "有 expresses existence linguistically, not a reviewed operational count of distinct additional stars.",
+      "Cohost 同 binds Tham Lang to Ziwei; it does not establish whether 吉星 must cohost, aspect, flank or meet a grade.",
+      "No source-supported negation is inferred: failure of this relief condition does not itself prove harm."
+    ],
+    "engineering": "RESEARCH_ONLY_NOT_RUNTIME_AST"
+  }
+]

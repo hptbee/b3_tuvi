@@ -1,0 +1,1081 @@
+{
+  "governance": {
+    "baseline": "f1dcc3f06a72136f22c5dd73f13643830f44c32a",
+    "method": "NONE",
+    "executionAuthorization": "NONE",
+    "publication": "WITHHELD",
+    "ownerDecisionsNotTaken": [
+      "D-1",
+      "D-2",
+      "D-3",
+      "D-4",
+      "D-5",
+      "D-6",
+      "D-7",
+      "D-8",
+      "D-8a"
+    ],
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "amendmentsNotAdopted": [
+      "AM-BODY",
+      "AM-SECTION"
+    ],
+    "registeredEditorialReview": "NOT_PERFORMED",
+    "humanExpertApproval": "NONE"
+  },
+  "counts": {
+    "investigatedClauses": 12,
+    "predicateReadyUnits": 0,
+    "newExecutableUnits": 0,
+    "newReleasedUnits": 0,
+    "realInputs": 4,
+    "baseProbes": 3,
+    "sourceRecords": 10
+  },
+  "clauses": [
+    {
+      "id": "J-BODY-01",
+      "pointer": "/clauses/0",
+      "authoredIndex": 0,
+      "recordSha256": "3423fa637a5aa304cdc1143584b985b603809f71b0caaee9c84761feed28708a",
+      "readiness": {
+        "source": "SOURCE_AMBIGUOUS",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "CALCULATION_READY_FOR_BASE_ONLY",
+        "witness": "INDEPENDENT_WITNESS_READY_FOR_BASE_ONLY",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "nodes": {
+        "condition": [
+          {
+            "path": "$",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[0]",
+            "op": "body_function",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1]",
+            "op": "star_present",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-TERMS"
+            ]
+          },
+          {
+            "path": "$.items[2]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ],
+        "exclusion": [
+          {
+            "path": "$",
+            "op": "none_stated",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "J-BODY-02",
+      "pointer": "/clauses/1",
+      "authoredIndex": 1,
+      "recordSha256": "37f37c1faea50a5be29ff20b0066e30368443df203dd85a71519482761f2461b",
+      "readiness": {
+        "source": "SOURCE_AMBIGUOUS",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "CALCULATION_READY_FOR_BASE_ONLY",
+        "witness": "INDEPENDENT_WITNESS_READY_FOR_BASE_ONLY",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "nodes": {
+        "condition": [
+          {
+            "path": "$",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[0]",
+            "op": "body_function",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1]",
+            "op": "branch",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-TOMBS"
+            ]
+          },
+          {
+            "path": "$.items[2]",
+            "op": "vo_chinh_dieu",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ],
+        "exclusion": [
+          {
+            "path": "$",
+            "op": "or",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[0]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1]",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1].items[0]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1].items[1]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1].items[2]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "J-DI",
+      "pointer": "/clauses/2",
+      "authoredIndex": 2,
+      "recordSha256": "e1a22dd3ac8fe1422b79558529d7f92aa06847ed565e6fed579b40b262998249",
+      "readiness": {
+        "source": "SOURCE_AMBIGUOUS",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+        "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "nodes": {
+        "condition": [
+          {
+            "path": "$",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[0]",
+            "op": "body_function",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ],
+        "exclusion": [
+          {
+            "path": "$",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "J-SPOUSE-MARKER",
+      "pointer": "/clauses/3",
+      "authoredIndex": 3,
+      "recordSha256": "3a20d92687d9915b97c19218357523e08f671178d4cefd80f574b3a6a5467ad7",
+      "readiness": {
+        "source": "SOURCE_AMBIGUOUS",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+        "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "nodes": {
+        "condition": [
+          {
+            "path": "$",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[0]",
+            "op": "body_function",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ],
+        "exclusion": [
+          {
+            "path": "$",
+            "op": "none_stated",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "J-TAI-QUALITY",
+      "pointer": "/clauses/4",
+      "authoredIndex": 4,
+      "recordSha256": "ad1fc63c6a778d86774f8caac78d3b69a16b315759dd1af0be7992514c5849a3",
+      "readiness": {
+        "source": "SOURCE_AMBIGUOUS",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+        "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "nodes": {
+        "condition": [
+          {
+            "path": "$",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[0]",
+            "op": "body_function",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[2]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ],
+        "exclusion": [
+          {
+            "path": "$",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "J-TAI-TRADE",
+      "pointer": "/clauses/5",
+      "authoredIndex": 5,
+      "recordSha256": "4fdb33502cd82c26c5b5eb833ee6d975b7a1acf7ffa4275875f20e7d2f0d1489",
+      "readiness": {
+        "source": "SOURCE_AMBIGUOUS",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+        "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "nodes": {
+        "condition": [
+          {
+            "path": "$",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[0]",
+            "op": "body_function",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ],
+        "exclusion": [
+          {
+            "path": "$",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "J-TAI-LUU-KIEP",
+      "pointer": "/clauses/6",
+      "authoredIndex": 6,
+      "recordSha256": "0e594162c975a852c9f697e05dffe0b225967149228c8e56b94cfad95aa85175",
+      "readiness": {
+        "source": "SOURCE_AMBIGUOUS",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+        "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "nodes": {
+        "condition": [
+          {
+            "path": "$",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[0]",
+            "op": "body_function",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[2]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ],
+        "exclusion": [
+          {
+            "path": "$",
+            "op": "none_stated",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "J-QUAN-MALE",
+      "pointer": "/clauses/7",
+      "authoredIndex": 7,
+      "recordSha256": "7ee5a7bd112f957c79d73944d5dfa72a63be721c56ce20a02917227ecb640a19",
+      "readiness": {
+        "source": "SOURCE_AMBIGUOUS",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+        "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "nodes": {
+        "condition": [
+          {
+            "path": "$",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[0]",
+            "op": "body_function",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1]",
+            "op": "native_sex",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[2]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ],
+        "exclusion": [
+          {
+            "path": "$",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "J-QUAN-FEMALE",
+      "pointer": "/clauses/8",
+      "authoredIndex": 8,
+      "recordSha256": "b59f7fc57118556d3a87995fe41e457fa2c548f7a6947a28aa0f46c495d57b37",
+      "readiness": {
+        "source": "SOURCE_AMBIGUOUS",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+        "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "nodes": {
+        "condition": [
+          {
+            "path": "$",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[0]",
+            "op": "body_function",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1]",
+            "op": "native_sex",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[2]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ],
+        "exclusion": [
+          {
+            "path": "$",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "J-PHUC-GOOD",
+      "pointer": "/clauses/9",
+      "authoredIndex": 9,
+      "recordSha256": "dd86764b10e19fad82f5d1ed985487aba3e101950ce58656cc5173c73b976a69",
+      "readiness": {
+        "source": "SOURCE_AMBIGUOUS",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+        "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "nodes": {
+        "condition": [
+          {
+            "path": "$",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[0]",
+            "op": "body_function",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ],
+        "exclusion": [
+          {
+            "path": "$",
+            "op": "none_stated",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "J-PHUC-BAD",
+      "pointer": "/clauses/10",
+      "authoredIndex": 10,
+      "recordSha256": "61dca7ff1860b756e9ff2edbb6cc40a976ff4af5bb493905121937c1b08b7578",
+      "readiness": {
+        "source": "SOURCE_AMBIGUOUS",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "PARTIAL_CALCULATION_EVIDENCE",
+        "witness": "BLOCKED_NO_NEW_FULL_WITNESS",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "nodes": {
+        "condition": [
+          {
+            "path": "$",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[0]",
+            "op": "body_function",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          },
+          {
+            "path": "$.items[1]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ],
+        "exclusion": [
+          {
+            "path": "$",
+            "op": "none_stated",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-T1-BODY"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "J-CSI07",
+      "pointer": "/clauses/11",
+      "authoredIndex": 11,
+      "recordSha256": "180e19219a785e28de1fc5999d4be70b87eb4ead2c1213d8a410c45fd7b931e5",
+      "readiness": {
+        "source": "SOURCE_AMBIGUOUS",
+        "predicate": "PREDICATE_BLOCKED",
+        "calculation": "CALCULATION_READY_FOR_BASE_ONLY",
+        "witness": "INDEPENDENT_WITNESS_READY_FOR_BASE_ONLY",
+        "owner": "OWNER_DECISION_REQUIRED",
+        "execution": "EXECUTION_NOT_AUTHORIZED"
+      },
+      "nodes": {
+        "condition": [
+          {
+            "path": "$",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-Q-CSICONTEXT"
+            ]
+          },
+          {
+            "path": "$.items[0]",
+            "op": "same_palace",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-Q-CSICONTEXT"
+            ]
+          },
+          {
+            "path": "$.items[1]",
+            "op": "branch",
+            "origin": "PROJECT_CONVENTION",
+            "evidence": [
+              "J-Q-CSICONTEXT"
+            ]
+          },
+          {
+            "path": "$.items[2]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "evidence": [
+              "J-Q-CSICONTEXT"
+            ]
+          }
+        ],
+        "exclusion": [
+          {
+            "path": "$",
+            "op": "none_stated",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "J-Q-CSICONTEXT"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "J-CSI-BASE",
+      "solar": "1993-03-02",
+      "hourIndex": 10,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 10,
+        "leap": false
+      },
+      "menh": 5,
+      "than": 1,
+      "cuc": 5,
+      "ziwei": 3,
+      "moon": 2,
+      "spouse": 3,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "expectationClass": "HAND_DERIVED",
+      "interpretationPositive": false,
+      "main": {
+        "tu_vi": 3,
+        "thien_co": 2,
+        "thai_duong": 0,
+        "vu_khuc": 11,
+        "thien_dong": 10,
+        "liem_trinh": 7,
+        "thien_phu": 1,
+        "thai_am": 2,
+        "tham_lang": 3,
+        "cu_mon": 4,
+        "thien_tuong": 5,
+        "thien_luong": 6,
+        "that_sat": 7,
+        "pha_quan": 11
+      },
+      "phuTheBranchId1": 4,
+      "trace": {
+        "monthBase": 3,
+        "hourIndex": 10,
+        "stemIndex": 9,
+        "yearBranch": 9,
+        "yinStem": 0,
+        "menhStem": 3,
+        "stemNumber": 2,
+        "branchNumber": 3,
+        "elementNumber": 5,
+        "quotient": 2,
+        "ziwei": 3,
+        "phu": 1,
+        "profile": "MODERN_CAPTURE"
+      }
+    },
+    {
+      "id": "J-MOON-BASE",
+      "solar": "1993-03-02",
+      "hourIndex": 11,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 10,
+        "leap": false
+      },
+      "menh": 4,
+      "than": 2,
+      "cuc": 5,
+      "ziwei": 3,
+      "moon": 2,
+      "spouse": 2,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "expectationClass": "HAND_DERIVED",
+      "interpretationPositive": false,
+      "main": {
+        "tu_vi": 3,
+        "thien_co": 2,
+        "thai_duong": 0,
+        "vu_khuc": 11,
+        "thien_dong": 10,
+        "liem_trinh": 7,
+        "thien_phu": 1,
+        "thai_am": 2,
+        "tham_lang": 3,
+        "cu_mon": 4,
+        "thien_tuong": 5,
+        "thien_luong": 6,
+        "that_sat": 7,
+        "pha_quan": 11
+      },
+      "phuTheBranchId1": 3,
+      "trace": {
+        "monthBase": 3,
+        "hourIndex": 11,
+        "stemIndex": 9,
+        "yearBranch": 9,
+        "yinStem": 0,
+        "menhStem": 2,
+        "stemNumber": 2,
+        "branchNumber": 3,
+        "elementNumber": 5,
+        "quotient": 2,
+        "ziwei": 3,
+        "phu": 1,
+        "profile": "MODERN_CAPTURE"
+      }
+    },
+    {
+      "id": "J-BODY02-BASE",
+      "solar": "1993-01-02",
+      "hourIndex": 6,
+      "sex": "male",
+      "lunar": {
+        "year": 1992,
+        "month": 12,
+        "day": 10,
+        "leap": false
+      },
+      "menh": 7,
+      "than": 7,
+      "cuc": 2,
+      "ziwei": 6,
+      "moon": 11,
+      "spouse": 5,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "expectationClass": "HAND_DERIVED",
+      "interpretationPositive": false,
+      "main": {
+        "tu_vi": 6,
+        "thien_co": 5,
+        "thai_duong": 3,
+        "vu_khuc": 2,
+        "thien_dong": 1,
+        "liem_trinh": 10,
+        "thien_phu": 10,
+        "thai_am": 11,
+        "tham_lang": 0,
+        "cu_mon": 1,
+        "thien_tuong": 2,
+        "thien_luong": 3,
+        "that_sat": 4,
+        "pha_quan": 8
+      },
+      "phuTheBranchId1": 6,
+      "trace": {
+        "monthBase": 1,
+        "hourIndex": 6,
+        "stemIndex": 8,
+        "yearBranch": 8,
+        "yinStem": 8,
+        "menhStem": 3,
+        "stemNumber": 2,
+        "branchNumber": 1,
+        "elementNumber": 3,
+        "quotient": 5,
+        "ziwei": 6,
+        "phu": 10,
+        "profile": "MODERN_CAPTURE"
+      }
+    },
+    {
+      "id": "REF001",
+      "solar": "1993-03-10",
+      "hourIndex": 6,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 18,
+        "leap": false
+      },
+      "menh": 9,
+      "than": 9,
+      "cuc": 3,
+      "ziwei": 7,
+      "moon": 10,
+      "spouse": 7,
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "expectationClass": "HAND_DERIVED",
+      "interpretationPositive": false,
+      "main": {
+        "tu_vi": 7,
+        "thien_co": 6,
+        "thai_duong": 4,
+        "vu_khuc": 3,
+        "thien_dong": 2,
+        "liem_trinh": 11,
+        "thien_phu": 9,
+        "thai_am": 10,
+        "tham_lang": 11,
+        "cu_mon": 0,
+        "thien_tuong": 1,
+        "thien_luong": 2,
+        "that_sat": 3,
+        "pha_quan": 7
+      },
+      "phuTheBranchId1": 8,
+      "trace": {
+        "monthBase": 3,
+        "hourIndex": 6,
+        "stemIndex": 9,
+        "yearBranch": 9,
+        "yinStem": 0,
+        "menhStem": 7,
+        "stemNumber": 4,
+        "branchNumber": 2,
+        "elementNumber": 1,
+        "quotient": 6,
+        "ziwei": 7,
+        "phu": 9,
+        "profile": "MODERN_CAPTURE"
+      }
+    }
+  ],
+  "baseMatrix": [
+    {
+      "id": "J-BODY-01",
+      "profile": "T1_TANBIEN",
+      "cells": [
+        {
+          "fixtureId": "J-CSI-BASE",
+          "base": "NO_MATCH",
+          "candidate": "DOES_NOT_APPLY",
+          "maskedUnresolved": true
+        },
+        {
+          "fixtureId": "J-MOON-BASE",
+          "base": "MATCH",
+          "candidate": "UNRESOLVED"
+        },
+        {
+          "fixtureId": "J-BODY02-BASE",
+          "base": "NO_MATCH",
+          "candidate": "DOES_NOT_APPLY",
+          "maskedUnresolved": true
+        },
+        {
+          "fixtureId": "REF001",
+          "base": "NO_MATCH",
+          "candidate": "DOES_NOT_APPLY",
+          "maskedUnresolved": true
+        }
+      ]
+    },
+    {
+      "id": "J-BODY-02",
+      "profile": "T1_TANBIEN",
+      "cells": [
+        {
+          "fixtureId": "J-CSI-BASE",
+          "base": "NO_MATCH",
+          "candidate": "DOES_NOT_APPLY",
+          "maskedUnresolved": true
+        },
+        {
+          "fixtureId": "J-MOON-BASE",
+          "base": "NO_MATCH",
+          "candidate": "DOES_NOT_APPLY",
+          "maskedUnresolved": true
+        },
+        {
+          "fixtureId": "J-BODY02-BASE",
+          "base": "MATCH",
+          "candidate": "UNRESOLVED",
+          "rescue": "UNKNOWN",
+          "reason": "MITIGATION_EFFECT_NOT_ADOPTED"
+        },
+        {
+          "fixtureId": "REF001",
+          "base": "NO_MATCH",
+          "candidate": "DOES_NOT_APPLY",
+          "maskedUnresolved": true
+        }
+      ]
+    },
+    {
+      "id": "J-CSI07",
+      "profile": "quanshu-iztro-2f00e2ab",
+      "cells": [
+        {
+          "fixtureId": "J-CSI-BASE",
+          "base": "MATCH",
+          "candidate": "UNRESOLVED"
+        },
+        {
+          "fixtureId": "J-MOON-BASE",
+          "base": "NO_MATCH",
+          "candidate": "DOES_NOT_APPLY",
+          "maskedUnresolved": true
+        },
+        {
+          "fixtureId": "J-BODY02-BASE",
+          "base": "NO_MATCH",
+          "candidate": "DOES_NOT_APPLY",
+          "maskedUnresolved": true
+        },
+        {
+          "fixtureId": "REF001",
+          "base": "NO_MATCH",
+          "candidate": "DOES_NOT_APPLY",
+          "maskedUnresolved": true
+        }
+      ]
+    }
+  ],
+  "semanticNegativeRealWitness": "BLOCKED_UNDEFINED_GATE_NOT_AN_ABSENCE_CLAIM",
+  "syntheticControls": [
+    {
+      "id": "CSI_GATE_FALSE",
+      "evidenceClass": "SYNTHETIC_MUTATION",
+      "realBase": "J-CSI-BASE",
+      "gate": "NO_MATCH",
+      "candidate": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "CSI_GATE_REMOVED",
+      "evidenceClass": "SYNTHETIC_MUTATION",
+      "realBase": "J-CSI-BASE",
+      "gate": "REMOVED",
+      "candidate": "CONDITION_MATCH_ONLY_NOT_APPLICABILITY",
+      "actualUnknown": "UNRESOLVED"
+    }
+  ]
+}
