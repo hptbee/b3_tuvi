@@ -11,6 +11,11 @@ function palaceAt(chart, palaceId) {
 
 export function chartInteractionReducer(state, action) {
   if (!action || typeof action !== 'object') return state;
+  // Private period inputs share this owner; results and birth inputs never enter selection state.
+  if (action.type === 'internal_period_selection') {
+    return action.chart === state.chart && state.wholeChart && state.open
+      ? { ...state, internalPeriod: action.value } : state;
+  }
   if (action.type === 'knowledge_visibility') {
     return action.chart === state.chart && state.starKey !== null && typeof action.open === 'boolean' && state.knowledgeOpen !== action.open
       ? { ...state, knowledgeOpen: action.open } : state;

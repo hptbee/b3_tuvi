@@ -152,7 +152,11 @@ test('temporal adapter has only its authenticated private caller and no public e
     const importers = walk(join(root, 'backend/src')).filter(p => /\.m?js$/.test(p) && !p.endsWith('/temporalContext.js')
         && /(?:from|import\(?)\s*['"][^'"]*temporalContext\.js['"]/.test(readFileSync(p, 'utf8')));
     assert.deepEqual(importers.map(p => p.replaceAll('\\', '/').split('/src/')[1]), ['knowledge/semantics/interpretationV3/preview/temporal.js']);
-    for (const p of walk(join(root, 'frontend/src')).filter(p => /\.[jt]sx?$/.test(p))) assert.ok(!/temporalContext\.js|b3\.temporal-context\/1/.test(readFileSync(p, 'utf8')), p);
+    for (const p of walk(join(root, 'frontend/src')).filter(p => /\.[jt]sx?$/.test(p))) {
+        const source = readFileSync(p, 'utf8');
+        assert.ok(!/temporalContext\.js/.test(source), p);
+        if (/b3\.temporal-context\/1/.test(source)) assert.ok(p.replaceAll('\\', '/').endsWith('/src/preview/temporalPreview.js'), p);
+    }
 });
 
 // Isolated source-copy mutations: never write to the frozen repository packets or expose a runtime root override.

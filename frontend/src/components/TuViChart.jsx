@@ -222,7 +222,8 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                 : `Cung ${palaceTitle(selectedPalace)}`}
                 selection={current.wholeChart ? 'chart' : `${current.palaceId}:${current.starKey || ''}`} onClose={closeInfo}>
                 {__V3_LOCAL_PREVIEW__ && current.wholeChart && internalPreviewContext ? <Suspense fallback={<p role="status">Đang mở tổng quan nội bộ…</p>}>
-                    <InternalV3ChartInspector context={internalPreviewContext} onNavigate={select} />
+                    <InternalV3ChartInspector context={internalPreviewContext} onNavigate={select} temporalState={owned.internalPeriod}
+                        onTemporalChange={value => dispatch({type:'internal_period_selection',chart,value})} />
                 </Suspense> : <>
                 {__V3_LOCAL_PREVIEW__ && import.meta.env.MODE === 'internal-preview' && internalPreviewContext && <nav aria-label="Điều hướng chứng cứ">
                     <button type="button" onClick={selectWholeChart}>Về tổng quan</button>

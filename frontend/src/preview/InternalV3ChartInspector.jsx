@@ -4,6 +4,7 @@ import useV3PreviewResource from './useV3PreviewResource';
 import realProvider from './localChartProvider';
 import {CONTEXT_STAR_NAMES} from '../tuvi/publicStarIdentities';
 import NatalRelationEvidence from './NatalRelationEvidence';
+import InternalTemporalInspector from './InternalTemporalInspector';
 const labels={favourable:'Luận điểm thuận lợi',unfavourable:'Luận điểm bất lợi',mixed:'Luận điểm hỗn hợp',context:'Bối cảnh nguồn',contested:'Luận điểm tranh chấp',unresolved:'Chưa xác định / chưa thể đánh giá',not_applicable:'Không áp dụng / bị loại trừ'};
 const factNames={menhBranch:'Mệnh',bodyPalace:'Thân',menhElement:'Ngũ hành bản Mệnh',cuc:'Cục',menhCucRelation:'Nhãn quan hệ Mệnh–Cục của engine — không phải lời luận nguồn',yinYangSex:'Âm/Dương và giới tính',thuanLy:'Thuận lý của engine',chuMenh:'Chủ Mệnh',chuThan:'Chủ Thân',mainStarBrightness:'Độ sáng chính tinh',tuHoaTable:'Tứ Hóa theo bảng engine',hoaBrightness:'Độ sáng Hóa chưa có nguồn',menhThanColocation:'Mệnh và Thân đồng cung',hourMenhBranches:'Chi giờ và chi Mệnh — dữ kiện, tách khỏi lời luận theo nguồn'};
 const Evidence=({value})=><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{JSON.stringify(value,null,2)}</pre>;
@@ -47,12 +48,13 @@ export function ChartEvidencePanel({resource,onNavigate}){
   <p>Nguồn và quyền sử dụng vẫn UNRESOLVED. Mở cung để xem nguyên trạng đầy đủ quy định quan hệ, xuất xứ từng nút và đối chứng điều kiện; không tự bổ sung dự đoán.</p>
  </section>;
 }
-function Selected({context,selection,onNavigate}){
+function Selected({context,selection,onNavigate,temporalState,onTemporalChange}){
  const resource=useV3PreviewResource(selection,{chart:context.chartData,input:context.userInfo},context.chartProvider??(__V3_REAL_TRANSPORT__?realProvider:undefined));
- return <ChartEvidencePanel resource={resource} onNavigate={onNavigate} />;
+ return <><ChartEvidencePanel resource={resource} onNavigate={onNavigate} />
+  {resource?.response?.state==='ready'&&<InternalTemporalInspector context={context} chartId={selection.chartId} state={temporalState} onChange={onTemporalChange} onNavigate={onNavigate} />}</>;
 }
-export default function InternalV3ChartInspector({context,onNavigate}){
+export default function InternalV3ChartInspector({context,onNavigate,temporalState,onTemporalChange}){
  if(!__V3_LOCAL_PREVIEW__||!import.meta.env.DEV||import.meta.env.MODE!=='internal-preview'||!context?.chartData)return null;
  const selection={kind:'chart',chartId:committedRevision(context.chartData,context.userInfo)};
- return <Selected key={selection.chartId} context={context} selection={selection} onNavigate={onNavigate} />;
+ return <Selected key={selection.chartId} context={context} selection={selection} onNavigate={onNavigate} temporalState={temporalState} onTemporalChange={onTemporalChange} />;
 }
