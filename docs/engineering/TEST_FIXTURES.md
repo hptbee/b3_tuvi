@@ -305,3 +305,5 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 ## V3 P5 whole-chart evidence
 
 - `interpretationV3WholeChart.test.mjs`: existing source-comparative119-unit aggregation, P217 F02/F03 independently justified covered natal subset, P218 externally recorded carrier/branch subset, synthetic pin/provenance/identity/borrowing mutations; no complete F01, source authentication, expert golden or new interpretation approval.
+
+- `interpretationV3ChartPreview.test.mjs`: actual authenticated P5/P4/V3 server cast and lossless source-pinned transport; P217 F02/F03 covered separation and synthetic wire/provenance/graph-amplification attacks. No complete natal oracle or publication approval.
