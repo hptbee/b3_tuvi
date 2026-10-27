@@ -332,3 +332,9 @@ It establishes neither new classical meanings nor permission to publish.
 ## Sprint M temporal context
 
 `backend/test/temporalContext.test.mjs` consumes the frozen [P7 source-derived fixtures](../knowledge/research/v3-p7-temporal-domain/fixtures.authored.json): 19 classical/modern comparisons, 12 minor cells and four dated views. These are source-comparative expectations with shared inherited source/calendar ancestry, not expert goldens or event validation. All five Cục values and four sex/polarity directions are covered. Classical implied ages retain the inherited AI-image limitation. The real leap date is a gate-only control, not a full independently certified natal chart. Identity, malformed/proxy/accessor, source/profile, stale-request and release mutations are synthetic engineering controls. No T01/T05 research predicate is asserted as executable or applicable.
+
+## Sprint P temporal preview boundary
+
+`backend/test/temporalPreview.test.mjs` reuses the frozen P7 source-derived19major/12minor/four dated expectations as the expected side; no temporal predicate applicability is inferred. Source-only metadata fingerprints are contract pins, not calculation oracles. Malformed/stale/profile controls are synthetic.
+
+`backend/test/temporalPreview.integration.test.mjs` exercises the actual existing authenticated loopback worker, Ref001 source-derived contrast positions and independent Tết year boundaries; authorization, input tampering, withholding and legacy-protocol checks are engineering security regressions. No expert/source-authentication/publication approval is claimed.

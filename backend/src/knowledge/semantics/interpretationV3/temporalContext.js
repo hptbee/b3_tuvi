@@ -1,4 +1,4 @@
-// Private, headless calculation context. No routes or interpretation execution import this module.
+// Private calculation context. Only the authenticated preview adapter may inspect it; no public or interpretation execution caller.
 import Ajv from 'ajv';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -56,6 +56,25 @@ function evidenceVerified(pins) {
     } catch { return false; }
 }
 
+const evidenceDigest = (binding, pins, verified) => hash({ binding, pins, hashMethod: evidencePins.hashMethod, verified });
+const operands = kind => kind === 'dai_han' ? ['NATAL_MENH', 'NATAL_CUC', 'BIRTH_YEAR_POLARITY', 'SEX', 'NOMINAL_AGE', 'NATAL_LEAP_PROVENANCE']
+    : kind === 'tieu_han' ? ['BIRTH_YEAR_BRANCH', 'SEX', 'NOMINAL_AGE', 'NATAL_LAYOUT'] : ['VIEW_LUNAR_YEAR_IDENTITY', 'NATAL_LAYOUT'];
+const limitations = binding => [...(binding?.limitations ?? ['NO_IMPLEMENTED_SOURCE_PROFILE']), 'D7_OPEN_NO_INTERPRETATION_PROFILE_ADOPTED', 'SOURCE_AUTHENTICATION_AND_RIGHTS_NOT_CLEARED'];
+
+/** Source-only presentation contract. No chart/results, execution handles or approval are supplied. */
+export function temporalPreviewProfiles() {
+    return freeze(bindings.map(binding => {
+        const pins = evidencePins.profiles[binding.sourceProfileId];
+        const fingerprint = verified => hash({ schemaVersion: TEMPORAL_CONTEXT_VERSION,
+            periodKind: binding.periodKind, originLayer: binding.originLayer, calculationProfileId: binding.calculationProfileId,
+            sourceProfileId: binding.sourceProfileId, profileEvidenceDigest: evidenceDigest(binding, pins, verified),
+            sourceRefs: binding.sourceRefs, sourceEvidenceVerified: verified, evidencePins: pins,
+            requiredOperands: operands(binding.periodKind), limitations: limitations(binding) });
+        return { periodKind: binding.periodKind, originLayer: binding.originLayer, calculationProfileId: binding.calculationProfileId,
+            sourceProfileId: binding.sourceProfileId, metadataFingerprints: { verified: fingerprint(true), blocked: fingerprint(false) } };
+    }));
+}
+
 /** Recast and compare committed input, never accept client chart boxes, indexes or claimed validation. */
 export function prepareTemporalNatal(raw) {
     const snap = snapshotData(raw, { nodes: 128, depth: 5, keys: 12, string: 256 });
@@ -110,7 +129,7 @@ export function buildTemporalContext(handle, rawRequest) {
     const availability = calculationStatus === 'SUPPORTED' ? 'AVAILABLE' : calculationStatus === 'UNRESOLVED' ? 'UNRESOLVED' : 'NOT_EVALUABLE';
     const evidenceStatus = !binding || !verified ? 'BLOCKED' : missingAge ? 'UNRESOLVED'
         : cap.evidenceStatus ?? (calculationStatus === 'SUPPORTED' ? 'SUPPORTED_WITH_CONVENTION' : calculationStatus === 'INSUFFICIENT_INPUT' || calculationStatus === 'UNRESOLVED' ? 'UNRESOLVED' : 'BLOCKED');
-    const profileEvidenceDigest = hash(binding ? { binding, pins, hashMethod: evidencePins.hashMethod, verified } : { unsupported: true, periodKind: request.periodKind, sourceProfileId: request.sourceProfileId, calculationProfileId: request.calculationProfileId });
+    const profileEvidenceDigest = binding ? evidenceDigest(binding, pins, verified) : hash({ unsupported: true, periodKind: request.periodKind, sourceProfileId: request.sourceProfileId, calculationProfileId: request.calculationProfileId });
     const natalConventionDigest = hash(natal.profile);
     const identity = { version: TEMPORAL_CONTEXT_VERSION, natalRevision: natal.revision, natalConventionDigest, request, profileEvidenceDigest };
     const contextId = `temporal:${hash(identity)}`;
@@ -135,9 +154,8 @@ export function buildTemporalContext(handle, rawRequest) {
             capabilitySources: time ? time.provenance.capabilitySources[binding.capability] : [],
             ageOrigin: time?.provenance.ageOrigin ?? 'not_available', ageDerivation: time?.provenance.ageDerivation ?? 'not_applied',
             suppliedFields: time?.provenance.suppliedFields ?? [], derivedFields: time?.provenance.derivedFields ?? [],
-            requiredOperands: request.periodKind === 'dai_han' ? ['NATAL_MENH', 'NATAL_CUC', 'BIRTH_YEAR_POLARITY', 'SEX', 'NOMINAL_AGE', 'NATAL_LEAP_PROVENANCE']
-                : request.periodKind === 'tieu_han' ? ['BIRTH_YEAR_BRANCH', 'SEX', 'NOMINAL_AGE', 'NATAL_LAYOUT'] : ['VIEW_LUNAR_YEAR_IDENTITY', 'NATAL_LAYOUT'] },
-        limitations: [...(binding?.limitations ?? ['NO_IMPLEMENTED_SOURCE_PROFILE']), 'D7_OPEN_NO_INTERPRETATION_PROFILE_ADOPTED', 'SOURCE_AUTHENTICATION_AND_RIGHTS_NOT_CLEARED'],
+            requiredOperands: operands(request.periodKind) },
+        limitations: limitations(binding),
         interpretation: null, interpretationStatus: 'UNAVAILABLE', publicRelease: 'WITHHELD', method: 'NONE',
     });
 }

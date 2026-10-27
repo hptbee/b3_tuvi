@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { castLocalChart } from '../../backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js';
 import localChartProvider from '../src/preview/localChartProvider.js';
 import localPalaceProvider from '../src/preview/localPalaceProvider.js';
-import localProvider from '../src/preview/localProvider.js';
+import localProvider, {fetchLocalPreview} from '../src/preview/localProvider.js';
+import {adaptTemporalPreview,makeTemporalPeriod} from '../src/preview/temporalPreview.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 test('explicit local workflow executes actual provider and proxy; rejects unauthorized origin/header/budget',async()=>{
     const previous=process.env.B3_V3_EVALUATOR;process.env.B3_V3_EVALUATOR='1';
@@ -24,6 +25,10 @@ test('explicit local workflow executes actual provider and proxy; rejects unauth
         assert.equal(palace.dossier.unitIds.length,20);assert.equal(palace.method,'NONE');
         const whole=await localChartProvider({selection:{kind:'chart',chartId:selection.chartId},committed:{chart,input},signal:new AbortController().signal});
         assert.equal(Object.keys(whole.units).length,119);assert.equal(whole.method,'NONE');
+        const temporalSelection={kind:'temporal',chartId:selection.chartId,requestId:'proxy-period',period:makeTemporalPeriod('P7-C-CLASSICAL','13','')};
+        const temporal=await fetchLocalPreview({selection:temporalSelection,committed:{chart,input},signal:new AbortController().signal});
+        const model=await adaptTemporalPreview(temporal,temporalSelection,{chart,input});
+        assert.equal(model.state,'ready');assert.equal(model.context.physicalBranch.index,7);assert.equal(model.context.interpretation,null);assert.equal(model.context.publicRelease,'WITHHELD');
         for(const headers of [{'content-type':'application/json',origin},{'content-type':'application/json',origin:'https://attacker.example','x-b3-v3-preview':'1'}]) {
             const denied=await nativeFetch(origin+'/__internal/v3-preview',{method:'POST',headers,body:'{}'}); assert.equal(denied.status,403);
         }

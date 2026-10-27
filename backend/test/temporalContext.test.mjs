@@ -147,12 +147,16 @@ test('strict request/dossier validator rejects proposal envelopes, tampering, st
     assert.equal(evaluateV3Batch([c], ref).valid, false); // Neither context nor natal handle is an IU/V3 chart capability.
     assert.equal(evaluateV3Batch([{ unitId: 'P7-T01' }], ref).valid, false);
 });
-test('headless adapter has no runtime callers, source import in frontend, routes or public executable gateway', () => {
+test('temporal adapter has only its authenticated private caller and no public executable gateway', () => {
     const walk = path => readdirSync(path, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(path, e.name)) : [join(path, e.name)]);
     const importers = walk(join(root, 'backend/src')).filter(p => /\.m?js$/.test(p) && !p.endsWith('/temporalContext.js')
         && /(?:from|import\(?)\s*['"][^'"]*temporalContext\.js['"]/.test(readFileSync(p, 'utf8')));
-    assert.deepEqual(importers, []);
-    for (const p of walk(join(root, 'frontend/src')).filter(p => /\.[jt]sx?$/.test(p))) assert.ok(!/temporalContext\.js|b3\.temporal-context\/1/.test(readFileSync(p, 'utf8')), p);
+    assert.deepEqual(importers.map(p => p.replaceAll('\\', '/').split('/src/')[1]), ['knowledge/semantics/interpretationV3/preview/temporal.js']);
+    for (const p of walk(join(root, 'frontend/src')).filter(p => /\.[jt]sx?$/.test(p))) {
+        const source = readFileSync(p, 'utf8');
+        assert.ok(!/temporalContext\.js/.test(source), p);
+        if (/b3\.temporal-context\/1/.test(source)) assert.ok(p.replaceAll('\\', '/').endsWith('/src/preview/temporalPreview.js'), p);
+    }
 });
 
 // Isolated source-copy mutations: never write to the frozen repository packets or expose a runtime root override.
