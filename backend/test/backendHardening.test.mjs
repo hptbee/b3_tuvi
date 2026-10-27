@@ -232,7 +232,7 @@ try {
         for (const route of ['/api/combinations', '/api/health', '/api/numerology/profiles']) walk(await (await fetch(base + route)).json(), route, route !== '/api/combinations');
     }));
 
-    await test('static guard: nothing the server loads outside knowledge/semantics imports it; env reads are allow-listed', () => {
+    await test('static guard: only exact reviewed publication modules import semantics; env reads are allow-listed', () => {
         const srcRoot = fileURLToPath(new URL('../src/', import.meta.url));
         const files = [];
         (function walk(d) {
@@ -244,13 +244,13 @@ try {
         assert.ok(files.length > 50);
         const importers = files.filter(f => /(?:from|import\s*\()\s*['"][^'"]*\bsemantics\//.test(readFileSync(f, 'utf8')));
         // Release policy V2 (knowledge/stars/aiReleasePolicy.js) imports only the pure text helper personalPredictionHits
-        // for build-time regression validation. It is not loaded by the server: contextualResolver.test.mjs (static
-        // reachability from server, app and routes) and aiReleasePolicy.test.mjs (runtime import trace) prove it.
+        // for regression validation. Sprint F reuses it only through the governed V3 publication boundary;
+        // contextualResolver.test.mjs pins that complete graph and preserves private-preview isolation.
         // Contextual publication V1 (docs/tuvi/CONTEXTUAL_PUBLICATION_V1.md): contextualReleasePolicy.js is build-time only
         // (it names semantics/ only for the committed profile's candidate ids); contextualReleaseRuntime.js is the ONE
         // served module that evaluates contextual entries, and its semantics imports are pinned below (never the
         // resolver, the quality linter, the preview or any shadow, provisional or diagnostics module).
-        const BUILD_ONLY = ['knowledge/stars/aiReleasePolicy.js', 'knowledge/contextualRelease/contextualReleasePolicy.js'];
+        const POLICY_IMPORTERS = ['knowledge/stars/aiReleasePolicy.js', 'knowledge/contextualRelease/contextualReleasePolicy.js'];
         const SERVED_CONTEXTUAL = 'knowledge/contextualRelease/contextualReleaseRuntime.js';
         const semanticsLines = (rel) => (readFileSync(path.join(srcRoot, rel), 'utf8').replace(/\r\n/g, '\n').match(/^[^\n]*\bsemantics\/[^\n]*$/gm) ?? [])
             .filter((line) => /\bimport\b|\bexport\b|\bfrom\b|\brequire\(/.test(line));
@@ -265,8 +265,14 @@ try {
         // Import-scoped exemption: its only statement naming semantics/ is the single personalPredictionHits import.
         const policyText = readFileSync(path.join(srcRoot, 'knowledge/stars/aiReleasePolicy.js'), 'utf8').replace(/\r\n/g, '\n');
         assert.deepEqual((policyText.match(/^[^\n]*\bsemantics\/[^\n]*$/gm) ?? []).filter((line) => /\bimport\b|\bexport\b|\bfrom\b|\brequire\(/.test(line)),
-            ["import { personalPredictionHits } from '../semantics/contextualQuality.js';"], 'aiReleasePolicy.js imports exactly personalPredictionHits from semantics');
-        assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !BUILD_ONLY.includes(f) && f !== SERVED_CONTEXTUAL), [], 'semantic-engine modules are not wired into any served path');
+            ["import { personalPredictionHits } from '../semantics/personalPrediction.js';"], 'aiReleasePolicy.js imports exactly personalPredictionHits from semantics');
+        const SERVED_V3 = 'knowledge/v3Release/v3Execution.js';
+        assert.deepEqual(semanticsLines(SERVED_V3), [
+            "import {loadP2EncodingInputs,compileP2Placement} from '../semantics/interpretationV3/p2Encoding.js';",
+            "import {prepareV3P2Unit} from '../semantics/interpretationV3/p2Preparation.js';",
+            "import {prepareV3Chart,evaluateV3Batch} from '../semantics/interpretationV3/applicability.js';"
+        ], 'the governed V3 executor imports only reviewed P2 preparation and intrinsic/Rule E evaluation');
+        assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !POLICY_IMPORTERS.includes(f) && f !== SERVED_CONTEXTUAL && f !== SERVED_V3), [], 'no additional semantic-engine importer bypasses the reviewed publication gateways');
         const rel = f => path.relative(srcRoot, f).replaceAll('\\', '/');
         const envReaders = files.filter(f => /process\.env/.test(readFileSync(f, 'utf8'))).map(rel).sort();
         assert.deepEqual(envReaders, ['db/sqlite.js', 'http/numerologyRateLimit.js', 'http/publicRateConfig.js', 'knowledge/projection/buildProjection.js'],

@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { interpretChart } from '../src/interpretation/pipeline.js';
@@ -419,21 +419,24 @@ const scan = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (
 const SEM = path.join(BACKEND, 'src', 'knowledge', 'semantics');
 const OWN = ['contextualLeaves.js', 'contextualProfile.js', 'contextualResolver.js', 'contextualQuality.js'].map((f) => path.join(SEM, f));
 
-test('isolation: unreachable from server, app, pipeline, eligibility, publicAnalysis and routes except through the contextual publication runtime; no other module refers to it; no LLM', () => {
+test('isolation: contextual and V3 evaluation are reachable only through their governed publication gateways; no private preview or diagnostics; no LLM', () => {
     const MARK = /contextual(?:Leaves|Profile|Resolver|Quality|Preview)|buildContextualProfile|b3-contextual-stars|tu-hoa-school-tables|internal-contextual-resolver|resolveContextualInterpretation/;
     // Contextual publication V1 (docs/tuvi/CONTEXTUAL_PUBLICATION_V1.md): the ONE served path to contextual entries is
     // contextualReleaseRuntime.js (POST /api/contextual-interpretations). It may reach the entry evaluator, its leaves,
     // the committed profile and the school tables, but never the resolver, the quality linter, the preview, the
-    // profile generator or any release evaluator; and nothing else served reaches any contextual module at all.
+    // profile generator or any release evaluator. Sprint F separately permits the exact V3 gateway closure below.
     const RUNTIME = path.join(BACKEND, 'src', 'knowledge', 'contextualRelease', 'contextualReleaseRuntime.js');
+    const V3_RUNTIME = path.join(BACKEND, 'src', 'knowledge', 'v3Release', 'v3Runtime.js');
     const NEVER_SERVED = /contextual(?:Resolver|Quality|Preview)|buildContextual(?:Profile|Release)|internal-contextual-resolver|resolveContextualInterpretation|aiReleasePolicy|contextualReleasePolicy|starReleaseGates|editorial-vi|[\\/]docs[\\/]knowledge[\\/]research[\\/]/;
     const routes = scan(path.join(BACKEND, 'src', 'routes')).filter((f) => /\.(m?js)$/.test(f));
     const entries = [path.join(BACKEND, 'server.js'), path.join(BACKEND, 'src', 'app.js'), ...['pipeline.js', 'eligibility.js', 'publicAnalysis.js'].map((n) => scan(path.join(BACKEND, 'src')).find((f) => path.basename(f) === n)), ...routes];
     assert.ok(routes.length > 0);
     for (const entryFile of entries) {
         assert.ok(entryFile, 'entry exists');
-        for (const f of reachableFiles(entryFile, { skip: new Set([RUNTIME]) })) assert.ok(!MARK.test(f), `${f} is reachable from ${entryFile} other than through the contextual runtime`);
-        for (const f of reachableFiles(entryFile)) assert.ok(!NEVER_SERVED.test(f), `${f} is reachable from ${entryFile}`);
+        for (const f of reachableFiles(entryFile, { skip: new Set([RUNTIME, V3_RUNTIME]) })) assert.ok(!MARK.test(f), `${f} is reachable from ${entryFile} other than through the contextual runtime`);
+        for (const f of reachableFiles(entryFile, { skip: new Set([V3_RUNTIME]) })) assert.ok(!NEVER_SERVED.test(f), `${f} is reachable outside the V3 release gateway from ${entryFile}`);
+        // Even the reviewed gateway cannot expose legacy diagnostics, release research or local preview modules.
+        for (const f of reachableFiles(entryFile)) assert.doesNotMatch(f, /contextual(?:Resolver|Quality|Preview)|buildContextual(?:Profile|Release)|internal-contextual-resolver|contextualReleasePolicy|[\\/]docs[\\/]knowledge[\\/]research[\\/]|preview/i, `${f} is private`);
     }
     const throughRuntime = [...reachableFiles(RUNTIME)].filter((f) => MARK.test(f)).map((f) => path.relative(SEM, f).replaceAll('\\', '/')).sort();
     assert.deepEqual(throughRuntime, ['contextualLeaves.js', 'contextualProfile.js', 'profiles/b3-contextual-stars.v2.json', 'profiles/tu-hoa-school-tables.v1.json']);
@@ -441,22 +444,49 @@ test('isolation: unreachable from server, app, pipeline, eligibility, publicAnal
     assert.ok(reachableFiles(path.join(BACKEND, 'server.js')).size > 20, 'the walk sees the real graph');
     const SCRIPTS = ['contextualReport.mjs', 'buildContextualProfile.mjs', 'contextualPreview.mjs'].map((f) => path.join(BACKEND, 'scripts', f));
     // Release policy V2 (aiReleasePolicy.js) imports only the pure text helper personalPredictionHits for its regression
-    // validation (stars -> semantics, one way). It is build-time only: the reachability walk above proves no public
-    // entry (server, app, routes) reaches it or anything contextual.
+    // validation (stars -> semantics, one way). The governed V3 gateway reuses that exact policy;
+    // legacy public paths still cannot reach it.
     const RELEASE_POLICY_V2 = path.join(BACKEND, 'src', 'knowledge', 'stars', 'aiReleasePolicy.js');
     // Import-scoped, not path-scoped: the ONLY statement of that file naming semantics/ (static import, re-export or
     // dynamic import) is the single personalPredictionHits import.
     const semanticsStatements = (readFileSync(RELEASE_POLICY_V2, 'utf8').replace(/\r\n/g, '\n').match(/^[^\n]*\bsemantics\/[^\n]*$/gm) ?? [])
         .filter((line) => /\bimport\b|\bexport\b|\brequire\(|\bfrom\b/.test(line));
-    assert.deepEqual(semanticsStatements, ["import { personalPredictionHits } from '../semantics/contextualQuality.js';"]);
+    assert.deepEqual(semanticsStatements, ["import { personalPredictionHits } from '../semantics/personalPrediction.js';"]);
     // Contextual publication V1 modules that name the profile or its modules: the runtime (pinned in
     // backendHardening.test.mjs), the build-time release policy and its build script.
     const PUBLICATION = [RUNTIME, ...['contextualReleasePolicy.js', 'contextualContent.js'].map((f) => path.join(BACKEND, 'src', 'knowledge', 'contextualRelease', f)), path.join(BACKEND, 'scripts', 'buildContextualRelease.mjs')];
-    // V3 reuses the leaf primitives as a private consumer. Pin the exact dependency; every other
-    // contextual reference remains forbidden, and the complete V3 namespace must remain unserved.
+    // V3 reuses the leaf primitives as a governed consumer. Pin the exact dependency; every other
+    // contextual reference remains forbidden outside the canonical V3 publication boundary.
     const V3_ROOT = path.join(SEM, 'interpretationV3');
     const V3_APPLICABILITY = path.join(V3_ROOT, 'applicability.js');
-    for (const entryFile of entries) for (const file of reachableFiles(entryFile)) assert.ok(!file.startsWith(`${V3_ROOT}${path.sep}`), `private V3 module ${file} is reachable from ${entryFile}`);
+    for (const entryFile of entries) for (const file of reachableFiles(entryFile, { skip: new Set([V3_RUNTIME]) })) assert.ok(!file.startsWith(`${V3_ROOT}${path.sep}`), `private V3 module ${file} is reachable from ${entryFile}`);
+    // Additive Sprint F contract: reuse only the source-pinned P2 intrinsic evaluator and Rule E, never P3/P4/P5
+    // synthesis or authenticated local-preview transports. Pin the complete evaluator closure, not the namespace.
+    const v3Closure = [...reachableFiles(V3_RUNTIME, { skip: new Set([RUNTIME]) })];
+    assert.deepEqual(v3Closure.filter(f => f.startsWith(`${V3_ROOT}${path.sep}`)).map(f => path.relative(V3_ROOT, f).replaceAll('\\', '/')).sort(), [
+        'alternatives.js', 'applicability.js', 'p2Encoding.js', 'p2ExecutionPlan.js', 'p2Preparation.js', 'peers.js', 'reviewedPacket.js', 'reviewedV2.js', 'validate.js'
+    ]);
+    assert.deepEqual(v3Closure.filter(f => MARK.test(f)).map(f => path.relative(SEM, f).replaceAll('\\', '/')).sort(), ['contextualLeaves.js', 'profiles/tu-hoa-school-tables.v1.json']);
+    assert.deepEqual(v3Closure.filter(f => NEVER_SERVED.test(f)).map(f => path.relative(BACKEND, f).replaceAll('\\', '/')).sort(), [
+        'src/knowledge/stars/aiReleasePolicy.js', 'src/knowledge/stars/starReleaseGates.js'
+    ]);
+    assert.ok(reachableFiles(path.join(BACKEND, 'server.js')).has(V3_RUNTIME), 'the actual server reaches the governed V3 gateway');
+    const importers = scan(path.join(BACKEND, 'src')).filter(f => /\.m?js$/.test(f) && /\b(?:from|import\s*\()\s*['"][^'"]*v3Runtime\.js['"]/.test(readFileSync(f, 'utf8')));
+    assert.deepEqual(importers.map(f => path.relative(BACKEND, f).replaceAll('\\', '/')).sort(), ['src/routes/v3ReleaseRoutes.js'], 'no alternate route or public consumer can import the gateway');
+    // Mutation controls use scratch module declarations, not live executable copies or production decisions.
+    // The same walk must ignore the reviewed gateway and still detect a direct evaluator import beside it.
+    const scratch = mkdtempSync(path.join(BACKEND, '.v3-boundary-'));
+    try {
+        const entry = path.join(scratch, 'entry.mjs');
+        const specifier = f => path.relative(scratch, f).replaceAll('\\', '/');
+        const gatewayImport = `import '${specifier(V3_RUNTIME)}';\n`;
+        writeFileSync(entry, gatewayImport);
+        const bypass = () => [...reachableFiles(entry, { skip: new Set([RUNTIME, V3_RUNTIME]) })].filter(f => f.startsWith(`${V3_ROOT}${path.sep}`));
+        assert.deepEqual(bypass(), []);
+        writeFileSync(entry, gatewayImport + `import '${specifier(V3_APPLICABILITY)}';\n`);
+        assert.ok(bypass().includes(V3_APPLICABILITY), 'a direct evaluator bypass is detected even beside the legitimate gateway');
+    } finally { rmSync(scratch, { recursive: true, force: true }); }
+
     const allowed = new Set([...OWN, ...SCRIPTS, ...PUBLICATION, RELEASE_POLICY_V2, path.join(BACKEND, 'scripts', 'runTests.mjs')]);
     for (const f of [...scan(path.join(BACKEND, 'src')), ...scan(path.join(BACKEND, 'scripts')), path.join(BACKEND, 'server.js')].filter((x) => /\.(m?js)$/.test(x))) {
         if (allowed.has(f)) continue;
@@ -474,7 +504,7 @@ test('isolation: unreachable from server, app, pipeline, eligibility, publicAnal
     assert.deepEqual(specs(OWN[0]), ['../../data/tuHoaMap.json', '../../engine/constants.js', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', '../conditional/chartFacts.js', './plainSnapshot.js', './profiles/tu-hoa-school-tables.v1.json']);
     assert.deepEqual(specs(OWN[1]), ['../../../../docs/knowledge/interpretation-claims.json', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', './candidateProfile.js', './condition.js', './contextualLeaves.js', './profiles/b3-contextual-stars.v2.json']);
     assert.deepEqual(specs(OWN[2]), ['../../../../docs/knowledge/interpretation-claims.json', '../../data/rulesV2.json', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', '../../interpretation/pipeline.js', './condition.js', './contextualLeaves.js', './contextualProfile.js', './plainSnapshot.js', 'node:crypto', 'node:util']);
-    assert.deepEqual(specs(OWN[3]), ['../../engine/constants.js', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', './contextualProfile.js', './plainSnapshot.js']);
+    assert.deepEqual(specs(OWN[3]), ['../../engine/constants.js', '../../engine/palaceCatalog.js', '../../engine/starCatalog.js', './contextualProfile.js', './personalPrediction.js', './plainSnapshot.js']);
     for (const f of OWN) {
         const text = readFileSync(f, 'utf8');
         for (const token of [/\bfetch\s*\(/, /node:https?/, /anthropic|openai|langchain|@ai-sdk|node:net|child_process/i, /process\.env/, /writeFileSync|appendFileSync/]) assert.ok(!token.test(text), `${path.basename(f)} matches ${token}`);
@@ -482,7 +512,7 @@ test('isolation: unreachable from server, app, pipeline, eligibility, publicAnal
     // app.js mounts exactly the contextual publication route (no resolver, preview or internal route).
     assert.deepEqual(readFileSync(path.join(BACKEND, 'src', 'app.js'), 'utf8').match(/^.*contextual.*$/gim).filter((line) => !/^\s*\/\//.test(line)).map((line) => line.trim()), [
         "import { createContextualRoutes } from './routes/contextualRoutes.js';",
-        'export function createApp({ publicRateLimit = {}, starRelease, supportingStarRelease, contextualRelease } = {}) {',
+        'export function createApp({ publicRateLimit = {}, starRelease, supportingStarRelease, contextualRelease, v3Release } = {}) {',
         "app.use('/api/contextual-interpretations', createContextualRoutes(contextualRelease));"
     ]);
     // The internal scripts: no network, no server, no model. The preview CLI also writes nothing.
