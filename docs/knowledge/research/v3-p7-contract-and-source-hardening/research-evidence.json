@@ -1,0 +1,610 @@
+{
+  "imageArithmetic": [
+    {
+      "id": "G-W1-103R",
+      "inputEvidence": "INHERITED_AI_READING_NOT_REVERIFIED",
+      "direction": 1,
+      "periodIndex": 4,
+      "startAge": 43,
+      "endAge": 52,
+      "classicalBranch": "酉",
+      "modernBranch": "申",
+      "inheritedPrintedPalace": "酉",
+      "classicalFit": true,
+      "modernFit": false
+    },
+    {
+      "id": "G-W1-103L",
+      "inputEvidence": "INHERITED_AI_READING_NOT_REVERIFIED",
+      "direction": 1,
+      "periodIndex": 7,
+      "startAge": 75,
+      "endAge": 84,
+      "classicalBranch": "申",
+      "modernBranch": "未",
+      "inheritedPrintedPalace": "申",
+      "classicalFit": true,
+      "modernFit": false
+    },
+    {
+      "id": "G-W1-100R",
+      "inputEvidence": "INHERITED_AI_READING_NOT_REVERIFIED",
+      "direction": 1,
+      "periodIndex": 2,
+      "startAge": 22,
+      "endAge": 31,
+      "classicalBranch": "戌",
+      "modernBranch": "酉",
+      "inheritedPrintedPalace": "戌",
+      "classicalFit": true,
+      "modernFit": false
+    },
+    {
+      "id": "G-W1-100L",
+      "inputEvidence": "INHERITED_AI_READING_NOT_REVERIFIED",
+      "direction": 1,
+      "periodIndex": 4,
+      "startAge": 46,
+      "endAge": 55,
+      "classicalBranch": "寅",
+      "modernBranch": "丑",
+      "inheritedPrintedPalace": "寅",
+      "classicalFit": true,
+      "modernFit": false
+    },
+    {
+      "id": "G-W1-102R",
+      "inputEvidence": "INHERITED_AI_READING_NOT_REVERIFIED",
+      "direction": -1,
+      "periodIndex": 2,
+      "startAge": 25,
+      "endAge": 34,
+      "classicalBranch": "丑",
+      "modernBranch": "寅",
+      "inheritedPrintedPalace": "丑",
+      "classicalFit": true,
+      "modernFit": false
+    },
+    {
+      "id": "G-W1-102L",
+      "inputEvidence": "INHERITED_AI_READING_NOT_REVERIFIED",
+      "direction": -1,
+      "periodIndex": 4,
+      "startAge": 42,
+      "endAge": 51,
+      "classicalBranch": "辰",
+      "modernBranch": "巳",
+      "inheritedPrintedPalace": "辰",
+      "classicalFit": true,
+      "modernFit": false
+    },
+    {
+      "id": "G-W1-105R",
+      "inputEvidence": "INHERITED_AI_READING_NOT_REVERIFIED",
+      "direction": -1,
+      "periodIndex": 3,
+      "startAge": 34,
+      "endAge": 43,
+      "classicalBranch": "巳",
+      "modernBranch": "午",
+      "inheritedPrintedPalace": "巳",
+      "classicalFit": true,
+      "modernFit": false
+    },
+    {
+      "id": "G-W1-118L",
+      "inputEvidence": "INHERITED_AI_READING_NOT_REVERIFIED",
+      "direction": -1,
+      "periodIndex": 6,
+      "startAge": 66,
+      "endAge": 75,
+      "classicalBranch": "未",
+      "modernBranch": "申",
+      "inheritedPrintedPalace": "未",
+      "classicalFit": true,
+      "modernFit": false
+    },
+    {
+      "id": "G-W1-101R",
+      "inputEvidence": "INHERITED_AI_READING_NOT_REVERIFIED",
+      "direction": -1,
+      "periodIndex": 5,
+      "startAge": 56,
+      "endAge": 65,
+      "classicalBranch": "卯",
+      "modernBranch": "辰",
+      "inheritedPrintedPalace": "寅",
+      "classicalFit": false,
+      "modernFit": false
+    }
+  ],
+  "governance": {
+    "baseline": "979283b02d7f8f224cffae0dc117aebddca6fcc4",
+    "packet": "Sprint G",
+    "proposalStatus": "PROPOSED_NOT_ADOPTED",
+    "method": "NONE",
+    "executionAuthorization": "NONE",
+    "publication": "WITHHELD",
+    "ownerDecisions": {
+      "D-1": "OPEN",
+      "D-3": "OPEN",
+      "D-7": "OPEN"
+    },
+    "sourceAuthentication": "UNRESOLVED",
+    "expertValidation": "NONE",
+    "registeredEditorialReview": "NOT_PERFORMED"
+  },
+  "inheritedCoverage": {
+    "natalInputs": 9,
+    "majorWitnesses": 19,
+    "minorWitnesses": 12,
+    "viewWitnesses": 4,
+    "cucNumbers": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "sexPolarityDirections": [
+      "YANG_female",
+      "YANG_male",
+      "YIN_female",
+      "YIN_male"
+    ],
+    "birthTriads": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "interpretationCandidates": 5,
+    "predicateReady": [
+      "P7-T01",
+      "P7-T05"
+    ],
+    "executableUnits": 0,
+    "releasedUnits": 0
+  },
+  "newViews": [
+    {
+      "id": "G-T01-POS",
+      "natalId": "F02-F03-PT",
+      "solar": "2022-07-01",
+      "yearBranch": 2,
+      "result": "MATCH",
+      "selectedBranch": 2,
+      "nominalAge": 30,
+      "calendarClass": "PUBLISHED_ASTRONOMY",
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "inputClass": "NON_PERSONAL_REAL_INPUT"
+    },
+    {
+      "id": "G-T01-NEG",
+      "natalId": "F02-F03-PT",
+      "solar": "2023-07-01",
+      "yearBranch": 3,
+      "result": "NO_MATCH",
+      "selectedBranch": 2,
+      "nominalAge": 31,
+      "calendarClass": "PUBLISHED_ASTRONOMY",
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "inputClass": "NON_PERSONAL_REAL_INPUT"
+    },
+    {
+      "id": "G-T05-CHANGE",
+      "natalId": "REF001",
+      "solar": "2025-07-01",
+      "yearBranch": 5,
+      "maBranch": 11,
+      "functionId": "phuc_duc",
+      "oldSelectedBranch": 2,
+      "oldSelectionResult": "NO_MATCH",
+      "newSelectionResult": "MATCH",
+      "nominalAge": 33,
+      "calendarClass": "PUBLISHED_ASTRONOMY",
+      "evidenceClass": "SOURCE_RULE_DERIVED",
+      "inputClass": "NON_PERSONAL_REAL_INPUT"
+    }
+  ],
+  "proposals": [
+    {
+      "recordType": "CONTEXT_PROPOSAL",
+      "proposalStatus": "PROPOSED_NOT_ADOPTED",
+      "executionAuthorization": "NONE",
+      "contextId": "context:1cc0188eb1c72b4ef931754d12b72c5529a755fb53057ef3548e5805b8f50105",
+      "natal": {
+        "chartId": "chart:6f49624483aa192359113f246ea58bab3d3e2c83575d083e69f8187f23de2088",
+        "revisionDigest": "87450adcc24c3cd1ff3ac9af9ee37361ddf6a6546623b9e21f7655bfb5ab7c63",
+        "conventionDigest": "70c30cec31890f89fda395e76a34058fba2a132d2f97ed525fe1515bac31f555",
+        "menhBranch": 9,
+        "selectedBranch": 9,
+        "functionId": "menh"
+      },
+      "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+      "sourceProfileId": "QUANSHU_MING_QING",
+      "profileEvidenceDigest": "f0bf950a4ca94f7f985842fc9626d4d1447ddc7528532c9e6ffb8c62a52df137",
+      "period": {
+        "kind": "LUU_THAI_TUE",
+        "periodId": "period:bc6ed64bd90fa7ef5b4b0c09bb718687fc1e1edf792693c4434dc9b182367ead",
+        "nominalAge": 32,
+        "viewingLunarYear": 2024,
+        "yearBranch": 4,
+        "physicalBranch": 4,
+        "startAge": null,
+        "endAge": null
+      },
+      "boundaries": {
+        "ageConvention": "LUNAR_YEAR_DIFFERENCE_PLUS_ONE",
+        "yearBoundary": "TET_B3_UTC7",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "natalLeapConvention": "REGULAR_MONTH_SOURCE_VERIFIED",
+        "dayBoundary": "CIVIL_DATE_NO_23H_CASE"
+      },
+      "starInstances": [],
+      "calculationStatus": "SUPPORTED_WITH_CONVENTION",
+      "evidenceStatus": "SUPPORTED_WITH_CONVENTION",
+      "conventionReasons": [
+        "EXPLICIT_PROFILE_REQUIRED",
+        "OWNER_D7_OPEN"
+      ],
+      "sourceRefs": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "gaps": [],
+      "publication": {
+        "permission": "WITHHELD",
+        "registeredReview": "NOT_PERFORMED",
+        "traditionalValidation": "NONE"
+      }
+    },
+    {
+      "recordType": "CLAUSE_UNIT_PROPOSAL",
+      "proposalStatus": "PROPOSED_NOT_ADOPTED",
+      "executionAuthorization": "NONE",
+      "unitId": "G:P7-T01",
+      "priorCandidateId": "P7-T01",
+      "scope": "TEMPORAL_CLAUSE_PROPOSAL",
+      "contextId": "context:1cc0188eb1c72b4ef931754d12b72c5529a755fb53057ef3548e5805b8f50105",
+      "sourceProfileId": "QUANSHU_MING_QING",
+      "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+      "periodKind": "LUU_THAI_TUE",
+      "sourceRefs": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "statement": {
+        "nature": "TRADITIONAL_SYMBOLIC",
+        "valence": "MIXED",
+        "claimKind": "EMPHASIS_ONLY",
+        "priorTextRef": "docs/knowledge/research/v3-p7-temporal-domain/units.authored.json#P7-T01"
+      },
+      "condition": {
+        "path": "$.condition",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "Q-TAISUI",
+          "W1-TAISUI"
+        ],
+        "op": "same_branch",
+        "left": {
+          "kind": "PERIOD_POINTER_BRANCH",
+          "contextId": "context:1cc0188eb1c72b4ef931754d12b72c5529a755fb53057ef3548e5805b8f50105",
+          "originLayer": "PERIOD",
+          "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+          "sourceProfileId": "QUANSHU_MING_QING"
+        },
+        "right": {
+          "kind": "NATAL_MENH_BRANCH",
+          "contextId": "context:1cc0188eb1c72b4ef931754d12b72c5529a755fb53057ef3548e5805b8f50105",
+          "originLayer": "NATAL",
+          "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+          "sourceProfileId": "QUANSHU_MING_QING"
+        }
+      },
+      "exclusion": {
+        "path": "$.exclusion",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "Q-TAISUI"
+        ],
+        "op": "none_stated"
+      },
+      "counterfactuals": [],
+      "sourceFidelity": "NOT_REVIEWED",
+      "publication": {
+        "permission": "WITHHELD",
+        "registeredReview": "NOT_PERFORMED",
+        "traditionalValidation": "NONE"
+      }
+    },
+    {
+      "recordType": "RESULT_CONTRACT_EXAMPLE",
+      "proposalStatus": "PROPOSED_NOT_ADOPTED",
+      "executionAuthorization": "NONE",
+      "unitId": "G:P7-T01",
+      "contextId": "context:1cc0188eb1c72b4ef931754d12b72c5529a755fb53057ef3548e5805b8f50105",
+      "origin": "SCHEMA_EXAMPLE_NOT_RUNTIME_OUTPUT",
+      "calculationEvidenceStatus": "SUPPORTED_WITH_CONVENTION",
+      "applicability": {
+        "result": "NOT_EVALUABLE",
+        "determiningNodes": [],
+        "unresolved": [
+          "CONTRACT_NOT_ADOPTED",
+          "RUNTIME_NOT_IMPLEMENTED",
+          "OWNER_D7_OPEN"
+        ],
+        "maskedUnresolved": [],
+        "conventions": [],
+        "nonDecisiveConventions": [],
+        "peers": []
+      },
+      "publication": {
+        "permission": "WITHHELD",
+        "registeredReview": "NOT_PERFORMED",
+        "traditionalValidation": "NONE"
+      }
+    },
+    {
+      "recordType": "CONTEXT_PROPOSAL",
+      "proposalStatus": "PROPOSED_NOT_ADOPTED",
+      "executionAuthorization": "NONE",
+      "contextId": "context:c3e01cee4285ca4dbd4d646f8c20c864e18f7a8bb7a63e088a8de665cbd5272f",
+      "natal": {
+        "chartId": "chart:6f49624483aa192359113f246ea58bab3d3e2c83575d083e69f8187f23de2088",
+        "revisionDigest": "87450adcc24c3cd1ff3ac9af9ee37361ddf6a6546623b9e21f7655bfb5ab7c63",
+        "conventionDigest": "70c30cec31890f89fda395e76a34058fba2a132d2f97ed525fe1515bac31f555",
+        "menhBranch": 9,
+        "selectedBranch": 2,
+        "functionId": "no_boc"
+      },
+      "calculationProfileId": "PROPOSED-T1-ANNUAL",
+      "sourceProfileId": "T1_TANBIEN",
+      "profileEvidenceDigest": "77edabf1c4daac0cdde68fbe1553e0a7b69438f10378db40ca91d3121176b02a",
+      "period": {
+        "kind": "ANNUAL_STAR",
+        "periodId": "period:e2d0dae99617c65302247ccc5930ff07a42baca61d8551231560694f8512ebeb",
+        "nominalAge": 32,
+        "viewingLunarYear": 2024,
+        "yearBranch": 4,
+        "physicalBranch": 2,
+        "startAge": null,
+        "endAge": null
+      },
+      "boundaries": {
+        "ageConvention": "LUNAR_YEAR_DIFFERENCE_PLUS_ONE",
+        "yearBoundary": "TET_B3_UTC7",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "natalLeapConvention": "REGULAR_MONTH_SOURCE_VERIFIED",
+        "dayBoundary": "CIVIL_DATE_NO_23H_CASE"
+      },
+      "starInstances": [
+        {
+          "instanceId": "instance:ea8a31caf60e059d97ca3aced4f2737ec17fc8e1e002d34f805104e87d8bb5dc",
+          "starId": "luu_thien_ma",
+          "originLayer": "ANNUAL",
+          "contextId": "context:c3e01cee4285ca4dbd4d646f8c20c864e18f7a8bb7a63e088a8de665cbd5272f",
+          "physicalBranch": 2,
+          "calculationProfileId": "PROPOSED-T1-ANNUAL",
+          "sourceProfileId": "T1_TANBIEN",
+          "drivingStem": null,
+          "carrier": null,
+          "placementDriver": "VIEWING_YEAR_BRANCH",
+          "sourceRefs": [
+            "T1-ANNUAL"
+          ]
+        }
+      ],
+      "calculationStatus": "NOT_IMPLEMENTED",
+      "evidenceStatus": "BLOCKED",
+      "conventionReasons": [
+        "EXPLICIT_PROFILE_REQUIRED",
+        "OWNER_D7_OPEN"
+      ],
+      "sourceRefs": [
+        "T1-ANNUAL"
+      ],
+      "gaps": [
+        "T1_ANNUAL_RUNTIME_NOT_IMPLEMENTED"
+      ],
+      "publication": {
+        "permission": "WITHHELD",
+        "registeredReview": "NOT_PERFORMED",
+        "traditionalValidation": "NONE"
+      }
+    },
+    {
+      "recordType": "CLAUSE_UNIT_PROPOSAL",
+      "proposalStatus": "PROPOSED_NOT_ADOPTED",
+      "executionAuthorization": "NONE",
+      "unitId": "G:P7-T05",
+      "priorCandidateId": "P7-T05",
+      "scope": "TEMPORAL_CLAUSE_PROPOSAL",
+      "contextId": "context:c3e01cee4285ca4dbd4d646f8c20c864e18f7a8bb7a63e088a8de665cbd5272f",
+      "sourceProfileId": "T1_TANBIEN",
+      "calculationProfileId": "PROPOSED-T1-ANNUAL",
+      "periodKind": "ANNUAL_STAR",
+      "sourceRefs": [
+        "T1-ANNUAL"
+      ],
+      "statement": {
+        "nature": "TRADITIONAL_SYMBOLIC",
+        "valence": "NEUTRAL",
+        "claimKind": "MOVEMENT_DOMAIN_ONLY",
+        "priorTextRef": "docs/knowledge/research/v3-p7-temporal-domain/units.authored.json#P7-T05"
+      },
+      "condition": {
+        "path": "$.condition",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "T1-ANNUAL"
+        ],
+        "op": "all",
+        "items": [
+          {
+            "path": "$.condition.items[0]",
+            "origin": "SOURCE_STATED",
+            "evidence": [
+              "T1-ANNUAL"
+            ],
+            "op": "annual_star_at",
+            "instanceId": "instance:ea8a31caf60e059d97ca3aced4f2737ec17fc8e1e002d34f805104e87d8bb5dc",
+            "anchor": {
+              "kind": "NATAL_SELECTED_BRANCH",
+              "contextId": "context:c3e01cee4285ca4dbd4d646f8c20c864e18f7a8bb7a63e088a8de665cbd5272f",
+              "originLayer": "NATAL",
+              "calculationProfileId": "PROPOSED-T1-ANNUAL",
+              "sourceProfileId": "T1_TANBIEN"
+            }
+          },
+          {
+            "path": "$.condition.items[1]",
+            "origin": "PROJECT_CONVENTION",
+            "evidence": [
+              "T1-ANNUAL"
+            ],
+            "op": "function_mapping",
+            "branch": {
+              "kind": "NATAL_SELECTED_BRANCH",
+              "contextId": "context:c3e01cee4285ca4dbd4d646f8c20c864e18f7a8bb7a63e088a8de665cbd5272f",
+              "originLayer": "NATAL",
+              "calculationProfileId": "PROPOSED-T1-ANNUAL",
+              "sourceProfileId": "T1_TANBIEN"
+            },
+            "function": {
+              "kind": "NATAL_FUNCTION_ID",
+              "contextId": "context:c3e01cee4285ca4dbd4d646f8c20c864e18f7a8bb7a63e088a8de665cbd5272f",
+              "originLayer": "NATAL",
+              "calculationProfileId": "PROPOSED-T1-ANNUAL",
+              "sourceProfileId": "T1_TANBIEN"
+            }
+          }
+        ]
+      },
+      "exclusion": {
+        "path": "$.exclusion",
+        "origin": "SOURCE_STATED",
+        "evidence": [
+          "T1-ANNUAL"
+        ],
+        "op": "none_stated"
+      },
+      "counterfactuals": [
+        {
+          "nodePath": "$.condition.items[1]",
+          "alternative": "NEUTRALIZE",
+          "admissibility": "NEUTRALIZE_IF_MISSING",
+          "decisiveness": "FUTURE_COUNTERFACTUAL_CHECK_REQUIRED",
+          "alternativeMissing": true,
+          "neutralizedTruth": "MATCH"
+        }
+      ],
+      "sourceFidelity": "NOT_REVIEWED",
+      "publication": {
+        "permission": "WITHHELD",
+        "registeredReview": "NOT_PERFORMED",
+        "traditionalValidation": "NONE"
+      }
+    },
+    {
+      "recordType": "RESULT_CONTRACT_EXAMPLE",
+      "proposalStatus": "PROPOSED_NOT_ADOPTED",
+      "executionAuthorization": "NONE",
+      "unitId": "G:P7-T05",
+      "contextId": "context:c3e01cee4285ca4dbd4d646f8c20c864e18f7a8bb7a63e088a8de665cbd5272f",
+      "origin": "SCHEMA_EXAMPLE_NOT_RUNTIME_OUTPUT",
+      "calculationEvidenceStatus": "BLOCKED",
+      "applicability": {
+        "result": "NOT_EVALUABLE",
+        "determiningNodes": [],
+        "unresolved": [
+          "CONTRACT_NOT_ADOPTED",
+          "RUNTIME_NOT_IMPLEMENTED",
+          "OWNER_D7_OPEN"
+        ],
+        "maskedUnresolved": [],
+        "conventions": [],
+        "nonDecisiveConventions": [],
+        "peers": []
+      },
+      "publication": {
+        "permission": "WITHHELD",
+        "registeredReview": "NOT_PERFORMED",
+        "traditionalValidation": "NONE"
+      }
+    }
+  ],
+  "imageStatus": [
+    {
+      "id": "G-W1-103R",
+      "frame": "103 R",
+      "status": "BLOCKED_IMAGE_ACCESS",
+      "sourceEvidenceGrade": "CLASSICAL_IMPLIED_UNCHANGED"
+    },
+    {
+      "id": "G-W1-103L",
+      "frame": "103 L",
+      "status": "BLOCKED_IMAGE_ACCESS",
+      "sourceEvidenceGrade": "CLASSICAL_IMPLIED_UNCHANGED"
+    },
+    {
+      "id": "G-W1-100R",
+      "frame": "100 R",
+      "status": "BLOCKED_IMAGE_ACCESS",
+      "sourceEvidenceGrade": "CLASSICAL_IMPLIED_UNCHANGED"
+    },
+    {
+      "id": "G-W1-100L",
+      "frame": "100 L",
+      "status": "BLOCKED_IMAGE_ACCESS",
+      "sourceEvidenceGrade": "CLASSICAL_IMPLIED_UNCHANGED"
+    },
+    {
+      "id": "G-W1-102R",
+      "frame": "102 R",
+      "status": "BLOCKED_IMAGE_ACCESS",
+      "sourceEvidenceGrade": "CLASSICAL_IMPLIED_UNCHANGED"
+    },
+    {
+      "id": "G-W1-102L",
+      "frame": "102 L",
+      "status": "BLOCKED_IMAGE_ACCESS",
+      "sourceEvidenceGrade": "CLASSICAL_IMPLIED_UNCHANGED"
+    },
+    {
+      "id": "G-W1-105R",
+      "frame": "105 R",
+      "status": "BLOCKED_IMAGE_ACCESS",
+      "sourceEvidenceGrade": "CLASSICAL_IMPLIED_UNCHANGED"
+    },
+    {
+      "id": "G-W1-118L",
+      "frame": "118 L",
+      "status": "BLOCKED_IMAGE_ACCESS",
+      "sourceEvidenceGrade": "CLASSICAL_IMPLIED_UNCHANGED"
+    },
+    {
+      "id": "G-W1-101R",
+      "frame": "101 R",
+      "status": "BLOCKED_IMAGE_ACCESS",
+      "sourceEvidenceGrade": "CLASSICAL_IMPLIED_UNCHANGED"
+    }
+  ],
+  "blockers": [
+    {
+      "candidateId": "P7-T02",
+      "status": "SOURCE_BLOCKED"
+    },
+    {
+      "candidateId": "P7-T03",
+      "status": "SOURCE_BLOCKED"
+    },
+    {
+      "candidateId": "P7-T04-HUA",
+      "status": "SOURCE_BLOCKED"
+    }
+  ],
+  "newExecutableUnits": 0,
+  "newReleasedUnits": 0
+}

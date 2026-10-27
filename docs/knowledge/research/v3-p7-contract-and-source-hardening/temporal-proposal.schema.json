@@ -1,0 +1,1175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:b3:research:p7-temporal-proposal:1",
+  "title": "P7-A1/A2/A3 unadopted research contract",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/context"
+    },
+    {
+      "$ref": "#/$defs/clause"
+    },
+    {
+      "$ref": "#/$defs/resultExample"
+    }
+  ],
+  "$defs": {
+    "sourceRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publication": {
+      "type": "object",
+      "properties": {
+        "permission": {
+          "const": "WITHHELD"
+        },
+        "registeredReview": {
+          "const": "NOT_PERFORMED"
+        },
+        "traditionalValidation": {
+          "const": "NONE"
+        }
+      },
+      "required": [
+        "permission",
+        "registeredReview",
+        "traditionalValidation"
+      ],
+      "additionalProperties": false
+    },
+    "boundaries": {
+      "type": "object",
+      "properties": {
+        "ageConvention": {
+          "enum": [
+            "LUNAR_YEAR_DIFFERENCE_PLUS_ONE",
+            "EXPLICIT_NOMINAL_AGE",
+            "UNKNOWN"
+          ]
+        },
+        "yearBoundary": {
+          "enum": [
+            "TET_B3_UTC7",
+            "UNKNOWN"
+          ]
+        },
+        "timezone": {
+          "enum": [
+            "Asia/Ho_Chi_Minh",
+            "UNKNOWN"
+          ]
+        },
+        "natalLeapConvention": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dayBoundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "ageConvention",
+        "yearBoundary",
+        "timezone",
+        "natalLeapConvention",
+        "dayBoundary"
+      ],
+      "additionalProperties": false
+    },
+    "natal": {
+      "type": "object",
+      "properties": {
+        "chartId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revisionDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "conventionDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "menhBranch": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selectedBranch": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "functionId": {
+          "oneOf": [
+            {
+              "enum": [
+                "menh",
+                "huynh_de",
+                "phu_the",
+                "tu_tuc",
+                "tai_bach",
+                "tat_ach",
+                "thien_di",
+                "no_boc",
+                "quan_loc",
+                "dien_trach",
+                "phuc_duc",
+                "phu_mau"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "chartId",
+        "revisionDigest",
+        "conventionDigest",
+        "menhBranch",
+        "selectedBranch",
+        "functionId"
+      ],
+      "additionalProperties": false
+    },
+    "period": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "DAI_HAN",
+            "TIEU_HAN",
+            "LUU_THAI_TUE",
+            "ANNUAL_STAR"
+          ]
+        },
+        "periodId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nominalAge": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 125
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "viewingLunarYear": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1960,
+              "maximum": 2199
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "yearBranch": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "physicalBranch": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startAge": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 125
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endAge": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 134
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "periodId",
+        "nominalAge",
+        "viewingLunarYear",
+        "yearBranch",
+        "physicalBranch",
+        "startAge",
+        "endAge"
+      ],
+      "additionalProperties": false
+    },
+    "drivingStem": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "BIRTH",
+            "VIEWING",
+            "DECADE"
+          ]
+        },
+        "index": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tableId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "index",
+        "tableId",
+        "sourceRefs"
+      ],
+      "additionalProperties": false
+    },
+    "carrier": {
+      "type": "object",
+      "properties": {
+        "natalInstanceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "starId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "physicalBranch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 11
+        },
+        "tableId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceProfileId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "natalInstanceId",
+        "starId",
+        "physicalBranch",
+        "tableId",
+        "sourceProfileId",
+        "sourceRefs"
+      ],
+      "additionalProperties": false
+    },
+    "starInstance": {
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "starId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "originLayer": {
+          "enum": [
+            "NATAL",
+            "ANNUAL",
+            "DECADAL"
+          ]
+        },
+        "contextId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "physicalBranch": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calculationProfileId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceProfileId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "drivingStem": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/drivingStem"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "carrier": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/carrier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "placementDriver": {
+          "enum": [
+            "NATAL_INPUTS",
+            "VIEWING_YEAR_BRANCH",
+            "VIEWING_STEM",
+            "DECADE_STEM"
+          ]
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "instanceId",
+        "starId",
+        "originLayer",
+        "contextId",
+        "physicalBranch",
+        "calculationProfileId",
+        "sourceProfileId",
+        "drivingStem",
+        "carrier",
+        "placementDriver",
+        "sourceRefs"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "recordType": {
+          "const": "CONTEXT_PROPOSAL"
+        },
+        "proposalStatus": {
+          "const": "PROPOSED_NOT_ADOPTED"
+        },
+        "executionAuthorization": {
+          "const": "NONE"
+        },
+        "contextId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "natal": {
+          "$ref": "#/$defs/natal"
+        },
+        "calculationProfileId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceProfileId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profileEvidenceDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "period": {
+          "$ref": "#/$defs/period"
+        },
+        "boundaries": {
+          "$ref": "#/$defs/boundaries"
+        },
+        "starInstances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/starInstance"
+          },
+          "minItems": 0
+        },
+        "calculationStatus": {
+          "enum": [
+            "SUPPORTED_WITH_CONVENTION",
+            "NOT_IMPLEMENTED",
+            "INSUFFICIENT_INPUT",
+            "BLOCKED"
+          ]
+        },
+        "evidenceStatus": {
+          "enum": [
+            "SUPPORTED_WITH_CONVENTION",
+            "UNRESOLVED",
+            "BLOCKED"
+          ]
+        },
+        "conventionReasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "publication": {
+          "$ref": "#/$defs/publication"
+        }
+      },
+      "required": [
+        "recordType",
+        "proposalStatus",
+        "executionAuthorization",
+        "contextId",
+        "natal",
+        "calculationProfileId",
+        "sourceProfileId",
+        "profileEvidenceDigest",
+        "period",
+        "boundaries",
+        "starInstances",
+        "calculationStatus",
+        "evidenceStatus",
+        "conventionReasons",
+        "sourceRefs",
+        "gaps",
+        "publication"
+      ],
+      "additionalProperties": false
+    },
+    "operand": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "NATAL_MENH_BRANCH",
+            "PERIOD_POINTER_BRANCH",
+            "ANNUAL_STAR_BRANCH",
+            "NATAL_SELECTED_BRANCH",
+            "NATAL_FUNCTION_ID"
+          ]
+        },
+        "contextId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "originLayer": {
+          "enum": [
+            "NATAL",
+            "ANNUAL",
+            "PERIOD"
+          ]
+        },
+        "calculationProfileId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceProfileId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "contextId",
+        "originLayer",
+        "calculationProfileId",
+        "sourceProfileId"
+      ],
+      "additionalProperties": false
+    },
+    "node": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "origin": {
+              "enum": [
+                "SOURCE_STATED",
+                "SCHOOL_RULE",
+                "PROJECT_CONVENTION",
+                "EDITORIAL_SPLIT",
+                "RESEARCH_UNRESOLVED"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "op": {
+              "const": "all"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "path",
+            "origin",
+            "evidence",
+            "op",
+            "items"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "origin": {
+              "enum": [
+                "SOURCE_STATED",
+                "SCHOOL_RULE",
+                "PROJECT_CONVENTION",
+                "EDITORIAL_SPLIT",
+                "RESEARCH_UNRESOLVED"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "op": {
+              "const": "same_branch"
+            },
+            "left": {
+              "$ref": "#/$defs/operand"
+            },
+            "right": {
+              "$ref": "#/$defs/operand"
+            }
+          },
+          "required": [
+            "path",
+            "origin",
+            "evidence",
+            "op",
+            "left",
+            "right"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "origin": {
+              "enum": [
+                "SOURCE_STATED",
+                "SCHOOL_RULE",
+                "PROJECT_CONVENTION",
+                "EDITORIAL_SPLIT",
+                "RESEARCH_UNRESOLVED"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "op": {
+              "const": "annual_star_at"
+            },
+            "instanceId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "anchor": {
+              "$ref": "#/$defs/operand"
+            }
+          },
+          "required": [
+            "path",
+            "origin",
+            "evidence",
+            "op",
+            "instanceId",
+            "anchor"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "origin": {
+              "enum": [
+                "SOURCE_STATED",
+                "SCHOOL_RULE",
+                "PROJECT_CONVENTION",
+                "EDITORIAL_SPLIT",
+                "RESEARCH_UNRESOLVED"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "op": {
+              "const": "function_mapping"
+            },
+            "branch": {
+              "$ref": "#/$defs/operand"
+            },
+            "function": {
+              "$ref": "#/$defs/operand"
+            }
+          },
+          "required": [
+            "path",
+            "origin",
+            "evidence",
+            "op",
+            "branch",
+            "function"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "origin": {
+              "enum": [
+                "SOURCE_STATED",
+                "SCHOOL_RULE",
+                "PROJECT_CONVENTION",
+                "EDITORIAL_SPLIT",
+                "RESEARCH_UNRESOLVED"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "op": {
+              "const": "none_stated"
+            }
+          },
+          "required": [
+            "path",
+            "origin",
+            "evidence",
+            "op"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "origin": {
+              "enum": [
+                "SOURCE_STATED",
+                "SCHOOL_RULE",
+                "PROJECT_CONVENTION",
+                "EDITORIAL_SPLIT",
+                "RESEARCH_UNRESOLVED"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "op": {
+              "const": "unresolved"
+            },
+            "operand": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reasonCode": {
+              "type": "string",
+              "minLength": 1
+            },
+            "blocker": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "path",
+            "origin",
+            "evidence",
+            "op",
+            "operand",
+            "reasonCode",
+            "blocker"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "clause": {
+      "type": "object",
+      "properties": {
+        "recordType": {
+          "const": "CLAUSE_UNIT_PROPOSAL"
+        },
+        "proposalStatus": {
+          "const": "PROPOSED_NOT_ADOPTED"
+        },
+        "executionAuthorization": {
+          "const": "NONE"
+        },
+        "unitId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priorCandidateId": {
+          "enum": [
+            "P7-T01",
+            "P7-T05"
+          ]
+        },
+        "scope": {
+          "const": "TEMPORAL_CLAUSE_PROPOSAL"
+        },
+        "contextId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceProfileId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calculationProfileId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "periodKind": {
+          "enum": [
+            "LUU_THAI_TUE",
+            "ANNUAL_STAR"
+          ]
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "statement": {
+          "type": "object",
+          "properties": {
+            "nature": {
+              "const": "TRADITIONAL_SYMBOLIC"
+            },
+            "valence": {
+              "enum": [
+                "MIXED",
+                "NEUTRAL"
+              ]
+            },
+            "claimKind": {
+              "enum": [
+                "EMPHASIS_ONLY",
+                "MOVEMENT_DOMAIN_ONLY"
+              ]
+            },
+            "priorTextRef": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "nature",
+            "valence",
+            "claimKind",
+            "priorTextRef"
+          ],
+          "additionalProperties": false
+        },
+        "condition": {
+          "$ref": "#/$defs/node"
+        },
+        "exclusion": {
+          "$ref": "#/$defs/node"
+        },
+        "counterfactuals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nodePath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "alternative": {
+                "type": "string",
+                "minLength": 1
+              },
+              "admissibility": {
+                "enum": [
+                  "RECORDED_READING",
+                  "NEUTRALIZE_IF_MISSING"
+                ]
+              },
+              "decisiveness": {
+                "const": "FUTURE_COUNTERFACTUAL_CHECK_REQUIRED"
+              },
+              "alternativeMissing": {
+                "const": true
+              },
+              "neutralizedTruth": {
+                "const": "MATCH"
+              }
+            },
+            "required": [
+              "nodePath",
+              "alternative",
+              "admissibility",
+              "decisiveness",
+              "alternativeMissing",
+              "neutralizedTruth"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "sourceFidelity": {
+          "const": "NOT_REVIEWED"
+        },
+        "publication": {
+          "$ref": "#/$defs/publication"
+        }
+      },
+      "required": [
+        "recordType",
+        "proposalStatus",
+        "executionAuthorization",
+        "unitId",
+        "priorCandidateId",
+        "scope",
+        "contextId",
+        "sourceProfileId",
+        "calculationProfileId",
+        "periodKind",
+        "sourceRefs",
+        "statement",
+        "condition",
+        "exclusion",
+        "counterfactuals",
+        "sourceFidelity",
+        "publication"
+      ],
+      "additionalProperties": false
+    },
+    "applicability": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "enum": [
+            "APPLIES",
+            "APPLIES_UNDER_CONVENTION",
+            "DOES_NOT_APPLY",
+            "UNRESOLVED",
+            "CONTESTED",
+            "EXCLUDED",
+            "NOT_EVALUABLE"
+          ]
+        },
+        "determiningNodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "maskedUnresolved": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "conventions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "nonDecisiveConventions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "peers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "unitId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "peerEffect": {
+                "enum": [
+                  "LIVE_PEER",
+                  "SHOWN_TOGETHER",
+                  "NONE",
+                  "REPLACES_RIGHT"
+                ]
+              },
+              "relationStatus": {
+                "type": "string",
+                "minLength": 1
+              },
+              "result": {
+                "enum": [
+                  "APPLIES",
+                  "APPLIES_UNDER_CONVENTION",
+                  "DOES_NOT_APPLY",
+                  "UNRESOLVED",
+                  "CONTESTED",
+                  "EXCLUDED",
+                  "NOT_EVALUABLE"
+                ]
+              }
+            },
+            "required": [
+              "unitId",
+              "peerEffect",
+              "relationStatus",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "result",
+        "determiningNodes",
+        "unresolved",
+        "maskedUnresolved",
+        "conventions",
+        "nonDecisiveConventions",
+        "peers"
+      ],
+      "additionalProperties": false
+    },
+    "resultExample": {
+      "type": "object",
+      "properties": {
+        "recordType": {
+          "const": "RESULT_CONTRACT_EXAMPLE"
+        },
+        "proposalStatus": {
+          "const": "PROPOSED_NOT_ADOPTED"
+        },
+        "executionAuthorization": {
+          "const": "NONE"
+        },
+        "unitId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contextId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "const": "SCHEMA_EXAMPLE_NOT_RUNTIME_OUTPUT"
+        },
+        "calculationEvidenceStatus": {
+          "enum": [
+            "SUPPORTED_WITH_CONVENTION",
+            "UNRESOLVED",
+            "BLOCKED"
+          ]
+        },
+        "applicability": {
+          "$ref": "#/$defs/applicability"
+        },
+        "publication": {
+          "$ref": "#/$defs/publication"
+        }
+      },
+      "required": [
+        "recordType",
+        "proposalStatus",
+        "executionAuthorization",
+        "unitId",
+        "contextId",
+        "origin",
+        "calculationEvidenceStatus",
+        "applicability",
+        "publication"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

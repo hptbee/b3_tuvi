@@ -1,0 +1,102 @@
+[
+  {
+    "id": "G-T02",
+    "candidateId": "P7-T02",
+    "status": "SOURCE_BLOCKED",
+    "evidence": [
+      "Q-DECADE",
+      "G-W2-DIPPER"
+    ],
+    "nodeFindings": [
+      {
+        "path": "$.condition.items[0]",
+        "term": "全吉",
+        "finding": "Q-DECADE130 names 紫微天府天同太陽太陰昌曲祿存 for a branch-specific clause, not an exhaustive global 吉 roster. W2 distinguishes 正曜 from 魁鉞天馬亦是吉星. Neither licenses all source 吉 adjectives to one engine category.",
+        "kind": "SOURCE_SCOPE_LIMIT"
+      },
+      {
+        "path": "$.condition.items[1]",
+        "term": "廟旺得地",
+        "finding": "Grade words are located, but mapping to D-1 remains open; no boolean from default display grades.",
+        "kind": "SCHOOL_RULE_OPEN"
+      },
+      {
+        "path": "$.condition.items[2]",
+        "term": "空",
+        "finding": "W2 L92 names 天空地劫, supporting a textual identity candidate; does not establish equality to engine 地空 or resolve all uses of 空/空亡.",
+        "kind": "IDENTITY_OPEN"
+      }
+    ],
+    "unlock": [
+      "Source-scoped roster and quantifier",
+      "D-1 grade mapping",
+      "Explicit star identity mapping for 空",
+      "Annual/minor evil-star groups and clause attachment"
+    ]
+  },
+  {
+    "id": "G-T03",
+    "candidateId": "P7-T03",
+    "status": "SOURCE_BLOCKED",
+    "evidence": [
+      "Q-HALVES",
+      "W1-HALVES",
+      "G-W2-DIPPER",
+      "G-W1-DIPPER"
+    ],
+    "nodeFindings": [
+      {
+        "path": "$.condition.items[0]",
+        "term": "南北斗",
+        "finding": "W2 names single 北/南 classes plus dual classes. W1 inherited 輔弼南北斗 differs from W2 輔弼北斗; 文曲北斗 contrasts with T1 Nam. Membership can be transcribed per source, but dual membership timing is undefined.",
+        "kind": "SOURCE_DISAGREEMENT"
+      },
+      {
+        "path": "$.condition.items[2]",
+        "term": "上半年/下半年",
+        "finding": "Neither timing passage states whether half-year begins at lunar new year, a birthday, or entry date. Five-year offsets in a selected decade do not define half-year boundaries.",
+        "kind": "SOURCE_SILENT"
+      }
+    ],
+    "unlock": [
+      "Source-specific membership including unresolved dual treatment",
+      "Exact half-year boundary",
+      "Eligible source-specific base interpretation to qualify"
+    ]
+  },
+  {
+    "id": "G-T04",
+    "candidateId": "P7-T04-HUA",
+    "status": "SOURCE_BLOCKED",
+    "evidence": [
+      "Q-HUAJI",
+      "G-W2-HUAJI"
+    ],
+    "nodeFindings": [
+      {
+        "path": "$.condition.items[0]",
+        "term": "化忌",
+        "finding": "W2 names the natal Hóa Kỵ and repeats 小限/大限 duration; source-table carrier variants still require D-3. This is not annual Hóa authority.",
+        "kind": "SCHOOL_RULE_OPEN"
+      },
+      {
+        "path": "$.condition.items[1]",
+        "term": "逢/相遇/宮中見",
+        "finding": "W2552 explicitly says 二限宮中見忌星, a local-palace condition for that stanza. It does not define every 逢 in W1435 as same-palace or tam-phuong.",
+        "kind": "CLAUSE_SPECIFIC_GEOMETRY"
+      },
+      {
+        "path": "$.exclusion",
+        "term": "入廟反為佳/更兼遇吉",
+        "finding": "W2 stanza preserves mitigation and adversity together. W2546 also differs from WS1 in 紫府昌曲 wording and adds source-specific exceptions. Do not attach all these as automatic global rescue/exclusion.",
+        "kind": "ATTACHMENT_AND_GRADE_OPEN"
+      }
+    ],
+    "unlock": [
+      "D-3 natal carrier table",
+      "Located definition or reviewed attachment of contact zone",
+      "D-1 for 入廟/落陷",
+      "Separate stanza/prose variants and exact rescue scope"
+    ]
+  }
+]
