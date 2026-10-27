@@ -1,0 +1,99 @@
+{
+  "evidenceClass": "HAND_DERIVED",
+  "reviewMethod": "Independent reviewer counted source rules before engine formulas/output were exposed",
+  "controls": [
+    {
+      "fixtureId": "REF001",
+      "expected": {
+        "giai_than": 1,
+        "thien_y": 2,
+        "nguyet_duc": 2,
+        "thien_dieu": 2,
+        "dau_quan": 2,
+        "thien_thuong": 2,
+        "luu_ha": 2,
+        "kiep_sat": 2,
+        "van_tinh": 3,
+        "bat_toa": 4,
+        "thien_su": 4,
+        "thien_la": 4,
+        "duong_phu": 5,
+        "thien_phuc": 5,
+        "pha_toai": 5,
+        "thien_quy": null,
+        "thien_quan": 6,
+        "thien_duc": 6,
+        "qua_tu": 7,
+        "quoc_an": 8,
+        "dia_giai": 8,
+        "an_quang": 8,
+        "thien_giai": 9,
+        "tam_thai": 10,
+        "thien_tru": 10,
+        "thien_hinh": 10,
+        "dia_vong": 10,
+        "co_than": 11
+      },
+      "quyCandidates": {
+        "RETRACE": 6,
+        "ABSOLUTE_BACKWARD": 4,
+        "MODERN_FORWARD": 2
+      }
+    },
+    {
+      "fixtureId": "K-BING",
+      "expected": {
+        "giai_than": 10,
+        "thien_y": 2,
+        "nguyet_duc": 5,
+        "thien_dieu": 2,
+        "dau_quan": 2,
+        "thien_thuong": 5,
+        "luu_ha": 7,
+        "kiep_sat": 5,
+        "van_tinh": 8,
+        "bat_toa": 11,
+        "thien_su": 7,
+        "thien_la": 4,
+        "duong_phu": 10,
+        "thien_phuc": 0,
+        "pha_toai": 5,
+        "thien_quy": null,
+        "thien_quan": 5,
+        "thien_duc": 9,
+        "qua_tu": 10,
+        "quoc_an": 1,
+        "dia_giai": 8,
+        "an_quang": 4,
+        "thien_giai": 9,
+        "tam_thai": 3,
+        "thien_tru": 0,
+        "thien_hinh": 10,
+        "dia_vong": 10,
+        "co_than": 2
+      },
+      "quyCandidates": {
+        "RETRACE": 10,
+        "ABSOLUTE_BACKWARD": 8,
+        "MODERN_FORWARD": 4
+      }
+    }
+  ],
+  "waterTableCells": [
+    {
+      "fixtureId": "N-TET-DAY00",
+      "cuc": 2,
+      "lunarDay": 1,
+      "branch": 1,
+      "locator": "T1 p7 water chart bottom row second cell from left:1-24-25; fixed chart orientation T1p5"
+    },
+    {
+      "fixtureId": "N-WATER-DAY3",
+      "cuc": 2,
+      "lunarDay": 3,
+      "branch": 2,
+      "locator": "T1 p7 water chart bottom row left cell:2-3-26-27; fixed chart orientation T1p5"
+    }
+  ],
+  "fullMajorStarGolden": false
+}

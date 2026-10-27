@@ -1,0 +1,34 @@
+{
+  "profiles": [
+    {
+      "id": "B3_DECLARED_DAY15",
+      "authority": "EXISTING_PRODUCT_CONVENTION_NOT_HISTORICAL_SOURCE",
+      "rule": "Leap day>=15 uses following month, else same; late23 retains civil date",
+      "decisionRef": "A9-04 / A9 time-convention record; unchanged",
+      "goldenScope": "CONVENTION_CONFORMANCE_ONLY"
+    },
+    {
+      "id": "IZTRO_AFTER15",
+      "authority": "PINNED_SOFTWARE_PROFILE_NOT_INDEPENDENT_TRADITION",
+      "rule": "Leap day>15 uses following month, day15 stays; no late23 comparability claimed",
+      "sourceRef": "N-M-LEAP",
+      "goldenScope": "SOFTWARE_PROFILE_COMPARISON_ONLY"
+    },
+    {
+      "id": "UNIVERSAL_LEAP_OR_23H",
+      "authority": "NONE",
+      "rule": null,
+      "goldenScope": "NOT_VERIFIED"
+    }
+  ],
+  "uncertainCalendarControl": {
+    "solar": "2175-01-22",
+    "expected": "UNDECIDED_NO_FORCED_GOLDEN"
+  },
+  "metadata": {
+    "birthNapAmName": "NOT_VERIFIED_FULL_NAME",
+    "birthElement": "REUSE_T1_YEAR_ELEMENT_TABLE_WHERE_EXPLICIT",
+    "cucLabel": "SOURCE_TABLE_LABEL_COMPARISON_ONLY",
+    "supportingGrades": "DISPLAY_ONLY_NO_APPROVED_D1_OPERAND"
+  }
+}
