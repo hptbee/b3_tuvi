@@ -87,3 +87,21 @@ it('owns knowledge visibility with the selected physical star and rejects obsole
   expect(reduce(selected, act('select', 3, { starKey: 'star-3' })).knowledgeOpen).toBe(false);
   expect(reduce(INITIAL_INTERACTION, act('select', 3, { knowledge: true })).knowledgeOpen).toBe(false);
 });
+
+it('whole-chart mode shares selection ownership, preserves independent focus and returns to ordinary palace/star shapes',()=>{
+ const previous=reduce(INITIAL_INTERACTION,act('select',3,{starKey:'star-3'}));
+ const whole=reduce(previous,{type:'select_chart',chart});
+ expect(whole).toMatchObject({chart,wholeChart:true,palaceId:null,starKey:null,open:true,knowledgeOpen:false});
+ const focused=reduce(whole,act('focus',8));expect(focused.wholeChart).toBe(true);expect(focused.open).toBe(true);
+ const palace=reduce(focused,act('select',2));expect(palace).not.toHaveProperty('wholeChart');expect(palace.palaceId).toBe(2);
+ const star=reduce(palace,act('select',2,{starKey:'star-2'}));expect(star.starKey).toBe('star-2');
+ expect(reduce(star,act('clear_star',2))).toMatchObject({palaceId:2,starKey:null,open:true});
+ expect(reduce(whole,{type:'close',chart}).open).toBe(false);
+ expect(reduce(whole,{type:'clear_selection',chart})).toMatchObject({wholeChart:false,palaceId:null,open:false});
+});
+it('whole-chart mode rejects partial charts and resets when the committed chart identity changes',()=>{
+ expect(reduce(INITIAL_INTERACTION,{type:'select_chart',chart:{palaces:{1:chart.palaces[1]}}})).toBe(INITIAL_INTERACTION);
+ const old=reduce(INITIAL_INTERACTION,{type:'select_chart',chart}),nextChart={palaces:chart.palaces};
+ const current=reduce(old,{type:'select_chart',chart:nextChart});expect(current.chart).toBe(nextChart);
+ expect(reduce(current,{type:'close',chart})).toBe(current);
+});
