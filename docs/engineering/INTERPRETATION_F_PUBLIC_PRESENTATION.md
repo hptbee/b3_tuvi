@@ -50,5 +50,5 @@ Production graph checks require the public presentation module while excluding
 backend/research/test/private-preview modules and the withheld pilot/fixture text.
 Browser E2E is unnecessary for these HTTP/component/native-details interactions.
 Exact complete regression results and owner release steps are recorded separately
-in the final Sprint F verification handoff. Source authenticity and rights remain
+in the [final Sprint F verification handoff](INTERPRETATION_F_VERIFICATION.md). Source authenticity and rights remain
 unresolved; registered publication review has not been executed.
