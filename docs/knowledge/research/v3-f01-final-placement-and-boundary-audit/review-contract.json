@@ -1,0 +1,21 @@
+{
+  "purpose": "Fixed research review target; build never refreshes these hashes",
+  "files": {
+    "rules.authored.json": "2521ee333ff8cd6aac8c3c002058345863c90ab3b781d9e187ff2387b5d91fd8",
+    "sources.authored.json": "ef6db2af104e2a1b21422936f5cb98dcf11fdbb2d03bbc72b4dcb5806f6a0acb",
+    "fixtures.authored.json": "072ecd2b6da21e36be81f6465584e5b9fd4972e1dbe13c584fed6ca31c0fd23c",
+    "hand-controls.authored.json": "7a688582b69110f809fb32b56381660f004103a1e3c767aac20b711cfd08b973",
+    "governance.authored.json": "d80914c3c27c40e01859a5ded5a1f71da3a3cfcf5d78c3ab48085d92a7534998",
+    "boundary-profiles.authored.json": "970172375fb4202355ce44883b33c968cc1d24276bd9360fbedbea71fe5a8822",
+    "metadata.authored.json": "b603f4cca062bac623d766eb0a378bb5faad7e8a69d6414fabccb7a41aad1fc1",
+    "bindings.authored.json": "d33351feca936997cb20dd0f682e09b519baf2fbe47a8666b3d8adb06f0af753",
+    "decision-refs.authored.json": "fcfd04db72d3a8d919ea4631a62761b857d6efad20e495a77113ed41d7127b24",
+    "provenance.authored.json": "c06b966f6045daa9c224e367a0852e90aed9590566e0f8b07802508a58b44059",
+    "evidence/acquisition.json": "c6e99ab2a22c2fdfefb67ef7d596c24ca67118dfa3aef7de74ece0a29b8f886e",
+    "evidence/engine-observed.json": "41cf1f0873a439b4bb3a4adffe6f4d532038c80f3bec9e0922c467922657f61e",
+    "evidence/external-observed.json": "d0b5ef7c5196b549ef5676cf45c142eea1aebff8185dacc114ad63d80460d6d8",
+    "derive.mjs": "005ac4597d710fda160f090116e3db34d5adddd254f6136e0e37f3328780c276",
+    "context.mjs": "c4216c402c50e0b853a467904593aaa916558d137aa96c73244707840bb0d8d3",
+    "semantic-impact.authored.json": "15c29d30fa55c5e05a1ac23c06c0a7e5e16ce4488a1995e9a9d660674cc885c5"
+  }
+}

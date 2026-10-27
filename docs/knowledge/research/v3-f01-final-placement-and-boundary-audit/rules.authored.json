@@ -1,0 +1,370 @@
+{
+  "indexing": "TY_ZERO_BASED_INCLUSIVE_ANCHOR_ZERO_STEPS",
+  "remainingIds": [
+    "giai_than",
+    "thien_y",
+    "nguyet_duc",
+    "thien_dieu",
+    "dau_quan",
+    "thien_thuong",
+    "luu_ha",
+    "kiep_sat",
+    "van_tinh",
+    "bat_toa",
+    "thien_su",
+    "thien_la",
+    "duong_phu",
+    "thien_phuc",
+    "pha_toai",
+    "thien_quy",
+    "thien_quan",
+    "thien_duc",
+    "qua_tu",
+    "quoc_an",
+    "dia_giai",
+    "an_quang",
+    "thien_giai",
+    "tam_thai",
+    "thien_tru",
+    "thien_hinh",
+    "dia_vong",
+    "co_than"
+  ],
+  "families": [
+    {
+      "id": "THAI_TOA",
+      "stars": [
+        "tam_thai",
+        "bat_toa"
+      ],
+      "primary": "N-T1-P12",
+      "profiles": [
+        "T1_TANBIEN"
+      ]
+    },
+    {
+      "id": "QUANG_QUY",
+      "stars": [
+        "an_quang",
+        "thien_quy"
+      ],
+      "primary": "N-T1-P12",
+      "profiles": [
+        "T1_TANBIEN",
+        "MODERN_SETUP"
+      ]
+    },
+    {
+      "id": "DUC",
+      "stars": [
+        "thien_duc",
+        "nguyet_duc"
+      ],
+      "primary": "N-T1-P12",
+      "profiles": [
+        "T1_TANBIEN"
+      ]
+    },
+    {
+      "id": "HINH_DIEU_Y",
+      "stars": [
+        "thien_hinh",
+        "thien_dieu",
+        "thien_y"
+      ],
+      "primary": "N-T1-P12",
+      "profiles": [
+        "T1_TANBIEN"
+      ]
+    },
+    {
+      "id": "AN_PHU",
+      "stars": [
+        "quoc_an",
+        "duong_phu"
+      ],
+      "primary": "N-T1-AN-GIAI",
+      "profiles": [
+        "T1_TANBIEN"
+      ]
+    },
+    {
+      "id": "GIAI",
+      "stars": [
+        "thien_giai",
+        "dia_giai",
+        "giai_than"
+      ],
+      "primary": "N-T1-AN-GIAI",
+      "profiles": [
+        "T1_TANBIEN"
+      ]
+    },
+    {
+      "id": "THUONG_SU",
+      "stars": [
+        "thien_thuong",
+        "thien_su"
+      ],
+      "primary": "N-T1-PALACE",
+      "profiles": [
+        "T1_TANBIEN"
+      ]
+    },
+    {
+      "id": "LA_VONG",
+      "stars": [
+        "thien_la",
+        "dia_vong"
+      ],
+      "primary": "N-T1-PALACE",
+      "profiles": [
+        "T1_TANBIEN"
+      ]
+    },
+    {
+      "id": "QUAN_PHUC",
+      "stars": [
+        "thien_quan",
+        "thien_phuc"
+      ],
+      "primary": "N-T1-QUAN-CO",
+      "profiles": [
+        "T1_TANBIEN"
+      ]
+    },
+    {
+      "id": "CO_QUA",
+      "stars": [
+        "co_than",
+        "qua_tu"
+      ],
+      "primary": "N-T1-QUAN-CO",
+      "profiles": [
+        "T1_TANBIEN"
+      ]
+    },
+    {
+      "id": "KIEP_SAT",
+      "stars": [
+        "kiep_sat"
+      ],
+      "primary": "N-T1-KIEP-PHA",
+      "profiles": [
+        "T1_TANBIEN"
+      ]
+    },
+    {
+      "id": "PHA_TOAI",
+      "stars": [
+        "pha_toai"
+      ],
+      "primary": "N-T1-KIEP-PHA",
+      "profiles": [
+        "T1_TANBIEN"
+      ]
+    },
+    {
+      "id": "LUU_HA",
+      "stars": [
+        "luu_ha"
+      ],
+      "primary": "N-T1-STEM",
+      "profiles": [
+        "T1_TANBIEN"
+      ]
+    },
+    {
+      "id": "THIEN_TRU",
+      "stars": [
+        "thien_tru"
+      ],
+      "primary": "N-T1-STEM",
+      "profiles": [
+        "T1_TANBIEN",
+        "MODERN_SETUP"
+      ]
+    },
+    {
+      "id": "VAN_TINH",
+      "stars": [
+        "van_tinh"
+      ],
+      "primary": "N-T1-STEM",
+      "profiles": [
+        "T1_TANBIEN"
+      ]
+    },
+    {
+      "id": "DAU_QUAN",
+      "stars": [
+        "dau_quan"
+      ],
+      "primary": "N-T1-DAU",
+      "profiles": [
+        "T1_TANBIEN"
+      ]
+    }
+  ],
+  "luuHaByStem": [
+    9,
+    10,
+    7,
+    4,
+    5,
+    6,
+    8,
+    3,
+    11,
+    2
+  ],
+  "truByStem": [
+    5,
+    6,
+    0,
+    5,
+    6,
+    8,
+    2,
+    6,
+    9,
+    10
+  ],
+  "modernTruByStem": [
+    5,
+    6,
+    0,
+    5,
+    6,
+    8,
+    2,
+    6,
+    9,
+    11
+  ],
+  "vanByStem": [
+    5,
+    6,
+    8,
+    9,
+    8,
+    9,
+    11,
+    0,
+    2,
+    3
+  ],
+  "quanByStem": [
+    7,
+    4,
+    5,
+    2,
+    3,
+    9,
+    11,
+    9,
+    10,
+    6
+  ],
+  "phucByStem": [
+    9,
+    8,
+    0,
+    11,
+    3,
+    2,
+    6,
+    5,
+    6,
+    5
+  ],
+  "coByBranch": [
+    2,
+    2,
+    5,
+    5,
+    5,
+    8,
+    8,
+    8,
+    11,
+    11,
+    11,
+    2
+  ],
+  "quaByBranch": [
+    10,
+    10,
+    1,
+    1,
+    1,
+    4,
+    4,
+    4,
+    7,
+    7,
+    7,
+    10
+  ],
+  "kiepByBranch": [
+    5,
+    2,
+    11,
+    8,
+    5,
+    2,
+    11,
+    8,
+    5,
+    2,
+    11,
+    8
+  ],
+  "phaByBranch": [
+    5,
+    1,
+    9,
+    5,
+    1,
+    9,
+    5,
+    1,
+    9,
+    5,
+    1,
+    9
+  ],
+  "profileAuthorities": {
+    "T1_TANBIEN": "Bounded working-PDF source rules; no whole-astrolabe approval",
+    "MODERN_SETUP": "Only explicit modern QUANG_QUY/THIEN_TRU alternate rules"
+  },
+  "ambiguities": [
+    {
+      "starId": "thien_quy",
+      "profile": "T1_TANBIEN",
+      "reason": "Reverse inclusive count then lùi lại1: retrace versus fixed absolute backward unresolved; no chosen form"
+    }
+  ],
+  "identityBindings": [
+    {
+      "starId": "thien_dieu",
+      "sourceName": "Thiên Riêu",
+      "basis": "T1§8.15 paired ThiênY placement; canonical label correspondence only"
+    },
+    {
+      "starId": "van_tinh",
+      "sourceName": "Lưu Niên Văn Tinh",
+      "basis": "T1§8.33 explicitly uses birth-year stem; no viewed-year/annual meaning inferred"
+    },
+    {
+      "starId": "giai_than",
+      "sourceName": "Giải Thần",
+      "basis": "T1§8.18 physically same palace as PhượngCác/year, not monthly解神"
+    },
+    {
+      "starId": "thien_thuong",
+      "sourceName": "Thiên Thương",
+      "basis": "NôBộc physical function; complete order via earlier independently verified registry, not malformed T1p6 prose"
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+[
+  {
+    "path": "backend/src/calendar/b3Calendar.js",
+    "lfSha256": "6840c7c9a3031af860d05362d6e8131c0940dd7ce0b1aff14ea41eec344b43ee",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/calendar/b3Range.js",
+    "lfSha256": "6ccf139614d0e5b26fe4ac5a09bcdbfe28acb1b07d430fa330b2a5c0ab2be01f",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/calendar/calendarProfiles.js",
+    "lfSha256": "14a715702413eb78a09ff601107b354a2f0c27ad8178584238bbf85e0c30297d",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/calendar/legacyConverterEvidence.js",
+    "lfSha256": "e024e46a69151850ce14da6571293dc32d90b197cca290e2444262097f8a9541",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/calendar/profiles/astro-hmer-v1.json",
+    "lfSha256": "b57412075d966ac41085b42803c707bedc8a6b91bbde313d9d94cfaed864a6c7",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/calendar/profiles/astro-utc7-v1.json",
+    "lfSha256": "fce7dd4a0642ba9392a8bfa9fccea8d893a5572b550bb05a8898f1cd1f724f1b",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/calendar/profiles/astro-utc8-v1.json",
+    "lfSha256": "1f8db5d91bc4e7d6fe8e8c8f64664e1bd68b37b4192f8b8f237abe3833b2503b",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
+    "lfSha256": "ea72c43fcc971adb481af207012ab966d725d342f406b2ffc3873add84961a16",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/calendar/profiles/vn-historical-experimental-v1.json",
+    "lfSha256": "3349819ab3948395e96f4eaccab189db2e99b69d643731139bda6ed9d923a8f7",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/calendar/profiles/vn-reference-v1.json",
+    "lfSha256": "01919d66a8428a532e6a5281ec31dad4e4ee81ba6d8a0c9159fff7a6a10a16d6",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/NAP_AM_MAP.json",
+    "lfSha256": "7b51e01db0da1d03e1c3050de3c3c82054669ddfc5d6b98eeec1ad71cae3f44a",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/brightness-profiles/rt-engine-convention.v1.json",
+    "lfSha256": "b6d90e0574d777b243541abd3e83a60d5b8811540a494b65b1fbb69d3d40b63d",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json",
+    "lfSha256": "854d53a49313f471b3ef9f632b542fe24ec984d139f7474bec5eda094a3b1ef7",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/brightness-profiles/wqc-qing-ws2.v1.json",
+    "lfSha256": "560e7e3dde1fa80c05792e220b347985a4e24e5bc1828d35eec456185b772bdb",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/bsArray.json",
+    "lfSha256": "e6b34abbb232f315400d1cd3bfb8873b25c3dc6e4b2725279d0e202915ebcfd6",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/combinations.json",
+    "lfSha256": "b4851dbd49ad7f51512277fa0580e2d3ccd58c32c92604a79d3489278477a96f",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/formulaV1.mjs",
+    "lfSha256": "c90d37f3a002d1d318f3ab4e9d5324dd35211f7f04b2b69be912dfc373ddcdce",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/khoiMap.json",
+    "lfSha256": "4f8aca679c2fb977a64dad35e64a348815a7f68918482a6ec0e14c0a6ead96e7",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/locMap.json",
+    "lfSha256": "51428adc15f8664a955bda2fd78510e03037d5e565aeab3185bca38ed8f4b16f",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/meanings/legacy-palaces.v1.json",
+    "lfSha256": "3044458073b06405fd7a08c8286c59a6a57ddce9ae35a9724338bc865379c981",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/meanings/legacy-stars.v1.json",
+    "lfSha256": "2cdcd9f61d4bcfa9b3ac53bd817fa37f7e5a50796f181409a38c3f2798a651be",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/phuRing.json",
+    "lfSha256": "1fe813a8af7b3173b10a912ad2a6ea4faf216c359cdfc01ab1d235d198cbc1ec",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/placementReference.json",
+    "lfSha256": "b2f60cd2fd25fc42114e12650cdbffb8a428c21f1dc6b4f18685244e0f0c0576",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/rulesV2.json",
+    "lfSha256": "d0fba077e3c00e1f7e114184a3de022985b0e460c31deab1ae351690905a4858",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/starStatus.json",
+    "lfSha256": "2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/tsArray.json",
+    "lfSha256": "5c9e18c4d0a775bad68ada00bb89cedc563b7388f34306e91494660aee840d26",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/tuHoaMap.json",
+    "lfSha256": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/tuviRing.json",
+    "lfSha256": "19e4f6f5c27de6d92aad3cc5323b8f3b13b7ec2ffa69de5e884fa567e9eb8fcb",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/data/vietMap.json",
+    "lfSha256": "f8a2727d255a3a5bb7a481bf698001819cd5660553adeba6ee351e3e4d4f0b26",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/chartInput.js",
+    "lfSha256": "f8dd5bb4dfe0c556794fce189abbea9cf134e934beb5f4e6c17a5980ae25bf54",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/chartQuery.js",
+    "lfSha256": "5471e8ccf436aa6b2c2c4194934766d104edbcfb42b05e224df974df66db7b47",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/combinationMatch.js",
+    "lfSha256": "d524b699254af55ed72bc68c8b7f827bc4d4f8d8ea8a27252fc86f285208b758",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/combinationPublic.js",
+    "lfSha256": "c1231346511b80aee9b69f254c5875cbb02e45bed026b024f9656040a8339707",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/conditionEval.js",
+    "lfSha256": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/constants.js",
+    "lfSha256": "849e69d15a2709e7350f09b673fe558774db9eb3d02116a1b5c23a0d38da18ef",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/contradiction.js",
+    "lfSha256": "2251e5b3366dc8cfa1c7d9ba3e82b0327ccd68f02adc4bec67ad0e9fca086e76",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/evaluationLayers.js",
+    "lfSha256": "891c0257d8d97c31cf3e9c4d99a2d718352486f930d423f267551c926f3bae28",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/evidenceV3.js",
+    "lfSha256": "cf487b664105b3049995676f45ea66dbcda1394d7eff69b6d57ef422dfc47941",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/formulaRelations.js",
+    "lfSha256": "14ff047e606b6af37c782d725524e97d568b0017b613fcf882699ff9389573f2",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/hourBranch.js",
+    "lfSha256": "c9e4c30c2939c64bdab3a98d378200f2be8ecbf801bb33446a74fc262827d625",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/lunar.js",
+    "lfSha256": "16324a19bc725173d0a498e2fd55d37b138986ff0f82c5ecf7eeba8ceb0d02ae",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/normalizeChart.js",
+    "lfSha256": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/palaceCatalog.js",
+    "lfSha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/palaceRelation.js",
+    "lfSha256": "91ed9232b41866b74abbddb470e7bbfed48e9e5c509f5e3a7daaf229a5fe88d5",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/ruleEngine.js",
+    "lfSha256": "231aa3318d7a99061fc9b465af110a38ef4286c892cbfc29fbc9f6b8dc032dba",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/schoolProfile.js",
+    "lfSha256": "a828a2a63abd5ffb9b17fb84b07e5a339510205a4be41eab44fa763f76be6890",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/starCatalog.js",
+    "lfSha256": "5fc308599204b76e6a801a8ecbef1967b297f14514fde8d67c03be4f17188317",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/starNames.js",
+    "lfSha256": "e2e57372c9df9e4c5bce9c6082260421901bb8d9cbb09341d08e1a37b9586417",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/src/engine/tuviRules.mjs",
+    "lfSha256": "d9f2fbcd3a3877eccfe10ce83485d9c50d1ab63b1bfdab93da4a6f6876c8b343",
+    "role": "OBSERVED_ENGINE_CODE_NOT_EXPECTATION"
+  },
+  {
+    "path": "backend/test/fixtures/b3Utc7References.mjs",
+    "lfSha256": "0050ad9e651c151244db4b79568e170da4acb1a2664f3053d91f88041d99b224",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "backend/test/fixtures/de441Utc7Events.mjs",
+    "lfSha256": "f00e7b6f50c70b697e2909f09e29c13fadf7c79cc01617252a0fc79be9c86930",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "backend/test/fixtures/publishedNewMoons.mjs",
+    "lfSha256": "fb35a2be3ab740906c13d1b4278ff6cbdc4d09022a3c16bba4ccaa936a347ed1",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/engineering/calendar/ORACLE_V4.md",
+    "lfSha256": "4e91024b708df49374a44b3f8fcf5ab7d547b0305e2f6f5ef63c4ba17c7cb33c",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/fortune/modern-decadal-mutagen/source-span.txt",
+    "lfSha256": "93fe46cdcf03529c47c7bda24b1081922d582da204cdaf449673482162e0acdf",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+    "lfSha256": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-body-and-csi07-source-hardening/fixtures.authored.json",
+    "lfSha256": "05f4735b19239699ae9f139041aa05bdc71d006a069c4b1bc900cdc7fa0698b3",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-independent-placement-audit/audit.json",
+    "lfSha256": "8d17c1a4fffe5738cc1ce23bcb73566cc60082446b5a983794f574061a61f5e7",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/derive.mjs",
+    "lfSha256": "cb73908c671d5c5e2ebb92aa311c56d118e22f8fb7942e38979f5c15747b6d74",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/external-observed.json",
+    "lfSha256": "a5b53f7471b9fc253da229fac7c8721d1430691e8e7a37b1e33488fdf853fb31",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/external-package-lock.json",
+    "lfSha256": "819bfafd8ed9a5caf98dcc755b8df9bdd2a49dff3e5a9961230f613eb0f880dd",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt",
+    "lfSha256": "cfaffa2a7dbd8244526f57af6460ae225d5429a56279922406fe25e8121206bf",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/fixtures.authored.json",
+    "lfSha256": "50fe3036fcb070ed06a79788924024d7f3959886f43bf87ca002b61b47bb27b3",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/observe-engine.mjs",
+    "lfSha256": "550d7d46c5556326d67d98912d6f1cc7b50ee68352a7224b54a33669b3fb6d43",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/rules.authored.json",
+    "lfSha256": "896bf34956527ed0c7e916ca1ba19598bae9837882b80c97ef4678ecc9418f03",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+    "lfSha256": "3b0c2e9b6337a0ad6af41e3c7d111a99d398c568a5b6a6b9c6962bc96f726e41",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+    "lfSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p3-ref001-interactions/formations.authored.json",
+    "lfSha256": "7c6c836ae061c8ccca96aac6bc65d15f7e12c3f9e0f20171d12c76598f24bb5a",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+    "lfSha256": "5da4d9bce9fbdb674db267d50e80d63a21639f376688d524afc49a4e3d653731",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p5-domain-completeness/derive.mjs",
+    "lfSha256": "45c33ac7bd111dfcf31523457c854852b4d990e4bc39eea73a76dd6b1d3309c6",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p5-domain-completeness/evidence/t1-definitions.txt",
+    "lfSha256": "f5afd141e8024f87384c210d7ab97ac348b73e90756da3ab7ec89bb11dfa66e7",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p5-domain-completeness/evidence/t1-element-cycles.txt",
+    "lfSha256": "594092a4e507be3e8ff8d0708b295beefa7c2e8d1fa7b7f15360c75a4b469d15",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/research.authored.json",
+    "lfSha256": "01e87cf81062066ff2c029088686c91e280f4f33a49aa343d4e3454bf4d05be1",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/v3-p7-temporal-domain/common.mjs",
+    "lfSha256": "a001108ae23e4745e6258c1c6dce7171e904e51d26c9e253e029d751f96d5fdf",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/vietnamese-editorial-adjudication-v1/a9-fortune/DECISIONS.json",
+    "lfSha256": "73243e3d119e68683a7bd397e4b1f4595c65e0fd2ee5d01dbab909f43448c7a7",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/knowledge/research/vietnamese-editorial-adjudication-v1/a9-fortune/FORTUNE_CONVENTIONS.md",
+    "lfSha256": "6dc8aeefbbc97661c3de603b46981a9db7f6939f2ea4604327ce5d5b35e25b19",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/tuvi/ENGINE_CALENDAR_CONVENTIONS.md",
+    "lfSha256": "16bb121462f3495c4f05fccdb7b25724a72bc8cacae9cfea8b81daee41e47dc2",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  },
+  {
+    "path": "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+    "lfSha256": "ad7b2d1bc213dac4448d7e06ca11b9f93094b5bb369b9e6c37b7c5a81f004074",
+    "role": "IMMUTABLE_SOURCE_OR_PRIOR_EVIDENCE"
+  }
+]

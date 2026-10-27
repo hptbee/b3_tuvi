@@ -1,0 +1,108 @@
+{
+  "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "pdfBytes": 2202452,
+  "httpStatus": 200,
+  "extractor": "pypdf 6.10.0 page join and bounded substrings; LF/trailing-space trim",
+  "extracts": [
+    {
+      "id": "N-T1-P12",
+      "file": "n-t1-p12.txt",
+      "pages": [
+        12
+      ],
+      "start": "8.12. Bộ sao Thai Tọa",
+      "end": "8.16. Bộ sao"
+    },
+    {
+      "id": "N-T1-AN-GIAI",
+      "file": "n-t1-an-giai.txt",
+      "pages": [
+        12,
+        13
+      ],
+      "start": "8.17. Bộ sao Ấn Phù",
+      "end": "8.19. Bộ sao"
+    },
+    {
+      "id": "N-T1-PALACE",
+      "file": "n-t1-palace.txt",
+      "pages": [
+        13
+      ],
+      "start": "8.21. Bộ sao Thương Sứ",
+      "end": "8.23. Bộ sao"
+    },
+    {
+      "id": "N-T1-QUAN-CO",
+      "file": "n-t1-quan-co.txt",
+      "pages": [
+        14
+      ],
+      "start": "8.24. Bộ sao Quan Phúc",
+      "end": "8.26. Sao"
+    },
+    {
+      "id": "N-T1-KIEP-PHA",
+      "file": "n-t1-kiep-pha.txt",
+      "pages": [
+        15
+      ],
+      "start": "8.28. Sao Kiếp Sát",
+      "end": "8.30. Sao"
+    },
+    {
+      "id": "N-T1-STEM",
+      "file": "n-t1-stem.txt",
+      "pages": [
+        16
+      ],
+      "start": "8.31. Sao Lưu Hà",
+      "end": "8.34. Sao"
+    },
+    {
+      "id": "N-T1-DAU",
+      "file": "n-t1-dau.txt",
+      "pages": [
+        16
+      ],
+      "start": "8.35. Sao Đẩu Quân",
+      "end": "8.36. Sao"
+    },
+    {
+      "id": "N-T1-GRID",
+      "file": "n-t1-grid.txt",
+      "pages": [
+        5
+      ],
+      "start": "1. ĐỊNH CUNG",
+      "end": "2. TÌM BẢN MỆNH"
+    },
+    {
+      "id": "N-T1-WATER",
+      "file": "n-t1-water.txt",
+      "pages": [
+        7
+      ],
+      "start": "8.1. Tử Vi tinh hệ",
+      "end": null
+    },
+    {
+      "id": "N-T1-ANCHORS",
+      "file": "n-t1-anchors.txt",
+      "pages": [
+        11
+      ],
+      "start": "8.7. Bộ sao Tả Hữu",
+      "end": "8.9. Bộ sao Long Phượng"
+    }
+  ],
+  "renderedPagesRead": [
+    7,
+    12,
+    16
+  ],
+  "historicalOriginalAuthenticated": false,
+  "authentication": "UNRESOLVED",
+  "rights": "UNRESOLVED"
+}
