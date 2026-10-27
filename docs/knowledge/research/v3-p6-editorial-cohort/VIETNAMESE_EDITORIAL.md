@@ -73,4 +73,3 @@ Toàn Thư luận Thiên Tướng tại cung Quan Lộc: khi đồng cung Vũ Kh
 **Giới hạn trường phái:** Chỉ mô tả bản chép thuộc họ nguồn QING_IZTRO; chưa xác thực lịch sử hoặc đối chiếu mọi trường phái. Không dùng bảng độ sáng hay Tứ Hóa để hoàn tất điều kiện.
 
 **Ánh xạ phát biểu:** Đoạn chính ↔ câu gốc; điều kiện ↔ cây `condition`; loại trừ ↔ `exclusion: null` của đúng đơn vị; giải thích thêm ↔ ngữ cảnh dòng nguồn và ranh giới từng câu; lưu ý ↔ sắc thái nguồn và chính sách biên tập; quan hệ ↔ hồ sơ P1/P2. Ánh xạ máy đọc được nằm trong `statementMap` của candidates.authored.json.
-

@@ -1,0 +1,229 @@
+{
+  "schema": "b3.sprint-s-engine-observation/1",
+  "class": "ENGINE_CAST",
+  "baseline": "6ae2d02cc9f2e12fbbec48eb838e7577782a49bc",
+  "sourceCheckpoint": "8b7a19fa10afff6089597f30956dd5dfb38471c7",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "sourceProfile": "ziwei-quanshu-iztro-transcription",
+  "engineVersion": "b3-normalized-natal-v1",
+  "publication": "INTERNAL_ONLY_WITHHELD",
+  "registeredReviewCompleted": false,
+  "charts": [
+    {
+      "id": "REF001",
+      "solar": "1993-03-10",
+      "hour": 12,
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 18,
+        "leap": false
+      },
+      "school": "vn-tam-hop-default",
+      "chartSha256": "0eb107dfdfcc731683ce590b9153239bd867810156ef3d93be01f62c8faa3836",
+      "expectedFacts": {
+        "menh": 9,
+        "than": 9,
+        "cuc": 3,
+        "palaces": {
+          "thien_di": 3,
+          "no_boc": 2,
+          "quan_loc": 1
+        },
+        "main": {
+          "tu_vi": 7,
+          "thien_phu": 9,
+          "vu_khuc": 3,
+          "that_sat": 3,
+          "pha_quan": 7,
+          "thien_co": 6,
+          "thien_luong": 2,
+          "thien_tuong": 1
+        }
+      },
+      "observedFacts": {
+        "menh": 9,
+        "than": 9,
+        "cuc": 3,
+        "palaces": {
+          "thien_di": 3,
+          "no_boc": 2,
+          "quan_loc": 1
+        },
+        "main": {
+          "tu_vi": 7,
+          "thien_phu": 9,
+          "vu_khuc": 3,
+          "that_sat": 3,
+          "pha_quan": 7,
+          "thien_co": 6,
+          "thien_luong": 2,
+          "thien_tuong": 1
+        }
+      }
+    },
+    {
+      "id": "F02-F03-PT",
+      "solar": "1993-03-10",
+      "hour": 2,
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 18,
+        "leap": false
+      },
+      "school": "vn-tam-hop-default",
+      "chartSha256": "5f91ba8523a6d11e52c2358140ce5e7e07cb332e086d6fc7183b4f60b07094ef",
+      "expectedFacts": {
+        "menh": 2,
+        "than": 4,
+        "cuc": 2,
+        "palaces": {
+          "thien_di": 8
+        },
+        "main": {
+          "tu_vi": 10,
+          "thien_phu": 6,
+          "vu_khuc": 6,
+          "that_sat": 0,
+          "pha_quan": 4
+        }
+      },
+      "observedFacts": {
+        "menh": 2,
+        "than": 4,
+        "cuc": 2,
+        "palaces": {
+          "thien_di": 8
+        },
+        "main": {
+          "tu_vi": 10,
+          "thien_phu": 6,
+          "vu_khuc": 6,
+          "that_sat": 0,
+          "pha_quan": 4
+        }
+      }
+    },
+    {
+      "id": "S-LUONG-CO-NOBOC",
+      "solar": "1993-02-28",
+      "hour": 8,
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 8,
+        "leap": false
+      },
+      "school": "vn-tam-hop-default",
+      "chartSha256": "f8cbfd7f1d644e162dc370b465bb845e049763e2cc879b98c313c8ebe0d89e02",
+      "expectedFacts": {
+        "menh": 11,
+        "than": 7,
+        "cuc": 2,
+        "palaces": {
+          "no_boc": 4
+        },
+        "main": {
+          "tu_vi": 5,
+          "thien_phu": 11,
+          "thien_luong": 4,
+          "thien_co": 4
+        }
+      },
+      "observedFacts": {
+        "menh": 11,
+        "than": 7,
+        "cuc": 2,
+        "palaces": {
+          "no_boc": 4
+        },
+        "main": {
+          "tu_vi": 5,
+          "thien_phu": 11,
+          "thien_luong": 4,
+          "thien_co": 4
+        }
+      }
+    },
+    {
+      "id": "S-TUONG-VU-QUANLOC",
+      "solar": "1993-03-02",
+      "hour": 10,
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 10,
+        "leap": false
+      },
+      "school": "vn-tam-hop-default",
+      "chartSha256": "0c2fd285c54cb95c2a0f645d0bb6be0337a6d60521ae44fefc2dea8c9b21059b",
+      "expectedFacts": {
+        "menh": 10,
+        "than": 8,
+        "cuc": 2,
+        "palaces": {
+          "quan_loc": 2
+        },
+        "main": {
+          "tu_vi": 6,
+          "thien_phu": 10,
+          "thien_tuong": 2,
+          "vu_khuc": 2
+        }
+      },
+      "observedFacts": {
+        "menh": 10,
+        "than": 8,
+        "cuc": 2,
+        "palaces": {
+          "quan_loc": 2
+        },
+        "main": {
+          "tu_vi": 6,
+          "thien_phu": 10,
+          "thien_tuong": 2,
+          "vu_khuc": 2
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "unitId": "P2:vu_khuc:thien_di:2",
+      "disposition": "EXECUTABLE",
+      "positive": {
+        "inputId": "REF001",
+        "actual": "APPLIES"
+      },
+      "negative": {
+        "inputId": "F02-F03-PT",
+        "actual": "DOES_NOT_APPLY"
+      }
+    },
+    {
+      "unitId": "P2:thien_luong:no_boc:2",
+      "disposition": "EXECUTABLE",
+      "positive": {
+        "inputId": "S-LUONG-CO-NOBOC",
+        "actual": "APPLIES"
+      },
+      "negative": {
+        "inputId": "REF001",
+        "actual": "DOES_NOT_APPLY"
+      }
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:5",
+      "disposition": "EXECUTABLE",
+      "positive": {
+        "inputId": "S-TUONG-VU-QUANLOC",
+        "actual": "APPLIES"
+      },
+      "negative": {
+        "inputId": "REF001",
+        "actual": "DOES_NOT_APPLY"
+      }
+    }
+  ]
+}

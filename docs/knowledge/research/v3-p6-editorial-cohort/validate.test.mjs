@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {inputs,validate,IDS} from './validate.mjs';
+import {inputs,validate,IDS,local,validateObservation} from './validate.mjs';
 import {checkWitnesses,sourceMatch} from './source-witness.mjs';
+import {checkReceipt} from './observe.mjs';
 
 test('authored cohort validates against source and fixed contract',()=>assert.equal(validate().candidates,3));
 for (const [index,id] of IDS.entries()) {
@@ -17,7 +18,8 @@ for (const [index,id] of IDS.entries()) {
   'wrong source pointer': d=>{d.identities.records[index].sourceUnitRef.pointer='/units/0';},
   'contradictory peer': d=>{d.candidates.candidates[index].relationships.policy='OVERRIDE_PEER';},
   'wrong publication identity': d=>{d.identities.records[index].proposedToken='v3u-forged';},
-  'changed content version or digest': d=>{d.candidates.candidates[index].editorialVersion='forged/2';d.identities.records[index].contentDigest='0'.repeat(64);},
+  'changed content version': d=>{d.candidates.candidates[index].editorialVersion='forged/2';},
+  'changed content digest': d=>{d.identities.records[index].contentDigest='0'.repeat(64);},
  };
  for(const [name,mutate] of Object.entries(controls)) test(`${id}: rejects ${name}`,()=>{const d=structuredClone(inputs());mutate(d);assert.throws(()=>validate(d));});
 }
@@ -35,5 +37,11 @@ test('source arithmetic independently reproduces saved natal facts and controls'
   assert.equal(sourceMatch(p,moved,c.sourceProfile),'NO_MATCH');
   assert.equal(sourceMatch(p,moved,'unknown'),'NOT_EVALUABLE');
  }
+});
+
+test('observation rejects stale, empty, or mismatched capture identity',()=>{
+ const original=local('engine-observed.json'); assert.equal(checkReceipt(original),true);
+ const mutations=[o=>o.charts=[],o=>o.baseline='other',o=>o.sourceCheckpoint='other',o=>o.calendarConvention='other',o=>o.sourceProfile='other',o=>o.engineVersion='other',o=>o.charts[0].solar='1994-03-10',o=>o.charts[0].lunar.day++,o=>o.charts[0].chartSha256='0'.repeat(64),o=>o.results[0].unitId='other',o=>o.results[0].positive.actual='DOES_NOT_APPLY'];
+ for(const mutate of mutations){const o=structuredClone(original);mutate(o);assert.throws(()=>validateObservation(o));}
 });
 
