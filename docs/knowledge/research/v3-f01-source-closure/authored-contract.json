@@ -1,0 +1,21 @@
+{
+  "schema": "b3.sprint-q.authored-contract/1",
+  "note": "Authored once after source controls; build never writes these pins. Observer is separate from source expectations.",
+  "files": {
+    "q1-sources.json": "61672a5f4877e5a0021480668076faf9b515b995fafab5b36716f7d5676d6c5e",
+    "q1-controls.json": "8cca90e8befc246dc7daaaed6ccf1a5e4e4e84cb8d3b2ca7cf278358ce5cdec8",
+    "q2-sources.json": "6221a27747f17046cdf2b388f0a77984267a5fd80010c6d6b91186a68af89805",
+    "q2-controls.json": "65f79b47c26b88e6d6a97b8c134063fef5e8f0e29fc6f3b5b0131b8cc28814ff",
+    "q3-sources.json": "4cb5b98707dc74e16adfc46854276ee4218703f1b186ca80b705faa2399bbb0f",
+    "q3-controls.json": "be953f4b596f303a3fe90060888c4eae346aa18d075afe712713727ba58902fc",
+    "q4-attempts.json": "1eb48fedac47a7416f5eaecb88dfa8aad6a93c9a1c0e47306e6737adfe166341",
+    "q5-gates.json": "3964de0493ce95bd3935ea831fbe8d226cb85a2634aaec72ede08101b2542dce",
+    "q6-consumers.json": "32ced65a5670d2b524958bbd9e31c05cbf2e65a17f48fcb1452629cabc841dd9",
+    "engine-nap-am-observed.json": "55d7e5c5f0ce132c026eca5f8116060a0049fad8958fc5a8b0bf7bdaf58f5b8c",
+    "evidence/q3-comparison.json": "6bfd943abec6eb76ec73104aca37bfb9cf3ede765f0f1c64fc33544c15530fef"
+  },
+  "observedMap": {
+    "path": "backend/src/data/NAP_AM_MAP.json",
+    "sha256": "7b51e01db0da1d03e1c3050de3c3c82054669ddfc5d6b98eeec1ad71cae3f44a"
+  }
+}

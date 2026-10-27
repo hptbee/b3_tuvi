@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "sourceBeforeObservationCheckpoint": "faa6a63",
+  "observationRepositoryHead": "23fa836f50cee42820526c1bd011b536753ed4bd",
+  "observedAt": "2026-10-27T16:22:28+00:00",
+  "implementationBaseline": "152576b00b804730fa014783183081bd768598a6",
+  "pins": [
+    {
+      "path": "backend/src/data/NAP_AM_MAP.json",
+      "sha256": "7b51e01db0da1d03e1c3050de3c3c82054669ddfc5d6b98eeec1ad71cae3f44a"
+    },
+    {
+      "path": "backend/src/data/starStatus.json",
+      "sha256": "2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f"
+    },
+    {
+      "path": "backend/src/engine/tuviRules.mjs",
+      "sha256": "d9f2fbcd3a3877eccfe10ce83485d9c50d1ab63b1bfdab93da4a6f6876c8b343"
+    },
+    {
+      "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/engine-observed.json",
+      "sha256": "ab4989d8fcb09dc08aa259fa53bfcdfa02d2a6394c51091b948206fd6d91eb4a"
+    }
+  ],
+  "napAm": {
+    "independentRows": 60,
+    "exactNameClearIdentity": 47,
+    "nameVariantUnapproved": 10,
+    "sourceIdentityAmbiguous": 3,
+    "elementAgreementConditionalOnCanonicalIdentity": 60,
+    "exactComparisonArtifact": "nap-am-comparison.json"
+  },
+  "gradeCellComparison": [
+    {
+      "starId": "van_xuong",
+      "branch": "Thìn",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-XUONG-KHUC",
+      "engineMark": "Đ",
+      "status": "SOURCE_PROFILE_MATCH_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "van_xuong",
+      "branch": "Tuất",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-XUONG-KHUC",
+      "engineMark": "Đ",
+      "status": "SOURCE_PROFILE_MATCH_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "van_xuong",
+      "branch": "Sửu",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-XUONG-KHUC",
+      "engineMark": "H",
+      "status": "SOURCE_PROFILE_CONFLICT_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "van_xuong",
+      "branch": "Mùi",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-XUONG-KHUC",
+      "engineMark": "H",
+      "status": "SOURCE_PROFILE_CONFLICT_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "van_xuong",
+      "branch": "Tỵ",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-XUONG-KHUC",
+      "engineMark": "H",
+      "status": "SOURCE_PROFILE_CONFLICT_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "van_xuong",
+      "branch": "Hợi",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-XUONG-KHUC",
+      "engineMark": "Đ",
+      "status": "SOURCE_PROFILE_MATCH_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "van_khuc",
+      "branch": "Thìn",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-XUONG-KHUC",
+      "engineMark": "H",
+      "status": "SOURCE_PROFILE_CONFLICT_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "van_khuc",
+      "branch": "Tuất",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-XUONG-KHUC",
+      "engineMark": "Đ",
+      "status": "SOURCE_PROFILE_MATCH_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "van_khuc",
+      "branch": "Sửu",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-XUONG-KHUC",
+      "engineMark": "H",
+      "status": "SOURCE_PROFILE_CONFLICT_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "van_khuc",
+      "branch": "Mùi",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-XUONG-KHUC",
+      "engineMark": "Đ",
+      "status": "SOURCE_PROFILE_MATCH_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "van_khuc",
+      "branch": "Tỵ",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-XUONG-KHUC",
+      "engineMark": "H",
+      "status": "SOURCE_PROFILE_CONFLICT_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "van_khuc",
+      "branch": "Hợi",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-XUONG-KHUC",
+      "engineMark": "H",
+      "status": "SOURCE_PROFILE_CONFLICT_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "thien_ma",
+      "branch": "Tỵ",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-MA",
+      "engineMark": "Đ",
+      "status": "SOURCE_PROFILE_MATCH_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "thien_ma",
+      "branch": "Dần",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-MA",
+      "engineMark": "Đ",
+      "status": "SOURCE_PROFILE_MATCH_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "hoa_ky",
+      "branch": "Thìn",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-LOC-HOA",
+      "engineMark": "H",
+      "status": "SOURCE_PROFILE_CONFLICT_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "hoa_ky",
+      "branch": "Tuất",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-LOC-HOA",
+      "engineMark": "H",
+      "status": "SOURCE_PROFILE_CONFLICT_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "hoa_ky",
+      "branch": "Sửu",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-LOC-HOA",
+      "engineMark": "H",
+      "status": "SOURCE_PROFILE_CONFLICT_DISPLAY_DIAGNOSTIC"
+    },
+    {
+      "starId": "hoa_ky",
+      "branch": "Mùi",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-LOC-HOA",
+      "engineMark": "H",
+      "status": "SOURCE_PROFILE_CONFLICT_DISPLAY_DIAGNOSTIC"
+    }
+  ],
+  "ref001GradesReusedObservation": [
+    {
+      "starId": "loc_ton",
+      "branch": "Tý",
+      "engineMark": "M",
+      "sourceGrade": null,
+      "sourceId": "Q3-T1-LOC-HOA",
+      "status": "UNSOURCED",
+      "fullTableAuthority": "UNSOURCED",
+      "predicateEligible": false
+    },
+    {
+      "starId": "hoa_quyen",
+      "branch": "Tý",
+      "engineMark": "H",
+      "sourceGrade": null,
+      "sourceId": "Q3-T1-LOC-HOA",
+      "status": "UNSOURCED",
+      "fullTableAuthority": "UNSOURCED",
+      "predicateEligible": false
+    },
+    {
+      "starId": "van_xuong",
+      "branch": "Thìn",
+      "engineMark": "Đ",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-XUONG-KHUC",
+      "status": "SOURCE_PROFILE_MATCH_DISPLAY_DIAGNOSTIC",
+      "fullTableAuthority": "UNSOURCED",
+      "predicateEligible": false
+    },
+    {
+      "starId": "hoa_loc",
+      "branch": "Mùi",
+      "engineMark": "B",
+      "sourceGrade": null,
+      "sourceId": "Q3-T1-LOC-HOA",
+      "status": "UNSOURCED",
+      "fullTableAuthority": "UNSOURCED",
+      "predicateEligible": false
+    },
+    {
+      "starId": "van_khuc",
+      "branch": "Tuất",
+      "engineMark": "Đ",
+      "sourceGrade": "Đắc địa",
+      "sourceId": "Q3-T1-XUONG-KHUC",
+      "status": "SOURCE_PROFILE_MATCH_DISPLAY_DIAGNOSTIC",
+      "fullTableAuthority": "UNSOURCED",
+      "predicateEligible": false
+    },
+    {
+      "starId": "hoa_khoa",
+      "branch": "Tuất",
+      "engineMark": "V",
+      "sourceGrade": null,
+      "sourceId": "Q3-T1-LOC-HOA",
+      "status": "UNSOURCED",
+      "fullTableAuthority": "UNSOURCED",
+      "predicateEligible": false
+    },
+    {
+      "starId": "thien_ma",
+      "branch": "Hợi",
+      "engineMark": "H",
+      "sourceGrade": null,
+      "sourceId": "Q3-T1-MA",
+      "status": "UNSOURCED",
+      "fullTableAuthority": "UNSOURCED",
+      "predicateEligible": false
+    },
+    {
+      "starId": "hoa_ky",
+      "branch": "Hợi",
+      "engineMark": "H",
+      "sourceGrade": null,
+      "sourceId": "Q3-T1-LOC-HOA",
+      "status": "UNSOURCED",
+      "fullTableAuthority": "UNSOURCED",
+      "predicateEligible": false
+    }
+  ],
+  "gradeSummary": {
+    "partialExplicitSourceIdentities": 4,
+    "noExplicitSchemeInBoundedSection": 4,
+    "explicitCells": 18,
+    "matchingCells": 7,
+    "conflictingCells": 11,
+    "unassertedCells": 78,
+    "completeTablesStillUNSOURCED": 8,
+    "ref001ShownGradesSourceMatched": 2,
+    "ref001ShownGradesUNSOURCED": 6,
+    "D1": "OPEN_UNCHANGED"
+  },
+  "consumerScan": {
+    "path": "q6-consumers.json",
+    "sha256": "32ced65a5670d2b524958bbd9e31c05cbf2e65a17f48fcb1452629cabc841dd9",
+    "status": "NONEMPTY_PINNED_STRUCTURED_CONSUMERS_IDENTIFIED",
+    "limits": "BoundedP2/P3/P4/P5/P7 packet scan; aliases,namedsets,narrative dependencies not fully enumerated; no zeroeffect claim"
+  },
+  "scope": "All grades displaydiagnostic only; no predicates,schooldecision,enginechange or publicmeaning approval"
+}
