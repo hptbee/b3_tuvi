@@ -15,14 +15,14 @@ const real=readV3Inputs(V3_LIBRARY,root),NOW=Date.parse('2026-10-27T00:00:00Z');
 const approved=()=>aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[PILOT_TOKEN]});
 const runtimeOf=inputs=>createV3ReleaseRuntime(inputs,JSON.stringify(deriveV3Release(inputs,{now:NOW}).artifact),{root,now:NOW});
 async function host(t,runtime){const app=createApp({v3Release:runtime,publicRateLimit:{maxRequests:1000}}),server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));t.after(()=>new Promise(resolve=>server.close(resolve)));const url=`http://127.0.0.1:${server.address().port}`;return {url,post:(body={input,selection},path='/api/released-interpretations/v3')=>fetch(url+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})};}
-const privatePattern=/P2:|v3u-|CSI-v|REL-R|docs\/|reviewer|profileId|aiVerification|contentDigest|sourceRevision|editorialVersion|reportPath|rights|QING_IZTRO|勞心不安/u;
+const privatePattern=/H-MC-|H-HOUR-|NATAL_RELATION|P2:|v3u-|CSI-v|REL-R|docs\/|reviewer|profileId|aiVerification|contentDigest|sourceRevision|editorialVersion|reportPath|rights|QING_IZTRO|勞心不安/u;
 test('default public endpoint stays none_released under every client/query flag; errors/private paths disclose no source',async t=>{
  const h=await host(t,defaultV3Release);assert.equal(defaultV3Release.releasedCount(),0);
  for(const query of ['','?preview=1','?released=true&unit=P2%3Atham_lang%3Aphuc_duc%3A2','?internal=1&debug=true']){
   const res=await h.post({input,selection},'/api/released-interpretations/v3'+query);assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');const body=await res.json();assert.equal(body.availability,'none_released');assert.deepEqual(body.interpretations,[]);assert.doesNotMatch(JSON.stringify(body),privatePattern);
  }
- for(const body of [{input,selection,boxes:[]},{input:{...input,boxes:[]},selection},{input,selection:{...selection,unitId:PILOT_UNIT_ID}},{input,selection:{starId:'tu_vi',palaceId:'made_up'}},{input:{...input,year:null},selection}]){const r=await h.post(body);assert.equal(r.status,400);assert.doesNotMatch(await r.text(),privatePattern);}
- for(const p of ['/__internal/v3-preview','/api/v3-preview','/docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json','/api/released-interpretations/v3/unknown']){const r=await fetch(h.url+p);assert.equal(r.status,404);assert.doesNotMatch(await r.text(),privatePattern);}
+ for(const body of [{input,selection,unitId:'H-MC-03'},{input,selection,sourceProfile:'T1_TANBIEN'},{input,selection,boxes:[]},{input:{...input,boxes:[]},selection},{input,selection:{...selection,unitId:PILOT_UNIT_ID}},{input,selection:{starId:'tu_vi',palaceId:'made_up'}},{input:{...input,year:null},selection}]){const r=await h.post(body);assert.equal(r.status,400);assert.doesNotMatch(await r.text(),privatePattern);}
+ for(const p of ['/api/released-interpretations/v3/H-MC-03','/docs/knowledge/research/v3-p5-domain-completeness/units.authored.json','/__internal/v3-preview','/api/v3-preview','/docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json','/api/released-interpretations/v3/unknown']){const r=await fetch(h.url+p);assert.equal(r.status,404);assert.doesNotMatch(await r.text(),privatePattern);}
 });
 test('explicit released fixture serves only selected pilot on an authoritative real chart; all adverse conditions/disclosures remain',async t=>{
  const runtime=runtimeOf(approved()),h=await host(t,runtime);assert.equal(runtime.releasedCount(),1);
