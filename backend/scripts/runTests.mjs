@@ -9,6 +9,7 @@ export const unitTests = [
     'test/temporalPreview.test.mjs',
     'test/temporalContext.test.mjs',
     'test/temporalClauseContract.test.mjs',
+    'test/temporalClauseReadiness.test.mjs',
     'test/interpretationV3NatalDossier.test.mjs',
     'test/interpretationV3NatalRelations.test.mjs',
     'test/v3Publication.test.mjs',
