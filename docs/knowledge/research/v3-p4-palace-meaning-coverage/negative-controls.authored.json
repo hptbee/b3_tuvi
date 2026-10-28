@@ -1,0 +1,54 @@
+[
+  {
+    "candidateId": "Z-HD-01",
+    "fixtureId": "Z-HD02",
+    "palace": "huynh_de",
+    "stars": [
+      "tham_lang",
+      "liem_trinh"
+    ],
+    "expectedCore": "NO_MATCH",
+    "expectationClass": "SOURCE_RULE_DERIVED",
+    "placementClass": "HAND_DERIVED",
+    "scope": "CORE_GEOMETRY_ONLY"
+  },
+  {
+    "candidateId": "Z-HD-02",
+    "fixtureId": "Z-TB01",
+    "palace": "huynh_de",
+    "stars": [
+      "cu_mon",
+      "thien_co"
+    ],
+    "expectedCore": "NO_MATCH",
+    "expectationClass": "SOURCE_RULE_DERIVED",
+    "placementClass": "HAND_DERIVED",
+    "scope": "CORE_GEOMETRY_ONLY"
+  },
+  {
+    "candidateId": "Z-TB-01",
+    "fixtureId": "Z-HD02",
+    "palace": "tai_bach",
+    "stars": [
+      "thien_co",
+      "cu_mon"
+    ],
+    "expectedCore": "NO_MATCH",
+    "expectationClass": "SOURCE_RULE_DERIVED",
+    "placementClass": "HAND_DERIVED",
+    "scope": "CORE_GEOMETRY_ONLY"
+  },
+  {
+    "candidateId": "Z-TB-02",
+    "fixtureId": "Z-TB01",
+    "palace": "tai_bach",
+    "stars": [
+      "thien_co",
+      "thien_luong"
+    ],
+    "expectedCore": "NO_MATCH",
+    "expectationClass": "SOURCE_RULE_DERIVED",
+    "placementClass": "HAND_DERIVED",
+    "scope": "CORE_GEOMETRY_ONLY"
+  }
+]

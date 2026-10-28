@@ -1,0 +1,879 @@
+{
+  "evidenceClass": "ENGINE_CAST_RUNTIME_OBSERVATION_NOT_SOURCE_EXPECTATION",
+  "baseline": "7a0c115d47862c1fe2a228085624fec13f7583ad",
+  "palaces": [
+    {
+      "palaceId": "menh",
+      "actualStarIds": [
+        "thien_phu",
+        "huu_bat",
+        "thien_giai",
+        "tieu_hao",
+        "thai_tue",
+        "hoa_tinh",
+        "thien_khoc"
+      ]
+    },
+    {
+      "palaceId": "phu_mau",
+      "actualStarIds": [
+        "thai_am",
+        "thanh_long",
+        "thieu_duong",
+        "van_khuc",
+        "tam_thai",
+        "thien_tru",
+        "hoa_khoa",
+        "thien_hinh",
+        "thien_khong",
+        "dia_vong"
+      ]
+    },
+    {
+      "palaceId": "phuc_duc",
+      "actualStarIds": [
+        "tham_lang",
+        "liem_trinh",
+        "luc_si",
+        "thien_ma",
+        "da_la",
+        "tang_mon",
+        "co_than",
+        "hoa_ky"
+      ]
+    },
+    {
+      "palaceId": "dien_trach",
+      "actualStarIds": [
+        "cu_mon",
+        "loc_ton",
+        "bac_si",
+        "thieu_am",
+        "thien_hy",
+        "thai_phu",
+        "hoa_quyen"
+      ]
+    },
+    {
+      "palaceId": "quan_loc",
+      "actualStarIds": [
+        "thien_tuong",
+        "quan_phu_f9",
+        "long_tri",
+        "phuong_cac",
+        "giai_than",
+        "hoa_cai",
+        "kinh_duong",
+        "quan_phu_1ee7"
+      ]
+    },
+    {
+      "palaceId": "no_boc",
+      "actualStarIds": [
+        "thien_dong",
+        "thien_luong",
+        "thien_y",
+        "nguyet_duc",
+        "phuc_binh",
+        "tu_phu",
+        "thien_dieu",
+        "dau_quan",
+        "thien_thuong",
+        "luu_ha",
+        "kiep_sat"
+      ]
+    },
+    {
+      "palaceId": "thien_di",
+      "actualStarIds": [
+        "vu_khuc",
+        "that_sat",
+        "thien_khoi",
+        "van_tinh",
+        "dai_hao",
+        "tue_pha",
+        "thien_hu"
+      ]
+    },
+    {
+      "palaceId": "tat_ach",
+      "actualStarIds": [
+        "thai_duong",
+        "long_duc",
+        "van_xuong",
+        "bat_toa",
+        "benh_phu",
+        "linh_tinh",
+        "thien_su",
+        "thien_la"
+      ]
+    },
+    {
+      "palaceId": "tai_bach",
+      "actualStarIds": [
+        "hi_than",
+        "ta_phu",
+        "thien_viet",
+        "duong_phu",
+        "thien_phuc",
+        "bach_ho",
+        "dia_khong",
+        "dia_kiep",
+        "pha_toai"
+      ]
+    },
+    {
+      "palaceId": "tu_tuc",
+      "actualStarIds": [
+        "thien_co",
+        "phuc_duc",
+        "dao_hoa",
+        "hong_loan",
+        "thien_quy",
+        "thien_tai",
+        "thien_tho",
+        "thien_quan",
+        "thien_duc",
+        "phi_liem"
+      ]
+    },
+    {
+      "palaceId": "phu_the",
+      "actualStarIds": [
+        "tu_vi",
+        "pha_quan",
+        "tau_thu",
+        "hoa_loc",
+        "dieu_khach",
+        "qua_tu"
+      ]
+    },
+    {
+      "palaceId": "huynh_de",
+      "actualStarIds": [
+        "tuong_quan",
+        "quoc_an",
+        "dia_giai",
+        "phong_cao",
+        "an_quang",
+        "truc_phu"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "unitId": "P2:pha_quan:phu_the:1",
+      "palaceId": "phu_the",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:pha_quan:phu_the:2",
+      "palaceId": "phu_the",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:pha_quan:phu_the:3",
+      "palaceId": "phu_the",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:1",
+      "palaceId": "dien_trach",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:2",
+      "palaceId": "dien_trach",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:3",
+      "palaceId": "dien_trach",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:4",
+      "palaceId": "dien_trach",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:1a",
+      "palaceId": "quan_loc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "EXCLUDED"
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:1b",
+      "palaceId": "quan_loc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:3",
+      "palaceId": "quan_loc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:4",
+      "palaceId": "quan_loc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:5",
+      "palaceId": "quan_loc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:6",
+      "palaceId": "quan_loc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:2",
+      "palaceId": "quan_loc",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "unitId": "P2:thien_luong:no_boc:2",
+      "palaceId": "no_boc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:1",
+      "palaceId": "thien_di",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:4",
+      "palaceId": "thien_di",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:2",
+      "palaceId": "thien_di",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES"
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:3",
+      "palaceId": "thien_di",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:1",
+      "palaceId": "thien_di",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:2",
+      "palaceId": "thien_di",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:4",
+      "palaceId": "thien_di",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:5",
+      "palaceId": "thien_di",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:3",
+      "palaceId": "thien_di",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:thai_duong:tat_ach:1",
+      "palaceId": "tat_ach",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "APPLIES"
+    },
+    {
+      "unitId": "P2:thai_duong:tat_ach:3",
+      "palaceId": "tat_ach",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_duong:tat_ach:2",
+      "palaceId": "tat_ach",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:1",
+      "palaceId": "tu_tuc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:3",
+      "palaceId": "tu_tuc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:4a",
+      "palaceId": "tu_tuc",
+      "disposition": "BLOCKED_SOURCE",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:4b",
+      "palaceId": "tu_tuc",
+      "disposition": "BLOCKED_SOURCE",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:5",
+      "palaceId": "tu_tuc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:6",
+      "palaceId": "tu_tuc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:1",
+      "palaceId": "phu_mau",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:2",
+      "palaceId": "phu_mau",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:3",
+      "palaceId": "phu_mau",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:4",
+      "palaceId": "phu_mau",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:5",
+      "palaceId": "phu_mau",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:tham_lang:phuc_duc:1",
+      "palaceId": "phuc_duc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:phuc_duc:2",
+      "palaceId": "phuc_duc",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES"
+    },
+    {
+      "unitId": "P2:tham_lang:phuc_duc:3",
+      "palaceId": "phuc_duc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:1",
+      "palaceId": "phuc_duc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:3",
+      "palaceId": "phuc_duc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:4",
+      "palaceId": "phuc_duc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:5",
+      "palaceId": "phuc_duc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:2",
+      "palaceId": "phuc_duc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2S:van_xuong:tat_ach:1",
+      "palaceId": "tat_ach",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2S:van_xuong:tat_ach:2",
+      "palaceId": "tat_ach",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES"
+    },
+    {
+      "unitId": "P2S:van_xuong:tat_ach:3",
+      "palaceId": "tat_ach",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "EXCLUDED"
+    },
+    {
+      "unitId": "P2S:linh_tinh:tat_ach:1",
+      "palaceId": "tat_ach",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2S:kinh_duong:quan_loc:1",
+      "palaceId": "quan_loc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2S:kinh_duong:quan_loc:2",
+      "palaceId": "quan_loc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2S:kinh_duong:quan_loc:3",
+      "palaceId": "quan_loc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2S:loc_ton:dien_trach:1",
+      "palaceId": "dien_trach",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES"
+    },
+    {
+      "unitId": "P2S:loc_ton:dien_trach:3",
+      "palaceId": "dien_trach",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2S:loc_ton:dien_trach:2",
+      "palaceId": "dien_trach",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:1",
+      "palaceId": "phuc_duc",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:2",
+      "palaceId": "phuc_duc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:3",
+      "palaceId": "phuc_duc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:4",
+      "palaceId": "phuc_duc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2S:van_khuc:phu_mau:1",
+      "palaceId": "phu_mau",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2S:van_khuc:phu_mau:2",
+      "palaceId": "phu_mau",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "P2S:ta_phu:tai_bach:1",
+      "palaceId": "tai_bach",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "EXCLUDED"
+    },
+    {
+      "unitId": "P2S:ta_phu:tai_bach:3",
+      "palaceId": "tai_bach",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "EXCLUDED"
+    },
+    {
+      "unitId": "P2S:ta_phu:tai_bach:2",
+      "palaceId": "tai_bach",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "unitId": "P2S:thien_viet:tai_bach:1",
+      "palaceId": "tai_bach",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES"
+    },
+    {
+      "unitId": "P2:tu_tuc:section:malefics",
+      "palaceId": "tu_tuc",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "P2:tu_tuc:section:dipper",
+      "palaceId": "tu_tuc",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "P2:tu_tuc:section:no_descendants",
+      "palaceId": "tu_tuc",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "P2:phu_mau:section:sun_moon",
+      "palaceId": "phu_mau",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "P2:tu_tuc:section:borrow",
+      "palaceId": "tu_tuc",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "P2:tu_tuc:section:good_stars",
+      "palaceId": "tu_tuc",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "P2:tu_tuc:section:bad_stars",
+      "palaceId": "tu_tuc",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "P2:tu_tuc:section:sun_first_son",
+      "palaceId": "tu_tuc",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "P2:tu_tuc:section:moon_first_daughter",
+      "palaceId": "tu_tuc",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "P2:tu_tuc:section:day_night_birth",
+      "palaceId": "tu_tuc",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "P2:phu_mau:section:both_fallen",
+      "palaceId": "phu_mau",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "P2:phu_mau:section:night_moon",
+      "palaceId": "phu_mau",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "P2:phu_mau:section:day_sun",
+      "palaceId": "phu_mau",
+      "disposition": "BLOCKED_DOMAIN",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "interp-quanshu-no-boc-thien-luong-host",
+      "palaceId": "no_boc",
+      "disposition": "EXECUTABLE",
+      "result": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-01",
+      "palaceId": "phu_the",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-02",
+      "palaceId": "phu_the",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-03",
+      "palaceId": "phu_the",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-04",
+      "palaceId": "phu_the",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-05",
+      "palaceId": "phu_the",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "CONTESTED"
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-06",
+      "palaceId": "phu_the",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "CONTESTED"
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-07",
+      "palaceId": "phu_the",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-08",
+      "palaceId": "phu_the",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-09",
+      "palaceId": "phu_the",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-01",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-02",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-03",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-04",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-05",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-06",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-07",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-08",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-09",
+      "palaceId": "menh",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-10",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-11",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-12",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-13",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-14",
+      "palaceId": "menh",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-15",
+      "palaceId": "menh",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-16",
+      "palaceId": "menh",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-01",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-02",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-03",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-04",
+      "palaceId": "menh",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-01",
+      "palaceId": "no_boc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-02",
+      "palaceId": "no_boc",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-03",
+      "palaceId": "no_boc",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-04",
+      "palaceId": "no_boc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "APPLIES"
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-05",
+      "palaceId": "no_boc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-06",
+      "palaceId": "no_boc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-07",
+      "palaceId": "no_boc",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-08",
+      "palaceId": "no_boc",
+      "disposition": "BLOCKED_MIGRATION",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-09",
+      "palaceId": "no_boc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-10",
+      "palaceId": "no_boc",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "result": "APPLIES"
+    }
+  ]
+}

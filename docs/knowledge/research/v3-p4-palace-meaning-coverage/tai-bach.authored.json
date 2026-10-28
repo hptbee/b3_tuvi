@@ -1,0 +1,703 @@
+{
+  "schema": "b3.sprint-z.tai-bach-source-research/1",
+  "baselineCommit": "7a0c115d47862c1fe2a228085624fec13f7583ad",
+  "authority": "AI_SOURCE_RESEARCH_ONLY",
+  "method": "NONE",
+  "canonicalMutations": false,
+  "sourceAuthenticationClaim": false,
+  "rightsClearanceClaim": false,
+  "counts": {
+    "newResearchRecords": 3,
+    "completeTextualClauses": 3,
+    "predicateReady": 0,
+    "blocked": 3,
+    "newCanonicalUnits": 0,
+    "newRef001ApplicableUnits": 0,
+    "sourceCompletePredicateReadyCandidates": 0,
+    "sourceLocatedTextCompleteBlockedProposals": 3
+  },
+  "audit": {
+    "ref001": {
+      "palace": "tai_bach",
+      "branch": "Tị",
+      "main": [],
+      "tuHoa": [],
+      "markers": [],
+      "factsSource": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json#/chart/palaces/tai_bach",
+      "p2Units": {
+        "P2S:ta_phu:tai_bach:1": "EXCLUDED",
+        "P2S:ta_phu:tai_bach:3": "EXCLUDED",
+        "P2S:ta_phu:tai_bach:2": "APPLIES_UNDER_CONVENTION",
+        "P2S:thien_viet:tai_bach:1": "APPLIES"
+      },
+      "p3Projections": [],
+      "d4": "OPEN",
+      "d5": "OPEN",
+      "sourceSilent": [
+        "No own Địa Không or Địa Kiếp entry in J2 Tài Bạch; those stars occur as operands of anchored tails."
+      ],
+      "rosterScope": "actualStarIds is the complete current nine-star runtime occupancy audited by z_coverage; selectedHistoricalP2Supporting is the four-star old source-selection snapshot, not a full roster.",
+      "selectedHistoricalP2Supporting": [
+        "ta_phu",
+        "thien_viet",
+        "dia_khong",
+        "dia_kiep"
+      ],
+      "actualStarIds": [
+        "hi_than",
+        "ta_phu",
+        "thien_viet",
+        "duong_phu",
+        "thien_phuc",
+        "bach_ho",
+        "dia_khong",
+        "dia_kiep",
+        "pha_toai"
+      ],
+      "actualOccupancyEvidence": "docs/knowledge/research/v3-p4-palace-meaning-coverage/coverage.authored.json#/palaces/8/actualStarIds"
+    },
+    "existingTaiBachContextualCandidateCount": 20,
+    "duplicatePolicy": "Do not re-register any of the 119 P2 identities or existing contextual SPECS. These three clauses are new research records only."
+  },
+  "candidates": [
+    {
+      "candidateId": "Z-TB-01",
+      "canonicalId": null,
+      "newCanonicalUnit": false,
+      "relationToExistingCorpus": {
+        "kind": "NEW_SOURCE_CLAUSE_RESEARCH",
+        "existingP2Ids": [],
+        "existingSpecIds": [],
+        "note": "Absent from the 119 P2 identity inventory and the Tài Bạch contextual SPECS candidate list; no registration or encoding proposed by this file."
+      },
+      "palace": "tai_bach",
+      "starIds": [
+        "thien_co",
+        "cu_mon"
+      ],
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "sourceProfile": "quanshu-iztro-2f00e2ab",
+        "locator": "juan2/財帛宮/天機",
+        "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "startLine": 636,
+        "endLine": 636,
+        "lineText": "天機勞心費力生財，巨門同鬧中求取，天梁同機關巧計生外財，太陰同陷宮成敗，加羊陀火鈴空劫一生有成有敗。",
+        "lineSha256": "a41e2c92935aff69625f57ffde88fa0224f0c7414e8f85502bcb5b673a138dd1",
+        "lineWithLfSha256": "dd1d5994e02e6dd83fa9ed03f7e2c1bd449b109fa920554981f0c8988a3f25d0",
+        "contextStartLine": 633,
+        "contextEndLine": 637,
+        "context": "財帛宮 ​\n紫微豐足倉箱，加羊陀火鈴空劫不旺，破軍同先難後易，天相同財帛蓄積，\n天府同富足終身保守，加左右為財富之官，七殺同加吉財帛橫發。\n天機勞心費力生財，巨門同鬧中求取，天梁同機關巧計生外財，太陰同陷宮成敗，加羊陀火鈴空劫一生有成有敗。\n太陽入廟豐足，陷宮勞碌不遂，太陰同加左右吉星發財不小，祿存同操心得財玫大富，巨門同早年成敗中未充盈。",
+        "contextSha256": "9882b43deffb96377c8c9a33c1f17d855954e3e33a78033431d542d6c5616999",
+        "url": "https://github.com/SylarLong/iztro/blob/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/zh_TW/learn/ancientBook-2.html",
+        "originalEditionAuthenticated": false,
+        "rightsCleared": false,
+        "evidenceClass": "PINNED_SECONDARY_TRANSCRIPTION",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "lineStart": 636,
+        "lineEnd": 636,
+        "clause": "巨門同鬧中求取",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "spanSha256": "dd1d5994e02e6dd83fa9ed03f7e2c1bd449b109fa920554981f0c8988a3f25d0",
+        "edition": "iztro-juan2-2f00e2ab0c80"
+      },
+      "clause": "巨門同鬧中求取",
+      "clauseSha256": "d100d838ae3ec0c34321b518ac9e7c8b4ff232d573a2f83867c5629323e0df7c",
+      "meaningVi": "Theo bản Toàn Thư được dẫn, Thiên Cơ cùng Cự Môn thực ở Tài Bạch: cầu tài trong cảnh náo động, bận rộn (鬧中求取). Câu nói cách cầu tài; không khẳng định tích lũy hay thu nhập được bảo đảm.",
+      "domain": "WEALTH_ACQUISITION_METHOD",
+      "valence": "MIXED",
+      "valenceRationale": "Acquisition is mentioned, but the clause characterizes effort/method and makes no unqualified abundance or retention promise. This research label does not replace source wording.",
+      "condition": {
+        "op": "same_palace",
+        "target": "tai_bach",
+        "starIds": [
+          "thien_co",
+          "cu_mon"
+        ]
+      },
+      "exclusion": {
+        "op": "unresolved",
+        "operand": "formation"
+      },
+      "nodeOrigins": [
+        {
+          "side": "condition",
+          "path": "$",
+          "origin": "SOURCE_STATED",
+          "evidence": "J2:636",
+          "anchor": "巨門同鬧中求取",
+          "note": "同 denotes the named star co-hosting the entry subject in the named 財帛 section; no implied branch or brightness node."
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "origin": "OPEN_RESEARCH",
+          "blocker": "Z-TB-TAIL-ATTACHMENT",
+          "note": "Placeholder prevents absence of a decided qualification policy from being treated as absence of all exclusions. Not a source assertion that an exclusion certainly exists."
+        }
+      ],
+      "qualifications": [
+        {
+          "peerId": "Z-TB-03",
+          "sourceClause": "加羊陀火鈴空劫一生有成有敗",
+          "relation": "UNRESOLVED_QUALIFICATION_OR_EXCLUSION",
+          "note": "The full entry keeps instability alongside methods of acquisition. No silent deletion, automatic favourable/adverse netting, or newly selected EX-1 attachment."
+        }
+      ],
+      "peers": [
+        {
+          "candidateId": "Z-TB-03",
+          "relation": "SAME_ENTRY_ADVERSE_QUALIFICATION_RESEARCH"
+        }
+      ],
+      "schoolDependencies": [],
+      "sourceDisputes": [
+        "Only the pinned transcription was inspected; no independent historical-edition collation is claimed.",
+        "Whether the bare 加 tail attaches to the whole entry or the immediately preceding 太陰同陷宮成敗 branch remains explicit.",
+        "Whether 有成有敗 excludes an acquisition-method statement or only qualifies its outcome must not be inferred from polarity alone."
+      ],
+      "counterfactualRequirements": [
+        "Remove thien_co from tai_bach -> DOES_NOT_APPLY.",
+        "Replace cu_mon with the other named cohost -> DOES_NOT_APPLY for this candidate.",
+        "Put the complete pair in quan_loc or menh only -> DOES_NOT_APPLY.",
+        "Borrow either star from the opposite palace into a VCD tai_bach -> DOES_NOT_APPLY.",
+        "Missing occupancy data for a required star -> UNRESOLVED.",
+        "Known cohost pair plus any tail operand -> UNRESOLVED pending attachment, not an unconditional positive.",
+        "Wrong source profile or tampered source bytes -> reject evidence applicability."
+      ],
+      "witnessRequirements": {
+        "positiveCore": {
+          "evidenceClass": "SOURCE_RULE_DERIVED",
+          "facts": {
+            "palace": "tai_bach",
+            "main": [
+              "thien_co",
+              "cu_mon"
+            ]
+          },
+          "expectedCondition": "MATCH",
+          "expectedUnit": "UNRESOLVED",
+          "why": "Core cohost fact is explicit; unresolved exclusion/qualification remains. This fact bundle is not claimed to be a reachable dated chart."
+        },
+        "negativeCore": {
+          "evidenceClass": "SOURCE_RULE_DERIVED",
+          "facts": {
+            "palace": "tai_bach",
+            "main": [
+              "thien_co"
+            ]
+          },
+          "expectedCondition": "NO_MATCH",
+          "expectedUnit": "DOES_NOT_APPLY"
+        },
+        "positiveNatal": {
+          "evidenceClass": "HAND_DERIVED",
+          "input": {
+            "solar": "1993-02-09",
+            "hourBranch": "Mùi",
+            "gender": "male",
+            "calendar": "b3-vietnamese-utc7/v1"
+          },
+          "independentlyDerivedFacts": {
+            "lunarMonth": 1,
+            "lunarDay": 18,
+            "menhBranchIndex": 7,
+            "cucNumber": 6,
+            "ziweiBranchIndex": 4,
+            "thienPhuBranchIndex": 0,
+            "taiBachBranchIndex": 3,
+            "taiBachMain": [
+              "thien_co",
+              "cu_mon"
+            ]
+          },
+          "derivation": "Independent regular-1993 DE441 calendar plus #217 divisible-day main-star placement formulas, provided by z_validation; root checked arithmetic. Indices Tí=0. These days divide evenly by Cục, so no remainder branch is used.",
+          "handAudit": "18/6=3; Tử Vi index=(2+3-1)%12=4; Thiên Phủ=(4-4)%12=0; Tài Bạch=(Mệnh 7+8)%12=3. The pair lies in that actual palace.",
+          "expectedCondition": "MATCH",
+          "expectedUnit": "UNRESOLVED",
+          "limitation": "Full supporting roster and unresolved source-tail attachment are not certified by this cohost geometry witness. No interpretation golden comes from the engine under test."
+        },
+        "engineGoldensUsed": false
+      },
+      "expectedRef001": {
+        "result": "DOES_NOT_APPLY",
+        "evidenceClass": "HAND_DERIVED",
+        "reason": "Ref001 actual Tài Bạch main roster is empty; the anchor Thiên Cơ is absent. Unknown qualification cannot manufacture an absent subject."
+      },
+      "sourceCompleteness": "COMPLETE_CLAUSE_AND_FULL_ENTRY_CONTEXT",
+      "predicateReadiness": "BLOCKED",
+      "blockers": [
+        "Z-TB-TAIL-ATTACHMENT",
+        "Z-TB-QUALIFICATION-VS-EXCLUSION"
+      ],
+      "enabled": false,
+      "publication": "WITHHELD",
+      "ownerDecisionsRemaining": [
+        "Resolve or research tail attachment and qualification-vs-exclusion before executable registration; this packet selects neither."
+      ],
+      "priority": 1,
+      "readiness": {
+        "sourceText": "COMPLETE_CLAUSE_AND_CONTEXT",
+        "completePredicate": false,
+        "implementation": "BLOCKED",
+        "publication": "WITHHELD",
+        "classification": "SOURCE_LOCATED_TEXT_COMPLETE_BLOCKED_PROPOSAL"
+      },
+      "sourceTextComplete": true,
+      "fullPredicateComplete": false,
+      "researchPredicateReady": false
+    },
+    {
+      "candidateId": "Z-TB-02",
+      "canonicalId": null,
+      "newCanonicalUnit": false,
+      "relationToExistingCorpus": {
+        "kind": "NEW_SOURCE_CLAUSE_RESEARCH",
+        "existingP2Ids": [],
+        "existingSpecIds": [],
+        "note": "Absent from the 119 P2 identity inventory and the Tài Bạch contextual SPECS candidate list; no registration or encoding proposed by this file."
+      },
+      "palace": "tai_bach",
+      "starIds": [
+        "thien_co",
+        "thien_luong"
+      ],
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "sourceProfile": "quanshu-iztro-2f00e2ab",
+        "locator": "juan2/財帛宮/天機",
+        "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "startLine": 636,
+        "endLine": 636,
+        "lineText": "天機勞心費力生財，巨門同鬧中求取，天梁同機關巧計生外財，太陰同陷宮成敗，加羊陀火鈴空劫一生有成有敗。",
+        "lineSha256": "a41e2c92935aff69625f57ffde88fa0224f0c7414e8f85502bcb5b673a138dd1",
+        "lineWithLfSha256": "dd1d5994e02e6dd83fa9ed03f7e2c1bd449b109fa920554981f0c8988a3f25d0",
+        "contextStartLine": 633,
+        "contextEndLine": 637,
+        "context": "財帛宮 ​\n紫微豐足倉箱，加羊陀火鈴空劫不旺，破軍同先難後易，天相同財帛蓄積，\n天府同富足終身保守，加左右為財富之官，七殺同加吉財帛橫發。\n天機勞心費力生財，巨門同鬧中求取，天梁同機關巧計生外財，太陰同陷宮成敗，加羊陀火鈴空劫一生有成有敗。\n太陽入廟豐足，陷宮勞碌不遂，太陰同加左右吉星發財不小，祿存同操心得財玫大富，巨門同早年成敗中未充盈。",
+        "contextSha256": "9882b43deffb96377c8c9a33c1f17d855954e3e33a78033431d542d6c5616999",
+        "url": "https://github.com/SylarLong/iztro/blob/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/zh_TW/learn/ancientBook-2.html",
+        "originalEditionAuthenticated": false,
+        "rightsCleared": false,
+        "evidenceClass": "PINNED_SECONDARY_TRANSCRIPTION",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "lineStart": 636,
+        "lineEnd": 636,
+        "clause": "天梁同機關巧計生外財",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "spanSha256": "dd1d5994e02e6dd83fa9ed03f7e2c1bd449b109fa920554981f0c8988a3f25d0",
+        "edition": "iztro-juan2-2f00e2ab0c80"
+      },
+      "clause": "天梁同機關巧計生外財",
+      "clauseSha256": "ca412c18d6e1e647916e57b35348a298e1a8ffd6d14fed977963e36491092872",
+      "meaningVi": "Theo bản Toàn Thư được dẫn, Thiên Cơ cùng Thiên Lương thực ở Tài Bạch: dùng mưu cơ, tính toán khéo để sinh ngoại tài (機關巧計生外財). Giữ nguyên ngoại tài; nguồn không định nghĩa thành lương, đầu tư hoặc một nghề hiện đại cụ thể.",
+      "domain": "WEALTH_ACQUISITION_METHOD",
+      "valence": "MIXED",
+      "valenceRationale": "Acquisition is mentioned, but the clause characterizes effort/method and makes no unqualified abundance or retention promise. This research label does not replace source wording.",
+      "condition": {
+        "op": "same_palace",
+        "target": "tai_bach",
+        "starIds": [
+          "thien_co",
+          "thien_luong"
+        ]
+      },
+      "exclusion": {
+        "op": "unresolved",
+        "operand": "formation"
+      },
+      "nodeOrigins": [
+        {
+          "side": "condition",
+          "path": "$",
+          "origin": "SOURCE_STATED",
+          "evidence": "J2:636",
+          "anchor": "天梁同機關巧計生外財",
+          "note": "同 denotes the named star co-hosting the entry subject in the named 財帛 section; no implied branch or brightness node."
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "origin": "OPEN_RESEARCH",
+          "blocker": "Z-TB-TAIL-ATTACHMENT",
+          "note": "Placeholder prevents absence of a decided qualification policy from being treated as absence of all exclusions. Not a source assertion that an exclusion certainly exists."
+        }
+      ],
+      "qualifications": [
+        {
+          "peerId": "Z-TB-03",
+          "sourceClause": "加羊陀火鈴空劫一生有成有敗",
+          "relation": "UNRESOLVED_QUALIFICATION_OR_EXCLUSION",
+          "note": "The full entry keeps instability alongside methods of acquisition. No silent deletion, automatic favourable/adverse netting, or newly selected EX-1 attachment."
+        }
+      ],
+      "peers": [
+        {
+          "candidateId": "Z-TB-03",
+          "relation": "SAME_ENTRY_ADVERSE_QUALIFICATION_RESEARCH"
+        }
+      ],
+      "schoolDependencies": [],
+      "sourceDisputes": [
+        "Only the pinned transcription was inspected; no independent historical-edition collation is claimed.",
+        "Whether the bare 加 tail attaches to the whole entry or the immediately preceding 太陰同陷宮成敗 branch remains explicit.",
+        "Whether 有成有敗 excludes an acquisition-method statement or only qualifies its outcome must not be inferred from polarity alone."
+      ],
+      "counterfactualRequirements": [
+        "Remove thien_co from tai_bach -> DOES_NOT_APPLY.",
+        "Replace thien_luong with the other named cohost -> DOES_NOT_APPLY for this candidate.",
+        "Put the complete pair in quan_loc or menh only -> DOES_NOT_APPLY.",
+        "Borrow either star from the opposite palace into a VCD tai_bach -> DOES_NOT_APPLY.",
+        "Missing occupancy data for a required star -> UNRESOLVED.",
+        "Known cohost pair plus any tail operand -> UNRESOLVED pending attachment, not an unconditional positive.",
+        "Wrong source profile or tampered source bytes -> reject evidence applicability."
+      ],
+      "witnessRequirements": {
+        "positiveCore": {
+          "evidenceClass": "SOURCE_RULE_DERIVED",
+          "facts": {
+            "palace": "tai_bach",
+            "main": [
+              "thien_co",
+              "thien_luong"
+            ]
+          },
+          "expectedCondition": "MATCH",
+          "expectedUnit": "UNRESOLVED",
+          "why": "Core cohost fact is explicit; unresolved exclusion/qualification remains. This fact bundle is not claimed to be a reachable dated chart."
+        },
+        "negativeCore": {
+          "evidenceClass": "SOURCE_RULE_DERIVED",
+          "facts": {
+            "palace": "tai_bach",
+            "main": [
+              "thien_co"
+            ]
+          },
+          "expectedCondition": "NO_MATCH",
+          "expectedUnit": "DOES_NOT_APPLY"
+        },
+        "positiveNatal": {
+          "evidenceClass": "HAND_DERIVED",
+          "input": {
+            "solar": "1993-02-03",
+            "hourBranch": "Ngọ",
+            "gender": "male",
+            "calendar": "b3-vietnamese-utc7/v1"
+          },
+          "independentlyDerivedFacts": {
+            "lunarMonth": 1,
+            "lunarDay": 12,
+            "menhBranchIndex": 8,
+            "cucNumber": 3,
+            "ziweiBranchIndex": 5,
+            "thienPhuBranchIndex": 11,
+            "taiBachBranchIndex": 4,
+            "taiBachMain": [
+              "thien_co",
+              "thien_luong"
+            ]
+          },
+          "derivation": "Independent regular-1993 DE441 calendar plus #217 divisible-day main-star placement formulas, provided by z_validation; root checked arithmetic. Indices Tí=0. These days divide evenly by Cục, so no remainder branch is used.",
+          "handAudit": "12/3=4; Tử Vi index=(2+4-1)%12=5; Thiên Phủ=(4-5)%12=11; Tài Bạch=(Mệnh 8+8)%12=4. The pair lies in that actual palace.",
+          "expectedCondition": "MATCH",
+          "expectedUnit": "UNRESOLVED",
+          "limitation": "Full supporting roster and unresolved source-tail attachment are not certified by this cohost geometry witness. No interpretation golden comes from the engine under test."
+        },
+        "engineGoldensUsed": false
+      },
+      "expectedRef001": {
+        "result": "DOES_NOT_APPLY",
+        "evidenceClass": "HAND_DERIVED",
+        "reason": "Ref001 actual Tài Bạch main roster is empty; the anchor Thiên Cơ is absent. Unknown qualification cannot manufacture an absent subject."
+      },
+      "sourceCompleteness": "COMPLETE_CLAUSE_AND_FULL_ENTRY_CONTEXT",
+      "predicateReadiness": "BLOCKED",
+      "blockers": [
+        "Z-TB-TAIL-ATTACHMENT",
+        "Z-TB-QUALIFICATION-VS-EXCLUSION"
+      ],
+      "enabled": false,
+      "publication": "WITHHELD",
+      "ownerDecisionsRemaining": [
+        "Resolve or research tail attachment and qualification-vs-exclusion before executable registration; this packet selects neither."
+      ],
+      "priority": 2,
+      "readiness": {
+        "sourceText": "COMPLETE_CLAUSE_AND_CONTEXT",
+        "completePredicate": false,
+        "implementation": "BLOCKED",
+        "publication": "WITHHELD",
+        "classification": "SOURCE_LOCATED_TEXT_COMPLETE_BLOCKED_PROPOSAL"
+      },
+      "sourceTextComplete": true,
+      "fullPredicateComplete": false,
+      "researchPredicateReady": false
+    },
+    {
+      "candidateId": "Z-TB-03",
+      "canonicalId": null,
+      "newCanonicalUnit": false,
+      "relationToExistingCorpus": {
+        "kind": "NEW_SOURCE_CLAUSE_RESEARCH",
+        "existingP2Ids": [],
+        "existingSpecIds": []
+      },
+      "palace": "tai_bach",
+      "starIds": [
+        "thien_co",
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh",
+        "dia_khong",
+        "dia_kiep"
+      ],
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "sourceProfile": "quanshu-iztro-2f00e2ab",
+        "locator": "juan2/財帛宮/天機",
+        "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "startLine": 636,
+        "endLine": 636,
+        "lineText": "天機勞心費力生財，巨門同鬧中求取，天梁同機關巧計生外財，太陰同陷宮成敗，加羊陀火鈴空劫一生有成有敗。",
+        "lineSha256": "a41e2c92935aff69625f57ffde88fa0224f0c7414e8f85502bcb5b673a138dd1",
+        "lineWithLfSha256": "dd1d5994e02e6dd83fa9ed03f7e2c1bd449b109fa920554981f0c8988a3f25d0",
+        "contextStartLine": 633,
+        "contextEndLine": 637,
+        "context": "財帛宮 ​\n紫微豐足倉箱，加羊陀火鈴空劫不旺，破軍同先難後易，天相同財帛蓄積，\n天府同富足終身保守，加左右為財富之官，七殺同加吉財帛橫發。\n天機勞心費力生財，巨門同鬧中求取，天梁同機關巧計生外財，太陰同陷宮成敗，加羊陀火鈴空劫一生有成有敗。\n太陽入廟豐足，陷宮勞碌不遂，太陰同加左右吉星發財不小，祿存同操心得財玫大富，巨門同早年成敗中未充盈。",
+        "contextSha256": "9882b43deffb96377c8c9a33c1f17d855954e3e33a78033431d542d6c5616999",
+        "url": "https://github.com/SylarLong/iztro/blob/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/zh_TW/learn/ancientBook-2.html",
+        "originalEditionAuthenticated": false,
+        "rightsCleared": false,
+        "evidenceClass": "PINNED_SECONDARY_TRANSCRIPTION",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "lineStart": 636,
+        "lineEnd": 636,
+        "clause": "加羊陀火鈴空劫一生有成有敗",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "spanSha256": "dd1d5994e02e6dd83fa9ed03f7e2c1bd449b109fa920554981f0c8988a3f25d0",
+        "edition": "iztro-juan2-2f00e2ab0c80"
+      },
+      "clause": "加羊陀火鈴空劫一生有成有敗",
+      "clauseSha256": "d078dd0e8f15bf8344baf4367a9bdb76d5bbb4f48cb76c03fe1086aa43fb2f98",
+      "meaningVi": "Trong mục Thiên Cơ tại Tài Bạch, bản chép ghi: thêm Dương, Đà, Hỏa, Linh, Không, Kiếp thì một đời có thành có bại. Đây là lời về bất ổn tài vận, không phải một khoản lỗ chắc chắn, mức giàu nghèo bằng số hoặc lời khuyên tài chính. Phạm vi chữ 加 và cách nhóm 空劫 chưa được bản thân câu xác định.",
+      "domain": "FINANCIAL_INSTABILITY",
+      "valence": "UNFAVOURABLE",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "thien_co"
+          },
+          {
+            "op": "unresolved",
+            "operand": "formation"
+          }
+        ]
+      },
+      "exclusion": null,
+      "nodeOrigins": [
+        {
+          "side": "condition",
+          "path": "$",
+          "origin": "SOURCE_STATED",
+          "evidence": "J2:636",
+          "note": "Entry subject plus explicitly conditional 加 tail; the exact meaning of its second operand remains unresolved."
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "origin": "SOURCE_STATED",
+          "evidence": "J2:636",
+          "anchor": "天機"
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "origin": "OPEN_RESEARCH",
+          "blocker": "Z-TB-TAIL-ATTACHMENT",
+          "note": "No undefined roster is replaced with a hand-picked favourable or adverse set; named tokens are retained in alternatives, not made executable."
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "HOST_DISJUNCTIVE",
+          "condition": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_co"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              }
+            ]
+          },
+          "origins": [
+            "PROJECT_CONVENTION:B3-ADJ-v1-016 host-sufficient reading",
+            "PROJECT_CONVENTION:DSP-12 disjunctive Không/Kiếp"
+          ],
+          "selected": false
+        },
+        {
+          "id": "IMMEDIATELY_PRECEDING_BRANCH",
+          "description": "Attach the tail to 太陰同陷宮成敗; requires Thiên Cơ+Thái Âm and brightness operands, so D-1 remains necessary. Full executable alternative deliberately not authored before attachment is resolved.",
+          "selected": false
+        },
+        {
+          "id": "HOST_PLUS_OPPOSITE",
+          "description": "Competing spatial interpretation of bare 加; not permission for VCD borrowing.",
+          "selected": false
+        },
+        {
+          "id": "PAIR_KHONG_KIEP",
+          "description": "Require both 空 and 劫 rather than any one; keeps DSP-12 alternative visible.",
+          "selected": false
+        }
+      ],
+      "qualifications": [],
+      "peers": [
+        {
+          "candidateId": "Z-TB-01",
+          "relation": "UNRESOLVED_QUALIFICATION_OR_EXCLUSION"
+        },
+        {
+          "candidateId": "Z-TB-02",
+          "relation": "UNRESOLVED_QUALIFICATION_OR_EXCLUSION"
+        }
+      ],
+      "schoolDependencies": [
+        "DSP-12 if disjunctive 空劫 is selected",
+        "B3-ADJ-v1-016 if host-only 加 is selected",
+        "D-1 only in a 太陰陷宮 attachment alternative"
+      ],
+      "sourceDisputes": [
+        "Bare 加 scope, cohost attachment and 空劫 grouping are not silently settled.",
+        "No alternate historical edition has been collated in this packet."
+      ],
+      "counterfactualRequirements": [
+        "No Thiên Cơ in tai_bach -> DOES_NOT_APPLY even if Không/Kiếp are present.",
+        "Thiên Cơ with only Địa Không -> UNRESOLVED until grouping and spatial scope are bound.",
+        "Thiên Cơ with only Địa Kiếp -> same distinction.",
+        "Tail operand opposite only -> UNRESOLVED, not an asserted host match.",
+        "Missing roster facts -> UNRESOLVED.",
+        "Source-reference tampering or wrong profile -> reject.",
+        "Polarity inversion to guaranteed prosperity -> reject."
+      ],
+      "witnessRequirements": {
+        "positiveCore": {
+          "evidenceClass": "SOURCE_RULE_DERIVED",
+          "facts": {
+            "palace": "tai_bach",
+            "main": [
+              "thien_co"
+            ],
+            "supporting": [
+              "dia_khong",
+              "dia_kiep"
+            ]
+          },
+          "expectedUnit": "UNRESOLVED",
+          "why": "A source-method witness for the named operands, not an asserted dated natal or convention decision."
+        },
+        "negativeCore": {
+          "evidenceClass": "SOURCE_RULE_DERIVED",
+          "facts": {
+            "palace": "tai_bach",
+            "main": [],
+            "supporting": [
+              "dia_khong",
+              "dia_kiep"
+            ]
+          },
+          "expectedUnit": "DOES_NOT_APPLY"
+        },
+        "positiveNatal": "NOT_ESTABLISHED; no date invented.",
+        "engineGoldensUsed": false
+      },
+      "expectedRef001": {
+        "result": "DOES_NOT_APPLY",
+        "evidenceClass": "HAND_DERIVED",
+        "reason": "Không/Kiếp occupy Tài Bạch but entry anchor Thiên Cơ does not; do not detach the tail from its subject."
+      },
+      "sourceCompleteness": "COMPLETE_CLAUSE_AND_FULL_ENTRY_CONTEXT",
+      "predicateReadiness": "BLOCKED",
+      "blockers": [
+        "Z-TB-TAIL-ATTACHMENT",
+        "Z-TB-BARE-JIA-SCOPE",
+        "Z-TB-KHONG-KIEP-GROUPING"
+      ],
+      "enabled": false,
+      "publication": "WITHHELD",
+      "ownerDecisionsRemaining": [
+        "Resolve source attachment and spatial/grouping operands; do not choose D-4/D-5."
+      ],
+      "priority": 3,
+      "readiness": {
+        "sourceText": "COMPLETE_CLAUSE_AND_CONTEXT",
+        "completePredicate": false,
+        "implementation": "BLOCKED",
+        "publication": "WITHHELD",
+        "classification": "SOURCE_LOCATED_TEXT_COMPLETE_BLOCKED_PROPOSAL"
+      },
+      "sourceTextComplete": true,
+      "fullPredicateComplete": false,
+      "researchPredicateReady": false
+    }
+  ],
+  "crossPalaceDependencies": [],
+  "outOfScope": [
+    "No Quan Lộc or Mệnh meanings imported",
+    "No VCD borrowing",
+    "No numeric wealth score or income promise",
+    "No financial advice",
+    "No D-4/D-5 choice",
+    "No release or runtime edits"
+  ],
+  "witnessEvidencePolicy": {
+    "SOURCE_RULE_DERIVED": "Authored expected predicates on explicit source fact bundles; no natal reachability claim.",
+    "HAND_DERIVED": "Ref001 absent-anchor result derived directly from pinned actual occupancy.",
+    "ENGINE_CAST": "Not an independent oracle; no engine-generated positive natal goldens included.",
+    "SYNTHETIC_MUTATION": "Any later mutations remain labeled synthetic; they do not prove chart reachability."
+  }
+}

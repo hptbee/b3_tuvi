@@ -1,0 +1,516 @@
+{
+  "schema": "b3.v3-p4-palace-meaning-coverage.huynh-de/1",
+  "palaceId": "huynh_de",
+  "candidates": [
+    {
+      "candidateId": "Z-HD-01",
+      "canonicalUnitId": null,
+      "canonicalId": null,
+      "palaceId": "huynh_de",
+      "starIds": [
+        "tham_lang",
+        "liem_trinh"
+      ],
+      "newCoverage": true,
+      "existingP2Identity": null,
+      "status": "SOURCE_COMPLETE_PREDICATE_READY_RESEARCH_ONLY",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "edition": "iztro-juan2-2f00e2ab0c80",
+        "editionDescription": "Pinned modern iztro HTML transcription; historical edition not authenticated",
+        "upstreamCommit": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+        "upstreamPath": "docs/zh_TW/learn/ancientBook-2.html",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "lineStart": 562,
+        "lineEnd": 562,
+        "clause": "廉貞同不和",
+        "context": "貪狼廟旺二人，陷地宜各胞，廉貞同不和，紫微同有三人，加羊陀火鈴空劫孤單。",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "spanSha256": "1df2a2a8752337b76f971283ebcf41aec2ca1b65a8421f8b5afc298a733a1fda",
+        "contextSha256": "5636d2492ed647b0c0d69988094a0f1ca8280ee3cd33236a1f6923d6b312774f",
+        "fullPalaceContextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-full-section.txt",
+        "fullPalaceContextSha256": "5f30ae0ba2cf9fb07f273166faa3d99edf795375ddeeba3734b885c04b2fe05d",
+        "authenticated": false,
+        "rightsCleared": null,
+        "rightsStatus": "UNRESOLVED",
+        "sourceAuthenticationStatus": "UNRESOLVED"
+      },
+      "meaningVi": "Theo bản chép Toàn Thư này, Tham Lang đồng cung Liêm Trinh ở Huynh Đệ được luận là anh em không hòa thuận.",
+      "valence": "UNFAVOURABLE",
+      "condition": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "SOURCE_PROFILE",
+            "edition": "iztro-juan2-2f00e2ab0c80"
+          },
+          {
+            "op": "STAR_IN_PALACE",
+            "starId": "tham_lang",
+            "palaceId": "huynh_de"
+          },
+          {
+            "op": "STAR_IN_PALACE",
+            "starId": "liem_trinh",
+            "palaceId": "huynh_de"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "FALSE"
+      },
+      "nodeOrigins": [
+        {
+          "pointer": "/condition/args/0",
+          "origin": "PROJECT_PROVENANCE_GUARD",
+          "evidence": "Pinned source/edition binding; not an astrological source condition"
+        },
+        {
+          "pointer": "/condition/args/1",
+          "origin": "SOURCE_TEXT",
+          "evidence": "J2:562 named entry subject; 兄弟宮 heading J2:553"
+        },
+        {
+          "pointer": "/condition/args/2",
+          "origin": "SOURCE_TEXT",
+          "evidence": "J2:562 named cohost 同"
+        },
+        {
+          "pointer": "/exclusion",
+          "origin": "SOURCE_TEXT_ABSENCE_OF_EXPLICIT_EXCLUSION",
+          "evidence": "No unless/no-malefic/rescue condition is stated for selected pair clause"
+        }
+      ],
+      "qualification": {
+        "brightnessRequired": false,
+        "auspiciousRosterRequired": false,
+        "maleficRosterRequired": false,
+        "relation": "DIRECT_SAME_PALACE",
+        "tailTreatment": "Separate additive adverse outcome, not an unstated exclusion or reversal of selected pair clause",
+        "scopeReading": "Named cohost clause starts its own branch; preceding brightness applies to preceding outcome, not silently extended",
+        "ownerConventionSelected": false,
+        "proposedConventionIds": [],
+        "sourceProfileMissingResult": "UNRESOLVED",
+        "wrongSourceProfileResult": "UNRESOLVED",
+        "missingOccupancyResult": "UNRESOLVED",
+        "knownWrongHostResult": "DOES_NOT_APPLY",
+        "additionalMaleficResult": "APPLIES"
+      },
+      "peer": {
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "lineStart": 559,
+        "lineEnd": 559,
+        "clause": "貪狼同招怨",
+        "context": "廉貞入廟二人，貪狼同招怨天相同二人，七殺同一人，天府同加左右昌曲有三人，見羊陀火鈴空劫有克且不和。兄弟感情融洽，但兄弟不多。",
+        "relationship": "RECIPROCAL_SOURCE_PEER_NOT_OVERRIDE",
+        "limitation": "Reciprocal resentment clause is related adverse evidence. The reciprocal Liêm paragraph also contains a general harmonious sentence; no entry-wide synthesis or source-layer emendation is authorized."
+      },
+      "readiness": {
+        "sourceTextComplete": true,
+        "fullPredicateComplete": true,
+        "researchPredicateReady": true,
+        "independentPositiveVerified": false,
+        "runtimeImplemented": false,
+        "editorialVerified": false,
+        "publication": "WITHHELD",
+        "sourceScopeLimitation": "Reciprocal resentment clause is related adverse evidence. The reciprocal Liêm paragraph also contains a general harmonious sentence; no entry-wide synthesis or source-layer emendation is authorized.",
+        "independentCorePlacementVerified": true,
+        "independentPositiveVerificationScope": "FULL_NATAL_AND_PRODUCTION_INTERPRETATION_NOT_CLAIMED",
+        "fullNatalGoldenVerified": false,
+        "productionInterpretationVerified": false
+      },
+      "schoolDependencies": [
+        {
+          "type": "EDITION_BINDING",
+          "id": "iztro-juan2-2f00e2ab0c80",
+          "selected": true
+        },
+        {
+          "type": "BRIGHTNESS",
+          "required": false
+        },
+        {
+          "type": "D-4",
+          "required": false
+        },
+        {
+          "type": "D-5",
+          "required": false
+        }
+      ],
+      "counterfactualRequirements": [
+        "WRONG_COHOST",
+        "WRONG_FUNCTION_PALACE",
+        "MISSING_STAR_COMPLETE_MAP",
+        "MISSING_OPERAND",
+        "WRONG_SOURCE_PROFILE",
+        "VCD_OPPOSITE_ONLY",
+        "TAMPERED_SOURCE_REFERENCE",
+        "POLARITY_INVERSION",
+        "INVENTED_BRIGHTNESS_EXCLUSION",
+        "ADDITIONAL_MALEFIC_DOES_NOT_EXCLUDE"
+      ],
+      "witnessRequirements": {
+        "expectationClass": "SOURCE_RULE_DERIVED",
+        "positivePlacementClass": "HAND_DERIVED",
+        "comparisonClass": "ENGINE_CAST",
+        "mutationClass": "SYNTHETIC_MUTATION",
+        "realNegative": {
+          "path": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+          "fixtureId": "REF001",
+          "expected": "DOES_NOT_APPLY"
+        },
+        "positiveHandoff": {
+          "owner": "z_validation",
+          "status": "INDEPENDENT_CORE_GEOMETRY_VERIFIED",
+          "solar": "1993-02-15",
+          "hourBranch": "Dần",
+          "handArithmeticAudit": {
+            "status": "PASS_ARITHMETIC_ONLY",
+            "claimClass": "HAND_DERIVED",
+            "trace": {
+              "lunarMonth": 1,
+              "lunarDay": 24,
+              "hourBranchIndex": 2,
+              "menhBranchIndex": 0,
+              "cucNumber": 4,
+              "division": {
+                "quotient": 6,
+                "remainder": 0
+              },
+              "ziweiBranchIndex": 7,
+              "phuBranchIndex": 9,
+              "liemTrinhBranchIndex": 11,
+              "thamLangBranchIndex": 11,
+              "huynhDeBranchIndex": 11
+            },
+            "formulaScope": "Regular calendar inputs and divisible lunar-day/cuc cases only; arithmetic independently checked without engine",
+            "formulae": [
+              "menh=(lunarMonth+1-hourIndex) mod12",
+              "huynhDe=(menh-1) mod12",
+              "ziwei=(2+lunarDay/cuc-1) mod12 for remainder0",
+              "phu=(4-ziwei) mod12",
+              "liemTrinh=(ziwei-8) mod12",
+              "thamLang=(phu+2) mod12",
+              "thienCo=(ziwei-1) mod12",
+              "cuMon=(phu+3) mod12"
+            ],
+            "calendarAndCucProof": "Recorded in witnesses.authored.json and INDEPENDENT_WITNESSES.md using the pinned frozen #217 helper and DE441 calendar references; independent core geometry verified, full natal and production interpretation verification not claimed."
+          },
+          "witnessRef": {
+            "path": "docs/knowledge/research/v3-p4-palace-meaning-coverage/witnesses.authored.json",
+            "fixtureId": "Z-HD01",
+            "pointer": "/0",
+            "fileSha256": "b1195b3a6a2e897d5c9cf366b44d0f6d8ef38164e6f4544c5993a53389bae135",
+            "classification": "HAND_DERIVED",
+            "scope": "PLACEMENT_GEOMETRY_ONLY",
+            "provenancePins": [
+              {
+                "path": "docs/knowledge/research/v3-p3-source-fixture-verification/derive.mjs",
+                "sha256": "356a16a9c6138b24e1f50fb4da9247c75ea3e87f9e2406425cb7f0150595bece"
+              },
+              {
+                "path": "backend/test/fixtures/b3Utc7References.mjs",
+                "sha256": "0050ad9e651c151244db4b79568e170da4acb1a2664f3053d91f88041d99b224"
+              },
+              {
+                "path": "backend/test/fixtures/de441Utc7Events.mjs",
+                "sha256": "f00e7b6f50c70b697e2909f09e29c13fadf7c79cc01617252a0fc79be9c86930"
+              }
+            ],
+            "method": "Existing #217 frozen derivation helper plus DE441 calendar references; regular-month divisible-day core geometry only"
+          }
+        },
+        "noEngineGeneratedGolden": true
+      },
+      "remainingOwnerDecisions": [
+        "No new D-4/D-5 selection requested. Canonical registration/runtime integration and digest-bound editorial verification remain later gates.",
+        "Reciprocal paragraph synthesis and any source-layer emendation remain unresolved; selected clause is edition-specific."
+      ],
+      "ref001Applicability": "DOES_NOT_APPLY"
+    },
+    {
+      "candidateId": "Z-HD-02",
+      "canonicalUnitId": null,
+      "canonicalId": null,
+      "palaceId": "huynh_de",
+      "starIds": [
+        "cu_mon",
+        "thien_co"
+      ],
+      "newCoverage": true,
+      "existingP2Identity": null,
+      "status": "SOURCE_COMPLETE_PREDICATE_READY_RESEARCH_ONLY",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "edition": "iztro-juan2-2f00e2ab0c80",
+        "editionDescription": "Pinned modern iztro HTML transcription; historical edition not authenticated",
+        "upstreamCommit": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+        "upstreamPath": "docs/zh_TW/learn/ancientBook-2.html",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "lineStart": 563,
+        "lineEnd": 563,
+        "clause": "天機同有二人，更乖違不一心",
+        "context": "巨門廟旺二人，陷地，各胞有，宜分居，太陽同加左右昌曲有三人，天機同有二人，更乖違不一心，天同二三人，加羊陀火鈴空劫孤克。",
+        "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "spanSha256": "2aeb3904e6d8d00484b5533d088f4e27619d6d586c31a425e312a54d8f03215c",
+        "contextSha256": "2458a3aac957907d17e3e7b0b75ea60eb9edf94f4d8831946ed816905486a9fa",
+        "fullPalaceContextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-full-section.txt",
+        "fullPalaceContextSha256": "5f30ae0ba2cf9fb07f273166faa3d99edf795375ddeeba3734b885c04b2fe05d",
+        "authenticated": false,
+        "rightsCleared": null,
+        "rightsStatus": "UNRESOLVED",
+        "sourceAuthenticationStatus": "UNRESOLVED"
+      },
+      "meaningVi": "Theo bản chép Toàn Thư này, Cự Môn đồng cung Thiên Cơ ở Huynh Đệ được luận là có hai anh em, lại trái ý nhau, không đồng lòng.",
+      "valence": "UNFAVOURABLE",
+      "condition": {
+        "op": "AND",
+        "args": [
+          {
+            "op": "SOURCE_PROFILE",
+            "edition": "iztro-juan2-2f00e2ab0c80"
+          },
+          {
+            "op": "STAR_IN_PALACE",
+            "starId": "cu_mon",
+            "palaceId": "huynh_de"
+          },
+          {
+            "op": "STAR_IN_PALACE",
+            "starId": "thien_co",
+            "palaceId": "huynh_de"
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "FALSE"
+      },
+      "nodeOrigins": [
+        {
+          "pointer": "/condition/args/0",
+          "origin": "PROJECT_PROVENANCE_GUARD",
+          "evidence": "Pinned source/edition binding; not an astrological source condition"
+        },
+        {
+          "pointer": "/condition/args/1",
+          "origin": "SOURCE_TEXT",
+          "evidence": "J2:563 named entry subject; 兄弟宮 heading J2:553"
+        },
+        {
+          "pointer": "/condition/args/2",
+          "origin": "SOURCE_TEXT",
+          "evidence": "J2:563 named cohost 同"
+        },
+        {
+          "pointer": "/exclusion",
+          "origin": "SOURCE_TEXT_ABSENCE_OF_EXPLICIT_EXCLUSION",
+          "evidence": "No unless/no-malefic/rescue condition is stated for selected pair clause"
+        }
+      ],
+      "qualification": {
+        "brightnessRequired": false,
+        "auspiciousRosterRequired": false,
+        "maleficRosterRequired": false,
+        "relation": "DIRECT_SAME_PALACE",
+        "tailTreatment": "Separate additive adverse outcome, not an unstated exclusion or reversal of selected pair clause",
+        "scopeReading": "Named cohost clause starts its own branch; preceding brightness applies to preceding outcome, not silently extended",
+        "ownerConventionSelected": false,
+        "proposedConventionIds": [],
+        "sourceProfileMissingResult": "UNRESOLVED",
+        "wrongSourceProfileResult": "UNRESOLVED",
+        "missingOccupancyResult": "UNRESOLVED",
+        "knownWrongHostResult": "DOES_NOT_APPLY",
+        "additionalMaleficResult": "APPLIES"
+      },
+      "peer": {
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "lineStart": 555,
+        "lineEnd": 555,
+        "clause": "與巨門同二人，陷地，相背不一心",
+        "context": "天機廟旺有二人，與巨門同二人，陷地，相背不一心，天梁同二人，太陰同二三人，見羊陀火鈴雖有而克害。",
+        "relationship": "RECIPROCAL_SOURCE_PEER_NOT_OVERRIDE",
+        "limitation": "Reciprocal Thiên Cơ entry has ambiguous brightness scope; selected Cự Môn clause states its own pair without a brightness qualifier. No reciprocal brightness is silently imported."
+      },
+      "readiness": {
+        "sourceTextComplete": true,
+        "fullPredicateComplete": true,
+        "researchPredicateReady": true,
+        "independentPositiveVerified": false,
+        "runtimeImplemented": false,
+        "editorialVerified": false,
+        "publication": "WITHHELD",
+        "sourceScopeLimitation": "Reciprocal Thiên Cơ entry has ambiguous brightness scope; selected Cự Môn clause states its own pair without a brightness qualifier. No reciprocal brightness is silently imported.",
+        "independentCorePlacementVerified": true,
+        "independentPositiveVerificationScope": "FULL_NATAL_AND_PRODUCTION_INTERPRETATION_NOT_CLAIMED",
+        "fullNatalGoldenVerified": false,
+        "productionInterpretationVerified": false
+      },
+      "schoolDependencies": [
+        {
+          "type": "EDITION_BINDING",
+          "id": "iztro-juan2-2f00e2ab0c80",
+          "selected": true
+        },
+        {
+          "type": "BRIGHTNESS",
+          "required": false
+        },
+        {
+          "type": "D-4",
+          "required": false
+        },
+        {
+          "type": "D-5",
+          "required": false
+        }
+      ],
+      "counterfactualRequirements": [
+        "WRONG_COHOST",
+        "WRONG_FUNCTION_PALACE",
+        "MISSING_STAR_COMPLETE_MAP",
+        "MISSING_OPERAND",
+        "WRONG_SOURCE_PROFILE",
+        "VCD_OPPOSITE_ONLY",
+        "TAMPERED_SOURCE_REFERENCE",
+        "POLARITY_INVERSION",
+        "INVENTED_BRIGHTNESS_EXCLUSION",
+        "ADDITIONAL_MALEFIC_DOES_NOT_EXCLUDE"
+      ],
+      "witnessRequirements": {
+        "expectationClass": "SOURCE_RULE_DERIVED",
+        "positivePlacementClass": "HAND_DERIVED",
+        "comparisonClass": "ENGINE_CAST",
+        "mutationClass": "SYNTHETIC_MUTATION",
+        "realNegative": {
+          "path": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+          "fixtureId": "REF001",
+          "expected": "DOES_NOT_APPLY"
+        },
+        "positiveHandoff": {
+          "owner": "z_validation",
+          "status": "INDEPENDENT_CORE_GEOMETRY_VERIFIED",
+          "solar": "1993-02-06",
+          "hourBranch": "Tuất",
+          "handArithmeticAudit": {
+            "status": "PASS_ARITHMETIC_ONLY",
+            "claimClass": "HAND_DERIVED",
+            "trace": {
+              "lunarMonth": 1,
+              "lunarDay": 15,
+              "hourBranchIndex": 10,
+              "menhBranchIndex": 4,
+              "cucNumber": 5,
+              "division": {
+                "quotient": 3,
+                "remainder": 0
+              },
+              "ziweiBranchIndex": 4,
+              "phuBranchIndex": 0,
+              "thienCoBranchIndex": 3,
+              "cuMonBranchIndex": 3,
+              "huynhDeBranchIndex": 3
+            },
+            "formulaScope": "Regular calendar inputs and divisible lunar-day/cuc cases only; arithmetic independently checked without engine",
+            "formulae": [
+              "menh=(lunarMonth+1-hourIndex) mod12",
+              "huynhDe=(menh-1) mod12",
+              "ziwei=(2+lunarDay/cuc-1) mod12 for remainder0",
+              "phu=(4-ziwei) mod12",
+              "liemTrinh=(ziwei-8) mod12",
+              "thamLang=(phu+2) mod12",
+              "thienCo=(ziwei-1) mod12",
+              "cuMon=(phu+3) mod12"
+            ],
+            "calendarAndCucProof": "Recorded in witnesses.authored.json and INDEPENDENT_WITNESSES.md using the pinned frozen #217 helper and DE441 calendar references; independent core geometry verified, full natal and production interpretation verification not claimed."
+          },
+          "witnessRef": {
+            "path": "docs/knowledge/research/v3-p4-palace-meaning-coverage/witnesses.authored.json",
+            "fixtureId": "Z-HD02",
+            "pointer": "/1",
+            "fileSha256": "b1195b3a6a2e897d5c9cf366b44d0f6d8ef38164e6f4544c5993a53389bae135",
+            "classification": "HAND_DERIVED",
+            "scope": "PLACEMENT_GEOMETRY_ONLY",
+            "provenancePins": [
+              {
+                "path": "docs/knowledge/research/v3-p3-source-fixture-verification/derive.mjs",
+                "sha256": "356a16a9c6138b24e1f50fb4da9247c75ea3e87f9e2406425cb7f0150595bece"
+              },
+              {
+                "path": "backend/test/fixtures/b3Utc7References.mjs",
+                "sha256": "0050ad9e651c151244db4b79568e170da4acb1a2664f3053d91f88041d99b224"
+              },
+              {
+                "path": "backend/test/fixtures/de441Utc7Events.mjs",
+                "sha256": "f00e7b6f50c70b697e2909f09e29c13fadf7c79cc01617252a0fc79be9c86930"
+              }
+            ],
+            "method": "Existing #217 frozen derivation helper plus DE441 calendar references; regular-month divisible-day core geometry only"
+          }
+        },
+        "noEngineGeneratedGolden": true
+      },
+      "remainingOwnerDecisions": [
+        "No new D-4/D-5 selection requested. Canonical registration/runtime integration and digest-bound editorial verification remain later gates.",
+        "Reciprocal paragraph synthesis and any source-layer emendation remain unresolved; selected clause is edition-specific."
+      ],
+      "ref001Applicability": "DOES_NOT_APPLY"
+    }
+  ],
+  "candidateCount": 2,
+  "sourceTextCompleteCount": 2,
+  "fullPredicateCompleteCount": 2,
+  "researchPredicateReadyCount": 2,
+  "publication": "WITHHELD",
+  "ref001": {
+    "branch": "Thân",
+    "isVcd": true,
+    "mainStarIds": [],
+    "actualSupportingNames": [
+      "Tướng Quân",
+      "Quốc Ấn",
+      "Địa Giải",
+      "Phong Cáo",
+      "Ân Quang",
+      "Trực Phù"
+    ],
+    "frozenP4SupportingArrayScope": "SELECTED_P2_OPERANDS_ONLY_NOT_FULL_STAR_OCCUPANCY",
+    "localP2UnitCount": 0,
+    "newCandidateMatches": 0,
+    "borrowing": "UNRESOLVED_PENDING_D5"
+  },
+  "blockedMeanings": [
+    {
+      "topic": "VCD-specific Huynh Đệ interpretation",
+      "status": "MISSING_SOURCE",
+      "reason": "No explicit VCD rule in retained section; no opposite borrowing authorized"
+    },
+    {
+      "topic": "Brightness-conditioned clauses",
+      "status": "OPERAND_BLOCKED",
+      "reason": "School/brightness mappings not selected here"
+    },
+    {
+      "topic": "眾吉星 / 吉星 / 兇殺",
+      "status": "OPERAND_BLOCKED",
+      "reason": "Undefined rosters and/or encounter geometry"
+    },
+    {
+      "topic": "七殺 branch and 更好 rescue",
+      "status": "SOURCE_LOCATED_SCOPE_BLOCKED",
+      "reason": "Rescue scope and 昌曲左右 quantifier require separate source contract"
+    },
+    {
+      "topic": "Liêm reciprocal harmonious sentence",
+      "status": "SOURCE_LAYER_OR_SCOPE_DISPUTE",
+      "reason": "Retained unedited; no source precedence or aggregate conclusion selected"
+    },
+    {
+      "topic": "斗君一年",
+      "status": "TEMPORAL_NOT_NATAL",
+      "reason": "No conversion to natal clause"
+    }
+  ],
+  "method": "NONE",
+  "frozenInputsModified": false
+}
