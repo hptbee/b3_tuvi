@@ -1,0 +1,107 @@
+{
+  "schema": "b3.p6-editorial-cohort-governance/1",
+  "status": "RESEARCH_ONLY_PROPOSED",
+  "baseline": "6ae2d02cc9f2e12fbbec48eb838e7577782a49bc",
+  "policy": "b3-release-policy/3",
+  "inputPins": [
+    {
+      "path": "backend/src/knowledge/stars/star-release.v2.json",
+      "sha256": "b598ecef2a8bdbce2df32e247b9356fa82df9d8f7966480bfa0f10edcacd461c"
+    },
+    {
+      "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+      "sha256": "d5a4091058c4115175874648ca637a980fe1306fffdf62b1e95bfe816006967a"
+    },
+    {
+      "path": "backend/src/knowledge/contextualRelease/contextual-release.v1.json",
+      "sha256": "da8e1f70593ede78d29b44dd593c61335163f4c995664fc596987e0c5b702c58"
+    },
+    {
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "sha256": "f4cd88a14469760f3c7ee54bae78034591b748f52c4f055dfc1d7f3cf34d2ae0"
+    },
+    {
+      "path": "docs/knowledge/releases/ai-reviewers.json",
+      "sha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef"
+    },
+    {
+      "path": "docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json",
+      "sha256": "e256d2e8f2b1dead109bbb5e14b5944b0ab43ccaf4a03090818cb24d9ef3eff2"
+    },
+    {
+      "path": "backend/src/knowledge/v3Release/v3Content.js",
+      "sha256": "6e7326c3fabdb8f93730f025a1b4867783768c100c77cdda4b43929ef70d8f76"
+    },
+    {
+      "path": "backend/src/knowledge/v3Release/v3Inputs.js",
+      "sha256": "39236f027b0c4a3c607687f4a41d522ab44ee0f44d4ca239a1ea995dd902f688"
+    },
+    {
+      "path": "backend/src/knowledge/v3Release/v3Policy.js",
+      "sha256": "94b6a95b9c2b30576e8f78a096c9a56fa1172ccb180dee5bd4024fdbd153cdff"
+    },
+    {
+      "path": "backend/src/knowledge/v3Release/v3Execution.js",
+      "sha256": "20eccc0ffddc06af50d710ad73b5e84a62b2c3ad6f3b9e171a2e850b30359b7a"
+    }
+  ],
+  "canonicalLibraries": [
+    {
+      "libraryId": "star-library-v2",
+      "path": "backend/src/knowledge/stars/star-release.v2.json",
+      "total": 14,
+      "released": 1,
+      "withheld": 13
+    },
+    {
+      "libraryId": "supporting-stars-v1",
+      "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+      "total": 12,
+      "released": 0,
+      "withheld": 12
+    },
+    {
+      "libraryId": "contextual-stars-v2",
+      "path": "backend/src/knowledge/contextualRelease/contextual-release.v1.json",
+      "total": 161,
+      "released": 0,
+      "withheld": 161
+    },
+    {
+      "libraryId": "v3-interpretation-units",
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "total": 1,
+      "released": 0,
+      "withheld": 1
+    }
+  ],
+  "registeredProfiles": [
+    "claude-opus-editorial",
+    "claude-fable-escalation"
+  ],
+  "existingPilot": {
+    "unitId": "P2:tham_lang:phuc_duc:2",
+    "token": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+    "publication": "WITHHELD",
+    "reason": "AI_NO_DECISION",
+    "contentDigest": "f3bf3757c36c71177fbd1beffa4f08765afa95b034e8ab42e6f9834c87831dc1",
+    "integrity": true,
+    "regression": true,
+    "registeredReviewCompleted": false,
+    "aiVerificationDecisions": 0,
+    "reportFiles": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "modifiedByThisPacket": false
+  },
+  "canonicalIntegrationBlockers": [
+    "V3_RECORD_IDS and v3Base accept only the existing pilot",
+    "deriveV3Packet binds only the existing pilot frozen definition",
+    "validPublicContent allows only pilot anchors and polarity",
+    "createPublishedP2Executor prepares pilot peers and returns only pilot result",
+    "No cohort canonical identity, digest, ledger entry or current-content registered report exists"
+  ],
+  "publicContract": "b3.v3-public-interpretations/1",
+  "newFrontendArchitectureRequired": false,
+  "publicationsAuthorizedByThisPacket": 0
+}

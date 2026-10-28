@@ -1,0 +1,1008 @@
+{
+  "schema": "b3.v3-p6-editorial-cohort-statement-map/1",
+  "candidates": [
+    {
+      "unitId": "P2:vu_khuc:thien_di:2",
+      "editorialVersion": "cohort-vi/1",
+      "clause": "七殺破軍同身心不得靜守",
+      "clauseSha256": "9f3fdbd135b4c9043c02c219aa393c2f513929b82cf2609ecd15961d07013f88",
+      "fields": [
+        {
+          "field": "conditionVi",
+          "textVi": "Vũ Khúc phải ở cung Thiên Di và đồng cung với Thất Sát hoặc với Phá Quân. Hai sao được kể như hai trường hợp thay thế; không đòi cả Thất Sát lẫn Phá Quân cùng hiện diện.",
+          "sha256": "4b4226aae21066dbca329196cb34ae113be2e9f7ca074be8fd75a098efd63a36",
+          "sourceIds": [
+            "J2-691",
+            "J2-THIEN-DI",
+            "P2-UNITS"
+          ],
+          "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT",
+          "sourceUnitId": "P2:vu_khuc:thien_di:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Vũ Khúc phải ở cung Thiên Di và đồng cung với Thất Sát hoặc với Phá Quân.",
+              "sha256": "9a0317b8496dd7eb11258dcb6db79e9f02f6da1a35839f315849e38f202a196e",
+              "sourceIds": [
+                "J2-691",
+                "J2-THIEN-DI",
+                "P2-UNITS"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT"
+            },
+            {
+              "index": 1,
+              "textVi": "Hai sao được kể như hai trường hợp thay thế; không đòi cả Thất Sát lẫn Phá Quân cùng hiện diện.",
+              "sha256": "b18d69ed512cffe7e7141b352f2435896d823ca30f8ca0998b05e9fd6173654c",
+              "sourceIds": [
+                "J2-691",
+                "J2-THIEN-DI",
+                "P2-UNITS"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT"
+            }
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "textVi": "Câu riêng này không có điều kiện loại trừ. Không thêm điều kiện miếu/hãm, Tứ Hóa, năm sinh, tuổi hoặc giới tính; không suy rộng sang mọi vị trí của Vũ Khúc.",
+          "sha256": "e2c380e00460e4ab9c20691d322efc4c15088c494616e2815dc6bcbed7474586",
+          "sourceIds": [
+            "J2-691",
+            "J2-THIEN-DI",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ],
+          "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY",
+          "sourceUnitId": "P2:vu_khuc:thien_di:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Câu riêng này không có điều kiện loại trừ.",
+              "sha256": "ba82f0966656f63f4e8e6568b1b593e994b73e7fe810351d7454d29ffdc8ab42",
+              "sourceIds": [
+                "J2-691",
+                "J2-THIEN-DI",
+                "P2-UNITS",
+                "EDITORIAL-POLICY"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY"
+            },
+            {
+              "index": 1,
+              "textVi": "Không thêm điều kiện miếu/hãm, Tứ Hóa, năm sinh, tuổi hoặc giới tính; không suy rộng sang mọi vị trí của Vũ Khúc.",
+              "sha256": "d66b41a5cf80ce7404d7dbab054369d0f86163a6f03520943aee1726e5a724d1",
+              "sourceIds": [
+                "J2-691",
+                "J2-THIEN-DI",
+                "P2-UNITS",
+                "EDITORIAL-POLICY"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY"
+            }
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "textVi": "Giữ nguyên sắc thái bất lợi “thân tâm không được yên tĩnh” của câu cổ. Đây không phải khẳng định chắc chắn về sức khỏe, tính cách hay số phận của người có lá số.",
+          "sha256": "6dbd9d530f0ae84a223b074f963da9c13843466b0beb474a02bc87a60fb070fb",
+          "sourceIds": [
+            "J2-691",
+            "J2-THIEN-DI",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ],
+          "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY",
+          "sourceUnitId": "P2:vu_khuc:thien_di:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Giữ nguyên sắc thái bất lợi “thân tâm không được yên tĩnh” của câu cổ.",
+              "sha256": "4c9162f4e6dbb81de16fc98accd799131df9f88730ff145ea777746ae3b831f7",
+              "sourceIds": [
+                "J2-691",
+                "J2-THIEN-DI",
+                "P2-UNITS",
+                "EDITORIAL-POLICY"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY"
+            },
+            {
+              "index": 1,
+              "textVi": "Đây không phải khẳng định chắc chắn về sức khỏe, tính cách hay số phận của người có lá số.",
+              "sha256": "ebd5e5ea1f72ddaadb76a639d2130ec612bc2e5e190de60ddf0fc60452b55597",
+              "sourceIds": [
+                "J2-691",
+                "J2-THIEN-DI",
+                "P2-UNITS",
+                "EDITORIAL-POLICY"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY"
+            }
+          ]
+        },
+        {
+          "field": "detailVi",
+          "textVi": "“Đồng” chỉ đồng cung, không phải xung chiếu, tam hợp hay sao chủ quản. Mục Vũ Khúc tại Thiên Di kể Tham Lang, rồi đến Thất Sát/Phá Quân; không nhập lời về buôn bán của trường hợp Tham Lang vào câu này. Đuôi “thêm Kình, Đà, Hỏa, Linh thì ra ngoài chuốc thị phi” là một câu bất lợi riêng, không làm câu này đổi thành thuận lợi và không phải điều kiện để câu này có hiệu lực.",
+          "sha256": "4d1eb2f8c25f9528aa4099a82f8a8ca610e8b4b6ee012dc624fe6e76532c616a",
+          "sourceIds": [
+            "J2-691",
+            "J2-THIEN-DI",
+            "P2-UNITS",
+            "J2-THIEN-DI-CONTEXT"
+          ],
+          "evidenceKind": "COMPLETE_ENTRY_AND_CLAUSE_SEPARATION",
+          "sourceUnitId": "P2:vu_khuc:thien_di:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "“Đồng” chỉ đồng cung, không phải xung chiếu, tam hợp hay sao chủ quản.",
+              "sha256": "10981430aee3949999d6863b4486d4304c3f13a39c8ac0a02e1d03fcd763fe48",
+              "sourceIds": [
+                "J2-691",
+                "J2-THIEN-DI",
+                "P2-UNITS",
+                "J2-THIEN-DI-CONTEXT"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "COMPLETE_ENTRY_AND_CLAUSE_SEPARATION"
+            },
+            {
+              "index": 1,
+              "textVi": "Mục Vũ Khúc tại Thiên Di kể Tham Lang, rồi đến Thất Sát/Phá Quân; không nhập lời về buôn bán của trường hợp Tham Lang vào câu này.",
+              "sha256": "e5e2e7dc3eeb9cd0935609a06d95c17b99c9fed28dc2cab03476ad586121ba65",
+              "sourceIds": [
+                "J2-691",
+                "J2-THIEN-DI",
+                "P2-UNITS",
+                "J2-THIEN-DI-CONTEXT"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "COMPLETE_ENTRY_AND_CLAUSE_SEPARATION"
+            },
+            {
+              "index": 2,
+              "textVi": "Đuôi “thêm Kình, Đà, Hỏa, Linh thì ra ngoài chuốc thị phi” là một câu bất lợi riêng, không làm câu này đổi thành thuận lợi và không phải điều kiện để câu này có hiệu lực.",
+              "sha256": "c66313f9ea8091d8c20dc0e7ac808f4aeedd1e4710b455304cb6d1002ec065e9",
+              "sourceIds": [
+                "J2-691",
+                "J2-THIEN-DI",
+                "P2-UNITS",
+                "J2-THIEN-DI-CONTEXT"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "COMPLETE_ENTRY_AND_CLAUSE_SEPARATION"
+            }
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "textVi": "Đối chiếu mục Thất Sát tại Thiên Di có câu riêng về Vũ Khúc đồng cung; hai đơn vị được ghi nhận tương hợp và có thể cùng trình bày khi từng đơn vị đủ điều kiện. Không gộp hai câu thành một danh tính hoặc bù trừ cát/hung.",
+          "sha256": "66a99427efa73ee6c7ae5f4e9064454f13a4082462189a214f7bf9ffa7cd66ff",
+          "sourceIds": [
+            "J2-691",
+            "J2-THIEN-DI",
+            "P2-UNITS",
+            "P1-RELATIONS",
+            "P1-RELATION-RULINGS",
+            "P1-SCOPE-RULINGS",
+            "J2-700"
+          ],
+          "evidenceKind": "RELATION_RESEARCH_NOT_OWNER_DECISION",
+          "sourceUnitId": "P2:vu_khuc:thien_di:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Đối chiếu mục Thất Sát tại Thiên Di có câu riêng về Vũ Khúc đồng cung; hai đơn vị được ghi nhận tương hợp và có thể cùng trình bày khi từng đơn vị đủ điều kiện.",
+              "sha256": "1bc772db2619f4d72f2938319997d0d2c2cd7815a0da718c4973aa12cc72ee4f",
+              "sourceIds": [
+                "J2-691",
+                "J2-THIEN-DI",
+                "P2-UNITS",
+                "P1-RELATIONS",
+                "P1-RELATION-RULINGS",
+                "P1-SCOPE-RULINGS",
+                "J2-700"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "RELATION_RESEARCH_NOT_OWNER_DECISION"
+            },
+            {
+              "index": 1,
+              "textVi": "Không gộp hai câu thành một danh tính hoặc bù trừ cát/hung.",
+              "sha256": "3e5f7114173643a253e22bad2bedec5f6e1abc7064f8c3d211f91b1f1e89af58",
+              "sourceIds": [
+                "J2-691",
+                "J2-THIEN-DI",
+                "P2-UNITS",
+                "P1-RELATIONS",
+                "P1-RELATION-RULINGS",
+                "P1-SCOPE-RULINGS",
+                "J2-700"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "RELATION_RESEARCH_NOT_OWNER_DECISION"
+            }
+          ]
+        },
+        {
+          "field": "paragraphs[0]",
+          "textVi": "Toàn Thư luận Vũ Khúc tại cung Thiên Di: khi đồng cung Thất Sát hoặc Phá Quân, “thân tâm không được yên tĩnh”. Đây là lời luận bất lợi về trạng thái thân và tâm trong hoàn cảnh ra ngoài theo nghĩa của cung Thiên Di.",
+          "sha256": "ea37a74bb49d54cf6e543a6156c125e8a00a3b142376f83426a648995b28990b",
+          "sourceIds": [
+            "J2-691",
+            "J2-THIEN-DI",
+            "P2-UNITS"
+          ],
+          "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT",
+          "sourceUnitId": "P2:vu_khuc:thien_di:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Toàn Thư luận Vũ Khúc tại cung Thiên Di: khi đồng cung Thất Sát hoặc Phá Quân, “thân tâm không được yên tĩnh”.",
+              "sha256": "fe7b56901a1623a467122b94909c13e8d4f7806ae16ee678e42c9d416929640e",
+              "sourceIds": [
+                "J2-691",
+                "J2-THIEN-DI",
+                "P2-UNITS"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT"
+            },
+            {
+              "index": 1,
+              "textVi": "Đây là lời luận bất lợi về trạng thái thân và tâm trong hoàn cảnh ra ngoài theo nghĩa của cung Thiên Di.",
+              "sha256": "c82d84f8df55f73380104961cdd4f1b03a98419b20b8b964ee7ba0527dc35126",
+              "sourceIds": [
+                "J2-691",
+                "J2-THIEN-DI",
+                "P2-UNITS"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT"
+            }
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "textVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Di, dòng Vũ Khúc.",
+          "sha256": "b5a8cfa5ef3d74516d0b9dfe7b843a6fb1f5c38e267b5d8c5b4d8006756a1f96",
+          "sourceIds": [
+            "J2-691",
+            "J2-THIEN-DI",
+            "P2-UNITS",
+            "J2-IDENTITY"
+          ],
+          "evidenceKind": "PINNED_TRANSCRIPTION_ATTRIBUTION",
+          "sourceUnitId": "P2:vu_khuc:thien_di:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Di, dòng Vũ Khúc.",
+              "sha256": "b5a8cfa5ef3d74516d0b9dfe7b843a6fb1f5c38e267b5d8c5b4d8006756a1f96",
+              "sourceIds": [
+                "J2-691",
+                "J2-THIEN-DI",
+                "P2-UNITS",
+                "J2-IDENTITY"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "PINNED_TRANSCRIPTION_ATTRIBUTION"
+            }
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "textVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+          "sha256": "583996c68d0d5019ebf3b7e18f1b943eecb8788f5273c82d735aba06fa639cab",
+          "sourceIds": [
+            "J2-IDENTITY",
+            "EDITORIAL-POLICY"
+          ],
+          "evidenceKind": "UNRESOLVED_AUTHENTICATION_DISCLOSURE",
+          "sourceUnitId": "P2:vu_khuc:thien_di:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+              "sha256": "583996c68d0d5019ebf3b7e18f1b943eecb8788f5273c82d735aba06fa639cab",
+              "sourceIds": [
+                "J2-IDENTITY",
+                "EDITORIAL-POLICY"
+              ],
+              "sourceUnitId": "P2:vu_khuc:thien_di:2",
+              "evidenceKind": "UNRESOLVED_AUTHENTICATION_DISCLOSURE"
+            }
+          ]
+        }
+      ],
+      "schoolLimitationsSourceIds": [
+        "J2-IDENTITY",
+        "P2-UNITS"
+      ],
+      "mappingLimitation": "Human-readable authored evidence bindings for independent semantic review; hashes verify text identity, not semantic truth or publication approval."
+    },
+    {
+      "unitId": "P2:thien_luong:no_boc:2",
+      "editorialVersion": "cohort-vi/1",
+      "clause": "天機同不一心",
+      "clauseSha256": "780cc345e0c3decc1755e306d920071e35738833d63201bb4991eca93b92bf27",
+      "fields": [
+        {
+          "field": "conditionVi",
+          "textVi": "Thiên Lương và Thiên Cơ phải cùng ở cung Nô Bộc. Không áp cho Thiên Lương đứng riêng, đồng cung Thiên Đồng, hay chỉ được Thiên Cơ chiếu đến.",
+          "sha256": "5ee0ea5ad5981846f90b27a36d248557e3e891cd0a15a324faf9d609e9d8395d",
+          "sourceIds": [
+            "J2-724",
+            "J2-NO-BOC",
+            "P2-UNITS"
+          ],
+          "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT",
+          "sourceUnitId": "P2:thien_luong:no_boc:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Thiên Lương và Thiên Cơ phải cùng ở cung Nô Bộc.",
+              "sha256": "728c7a2baae0ca9e9e068d93eaa1fe2fc29b857cdb72e086788acf61ba89fd7e",
+              "sourceIds": [
+                "J2-724",
+                "J2-NO-BOC",
+                "P2-UNITS"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT"
+            },
+            {
+              "index": 1,
+              "textVi": "Không áp cho Thiên Lương đứng riêng, đồng cung Thiên Đồng, hay chỉ được Thiên Cơ chiếu đến.",
+              "sha256": "43d3e2cabbc778eea99ae548307712e90012a1ef1eb3e63a82cf5cab067bbdc8",
+              "sourceIds": [
+                "J2-724",
+                "J2-NO-BOC",
+                "P2-UNITS"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT"
+            }
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "textVi": "Câu riêng không nêu điều kiện loại trừ và không nêu yêu cầu độ sáng, Tứ Hóa, tuổi hoặc giới tính. Không tự đổi đối tượng thành mọi bạn bè, đồng nghiệp hoặc mọi quan hệ xã hội.",
+          "sha256": "f123471c659175048f94aa1aad90d714f16425f9e44d70ee539cefd60ee5ccf4",
+          "sourceIds": [
+            "J2-724",
+            "J2-NO-BOC",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ],
+          "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY",
+          "sourceUnitId": "P2:thien_luong:no_boc:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Câu riêng không nêu điều kiện loại trừ và không nêu yêu cầu độ sáng, Tứ Hóa, tuổi hoặc giới tính.",
+              "sha256": "c1177295a22619182a43fc708ddd3c4af6c22423dd23dec2716a0087f7e635f9",
+              "sourceIds": [
+                "J2-724",
+                "J2-NO-BOC",
+                "P2-UNITS",
+                "EDITORIAL-POLICY"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY"
+            },
+            {
+              "index": 1,
+              "textVi": "Không tự đổi đối tượng thành mọi bạn bè, đồng nghiệp hoặc mọi quan hệ xã hội.",
+              "sha256": "539b3b65113ba0dd5a2472ec295c84a5e0496b9f9f97714e23f8b6635704d909",
+              "sourceIds": [
+                "J2-724",
+                "J2-NO-BOC",
+                "P2-UNITS",
+                "EDITORIAL-POLICY"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY"
+            }
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "textVi": "“Không một lòng” là nhận định bất lợi trong sách cổ về người hầu/kẻ dưới của cách này, không phải kết luận chắc chắn rằng một người cụ thể sẽ phản bội hay có phẩm chất xấu.",
+          "sha256": "52f27c10dd4e983268464e784eee2694493cd0cbbf283013684f5a6033a4e1bd",
+          "sourceIds": [
+            "J2-724",
+            "J2-NO-BOC",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ],
+          "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY",
+          "sourceUnitId": "P2:thien_luong:no_boc:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "“Không một lòng” là nhận định bất lợi trong sách cổ về người hầu/kẻ dưới của cách này, không phải kết luận chắc chắn rằng một người cụ thể sẽ phản bội hay có phẩm chất xấu.",
+              "sha256": "52f27c10dd4e983268464e784eee2694493cd0cbbf283013684f5a6033a4e1bd",
+              "sourceIds": [
+                "J2-724",
+                "J2-NO-BOC",
+                "P2-UNITS",
+                "EDITORIAL-POLICY"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY"
+            }
+          ]
+        },
+        {
+          "field": "detailVi",
+          "textVi": "Đối tượng được kế thừa từ mục Nô Bộc và câu mở đầu “Thiên Lương, nô nhiều, vượng chủ”. Sau biến thể Thiên Đồng “có người hầu giữ nhà”, câu “Thiên Cơ đồng, không một lòng” là một biến thể khác. Phải giữ tách biệt cặp Thiên Lương–Thiên Cơ với cặp Thiên Lương–Thiên Đồng; không lấy lời thuận ở câu đầu hoặc câu Thiên Đồng để làm nhẹ lời bất lợi này.",
+          "sha256": "badfb1073fdf1e9a0baa69c4b7047b32f5baaa7d00ff8e8ee1346d50a1b648a9",
+          "sourceIds": [
+            "J2-724",
+            "J2-NO-BOC",
+            "P2-UNITS",
+            "J2-NO-BOC-CONTEXT"
+          ],
+          "evidenceKind": "COMPLETE_ENTRY_AND_CLAUSE_SEPARATION",
+          "sourceUnitId": "P2:thien_luong:no_boc:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Đối tượng được kế thừa từ mục Nô Bộc và câu mở đầu “Thiên Lương, nô nhiều, vượng chủ”.",
+              "sha256": "353cd6ac80114ec67e7be1f708e68b9a8203d2b907b1253840307879b553d993",
+              "sourceIds": [
+                "J2-724",
+                "J2-NO-BOC",
+                "P2-UNITS",
+                "J2-NO-BOC-CONTEXT"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "COMPLETE_ENTRY_AND_CLAUSE_SEPARATION"
+            },
+            {
+              "index": 1,
+              "textVi": "Sau biến thể Thiên Đồng “có người hầu giữ nhà”, câu “Thiên Cơ đồng, không một lòng” là một biến thể khác.",
+              "sha256": "07b582287282eeb9dfb138754f4c381f00c9386481306c255e4ab51fd8a43ebb",
+              "sourceIds": [
+                "J2-724",
+                "J2-NO-BOC",
+                "P2-UNITS",
+                "J2-NO-BOC-CONTEXT"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "COMPLETE_ENTRY_AND_CLAUSE_SEPARATION"
+            },
+            {
+              "index": 2,
+              "textVi": "Phải giữ tách biệt cặp Thiên Lương–Thiên Cơ với cặp Thiên Lương–Thiên Đồng; không lấy lời thuận ở câu đầu hoặc câu Thiên Đồng để làm nhẹ lời bất lợi này.",
+              "sha256": "2ada8e5611f127311e1abd891f2e65f3ef6fe5c49a0faffcd525538a5270df50",
+              "sourceIds": [
+                "J2-724",
+                "J2-NO-BOC",
+                "P2-UNITS",
+                "J2-NO-BOC-CONTEXT"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "COMPLETE_ENTRY_AND_CLAUSE_SEPARATION"
+            }
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "textVi": "Câu “không một lòng” ngược chiều với câu mở đầu thuận lợi của mục Thiên Lương. Cách giữ riêng lời mở đầu khi có biến thể Thiên Cơ thuộc quy ước tạm thời DIRECTIONAL (SCOPE-1/D-8a) của hồ sơ hiện có, không phải điều kiện do nguyên văn nêu. Phạm vi câu mở đầu chưa có lựa chọn chung; đề xuất này chỉ đưa câu đồng cung Thiên Cơ ra xét và không công bố lời mở đầu.",
+          "sha256": "24bc75893ee69417f82aa62225c818a484905e7659ce51d7ba9443e0d79d1e75",
+          "sourceIds": [
+            "J2-724",
+            "J2-NO-BOC",
+            "P2-UNITS",
+            "P1-RELATIONS",
+            "P1-RELATION-RULINGS",
+            "P1-SCOPE-RULINGS"
+          ],
+          "evidenceKind": "RELATION_RESEARCH_NOT_OWNER_DECISION",
+          "sourceUnitId": "P2:thien_luong:no_boc:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Câu “không một lòng” ngược chiều với câu mở đầu thuận lợi của mục Thiên Lương.",
+              "sha256": "b7754a6ef4242c8af523e3af0862e9e321bfef33e1a149b5e239814e5d029861",
+              "sourceIds": [
+                "J2-724",
+                "J2-NO-BOC",
+                "P2-UNITS",
+                "P1-RELATIONS",
+                "P1-RELATION-RULINGS",
+                "P1-SCOPE-RULINGS"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "RELATION_RESEARCH_NOT_OWNER_DECISION"
+            },
+            {
+              "index": 1,
+              "textVi": "Cách giữ riêng lời mở đầu khi có biến thể Thiên Cơ thuộc quy ước tạm thời DIRECTIONAL (SCOPE-1/D-8a) của hồ sơ hiện có, không phải điều kiện do nguyên văn nêu.",
+              "sha256": "d8cc89e74b4a312838758f6f3fe957f078459618772444dcba9d0eed392248a0",
+              "sourceIds": [
+                "J2-724",
+                "J2-NO-BOC",
+                "P2-UNITS",
+                "P1-RELATIONS",
+                "P1-RELATION-RULINGS",
+                "P1-SCOPE-RULINGS"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "RELATION_RESEARCH_NOT_OWNER_DECISION"
+            },
+            {
+              "index": 2,
+              "textVi": "Phạm vi câu mở đầu chưa có lựa chọn chung; đề xuất này chỉ đưa câu đồng cung Thiên Cơ ra xét và không công bố lời mở đầu.",
+              "sha256": "19cffed0186dd0e941b4a852f1c73f5ff7b3124dcc95cf94e0ac79ba732e4beb",
+              "sourceIds": [
+                "J2-724",
+                "J2-NO-BOC",
+                "P2-UNITS",
+                "P1-RELATIONS",
+                "P1-RELATION-RULINGS",
+                "P1-SCOPE-RULINGS"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "RELATION_RESEARCH_NOT_OWNER_DECISION"
+            }
+          ]
+        },
+        {
+          "field": "paragraphs[0]",
+          "textVi": "Toàn Thư luận Thiên Lương tại cung Nô Bộc: khi đồng cung Thiên Cơ, người hầu hoặc kẻ dưới “không một lòng”. Câu này giữ nhận định bất lợi của nguồn về quan hệ chủ–người hầu trong cách gọi truyền thống.",
+          "sha256": "7074f11b1ae30f51a9f10e6cb3f0e255234a31b73fe206ebd0eeff5c318acd7b",
+          "sourceIds": [
+            "J2-724",
+            "J2-NO-BOC",
+            "P2-UNITS"
+          ],
+          "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT",
+          "sourceUnitId": "P2:thien_luong:no_boc:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Toàn Thư luận Thiên Lương tại cung Nô Bộc: khi đồng cung Thiên Cơ, người hầu hoặc kẻ dưới “không một lòng”.",
+              "sha256": "b38b0de1536ef35e8f43be4a855d296c7fc53ac1fcc819a6164dae9839bd7fde",
+              "sourceIds": [
+                "J2-724",
+                "J2-NO-BOC",
+                "P2-UNITS"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT"
+            },
+            {
+              "index": 1,
+              "textVi": "Câu này giữ nhận định bất lợi của nguồn về quan hệ chủ–người hầu trong cách gọi truyền thống.",
+              "sha256": "556fa2e84e538d082ddff53c6f4b9b4a79d9a9fca0f81483bd94e68e9d659454",
+              "sourceIds": [
+                "J2-724",
+                "J2-NO-BOC",
+                "P2-UNITS"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT"
+            }
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "textVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Nô Bộc, dòng Thiên Lương.",
+          "sha256": "630d2098c7fc21f39df50fc0534d4fb7592a086cf9992a4de72f22382dc6dea5",
+          "sourceIds": [
+            "J2-724",
+            "J2-NO-BOC",
+            "P2-UNITS",
+            "J2-IDENTITY"
+          ],
+          "evidenceKind": "PINNED_TRANSCRIPTION_ATTRIBUTION",
+          "sourceUnitId": "P2:thien_luong:no_boc:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Nô Bộc, dòng Thiên Lương.",
+              "sha256": "630d2098c7fc21f39df50fc0534d4fb7592a086cf9992a4de72f22382dc6dea5",
+              "sourceIds": [
+                "J2-724",
+                "J2-NO-BOC",
+                "P2-UNITS",
+                "J2-IDENTITY"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "PINNED_TRANSCRIPTION_ATTRIBUTION"
+            }
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "textVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+          "sha256": "583996c68d0d5019ebf3b7e18f1b943eecb8788f5273c82d735aba06fa639cab",
+          "sourceIds": [
+            "J2-IDENTITY",
+            "EDITORIAL-POLICY"
+          ],
+          "evidenceKind": "UNRESOLVED_AUTHENTICATION_DISCLOSURE",
+          "sourceUnitId": "P2:thien_luong:no_boc:2",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+              "sha256": "583996c68d0d5019ebf3b7e18f1b943eecb8788f5273c82d735aba06fa639cab",
+              "sourceIds": [
+                "J2-IDENTITY",
+                "EDITORIAL-POLICY"
+              ],
+              "sourceUnitId": "P2:thien_luong:no_boc:2",
+              "evidenceKind": "UNRESOLVED_AUTHENTICATION_DISCLOSURE"
+            }
+          ]
+        }
+      ],
+      "schoolLimitationsSourceIds": [
+        "J2-IDENTITY",
+        "P2-UNITS"
+      ],
+      "mappingLimitation": "Human-readable authored evidence bindings for independent semantic review; hashes verify text identity, not semantic truth or publication approval."
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:5",
+      "editorialVersion": "cohort-vi/1",
+      "clause": "武曲同邊夷之職",
+      "clauseSha256": "1208d46ba0e5fce680c4166db639f9880800efcf52c4394e05a5f7e2a064f4b8",
+      "fields": [
+        {
+          "field": "conditionVi",
+          "textVi": "Thiên Tướng và Vũ Khúc phải cùng ở cung Quan Lộc. Không áp cho Thiên Tướng tại cung khác, đứng riêng hoặc chỉ được Vũ Khúc chiếu đến.",
+          "sha256": "81398b5509072837232a7d8c5455dfa3026c3acd0d2aa54e638312a8e9a7a7e4",
+          "sourceIds": [
+            "J2-750-751",
+            "J2-QUAN-LOC",
+            "P2-UNITS"
+          ],
+          "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT",
+          "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Thiên Tướng và Vũ Khúc phải cùng ở cung Quan Lộc.",
+              "sha256": "c7f46faec0d59a56ee1baf30e655439e906d7f890c6c80915f0343a9c9fdfd90",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT"
+            },
+            {
+              "index": 1,
+              "textVi": "Không áp cho Thiên Tướng tại cung khác, đứng riêng hoặc chỉ được Vũ Khúc chiếu đến.",
+              "sha256": "8e9ad503710f6ac9fc20b446c95290b22c12bfbd0f344659b6f707cbc4c75907",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT"
+            }
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "textVi": "Câu riêng không nêu điều kiện loại trừ, độ sáng, Tứ Hóa, tuổi hoặc giới tính. Không mang điều kiện “nhập miếu” của câu mở đầu sang biến thể Vũ Khúc này.",
+          "sha256": "e4b93cc3ed67b6cb823e3c8cbcba0b611cb92179f47af2b8473a5ce9c967d47f",
+          "sourceIds": [
+            "J2-750-751",
+            "J2-QUAN-LOC",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ],
+          "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY",
+          "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Câu riêng không nêu điều kiện loại trừ, độ sáng, Tứ Hóa, tuổi hoặc giới tính.",
+              "sha256": "5b4bfe0090fb13ec510271cd6f28e34892539ac3f984e9efe4c44a9a73005656",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS",
+                "EDITORIAL-POLICY"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY"
+            },
+            {
+              "index": 1,
+              "textVi": "Không mang điều kiện “nhập miếu” của câu mở đầu sang biến thể Vũ Khúc này.",
+              "sha256": "1683375e3c3c81e410e62fd8c3c39284bf7125c45a3c10c8e3d4239802a4806d",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS",
+                "EDITORIAL-POLICY"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY"
+            }
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "textVi": "Hồ sơ giữ sắc thái MIXED của đơn vị nguồn. Từ “biên di” được dẫn như cách gọi lịch sử trong sách; không dùng để đánh giá con người hay cộng đồng hiện nay và không coi đây là dự báo chắc chắn về nơi làm việc.",
+          "sha256": "e0c24bd8563cb9aaafe3f19490bba982c2d7d6138945a39e5944346a82ba4780",
+          "sourceIds": [
+            "J2-750-751",
+            "J2-QUAN-LOC",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ],
+          "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY",
+          "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Hồ sơ giữ sắc thái MIXED của đơn vị nguồn.",
+              "sha256": "b1a007043751ea9f4f6c5fb84ea6d09662989724231506f67f66e9d655361925",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS",
+                "EDITORIAL-POLICY"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY"
+            },
+            {
+              "index": 1,
+              "textVi": "Từ “biên di” được dẫn như cách gọi lịch sử trong sách; không dùng để đánh giá con người hay cộng đồng hiện nay và không coi đây là dự báo chắc chắn về nơi làm việc.",
+              "sha256": "e377c85d507760fa75c2fbfea05f1059fb81393f8f53d3e0bcdf5f415db732b4",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS",
+                "EDITORIAL-POLICY"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "UNIT_ATTRIBUTES_AND_EDITORIAL_POLICY"
+            }
+          ]
+        },
+        {
+          "field": "detailVi",
+          "textVi": "Biến thể Vũ Khúc nằm ở phần tiếp của mục Thiên Tướng trong Quan Lộc. Lời về Tử Vi, Xương/Khúc, Tả/Hữu hay Liêm Trinh thuộc các trường hợp khác. Đuôi “thêm Kình, Đà, Hỏa, Linh, Không/Kiếp thì có biếm trích” (giáng chức, đày đi) là lời bất lợi riêng; hồ sơ hiện có không đặt đuôi ấy làm loại trừ của câu MIXED này. Giữ nguyên cách gọi Không/Kiếp của chữ 空劫; danh tính sao tương ứng còn chưa chốt, không tự đổi thành Địa Không/Địa Kiếp. Không đổi câu riêng thành luận cát hoặc bỏ qua nghĩa bất lợi của đuôi; câu đuôi cần hồ sơ danh tính, điều kiện và công bố riêng.",
+          "sha256": "fde17132eefb0b16da93de99dee516dff68f5d40ee7b36be0ae7724b34be12ae",
+          "sourceIds": [
+            "J2-750-751",
+            "J2-QUAN-LOC",
+            "P2-UNITS",
+            "J2-QUAN-LOC-CONTEXT"
+          ],
+          "evidenceKind": "COMPLETE_ENTRY_AND_CLAUSE_SEPARATION",
+          "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Biến thể Vũ Khúc nằm ở phần tiếp của mục Thiên Tướng trong Quan Lộc.",
+              "sha256": "508a816e1cfbec3db38a8a415d799d9eac773683a89a6a0c23a69f5d39f76e42",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS",
+                "J2-QUAN-LOC-CONTEXT"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "COMPLETE_ENTRY_AND_CLAUSE_SEPARATION"
+            },
+            {
+              "index": 1,
+              "textVi": "Lời về Tử Vi, Xương/Khúc, Tả/Hữu hay Liêm Trinh thuộc các trường hợp khác.",
+              "sha256": "31f62096092d4a5a9def453ef8e2e4ed408656a936f2f8202b0ad9ee6fcf470e",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS",
+                "J2-QUAN-LOC-CONTEXT"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "COMPLETE_ENTRY_AND_CLAUSE_SEPARATION"
+            },
+            {
+              "index": 2,
+              "textVi": "Đuôi “thêm Kình, Đà, Hỏa, Linh, Không/Kiếp thì có biếm trích” (giáng chức, đày đi) là lời bất lợi riêng; hồ sơ hiện có không đặt đuôi ấy làm loại trừ của câu MIXED này.",
+              "sha256": "706c3e1997174085dca8d0fa8e73354905720d87bbb92fab240104aaa9067b25",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS",
+                "J2-QUAN-LOC-CONTEXT"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "COMPLETE_ENTRY_AND_CLAUSE_SEPARATION"
+            },
+            {
+              "index": 3,
+              "textVi": "Giữ nguyên cách gọi Không/Kiếp của chữ 空劫; danh tính sao tương ứng còn chưa chốt, không tự đổi thành Địa Không/Địa Kiếp.",
+              "sha256": "fa010b18f0c3895bfe57044c94e02d1160b1e7138b695ff8677c96438c2de644",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS",
+                "J2-QUAN-LOC-CONTEXT"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "COMPLETE_ENTRY_AND_CLAUSE_SEPARATION"
+            },
+            {
+              "index": 4,
+              "textVi": "Không đổi câu riêng thành luận cát hoặc bỏ qua nghĩa bất lợi của đuôi; câu đuôi cần hồ sơ danh tính, điều kiện và công bố riêng.",
+              "sha256": "9787a787482ae34811a2a91ebb13ec20ceffeb5d896f28c7ddaaf5592d402627",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS",
+                "J2-QUAN-LOC-CONTEXT"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "COMPLETE_ENTRY_AND_CLAUSE_SEPARATION"
+            }
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "textVi": "Không có quan hệ tranh chấp đang được chọn để phân xử cho câu riêng này. Các biến thể cùng mục và câu về biếm trích giữ danh tính, điều kiện và chính sách công bố riêng; chúng không được tự động công bố cùng đề xuất này.",
+          "sha256": "95ce178b66fdba8e456e04aaa8aee90c5191e498bf46d90a1de3bba01fdfb894",
+          "sourceIds": [
+            "J2-750-751",
+            "J2-QUAN-LOC",
+            "P2-UNITS",
+            "P1-RELATIONS",
+            "P1-RELATION-RULINGS",
+            "P1-SCOPE-RULINGS"
+          ],
+          "evidenceKind": "RELATION_RESEARCH_NOT_OWNER_DECISION",
+          "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Không có quan hệ tranh chấp đang được chọn để phân xử cho câu riêng này.",
+              "sha256": "6d758c52520f27686cc3b617008db53c07bc973e413b03f991a5becead766df8",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS",
+                "P1-RELATIONS",
+                "P1-RELATION-RULINGS",
+                "P1-SCOPE-RULINGS"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "RELATION_RESEARCH_NOT_OWNER_DECISION"
+            },
+            {
+              "index": 1,
+              "textVi": "Các biến thể cùng mục và câu về biếm trích giữ danh tính, điều kiện và chính sách công bố riêng; chúng không được tự động công bố cùng đề xuất này.",
+              "sha256": "4938e18c07d8946389bddef3c467bee2ddc8638e129d9b0f5c8a66dbdf39f58a",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS",
+                "P1-RELATIONS",
+                "P1-RELATION-RULINGS",
+                "P1-SCOPE-RULINGS"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "RELATION_RESEARCH_NOT_OWNER_DECISION"
+            }
+          ]
+        },
+        {
+          "field": "paragraphs[0]",
+          "textVi": "Toàn Thư luận Thiên Tướng tại cung Quan Lộc: khi đồng cung Vũ Khúc, sách ghi “chức vụ nơi biên di”, tức vùng biên viễn theo cách gọi cổ. Đây là lời luận về loại chức vụ; không nâng thành lời hứa đại phú, đại quý hay một nghề nghiệp chắc chắn.",
+          "sha256": "b80ccc3cb14118f901da007eaa49ea37aa1335ad77ba2f9eeb4f25a54c23c7f9",
+          "sourceIds": [
+            "J2-750-751",
+            "J2-QUAN-LOC",
+            "P2-UNITS"
+          ],
+          "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT",
+          "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Toàn Thư luận Thiên Tướng tại cung Quan Lộc: khi đồng cung Vũ Khúc, sách ghi “chức vụ nơi biên di”, tức vùng biên viễn theo cách gọi cổ.",
+              "sha256": "6bbb1432cef2177ff5934daed799501cabf4d59851016079f203b2273cacb402",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT"
+            },
+            {
+              "index": 1,
+              "textVi": "Đây là lời luận về loại chức vụ; không nâng thành lời hứa đại phú, đại quý hay một nghề nghiệp chắc chắn.",
+              "sha256": "00b9a3060c6f3e45fc922150a67ce4cfe09974320557ff6aeccda4595e152dd6",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "SOURCE_MEANING_AND_EXACT_UNIT"
+            }
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "textVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Quan Lộc, dòng Thiên Tướng.",
+          "sha256": "71111e8cfd42ee19f7bdaddc15992481436391f4adc268ad798f3aeb081770b1",
+          "sourceIds": [
+            "J2-750-751",
+            "J2-QUAN-LOC",
+            "P2-UNITS",
+            "J2-IDENTITY"
+          ],
+          "evidenceKind": "PINNED_TRANSCRIPTION_ATTRIBUTION",
+          "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Quan Lộc, dòng Thiên Tướng.",
+              "sha256": "71111e8cfd42ee19f7bdaddc15992481436391f4adc268ad798f3aeb081770b1",
+              "sourceIds": [
+                "J2-750-751",
+                "J2-QUAN-LOC",
+                "P2-UNITS",
+                "J2-IDENTITY"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "PINNED_TRANSCRIPTION_ATTRIBUTION"
+            }
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "textVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+          "sha256": "583996c68d0d5019ebf3b7e18f1b943eecb8788f5273c82d735aba06fa639cab",
+          "sourceIds": [
+            "J2-IDENTITY",
+            "EDITORIAL-POLICY"
+          ],
+          "evidenceKind": "UNRESOLVED_AUTHENTICATION_DISCLOSURE",
+          "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+          "sentences": [
+            {
+              "index": 0,
+              "textVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+              "sha256": "583996c68d0d5019ebf3b7e18f1b943eecb8788f5273c82d735aba06fa639cab",
+              "sourceIds": [
+                "J2-IDENTITY",
+                "EDITORIAL-POLICY"
+              ],
+              "sourceUnitId": "P2:thien_tuong:quan_loc:5",
+              "evidenceKind": "UNRESOLVED_AUTHENTICATION_DISCLOSURE"
+            }
+          ]
+        }
+      ],
+      "schoolLimitationsSourceIds": [
+        "J2-IDENTITY",
+        "P2-UNITS"
+      ],
+      "mappingLimitation": "Human-readable authored evidence bindings for independent semantic review; hashes verify text identity, not semantic truth or publication approval."
+    }
+  ]
+}

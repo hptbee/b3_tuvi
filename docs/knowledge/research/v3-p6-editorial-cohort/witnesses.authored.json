@@ -1,0 +1,420 @@
+{
+  "schema": "b3.sprint-s-witnesses/1",
+  "baselineCommit": "6ae2d02cc9f2e12fbbec48eb838e7577782a49bc",
+  "authorship": "Codex domain research; literal source-derived expectations authored before fresh Sprint S engine observations; not a registered editorial review.",
+  "branchIndex": "ZERO_BASED_TI0_HOI11",
+  "timezone": "UTC+07:00",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "evidenceSeparation": {
+    "expectations": "SOURCE_RULE_DERIVED_HAND_EXPECTATION",
+    "freshObservations": "NOT_RUN_BEFORE_SOURCE_CHECKPOINT",
+    "existingEngineOutcomes": "KNOWN_INHERITED_COMPARISON_NOT_AUTHORITY",
+    "mutations": "SYNTHETIC_NEGATIVE_MUTATION_NOT_REAL_NATAL",
+    "editorialReview": "SEPARATE_NOT_AN_APPLICABILITY_OR_RELEASE_PROOF"
+  },
+  "sourceRulePins": [
+    {
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/research.authored.json",
+      "sha256Bytes": "22c6ead42266095bbed02d5008d04accfb702a7edfa45898a66bb3adef89661c"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+      "sha256Bytes": "5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/evidence/calendar-checks.json",
+      "sha256Bytes": "4cd5a76e735b23d84ede6812f68e9be8487f9e10d5879a7968beea84ea099b20"
+    },
+    {
+      "path": "docs/knowledge/research/v3-body-and-csi07-source-hardening/fixtures.authored.json",
+      "sha256Bytes": "05f4735b19239699ae9f139041aa05bdc71d006a069c4b1bc900cdc7fa0698b3"
+    }
+  ],
+  "formulaSourceIds": [
+    "NATAL-CORE",
+    "NATAL-CUC",
+    "NATAL-ZIWEI"
+  ],
+  "calendarAncestry": [
+    "#217 pinned UTC+7 astronomy plus external calendar comparison; independent code shares some DE441 observations with production corrections.",
+    "#217 lunar-javascript and iztro lunar-typescript share 6tail ancestry: not two independent calendar families.",
+    "#227/#234 March2 lunar2/10 is inherited covered-subset evidence. Feb28 lunar2/8 is civil subtraction inside that same regular month, not a newly acquired calendar oracle."
+  ],
+  "inputs": [
+    {
+      "id": "REF001",
+      "solar": "1993-03-10",
+      "hourIndex": 6,
+      "civilHour": 12,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 18,
+        "leap": false
+      },
+      "expectedFacts": {
+        "menh": 9,
+        "than": 9,
+        "cuc": 3,
+        "palaces": {
+          "thien_di": 3,
+          "no_boc": 2,
+          "quan_loc": 1
+        },
+        "main": {
+          "tu_vi": 7,
+          "thien_phu": 9,
+          "vu_khuc": 3,
+          "that_sat": 3,
+          "pha_quan": 7,
+          "thien_co": 6,
+          "thien_luong": 2,
+          "thien_tuong": 1
+        }
+      },
+      "handDerivation": [
+        "Month base Mao3; hour6: Menh=3-6=9, Than=3+6=9 mod12.",
+        "Quy year starts Giap Dan; Menh Tan Dau yields Metal-stem number4 + branch2 =6→Wood1→Cuc3.",
+        "18/3=6; count six from Dan2 inclusively gives Ziwei7; Phu=4-7=9 mod12.",
+        "Vu=Ziwei-4=3; Sat=Phu+6=3; Co=Ziwei-1=6; Luong=Phu+5=2; Tuong=Phu+4=1.",
+        "Functional palaces subtract6/7/8 from Menh9: ThienDi3, NoBoc2, QuanLoc1."
+      ],
+      "ancestry": "Frozen #217 source-derived natal subset; existing engine and iztro comparison outcomes already known; these do not author the present expected cells."
+    },
+    {
+      "id": "F02-F03-PT",
+      "solar": "1993-03-10",
+      "hourIndex": 1,
+      "civilHour": 2,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 18,
+        "leap": false
+      },
+      "expectedFacts": {
+        "menh": 2,
+        "than": 4,
+        "cuc": 2,
+        "palaces": {
+          "thien_di": 8
+        },
+        "main": {
+          "tu_vi": 10,
+          "thien_phu": 6,
+          "vu_khuc": 6,
+          "that_sat": 0,
+          "pha_quan": 4
+        }
+      },
+      "handDerivation": [
+        "Month base3; hour1 gives Menh2, Than4. Giap Dan→Wood-stem1+branch2=3→Water2.",
+        "18/2=9; Ziwei=2+9-1=10; Phu=4-10=6 mod12. Vu6; Sat0; Pha4. ThienDi=Menh-6=8."
+      ],
+      "ancestry": "Frozen #217 source-derived natal subset; previously visible engine/iztro comparison disclosed."
+    },
+    {
+      "id": "S-LUONG-CO-NOBOC",
+      "solar": "1993-02-28",
+      "hourIndex": 4,
+      "civilHour": 8,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 8,
+        "leap": false
+      },
+      "expectedFacts": {
+        "menh": 11,
+        "than": 7,
+        "cuc": 2,
+        "palaces": {
+          "no_boc": 4
+        },
+        "main": {
+          "tu_vi": 5,
+          "thien_phu": 11,
+          "thien_luong": 4,
+          "thien_co": 4
+        }
+      },
+      "handDerivation": [
+        "Inherited 1993-03-10=lunar1993/2/18 regular month. Ten earlier civil dates gives 1993-02-28=lunar2/8; all ten steps stay inside the named lunar month.",
+        "Month base3; hour4 gives Menh=11, Than=7 mod12. Quy year starts Giap Dan; Menh Quy Hoi.",
+        "Quy stem number5 + Hoi branch number3 =8; subtract5→Water3→Cuc2.",
+        "8/2=4; Ziwei=2+4-1=5; Phu=4-5=11 mod12. Co=5-1=4; Luong=11+5=4 mod12.",
+        "NoBoc=Menh11-7=4. Both host Luong and required Co occupy functional NoBoc, not merely aspect it."
+      ],
+      "ancestry": "New civil-hour input, source arithmetic only, regular-month calendar subtraction from pinned #217; no new calendar-oracle/engine observation."
+    },
+    {
+      "id": "S-TUONG-VU-QUANLOC",
+      "solar": "1993-03-02",
+      "hourIndex": 5,
+      "civilHour": 10,
+      "sex": "male",
+      "lunar": {
+        "year": 1993,
+        "month": 2,
+        "day": 10,
+        "leap": false
+      },
+      "expectedFacts": {
+        "menh": 10,
+        "than": 8,
+        "cuc": 2,
+        "palaces": {
+          "quan_loc": 2
+        },
+        "main": {
+          "tu_vi": 6,
+          "thien_phu": 10,
+          "thien_tuong": 2,
+          "vu_khuc": 2
+        }
+      },
+      "handDerivation": [
+        "Inherited #227/#234 real civil date 1993-03-02=lunar1993/2/10 regular month; only natal hour is newly chosen.",
+        "Month base3; hour5 gives Menh=10, Than=8 mod12. Quy year starts Giap Dan; Menh Nham Tuat.",
+        "Nham stem number5 + Tuat branch number3 =8; subtract5→Water3→Cuc2.",
+        "10/2=5; Ziwei=2+5-1=6; Phu=4-6=10 mod12. Vu=6-4=2; Tuong=10+4=2 mod12.",
+        "QuanLoc=Menh10-8=2. Both host Tuong and required Vu occupy functional QuanLoc."
+      ],
+      "ancestry": "New hour on inherited #227/#234 solar/lunar date; no synthetic moved stars and no new engine observation."
+    }
+  ],
+  "candidateExpectations": [
+    {
+      "unitId": "P2:vu_khuc:thien_di:2",
+      "sourceProfile": "ziwei-quanshu-iztro-transcription",
+      "positiveInputId": "REF001",
+      "negativeInputId": "F02-F03-PT",
+      "sourcePredicate": {
+        "host": "vu_khuc",
+        "functionalPalace": "thien_di",
+        "samePalaceAny": [
+          "that_sat",
+          "pha_quan"
+        ]
+      },
+      "polarity": "ADVERSE",
+      "exclusion": null,
+      "expectedPositive": "MATCH",
+      "expectedNegative": "NO_MATCH",
+      "negativeReason": "VuKhuc6 is not ThienDi8; neither required cohost shares Vu6.",
+      "missingInputExpected": "NOT_EVALUABLE",
+      "invalidProfileExpected": "NOT_EVALUABLE",
+      "evidenceClass": "SOURCE_RULE_DERIVED_HAND_EXPECTATION",
+      "publicationImplication": "NONE"
+    },
+    {
+      "unitId": "P2:thien_luong:no_boc:2",
+      "sourceProfile": "ziwei-quanshu-iztro-transcription",
+      "positiveInputId": "S-LUONG-CO-NOBOC",
+      "negativeInputId": "REF001",
+      "sourcePredicate": {
+        "host": "thien_luong",
+        "functionalPalace": "no_boc",
+        "samePalaceAll": [
+          "thien_co"
+        ]
+      },
+      "polarity": "ADVERSE",
+      "exclusion": null,
+      "expectedPositive": "MATCH",
+      "expectedNegative": "NO_MATCH",
+      "negativeReason": "Luong2 does occupy NoBoc2, but required Co6 does not. Host-positive cohost-negative natal control.",
+      "missingInputExpected": "NOT_EVALUABLE",
+      "invalidProfileExpected": "NOT_EVALUABLE",
+      "evidenceClass": "SOURCE_RULE_DERIVED_HAND_EXPECTATION",
+      "publicationImplication": "NONE"
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:5",
+      "sourceProfile": "ziwei-quanshu-iztro-transcription",
+      "positiveInputId": "S-TUONG-VU-QUANLOC",
+      "negativeInputId": "REF001",
+      "sourcePredicate": {
+        "host": "thien_tuong",
+        "functionalPalace": "quan_loc",
+        "samePalaceAll": [
+          "vu_khuc"
+        ]
+      },
+      "polarity": "MIXED",
+      "exclusion": null,
+      "expectedPositive": "MATCH",
+      "expectedNegative": "NO_MATCH",
+      "negativeReason": "Tuong1 does occupy QuanLoc1, but required Vu3 does not. Host-positive cohost-negative natal control.",
+      "missingInputExpected": "NOT_EVALUABLE",
+      "invalidProfileExpected": "NOT_EVALUABLE",
+      "evidenceClass": "SOURCE_RULE_DERIVED_HAND_EXPECTATION",
+      "publicationImplication": "NONE"
+    }
+  ],
+  "mutationControls": [
+    {
+      "id": "M01",
+      "kind": "MISSING_REQUIRED_INPUT",
+      "description": "Delete host placement or functional-palace map from positive context; do not substitute false.",
+      "expected": "NOT_EVALUABLE",
+      "appliesTo": [
+        "P2:vu_khuc:thien_di:2",
+        "P2:thien_luong:no_boc:2",
+        "P2:thien_tuong:quan_loc:5"
+      ],
+      "evidenceClass": "SYNTHETIC_NEGATIVE_MUTATION"
+    },
+    {
+      "id": "M02",
+      "kind": "INVALID_SOURCE_PROFILE",
+      "description": "Replace sourceProfile with an unrecognized or different school/edition profile.",
+      "expected": "NOT_EVALUABLE",
+      "appliesTo": [
+        "P2:vu_khuc:thien_di:2",
+        "P2:thien_luong:no_boc:2",
+        "P2:thien_tuong:quan_loc:5"
+      ],
+      "evidenceClass": "SYNTHETIC_NEGATIVE_MUTATION"
+    },
+    {
+      "id": "M03",
+      "kind": "CHANGED_HOST",
+      "description": "Replace candidate host identity with a different main star.",
+      "expected": "REJECT_SOURCE_FIDELITY",
+      "appliesTo": [
+        "P2:vu_khuc:thien_di:2",
+        "P2:thien_luong:no_boc:2",
+        "P2:thien_tuong:quan_loc:5"
+      ],
+      "evidenceClass": "SYNTHETIC_NEGATIVE_MUTATION"
+    },
+    {
+      "id": "M04",
+      "kind": "CHANGED_COHOST",
+      "description": "Replace same-palace required cohost identity or replace same-palace with opposition.",
+      "expected": "REJECT_SOURCE_FIDELITY",
+      "appliesTo": [
+        "P2:vu_khuc:thien_di:2",
+        "P2:thien_luong:no_boc:2",
+        "P2:thien_tuong:quan_loc:5"
+      ],
+      "evidenceClass": "SYNTHETIC_NEGATIVE_MUTATION"
+    },
+    {
+      "id": "M05",
+      "kind": "CHANGED_FUNCTIONAL_PALACE",
+      "description": "Replace thien_di/no_boc/quan_loc with another functional palace while preserving branch.",
+      "expected": "REJECT_SOURCE_FIDELITY",
+      "appliesTo": [
+        "P2:vu_khuc:thien_di:2",
+        "P2:thien_luong:no_boc:2",
+        "P2:thien_tuong:quan_loc:5"
+      ],
+      "evidenceClass": "SYNTHETIC_NEGATIVE_MUTATION"
+    },
+    {
+      "id": "M06",
+      "kind": "OMITTED_CONDITION",
+      "description": "Delete same-palace cohost gate. REF001 cohost-negative controls for Luong/Tuong then expose false MATCH.",
+      "expected": "REJECT_SOURCE_FIDELITY",
+      "appliesTo": [
+        "P2:vu_khuc:thien_di:2",
+        "P2:thien_luong:no_boc:2",
+        "P2:thien_tuong:quan_loc:5"
+      ],
+      "evidenceClass": "SYNTHETIC_NEGATIVE_MUTATION"
+    },
+    {
+      "id": "M07",
+      "kind": "CHANGED_EXCLUSION",
+      "description": "Change source exclusion null into an invented no-malefics condition, or recast adjacent additional adverse tail as exclusion.",
+      "expected": "REJECT_SOURCE_FIDELITY",
+      "appliesTo": [
+        "P2:vu_khuc:thien_di:2",
+        "P2:thien_luong:no_boc:2",
+        "P2:thien_tuong:quan_loc:5"
+      ],
+      "evidenceClass": "SYNTHETIC_NEGATIVE_MUTATION"
+    },
+    {
+      "id": "M08",
+      "kind": "REVERSED_POLARITY",
+      "description": "Reverse ADVERSE to FAVOURABLE, or MIXED to unqualified FAVOURABLE.",
+      "expected": "REJECT_SOURCE_FIDELITY",
+      "appliesTo": [
+        "P2:vu_khuc:thien_di:2",
+        "P2:thien_luong:no_boc:2",
+        "P2:thien_tuong:quan_loc:5"
+      ],
+      "evidenceClass": "SYNTHETIC_NEGATIVE_MUTATION"
+    },
+    {
+      "id": "M09",
+      "kind": "INCORRECT_SOURCE_POINTER",
+      "description": "Point candidate to another host/palace line or to only a heading, keeping its copied clause.",
+      "expected": "REJECT_SOURCE_FIDELITY",
+      "appliesTo": [
+        "P2:vu_khuc:thien_di:2",
+        "P2:thien_luong:no_boc:2",
+        "P2:thien_tuong:quan_loc:5"
+      ],
+      "evidenceClass": "SYNTHETIC_NEGATIVE_MUTATION"
+    },
+    {
+      "id": "M10",
+      "kind": "CONTRADICTORY_PEER_RELATION",
+      "description": "Replace documented compatible/qualifying peer disclosure with an unsupported contradictory relation, or erase a required peer disclosure.",
+      "expected": "REJECT_SOURCE_FIDELITY",
+      "appliesTo": [
+        "P2:vu_khuc:thien_di:2",
+        "P2:thien_luong:no_boc:2",
+        "P2:thien_tuong:quan_loc:5"
+      ],
+      "evidenceClass": "SYNTHETIC_NEGATIVE_MUTATION"
+    },
+    {
+      "id": "M11",
+      "kind": "WRONG_PUBLICATION_IDENTITY",
+      "description": "Swap another proposed token or existing pilot identity into candidate record.",
+      "expected": "REJECT_IDENTITY_BINDING",
+      "appliesTo": [
+        "P2:vu_khuc:thien_di:2",
+        "P2:thien_luong:no_boc:2",
+        "P2:thien_tuong:quan_loc:5"
+      ],
+      "evidenceClass": "SYNTHETIC_NEGATIVE_MUTATION"
+    },
+    {
+      "id": "M12",
+      "kind": "INVALID_NATAL_COHOST_GEOMETRY",
+      "description": "Move required cohost from positive host branch to a different branch, retaining all other facts.",
+      "expected": "NO_MATCH",
+      "appliesTo": [
+        "P2:vu_khuc:thien_di:2",
+        "P2:thien_luong:no_boc:2",
+        "P2:thien_tuong:quan_loc:5"
+      ],
+      "evidenceClass": "SYNTHETIC_NEGATIVE_MUTATION"
+    }
+  ],
+  "counts": {
+    "candidates": 3,
+    "realPositiveAcceptanceCells": 3,
+    "realNegativeAcceptanceCells": 3,
+    "distinctNatalInputs": 4,
+    "newCivilHourInputs": 2,
+    "requiredMutationKinds": 12,
+    "freshEngineObservationsBeforeCheckpoint": 0
+  },
+  "limitations": [
+    "SOURCE_RULE_DERIVED means mathematical consistency under named traditional placement rules, not empirical life-outcome validity.",
+    "Covered natal subset only; no F-01 redo, full golden, leap-month, 23h-boundary or temporal claim.",
+    "Original source authentication and rights remain UNRESOLVED. Modern source-family ancestry is disclosed, not independent historical authentication.",
+    "Acceptance MATCH is prospective domain truth only, not runtime authorization, editorial fidelity approval, public serving or publication.",
+    "Final required registered editorial report and release governance remain absent."
+  ]
+}
