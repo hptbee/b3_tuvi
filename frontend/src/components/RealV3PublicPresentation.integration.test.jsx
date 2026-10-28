@@ -13,7 +13,7 @@ beforeAll(async()=>{
 },35000);
 afterAll(async()=>{vi.unstubAllGlobals();if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
 it('server-approved fixture is rendered from real selected star with full adverse conditions/source; actual release remains withheld',async()=>{
- expect(host.realReleased).toBe(0);expect(host.fixtureReleased).toBe(1);const calls=[];
+ expect(host.realReleased).toBe(0);expect(host.fixtureReleased).toBe(4);const calls=[];
  vi.stubGlobal('fetch',(url,options={})=>{
   calls.push({url,body:JSON.parse(options.body??'null')});
   if(!String(url).endsWith('/api/released-interpretations/v3'))return Promise.resolve(new Response('{}',{status:404}));
@@ -33,4 +33,25 @@ it('server-approved fixture is rendered from real selected star with full advers
  await userEvent.click(view.container.querySelector('[data-star-key*=":tu_vi:"]'));
  await waitFor(()=>expect(screen.queryByRole('region',{name:/diễn giải đã phát hành/})).not.toBeInTheDocument());
  expect(screen.queryByText(/Toàn Thư ghi: Tham Lang/)).not.toBeInTheDocument();view.unmount();
+},25000);
+
+it('cohort panels render real HTTP synthetic approvals and clear stale selections',async()=>{
+ vi.stubGlobal('fetch',(url,options={})=>new Promise((resolve,reject)=>{const request=http.request(host.url+'/api/released-interpretations/v3',{method:'POST',headers:options.headers,signal:options.signal},response=>{const chunks=[];response.on('data',part=>chunks.push(part));response.on('end',()=>resolve(new Response(Buffer.concat(chunks).toString(),{status:response.statusCode})));});request.on('error',reject);request.end(options.body);}));
+ const cases=[
+  [0,'vu_khuc','Vũ Khúc',/Hung/,/Thất Sát hoặc với Phá Quân/],
+  [1,'thien_luong','Thiên Lương',/Hung/,/Thiên Lương và Thiên Cơ phải cùng ở cung Nô Bộc/],
+  [2,'thien_tuong','Thiên Tướng',/Cát hung lẫn lộn/,/Thiên Tướng và Vũ Khúc phải cùng ở cung Quan Lộc/],
+  [3,'vu_khuc','Vũ Khúc',/Hung/,/Thất Sát hoặc với Phá Quân/]
+ ];
+ for(const [i,key,name,polarity,condition] of cases){
+  const view=render(<TuViChart {...host.charts[i]} userInfo={host.inputs[i]}/>);
+  await userEvent.click(view.container.querySelector(`[data-star-key*=" :${key}:"]`.replace(' ','')));
+  const panel=await screen.findByRole('region',{name:new RegExp(`${name} tại cung.*diễn giải đã phát hành`)});
+  expect(within(panel).getByText(polarity)).toBeVisible();expect(within(panel).getByText(condition)).toBeVisible();
+  if(key==='vu_khuc'){expect(within(panel).getByText('Sao nêu trong điều kiện: Thất Sát, Phá Quân.')).toBeVisible();expect(panel.textContent).not.toContain('Đồng cung: Thất Sát, Phá Quân');}
+  for(const label of ['Điều kiện:','Loại trừ:','Lưu ý:'])expect(within(panel).getByText(label)).toBeVisible();
+  expect(within(panel).getByText(/bản chép nguồn chưa được đối chiếu/)).toBeVisible();
+  await userEvent.click(view.container.querySelector('[data-star-key*=" :tu_vi:"]'.replace(' ','')));
+  await waitFor(()=>expect(screen.queryByRole('region',{name:/diễn giải đã phát hành/})).not.toBeInTheDocument());view.unmount();
+ }
 },25000);

@@ -21,6 +21,7 @@ test('default public endpoint stays none_released under every client/query flag;
  for(const query of ['','?preview=1','?released=true&unit=P2%3Atham_lang%3Aphuc_duc%3A2','?internal=1&debug=true']){
   const res=await h.post({input,selection},'/api/released-interpretations/v3'+query);assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');const body=await res.json();assert.equal(body.availability,'none_released');assert.deepEqual(body.interpretations,[]);assert.doesNotMatch(JSON.stringify(body),privatePattern);
  }
+ for(const sel of [{starId:'vu_khuc',palaceId:'thien_di'},{starId:'thien_luong',palaceId:'no_boc'},{starId:'thien_tuong',palaceId:'quan_loc'}]){const d=await (await h.post({input,selection:sel})).json();assert.equal(d.availability,'none_released');assert.deepEqual(d.interpretations,[]);}
  for(const body of [{input,selection,unitId:'H-MC-03'},{input,selection,sourceProfile:'T1_TANBIEN'},{input,selection,boxes:[]},{input:{...input,boxes:[]},selection},{input,selection:{...selection,unitId:PILOT_UNIT_ID}},{input,selection:{starId:'tu_vi',palaceId:'made_up'}},{input:{...input,year:null},selection}]){const r=await h.post(body);assert.equal(r.status,400);assert.doesNotMatch(await r.text(),privatePattern);}
  for(const p of ['/api/released-interpretations/v3/H-MC-03','/docs/knowledge/research/v3-p5-domain-completeness/units.authored.json','/__internal/v3-preview','/api/v3-preview','/docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json','/api/released-interpretations/v3/unknown']){const r=await fetch(h.url+p);assert.equal(r.status,404);assert.doesNotMatch(await r.text(),privatePattern);}
 });
@@ -52,14 +53,15 @@ test('real existing V3 path, source-defined negative and unsupported contested/m
 test('declared production image data supports canonical checks and real released-fixture execution; missing input withholds',async t=>{
  const os=await import('node:os'),path=await import('node:path');
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'b3-v3-image-inputs-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
- const record=JSON.parse(real.packet).records[0],files=[
+ const records=JSON.parse(real.packet).records,files=[
   'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
+  ...['candidates','sources','identity-proposals','statement-map'].map(n=>`docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`),
   'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',
   'docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json',
   'docs/knowledge/research/v3-domain-rulings-p1/relations.json',
   'docs/knowledge/research/v3-domain-rulings-p1/conventions.json',
   'docs/knowledge/research/contextual-stars-v2/SPECS.json',
-  ...record.definition.lineage.sourceRefs.map(s=>s.path),...Object.values(V3_LIBRARY.paths).filter(p=>p.startsWith('docs/'))];
+  ...records.flatMap(r=>r.definition.lineage.sourceRefs.map(s=>s.path)),...Object.values(V3_LIBRARY.paths).filter(p=>p.startsWith('docs/'))];
  const docker=fs.readFileSync(new URL('../../deploy/backend.Dockerfile',import.meta.url),'utf8');
  const copies=docker.split('\n').filter(l=>l.startsWith('COPY ')&&!l.includes('--from')).flatMap(l=>l.split(/\s+/u).slice(1,-1));
  for(const file of new Set(files)){
@@ -72,4 +74,45 @@ test('declared production image data supports canonical checks and real released
  fs.unlinkSync(path.join(dir,'docs/knowledge/research/v3-domain-rulings-p1/relations.json'));
  const absent=readV3Inputs(V3_LIBRARY,dir);assert.ok(absent.revisionProblem);
  assert.equal(createV3ReleaseRuntime(absent,JSON.stringify(a),{root:dir}).releasedCount(),0);
+});
+test('three synthetic approvals serve only exact source-derived positive matches through HTTP',async t=>{
+ const {V3_RECORD_IDS,V3_UNIT_IDS}=await import('../src/knowledge/v3Release/v3Content.js');
+ const x=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:V3_RECORD_IDS.slice(1)}),runtime=runtimeOf(x),h=await host(t,runtime);
+ const cases=[
+  [{day:10,month:3,year:1993,hour:12,gender:1},{starId:'vu_khuc',palaceId:'thien_di'}],
+  [{day:28,month:2,year:1993,hour:8,gender:1},{starId:'thien_luong',palaceId:'no_boc'}],
+  [{day:2,month:3,year:1993,hour:10,gender:1},{starId:'thien_tuong',palaceId:'quan_loc'}]
+ ];
+ assert.equal(runtime.releasedCount(),3);
+ for(const [i,[birth,sel]] of cases.entries()){
+  const d=await (await h.post({input:birth,selection:sel})).json();assert.equal(d.availability,'released',V3_UNIT_IDS[i+1]);assert.equal(d.interpretations.length,1);assert.equal(d.interpretations[0].starId,sel.starId);assert.doesNotMatch(JSON.stringify(d),privatePattern);
+  const wrong=await (await h.post({input:birth,selection:{...sel,palaceId:'menh'}})).json();assert.equal(wrong.availability,'no_applicable');assert.deepEqual(wrong.interpretations,[]);
+ }
+ const ex=createPublishedP2Executor(root);for(const [i,birth] of [[1,{...input,hour:2}],[2,input],[3,input]])assert.equal(ex(normalizedChartOf(birth),V3_UNIT_IDS[i]).result,'DOES_NOT_APPLY');
+});
+test('Vũ Khúc cohost alternatives preserve OR with missing and misplaced cohost controls',()=>{
+ const ex=createPublishedP2Executor(root),id='P2:vu_khuc:thien_di:2';
+ const chart=normalizedChartOf(input);assert.equal(ex(chart,id).result,'APPLIES');
+ const moved=structuredClone(chart),host=moved.palaces.find(p=>p.functionId==='thien_di'),other=moved.palaces.find(p=>p.functionId==='menh');
+ other.stars.push(...host.stars.filter(s=>s.starId==='that_sat'||s.starId==='pha_quan'));host.stars=host.stars.filter(s=>s.starId!=='that_sat'&&s.starId!=='pha_quan');assert.equal(ex(moved,id).result,'DOES_NOT_APPLY');
+ // Previously observed engine comparison, not a newly independent natal witness.
+ const inherited=normalizedChartOf({day:25,month:3,year:1960,hour:8,gender:1});assert.equal(ex(inherited,id).result,'APPLIES');
+});
+
+// One synthetic approval at a time proves that no other identity inherits it.
+test('each cohort approval is isolated and exact positive/negative inputs use HTTP',async t=>{
+ const {V3_RECORD_IDS}=await import('../src/knowledge/v3Release/v3Content.js');
+ const cases=[
+  [{day:10,month:3,year:1993,hour:12,gender:1},{day:10,month:3,year:1993,hour:2,gender:1},{starId:'vu_khuc',palaceId:'thien_di'}],
+  [{day:28,month:2,year:1993,hour:8,gender:1},input,{starId:'thien_luong',palaceId:'no_boc'}],
+  [{day:2,month:3,year:1993,hour:10,gender:1},input,{starId:'thien_tuong',palaceId:'quan_loc'}]
+ ];
+ for(const [i,[birth,negative,selection]] of cases.entries()){
+  const h=await host(t,runtimeOf(aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[V3_RECORD_IDS[i+1]]})));
+  assert.equal((await (await h.post({input:birth,selection})).json()).availability,'released');
+  assert.equal((await (await h.post({input:negative,selection})).json()).availability,'no_applicable');
+  for(const [j,[otherBirth,,otherSel]] of cases.entries())if(i!==j){const d=await (await h.post({input:otherBirth,selection:otherSel})).json();assert.equal(d.availability,'no_applicable');assert.deepEqual(d.interpretations,[]);}
+ }
+ const h=await host(t,runtimeOf(aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[V3_RECORD_IDS[1]]})));
+ const d=await (await h.post({input:{day:25,month:3,year:1960,hour:8,gender:1},selection:cases[0][2]})).json();assert.equal(d.availability,'released');
 });
