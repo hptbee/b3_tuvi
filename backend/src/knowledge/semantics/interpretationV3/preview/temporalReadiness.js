@@ -16,6 +16,7 @@ export function createTemporalReadiness(raw) {
         sourceReadiness: result.sourceReadiness, contractReadiness: result.contractReadiness, calculationReadiness: result.calculationReadiness,
         predicateReadiness: result.predicateReadiness, executionReadiness: result.executionReadiness, publicationReadiness: result.publicationReadiness,
         reasons: result.reasons, interpretation: null, interpretationStatus: 'UNAVAILABLE', publicRelease: 'WITHHELD', method: 'NONE' };
+    if (result.proposedAnnual) dto.proposedAnnual = result.proposedAnnual;
     if (Buffer.byteLength(JSON.stringify(dto)) > 32 * 1024) throw Error('RESPONSE_LIMIT');
     return dto;
 }

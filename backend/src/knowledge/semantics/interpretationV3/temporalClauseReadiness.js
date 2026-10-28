@@ -2,7 +2,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { snapshotData } from '../plainSnapshot.js';
 import { prepareTemporalClauseDefinition } from './temporalClauseContract.js';
-import { buildTemporalContext, temporalNatalFacts } from './temporalContext.js';
+import { buildTemporalContext, temporalNatalFacts, buildProposedAnnualMa } from './temporalContext.js';
 const freeze = x => { if (x && typeof x === 'object' && !Object.isFrozen(x)) { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
 
 export function buildTemporalClauseReadiness(handle, request, candidateId, selectedBranch = null) {
@@ -19,12 +19,15 @@ export function buildTemporalClauseReadiness(handle, request, candidateId, selec
     const operands = candidateId === 'P7-T01' ? [operand('NATAL_MENH_BRANCH', 'NATAL', facts.menhBranch),
         ...(pointer ? [operand('PERIOD_POINTER_BRANCH', 'LUU_THAI_TUE_POINTER', context.physicalBranch.index)] : [])]
         : (selectedBranch !== null ? [operand('NATAL_SELECTED_BRANCH', 'NATAL', facts.selectedBranch), operand('NATAL_FUNCTION_ID', 'NATAL', facts.selectedFunctionId)] : []);
-    return freeze({ schemaVersion: 'b3.temporal-clause-readiness/1', candidateId, identity, operands,
+    const proposedAnnual = candidateId === 'P7-T05' && request.periodKind === 'annual_star'
+        && request.sourceProfileId === 'tan-bien-annual-ma-working-edition-v1' && request.calculationProfileId === 'P7-C-T1-ANNUAL'
+        ? buildProposedAnnualMa(handle, request) : null;
+    return freeze({ ...(proposedAnnual ? { proposedAnnual } : {}), schemaVersion: 'b3.temporal-clause-readiness/1', candidateId, identity, operands,
         requiredAnnualOperand: candidateId === 'P7-T05' ? { kind: 'ANNUAL_STAR_BRANCH', originLayer: 'ANNUAL', contextId: null, instanceId: null, value: null, sourceProfileId: 'P7-C-T1-ANNUAL', calculationProfileId: 'PROPOSED-T1-ANNUAL', starId: 'luu_thien_ma', placementDriver: 'VIEWING_YEAR_BRANCH' } : null,
         sourceReadiness: 'PINNED', contractReadiness: 'PROPOSED_NOT_ADOPTED',
         calculationReadiness: candidateId === 'P7-T01' && pointer ? 'READY' : 'BLOCKED',
         predicateReadiness: 'BLOCKED', executionReadiness: 'DENIED', publicationReadiness: 'WITHHELD',
-        reasons: [...(!pointer ? ['MISSING_OR_UNSUPPORTED_YEAR_POINTER'] : []), ...(candidateId === 'P7-T05' ? ['ANNUAL_PROFILE_NOT_IMPLEMENTED', ...(selectedBranch === null ? ['MISSING_NATAL_SELECTION'] : [])] : []), 'D7_OPEN', 'CONTRACT_NOT_ADOPTED'],
+        reasons: [...(!pointer ? ['MISSING_OR_UNSUPPORTED_YEAR_POINTER'] : []), ...(candidateId === 'P7-T05' ? [...(proposedAnnual ? ['PROFILE_NOT_ADOPTED', 'CALCULATION_AUTHORIZATION_REQUIRED', ...proposedAnnual.reasonCodes] : ['ANNUAL_PROFILE_NOT_IMPLEMENTED']), ...(selectedBranch === null ? ['MISSING_NATAL_SELECTION'] : [])] : []), 'D7_OPEN', 'CONTRACT_NOT_ADOPTED'],
         interpretation: null, interpretationStatus: 'UNAVAILABLE', publicRelease: 'WITHHELD', method: 'NONE' });
 }
 export function validateTemporalClauseReadiness(candidate, handle, request, candidateId, selectedBranch = null) {
