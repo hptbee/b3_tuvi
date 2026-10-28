@@ -1,0 +1,802 @@
+{
+  "schemaVersion": "u-d7-independent-fixtures/1",
+  "branchConvention": "TY_ZERO",
+  "independence": {
+    "authorRole": "independent source fixture author",
+    "expectationBasis": "Freshly image-read Tân Biên annual table communicated by independent source author; literal controls before fresh engine comparison. Previously published P7 controls were read and are explicitly reused, not a blind experiment.",
+    "freshEngineObservationUsed": false,
+    "interpretationMethod": "NONE",
+    "publication": "WITHHELD"
+  },
+  "pins": [
+    {
+      "id": "NATAL-217",
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+      "sha256": "5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0"
+    },
+    {
+      "id": "UTC7-ORACLE",
+      "path": "backend/test/fixtures/b3Utc7References.mjs",
+      "sha256": "0050ad9e651c151244db4b79568e170da4acb1a2664f3053d91f88041d99b224"
+    },
+    {
+      "id": "DE441-EVENTS",
+      "path": "backend/test/fixtures/de441Utc7Events.mjs",
+      "sha256": "f00e7b6f50c70b697e2909f09e29c13fadf7c79cc01617252a0fc79be9c86930"
+    },
+    {
+      "id": "PUBLISHED-UT",
+      "path": "backend/test/fixtures/publishedNewMoons.mjs",
+      "sha256": "fb35a2be3ab740906c13d1b4278ff6cbdc4d09022a3c16bba4ccaa936a347ed1"
+    },
+    {
+      "id": "PRIOR-P7",
+      "path": "docs/knowledge/research/v3-p7-temporal-domain/fixtures.authored.json",
+      "sha256": "b26e42ea6b1deefa1708d5a7688489e30537cab5f51b9e4d4fce99ac36165578"
+    },
+    {
+      "id": "PRIOR-HARDENING",
+      "path": "docs/knowledge/research/v3-p7-contract-and-source-hardening/fixtures.authored.json",
+      "sha256": "7f542e198d8a334ef7b8505c754e6fe2db2434f600d67b50f278637ceff9be85"
+    },
+    {
+      "id": "CALENDAR-CONTROLS",
+      "path": "docs/knowledge/research/v3-p7-d7-annual-ma-readiness/calendar-controls.json",
+      "sha256": "3d1e152262ed3929f7d3572914baaef915912ac81626e0c0530c3d5e6bdf96ed"
+    }
+  ],
+  "natalBindings": [
+    {
+      "id": "REF001",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "sourcePath": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+      "sourcePointer": "/0",
+      "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/0",
+      "natalSourceProfile": "MODERN_CAPTURE",
+      "solar": "1993-03-10",
+      "hourIndex": 6,
+      "sex": "male",
+      "menhBranchIndex": 9,
+      "functionByBranch": {
+        "9": "menh",
+        "8": "huynh_de",
+        "7": "phu_the",
+        "6": "tu_tuc",
+        "5": "tai_bach",
+        "4": "tat_ach",
+        "3": "thien_di",
+        "2": "no_boc",
+        "1": "quan_loc",
+        "0": "dien_trach",
+        "11": "phuc_duc",
+        "10": "phu_mau"
+      },
+      "certificationScope": "#217 covered natal Mệnh/function facts only; no full chart certification",
+      "natalThienMa": "UNVERIFIED; not consumed or asserted"
+    },
+    {
+      "id": "F02-F03-PT",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "sourcePath": "docs/knowledge/research/v3-p3-source-fixture-verification/fixtures.authored.json",
+      "sourcePointer": "/1",
+      "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/1",
+      "natalSourceProfile": "MODERN_CAPTURE",
+      "solar": "1993-03-10",
+      "hourIndex": 1,
+      "sex": "male",
+      "menhBranchIndex": 2,
+      "functionByBranch": {
+        "2": "menh",
+        "1": "huynh_de",
+        "0": "phu_the",
+        "11": "tu_tuc",
+        "10": "tai_bach",
+        "9": "tat_ach",
+        "8": "thien_di",
+        "7": "no_boc",
+        "6": "quan_loc",
+        "5": "dien_trach",
+        "4": "phuc_duc",
+        "3": "phu_mau"
+      },
+      "certificationScope": "#217 covered natal Mệnh/function facts only; no full chart certification",
+      "natalThienMa": "UNVERIFIED; not consumed or asserted"
+    }
+  ],
+  "sourceRuleControls": [
+    {
+      "id": "U-T05-B00",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "sourceId": "U-T05-ANNUAL-MA",
+      "triadId": "THAN_TY_THIN",
+      "yearBranchIndex": 0,
+      "yearBranch": "Tý",
+      "expectedBranchIndex": 2,
+      "expectedBranch": "Dần"
+    },
+    {
+      "id": "U-T05-B01",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "sourceId": "U-T05-ANNUAL-MA",
+      "triadId": "TY_DAU_SUU",
+      "yearBranchIndex": 1,
+      "yearBranch": "Sửu",
+      "expectedBranchIndex": 11,
+      "expectedBranch": "Hợi"
+    },
+    {
+      "id": "U-T05-B02",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "sourceId": "U-T05-ANNUAL-MA",
+      "triadId": "DAN_NGO_TUAT",
+      "yearBranchIndex": 2,
+      "yearBranch": "Dần",
+      "expectedBranchIndex": 8,
+      "expectedBranch": "Thân"
+    },
+    {
+      "id": "U-T05-B03",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "sourceId": "U-T05-ANNUAL-MA",
+      "triadId": "HOI_MAO_MUI",
+      "yearBranchIndex": 3,
+      "yearBranch": "Mão",
+      "expectedBranchIndex": 5,
+      "expectedBranch": "Tỵ"
+    },
+    {
+      "id": "U-T05-B04",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "sourceId": "U-T05-ANNUAL-MA",
+      "triadId": "THAN_TY_THIN",
+      "yearBranchIndex": 4,
+      "yearBranch": "Thìn",
+      "expectedBranchIndex": 2,
+      "expectedBranch": "Dần"
+    },
+    {
+      "id": "U-T05-B05",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "sourceId": "U-T05-ANNUAL-MA",
+      "triadId": "TY_DAU_SUU",
+      "yearBranchIndex": 5,
+      "yearBranch": "Tỵ",
+      "expectedBranchIndex": 11,
+      "expectedBranch": "Hợi"
+    },
+    {
+      "id": "U-T05-B06",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "sourceId": "U-T05-ANNUAL-MA",
+      "triadId": "DAN_NGO_TUAT",
+      "yearBranchIndex": 6,
+      "yearBranch": "Ngọ",
+      "expectedBranchIndex": 8,
+      "expectedBranch": "Thân"
+    },
+    {
+      "id": "U-T05-B07",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "sourceId": "U-T05-ANNUAL-MA",
+      "triadId": "HOI_MAO_MUI",
+      "yearBranchIndex": 7,
+      "yearBranch": "Mùi",
+      "expectedBranchIndex": 5,
+      "expectedBranch": "Tỵ"
+    },
+    {
+      "id": "U-T05-B08",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "sourceId": "U-T05-ANNUAL-MA",
+      "triadId": "THAN_TY_THIN",
+      "yearBranchIndex": 8,
+      "yearBranch": "Thân",
+      "expectedBranchIndex": 2,
+      "expectedBranch": "Dần"
+    },
+    {
+      "id": "U-T05-B09",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "sourceId": "U-T05-ANNUAL-MA",
+      "triadId": "TY_DAU_SUU",
+      "yearBranchIndex": 9,
+      "yearBranch": "Dậu",
+      "expectedBranchIndex": 11,
+      "expectedBranch": "Hợi"
+    },
+    {
+      "id": "U-T05-B10",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "sourceId": "U-T05-ANNUAL-MA",
+      "triadId": "DAN_NGO_TUAT",
+      "yearBranchIndex": 10,
+      "yearBranch": "Tuất",
+      "expectedBranchIndex": 8,
+      "expectedBranch": "Thân"
+    },
+    {
+      "id": "U-T05-B11",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "sourceId": "U-T05-ANNUAL-MA",
+      "triadId": "HOI_MAO_MUI",
+      "yearBranchIndex": 11,
+      "yearBranch": "Hợi",
+      "expectedBranchIndex": 5,
+      "expectedBranch": "Tỵ"
+    }
+  ],
+  "triadDiscriminators": [
+    {
+      "id": "U-T05-DISC-1",
+      "leftYearBranchIndex": 0,
+      "rightYearBranchIndex": 1,
+      "leftExpectedBranchIndex": 2,
+      "rightExpectedBranchIndex": 11,
+      "basis": "Distinct literal source rows; distinguishes adjacent triad outputs rather than comparing engine to itself"
+    },
+    {
+      "id": "U-T05-DISC-2",
+      "leftYearBranchIndex": 1,
+      "rightYearBranchIndex": 2,
+      "leftExpectedBranchIndex": 11,
+      "rightExpectedBranchIndex": 8,
+      "basis": "Distinct literal source rows; distinguishes adjacent triad outputs rather than comparing engine to itself"
+    },
+    {
+      "id": "U-T05-DISC-3",
+      "leftYearBranchIndex": 2,
+      "rightYearBranchIndex": 3,
+      "leftExpectedBranchIndex": 8,
+      "rightExpectedBranchIndex": 5,
+      "basis": "Distinct literal source rows; distinguishes adjacent triad outputs rather than comparing engine to itself"
+    }
+  ],
+  "realContexts": [
+    {
+      "id": "U-T05-REF-2024",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "natalId": "REF001",
+      "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/0",
+      "natalSourceProfile": "MODERN_CAPTURE",
+      "contextId": "u:context:U-T05-REF-2024",
+      "periodId": "ANNUAL:LUNAR_YEAR:2024",
+      "solar": "2024-07-01",
+      "lunarYear": 2024,
+      "yearBranchIndex": 4,
+      "calendarCertainty": "DECIDED",
+      "calendarPinId": "CALENDAR-CONTROLS",
+      "calendarConvention": "b3-vietnamese-utc7/v1",
+      "sourceProfileId": "tan-bien-annual-ma-working-edition-v1",
+      "calculationProfileId": "P7-C-T1-ANNUAL",
+      "profileStatus": "PROPOSED",
+      "expected": {
+        "branchIndex": 2,
+        "functionId": "no_boc",
+        "origin": "ANNUAL",
+        "starId": "thien_ma",
+        "annualInstanceId": "u:context:U-T05-REF-2024:ANNUAL:thien_ma",
+        "contextId": "u:context:U-T05-REF-2024",
+        "periodId": "ANNUAL:LUNAR_YEAR:2024",
+        "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/0"
+      },
+      "periodKind": "ANNUAL_STAR"
+    },
+    {
+      "id": "U-T05-REF-2025",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "natalId": "REF001",
+      "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/0",
+      "natalSourceProfile": "MODERN_CAPTURE",
+      "contextId": "u:context:U-T05-REF-2025",
+      "periodId": "ANNUAL:LUNAR_YEAR:2025",
+      "solar": "2025-07-01",
+      "lunarYear": 2025,
+      "yearBranchIndex": 5,
+      "calendarCertainty": "DECIDED",
+      "calendarPinId": "CALENDAR-CONTROLS",
+      "calendarConvention": "b3-vietnamese-utc7/v1",
+      "sourceProfileId": "tan-bien-annual-ma-working-edition-v1",
+      "calculationProfileId": "P7-C-T1-ANNUAL",
+      "profileStatus": "PROPOSED",
+      "expected": {
+        "branchIndex": 11,
+        "functionId": "phuc_duc",
+        "origin": "ANNUAL",
+        "starId": "thien_ma",
+        "annualInstanceId": "u:context:U-T05-REF-2025:ANNUAL:thien_ma",
+        "contextId": "u:context:U-T05-REF-2025",
+        "periodId": "ANNUAL:LUNAR_YEAR:2025",
+        "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/0"
+      },
+      "periodKind": "ANNUAL_STAR"
+    },
+    {
+      "id": "U-T05-PT-2024",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "natalId": "F02-F03-PT",
+      "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/1",
+      "natalSourceProfile": "MODERN_CAPTURE",
+      "contextId": "u:context:U-T05-PT-2024",
+      "periodId": "ANNUAL:LUNAR_YEAR:2024",
+      "solar": "2024-07-01",
+      "lunarYear": 2024,
+      "yearBranchIndex": 4,
+      "calendarCertainty": "DECIDED",
+      "calendarPinId": "CALENDAR-CONTROLS",
+      "calendarConvention": "b3-vietnamese-utc7/v1",
+      "sourceProfileId": "tan-bien-annual-ma-working-edition-v1",
+      "calculationProfileId": "P7-C-T1-ANNUAL",
+      "profileStatus": "PROPOSED",
+      "expected": {
+        "branchIndex": 2,
+        "functionId": "menh",
+        "origin": "ANNUAL",
+        "starId": "thien_ma",
+        "annualInstanceId": "u:context:U-T05-PT-2024:ANNUAL:thien_ma",
+        "contextId": "u:context:U-T05-PT-2024",
+        "periodId": "ANNUAL:LUNAR_YEAR:2024",
+        "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/1"
+      },
+      "periodKind": "ANNUAL_STAR"
+    },
+    {
+      "id": "U-T05-PT-2025",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "natalId": "F02-F03-PT",
+      "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/1",
+      "natalSourceProfile": "MODERN_CAPTURE",
+      "contextId": "u:context:U-T05-PT-2025",
+      "periodId": "ANNUAL:LUNAR_YEAR:2025",
+      "solar": "2025-07-01",
+      "lunarYear": 2025,
+      "yearBranchIndex": 5,
+      "calendarCertainty": "DECIDED",
+      "calendarPinId": "CALENDAR-CONTROLS",
+      "calendarConvention": "b3-vietnamese-utc7/v1",
+      "sourceProfileId": "tan-bien-annual-ma-working-edition-v1",
+      "calculationProfileId": "P7-C-T1-ANNUAL",
+      "profileStatus": "PROPOSED",
+      "expected": {
+        "branchIndex": 11,
+        "functionId": "tu_tuc",
+        "origin": "ANNUAL",
+        "starId": "thien_ma",
+        "annualInstanceId": "u:context:U-T05-PT-2025:ANNUAL:thien_ma",
+        "contextId": "u:context:U-T05-PT-2025",
+        "periodId": "ANNUAL:LUNAR_YEAR:2025",
+        "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/1"
+      },
+      "periodKind": "ANNUAL_STAR"
+    },
+    {
+      "id": "U-T05-TET-BEFORE",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "natalId": "REF001",
+      "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/0",
+      "natalSourceProfile": "MODERN_CAPTURE",
+      "contextId": "u:context:U-T05-TET-BEFORE",
+      "periodId": "ANNUAL:LUNAR_YEAR:2023",
+      "solar": "2024-02-09",
+      "lunarYear": 2023,
+      "yearBranchIndex": 3,
+      "calendarCertainty": "DECIDED",
+      "calendarPinId": "CALENDAR-CONTROLS",
+      "calendarConvention": "b3-vietnamese-utc7/v1",
+      "sourceProfileId": "tan-bien-annual-ma-working-edition-v1",
+      "calculationProfileId": "P7-C-T1-ANNUAL",
+      "profileStatus": "PROPOSED",
+      "expected": {
+        "branchIndex": 5,
+        "functionId": "tai_bach",
+        "origin": "ANNUAL",
+        "starId": "thien_ma",
+        "annualInstanceId": "u:context:U-T05-TET-BEFORE:ANNUAL:thien_ma",
+        "contextId": "u:context:U-T05-TET-BEFORE",
+        "periodId": "ANNUAL:LUNAR_YEAR:2023",
+        "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/0"
+      },
+      "periodKind": "ANNUAL_STAR"
+    },
+    {
+      "id": "U-T05-TET-AT",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "natalId": "REF001",
+      "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/0",
+      "natalSourceProfile": "MODERN_CAPTURE",
+      "contextId": "u:context:U-T05-TET-AT",
+      "periodId": "ANNUAL:LUNAR_YEAR:2024",
+      "solar": "2024-02-10",
+      "lunarYear": 2024,
+      "yearBranchIndex": 4,
+      "calendarCertainty": "DECIDED",
+      "calendarPinId": "CALENDAR-CONTROLS",
+      "calendarConvention": "b3-vietnamese-utc7/v1",
+      "sourceProfileId": "tan-bien-annual-ma-working-edition-v1",
+      "calculationProfileId": "P7-C-T1-ANNUAL",
+      "profileStatus": "PROPOSED",
+      "expected": {
+        "branchIndex": 2,
+        "functionId": "no_boc",
+        "origin": "ANNUAL",
+        "starId": "thien_ma",
+        "annualInstanceId": "u:context:U-T05-TET-AT:ANNUAL:thien_ma",
+        "contextId": "u:context:U-T05-TET-AT",
+        "periodId": "ANNUAL:LUNAR_YEAR:2024",
+        "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/0"
+      },
+      "periodKind": "ANNUAL_STAR"
+    },
+    {
+      "id": "U-T05-LEAP-VIEW",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "natalId": "REF001",
+      "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/0",
+      "natalSourceProfile": "MODERN_CAPTURE",
+      "contextId": "u:context:U-T05-LEAP-VIEW",
+      "periodId": "ANNUAL:LUNAR_YEAR:2023",
+      "solar": "2023-03-22",
+      "lunarYear": 2023,
+      "yearBranchIndex": 3,
+      "calendarCertainty": "DECIDED",
+      "calendarPinId": "CALENDAR-CONTROLS",
+      "calendarConvention": "b3-vietnamese-utc7/v1",
+      "sourceProfileId": "tan-bien-annual-ma-working-edition-v1",
+      "calculationProfileId": "P7-C-T1-ANNUAL",
+      "profileStatus": "PROPOSED",
+      "expected": {
+        "branchIndex": 5,
+        "functionId": "tai_bach",
+        "origin": "ANNUAL",
+        "starId": "thien_ma",
+        "annualInstanceId": "u:context:U-T05-LEAP-VIEW:ANNUAL:thien_ma",
+        "contextId": "u:context:U-T05-LEAP-VIEW",
+        "periodId": "ANNUAL:LUNAR_YEAR:2023",
+        "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/0"
+      },
+      "periodKind": "ANNUAL_STAR"
+    }
+  ],
+  "t01Controls": [
+    {
+      "id": "U-T01-REF-POS",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "reusePinIds": [
+        "PRIOR-P7",
+        "PRIOR-HARDENING"
+      ],
+      "natalId": "REF001",
+      "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/0",
+      "natalSourceProfile": "MODERN_CAPTURE",
+      "contextId": "u:context:U-T01-REF-POS",
+      "periodId": "ANNUAL:LUNAR_YEAR:2029",
+      "solar": "2029-07-01",
+      "lunarYear": 2029,
+      "yearBranchIndex": 9,
+      "menhBranchIndex": 9,
+      "sourceProfileId": "QUANSHU_MING_QING",
+      "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+      "calendarCertainty": "DECIDED",
+      "calendarPinId": "CALENDAR-CONTROLS",
+      "expected": {
+        "predicate": true,
+        "polarity": "MIXED",
+        "emphasis": "EMPHASIS_ONLY",
+        "outcome": null,
+        "executionMethod": "NONE",
+        "publication": "WITHHELD"
+      },
+      "researchProfileId": "P7-C-TAISUI",
+      "periodKind": "LUU_THAI_TUE"
+    },
+    {
+      "id": "U-T01-REF-NEG",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "reusePinIds": [
+        "PRIOR-P7",
+        "PRIOR-HARDENING"
+      ],
+      "natalId": "REF001",
+      "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/0",
+      "natalSourceProfile": "MODERN_CAPTURE",
+      "contextId": "u:context:U-T01-REF-NEG",
+      "periodId": "ANNUAL:LUNAR_YEAR:2024",
+      "solar": "2024-07-01",
+      "lunarYear": 2024,
+      "yearBranchIndex": 4,
+      "menhBranchIndex": 9,
+      "sourceProfileId": "QUANSHU_MING_QING",
+      "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+      "calendarCertainty": "DECIDED",
+      "calendarPinId": "CALENDAR-CONTROLS",
+      "expected": {
+        "predicate": false,
+        "polarity": "MIXED",
+        "emphasis": "EMPHASIS_ONLY",
+        "outcome": null,
+        "executionMethod": "NONE",
+        "publication": "WITHHELD"
+      },
+      "researchProfileId": "P7-C-TAISUI",
+      "periodKind": "LUU_THAI_TUE"
+    },
+    {
+      "id": "U-T01-PT-POS",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "reusePinIds": [
+        "PRIOR-P7",
+        "PRIOR-HARDENING"
+      ],
+      "natalId": "F02-F03-PT",
+      "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/1",
+      "natalSourceProfile": "MODERN_CAPTURE",
+      "contextId": "u:context:U-T01-PT-POS",
+      "periodId": "ANNUAL:LUNAR_YEAR:2022",
+      "solar": "2022-07-01",
+      "lunarYear": 2022,
+      "yearBranchIndex": 2,
+      "menhBranchIndex": 2,
+      "sourceProfileId": "QUANSHU_MING_QING",
+      "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+      "calendarCertainty": "DECIDED",
+      "calendarPinId": "CALENDAR-CONTROLS",
+      "expected": {
+        "predicate": true,
+        "polarity": "MIXED",
+        "emphasis": "EMPHASIS_ONLY",
+        "outcome": null,
+        "executionMethod": "NONE",
+        "publication": "WITHHELD"
+      },
+      "researchProfileId": "P7-C-TAISUI",
+      "periodKind": "LUU_THAI_TUE"
+    },
+    {
+      "id": "U-T01-PT-NEG",
+      "classification": "SOURCE_RULE_CALCULATION",
+      "reusePinIds": [
+        "PRIOR-P7",
+        "PRIOR-HARDENING"
+      ],
+      "natalId": "F02-F03-PT",
+      "natalRevision": "sha256:5e04e77b1294aede7a565a3d39052841e8810954ad6072bc8827e87ccc2dbee0#/1",
+      "natalSourceProfile": "MODERN_CAPTURE",
+      "contextId": "u:context:U-T01-PT-NEG",
+      "periodId": "ANNUAL:LUNAR_YEAR:2023",
+      "solar": "2023-07-01",
+      "lunarYear": 2023,
+      "yearBranchIndex": 3,
+      "menhBranchIndex": 2,
+      "sourceProfileId": "QUANSHU_MING_QING",
+      "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+      "calendarCertainty": "DECIDED",
+      "calendarPinId": "CALENDAR-CONTROLS",
+      "expected": {
+        "predicate": false,
+        "polarity": "MIXED",
+        "emphasis": "EMPHASIS_ONLY",
+        "outcome": null,
+        "executionMethod": "NONE",
+        "publication": "WITHHELD"
+      },
+      "researchProfileId": "P7-C-TAISUI",
+      "periodKind": "LUU_THAI_TUE"
+    }
+  ],
+  "mutations": [
+    {
+      "id": "U-T05-WRONG-YEAR-BRANCH",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/yearBranchIndex": 5
+      },
+      "expected": {
+        "status": "NOT_EVALUABLE",
+        "reason": "VIEW_YEAR_BRANCH_MISMATCH"
+      }
+    },
+    {
+      "id": "U-T05-WRONG-NATAL-REVISION",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/natalRevision": "stale"
+      },
+      "expected": {
+        "status": "REJECT_CONTEXT",
+        "reason": "NATAL_REVISION_MISMATCH"
+      }
+    },
+    {
+      "id": "U-T05-WRONG-SOURCE-PROFILE",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/sourceProfileId": "unapproved-other"
+      },
+      "expected": {
+        "status": "REJECT_CONTEXT",
+        "reason": "SOURCE_PROFILE_MISMATCH"
+      }
+    },
+    {
+      "id": "U-T05-WRONG-CALCULATION-PROFILE",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/calculationProfileId": "P7-C-TAISUI"
+      },
+      "expected": {
+        "status": "REJECT_CONTEXT",
+        "reason": "CALCULATION_PROFILE_MISMATCH"
+      }
+    },
+    {
+      "id": "U-T05-NATAL-STAR-SUBSTITUTION",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/expected/origin": "NATAL",
+        "/expected/annualInstanceId": "natal:thien_ma"
+      },
+      "expected": {
+        "status": "REJECT_CONTEXT",
+        "reason": "ANNUAL_INSTANCE_IDENTITY_MISMATCH"
+      }
+    },
+    {
+      "id": "U-T05-WRONG-BRANCH-INDEX",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/expected/branchIndex": 14
+      },
+      "expected": {
+        "status": "NOT_EVALUABLE",
+        "reason": "INVALID_BRANCH_INDEX"
+      }
+    },
+    {
+      "id": "U-T05-WRONG-FUNCTION-MAPPING",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/expected/functionId": "menh"
+      },
+      "expected": {
+        "status": "REJECT_CONTEXT",
+        "reason": "NATAL_FUNCTION_MAPPING_MISMATCH"
+      }
+    },
+    {
+      "id": "U-T05-MISSING-VIEW-DATE",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/solar": null
+      },
+      "expected": {
+        "status": "NOT_EVALUABLE",
+        "reason": "MISSING_VIEW_DATE"
+      }
+    },
+    {
+      "id": "U-T05-MISSING-LUNAR-YEAR",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/lunarYear": null
+      },
+      "expected": {
+        "status": "NOT_EVALUABLE",
+        "reason": "MISSING_LUNAR_YEAR"
+      }
+    },
+    {
+      "id": "U-T05-UNCERTAIN-YEAR",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/calendarCertainty": "UNDECIDED",
+        "/calendarCandidateYears": [
+          2023,
+          2024
+        ]
+      },
+      "expected": {
+        "status": "NOT_EVALUABLE",
+        "reason": "CALENDAR_YEAR_UNCERTAIN"
+      }
+    },
+    {
+      "id": "U-T05-WRONG-PERIOD",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/periodId": "MINOR:2024"
+      },
+      "expected": {
+        "status": "REJECT_CONTEXT",
+        "reason": "PERIOD_IDENTITY_MISMATCH"
+      }
+    },
+    {
+      "id": "U-T05-CROSS-CONTEXT",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/expected/contextId": "u:context:U-T05-REF-2025"
+      },
+      "expected": {
+        "status": "REJECT_CONTEXT",
+        "reason": "CONTEXT_IDENTITY_MISMATCH"
+      }
+    },
+    {
+      "id": "U-T05-COLOCATED-NATAL-STAR",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/expected/origin": "NATAL"
+      },
+      "expected": {
+        "status": "REJECT_CONTEXT",
+        "reason": "ANNUAL_INSTANCE_IDENTITY_MISMATCH"
+      }
+    },
+    {
+      "id": "U-T05-ONE-BASED-INDEX",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/yearBranchIndex": 5,
+        "/expected/branchIndex": 3
+      },
+      "expected": {
+        "status": "NOT_EVALUABLE",
+        "reason": "VIEW_YEAR_BRANCH_MISMATCH"
+      }
+    },
+    {
+      "id": "U-T05-WRONG-YEAR-SAME-TRIAD",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/yearBranchIndex": 8
+      },
+      "expected": {
+        "status": "NOT_EVALUABLE",
+        "reason": "VIEW_YEAR_BRANCH_MISMATCH"
+      }
+    },
+    {
+      "id": "U-T05-MISSING-YEAR-BRANCH",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/yearBranchIndex": null
+      },
+      "expected": {
+        "status": "NOT_EVALUABLE",
+        "reason": "MISSING_VIEW_YEAR_BRANCH"
+      }
+    },
+    {
+      "id": "U-T05-MISSING-FUNCTION-MAPPING",
+      "classification": "SYNTHETIC_MUTATION",
+      "baseId": "U-T05-REF-2024",
+      "patch": {
+        "/expected/functionId": null
+      },
+      "expected": {
+        "status": "NOT_EVALUABLE",
+        "reason": "MISSING_NATAL_FUNCTION_MAPPING"
+      }
+    }
+  ],
+  "engineObservations": {
+    "classification": "REUSED_ENGINE_CAST",
+    "records": [],
+    "note": "No fresh engine cast consulted during authorship; no engine cast is an expectation oracle."
+  }
+}

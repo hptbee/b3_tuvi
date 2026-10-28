@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "u-d7-calendar-controls/1",
+  "classification": "SOURCE_RULE_CALCULATION",
+  "oracle": "backend/test/fixtures/b3Utc7References.mjs#expectedOn",
+  "convention": "b3-vietnamese-utc7/v1",
+  "offsetHours": 7,
+  "controls": [
+    {
+      "solar": "2024-02-09",
+      "lunar": {
+        "year": 2023,
+        "month": 12,
+        "day": 30,
+        "leap": false
+      },
+      "certainty": "DECIDED",
+      "candidates": [
+        {
+          "year": 2023,
+          "month": 12,
+          "day": 30,
+          "leap": false
+        }
+      ],
+      "causes": [],
+      "level": "PUBLISHED_ASTRONOMY"
+    },
+    {
+      "solar": "2024-02-10",
+      "lunar": {
+        "year": 2024,
+        "month": 1,
+        "day": 1,
+        "leap": false
+      },
+      "certainty": "DECIDED",
+      "candidates": [
+        {
+          "year": 2024,
+          "month": 1,
+          "day": 1,
+          "leap": false
+        }
+      ],
+      "causes": [],
+      "level": "PUBLISHED_ASTRONOMY"
+    },
+    {
+      "solar": "2024-07-01",
+      "lunar": {
+        "year": 2024,
+        "month": 5,
+        "day": 26,
+        "leap": false
+      },
+      "certainty": "DECIDED",
+      "candidates": [
+        {
+          "year": 2024,
+          "month": 5,
+          "day": 26,
+          "leap": false
+        }
+      ],
+      "causes": [],
+      "level": "PUBLISHED_ASTRONOMY"
+    },
+    {
+      "solar": "2025-07-01",
+      "lunar": {
+        "year": 2025,
+        "month": 6,
+        "day": 7,
+        "leap": false
+      },
+      "certainty": "DECIDED",
+      "candidates": [
+        {
+          "year": 2025,
+          "month": 6,
+          "day": 7,
+          "leap": false
+        }
+      ],
+      "causes": [],
+      "level": "PUBLISHED_ASTRONOMY"
+    },
+    {
+      "solar": "2022-07-01",
+      "lunar": {
+        "year": 2022,
+        "month": 6,
+        "day": 3,
+        "leap": false
+      },
+      "certainty": "DECIDED",
+      "candidates": [
+        {
+          "year": 2022,
+          "month": 6,
+          "day": 3,
+          "leap": false
+        }
+      ],
+      "causes": [],
+      "level": "PUBLISHED_ASTRONOMY"
+    },
+    {
+      "solar": "2023-07-01",
+      "lunar": {
+        "year": 2023,
+        "month": 5,
+        "day": 14,
+        "leap": false
+      },
+      "certainty": "DECIDED",
+      "candidates": [
+        {
+          "year": 2023,
+          "month": 5,
+          "day": 14,
+          "leap": false
+        }
+      ],
+      "causes": [],
+      "level": "PUBLISHED_ASTRONOMY"
+    },
+    {
+      "solar": "2029-07-01",
+      "lunar": {
+        "year": 2029,
+        "month": 5,
+        "day": 20,
+        "leap": false
+      },
+      "certainty": "DECIDED",
+      "candidates": [
+        {
+          "year": 2029,
+          "month": 5,
+          "day": 20,
+          "leap": false
+        }
+      ],
+      "causes": [],
+      "level": "PUBLISHED_ASTRONOMY_PREDICTED_DELTA_T"
+    },
+    {
+      "solar": "2023-03-22",
+      "lunar": {
+        "year": 2023,
+        "month": 2,
+        "day": 1,
+        "leap": true
+      },
+      "certainty": "DECIDED",
+      "candidates": [
+        {
+          "year": 2023,
+          "month": 2,
+          "day": 1,
+          "leap": true
+        }
+      ],
+      "causes": [],
+      "level": "PUBLISHED_ASTRONOMY"
+    }
+  ]
+}

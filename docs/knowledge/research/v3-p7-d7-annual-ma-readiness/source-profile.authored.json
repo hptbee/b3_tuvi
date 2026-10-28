@@ -1,0 +1,125 @@
+{
+  "recordVersion": 1,
+  "profileId": "P7-C-T1-ANNUAL",
+  "sourceProfileId": "tan-bien-annual-ma-working-edition-v1",
+  "status": "PROPOSED_NOT_ADOPTED",
+  "scope": "ANNUAL_THIEN_MA_ONLY",
+  "sourceId": "U-T05-ANNUAL-MA",
+  "sourceRecordSha256": "259a8337a561602bbdaae598d3af0e5b2fa797b06fde943407fe536a609da874",
+  "runtimeId": null,
+  "runtimeImplementation": "NOT_IMPLEMENTED",
+  "placementDriver": "VIEWING_YEAR_BRANCH",
+  "driverOrigin": "VIEWING_LUNAR_YEAR",
+  "branchConvention": "TY0_PHYSICAL_BRANCH",
+  "maByViewingYearBranch": [
+    2,
+    11,
+    8,
+    5,
+    2,
+    11,
+    8,
+    5,
+    2,
+    11,
+    8,
+    5
+  ],
+  "branchOrder": [
+    "Tý",
+    "Sửu",
+    "Dần",
+    "Mão",
+    "Thìn",
+    "Tỵ",
+    "Ngọ",
+    "Mùi",
+    "Thân",
+    "Dậu",
+    "Tuất",
+    "Hợi"
+  ],
+  "origin": "ANNUAL",
+  "starId": "thien_ma",
+  "drivingStem": null,
+  "carrier": null,
+  "instanceIdentityFields": [
+    "contextId",
+    "natalChartId",
+    "natalRevision",
+    "natalConventionDigest",
+    "periodId",
+    "viewingLunarYear",
+    "viewingYearBranch",
+    "sourceProfileId",
+    "calculationProfileId",
+    "origin",
+    "starId",
+    "physicalBranch"
+  ],
+  "functionMapping": {
+    "origin": "PROJECT_CONVENTION",
+    "input": "certified natal physical branch → natal function mapping, bound to same natal revision/convention",
+    "noYearlyFunctionRotation": true
+  },
+  "requiredGuards": [
+    "VALIDATED_VIEWING_LUNAR_YEAR_AND_BRANCH",
+    "EXPLICIT_YEAR_BOUNDARY_AND_CALENDAR_PROVENANCE",
+    "NO_UNRESOLVED_CALENDAR_WINDOW",
+    "SAME_NATAL_REVISION_AND_CONVENTION",
+    "EXACT_SOURCE_AND_CALCULATION_PROFILE",
+    "ANNUAL_CONTEXT_INSTANCE_IDENTITY",
+    "EXACT_BRANCH_INDEX",
+    "VALIDATED_NATAL_FUNCTION_MAPPING"
+  ],
+  "unavailableSemantics": {
+    "missingYear": "NOT_EVALUABLE",
+    "uncertainYearBoundary": "NOT_EVALUABLE",
+    "wrongNatalRevision": "REJECT_CONTEXT",
+    "wrongProfile": "REJECT_CONTEXT",
+    "wrongAnnualIdentity": "REJECT_CONTEXT",
+    "missingNatalFunctionMapping": "NOT_EVALUABLE",
+    "undefinedSourceMeaning": "UNRESOLVED"
+  },
+  "fallbacksAllowed": false,
+  "excluded": [
+    "annual_tu_hoa",
+    "other_annual_star_formulas",
+    "natal_thien_ma_substitution",
+    "yearly_function_rotation",
+    "event_timing",
+    "favourable_outcome_from_movement_only"
+  ],
+  "canonicalMeaning": {
+    "valence": "NEUTRAL",
+    "claimKind": "MOVEMENT_DOMAIN_ONLY",
+    "method": "NONE",
+    "qualificationsRetainedInSource": true
+  },
+  "authorization": {
+    "ownerDecision": "D7_OPEN",
+    "contract": "PROPOSED_NOT_ADOPTED",
+    "runtimeExecutable": false,
+    "editorialReady": false,
+    "publication": "WITHHELD",
+    "traditionalValidation": "NONE"
+  },
+  "independentDecisionsPreserved": [
+    "D-1",
+    "D-3"
+  ],
+  "note": "Narrow annual-Mã-only successor specification under inherited research profile ID; does not authorize the broader #223 annual-star profile or modify production profiles.",
+  "adapterPolicy": {
+    "origin": "PROJECT_CONVENTION",
+    "status": "PROPOSED_NOT_ADOPTED",
+    "boundary": "TET",
+    "timezone": "UTC+07:00",
+    "sourceDoesNotDefineThese": true,
+    "requiredInput": "validated viewing lunar-year identity/branch or civil date converted with explicit supported calendar provenance",
+    "uncertainBoundary": "NOT_EVALUABLE",
+    "bareCivilYearNearTet": "NOT_EVALUABLE",
+    "leapMonth": "resolve natal provenance under certified natal convention; annual lookup itself has no month operand",
+    "hour23": "no annual 23h rollover inferred; any date rollover policy must be explicit in calendar adapter and cannot be supplied by this table",
+    "supportedCalendarRange": "use actual certified adapter range and uncertainty windows, never extrapolate from source table"
+  }
+}

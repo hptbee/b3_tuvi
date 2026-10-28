@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {dirname, resolve} from 'node:path';
+export const here = dirname(fileURLToPath(import.meta.url));
+export const root = resolve(here, '../../../..');
+export const read = name => JSON.parse(readFileSync(resolve(here, name), 'utf8'));
+export const hash = data => createHash('sha256').update(data).digest('hex');
+export const hashFile = path => hash(readFileSync(resolve(here, path)));
+export const fixed = () => read('fixed-contract.authored.json');

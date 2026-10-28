@@ -1,0 +1,43 @@
+# D-7 owner decision package — OPEN
+
+Recommendation for owner consideration: authorize **only P7-T01's Quanshu Mệnh-emphasis meaning**, under `P7-C-TAISUI` / `quanshu-ming-qing-year-branch-palace-v1`, after canonical temporal contract adoption. Retain calculation-only behavior until that explicit decision and implementation gates pass. This is a proposed narrow classical-source scope; it does not authorize all classical temporal readings, all P7 candidates, a complete yearly verdict, or T05's separate Tân Biên calculation profile.
+
+The canonical [P1 options](../v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md#d-7-temporal-profiles) define **D7-A** and **D7-B** only. The existing [incremental brief](../v3-p7-temporal-domain/D7_DECISION_BRIEF.md) adds the literal unnumbered branches **Classical-only interpretation** and **Parallel selectable profiles**. These four choices remain alternatives within D-7; no new option identifiers or activated catalog are created here. This successor recommendation refines the earlier retain-D7-A recommendation using the already merged preparation/readiness work; it does not rewrite that frozen recommendation.
+
+## Existing calculations and proposals
+
+The four currently admitted calculation pairs are:
+
+| Research profile | Existing calculation profile | Exact scope |
+| --- | --- | --- |
+| `P7-C-CLASSICAL` | `quanshu-classical-major-v1` | Literal adjacent-palace major pointer; implied W1 start-age/nominal-age limitations |
+| `P7-C-IZTRO` | `iztro-pinned-menh-cuc-decadal` | Named software Mệnh-start major pointer |
+| `P7-C-MINOR-IZTRO` | `iztro-pinned-age1-sex-triad` | Named software age1/sex/triad minor pointer |
+| `P7-C-TAISUI` | `quanshu-ming-qing-year-branch-palace-v1` | Viewing lunar-year branch at natal physical branch; no function rotation |
+
+`P7-C-T1-MENH`, `P7-C-T1-ADJACENT`, `P7-C-MINOR-CLASSICAL`, `P7-C-MINOR-T1` and `P7-C-T1-ANNUAL` are research profiles, not additional admitted runtime profiles. T05 proposes only the annual Mã subset of the last profile; no runtime capability follows from its name. See [frozen profiles](../v3-p7-temporal-domain/profiles.authored.json) and [technical admission table](../../../engineering/INTERPRETATION_M_TEMPORAL_CONTEXT.md).
+
+## Four existing choices
+
+| Choice / canonical identifier | Calculation and interpretation scope | Evidence and uncertainty | Dependencies, UI and mixing risk |
+| --- | --- | --- | --- |
+| Calculation-only / **D7-A** | Retain the four admitted pairs above, opt-in and disclosed. No T01/T05 interpretation. No T1 runtime inferred. | Existing source/profile contracts and calendar guards; software equivalence is calculation evidence only. W1 remains inherited AI transcription/image reading. | Current inspector/readiness diagnostics suffice; no interpretation UI activation. Missing temporal meanings remain missing. Lowest mixing risk; no synthesized verdict. D-7 remains OPEN unless the owner records a policy. |
+| **Classical-only interpretation** / no assigned identifier | Existing classical-major and Thái Tuế pairs may calculate independently. Proposed interpretation scope is **T01 only**, using only the Thái Tuế pair; no meaning attached to major/minor merely because classical arithmetic exists. | Q-TAISUI, W1-TAISUI establish Mệnh emphasis; Q-HEADINGS/Q-ANNUAL support year pointer. Disclosed general-clause/癸-example attachment; Ming not newly image-verified. T02–T04 lack complete meanings/operands. | Adopt canonical temporal clause, operand, status and relation contract; integrate existing evaluator and Rule E. Future UI attributes Toàn Thư, shows MIXED emphasis and context/provenance; no good/bad year or event timing. Preserve classical adjacent-vs-modern Mệnh-start distinction. |
+| Explicitly labelled modern profiles / **D7-B** | Named software major/minor pairs continue calculation only. T1 research profiles require separate implementation and authorization. T05 meaning would use separately authorized `P7-C-T1-ANNUAL`, never a generic iztro interpretation. | T1-DAIHAN/TIEUHAN/ANNUAL; exact annual Mã table and movement sentence are narrower than a complete annual system. Software pins do not supply classical meanings. Childhood handover and unrelated annual formulas remain gaps. | Exact named source/calculation tuple visible; separate annual-instance identity, calendar guards and profile approval. Do not import Quanshu timing/grades or natal Hóa. T05 is outside the proposed first T01 authorization. |
+| **Parallel selectable profiles** / no assigned identifier | Separate contexts for admitted classical/software calculations; future T1 calculations remain proposals. Interpretation eligibility remains per released source unit: initially at most T01 if authorized; later T05 only after its own gates. | Same real source disagreements; equal numeric placement never establishes equal meaning. No profile currently supplies a complete annual/decadal assessment. | Explicit school selection, separate context/revision/stale-result identities, source labels, disputes and peer overlaps. Highest UI/evaluator burden; no blending, scoring, majority school or automatic migration. |
+
+## Compatibility and boundaries applying to every choice
+
+Use independently source-covered certified natal facts under their exact committed chart revision and convention digest. Certification of the supplied natal facts does not authenticate the source text or certify all leap conventions. Physical Mệnh is stable; the viewing-year pointer does not relocate natal functions. No profile may substitute an arithmetically equal fact from another school.
+
+Major/minor require their explicit nominal-age convention and source-compatible year/sex/Cục/Mệnh facts. Classical major's following-month leap convention must refuse incompatible inherited split-profile births (especially leap days 1–14; day 15 requires provenance). No complete independently certified leap natal core is established here. T01 itself needs neither age, sex, Cục, brightness nor Hóa: it needs trusted Mệnh plus a validated viewing lunar-year identity/branch. A leap viewing month does not alter the year pointer; natal leap rules can change Mệnh and must remain bound.
+
+For dated views preserve the current B3 UTC+7/Tết convention, supported calendar range and uncertainty windows (current V4 scope 1960–2199 with guards). Bare civil year cannot determine lunar year near Tết. Explicit validated year identity must agree with any supplied date. Lập Xuân is not silently substituted. Natal 23h day rollover can change the certified chart/year; clock uncertainty or natal calendar uncertainty must close affected operands or remain disclosed under the actual supported convention, never yield an invented match. Source text does not settle all these calendar choices. Dated view before natal year and unsupported date/profile combinations retain existing refusal semantics.
+
+## Concrete decision requested, not recorded
+
+The product owner would need to authorize this exact scope: “Adopt the unnumbered classical-source branch of D-7 **only for P7-T01**, source profile `QUANSHU_MING_QING`, research profile `P7-C-TAISUI`, calculation profile `quanshu-ming-qing-year-branch-palace-v1`, period `LUU_THAI_TUE`; permit only source-attributed MIXED / EMPHASIS_ONLY meaning at physical natal Mệnh, after canonical contract adoption and evaluator verification. Keep all other temporal meanings and T05's calculation/profile authorization pending.” This is suggested decision wording, **not an owner decision or permission record**. Choosing D7-A, D7-B or parallel profiles remains an owner alternative.
+
+Contract adoption must define temporal unit identity, typed operand binding, complete condition/exclusion trees, status precedence, counterfactual decisiveness and explicit Rule E overlap/peer relations. Preparation/readiness is not execution. The existing private local preview is authorized only for positions and compact diagnostics; it provides no authority to return clause meanings. UI release requires a separate reviewed implementation; governance then requires per-unit identity/digest, registered AI editorial verification and regression checks under [release governance](../../../tuvi/RELEASE_GOVERNANCE_V2.md). Method stays `NONE`, publication `WITHHELD`; this packet creates no IU, reviewer registration or release record.
+
+D-1 brightness and D-3 Hóa remain independent OPEN decisions and are unnecessary to this narrow equality; D-7 does not resolve them or authorize annual/decadal Hóa, synthesis methods, VCD borrowing or school crosswalks. Source authenticity and rights remain UNRESOLVED. Traditional source fidelity is not evidence of real-world predictive validity.
