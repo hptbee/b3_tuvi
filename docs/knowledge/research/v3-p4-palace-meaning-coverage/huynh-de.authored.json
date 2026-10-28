@@ -113,7 +113,11 @@
         "runtimeImplemented": false,
         "editorialVerified": false,
         "publication": "WITHHELD",
-        "sourceScopeLimitation": "Reciprocal resentment clause is related adverse evidence. The reciprocal Liêm paragraph also contains a general harmonious sentence; no entry-wide synthesis or source-layer emendation is authorized."
+        "sourceScopeLimitation": "Reciprocal resentment clause is related adverse evidence. The reciprocal Liêm paragraph also contains a general harmonious sentence; no entry-wide synthesis or source-layer emendation is authorized.",
+        "independentCorePlacementVerified": true,
+        "independentPositiveVerificationScope": "FULL_NATAL_AND_PRODUCTION_INTERPRETATION_NOT_CLAIMED",
+        "fullNatalGoldenVerified": false,
+        "productionInterpretationVerified": false
       },
       "schoolDependencies": [
         {
@@ -158,7 +162,7 @@
         },
         "positiveHandoff": {
           "owner": "z_validation",
-          "status": "GEOMETRY_IDENTIFIED_REPLAY_PENDING",
+          "status": "INDEPENDENT_CORE_GEOMETRY_VERIFIED",
           "solar": "1993-02-15",
           "hourBranch": "Dần",
           "handArithmeticAudit": {
@@ -191,7 +195,30 @@
               "thienCo=(ziwei-1) mod12",
               "cuMon=(phu+3) mod12"
             ],
-            "calendarAndCucProof": "Independent witness owner supplies pinned calendar and source-formula derivations; not verified by arithmetic alone"
+            "calendarAndCucProof": "Recorded in witnesses.authored.json and INDEPENDENT_WITNESSES.md using the pinned frozen #217 helper and DE441 calendar references; independent core geometry verified, full natal and production interpretation verification not claimed."
+          },
+          "witnessRef": {
+            "path": "docs/knowledge/research/v3-p4-palace-meaning-coverage/witnesses.authored.json",
+            "fixtureId": "Z-HD01",
+            "pointer": "/0",
+            "fileSha256": "b1195b3a6a2e897d5c9cf366b44d0f6d8ef38164e6f4544c5993a53389bae135",
+            "classification": "HAND_DERIVED",
+            "scope": "PLACEMENT_GEOMETRY_ONLY",
+            "provenancePins": [
+              {
+                "path": "docs/knowledge/research/v3-p3-source-fixture-verification/derive.mjs",
+                "sha256": "356a16a9c6138b24e1f50fb4da9247c75ea3e87f9e2406425cb7f0150595bece"
+              },
+              {
+                "path": "backend/test/fixtures/b3Utc7References.mjs",
+                "sha256": "0050ad9e651c151244db4b79568e170da4acb1a2664f3053d91f88041d99b224"
+              },
+              {
+                "path": "backend/test/fixtures/de441Utc7Events.mjs",
+                "sha256": "f00e7b6f50c70b697e2909f09e29c13fadf7c79cc01617252a0fc79be9c86930"
+              }
+            ],
+            "method": "Existing #217 frozen derivation helper plus DE441 calendar references; regular-month divisible-day core geometry only"
           }
         },
         "noEngineGeneratedGolden": true
@@ -313,7 +340,11 @@
         "runtimeImplemented": false,
         "editorialVerified": false,
         "publication": "WITHHELD",
-        "sourceScopeLimitation": "Reciprocal Thiên Cơ entry has ambiguous brightness scope; selected Cự Môn clause states its own pair without a brightness qualifier. No reciprocal brightness is silently imported."
+        "sourceScopeLimitation": "Reciprocal Thiên Cơ entry has ambiguous brightness scope; selected Cự Môn clause states its own pair without a brightness qualifier. No reciprocal brightness is silently imported.",
+        "independentCorePlacementVerified": true,
+        "independentPositiveVerificationScope": "FULL_NATAL_AND_PRODUCTION_INTERPRETATION_NOT_CLAIMED",
+        "fullNatalGoldenVerified": false,
+        "productionInterpretationVerified": false
       },
       "schoolDependencies": [
         {
@@ -358,7 +389,7 @@
         },
         "positiveHandoff": {
           "owner": "z_validation",
-          "status": "GEOMETRY_IDENTIFIED_REPLAY_PENDING",
+          "status": "INDEPENDENT_CORE_GEOMETRY_VERIFIED",
           "solar": "1993-02-06",
           "hourBranch": "Tuất",
           "handArithmeticAudit": {
@@ -391,7 +422,30 @@
               "thienCo=(ziwei-1) mod12",
               "cuMon=(phu+3) mod12"
             ],
-            "calendarAndCucProof": "Independent witness owner supplies pinned calendar and source-formula derivations; not verified by arithmetic alone"
+            "calendarAndCucProof": "Recorded in witnesses.authored.json and INDEPENDENT_WITNESSES.md using the pinned frozen #217 helper and DE441 calendar references; independent core geometry verified, full natal and production interpretation verification not claimed."
+          },
+          "witnessRef": {
+            "path": "docs/knowledge/research/v3-p4-palace-meaning-coverage/witnesses.authored.json",
+            "fixtureId": "Z-HD02",
+            "pointer": "/1",
+            "fileSha256": "b1195b3a6a2e897d5c9cf366b44d0f6d8ef38164e6f4544c5993a53389bae135",
+            "classification": "HAND_DERIVED",
+            "scope": "PLACEMENT_GEOMETRY_ONLY",
+            "provenancePins": [
+              {
+                "path": "docs/knowledge/research/v3-p3-source-fixture-verification/derive.mjs",
+                "sha256": "356a16a9c6138b24e1f50fb4da9247c75ea3e87f9e2406425cb7f0150595bece"
+              },
+              {
+                "path": "backend/test/fixtures/b3Utc7References.mjs",
+                "sha256": "0050ad9e651c151244db4b79568e170da4acb1a2664f3053d91f88041d99b224"
+              },
+              {
+                "path": "backend/test/fixtures/de441Utc7Events.mjs",
+                "sha256": "f00e7b6f50c70b697e2909f09e29c13fadf7c79cc01617252a0fc79be9c86930"
+              }
+            ],
+            "method": "Existing #217 frozen derivation helper plus DE441 calendar references; regular-month divisible-day core geometry only"
           }
         },
         "noEngineGeneratedGolden": true
