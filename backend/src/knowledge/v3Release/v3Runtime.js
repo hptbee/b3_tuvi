@@ -3,7 +3,7 @@ import {readV3Inputs,readV3Text,V3_PATHS,deriveV3Release} from '../../../scripts
 import {REPO_ROOT} from '../../../scripts/buildStarRelease.mjs';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {canonicalJson} from '../stars/starContent.js';
-import {PILOT_TOKEN,PILOT_UNIT_ID,equal} from './v3Content.js';
+import {V3_RECORD_IDS,unitIdOf,equal} from './v3Content.js';
 import {createPublishedP2Executor} from './v3Execution.js';
 import {normalizedChartOf} from '../../routes/contextualRoutes.js';
 export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/1';
@@ -16,24 +16,24 @@ export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=D
   // Shared canonical evaluator derives permission from current exact content, registries, decisions and reports.
   const {artifact,evaluation}=deriveV3Release(inputs,{now});
   if(typeof artifactText!=='string'||!equal(parseStrictJson(artifactText),artifact))throw Error();
-  const result=evaluation.records.find(r=>r.starId===PILOT_TOKEN),item=artifact.candidates.find(r=>r.candidateId===PILOT_TOKEN);
-  if(result?.eligible&&item?.publication==='released')authorized.set(item.candidateId,freeze(JSON.parse(canonicalJson(item))));
+  for(const id of V3_RECORD_IDS){const result=evaluation.records.find(r=>r.starId===id),item=artifact.candidates.find(r=>r.candidateId===id);
+   if(result?.eligible&&item?.publication==='released')authorized.set(id,freeze(JSON.parse(canonicalJson(item))));}
  }catch{/* malformed/missing/stale evidence always means no permission */}
  return Object.freeze({
   releasedCount:()=>authorized.size,
   interpret(input,selection){
-   const released=authorized.get(PILOT_TOKEN);
-   if(!released)return response('none_released',selection);
+   if(!authorized.size)return response('none_released',selection);
+   const matches=[...authorized.values()].filter(r=>r.publicContent.starId===selection.starId&&r.publicContent.palace===selection.palaceId);
+   if(!matches.length)return response('no_applicable',selection);
    try{
     const chart=normalizedChartOf({...input,name:''});if(!chart?.ok)return response('not_evaluable',selection);
-    const c=released.publicContent;
-    if(selection.starId!==c.starId||selection.palaceId!==c.palace)return response('no_applicable',selection);
+    const released=matches[0],c=released.publicContent;
     const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
     if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);
-    executor??=executorFactory(root);const actual=executor(chart);
-    if(!actual||actual.unitId!==PILOT_UNIT_ID)return response('not_evaluable',selection);
-    // v1 registers one convention-free clause. A CONTESTED or convention-dependent response needs its own
-    // independently reviewed typed disclosure contract; this pilot's SCOPE-1 notice does not authorize one.
+    executor??=executorFactory(root);const unitId=unitIdOf(released.candidateId),actual=executor(chart,unitId);
+    if(!actual||actual.unitId!==unitId)return response('not_evaluable',selection);
+    // CONTESTED or convention-dependent responses require an independently reviewed typed
+    // disclosure contract; the current bounded records authorize only unconditional APPLIES.
     if(actual.result!=='APPLIES'||actual.conventions.length)return response(['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result)?'no_applicable':'not_evaluable',selection);
     const item={...c,applicability:'APPLIES',provenance:released.provenance};
     const out=response('released',selection,[item]);if(Buffer.byteLength(JSON.stringify(out))>64*1024)return response('not_evaluable',selection);

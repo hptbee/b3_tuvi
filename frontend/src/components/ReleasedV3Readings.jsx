@@ -8,7 +8,7 @@ export default function ReleasedV3Readings({interpretations,starName,palaceName}
   <h3>{starName} tại cung {palaceName}</h3>
   {interpretations.map((c,index)=><article key={index}>
    <p><strong>{CONTEXT_POLARITIES[c.polarity]}</strong> · Diễn giải theo sách cổ tại cung đang xem</p>
-   {c.cohostStarIds.length>0&&<p>Đồng cung: {c.cohostStarIds.map(id=>CONTEXT_STAR_NAMES[id]).join(', ')}.</p>}
+   {c.cohostStarIds.length>0&&<p>Sao nêu trong điều kiện: {c.cohostStarIds.map(id=>CONTEXT_STAR_NAMES[id]).join(', ')}.</p>}
    {c.paragraphs.map((text,i)=><p key={i}>{text}</p>)}
    <p><strong>Điều kiện: </strong>{c.conditionVi}</p>
    <p><strong>Loại trừ: </strong>{c.exclusionVi}</p>

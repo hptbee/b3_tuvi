@@ -312,7 +312,9 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 
 - `v3Publication.test.mjs`: source-comparative pilot identity/content binding; synthetic policy3 approved/rejected/stale/malformed fixtures and isolated recorder/revision lifecycle. No real reviewer session, source authentication or canonical publication decision.
 
-- `v3PublicGateway.test.mjs`: actual public HTTP, real source-pinned three-unit preparation/Rule E and synthetic released/rejected/stale fixtures; negative source cohost mutation, malformed fields and unknown private endpoints. No canonical review/publication decision.
+- `v3PublicGateway.test.mjs`: actual public HTTP and source-pinned cohort execution with synthetic per-record approvals, approval isolation, source-derived positive and negative witnesses, and an inherited P2 `ENGINE_CAST` comparison for the Phá Quân branch. The inherited cast is an engine comparison, not a new independent natal golden. Synthetic cohost moves test predicate behavior, not reachable charts. Malformed requests and missing inputs are engineering regression controls. No canonical review or publication decision.
+
+- `RealV3PublicPresentation.integration.test.jsx` and `v3PublicHost.mjs`: real loopback HTTP and chart casts with synthetic approvals exercise the four selected-star panels, source disclosures and stale-selection clearing. Synthetic approval fixtures are not registered editorial reviews.
 
 ### Sprint I natal relations
 
