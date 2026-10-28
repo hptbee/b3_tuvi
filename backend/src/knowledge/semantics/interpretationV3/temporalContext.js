@@ -13,6 +13,9 @@ import { MODERN_MAJOR_PROFILE, MODERN_MAJOR_ALGORITHM, MODERN_MAJOR_PIN } from '
 import { MODERN_MINOR_PROFILE, MODERN_MINOR_ALGORITHM, MODERN_MINOR_PIN } from '../../modernMinorBinding.js';
 import { LUU_THAI_TUE_PROFILE, LUU_THAI_TUE_SOURCES } from '../../../time/temporalStructure.js';
 import { DIA_CHI } from '../../../engine/constants.js';
+import { annualMaBranch } from './annualMa.js';
+import { convertB3 } from '../../../calendar/b3Calendar.js';
+import { classifyViewDate } from '../../../time/calendarEvidence.js';
 
 export const TEMPORAL_CONTEXT_VERSION = 'b3.temporal-context/1';
 const parse = new Ajv({ strict: true, allErrors: true }).compile(schema);
@@ -178,4 +181,64 @@ export function temporalNatalFacts(handle, context, request, selectedBranch = nu
     if (selectedBranch !== null && (!selected || selected.functionStatus !== 'known')) throw Error('INVALID_NATAL_MAPPING');
     return freeze({ menhBranch: menh[0].branchId - 1, selectedBranch: selected ? selected.branchId - 1 : null,
         selectedFunctionId: selected?.functionId ?? null });
+}
+
+// Proposed research tuple: isolated from the four admitted profile bindings above.
+// A date-derived lunar identity is required; a bare civil year or asserted branch is insufficient.
+const annualPins = freeze([
+    { path: 'docs/knowledge/research/v3-p7-d7-annual-ma-readiness/t05-source.authored.json', sha256: '259a8337a561602bbdaae598d3af0e5b2fa797b06fde943407fe536a609da874' },
+    { path: 'docs/knowledge/research/v3-p7-d7-annual-ma-readiness/source-profile.authored.json', sha256: '9856e1974a38acf79ca6d1c7429fff5a70c4a64ce9ca3707b0ea9db14325bf5a' },
+    { path: 'docs/knowledge/research/v3-p7-d7-annual-ma-readiness/evidence/annual-ma-section.txt', sha256: '84028b01f77461e319a1589171d5c96d207d892ea1c32b8f5f52854258a92eb6' },
+]);
+export function buildProposedAnnualMa(handle, rawRequest) {
+    const natal = natals.get(handle);
+    if (!natal) throw Error('UNTRUSTED_TEMPORAL_NATAL');
+    const request = requestOf(rawRequest);
+    const tuple = request.periodKind === 'annual_star' && request.sourceProfileId === 'tan-bien-annual-ma-working-edition-v1'
+        && request.calculationProfileId === 'P7-C-T1-ANNUAL';
+    const verified = annualPins.every(pin => { try { return createHash('sha256').update(readFileSync(new URL(`../../../../../${pin.path}`, import.meta.url))).digest('hex') === pin.sha256; } catch { return false; } });
+    const profileEvidenceDigest = hash({ annualPins, verified });
+    const natalConventionDigest = hash(natal.profile);
+    const schemaVersion = 'b3.annual-ma-proposal/1';
+    const algorithmVersion = 't1-annual-ma-ty-zero/1';
+    const contextId = `annual-ma:${hash({ schemaVersion, algorithmVersion, request, revision: natal.revision, natalConventionDigest, profileEvidenceDigest })}`;
+    const periodId = `period:${hash({ contextId, view: request.view })}`;
+    const base = { schemaVersion, algorithmVersion, contextId, periodId, natalChartId: `natal:${natal.revision}`, natalRevision: natal.revision, natalConventionDigest,
+        sourceProfileId: request.sourceProfileId, calculationProfileId: request.calculationProfileId, profileEvidenceDigest };
+    let instance = null;
+    let reason = !tuple ? 'UNSUPPORTED_PROPOSED_TUPLE' : !verified ? 'SOURCE_EVIDENCE_PIN_MISMATCH' : 'DATE_OR_CALENDAR_UNAVAILABLE';
+    if (tuple && verified && request.view.date && request.view.timezone === 'Asia/Ho_Chi_Minh' && request.conventions.yearBoundary === 'lunar_new_year' && (request.conventions.leapMonth === undefined || request.conventions.leapMonth === 'not_applied') && (request.conventions.ageConvention === undefined || request.conventions.ageConvention === 'caller_supplied_nominal_age')) {
+        const time = createFortuneTimeContext(natal.chart, { view: request.view, conventions: request.conventions, gender: natal.chart.input.gender });
+        const birth = convertB3({ day: natal.chart.input.day, month: natal.chart.input.month, year: natal.chart.input.year });
+        const lunar = natal.chart.lunar;
+        const natalCertain = birth.ok && birth.calendar.certainty === 'COMPUTED'
+            && ['lunarYear', 'lunarMonth', 'lunarDay', 'isLeapMonth'].every(k => lunar[k] === birth.lunar[k]);
+        const year = time.derived.viewLunarCalendar;
+        if (time.status !== 'INVALID_INPUT' && year && natalCertain) {
+            const yearBranch = DIA_CHI.indexOf(year.yearBranch) - 1;
+            const branch = annualMaBranch(yearBranch);
+            const palaces = natal.chart.palaces;
+            const validLayout = palaces.length === 12 && new Set(palaces.map(p => p.branchId)).size === 12
+                && new Set(palaces.map(p => p.functionId)).size === 12
+                && palaces.every(p => Number.isInteger(p.branchId) && p.branchId >= 1 && p.branchId <= 12 && p.functionStatus === 'known' && typeof p.functionId === 'string');
+            const palace = validLayout && branch !== null ? palaces.find(p => p.branchId === branch + 1) : null;
+            if (palace) {
+                const identity = { ...base, viewingLunarYear: year.lunarYear, viewingYearBranch: yearBranch,
+                    originLayer: 'ANNUAL', starId: 'thien_ma', physicalBranch: branch };
+                reason = 'PROFILE_NOT_ADOPTED';
+                const conversion = convertB3(request.view.date);
+                const classification = classifyViewDate(request.view.date);
+                instance = { ...identity, schemaVersion: 'b3.annual-ma-instance-proposal/1', calendarProvenance: { origin: 'DATE_CONVERTED', timezone: request.view.timezone, yearBoundary: request.conventions.yearBoundary, calendar: conversion.calendar, yearEvidence: classification, viewingDate: request.view.date }, instanceId: `annual-ma-instance:${hash(identity)}`, placementDriver: 'VIEWING_YEAR_BRANCH',
+                    drivingStem: null, carrier: null, functionId: palace.functionId };
+            }
+        }
+    }
+    return freeze({ ...base, instance, reasonCodes: [reason, 'CONTRACT_NOT_ADOPTED', 'D7_OPEN'], sourceEvidenceVerified: verified, calculationReadiness: 'BLOCKED',
+        contractReadiness: 'PROPOSED_NOT_ADOPTED', predicateReadiness: 'BLOCKED', executionReadiness: 'DENIED',
+        interpretation: null, method: 'NONE', publicRelease: 'WITHHELD' });
+}
+export function validateProposedAnnualMa(candidate, handle, request) {
+    const snap = snapshotData(candidate, { nodes: 1024, depth: 12, keys: 64, string: 1024 });
+    try { return freeze({ valid: snap.ok && isDeepStrictEqual(snap.value, buildProposedAnnualMa(handle, request)) }); }
+    catch { return freeze({ valid: false }); }
 }

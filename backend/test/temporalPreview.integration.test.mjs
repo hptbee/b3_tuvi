@@ -44,5 +44,12 @@ test('readiness diagnostics require local authorization and never return clause 
   assert.equal((await send(body,{authorization:'Bearer wrong'})).status,403);
   assert.equal((await send(body,{origin:'http://127.0.0.1'})).status,403);
   body.selection.annualStar={originLayer:'ANNUAL'}; assert.equal((await send(body)).status,400);
+  delete body.selection.annualStar;body.selection.selectedBranch=2;
+  Object.assign(body.selection.period,{periodKind:'annual_star',sourceProfileId:'tan-bien-annual-ma-working-edition-v1',calculationProfileId:'P7-C-T1-ANNUAL'});
+  const proposed=await send(body);assert.equal(proposed.status,200);const p=await proposed.json();
+  assert.equal(p.calculationReadiness,'BLOCKED');assert.equal(p.proposedAnnual.instance.physicalBranch,2);assert.equal(p.proposedAnnual.instance.functionId,'no_boc');
+  assert.equal(p.executionReadiness,'DENIED');assert.equal(p.interpretation,null);assert.equal(p.publicRelease,'WITHHELD');assert.equal(p.method,'NONE');
+  assert.equal((await send(body,{authorization:'Bearer wrong'})).status,403);
+  body.selection.kind='temporal';delete body.selection.candidateId;delete body.selection.selectedBranch;assert.equal((await send(body)).status,400);
  } finally { await service.close(); }
 });
