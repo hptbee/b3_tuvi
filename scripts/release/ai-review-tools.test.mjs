@@ -11,9 +11,9 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { LIBRARIES, PATHS, SUPPORTING_PATHS, readLibraryInputs, serialize, syncAiLedger } from '../../backend/scripts/buildStarRelease.mjs';
 import { REVISIONS_DIR, fixtureRevision, revisionsFile } from '../../backend/test/fixtures/revisionFixtures.mjs';
-import { DIMENSIONS, aiReportPath, decisionFromReport } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
+import { DIMENSIONS, REASONS, aiReportPath, decisionFromReport, readAiReviewers } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
 import { PROVENANCE_NOTE_VI } from '../../backend/src/knowledge/stars/starContent.js';
-import { FIXTURE_PROFILE, aiReviewersText, withRegistration } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
+import { DELEGATED_PROFILE, FIXTURE_PROFILE, aiReviewersText, withRegistration } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
 import { CONTEXTUAL_LIBRARY, CONTEXTUAL_PATHS } from '../../backend/scripts/buildContextualRelease.mjs';
 import { OUTPUT_DIRECTORY, buildBundle, runPrepare } from './prepare-ai-review.mjs';
 import { runRecord } from './record-ai-review.mjs';
@@ -380,4 +380,37 @@ test('contextual: prepare bundles the release unit, record appends one decision,
     for (const e of JSON.parse(readRepo(CONTEXTUAL_PATHS.aiLedger)).entries) assert.deepEqual(e.aiVerification, []);
     assert.equal(fs.existsSync(path.join(ROOT, CONTEXTUAL_LIBRARY.reviewsDir)), false);
     assert.ok(JSON.parse(readRepo(CONTEXTUAL_PATHS.artifact)).candidates.every((c) => c.publication === 'withheld'));
+});
+
+// Synthetic in-memory activation boundary: these claims are not owner acts or model identity evidence.
+test('proposed GPT tuple is ineligible under each current registration basis and tier', () => {
+    const registrations = [
+        { basis: 'OWNER_RECORD', addedBy: 'hptbee', registeredAt: '2026-10-24T01:00:00Z' },
+        structuredClone(DELEGATED_PROFILE.registration)
+    ];
+    for (const registration of registrations) for (const tier of ['default', 'escalation']) {
+        const profile = { ...DELEGATED_PROFILE, profileId: 'synthetic-gpt-reviewer', provider: 'openai', model: 'gpt-6.1-sol', tier, registration };
+        const parsed = readAiReviewers(aiReviewersText([profile]), new Map(), Date.parse('2026-10-25T00:00:00Z'));
+        assert.equal(parsed.value.get(profile.profileId).authorized, false);
+        assert.match(parsed.value.get(profile.profileId).authorizationProblem, /provider openai/);
+    }
+});
+
+test('candidate model claims cannot bypass current model policy or strict profile schema', () => {
+    const invalidTuples = [
+        ['openai', 'claude-opus-5-5', 'default'],
+        ['anthropic', 'gpt-6.1-sol', 'default'],
+        ['anthropic', 'unknown-model', 'default'],
+        ['anthropic', 'claude-fable-5-1', 'default'],
+        ['anthropic', 'claude-opus-5-5', 'escalation']
+    ];
+    for (const [provider, model, tier] of invalidTuples) {
+        const p = { ...DELEGATED_PROFILE, provider, model, tier };
+        const parsed = readAiReviewers(aiReviewersText([p]), new Map(), Date.parse('2026-10-25T00:00:00Z'));
+        assert.equal(parsed.value.get(p.profileId).authorized, false, `${provider}/${model}/${tier}`);
+    }
+    for (const extra of [{ reasoning: 'medium' }, { reasoning: 'unknown' }, { provenanceEvidence: 'synthetic claim only' }]) {
+        const p = { ...DELEGATED_PROFILE, ...extra };
+        assert.equal(readAiReviewers(aiReviewersText([p]), new Map()).reason, REASONS.AI_REVIEWERS_MALFORMED);
+    }
 });
