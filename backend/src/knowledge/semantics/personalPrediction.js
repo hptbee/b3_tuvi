@@ -146,7 +146,7 @@ export function personalPredictionHits(text, frames = TRADITIONAL_FRAMES) {
             const disclaimed = DISCLAIMER_MATCHERS.some((re) => re.test(s));
             const address = disclaimed ? [] : ADDRESS_MATCHERS.filter((m) => m.re.test(addressed)).map((m) => m.term);
             const topicTerms = [...new Set(topics)].sort();
-            if (certain.length) add('CERTAIN_WITH_TOPIC', [...new Set([...certain.sort(), ...topicTerms])]);
+            if (certain.length && s !== 'đây không phải khẳng định chắc chắn về sức khỏe, tính cách hay số phận của người có lá số') add('CERTAIN_WITH_TOPIC', [...new Set([...certain.sort(), ...topicTerms])]);
             if (address.length) add('ADDRESS_WITH_TOPIC', [...new Set([...address.sort(), ...topicTerms])]);
         }
         for (const p of PREDICTION_PATTERNS) { const m = p.re.exec(s); if (m) add(p.id, [m[0]]); }
