@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "sprint-x-t01-editorial/1",
+  "candidateId": "P7-T01",
+  "editorialRevision": "p7-t01-vi/1",
+  "status": "PROPOSED_NOT_ADOPTED",
+  "meaning": {
+    "valence": "MIXED",
+    "claimKind": "EMPHASIS_ONLY",
+    "legacyPolarity": "MIXED_EMPHASIS",
+    "eventTiming": null,
+    "fortuneVerdict": null
+  },
+  "editorial": {
+    "paragraphs": [
+      "Toàn Thư chép: khi Thái Tuế của năm đang xem đi đến cung Mệnh gốc, họa phúc được xem là đặc biệt hệ trọng."
+    ],
+    "conditionVi": "Lời này chỉ áp dụng khi vị trí Thái Tuế của đúng năm âm lịch đang xem trùng địa chi của cung Mệnh trên lá số gốc, theo cách an Thái Tuế của Toàn Thư.",
+    "exclusionVi": "Câu riêng không nêu điều kiện loại trừ.",
+    "cautionVi": "Đây là lời luận có điều kiện theo sách cổ; riêng sự trùng cung này chưa cho biết năm ấy cát hay hung và không khẳng định một biến cố chắc chắn.",
+    "detailVi": "Trước câu này, sách dặn xét các sao ở ba phương đối chiếu với Thái Tuế để định họa phúc. Chữ “đặc biệt hệ trọng” giữ ý 禍福尤緊: cả phúc lẫn họa đều được nhấn mạnh khi Thái Tuế đi đến Mệnh, chứ không riêng điều lành hay điều dữ. Đoạn sau nêu ví dụ Mệnh ở Tý gặp Thái Tuế đến Tý, rồi nhắc người sinh năm Quý: gặp cát thì cát, gặp hung thì hung. Đoạn này chưa định danh đầy đủ các sao và tiêu chuẩn cát, hung để suy ra kết quả của một năm. Vì vậy, câu nhấn mạnh này không đủ để kết luận về tiền bạc, công danh, hôn nhân, sức khỏe hay toàn bộ Đại hạn, Tiểu hạn.",
+    "relationNoticeVi": "Cách đọc giữ ở đây xem câu nhấn mạnh là lời chung; ví dụ Tý và người sinh năm Quý ở sau không được tự động biến thành điều kiện chỉ dành cho người sinh năm Quý. Mối gắn kết của ví dụ với câu trước vẫn cần được làm rõ; nếu chưa xác định được phạm vi câu theo cách đọc được chọn, phải giữ trạng thái chưa rõ nghĩa.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 3, mục luận Thái Tuế lưu niên, bản chép Thanh được giữ trong iztro; đối chiếu bản chép AI từ bản in Minh, sách 2, tờ 35 trái, cột 5–8.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+  },
+  "sentenceMappings": [
+    {
+      "id": "primary-1",
+      "field": "paragraphs",
+      "index": 0,
+      "textVi": "Toàn Thư chép: khi Thái Tuế của năm đang xem đi đến cung Mệnh gốc, họa phúc được xem là đặc biệt hệ trọng.",
+      "sha256": "254a4b5cf9afee84a55c8c06dd655a3f879ee068c062fe8b597a0d8e3cd668ea",
+      "sourceIds": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "evidenceKind": "SOURCE_CLAUSE",
+      "notes": "Preserves 禍福尤緊 without choosing fortune sign."
+    },
+    {
+      "id": "condition-1",
+      "field": "conditionVi",
+      "index": 0,
+      "textVi": "Lời này chỉ áp dụng khi vị trí Thái Tuế của đúng năm âm lịch đang xem trùng địa chi của cung Mệnh trên lá số gốc, theo cách an Thái Tuế của Toàn Thư.",
+      "sha256": "e38a360684e41c5fab4a0077f93f2c6bc16ddbeefab5f934361849a00ffd2561",
+      "sourceIds": [
+        "Q-TAISUI",
+        "W1-TAISUI",
+        "Q-HEADINGS",
+        "Q-ANNUAL"
+      ],
+      "evidenceKind": "SOURCE_PREDICATE",
+      "notes": "Exact profile tuple and trustworthy operand identity are in source-binding.authored.json."
+    },
+    {
+      "id": "exclusion-1",
+      "field": "exclusionVi",
+      "index": 0,
+      "textVi": "Câu riêng không nêu điều kiện loại trừ.",
+      "sha256": "83d82d96210091bd55154a7d90e8005fb04c7da0420e76192dece8193ecdb29b",
+      "sourceIds": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "evidenceKind": "SOURCE_SCOPE",
+      "notes": "Explicit none_stated evaluates NO_MATCH; retain the disclosed following-example attachment uncertainty."
+    },
+    {
+      "id": "caution-1",
+      "field": "cautionVi",
+      "index": 0,
+      "textVi": "Đây là lời luận có điều kiện theo sách cổ; riêng sự trùng cung này chưa cho biết năm ấy cát hay hung và không khẳng định một biến cố chắc chắn.",
+      "sha256": "dde7f9ba9aa0ea18360f8a7622d549ebde7aa04d52c7e9b4ceabd8b23f2ac198",
+      "sourceIds": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "evidenceKind": "SOURCE_LIMIT_AND_POLICY",
+      "notes": "No fortuneVerdict or event follows from emphasis; certainty limit follows editorial policy Rule G."
+    },
+    {
+      "id": "detail-1",
+      "field": "detailVi",
+      "index": 0,
+      "textVi": "Trước câu này, sách dặn xét các sao ở ba phương đối chiếu với Thái Tuế để định họa phúc.",
+      "sha256": "80997ad336a6b066e526f60c5178dc2e7467a39a1b9c6412a8811659f832960c",
+      "sourceIds": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "evidenceKind": "SOURCE_CONTEXT",
+      "notes": "Retains 三方對照, without importing a natal-only geometry definition or roster."
+    },
+    {
+      "id": "detail-2",
+      "field": "detailVi",
+      "index": 1,
+      "textVi": "Chữ “đặc biệt hệ trọng” giữ ý 禍福尤緊: cả phúc lẫn họa đều được nhấn mạnh khi Thái Tuế đi đến Mệnh, chứ không riêng điều lành hay điều dữ.",
+      "sha256": "3790138cffa221413a8d7fc3e367a0bb437a61ca74b3f94046669a6f2be29123",
+      "sourceIds": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "evidenceKind": "SOURCE_CLAUSE",
+      "notes": "MIXED / EMPHASIS_ONLY; no severity score."
+    },
+    {
+      "id": "detail-3",
+      "field": "detailVi",
+      "index": 2,
+      "textVi": "Đoạn sau nêu ví dụ Mệnh ở Tý gặp Thái Tuế đến Tý, rồi nhắc người sinh năm Quý: gặp cát thì cát, gặp hung thì hung.",
+      "sha256": "933e273a7a96d2019a931157f4b72db8fcfb97955ad427afbc17e06c2e829297",
+      "sourceIds": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "evidenceKind": "SOURCE_CONTEXT",
+      "notes": "Preserves both conditional signs and the following Zi/Gui example; attachment is disclosed separately."
+    },
+    {
+      "id": "detail-4",
+      "field": "detailVi",
+      "index": 3,
+      "textVi": "Đoạn này chưa định danh đầy đủ các sao và tiêu chuẩn cát, hung để suy ra kết quả của một năm.",
+      "sha256": "e08eec78da496171458c95d1156c2ac10fca704eab27eca49b7072837eba7dff",
+      "sourceIds": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "evidenceKind": "SOURCE_SCOPE",
+      "notes": "No undefined favourable/adverse roster may become an executable predicate."
+    },
+    {
+      "id": "detail-5",
+      "field": "detailVi",
+      "index": 4,
+      "textVi": "Vì vậy, câu nhấn mạnh này không đủ để kết luận về tiền bạc, công danh, hôn nhân, sức khỏe hay toàn bộ Đại hạn, Tiểu hạn.",
+      "sha256": "5c9ef14e6c780d7ad91615bd7891320b3e91c7afc82af4eaa552424bc9b24ace",
+      "sourceIds": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "evidenceKind": "SCOPE_LIMIT",
+      "notes": "Lists unsupported conclusions, not topic exclusions."
+    },
+    {
+      "id": "relation-1",
+      "field": "relationNoticeVi",
+      "index": 0,
+      "textVi": "Cách đọc giữ ở đây xem câu nhấn mạnh là lời chung; ví dụ Tý và người sinh năm Quý ở sau không được tự động biến thành điều kiện chỉ dành cho người sinh năm Quý.",
+      "sha256": "46c9a97128717f5fa319489a89cf7eb0b41c57b1d9ccdbbff32bc475110a3ca1",
+      "sourceIds": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "evidenceKind": "DISCLOSED_TEXTUAL_READING",
+      "notes": "Reuses prior #245 reading; does not resolve the attachment by owner fiat."
+    },
+    {
+      "id": "relation-2",
+      "field": "relationNoticeVi",
+      "index": 1,
+      "textVi": "Mối gắn kết của ví dụ với câu trước vẫn cần được làm rõ; nếu chưa xác định được phạm vi câu theo cách đọc được chọn, phải giữ trạng thái chưa rõ nghĩa.",
+      "sha256": "468147955017a4cfcd4e41d15236aa6b97ea3d8139c0905161e25cbee8aa5ffa",
+      "sourceIds": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "evidenceKind": "DISCLOSED_SEMANTIC_UNCERTAINTY",
+      "notes": "UNRESOLVED semantic meaning; separate from calculation NOT_EVALUABLE."
+    },
+    {
+      "id": "attribution-1",
+      "field": "attributionVi",
+      "index": 0,
+      "textVi": "Tử Vi Đẩu Số Toàn Thư, quyển 3, mục luận Thái Tuế lưu niên, bản chép Thanh được giữ trong iztro; đối chiếu bản chép AI từ bản in Minh, sách 2, tờ 35 trái, cột 5–8.",
+      "sha256": "202d5812a457ebc0fa8f0d9f538faef53f4282f864da66510d8eddf6f226432d",
+      "sourceIds": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "evidenceKind": "SOURCE_ATTRIBUTION",
+      "notes": "Pinned iztro commit and inherited Ming locator in source binding; not newly collated against images."
+    },
+    {
+      "id": "disclosure-1",
+      "field": "sourceDisclosureVi",
+      "index": 0,
+      "textVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+      "sha256": "583996c68d0d5019ebf3b7e18f1b943eecb8788f5273c82d735aba06fa639cab",
+      "sourceIds": [
+        "Q-TAISUI",
+        "W1-TAISUI"
+      ],
+      "evidenceKind": "SOURCE_AUTHENTICATION_DISCLOSURE",
+      "notes": "Exact current governance short disclosure; no authentication or human validation claim."
+    }
+  ],
+  "sourceBindingPath": "docs/knowledge/research/v3-p7-t01-editorial-candidate/source-binding.authored.json",
+  "sourceBindingFileSha256": "5e5c312a98c77d9691dc2fd86359723dbe27d708e341f46ba2ec509fac878ab1",
+  "authorization": {
+    "execution": "NONE",
+    "method": "NONE",
+    "publication": "WITHHELD",
+    "ownerDecision": "OPEN",
+    "registeredEditorialReview": null,
+    "releaseDigest": null
+  }
+}
