@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "sprint-u-domain-acceptance/1",
+  "executionAuthorization": "NONE",
+  "method": "NONE",
+  "publication": "WITHHELD",
+  "ownerDecision": "OPEN",
+  "sourceAuthenticity": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "candidateId": "P7-T01",
+  "recordType": "DOMAIN_ACCEPTANCE_SPECIFICATION",
+  "source": {
+    "clause": "太歲在命宮行者禍福尤緊",
+    "refs": [
+      "Q-TAISUI",
+      "W1-TAISUI"
+    ],
+    "refsPath": "docs/knowledge/research/v3-p7-contract-and-source-hardening/source-refs.json",
+    "sourceRecordsPath": "docs/knowledge/research/v3-p7-temporal-domain/sources.authored.json",
+    "fullContextLocators": [
+      "Q-TAISUI:L148-L149",
+      "W1-TAISUI:L154-L157"
+    ],
+    "uncertainty": [
+      "QING_TRANSCRIPTION_FAMILY",
+      "MING_PRINT_AI_ONLY_NOT_NEWLY_IMAGE_VERIFIED",
+      "GENERAL_CLAUSE_VS_GUI_EXAMPLE_ATTACHMENT_DISCLOSED"
+    ]
+  },
+  "meaning": {
+    "valence": "MIXED",
+    "claimKind": "EMPHASIS_ONLY",
+    "legacyPolarity": "MIXED_EMPHASIS",
+    "eventTiming": null,
+    "fortuneVerdict": null
+  },
+  "predicate": {
+    "op": "same_branch",
+    "origin": "SOURCE_STATED",
+    "evidence": [
+      "Q-TAISUI",
+      "W1-TAISUI"
+    ],
+    "left": {
+      "kind": "PERIOD_POINTER_BRANCH",
+      "originLayer": "LUU_THAI_TUE"
+    },
+    "right": {
+      "kind": "NATAL_MENH_BRANCH",
+      "originLayer": "NATAL"
+    }
+  },
+  "exclusion": {
+    "op": "none_stated",
+    "origin": "SOURCE_STATED",
+    "evidence": [
+      "Q-TAISUI"
+    ],
+    "expectedTruth": "NO_MATCH"
+  },
+  "binding": {
+    "researchProfileId": "P7-C-TAISUI",
+    "sourceProfileId": "QUANSHU_MING_QING",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "periodKind": "LUU_THAI_TUE",
+    "branchConvention": "TY_ZERO_BASED",
+    "requiredIdentityFields": [
+      "chartId",
+      "natalRevisionDigest",
+      "conventionDigest",
+      "contextId",
+      "sourceProfileId",
+      "calculationProfileId",
+      "periodId",
+      "periodKind",
+      "evidenceRevisionDigest"
+    ],
+    "requiredFacts": [
+      "NATAL_MENH_BRANCH",
+      "VIEWING_LUNAR_YEAR_IDENTITY",
+      "PERIOD_POINTER_BRANCH"
+    ],
+    "notIntrinsicallyRequired": [
+      "nominalAge",
+      "sex",
+      "cuc",
+      "brightness",
+      "tuHoa",
+      "starInstance"
+    ],
+    "nullableUnusedFields": [
+      "nominalAge",
+      "drivingStem",
+      "carrier",
+      "eventTiming"
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "T01-REF001-2029",
+      "fixtureId": "REF001",
+      "viewingDate": "2029-07-01",
+      "viewingLunarYear": 2029,
+      "natalMenhBranch": 9,
+      "yearBranch": 9,
+      "pointerBranch": 9,
+      "expectedPredicate": "MATCH",
+      "expectationOrigin": "SOURCE_DERIVED_REUSED_CONTROL",
+      "engineObservation": null,
+      "blind": false
+    },
+    {
+      "id": "T01-REF001-2024",
+      "fixtureId": "REF001",
+      "viewingDate": "2024-07-01",
+      "viewingLunarYear": 2024,
+      "natalMenhBranch": 9,
+      "yearBranch": 4,
+      "pointerBranch": 4,
+      "expectedPredicate": "NO_MATCH",
+      "expectationOrigin": "SOURCE_DERIVED_REUSED_CONTROL",
+      "engineObservation": null,
+      "blind": false
+    },
+    {
+      "id": "T01-PT-2022",
+      "fixtureId": "F02-F03-PT",
+      "viewingDate": "2022-07-01",
+      "viewingLunarYear": 2022,
+      "natalMenhBranch": 2,
+      "yearBranch": 2,
+      "pointerBranch": 2,
+      "expectedPredicate": "MATCH",
+      "expectationOrigin": "SOURCE_DERIVED_REUSED_CONTROL",
+      "engineObservation": null,
+      "blind": false
+    },
+    {
+      "id": "T01-PT-2023",
+      "fixtureId": "F02-F03-PT",
+      "viewingDate": "2023-07-01",
+      "viewingLunarYear": 2023,
+      "natalMenhBranch": 2,
+      "yearBranch": 3,
+      "pointerBranch": 3,
+      "expectedPredicate": "NO_MATCH",
+      "expectationOrigin": "SOURCE_DERIVED_REUSED_CONTROL",
+      "engineObservation": null,
+      "blind": false
+    }
+  ],
+  "mutationCases": [
+    {
+      "id": "missing-viewing-year",
+      "expected": "NOT_EVALUABLE",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "unknown-year-near-calendar-uncertainty",
+      "expected": "NOT_EVALUABLE",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "missing-natal-menh",
+      "expected": "NOT_EVALUABLE",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "wrong-natal-revision",
+      "expected": "REJECT_BINDING",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "wrong-convention-digest",
+      "expected": "REJECT_BINDING",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "wrong-branch-index",
+      "expected": "REJECT_BINDING",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "wrong-source-profile",
+      "expected": "REJECT_BINDING",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "wrong-calculation-profile",
+      "expected": "REJECT_BINDING",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "wrong-period-id",
+      "expected": "REJECT_BINDING",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "wrong-period-kind",
+      "expected": "REJECT_BINDING",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "cross-context-substitution",
+      "expected": "REJECT_BINDING",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "evidence-drift",
+      "expected": "REJECT_BINDING",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "date-year-conflict",
+      "expected": "REJECT_BINDING",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "unresolved-source-attachment",
+      "expected": "UNRESOLVED",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "missing-irrelevant-age",
+      "expected": "DOES_NOT_BLOCK",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    },
+    {
+      "id": "favourable-verdict",
+      "expected": "REJECT_SCOPE",
+      "kind": "SYNTHETIC_CONTRACT_ATTACK"
+    }
+  ],
+  "statusContractRef": "docs/knowledge/research/v3-p7-contract-and-source-hardening/status-contract.authored.json",
+  "counterfactuals": [],
+  "counterfactualPolicy": "PRESERVE_CANONICAL_SIDE_AWARE_NEUTRALIZE_AND_ADMISSIBLE_ALTERNATIVES_FOR_ACTUAL_DECISIVE_CONVENTIONS",
+  "ruleE": {
+    "requiresDeclaredPeerEffect": true,
+    "requiresExplicitFunctionOverlap": true,
+    "crossLayerPeersPreserved": true,
+    "unknownOverlap": "DISCLOSE_UNRESOLVED",
+    "inactivePeers": "DISCLOSE",
+    "inventedPeers": false
+  },
+  "gates": {
+    "SOURCE_COMPLETE": true,
+    "PREDICATE_READY": true,
+    "CALCULATION_READY": true,
+    "CONTRACT_READY": false,
+    "INDEPENDENT_WITNESS_READY": true,
+    "OWNER_DECISION_REQUIRED": true,
+    "RUNTIME_EXECUTABLE": false,
+    "EDITORIAL_READY": false,
+    "PUBLICATION_AUTHORIZED": false
+  },
+  "gateQualification": "Source complete within retained evidence and disclosed attachment uncertainty; independent source-derived controls, not source authentication or blind witness; editorial false means registered editorial/release readiness."
+}

@@ -1,0 +1,248 @@
+{
+  "recordVersion": 1,
+  "sourceId": "U-T05-ANNUAL-MA",
+  "candidateId": "P7-T05",
+  "inheritedSourceId": "T1-ANNUAL",
+  "editionId": "tan-bien-retypeset-277-cover-1956",
+  "authorAsPrinted": "Vân Đằng Thái Thứ Lang",
+  "titleAsPrinted": "Tử Vi đẩu số tân biên",
+  "witnessFamily": "T1_WORKING_EDITION",
+  "evidenceClass": "DIGITAL_WORKING_EDITION",
+  "status": "RESEARCH_SOURCE_COMPLETE_FOR_BOUNDED_RULE",
+  "sourceUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "acquisition": "Reused /tmp/n-tan-bien.pdf; fresh artifact SHA256 and fresh rendering/image inspection on 2026-10-28; not a fresh network acquisition",
+  "locator": {
+    "pdfPages": [
+      268,
+      269
+    ],
+    "printedPages": [
+      268,
+      269
+    ],
+    "section": "4.4. Lưu Thiên Mã",
+    "rulePage": 269,
+    "contextBoundary": "p268 sections4.1–4.3 and p269 continuation4.3 through complete4.4; stop before section5"
+  },
+  "exactDriver": "Để tìm Lưu Thiên Mã, phải biết rõ tên của năm xem Hạn (theo thứ tự 12 Chi). Coi bảng dưới đây:",
+  "exactMeaning": "Lưu Thiên Mã tại cung nào, tất trong tiểu hạn có sự di chuyển hay thay đổi có liên quan đến cung đó.",
+  "exactQualifications": "Lưu Thiên Mã cũng như Thiên Mã cố định, rất cần gặp Lộc và rất kỵ gặp Tuần, Triệt án ngữ, Lưu Thiên Mã gặp Thiên Mã cố định đồng cung, hay gặp Lộc Tồn cố định đồng cung, hay Lưu Lộc Tồn đồng cung, tất danh tài hưng vượng.",
+  "exactExample": "Thí dụ: Tiểu hạn năm Tý, Lưu Thiên Mã tại cung Dần là cung Phụ Mẫu. Vậy trong năm Tý thường có sự di chuyển hay thay đổi có liên quan đến cha mẹ, như đổi chỗ ở, đổi nghề nghiệp hay đi xa.",
+  "branchConvention": "TY0_PHYSICAL_BRANCH",
+  "branchOrder": [
+    "Tý",
+    "Sửu",
+    "Dần",
+    "Mão",
+    "Thìn",
+    "Tỵ",
+    "Ngọ",
+    "Mùi",
+    "Thân",
+    "Dậu",
+    "Tuất",
+    "Hợi"
+  ],
+  "triadRows": [
+    {
+      "triadId": "MA-DAN-NGO-TUAT",
+      "yearBranchIndices": [
+        2,
+        6,
+        10
+      ],
+      "yearBranches": [
+        "Dần",
+        "Ngọ",
+        "Tuất"
+      ],
+      "outputBranchIndex": 8,
+      "outputBranch": "Thân"
+    },
+    {
+      "triadId": "MA-THAN-TY-THIN",
+      "yearBranchIndices": [
+        8,
+        0,
+        4
+      ],
+      "yearBranches": [
+        "Thân",
+        "Tý",
+        "Thìn"
+      ],
+      "outputBranchIndex": 2,
+      "outputBranch": "Dần"
+    },
+    {
+      "triadId": "MA-TY-DAU-SUU",
+      "yearBranchIndices": [
+        5,
+        9,
+        1
+      ],
+      "yearBranches": [
+        "Tỵ",
+        "Dậu",
+        "Sửu"
+      ],
+      "outputBranchIndex": 11,
+      "outputBranch": "Hợi"
+    },
+    {
+      "triadId": "MA-HOI-MAO-MUI",
+      "yearBranchIndices": [
+        11,
+        3,
+        7
+      ],
+      "yearBranches": [
+        "Hợi",
+        "Mão",
+        "Mùi"
+      ],
+      "outputBranchIndex": 5,
+      "outputBranch": "Tỵ"
+    }
+  ],
+  "expandedBranches": [
+    {
+      "yearBranchIndex": 0,
+      "yearBranch": "Tý",
+      "outputBranchIndex": 2,
+      "outputBranch": "Dần",
+      "triadId": "MA-THAN-TY-THIN"
+    },
+    {
+      "yearBranchIndex": 1,
+      "yearBranch": "Sửu",
+      "outputBranchIndex": 11,
+      "outputBranch": "Hợi",
+      "triadId": "MA-TY-DAU-SUU"
+    },
+    {
+      "yearBranchIndex": 2,
+      "yearBranch": "Dần",
+      "outputBranchIndex": 8,
+      "outputBranch": "Thân",
+      "triadId": "MA-DAN-NGO-TUAT"
+    },
+    {
+      "yearBranchIndex": 3,
+      "yearBranch": "Mão",
+      "outputBranchIndex": 5,
+      "outputBranch": "Tỵ",
+      "triadId": "MA-HOI-MAO-MUI"
+    },
+    {
+      "yearBranchIndex": 4,
+      "yearBranch": "Thìn",
+      "outputBranchIndex": 2,
+      "outputBranch": "Dần",
+      "triadId": "MA-THAN-TY-THIN"
+    },
+    {
+      "yearBranchIndex": 5,
+      "yearBranch": "Tỵ",
+      "outputBranchIndex": 11,
+      "outputBranch": "Hợi",
+      "triadId": "MA-TY-DAU-SUU"
+    },
+    {
+      "yearBranchIndex": 6,
+      "yearBranch": "Ngọ",
+      "outputBranchIndex": 8,
+      "outputBranch": "Thân",
+      "triadId": "MA-DAN-NGO-TUAT"
+    },
+    {
+      "yearBranchIndex": 7,
+      "yearBranch": "Mùi",
+      "outputBranchIndex": 5,
+      "outputBranch": "Tỵ",
+      "triadId": "MA-HOI-MAO-MUI"
+    },
+    {
+      "yearBranchIndex": 8,
+      "yearBranch": "Thân",
+      "outputBranchIndex": 2,
+      "outputBranch": "Dần",
+      "triadId": "MA-THAN-TY-THIN"
+    },
+    {
+      "yearBranchIndex": 9,
+      "yearBranch": "Dậu",
+      "outputBranchIndex": 11,
+      "outputBranch": "Hợi",
+      "triadId": "MA-TY-DAU-SUU"
+    },
+    {
+      "yearBranchIndex": 10,
+      "yearBranch": "Tuất",
+      "outputBranchIndex": 8,
+      "outputBranch": "Thân",
+      "triadId": "MA-DAN-NGO-TUAT"
+    },
+    {
+      "yearBranchIndex": 11,
+      "yearBranch": "Hợi",
+      "outputBranchIndex": 5,
+      "outputBranch": "Tỵ",
+      "triadId": "MA-HOI-MAO-MUI"
+    }
+  ],
+  "imageFindings": {
+    "pagesViewed": [
+      268,
+      269
+    ],
+    "annualTableSecondRowLiteral": "Thân, Tý, Thìn",
+    "annualAnomaly": "NONE_OBSERVED_IN_THE_FOUR_ROW_TABLE",
+    "natalAnomaly": "Separate natal Tân/Thân anomaly is not repaired or adopted here",
+    "interpretation": "Image inspection of this working edition only; not original authentication or rights clearance"
+  },
+  "captures": [
+    {
+      "path": "evidence/annual-ma-context.txt",
+      "sha256": "886ffac45d87b5fc03f8fe6815a7c295bea990d8ffea3421294ad59f3897509f",
+      "startLine": 1,
+      "endLine": 66,
+      "annualSectionStartLine": 53
+    },
+    {
+      "path": "evidence/annual-ma-p268.png",
+      "sha256": "6d5156e28e93c28c79f4bc444e907b92b009d96961a19ad657686af7903a6455",
+      "page": 268,
+      "bounds": "full page"
+    },
+    {
+      "path": "evidence/annual-ma-p269.png",
+      "sha256": "d1c7414330861eddc61905b624fdbae33b199dbe4beaaf1cc8a57736cffcc6ca",
+      "page": 269,
+      "bounds": "full page"
+    },
+    {
+      "path": "evidence/annual-ma-section.txt",
+      "sha256": "84028b01f77461e319a1589171d5c96d207d892ea1c32b8f5f52854258a92eb6",
+      "startLine": 1,
+      "endLine": 14
+    }
+  ],
+  "uncertainties": [
+    "Working edition date on cover does not authenticate original 1956 printing",
+    "Rights not cleared or adjudicated",
+    "One working-edition witness family; no new independent edition collation",
+    "Section does not specify calendar conversion, timezone, leap resolution, 23h rollover or a year-boundary algorithm",
+    "Traditional source claim is not empirical predictive validation"
+  ],
+  "traditionalValidation": "NONE",
+  "publication": "WITHHELD",
+  "captureMethod": {
+    "textCommand": "pdftotext -f 268 -l 269 -layout /tmp/n-tan-bien.pdf /tmp/annual-ma.txt",
+    "contextSelection": "retain extraction through end of §4.4, exclude §5 and following; trim trailing whitespace at final boundary; append final LF",
+    "sectionSelection": "start at literal indented 4.4. Lưu Thiên Mã through end of retained context",
+    "imageCommand": "pdftoppm -f PAGE -l PAGE -scale-to 1500 -png -singlefile /tmp/n-tan-bien.pdf /tmp/annual-ma-pPAGE",
+    "imageInspection": "Fresh direct view_image of both full rendered pages; annual table and surrounding paragraphs legible"
+  }
+}

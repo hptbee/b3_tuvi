@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "sprint-u-readiness/1",
+  "method": "NONE",
+  "executionAuthorization": "NONE",
+  "publication": "WITHHELD",
+  "ownerDecision": "OPEN",
+  "sourceAuthenticity": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "candidates": [
+    {
+      "candidateId": "P7-T01",
+      "gates": {
+        "SOURCE_COMPLETE": true,
+        "PREDICATE_READY": true,
+        "CALCULATION_READY": true,
+        "CONTRACT_READY": false,
+        "INDEPENDENT_WITNESS_READY": true,
+        "OWNER_DECISION_REQUIRED": true,
+        "RUNTIME_EXECUTABLE": false,
+        "EDITORIAL_READY": false,
+        "PUBLICATION_AUTHORIZED": false
+      },
+      "researchContractComplete": true,
+      "canonicalContractAdopted": false,
+      "calculationRuntimeImplemented": true,
+      "interpretationRuntimeImplemented": false,
+      "sourceScope": "NARROW_EMPHASIS_CLAUSE_WITH_DISCLOSED_ATTACHMENT",
+      "witnessScope": "SOURCE_DERIVED_CONTROLS_NOT_BLIND_OR_SOURCE_AUTHENTICATION",
+      "registeredEditorialReview": false
+    },
+    {
+      "candidateId": "P7-T05",
+      "gates": {
+        "SOURCE_COMPLETE": true,
+        "PREDICATE_READY": true,
+        "CALCULATION_READY": true,
+        "CONTRACT_READY": false,
+        "INDEPENDENT_WITNESS_READY": true,
+        "OWNER_DECISION_REQUIRED": true,
+        "RUNTIME_EXECUTABLE": false,
+        "EDITORIAL_READY": false,
+        "PUBLICATION_AUTHORIZED": false
+      },
+      "researchContractComplete": true,
+      "canonicalContractAdopted": false,
+      "calculationRuntimeImplemented": false,
+      "interpretationRuntimeImplemented": false,
+      "sourceScope": "ANNUAL_MA_PLACEMENT_ONLY_MEANING_SEPARATE",
+      "witnessScope": "SOURCE_DERIVED_CONTROLS_NOT_BLIND_OR_SOURCE_AUTHENTICATION",
+      "registeredEditorialReview": false
+    }
+  ]
+}

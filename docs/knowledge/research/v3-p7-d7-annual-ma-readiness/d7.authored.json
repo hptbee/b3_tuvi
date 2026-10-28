@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "sprint-u-domain-acceptance/1",
+  "executionAuthorization": "NONE",
+  "method": "NONE",
+  "publication": "WITHHELD",
+  "ownerDecision": "OPEN",
+  "sourceAuthenticity": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "decisionId": "D-7",
+  "recommendation": {
+    "optionId": null,
+    "branchLabel": "Classical-only interpretation",
+    "scope": [
+      "P7-T01"
+    ],
+    "researchProfileId": "P7-C-TAISUI",
+    "sourceProfileId": "QUANSHU_MING_QING",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "claimKind": "EMPHASIS_ONLY",
+    "requiresExplicitOwnerDecision": true,
+    "authorizesAllClassical": false,
+    "authorizesT05": false
+  },
+  "canonicalOptionsSource": "docs/knowledge/research/v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md",
+  "options": [
+    {
+      "optionId": "D7-A",
+      "label": "Calculation-only",
+      "interpretationScope": []
+    },
+    {
+      "optionId": null,
+      "label": "Classical-only interpretation",
+      "interpretationScope": [
+        "P7-T01"
+      ],
+      "scopeStatus": "PROPOSED_CONDITIONAL"
+    },
+    {
+      "optionId": "D7-B",
+      "label": "Explicitly labelled modern profiles",
+      "interpretationScope": [],
+      "futureCandidate": "P7-T05",
+      "scopeStatus": "SEPARATE_AUTHORIZATION_REQUIRED"
+    },
+    {
+      "optionId": null,
+      "label": "Parallel selectable profiles",
+      "interpretationScope": [],
+      "scopeStatus": "PER_PROFILE_AUTHORIZATION_REQUIRED"
+    }
+  ],
+  "admittedCalculationProfiles": [
+    "quanshu-classical-major-v1",
+    "iztro-pinned-menh-cuc-decadal",
+    "iztro-pinned-age1-sex-triad",
+    "quanshu-ming-qing-year-branch-palace-v1"
+  ],
+  "independentDecisions": [
+    "D-1",
+    "D-3"
+  ]
+}
