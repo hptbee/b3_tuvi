@@ -56,6 +56,9 @@ deploy/*.env*
 README.md
 docs/*
 !docs/knowledge
+!docs/tuvi
+docs/tuvi/*
+!docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md
 docs/knowledge/*.md
 # General-star/contextual governance stays out; V3 verifies only its family plus shared registries server-side.
 docs/knowledge/releases/*
@@ -74,7 +77,13 @@ docs/knowledge/research/*
 !docs/knowledge/research/fortune
 !docs/knowledge/research/juan2-palace
 
-# Exact JSON inputs of the source-pinned V3 publication/execution path; no research builder modules.
+# Exact inputs of the source-pinned V3 publication/execution path; no research builder modules.
+!docs/knowledge/research/v3-p6-editorial-cohort
+docs/knowledge/research/v3-p6-editorial-cohort/*
+!docs/knowledge/research/v3-p6-editorial-cohort/candidates.authored.json
+!docs/knowledge/research/v3-p6-editorial-cohort/sources.authored.json
+!docs/knowledge/research/v3-p6-editorial-cohort/identity-proposals.authored.json
+!docs/knowledge/research/v3-p6-editorial-cohort/statement-map.authored.json
 !docs/knowledge/research/v3-p6-release-candidate-pilot
 docs/knowledge/research/v3-p6-release-candidate-pilot/*
 !docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json
@@ -86,6 +95,8 @@ docs/knowledge/research/v3-p2-ref001-star-specs/*
 docs/knowledge/research/v3-domain-rulings-p1/*
 !docs/knowledge/research/v3-domain-rulings-p1/relations.json
 !docs/knowledge/research/v3-domain-rulings-p1/conventions.json
+!docs/knowledge/research/v3-domain-rulings-p1/relation-rulings.json
+!docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md
 !docs/knowledge/research/contextual-stars-v2
 docs/knowledge/research/contextual-stars-v2/*
 !docs/knowledge/research/contextual-stars-v2/SPECS.json
