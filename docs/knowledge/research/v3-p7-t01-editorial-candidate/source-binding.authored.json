@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "sprint-x-t01-source-binding/1",
+  "candidateId": "P7-T01",
+  "status": "PROPOSED_NOT_ADOPTED",
+  "clause": "太歲在命宮行者禍福尤緊",
+  "literalMeaningEnglish": "When Tai Sui travels through natal Ming, good and bad fortune are especially consequential. This is emphasis only; the clause supplies no sign of fortune or event.",
+  "meaning": {
+    "valence": "MIXED",
+    "claimKind": "EMPHASIS_ONLY",
+    "legacyPolarity": "MIXED_EMPHASIS",
+    "eventTiming": null,
+    "fortuneVerdict": null
+  },
+  "sourceRecords": [
+    {
+      "id": "Q-TAISUI",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "startLine": 148,
+      "endLine": 149,
+      "lfSha256": "2f197ef9ba0656ee0801b659436bbb26b8bf1c0fccafdd751060f2039dd5d7e1",
+      "edition": "qing-iztro-juan3",
+      "locator": "卷三 論流年太歲吉兇星殺; L148–149",
+      "witnessFamily": "QING_TRANSCRIPTION_FAMILY",
+      "evidenceClass": "PRIMARY_TRANSCRIPTION",
+      "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+      "retainedText": "論流年太歲吉兇星殺 ​\n凡太歲看三方對照星辰吉兇何如以定禍福，太歲在命宮行者禍福尤緊。如命在子宮太歲到子，又癸生人逢吉則吉逢兇則兇。",
+      "inheritedReference": {
+        "id": "Q-TAISUI",
+        "inheritedPath": "docs/knowledge/research/v3-p7-temporal-domain/sources.authored.json",
+        "pointer": "/4",
+        "targetSha256": "8e71834eb90a545004b914a417e9def62ec8080ca26397f921ec85bb919bb386"
+      }
+    },
+    {
+      "id": "W1-TAISUI",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "startLine": 154,
+      "endLine": 157,
+      "lfSha256": "f5ce7ca215265b9f711b17abb8028843911f862e313fff1def4e9ce4ff923475",
+      "edition": "NAJ-子060-0001-Ming",
+      "locator": "冊2 frame35L cols5–8; local L154–157",
+      "witnessFamily": "MING_PRINT_AI_ONLY",
+      "evidenceClass": "PRIMARY_TRANSCRIPTION",
+      "fileSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+      "retainedText": "5 ### ○論流年太歲逢吉凶星殺\n6 凡太歲看三方對照星辰吉凶何如以定禍福太歲在命宮\n7 行者禍福尤緊如命在子宮　太歲到子又癸生人逢吉則\n8 吉遇凶則凶",
+      "inheritedReference": {
+        "id": "W1-TAISUI",
+        "inheritedPath": "docs/knowledge/research/v3-p7-temporal-domain/sources.authored.json",
+        "pointer": "/8",
+        "targetSha256": "4fb93cc80b2c41cf82edaad241c56ad1cff8f8683a3fe9c5d62b79a8fec9120f"
+      }
+    },
+    {
+      "id": "Q-HEADINGS",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "startLine": 175,
+      "endLine": 244,
+      "lfSha256": "b627b71403e1fc5663c5614daef3b6c17c51e70bf2c1cda8b06bbdc68bf3c436",
+      "edition": "qing-iztro-juan3",
+      "locator": "卷三 twelve annual branch headings L175–244",
+      "witnessFamily": "QING_TRANSCRIPTION_FAMILY",
+      "evidenceClass": "PRIMARY_TRANSCRIPTION",
+      "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+      "retainedText": "論太歲小限星辰廟陷遇十二宮中吉兇 依此判斷其人行年災患應如神\n子年太歲並小限到子宮入廟化吉\n七殺破軍在子宮守歲限癸庚己生人發福，巨門天機乙癸生人發福，天府天相天梁丁己庚人財旺遂心，又天同丙丁生人財官雙美。\n子年太歲並小限到子宮不入廟化兇\n紫微在子宮守命及歲限丙戊生人悔吝，破財災殃。\n子年太歲所值吉兇星\n祿存天機天同太陰昌曲輔弼破軍天相廉真武曲天府巨門七殺，可斷其年人財兩美事事遂心。若遇貪狼紫微天梁忌星太陽擎羊，便斷人財耗散孝服，本身災晦不寧，減半論之。\n丑年太歲並小限到丑宮入廟化吉\n天機在丑守命丙辛生人發旺，天相戊生人發旺，太陰武曲丙戊生人發旺，天府廉貞戊生人發旺，天梁丙戊辛生人發旺。\n丑年太歲並小限到丑宮不入廟化兇\n太陰在丑宮守命戊生人悔吝，太陽星甲乙生人悔吝，天機丙辛癸生人悔吝，天同廉貞丁庚生人招官非。\n丑年太歲所值吉兇星\n紫微天相天梁太陰天府祿存廉貞破軍昌曲天機輔弼，可斷其年事事遂心。若遇天同巨門武曲貪狼忌宿太陽擎羊，便斷其年人財耗散，官災口舌孝服，本身遭晦，減半論之。\n寅年太歲並小限到寅宮入廟化吉\n紫微太陽武曲天梁七殺，甲庚丁己生人財官雙美。\n寅年太歲並小限到寅宮不入廟化兇\n廉貞貪狼破軍在寅，丙戊生人招官非，甲子生人不喜寅申歲限。\n寅年太歲所值吉兇星\n紫微天府天機太陰武曲七殺天同天相太陽巨門天梁，便斷其年人財進益作事遂心。若遇貪狼陀忌，便斷其年人財破散，官非孝服，本身見災，減半論之。\n卯年太歲並小限到卯宮入廟化吉\n紫微天機太陽天相天府天同武曲在命乙辛生人發旺。\n卯年太歲並小限到卯宮不入廟化兇\n廉貞甲丙生人橫破財，太陰甲乙生人財破災害，庚生人亦不宜主災害。\n卯年太歲所值吉兇星\n太陰天梁紫微天機天同天府貪狼巨門七殺，即斷其年人財興旺，婚姻喜事重重，諸事稱心。若遇廉貞破軍太陰天相擎羊忌宿，其年破財，官災口舌，本身見晦，減半論之。\n辰年太歲並小限到辰宮入廟化吉\n紫微貪狼七殺在辰宮守命限癸甲生人財官祿旺，天機太陽丁庚癸生人財祿發旺，天同戊庚癸生人順遂，巨門丙辛生人遂意。\n辰年太歲並小限到辰宮不入廟化兇\n貪狼武曲在辰壬癸生人災晦，天同巨門丁庚生人災晦，廉貞壬癸生人主災晦至重，太陰太陽天機甲乙戊己生人災晦。\n辰年太歲所值吉兇星\n太陽天機天梁七殺貪狼文昌左輔右弼，便斷其年財祿大進益，家道更興隆，添丁進口，婚姻喜慶重重。若遇紫微天同廉貞天府太陰巨門天相破軍忌宿，便斷其年破財孝服，官災 口舌。 巳年太歲並小限到巳宮入廟化吉\n紫微天府天同巨門天相天梁破軍丙戊辛人發福，太陰天機丁壬辛丙生人破財，貪狼甲戊生人平平。\n巳年太歲並小限到巳宮不入廟化兇\n巨門貪狼癸丙生人口舌災晦，太陰破軍災晦多端。\n巳年太歲所值吉兇星\n紫微太陽天同天府天梁祿存，便斷其年人財稱意，喜事重重。若遇武曲廉貞太陰貪狼巨門天相破軍忌星，便斷其年人財損失，官災口舌，本身病患，減半論之。\n午年太歲並小限到午宮入廟化吉\n紫微太陽武曲天同天梁廉貞七殺破軍丁己甲癸生人進財遂心。\n午年太歲並小限到午宮不入廟化兇\n貪狼在丙午壬癸生人破財官災口舌。\n午年太歲所值吉兇星\n紫微天府天機太陽武曲廉貞天相巨門天梁破軍祿存，便斷其年人財興旺，婚姻喜事重重。若值太陰貪狼天同羊陀忌星，便斷其年人財破敗，官災口舌孝服，本身災厄可免。\n未年太歲並小限到未宮入廟化吉\n紫微天機天府天相天梁壬乙生人發福，太陰庚壬生人發福生財。\n未年太歲並小限到未宮不入廟化兇\n太陽甲乙生人多災晦，天同丁庚生人多災，武曲壬癸生人生災招官非橫禍。\n未年太歲所值吉兇星\n紫微天府廉貞天機破軍天相，便斷其年人財增益，作事如意，婚姻產育之喜。若遇太陰太陽武曲天同貪狼巨門羊陀忌宿，便斷其年人財耗散，孝服官災，陰人小口不寧，本人災 厄難免。 申年太歲並小限到申宮入廟化吉\n廉偵破軍紫微甲庚癸生人發福，巨門甲庚癸生人發福，天機丁甲癸生人發福，庚生人亦發財發福。\n申年太歲並小限到申宮不入廟化兇\n天機乙戊生人災晦，巨門丁生人不宜，廉貞丙壬生人有災，天同甲庚生人災禍，貪狼癸丙生人有災禍。\n申年太歲所值吉兇星\n紫微太陽廉貞天府巨門七殺文昌武曲祿存，便斷其年人財利益，喜事重重。若遇天機天同天梁天相太陰破軍忌星，便斷其年人財散失，官非孝服，本身災病。\n酉年太歲並小限到酉宮入廟化吉\n紫微天機太陰酉宮守命丙戊乙辛生人進財吉利。\n酉年太歲並小限到酉宮不入廟化兇\n太陽天同甲乙生人不宜，武曲庚壬生人不宜，天相甲庚生人不宜，廉貞甲庚丙辛生人不宜，天府甲庚壬生人不宜。\n酉年太歲所值吉兇星\n祿存太陰紫微天府昌曲左右，便斷其年人財興旺，作事遂心。若值天機巨門武曲廉貞擎羊陀忌，便斷其年人離財散，口舌官非。\n戌年太歲並小限到戌宮入廟化吉\n紫微壬甲丁己生人進財，太陰丁己生人吉慶，武曲丁己甲庚生人吉慶，天機甲乙丁己生人發福，巨門己辛癸生人發福，天同廉貞破軍七殺丁己甲生人發財。\n戌年太歲並小限到戌宮不入廟化兇\n貪狼癸生人不宜，天同庚生人不宜，天機戊生人不宜，巨門丁生人不宜，太陽甲生人不宜，廉貞丙生人不宜，武曲壬生人不宜。\n戌年太歲所值吉兇星\n天機太陰天梁天府武曲七殺貪狼左右天同，便斷其年人財利益，作事遂心，家道興隆。如遇巨門太陽破軍紫微天相忌宿，便斷其年人財退失，孝服官災，本身見病，減半論之。\n亥年太歲並小限到亥宮入廟化吉\n紫微天同巨門天梁壬癸戊生人吉慶，天機壬生人吉美，天相丁己生人及丙戊生人發福，太陰戊己生人財官雙美。\n亥年太歲並小限到亥宮不入廟化兇\n廉貞丙壬癸生人不宜，武曲壬丙生人不宜，太陽甲生人不宜。\n亥年太歲所值吉兇星",
+      "inheritedReference": {
+        "id": "Q-HEADINGS",
+        "inheritedPath": "docs/knowledge/research/v3-p7-temporal-domain/sources.authored.json",
+        "pointer": "/6",
+        "targetSha256": "0522838fdb3fb165c514dcb604e2df0e3daf1cd05b62322fe40ddf5e8a51b948"
+      }
+    },
+    {
+      "id": "Q-ANNUAL",
+      "path": "docs/knowledge/research/fortune/ziwei-quanshu-juan2-annual-stars.txt",
+      "startLine": 5,
+      "endLine": 13,
+      "lfSha256": "9c5933ba265545a7c0c8e19c3b0addb41a20d79b6531e4d087a9cd8633df6a10",
+      "edition": "WS2-rev1963110",
+      "locator": "卷二 四飛星 / 流祿 / 天德月德; raw L141–155,217–219",
+      "witnessFamily": "QING_TRANSCRIPTION_FAMILY",
+      "evidenceClass": "PRIMARY_TRANSCRIPTION",
+      "fileSha256": "402e471c4329b5119831c84ccf40e8e6694d07d607d148d85c338a348991d24c",
+      "retainedText": "安喪門白虎弔客官府四飛星訣\n流年太歲前二位是喪門，後二位是弔客，喪門對照安白虎，弔客對照安官府。\n歲君前二是喪門，後二宮中弔客存，對照喪門安白虎，弔客對照安官府。\n\n安流祿流羊流陀訣 論流年太歲\n假如己丑流年流祿在午、流羊在未、流陀在巳，如甲子生人安命巳，小限又行在亥，小限擎羊。\n\n安天德月德解神訣\n天德星從酉上起子，順數至流年太歲上是也。月德星從子上起子，順數至流年太歲上是也。",
+      "inheritedReference": {
+        "id": "Q-ANNUAL",
+        "inheritedPath": "docs/knowledge/research/v3-p7-temporal-domain/sources.authored.json",
+        "pointer": "/12",
+        "targetSha256": "2226433b20240abbd76cb8389d797ae022a3a6ac56683648d7fe2c3564ed9073"
+      }
+    }
+  ],
+  "sourceRevision": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan3-2f00e2ab0c80",
+    "sourceType": "secondary_transcription",
+    "schoolId": null,
+    "documentType": "pinned_html_transcription",
+    "documentUrl": "https://github.com/SylarLong/iztro/blob/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/zh_TW/learn/ancientBook-3.html",
+    "gitRepository": "https://github.com/SylarLong/iztro",
+    "gitCommit": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+    "gitPath": "docs/zh_TW/learn/ancientBook-3.html",
+    "contentSha256": "3b85b99796ee0dbf0f6285bd5c60f7b590e8d124fa52fe229413309dd495245c",
+    "derivedTextSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+    "authenticated": false,
+    "digitalArtifactVerified": true,
+    "originalEditionAuthenticated": false,
+    "textCollatedAgainstOriginal": false,
+    "bookVerified": false,
+    "expertVerified": false,
+    "publicRelease": false,
+    "compatibilityNote": "condition_read_only_projection_not_natal_formula_certification",
+    "rightsNote": "Bounded classical transcription retained with repository MIT notice. Modern mirror does not authenticate original edition or establish equality to unavailable Wikisource revisions."
+  },
+  "hashConvention": "fileSha256 = raw UTF-8 file bytes; lfSha256 = selected inclusive lines normalized to LF joined without a trailing LF; inherited targetSha256 follows frozen hardening record convention, not the LF span hash.",
+  "predicate": {
+    "op": "same_branch",
+    "origin": "SOURCE_STATED",
+    "evidence": [
+      "Q-TAISUI",
+      "W1-TAISUI"
+    ],
+    "left": {
+      "kind": "PERIOD_POINTER_BRANCH",
+      "originLayer": "LUU_THAI_TUE"
+    },
+    "right": {
+      "kind": "NATAL_MENH_BRANCH",
+      "originLayer": "NATAL"
+    }
+  },
+  "exclusion": {
+    "op": "none_stated",
+    "origin": "SOURCE_STATED",
+    "evidence": [
+      "Q-TAISUI"
+    ],
+    "expectedTruth": "NO_MATCH"
+  },
+  "binding": {
+    "researchProfileId": "P7-C-TAISUI",
+    "sourceProfileId": "QUANSHU_MING_QING",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "periodKind": "LUU_THAI_TUE",
+    "branchConvention": "TY_ZERO_BASED",
+    "requiredIdentityFields": [
+      "chartId",
+      "natalRevisionDigest",
+      "conventionDigest",
+      "contextId",
+      "sourceProfileId",
+      "calculationProfileId",
+      "periodId",
+      "periodKind",
+      "evidenceRevisionDigest"
+    ],
+    "requiredFacts": [
+      "NATAL_MENH_BRANCH",
+      "VIEWING_LUNAR_YEAR_IDENTITY",
+      "PERIOD_POINTER_BRANCH"
+    ],
+    "notIntrinsicallyRequired": [
+      "nominalAge",
+      "sex",
+      "cuc",
+      "brightness",
+      "tuHoa",
+      "starInstance"
+    ],
+    "nullableUnusedFields": [
+      "nominalAge",
+      "drivingStem",
+      "carrier",
+      "eventTiming"
+    ]
+  },
+  "qualifications": {
+    "precedingInstruction": "凡太歲看三方對照星辰吉兇何如以定禍福",
+    "followingQingExample": "如命在子宮太歲到子，又癸生人逢吉則吉逢兇則兇。",
+    "retainedReading": "General emphasis clause; following Zi/Gui example is not encoded as a birth-stem restriction.",
+    "attachmentUncertainty": "GENERAL_CLAUSE_VS_GUI_EXAMPLE_ATTACHMENT_DISCLOSED",
+    "unresolvedBehavior": "If the attachment/operand meaning cannot be resolved under future adopted semantics, retain an UNRESOLVED semantic leaf; never invent a Gui-only gate.",
+    "threeDirections": "Required context for judging good/bad fortune, not a hidden auspicious-star gate on the narrow equality; no roster/grade is defined here."
+  },
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "traditionalValidation": "NONE",
+  "independenceLimit": "Distinct retained Qing-transcription and Ming-print-AI families; no new Ming image reading, authenticated original, independent human/expert witness, or predictive validation.",
+  "authorization": {
+    "execution": "NONE",
+    "method": "NONE",
+    "publication": "WITHHELD",
+    "ownerDecision": "OPEN",
+    "registeredEditorialReview": null,
+    "releaseDigest": null
+  }
+}
