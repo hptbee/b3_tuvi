@@ -6,8 +6,10 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {V3_LIBRARY,V3_PATHS,readV3Inputs,deriveV3Release,v3CheckProblems} from '../scripts/buildV3Release.mjs';
-import {PILOT_TOKEN,PILOT_UNIT_ID,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent} from '../src/knowledge/v3Release/v3Content.js';
+import {PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent} from '../src/knowledge/v3Release/v3Content.js';
 import {deriveV3Packet,V3_SOURCE_PATHS} from '../src/knowledge/v3Release/v3Inputs.js';
+import {personalPredictionHits} from '../src/knowledge/semantics/personalPrediction.js';
+import {releasePredictionFindings} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
 import {buildBundle,runPrepare} from '../../scripts/release/prepare-ai-review.mjs';
 import {recordReview} from '../../scripts/release/record-ai-review.mjs';
@@ -28,7 +30,7 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  assert.match(V3_LIBRARY.aiPolicy,/record-ai-review\.mjs --library v3/);
  assert.equal(JSON.parse(real.aiLedger).policy,V3_LIBRARY.aiPolicy);
  assert.equal(real.revisionProblem,null);const {artifact,evaluation}=deriveV3Release(real);
- assert.deepEqual(evaluation.records[0].reasons,['AI_NO_DECISION']);assert.deepEqual(artifact.candidates,[{candidateId:PILOT_TOKEN,publication:'withheld'}]);
+ assert.deepEqual(evaluation.records[0].reasons,['AI_NO_DECISION']);assert.deepEqual(artifact.candidates,V3_RECORD_IDS.map(candidateId=>({candidateId,publication:'withheld'})));assert.ok(evaluation.records.every(r=>r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
  assert.equal(record.definition.lineage.relations.length,2);assert.ok(JSON.stringify(record.definition.lineage.relations).includes('SHOWN_TOGETHER'));
  assert.ok(record.publicContent.relationNoticeVi.includes('chưa thống nhất'));
@@ -73,7 +75,8 @@ test('one canonical policy evaluator rejects missing/rejected/stale/malformed/re
 test('existing report recorder and revision lifecycle work only in a scratch repository; stale report and unregistered motivation denied',t=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'b3-v3-review-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const put=(p,text)=>{const file=path.join(dir,p);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);return file;};
- const pilot=JSON.parse(read(V3_SOURCE_PATHS.pilot));for(const p of [...Object.values(V3_SOURCE_PATHS),...pilot.sourceRefs.map(s=>s.path)])put(p,read(p));
+ const pilot=JSON.parse(read(V3_SOURCE_PATHS.pilot));for(const p of [...Object.values(V3_SOURCE_PATHS),...pilot.sourceRefs.map(s=>s.path),...['candidates','sources','identity-proposals','statement-map'].map(n=>`docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`)])put(p,read(p));
+ for(const ref of JSON.parse(read('docs/knowledge/research/v3-p6-editorial-cohort/sources.authored.json')))put(ref.path,read(ref.path));
  const initial=aiFixtureTexts(V3_LIBRARY,real.packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,record.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
  assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'recorded');assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'already-recorded');
@@ -86,9 +89,41 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  put(V3_PATHS.aiLedger,serialize(syncAiLedger(V3_LIBRARY,revised.packet,before)));
  const current=readV3Inputs(V3_LIBRARY,dir);assert.equal(evaluate(current).eligible,false);assert.ok(evaluate(current).reasons.includes('AI_NO_DECISION'));
  assert.throws(()=>recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}));
- const registries=headRegistries({...initial},NOW),records=new Map([[PILOT_TOKEN,next.contentDigest]]),head=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');
+ const registries=headRegistries({...initial},NOW),records=new Map(JSON.parse(revised.packet).records.map(r=>[r.starId,r.contentDigest])),head=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');
  assert.deepEqual(compareAiLedgers(before,head,V3_PATHS.aiLedger,{libraryId:V3_LIBRARY_ID,records,registries,baseRegistries:registries,reports:{[rejected.path]:rejected.text},now:NOW,superseded:new Map([[PILOT_TOKEN,revised.superseded]])}),[]);
  assert.ok(compareRevisionFiles({[revisionPath]:serialize(revision)},{[revisionPath]:'{}'}).length);
  put(V3_PATHS.aiLedger,initial.aiLedger);assert.ok(readV3Inputs(V3_LIBRARY,dir).revisionProblem);
  assert.equal(read(V3_PATHS.aiLedger),real.aiLedger,'canonical decisions remain untouched');
+});
+test('cohort identities bind frozen source, exact clauses, editorial and independent decisions',()=>{
+ const records=JSON.parse(real.packet).records;
+ assert.equal(records[0].contentDigest,'f3bf3757c36c71177fbd1beffa4f08765afa95b034e8ab42e6f9834c87831dc1');
+ for(const r of records.slice(1)){
+  assert.equal(unitIdOf(r.starId),r.definition.unitId);assert.equal(r.definition.exclusion,null);
+  assert.equal(buildBundle('v3',r.starId,{root}).contentDigest,r.contentDigest);
+  assert.equal(r.editorialDefinition.sentenceMap.fields.length,8);
+  const x=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[r.starId]});const result=v3AiReleaseEvaluator.evaluate({...x,now:NOW}).records;
+  assert.equal(result.find(v=>v.starId===r.starId).eligible,true);assert.ok(result.filter(v=>v.starId!==r.starId).every(v=>!v.eligible));
+  for(const mutate of [d=>d.condition={op:'true'},d=>d.exclusion={op:'false'},d=>d.anchors.functionPalaceId='menh',d=>d.anchors.cohostStarIds=[],d=>d.attributes.valence='FAVOURABLE',d=>d.lineage.sourceRefs[0].editionId='wrong']){
+   const p=JSON.parse(x.packet),item=p.records.find(v=>v.starId===r.starId);mutate(item.definition);Object.assign(item,recordOf(item.definition,item.editorialDefinition));
+   assert.equal(v3AiReleaseEvaluator.evaluate({...x,packet:JSON.stringify(p),now:NOW}).records.find(v=>v.starId===r.starId).eligible,false);
+  }
+ }
+ const sources=JSON.parse(read('docs/knowledge/research/v3-p6-editorial-cohort/sources.authored.json'));
+ const cited=new Set(records.slice(1).flatMap(r=>r.definition.lineage.sourceRefs.map(ref=>ref.id)));
+ for(const ref of sources.filter(ref=>cited.has(ref.id))){
+  for(const replacement of [undefined,read(ref.path)+'tampered']){
+   let called=false;const result=deriveV3Packet(p=>{if(p===ref.path){called=true;return replacement;}return read(p);});
+   assert.ok(called,ref.id);assert.equal(result.problem,'V3_SOURCE_OR_DEFINITION_INVALID',ref.id);
+  }
+ }
+ assert.deepEqual(records[1].definition.lineage.rulings.map(r=>r.id),['REL-R-02']);
+ assert.deepEqual(records[3].definition.lineage.rulings.map(r=>r.id),['REL-R-07']);
+ const vu=records[1];assert.equal(vu.definition.condition.items[1].op,'or');assert.ok(vu.publicContent.conditionVi.includes('hoặc'));
+ for(const file of ['candidates','sources','identity-proposals','statement-map']){const target=`docs/knowledge/research/v3-p6-editorial-cohort/${file}.authored.json`;assert.equal(deriveV3Packet(p=>p===target?read(p)+' ':read(p)).packet,null);}
+});
+
+test('pinned negated caution does not exempt predictions or reader-addressed claims',()=>{
+ const caution=JSON.parse(real.packet).records[1].publicContent.cautionVi;assert.deepEqual(releasePredictionFindings(caution),[]);assert.deepEqual(personalPredictionHits(caution),[]);
+ for(const text of ['Bạn chắc chắn gặp bệnh và chết sớm.', 'Bạn không phải khỏe mạnh: bạn chắc chắn chết sớm.', 'Đây là khẳng định chắc chắn về sức khỏe, tính cách hay số phận của người có lá số.', 'Bạn sẽ chết sớm.', 'Bạn không thể có con.', 'Bạn chẳng thể sinh con.', 'Ban khong the co con.', 'Bạn khong thể sinh con.', caution.replace(/\.$/,'')+', nhưng bạn chắc chắn mắc bệnh.', caution+' Bạn sẽ chết sớm.'])assert.ok(releasePredictionFindings(text).length,text);
 });

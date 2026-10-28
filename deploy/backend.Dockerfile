@@ -46,9 +46,11 @@ COPY docs/knowledge/research/juan2-palace /app/docs/knowledge/research/juan2-pal
 COPY backend/scripts/buildStarRelease.mjs backend/scripts/buildV3Release.mjs /app/backend/scripts/
 COPY docs/knowledge/releases/ai-reviewers.json docs/knowledge/releases/authorized-reviewers.json /app/docs/knowledge/releases/
 COPY docs/knowledge/releases/v3-interpretation-units /app/docs/knowledge/releases/v3-interpretation-units
+COPY docs/knowledge/research/v3-p6-editorial-cohort/candidates.authored.json docs/knowledge/research/v3-p6-editorial-cohort/sources.authored.json docs/knowledge/research/v3-p6-editorial-cohort/identity-proposals.authored.json docs/knowledge/research/v3-p6-editorial-cohort/statement-map.authored.json /app/docs/knowledge/research/v3-p6-editorial-cohort/
 COPY docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json /app/docs/knowledge/research/v3-p6-release-candidate-pilot/
 COPY docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json /app/docs/knowledge/research/v3-p2-ref001-star-specs/
-COPY docs/knowledge/research/v3-domain-rulings-p1/relations.json docs/knowledge/research/v3-domain-rulings-p1/conventions.json /app/docs/knowledge/research/v3-domain-rulings-p1/
+COPY docs/knowledge/research/v3-domain-rulings-p1/relations.json docs/knowledge/research/v3-domain-rulings-p1/conventions.json docs/knowledge/research/v3-domain-rulings-p1/relation-rulings.json docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md /app/docs/knowledge/research/v3-domain-rulings-p1/
+COPY docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md /app/docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md
 COPY docs/knowledge/research/contextual-stars-v2/SPECS.json /app/docs/knowledge/research/contextual-stars-v2/
 
 # Code and data stay root-owned and read-only to the process; the app runs as the image's "node" user.

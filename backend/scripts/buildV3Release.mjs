@@ -25,7 +25,7 @@ export function readV3Inputs(library=V3_LIBRARY,root=REPO_ROOT,options={}){
  try{if(symlinkedUnder(root,library.revisionsDir)||symlinkedUnder(root,library.reviewsDir))throw Error('V3_SYMLINKED_INPUT');
   const names=revisionFilesProblem(Object.keys(revisions));if(names)throw Error(names);if(!packet)throw Error(derivation.problem);const registries=v3AiReleaseEvaluator.readRegistries({aiReviewers:read(library.paths.aiReviewers),reviewers:read(library.paths.reviewers),now:Date.now()});
   const ledger=v3AiReleaseEvaluator.readLedger(read(library.paths.aiLedger));
-  const verify=(reportPath,digest)=>{const entry=ledger.value?.get(V3_RECORD_IDS[0]),d=entry?.aiVerification.find(d=>d.reportPath===reportPath);return Boolean(d)&&!registries.reason&&!decisionProblem(d,{libraryId:V3_LIBRARY_ID,starId:V3_RECORD_IDS[0],contentDigest:digest,profiles:registries.profiles,reports,now:Date.now(),requireApproval:false});};
+  const verify=(reportPath,digest,starId)=>{const entry=ledger.value?.get(starId),d=entry?.aiVerification.find(d=>d.reportPath===reportPath);return Boolean(d)&&!registries.reason&&!decisionProblem(d,{libraryId:V3_LIBRARY_ID,starId,contentDigest:digest,profiles:registries.profiles,reports,now:Date.now(),requireApproval:false});};
   const applied=applyV3Revisions(packet,Object.values(revisions),reports,verify);packet=applied.packet;superseded=applied.superseded;}catch(e){revisionProblem=e.message;packet=null;}
  return {packet:packet?JSON.stringify(packet):'{}',derivation,revisionProblem,superseded,revisions,reports,
   aiLedger:read(library.paths.aiLedger),aiReviewers:read(library.paths.aiReviewers),reviewers:read(library.paths.reviewers)};

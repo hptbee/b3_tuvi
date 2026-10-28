@@ -52,10 +52,17 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/releases/ai-reviewers.json', 'docs/knowledge/releases/authorized-reviewers.json',
         'docs/knowledge/releases/v3-interpretation-units',
         'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
+        'docs/knowledge/research/v3-p6-editorial-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p6-editorial-cohort/sources.authored.json',
+        'docs/knowledge/research/v3-p6-editorial-cohort/identity-proposals.authored.json',
+        'docs/knowledge/research/v3-p6-editorial-cohort/statement-map.authored.json',
         'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',
         'docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json',
         'docs/knowledge/research/v3-domain-rulings-p1/relations.json',
         'docs/knowledge/research/v3-domain-rulings-p1/conventions.json',
+        'docs/knowledge/research/v3-domain-rulings-p1/relation-rulings.json',
+        'docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md',
+        'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md',
         'docs/knowledge/research/contextual-stars-v2/SPECS.json'
     ];
     const existingInputs = [
@@ -78,6 +85,33 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
     ];
     for (const target of forbidden) for (const source of sources) assert(!copies(source, target), `COPY ${source} would include ${target}`);
     const ignore = fs.readFileSync(path.join(root, '.dockerignore'), 'utf8').replace(/\r\n/g, '\n');
+    // Evaluate ordered rules for these exact paths and each parent. This tests build-context
+    // inclusion, not merely COPY declarations; sibling files must remain excluded.
+    const rules = ignore.split('\n').map(line => line.trim()).filter(line => line && !line.startsWith('#'));
+    const included = target => {
+        const parts = target.split('/');
+        for (let i = 1; i <= parts.length; i++) {
+            const prefix = parts.slice(0, i).join('/');
+            let allowed = true;
+            for (const line of rules) {
+                const negated = line.startsWith('!'), pattern = negated ? line.slice(1) : line;
+                if (globToRegExp(pattern).test(prefix)) allowed = negated;
+            }
+            if (!allowed) return false;
+        }
+        return true;
+    };
+    for (const target of [
+        ...['candidates','sources','identity-proposals','statement-map'].map(n => `docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`),
+        'docs/knowledge/research/v3-domain-rulings-p1/relation-rulings.json',
+        'docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md',
+        'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md'
+    ]) assert(included(target), `missing from build context: ${target}`);
+    for (const target of [
+        ...['build.mjs','observe.mjs','witnesses.authored.json','image.png'].map(n => `docs/knowledge/research/v3-p6-editorial-cohort/${n}`),
+        'docs/knowledge/research/v3-domain-rulings-p1/build.mjs', 'docs/tuvi/RELEASE_GOVERNANCE_V2.md',
+        '.b3/ai-review/v3/private.json'
+    ]) assert(!included(target), `unexpected build-context input: ${target}`);
     // The one V3-family directory COPY is bounded by the build context: only canonical ledger and JSON
     // review/revision records, never README, local bundles, executable review tools or research builders.
     for (const line of [

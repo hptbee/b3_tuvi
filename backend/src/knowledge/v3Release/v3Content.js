@@ -15,7 +15,9 @@ export function unitIdOf(token){
  if(tokenOf(id)!==token)throw Error('V3_NONCANONICAL_TOKEN');return id;
 }
 export const PILOT_TOKEN=tokenOf(PILOT_UNIT_ID);
-export const V3_RECORD_IDS=Object.freeze([PILOT_TOKEN]);
+export const V3_UNIT_IDS=Object.freeze([PILOT_UNIT_ID,'P2:vu_khuc:thien_di:2','P2:thien_luong:no_boc:2','P2:thien_tuong:quan_loc:5']);
+export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
+const PUBLIC_IDENTITIES=Object.freeze([['tham_lang','phuc_duc',['liem_trinh'],'unfavourable'],['vu_khuc','thien_di',['that_sat','pha_quan'],'unfavourable'],['thien_luong','no_boc',['thien_co'],'unfavourable'],['thien_tuong','quan_loc',['vu_khuc'],'mixed']]);
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);
 export const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
@@ -33,7 +35,7 @@ export function publicContentOf(definition,editorialDefinition){
   relationNoticeVi:e.relationNoticeVi,attributionVi:e.attributionVi,sourceDisclosureVi:e.sourceDisclosureVi};
 }
 export function validPublicContent(c){
- return exact(c,PUBLIC_FIELDS)&&c.starId==='tham_lang'&&c.palace==='phuc_duc'&&equal(c.cohostStarIds,['liem_trinh'])&&c.polarity==='unfavourable'
+ return exact(c,PUBLIC_FIELDS)&&PUBLIC_IDENTITIES.some(([star,palace,cohosts,polarity])=>c.starId===star&&c.palace===palace&&equal(c.cohostStarIds,cohosts)&&c.polarity===polarity)
   &&Array.isArray(c.paragraphs)&&c.paragraphs.length>0&&c.paragraphs.length<=8&&c.paragraphs.every(text)
   &&PUBLIC_FIELDS.filter(k=>k.endsWith('Vi')).every(k=>text(c[k]));
 }
