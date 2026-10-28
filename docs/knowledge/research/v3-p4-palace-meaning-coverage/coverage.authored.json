@@ -1,0 +1,4212 @@
+{
+  "schema": "b3.v3-p4-palace-meaning-coverage/1",
+  "baseline": "7a0c115d47862c1fe2a228085624fec13f7583ad",
+  "evidenceClass": "ENGINE_CAST_RUNTIME_OBSERVATION_NOT_SOURCE_EXPECTATION",
+  "input": {
+    "day": 10,
+    "month": 3,
+    "year": 1993,
+    "hour": 12,
+    "gender": 1,
+    "calendar": "b3-vietnamese-utc7/v1"
+  },
+  "method": "NONE",
+  "publication": "WITHHELD",
+  "ownerDecisions": {
+    "D-4": "OPEN",
+    "D-5": "OPEN"
+  },
+  "sourcePins": [
+    {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "sha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p3-ref001-interactions/research-index.json",
+      "sha256": "2fbabc570357359e599b0852006d432e283d04bc5d4912fc46144a05366e6cd6"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p4-ref001-palace-dossiers/palace-dossiers.json",
+      "sha256": "5da4d9bce9fbdb674db267d50e80d63a21639f376688d524afc49a4e3d653731"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/chart-synthesis.json",
+      "sha256": "ca546f241cb9bf5843590a46c803538000655c103d0f69535c6431dd606804dd"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/palaceDossiers.js",
+      "sha256": "3b95343865668fe406d70b9a3d05f792edcb18f62ea9eb794ed5f4e74cea0f4b"
+    },
+    {
+      "path": "backend/src/knowledge/stars/aiReleasePolicy.js",
+      "sha256": "17eb879f4e6855baa0533d51d1b4548e3e0228600effb880ef4404d8ab99a848"
+    },
+    {
+      "path": "docs/knowledge/releases/ai-reviewers.json",
+      "sha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef"
+    }
+  ],
+  "historicalResearchCounts": {
+    "units": 119,
+    "bySource": {
+      "P2_AUTHORED": 79,
+      "CLAIM": 1,
+      "SPECS": 39
+    },
+    "byExpected": {
+      "UNRESOLVED": 30,
+      "DOES_NOT_APPLY": 69,
+      "EXCLUDED": 4,
+      "APPLIES_UNDER_CONVENTION": 6,
+      "APPLIES": 8,
+      "CONTESTED": 2
+    },
+    "witnesses": 78,
+    "witnessesByKind": {
+      "SYNTHETIC_MUTATION": 72,
+      "ENGINE_CAST": 6
+    },
+    "byEncodeStatus": {
+      "READY_PENDING_DECISION": 17,
+      "READY": 35,
+      "ENCODABLE_PENDING_RESEARCH": 21,
+      "BLOCKED_RESEARCH": 2,
+      "NEEDS_PREDICATE": 5
+    }
+  },
+  "currentRuntimeCounts": {
+    "registeredUnits": 119,
+    "exactClauses": 118,
+    "exactClauseAndNoUnresolvedOperands": 41,
+    "executableButInapplicable": 58,
+    "results": {
+      "UNRESOLVED": 19,
+      "DOES_NOT_APPLY": 54,
+      "EXCLUDED": 4,
+      "APPLIES_UNDER_CONVENTION": 6,
+      "APPLIES": 8,
+      "NOT_EVALUABLE": 26,
+      "CONTESTED": 2
+    },
+    "dispositions": {
+      "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 52,
+      "EXECUTABLE": 41,
+      "BLOCKED_SOURCE": 2,
+      "BLOCKED_DOMAIN": 13,
+      "BLOCKED_MIGRATION": 11
+    }
+  },
+  "palaces": [
+    {
+      "palaceId": "menh",
+      "branch": "Dậu",
+      "isBodyPalace": true,
+      "actualStarIds": [
+        "thien_phu",
+        "huu_bat",
+        "thien_giai",
+        "tieu_hao",
+        "thai_tue",
+        "hoa_tinh",
+        "thien_khoc"
+      ],
+      "registeredUnits": 20,
+      "unitIds": [
+        "CSI-v1-thien_phu-menh-01",
+        "CSI-v1-thien_phu-menh-02",
+        "CSI-v1-thien_phu-menh-03",
+        "CSI-v1-thien_phu-menh-04",
+        "CSI-v1-thien_phu-menh-05",
+        "CSI-v1-thien_phu-menh-06",
+        "CSI-v1-thien_phu-menh-07",
+        "CSI-v1-thien_phu-menh-08",
+        "CSI-v1-thien_phu-menh-09",
+        "CSI-v1-thien_phu-menh-10",
+        "CSI-v1-thien_phu-menh-11",
+        "CSI-v1-thien_phu-menh-12",
+        "CSI-v1-thien_phu-menh-13",
+        "CSI-v1-thien_phu-menh-14",
+        "CSI-v1-thien_phu-menh-15",
+        "CSI-v1-thien_phu-menh-16",
+        "CSI-v2-thien_phu-menh-01",
+        "CSI-v2-thien_phu-menh-02",
+        "CSI-v2-thien_phu-menh-03",
+        "CSI-v2-thien_phu-menh-04"
+      ],
+      "results": {
+        "DOES_NOT_APPLY": 14,
+        "NOT_EVALUABLE": 4,
+        "APPLIES_UNDER_CONVENTION": 2
+      },
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "currentGaps": [
+        {
+          "id": "D4-menh",
+          "status": "UNRESOLVED",
+          "ownerDecision": "D-4",
+          "reason": "No synthesis method is activated; source clauses remain separate."
+        },
+        {
+          "id": "UNIT_GAP:CSI-v1-thien_phu-menh-09",
+          "unitId": "CSI-v1-thien_phu-menh-09",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SPEC_ONLY_NOT_EVALUABLE"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:CSI-v1-thien_phu-menh-14",
+          "unitId": "CSI-v1-thien_phu-menh-14",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SPEC_ONLY_NOT_EVALUABLE"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:CSI-v1-thien_phu-menh-15",
+          "unitId": "CSI-v1-thien_phu-menh-15",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SPEC_ONLY_NOT_EVALUABLE"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:CSI-v1-thien_phu-menh-16",
+          "unitId": "CSI-v1-thien_phu-menh-16",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SPEC_ONLY_NOT_EVALUABLE"
+          ]
+        }
+      ]
+    },
+    {
+      "palaceId": "phu_mau",
+      "branch": "Tuất",
+      "isBodyPalace": false,
+      "actualStarIds": [
+        "thai_am",
+        "thanh_long",
+        "thieu_duong",
+        "van_khuc",
+        "tam_thai",
+        "thien_tru",
+        "hoa_khoa",
+        "thien_hinh",
+        "thien_khong",
+        "dia_vong"
+      ],
+      "registeredUnits": 11,
+      "unitIds": [
+        "P2:thai_am:phu_mau:1",
+        "P2:thai_am:phu_mau:2",
+        "P2:thai_am:phu_mau:3",
+        "P2:thai_am:phu_mau:4",
+        "P2:thai_am:phu_mau:5",
+        "P2S:van_khuc:phu_mau:1",
+        "P2S:van_khuc:phu_mau:2",
+        "P2:phu_mau:section:sun_moon",
+        "P2:phu_mau:section:both_fallen",
+        "P2:phu_mau:section:night_moon",
+        "P2:phu_mau:section:day_sun"
+      ],
+      "results": {
+        "UNRESOLVED": 1,
+        "DOES_NOT_APPLY": 6,
+        "NOT_EVALUABLE": 4
+      },
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "currentGaps": [
+        {
+          "id": "D4-phu_mau",
+          "status": "UNRESOLVED",
+          "ownerDecision": "D-4",
+          "reason": "No synthesis method is activated; source clauses remain separate."
+        },
+        {
+          "id": "UNIT_GAP:P2:thai_am:phu_mau:1",
+          "unitId": "P2:thai_am:phu_mau:1",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "SCH.BRIGHTNESS"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:phu_mau:section:sun_moon",
+          "unitId": "P2:phu_mau:section:sun_moon",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SECTION_ANCHOR_NOT_DEFINED"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:phu_mau:section:both_fallen",
+          "unitId": "P2:phu_mau:section:both_fallen",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SECTION_ANCHOR_NOT_DEFINED"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:phu_mau:section:night_moon",
+          "unitId": "P2:phu_mau:section:night_moon",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SECTION_ANCHOR_NOT_DEFINED"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:phu_mau:section:day_sun",
+          "unitId": "P2:phu_mau:section:day_sun",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SECTION_ANCHOR_NOT_DEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "palaceId": "phuc_duc",
+      "branch": "Hợi",
+      "isBodyPalace": false,
+      "actualStarIds": [
+        "tham_lang",
+        "liem_trinh",
+        "luc_si",
+        "thien_ma",
+        "da_la",
+        "tang_mon",
+        "co_than",
+        "hoa_ky"
+      ],
+      "registeredUnits": 12,
+      "unitIds": [
+        "P2:tham_lang:phuc_duc:1",
+        "P2:tham_lang:phuc_duc:2",
+        "P2:tham_lang:phuc_duc:3",
+        "P2:liem_trinh:phuc_duc:1",
+        "P2:liem_trinh:phuc_duc:3",
+        "P2:liem_trinh:phuc_duc:4",
+        "P2:liem_trinh:phuc_duc:5",
+        "P2:liem_trinh:phuc_duc:2",
+        "P2S:da_la:phuc_duc:1",
+        "P2S:da_la:phuc_duc:2",
+        "P2S:da_la:phuc_duc:3",
+        "P2S:da_la:phuc_duc:4"
+      ],
+      "results": {
+        "UNRESOLVED": 4,
+        "APPLIES": 1,
+        "DOES_NOT_APPLY": 7
+      },
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "currentGaps": [
+        {
+          "id": "D4-phuc_duc",
+          "status": "UNRESOLVED",
+          "ownerDecision": "D-4",
+          "reason": "No synthesis method is activated; source clauses remain separate."
+        },
+        {
+          "id": "UNIT_GAP:P2:tham_lang:phuc_duc:1",
+          "unitId": "P2:tham_lang:phuc_duc:1",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "P2_RESEARCH_GAP"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2S:da_la:phuc_duc:2",
+          "unitId": "P2S:da_la:phuc_duc:2",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "SCH.BRIGHTNESS"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2S:da_la:phuc_duc:3",
+          "unitId": "P2S:da_la:phuc_duc:3",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "SCH.BRIGHTNESS"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2S:da_la:phuc_duc:4",
+          "unitId": "P2S:da_la:phuc_duc:4",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "P2_RESEARCH_GAP"
+          ]
+        }
+      ]
+    },
+    {
+      "palaceId": "dien_trach",
+      "branch": "Tí",
+      "isBodyPalace": false,
+      "actualStarIds": [
+        "cu_mon",
+        "loc_ton",
+        "bac_si",
+        "thieu_am",
+        "thien_hy",
+        "thai_phu",
+        "hoa_quyen"
+      ],
+      "registeredUnits": 7,
+      "unitIds": [
+        "P2:cu_mon:dien_trach:1",
+        "P2:cu_mon:dien_trach:2",
+        "P2:cu_mon:dien_trach:3",
+        "P2:cu_mon:dien_trach:4",
+        "P2S:loc_ton:dien_trach:1",
+        "P2S:loc_ton:dien_trach:3",
+        "P2S:loc_ton:dien_trach:2"
+      ],
+      "results": {
+        "UNRESOLVED": 3,
+        "DOES_NOT_APPLY": 3,
+        "APPLIES": 1
+      },
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "currentGaps": [
+        {
+          "id": "D4-dien_trach",
+          "status": "UNRESOLVED",
+          "ownerDecision": "D-4",
+          "reason": "No synthesis method is activated; source clauses remain separate."
+        },
+        {
+          "id": "UNIT_GAP:P2:cu_mon:dien_trach:1",
+          "unitId": "P2:cu_mon:dien_trach:1",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "SCH.BRIGHTNESS"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:cu_mon:dien_trach:2",
+          "unitId": "P2:cu_mon:dien_trach:2",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "SCH.BRIGHTNESS"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2S:loc_ton:dien_trach:3",
+          "unitId": "P2S:loc_ton:dien_trach:3",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "P2_RESEARCH_GAP"
+          ]
+        }
+      ]
+    },
+    {
+      "palaceId": "quan_loc",
+      "branch": "Sửu",
+      "isBodyPalace": false,
+      "actualStarIds": [
+        "thien_tuong",
+        "quan_phu_f9",
+        "long_tri",
+        "phuong_cac",
+        "giai_than",
+        "hoa_cai",
+        "kinh_duong",
+        "quan_phu_1ee7"
+      ],
+      "registeredUnits": 10,
+      "unitIds": [
+        "P2:thien_tuong:quan_loc:1a",
+        "P2:thien_tuong:quan_loc:1b",
+        "P2:thien_tuong:quan_loc:3",
+        "P2:thien_tuong:quan_loc:4",
+        "P2:thien_tuong:quan_loc:5",
+        "P2:thien_tuong:quan_loc:6",
+        "P2:thien_tuong:quan_loc:2",
+        "P2S:kinh_duong:quan_loc:1",
+        "P2S:kinh_duong:quan_loc:2",
+        "P2S:kinh_duong:quan_loc:3"
+      ],
+      "results": {
+        "EXCLUDED": 1,
+        "UNRESOLVED": 4,
+        "DOES_NOT_APPLY": 4,
+        "APPLIES_UNDER_CONVENTION": 1
+      },
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "currentGaps": [
+        {
+          "id": "D4-quan_loc",
+          "status": "UNRESOLVED",
+          "ownerDecision": "D-4",
+          "reason": "No synthesis method is activated; source clauses remain separate."
+        },
+        {
+          "id": "UNIT_GAP:P2:thien_tuong:quan_loc:1b",
+          "unitId": "P2:thien_tuong:quan_loc:1b",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "SCH.BRIGHTNESS"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2S:kinh_duong:quan_loc:1",
+          "unitId": "P2S:kinh_duong:quan_loc:1",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "SCH.BRIGHTNESS"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2S:kinh_duong:quan_loc:2",
+          "unitId": "P2S:kinh_duong:quan_loc:2",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "P2_RESEARCH_GAP"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2S:kinh_duong:quan_loc:3",
+          "unitId": "P2S:kinh_duong:quan_loc:3",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "SCH.BRIGHTNESS"
+          ]
+        }
+      ]
+    },
+    {
+      "palaceId": "no_boc",
+      "branch": "Dần",
+      "isBodyPalace": false,
+      "actualStarIds": [
+        "thien_dong",
+        "thien_luong",
+        "thien_y",
+        "nguyet_duc",
+        "phuc_binh",
+        "tu_phu",
+        "thien_dieu",
+        "dau_quan",
+        "thien_thuong",
+        "luu_ha",
+        "kiep_sat"
+      ],
+      "registeredUnits": 12,
+      "unitIds": [
+        "P2:thien_luong:no_boc:2",
+        "interp-quanshu-no-boc-thien-luong-host",
+        "CSI-v2-thien_dong-no_boc-01",
+        "CSI-v2-thien_dong-no_boc-02",
+        "CSI-v2-thien_dong-no_boc-03",
+        "CSI-v2-thien_dong-no_boc-04",
+        "CSI-v2-thien_dong-no_boc-05",
+        "CSI-v2-thien_dong-no_boc-06",
+        "CSI-v2-thien_dong-no_boc-07",
+        "CSI-v2-thien_dong-no_boc-08",
+        "CSI-v2-thien_dong-no_boc-09",
+        "CSI-v2-thien_dong-no_boc-10"
+      ],
+      "results": {
+        "DOES_NOT_APPLY": 5,
+        "APPLIES_UNDER_CONVENTION": 1,
+        "NOT_EVALUABLE": 4,
+        "APPLIES": 2
+      },
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "currentGaps": [
+        {
+          "id": "D4-no_boc",
+          "status": "UNRESOLVED",
+          "ownerDecision": "D-4",
+          "reason": "No synthesis method is activated; source clauses remain separate."
+        },
+        {
+          "id": "UNIT_GAP:CSI-v2-thien_dong-no_boc-02",
+          "unitId": "CSI-v2-thien_dong-no_boc-02",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SPEC_ONLY_NOT_EVALUABLE"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:CSI-v2-thien_dong-no_boc-03",
+          "unitId": "CSI-v2-thien_dong-no_boc-03",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SPEC_ONLY_NOT_EVALUABLE"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:CSI-v2-thien_dong-no_boc-07",
+          "unitId": "CSI-v2-thien_dong-no_boc-07",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SPEC_ONLY_NOT_EVALUABLE"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:CSI-v2-thien_dong-no_boc-08",
+          "unitId": "CSI-v2-thien_dong-no_boc-08",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SPEC_ONLY_NOT_EVALUABLE"
+          ]
+        }
+      ]
+    },
+    {
+      "palaceId": "thien_di",
+      "branch": "Mão",
+      "isBodyPalace": false,
+      "actualStarIds": [
+        "vu_khuc",
+        "that_sat",
+        "thien_khoi",
+        "van_tinh",
+        "dai_hao",
+        "tue_pha",
+        "thien_hu"
+      ],
+      "registeredUnits": 9,
+      "unitIds": [
+        "P2:vu_khuc:thien_di:1",
+        "P2:vu_khuc:thien_di:4",
+        "P2:vu_khuc:thien_di:2",
+        "P2:vu_khuc:thien_di:3",
+        "P2:that_sat:thien_di:1",
+        "P2:that_sat:thien_di:2",
+        "P2:that_sat:thien_di:4",
+        "P2:that_sat:thien_di:5",
+        "P2:that_sat:thien_di:3"
+      ],
+      "results": {
+        "UNRESOLVED": 2,
+        "DOES_NOT_APPLY": 5,
+        "APPLIES": 1,
+        "APPLIES_UNDER_CONVENTION": 1
+      },
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "currentGaps": [
+        {
+          "id": "D4-thien_di",
+          "status": "UNRESOLVED",
+          "ownerDecision": "D-4",
+          "reason": "No synthesis method is activated; source clauses remain separate."
+        },
+        {
+          "id": "UNIT_GAP:P2:vu_khuc:thien_di:1",
+          "unitId": "P2:vu_khuc:thien_di:1",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "P2_RESEARCH_GAP"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:that_sat:thien_di:1",
+          "unitId": "P2:that_sat:thien_di:1",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "P2_RESEARCH_GAP"
+          ]
+        }
+      ]
+    },
+    {
+      "palaceId": "tat_ach",
+      "branch": "Thìn",
+      "isBodyPalace": false,
+      "actualStarIds": [
+        "thai_duong",
+        "long_duc",
+        "van_xuong",
+        "bat_toa",
+        "benh_phu",
+        "linh_tinh",
+        "thien_su",
+        "thien_la"
+      ],
+      "registeredUnits": 7,
+      "unitIds": [
+        "P2:thai_duong:tat_ach:1",
+        "P2:thai_duong:tat_ach:3",
+        "P2:thai_duong:tat_ach:2",
+        "P2S:van_xuong:tat_ach:1",
+        "P2S:van_xuong:tat_ach:2",
+        "P2S:van_xuong:tat_ach:3",
+        "P2S:linh_tinh:tat_ach:1"
+      ],
+      "results": {
+        "APPLIES": 2,
+        "UNRESOLVED": 3,
+        "DOES_NOT_APPLY": 1,
+        "EXCLUDED": 1
+      },
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "currentGaps": [
+        {
+          "id": "D4-tat_ach",
+          "status": "UNRESOLVED",
+          "ownerDecision": "D-4",
+          "reason": "No synthesis method is activated; source clauses remain separate."
+        },
+        {
+          "id": "UNIT_GAP:P2:thai_duong:tat_ach:3",
+          "unitId": "P2:thai_duong:tat_ach:3",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "P2_RESEARCH_GAP",
+            "TU_HOA_BINDING_UNRESOLVED"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:thai_duong:tat_ach:2",
+          "unitId": "P2:thai_duong:tat_ach:2",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "SCH.BRIGHTNESS"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2S:linh_tinh:tat_ach:1",
+          "unitId": "P2S:linh_tinh:tat_ach:1",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "P2_RESEARCH_GAP"
+          ]
+        }
+      ]
+    },
+    {
+      "palaceId": "tai_bach",
+      "branch": "Tị",
+      "isBodyPalace": false,
+      "actualStarIds": [
+        "hi_than",
+        "ta_phu",
+        "thien_viet",
+        "duong_phu",
+        "thien_phuc",
+        "bach_ho",
+        "dia_khong",
+        "dia_kiep",
+        "pha_toai"
+      ],
+      "registeredUnits": 4,
+      "unitIds": [
+        "P2S:ta_phu:tai_bach:1",
+        "P2S:ta_phu:tai_bach:3",
+        "P2S:ta_phu:tai_bach:2",
+        "P2S:thien_viet:tai_bach:1"
+      ],
+      "results": {
+        "EXCLUDED": 2,
+        "APPLIES_UNDER_CONVENTION": 1,
+        "APPLIES": 1
+      },
+      "vcd": {
+        "isVcd": true,
+        "borrowing": "UNRESOLVED_D5",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "currentGaps": [
+        {
+          "id": "D4-tai_bach",
+          "status": "UNRESOLVED",
+          "ownerDecision": "D-4",
+          "reason": "No synthesis method is activated; source clauses remain separate."
+        },
+        {
+          "id": "D5-tai_bach",
+          "status": "UNRESOLVED",
+          "ownerDecision": "D-5",
+          "reason": "No authorized VCD borrowing; no star or unit is relocated."
+        }
+      ]
+    },
+    {
+      "palaceId": "tu_tuc",
+      "branch": "Ngọ",
+      "isBodyPalace": false,
+      "actualStarIds": [
+        "thien_co",
+        "phuc_duc",
+        "dao_hoa",
+        "hong_loan",
+        "thien_quy",
+        "thien_tai",
+        "thien_tho",
+        "thien_quan",
+        "thien_duc",
+        "phi_liem"
+      ],
+      "registeredUnits": 15,
+      "unitIds": [
+        "P2:thien_co:tu_tuc:1",
+        "P2:thien_co:tu_tuc:3",
+        "P2:thien_co:tu_tuc:4a",
+        "P2:thien_co:tu_tuc:4b",
+        "P2:thien_co:tu_tuc:5",
+        "P2:thien_co:tu_tuc:6",
+        "P2:tu_tuc:section:malefics",
+        "P2:tu_tuc:section:dipper",
+        "P2:tu_tuc:section:no_descendants",
+        "P2:tu_tuc:section:borrow",
+        "P2:tu_tuc:section:good_stars",
+        "P2:tu_tuc:section:bad_stars",
+        "P2:tu_tuc:section:sun_first_son",
+        "P2:tu_tuc:section:moon_first_daughter",
+        "P2:tu_tuc:section:day_night_birth"
+      ],
+      "results": {
+        "UNRESOLVED": 1,
+        "DOES_NOT_APPLY": 3,
+        "NOT_EVALUABLE": 11
+      },
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "currentGaps": [
+        {
+          "id": "D4-tu_tuc",
+          "status": "UNRESOLVED",
+          "ownerDecision": "D-4",
+          "reason": "No synthesis method is activated; source clauses remain separate."
+        },
+        {
+          "id": "UNIT_GAP:P2:thien_co:tu_tuc:1",
+          "unitId": "P2:thien_co:tu_tuc:1",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "SCH.BRIGHTNESS"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:thien_co:tu_tuc:4a",
+          "unitId": "P2:thien_co:tu_tuc:4a",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "RB607_RESEARCH_BLOCKED"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:thien_co:tu_tuc:4b",
+          "unitId": "P2:thien_co:tu_tuc:4b",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "RB607_RESEARCH_BLOCKED"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:tu_tuc:section:malefics",
+          "unitId": "P2:tu_tuc:section:malefics",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SECTION_ANCHOR_NOT_DEFINED"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:tu_tuc:section:dipper",
+          "unitId": "P2:tu_tuc:section:dipper",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SECTION_ANCHOR_NOT_DEFINED"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:tu_tuc:section:no_descendants",
+          "unitId": "P2:tu_tuc:section:no_descendants",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SECTION_ANCHOR_NOT_DEFINED"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:tu_tuc:section:borrow",
+          "unitId": "P2:tu_tuc:section:borrow",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SECTION_ANCHOR_NOT_DEFINED"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:tu_tuc:section:good_stars",
+          "unitId": "P2:tu_tuc:section:good_stars",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SECTION_ANCHOR_NOT_DEFINED"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:tu_tuc:section:bad_stars",
+          "unitId": "P2:tu_tuc:section:bad_stars",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SECTION_ANCHOR_NOT_DEFINED"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:tu_tuc:section:sun_first_son",
+          "unitId": "P2:tu_tuc:section:sun_first_son",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SECTION_ANCHOR_NOT_DEFINED"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:tu_tuc:section:moon_first_daughter",
+          "unitId": "P2:tu_tuc:section:moon_first_daughter",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SECTION_ANCHOR_NOT_DEFINED"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:P2:tu_tuc:section:day_night_birth",
+          "unitId": "P2:tu_tuc:section:day_night_birth",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SECTION_ANCHOR_NOT_DEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "palaceId": "phu_the",
+      "branch": "Mùi",
+      "isBodyPalace": false,
+      "actualStarIds": [
+        "tu_vi",
+        "pha_quan",
+        "tau_thu",
+        "hoa_loc",
+        "dieu_khach",
+        "qua_tu"
+      ],
+      "registeredUnits": 12,
+      "unitIds": [
+        "P2:pha_quan:phu_the:1",
+        "P2:pha_quan:phu_the:2",
+        "P2:pha_quan:phu_the:3",
+        "CSI-v1-tu_vi-phu_the-01",
+        "CSI-v1-tu_vi-phu_the-02",
+        "CSI-v1-tu_vi-phu_the-03",
+        "CSI-v1-tu_vi-phu_the-04",
+        "CSI-v1-tu_vi-phu_the-05",
+        "CSI-v1-tu_vi-phu_the-06",
+        "CSI-v1-tu_vi-phu_the-07",
+        "CSI-v1-tu_vi-phu_the-08",
+        "CSI-v1-tu_vi-phu_the-09"
+      ],
+      "results": {
+        "UNRESOLVED": 1,
+        "DOES_NOT_APPLY": 6,
+        "NOT_EVALUABLE": 3,
+        "CONTESTED": 2
+      },
+      "vcd": {
+        "isVcd": false,
+        "borrowing": "NOT_APPLICABLE",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "currentGaps": [
+        {
+          "id": "D4-phu_the",
+          "status": "UNRESOLVED",
+          "ownerDecision": "D-4",
+          "reason": "No synthesis method is activated; source clauses remain separate."
+        },
+        {
+          "id": "UNIT_GAP:P2:pha_quan:phu_the:1",
+          "unitId": "P2:pha_quan:phu_the:1",
+          "status": "UNRESOLVED",
+          "reasons": [
+            "P2_RESEARCH_GAP"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:CSI-v1-tu_vi-phu_the-03",
+          "unitId": "CSI-v1-tu_vi-phu_the-03",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SPEC_ONLY_NOT_EVALUABLE"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:CSI-v1-tu_vi-phu_the-07",
+          "unitId": "CSI-v1-tu_vi-phu_the-07",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SPEC_ONLY_NOT_EVALUABLE"
+          ]
+        },
+        {
+          "id": "UNIT_GAP:CSI-v1-tu_vi-phu_the-09",
+          "unitId": "CSI-v1-tu_vi-phu_the-09",
+          "status": "NOT_EVALUABLE",
+          "reasons": [
+            "SPEC_ONLY_NOT_EVALUABLE"
+          ]
+        }
+      ]
+    },
+    {
+      "palaceId": "huynh_de",
+      "branch": "Thân",
+      "isBodyPalace": false,
+      "actualStarIds": [
+        "tuong_quan",
+        "quoc_an",
+        "dia_giai",
+        "phong_cao",
+        "an_quang",
+        "truc_phu"
+      ],
+      "registeredUnits": 0,
+      "unitIds": [],
+      "results": {},
+      "vcd": {
+        "isVcd": true,
+        "borrowing": "UNRESOLVED_D5",
+        "borrowedUnitIds": [],
+        "borrowedMainStarIds": []
+      },
+      "currentGaps": [
+        {
+          "id": "D4-huynh_de",
+          "status": "UNRESOLVED",
+          "ownerDecision": "D-4",
+          "reason": "No synthesis method is activated; source clauses remain separate."
+        },
+        {
+          "id": "D5-huynh_de",
+          "status": "UNRESOLVED",
+          "ownerDecision": "D-5",
+          "reason": "No authorized VCD borrowing; no star or unit is relocated."
+        },
+        {
+          "id": "NO_LOCAL_P2_UNIT:huynh_de",
+          "status": "NOT_EVALUABLE",
+          "reason": "No local P2 interpretation unit is registered; no generic replacement."
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "projectionId": "P3-I-001",
+      "sourceUnitId": "CSI-v1-tu_vi-phu_the-05",
+      "result": "CONTESTED"
+    },
+    {
+      "projectionId": "P3-I-002",
+      "sourceUnitId": "CSI-v1-tu_vi-phu_the-06",
+      "result": "CONTESTED"
+    },
+    {
+      "projectionId": "P3-I-003",
+      "sourceUnitId": "P2:vu_khuc:thien_di:2",
+      "result": "APPLIES"
+    },
+    {
+      "projectionId": "P3-I-004",
+      "sourceUnitId": "P2:that_sat:thien_di:2",
+      "result": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "projectionId": "P3-I-005",
+      "sourceUnitId": "P2:vu_khuc:thien_di:3",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "projectionId": "P3-I-006",
+      "sourceUnitId": "P2:that_sat:thien_di:3",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "projectionId": "P3-I-007",
+      "sourceUnitId": "CSI-v2-thien_dong-no_boc-04",
+      "result": "APPLIES"
+    },
+    {
+      "projectionId": "P3-I-008",
+      "sourceUnitId": "CSI-v2-thien_dong-no_boc-10",
+      "result": "APPLIES"
+    },
+    {
+      "projectionId": "P3-I-009",
+      "sourceUnitId": "CSI-v2-thien_dong-no_boc-05",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "projectionId": "P3-I-010",
+      "sourceUnitId": "CSI-v2-thien_dong-no_boc-06",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "projectionId": "P3-I-011",
+      "sourceUnitId": "P2:tham_lang:phuc_duc:2",
+      "result": "APPLIES"
+    },
+    {
+      "projectionId": "P3-I-012",
+      "sourceUnitId": "P2:liem_trinh:phuc_duc:2",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "projectionId": "P3-I-013",
+      "sourceUnitId": "P2:liem_trinh:phuc_duc:3",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "projectionId": "P3-I-014",
+      "sourceUnitId": "P2:liem_trinh:phuc_duc:4",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "projectionId": "P3-I-015",
+      "sourceUnitId": "P2:liem_trinh:phuc_duc:5",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "projectionId": "P3-I-016",
+      "sourceUnitId": "CSI-v1-thien_phu-menh-12",
+      "result": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "projectionId": "P3-I-017",
+      "sourceUnitId": "CSI-v2-thien_phu-menh-01",
+      "result": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "projectionId": "P3-I-018",
+      "sourceUnitId": "CSI-v1-thien_phu-menh-09",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "projectionId": "P3-I-019",
+      "sourceUnitId": "CSI-v1-thien_phu-menh-13",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "projectionId": "P3-I-020",
+      "sourceUnitId": "P2:tu_tuc:section:malefics",
+      "result": "NOT_EVALUABLE"
+    },
+    {
+      "projectionId": "P3-I-021",
+      "sourceUnitId": "P2:tham_lang:phuc_duc:1",
+      "result": "UNRESOLVED"
+    },
+    {
+      "projectionId": "P3-I-022",
+      "sourceUnitId": "P2:thien_tuong:quan_loc:1a",
+      "result": "EXCLUDED"
+    },
+    {
+      "projectionId": "P3-I-023",
+      "sourceUnitId": "P2:thien_tuong:quan_loc:2",
+      "result": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "projectionId": "P3-I-024",
+      "sourceUnitId": "P2:thien_tuong:quan_loc:4",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "projectionId": "P3-I-025",
+      "sourceUnitId": "P2S:da_la:phuc_duc:4",
+      "result": "UNRESOLVED"
+    }
+  ],
+  "formations": [
+    {
+      "id": "P3-F-PT-REGISTRY",
+      "result": "UNRESOLVED"
+    },
+    {
+      "id": "P3-F-PT-T1",
+      "result": "UNRESOLVED"
+    },
+    {
+      "id": "P3-F-PT-QING",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P3-F-PT-MING-MODIFIERS",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P3-F-TA-REGISTRY",
+      "result": "UNRESOLVED"
+    },
+    {
+      "id": "P3-F-KV-GIAP",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P3-F-KV-ZUO",
+      "result": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "P3-F-KV-ZUO-W1-OPPOSITE",
+      "result": "DOES_NOT_APPLY"
+    }
+  ],
+  "units": [
+    {
+      "unitId": "P2:pha_quan:phu_the:1",
+      "palaceId": "phu_the",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/0"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 591,
+        "lfLineSha256": "ea22e0c967cc93de13b97ae477c946b3a4e0b5604f3a47b81b3866b35d849e1c"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-8a"
+      ]
+    },
+    {
+      "unitId": "P2:pha_quan:phu_the:2",
+      "palaceId": "phu_the",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/1"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 591,
+        "lfLineSha256": "ea22e0c967cc93de13b97ae477c946b3a4e0b5604f3a47b81b3866b35d849e1c"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:pha_quan:phu_the:3",
+      "palaceId": "phu_the",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/2"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 591,
+        "lfLineSha256": "ea22e0c967cc93de13b97ae477c946b3a4e0b5604f3a47b81b3866b35d849e1c"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:1",
+      "palaceId": "dien_trach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/3"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 776,
+        "lfLineSha256": "9922c3cc9d1962c3edb36d0d6f6bc3f962ecbb0907bc80601aadaf42b308c7dc"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-1"
+      ]
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:2",
+      "palaceId": "dien_trach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/4"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 776,
+        "lfLineSha256": "9922c3cc9d1962c3edb36d0d6f6bc3f962ecbb0907bc80601aadaf42b308c7dc"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-1"
+      ]
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:3",
+      "palaceId": "dien_trach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/5"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 776,
+        "lfLineSha256": "9922c3cc9d1962c3edb36d0d6f6bc3f962ecbb0907bc80601aadaf42b308c7dc"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:4",
+      "palaceId": "dien_trach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/6"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 776,
+        "lfLineSha256": "9922c3cc9d1962c3edb36d0d6f6bc3f962ecbb0907bc80601aadaf42b308c7dc"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:1a",
+      "palaceId": "quan_loc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/7"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 750,
+        "lfLineSha256": "24a17458b6667a0527230099fa65d565b2ca85e3c3baa308480fa5bfe8112e26"
+      },
+      "historicalResearchExpected": "EXCLUDED",
+      "currentRuntimeResult": "EXCLUDED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-1"
+      ]
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:1b",
+      "palaceId": "quan_loc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/8"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 750,
+        "lfLineSha256": "24a17458b6667a0527230099fa65d565b2ca85e3c3baa308480fa5bfe8112e26"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-1"
+      ]
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:3",
+      "palaceId": "quan_loc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/9"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 750,
+        "lfLineSha256": "24a17458b6667a0527230099fa65d565b2ca85e3c3baa308480fa5bfe8112e26"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:4",
+      "palaceId": "quan_loc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/10"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 750,
+        "lfLineSha256": "24a17458b6667a0527230099fa65d565b2ca85e3c3baa308480fa5bfe8112e26"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:5",
+      "palaceId": "quan_loc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/11"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 751,
+        "lfLineSha256": "c78d91e28fdeebeb5b1068befdb3b2288b3873892bb21d3be9f9cca6dd5c8f88"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:6",
+      "palaceId": "quan_loc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/12"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 751,
+        "lfLineSha256": "c78d91e28fdeebeb5b1068befdb3b2288b3873892bb21d3be9f9cca6dd5c8f88"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:2",
+      "palaceId": "quan_loc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/13"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 751,
+        "lfLineSha256": "c78d91e28fdeebeb5b1068befdb3b2288b3873892bb21d3be9f9cca6dd5c8f88"
+      },
+      "historicalResearchExpected": "APPLIES_UNDER_CONVENTION",
+      "currentRuntimeResult": "APPLIES_UNDER_CONVENTION",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:thien_luong:no_boc:2",
+      "palaceId": "no_boc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/14"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 724,
+        "lfLineSha256": "525f6d99ce9ea7241944b550fe9587f318eaad1e32c4d24bca43bc6380549989"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:1",
+      "palaceId": "thien_di",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/15"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 691,
+        "lfLineSha256": "9d94b06bf308a28c355df80364948e48a517da1ea8446726a231b409c07fad87"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-8a"
+      ]
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:4",
+      "palaceId": "thien_di",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/16"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 691,
+        "lfLineSha256": "9d94b06bf308a28c355df80364948e48a517da1ea8446726a231b409c07fad87"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:2",
+      "palaceId": "thien_di",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/17"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 691,
+        "lfLineSha256": "9d94b06bf308a28c355df80364948e48a517da1ea8446726a231b409c07fad87"
+      },
+      "historicalResearchExpected": "APPLIES",
+      "currentRuntimeResult": "APPLIES",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:vu_khuc:thien_di:3",
+      "palaceId": "thien_di",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/18"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 691,
+        "lfLineSha256": "9d94b06bf308a28c355df80364948e48a517da1ea8446726a231b409c07fad87"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:1",
+      "palaceId": "thien_di",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/19"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 700,
+        "lfLineSha256": "a0f845c065defaa32f3c3983b9b05f1750428c091021894d14cce6d2c64ca126"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-8a"
+      ]
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:2",
+      "palaceId": "thien_di",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/20"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 700,
+        "lfLineSha256": "a0f845c065defaa32f3c3983b9b05f1750428c091021894d14cce6d2c64ca126"
+      },
+      "historicalResearchExpected": "APPLIES_UNDER_CONVENTION",
+      "currentRuntimeResult": "APPLIES_UNDER_CONVENTION",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:4",
+      "palaceId": "thien_di",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/21"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 700,
+        "lfLineSha256": "a0f845c065defaa32f3c3983b9b05f1750428c091021894d14cce6d2c64ca126"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:5",
+      "palaceId": "thien_di",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/22"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 700,
+        "lfLineSha256": "a0f845c065defaa32f3c3983b9b05f1750428c091021894d14cce6d2c64ca126"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:3",
+      "palaceId": "thien_di",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/23"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 700,
+        "lfLineSha256": "a0f845c065defaa32f3c3983b9b05f1750428c091021894d14cce6d2c64ca126"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:thai_duong:tat_ach:1",
+      "palaceId": "tat_ach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/24"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 667,
+        "lfLineSha256": "73a8d7dd43ac2755fe9f24b31abd8c54aee45b86fc770249a3e00c63ed13b7e0"
+      },
+      "historicalResearchExpected": "APPLIES",
+      "currentRuntimeResult": "APPLIES",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-8a"
+      ]
+    },
+    {
+      "unitId": "P2:thai_duong:tat_ach:3",
+      "palaceId": "tat_ach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/25"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 667,
+        "lfLineSha256": "73a8d7dd43ac2755fe9f24b31abd8c54aee45b86fc770249a3e00c63ed13b7e0"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.READING_OPEN"
+      ]
+    },
+    {
+      "unitId": "P2:thai_duong:tat_ach:2",
+      "palaceId": "tat_ach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/26"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 667,
+        "lfLineSha256": "73a8d7dd43ac2755fe9f24b31abd8c54aee45b86fc770249a3e00c63ed13b7e0"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-1"
+      ]
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:1",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/27"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 607,
+        "lfLineSha256": "154ae025fe5e5786f98436d55eaca65ce366894fb9bcdff41b224eab4f1fc04f"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-1"
+      ]
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:3",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/28"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 607,
+        "lfLineSha256": "154ae025fe5e5786f98436d55eaca65ce366894fb9bcdff41b224eab4f1fc04f"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:4a",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/29"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 607,
+        "lfLineSha256": "154ae025fe5e5786f98436d55eaca65ce366894fb9bcdff41b224eab4f1fc04f"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_SOURCE",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research blocker RB-607"
+      ]
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:4b",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/30"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 607,
+        "lfLineSha256": "154ae025fe5e5786f98436d55eaca65ce366894fb9bcdff41b224eab4f1fc04f"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_SOURCE",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research blocker RB-607"
+      ]
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:5",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/31"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 607,
+        "lfLineSha256": "154ae025fe5e5786f98436d55eaca65ce366894fb9bcdff41b224eab4f1fc04f"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:6",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/32"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 607,
+        "lfLineSha256": "154ae025fe5e5786f98436d55eaca65ce366894fb9bcdff41b224eab4f1fc04f"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:1",
+      "palaceId": "phu_mau",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/33"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 828,
+        "lfLineSha256": "8c72e51a98a423895beefcb31e7473655a8d6910e10f9984441f71ccbc99d606"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-1"
+      ]
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:2",
+      "palaceId": "phu_mau",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/34"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 828,
+        "lfLineSha256": "8c72e51a98a423895beefcb31e7473655a8d6910e10f9984441f71ccbc99d606"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:3",
+      "palaceId": "phu_mau",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/35"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 828,
+        "lfLineSha256": "8c72e51a98a423895beefcb31e7473655a8d6910e10f9984441f71ccbc99d606"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:4",
+      "palaceId": "phu_mau",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/36"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 828,
+        "lfLineSha256": "8c72e51a98a423895beefcb31e7473655a8d6910e10f9984441f71ccbc99d606"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:thai_am:phu_mau:5",
+      "palaceId": "phu_mau",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/37"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 828,
+        "lfLineSha256": "8c72e51a98a423895beefcb31e7473655a8d6910e10f9984441f71ccbc99d606"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:tham_lang:phuc_duc:1",
+      "palaceId": "phuc_duc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/38"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 800,
+        "lfLineSha256": "49acc2ee555ade8f754c56c73a47b5abd977bd5fe092fe6c6792786ff73da2a1"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-8a"
+      ]
+    },
+    {
+      "unitId": "P2:tham_lang:phuc_duc:2",
+      "palaceId": "phuc_duc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/39"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 800,
+        "lfLineSha256": "49acc2ee555ade8f754c56c73a47b5abd977bd5fe092fe6c6792786ff73da2a1"
+      },
+      "historicalResearchExpected": "APPLIES",
+      "currentRuntimeResult": "APPLIES",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:tham_lang:phuc_duc:3",
+      "palaceId": "phuc_duc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/40"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 800,
+        "lfLineSha256": "49acc2ee555ade8f754c56c73a47b5abd977bd5fe092fe6c6792786ff73da2a1"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:1",
+      "palaceId": "phuc_duc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/41"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 797,
+        "lfLineSha256": "cfa8b0ad1dc218b9fee02665db05efdc6d7f4a9fc81d003bdebb02a46c0e6889"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": [
+        "H-P2-1 solo_host definition"
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:3",
+      "palaceId": "phuc_duc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/42"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 797,
+        "lfLineSha256": "cfa8b0ad1dc218b9fee02665db05efdc6d7f4a9fc81d003bdebb02a46c0e6889"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:4",
+      "palaceId": "phuc_duc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/43"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 797,
+        "lfLineSha256": "cfa8b0ad1dc218b9fee02665db05efdc6d7f4a9fc81d003bdebb02a46c0e6889"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:5",
+      "palaceId": "phuc_duc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/44"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 797,
+        "lfLineSha256": "cfa8b0ad1dc218b9fee02665db05efdc6d7f4a9fc81d003bdebb02a46c0e6889"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:2",
+      "palaceId": "phuc_duc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/45"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 797,
+        "lfLineSha256": "cfa8b0ad1dc218b9fee02665db05efdc6d7f4a9fc81d003bdebb02a46c0e6889"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2S:van_xuong:tat_ach:1",
+      "palaceId": "tat_ach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/46"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 678,
+        "lfLineSha256": "10d2e657213f94e78abb75525c70f43149c389007d839c9c6bf4f7c92c076ddf"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": [
+        "H-P2-1 solo_host definition"
+      ]
+    },
+    {
+      "unitId": "P2S:van_xuong:tat_ach:2",
+      "palaceId": "tat_ach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/47"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 678,
+        "lfLineSha256": "10d2e657213f94e78abb75525c70f43149c389007d839c9c6bf4f7c92c076ddf"
+      },
+      "historicalResearchExpected": "APPLIES",
+      "currentRuntimeResult": "APPLIES",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2S:van_xuong:tat_ach:3",
+      "palaceId": "tat_ach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/48"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 678,
+        "lfLineSha256": "10d2e657213f94e78abb75525c70f43149c389007d839c9c6bf4f7c92c076ddf"
+      },
+      "historicalResearchExpected": "EXCLUDED",
+      "currentRuntimeResult": "EXCLUDED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.UNDEFINED_SET"
+      ]
+    },
+    {
+      "unitId": "P2S:linh_tinh:tat_ach:1",
+      "palaceId": "tat_ach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/49"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 685,
+        "lfLineSha256": "7ccf37847a4457509d634a3b41a48f84f308a56f2fa88a9dc572986a70572273"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.READING_OPEN"
+      ]
+    },
+    {
+      "unitId": "P2S:kinh_duong:quan_loc:1",
+      "palaceId": "quan_loc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/50"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 760,
+        "lfLineSha256": "56099add9d27877bf10ce4896adab31cfcfbee777a7f456332024f32f14f9075"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-1"
+      ]
+    },
+    {
+      "unitId": "P2S:kinh_duong:quan_loc:2",
+      "palaceId": "quan_loc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/51"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 760,
+        "lfLineSha256": "56099add9d27877bf10ce4896adab31cfcfbee777a7f456332024f32f14f9075"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.UNDEFINED_SET"
+      ]
+    },
+    {
+      "unitId": "P2S:kinh_duong:quan_loc:3",
+      "palaceId": "quan_loc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/52"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 760,
+        "lfLineSha256": "56099add9d27877bf10ce4896adab31cfcfbee777a7f456332024f32f14f9075"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-1"
+      ]
+    },
+    {
+      "unitId": "P2S:loc_ton:dien_trach:1",
+      "palaceId": "dien_trach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/53"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 783,
+        "lfLineSha256": "b56f54f79ca3124c081ade6db8f529e99994f5ea751257cd724f4acc40ec8e92"
+      },
+      "historicalResearchExpected": "APPLIES",
+      "currentRuntimeResult": "APPLIES",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2S:loc_ton:dien_trach:3",
+      "palaceId": "dien_trach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/54"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 783,
+        "lfLineSha256": "b56f54f79ca3124c081ade6db8f529e99994f5ea751257cd724f4acc40ec8e92"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.UNDEFINED_SET"
+      ]
+    },
+    {
+      "unitId": "P2S:loc_ton:dien_trach:2",
+      "palaceId": "dien_trach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/55"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 783,
+        "lfLineSha256": "b56f54f79ca3124c081ade6db8f529e99994f5ea751257cd724f4acc40ec8e92"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:1",
+      "palaceId": "phuc_duc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/56"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 812,
+        "lfLineSha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": [
+        "H-P2-1 solo_host definition"
+      ]
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:2",
+      "palaceId": "phuc_duc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/57"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 812,
+        "lfLineSha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-1"
+      ]
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:3",
+      "palaceId": "phuc_duc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/58"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 812,
+        "lfLineSha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-1"
+      ]
+    },
+    {
+      "unitId": "P2S:da_la:phuc_duc:4",
+      "palaceId": "phuc_duc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/59"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 812,
+        "lfLineSha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "UNRESOLVED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.UNDEFINED_SET"
+      ]
+    },
+    {
+      "unitId": "P2S:van_khuc:phu_mau:1",
+      "palaceId": "phu_mau",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/60"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 837,
+        "lfLineSha256": "b9ecfcadd2eb48dc8a41c1518896bd5ce84aba60a1f2d361a3064c617c31357f"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-1",
+        "H-P2-1 solo_host definition"
+      ]
+    },
+    {
+      "unitId": "P2S:van_khuc:phu_mau:2",
+      "palaceId": "phu_mau",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/61"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 837,
+        "lfLineSha256": "b9ecfcadd2eb48dc8a41c1518896bd5ce84aba60a1f2d361a3064c617c31357f"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2S:ta_phu:tai_bach:1",
+      "palaceId": "tai_bach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/62"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 655,
+        "lfLineSha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc"
+      },
+      "historicalResearchExpected": "EXCLUDED",
+      "currentRuntimeResult": "EXCLUDED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.READING_OPEN"
+      ]
+    },
+    {
+      "unitId": "P2S:ta_phu:tai_bach:3",
+      "palaceId": "tai_bach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/63"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 655,
+        "lfLineSha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc"
+      },
+      "historicalResearchExpected": "EXCLUDED",
+      "currentRuntimeResult": "EXCLUDED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.READING_OPEN",
+        "research RU.UNDEFINED_SET"
+      ]
+    },
+    {
+      "unitId": "P2S:ta_phu:tai_bach:2",
+      "palaceId": "tai_bach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/64"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 655,
+        "lfLineSha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc"
+      },
+      "historicalResearchExpected": "APPLIES_UNDER_CONVENTION",
+      "currentRuntimeResult": "APPLIES_UNDER_CONVENTION",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.READING_OPEN"
+      ]
+    },
+    {
+      "unitId": "P2S:thien_viet:tai_bach:1",
+      "palaceId": "tai_bach",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/65"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 661,
+        "lfLineSha256": "3fc97544a96c12dfdc8272b70585417e8b4ba80bde9f1b0af97014c8ce53f818"
+      },
+      "historicalResearchExpected": "APPLIES",
+      "currentRuntimeResult": "APPLIES",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "P2:tu_tuc:section:malefics",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/66"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 601,
+        "lfLineSha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_DOMAIN",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.READING_OPEN"
+      ]
+    },
+    {
+      "unitId": "P2:tu_tuc:section:dipper",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/67"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 603,
+        "lfLineSha256": "6378f80cc125817a6f34fc0e7cd2d6d077ae025998389d562df19ce435cbdcb0"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_DOMAIN",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.UNDEFINED_SET"
+      ]
+    },
+    {
+      "unitId": "P2:tu_tuc:section:no_descendants",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/68"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 604,
+        "lfLineSha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_DOMAIN",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.READING_OPEN"
+      ]
+    },
+    {
+      "unitId": "P2:phu_mau:section:sun_moon",
+      "palaceId": "phu_mau",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/69"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 818,
+        "lfLineSha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_DOMAIN",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-1",
+        "H-P2-1 brightness_any_palace"
+      ]
+    },
+    {
+      "unitId": "P2:tu_tuc:section:borrow",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/70"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 602,
+        "lfLineSha256": "cc812282d1e81b6e5e2efb79d6a175f37952bcbf78f8af9ddd89fa0be814b020"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_DOMAIN",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "H-P2-1 solo_host definition",
+        "research RU.READING_OPEN"
+      ]
+    },
+    {
+      "unitId": "P2:tu_tuc:section:good_stars",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/71"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 602,
+        "lfLineSha256": "cc812282d1e81b6e5e2efb79d6a175f37952bcbf78f8af9ddd89fa0be814b020"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_DOMAIN",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.UNDEFINED_SET"
+      ]
+    },
+    {
+      "unitId": "P2:tu_tuc:section:bad_stars",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/72"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 602,
+        "lfLineSha256": "cc812282d1e81b6e5e2efb79d6a175f37952bcbf78f8af9ddd89fa0be814b020"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_DOMAIN",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.READING_OPEN",
+        "research RU.UNDEFINED_SET"
+      ]
+    },
+    {
+      "unitId": "P2:tu_tuc:section:sun_first_son",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/73"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 603,
+        "lfLineSha256": "6378f80cc125817a6f34fc0e7cd2d6d077ae025998389d562df19ce435cbdcb0"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_DOMAIN",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.READING_OPEN"
+      ]
+    },
+    {
+      "unitId": "P2:tu_tuc:section:moon_first_daughter",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/74"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 603,
+        "lfLineSha256": "6378f80cc125817a6f34fc0e7cd2d6d077ae025998389d562df19ce435cbdcb0"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_DOMAIN",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "research RU.READING_OPEN"
+      ]
+    },
+    {
+      "unitId": "P2:tu_tuc:section:day_night_birth",
+      "palaceId": "tu_tuc",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/75"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 604,
+        "lfLineSha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_DOMAIN",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "H-P2-1 day_night_birth",
+        "definition of 照",
+        "research RU.READING_OPEN"
+      ]
+    },
+    {
+      "unitId": "P2:phu_mau:section:both_fallen",
+      "palaceId": "phu_mau",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/76"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 818,
+        "lfLineSha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_DOMAIN",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "D-1",
+        "H-P2-1 brightness_any_palace",
+        "H-P2-1 day_night_birth",
+        "research RU.READING_OPEN"
+      ]
+    },
+    {
+      "unitId": "P2:phu_mau:section:night_moon",
+      "palaceId": "phu_mau",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/77"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 818,
+        "lfLineSha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_DOMAIN",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "H-P2-1 day_night_birth",
+        "research RU.UNDEFINED_SET"
+      ]
+    },
+    {
+      "unitId": "P2:phu_mau:section:day_sun",
+      "palaceId": "phu_mau",
+      "source": "P2_AUTHORED",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/78"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 818,
+        "lfLineSha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_DOMAIN",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": [
+        "H-P2-1 day_night_birth",
+        "research RU.UNDEFINED_SET"
+      ]
+    },
+    {
+      "unitId": "interp-quanshu-no-boc-thien-luong-host",
+      "palaceId": "no_boc",
+      "source": "CLAIM",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/79"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 724,
+        "lfLineSha256": "525f6d99ce9ea7241944b550fe9587f318eaad1e32c4d24bca43bc6380549989"
+      },
+      "historicalResearchExpected": "APPLIES_UNDER_CONVENTION",
+      "currentRuntimeResult": "APPLIES_UNDER_CONVENTION",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": [
+        "D-8a"
+      ]
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-01",
+      "palaceId": "phu_the",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/80"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 577,
+        "endLine": 577,
+        "lfSha256": "0283dcbe613ebda2617200c8509249c718b46a94071ef0a402ff11fbdfd432e0",
+        "anchor": "晚聘諧老"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-02",
+      "palaceId": "phu_the",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/81"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 577,
+        "endLine": 577,
+        "lfSha256": "0283dcbe613ebda2617200c8509249c718b46a94071ef0a402ff11fbdfd432e0",
+        "anchor": "諧老"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-03",
+      "palaceId": "phu_the",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/82"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 577,
+        "endLine": 577,
+        "lfSha256": "0283dcbe613ebda2617200c8509249c718b46a94071ef0a402ff11fbdfd432e0",
+        "anchor": "年少"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_MIGRATION",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-04",
+      "palaceId": "phu_the",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/83"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 588,
+        "endLine": 588,
+        "lfSha256": "37ecb598f32da2f117340fa258b14e6c262a6004079f7b42e38b80e52e0fca73",
+        "anchor": "諧老"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-05",
+      "palaceId": "phu_the",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/84"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 577,
+        "endLine": 577,
+        "lfSha256": "0283dcbe613ebda2617200c8509249c718b46a94071ef0a402ff11fbdfd432e0",
+        "anchor": "刑克"
+      },
+      "historicalResearchExpected": "CONTESTED",
+      "currentRuntimeResult": "CONTESTED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-06",
+      "palaceId": "phu_the",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/85"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 591,
+        "endLine": 591,
+        "lfSha256": "ea22e0c967cc93de13b97ae477c946b3a4e0b5604f3a47b81b3866b35d849e1c",
+        "anchor": "年長之妻"
+      },
+      "historicalResearchExpected": "CONTESTED",
+      "currentRuntimeResult": "CONTESTED",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-07",
+      "palaceId": "phu_the",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/86"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 577,
+        "endLine": 577,
+        "lfSha256": "0283dcbe613ebda2617200c8509249c718b46a94071ef0a402ff11fbdfd432e0",
+        "anchor": "免刑"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_MIGRATION",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-08",
+      "palaceId": "phu_the",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/87"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 586,
+        "endLine": 586,
+        "lfSha256": "bb69e72c6fd0009eb50d1a1bbba250421c43bba11afb6890acfec305488088c8",
+        "anchor": "年長方可"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-tu_vi-phu_the-09",
+      "palaceId": "phu_the",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/88"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 577,
+        "endLine": 577,
+        "lfSha256": "0283dcbe613ebda2617200c8509249c718b46a94071ef0a402ff11fbdfd432e0",
+        "anchor": "亦刑"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_MIGRATION",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-01",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/89"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 237,
+        "endLine": 237,
+        "lfSha256": "97272c0d484337e91dd1e134b3654584be350e3cf6cc11a278f8714de382f27a",
+        "anchor": "六己"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-02",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/90"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 237,
+        "endLine": 237,
+        "lfSha256": "97272c0d484337e91dd1e134b3654584be350e3cf6cc11a278f8714de382f27a",
+        "anchor": "財官格"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-03",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/91"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 237,
+        "endLine": 237,
+        "lfSha256": "97272c0d484337e91dd1e134b3654584be350e3cf6cc11a278f8714de382f27a",
+        "anchor": "有始無終"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-04",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/92"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 238,
+        "endLine": 238,
+        "lfSha256": "a685417297ca9bf7a444230e1d6d3e78a0fea159d46a448ac55a0621000fdcb2",
+        "anchor": "為福"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-05",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/93"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 239,
+        "endLine": 239,
+        "lfSha256": "803a5b15ce1edda44e874bf1459457a7b843c1b7202f8b923a899e8bca32bb8f",
+        "anchor": "財官格"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-06",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/94"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 240,
+        "endLine": 240,
+        "lfSha256": "ef7981f0168db441a3752c50a2795128fa39f17a192a5a27098f5e26d0e57b7e",
+        "anchor": "財官格"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-07",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/95"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 241,
+        "endLine": 241,
+        "lfSha256": "a0eac2e4b812eee311794a50608dd9bf76e4e006a7dd7145e4c3bbf49b607138",
+        "anchor": "財官格"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-08",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/96"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 242,
+        "endLine": 242,
+        "lfSha256": "5f546defb4a5090ffee8868678bd17f89a2bce967f01d710529963432d23d99c",
+        "anchor": "財官格"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-09",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/97"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 243,
+        "endLine": 243,
+        "lfSha256": "dc1ae12dca7e5588a97db7860440008bc3d889cf9395df5fb728f852c53bdf7c",
+        "anchor": "加吉星"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_MIGRATION",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-10",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/98"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 184,
+        "endLine": 184,
+        "lfSha256": "c96d9039d4c9ef6c5837922e172e9ea7bfd15f6316c25d1f896b03b7ae0e12d5",
+        "anchor": "財官格"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-11",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/99"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 224,
+        "endLine": 224,
+        "lfSha256": "f737dde50b5b7e03a5ee51620c5a969c5f256c3cbc0d39ce866b55b7c065ff76",
+        "anchor": "財官格"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-12",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/100"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 246,
+        "endLine": 246,
+        "lfSha256": "8686cb83ebc1b8949ff6e618f5a5401b3c865e5445635d285a8aeca0a928d105",
+        "anchor": "奸詐"
+      },
+      "historicalResearchExpected": "APPLIES_UNDER_CONVENTION",
+      "currentRuntimeResult": "APPLIES_UNDER_CONVENTION",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-13",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/101"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 246,
+        "endLine": 246,
+        "lfSha256": "8686cb83ebc1b8949ff6e618f5a5401b3c865e5445635d285a8aeca0a928d105",
+        "anchor": "空劫同垣"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": true,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-14",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/102"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 237,
+        "endLine": 237,
+        "lfSha256": "97272c0d484337e91dd1e134b3654584be350e3cf6cc11a278f8714de382f27a",
+        "anchor": "必中高第"
+      },
+      "historicalResearchExpected": "UNRESOLVED",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_MIGRATION",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-15",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/103"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 245,
+        "endLine": 245,
+        "lfSha256": "078df28dce8850fb31a6fc513797dbd56f3290267d2168429e2acdebebebc84a",
+        "anchor": "附鳳攀龍"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_MIGRATION",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v1-thien_phu-menh-16",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/104"
+      },
+      "sourceStatementStatus": "SOURCE_CLAUSE_UNRESOLVED",
+      "locator": {
+        "source": "J2",
+        "line": 237,
+        "endLine": 237,
+        "lfSha256": "97272c0d484337e91dd1e134b3654584be350e3cf6cc11a278f8714de382f27a",
+        "anchor": "六親相背"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_MIGRATION",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": false,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-01",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/105"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 237,
+        "endLine": 237,
+        "lfSha256": "97272c0d484337e91dd1e134b3654584be350e3cf6cc11a278f8714de382f27a",
+        "anchor": "會合好詐"
+      },
+      "historicalResearchExpected": "APPLIES_UNDER_CONVENTION",
+      "currentRuntimeResult": "APPLIES_UNDER_CONVENTION",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-02",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/106"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 237,
+        "endLine": 237,
+        "lfSha256": "97272c0d484337e91dd1e134b3654584be350e3cf6cc11a278f8714de382f27a",
+        "anchor": "旺夫益子"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-03",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/107"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 237,
+        "endLine": 237,
+        "lfSha256": "97272c0d484337e91dd1e134b3654584be350e3cf6cc11a278f8714de382f27a",
+        "anchor": "作命婦論"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v2-thien_phu-menh-04",
+      "palaceId": "menh",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/108"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 249,
+        "endLine": 249,
+        "lfSha256": "337571e4155461efbf7a8b4e4507d06de0d01e429cfe6781cbe48b6888fc6f73",
+        "anchor": "為尼計"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-01",
+      "palaceId": "no_boc",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/109"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 717,
+        "endLine": 717,
+        "lfSha256": "b800f8abe7e9756f534bdacfee7e7c5c41e47e751f87d2ecea41396d0763be90",
+        "anchor": "得力旺相"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-02",
+      "palaceId": "no_boc",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/110"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 717,
+        "endLine": 717,
+        "lfSha256": "b800f8abe7e9756f534bdacfee7e7c5c41e47e751f87d2ecea41396d0763be90",
+        "anchor": "先難後易"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_MIGRATION",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-03",
+      "palaceId": "no_boc",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/111"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 717,
+        "endLine": 717,
+        "lfSha256": "b800f8abe7e9756f534bdacfee7e7c5c41e47e751f87d2ecea41396d0763be90",
+        "anchor": "太陰同得"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_MIGRATION",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-04",
+      "palaceId": "no_boc",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/112"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 717,
+        "endLine": 717,
+        "lfSha256": "b800f8abe7e9756f534bdacfee7e7c5c41e47e751f87d2ecea41396d0763be90",
+        "anchor": "助主"
+      },
+      "historicalResearchExpected": "APPLIES",
+      "currentRuntimeResult": "APPLIES",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-05",
+      "palaceId": "no_boc",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/113"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 717,
+        "endLine": 717,
+        "lfSha256": "b800f8abe7e9756f534bdacfee7e7c5c41e47e751f87d2ecea41396d0763be90",
+        "anchor": "背主之奴"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-06",
+      "palaceId": "no_boc",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/114"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 717,
+        "endLine": 717,
+        "lfSha256": "b800f8abe7e9756f534bdacfee7e7c5c41e47e751f87d2ecea41396d0763be90",
+        "anchor": "怨主會走"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-07",
+      "palaceId": "no_boc",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/115"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 718,
+        "endLine": 718,
+        "lfSha256": "ae6b7acae607787e8d7fedcd0bd1c57da874e366b7e9a30798813549640599af",
+        "anchor": "多奴多婢"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_MIGRATION",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-08",
+      "palaceId": "no_boc",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/116"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 720,
+        "endLine": 720,
+        "lfSha256": "551281568e7fef69677e34a4694e7883e3b3cea9dd94803d73e7e10f48694757",
+        "anchor": "旺主"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "NOT_EVALUABLE",
+      "disposition": "BLOCKED_MIGRATION",
+      "executable": false,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-09",
+      "palaceId": "no_boc",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/117"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 722,
+        "endLine": 722,
+        "lfSha256": "21d23dcec69ffa27e5571d2f523ea750742763126b25fb9a3373ee1530c1629d",
+        "anchor": "末年招得"
+      },
+      "historicalResearchExpected": "DOES_NOT_APPLY",
+      "currentRuntimeResult": "DOES_NOT_APPLY",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": true,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    },
+    {
+      "unitId": "CSI-v2-thien_dong-no_boc-10",
+      "palaceId": "no_boc",
+      "source": "SPECS",
+      "sourceRef": {
+        "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+        "pointer": "/units/118"
+      },
+      "sourceStatementStatus": "INHERITED_EXACT_CLAUSE",
+      "locator": {
+        "source": "J2",
+        "line": 724,
+        "endLine": 724,
+        "lfSha256": "525f6d99ce9ea7241944b550fe9587f318eaad1e32c4d24bca43bc6380549989",
+        "anchor": "衛家之奴"
+      },
+      "historicalResearchExpected": "APPLIES",
+      "currentRuntimeResult": "APPLIES",
+      "disposition": "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+      "executable": true,
+      "executableButInapplicable": false,
+      "exactClauseAndNoUnresolvedOperands": false,
+      "sourceLocatedButBlocked": true,
+      "researchBlockers": []
+    }
+  ],
+  "classificationNote": "Orthogonal dimensions, not a disjoint sum. Exact local clause is not source authenticity, predicate completeness or release authorization. New candidate records live in huynh-de.authored.json and tai-bach.authored.json; no canonical P2 identities are added here.",
+  "currentExecutionCorpusMembership": {
+    "entries": 307,
+    "legacyEntries": 242,
+    "authoredRows": 80,
+    "authoredPreparedHandles": 65,
+    "authoredBlockedBeforePreparation": 15,
+    "p2SpecReferencesToLegacy": 39
+  }
+}

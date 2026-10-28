@@ -1,0 +1,31 @@
+{
+  "schema": "b3.sprint-z.research-summary/1",
+  "method": "NONE",
+  "sourceTextComplete": 5,
+  "predicateReady": 2,
+  "blocked": 3,
+  "independentCorePlacementWitnesses": [
+    {
+      "id": "Z-HD01",
+      "solar": "1993-02-15",
+      "hourIndex": 2
+    },
+    {
+      "id": "Z-HD02",
+      "solar": "1993-02-06",
+      "hourIndex": 10
+    },
+    {
+      "id": "Z-TB01",
+      "solar": "1993-02-09",
+      "hourIndex": 7
+    },
+    {
+      "id": "Z-TB02",
+      "solar": "1993-02-03",
+      "hourIndex": 6
+    }
+  ],
+  "engineGoldens": 0,
+  "scope": "RESEARCH_ONLY"
+}
