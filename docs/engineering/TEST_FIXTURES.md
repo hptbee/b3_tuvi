@@ -340,3 +340,5 @@ It establishes neither new classical meanings nor permission to publish.
 `backend/test/temporalPreview.integration.test.mjs` exercises the actual existing authenticated loopback worker, Ref001 source-derived contrast positions and independent Tết year boundaries; authorization, input tampering, withholding and legacy-protocol checks are engineering security regressions. No expert/source-authentication/publication approval is claimed.
 
 `backend/test/temporalClauseContract.test.mjs` checks the pinned T01/T05 preparation trees and neutral claim scope, with synthetic mutations and isolated copies of source spans to test drift and removal. It does not assert temporal applicability or source authentication.
+
+`backend/test/temporalClauseReadiness.test.mjs` checks independent Ref001 and F02-F03-PT Mệnh and viewing-year branch witnesses separately, without asserting applicability. Synthetic controls cover mixed contexts, modified provenance and denied annual placement. The authenticated loopback integration test exercises the private diagnostic and rejects injected selection fields.

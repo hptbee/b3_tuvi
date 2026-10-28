@@ -151,7 +151,7 @@ test('temporal adapter has only its authenticated private caller and no public e
     const walk = path => readdirSync(path, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(path, e.name)) : [join(path, e.name)]);
     const importers = walk(join(root, 'backend/src')).filter(p => /\.m?js$/.test(p) && !p.endsWith('/temporalContext.js')
         && /(?:from|import\(?)\s*['"][^'"]*temporalContext\.js['"]/.test(readFileSync(p, 'utf8')));
-    assert.deepEqual(importers.map(p => p.replaceAll('\\', '/').split('/src/')[1]), ['knowledge/semantics/interpretationV3/preview/temporal.js']);
+    assert.deepEqual(importers.map(p => p.replaceAll('\\', '/').split('/src/')[1]), ['knowledge/semantics/interpretationV3/preview/temporal.js', 'knowledge/semantics/interpretationV3/preview/temporalReadiness.js', 'knowledge/semantics/interpretationV3/temporalClauseReadiness.js']);
     for (const p of walk(join(root, 'frontend/src')).filter(p => /\.[jt]sx?$/.test(p))) {
         const source = readFileSync(p, 'utf8');
         assert.ok(!/temporalContext\.js/.test(source), p);

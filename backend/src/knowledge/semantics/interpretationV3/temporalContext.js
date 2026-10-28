@@ -166,3 +166,16 @@ export function validateTemporalContext(candidate, natalHandle, currentRequest) 
     try { return freeze({ valid: snap.ok && isDeepStrictEqual(snap.value, buildTemporalContext(natalHandle, currentRequest)) }); }
     catch { return freeze({ valid: false }); }
 }
+
+/** Narrow facts from a recast chart and an exactly rederived context. */
+export function temporalNatalFacts(handle, context, request, selectedBranch = null) {
+    const natal = natals.get(handle);
+    if (!natal || !validateTemporalContext(context, handle, request).valid) throw Error('UNTRUSTED_TEMPORAL_CONTEXT');
+    const menh = natal.chart.palaces.filter(p => p.isMenh && p.functionId === 'menh');
+    if (menh.length !== 1 || !Number.isInteger(menh[0].branchId) || menh[0].branchId < 1 || menh[0].branchId > 12) throw Error('INVALID_NATAL_MENH');
+    if (selectedBranch !== null && (!Number.isInteger(selectedBranch) || selectedBranch < 0 || selectedBranch > 11)) throw Error('INVALID_NATAL_SELECTION');
+    const selected = selectedBranch === null ? null : natal.chart.palaces.find(p => p.branchId === selectedBranch + 1);
+    if (selectedBranch !== null && (!selected || selected.functionStatus !== 'known')) throw Error('INVALID_NATAL_MAPPING');
+    return freeze({ menhBranch: menh[0].branchId - 1, selectedBranch: selected ? selected.branchId - 1 : null,
+        selectedFunctionId: selected?.functionId ?? null });
+}

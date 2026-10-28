@@ -30,3 +30,19 @@ test('existing authenticated worker serves real calculation-only temporal contex
   assert.equal(old.status,200);assert.equal((await old.json()).schemaVersion,'v3-preview/1');
  }finally{await service.close();}
 });
+
+test('readiness diagnostics require local authorization and never return clause meaning or birth data',{timeout:90000},async()=>{
+ const service=await startLocalPreview(root);
+ const send=(body,headers={})=>fetch(service.url,{method:'POST',headers:{authorization:`Bearer ${service.token}`,'content-type':'application/json',...headers},body:JSON.stringify(body)});
+ try {
+  const body=request(temporalPreviewProfiles()[3],{date:{year:2024,month:7,day:1}});
+  body.selection.kind='temporal-readiness'; body.selection.candidateId='P7-T01';
+  const response=await send(body); assert.equal(response.status,200); const result=await response.json();
+  assert.equal(result.calculationReadiness,'READY'); assert.equal(result.executionReadiness,'DENIED'); assert.equal(result.interpretation,null);
+  assert.ok(!JSON.stringify(result).includes('1993')); assert.ok(!JSON.stringify(result).includes('operands'));
+  body.selection.candidateId='P7-T05'; const annual=await (await send(body)).json(); assert.equal(annual.calculationReadiness,'BLOCKED');
+  assert.equal((await send(body,{authorization:'Bearer wrong'})).status,403);
+  assert.equal((await send(body,{origin:'http://127.0.0.1'})).status,403);
+  body.selection.annualStar={originLayer:'ANNUAL'}; assert.equal((await send(body)).status,400);
+ } finally { await service.close(); }
+});
