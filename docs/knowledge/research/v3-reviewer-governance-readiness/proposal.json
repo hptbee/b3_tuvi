@@ -1,0 +1,23 @@
+{
+  "schema": "b3-gpt-reviewer-policy-proposal/1",
+  "proposalId": "GPT-SOL-EDITORIAL-REVIEWER-V1",
+  "status": "RESEARCH_ONLY_BLOCKED",
+  "reviewer": {
+    "provider": "openai",
+    "proposedHostModelId": "gpt-6.1-sol",
+    "displayName": "GPT 6.1 Sol",
+    "reasoning": "medium",
+    "role": "ai_editorial_verification",
+    "tier": "default"
+  },
+  "activationRequirements": [
+    "independently evidenced exact provider model identifier and session provenance",
+    "explicit recorded owner authorization of exact identity and policy change",
+    "separate registration and independent review before use",
+    "separation of editorial author and reviewer supported by independently checked evidence"
+  ],
+  "delegationConstraint": "OD-P2-02 remains limited to its existing Anthropic provider, models and tier bindings; widening the shared REVIEWER_MODEL_POLICY object must not widen that delegation.",
+  "compatibility": "b3-release-policy/3",
+  "rubric": "b3-ai-editorial-rubric/1",
+  "effect": "No authorization, registration, review, approval or release decision is created by this proposal."
+}

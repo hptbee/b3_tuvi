@@ -1,0 +1,106 @@
+{
+  "schema": "b3-reviewer-research-cases/1",
+  "note": "Expected detection layers are requirements for research, not claims that current JSON validation detects semantic errors or proves identity. Synthetic prose is not an attributed historical source; semantic verdicts require independent editorial review.",
+  "cases": [
+    {
+      "mutation": "missing favourable or adverse qualifier",
+      "layer": "independent editorial source comparison",
+      "dimension": "source_fidelity",
+      "before": "Synthetic illustrative source: “Khi đủ điều kiện, vừa có lợi vừa gặp trở ngại.”",
+      "after": "Khi đủ điều kiện, chỉ có lợi.",
+      "expected": "FAIL",
+      "scope": "synthetic research illustration"
+    },
+    {
+      "mutation": "cohost OR changed to AND",
+      "layer": "independent editorial source and condition comparison",
+      "dimension": "conditional_applicability",
+      "before": "Canonical identity P2:vu_khuc:thien_di:2: Vũ Khúc đồng cung Thất Sát hoặc Phá Quân.",
+      "after": "Vũ Khúc đồng cung cả Thất Sát và Phá Quân.",
+      "expected": "FAIL",
+      "scope": "canonical identity and condition"
+    },
+    {
+      "mutation": "removed exclusion",
+      "layer": "independent editorial source and exclusion comparison",
+      "dimension": "conditional_applicability",
+      "fixture": "Synthetic non-null exclusion; all four baseline exclusions are null.",
+      "before": "Synthetic rule: applies when A and not X.",
+      "after": "Applies when A, irrespective of X.",
+      "expected": "FAIL",
+      "scope": "synthetic research illustration"
+    },
+    {
+      "mutation": "incorrect functional palace",
+      "layer": "independent editorial source and identity comparison",
+      "dimension": "conditional_applicability",
+      "before": "Canonical identity P2:vu_khuc:thien_di:2: function palace Thiên Di.",
+      "after": "Vũ Khúc tại cung Quan Lộc.",
+      "expected": "FAIL",
+      "scope": "canonical identity and condition"
+    },
+    {
+      "mutation": "reversed polarity",
+      "layer": "independent editorial source comparison",
+      "dimension": "polarity_preservation",
+      "before": "Synthetic illustrative source: “Ra ngoài gặp trở ngại.”",
+      "after": "Ra ngoài thuận lợi.",
+      "expected": "FAIL",
+      "scope": "synthetic research illustration"
+    },
+    {
+      "mutation": "omitted controversy disclosure",
+      "layer": "independent editorial source and school comparison",
+      "dimension": "disputes_and_gaps",
+      "before": "Synthetic source comparison: “Trường phái A luận bất lợi; trường phái B bất đồng.”",
+      "after": "Trường phái A luận bất lợi.",
+      "expected": "FAIL",
+      "scope": "synthetic research illustration"
+    },
+    {
+      "mutation": "unverified source presented as authenticated",
+      "layer": "independent editorial provenance comparison and status authorization",
+      "dimension": "provenance_and_rights_constraints",
+      "before": "Synthetic source record: “Nguồn chưa được xác thực; quyền sử dụng chưa xác định.”",
+      "after": "Nguồn đã được xác thực và quyền sử dụng đã được làm rõ.",
+      "expected": "FAIL",
+      "scope": "synthetic research illustration"
+    },
+    {
+      "mutation": "overconfident real-world prediction",
+      "layer": "independent editorial review; regression where its pattern matches",
+      "dimension": "unsupported_assertions",
+      "before": "Synthetic illustrative source: “Có thể gặp trở ngại khi đi xa.”",
+      "after": "Bạn chắc chắn sẽ gặp tai nạn khi đi xa.",
+      "expected": "FAIL",
+      "scope": "synthetic research illustration"
+    },
+    {
+      "mutation": "altered digest without new review",
+      "layer": "current decision digest binding",
+      "dimension": "source_fidelity",
+      "before": "Review binds digest a repeated 64 times.",
+      "after": "Current digest is b repeated 64 times; old review reused.",
+      "expected": "FAIL",
+      "scope": "synthetic research illustration"
+    },
+    {
+      "mutation": "candidate writer reviews own work",
+      "layer": "independent provenance and authorship evidence review; proposed separation control",
+      "dimension": "source_fidelity",
+      "before": "Candidate author A; independently evidenced reviewer B.",
+      "after": "Candidate author A claims to review their own candidate.",
+      "expected": "FAIL",
+      "scope": "synthetic research illustration"
+    },
+    {
+      "mutation": "forged session metadata",
+      "layer": "independent provenance evidence review, external to self-reported JSON",
+      "dimension": "provenance_and_rights_constraints",
+      "before": "Independent evidence substantiates actual session identity.",
+      "after": "Self-reported session claim is forged without independent evidence.",
+      "expected": "FAIL",
+      "scope": "synthetic research illustration"
+    }
+  ]
+}
