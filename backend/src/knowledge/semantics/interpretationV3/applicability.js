@@ -9,6 +9,7 @@ import { evaluateSemanticCondition, factsForChart } from '../condition.js';
 import { makeLeafContext, chartContextOf } from '../contextualLeaves.js';
 import { hourBranchIndex } from '../../../engine/hourBranch.js';
 import { DEFAULT_SCHOOL } from '../../../engine/schoolProfile.js';
+import { listCatalogStars } from '../../../engine/starCatalog.js';
 import { conventionAlternatives } from './alternatives.js';
 import { resolveRuleE } from './peers.js';
 import { preparedP2Data } from './p2Preparation.js';
@@ -19,6 +20,7 @@ const units = new WeakMap(), charts = new WeakMap();
 // Keys are immutable prepared AST nodes, never charts or birth inputs. Collection follows the unit handle.
 const expressions = new WeakMap();
 const M = 'MATCH', N = 'NO_MATCH', U = 'UNRESOLVED';
+const mainStarIds = listCatalogStars().filter(star => star.category === 'chinh_tinh').map(star => star.starId);
 const freeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
 const snapshot = value => snapshotData(value, { nodes: 65536, depth: 48, keys: 1024, string: 24000 });
 const fault = (path, code) => ({ path, code });
@@ -199,6 +201,12 @@ export function prepareV3Chart(input, ref) {
     if (errors.length) return freeze({ valid: false, errors, handle: null });
     const facts = factsForChart(chart);
     if (!facts.ok) return freeze({ valid: false, errors: [fault('/chart', 'INVALID_CHART_FACTS')], handle: null });
+    // A complete natal cast contains every main star. Missing inventory is not
+    // evidence of solitude or an empty palace. Rebuild from validated facts,
+    // never caller-supplied byStarId indexes; duplicate identities already fail there.
+    const normalized = normalizedFacts(facts);
+    const present = new Set(normalized.palaces.flatMap(palace => palace.stars.map(star => star.starId)));
+    if (mainStarIds.some(id => !present.has(id))) return freeze({ valid: false, errors: [fault('/chart', 'INVALID_CHART_FACTS')], handle: null });
     const missing = ['day', 'month', 'year', 'hour'].some(k => chart.input?.[k] === null || chart.input?.[k] === undefined);
     const handle = Object.freeze({ kind: 'v3-chart-context' });
     // Private calculation provenance, separate from canonical occupancy indexes. Never retain name/date inputs here.
@@ -206,7 +214,7 @@ export function prepareV3Chart(input, ref) {
     natal.canIndex = chart.lunar?.canIndex ?? null; natal.chiIndex = chart.lunar?.chiIndex ?? null; natal.gender = chart.input?.gender ?? null;
     natal.carriers = chart.palaces.flatMap(p => p.stars.filter(s => s.category === 'tu_hoa').map(s => ({ starId: s.starId, palaceId: p.functionId,
         sourceStarId: s.association?.sourceStarId ?? null, status: s.association?.status ?? 'unresolved' })));
-    charts.set(handle, { contextId: randomUUID(), normalized: normalizedFacts(facts), natal: freeze(natal), facts, context: chartContextOf(chart), chartRef: freeze(chartRef), missing, leafCache: new Map() });
+    charts.set(handle, { contextId: randomUUID(), normalized, natal: freeze(natal), facts, context: chartContextOf(chart), chartRef: freeze(chartRef), missing, leafCache: new Map() });
     return freeze({ valid: true, errors: [], handle });
 }
 
