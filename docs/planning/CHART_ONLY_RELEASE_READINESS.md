@@ -1,5 +1,7 @@
 # Chart-only release readiness
 
+> **2026-10-29 note.** Several facts below are stale against `main` `26a84933`: the Dockerfile, the a11y scanner, the input range and the 404 echo. See [CURRENT_STATUS §3](CURRENT_STATUS.md#3-known-stale-documents) for the corrections. The rest of this assessment is kept as written. OD-CHART is still pending.
+
 First measured on 2026-10-20 against `main @ 669a4fb`. Reconciled against `main @ c918916` (#114–#120 merged). "Draft PR" means work is on a review branch and not on `main`. This is a readiness assessment, not a release decision. Starting the track needs the owner decision [OD-CHART](OD_CHART_DECISION_RECORD.md) (roadmap R-B0). An AI agent cannot make that decision.
 
 **Scope of "chart-only".** Chart calculation and structural formation matching, with no interpretation prose, no fortune readings and no AI narration ([roadmap §11](TUVI_ACTIVE_ROADMAP.md)).

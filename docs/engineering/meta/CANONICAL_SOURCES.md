@@ -6,9 +6,12 @@ Planning precedence updated 2026-10-17: Knowledge-First Research Strategy is the
 
 Planning precedence updated 2026-10-25 (OD-IR-01): the Tử Vi priority is interpretation-first ([TUVI_INTERPRETATION_ROADMAP_V3](../../planning/TUVI_INTERPRETATION_ROADMAP_V3.md)); the research roadmap keeps research method; the active roadmap keeps current status.
 
+Rebaselined 2026-10-29: current status moved to [CURRENT_STATUS](../../planning/CURRENT_STATUS.md), and the cross-phase execution order to [MASTER_ROADMAP](../../planning/MASTER_ROADMAP.md). OD-IR-01 and the V3 phase acceptance criteria are unchanged.
+
 | Concern | Authoritative location | Notes |
 | --- | --- | --- |
-| Current Tử Vi implementation, open work and release gates | [planning/TUVI_ACTIVE_ROADMAP.md](../../planning/TUVI_ACTIVE_ROADMAP.md) | Sole current product-status owner; research metrics and task snapshots are not competing status trackers |
+| Current Tử Vi implementation and verification status | [planning/CURRENT_STATUS.md](../../planning/CURRENT_STATUS.md) | Sole current product-status owner since 2026-10-29. [TUVI_ACTIVE_ROADMAP](../../planning/TUVI_ACTIVE_ROADMAP.md) is a dated snapshot. Research metrics and task snapshots are not competing status trackers. |
+| Tử Vi execution roadmap: milestones, priorities, dependencies, next PRs, release gates | [planning/MASTER_ROADMAP.md](../../planning/MASTER_ROADMAP.md) | Orders work across the V3 phases without changing OD-IR-01. Evidence: [ROADMAP_REBASELINE_AUDIT](../audits/ROADMAP_REBASELINE_AUDIT.md) |
 | Calendar and clock conventions | [tuvi/ENGINE_CALENDAR_CONVENTIONS.md](../../tuvi/ENGINE_CALENDAR_CONVENTIONS.md) | Current public convention distinguished from legacy converter evidence |
 | Public API / security | [engineering/PUBLIC_API_CONTRACT_V1.md](../PUBLIC_API_CONTRACT_V1.md), [PUBLIC_API_SECURITY.md](../PUBLIC_API_SECURITY.md) | Stable contracts; API wording reconciliation belongs to concurrent Claude API owner. Current merged availability is in the active roadmap |
 | Test selection / CI routing | [quality/TEST_STRATEGY.md](../quality/TEST_STRATEGY.md), [CI_OPTIMIZATION.md](../CI_OPTIMIZATION.md) | Unit-first selection; ready PR scope and draft skips |

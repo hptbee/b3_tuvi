@@ -1,5 +1,7 @@
 # B3 Tử Vi — Roadmap sau Sprint 8 (Sprint 9–14)
 
+> **2026-10-29:** current Tử Vi status moved to [CURRENT_STATUS.md](CURRENT_STATUS.md), and the execution order is in [MASTER_ROADMAP.md](MASTER_ROADMAP.md). The 2026-10-20 note below is kept as history.
+>
 > **Active roadmap — 2026-10-20:** [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md) is the single source of current Tử Vi status, open work and release gates, verified against `main` `a3e34e2`. The research-first priority (2026-10-17) is unchanged. Sprint statuses below are historical snapshots; where they differ on current status, the active roadmap wins.
 
 > **Corrections:** S10-01..07 were merged in #29, except S10-04 (research re-inventory) and S10-05 (deferred). S13 and S14 are not started; see the active roadmap §6–§7.
