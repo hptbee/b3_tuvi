@@ -1,0 +1,400 @@
+{
+  "schema": "b3.m2-first-release-candidate/1",
+  "label": "PROPOSED - NOT CANONICAL - NOT REVIEWED - NOT PUBLISHED",
+  "status": "PROPOSED_NOT_CANONICAL",
+  "publication": "WITHHELD",
+  "registeredReviewCompleted": false,
+  "publicationAuthorized": false,
+  "reviewStatus": "REVIEW_PENDING",
+  "baseline": {
+    "commit": "e476b531f1c3e7e6075ad18852d805893b578efe",
+    "note": "origin/main at packet preparation"
+  },
+  "unit": {
+    "unitId": "P2:vu_khuc:thien_di:2",
+    "token": "v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy",
+    "recordId": "v3-interpretation-units.v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy",
+    "hostStarId": "vu_khuc",
+    "functionPalaceId": "thien_di",
+    "cohostStarIds": [
+      "that_sat",
+      "pha_quan"
+    ],
+    "cohostMode": "ANY_OF",
+    "polarity": "unfavourable",
+    "domains": [
+      "TRAVEL",
+      "WELLBEING"
+    ],
+    "timing": "NATAL"
+  },
+  "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "heading": {
+      "line": 687,
+      "text": "遷移宮",
+      "lfLineSha256": "ec643a8830d95673c743056633f78928bdf48201b90f39753a698ee33c7a0974"
+    },
+    "line": 691,
+    "lfLineSha256": "9d94b06bf308a28c355df80364948e48a517da1ea8446726a231b409c07fad87",
+    "clause": "七殺破軍同身心不得靜守",
+    "clauseSha256": "9f3fdbd135b4c9043c02c219aa393c2f513929b82cf2609ecd15961d07013f88",
+    "peerLine": {
+      "line": 700,
+      "lfLineSha256": "a0f845c065defaa32f3c3983b9b05f1750428c091021894d14cce6d2c64ca126"
+    },
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "current": {
+    "contentDigest": "8eb8605e1f5c60d61f2319ef2d59843fd557dd63281a641c34c82fde27e9f538",
+    "sourceRevision": "a7b064d6f1bb33b1e121fdc4429a7803a004ba8229f372233cef63d5b3dcf64d",
+    "editorialVersion": "c872314b1bedd72c6bbe14af403ea191967e024bf4d0c25fa7b69f4269ca9efe",
+    "candidateVersion": "cohort-vi/1",
+    "sprintAbReviewReportSha256": "30a2be6345eca107791fa3785419f3b2c1e78552fa1e47b1ca8ab85a98e2d007",
+    "sprintAbReviewDecision": "approved (not recorded)"
+  },
+  "proposedEditorial": {
+    "paragraphs": [
+      "Toàn Thư chép: Vũ Khúc ở cung Thiên Di mà đồng cung với Thất Sát hoặc với Phá Quân thì “thân tâm bất đắc tĩnh thủ”, tức thân và tâm không được yên, khó giữ mình ở yên một chỗ. Sách cổ xếp đây là lời luận bất lợi."
+    ],
+    "conditionVi": "Lời này chỉ áp dụng khi Vũ Khúc nằm trong cung Thiên Di và cùng cung đó có Thất Sát, hoặc cùng cung đó có Phá Quân. Chỉ cần một trong hai sao. Thất Sát hay Phá Quân chỉ chiếu từ cung khác (xung chiếu, tam hợp) thì không tính.",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào. Sách cũng không kèm điều kiện về độ sáng (miếu, hãm), Tứ Hóa, năm sinh, tuổi hay giới tính cho lời này.",
+    "cautionVi": "Đây là nhận định truyền thống mang sắc thái bất lợi. Sách không nói rõ nguyên nhân, mức độ hay thời điểm. Đây không phải khẳng định chắc chắn về sức khỏe, tính cách hay số phận của người có lá số.",
+    "detailVi": "Dòng Vũ Khúc trong mục Thiên Di gồm bốn vế: lời chung về Vũ Khúc, vế đồng cung Tham Lang, vế đồng cung Thất Sát hoặc Phá Quân, và vế cuối về Kình Dương, Đà La, Hỏa Tinh, Linh Tinh. Lời trên chỉ dựa vào vế thứ ba; ý về buôn bán của vế Tham Lang không thuộc trường hợp này. Vế cuối nói gặp thêm Kình, Đà, Hỏa, Linh thì ra ngoài chuốc thị phi; đó là một lời bất lợi riêng, không làm lời trên nhẹ đi hay đổi chiều, cũng không phải điều kiện để lời trên áp dụng.",
+    "relationNoticeVi": "Mục Thất Sát ở cung Thiên Di có một câu riêng cho trường hợp Thất Sát đồng cung Vũ Khúc. Hai câu không phủ định nhau và có thể cùng được trình bày khi mỗi câu đủ điều kiện; chúng không được gộp làm một và không bù trừ tốt xấu cho nhau. Sách cũng không nói rõ lời chung về Vũ Khúc ở đầu dòng có áp dụng thêm cho trường hợp đồng cung này hay không; lời luận ở đây không dựa vào lời chung ấy.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Di, dòng Vũ Khúc.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+  },
+  "sentenceMap": [
+    {
+      "field": "paragraphs[0]",
+      "index": 0,
+      "textVi": "Toàn Thư chép: Vũ Khúc ở cung Thiên Di mà đồng cung với Thất Sát hoặc với Phá Quân thì “thân tâm bất đắc tĩnh thủ”, tức thân và tâm không được yên, khó giữ mình ở yên một chỗ.",
+      "sha256": "cf0228c3306d0df06eb70da615c5d522e66fcbc1c167bea124d0f1800defc40b",
+      "sourceIds": [
+        "J2-691",
+        "J2-THIEN-DI"
+      ],
+      "basis": "SOURCE_CLAUSE",
+      "claim": "七殺破軍同身心不得靜守 under the 遷移宮 heading; 靜守 rendered as staying quietly in one place (same sense as 不宜靜守 J2:691 and 不耐靜守 J2:690)."
+    },
+    {
+      "field": "paragraphs[0]",
+      "index": 1,
+      "textVi": "Sách cổ xếp đây là lời luận bất lợi.",
+      "sha256": "97e1cc104118c12e836ad6ce450213b20649f95cd9d6b68793f0afed56ca9bb0",
+      "sourceIds": [
+        "J2-691",
+        "P2-UNITS"
+      ],
+      "basis": "UNIT_ENCODING",
+      "claim": "valence UNFAVOURABLE of the unit; the clause has no explicit 吉/凶 word (verified convention of the unit, not a quoted word)."
+    },
+    {
+      "field": "conditionVi",
+      "index": 0,
+      "textVi": "Lời này chỉ áp dụng khi Vũ Khúc nằm trong cung Thiên Di và cùng cung đó có Thất Sát, hoặc cùng cung đó có Phá Quân.",
+      "sha256": "65e04a2c0ab6e21a34526228b54997b987d6379b682c4f308119b5d320f7f6fd",
+      "sourceIds": [
+        "J2-691",
+        "J2-THIEN-DI",
+        "P2-UNITS"
+      ],
+      "basis": "UNIT_ENCODING",
+      "claim": "and(star_present vu_khuc@thien_di, or(same_palace[vu_khuc,that_sat], same_palace[vu_khuc,pha_quan]))."
+    },
+    {
+      "field": "conditionVi",
+      "index": 1,
+      "textVi": "Chỉ cần một trong hai sao.",
+      "sha256": "ad3a0a3ccd8619aff22677a4351cfd632e8be4af6f4f843b5bdfb469e4c3949a",
+      "sourceIds": [
+        "J2-691",
+        "P2-UNITS"
+      ],
+      "basis": "UNIT_ENCODING",
+      "claim": "cohostMode ANY_OF; 七殺破軍 read as a disjunction (conjunction structurally unsatisfiable)."
+    },
+    {
+      "field": "conditionVi",
+      "index": 2,
+      "textVi": "Thất Sát hay Phá Quân chỉ chiếu từ cung khác (xung chiếu, tam hợp) thì không tính.",
+      "sha256": "28c0915cadaed75185daa537ea4931a1b23171ac424e850024b60c839db77134",
+      "sourceIds": [
+        "J2-691",
+        "P2-UNITS"
+      ],
+      "basis": "UNIT_ENCODING",
+      "claim": "同 = same palace; only same_palace leaves are encoded."
+    },
+    {
+      "field": "exclusionVi",
+      "index": 0,
+      "textVi": "Câu này không nêu trường hợp loại trừ nào.",
+      "sha256": "33d7af2d3157dca99b2be17ae629c4263f2fa090bd348238e5c044e43264e0be",
+      "sourceIds": [
+        "J2-691",
+        "J2-THIEN-DI-CONTEXT",
+        "P2-UNITS"
+      ],
+      "basis": "SOURCE_SILENCE",
+      "claim": "exclusion null."
+    },
+    {
+      "field": "exclusionVi",
+      "index": 1,
+      "textVi": "Sách cũng không kèm điều kiện về độ sáng (miếu, hãm), Tứ Hóa, năm sinh, tuổi hay giới tính cho lời này.",
+      "sha256": "1d948992bcbba7221fd3959dadb232711a1bc8ab5be4b6e5c3d47fa97b4021ef",
+      "sourceIds": [
+        "J2-691",
+        "P2-UNITS",
+        "EDITORIAL-POLICY"
+      ],
+      "basis": "SOURCE_SILENCE",
+      "claim": "no brightness, Tứ Hóa, stem, age or sex leaf in the clause (Rule C)."
+    },
+    {
+      "field": "cautionVi",
+      "index": 0,
+      "textVi": "Đây là nhận định truyền thống mang sắc thái bất lợi.",
+      "sha256": "bda47444cb35694bd17b96d28a3aa9a3d62eecc187834d3b23b723e9027fc110",
+      "sourceIds": [
+        "J2-691",
+        "P2-UNITS",
+        "EDITORIAL-POLICY"
+      ],
+      "basis": "EDITORIAL_POLICY",
+      "claim": "Rule A/D: polarity preserved and attributed."
+    },
+    {
+      "field": "cautionVi",
+      "index": 1,
+      "textVi": "Sách không nói rõ nguyên nhân, mức độ hay thời điểm.",
+      "sha256": "211cf613c5260daca82e90895fa1ec29c1c0a6debf70890b193c4b7bea9cfca9",
+      "sourceIds": [
+        "J2-691",
+        "P2-UNITS"
+      ],
+      "basis": "SOURCE_SILENCE",
+      "claim": "the clause states no cause, degree or timing (unit timing NATAL only)."
+    },
+    {
+      "field": "cautionVi",
+      "index": 2,
+      "textVi": "Đây không phải khẳng định chắc chắn về sức khỏe, tính cách hay số phận của người có lá số.",
+      "sha256": "ebd5e5ea1f72ddaadb76a639d2130ec612bc2e5e190de60ddf0fc60452b55597",
+      "sourceIds": [
+        "EDITORIAL-POLICY"
+      ],
+      "basis": "EDITORIAL_POLICY",
+      "claim": "Rule G."
+    },
+    {
+      "field": "detailVi",
+      "index": 0,
+      "textVi": "Dòng Vũ Khúc trong mục Thiên Di gồm bốn vế: lời chung về Vũ Khúc, vế đồng cung Tham Lang, vế đồng cung Thất Sát hoặc Phá Quân, và vế cuối về Kình Dương, Đà La, Hỏa Tinh, Linh Tinh.",
+      "sha256": "a1dc364a6429133008ff75ff9082addc19226ac3192eeae1f1ea08715405f8e6",
+      "sourceIds": [
+        "J2-691",
+        "J2-THIEN-DI-CONTEXT",
+        "P2-UNITS"
+      ],
+      "basis": "SOURCE_CONTEXT",
+      "claim": "J2:691 has four comma-separated clauses (P2:vu_khuc:thien_di:1, :4, :2, :3)."
+    },
+    {
+      "field": "detailVi",
+      "index": 1,
+      "textVi": "Lời trên chỉ dựa vào vế thứ ba; ý về buôn bán của vế Tham Lang không thuộc trường hợp này.",
+      "sha256": "febb2d4e754c49845fb8cd7fbc083f7c9d9f68741d255c0721027444e2a9e0f2",
+      "sourceIds": [
+        "J2-691",
+        "P2-UNITS"
+      ],
+      "basis": "SOURCE_CONTEXT",
+      "claim": "貪狼同作巨商 is a disjoint co-host variant (Vũ Khúc cannot share a palace with Tham Lang and with Thất Sát/Phá Quân at once)."
+    },
+    {
+      "field": "detailVi",
+      "index": 2,
+      "textVi": "Vế cuối nói gặp thêm Kình, Đà, Hỏa, Linh thì ra ngoài chuốc thị phi; đó là một lời bất lợi riêng, không làm lời trên nhẹ đi hay đổi chiều, cũng không phải điều kiện để lời trên áp dụng.",
+      "sha256": "de2132b9d4f2a5bde9c45a3e12e3862b7def2d39c2272944211bd2935c6773bc",
+      "sourceIds": [
+        "J2-691",
+        "P2-UNITS"
+      ],
+      "basis": "SOURCE_CONTEXT",
+      "claim": "加羊陀火鈴在外招是非 is unit :3 (adverse, additive), not an exclusion or precondition of :2."
+    },
+    {
+      "field": "relationNoticeVi",
+      "index": 0,
+      "textVi": "Mục Thất Sát ở cung Thiên Di có một câu riêng cho trường hợp Thất Sát đồng cung Vũ Khúc.",
+      "sha256": "cc8dfa3c15bf78fd00e2d7870901a2e4904fe948bea4863a56f315f882802b50",
+      "sourceIds": [
+        "J2-700",
+        "P1-RELATIONS"
+      ],
+      "basis": "RELATION_RULING",
+      "claim": "REL-R-02 peer P2:that_sat:thien_di:2 (武曲同動中則吉); the peer text is not quoted."
+    },
+    {
+      "field": "relationNoticeVi",
+      "index": 1,
+      "textVi": "Hai câu không phủ định nhau và có thể cùng được trình bày khi mỗi câu đủ điều kiện; chúng không được gộp làm một và không bù trừ tốt xấu cho nhau.",
+      "sha256": "c27602a6070068c8aa59bc2718fe4ea70c4ab955d764c874fdec48df15d199ce",
+      "sourceIds": [
+        "P1-RELATIONS",
+        "P1-RELATION-RULINGS"
+      ],
+      "basis": "RELATION_RULING",
+      "claim": "REL-R-02 COMPATIBLE_NO_RELATION, SHOWN_TOGETHER (R-P2-4)."
+    },
+    {
+      "field": "relationNoticeVi",
+      "index": 2,
+      "textVi": "Sách cũng không nói rõ lời chung về Vũ Khúc ở đầu dòng có áp dụng thêm cho trường hợp đồng cung này hay không; lời luận ở đây không dựa vào lời chung ấy.",
+      "sha256": "b575444ae2ae14c4d491bae0d2c1195b7477186cbfb61daa98f6f5e139da6ff0",
+      "sourceIds": [
+        "P1-SCOPE-RULINGS",
+        "P2-UNITS"
+      ],
+      "basis": "OPEN_QUESTION",
+      "claim": "SCOPE-1 on P2:vu_khuc:thien_di:1 (D-8a open). Neutral; selects no reading; does not quote the opening."
+    },
+    {
+      "field": "attributionVi",
+      "index": 0,
+      "textVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Di, dòng Vũ Khúc.",
+      "sha256": "b5a8cfa5ef3d74516d0b9dfe7b843a6fb1f5c38e267b5d8c5b4d8006756a1f96",
+      "sourceIds": [
+        "J2-691",
+        "J2-THIEN-DI",
+        "J2-IDENTITY"
+      ],
+      "basis": "ATTRIBUTION",
+      "claim": "unchanged from current canonical text."
+    },
+    {
+      "field": "sourceDisclosureVi",
+      "index": 0,
+      "textVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+      "sha256": "583996c68d0d5019ebf3b7e18f1b943eecb8788f5273c82d735aba06fa639cab",
+      "sourceIds": [
+        "J2-IDENTITY",
+        "EDITORIAL-POLICY"
+      ],
+      "basis": "CANONICAL_DISCLOSURE",
+      "claim": "RELEASE_GOVERNANCE_V2 §4 verbatim; unchanged."
+    }
+  ],
+  "revisionSentenceMap": [
+    {
+      "field": "paragraphs",
+      "sha256": "1b6afa9c77e74c100c75bdf7f3b5ff128c8309a7d8d4a286c96740201e7149c3",
+      "sourceIds": [
+        "J2-691",
+        "J2-THIEN-DI",
+        "P2-UNITS"
+      ]
+    },
+    {
+      "field": "conditionVi",
+      "sha256": "1830da6ef64c6316002508089dfc2063fb9af9bad4e39986048107a6957005cc",
+      "sourceIds": [
+        "J2-691",
+        "J2-THIEN-DI",
+        "P2-UNITS"
+      ]
+    },
+    {
+      "field": "exclusionVi",
+      "sha256": "b0f9ed1922102e3b9938d2f71242cc39245d0bff65cd9e549094d72b744e6f44",
+      "sourceIds": [
+        "J2-691",
+        "J2-THIEN-DI-CONTEXT",
+        "P2-UNITS",
+        "EDITORIAL-POLICY"
+      ]
+    },
+    {
+      "field": "cautionVi",
+      "sha256": "438dd8c13adfe6ec3572ecf99252f2afa8d2cb8c15b4e56e5be9a58bd44145a6",
+      "sourceIds": [
+        "J2-691",
+        "P2-UNITS",
+        "EDITORIAL-POLICY"
+      ]
+    },
+    {
+      "field": "detailVi",
+      "sha256": "0af6beb8acfbacb0b4634085c65235a7b280120704e2a54ec317bbbc6236c7f8",
+      "sourceIds": [
+        "J2-691",
+        "J2-THIEN-DI-CONTEXT",
+        "P2-UNITS"
+      ]
+    },
+    {
+      "field": "relationNoticeVi",
+      "sha256": "4d4dd8123e90b263cc45f67067c40b1ff146c626a1a8cbd9723c2d68b62d5574",
+      "sourceIds": [
+        "J2-700",
+        "P1-RELATIONS",
+        "P1-RELATION-RULINGS",
+        "P1-SCOPE-RULINGS",
+        "P2-UNITS"
+      ]
+    },
+    {
+      "field": "attributionVi",
+      "sha256": "3aa20f30134cb666c9d760d1ed0002b2ca41a6aa96f8cbb9e65aa92f6f1191e9",
+      "sourceIds": [
+        "J2-691",
+        "J2-THIEN-DI",
+        "J2-IDENTITY"
+      ]
+    },
+    {
+      "field": "sourceDisclosureVi",
+      "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+      "sourceIds": [
+        "J2-IDENTITY",
+        "EDITORIAL-POLICY"
+      ]
+    }
+  ],
+  "wouldBeDigest": {
+    "computed": true,
+    "conditional": true,
+    "method": "Pure read-only helpers: v3Content.recordOf over the record shape that v3Revisions.applyV3Revisions builds (revision 1). Not produced by any builder or recorder; nothing was registered.",
+    "reachability": "BLOCKED: applyV3Revisions accepts only a recorded REJECTED report at motivatedBy; the only genuine review of the current digest is an unrecorded approval. Reaching this digest needs an owner correction-path decision (MASTER_ROADMAP M1 task 4); if that decision changes the revision record shape, candidateVersion or rationale, the digest changes.",
+    "candidateVersion": "cohort-vi/1+r1",
+    "baseDigest": "8eb8605e1f5c60d61f2319ef2d59843fd557dd63281a641c34c82fde27e9f538",
+    "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy-8eb8605e1f5c.json",
+    "rationale": "Source-faithful editorial revision: restore the sense of 靜守, remove editor-directive wording and internal vocabulary, drop the narrowing to being away from home, and disclose the open scope of the opening clause without selecting a reading.",
+    "sourceRevision": "a7b064d6f1bb33b1e121fdc4429a7803a004ba8229f372233cef63d5b3dcf64d",
+    "editorialVersion": "1ddbe52a2a89f46178d3d5b1d53340cf631f701b53192c4ce4897ef31be305ae",
+    "contentDigest": "17809aa901afb42c10bee26f0842173fb42d04a0c73b62e51b3ef730e938d165"
+  },
+  "checks": {
+    "validEditorial": true,
+    "validPublicContent": true,
+    "releaseRegressionReasons": [],
+    "internalVocabularyHits": 0,
+    "currentInternalVocabularyHits": 2,
+    "sourceDefinitionUnchanged": true
+  },
+  "fieldSha256": {
+    "paragraphs": "1b6afa9c77e74c100c75bdf7f3b5ff128c8309a7d8d4a286c96740201e7149c3",
+    "conditionVi": "1830da6ef64c6316002508089dfc2063fb9af9bad4e39986048107a6957005cc",
+    "exclusionVi": "b0f9ed1922102e3b9938d2f71242cc39245d0bff65cd9e549094d72b744e6f44",
+    "cautionVi": "438dd8c13adfe6ec3572ecf99252f2afa8d2cb8c15b4e56e5be9a58bd44145a6",
+    "detailVi": "0af6beb8acfbacb0b4634085c65235a7b280120704e2a54ec317bbbc6236c7f8",
+    "relationNoticeVi": "4d4dd8123e90b263cc45f67067c40b1ff146c626a1a8cbd9723c2d68b62d5574",
+    "attributionVi": "3aa20f30134cb666c9d760d1ed0002b2ca41a6aa96f8cbb9e65aa92f6f1191e9",
+    "sourceDisclosureVi": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528"
+  }
+}
