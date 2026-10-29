@@ -1,0 +1,82 @@
+{
+  "schema": "b3.source-verification/1",
+  "verificationId": "nguyet-duc-page-image-verification-2026-10-29",
+  "subjectId": "nguyet-duc-branch-placement",
+  "doesNotReplace": [
+    "docs/knowledge/research/fortune/nguyet-duc-decision.json",
+    "docs/knowledge/research/fortune/juan2-annual-star-review.json",
+    "docs/knowledge/research/fortune/thien-duc-convention-decision.json"
+  ],
+  "question": "Is the annual Nguyệt Đức start branch 子 in 紫微斗數全書 (so that annual Nguyệt Đức always equals the lưu-niên Thái Tuế branch) a transcription error of 巳?",
+  "classification": "VERIFIED_CORRECT",
+  "verdict": "The 子 reading is NOT a transcription error. The Ming woodblock print reads 月德星從子上起子 on the page image, exactly as the Wikisource transcription, and an independent second reading of the same image confirmed 子. The current annual formula (start 子, count forward to the lưu-niên Thái Tuế, so annual Nguyệt Đức equals the year branch) is therefore correct against the only page-verified classical witness. One modern web text (紫微書院) starts from 巳, but its year operand is ambiguous (it says 以生年地支查 while counting to 流年太歲) and it names no edition, so it does not establish an annual variant; it is recorded as a possible, unverified variant. The natal Nguyệt Đức of the engine (start Tị, birth-year branch) is a separate star layer, not a variant reading of the annual rule.",
+  "pageImageWitness": {
+    "title": "新鋟希夷陳先生紫微斗数全書",
+    "edition": "Ming woodblock print (刊本:明), title page 南陽堂梓; seven juan; this rule is in 卷三 (參卷), list entry 安天德月德解神訣 in the 目錄",
+    "holding": "National Archives of Japan, Cabinet Library (内閣文庫), call number 子060-0001, 2 冊, former owner 紅葉山文庫",
+    "catalogSearch": "https://www.digital.archives.go.jp/search?kw=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B0%E5%85%A8%E6%9B%B8",
+    "viewer": "https://www.digital.archives.go.jp/img/4468520",
+    "iiifManifest": "https://www.digital.archives.go.jp/api/iiif/4468520/manifest.json",
+    "frame": 79,
+    "page": "left half of the spread (the second page of the opening, read right to left)",
+    "iiifImage": "https://www.digital.archives.go.jp/api/content/item/da12/C102812186200/iiif/M2019050811103249305_0079.jp2/1700,250,1500,2300/,1200/0/default.jpg",
+    "transcription": [
+      "太歲宮中便起正　逆尋生月即留停　又從生月宮輪子",
+      "順到生時鎮斗星",
+      "○安天德月德解神訣",
+      "天德星從酉上起子順数至流年太歲上是也",
+      "月德星從子上起子順数至流年太歲上是也",
+      "觧神從戌上起子逆数至當生年太歲上是也",
+      "○安飛天三殺訣"
+    ],
+    "readingNotes": [
+      "Both 子 in the 月德 line have the same glyph as the 起子 of the 天德 and 解神 lines on the same page (open top, hooked vertical, one crossing bar); 巳 (closed upper part with a left vertical) is not what is cut, and the impression is undamaged at that spot.",
+      "The 月德 count ends at 流年太歲 (the flowing-year Thái Tuế), not at the birth year. The 解神 line (printed with the variant form 觧) in the same rule counts to 當生年太歲 (the birth year), so the text distinguishes the two year operands within one rule.",
+      "The rule follows 安斗君訣 (right page of frame 79) and precedes 安飛天三殺訣, as in the Wikisource order and the 卷三 目錄.",
+      "Read by Claude (claude-opus-5-5) from the IIIF image at full source resolution, and re-read independently by a second Claude (claude-opus-5-5) review session that was not given the conclusion as fact. Not a palaeographic expert reading; source authentication and rights remain UNRESOLVED.",
+      "Where each bibliographic detail comes from: holding, call number 子060-0001, 刊本:明, 2 冊 and 紅葉山文庫 are from the archive catalogue record; 南陽堂梓 is read from the title page (frame 2); the placement of the rule in 卷三 is from the 目錄 (frame 3) and the 卷之四 heading opening 冊2, not from the fold margin of frame 79.",
+      "Wikisource places this rule in 卷二, while this print has it in 卷三 (the juan division differs between witnesses). The runtime profile id ziwei-quanshu-wikisource-juan2 is unchanged and still names the Wikisource witness."
+    ],
+    "license": "https://www.digital.archives.go.jp/secondary-use (images are not copied into the repository)"
+  },
+  "otherWitnesses": [
+    {
+      "witness": "Wikisource 紫微斗數全書/卷二, oldid 1963110 (edited 2020-09-04); names no printed edition",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C&oldid=1963110",
+      "monthDucStart": "子",
+      "yearOperand": "流年太歲",
+      "agreesWithPageImage": true
+    },
+    {
+      "witness": "道藏 紫微斗數 (DZ1485, 1607), Wikisource transcription",
+      "url": "https://zh.wikisource.org/zh-hant/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "monthDucStart": null,
+      "note": "No placement rule. 天德月德 appears only in a 立格用神 list of 八字-style factors."
+    },
+    {
+      "witness": "Modern web text (紫微書院, credited to 刘韫龄 notes); names no edition",
+      "url": "https://www.ziweishuyuan.com/express-method/494.html",
+      "monthDucStart": "巳",
+      "yearOperand": "says 以生年地支查 but the formula ends at 流年太歲",
+      "note": "One modern web text; names no edition; its year operand is ambiguous. Recorded as a possible, unverified annual variant only."
+    },
+    {
+      "witness": "Engine natal rule backend/src/engine/tuviRules.mjs:236 (placementReference.json: Học viện lý số bài 12)",
+      "monthDucStart": "巳 (Tị)",
+      "yearOperand": "birth-year branch",
+      "note": "Natal identity; a different star layer from the annual 流年 rule."
+    }
+  ],
+  "ruleDistinction": {
+    "annualThienDuc": "start 酉 (Dậu), forward to the lưu-niên year branch: all witnesses agree",
+    "annualNguyetDuc": "全書 (page-verified): start 子, forward to the lưu-niên year branch, so it always equals that branch. One modern web text with an ambiguous year operand starts from 巳 (unverified possible variant).",
+    "natalNguyetDuc": "engine: start 巳 (Tị), forward to the birth-year branch",
+    "operands": "annual rules take only the lưu-niên year branch (viewYearBranch); natal rules take only the birth-year branch. Neither reads the other."
+  },
+  "decision": {
+    "codeChange": "NONE. The annual formula is correct against the page-verified witness and is kept; tests now pin it to this reading.",
+    "status": "VERIFIED_CORRECT against 紫微斗數全書 (Ming 南陽堂 print, 内閣文庫 子060-0001); a possible 巳 reading in one modern web text is recorded, unverified.",
+    "missingOwnerDecision": "None is needed to keep the current behaviour. Only if the product wants to serve another school for ANNUAL Nguyệt Đức (e.g. a 巳 start) would the owner have to name that school and its source, as a separate, named profile, never a silent change.",
+    "notDone": "No change to natal stars, Lưu Hà, Mệnh interpretation units, formation logic or release artifacts."
+  }
+}
