@@ -16,6 +16,11 @@ import { CONTEXTUAL_LIBRARY } from '../../backend/scripts/buildContextualRelease
 import { DELEGATED_AT, DELEGATED_PROFILE, DELEGATED_REVIEW_AT, FIXTURE_OWNER, FIXTURE_PROFILE, withRegistration, aiFixtureTexts, aiReviewersText, fixtureReview, humanReviewersText } from '../../backend/test/fixtures/aiReleaseFixtures.mjs';
 import { packetText as supportingPacketText } from '../../backend/test/fixtures/supportingStarFixtures.mjs';
 
+import {makeGit} from '../research/validate-research.mjs';
+import {V3_LIBRARY, V3_PATHS, readV3Inputs} from '../../backend/scripts/buildV3Release.mjs';
+import {serialize, syncAiLedger} from '../../backend/scripts/buildStarRelease.mjs';
+import {EDITORIAL_FIELDS, digestOf} from '../../backend/src/knowledge/v3Release/v3Content.js';
+
 const read = (p) => fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
 const ledger = JSON.parse(read(LEDGER_PATH));
 const text = (value) => `${JSON.stringify(value, null, 2)}\n`;
@@ -471,86 +476,125 @@ test('V3 family is covered by the same base-anchored ledger and current-content 
     assert.match(headFileProblems({v3Packet:inputs.packet,v3AiLedger:'{}',aiReviewers:inputs.aiReviewers,reviewers:inputs.reviewers}).join('\n'),/AI_LEDGER_MALFORMED/);
 });
 
-test('V3 inputs: a CRLF checkout of the committed LF bytes passes; a genuinely altered byte still fails', () => {
-    // A Windows checkout (core.autocrlf) holds CRLF working files while the committed (and pinned) bytes are LF.
-    // The check reads V3 inputs exactly as the builder does (LF-normalized); normalization never hides a real edit.
-    const POLICY = 'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md';
-    const crlf = (t) => t.replace(/\r\n/g, '\n').replace(/\n/g, '\r\n');
-    const disk = (p) => (fs.existsSync(p) && !fs.lstatSync(p).isSymbolicLink() ? fs.readFileSync(p, 'utf8') : null);
-    const run = (edit = (p, t) => t) => checkStarLedger({ env: { ...process.env, STAR_LEDGER_LOCAL_UNTRUSTED: '1' }, read: (p) => { const t = disk(p); return t === null ? null : edit(p, crlf(t)); } }).problems;
-    assert.ok(crlf(disk(POLICY)).includes('\r\n'), 'the injected reader really serves CRLF text');
-    assert.deepEqual(run(), [], 'CRLF text that is LF-equivalent to the committed bytes is accepted');
-    const altered = run((p, t) => (p === POLICY ? t.replace('Tử Vi', 'Tử  Vi') : t)).join('\n');
-    assert.match(altered, /V3 effective packet: V3_SOURCE_OR_DEFINITION_INVALID/, 'an altered byte in a FULL_FILE_BYTES source fails');
-    assert.match(run((p, t) => (p === POLICY ? t.replace('\r\n', '\r\r\n') : t)).join('\n'), /V3_SOURCE_OR_DEFINITION_INVALID/, 'a stray CR is a real byte change, not a line ending');
-});
+// M1 engineering regressions. Synthetic reviews/revisions stay in memory.
+const NOW = Date.parse('2026-10-29T00:00:00Z');
+const BASE = 'f'.repeat(40);
+const disk = p => fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
+const real = readV3Inputs();
+assert.equal(real.revisionProblem, null);
+const records = JSON.parse(real.packet).records;
 
-test('V3 revisions: each superseded digest binds only to its own record (first, non-first and concurrent revisions)', async () => {
-    // SYNTHETIC FIXTURES only (in memory): a committed rejection may land with the revision it motivates
-    // (RELEASE_GOVERNANCE_V2), but only on the record whose own revision chain replaced that digest.
-    const { V3_LIBRARY, readV3Inputs } = await import('../../backend/scripts/buildV3Release.mjs');
-    const { V3_LIBRARY_ID, EDITORIAL_FIELDS, digestOf } = await import('../../backend/src/knowledge/v3Release/v3Content.js');
-    const { V3_SOURCE_PATHS } = await import('../../backend/src/knowledge/v3Release/v3Inputs.js');
-    const { applyV3Revisions } = await import('../../backend/src/knowledge/v3Release/v3Revisions.js');
-    const { serialize, syncAiLedger } = await import('../../backend/scripts/buildStarRelease.mjs');
-    const P = V3_LIBRARY.paths;
-    const real = readV3Inputs();
-    const records = JSON.parse(real.packet).records;
-    const ids = records.map((r) => r.starId);
-    assert.ok(ids.length >= 4, 'premise: at least four V3 records');
-    const sources = {};
-    const pilot = JSON.parse(read(V3_SOURCE_PATHS.pilot));
-    for (const p of [...Object.values(V3_SOURCE_PATHS), ...pilot.sourceRefs.map((s) => s.path),
-        ...['candidates', 'sources', 'identity-proposals', 'statement-map'].map((n) => `docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`),
-        ...JSON.parse(read('docs/knowledge/research/v3-p6-editorial-cohort/sources.authored.json')).map((ref) => ref.path)]) sources[p] = read(p);
-    const initial = aiFixtureTexts(V3_LIBRARY, real.packet);
-    const digest = (id) => records.find((r) => r.starId === id).contentDigest;
-    const rejection = (starId, reviewedDigest) => fixtureReview(V3_LIBRARY_ID, starId, reviewedDigest, { decision: 'rejected' });
-    const revisionOf = (starId, motivatedBy) => {
-        const record = records.find((r) => r.starId === starId);
+// Exercise the complete checker, including trusted-base comparison and the real
+// readV3Inputs motivation verifier. Files absent from the overlays stay unchanged.
+function harness(baseFiles = {}) {
+    const realGit = makeGit();
+    const pathsAtHead = prefix => realGit.lsTree('HEAD', [prefix]);
+    const readBase = p => Object.hasOwn(baseFiles, p) ? baseFiles[p] : disk(p);
+    const paths = (prefix, files) => [...new Set([...pathsAtHead(prefix), ...Object.keys(files)])]
+        .filter(p => p.startsWith(prefix) && files[p] !== null);
+    const git = {
+        diffNames: () => [], untracked: () => [],
+        show: (_sha, p) => { const value = readBase(p); return value === null ? null : Buffer.from(value); },
+        lsTree: (_sha, [prefix]) => paths(prefix, baseFiles)
+    };
+    return (files = baseFiles, transform = value => value) => checkStarLedger({
+        env: {RESEARCH_CI_BASE: BASE}, git, now: NOW,
+        read: p => { const value = Object.hasOwn(files, p) ? files[p] : disk(p); return value === null ? null : transform(value, p); },
+        list: dir => paths(`${dir}/`, files).filter(p => p.endsWith('.json')),
+        listRevisions: dir => paths(`${dir}/`, files).filter(p => p.endsWith('.json'))
+    }).problems;
+}
+
+function revisionFixture(indices) {
+    const profiles = [...JSON.parse(real.aiReviewers).profiles, FIXTURE_PROFILE];
+    const initial = aiFixtureTexts(V3_LIBRARY, real.packet, {profiles});
+    const base = {[V3_PATHS.aiLedger]: initial.aiLedger, [AI_REVIEWERS_PATH]: initial.aiReviewers};
+    const head = {...base};
+    const ledger = JSON.parse(initial.aiLedger);
+    const revisions = indices.map(index => {
+        const record = records[index];
+        const rejection = fixtureReview(V3_LIBRARY.libraryId, record.starId, record.contentDigest, {decision: 'rejected'});
+        ledger.entries.find(e => e.starId === record.starId).aiVerification.push(rejection.decision);
+        head[rejection.path] = rejection.text;
         const editorial = structuredClone(record.editorialDefinition.editorial);
         editorial.cautionVi += ' Lời luận cần được đọc cùng nguồn.';
-        return { starId, baseDigest: record.contentDigest, revision: 1, motivatedBy, editorial,
-            sentenceMap: EDITORIAL_FIELDS.map((field) => ({ field, sha256: digestOf(editorial[field]), sourceIds: [] })), rationale: 'SYNTHETIC FIXTURE: changed wording after a rejection.' };
-    };
-    const base = '9'.repeat(40);
-    const baseFiles = { [P.aiLedger]: initial.aiLedger, [P.aiReviewers]: initial.aiReviewers, [P.reviewers]: initial.reviewers };
-    const git = { diffNames: () => [], untracked: () => [], mergeBase: () => base, show: (sha, p) => (sha === base && baseFiles[p] ? Buffer.from(baseFiles[p]) : null), lsTree: () => [] };
-    // revised: the records whose revision lands with its motivating rejection; extra: further rejections [starId, reviewedDigest].
-    const scenario = (revised, extra = []) => {
-        const reviews = [...revised.map((id) => rejection(id, digest(id))), ...extra.map(([id, d]) => rejection(id, d))];
-        const ledger = JSON.parse(initial.aiLedger);
-        for (const r of reviews) ledger.entries.find((e) => e.starId === r.report.starId).aiVerification.push(r.decision);
-        const revisionsPath = `${V3_LIBRARY.revisionsDir}/REVISIONS-1.json`;
-        const revisionsText = serialize({ schema: 'b3.v3-editorial-revisions/1', libraryId: V3_LIBRARY_ID, policy: 'b3-release-policy/3', revisions: revised.map((id, i) => revisionOf(id, reviews[i].path)) });
-        const reports = Object.fromEntries(reviews.map((r) => [r.path, r.text]));
-        const applied = applyV3Revisions(JSON.parse(real.packet), [revisionsText], reports, () => true);
-        const head = { ...sources, [P.aiReviewers]: initial.aiReviewers, [P.reviewers]: initial.reviewers, ...reports, [revisionsPath]: revisionsText,
-            [P.aiLedger]: serialize(syncAiLedger(V3_LIBRARY, JSON.stringify(applied.packet), serialize(ledger))) };
-        const problems = checkStarLedger({ env: { RESEARCH_CI_BASE: base }, git, read: (p) => head[p] ?? null,
-            list: (dir) => Object.keys(head).filter((p) => p.startsWith(`${dir}/`) && p.includes('/ai-reviews/')),
-            listRevisions: (dir) => Object.keys(head).filter((p) => p.startsWith(`${dir}/`)) }).problems.join('\n');
-        return { applied, problems };
-    };
-    const supersededOf = (applied) => Object.fromEntries([...applied.superseded].map(([id, set]) => [id, [...set]]));
-    // Revision of the first record.
-    const first = scenario([ids[0]]);
-    assert.deepEqual(supersededOf(first.applied), { [ids[0]]: [digest(ids[0])] });
-    assert.equal(first.problems, '', 'the rejection that motivated the first record\'s revision lands with it');
-    // Revision of a non-first record: its superseded digest is its own, not the first record's.
-    const later = scenario([ids[2]]);
-    assert.deepEqual(supersededOf(later.applied), { [ids[2]]: [digest(ids[2])] });
-    assert.equal(later.problems, '', 'the rejection that motivated a non-first record\'s revision lands with it');
-    // Two concurrent revisions in one change: each record keeps its own superseded digest.
-    const both = scenario([ids[1], ids[3]]);
-    assert.deepEqual(supersededOf(both.applied), { [ids[1]]: [digest(ids[1])], [ids[3]]: [digest(ids[3])] });
-    assert.equal(both.problems, '', 'two concurrent revisions, each with its own motivating rejection');
-    // A rejection on one record bound to ANOTHER record's superseded digest fails, whichever record it targets.
-    const esc = (id) => id.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&');
-    const onFirst = scenario([ids[2]], [[ids[0], digest(ids[2])]]).problems;
-    assert.match(onFirst, new RegExp(`${esc(ids[0])}\\.aiVerification\\[0\\]: appended decision refused \\(AI_DIGEST_MISMATCH\\)`), 'the first record cannot claim a non-first record\'s superseded digest');
-    const crossed = scenario([ids[1], ids[3]], [[ids[1], digest(ids[3])]]).problems;
-    assert.match(crossed, new RegExp(`${esc(ids[1])}\\.aiVerification\\[1\\]: appended decision refused \\(AI_DIGEST_MISMATCH\\)`), 'a concurrently revised record cannot claim the other record\'s superseded digest');
-    const toUnrevised = scenario([ids[0]], [[ids[2], digest(ids[0])]]).problems;
-    assert.match(toUnrevised, new RegExp(`${esc(ids[2])}\\.aiVerification\\[0\\]: appended decision refused \\(AI_DIGEST_MISMATCH\\)`), 'an unrevised record cannot claim the first record\'s superseded digest');
+        return {
+            starId: record.starId, baseDigest: record.contentDigest, revision: 1, motivatedBy: rejection.path, editorial,
+            sentenceMap: EDITORIAL_FIELDS.map(field => ({field, sha256: digestOf(editorial[field]), sourceIds: []})),
+            rationale: 'SYNTHETIC: verify record-scoped superseded digests, not a real editorial revision.'
+        };
+    });
+    const revisionPath = `${V3_LIBRARY.revisionsDir}/REVISIONS-1.json`;
+    head[revisionPath] = serialize({schema: 'b3.v3-editorial-revisions/1', libraryId: V3_LIBRARY.libraryId,
+        policy: 'b3-release-policy/3', revisions});
+    head[V3_PATHS.aiLedger] = serialize(ledger);
+    const inputs = readV3Inputs(V3_LIBRARY, process.cwd(), {
+        read: p => (head[p] ?? disk(p))?.replaceAll('\r\n', '\n') ?? null,
+        reports: Object.fromEntries(Object.entries(head).filter(([p]) => p.includes('/ai-reviews/'))),
+        revisions: {[revisionPath]: head[revisionPath]}
+    });
+    assert.equal(inputs.revisionProblem, null, 'fixture chain must pass the actual registered-motivation verifier');
+    head[V3_PATHS.aiLedger] = serialize(syncAiLedger(V3_LIBRARY, inputs.packet, head[V3_PATHS.aiLedger]));
+    return {base, head, revisionPath};
+}
+
+test('LF and Windows CRLF checkouts validate identically without rewriting hash-pinned Markdown', () => {
+    const check = harness();
+    assert.deepEqual(check(), []);
+    assert.deepEqual(check({}, value => value.replace(/\r?\n/g, '\r\n')), []);
+});
+
+test('CRLF normalization still rejects changed, missing or lone-CR hash-pinned policy content', () => {
+    const policy = 'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md';
+    for (const content of [disk(policy) + '\nTampered content.\n', null, disk(policy).replace(/\r?\n/g, '\r')]) {
+        const problems = harness()({[policy]: content}, value => value.replace(/\r?\n/g, '\r\n'));
+        assert.match(problems.join('\n'), /V3_SOURCE_OR_DEFINITION_INVALID|PACKET_MALFORMED/);
+    }
+});
+
+for (const [index, record] of records.entries()) {
+    test(`same-change rejection and V3 revision bind to record ${index + 1}: ${record.starId}`, () => {
+        const {base, head} = revisionFixture([index]);
+        assert.deepEqual(harness(base)(head), []);
+    });
+}
+
+test('two concurrent non-first V3 revisions preserve history, record isolation and immutable revision files', () => {
+    const {base, head, revisionPath} = revisionFixture([1, 3]);
+    assert.deepEqual(harness(base)(head), []);
+    assert.deepEqual(harness(base)(head, value => value.replace(/\r?\n/g, '\r\n')), []);
+    // A later run sees both rejections as immutable history, not new decisions.
+    assert.deepEqual(harness(head)(head), []);
+    const removed = JSON.parse(head[V3_PATHS.aiLedger]);
+    removed.entries[1].aiVerification = [];
+    assert.match(harness(head)({...head, [V3_PATHS.aiLedger]: serialize(removed)}).join('\n'), /decision was removed/);
+    const rewritten = JSON.parse(head[V3_PATHS.aiLedger]);
+    rewritten.entries[1].aiVerification[0].provenanceEvidence += ' changed';
+    assert.match(harness(head)({...head, [V3_PATHS.aiLedger]: serialize(rewritten)}).join('\n'), /earlier decision was rewritten/);
+    assert.match(harness(head)({...head, [revisionPath]: head[revisionPath] + ' '}).join('\n'), /revision files are immutable/);
+});
+
+test('superseded digests cannot be substituted across records', () => {
+    const {base, head} = revisionFixture([1, 3]);
+    for (const [target, source, decision] of [[0, 1, 'rejected'], [1, 3, 'rejected']]) {
+        const ledger = JSON.parse(head[V3_PATHS.aiLedger]);
+        // A fully consistent synthetic report/decision defeats incidental report
+        // mismatch checks: only record-scoped/current digest binding should reject it.
+        const review = fixtureReview(V3_LIBRARY.libraryId, records[target].starId, records[source].contentDigest,
+            {decision, reviewedAt: '2026-06-02T00:00:00Z'});
+        const decisions = ledger.entries.find(e => e.starId === records[target].starId).aiVerification;
+        const appendedIndex = decisions.length;
+        decisions.push(review.decision);
+        const files = {...head, [review.path]: review.text, [V3_PATHS.aiLedger]: serialize(ledger)};
+        assert.deepEqual(harness(base)(files), [
+            `${V3_PATHS.aiLedger}: ${records[target].starId}.aiVerification[${appendedIndex}]: appended decision refused (AI_DIGEST_MISMATCH)`
+        ]);
+    }
+});
+
+test('invalid V3 revision chain never authorizes a superseded rejection', () => {
+    const {base, head, revisionPath} = revisionFixture([1, 2]);
+    const file = JSON.parse(head[revisionPath]);
+    file.revisions[1].baseDigest = records[0].contentDigest;
+    assert.match(harness(base)({...head, [revisionPath]: serialize(file)}).join('\n'), /V3_REVISION_BASE_OR_PATCH_INVALID/);
 });

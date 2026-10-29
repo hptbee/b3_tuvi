@@ -12,10 +12,7 @@ import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
 import {REPO_ROOT,AI_LEDGER_POLICY,readReports,readRevisions,symlinkedUnder,serialize,syncAiLedger,aiLedgerDrift,reportsSha256,futureTimestamps} from './buildStarRelease.mjs';
 export const V3_PATHS=Object.freeze({reviewers:'docs/knowledge/releases/authorized-reviewers.json',aiReviewers:AI_REVIEWERS_PATH,
  aiLedger:aiLedgerPath(V3_LIBRARY_ID),artifact:'backend/src/knowledge/v3Release/v3-release.v1.json'});
-// Every V3 reader (builder, runtime, append-only CI) hashes the committed LF text, whatever the checkout's line endings.
-export const lfV3Text=t=>typeof t==='string'?t.replaceAll('\r\n','\n'):t;
-export const lfV3Reader=read=>p=>lfV3Text(read(p));
-export const readV3Text=(root,p)=>{try{if(symlinkedUnder(root,p))return null;const f=path.join(root,p);return fs.lstatSync(f).isFile()?lfV3Text(fs.readFileSync(f,'utf8')):null;}catch{return null;}};
+export const readV3Text=(root,p)=>{try{if(symlinkedUnder(root,p))return null;const f=path.join(root,p);return fs.lstatSync(f).isFile()?fs.readFileSync(f,'utf8').replaceAll('\r\n','\n'):null;}catch{return null;}};
 export const V3_AI_LEDGER_POLICY=AI_LEDGER_POLICY
  .replace('backend/scripts/buildStarRelease.mjs --sync-ledger','backend/scripts/buildV3Release.mjs --sync-ledger')
  .replace('scripts/release/record-ai-review.mjs from','scripts/release/record-ai-review.mjs --library v3 from');
@@ -23,8 +20,8 @@ export const V3_LIBRARY=Object.freeze({libraryId:V3_LIBRARY_ID,contentVersion:'v
  reviewsDir:aiReviewsDir(V3_LIBRARY_ID),revisionsDir:`docs/knowledge/releases/${V3_LIBRARY_ID}/revisions`,aiPolicy:V3_AI_LEDGER_POLICY,
  evaluator:v3AiReleaseEvaluator,buildCommand:'backend/scripts/buildV3Release.mjs',readInputs:(library,root)=>readV3Inputs(library,root)});
 export function readV3Inputs(library=V3_LIBRARY,root=REPO_ROOT,options={}){
- const read=options.read?lfV3Reader(options.read):(p=>readV3Text(root,p)),reports=options.reports??readReports(library,root),revisions=options.revisions??readRevisions(library,root),derivation=deriveV3Packet(read);
- let packet=derivation.packet,revisionProblem=null,superseded=new Map();
+ const read=options.read??(p=>readV3Text(root,p)),reports=options.reports??readReports(library,root),revisions=options.revisions??readRevisions(library,root),derivation=deriveV3Packet(read);
+ let packet=derivation.packet,revisionProblem=null,superseded=new Set();
  try{if(symlinkedUnder(root,library.revisionsDir)||symlinkedUnder(root,library.reviewsDir))throw Error('V3_SYMLINKED_INPUT');
   const names=revisionFilesProblem(Object.keys(revisions));if(names)throw Error(names);if(!packet)throw Error(derivation.problem);const registries=v3AiReleaseEvaluator.readRegistries({aiReviewers:read(library.paths.aiReviewers),reviewers:read(library.paths.reviewers),now:Date.now()});
   const ledger=v3AiReleaseEvaluator.readLedger(read(library.paths.aiLedger));

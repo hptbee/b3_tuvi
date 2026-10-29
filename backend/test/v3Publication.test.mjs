@@ -90,7 +90,7 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  const current=readV3Inputs(V3_LIBRARY,dir);assert.equal(evaluate(current).eligible,false);assert.ok(evaluate(current).reasons.includes('AI_NO_DECISION'));
  assert.throws(()=>recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}));
  const registries=headRegistries({...initial},NOW),records=new Map(JSON.parse(revised.packet).records.map(r=>[r.starId,r.contentDigest])),head=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');
- assert.deepEqual(compareAiLedgers(before,head,V3_PATHS.aiLedger,{libraryId:V3_LIBRARY_ID,records,registries,baseRegistries:registries,reports:{[rejected.path]:rejected.text},now:NOW,superseded:revised.superseded}),[]);
+ assert.deepEqual(compareAiLedgers(before,head,V3_PATHS.aiLedger,{libraryId:V3_LIBRARY_ID,records,registries,baseRegistries:registries,reports:{[rejected.path]:rejected.text},now:NOW,superseded:new Map([[PILOT_TOKEN,revised.superseded]])}),[]);
  assert.ok(compareRevisionFiles({[revisionPath]:serialize(revision)},{[revisionPath]:'{}'}).length);
  put(V3_PATHS.aiLedger,initial.aiLedger);assert.ok(readV3Inputs(V3_LIBRARY,dir).revisionProblem);
  assert.equal(read(V3_PATHS.aiLedger),real.aiLedger,'canonical decisions remain untouched');
