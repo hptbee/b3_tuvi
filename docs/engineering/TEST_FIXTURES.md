@@ -51,6 +51,9 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 
 ## Regression fixture
 
+- `calendarSafety.test.mjs`: actual engine-cast uncertain natal dates and certain near-Tết controls test T01 operand withholding, unchanged viewing-year capability, all modern major/minor profile closures and preserved certain placements. Existing B3 table is the engineering expectation; no new astronomical/source verification or expert golden.
+- `calendarSafety.integration.test.mjs`: real HTTP overlay /2 and V3 uncertainty closure with in-memory synthetic authorization; private evidence stays absent and canonical V3 publication stays withheld. No recorded review or release decision.
+
 - `referenceChart001.integration.test.mjs`: actual mounted HTTP replay of Reference Chart 001's explicitly engine-derived BASELINE; current publication is observed without permanently pinning withheld counts, private prose remains excluded, and display state does not affect generation. No source-verified natal golden or release grant; [reproduction and audit](quality/REFERENCE_CHART_001_BASELINE.md).
 
 - `logPrivacy.integration.test.mjs`: real loopback HTTP through `createApp` with captured console.* output (serialised with util.format + util.inspect, self-tested on nested objects) and a static guard that backend/src has no direct process stream writes; distinctive synthetic birth, name, query and body sentinels across chart, combination, interpretation, numerology, meanings-403, 404, malformed/oversized/charset parser errors and 429; asserts constant request-log templates, JSON errors without stacks, paths, claim ids or echoed input, and a bounded `x-request-id`. The non-`/api` 404 path echo it once recorded as a `todo` is fixed (terminal JSON 404) and now asserted. No deployed environment or real log sink ([OBSERVABILITY.md](OBSERVABILITY.md)).
