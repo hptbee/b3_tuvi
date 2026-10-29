@@ -380,10 +380,21 @@ export function checkStarLedger({
     const v3Revisions=Object.fromEntries((v3HeadPaths??[]).map(p=>[p,lf(read(p))]).filter(([,t])=>t!==null));
     const v3Compared={...v3Revisions};for(const p of v3BasePaths)if(!Object.hasOwn(v3Compared,p))v3Compared[p]=null;
     revisionProblems.push(...compareRevisionFiles(Object.fromEntries(v3BasePaths.map(p=>[p,atBase(p)])),v3Compared));
-    const v3=readV3Inputs(V3_LIBRARY,process.cwd(),{read,reports,revisions:v3Revisions});
+    // Match readV3Text's LF view, including Markdown pinned by FULL_FILE_BYTES.
+    // Normalize only in memory; source files and their historical pins stay unchanged.
+    const v3=readV3Inputs(V3_LIBRARY,process.cwd(),{read:p=>lf(read(p)),reports,revisions:v3Revisions});
     head.v3Packet=v3.packet;
     if(head.v3AiLedger!==null&&v3.revisionProblem)revisionProblems.push(`V3 effective packet: ${v3.revisionProblem}`);
-    supersededByLedger.set('v3AiLedger',new Map([[V3_LIBRARY.starIds[0],v3.superseded]]));
+    const v3Superseded = new Map();
+    // Only a fully verified chain can authorize old rejection digests. Keep each
+    // digest under its revision's record identity, never a library-wide union.
+    if (!v3.revisionProblem) for (const text of Object.values(v3Revisions)) {
+        for (const rev of parseStrictJson(text).revisions) {
+            if (!v3Superseded.has(rev.starId)) v3Superseded.set(rev.starId, new Set());
+            v3Superseded.get(rev.starId).add(rev.baseDigest);
+        }
+    }
+    supersededByLedger.set('v3AiLedger', v3Superseded);
     const registries = headRegistries(head, now);
     const baseRegistries = headRegistries({ reviewers: atBase(REVIEWERS_PATH), aiReviewers: atBase(AI_REVIEWERS_PATH) }, now);
     const stats = { appended: 0, statusChanges: 0 };
