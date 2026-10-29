@@ -55,9 +55,17 @@ The problem, the evidence (E1–E16), the constraints (C1–C7) and options A–
 
 The principle: **the reviewer writes the report and nothing else; the host or lead attests to what the host observed, in a separate record.** The report is never edited after the reviewer hands it back, and nobody puts identifiers the reviewer could not observe into the report.
 
-**(a) Report side.** No schema change. `provenanceEvidence` stays a free-text field, required for an approval ([RELEASE_GOVERNANCE_V2.md:243](../tuvi/RELEASE_GOVERNANCE_V2.md)). In it, the reviewer states what it can truthfully state: the host kind, the base commit, its inputs, and that no request id is exposed to it.
+**What A-attest is, in terms of the #263 brief.** It is **Option C** (the report carries the session/transcript reference; the request ids go in the recording PR) **plus Option A's attestation record and checks (A items 2 and 3), without A's item 1** (no structured parse of `provenanceEvidence`).
 
-**(b) Attestation record.** One record per recorded review, approvals at least (rejections optional, or the owner may require them too). Schema `b3.ai-review-attestation/1`, stored **outside** `ai-reviews/`, for example `docs/knowledge/releases/<libraryId>/attestations/<starId>-<digest12>.json`. That placement avoids the orphan-report check ([check-star-ledger.mjs:416](../../scripts/release/check-star-ledger.mjs)); see #263 brief E14. Exact keys:
+**It does not satisfy the current report-side sentence of [RELEASE_GOVERNANCE_V2.md:185](../tuvi/RELEASE_GOVERNANCE_V2.md) under the conservative reading.** That sentence says "An approval report must carry the same reference in its `provenanceEvidence` field". Under the conservative reading (#263 brief E13), the "same reference" includes the API request id, which no Claude Code reviewer can put in its own report. A-attest is therefore policy-compliant only if the owner does one of these:
+- **(i) adopts the lenient reading** of RG:185 as an interpretive ruling: the report carries the session/transcript reference, and the request id is required only in the recording PR and its attestation; or
+- **(ii) amends RG:185** in a versioned policy change, for example by replacing its report-side sentence with: "An approval report must carry the session or transcript reference in its `provenanceEvidence` field; an approval without it is refused (`AI_PROVENANCE_EVIDENCE_MISSING`). When the host records request ids the reviewer cannot observe, the recording pull request must add a `b3.ai-review-attestation/1` record for the report, and the host-recorded request ids are carried there, not in the report."
+
+The exact wording is part of the OD-1 statement (§5).
+
+**(a) Report side.** No schema change. §9.2 fixes only the field's shape: a string of at most 2000 characters, required and non-blank for an approval, and not starting with `<` ([RELEASE_GOVERNANCE_V2.md:243](../tuvi/RELEASE_GOVERNANCE_V2.md); [aiReleasePolicy.js:452, :463, :512](../../backend/src/knowledge/stars/aiReleasePolicy.js)). It says nothing about content. In the field, the reviewer states what it can truthfully state: the host kind, the base commit, its inputs, and that no request id is exposed to it.
+
+**(b) Attestation record.** One record per recorded review, approvals at least (rejections optional, or the owner may require them too). Schema `b3.ai-review-attestation/1`, stored **outside** `ai-reviews/`, for example `docs/knowledge/releases/<libraryId>/attestations/<starId>-<digest12>.json`. That placement avoids the orphan-report check ([check-star-ledger.mjs:418](../../scripts/release/check-star-ledger.mjs)); see #263 brief E14. Exact keys:
 
 | Key | Content |
 | --- | --- |
@@ -93,7 +101,7 @@ The owner runs the extraction tool locally against the transcript and compares t
 4. `window.first ≤ report.reviewedAt ≤ window.last`.
 5. `requestIds` is non-empty, each one matches `^req_[A-Za-z0-9]+$`, there are no duplicates, and no id is reused by any other attestation in the repository.
 6. `transcriptSha256` is 64 hex characters, and `baseCommit` is an ancestor of the PR's base.
-7. `capturedBy.kind` is never the reviewing agent, and `capturedAt ≥ reviewedAt`.
+7. `capturedBy.agent ≠ agentRef` (the reviewer never attests itself), and `capturedAt ≥ reviewedAt`.
 8. Every failure fails closed with a named reason, with negative tests for each component.
 
 None of these checks proves that the transcript is genuine. Provenance stays a claim ([RELEASE_GOVERNANCE_V2.md:201](../tuvi/RELEASE_GOVERNANCE_V2.md); #263 brief C6). The checks make the claim specific, consistent and auditable.
@@ -102,11 +110,11 @@ None of these checks proves that the transcript is genuine. Provenance stays a c
 
 The #263 brief's Option A puts structured session, agent and commit fields into `provenanceEvidence` itself. The reviewer cannot observe its own agent id or request ids (#263 brief E7, E10). So a structured report field could only be filled by the lead editing the reviewer's output before commit. A-attest keeps every host-observed identifier in the attestation and leaves the report wholly reviewer-authored.
 
-There is a second consequence. The never-committed Sprint AB approvals (§4) already have free-text evidence of exactly this shape. Under A-attest they can become compliant through a **first-time** attestation in their first recording PR, with no grandfather list and no report edit. Under the #263 brief's Option A they would fail the structured parse, and one review per digest would bar a re-review.
+There is a second consequence. The never-committed Sprint AB approvals (§4) already have free-text evidence of exactly this shape. Under A-attest, once it is adopted with (i) or (ii) of §2.1 and implemented, they can become compliant through a **first-time** attestation in their first recording PR, with no grandfather list and no report edit. Under the #263 brief's Option A they would fail the structured parse, and one review per digest would bar a re-review.
 
 **This is a sub-ruling the owner must make (§5, OD-1b).** Is a first-time attestation for a report that has never been committed allowed, or is it back-fill under C1? The non-binding view here is that it is allowed:
 - C1 forbids adding ids to an existing report, ledger entry or past PR body, and nothing existing is changed;
-- the transcripts' sha256 values were fixed in merged audits before any amendment ([2026-10-29_V3_REVIEW_AUDIT.md](progress/2026-10-29_V3_REVIEW_AUDIT.md) §A.1), which gives a pre-commitment anchor.
+- the transcripts' full sha256 values were fixed in merged audits before any amendment ([2026-10-29_SPRINT_AC_CLAUDE_INDEPENDENT_AUDIT.md:80](progress/2026-10-29_SPRINT_AC_CLAUDE_INDEPENDENT_AUDIT.md) and [SPRINT_AC_CLAUDE_INDEPENDENT_AUDIT_FROSTY.md:70](../engineering/audits/SPRINT_AC_CLAUDE_INDEPENDENT_AUDIT_FROSTY.md)), which gives a pre-commitment anchor.
 
 **A privacy variant (OD-1c).** The repository could hold only `sha256(sorted requestIds)` and a count, with the clear ids shown to the owner in the PR. Check 5 above would then be weaker: format checking and reuse detection are lost.
 
@@ -135,7 +143,7 @@ There is a second consequence. The never-committed Sprint AB approvals (§4) alr
 
 **(2) One review per digest.**
 - [RELEASE_GOVERNANCE_V2.md:191](../tuvi/RELEASE_GOVERNANCE_V2.md) and [:247](../tuvi/RELEASE_GOVERNANCE_V2.md): "a digest is reviewed once; a re-review needs changed content".
-- The evaluator refuses a second decision for the same digest or report path with `AI_DUPLICATE_REVIEW` ([aiReleasePolicy.js:583-586](../../backend/src/knowledge/stars/aiReleasePolicy.js)).
+- The evaluator refuses a second decision for the same digest or report path with `AI_DUPLICATE_REVIEW` ([aiReleasePolicy.js:584-586](../../backend/src/knowledge/stars/aiReleasePolicy.js)).
 - Seeking a second review of `0059c1c1…` in the hope of a rejection would also be review shopping ([RELEASE_GOVERNANCE_V2.md:203](../tuvi/RELEASE_GOVERNANCE_V2.md)).
 
 **(3) Release is automatic on approval** (OD-REL-02, [RELEASE_GOVERNANCE_V2.md:100](../tuvi/RELEASE_GOVERNANCE_V2.md), [:187](../tuvi/RELEASE_GOVERNANCE_V2.md)). Recording the approval and running the mandatory `--write` sets the record to `released` ([buildV3Release.mjs:38](../../backend/scripts/buildV3Release.mjs)). The gateway then serves it to matching charts. Recording the Thiên Tướng approval would therefore publish the flawed text.
@@ -248,8 +256,9 @@ There is a second consequence. The never-committed Sprint AB approvals (§4) alr
 | Class | Meaning |
 | --- | --- |
 | `ADMISSIBLE` | Recordable under current rules with no owner ruling beyond the normal pre-merge check. |
-| `ADMISSIBLE_PENDING_OWNER` | Mechanically valid, but recordable only after a named owner ruling or acceptance. |
-| `NOT_ADMISSIBLE` | Not recordable under current rules. |
+| `ADMISSIBLE_PENDING_OWNER` | Mechanically valid, and recordable under the current rules once the owner gives a named acceptance or ruling (for example, accepting a disclosed deviation). No policy, schema or code change is needed. |
+| `PENDING_RULE_CHANGE` | Mechanically valid, but **not** admissible under the current rules. It becomes recordable only after a provenance rule is adopted **and implemented**: an interpretive ruling or an RG:185 amendment, plus attestation support in code and tests (§2.1). Until then it must not be recorded. |
+| `NOT_ADMISSIBLE` | Must not be recorded as a release decision. The basis is stated per report: a rule failure, or a content and publication risk. |
 
 ### 4.1 Per-report results
 
@@ -282,11 +291,11 @@ Why that class: a rejection needs no `provenanceEvidence` from the validator ([a
 | `reviewedAt` | `2026-10-29T00:52:15Z`. It is after `registeredAt` and inside the window (reported). |
 | Independence evidence | Fresh; no deviation reported; read both policy documents. |
 | `provenanceEvidence` content | Same shape as above, with no request id. The handoff reference is broken in the same way. |
-| **Class** | **`ADMISSIBLE_PENDING_OWNER`** |
+| **Class** | **`PENDING_RULE_CHANGE`** |
 
-Why that class: it is **NOT recordable now.**
+Why that class: it is **NOT recordable now**, and not under the current rules.
 1. Under the conservative reading of RG:185 (#263 brief E13), the report side fails, and the report cannot be edited.
-2. It becomes admissible under the #263 brief's Option C, or under A-attest with OD-1b allowing a first-time attestation. It stays inadmissible under Option B (no `req_…` token in the report), under Option D, and under the #263 brief's Option A without grandfathering.
+2. It becomes admissible only after an adopted and implemented rule change: the #263 brief's Option C, or A-attest (§2.1, with the lenient reading or the RG:185 amendment) together with OD-1b allowing a first-time attestation. It stays inadmissible under Option B (no `req_…` token in the report), under Option D, and under the #263 brief's Option A without grandfathering.
 3. **Recording it publishes it** (OD-REL-02). M2's prerequisites must therefore be met first:
    - engine-cast fixtures;
    - the calendar-uncertainty gate, which is absent: nothing in `backend/src/knowledge/v3Release/` checks certainty;
@@ -319,11 +328,11 @@ Why that class: it is mechanically valid, and the rejection is conservative and 
 | `reviewedAt` | `2026-10-29T00:51:49Z`. It is after `registeredAt` and inside the window (reported). |
 | Independence evidence | Fresh; no deviation reported. |
 | `provenanceEvidence` content | Same shape as Vũ Khúc. |
-| **Class** | **`NOT_ADMISSIBLE` as a release decision** |
+| **Class** | **`NOT_ADMISSIBLE` as a release decision (content and publication risk)** |
 
 Why that class:
-- Recording it publishes F1–F4 (§3.2).
-- It has the same provenance shortfall as Vũ Khúc.
+- The basis is **content and publication risk, not a rule failure**: the validator accepts the report. Recording it publishes F1–F4 (§3.2).
+- Separately, it has the same provenance shortfall as Vũ Khúc (`PENDING_RULE_CHANGE` on provenance alone).
 - Its only admissible use is as a non-publishing history record under K1a, after the owner adopts K1a and the provenance rule.
 
 ### 4.2 Summary table
@@ -332,8 +341,8 @@ Why that class:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Tham Lang / Phúc Đức | rejected | `02a51d92` | yes `f3bf3757` | ok | yes | deviation, verdict-neutral | session and base; no request id; broken handoff reference | `ADMISSIBLE_PENDING_OWNER` |
 | Thiên Lương / Nô Bộc | rejected | `2903e52f` | yes `898a8e21` | ok | yes | skipped required inputs | overstates its inputs; broken handoff reference | `ADMISSIBLE_PENDING_OWNER` |
-| Vũ Khúc / Thiên Di | approved | `30a2be63` | yes `8eb8605e` | ok | yes | clean | no request id in the report; broken handoff reference | `ADMISSIBLE_PENDING_OWNER` (needs Q1 + M2 prerequisites; recording publishes) |
-| Thiên Tướng / Quan Lộc | approved | `5c0f8351` | yes `0059c1c1` | ok | yes | clean | as Vũ Khúc | `NOT_ADMISSIBLE` as a release decision (K1a history only) |
+| Vũ Khúc / Thiên Di | approved | `30a2be63` | yes `8eb8605e` | ok | yes | clean | no request id in the report; broken handoff reference | `PENDING_RULE_CHANGE` (needs an implemented provenance rule + M2 prerequisites; recording publishes) |
+| Thiên Tướng / Quan Lộc | approved | `5c0f8351` | yes `0059c1c1` | ok | yes | clean | as Vũ Khúc | `NOT_ADMISSIBLE` as a release decision, on content and publication risk (K1a history only) |
 
 ### 4.3 Preconditions for any recording PR (procedural; from the audits, re-checked at `e476b531`)
 
@@ -349,13 +358,13 @@ Each statement below is a template. The owner can adapt it. A statement that doe
 | ID | Question | Options | Recommended (non-binding) | Unblocks for M2 |
 | --- | --- | --- | --- | --- |
 | **ADMIN-1** | Re-enable GitHub Actions | — | Enable; check minutes; cancel stale queued runs | Hosted evidence for every M1/M2 PR; M1 "Done when" |
-| **OD-1** | Provenance rule (#263 brief Q1) | A, A-attest (§2.1), B, C, D | A-attest | A compliant path for any Claude Code approval, including the M2 candidate |
+| **OD-1** | Provenance rule (#263 brief Q1) | A, A-attest (§2.1; = C + A's attestation checks), B, C, D | A-attest, with the RG:185 report-side amendment (§2.1 (ii)) | A compliant path for any Claude Code approval, including the M2 candidate (after implementation) |
 | **OD-1b** | Is a first-time attestation for a never-committed report allowed? | yes / no | yes | Vũ Khúc `8eb8605e` can become recordable without a re-review |
 | **OD-1c** | Request ids committed in clear, or hashed | clear / hashed | clear (private repository) | Validator strength |
 | **OD-2** | `tu_vi` disposition (#263 brief Q2) | T1, T1+, T2, T3 | T1 | Nothing directly; it closes the M1 inconsistency |
 | **OD-3** | Correction path for approved but flawed unrecorded text | K0, K1a, K1b, K2 | K1a after OD-1 (K0 until then) | Thiên Tướng and an optional Vũ Khúc polish; a "Vũ Khúc polished first" route |
 | **OD-4** | Admit the two Sprint AB rejections | accept / refuse; hosted CI required or local LF evidence accepted | accept both with disclosures; require hosted CI | The revision path for Tham Lang and Thiên Lương. Neither is the M2 candidate, but this is roadmap step M2.2 |
-| **OD-5** | Vũ Khúc text: publish as is after OD-1, or polish first (needs OD-3) | as-is / polish | owner's judgement; polish removes the register issues | Picks the M2 path |
+| **OD-5** | Vũ Khúc text: publish as is after OD-1, or polish first (needs OD-3) | as-is / polish | owner's judgement; polish removes the register issues | Picks the M2 path. **Either way, the M2 approval-recording PR needs hosted CI on its exact head (ADMIN-1).** OD-4's local-evidence exception covers only the two non-publishing rejections. |
 | **OD-6** | Served-text register calibration | a non-normative bundle note / rubric `b3-ai-editorial-rubric/1.1` (code + new profiles) | the non-normative note now | Consistent severity in the fresh M2 review |
 | **OD-7** | V3-P6 "publication never runs ahead of its layer": per record or layer-wide? | per record / layer-wide | owner's judgement | Per record: M2 can proceed after M1 + M4 task 5. Layer-wide: M2 waits for M3. |
 
@@ -363,7 +372,7 @@ Each statement below is a template. The owner can adapt it. A statement that doe
 
 > **ADMIN-1.** I will re-enable GitHub Actions for `hptbee/b3_tuvi`, check the minutes and spending limit, and cancel the stale queued runs.
 >
-> **OD-1.** Provenance rule: I choose option `<A | A-attest | B | C | D>` of `OD-M1-CLOSE-01/options-v1` §2 and `OD-REL-PROV-01/options-v1` [with these changes: …]. A first-time attestation for a report never committed before `<is | is not>` back-filling. Request ids are committed `<in clear | as a hash>`. This authorizes `<policy text only | policy text, attestation schema, checker and tests>` in a separate change by the engineering owner; it authorizes no publication.
+> **OD-1.** Provenance rule: I choose option `<A | A-attest | B | C | D>` of `OD-M1-CLOSE-01/options-v1` §2 and `OD-REL-PROV-01/options-v1` [with these changes: …]. For the report-side sentence of RELEASE_GOVERNANCE_V2.md:185, I `<rule that the lenient reading applies: the approval report carries the session or transcript reference, and the API request id is required only in the recording PR and its attestation | authorize amending that sentence to: "An approval report must carry the session or transcript reference in its provenanceEvidence field; an approval without it is refused (AI_PROVENANCE_EVIDENCE_MISSING). When the host records request ids the reviewer cannot observe, the recording pull request must add a b3.ai-review-attestation/1 record for the report, and the host-recorded request ids are carried there, not in the report.">`. A first-time attestation for a report never committed before `<is | is not>` back-filling. Request ids are committed `<in clear | as a hash>`. This authorizes `<policy text only | policy text, attestation schema, checker and tests>` in a separate change by the engineering owner; it authorizes no publication.
 >
 > **OD-2.** `tu_vi` disposition: I choose `<T1 | T1+ | T2 | T3>`; a post-hoc attestation from host transcripts for `tu_vi` `<is | is not>` back-filling.
 >
@@ -381,7 +390,7 @@ Each statement below is a template. The owner can adapt it. A statement that doe
 
 > **ADMIN-1.** Tôi sẽ bật lại GitHub Actions cho `hptbee/b3_tuvi`, kiểm tra số phút và hạn mức chi tiêu, và hủy các lượt chạy đang xếp hàng đã cũ.
 >
-> **OD-1.** Quy tắc provenance: tôi chọn phương án `<A | A-attest | B | C | D>` của `OD-M1-CLOSE-01/options-v1` §2 và `OD-REL-PROV-01/options-v1` [kèm điều chỉnh: …]. Attestation lập lần đầu cho một báo cáo chưa từng được commit `<là | không phải là>` back-fill. Request id được commit `<ở dạng rõ | ở dạng hash>`. Quyết định này cho phép `<chỉ sửa văn bản chính sách | sửa chính sách, schema attestation, bộ kiểm tra và test>` trong một thay đổi riêng do chủ kỹ thuật thực hiện; không cho phép phát hành.
+> **OD-1.** Quy tắc provenance: tôi chọn phương án `<A | A-attest | B | C | D>` của `OD-M1-CLOSE-01/options-v1` §2 và `OD-REL-PROV-01/options-v1` [kèm điều chỉnh: …]. Với câu về báo cáo trong RELEASE_GOVERNANCE_V2.md:185, tôi `<xác định áp dụng cách đọc rộng: báo cáo duyệt chỉ cần nêu tham chiếu session hoặc transcript, còn API request id chỉ bắt buộc trong PR ghi nhận và attestation của nó | cho phép sửa câu đó thành: "Báo cáo duyệt phải nêu tham chiếu session hoặc transcript trong trường provenanceEvidence; bản duyệt thiếu tham chiếu này bị từ chối (AI_PROVENANCE_EVIDENCE_MISSING). Khi host ghi lại request id mà reviewer không thấy được, PR ghi nhận phải thêm một bản ghi b3.ai-review-attestation/1 cho báo cáo, và các request id do host ghi nằm ở đó, không nằm trong báo cáo.">`. Attestation lập lần đầu cho một báo cáo chưa từng được commit `<là | không phải là>` back-fill. Request id được commit `<ở dạng rõ | ở dạng hash>`. Quyết định này cho phép `<chỉ sửa văn bản chính sách | sửa chính sách, schema attestation, bộ kiểm tra và test>` trong một thay đổi riêng do chủ kỹ thuật thực hiện; không cho phép phát hành.
 >
 > **OD-2.** Xử lý `tu_vi`: tôi chọn `<T1 | T1+ | T2 | T3>`; attestation bổ sung từ transcript của host cho `tu_vi` `<là | không phải là>` back-fill.
 >
