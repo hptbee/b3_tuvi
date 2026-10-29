@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-p1-conventions-extension/1",
+  "about": "Packet-local convention used by the v3-m3-menh-wave1a-units units, in the P1 registry format (v3-domain-rulings-p1/conventions.json). AI domain research (Claude); not an owner decision. It is a PROJECT_CONVENTION: the source is silent on how far a continuing clause carries the condition of the clause it continues.",
+  "conventions": [
+    {
+      "id": "ATT-CONT",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Continuation attachment: a clause opened by 更 / 若還 / 則, or the second hemistich of a verse line, carries the condition of the clause it continues",
+      "chosen": "The carried condition is a conjunct of the continuing unit (the narrower reading of an ambiguity, SPECS positiveVsExclusion). Precedent: the Ref001 final hardening round read 再加 as escalating the immediately preceding condition (J2:606, J2:608, J2:612; v3-p2-ref001-star-specs README, Liêm Trinh :1-:4).",
+      "alternatives": [
+        {
+          "id": "INDEPENDENT",
+          "rewrite": "CARRIED_CONDITION_REMOVE",
+          "semantics": "The continuing clause stands alone: the carried node is replaced by TRUE (it stops constraining the result on either side).",
+          "recordedIn": "this packet"
+        }
+      ],
+      "evidence": {
+        "lines": ["J2:183 陷地…更遇…", "J2:367 與文曲同度…更入水鄉…", "J2:367 …於陷宮，爭鬥疾病。僧道宜之", "J2:379 …不見傷殘定壽夭，只宜僧道度平生", "J2:183 會貪遇火…，丙丁庚辛壬癸中格斷", "J2:194 天府加之…，左右祿存相逢聚…"]
+      },
+      "decisiveness": "Decisive where the carried condition is NO_MATCH (or MATCH) and dropping it changes the result.",
+      "verdict": "Disclosed PROJECT_CONVENTION; would sit under owner decision D-8 with the other attachment rulings (EX-1, DSP-33, DSP-36).",
+      "limitations": "The INDEPENDENT reading is generated mechanically; it is not a source reading.",
+      "codex": "Recognise nodes tagged ATT-CONT; the alternative replaces the node with TRUE (not NEUTRALIZE: on the exclusion side NEUTRALIZE would make the carried conjunct NO_MATCH, which narrows instead of widening)."
+    }
+  ]
+}
