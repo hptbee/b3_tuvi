@@ -2,17 +2,17 @@
  "schema": "b3.v3-m3-wave1b-witness-verification/1",
  "about": "Engine verification of the ENGINE_CAST witnesses of wave1b-units.json. Evidence for the research packet; not normative, not a release, not an independent golden (placements are production-engine output, F-01 open).",
  "summary": {
-  "units": 49,
-  "witnesses": 217,
+  "units": 50,
+  "witnesses": 200,
   "witnessesByRole": {
-   "POSITIVE": 54,
-   "NEGATIVE": 102,
-   "UNRESOLVED": 37,
-   "EXCLUDED": 21,
-   "CONTESTED": 3
+   "POSITIVE": 52,
+   "NEGATIVE": 104,
+   "UNRESOLVED": 27,
+   "EXCLUDED": 15,
+   "CONTESTED": 2
   },
   "failures": 0,
-  "unitsSha256": "de9bcae24acb89a861210503c4f7252b1d1d43f7678699975b41a6a87a646da6",
+  "unitsSha256": "63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b",
   "evaluatedWith": "evaluateContextualEntry per tree + D-3 transformed-operand guard + contract §7.1 (incl. row 3) + anchor invariant + packet relations (LIVE_PEER) + every recorded alternative (§7.2)"
  },
  "rows": [
@@ -27,6 +27,12 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -38,6 +44,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -49,6 +61,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -64,6 +82,12 @@
       "SCOPE-1"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -81,6 +105,12 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -92,6 +122,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -103,6 +139,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -118,6 +160,98 @@
       "SCOPE-1"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:02c",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "M3W1B-ATT-SCOPE"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "M3W1B-ATT-SCOPE"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W1B-ATT-SCOPE/GENERAL@condition:$.items[2]": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W1B-ATT-SCOPE/GENERAL@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W1B-ATT-SCOPE/GENERAL@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_scope_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W1B-ATT-SCOPE/GENERAL@condition:$.items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -139,6 +273,10 @@
       "DSP-59"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/LIKED_NOT_A_CONDITION@condition:$.items[3]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -150,6 +288,10 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/LIKED_NOT_A_CONDITION@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -161,6 +303,10 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/LIKED_NOT_A_CONDITION@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -178,6 +324,8 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -189,6 +337,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -200,6 +350,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -217,6 +369,8 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -228,6 +382,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -239,6 +395,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -256,6 +414,8 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -267,6 +427,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -278,6 +440,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -295,6 +459,17 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -306,6 +481,17 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -317,6 +503,17 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -325,28 +522,86 @@
      "role": "EXCLUDED",
      "expected": "EXCLUDED",
      "expectedDecisive": [
+      "DSP-59",
       "EX-1"
      ],
      "observed": "EXCLUDED",
      "decisive": [
+      "DSP-59",
       "EX-1"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0]": "EXCLUDED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0]": "EXCLUDED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0]": "EXCLUDED",
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0]": "EXCLUDED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
     {
-     "id": "unresolved_decisive_dsp_11",
+     "id": "excluded_decisive_dsp_64",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "DSP-59",
+      "DSP-64",
+      "EX-1"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "DSP-59",
+      "DSP-64",
+      "EX-1"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0]": "EXCLUDED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0]": "EXCLUDED",
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0]": "EXCLUDED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_ex_2",
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "DSP-11"
+      "DSP-11",
+      "DSP-59",
+      "EX-2"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "DSP-11"
+      "DSP-11",
+      "DSP-59",
+      "EX-2"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0]": "EXCLUDED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0]": "EXCLUDED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -364,6 +619,15 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@condition:$.items[3]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@condition:$.items[3]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -375,6 +639,15 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -386,36 +659,15 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "excluded",
-     "role": "EXCLUDED",
-     "expected": "EXCLUDED",
-     "expectedDecisive": [
-      "EX-1"
-     ],
-     "observed": "EXCLUDED",
-     "decisive": [
-      "EX-1"
-     ],
-     "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "unresolved_decisive_dsp_11",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
-     "expectedDecisive": [
-      "DSP-11"
-     ],
-     "observed": "UNRESOLVED",
-     "decisive": [
-      "DSP-11"
-     ],
-     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -433,6 +685,15 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@condition:$.items[3]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@condition:$.items[3]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -444,6 +705,15 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -455,6 +725,15 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -472,6 +751,12 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -483,6 +768,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -494,6 +785,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -509,6 +806,12 @@
       "SCOPE-1"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -526,6 +829,12 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -537,6 +846,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -548,6 +863,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -563,6 +884,12 @@
       "SCOPE-1"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -580,6 +907,8 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -591,6 +920,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -602,6 +933,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -619,6 +952,11 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -630,6 +968,11 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -641,6 +984,11 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -656,6 +1004,11 @@
       "SCOPE-1"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -668,15 +1021,19 @@
     {
      "id": "positive",
      "role": "POSITIVE",
-     "expected": "UNRESOLVED",
-     "expectedDecisive": [
-      "EX-4"
-     ],
-     "observed": "UNRESOLVED",
-     "decisive": [
-      "EX-4"
-     ],
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[3]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[3]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "APPLIES",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -688,6 +1045,14 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[3]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[3]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -699,6 +1064,41 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[3]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[3]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[3]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[3]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -714,40 +1114,37 @@
       "EX-4"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[3]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[3]": "EXCLUDED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "EXCLUDED",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
     {
-     "id": "unresolved_decisive_dsp_58",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
+     "id": "positive_decisive_dsp_58",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
      "expectedDecisive": [
-      "DSP-58",
-      "EX-4"
+      "DSP-58"
      ],
-     "observed": "UNRESOLVED",
+     "observed": "APPLIES_UNDER_CONVENTION",
      "decisive": [
-      "DSP-58",
-      "EX-4"
+      "DSP-58"
      ],
      "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "unresolved_decisive_dsp_11",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
-     "expectedDecisive": [
-      "DSP-11",
-      "EX-4"
-     ],
-     "observed": "UNRESOLVED",
-     "decisive": [
-      "DSP-11",
-      "EX-4"
-     ],
-     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[3]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[3]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -760,11 +1157,15 @@
     {
      "id": "positive",
      "role": "POSITIVE",
-     "expected": "APPLIES",
+     "expected": "CONTESTED",
      "expectedDecisive": [],
-     "observed": "APPLIES",
+     "observed": "CONTESTED",
      "decisive": [],
-     "livePeers": [],
+     "livePeers": [
+      "M3:menh:cu_mon:07b"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -779,6 +1180,8 @@
       "M3:menh:cu_mon:07a",
       "M3:menh:cu_mon:07b"
      ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -790,20 +1193,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "contested",
-     "role": "CONTESTED",
-     "expected": "CONTESTED",
-     "expectedDecisive": [],
-     "observed": "CONTESTED",
-     "decisive": [],
-     "livePeers": [
-      "M3:menh:cu_mon:07a",
-      "M3:menh:cu_mon:07b"
-     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -825,6 +1216,12 @@
       "DSP-58"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -836,6 +1233,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -847,6 +1250,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -861,7 +1270,15 @@
      "decisive": [
       "EX-4"
      ],
-     "livePeers": [],
+     "livePeers": [
+      "menh:thien_co@J2:147"
+     ],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "CONTESTED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "CONTESTED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -879,42 +1296,12 @@
      "livePeers": [
       "menh:thien_co@J2:147"
      ],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "excluded",
-     "role": "EXCLUDED",
-     "expected": "EXCLUDED",
-     "expectedDecisive": [
-      "EX-4"
-     ],
-     "observed": "EXCLUDED",
-     "decisive": [
-      "EX-4"
-     ],
-     "livePeers": [
-      "menh:thien_co@J2:147"
-     ],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "unresolved_decisive_ex_2",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
-     "expectedDecisive": [
-      "DSP-11",
-      "EX-2",
-      "EX-4"
-     ],
-     "observed": "UNRESOLVED",
-     "decisive": [
-      "DSP-11",
-      "EX-2",
-      "EX-4"
-     ],
-     "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "CONTESTED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "CONTESTED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -932,6 +1319,8 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -943,6 +1332,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -954,6 +1345,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -967,6 +1360,8 @@
      "livePeers": [
       "menh:thien_co@J2:149"
      ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -988,6 +1383,12 @@
       "DSP-58"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -999,6 +1400,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1010,6 +1417,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1025,40 +1438,12 @@
       "EX-4"
      ],
      "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "excluded",
-     "role": "EXCLUDED",
-     "expected": "EXCLUDED",
-     "expectedDecisive": [
-      "EX-4"
-     ],
-     "observed": "EXCLUDED",
-     "decisive": [
-      "EX-4"
-     ],
-     "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "unresolved_decisive_ex_2",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
-     "expectedDecisive": [
-      "DSP-11",
-      "EX-2",
-      "EX-4"
-     ],
-     "observed": "UNRESOLVED",
-     "decisive": [
-      "DSP-11",
-      "EX-2",
-      "EX-4"
-     ],
-     "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1076,6 +1461,12 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1087,6 +1478,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1098,51 +1495,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "excluded",
-     "role": "EXCLUDED",
-     "expected": "EXCLUDED",
-     "expectedDecisive": [
-      "EX-4"
-     ],
-     "observed": "EXCLUDED",
-     "decisive": [
-      "EX-4"
-     ],
-     "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "unresolved_decisive_dsp_58",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
-     "expectedDecisive": [
-      "DSP-58"
-     ],
-     "observed": "UNRESOLVED",
-     "decisive": [
-      "DSP-58"
-     ],
-     "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "unresolved_decisive_dsp_11",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
-     "expectedDecisive": [
-      "DSP-11"
-     ],
-     "observed": "UNRESOLVED",
-     "decisive": [
-      "DSP-11"
-     ],
-     "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1164,6 +1522,12 @@
       "DSP-58"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1175,6 +1539,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1186,6 +1556,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1201,40 +1577,12 @@
       "EX-4"
      ],
      "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "excluded",
-     "role": "EXCLUDED",
-     "expected": "EXCLUDED",
-     "expectedDecisive": [
-      "EX-4"
-     ],
-     "observed": "EXCLUDED",
-     "decisive": [
-      "EX-4"
-     ],
-     "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "unresolved_decisive_ex_2",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
-     "expectedDecisive": [
-      "DSP-11",
-      "EX-2",
-      "EX-4"
-     ],
-     "observed": "UNRESOLVED",
-     "decisive": [
-      "DSP-11",
-      "EX-2",
-      "EX-4"
-     ],
-     "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1252,6 +1600,8 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1263,6 +1613,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1274,6 +1626,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1295,6 +1649,12 @@
       "DSP-58"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1306,6 +1666,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1317,6 +1683,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1332,40 +1704,12 @@
       "EX-4"
      ],
      "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "excluded",
-     "role": "EXCLUDED",
-     "expected": "EXCLUDED",
-     "expectedDecisive": [
-      "EX-4"
-     ],
-     "observed": "EXCLUDED",
-     "decisive": [
-      "EX-4"
-     ],
-     "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "unresolved_decisive_ex_2",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
-     "expectedDecisive": [
-      "DSP-11",
-      "EX-2",
-      "EX-4"
-     ],
-     "observed": "UNRESOLVED",
-     "decisive": [
-      "DSP-11",
-      "EX-2",
-      "EX-4"
-     ],
-     "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1383,6 +1727,13 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[4].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[4].items[1]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@condition:$.items[4]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@condition:$.items[4]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1394,6 +1745,13 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[4].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[4].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[4]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[4]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1405,36 +1763,13 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "excluded",
-     "role": "EXCLUDED",
-     "expected": "EXCLUDED",
-     "expectedDecisive": [
-      "EX-1"
-     ],
-     "observed": "EXCLUDED",
-     "decisive": [
-      "EX-1"
-     ],
-     "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "unresolved_decisive_dsp_11",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
-     "expectedDecisive": [
-      "DSP-11"
-     ],
-     "observed": "UNRESOLVED",
-     "decisive": [
-      "DSP-11"
-     ],
-     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[4].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[4].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[4]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[4]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1452,6 +1787,10 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1463,6 +1802,10 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1474,6 +1817,25 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_seat_label_differs",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "EXCLUDED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1491,6 +1853,13 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[3]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[3]": "APPLIES",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "APPLIES",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1502,6 +1871,13 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[3]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1513,6 +1889,13 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[3]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1530,6 +1913,13 @@
       "DSP-64"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[3]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1547,6 +1937,10 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1558,6 +1952,10 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1569,6 +1967,10 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1586,6 +1988,12 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[3]": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1597,6 +2005,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[3]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1608,6 +2022,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[3]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1623,6 +2043,12 @@
       "B3-ADJ-v1-016"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[3]": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1640,6 +2066,11 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1651,6 +2082,11 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1662,6 +2098,11 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1679,6 +2120,10 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1690,6 +2135,10 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1701,6 +2150,10 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1718,6 +2171,11 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[1]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1729,6 +2187,11 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1740,6 +2203,11 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1755,6 +2223,11 @@
       "SCOPE-1"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[1]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1776,6 +2249,15 @@
       "DSP-59"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[1]": "APPLIES",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "APPLIES",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1787,6 +2269,15 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1798,6 +2289,15 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1817,6 +2317,15 @@
       "DSP-64"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1834,6 +2343,8 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1845,6 +2356,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1856,6 +2369,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1873,6 +2388,10 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1884,6 +2403,10 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1895,6 +2418,10 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1910,6 +2437,10 @@
       "B3-ADJ-v1-016"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1927,6 +2458,8 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1938,6 +2471,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1949,6 +2484,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -1966,6 +2503,12 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1977,6 +2520,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -1988,6 +2537,12 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2003,6 +2558,12 @@
       "SCOPE-1"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -2015,11 +2576,16 @@
     {
      "id": "positive",
      "role": "POSITIVE",
-     "expected": "UNRESOLVED",
+     "expected": "APPLIES",
      "expectedDecisive": [],
-     "observed": "UNRESOLVED",
+     "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2031,6 +2597,11 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2042,6 +2613,31 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -2063,6 +2659,20 @@
       "DSP-58"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2074,6 +2684,20 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2085,6 +2709,20 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2093,13 +2731,29 @@
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
+      "DSP-11",
       "EX-4"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
+      "DSP-11",
       "EX-4"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2117,44 +2771,55 @@
       "EX-4"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
     {
-     "id": "positive_decisive_b3_adj_v1_016",
-     "role": "POSITIVE",
-     "expected": "APPLIES_UNDER_CONVENTION",
-     "expectedDecisive": [
-      "B3-ADJ-v1-016",
-      "DSP-58"
-     ],
-     "observed": "APPLIES_UNDER_CONVENTION",
-     "decisive": [
-      "B3-ADJ-v1-016",
-      "DSP-58"
-     ],
-     "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "unresolved_decisive_dsp_64",
+     "id": "unresolved_decisive_ex_2",
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
       "DSP-11",
       "DSP-59",
-      "DSP-64",
+      "EX-2",
       "EX-4"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
       "DSP-11",
       "DSP-59",
-      "DSP-64",
+      "EX-2",
       "EX-4"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -2167,15 +2832,13 @@
     {
      "id": "positive",
      "role": "POSITIVE",
-     "expected": "APPLIES_UNDER_CONVENTION",
-     "expectedDecisive": [
-      "DSP-58"
-     ],
-     "observed": "APPLIES_UNDER_CONVENTION",
-     "decisive": [
-      "DSP-58"
-     ],
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2187,6 +2850,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2198,42 +2863,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "unresolved",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
-     "expectedDecisive": [
-      "EX-4"
-     ],
-     "observed": "UNRESOLVED",
-     "decisive": [
-      "EX-4"
-     ],
-     "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "unresolved_decisive_dsp_59",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
-     "expectedDecisive": [
-      "DSP-11",
-      "DSP-59",
-      "DSP-64",
-      "EX-4"
-     ],
-     "observed": "UNRESOLVED",
-     "decisive": [
-      "DSP-11",
-      "DSP-59",
-      "DSP-64",
-      "EX-4"
-     ],
-     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -2251,6 +2882,10 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2262,6 +2897,10 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2273,6 +2912,10 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2288,6 +2931,10 @@
       "M3W1B-ROW-SEAT"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -2309,6 +2956,21 @@
       "DSP-58"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2320,6 +2982,21 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2331,6 +3008,21 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2339,13 +3031,30 @@
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
+      "DSP-11",
       "EX-4"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
+      "DSP-11",
       "EX-4"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2363,23 +3072,21 @@
       "EX-4"
      ],
      "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "positive_decisive_b3_adj_v1_016",
-     "role": "POSITIVE",
-     "expected": "APPLIES_UNDER_CONVENTION",
-     "expectedDecisive": [
-      "B3-ADJ-v1-016",
-      "DSP-58"
-     ],
-     "observed": "APPLIES_UNDER_CONVENTION",
-     "decisive": [
-      "B3-ADJ-v1-016",
-      "DSP-58"
-     ],
-     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2397,23 +3104,57 @@
       "EX-4"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
     {
-     "id": "unresolved_decisive_dsp_11",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
+     "id": "excluded_decisive_ex_2",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
      "expectedDecisive": [
-      "DSP-11",
+      "DSP-59",
+      "DSP-64",
+      "EX-2",
       "EX-4"
      ],
-     "observed": "UNRESOLVED",
+     "observed": "EXCLUDED",
      "decisive": [
-      "DSP-11",
+      "DSP-59",
+      "DSP-64",
+      "EX-2",
       "EX-4"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -2431,6 +3172,20 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2442,6 +3197,20 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2453,6 +3222,20 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2470,6 +3253,20 @@
       "EX-4"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2485,6 +3282,49 @@
       "DSP-58"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_dsp_11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2504,21 +3344,53 @@
       "EX-4"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
     {
-     "id": "unresolved_decisive_dsp_11",
+     "id": "unresolved_decisive_ex_2",
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "DSP-11"
+      "DSP-11",
+      "DSP-59",
+      "EX-2"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "DSP-11"
+      "DSP-11",
+      "DSP-59",
+      "EX-2"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -2540,6 +3412,20 @@
       "DSP-58"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2551,6 +3437,20 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2562,6 +3462,20 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2579,6 +3493,20 @@
       "EX-4"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2587,49 +3515,66 @@
      "role": "EXCLUDED",
      "expected": "EXCLUDED",
      "expectedDecisive": [
+      "DSP-59",
+      "DSP-64",
       "EX-4"
      ],
      "observed": "EXCLUDED",
      "decisive": [
+      "DSP-59",
+      "DSP-64",
       "EX-4"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
     {
-     "id": "positive_decisive_b3_adj_v1_016",
-     "role": "POSITIVE",
-     "expected": "APPLIES_UNDER_CONVENTION",
-     "expectedDecisive": [
-      "B3-ADJ-v1-016",
-      "DSP-58"
-     ],
-     "observed": "APPLIES_UNDER_CONVENTION",
-     "decisive": [
-      "B3-ADJ-v1-016",
-      "DSP-58"
-     ],
-     "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "excluded_decisive_dsp_59",
+     "id": "excluded_decisive_ex_2",
      "role": "EXCLUDED",
      "expected": "EXCLUDED",
      "expectedDecisive": [
       "DSP-59",
       "DSP-64",
+      "EX-2",
       "EX-4"
      ],
      "observed": "EXCLUDED",
      "decisive": [
       "DSP-59",
       "DSP-64",
+      "EX-2",
       "EX-4"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1].items[1]": "EXCLUDED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -2642,15 +3587,13 @@
     {
      "id": "positive",
      "role": "POSITIVE",
-     "expected": "APPLIES_UNDER_CONVENTION",
-     "expectedDecisive": [
-      "DSP-58"
-     ],
-     "observed": "APPLIES_UNDER_CONVENTION",
-     "decisive": [
-      "DSP-58"
-     ],
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2662,6 +3605,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2673,74 +3618,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "unresolved",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
-     "expectedDecisive": [
-      "EX-4"
-     ],
-     "observed": "UNRESOLVED",
-     "decisive": [
-      "EX-4"
-     ],
-     "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "excluded",
-     "role": "EXCLUDED",
-     "expected": "EXCLUDED",
-     "expectedDecisive": [
-      "DSP-59",
-      "DSP-64",
-      "EX-4"
-     ],
-     "observed": "EXCLUDED",
-     "decisive": [
-      "DSP-59",
-      "DSP-64",
-      "EX-4"
-     ],
-     "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "positive_decisive_b3_adj_v1_016",
-     "role": "POSITIVE",
-     "expected": "APPLIES_UNDER_CONVENTION",
-     "expectedDecisive": [
-      "B3-ADJ-v1-016",
-      "DSP-58"
-     ],
-     "observed": "APPLIES_UNDER_CONVENTION",
-     "decisive": [
-      "B3-ADJ-v1-016",
-      "DSP-58"
-     ],
-     "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "unresolved_decisive_dsp_11",
-     "role": "UNRESOLVED",
-     "expected": "UNRESOLVED",
-     "expectedDecisive": [
-      "DSP-11",
-      "EX-4"
-     ],
-     "observed": "UNRESOLVED",
-     "decisive": [
-      "DSP-11",
-      "EX-4"
-     ],
-     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -2758,6 +3637,11 @@
      "observed": "UNRESOLVED",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2769,6 +3653,11 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2780,6 +3669,11 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2795,6 +3689,11 @@
       "EX-1"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -2812,6 +3711,11 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2823,6 +3727,11 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2834,6 +3743,11 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2849,23 +3763,11 @@
       "SCOPE-1"
      ],
      "livePeers": [],
-     "factProblems": [],
-     "ok": true
-    },
-    {
-     "id": "excluded",
-     "role": "EXCLUDED",
-     "expected": "EXCLUDED",
-     "expectedDecisive": [
-      "EX-1",
-      "SCOPE-1"
-     ],
-     "observed": "EXCLUDED",
-     "decisive": [
-      "EX-1",
-      "SCOPE-1"
-     ],
-     "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -2883,6 +3785,10 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[3]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2894,6 +3800,10 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2905,6 +3815,10 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2920,6 +3834,10 @@
       "B3-ADJ-v1-016"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[3]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -2932,11 +3850,13 @@
     {
      "id": "positive",
      "role": "POSITIVE",
-     "expected": "UNRESOLVED",
+     "expected": "APPLIES",
      "expectedDecisive": [],
-     "observed": "UNRESOLVED",
+     "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2948,6 +3868,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2959,6 +3881,8 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -2982,6 +3906,21 @@
       "SCOPE-1"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -2993,6 +3932,21 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -3004,6 +3958,21 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -3021,6 +3990,21 @@
       "EX-1"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "EX-1/NO_TAIL@exclusion:$": "APPLIES",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "SCOPE-1/ADD@condition:$.items[2]": "EXCLUDED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "EXCLUDED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -3040,6 +4024,57 @@
       "EX-1"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "EX-1/NO_TAIL@exclusion:$": "APPLIES",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "SCOPE-1/ADD@condition:$.items[2]": "EXCLUDED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "EXCLUDED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded_decisive_ex_2",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "DSP-59",
+      "DSP-64",
+      "EX-1",
+      "EX-2"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "DSP-59",
+      "DSP-64",
+      "EX-1",
+      "EX-2"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[0].items[1]": "EXCLUDED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[1]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "APPLIES",
+      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "SCOPE-1/ADD@condition:$.items[2]": "EXCLUDED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "EXCLUDED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }
@@ -3061,6 +4096,17 @@
       "DSP-64"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1].items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@condition:$.items[2].items[1]": "APPLIES",
+      "DSP-59/HOST_ANY@condition:$.items[2].items[1]": "APPLIES",
+      "DSP-64/ZONE_HOST@condition:$.items[2].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -3072,6 +4118,17 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -3083,6 +4140,17 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -3098,6 +4166,17 @@
       "DSP-11"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1].items[1]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@condition:$.items[2].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@condition:$.items[2].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@condition:$.items[2].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2].items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     },
@@ -3113,6 +4192,17 @@
       "DSP-59"
      ],
      "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1].items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@condition:$.items[2].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@condition:$.items[2].items[1]": "APPLIES",
+      "DSP-64/ZONE_HOST@condition:$.items[2].items[1]": "APPLIES",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
     }

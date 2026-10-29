@@ -23,13 +23,32 @@ export const RESULTS = ['APPLIES', 'APPLIES_UNDER_CONVENTION', 'CONTESTED', 'EXC
 export const ORIGINS = ['SOURCE_STATED', 'SCHOOL_RULE', 'PROJECT_CONVENTION', 'EDITORIAL_SPLIT', 'RESEARCH_UNRESOLVED'];
 export const DOMAINS = ['CHARACTER', 'MORALITY', 'STATUS', 'OFFICE', 'VOCATION', 'WEALTH', 'PROPERTY', 'KIN', 'MARRIAGE', 'CHILDREN', 'SERVANTS', 'TRAVEL', 'PATRONS', 'HEALTH', 'LONGEVITY', 'DEATH', 'FORTUNE', 'FATE', 'WELLBEING', 'SEAT_GRADE'];
 export const VALENCES = ['FAVOURABLE', 'UNFAVOURABLE', 'MIXED', 'NEUTRAL'];
-export const ENCODE_STATUSES = ['READY', 'READY_PENDING_DECISION', 'ENCODABLE_PENDING_RESEARCH', 'NEEDS_PREDICATE', 'NOT_COMPUTABLE'];
+// MIGRATION_PENDING (as in wave 1a): an existing SPECS candidate already encodes the same primary locator; Codex migrates
+// it (H-P1-3) and adds this cell's anchor instead of encoding a second unit. encodeStatusIfNew keeps the status the
+// tree alone would have.
+export const ENCODE_STATUSES = ['READY', 'READY_PENDING_DECISION', 'ENCODABLE_PENDING_RESEARCH', 'NEEDS_PREDICATE', 'MIGRATION_PENDING'];
+const STATUS_RANK = ['READY', 'READY_PENDING_DECISION', 'ENCODABLE_PENDING_RESEARCH', 'NEEDS_PREDICATE'];
+// Owner decisions behind conventions (review MEDIUM-3): a unit that depends on one is never READY.
+const DECISION = { 'SCH.BRIGHTNESS': 'D-1', 'SCH.TU_HOA': 'D-3', 'SCOPE-1': 'D-8a', 'M3W1B-ROW-SEAT': 'D-8', 'M3W1B-ATT-SCOPE': 'D-8', 'M3W1B-EX-DOMAIN': 'D-8' };
+const BRS = ['Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+const NOT_IN_TEMPLE = ['V', 'Đ', 'B', 'H'];
+// D-1 alternative SEAT_LABEL_OWN_TABLE (wave 1a id and approach): every brightness leaf of the host is replaced by the
+// seats its own Mệnh table labels with one of the leaf's grades. BDD (不得地) matches only the 不入廟 set.
+function seatLabelTree(table, host, grades) {
+    const notTemple = NOT_IN_TEMPLE.every((g) => grades.includes(g)) && !grades.includes('M');
+    const hit = BRS.filter((b) => grades.includes(table.seats[b]) || (table.seats[b] === 'BDD' && notTemple)), open = BRS.filter((b) => !table.seats[b]);
+    const br = (xs) => ({ op: 'branch', target: 'menh', branchIds: xs.map((b) => BRS.indexOf(b) + 1) });
+    const parts = [...(hit.length ? [br(hit)] : []), ...(open.length ? [{ op: 'and', items: [br(open), { op: 'unresolved', operand: 'formation' }] }] : [])];
+    return parts.length === 0 ? { op: 'and', items: [{ op: 'star_present', target: 'menh', starId: host }, { op: 'not', item: { op: 'star_present', target: 'menh', starId: host } }] } : parts.length === 1 ? parts[0] : { op: 'or', items: parts };
+}
+const relabel = (n, table, host) => (!n ? n : n.op === 'brightness' && n.star === host ? seatLabelTree(table, host, n.grades)
+    : { ...n, ...(n.items ? { items: n.items.map((c) => relabel(c, table, host)) } : {}), ...(n.item ? { item: relabel(n.item, table, host) } : {}) });
 export const ROLES = ['POSITIVE', 'NEGATIVE', 'UNRESOLVED', 'EXCLUDED', 'CONTESTED'];
 const OPS = new Set(['and', 'or', 'not', 'star_present', 'star_absent', 'same_palace', 'opposite', 'branch', 'tam_hop', 'tam_phuong_tu_chinh', 'host_stars', 'birth_stem', 'native_sex', 'tu_hoa', 'brightness', 'unresolved']);
 // The stricter of the two bounds: the per-entry leaf evaluator (conditional/contract.js LIMITS: 64 nodes, depth 8,
 // 8 children) and the reviewed V3 limits (256 / 16 / 16). Checked on every tree and every alternative tree.
 const LIMITS = { nodes: 64, depth: 8, children: 8 };
-const META = ['_o', '_c', '_alt', '_pf'];
+const META = ['_o', '_c', '_alt', '_pf', '_need', '_inadm'];
 
 const lf = (t) => t.replace(/\r\n/g, '\n');
 export const sha = (t) => createHash('sha256').update(t, 'utf8').digest('hex');
@@ -141,7 +160,7 @@ export function build({ src = SRC, witnessInputs } = {}) {
         if (!ENCODE_STATUSES.includes(a.encodeStatus)) err(`encodeStatus ${a.encodeStatus}`);
         if (!a.gloss || !a.glossVi) err('gloss and glossVi required');
         // trees
-        const nodes = [], conventions = [], altSpecs = [];
+        const nodes = [], conventions = [], altSpecs = [], inadmFromNodes = [];
         const walk = (n, side, path, depth, inherited, count) => {
             if (!n || typeof n !== 'object') { err(`${side} ${path}: not a node`); return; }
             if (++count.n > LIMITS.nodes || depth > LIMITS.depth) err(`${side}: tree limit`);
@@ -153,11 +172,16 @@ export function build({ src = SRC, witnessInputs } = {}) {
             if (n._o === 'PROJECT_CONVENTION' && !own.length && !inherited.length) err(`${side} ${path}: PROJECT_CONVENTION node names no convention`);
             if (n._o === 'SCHOOL_RULE' && !own.some((id) => id.startsWith('SCH.'))) err(`${side} ${path}: SCHOOL_RULE node without SCH.* id`);
             if (n._o === 'RESEARCH_UNRESOLVED' && !own.some((id) => id.startsWith('RU.'))) err(`${side} ${path}: RESEARCH_UNRESOLVED node without RU.* id`);
-            if (n.op === 'unresolved' && !own.length && !inherited.length) err(`${side} ${path}: placeholder outside any convention`);
+            if (n.op === 'unresolved' && !own.length && !inherited.length && !n._need) err(`${side} ${path}: placeholder outside any convention`);
+            if (n._need && (n.op !== 'unresolved' || n._o !== 'SOURCE_STATED')) err(`${side} ${path}: a missing-predicate node must be a SOURCE_STATED placeholder`);
+            if (n.op === 'unresolved' && !n._pf && (own.some((id) => id.startsWith('RU.')) || n._need)) err(`${side} ${path}: placeholder without placeholderFor`);
             if (n.op === 'brightness' && !own.includes('SCH.BRIGHTNESS')) err(`${side} ${path}: brightness leaf must be SCH.BRIGHTNESS`);
             const rec = { side, path, op: n.op, origin: n._o, conventions: own };
             if (inherited.length) rec.withinConventions = [...inherited];
             if (n._pf) rec.placeholderFor = n._pf;
+            if (n._need) rec.predicateNeed = n._need;
+            if (n.op === 'unresolved') rec.unresolvedReason = n._need ? 'PREDICATE_UNSUPPORTED' : n._o === 'PROJECT_CONVENTION' ? 'CONVENTION_OPEN' : [...own, ...inherited].includes('RU.READING_OPEN') ? 'READING_OPEN' : 'FORMATION_UNDEFINED';
+            for (const x of n._inadm || []) inadmFromNodes.push(x);
             nodes.push(rec);
             for (const id of own) conventions.push({ id, side, path });
             for (const alt of n._alt || []) altSpecs.push({ ...alt, side, path });
@@ -177,6 +201,23 @@ export function build({ src = SRC, witnessInputs } = {}) {
                 alternatives.push({ convention: s.conv, alternative: s.id, rewrite: s.rewrite, side: s.side, path: s.path, [s.side]: tree });
             } catch (e) { err(`alternative ${s.conv}/${s.id} at ${s.side} ${s.path}: ${e.message}`); }
         }
+        const table = src.SEAT_LABELS?.[a.host];
+        if (table && nodes.some((n) => n.op === 'brightness')) {
+            const alt = { convention: 'SCH.BRIGHTNESS', alternative: 'SEAT_LABEL_OWN_TABLE (D-1 alternative, generated; school rule, not a decisive convention)', rewrite: 'SCHOOL_TABLE (the host entry\'s own Mệnh table)', side: 'both', path: '$', condition: relabel(condition, table, a.host), exclusion: relabel(exclusion, table, a.host) };
+            const lim = limitProblem(alt.condition) || limitProblem(alt.exclusion);
+            if (lim) err(`seat-label alternative: ${lim}`); else alternatives.push(alt);
+        }
+        if (a.existingEncoding?.specsExclusionAlternative) {
+            const cand = json('docs/knowledge/research/contextual-stars-v2/SPECS.json').candidates.find((c) => c.id === a.existingEncoding.candidateId);
+            if (!cand) err(`unknown SPECS candidate ${a.existingEncoding.candidateId}`);
+            else if (!(cand.evidence || []).some((e) => e.source === 'J2' && e.role === 'primary' && e.startLine === a.line)) err(`${cand.id} is not primary on J2:${a.line}`);
+            else if (!exclusion || !conventions.some((c) => c.id === 'EX-4' && c.side === 'exclusion' && c.path === '$')) err('which-entry alternative needs an EX-4 exclusion root');
+            else {
+                const lim = limitProblem(cand.exclusion);
+                if (lim) err(`SPECS exclusion: ${lim}`);
+                alternatives.push({ convention: 'EX-4', alternative: `WHICH_ENTRY_TU_VI (D-8: the exclusion of ${cand.id}, from the Tử Vi entry counter-verses)`, rewrite: 'EXCLUSION_REPLACE (existing SPECS encoding of the same locator)', side: 'exclusion', path: '$', exclusion: cand.exclusion });
+            }
+        }
         const has = (id) => conventions.some((c) => c.id === id);
         const notComputable = [];
         if (has('SCH.BRIGHTNESS')) notComputable.push('SCH.BRIGHTNESS (profile or table not approved: D-1)');
@@ -184,6 +225,7 @@ export function build({ src = SRC, witnessInputs } = {}) {
         if (has('SCH.TU_HOA')) notComputable.push('SCH.TU_HOA (D-3: transformed-operand guard, TU_HOA_BINDING_UNRESOLVED)');
         if (has('SCOPE-1')) notComputable.push('SCOPE-1/DIRECTIONAL (NOT_COMPUTABLE_YET)');
         if (has('EX-1')) notComputable.push('EX-1/PAIR_LEVEL (ATTACH_PAIR_LEVEL: no attachments entry)', 'EX-1/ENTRY_LEVEL (NOT_COMPUTABLE_YET)');
+        if (a.exclusionRule) notComputable.push('M3W1B-EX-DOMAIN/LITERAL_EX4 (every adverse own-entry counter-clause as an arm; NOT_COMPUTABLE_YET: see exclusionRule.notIncluded)');
         notComputable.push(...(a.notComputableExtra || []));
         for (const d of notComputable) if (!reg.has(d.split(/[ /]/)[0])) err(`notComputable names unknown convention: ${d}`);
         for (const c of a.conditionEvidence || []) if (!(L[c.line - 1] || '').includes(c.text)) err(`conditionEvidence J2:${c.line} does not contain ${c.text}`);
@@ -196,6 +238,19 @@ export function build({ src = SRC, witnessInputs } = {}) {
             if (!w.cast || ![w.cast.day, w.cast.month, w.cast.year, w.cast.hour].every(Number.isInteger) || ![1, -1].includes(w.cast.gender)) err(`witness ${w.id}: cast input`);
         }
         const pos = witnesses.find((w) => w.role === 'POSITIVE');
+        // Authored short forms that the derived decision blockers below restate are dropped.
+        const blockers = new Set(a.blockers.filter((b) => !(a.layer === 'BRANCH_TABLE' && /^D-1 \(seat label\)$/.test(b)) && !/^D-8a$/.test(b) && !/^D-1$/.test(b) && !/^D-3$/.test(b)));
+        for (const c of conventions) if (DECISION[c.id]) blockers.add(`${DECISION[c.id]} (${c.id})`);
+        if (a.layer === 'BRANCH_TABLE') blockers.add('D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)');
+        if (a.exclusionRule) blockers.add('D-8 (M3W1B-EX-DOMAIN arm selection)');
+        for (const n of nodes) if (n.predicateNeed) blockers.add(`H-P2-1 ${n.predicateNeed}${n.side === 'exclusion' ? ' (exclusion arm)' : ''}`);
+        if (a.existingEncoding) { blockers.add(`existing SPECS candidate ${a.existingEncoding.candidateId} (${a.existingEncoding.relation}): migrate, do not encode twice`); blockers.add('D-8 (which entry governs the pair)'); }
+        const derivedDecision = [...blockers].some((b) => /^D-/.test(b));
+        let encodeStatusIfNew = a.encodeStatus;
+        if (!STATUS_RANK.includes(encodeStatusIfNew)) err(`authored encodeStatus ${encodeStatusIfNew}`);
+        if (encodeStatusIfNew === 'READY' && derivedDecision) err('READY but depends on an owner decision (D-*): must be READY_PENDING_DECISION or higher');
+        if (nodes.some((n) => n.predicateNeed && n.side === 'condition') && encodeStatusIfNew !== 'NEEDS_PREDICATE') err('a condition-side missing predicate requires NEEDS_PREDICATE');
+        const encodeStatus = a.existingEncoding ? 'MIGRATION_PENDING' : encodeStatusIfNew;
         const unit = {
             unitId, source: 'M3_AUTHORED', coverage: 'RESEARCH_ONLY', cellId: `menh:${a.host}`, starId: a.host, palace: 'menh', supporting: false, kind: a.kind, layer: a.layer,
             planClauseId: a.plan, ...(a.split ? { split: a.split } : {}),
@@ -204,12 +259,13 @@ export function build({ src = SRC, witnessInputs } = {}) {
             ...(a.seatText ? { seatText: a.seatText } : {}), ...(a.seatLabel ? { seatLabel: a.seatLabel } : {}),
             gloss: a.gloss, glossVi: a.glossVi, valence: a.valence, valenceBasis: a.valenceBasis, ...(a.sourceStrength ? { sourceStrength: a.sourceStrength } : {}),
             domains: a.domains, ...(a.kinRole ? { kinRole: a.kinRole } : {}), timing: 'NATAL', nature: 'TRADITIONAL_SYMBOLIC',
-            condition, exclusion, conventions, alternatives, notComputable, inadmissible: a.inadmissible || [], nodes,
+            condition, exclusion, conventions, alternatives, notComputable, inadmissible: [...(a.inadmissible || []), ...new Set(inadmFromNodes)], nodes,
             ...(conditionEvidence.length ? { conditionEvidence } : {}),
             ...(a.predicateQuestion ? { predicateQuestion: a.predicateQuestion } : {}),
             disputes: a.disputes || [],
             expected: pos ? { result: pos.expected, decisive: pos.decisive || [], witness: pos.id } : null,
-            notes: a.notes, witnesses, encodeStatus: a.encodeStatus, blockers: a.blockers,
+            ...(a.exclusionRule ? { exclusionRule: a.exclusionRule } : {}), ...(a.existingEncoding ? { existingEncoding: (({ specsExclusionAlternative, ...e }) => e)(a.existingEncoding) } : {}),
+            notes: a.notes, witnesses, encodeStatus, ...(encodeStatus !== encodeStatusIfNew ? { encodeStatusIfNew } : {}), blockers: [...blockers].sort(),
             status: { sourceFidelity: 'NOT_REVIEWED', editorialRelease: 'WITHHELD', traditionalValidation: 'NONE', sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
             publication: 'WITHHELD',
         };

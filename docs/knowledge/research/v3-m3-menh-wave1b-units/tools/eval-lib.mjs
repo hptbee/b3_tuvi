@@ -123,10 +123,13 @@ export function evaluateAll(doc, chart) {
     const out = new Map();
     for (const u of doc.units) {
         const baseCore = cores.get(u.unitId);
-        const decisive = new Set();
+        const decisive = new Set(), alternativeCores = {};
         for (const a of u.alternatives || []) {
             const alt = core(status, u, a.condition !== undefined ? a.condition : u.condition, a.exclusion !== undefined ? a.exclusion : u.exclusion);
-            if (alt !== baseCore) decisive.add(a.convention);
+            alternativeCores[`${a.convention}/${a.alternative.split(' ')[0]}@${a.side}:${a.path}`] = alt;
+            // A school alternative (SCH.*: the D-1 seat-label profile) is recorded but never counted as a decisive
+            // convention (wave 1a practice): D-1 is a school-table choice, not a PROJECT_CONVENTION.
+            if (alt !== baseCore && !a.convention.startsWith('SCH.')) decisive.add(a.convention);
         }
         const livePeers = [];
         for (const r of doc.relations || []) {
@@ -137,7 +140,10 @@ export function evaluateAll(doc, chart) {
         }
         let result = baseCore;
         if (baseCore === 'MATCH') result = livePeers.length ? 'CONTESTED' : decisive.size ? 'APPLIES_UNDER_CONVENTION' : 'APPLIES';
-        out.set(u.unitId, { result, decisive: [...decisive].sort(), core: baseCore, livePeers: livePeers.sort() });
+        // The contract result each alternative would give on this chart (peers applied the same way).
+        const toResult = (c) => (c === 'MATCH' ? (livePeers.length ? 'CONTESTED' : 'APPLIES') : c);
+        const alternativeResults = Object.fromEntries(Object.entries(alternativeCores).sort(([x], [y]) => x.localeCompare(y)).map(([k, c]) => [k, toResult(c)]));
+        out.set(u.unitId, { result, decisive: [...decisive].sort(), core: baseCore, livePeers: livePeers.sort(), alternativeResults });
     }
     return out;
 }
@@ -156,9 +162,10 @@ export function verifyWitnesses(doc) {
             const problems = factProblems(chart, w.requiredFacts);
             if (certainty !== 'COMPUTED') problems.push(`calendar certainty ${certainty}`);
             const r = all.get(u.unitId);
-            const ok = !problems.length && r.result === w.expected && same(r.decisive, w.decisive || []);
+            const altOk = JSON.stringify(r.alternativeResults) === JSON.stringify(w.alternativeResults || {});
+            const ok = !problems.length && r.result === w.expected && same(r.decisive, w.decisive || []) && altOk;
             if (!ok) failures++;
-            return { id: w.id, role: w.role, expected: w.expected, expectedDecisive: w.decisive || [], observed: r.result, decisive: r.decisive, livePeers: r.livePeers, factProblems: problems, ok };
+            return { id: w.id, role: w.role, expected: w.expected, expectedDecisive: w.decisive || [], observed: r.result, decisive: r.decisive, livePeers: r.livePeers, alternativeResults: r.alternativeResults, alternativeResultsMatch: altOk, factProblems: problems, ok };
         });
         rows.push({ unitId: u.unitId, witnesses: ws, ok: ws.every((w) => w.ok) });
     }

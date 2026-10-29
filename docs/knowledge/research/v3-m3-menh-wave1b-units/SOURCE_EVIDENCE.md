@@ -77,6 +77,16 @@ Both cells come from the merged plan `v3-m3-menh-batch-1/menh-batch.authored.jso
 
 Both are NEW_AUTHORING: no Ref001 unit and no SPECS candidate. The build checks each unit against the plan row, comparing line, line hash, segments and clause hash.
 
+### Existing encodings, by primary line
+
+Every SPECS candidate's `evidence[]` with `role: primary` and every star-specs unit locator were searched for J2:291–306 and J2:311–326. One hit:
+
+| J2 | Existing encoding | This packet |
+| --- | --- | --- |
+| 316 | `CSI-v1-tu_vi-menh-23` (starId tu_vi, sourceEntry thien_tuong, SOURCE_DISPUTED, DETERMINATE; migration register under D-8). Same condition: Thiên Tướng + Tử Vi at Thìn/Tuất, no stem. Exclusion from the Tử Vi entry (J2:127, 135, 137, 139). | thien_tuong:09, MIGRATION_PENDING; this unit's exclusion is the Thiên Tướng entry's J2:326 arm; the SPECS exclusion is recorded as the `EX-4 / WHICH_ENTRY_TU_VI` alternative (D-8) |
+
+No star-specs unit has a locator in these lines.
+
 ## 4. Disputes: all 61 OPEN SPECS disputes scanned
 
 Each dispute's text and evidence were searched for J2 lines 291–330 and for 巨門, 天相, cu_mon and thien_tuong.

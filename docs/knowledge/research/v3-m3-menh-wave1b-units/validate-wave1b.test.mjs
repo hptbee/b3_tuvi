@@ -9,7 +9,7 @@ import * as SRC from './units.src.mjs';
 const json = (f) => JSON.parse(readFileSync(join(HERE, f), 'utf8'));
 const clone = (x) => JSON.parse(JSON.stringify(x));
 // A src copy whose units can be edited (trees keep their origin metadata through a JSON clone).
-const srcWith = (edit) => { const s = { UNITS: clone(SRC.UNITS), RELATIONS: clone(SRC.RELATIONS), IDENTITY_CLAUSES: clone(SRC.IDENTITY_CLAUSES), NOT_AUTHORED: clone(SRC.NOT_AUTHORED) }; edit(s); return s; };
+const srcWith = (edit) => { const s = { UNITS: clone(SRC.UNITS), RELATIONS: clone(SRC.RELATIONS), IDENTITY_CLAUSES: clone(SRC.IDENTITY_CLAUSES), NOT_AUTHORED: clone(SRC.NOT_AUTHORED), SEAT_LABELS: clone(SRC.SEAT_LABELS) }; edit(s); return s; };
 const unit = (s, id) => s.UNITS.find((u) => u.id === id);
 const joined = (problems) => problems.join('\n');
 
@@ -27,7 +27,7 @@ test('independent recomputation: every locator line hash and clause re-hash agai
         assert.ok(L[u.locator.line - 1].includes(u.clause), u.unitId);
         assert.equal(sha(u.clause), u.clauseSha256, u.unitId);
     }
-    assert.equal(doc.units.length, 49);
+    assert.equal(doc.units.length, 50);
     assert.ok(doc.units.every((u) => u.publication === 'WITHHELD'));
 });
 
@@ -59,8 +59,8 @@ test('tamper: an unknown convention id is refused', () => {
 });
 
 test('tamper: a placeholder outside any convention is refused', () => {
-    const s = srcWith((s) => { const n = unit(s, 'cu_mon:14').condition.items[2]; n._o = 'SOURCE_STATED'; delete n._c; });
-    assert.match(joined(validate({ src: s })), /cu_mon:14: condition \$\.items\[2\]: placeholder outside any convention/);
+    const s = srcWith((s) => { const n = unit(s, 'cu_mon:08c').condition.items[3]; n._o = 'SOURCE_STATED'; delete n._c; });
+    assert.match(joined(validate({ src: s })), /cu_mon:08c: condition \$\.items\[3\]: placeholder outside any convention/);
 });
 
 test('tamper: dropping a unit leaves its plan clause uncovered', () => {
@@ -111,4 +111,31 @@ test('checkDoc: a POSITIVE witness cannot be DOES_NOT_APPLY and a NEGATIVE must 
     const p = joined(checkDoc(doc));
     assert.match(p, /thien_tuong:04c positive: a POSITIVE witness cannot be DOES_NOT_APPLY/);
     assert.match(p, /a NEGATIVE witness must be DOES_NOT_APPLY/);
+});
+
+test('tamper: a unit that depends on an owner decision cannot be READY (D-8 for packet conventions, D-1 for table rows)', () => {
+    const s1 = srcWith((s) => { unit(s, 'thien_tuong:08').encodeStatus = 'READY'; });
+    assert.match(joined(validate({ src: s1 })), /thien_tuong:08: READY but depends on an owner decision/);
+    const s2 = srcWith((s) => { unit(s, 'cu_mon:16').encodeStatus = 'READY'; });
+    assert.match(joined(validate({ src: s2 })), /cu_mon:16: READY but depends on an owner decision/);
+});
+
+test('tamper: a missing-predicate node must stay a SOURCE_STATED placeholder with a named operand', () => {
+    const s = srcWith((s) => { delete unit(s, 'cu_mon:14').condition.items[2]._pf; });
+    assert.match(joined(validate({ src: s })), /cu_mon:14: condition \$\.items\[2\]: placeholder without placeholderFor/);
+});
+
+test('the duplicate SPECS locator is MIGRATION_PENDING with both exclusion forms, and every host brightness unit carries the seat-label alternative', () => {
+    const doc = json('wave1b-units.json');
+    const u = doc.units.find((x) => x.unitId === 'M3:menh:thien_tuong:09');
+    assert.equal(u.encodeStatus, 'MIGRATION_PENDING');
+    assert.equal(u.encodeStatusIfNew, 'READY_PENDING_DECISION');
+    assert.equal(u.existingEncoding.candidateId, 'CSI-v1-tu_vi-menh-23');
+    assert.ok(u.alternatives.some((a) => a.convention === 'EX-4' && a.alternative.startsWith('WHICH_ENTRY_TU_VI')));
+    for (const x of doc.units) {
+        const bright = x.nodes.some((n) => n.op === 'brightness');
+        assert.equal(x.alternatives.some((a) => a.alternative.startsWith('SEAT_LABEL_OWN_TABLE')), bright, x.unitId);
+        if (bright) for (const w of x.witnesses) assert.ok(Object.keys(w.alternativeResults).some((k) => k.startsWith('SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE')), `${x.unitId} ${w.id}`);
+    }
+    assert.ok(!doc.units.some((x) => x.encodeStatus === 'READY' && x.blockers.some((b) => /^D-/.test(b))));
 });
