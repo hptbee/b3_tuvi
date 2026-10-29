@@ -1,0 +1,293 @@
+{
+ "schema": "b3.v3-p2-cell-coverage-ledger-disputes.method/1",
+ "roadmapTask": "MASTER_ROADMAP M3 task 1 follow-up: supplementary dispute packet for the frozen 168-cell coverage ledger (LEDGER_REVIEW LR-01..LR-04). Research only.",
+ "baselineCommit": "40e1f19fd1749b7e5bfff5b10f385da170287b14",
+ "scope": "RESEARCH_ONLY",
+ "releaseAuthority": "NONE",
+ "method": "NONE",
+ "meaningAuthored": false,
+ "frozenLedgerPolicy": "The frozen ledger (v3-p2-cell-coverage-ledger) is read, never edited. Its DISPUTED and UNIT_AUTHORED states are copied with a pointer; this packet adds signals beside them.",
+ "denominator": "The 168 cells of the frozen ledger, in its order (palaceOrder x starOrder). The validator also checks the order against backend/src/engine/starCatalog.js and palaceCatalog.js (read-only import).",
+ "reviewFindings": {
+  "LR-01": "SPECS_DISPUTE axis",
+  "LR-02": "DISPOSITION axis",
+  "LR-03": "CANDIDATE_SPECS axis (separate from UNIT_AUTHORED)",
+  "LR-04": "UNIT_DISPUTE_IDS axis"
+ },
+ "axes": {
+  "SPECS_DISPUTE": {
+   "states": [
+    "VERIFIED_OWN_PASSAGE",
+    "VERIFIED_NAMED_ONLY",
+    "REJECTED_OVERLAP_ONLY",
+    "NO_OVERLAP"
+   ],
+   "rule": "Candidate overlap: a contextual-stars-v2/SPECS.json /disputes entry with state OPEN has an evidence span on the same file (file identity by LF SHA-256, so foundational-family-packet/derived-juan2.txt and foundational-single-star-packet/derived-juan2.txt are one file) whose line range intersects a line span (sourceReferences[].location) of a KRI record of this cell. Every candidate overlap is adjudicated line by line with lineAttribution, and the dispute takes the best verdict over all its overlaps. VERIFIED_OWN_PASSAGE when at least one dispute reaches the OWN tier; else VERIFIED_NAMED_ONLY when at least one reaches the NAMED tier; else REJECTED_OVERLAP_ONLY when overlaps exist and all are rejected; else NO_OVERLAP. disputeIds lists the OWN-tier disputes, namedOnlyIds the NAMED-tier ones, rejectedIds the rest."
+  },
+  "DISPOSITION": {
+   "states": [
+    "RECORDED",
+    "NAMED_ONLY",
+    "NONE_RECORDED"
+   ],
+   "rule": "The latestDispositions file named by scripts/research/research-ci.config.json (evidence-integration/dispositions.json). A /dispositions entry or a /p1Followups entry attaches to a cell via RECORD_ID when one of its recordIds is a KRI record of the cell, and via SOURCE_SPAN_OWN or SOURCE_SPAN_NAMED when one of its exactSourceSpans[] or evidence[] line spans has an overlap of that tier with the cell record spans under lineAttribution. RECORDED when at least one entry attaches via RECORD_ID or SOURCE_SPAN_OWN; NAMED_ONLY when entries attach only via SOURCE_SPAN_NAMED. Every disposition value (STILL_UNRESOLVED, SOURCE_VARIANT, INTERPRETATION_DIFFERENCE, TRANSCRIPTION_UNCERTAIN) and every p1 follow-up is an open item; none claims a resolution."
+  },
+  "UNIT_DISPUTE_IDS": {
+   "states": [
+    "PRESENT",
+    "NONE",
+    "NO_UNITS"
+   ],
+   "rule": "Distinct ids in v3-p2-ref001-star-specs/star-specs.json /units[].disputes for units whose starId and palace equal the cell, each with its SPECS dispute kind and state. These include adjudicated conventions (CODING, SCOPE, READING) as well as source conflicts; the kind is carried so the two can be separated. NO_UNITS when the cell has no Ref001 unit."
+  },
+  "CANDIDATE_SPECS": {
+   "states": [
+    "CANDIDATES",
+    "NONE"
+   ],
+   "rule": "Count of contextual-stars-v2/SPECS.json /candidates whose palaceRole and starId equal the cell, with counts per classification. A separate axis: it is not UNIT_AUTHORED (Ref001 P2 units) and does not change it. UNIT_AUTHORED NONE with CANDIDATE_SPECS CANDIDATES means existing encodings to migrate, not an empty cell."
+  },
+  "SPECS_AFFECTS": {
+   "states": [
+    "AFFECTS_LINK_ONLY",
+    "CONFIRMED_BY_OVERLAP",
+    "NONE"
+   ],
+   "rule": "Advisory axis (review of PR #276). contextual-stars-v2/SPECS.json /disputes[].affects names the candidates a dispute bears on; each candidate id CSI-v<n>-<starId>-<palaceId>-<nn> is parsed to its cell (the id is used even when no /candidates entry carries it). For a cell with at least one such link: CONFIRMED_BY_OVERLAP when every linked dispute is already an OWN-tier SPECS_DISPUTE id or a UNIT_DISPUTE_IDS id of the cell; else AFFECTS_LINK_ONLY (affectsOnlyIds lists the rest). NONE when no link. The axis is not folded into DISPUTED_CORRECTED: an affects link is the dispute author's scope statement about a candidate, not a located line of this cell's passage. It is surfaced as DISPUTED_CORRECTED.advisory so that a NONE_RECORDED or DISPUTED_NAMED_ONLY cell with an explicit link is not read as clean."
+  },
+  "DISPUTED_CORRECTED": {
+   "states": [
+    "DISPUTED",
+    "DISPUTED_NAMED_ONLY",
+    "NONE_RECORDED"
+   ],
+   "rule": "DISPUTED iff the frozen ledger DISPUTED state is DISPUTED, or SPECS_DISPUTE is VERIFIED_OWN_PASSAGE, or DISPOSITION is RECORDED, or UNIT_DISPUTE_IDS is PRESENT (signalFamilies lists which). Else DISPUTED_NAMED_ONLY when the only signals are NAMED-tier (namedOnlyFamilies): the cited line names this star in this palace (a co-host clause inside another entry, or an unsectioned text) but is not in its own entry, so the dispute may or may not concern this cell. Else NONE_RECORDED, which is not proof of agreement. The frozen state is only widened, never narrowed. advisory is AFFECTS_LINK_ONLY when SPECS_AFFECTS is AFFECTS_LINK_ONLY (whatever the state), else null; it never changes the state."
+  }
+ },
+ "lineAttribution": {
+  "purpose": "False-positive rule for span overlap. Records of non-Mệnh cells often cite a whole palace section (every star of the section), the general doctrine section (J2:65-85) or the reciprocal Mệnh passage of the same star; a raw overlap there does not place the dispute in this cell's passage.",
+  "j2Regions": "J2 lines 1..(menh heading - 1) are GENERAL; the Mệnh section runs from its heading to the line before the huynh_de heading; each other palace section runs from its heading to the line before the next heading; the footer line and after are FOOTER. Heading lines are matched by the palaceSectionHeading pattern and must equal j2HeadingLines.",
+  "menhEntries": "Inside the Mệnh section, a line whose trimmed text is exactly two CJK characters is a subsection heading. A heading equal to a major-star token opens that star's entry; any other heading opens a NON_MAJOR entry. The major headings must appear in j2StarOrder and must equal j2MenhMajorHeadingLines.",
+  "palaceEntries": "Inside another palace section, a line starting with a major-star token opens that star's entry, unless the token is immediately followed by 同 and an entry is already open (a pair sub-clause continuing the open entry). A line starting with a supportingEntryPrefixes token opens a NON_MAJOR entry. Any other line continues the open entry, or is INTRO when none is open. Major entries must appear in strictly increasing j2StarOrder. Every such continuation line is listed in summary.j2PairContinuations. A continuation is ambiguous when its star has not yet opened an entry in that section, so it could in principle open one. Guard: every ambiguous continuation must make the entry reading break the section (a later entry of the same star, or a next entry earlier in j2StarOrder), and the ambiguous lines must equal j2AmbiguousPairContinuationLines; otherwise the build fails. At baseline the nine ambiguous lines (J2:580, 606, 635, 639, 642, 770, 795, 821, 823) are pair clauses such as 天府同 inside the Tử Vi entry, and each fails the entry reading. J2:833 天同同… (Phụ Mẫu) is not ambiguous: the Thiên Đồng entry already opened at J2:825, so it continues the Thiên Lương entry.",
+  "verdicts": {
+   "VERIFIED_OWN_ENTRY": "OWN tier. J2 line in this cell's palace section inside this star's entry.",
+   "VERIFIED_NAMED_UNSECTIONED": "NAMED tier. Line of the GENERAL J2 region or of an unsectioned witness (QA excerpt, J3) whose text contains both a token of this star and a token of this palace.",
+   "VERIFIED_COSTAR_MENTION": "NAMED tier. J2 line in this cell's palace section, in another star's entry or the section intro, whose text contains a token of this star (a pair or co-host clause naming this star in this palace).",
+   "REJECTED_OTHER_STAR_ENTRY": "J2 line in this palace's section, in another entry, not naming this star.",
+   "REJECTED_UNNAMED_UNSECTIONED": "GENERAL/FOOTER J2 line or unsectioned witness line that does not name both this star and this palace.",
+   "REJECTED_OTHER_PALACE_SECTION": "J2 line in another palace's section (including the reciprocal Mệnh passage cited by a non-Mệnh record).",
+   "REJECTED_BROAD_CITED_SPAN": "The cited span itself (dispute or disposition evidence) covers J2 lines of more than one entry (for example a whole palace section given as context); it cannot place the item in one entry, so every line of it is rejected."
+  },
+  "limitations": "Attribution is per line, not per sub-clause: a J2 line that holds several pair clauses names every star in it (NAMED tier, kept apart from OWN). A long unsectioned witness line (a QA answer) that names several palaces names each of them (NAMED tier). Token matching is literal: 日/月 for 太陽/太陰, contractions such as 紫府 and textual variants such as 夫同 for 天同 (DSP-45) are not matched. The rule places a cited line in a passage; it does not interpret the dispute. The forms in literalMatcherUnmatchedForms are counted in summary.literalMatcherMisses, with every rejected line that holds an alias of the cell's star.",
+  "verdictPrecedence": "Best verdict wins, in this order: VERIFIED_OWN_ENTRY, VERIFIED_NAMED_UNSECTIONED, VERIFIED_COSTAR_MENTION, REJECTED_OTHER_STAR_ENTRY, REJECTED_UNNAMED_UNSECTIONED, REJECTED_OTHER_PALACE_SECTION, REJECTED_BROAD_CITED_SPAN."
+ },
+ "j2StarOrder": [
+  "tu_vi",
+  "thien_co",
+  "thai_duong",
+  "vu_khuc",
+  "thien_dong",
+  "liem_trinh",
+  "thien_phu",
+  "thai_am",
+  "tham_lang",
+  "cu_mon",
+  "thien_tuong",
+  "thien_luong",
+  "that_sat",
+  "pha_quan"
+ ],
+ "starTokens": {
+  "tu_vi": [
+   "紫微"
+  ],
+  "thien_phu": [
+   "天府"
+  ],
+  "thai_duong": [
+   "太陽"
+  ],
+  "vu_khuc": [
+   "武曲"
+  ],
+  "thien_dong": [
+   "天同"
+  ],
+  "liem_trinh": [
+   "廉貞",
+   "廉真"
+  ],
+  "thai_am": [
+   "太陰"
+  ],
+  "tham_lang": [
+   "貪狼"
+  ],
+  "cu_mon": [
+   "巨門"
+  ],
+  "thien_tuong": [
+   "天相"
+  ],
+  "thien_co": [
+   "天機"
+  ],
+  "thien_luong": [
+   "天梁"
+  ],
+  "that_sat": [
+   "七殺"
+  ],
+  "pha_quan": [
+   "破軍"
+  ]
+ },
+ "palaceTokens": {
+  "menh": [
+   "命宮",
+   "身命"
+  ],
+  "huynh_de": [
+   "兄弟"
+  ],
+  "phu_the": [
+   "夫妻"
+  ],
+  "tu_tuc": [
+   "子女"
+  ],
+  "tai_bach": [
+   "財帛"
+  ],
+  "tat_ach": [
+   "疾厄"
+  ],
+  "thien_di": [
+   "遷移"
+  ],
+  "no_boc": [
+   "奴仆",
+   "奴僕"
+  ],
+  "quan_loc": [
+   "官祿"
+  ],
+  "dien_trach": [
+   "田宅"
+  ],
+  "phuc_duc": [
+   "福德"
+  ],
+  "phu_mau": [
+   "父母"
+  ]
+ },
+ "palaceSectionHeading": "^(命|兄弟|夫妻|子女|財帛|疾厄|遷移|奴仆|官祿|田宅|福德|父母)宮[\\s\\u200b]*$",
+ "palaceSectionHanzi": {
+  "menh": "命",
+  "huynh_de": "兄弟",
+  "phu_the": "夫妻",
+  "tu_tuc": "子女",
+  "tai_bach": "財帛",
+  "tat_ach": "疾厄",
+  "thien_di": "遷移",
+  "no_boc": "奴仆",
+  "quan_loc": "官祿",
+  "dien_trach": "田宅",
+  "phuc_duc": "福德",
+  "phu_mau": "父母"
+ },
+ "j2HeadingLines": {
+  "menh": 125,
+  "huynh_de": 553,
+  "phu_the": 576,
+  "tu_tuc": 600,
+  "tai_bach": 633,
+  "tat_ach": 663,
+  "thien_di": 687,
+  "no_boc": 712,
+  "quan_loc": 737,
+  "dien_trach": 765,
+  "phuc_duc": 789,
+  "phu_mau": 817
+ },
+ "j2FooterLine": 847,
+ "j2MenhMajorHeadingLines": {
+  "tu_vi": 126,
+  "thien_co": 146,
+  "thai_duong": 163,
+  "vu_khuc": 182,
+  "thien_dong": 200,
+  "liem_trinh": 218,
+  "thien_phu": 236,
+  "thai_am": 253,
+  "tham_lang": 271,
+  "cu_mon": 291,
+  "thien_tuong": 311,
+  "thien_luong": 331,
+  "that_sat": 348,
+  "pha_quan": 366
+ },
+ "supportingEntryPrefixes": [
+  "文昌",
+  "文曲",
+  "左輔",
+  "右弼",
+  "祿存",
+  "擎羊",
+  "陀羅",
+  "羊",
+  "火星",
+  "鈴星",
+  "魁鉞",
+  "天魁",
+  "鬥君",
+  "歲君"
+ ],
+ "inputs": {
+  "frozenLedger": "docs/knowledge/research/v3-p2-cell-coverage-ledger/cell-ledger.generated.json",
+  "frozenLedgerMethod": "docs/knowledge/research/v3-p2-cell-coverage-ledger/ledger-method.authored.json",
+  "ledgerReview": "docs/knowledge/research/v3-m3-menh-batch-1/menh-batch.authored.json",
+  "knowledgeRecordIndex": "docs/knowledge/research/KNOWLEDGE_RECORD_INDEX.json",
+  "contextualSpecs": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
+  "starSpecs": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+  "dispositions": "docs/knowledge/research/evidence-integration/dispositions.json",
+  "j2": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt"
+ },
+ "inputSha256LF": {
+  "frozenLedger": "221ccde434c76fe30d2b1b505f4c9c93aadc2482788aef3d60afe806536a9455",
+  "frozenLedgerMethod": "79dbbf65d11edd626f7ab0213cd93e077b5706368a7d02f930fa91e8959d3da7",
+  "ledgerReview": "180af6b0d8a6933abffa2b09eeb393a807adb9a71048ddd100de59306270847f",
+  "knowledgeRecordIndex": "8079eafa5cadf9f5a23bd9ad2c4b840f6944710040bd11a8b906e220561a0686",
+  "contextualSpecs": "6184a40ef71997fdb294ec1ee1e820f8f5677dec136f1de29edaa7842444ac0a",
+  "starSpecs": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb",
+  "dispositions": "28b3bf2a21607220c246bd488b7fdb1824e9357c99c55321887b1dd02b172cf2",
+  "j2": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+ },
+ "j2AmbiguousPairContinuationLines": [
+  580,
+  606,
+  635,
+  639,
+  642,
+  770,
+  795,
+  821,
+  823
+ ],
+ "literalMatcherUnmatchedForms": {
+  "紫府": [
+   "tu_vi",
+   "thien_phu"
+  ],
+  "日": [
+   "thai_duong"
+  ],
+  "月": [
+   "thai_am"
+  ],
+  "夫同": [
+   "thien_dong"
+  ]
+ }
+}
