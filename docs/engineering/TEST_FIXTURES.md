@@ -51,6 +51,8 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 
 ## Regression fixture
 
+- `interpretationV3P2Cells.test.mjs`: source-pinned cell identity, blocked/unknown behavior and peer-batch parity across existing natal contexts and three packet engine-cast witnesses. These casts are not independently verified chart goldens or source approvals.
+
 - `referenceChart001.integration.test.mjs`: actual mounted HTTP replay of Reference Chart 001's explicitly engine-derived BASELINE; current publication is observed without permanently pinning withheld counts, private prose remains excluded, and display state does not affect generation. No source-verified natal golden or release grant; [reproduction and audit](quality/REFERENCE_CHART_001_BASELINE.md).
 
 - `logPrivacy.integration.test.mjs`: real loopback HTTP through `createApp` with captured console.* output (serialised with util.format + util.inspect, self-tested on nested objects) and a static guard that backend/src has no direct process stream writes; distinctive synthetic birth, name, query and body sentinels across chart, combination, interpretation, numerology, meanings-403, 404, malformed/oversized/charset parser errors and 429; asserts constant request-log templates, JSON errors without stacks, paths, claim ids or echoed input, and a bounded `x-request-id`. The non-`/api` 404 path echo it once recorded as a `todo` is fixed (terminal JSON 404) and now asserted. No deployed environment or real log sink ([OBSERVABILITY.md](OBSERVABILITY.md)).

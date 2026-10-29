@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { materialize } from '../../../../../docs/knowledge/research/v3-p4-ref001-palace-dossiers/compact.mjs';
 import { snapshotP2Data } from './p2Encoding.js';
-import { loadP2ExecutionCorpus } from './p2Corpus.js';
+import { loadP2ExecutionCorpus, registeredP2Units } from './p2Corpus.js';
 import { loadP3Runtime, evaluateP3Runtime } from './p3Runtime.js';
 import { inspectV3Chart } from './applicability.js';
 import { atPath } from './alternatives.js';
@@ -22,10 +22,17 @@ export function loadPalaceDossierRuntime(root,corpus=loadP2ExecutionCorpus(root)
     const bytes=readFileSync(resolve(root,sourcePath));
     if(bytes.length>4*1024*1024||createHash('sha256').update(bytes).digest('hex')!==pins.artifactSha256)throw Error('P4_ARTIFACT_PIN_MISMATCH');
     const research=materialize(snapshotP2Data(JSON.parse(bytes)),root),p3=loadP3Runtime(root,corpus);
-    const raw=new Map(corpus.packet.units.map(u=>[u.unitId,u])),registered=research.dossiers.flatMap(d=>d.unitIds);
-    if(registered.length!==119||new Set(registered).size!==119||registered.some(id=>!raw.has(id))||Object.keys(research.sourceUnits).length!==119)throw Error('P4_UNIT_REGISTRY_MISMATCH');
+    const raw=new Map(registeredP2Units(corpus).map(u=>[u.unitId,u])),registered=research.dossiers.flatMap(d=>d.unitIds);
+    if(registered.length!==raw.size||new Set(registered).size!==raw.size||registered.some(id=>!raw.has(id))||Object.keys(research.sourceUnits).length!==raw.size)throw Error('P4_UNIT_REGISTRY_MISMATCH');
     for(const d of research.dossiers)for(const id of d.unitIds){
         if(raw.get(id).palace!==d.palaceId||!same(research.sourceUnits[id].sourceUnit,raw.get(id)))throw Error('P4_SOURCE_BINDING_MISMATCH');
+    }
+    // Membership comes from the registered packet; the frozen dossier is checked
+    // against it before retaining its source-bound cross-reference metadata.
+    for(const d of research.dossiers){
+        const ids=[...raw.values()].filter(unit=>unit.palace===d.palaceId).map(unit=>unit.unitId);
+        if(!same(d.unitIds,ids))throw Error('P4_UNIT_REGISTRY_MISMATCH');
+        d.unitIds=ids;
     }
     const handle=Object.freeze({kind:'p4-evidence-registry'});registries.set(handle,freeze({research,corpus,p3,raw}));return handle;
 }
@@ -139,7 +146,7 @@ export function validatePalaceDossiers(input,handle,chartHandle){
     }catch(e){return {valid:false,errors:[e.message]};}
 }
 
-/** Selected-palace transport projection. Full119-unit accounting stays on the server. */
+/** Selected-palace transport projection. Full registered accounting stays on the server. */
 export function selectPalaceDossier(bundle,selection){
     const dossier=bundle.dossiers.find(d=>d.palaceId===selection.palaceId);if(!dossier)throw Error('P4_SELECTION_MISMATCH');
     const units=Object.fromEntries(dossier.unitIds.map(id=>[id,bundle.units[id]]));

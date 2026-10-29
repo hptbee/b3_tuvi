@@ -22,6 +22,7 @@ export const unitTests = [
     'test/interpretationV3P2Encoding.test.mjs',
     'test/interpretationV3P2Preparation.test.mjs',
     'test/interpretationV3P2Execution.test.mjs',
+    'test/interpretationV3P2Cells.test.mjs',
     'test/interpretationV3Peers.test.mjs',
     'test/interpretationV3Applicability.test.mjs',
     'test/interpretationV3Alternatives.test.mjs',
