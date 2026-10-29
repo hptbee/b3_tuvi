@@ -86,7 +86,7 @@ function mutagenAssociations(chart, heavenlyStem) {
     }
     return records;
 }
-export function modernMajorCapability(chart, options = {}) {
+export function modernMajorCapability(chart, options = {}, natalCalendar = null) {
     if (!Object.hasOwn(options, 'majorPeriod')) return closed({ status: 'not_applied', reason: 'missing_explicit_profile_and_nominal_age' });
     if (!validateMajorPeriod(options.majorPeriod)) return closed({ status: 'not_applied', reason: 'invalid_major_period' });
     const { profile, nominalAge } = options.majorPeriod;
@@ -96,6 +96,7 @@ export function modernMajorCapability(chart, options = {}) {
         calendarCompatibility: 'server_natal_menh_cuc_stem_branch_sex_age_projection_not_full_iztro_astrolabe' } : {}),
         ...(mutagenProfile ? { mutagenScope: 'natal_physical_palaces', mutagenPlacement: 'not_applied', mutagens: [],
             calendarCompatibility: M.outputContract.calendarCompatibility } : {}) };
+    if (natalCalendar?.certainty === 'BOUNDARY_UNCERTAIN') return closed({ ...requested, status: 'blocked', reason: 'natal_calendar_uncertain' });
     if (!verifyModernMajorBinding().ok) return closed({ ...requested, status: 'blocked', reason: 'modern_profile_not_approved' });
     if (stemProfile && !verifyModernMajorStemBinding().ok) return closed({ ...requested, status: 'blocked', reason: 'modern_stem_profile_not_approved' });
     if (mutagenProfile && !verifyModernMajorMutagenBinding().ok) return closed({ ...requested, status: 'blocked', reason: 'modern_mutagen_profile_not_approved' });

@@ -8,12 +8,14 @@ function blocked(name) {
     return { id: name, status: 'blocked', reason: BLOCKED_REASON, interpretation: null };
 }
 
-export function timeOverlay(chart, options = {}) {
+export function timeOverlay(chart, options = {}, natalCalendar = null) {
     if (!chart?.ok || !Array.isArray(chart.palaces)) {
         return { ok: false, error: 'malformed_chart', interpretation: null };
     }
     return {
         ok: true,
+        schemaVersion: 'b3.time-overlay/2',
+        natalCalendar,
         usage: 'natal_annotation_only',
         natalDecadeLabels: chart.palaces.map((palace) => ({
             palaceId: palace.id,
@@ -27,9 +29,9 @@ export function timeOverlay(chart, options = {}) {
                 fortuneFormula: 'not_applied',
                 reason: 'natal_label_is_not_a_reviewed_fortune_formula'
             },
-            dai_han_modern: modernMajorCapability(chart, options),
+            dai_han_modern: modernMajorCapability(chart, options, natalCalendar),
             tieu_han: blocked('tieu_han'),
-            tieu_han_modern: modernMinorCapability(chart, options),
+            tieu_han_modern: modernMinorCapability(chart, options, natalCalendar),
             luu_nien: blocked('luu_nien'),
             luu_tinh: blocked('luu_tinh'),
             tu_hoa_han: blocked('tu_hoa_han'),

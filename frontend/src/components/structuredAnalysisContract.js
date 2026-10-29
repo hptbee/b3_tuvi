@@ -34,6 +34,19 @@ const MUTAGEN_SOURCE_STARS = {
 };
 const MUTAGEN_ROW_KEYS = ['mutagenId', 'mutagenLabel', 'sourceStarId', 'sourceStarName', 'palaceId', 'functionId', 'functionLabel'];
 const HEAVENLY_STEMS = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+function validOverlayCalendar(body) {
+  const calendar = body.calendar, natal = body.time?.natalCalendar;
+  const valid = value => value && typeof value === 'object' && !Array.isArray(value)
+    && Object.keys(value).length === 3 && ['convention', 'certainty', 'reason'].every(key => Object.hasOwn(value, key))
+    && value.convention === 'b3-vietnamese-utc7/v1'
+    && (value.certainty === 'COMPUTED' && value.reason === null
+      || value.certainty === 'BOUNDARY_UNCERTAIN' && ['NEW_MOON_NEAR_LOCAL_MIDNIGHT', 'PRINCIPAL_TERM_NEAR_LOCAL_MIDNIGHT'].includes(value.reason));
+  return body.time?.schemaVersion === 'b3.time-overlay/2' && valid(calendar) && valid(natal)
+    && natal?.certainty === calendar.certainty && natal.convention === calendar.convention && natal.reason === calendar.reason;
+}
+function uncertainNatalOverlay(body) {
+  return validOverlayCalendar(body) && body.calendar.certainty === 'BOUNDARY_UNCERTAIN';
+}
 const MAJOR_STEM_COMPATIBILITY = 'server_natal_menh_cuc_stem_branch_sex_age_projection_not_full_iztro_astrolabe';
 const MAJOR_COMPATIBILITY = 'server_natal_menh_cuc_branch_sex_age_projection_not_full_iztro_astrolabe';
 function validMinorResponse(body, option) {
@@ -51,7 +64,8 @@ function validMinorResponse(body, option) {
     || cap.sourceId !== MINOR_SOURCE || cap.sourcePin !== MINOR_PIN
     || cap.ageInput !== 'caller_supplied' || cap.ageDerivation !== 'not_applied'
     || cap.calendarCompatibility !== MINOR_COMPATIBILITY) return false;
-  if (cap.status === 'blocked') return ['modern_profile_not_approved', 'invalid_chart'].includes(cap.reason)
+  if (cap.status === 'blocked') return (['modern_profile_not_approved', 'invalid_chart'].includes(cap.reason)
+    || cap.reason === 'natal_calendar_uncertain' && uncertainNatalOverlay(body))
     && cap.palaceMapping === 'not_applied' && emptyPlacement;
   if (cap.status !== 'branch_placed' || cap.branchPlacement !== 'supported' || cap.palaceMapping !== 'mapped'
     || !YEAR_BRANCHES.includes(cap.branch) || cap.palaceId !== String(YEAR_BRANCHES.indexOf(cap.branch) + 1)
@@ -114,6 +128,8 @@ function validMajorResponse(body, option) {
     && cap.profile === null && cap.nominalAge === null && cap.palaceMapping === 'not_applied' && closed;
   if (cap.profile !== option.profile || cap.nominalAge !== option.nominalAge) return false;
   if (cap.status === 'blocked') return closed && (
+    (cap.reason === 'natal_calendar_uncertain' && uncertainNatalOverlay(body) && cap.palaceMapping === 'not_applied')
+    ||
     ((cap.reason === 'modern_profile_not_approved' || (withStem && cap.reason === 'modern_stem_profile_not_approved') || (withMutagens && cap.reason === 'modern_mutagen_profile_not_approved')) && cap.palaceMapping === 'not_applied')
     || (cap.reason === 'invalid_chart' && cap.palaceMapping === 'invalid_chart'));
   if (cap.status === 'not_applied') return closed && cap.palaceMapping === 'not_applied'
@@ -173,6 +189,12 @@ function validStatement(statement) {
 function validAnalysisBody(body) {
   if (!body || typeof body !== 'object') return false;
   if (!Array.isArray(body.statements) || !body.statements.every(validStatement)) return false;
+  if (body.time?.schemaVersion !== undefined && body.time.schemaVersion !== 'b3.time-overlay/2') return false;
+  if ((body.time?.schemaVersion !== undefined || body.time?.natalCalendar !== undefined) && !validOverlayCalendar(body)) return false;
+  if (body.calendar?.certainty === 'BOUNDARY_UNCERTAIN') {
+    if (!uncertainNatalOverlay(body)) return false;
+    if (['dai_han_modern', 'tieu_han_modern'].some(id => body.time?.capabilities?.[id]?.status === 'branch_placed')) return false;
+  }
   const capabilities = body.time?.capabilities;
   if (capabilities !== undefined) {
     if (!capabilities || typeof capabilities !== 'object') return false;

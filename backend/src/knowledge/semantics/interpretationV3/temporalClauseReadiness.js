@@ -9,6 +9,7 @@ export function buildTemporalClauseReadiness(handle, request, candidateId, selec
     const definition = prepareTemporalClauseDefinition(candidateId); // rechecks source spans on every call
     const context = buildTemporalContext(handle, request);
     const facts = temporalNatalFacts(handle, context, request, selectedBranch);
+    const natalReady = facts.calendarCertainty === 'COMPUTED';
     const pointer = context.sourceProfileId === 'P7-C-TAISUI' && context.calculationProfileId === 'quanshu-ming-qing-year-branch-palace-v1'
         && context.periodKind === 'luu_thai_tue' && context.originLayer === 'LUU_THAI_TUE_POINTER'
         && context.calculationStatus === 'SUPPORTED' && context.provenance.sourceEvidenceVerified && context.physicalBranch !== null;
@@ -16,8 +17,9 @@ export function buildTemporalClauseReadiness(handle, request, candidateId, selec
         sourceProfileId: context.sourceProfileId, calculationProfileId: context.calculationProfileId,
         profileEvidenceDigest: context.profileEvidenceDigest, evidenceRevision: definition.evidenceRevision, selectedBranch };
     const operand = (kind, originLayer, value) => ({ kind, originLayer, ...identity, value });
-    const operands = candidateId === 'P7-T01' ? [operand('NATAL_MENH_BRANCH', 'NATAL', facts.menhBranch),
+    const operands = candidateId === 'P7-T01' ? (natalReady ? [operand('NATAL_MENH_BRANCH', 'NATAL', facts.menhBranch),
         ...(pointer ? [operand('PERIOD_POINTER_BRANCH', 'LUU_THAI_TUE_POINTER', context.physicalBranch.index)] : [])]
+        : [])
         : (selectedBranch !== null ? [operand('NATAL_SELECTED_BRANCH', 'NATAL', facts.selectedBranch), operand('NATAL_FUNCTION_ID', 'NATAL', facts.selectedFunctionId)] : []);
     const proposedAnnual = candidateId === 'P7-T05' && request.periodKind === 'annual_star'
         && request.sourceProfileId === 'tan-bien-annual-ma-working-edition-v1' && request.calculationProfileId === 'P7-C-T1-ANNUAL'
@@ -25,9 +27,9 @@ export function buildTemporalClauseReadiness(handle, request, candidateId, selec
     return freeze({ ...(proposedAnnual ? { proposedAnnual } : {}), schemaVersion: 'b3.temporal-clause-readiness/1', candidateId, identity, operands,
         requiredAnnualOperand: candidateId === 'P7-T05' ? { kind: 'ANNUAL_STAR_BRANCH', originLayer: 'ANNUAL', contextId: null, instanceId: null, value: null, sourceProfileId: 'P7-C-T1-ANNUAL', calculationProfileId: 'PROPOSED-T1-ANNUAL', starId: 'luu_thien_ma', placementDriver: 'VIEWING_YEAR_BRANCH' } : null,
         sourceReadiness: 'PINNED', contractReadiness: 'PROPOSED_NOT_ADOPTED',
-        calculationReadiness: candidateId === 'P7-T01' && pointer ? 'READY' : 'BLOCKED',
+        calculationReadiness: candidateId === 'P7-T01' && pointer && natalReady ? 'READY' : 'BLOCKED',
         predicateReadiness: 'BLOCKED', executionReadiness: 'DENIED', publicationReadiness: 'WITHHELD',
-        reasons: [...(!pointer ? ['MISSING_OR_UNSUPPORTED_YEAR_POINTER'] : []), ...(candidateId === 'P7-T05' ? [...(proposedAnnual ? ['PROFILE_NOT_ADOPTED', 'CALCULATION_AUTHORIZATION_REQUIRED', ...proposedAnnual.reasonCodes] : ['ANNUAL_PROFILE_NOT_IMPLEMENTED']), ...(selectedBranch === null ? ['MISSING_NATAL_SELECTION'] : [])] : []), 'D7_OPEN', 'CONTRACT_NOT_ADOPTED'],
+        reasons: [...(candidateId === 'P7-T01' && !natalReady ? ['NATAL_CALENDAR_BOUNDARY_UNCERTAIN'] : []), ...(!pointer ? ['MISSING_OR_UNSUPPORTED_YEAR_POINTER'] : []), ...(candidateId === 'P7-T05' ? [...(proposedAnnual ? ['PROFILE_NOT_ADOPTED', 'CALCULATION_AUTHORIZATION_REQUIRED', ...proposedAnnual.reasonCodes] : ['ANNUAL_PROFILE_NOT_IMPLEMENTED']), ...(selectedBranch === null ? ['MISSING_NATAL_SELECTION'] : [])] : []), 'D7_OPEN', 'CONTRACT_NOT_ADOPTED'],
         interpretation: null, interpretationStatus: 'UNAVAILABLE', publicRelease: 'WITHHELD', method: 'NONE' });
 }
 export function validateTemporalClauseReadiness(candidate, handle, request, candidateId, selectedBranch = null) {

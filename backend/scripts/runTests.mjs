@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
+    'test/calendarSafety.test.mjs',
     'test/annualMa.test.mjs',
     'test/temporalPreview.test.mjs',
     'test/temporalContext.test.mjs',
@@ -202,6 +203,7 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
+    'test/calendarSafety.integration.test.mjs',
     'test/temporalPreview.integration.test.mjs',
     'test/v3PublicGateway.test.mjs',
     'test/interpretationV3LocalPreview.test.mjs',

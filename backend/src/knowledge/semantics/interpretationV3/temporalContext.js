@@ -179,7 +179,9 @@ export function temporalNatalFacts(handle, context, request, selectedBranch = nu
     if (selectedBranch !== null && (!Number.isInteger(selectedBranch) || selectedBranch < 0 || selectedBranch > 11)) throw Error('INVALID_NATAL_SELECTION');
     const selected = selectedBranch === null ? null : natal.chart.palaces.find(p => p.branchId === selectedBranch + 1);
     if (selectedBranch !== null && (!selected || selected.functionStatus !== 'known')) throw Error('INVALID_NATAL_MAPPING');
-    return freeze({ menhBranch: menh[0].branchId - 1, selectedBranch: selected ? selected.branchId - 1 : null,
+    const conversion = convertB3(natal.chart.input);
+    return freeze({ calendarCertainty: conversion.ok ? conversion.calendar.certainty : 'NOT_CHECKED',
+        menhBranch: menh[0].branchId - 1, selectedBranch: selected ? selected.branchId - 1 : null,
         selectedFunctionId: selected?.functionId ?? null });
 }
 
