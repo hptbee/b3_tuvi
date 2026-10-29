@@ -37,12 +37,14 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
    if(!authorized.length)return response('none_released',selection);
    const matches=authorized.filter(r=>r.publicContent.starId===selection.starId&&r.publicContent.palace===selection.palaceId);
    if(!matches.length)return response('no_applicable',selection);
-   if(matches.length!==1)return response('not_evaluable',selection);
    try{
     const chart=normalizedChartOf({...input,name:''});if(!chart?.ok)return response('not_evaluable',selection);
     const released=matches[0],c=released.publicContent;
     const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
     if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);
+    // Checked only after the chart/occupancy outcomes shared with the single-match path,
+    // so the response for an ambiguous selection never differs by cardinality alone.
+    if(matches.length!==1)return response('not_evaluable',selection);
     executor??=executorFactory(root);const unitId=unitIdOf(released.candidateId),actual=executor(chart,unitId);
     if(!actual||actual.unitId!==unitId)return response('not_evaluable',selection);
     // CONTESTED or convention-dependent responses require an independently reviewed typed

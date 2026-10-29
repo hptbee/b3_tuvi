@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {createV3Interpreter,createV3ReleaseRuntime,PUBLIC_V3_SCHEMA} from '../src/knowledge/v3Release/v3Runtime.js';
 import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
+import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 import {PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
 
@@ -16,7 +17,7 @@ const applies=()=>()=>({unitId:PILOT_UNIT_ID,result:'APPLIES',conventions:[]});
 const emptyShape=(out,availability,sel=selection)=>{assert.deepEqual(Object.keys(out).sort(),['availability','interpretations','schema','selection']);assert.equal(out.schema,PUBLIC_V3_SCHEMA);assert.equal(out.availability,availability);assert.deepEqual(out.selection,sel);assert.deepEqual(out.interpretations,[]);};
 
 test('0 authorized records: none_released; executor never prepared',()=>{
- let calls=0;const r=createV3Interpreter([],{root,executorFactory:()=>{calls++;return applies()();}});
+ let calls=0;const r=createV3Interpreter([],{root,executorFactory:()=>{calls++;return applies();}});
  assert.equal(r.releasedCount(),0);emptyShape(r.interpret(input,selection),'none_released');assert.equal(calls,0);
 });
 
@@ -40,7 +41,7 @@ test('2 authorized matches for one selection fail closed as not_evaluable withou
  for(const leak of [first.candidateId,'SYNTHETIC SECOND RECORD','-dup',first.publicContent.paragraphs[0],'"2"','count'])assert.ok(!text.includes(leak),`leaked ${leak}`);
  // Identical bytes to any other not_evaluable for this selection: nothing reveals the cardinality.
  assert.equal(text,JSON.stringify(createV3Interpreter([first],{root,executorFactory:()=>()=>null}).interpret(input,selection)));
- // A different selection with a single match keeps serving normally.
+ // Zero-match selection (this interpreter holds only tham_lang/phuc_duc records) stays no_applicable.
  {const sel={starId:'vu_khuc',palaceId:'thien_di'};emptyShape(r.interpret(input,sel),'no_applicable',sel);}
 });
 
@@ -50,4 +51,16 @@ test('ambiguity is per selection: another star with exactly one match still rele
  const r=createV3Interpreter([pilot,{...structuredClone(pilot),candidateId:pilot.candidateId+'-dup'},vu],{root});
  assert.equal(r.interpret(input,selection).availability,'not_evaluable');
  assert.equal(r.interpret(input,{starId:'vu_khuc',palaceId:'thien_di'}).availability,'released');
+});
+
+test('star absent from the selected palace is no_applicable for both 1 and 2 matching records (no cardinality oracle)',()=>{
+ let absent=null;
+ for(let hour=0;hour<24&&!absent;hour+=2)for(const day of [1,5,10,15,20,25]){const b={day,month:3,year:1993,hour,gender:1},c=normalizedChartOf(b);
+  if(c?.ok&&!c.palaces.find(p=>p.functionId==='phuc_duc')?.stars.some(s=>s.starId==='tham_lang')){absent=b;break;}}
+ assert.ok(absent,'need a chart without tham_lang in phuc_duc');
+ const first=pilotRecord(),second={...structuredClone(first),candidateId:first.candidateId+'-dup'};
+ let calls=0;const factory=()=>{calls++;return applies();};
+ const one=createV3Interpreter([first],{root,executorFactory:factory}).interpret(absent,selection);
+ const two=createV3Interpreter([first,second],{root,executorFactory:factory}).interpret(absent,selection);
+ emptyShape(one,'no_applicable');emptyShape(two,'no_applicable');assert.equal(JSON.stringify(one),JSON.stringify(two));assert.equal(calls,0);
 });
