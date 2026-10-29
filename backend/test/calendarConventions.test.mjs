@@ -113,9 +113,9 @@ test('5. lunar conversion range and timezone: 31 Jan 1200 .. 31 Dec 2199, civil 
     assert.equal(createFortuneTimeContext(chartForDate(), contextOptions()).status, 'SUPPORTED'); // Asia/Ho_Chi_Minh
 });
 
-test('6. DEFAULT_SCHOOL: exactly 2 of 9 option keys change calculateTuVi output; 7 are descriptive only', () => {
+test('6. DEFAULT_SCHOOL: exactly 3 of 10 option keys change calculateTuVi output; 7 are descriptive only', () => {
     const optionKeys = Object.keys(DEFAULT_SCHOOL).filter((k) => !['id', 'label'].includes(k)).sort();
-    assert.equal(optionKeys.length, 9);
+    assert.equal(optionKeys.length, 10);
     assert.deepEqual(resolveSchool(), DEFAULT_SCHOOL);
     const sample = [];
     for (let can = 0; can < 10; can += 1) for (let chi = 1; chi <= 12; chi += 1) {
@@ -124,10 +124,10 @@ test('6. DEFAULT_SCHOOL: exactly 2 of 9 option keys change calculateTuVi output;
     }
     const run = (school) => sample.map((a) => json(calculateTuVi(...a, school)));
     const base = run(DEFAULT_SCHOOL);
-    const alternative = { chuMenhBy: 'menhChi', vanTinhNham: 'dau', leapMonth: 'ordinary', tyHour: 'nextDay', chuThanNgo: 'Hỏa Tinh', ducBy: 'month', phaToaiBy: 'other', duongPhuBy: 'other', thienThuongSwap: true };
+    const alternative = { chuMenhBy: 'menhChi', vanTinhNham: 'dau', leapMonth: 'ordinary', tyHour: 'nextDay', chuThanNgo: 'Hỏa Tinh', ducBy: 'month', phaToaiBy: 'other', duongPhuBy: 'other', thienThuongSwap: true, luuHaTable: 'b3-legacy-initial' };
     assert.deepEqual(Object.keys(alternative).sort(), optionKeys);
     const wired = optionKeys.filter((k) => run({ ...DEFAULT_SCHOOL, [k]: alternative[k] }).some((r, i) => r !== base[i]));
-    assert.deepEqual(wired, ['chuMenhBy', 'vanTinhNham']);
+    assert.deepEqual(wired, ['chuMenhBy', 'luuHaTable', 'vanTinhNham']);
     for (const k of ['leapMonth', 'tyHour']) assert.deepEqual(run({ ...DEFAULT_SCHOOL, [k]: alternative[k] }), base);
     assert.equal(DEFAULT_SCHOOL.leapMonth, 'day15'); assert.equal(DEFAULT_SCHOOL.tyHour, 'keepSolarDate');
 });

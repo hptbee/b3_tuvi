@@ -1,6 +1,6 @@
 import { CUNG_CHUC, CUC_SO_MAP, DIA_CHI, THIEN_CAN } from './constants.js';
 import { palaceHasStar } from './starNames.js';
-import { DEFAULT_SCHOOL, resolveSchool } from './schoolProfile.js';
+import { DEFAULT_SCHOOL, LUU_HA_TABLES, resolveSchool } from './schoolProfile.js';
 import tuviRing from '../data/tuviRing.json' with { type: 'json' };
 import phuRing from '../data/phuRing.json' with { type: 'json' };
 import tsArray from '../data/tsArray.json' with { type: 'json' };
@@ -61,6 +61,8 @@ function computeCucId(canMenh, menh) {
 
 export function calculateTuVi(canYearIndex, chiYearIndex, day, month, hour, gender, isLeapMonth = false, schoolProfile = DEFAULT_SCHOOL) {
     const school = resolveSchool(schoolProfile);
+    // Stem-based placements (Lưu Hà among them) need a valid birth-year stem; never guess one.
+    if (!Number.isInteger(canYearIndex) || canYearIndex < 0 || canYearIndex > 9) throw new RangeError('calculateTuVi needs a birth-year stem index 0..9');
     const boxes = initBoxes();
     const anSaoMonth = resolveAnSaoMonth(month, day, isLeapMonth);
 
@@ -237,8 +239,8 @@ export function calculateTuVi(canYearIndex, chiYearIndex, day, month, hour, gend
     addGood(fixChi(6 + chiYearIndex - 1), "Nguyệt Đức");
     addGood(fixChi(10 + chiYearIndex - 1), "Thiên Đức");
 
-    const lHMap = { 0: 10, 1: 11, 2: 8, 3: 9, 4: 6, 5: 7, 6: 4, 7: 5, 8: 12, 9: 3 };
-    addBad(lHMap[canYearIndex], "Lưu Hà");
+    // Lưu Hà: tra theo can năm sinh trong bảng của hồ sơ (mặc định Tân Biên §8.31, OD-CALC-LH-01).
+    addBad(LUU_HA_TABLES[school.luuHaTable][canYearIndex], "Lưu Hà");
 
     let kiepSat = isDanNgoTuat ? 12 : isThanTiThin ? 6 : isTyDauSuu ? 3 : 9;
     addBad(kiepSat, "Kiếp Sát");
@@ -270,6 +272,8 @@ export function calculateTuVi(canYearIndex, chiYearIndex, day, month, hour, gend
     return {
         menh, than, cucInfo: CUC_SO_MAP[cucId], boxes, nguHanhBanMenh, textAmDuong, thuanLy, cucKhacMenh,
         chuMenh: chuMenhArr[chuMenhKey], chuThan: chuThanArr[chiYearIndex],
-        anSaoMonth, isLeapMonth: Boolean(isLeapMonth), schoolId: school.id
+        anSaoMonth, isLeapMonth: Boolean(isLeapMonth), schoolId: school.id,
+        // Calculation-convention identity: a chart states which Lưu Hà table placed the star.
+        luuHaTable: school.luuHaTable
     };
 }

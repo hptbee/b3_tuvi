@@ -41,6 +41,8 @@ Bảng hoặc quan hệ có thể đối chiếu với quy ước đã ghi trong
 
 ## Source-comparative fixture
 
+- `luuHaProfile.test.mjs`: Lưu Hà birth-year-stem convention (OD-CALC-LH-01, issue #236). Both ten-stem tables are read from the frozen v3-luu-ha-source-authority contract (T1 Tân Biên p.16 §8.31 and the initial-commit legacy literal), and ten real inputs with independently derived stems and literal p.16 expectations from its fixtures.json are replayed through the public chart route. Covers the three changed and seven unchanged stems, stem-only lookup, invalid stems/tables, one placement, unchanged other stars and the exposed table id. Source-specific, not historical authentication or expert verification.
+
 - `modernMajorMutagen.test.mjs`: 24 independently validated reachable charts/288 source-comparative periods/1,152 associations, all 40 pinned default table cells/15 canonical targets and 101 shared-palace periods; source stem/table expectations are independent, B3 identity/physical metadata are engineering observations. Missing/duplicate/conflicting selected-star cases are explicitly synthetic; no natal formula or expert verification.
 
 - `modernMajorStem.test.mjs`: independent pinned-source arithmetic for 24 valid natal charts, 288 periods, 654 age queries and 120 finite stem/branch mappings. Missing/conflicting metadata mutations are synthetic structural cases; pre-change response snapshots are engineering regressions. None is an expert-verified chart or a real-world prediction.

@@ -57,6 +57,7 @@
   - GPT reviewer governance: `NOT_APPROVED`.
   - T01: `SCOPE_APPROVED_CONTRACT_PENDING`.
 - D-1…D-8 (except the T01 scope), OD-CHART and OD-01 rights are open.
+- `OD-CALC-LH-01/v1` (issue #236): the default Lưu Hà table is Tân Biên §8.31. It was recorded by an AI agent under the owner's delegation brief for that issue, and no GitHub owner-account confirmation exists yet. See the [decision record](OD_CALC_LH_01_DECISION_RECORD.md).
 
 ### CI
 

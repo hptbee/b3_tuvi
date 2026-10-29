@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "b3.v3-p5-input-rebind/1",
+  "decision": "OD-CALC-LH-01/v1",
+  "decisionRecord": "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md",
+  "predecessor": {
+    "path": "docs/knowledge/research/v3-p5-ref001-whole-chart/chart-synthesis.json",
+    "sha256": "ca546f241cb9bf5843590a46c803538000655c103d0f69535c6431dd606804dd"
+  },
+  "hashMethod": "LF_TEXT_UTF8",
+  "reboundFields": ["inputs[].sha256", "calculationAudit[].sha256"],
+  "rebound": [
+    {
+      "path": "backend/src/engine/schoolProfile.js",
+      "previousSha256": "a828a2a63abd5ffb9b17fb84b07e5a339510205a4be41eab44fa763f76be6890",
+      "reason": "Adds the luuHaTable selector and the two named Lưu Hà tables."
+    },
+    {
+      "path": "backend/src/engine/tuviRules.mjs",
+      "previousSha256": "d9f2fbcd3a3877eccfe10ce83485d9c50d1ab63b1bfdab93da4a6f6876c8b343",
+      "reason": "Looks up Lưu Hà in the profile table, rejects an invalid birth-year stem and exposes luuHaTable."
+    },
+    {
+      "path": "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md",
+      "previousSha256": "ad7b2d1bc213dac4448d7e06ca11b9f93094b5bb369b9e6c37b7c5a81f004074",
+      "reason": "Records the luuHaTable row and the third wired school key."
+    }
+  ],
+  "ref001Invariance": {
+    "reference": "backend/test/fixtures/reference-chart-001.baseline.json",
+    "stemPointer": "/calculation/lunar/canIndex",
+    "tableContract": "docs/knowledge/research/v3-luu-ha-source-authority/contract.json",
+    "claim": "Reference Chart 001's birth-year stem has the same Lưu Hà cell in both tables, so no Ref001 fact derived from the re-bound files changes."
+  }
+}

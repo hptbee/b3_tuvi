@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {loadNatalRelationCorpus} from '../src/knowledge/semantics/interpretationV3/natalRelationCorpus.js';
 import {natalDigest} from '../src/knowledge/semantics/interpretationV3/natalRelationUnit.js';
-import {natalCoveredGap} from '../src/knowledge/semantics/interpretationV3/wholeChartDossier.js';
+import {natalCoveredGap,P5_SYNTHESIS_PATH} from '../src/knowledge/semantics/interpretationV3/wholeChartDossier.js';
 import {NATAL_UNIT_FINGERPRINTS,NATAL_CUC_GAP_FINGERPRINT} from '../../frontend/src/preview/natalRegistry.js';
 import {startLocalPreview} from '../src/knowledge/semantics/interpretationV3/preview/transport.js';
 import {castLocalChart,chartDigest,LOCAL_PROFILE} from '../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
@@ -49,7 +49,7 @@ test('private P5 presentation pins preserve preparation identities and complete 
 test('natal presentation pins bind exact prepared source metadata, not expected applicability',()=>{
  const corpus=loadNatalRelationCorpus(root);
  for(const e of corpus.entries){const {originalProposal,...provenance}=e.unit.provenance;assert.equal(natalDigest({...e.unit,provenance}),NATAL_UNIT_FINGERPRINTS[e.id]);}
- const spec=JSON.parse(readFileSync(new URL('../../docs/knowledge/research/v3-p5-ref001-whole-chart/chart-synthesis.json',import.meta.url)));
+ const spec=JSON.parse(readFileSync(new URL('../../'+P5_SYNTHESIS_PATH,import.meta.url)));
  assert.equal(natalDigest(natalCoveredGap(spec.gaps.find(g=>g.gapId==='P5-G-CUC'))),NATAL_CUC_GAP_FINGERPRINT);
 });
 

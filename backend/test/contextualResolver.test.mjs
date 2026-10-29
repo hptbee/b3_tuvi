@@ -22,6 +22,9 @@ import { computeContextualReport, render as renderReport } from '../scripts/cont
 import { PROFILE_PATH, QUALIFIER_FIXES, SPECS_PATH, buildContextualProfile } from '../scripts/buildContextualProfile.mjs';
 import { contextualPreview, editorialFromDocument, loadEditorial, parseArgs } from '../scripts/contextualPreview.mjs';
 import { normalizeChart } from '../src/engine/normalizeChart.js';
+import { solarToLunar } from '../src/engine/lunar.js';
+import { hourBranchIndex } from '../src/engine/hourBranch.js';
+import { calculateTuVi } from '../src/engine/tuviRules.mjs';
 import { PALACE_FUNCTION_ORDER, getPalaceById } from '../src/engine/palaceCatalog.js';
 import { resolveStar } from '../src/engine/starCatalog.js';
 import { DIA_CHI, THIEN_CAN } from '../src/engine/constants.js';
@@ -1201,10 +1204,14 @@ test('V2: no public leak; chart and calendar behaviour unchanged', () => {
     resolveContextualInterpretation(CHART, { enabled: true, asIfEnabled: true, preview: true, editorial: Object.fromEntries(DEFAULT_CONTEXTUAL_PROFILE.entries.map((e) => [e.editorialRef, 'x'])) });
     assert.equal(JSON.stringify(CHART), before);
     assert.equal(JSON.stringify(interpretChart(CHART)), reading);
-    // Calendar and chart casting: fixed values from the unchanged engine (this sprint touches neither).
+    // Calendar and chart casting: fixed values from the engine; only OD-CALC-LH-01 changed a cast since this sprint.
     assert.deepEqual(CHART.lunar, { lunarDay: 19, lunarMonth: 2, lunarYear: 1990, canIndex: 6, chiIndex: 7, canName: 'Canh', chiName: 'Ngọ', isLeapMonth: false });
     const shas = [{ year: 1990, month: 3, day: 15, hour: 6, gender: 1 }, { year: 1986, month: 7, day: 15, hour: 12, gender: -1 }, { year: 2024, month: 2, day: 10, hour: 0, gender: 1 }].map((i) => sha256(JSON.stringify(castChart(i))));
-    assert.deepEqual(shas, ['2a9b4f5785f5048ff3f537d4e90f321c06833c1c5ab09ee5a20d6268e2ff0716', 'e8524e8339d91d61fa4a5949a66b253960a814404080e4615b9846e2542ca5d9', 'b3a26cfdabcbf2326f00fc5369dfa04c37fe8ca527a5987d74b654c6f0714746']);
+    assert.deepEqual(shas, ['e32629bb8020a015c698145b93458f43f96bacae9ac71dfb9141a724a92f7ff7', 'e8524e8339d91d61fa4a5949a66b253960a814404080e4615b9846e2542ca5d9', 'b3a26cfdabcbf2326f00fc5369dfa04c37fe8ca527a5987d74b654c6f0714746']);
+    // 1990 is a Canh year: OD-CALC-LH-01 moved only its Lưu Hà. Cast with the legacy table, the chart is the earlier pin.
+    const l = solarToLunar(15, 3, 1990);
+    const legacy = normalizeChart({ input: {}, lunarInfo: l, tuviInfo: calculateTuVi(l.canIndex, l.chiIndex, l.lunarDay, l.lunarMonth, hourBranchIndex(6), 1, l.isLeapMonth, { luuHaTable: 'b3-legacy-initial' }) });
+    assert.equal(sha256(JSON.stringify(legacy)), '2a9b4f5785f5048ff3f537d4e90f321c06833c1c5ab09ee5a20d6268e2ff0716');
 });
 
 test('native_sex leaf (Reviewer D H1): a 男命 / 女命 condition validates in a v2 profile, evaluates on the chart gender, and is UNRESOLVED without one', () => {
