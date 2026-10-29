@@ -9,7 +9,7 @@ import {deriveV3Packet} from '../src/knowledge/v3Release/v3Inputs.js';
 import {revisionFilesProblem} from '../src/knowledge/stars/recordRevisions.js';
 import {applyV3Revisions} from '../src/knowledge/v3Release/v3Revisions.js';
 import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
-import {REPO_ROOT,AI_LEDGER_POLICY,readReports,readRevisions,symlinkedUnder,serialize,syncAiLedger,aiLedgerDrift,reportsSha256,futureTimestamps} from './buildStarRelease.mjs';
+import {REPO_ROOT,AI_LEDGER_POLICY,readReports,readRevisions,symlinkedUnder,serialize,syncAiLedger,aiLedgerDrift,reportsSha256,futureTimestamps,releaseWarnings} from './buildStarRelease.mjs';
 export const V3_PATHS=Object.freeze({reviewers:'docs/knowledge/releases/authorized-reviewers.json',aiReviewers:AI_REVIEWERS_PATH,
  aiLedger:aiLedgerPath(V3_LIBRARY_ID),artifact:'backend/src/knowledge/v3Release/v3-release.v1.json'});
 export const readV3Text=(root,p)=>{try{if(symlinkedUnder(root,p))return null;const f=path.join(root,p);return fs.lstatSync(f).isFile()?fs.readFileSync(f,'utf8').replaceAll('\r\n','\n'):null;}catch{return null;}};
@@ -43,6 +43,10 @@ export function v3CheckProblems(inputs,artifact,committed,{root=REPO_ROOT,now=Da
   ...Object.values(V3_PATHS).filter(p=>symlinkedUnder(root,p)).map(()=> 'V3_SYMLINKED_INPUT'),
   ...aiLedgerDrift(V3_LIBRARY,inputs.packet,inputs.aiLedger),...(committed!==serialize(artifact)?['V3_ARTIFACT_STALE']:[])];
 }
+export function printV3ReleaseStatus(inputs,evaluation,{log=console.log,warn=console.error}={}){
+ for(const warning of releaseWarnings(V3_LIBRARY,inputs,evaluation))warn(`\n!!!!!!!!!!!! ${warning}\n`);
+ log(JSON.stringify({libraryId:V3_LIBRARY_ID,records:evaluation.records.map(r=>({id:r.starId,publication:r.eligible?'RELEASED':'WITHHELD',reasons:r.reasons}))}));
+}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const args=process.argv.slice(2);if(args.length>1||args.some(a=>!['--check','--write','--sync-ledger'].includes(a)))throw Error('Use --check, --write or --sync-ledger');
  const inputs=readV3Inputs(),{artifact,evaluation}=deriveV3Release(inputs);
@@ -57,5 +61,5 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  }else if(args.includes('--check')){
   const problems=v3CheckProblems(inputs,artifact,readV3Text(REPO_ROOT,V3_PATHS.artifact));if(problems.length)throw Error(problems.join(', '));
  }
- console.log(JSON.stringify({libraryId:V3_LIBRARY_ID,records:evaluation.records.map(r=>({id:r.starId,publication:r.eligible?'RELEASED':'WITHHELD',reasons:r.reasons}))}));
+ printV3ReleaseStatus(inputs,evaluation);
 }

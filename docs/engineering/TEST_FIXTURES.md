@@ -53,6 +53,7 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 
 - `calendarSafety.test.mjs`: actual engine-cast uncertain natal dates and certain near-Tết controls test T01 operand withholding, unchanged viewing-year capability, all modern major/minor profile closures and preserved certain placements. Existing B3 table is the engineering expectation; no new astronomical/source verification or expert golden.
 - `calendarSafety.integration.test.mjs`: real HTTP overlay /2 and V3 uncertainty closure with in-memory synthetic authorization; private evidence stays absent and canonical V3 publication stays withheld. No recorded review or release decision.
+- `interpretationV3P2Cells.test.mjs`: source-pinned cell identity, blocked/unknown behavior and peer-batch parity across existing natal contexts and three packet engine-cast witnesses. These casts are not independently verified chart goldens or source approvals.
 
 - `referenceChart001.integration.test.mjs`: actual mounted HTTP replay of Reference Chart 001's explicitly engine-derived BASELINE; current publication is observed without permanently pinning withheld counts, private prose remains excluded, and display state does not affect generation. No source-verified natal golden or release grant; [reproduction and audit](quality/REFERENCE_CHART_001_BASELINE.md).
 
@@ -312,6 +313,9 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 - `interpretationV3ChartPreview.test.mjs`: actual authenticated P5/P4/V3 server cast and lossless source-pinned transport; P217 F02/F03 covered separation and synthetic wire/provenance/graph-amplification attacks. No complete natal oracle or publication approval.
 
 ## V3 publication infrastructure
+
+- `m2VuKhucFixtures.test.mjs`: ENGINE_CAST evidence for both existing Vũ Khúc cohost alternatives, a real host-present negative and an uncertain nominal positive; deterministic test-only generation, source locator checks and captured synthetic future release warnings. Not an independent placement oracle, domain confirmation or editorial approval.
+- `m2VuKhucPrerequisites.integration.test.mjs`: actual HTTP/canonical P2 pipeline with real natal fixtures, isolated in-memory synthetic authorization, literal public privacy contracts, withheld/negative/unknown states and ambiguous-match closure. No report, ledger or public artifact is written.
 
 - `v3RuntimeSelection.test.mjs`: V3 gateway selection cardinality (0/1/2 authorized matches; duplicate matches fail closed as `not_evaluable`) over synthetic isolated policy3 approvals and synthetic duplicated authorized records. No real reviewer session or canonical publication decision.
 - `v3Publication.test.mjs`: source-comparative pilot identity/content binding; synthetic policy3 approved/rejected/stale/malformed fixtures and isolated recorder/revision lifecycle. No real reviewer session, source authentication or canonical publication decision.
