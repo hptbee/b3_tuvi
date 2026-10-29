@@ -13,7 +13,7 @@ Run `npm run lint`, `npm run test:ci` and `npm run build` for the frontend CI sc
 
 ## Product and implementation entry points
 
-- [Active Tử Vi roadmap](../docs/planning/TUVI_ACTIVE_ROADMAP.md): sole current capability/release status owner.
+- [Current status](../docs/planning/CURRENT_STATUS.md): sole current capability/release status owner; plans in [MASTER_ROADMAP](../docs/planning/MASTER_ROADMAP.md).
 - [System architecture](../docs/architecture/ARCHITECTURAL_OVERVIEW.md): server/client boundaries.
 - `src/components/TuViChart.jsx`: chart explorer, focused and continuous reading modes; Star Meaning and Star Explorer presentation.
 - `src/tuvi/starKnowledge.js`: validated, fail-closed transport. An absent endpoint means withheld; a frontend integration does not create a public backend API.
