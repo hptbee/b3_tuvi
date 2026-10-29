@@ -522,3 +522,31 @@ Scratchpad: `C:\Users\NCPC\AppData\Local\Temp\claude\D--Project-b3-tuvi--claude-
 ---
 
 **Closing note.** In the notes folder this audit is `SPRINT_AC_CLAUDE_INDEPENDENT_AUDIT.sprint-af-f9df29.md`. A separate Claude audit named `SPRINT_AC_CLAUDE_INDEPENDENT_AUDIT.md` exists beside it; it was not read before these findings were final, and it is not included here.
+
+## Post-audit Status Update (2026-10-29, baseline `origin/main` `2aee25d9`)
+
+This addendum was written after the audit. It does not change the findings, evidence hashes, reviewer conclusions or timestamps above. Those remain accurate for the snapshot audited (`origin/main` `26e78bd9`, governed files identical to `77bcbb0c`). At that snapshot there was no owner confirmation of PR #253: it had 0 reviews and 0 comments, and the decision record said `OWNER_CONFIRMATION_PENDING`.
+
+What has happened since:
+
+- [PR #253](https://github.com/hptbee/b3_tuvi/pull/253) was merged (2026-10-29T01:05:13Z) **before** owner confirmation existed.
+- The owner account `hptbee` then posted a confirmation on PR #253: [comment 6489809739](https://github.com/hptbee/b3_tuvi/pull/253#issuecomment-6489809739), 2026-10-29T06:38:30Z. It confirms the record at head `017b8e2a`.
+- [PR #257](https://github.com/hptbee/b3_tuvi/pull/257) (merge commit `2aee25d9`) records that evidence in [the decision record](../OD_P7_T01_SCOPE_DECISION.md). PR #257 changed only that file.
+
+The current status of each item, read from that record at `2aee25d9`:
+
+| Item | Current status |
+| --- | --- |
+| D-7 / P7-T01 scope | `SCOPE_APPROVED_CONTRACT_PENDING`. It covers T01 only, for the exact tuple and `MIXED / EMPHASIS_ONLY`. |
+| GPT reviewer governance | `NOT_APPROVED`. The Claude reviewer policy is unchanged. |
+| Canonical temporal contract | **Not approved.** PR #256's proposal is still `PROPOSED_NOT_ADOPTED`. |
+| T01 execution / publication | **Not authorized.** Execution authorization is `NONE` and publication is `WITHHELD`. |
+| Other D-7 scopes (P7-T02..T05 and other alternatives) | Still **OPEN**. Repository readiness reports `D7_OPEN`. |
+
+This audit's earlier `OWNER_CONFIRMATION_PENDING` conclusion is **superseded** by the record above. It remains a correct historical observation for the snapshot audited.
+
+Unchanged by this update:
+
+- The P7 and V3 publication gates remain independent.
+- The owner confirmation supplies no review or release decision for the four V3 records. All four stay WITHHELD.
+- The per-unit GO / NO-GO and the provenance findings above are unaffected.
