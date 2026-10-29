@@ -1,0 +1,874 @@
+{
+ "schema": "b3.v3-p2-cell-coverage-ledger.summary/1",
+ "scope": "RESEARCH_ONLY",
+ "releaseAuthority": "NONE",
+ "baselineCommit": "3f9f01a46835e42c9a6307143c30afc1aa2fdccd",
+ "cells": 168,
+ "perAxis": {
+  "SOURCE_LOCATED": {
+   "LOCATED": 167,
+   "NOT_LOCATED": 1
+  },
+  "NAVIGATION_LITERAL": {
+   "COMPARED": 5,
+   "CONFLICTING": 2,
+   "CONTEXT_MAPPED": 2,
+   "PASSAGE_LOCATED": 159
+  },
+  "UNIT_AUTHORED": {
+   "AUTHORED": 14,
+   "NONE": 154
+  },
+  "EXECUTABLE": {
+   "EXECUTABLE": 11,
+   "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 3,
+   "NO_UNITS": 154
+  },
+  "DISPUTED": {
+   "DISPUTED": 27,
+   "NONE_RECORDED": 141
+  },
+  "NO_SOURCE": {
+   "SOURCE_EVIDENCE_PRESENT": 168
+  },
+  "UNRESOLVED": {
+   "NOT_ASSESSED_NO_UNITS": 154,
+   "OPEN_ITEMS": 14
+  },
+  "RELEASED": {
+   "NOT_RELEASED": 168
+  }
+ },
+ "disputeTagCells": {
+  "CONFLICTING": 7,
+  "CONTESTED": 1,
+  "D-8a": 6,
+  "R-P2-2": 2,
+  "RB-607": 1,
+  "RECORD_CONTRADICTION_FLAG": 20,
+  "SCOPE-1": 6
+ },
+ "notLocatedCells": [
+  "tai_bach:that_sat"
+ ],
+ "authoredCells": [
+  "menh:thien_phu",
+  "phu_mau:thai_am",
+  "phuc_duc:liem_trinh",
+  "phuc_duc:tham_lang",
+  "dien_trach:cu_mon",
+  "quan_loc:thien_tuong",
+  "no_boc:thien_dong",
+  "no_boc:thien_luong",
+  "thien_di:vu_khuc",
+  "thien_di:that_sat",
+  "tat_ach:thai_duong",
+  "tu_tuc:thien_co",
+  "phu_the:tu_vi",
+  "phu_the:pha_quan"
+ ],
+ "releasedCells": [],
+ "units": {
+  "totalRef001Units": 119,
+  "inMajorCells": 86,
+  "outsideMajorCells": 33,
+  "readyEncodeInMajorCells": 30
+ },
+ "releaseCandidates": {
+  "inMajorCells": 165,
+  "released": 0,
+  "unmappedV3": [],
+  "unmappedContextual": []
+ },
+ "perStar": {
+  "tu_vi": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 12
+   },
+   "NAVIGATION_LITERAL": {
+    "COMPARED": 2,
+    "CONFLICTING": 1,
+    "PASSAGE_LOCATED": 9
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 11
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
+    "NO_UNITS": 11
+   },
+   "DISPUTED": {
+    "DISPUTED": 6,
+    "NONE_RECORDED": 6
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 12
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 11,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 12
+   }
+  },
+  "thien_phu": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 12
+   },
+   "NAVIGATION_LITERAL": {
+    "CONTEXT_MAPPED": 1,
+    "PASSAGE_LOCATED": 11
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 11
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 11
+   },
+   "DISPUTED": {
+    "NONE_RECORDED": 12
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 12
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 11,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 12
+   }
+  },
+  "thai_duong": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 12
+   },
+   "NAVIGATION_LITERAL": {
+    "COMPARED": 1,
+    "PASSAGE_LOCATED": 11
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 11
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
+    "NO_UNITS": 11
+   },
+   "DISPUTED": {
+    "DISPUTED": 3,
+    "NONE_RECORDED": 9
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 12
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 11,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 12
+   }
+  },
+  "vu_khuc": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 12
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 12
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 11
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 11
+   },
+   "DISPUTED": {
+    "DISPUTED": 1,
+    "NONE_RECORDED": 11
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 12
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 11,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 12
+   }
+  },
+  "thien_dong": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 12
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 12
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 11
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
+    "NO_UNITS": 11
+   },
+   "DISPUTED": {
+    "DISPUTED": 2,
+    "NONE_RECORDED": 10
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 12
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 11,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 12
+   }
+  },
+  "liem_trinh": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 12
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 12
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 11
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 11
+   },
+   "DISPUTED": {
+    "NONE_RECORDED": 12
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 12
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 11,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 12
+   }
+  },
+  "thai_am": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 12
+   },
+   "NAVIGATION_LITERAL": {
+    "COMPARED": 1,
+    "PASSAGE_LOCATED": 11
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 11
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 11
+   },
+   "DISPUTED": {
+    "DISPUTED": 2,
+    "NONE_RECORDED": 10
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 12
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 11,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 12
+   }
+  },
+  "tham_lang": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 12
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 12
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 11
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 11
+   },
+   "DISPUTED": {
+    "DISPUTED": 1,
+    "NONE_RECORDED": 11
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 12
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 11,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 12
+   }
+  },
+  "cu_mon": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 12
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 12
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 11
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 11
+   },
+   "DISPUTED": {
+    "NONE_RECORDED": 12
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 12
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 11,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 12
+   }
+  },
+  "thien_tuong": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 12
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 12
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 11
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 11
+   },
+   "DISPUTED": {
+    "NONE_RECORDED": 12
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 12
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 11,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 12
+   }
+  },
+  "thien_co": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 12
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 12
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 11
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 11
+   },
+   "DISPUTED": {
+    "DISPUTED": 6,
+    "NONE_RECORDED": 6
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 12
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 11,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 12
+   }
+  },
+  "thien_luong": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 12
+   },
+   "NAVIGATION_LITERAL": {
+    "COMPARED": 1,
+    "CONFLICTING": 1,
+    "CONTEXT_MAPPED": 1,
+    "PASSAGE_LOCATED": 9
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 11
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 11
+   },
+   "DISPUTED": {
+    "DISPUTED": 3,
+    "NONE_RECORDED": 9
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 12
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 11,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 12
+   }
+  },
+  "that_sat": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 11,
+    "NOT_LOCATED": 1
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 12
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 11
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 11
+   },
+   "DISPUTED": {
+    "DISPUTED": 1,
+    "NONE_RECORDED": 11
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 12
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 11,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 12
+   }
+  },
+  "pha_quan": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 12
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 12
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 11
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 11
+   },
+   "DISPUTED": {
+    "DISPUTED": 2,
+    "NONE_RECORDED": 10
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 12
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 11,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 12
+   }
+  }
+ },
+ "perPalace": {
+  "menh": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 14
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 14
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 13
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 13
+   },
+   "DISPUTED": {
+    "DISPUTED": 3,
+    "NONE_RECORDED": 11
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 14
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 13,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 14
+   }
+  },
+  "phu_mau": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 14
+   },
+   "NAVIGATION_LITERAL": {
+    "COMPARED": 2,
+    "CONFLICTING": 2,
+    "PASSAGE_LOCATED": 10
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 13
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 13
+   },
+   "DISPUTED": {
+    "DISPUTED": 3,
+    "NONE_RECORDED": 11
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 14
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 13,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 14
+   }
+  },
+  "phuc_duc": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 14
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 14
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 2,
+    "NONE": 12
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 2,
+    "NO_UNITS": 12
+   },
+   "DISPUTED": {
+    "DISPUTED": 3,
+    "NONE_RECORDED": 11
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 14
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 12,
+    "OPEN_ITEMS": 2
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 14
+   }
+  },
+  "dien_trach": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 14
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 14
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 13
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 13
+   },
+   "DISPUTED": {
+    "DISPUTED": 2,
+    "NONE_RECORDED": 12
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 14
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 13,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 14
+   }
+  },
+  "quan_loc": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 14
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 14
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 13
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 13
+   },
+   "DISPUTED": {
+    "DISPUTED": 2,
+    "NONE_RECORDED": 12
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 14
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 13,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 14
+   }
+  },
+  "no_boc": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 14
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 14
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 2,
+    "NONE": 12
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
+    "NO_UNITS": 12
+   },
+   "DISPUTED": {
+    "DISPUTED": 1,
+    "NONE_RECORDED": 13
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 14
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 12,
+    "OPEN_ITEMS": 2
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 14
+   }
+  },
+  "thien_di": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 14
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 14
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 2,
+    "NONE": 12
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 2,
+    "NO_UNITS": 12
+   },
+   "DISPUTED": {
+    "DISPUTED": 3,
+    "NONE_RECORDED": 11
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 14
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 12,
+    "OPEN_ITEMS": 2
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 14
+   }
+  },
+  "tat_ach": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 14
+   },
+   "NAVIGATION_LITERAL": {
+    "COMPARED": 1,
+    "CONTEXT_MAPPED": 2,
+    "PASSAGE_LOCATED": 11
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 13
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
+    "NO_UNITS": 13
+   },
+   "DISPUTED": {
+    "DISPUTED": 2,
+    "NONE_RECORDED": 12
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 14
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 13,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 14
+   }
+  },
+  "tai_bach": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 13,
+    "NOT_LOCATED": 1
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 14
+   },
+   "UNIT_AUTHORED": {
+    "NONE": 14
+   },
+   "EXECUTABLE": {
+    "NO_UNITS": 14
+   },
+   "DISPUTED": {
+    "DISPUTED": 1,
+    "NONE_RECORDED": 13
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 14
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 14
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 14
+   }
+  },
+  "tu_tuc": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 14
+   },
+   "NAVIGATION_LITERAL": {
+    "COMPARED": 2,
+    "PASSAGE_LOCATED": 12
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 1,
+    "NONE": 13
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "NO_UNITS": 13
+   },
+   "DISPUTED": {
+    "DISPUTED": 1,
+    "NONE_RECORDED": 13
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 14
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 13,
+    "OPEN_ITEMS": 1
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 14
+   }
+  },
+  "phu_the": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 14
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 14
+   },
+   "UNIT_AUTHORED": {
+    "AUTHORED": 2,
+    "NONE": 12
+   },
+   "EXECUTABLE": {
+    "EXECUTABLE": 1,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
+    "NO_UNITS": 12
+   },
+   "DISPUTED": {
+    "DISPUTED": 3,
+    "NONE_RECORDED": 11
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 14
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 12,
+    "OPEN_ITEMS": 2
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 14
+   }
+  },
+  "huynh_de": {
+   "SOURCE_LOCATED": {
+    "LOCATED": 14
+   },
+   "NAVIGATION_LITERAL": {
+    "PASSAGE_LOCATED": 14
+   },
+   "UNIT_AUTHORED": {
+    "NONE": 14
+   },
+   "EXECUTABLE": {
+    "NO_UNITS": 14
+   },
+   "DISPUTED": {
+    "DISPUTED": 3,
+    "NONE_RECORDED": 11
+   },
+   "NO_SOURCE": {
+    "SOURCE_EVIDENCE_PRESENT": 14
+   },
+   "UNRESOLVED": {
+    "NOT_ASSESSED_NO_UNITS": 14
+   },
+   "RELEASED": {
+    "NOT_RELEASED": 14
+   }
+  }
+ }
+}
