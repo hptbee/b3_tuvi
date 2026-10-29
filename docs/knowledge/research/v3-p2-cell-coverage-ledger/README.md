@@ -43,9 +43,9 @@ The axes are independent. They are not a disjoint sum and must never be combined
 | `SOURCE_LOCATED` | `KNOWLEDGE_RECORD_INDEX.json` `/cells`, `/records` and each record file | `LOCATED`, `NOT_LOCATED` |
 | `NAVIGATION_LITERAL` | batch-2 `major-star-palace-index.json` `/cells` (literal string location in one pinned witness) | verbatim batch-2 status |
 | `UNIT_AUTHORED` | `v3-p2-ref001-star-specs/star-specs.json` `/units` with this `starId` and `palace` | `AUTHORED`, `NONE` |
-| `EXECUTABLE` | per-unit runtime-corpus disposition in `v3-p4-palace-meaning-coverage/coverage.authored.json` `/units`; `encodeStatus READY` counted separately | `EXECUTABLE`, `EXECUTABLE_WITH_UNRESOLVED_OPERANDS`, `BLOCKED`, `NO_UNITS` |
+| `EXECUTABLE` | per-unit runtime-corpus disposition in `v3-p4-palace-meaning-coverage/coverage.authored.json` `/units`. The cell state is an any-unit aggregation, with exact per-cell `unitDispositions` counts. `encodeStatus READY` is counted separately. | `ANY_UNIT_EXECUTABLE`, `ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS`, `ALL_UNITS_BLOCKED`, `NO_UNITS` |
 | `DISPUTED` | KRI `CONFLICTING`; record `contradicts[]`; relation ruling `R-P2-2` anchors; `RB-607`; unit convention `SCOPE-1`; unit blocker `D-8a`; unit `expected.result CONTESTED` | `DISPUTED`, `NONE_RECORDED` |
-| `NO_SOURCE` | `SOURCE_LOCATED` plus `NAVIGATION_LITERAL` | `NO_SOURCE`, `SOURCE_EVIDENCE_PRESENT` |
+| `NO_SOURCE` | `SOURCE_LOCATED` plus `NAVIGATION_LITERAL` | `KRI_CONTEXTUAL_RECORD`, `NAVIGATION_LITERAL_ONLY`, `NO_SOURCE` |
 | `UNRESOLVED` | per unit: `expected.result` UNRESOLVED/CONTESTED, `encodeStatus` other than READY, `blockers[]`, runtime disposition other than EXECUTABLE | `OPEN_ITEMS`, `NONE_RECORDED`, `NOT_ASSESSED_NO_UNITS` |
 | `RELEASED` | `backend/src/knowledge/v3Release/v3-release.v1.json` and `backend/src/knowledge/contextualRelease/contextual-release.v1.json` candidates, `publication === 'released'` | `RELEASED`, `NOT_RELEASED` |
 
@@ -60,9 +60,24 @@ Counts are cells out of 168, from [summary.generated.json](summary.generated.jso
 | `SOURCE_LOCATED` | 167 `LOCATED`; 1 `NOT_LOCATED` (`tai_bach:that_sat`) |
 | `NAVIGATION_LITERAL` | 159 `PASSAGE_LOCATED`, 5 `COMPARED`, 2 `CONTEXT_MAPPED`, 2 `CONFLICTING` |
 | `UNIT_AUTHORED` | 14 `AUTHORED`; 154 `NONE` |
-| `EXECUTABLE` | 11 `EXECUTABLE`, 3 `EXECUTABLE_WITH_UNRESOLVED_OPERANDS`, 154 `NO_UNITS` |
+| `EXECUTABLE` (any-unit aggregation) | 11 `ANY_UNIT_EXECUTABLE`, 3 `ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS`, 0 `ALL_UNITS_BLOCKED`, 154 `NO_UNITS` |
 | `DISPUTED` | 27 `DISPUTED`; 141 `NONE_RECORDED` |
-| `NO_SOURCE` | 0 `NO_SOURCE`; 168 `SOURCE_EVIDENCE_PRESENT` |
+| `NO_SOURCE` | 167 `KRI_CONTEXTUAL_RECORD`; 1 `NAVIGATION_LITERAL_ONLY` (`tai_bach:that_sat`); 0 `NO_SOURCE` |
+
+`ANY_UNIT_EXECUTABLE` means that at least one unit in the cell is executable. It does not mean the whole cell is. Always read the state together with the per-cell `EXECUTABLE.unitDispositions` counts. Units in the 14 authored cells:
+
+| Unit disposition | Units (of 86) |
+| --- | --- |
+| `EXECUTABLE` | 34 |
+| `EXECUTABLE_WITH_UNRESOLVED_OPERANDS` | 39 |
+| `BLOCKED_MIGRATION` | 11 |
+| `BLOCKED_SOURCE` | 2 |
+
+Mixed cells, for example:
+- `menh:thien_phu`: 2 executable, 14 with unresolved operands, 4 `BLOCKED_MIGRATION`.
+- `tu_tuc:thien_co`: 3 executable, 1 with unresolved operands, 2 `BLOCKED_SOURCE`.
+
+Per-star and per-palace unit disposition totals are in the summary (`perStar.*.unitDispositions`, `perPalace.*.unitDispositions`).
 | `UNRESOLVED` | 14 `OPEN_ITEMS`; 154 `NOT_ASSESSED_NO_UNITS` |
 | `RELEASED` | 0 `RELEASED`; 168 `NOT_RELEASED` |
 
@@ -86,7 +101,7 @@ Units and candidates:
 Reconciliation with the stated baseline:
 - 167/168 located: confirmed. The missing cell is Thất Sát × Tài Bạch.
   - The batch-2 navigation index still records that cell as `PASSAGE_LOCATED` (J2 lines 639, 642), a literal string location only.
-  - That is why `NO_SOURCE` is 0. It does not make the cell contextually researched.
+  - That is why its `NO_SOURCE` state is `NAVIGATION_LITERAL_ONLY` rather than `NO_SOURCE`. It does not make the cell contextually researched.
 - 14 cells with Ref001 units: confirmed.
 - 0 released V3: confirmed. The contextual library also has 0 released.
 

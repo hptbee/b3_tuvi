@@ -20,8 +20,8 @@
    "NONE": 154
   },
   "EXECUTABLE": {
-   "EXECUTABLE": 11,
-   "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 3,
+   "ANY_UNIT_EXECUTABLE": 11,
+   "ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 3,
    "NO_UNITS": 154
   },
   "DISPUTED": {
@@ -29,7 +29,8 @@
    "NONE_RECORDED": 141
   },
   "NO_SOURCE": {
-   "SOURCE_EVIDENCE_PRESENT": 168
+   "KRI_CONTEXTUAL_RECORD": 167,
+   "NAVIGATION_LITERAL_ONLY": 1
   },
   "UNRESOLVED": {
    "NOT_ASSESSED_NO_UNITS": 154,
@@ -72,7 +73,13 @@
   "totalRef001Units": 119,
   "inMajorCells": 86,
   "outsideMajorCells": 33,
-  "readyEncodeInMajorCells": 30
+  "readyEncodeInMajorCells": 30,
+  "dispositionsInMajorCells": {
+   "BLOCKED_MIGRATION": 11,
+   "BLOCKED_SOURCE": 2,
+   "EXECUTABLE": 34,
+   "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 39
+  }
  },
  "releaseCandidates": {
   "inMajorCells": 165,
@@ -95,7 +102,7 @@
     "NONE": 11
    },
    "EXECUTABLE": {
-    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
+    "ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
     "NO_UNITS": 11
    },
    "DISPUTED": {
@@ -103,7 +110,7 @@
     "NONE_RECORDED": 6
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 12
+    "KRI_CONTEXTUAL_RECORD": 12
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 11,
@@ -111,6 +118,10 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 12
+   },
+   "unitDispositions": {
+    "BLOCKED_MIGRATION": 3,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 6
    }
   },
   "thien_phu": {
@@ -126,14 +137,14 @@
     "NONE": 11
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 11
    },
    "DISPUTED": {
     "NONE_RECORDED": 12
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 12
+    "KRI_CONTEXTUAL_RECORD": 12
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 11,
@@ -141,6 +152,11 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 12
+   },
+   "unitDispositions": {
+    "BLOCKED_MIGRATION": 4,
+    "EXECUTABLE": 2,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 14
    }
   },
   "thai_duong": {
@@ -156,7 +172,7 @@
     "NONE": 11
    },
    "EXECUTABLE": {
-    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
+    "ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
     "NO_UNITS": 11
    },
    "DISPUTED": {
@@ -164,7 +180,7 @@
     "NONE_RECORDED": 9
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 12
+    "KRI_CONTEXTUAL_RECORD": 12
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 11,
@@ -172,6 +188,9 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 12
+   },
+   "unitDispositions": {
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 3
    }
   },
   "vu_khuc": {
@@ -186,7 +205,7 @@
     "NONE": 11
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 11
    },
    "DISPUTED": {
@@ -194,7 +213,7 @@
     "NONE_RECORDED": 11
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 12
+    "KRI_CONTEXTUAL_RECORD": 12
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 11,
@@ -202,6 +221,10 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 12
+   },
+   "unitDispositions": {
+    "EXECUTABLE": 3,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1
    }
   },
   "thien_dong": {
@@ -216,7 +239,7 @@
     "NONE": 11
    },
    "EXECUTABLE": {
-    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
+    "ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
     "NO_UNITS": 11
    },
    "DISPUTED": {
@@ -224,7 +247,7 @@
     "NONE_RECORDED": 10
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 12
+    "KRI_CONTEXTUAL_RECORD": 12
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 11,
@@ -232,6 +255,10 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 12
+   },
+   "unitDispositions": {
+    "BLOCKED_MIGRATION": 4,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 6
    }
   },
   "liem_trinh": {
@@ -246,14 +273,14 @@
     "NONE": 11
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 11
    },
    "DISPUTED": {
     "NONE_RECORDED": 12
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 12
+    "KRI_CONTEXTUAL_RECORD": 12
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 11,
@@ -261,6 +288,9 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 12
+   },
+   "unitDispositions": {
+    "EXECUTABLE": 5
    }
   },
   "thai_am": {
@@ -276,7 +306,7 @@
     "NONE": 11
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 11
    },
    "DISPUTED": {
@@ -284,7 +314,7 @@
     "NONE_RECORDED": 10
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 12
+    "KRI_CONTEXTUAL_RECORD": 12
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 11,
@@ -292,6 +322,10 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 12
+   },
+   "unitDispositions": {
+    "EXECUTABLE": 4,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1
    }
   },
   "tham_lang": {
@@ -306,7 +340,7 @@
     "NONE": 11
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 11
    },
    "DISPUTED": {
@@ -314,7 +348,7 @@
     "NONE_RECORDED": 11
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 12
+    "KRI_CONTEXTUAL_RECORD": 12
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 11,
@@ -322,6 +356,10 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 12
+   },
+   "unitDispositions": {
+    "EXECUTABLE": 2,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1
    }
   },
   "cu_mon": {
@@ -336,14 +374,14 @@
     "NONE": 11
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 11
    },
    "DISPUTED": {
     "NONE_RECORDED": 12
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 12
+    "KRI_CONTEXTUAL_RECORD": 12
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 11,
@@ -351,6 +389,10 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 12
+   },
+   "unitDispositions": {
+    "EXECUTABLE": 2,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 2
    }
   },
   "thien_tuong": {
@@ -365,14 +407,14 @@
     "NONE": 11
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 11
    },
    "DISPUTED": {
     "NONE_RECORDED": 12
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 12
+    "KRI_CONTEXTUAL_RECORD": 12
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 11,
@@ -380,6 +422,10 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 12
+   },
+   "unitDispositions": {
+    "EXECUTABLE": 5,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 2
    }
   },
   "thien_co": {
@@ -394,7 +440,7 @@
     "NONE": 11
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 11
    },
    "DISPUTED": {
@@ -402,7 +448,7 @@
     "NONE_RECORDED": 6
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 12
+    "KRI_CONTEXTUAL_RECORD": 12
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 11,
@@ -410,6 +456,11 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 12
+   },
+   "unitDispositions": {
+    "BLOCKED_SOURCE": 2,
+    "EXECUTABLE": 3,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1
    }
   },
   "thien_luong": {
@@ -427,7 +478,7 @@
     "NONE": 11
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 11
    },
    "DISPUTED": {
@@ -435,7 +486,7 @@
     "NONE_RECORDED": 9
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 12
+    "KRI_CONTEXTUAL_RECORD": 12
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 11,
@@ -443,6 +494,9 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 12
+   },
+   "unitDispositions": {
+    "EXECUTABLE": 2
    }
   },
   "that_sat": {
@@ -458,7 +512,7 @@
     "NONE": 11
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 11
    },
    "DISPUTED": {
@@ -466,7 +520,8 @@
     "NONE_RECORDED": 11
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 12
+    "KRI_CONTEXTUAL_RECORD": 11,
+    "NAVIGATION_LITERAL_ONLY": 1
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 11,
@@ -474,6 +529,10 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 12
+   },
+   "unitDispositions": {
+    "EXECUTABLE": 4,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1
    }
   },
   "pha_quan": {
@@ -488,7 +547,7 @@
     "NONE": 11
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 11
    },
    "DISPUTED": {
@@ -496,7 +555,7 @@
     "NONE_RECORDED": 10
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 12
+    "KRI_CONTEXTUAL_RECORD": 12
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 11,
@@ -504,6 +563,10 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 12
+   },
+   "unitDispositions": {
+    "EXECUTABLE": 2,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1
    }
   }
  },
@@ -520,7 +583,7 @@
     "NONE": 13
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 13
    },
    "DISPUTED": {
@@ -528,7 +591,7 @@
     "NONE_RECORDED": 11
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 14
+    "KRI_CONTEXTUAL_RECORD": 14
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 13,
@@ -536,6 +599,11 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 14
+   },
+   "unitDispositions": {
+    "BLOCKED_MIGRATION": 4,
+    "EXECUTABLE": 2,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 14
    }
   },
   "phu_mau": {
@@ -552,7 +620,7 @@
     "NONE": 13
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 13
    },
    "DISPUTED": {
@@ -560,7 +628,7 @@
     "NONE_RECORDED": 11
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 14
+    "KRI_CONTEXTUAL_RECORD": 14
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 13,
@@ -568,6 +636,10 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 14
+   },
+   "unitDispositions": {
+    "EXECUTABLE": 4,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1
    }
   },
   "phuc_duc": {
@@ -582,7 +654,7 @@
     "NONE": 12
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 2,
+    "ANY_UNIT_EXECUTABLE": 2,
     "NO_UNITS": 12
    },
    "DISPUTED": {
@@ -590,7 +662,7 @@
     "NONE_RECORDED": 11
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 14
+    "KRI_CONTEXTUAL_RECORD": 14
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 12,
@@ -598,6 +670,10 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 14
+   },
+   "unitDispositions": {
+    "EXECUTABLE": 7,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1
    }
   },
   "dien_trach": {
@@ -612,7 +688,7 @@
     "NONE": 13
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 13
    },
    "DISPUTED": {
@@ -620,7 +696,7 @@
     "NONE_RECORDED": 12
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 14
+    "KRI_CONTEXTUAL_RECORD": 14
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 13,
@@ -628,6 +704,10 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 14
+   },
+   "unitDispositions": {
+    "EXECUTABLE": 2,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 2
    }
   },
   "quan_loc": {
@@ -642,7 +722,7 @@
     "NONE": 13
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 13
    },
    "DISPUTED": {
@@ -650,7 +730,7 @@
     "NONE_RECORDED": 12
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 14
+    "KRI_CONTEXTUAL_RECORD": 14
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 13,
@@ -658,6 +738,10 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 14
+   },
+   "unitDispositions": {
+    "EXECUTABLE": 5,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 2
    }
   },
   "no_boc": {
@@ -672,8 +756,8 @@
     "NONE": 12
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
-    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
     "NO_UNITS": 12
    },
    "DISPUTED": {
@@ -681,7 +765,7 @@
     "NONE_RECORDED": 13
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 14
+    "KRI_CONTEXTUAL_RECORD": 14
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 12,
@@ -689,6 +773,11 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 14
+   },
+   "unitDispositions": {
+    "BLOCKED_MIGRATION": 4,
+    "EXECUTABLE": 2,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 6
    }
   },
   "thien_di": {
@@ -703,7 +792,7 @@
     "NONE": 12
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 2,
+    "ANY_UNIT_EXECUTABLE": 2,
     "NO_UNITS": 12
    },
    "DISPUTED": {
@@ -711,7 +800,7 @@
     "NONE_RECORDED": 11
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 14
+    "KRI_CONTEXTUAL_RECORD": 14
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 12,
@@ -719,6 +808,10 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 14
+   },
+   "unitDispositions": {
+    "EXECUTABLE": 7,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 2
    }
   },
   "tat_ach": {
@@ -735,7 +828,7 @@
     "NONE": 13
    },
    "EXECUTABLE": {
-    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
+    "ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
     "NO_UNITS": 13
    },
    "DISPUTED": {
@@ -743,7 +836,7 @@
     "NONE_RECORDED": 12
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 14
+    "KRI_CONTEXTUAL_RECORD": 14
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 13,
@@ -751,6 +844,9 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 14
+   },
+   "unitDispositions": {
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 3
    }
   },
   "tai_bach": {
@@ -772,14 +868,16 @@
     "NONE_RECORDED": 13
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 14
+    "KRI_CONTEXTUAL_RECORD": 13,
+    "NAVIGATION_LITERAL_ONLY": 1
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 14
    },
    "RELEASED": {
     "NOT_RELEASED": 14
-   }
+   },
+   "unitDispositions": {}
   },
   "tu_tuc": {
    "SOURCE_LOCATED": {
@@ -794,7 +892,7 @@
     "NONE": 13
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
     "NO_UNITS": 13
    },
    "DISPUTED": {
@@ -802,7 +900,7 @@
     "NONE_RECORDED": 13
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 14
+    "KRI_CONTEXTUAL_RECORD": 14
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 13,
@@ -810,6 +908,11 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 14
+   },
+   "unitDispositions": {
+    "BLOCKED_SOURCE": 2,
+    "EXECUTABLE": 3,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1
    }
   },
   "phu_the": {
@@ -824,8 +927,8 @@
     "NONE": 12
    },
    "EXECUTABLE": {
-    "EXECUTABLE": 1,
-    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
+    "ANY_UNIT_EXECUTABLE": 1,
+    "ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 1,
     "NO_UNITS": 12
    },
    "DISPUTED": {
@@ -833,7 +936,7 @@
     "NONE_RECORDED": 11
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 14
+    "KRI_CONTEXTUAL_RECORD": 14
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 12,
@@ -841,6 +944,11 @@
    },
    "RELEASED": {
     "NOT_RELEASED": 14
+   },
+   "unitDispositions": {
+    "BLOCKED_MIGRATION": 3,
+    "EXECUTABLE": 2,
+    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS": 7
    }
   },
   "huynh_de": {
@@ -861,14 +969,15 @@
     "NONE_RECORDED": 11
    },
    "NO_SOURCE": {
-    "SOURCE_EVIDENCE_PRESENT": 14
+    "KRI_CONTEXTUAL_RECORD": 14
    },
    "UNRESOLVED": {
     "NOT_ASSESSED_NO_UNITS": 14
    },
    "RELEASED": {
     "NOT_RELEASED": 14
-   }
+   },
+   "unitDispositions": {}
   }
  }
 }

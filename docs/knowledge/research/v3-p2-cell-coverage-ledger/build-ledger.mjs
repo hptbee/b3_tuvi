@@ -128,10 +128,10 @@ export function buildLedger(inputs) {
                 evidence: [...c.kri.map((k) => k.evidence), ...c.records.flatMap((r) => r.evidence)] },
             NAVIGATION_LITERAL: c.nav ? { state: c.nav.status, evidence: [c.nav.evidence] } : { state: 'NOT_RESEARCHED', evidence: [] },
             UNIT_AUTHORED: { state: c.units.length ? 'AUTHORED' : 'NONE', unitCount: c.units.length, readyEncodeUnits: c.units.filter((u) => u.encodeStatus === 'READY').length, units: c.units },
-            EXECUTABLE: { state: !c.runtime.length ? 'NO_UNITS' : ['BLOCKED', 'BLOCKED', 'EXECUTABLE_WITH_UNRESOLVED_OPERANDS', 'EXECUTABLE'][best], units: c.runtime },
+            EXECUTABLE: { state: !c.runtime.length ? 'NO_UNITS' : ['ALL_UNITS_BLOCKED', 'ALL_UNITS_BLOCKED', 'ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS', 'ANY_UNIT_EXECUTABLE'][best],
+                aggregation: 'ANY_UNIT', unitDispositions: sortObj(c.runtime.reduce((o, r) => ((o[r.disposition] = (o[r.disposition] || 0) + 1), o), {})), units: c.runtime },
             DISPUTED: { state: c.disputes.length ? 'DISPUTED' : 'NONE_RECORDED', tags: [...new Set(c.disputes.map((d) => d.tag))].sort(), signals: c.disputes },
-            NO_SOURCE: { state: !located && !(c.nav && LOCATED_NAV.has(c.nav.status)) ? 'NO_SOURCE' : 'SOURCE_EVIDENCE_PRESENT',
-                basis: located ? 'KRI_CONTEXTUAL_RECORD' : c.nav && LOCATED_NAV.has(c.nav.status) ? 'NAVIGATION_LITERAL_ONLY' : 'NONE' },
+            NO_SOURCE: { state: located ? 'KRI_CONTEXTUAL_RECORD' : c.nav && LOCATED_NAV.has(c.nav.status) ? 'NAVIGATION_LITERAL_ONLY' : 'NO_SOURCE' },
             UNRESOLVED: { state: !c.units.length ? 'NOT_ASSESSED_NO_UNITS' : c.open.length ? 'OPEN_ITEMS' : 'NONE_RECORDED', items: c.open },
             RELEASED: { state: c.releases.some((r) => r.publication === 'released') ? 'RELEASED' : 'NOT_RELEASED',
                 candidates: c.releases.length, released: c.releases.filter((r) => r.publication === 'released').length, candidatesDetail: c.releases },
@@ -144,10 +144,11 @@ export function buildLedger(inputs) {
 }
 
 const AXES = ['SOURCE_LOCATED', 'NAVIGATION_LITERAL', 'UNIT_AUTHORED', 'EXECUTABLE', 'DISPUTED', 'NO_SOURCE', 'UNRESOLVED', 'RELEASED'];
+const unitDispositions = (rows) => sortObj(rows.reduce((o, r) => { for (const [k, v] of Object.entries(r.EXECUTABLE.unitDispositions)) o[k] = (o[k] || 0) + v; return o; }, {}));
 const tally = (rows, axis) => rows.reduce((o, r) => ((o[r[axis].state] = (o[r[axis].state] || 0) + 1), o), {});
 const sortObj = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
 function group(rows, key, order) {
-    return Object.fromEntries(order.map((id) => { const sub = rows.filter((r) => r[key] === id); return [id, Object.fromEntries(AXES.map((a) => [a, sortObj(tally(sub, a))]))]; }));
+    return Object.fromEntries(order.map((id) => { const sub = rows.filter((r) => r[key] === id); return [id, { ...Object.fromEntries(AXES.map((a) => [a, sortObj(tally(sub, a))])), unitDispositions: unitDispositions(sub) }]; }));
 }
 export function summarize(rows, extra) {
     const tags = {};
@@ -161,7 +162,7 @@ export function summarize(rows, extra) {
         authoredCells: rows.filter((r) => r.UNIT_AUTHORED.state === 'AUTHORED').map((r) => r.cellId),
         releasedCells: rows.filter((r) => r.RELEASED.state === 'RELEASED').map((r) => r.cellId),
         units: { totalRef001Units: extra.totalUnits, inMajorCells: rows.reduce((n, r) => n + r.UNIT_AUTHORED.unitCount, 0), outsideMajorCells: extra.outsideUnits,
-            readyEncodeInMajorCells: rows.reduce((n, r) => n + r.UNIT_AUTHORED.readyEncodeUnits, 0) },
+            readyEncodeInMajorCells: rows.reduce((n, r) => n + r.UNIT_AUTHORED.readyEncodeUnits, 0), dispositionsInMajorCells: unitDispositions(rows) },
         releaseCandidates: { inMajorCells: rows.reduce((n, r) => n + r.RELEASED.candidates, 0), released: rows.reduce((n, r) => n + r.RELEASED.released, 0),
             unmappedV3: extra.unmappedV3, unmappedContextual: extra.unmappedCtx },
         perStar: group(rows, 'starId', MAJOR_STARS),

@@ -46,7 +46,34 @@ test('baseline facts at this checkpoint', () => {
     assert.deepEqual(summary.notLocatedCells, ['tai_bach:that_sat']);
     assert.equal(summary.perAxis.UNIT_AUTHORED.AUTHORED, 14);
     assert.equal(summary.perAxis.RELEASED.NOT_RELEASED, 168);
-    assert.equal(summary.perAxis.NO_SOURCE.SOURCE_EVIDENCE_PRESENT, 168);
+    assert.equal(summary.perAxis.NO_SOURCE.KRI_CONTEXTUAL_RECORD, 167);
+    assert.equal(summary.perAxis.NO_SOURCE.NAVIGATION_LITERAL_ONLY, 1);
+    assert.equal(ledger.cells.find((c) => c.cellId === 'tai_bach:that_sat').NO_SOURCE.state, 'NAVIGATION_LITERAL_ONLY');
+    assert.equal(summary.perAxis.NO_SOURCE.NO_SOURCE, undefined);
+});
+
+test('unit disposition counts match an independent recount from the runtime coverage file', () => {
+    const cov = raw('docs/knowledge/research/v3-p4-palace-meaning-coverage/coverage.authored.json');
+    const specs = raw('docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json');
+    const majors = new Set(raw(method.inputs.navigationIndex).stars.map((s) => s.starId));
+    const inMajor = new Set(specs.units.filter((u) => majors.has(u.starId)).map((u) => u.unitId));
+    const want = {};
+    for (const u of cov.units) if (inMajor.has(u.unitId)) want[u.disposition] = (want[u.disposition] || 0) + 1;
+    assert.deepEqual(summary.units.dispositionsInMajorCells, Object.fromEntries(Object.entries(want).sort(([a], [b]) => a.localeCompare(b))));
+});
+
+test('a cell with mixed dispositions reports ANY_UNIT aggregation with exact counts', () => {
+    const m = ledger.cells.find((c) => c.cellId === 'menh:thien_phu').EXECUTABLE;
+    assert.equal(m.state, 'ANY_UNIT_EXECUTABLE');
+    assert.equal(m.aggregation, 'ANY_UNIT');
+    assert.deepEqual(m.unitDispositions, { BLOCKED_MIGRATION: 4, EXECUTABLE: 2, EXECUTABLE_WITH_UNRESOLVED_OPERANDS: 14 });
+    const t = ledger.cells.find((c) => c.cellId === 'tu_tuc:thien_co').EXECUTABLE;
+    assert.deepEqual(t.unitDispositions, { BLOCKED_SOURCE: 2, EXECUTABLE: 3, EXECUTABLE_WITH_UNRESOLVED_OPERANDS: 1 });
+    const nav = raw(method.inputs.navigationIndex);
+    const x = structuredClone(ledger); x.cells.find((c) => c.cellId === 'menh:thien_phu').EXECUTABLE.unitDispositions.EXECUTABLE = 20;
+    assert.ok(validateIdentity(x, method, nav).some((p) => p.includes('menh:thien_phu: unitDispositions')));
+    const y = structuredClone(ledger); y.cells.find((c) => c.cellId === 'no_boc:thien_dong').EXECUTABLE.state = 'ANY_UNIT_EXECUTABLE';
+    assert.ok(validateIdentity(y, method, nav).some((p) => p.includes('no_boc:thien_dong: EXECUTABLE state')));
 });
 
 const tamper = (fn) => { const x = structuredClone(ledger); fn(x); return validatePointers(x).problems; };

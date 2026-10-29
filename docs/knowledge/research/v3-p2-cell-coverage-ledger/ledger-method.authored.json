@@ -35,12 +35,12 @@
   },
   "EXECUTABLE": {
    "states": [
-    "EXECUTABLE",
-    "EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
-    "BLOCKED",
+    "ANY_UNIT_EXECUTABLE",
+    "ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+    "ALL_UNITS_BLOCKED",
     "NO_UNITS"
    ],
-   "rule": "Per unit: the committed runtime-corpus disposition in v3-p4-palace-meaning-coverage/coverage.authored.json /units. Cell state is the strongest unit disposition in the order EXECUTABLE > EXECUTABLE_WITH_UNRESOLVED_OPERANDS > BLOCKED_*; NO_UNITS when no unit. encodeStatus READY is reported separately. Executable means evaluable by the private P2 corpus, which is locked to the 119 Ref001 units; it is not publication and not arbitrary-chart coverage."
+   "rule": "Per unit: the committed runtime-corpus disposition in v3-p4-palace-meaning-coverage/coverage.authored.json /units. The cell state is an ANY-unit aggregation, not a whole-cell property: ANY_UNIT_EXECUTABLE when at least one unit is EXECUTABLE; else ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS when at least one unit has that disposition; else ALL_UNITS_BLOCKED (every unit BLOCKED_*); NO_UNITS when no unit. The exact per-unit disposition counts are recorded in unitDispositions and must be read with the state. encodeStatus READY is reported separately. Executable means evaluable by the private P2 corpus, which is locked to the 119 Ref001 units; it is not publication and not arbitrary-chart coverage."
   },
   "DISPUTED": {
    "states": [
@@ -51,10 +51,11 @@
   },
   "NO_SOURCE": {
    "states": [
-    "NO_SOURCE",
-    "SOURCE_EVIDENCE_PRESENT"
+    "KRI_CONTEXTUAL_RECORD",
+    "NAVIGATION_LITERAL_ONLY",
+    "NO_SOURCE"
    ],
-   "rule": "NO_SOURCE iff SOURCE_LOCATED is NOT_LOCATED and NAVIGATION_LITERAL is NOT_RESEARCHED or NO_PASSAGE_FOUND_IN_SEARCHED_CORPUS. Scoped to the searched corpus; never an all-source absence."
+   "rule": "KRI_CONTEXTUAL_RECORD when SOURCE_LOCATED is LOCATED; else NAVIGATION_LITERAL_ONLY when NAVIGATION_LITERAL is PASSAGE_LOCATED, CONTEXT_MAPPED, COMPARED or CONFLICTING (a literal string location only, not contextual research); else NO_SOURCE. Scoped to the searched corpus; never an all-source absence."
   },
   "UNRESOLVED": {
    "states": [

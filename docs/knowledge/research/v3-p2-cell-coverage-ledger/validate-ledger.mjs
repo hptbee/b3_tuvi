@@ -59,6 +59,15 @@ export function validateIdentity(ledger, method, nav) {
         if (ledger[k] !== v || method[k] !== v) problems.push(`${k} must be ${JSON.stringify(v)}`);
     }
     for (const c of ledger.cells) for (const [axis, { states }] of Object.entries(method.axes)) if (!states.includes(c[axis]?.state)) problems.push(`${c.cellId}: ${axis} state ${c[axis]?.state} not in vocabulary`);
+    for (const c of ledger.cells) {
+        const e = c.EXECUTABLE, counted = {};
+        for (const u of e.units) counted[u.disposition] = (counted[u.disposition] || 0) + 1;
+        const same = JSON.stringify(Object.entries(counted).sort()) === JSON.stringify(Object.entries(e.unitDispositions || {}).sort());
+        if (!same || e.units.length !== c.UNIT_AUTHORED.unitCount) problems.push(`${c.cellId}: unitDispositions do not match its units`);
+        if (e.aggregation !== 'ANY_UNIT') problems.push(`${c.cellId}: EXECUTABLE aggregation must be ANY_UNIT`);
+        const want = !e.units.length ? 'NO_UNITS' : counted.EXECUTABLE ? 'ANY_UNIT_EXECUTABLE' : counted.EXECUTABLE_WITH_UNRESOLVED_OPERANDS ? 'ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS' : 'ALL_UNITS_BLOCKED';
+        if (e.state !== want) problems.push(`${c.cellId}: EXECUTABLE state ${e.state} is not ${want}`);
+    }
     return problems;
 }
 
