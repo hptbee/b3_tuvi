@@ -91,6 +91,8 @@ function meetEx(ids, { kongJie } = {}) {
     const t = tag(or(host, and(orN(ids.map((i) => Z('tptc', [i]))), Uraw())), { id: 'EX-2', alts: { NO_ZONE: strip(host) } });
     return kongJie ? tag(t, { id: 'DSP-12', inadmissible: { PAIR_CONJUNCTIVE: 'exclusion side (A2: PAIR_CONJUNCTIVE is condition-side only)' } }) : t;
 }
+// 會貪遇火: two verbs, one object each, both required; one DSP-64 zone choice covers both (one convention node).
+const meetBoth = () => tag(and(Z('tptc', ['tham_lang']), Z('tptc', ['hoa_tinh'])), { id: 'DSP-64', alts: { ZONE_TAM_HOP: and(Z('tam_hop', ['tham_lang']), Z('tam_hop', ['hoa_tinh'])), ZONE_HOST: and(sp('tham_lang'), sp('hoa_tinh')) } });
 // B3-ADJ-v1-016: a bare 加 names the host palace as a sufficient gate. Alternative: host plus opposite (UNRESOLVED arm).
 const addGate = (s) => tag(sp(s), { id: 'B3-ADJ-v1-016', alts: { HOST_PLUS_OPPOSITE: or(sp(s), and(opposite([s]), Uraw())) } });
 // SCOPE-1 (D-8a) opening: solo MATCH; any main co-host UNRESOLVED. REPLACE: solo only; ADD: host only; DIRECTIONAL not computable.
@@ -100,6 +102,10 @@ const scope1 = (s) => tag(or(solo(s), Uraw()), { id: 'SCOPE-1', alts: { REPLACE:
 const carried = (node, s) => tag(node, { id: 'ATT-CONT', alts: { INDEPENDENT: TRUE(s) } });
 // DSP-58 (lead ruling rev. 4): a counter-condition under a 男命 / 女命 header is sex-gated on the exclusion side.
 // Alternative ALL_CHARTS: the gate is removed.
+// RD-10: an outcome naming the husband (夫) scopes the line to female charts. Alternative NO_SEX_GATE: both sexes.
+const husbandGate = (s) => tag(sex('female'), { id: 'RD-10', alts: { NO_SEX_GATE: TRUE(s) } });
+// W1A-YEAR-PILLAR (packet convention): 丙戊寅 read as the year pillars Bính Dần / Mậu Dần. Alternative STEMS_ONLY.
+const yearPillar = (s, pred) => tag(need(pred), { id: 'W1A-YEAR-PILLAR', alts: { STEMS_ONLY: TRUE(s) } });
 const gatedArm = (sx, ...rest) => tag(and(sex(sx), ...rest), { id: 'DSP-58', alts: { ALL_CHARTS: and(...rest.map(strip)) } });
 
 // ---------------------------------------------------------------- EX-4 counter-condition unions (own entry)
@@ -110,13 +116,13 @@ const PQ_EX4 = () => tag(or(
     and(bright('pha_quan', ['H']), meetEx(['liem_trinh', ...SAT4])),                     // J2:367 遇廉貞羊陀火鈴於陷宮
     and(bright('pha_quan', ['H']), U('RU.UNDEFINED_SET', '殺')),                          // J2:368 陷地加殺
     gatedArm('male', bright('pha_quan', ['H']), U('RU.UNDEFINED_SET', '殺')),             // J2:378 若還陷地仍加殺 (男命)
-    gatedArm('male', need('body_palace'), meetEx(['liem_trinh', 'hoa_tinh', 'kinh_duong', 'da_la'])), // J2:379 身宮 … 會兇 (男命)
+    gatedArm('male', carried(need('body_palace'), 'pha_quan'), meetEx(['liem_trinh', 'hoa_tinh', 'kinh_duong', 'da_la'])), // J2:379 身宮 … 會兇 (男命)
     gatedArm('female', addGate('kinh_duong'), bright('pha_quan', ['H']))                  // J2:382 擎羊加陷便為兇 (女命)
 ), { id: 'EX-4' });
 const PQ_EX4_LINES = [367, 368, 378, 379, 382];
 const VK_EX4 = () => tag(or(
     and(carried(bright('vu_khuc', ['H']), 'vu_khuc'), meetEx(['liem_trinh', 'pha_quan', 'kinh_duong', 'hoa_ky', 'dia_khong', 'dia_kiep'], { kongJie: true })), // J2:183 陷地…更遇…沖破下局
-    and(sex('female'), bright('vu_khuc', ['H']), U('RU.UNDEFINED_SET', '殺')),            // J2:183 女命…陷地值殺 (sex stated in the prose)
+    and(husbandGate('vu_khuc'), bright('vu_khuc', ['H']), U('RU.UNDEFINED_SET', '殺')),     // J2:183 女命…陷地值殺…刑夫 (RD-10)
     gatedArm('male', U('RU.UNDEFINED_SET', '耗殺'))                                        // J2:192 若加耗殺來沖破 (男命)
 ), { id: 'EX-4' });
 const VK_EX4_LINES = [183, 192];
@@ -131,7 +137,17 @@ function tableSlots(H, seats, stems, cohost, expectPos, whyPos) {
         { id: 'neg_seat', slot: 'negative', req: { palaces: [M({ branchNotIn: seats, mainHas: [H] })], stemIn: stems }, expect: 'DOES_NOT_APPLY', why: 'A listed stem, but the host sits in Mệnh at another branch.' }
     ];
 }
-const EX4_POS = 'Condition MATCH. The EX-4 union is UNRESOLVED on every chart (J2 陷地 arms: brightness unapproved, D-1; 殺 undefined), so the unit fails closed (§7.1 row 5). EX-4 NOT_EXCLUSION would give APPLIES: EX-4 is decisive.';
+const EX4_POS = 'Condition MATCH. The EX-4 union is UNRESOLVED on every chart (J2 陷地 arms: brightness unapproved, D-1; 殺 undefined), so the unit fails closed (§7.1 row 5). EX-4 NOT_EXCLUSION would give APPLIES: EX-4 is decisive. The D-1 seat-label alternative (SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE) is recorded in alternatives; it is a school alternative and is not counted as a decisive convention.';
+// D-1 alternative: the host entry own table labels as the brightness profile (J2:368-374, J2:184-189). Grade codes:
+// 入廟 M, 旺 V, 得 Đ, 和平 B, 陷 H; 利(益) is its own label (neither M nor H). A seat without a label stays UNRESOLVED.
+export const SEAT_LABELS = {
+    pha_quan: { lines: [368, 369, 370, 371, 372, 373, 374], seats: { Tí: 'M', Ngọ: 'M', Mão: 'H', Dậu: 'H', Thìn: 'V', Tuất: 'V', Sửu: 'V', Mùi: 'V', Dần: 'Đ', Thân: 'Đ' } },
+    vu_khuc: { lines: [184, 185, 186, 187, 188, 189], seats: { Tí: 'V', Ngọ: 'V', Mão: 'LI', Dậu: 'LI', Dần: 'Đ', Thân: 'Đ', Tị: 'B', Hợi: 'B', Thìn: 'M', Tuất: 'M', Sửu: 'M', Mùi: 'M' } }
+};
+export const EX4_SEAT_LABEL_NOTES = {
+    pha_quan: 'Under the D-1 seat-label alternative (own table: only Mão/Dậu is 陷地, J2:370; Tị/Hợi carries no grade) the 陷 arms are NO_MATCH at Tí/Ngọ, Thìn/Tuất, Sửu/Mùi and Dần/Thân: female charts then APPLY (unless a DSP-61 peer is live), male charts stay UNRESOLVED only through the J2:379 body-palace arm when Liêm/Hỏa/Kình/Đà are in the zone; at Mão/Dậu (:13) the J2:367 arm fires (Liêm Trinh is always in the seat) and the row is EXCLUDED; at Tị/Hợi (:18) the 陷 leaves stay UNRESOLVED.',
+    vu_khuc: 'Under the D-1 seat-label alternative (own table J2:184-189 labels no seat 陷) every 陷 arm is NO_MATCH: female charts then reach MATCH and are CONTESTED by J2:195 (:17); male charts stay UNRESOLVED through the J2:192 耗殺 arm.'
+};
 function openingSlots(H, gate, cleanSeats, why = '') {
     const g = gate ? { sex: gate } : {};
     const out = [
@@ -173,15 +189,16 @@ export const UNITS = [
         condition: and(sp(PQ), scope1(PQ)), slots: openingSlots(PQ, null, ['Tí', 'Ngọ', 'Dần', 'Thân', 'Thìn', 'Tuất']) }),
     pq('04a', { plan: 'M3B1-pha_quan-04', part: 'a', line: 367, clause: '喜紫微有威權', kind: 'CO_STAR_VARIANT',
         gloss: 'Thích gặp Tử Vi: có uy quyền.', valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 有威權', domains: ['STATUS', 'OFFICE'],
-        notes: '喜 names no zone. Tử Vi and Phá Quân share Mệnh only at Sửu/Mùi and face each other only at Thìn/Tuất (J2:367 同垣或對居); the zone is the DSP-64 convention (tam phương tứ chính), with host and tam hợp as alternatives.',
+        notes: '喜 names no zone. Tử Vi and Phá Quân share Mệnh only at Sửu/Mùi, face each other only at Thìn/Tuất (J2:367 同垣或對居), and are trines when Phá Quân is at Mão/Dậu or Tị/Hợi; at Tí/Ngọ and Dần/Thân Tử Vi is two branches away (outside every zone). The zone is the DSP-64 convention (tam phương tứ chính), with host and tam hợp as alternatives.',
         condition: and(sp(PQ), meet1(['tu_vi'])),
         slots: [
             { id: 'pos_cohost', slot: 'positive', req: { palaces: [M({ mainHas: [PQ, 'tu_vi'] })] }, expect: 'APPLIES', why: 'Tử Vi in Mệnh with Phá Quân: MATCH under every zone reading.' },
             { id: 'unres_zone', slot: 'unresolved', req: { palaces: [M({ mainHas: [PQ], mainLacks: ['tu_vi'] })], oppositeHas: ['tu_vi'] }, expect: 'APPLIES_UNDER_CONVENTION', decisive: ['DSP-64'], why: 'Tử Vi opposite (Thìn/Tuất): MATCH under the tam phương tứ chính reading only; ZONE_HOST and ZONE_TAM_HOP give DOES_NOT_APPLY, so DSP-64 is decisive.' },
+            { id: 'unres_trine', slot: 'unresolved', req: { palaces: [M({ mainHas: [PQ], mainLacks: ['tu_vi'] })], oppositeLacks: ['tu_vi'], zoneHas: ['tu_vi'] }, expect: 'APPLIES_UNDER_CONVENTION', decisive: ['DSP-64'], why: 'Tử Vi in a trine (Phá Quân at Mão/Dậu or Tị/Hợi): MATCH under tam phương tứ chính and under ZONE_TAM_HOP; ZONE_HOST gives DOES_NOT_APPLY, so DSP-64 is decisive.' },
             { id: 'neg_nozone', slot: 'negative', req: { palaces: [M({ mainHas: [PQ] })], zoneLacks: ['tu_vi'] }, expect: 'DOES_NOT_APPLY', why: 'Tử Vi outside the zone: with Phá Quân at Tí/Ngọ or Dần/Thân, Tử Vi sits two branches away.' },
             { id: 'neg_absent', slot: 'negative', req: { palaces: [M({ mainLacks: [PQ] })], oppositeLacks: [PQ] }, expect: 'DOES_NOT_APPLY', why: 'No Phá Quân in Mệnh.' }] }),
     pq('04b', { plan: 'M3B1-pha_quan-04', part: 'b', line: 367, clause: '天梁天府能製其惡', kind: 'CO_STAR_VARIANT',
-        gloss: 'Thiên Lương, Thiên Phủ chế được cái ác (của Phá Quân).', valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 能製其惡 (a restraint of its harm)', domains: ['CHARACTER', 'FORTUNE'],
+        gloss: 'Thiên Lương, Thiên Phủ chế được cái ác [của Phá Quân: B3 chú, nguồn không ghi chủ ngữ].', valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 能製其惡 (a restraint of its harm)', domains: ['CHARACTER', 'FORTUNE'],
         notes: 'No relation verb or zone is written. In standard placement Thiên Phủ sits two branches and Thiên Lương five branches from Phá Quân, so neither is ever in its palace, opposite, trines or flanking palaces (research blocker RB-W1A-01). The relation is a placeholder (RU.READING_OPEN).',
         condition: and(sp(PQ), U('RU.READING_OPEN', 'relation of 天梁天府 to Phá Quân')), researchBlocker: 'RB-W1A-01',
         slots: hostSlots(PQ, null, 'UNRESOLVED', 'Phá Quân in Mệnh: the relation placeholder is UNRESOLVED (research blocker RB-W1A-01).') }),
@@ -196,7 +213,7 @@ export const UNITS = [
             { id: 'neg_no_vk', slot: 'negative', req: { palaces: [M({ mainHas: [PQ], lacks: ['van_khuc'] })] }, expect: 'DOES_NOT_APPLY', why: 'Phá Quân in Mệnh without Văn Khúc.' },
             { id: 'neg_vk_only', slot: 'negative', req: { palaces: [M({ mainLacks: [PQ], has: ['van_khuc'] })] }, expect: 'DOES_NOT_APPLY', why: 'Văn Khúc in Mệnh without Phá Quân.' }] }),
     pq('04d', { plan: 'M3B1-pha_quan-04', part: 'd', line: 367, clause: '更入水鄉殘疾，雖富不久、夭折', kind: 'CO_STAR_VARIANT',
-        gloss: 'Nếu lại vào "thủy hương" thì tàn tật; tuy giàu cũng không lâu, chết yểu.', valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 殘疾, 雖富不久, 夭折', domains: ['HEALTH', 'WEALTH', 'LONGEVITY'],
+        gloss: '[ATT-CONT: tiếp điều kiện cùng cung Văn Khúc] Nếu lại vào "thủy hương" thì tàn tật; tuy giàu cũng không lâu, chết yểu.', valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 殘疾, 雖富不久, 夭折', domains: ['HEALTH', 'WEALTH', 'LONGEVITY'],
         healthStatus: 'TRADITIONAL_SYMBOLIC_NOT_MEDICAL',
         notes: '更 continues the Văn Khúc clause (ATT-CONT). 水鄉 is undefined: a birthplace or residence region (not chart data) or a water seat; neither reading is source-defined (RU.READING_OPEN). Rule G: a traditional image, never a medical or mortality prediction.',
         condition: and(sp(PQ), carried(pair(PQ, 'van_khuc'), PQ), U('RU.READING_OPEN', '水鄉')),
@@ -208,14 +225,14 @@ export const UNITS = [
     pq('05', { plan: 'M3B1-pha_quan-05', line: 367, clause: '六癸甲生人，坐子午宮者位至三公', kind: 'STEM_SEAT',
         gloss: 'Người sinh năm Quý, Giáp, (Mệnh) ngồi cung Tí Ngọ: chức vị đến Tam công.', valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 位至三公', domains: ['STATUS', 'OFFICE'],
         sourceStrength: { wording: '位至三公', gloss: 'chức vị đến Tam công' },
-        notes: 'Prose, not a table line: EX-4 (table scope) is not applied. Phá Quân at Tí/Ngọ has no main co-host.',
+        notes: '六癸甲 is read as the six Quý years and the six Giáp years of the sexagenary cycle (六 counts the years of a stem, as 六甲 / 六丙 in J2:219); any reading of the list gives the same stem set {Quý, Giáp}. Prose, not a table line: EX-4 (table scope) is not applied. Phá Quân at Tí/Ngọ has no main co-host.',
         condition: and(sp(PQ), branch(['Tí', 'Ngọ']), stem(['Quý', 'Giáp'])),
         slots: tableSlots(PQ, ['Tí', 'Ngọ'], ['Quý', 'Giáp'], null, 'APPLIES', 'Phá Quân in Mệnh at Tí/Ngọ, stem Quý or Giáp, no Văn Khúc in Mệnh (the DSP-61 peer is not live).').map((s) => (s.id === 'pos' ? { ...s, req: { ...s.req, palaces: [M({ branchIn: ['Tí', 'Ngọ'], mainHas: [PQ], lacks: ['van_khuc'] })] } } : s)) }),
     pq('06', { plan: 'M3B1-pha_quan-06', line: 367, clause: '若丙戊寅生人命坐子午宮，則孤單殘疾，雖富貴不久、夭折', kind: 'STEM_SEAT',
         gloss: 'Nếu người sinh năm Bính Dần, Mậu Dần, Mệnh ngồi cung Tí Ngọ: cô đơn, tàn tật; tuy giàu sang cũng không lâu, chết yểu.', valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 孤單殘疾, 雖富貴不久, 夭折', domains: ['KIN', 'HEALTH', 'WEALTH', 'LONGEVITY'],
         healthStatus: 'TRADITIONAL_SYMBOLIC_NOT_MEDICAL',
-        notes: '丙戊寅 is read as the year pillars Bính Dần and Mậu Dần (stem and year branch). The birth stem leaf exists; the year-branch leaf does not (predicate birth_year_branch, NEEDS_PREDICATE). It narrows M3B1-pha_quan-12 (子午 丙戊生人主困) to the Dần years. Rule G.',
-        condition: and(sp(PQ), branch(['Tí', 'Ngọ']), stem(['Bính', 'Mậu']), need('birth_year_branch')),
+        notes: '丙戊寅 is read as the year pillars Bính Dần and Mậu Dần (stem and year branch): packet convention W1A-YEAR-PILLAR; its alternative STEMS_ONLY drops the 寅 (then the unit equals the J2:369 seat and stems with a harsher verdict). The birth stem leaf exists; the year-branch leaf does not (predicate birth_year_branch, NEEDS_PREDICATE). It narrows M3B1-pha_quan-12 (子午 丙戊生人主困) to the Dần years. Rule G.',
+        condition: and(sp(PQ), branch(['Tí', 'Ngọ']), stem(['Bính', 'Mậu']), yearPillar(PQ, 'birth_year_branch')),
         slots: [
             { id: 'pos_dan', slot: 'positive', req: { palaces: [M({ branchIn: ['Tí', 'Ngọ'], mainHas: [PQ] })], stemIn: ['Bính', 'Mậu'], yearBranch: 'Dần' }, expect: 'UNRESOLVED', why: 'A Bính Dần or Mậu Dần chart: every computable leaf holds; the year-branch leaf has no predicate. With birth_year_branch the unit would APPLY (fixture for Codex).' },
             { id: 'unres_other_year', slot: 'unresolved', req: { palaces: [M({ branchIn: ['Tí', 'Ngọ'], mainHas: [PQ] })], stemIn: ['Bính', 'Mậu'], yearBranchNot: 'Dần' }, expect: 'UNRESOLVED', why: 'Bính or Mậu but not a Dần year: UNRESOLVED today; with birth_year_branch it would be DOES_NOT_APPLY (fixture).' },
@@ -242,7 +259,7 @@ export const UNITS = [
             { id: 'neg_absent', slot: 'negative', req: { palaces: [M({ mainLacks: [PQ] })], oppositeLacks: [PQ] }, expect: 'DOES_NOT_APPLY', why: 'No Phá Quân in Mệnh.' }] }),
     pq('09', { plan: 'M3B1-pha_quan-09', line: 367, clause: '僧道宜之', kind: 'TAIL',
         gloss: 'Hợp với người tu hành (tăng, đạo sĩ).', valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 宜 (suits), for clergy only', domains: ['VOCATION'],
-        notes: 'Attachment (ATT-CONT): read as continuing the preceding 陷宮 clause, as J2:379 (只宜僧道度平生 after an adverse clause) and J2:183 (陷地…僧道) write it. INDEPENDENT (entry level) is the recorded alternative.',
+        notes: 'Valence follows the verdict word: 宜 (suits) is FAVOURABLE, scoped to the clergy vocation. The other two 僧道 clauses differ on purpose: J2:183 陷地巧藝之人及僧道 writes no verdict (vu_khuc :06a, NEUTRAL), and J2:379 只宜僧道 sits inside a verse whose verdict is 會兇 (pha_quan :22, UNFAVOURABLE). Attachment (ATT-CONT): read as continuing the preceding 陷宮 clause, as J2:379 (只宜僧道度平生 after an adverse clause) and J2:183 (陷地…僧道) write it. INDEPENDENT (entry level) is the recorded alternative.',
         condition: and(sp(PQ), carried(and(bright(PQ, ['H']), meetQ(['liem_trinh', ...SAT4])), PQ)),
         slots: [
             { id: 'pos', slot: 'positive', req: { palaces: [M({ mainHas: [PQ] })], zoneCountMin: { ids: ['liem_trinh', ...SAT4], n: 2 } }, expect: 'UNRESOLVED', why: 'The carried 陷宮 condition is UNRESOLVED (D-1).' },
@@ -267,7 +284,7 @@ export const UNITS = [
         gloss: 'Cung Tí Ngọ, miếu địa: người sinh năm Đinh, Kỷ, Quý phúc dày.', valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 福厚', domains: ['FORTUNE'],
         notes: SEAT_LABEL, ex4Lines: PQ_EX4_LINES,
         condition: and(sp(PQ), branch(['Tí', 'Ngọ']), stem(['Đinh', 'Kỷ', 'Quý'])), exclusion: PQ_EX4(),
-        slots: tableSlots(PQ, ['Tí', 'Ngọ'], ['Đinh', 'Kỷ', 'Quý'], null, 'UNRESOLVED', EX4_POS) }),
+        slots: [...tableSlots(PQ, ['Tí', 'Ngọ'], ['Đinh', 'Kỷ', 'Quý'], null, 'UNRESOLVED', EX4_POS), { id: 'pos_female', slot: 'positive', req: { sex: 'female', palaces: [M({ branchIn: ['Tí', 'Ngọ'], mainHas: [PQ], lacks: ['van_khuc'] })], stemIn: ['Đinh', 'Kỷ', 'Quý'] }, expect: 'UNRESOLVED', decisive: ['EX-4'], why: 'Female chart: UNRESOLVED today (EX-4); under the D-1 seat-label alternative every EX-4 arm is NO_MATCH on a female chart at Tí/Ngọ, so it would APPLY (recorded in alternatives).' }] }),
     pq('12', { plan: 'M3B1-pha_quan-12', line: 369, clause: '丙戊生人主困', seatClause: '子午宮入廟', kind: 'TABLE_ROW', labelPrecedent: true,
         gloss: 'Cung Tí Ngọ, miếu địa: người sinh năm Bính, Mậu chủ khốn khó.', valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 主困', domains: ['FORTUNE', 'WELLBEING'],
         notes: `${SEAT_LABEL} An unfavourable row: the counter-conditions run in the same direction, so EX-4 does not exclude it.`,
@@ -404,8 +421,8 @@ export const UNITS = [
             { id: 'neg_absent', slot: 'negative', req: { palaces: [M({ mainLacks: [VK] })], oppositeLacks: [VK] }, expect: 'DOES_NOT_APPLY', why: 'No Vũ Khúc in Mệnh.' }] }),
     vk('04a', { plan: 'M3B1-vu_khuc-04', part: 'a', line: 183, clause: '會貪遇火化吉為上格', kind: 'MEETING',
         gloss: 'Hội Tham Lang, gặp Hỏa Tinh thì hóa cát, là thượng cách.', valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 化吉為上格', domains: ['STATUS', 'FORTUNE'],
-        notes: '化吉 is read as "turns auspicious" (the verdict), not as a Tứ Hóa. Two verbs with one object each: both are required (source-stated); each zone is DSP-64. The next clause (丙丁庚辛壬癸中格斷) runs against it for six stems: own-entry tail exclusion (EX-1).',
-        condition: and(sp(VK), meet1(['tham_lang']), meet1(['hoa_tinh'])),
+        notes: '化吉 is read as "turns auspicious" (the verdict), not as a Tứ Hóa. Two verbs with one object each: both are required (source-stated); one DSP-64 zone choice covers both. The next clause (丙丁庚辛壬癸中格斷) runs against it for six stems: own-entry tail exclusion (EX-1).',
+        condition: and(sp(VK), meetBoth()),
         exclusion: tag(stem(['Bính', 'Đinh', 'Canh', 'Tân', 'Nhâm', 'Quý']), { id: 'EX-1' }),
         slots: [
             { id: 'pos', slot: 'positive', req: { sex: 'male', palaces: [M({ mainHas: [VK, 'tham_lang'], has: ['hoa_tinh'] })], stemIn: ['Giáp', 'Ất', 'Mậu', 'Kỷ'] }, expect: 'APPLIES', why: 'Male (the female-only :17 peer is not live), Vũ Tham in Mệnh with Hỏa Tinh, stem Giáp, Ất, Mậu or Kỷ: MATCH under every zone reading; the EX-1 stems do not fire.' },
@@ -413,17 +430,17 @@ export const UNITS = [
             { id: 'neg_nohoa', slot: 'negative', req: { palaces: [M({ mainHas: [VK] })], zoneLacks: ['hoa_tinh'] }, expect: 'DOES_NOT_APPLY', why: 'No Hỏa Tinh in the zone.' },
             { id: 'neg_absent', slot: 'negative', req: { palaces: [M({ mainLacks: [VK] })], oppositeLacks: [VK] }, expect: 'DOES_NOT_APPLY', why: 'No Vũ Khúc in Mệnh.' }] }),
     vk('04b', { plan: 'M3B1-vu_khuc-04', part: 'b', line: 183, clause: '丙丁庚辛壬癸中格斷', kind: 'STEM_TAIL',
-        gloss: '(Cùng điều kiện ấy) người sinh năm Bính, Đinh, Canh, Tân, Nhâm, Quý thì đoán là trung cách.', valence: 'MIXED', valenceBasis: 'B3_ENCODING: 中格 is a middle grade, neither cát nor hung.', domains: ['STATUS'],
+        gloss: '[ATT-CONT: cùng điều kiện hội Tham Lang, gặp Hỏa Tinh] người sinh năm Bính, Đinh, Canh, Tân, Nhâm, Quý thì đoán là trung cách.', valence: 'MIXED', valenceBasis: 'B3_ENCODING: 中格 is a middle grade, neither cát nor hung.', domains: ['STATUS'],
         notes: 'Continues 會貪遇火 (ATT-CONT).',
-        condition: and(sp(VK), carried(and(meet1(['tham_lang']), meet1(['hoa_tinh'])), VK), stem(['Bính', 'Đinh', 'Canh', 'Tân', 'Nhâm', 'Quý'])),
+        condition: and(sp(VK), carried(meetBoth(), VK), stem(['Bính', 'Đinh', 'Canh', 'Tân', 'Nhâm', 'Quý'])),
         slots: [
             { id: 'pos', slot: 'positive', req: { palaces: [M({ mainHas: [VK, 'tham_lang'], has: ['hoa_tinh'] })], stemIn: ['Bính', 'Đinh', 'Canh', 'Tân', 'Nhâm', 'Quý'] }, expect: 'APPLIES', why: 'Vũ Tham with Hỏa Tinh in Mệnh, one of the six stems.' },
             { id: 'unres_indep', slot: 'unresolved', req: { palaces: [M({ mainHas: [VK] })], zoneLacks: ['tham_lang'], stemIn: ['Bính', 'Đinh', 'Canh', 'Tân', 'Nhâm', 'Quý'] }, expect: 'DOES_NOT_APPLY', decisive: ['ATT-CONT'], why: 'Tham Lang outside the zone: the carried condition fails; under INDEPENDENT it would APPLY.' },
             { id: 'neg_stem', slot: 'negative', req: { palaces: [M({ mainHas: [VK, 'tham_lang'], has: ['hoa_tinh'] })], stemIn: ['Giáp', 'Ất', 'Mậu', 'Kỷ'] }, expect: 'DOES_NOT_APPLY', why: 'Stem outside the six.' },
             { id: 'neg_absent', slot: 'negative', req: { palaces: [M({ mainLacks: [VK] })], oppositeLacks: [VK], stemIn: ['Bính', 'Đinh', 'Canh', 'Tân', 'Nhâm', 'Quý'] }, expect: 'DOES_NOT_APPLY', why: 'No Vũ Khúc in Mệnh.' }] }),
-    vk('05a', { plan: 'M3B1-vu_khuc-05', part: 'a', line: 183, clause: '與府相梁月祿馬會主貴', kind: 'MEETING',
+    vk('05a', { plan: 'M3B1-vu_khuc-05', part: 'a', line: 183, clause: '與府相梁月祿馬會主貴', kind: 'MEETING', reachabilityNote: 'RB-W1A-02',
         gloss: 'Hội với Thiên Phủ, Thiên Tướng, Thiên Lương, Thái Âm, sao Lộc, Thiên Mã thì chủ quý.', valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 主貴', domains: ['STATUS'],
-        notes: '會 + list: DSP-59 quorum, DSP-64 zone. Bare 祿 is Lộc Tồn or Hóa Lộc (either; the DSP-65 intersection rule is for 權祿 only); Hóa Lộc is read from the chart and is school-bound (SCH.TU_HOA).',
+        notes: 'Reachability (RB-W1A-02): Thiên Lương (f+5) and Thái Âm (f+1) are always an odd number of branches from Vũ Khúc (z−4), so neither is ever in its palace, opposite or trines; the quorum is decided by Thiên Phủ, Thiên Tướng, 祿 and Thiên Mã only. 會 + list: DSP-59 quorum, DSP-64 zone. Bare 祿 is Lộc Tồn or Hóa Lộc (either; the DSP-65 intersection rule is for 權祿 only); Hóa Lộc is read from the chart and is school-bound (SCH.TU_HOA).',
         condition: and(sp(VK), meetQ(['thien_phu', 'thien_tuong', 'thien_luong', 'thai_am', ['loc_ton', 'hoa_loc'], 'thien_ma'])),
         slots: [
             { id: 'pos', slot: 'positive', req: { sex: 'male', palaces: [M({ mainHas: [VK] })], zoneCountMin: { ids: ['thien_phu', 'thien_tuong', 'thien_luong', 'thai_am', 'thien_ma'], n: 2 } }, expect: 'APPLIES_UNDER_CONVENTION', why: 'Two or more of the list in the zone: MATCH under DSP-59; ALL_MEMBERS or ZONE_HOST would give DOES_NOT_APPLY.' },
@@ -443,7 +460,7 @@ export const UNITS = [
         condition: and(sp(VK), bright(VK, ['H'])),
         slots: hostSlots(VK, null, 'UNRESOLVED', 'Vũ Khúc in Mệnh: brightness H is UNRESOLVED (D-1).') }),
     vk('06b', { plan: 'M3B1-vu_khuc-06', part: 'b', line: 183, clause: '更遇廉貞破軍羊忌空劫沖破下局，破家敗祖', kind: 'GRADE_MEETING',
-        gloss: '(Ở hãm địa) lại gặp Liêm Trinh, Phá Quân, Kình Dương, Hóa Kỵ, Địa Không, Địa Kiếp xung phá thì là hạ cục, phá nhà bại tổ.', valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 下局, 破家敗祖', domains: ['STATUS', 'KIN', 'PROPERTY'],
+        gloss: '[ATT-CONT: tiếp điều kiện hãm địa] lại gặp Liêm Trinh, Phá Quân, Kình Dương, Hóa Kỵ, Địa Không, Địa Kiếp xung phá thì là hạ cục, phá nhà bại tổ.', valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 下局, 破家敗祖', domains: ['STATUS', 'KIN', 'PROPERTY'],
         notes: '更 continues 陷地 (ATT-CONT). 遇…沖破 + list: DSP-59/DSP-64. 忌 = Hóa Kỵ (SCH.TU_HOA, D-3). 空劫 is a pair: disjunctive (DSP-12) with PAIR_CONJUNCTIVE recorded. Liêm Trinh is always in Vũ Khúc\'s tam hợp, so the list always has at least one member in the zone.',
         condition: and(sp(VK), carried(bright(VK, ['H']), VK), meetQ(['liem_trinh', 'pha_quan', 'kinh_duong', 'hoa_ky', 'dia_khong', 'dia_kiep'], { conj: ['liem_trinh', 'pha_quan', 'kinh_duong', 'hoa_ky', { all: ['dia_khong', 'dia_kiep'] }] })),
         slots: [
@@ -459,8 +476,8 @@ export const UNITS = [
     vk('07b', { plan: 'M3B1-vu_khuc-07', part: 'b', line: 183, clause: '陷地值殺孤單，刑夫克子兼且不正', kind: 'GRADE_TAIL',
         gloss: '(Nữ mệnh) ở hãm địa gặp sát tinh thì cô đơn, hình chồng khắc con, lại thêm không chính đính.', valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 孤單, 刑夫克子, 不正', domains: ['KIN', 'MARRIAGE', 'CHILDREN', 'MORALITY'],
         kinRole: 'SPOUSE_AND_CHILDREN',
-        notes: 'Continues 女命 (source-stated sex). 陷地: D-1. 殺: RU.UNDEFINED_SET. Rule G.',
-        condition: and(sex('female'), sp(VK), bright(VK, ['H']), U('RU.UNDEFINED_SET', '殺')),
+        notes: 'Continues 女命 (J2:183) and names the husband (刑夫): female gate under RD-10 (alternative NO_SEX_GATE). 陷地: D-1. 殺: RU.UNDEFINED_SET. Rule G.',
+        condition: and(husbandGate(VK), sp(VK), bright(VK, ['H']), U('RU.UNDEFINED_SET', '殺')),
         slots: hostSlots(VK, 'female', 'UNRESOLVED', 'Female, Vũ Khúc in Mệnh: brightness and 殺 are open.') }),
     vk('08', { plan: 'M3B1-vu_khuc-08', line: 184, clause: '子午宮旺地，與天府同度，丁己庚生人財官格', kind: 'TABLE_ROW', labelPrecedent: true,
         gloss: 'Cung Tí Ngọ, vượng địa, cùng cung Thiên Phủ: người sinh năm Đinh, Kỷ, Canh là cách tài quan.', valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 財官格', domains: ['WEALTH', 'OFFICE'],
@@ -487,7 +504,7 @@ export const UNITS = [
         gloss: 'Cung Thìn Tuất, miếu địa: người sinh năm Giáp, Ất là cách tài quan.', valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 財官格', domains: ['WEALTH', 'OFFICE'],
         notes: SEAT_LABEL, ex4Lines: VK_EX4_LINES,
         condition: and(sp(VK), branch(['Thìn', 'Tuất']), stem(['Giáp', 'Ất'])), exclusion: VK_EX4(),
-        slots: tableSlots(VK, ['Thìn', 'Tuất'], ['Giáp', 'Ất'], null, 'UNRESOLVED', EX4_POS) }),
+        slots: [...tableSlots(VK, ['Thìn', 'Tuất'], ['Giáp', 'Ất'], null, 'UNRESOLVED', EX4_POS), { id: 'pos_female', slot: 'positive', req: { sex: 'female', palaces: [M({ branchIn: ['Thìn', 'Tuất'], mainHas: [VK] })], stemIn: ['Giáp', 'Ất'] }, expect: 'UNRESOLVED', decisive: ['ATT-CONT', 'EX-4'], why: 'Female chart with Kình Dương in Mệnh: UNRESOLVED today (EX-4). ATT-CONT is also decisive: under INDEPENDENT the J2:183 更遇 arm fires on the host Kình Dương and the row is EXCLUDED. Under the D-1 seat-label alternative the exclusion is NO_MATCH and the J2:195 peer (:17) makes it CONTESTED (recorded in alternatives).' }] }),
     vk('13', { plan: 'M3B1-vu_khuc-13', line: 189, clause: '丑未宮入廟，與貪狼同度，戊辛生人大貴財官格', kind: 'TABLE_ROW', labelPrecedent: true,
         gloss: 'Cung Sửu Mùi, miếu địa, cùng cung Tham Lang: người sinh năm Mậu, Tân là cách tài quan đại quý.', valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 大貴財官格', domains: ['WEALTH', 'OFFICE', 'STATUS'],
         sourceStrength: { wording: '大貴', gloss: 'đại quý' },
@@ -522,7 +539,7 @@ export const UNITS = [
             { id: 'neg_sex', slot: 'negative', req: { sex: 'male', palaces: [M({ mainHas: [VK, 'thien_phu'] })] }, expect: 'DOES_NOT_APPLY', why: 'Male chart.' },
             { id: 'neg_nophu', slot: 'negative', req: { sex: 'female', palaces: [M({ mainHas: [VK], mainLacks: ['thien_phu'] })], oppositeLacks: ['thien_phu'] }, expect: 'DOES_NOT_APPLY', why: 'No Thiên Phủ in Mệnh or opposite.' }] }),
     vk('16b', { plan: 'M3B1-vu_khuc-16', part: 'b', line: 194, clause: '左右祿存相逢聚，富貴雙全美無窮', kind: 'MEETING',
-        gloss: '(Nữ mệnh, có Thiên Phủ) Tả Phù, Hữu Bật, Lộc Tồn cùng hội tụ thì giàu sang vẹn cả hai, tốt đẹp vô cùng.', valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 富貴雙全', domains: ['WEALTH', 'STATUS'],
+        gloss: '(Nữ mệnh) [ATT-CONT: tiếp điều kiện có Thiên Phủ] Tả Phù, Hữu Bật, Lộc Tồn cùng hội tụ thì giàu sang vẹn cả hai, tốt đẹp vô cùng.', valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT: 富貴雙全', domains: ['WEALTH', 'STATUS'],
         notes: 'Continues the 天府 hemistich (ATT-CONT, the narrower reading: PVE). 相逢聚 + list: DSP-59/DSP-64; 左右 is a DSP-12 pair (PAIR_CONJUNCTIVE recorded).',
         condition: and(sex('female'), sp(VK), carried(addGate('thien_phu'), VK), meetQ(['ta_phu', 'huu_bat', 'loc_ton'], { conj: [{ all: ['ta_phu', 'huu_bat'] }, 'loc_ton'] })),
         slots: [
@@ -576,6 +593,9 @@ export const EXTERNAL_PEERS = [
 ];
 
 export const RESEARCH_BLOCKERS = [
+    { id: 'RB-W1A-02', kind: 'PARTIAL_REACHABILITY', units: ['P2M3:vu_khuc:menh:05a'], clause: 'J2:183 與府相梁月祿馬會主貴',
+        problem: 'Thiên Lương sits at f+5 and Thái Âm at f+1, Vũ Khúc at z−4 with f = 4−z: the offsets 13−2z and 9−2z are odd, so neither star is ever in the palace of Vũ Khúc, its opposite or its trines. Two of the six named members can never count toward the meeting quorum.',
+        effect: 'Not blocking: the unit is evaluable through Thiên Phủ, Thiên Tướng, 祿 and Thiên Mã. Whether 梁月 points to another zone (or another reading of 會) is a source question. The validator re-checks it on every witness chart.' },
     { id: 'RB-W1A-01', units: ['P2M3:pha_quan:menh:04b'], clause: 'J2:367 天梁天府能製其惡',
         problem: 'No relation is written, and no structural relation can hold: Thiên Phủ sits at f and Phá Quân at f+10, Thiên Lương at f+5 (Thiên Phủ group offsets), so neither star is ever in Phá Quân\'s palace, opposite, trines or flanks. Checked on the engine sweep recorded in witnesses.json (reachability).',
         effect: 'The clause cannot be encoded as a placement condition. It may be a star-nature statement (STAR_IDENTITY) rather than a Mệnh reading; that is a source question.' }
@@ -599,13 +619,13 @@ export const FINDINGS = [
         finding: 'Two wave-1 "first clauses" are the primary locators of existing SPECS candidates: M3B1-pha_quan-16 (J2:372) = CSI-v1-tu_vi-menh-25 and M3B1-vu_khuc-08 (J2:184) = CSI-v1-thien_phu-menh-10. J2:367 一生貧士 is the primary locator of CSI-v2-tu_vi-menh-01 (Tử Phá only). The plan and the ledger list existing encodings by candidate starId; these candidates carry the co-host\'s starId (tu_vi, thien_phu) with sourceEntry pha_quan / vu_khuc, so menh:pha_quan and menh:vu_khuc show no existing encoding. The units here are authored for the cell anchor and marked existingEncoding; Codex must migrate the SPECS candidate (H-P1-3) and add the host anchor rather than encode a second unit on the same locator.',
         evidence: ['contextual-stars-v2/SPECS.json candidates CSI-v1-tu_vi-menh-25, CSI-v1-thien_phu-menh-10, CSI-v2-tu_vi-menh-01 (evidence role primary)', 'v3-m3-menh-batch-1/menh-batch.authored.json cells menh:pha_quan, menh:vu_khuc: existing.contextualSpecsCandidates is empty'] },
     { id: 'W1A-F02', severity: 'MEDIUM', topic: 'EX-4 makes the favourable table rows fail closed',
-        finding: 'Under EX-4 (the SPECS precedent for Mệnh table candidates) each favourable table row takes its own entry\'s counter-conditions as its exclusion. Phá Quân J2:368 陷地加殺 (brightness and the undefined 殺 set) and Vũ Khúc J2:183 陷地…更遇廉貞… (brightness; Liêm Trinh is always in Vũ Khúc\'s tam hợp) are UNRESOLVED on every chart, so every favourable table row of both cells is UNRESOLVED today, with EX-4 decisive. The plan\'s expectation that DETERMINATE_SEAT_LABEL positives APPLY holds only under EX-4 NOT_EXCLUSION, or once D-1 and the 殺 set are decided. The unfavourable rows (pha_quan -12, -14) APPLY.',
+        finding: 'Under EX-4 (the SPECS precedent for Mệnh table candidates) each favourable table row takes its own entry\'s counter-conditions as its exclusion. Phá Quân J2:368 陷地加殺 (brightness and the undefined 殺 set) and Vũ Khúc J2:183 陷地…更遇廉貞… (brightness; Liêm Trinh is always in Vũ Khúc\'s tam hợp) are UNRESOLVED on every chart, so every favourable table row of both cells is UNRESOLVED today, with EX-4 decisive. The plan\'s expectation that DETERMINATE_SEAT_LABEL positives APPLY holds only under EX-4 NOT_EXCLUSION, or once D-1 and the 殺 set are decided. The unfavourable rows (pha_quan -12, -14) APPLY. This rests on D-1 reading the 陷 of those counter-conditions as a brightness leaf. Under the D-1 seat-label alternative (the host entry own table as the profile, recorded as SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE on every such unit) the outcome changes: Vũ Khúc J2:184-189 label no seat 陷, so female vu_khuc -08..-13 reach MATCH and are CONTESTED by J2:195 (male charts stay UNRESOLVED through J2:192 耗殺); Phá Quân labels only Mão/Dậu 陷 (J2:370), so female pha_quan -11, -15, -16, -17 APPLY (unless a DSP-61 peer is live), -13 is EXCLUDED (the J2:367 arm fires: Liêm Trinh is always in that seat), -18 at Tị/Hợi stays UNRESOLVED (no grade written), and male charts stay UNRESOLVED only through the J2:379 body-palace arm.',
         evidence: ['contextual-stars-v2/SPECS.json rules EX-4, EX-4-TD', 'v3-domain-rulings-p1/conventions.json EX-4'] },
     { id: 'W1A-F03', severity: 'MEDIUM', topic: 'Unreachable clause',
         finding: 'J2:367 天梁天府能製其惡 names no relation, and in standard placement neither Thiên Phủ nor Thiên Lương is ever in Phá Quân\'s palace, opposite, trines or flanks (RB-W1A-01; the validator re-checks it on a cast sweep).',
         evidence: ['RB-W1A-01'] },
     { id: 'W1A-F04', severity: 'MEDIUM', topic: 'DSP-61 is wider than recorded',
-        finding: 'DSP-61 records J2:367 與文曲同度一生貧士 only against the Tử–Phá lines (J2:134, J2:372). The clause names no seat; it runs equally against J2:367 位至三公 and 富貴不小, the 財官格 row J2:373 and the co-host row J2:187 (Vũ Phá). Proposed here as contradicts relations (PROPOSED_W1A), not ruled.',
+        finding: 'DSP-61 records J2:367 與文曲同度一生貧士 only against the Tử–Phá lines (J2:134, J2:372). The clause names no seat; it runs equally against J2:367 位至三公 and 富貴不小, the 財官格 row J2:373 and the co-host row J2:187 (Vũ Phá). Proposed here as contradicts relations (PROPOSED_W1A), not ruled. Criterion: a favourable line of the same Mệnh whose verdict is wealth or status (富貴, 財官格, 位至三公) at a seat where Phá Quân and Văn Khúc can share Mệnh; lines whose verdict is 福 or 利 only (-11, -13, -15, -18) are not related. Following the DSP-61 chosenForm (report both), J2:367 與文曲同度 is a Rule E peer, not an EX-4 exclusion; the DSP-61 alternative (an exclusion on the favourable lines) is not encoded.',
         evidence: ['SPECS.json DSP-61'] },
     { id: 'W1A-F05', severity: 'LOW', topic: 'Rows holding several conditions',
         finding: 'Eleven plan rows hold more than one condition and are split here (EDITORIAL_SPLIT): pha_quan -04 (4 units), -10 (2), -21 (3), -24 (2); vu_khuc -03, -04, -06, -07, -15, -16 (2 each), -05 (3).',
@@ -622,6 +642,9 @@ export const FINDINGS = [
     { id: 'W1A-F09', severity: 'LOW', topic: 'Token flag',
         finding: 'The plan flags M3B1-vu_khuc-04 HUA_JI. The row writes 化吉 ("turns auspicious", a verdict) and names no Tứ Hóa. Encoded as a verdict.',
         evidence: ['J2:183 會貪遇火化吉為上格'] },
+    { id: 'W1A-F11', severity: 'MEDIUM', topic: 'Partly unreachable meeting list',
+        finding: 'J2:183 與府相梁月祿馬會主貴 (vu_khuc :05a): Thiên Lương and Thái Âm are always an odd number of branches from Vũ Khúc, so neither is ever in its palace, opposite or trines (RB-W1A-02). The quorum is decided by the other four members only.',
+        evidence: ['RB-W1A-02'] },
     { id: 'W1A-F10', severity: 'INFO', topic: 'Same-palace co-host lines',
         finding: 'Vũ Phá at Tị/Hợi: J2:374 (戊 福厚) and J2:187 (壬戊 財官格) agree for Mậu (SHOWN_TOGETHER). The other co-host table lines of these seats belong to cells not yet authored (Liêm Trinh J2:221, Thất Sát J2:351, Thiên Tướng J2:318, Tham Lang J2:274): listed as externalPeers for the later waves.',
         evidence: ['externalPeers'] }

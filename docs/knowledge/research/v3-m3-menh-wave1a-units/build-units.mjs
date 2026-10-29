@@ -14,7 +14,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { UNITS, RELATIONS, EXTERNAL_PEERS, RESEARCH_BLOCKERS, NOT_AUTHORED, FINDINGS, J2_PATH, PLAN_PATH, TRUE, strip } from './units.mjs';
+import { UNITS, RELATIONS, EXTERNAL_PEERS, RESEARCH_BLOCKERS, NOT_AUTHORED, FINDINGS, J2_PATH, PLAN_PATH, TRUE, strip, SEAT_LABELS, EX4_SEAT_LABEL_NOTES } from './units.mjs';
 
 export const HERE = dirname(fileURLToPath(import.meta.url));
 export const ROOT = resolve(HERE, '..', '..', '..', '..');
@@ -24,8 +24,22 @@ const sha = (t) => createHash('sha256').update(t, 'utf8').digest('hex');
 const lf = (t) => t.replace(/\r\n/g, '\n');
 const json = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 export const ORIGINS = ['SOURCE_STATED', 'SCHOOL_RULE', 'PROJECT_CONVENTION', 'EDITORIAL_SPLIT', 'RESEARCH_UNRESOLVED'];
-export const ENCODE_STATUSES = ['READY', 'READY_PENDING_DECISION', 'ENCODABLE_PENDING_RESEARCH', 'NEEDS_PREDICATE', 'BLOCKED_RESEARCH'];
-const DECISION = { 'SCH.BRIGHTNESS': 'D-1', 'SCH.TU_HOA': 'D-3', 'SCOPE-1': 'D-8a' };
+// MIGRATION_PENDING: an existing SPECS candidate already encodes the same locator; Codex migrates it (H-P1-3) and adds
+// this cell's anchor instead of encoding a second unit. encodeStatusIfNew keeps the status the tree alone would have.
+export const ENCODE_STATUSES = ['READY', 'READY_PENDING_DECISION', 'ENCODABLE_PENDING_RESEARCH', 'NEEDS_PREDICATE', 'MIGRATION_PENDING', 'BLOCKED_RESEARCH'];
+// Unruled packet conventions (ATT-CONT, W1A-YEAR-PILLAR) are owner-decision blockers (D-8), like SCOPE-1 (D-8a).
+const DECISION = { 'SCH.BRIGHTNESS': 'D-1', 'SCH.TU_HOA': 'D-3', 'SCOPE-1': 'D-8a', 'ATT-CONT': 'D-8', 'W1A-YEAR-PILLAR': 'D-8' };
+const BRS = ['Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+// D-1 alternative SEAT_LABEL_OWN_TABLE: every brightness leaf of the host is replaced by the seats its own table labels
+// with one of the leaf's grades; a seat without a label stays UNRESOLVED.
+function seatLabelTree(host, grades) {
+    const t = SEAT_LABELS[host];
+    const hit = BRS.filter((b) => grades.includes(t.seats[b])), open = BRS.filter((b) => !t.seats[b]);
+    const br = (xs) => ({ op: 'branch', target: 'menh', branchIds: xs.map((b) => BRS.indexOf(b) + 1) });
+    const parts = [...(hit.length ? [br(hit)] : []), ...(open.length ? [{ op: 'and', items: [br(open), { op: 'unresolved', operand: 'formation' }] }] : [])];
+    return parts.length === 0 ? { op: 'and', items: [{ op: 'star_present', target: 'menh', starId: host }, { op: 'not', item: { op: 'star_present', target: 'menh', starId: host } }] } : parts.length === 1 ? parts[0] : { op: 'or', items: parts };
+}
+const relabel = (n, host) => (!n ? n : n.op === 'brightness' && n.star === host ? seatLabelTree(host, n.grades) : { ...n, ...(n.items ? { items: n.items.map((c) => relabel(c, host)) } : {}), ...(n.item ? { item: relabel(n.item, host) } : {}) });
 
 const walk = (n, path = '$', out = []) => {
     out.push({ node: n, path });
@@ -136,16 +150,24 @@ export function build({ units: UNITS_IN = UNITS, witnesses: W = existsSync(join(
                 nodes.push({ side, path, op: node.op, origin, conventions: [...new Set(ownTags)], ...(within.length ? { withinConventions: [...new Set(within)] } : {}), ...extra });
             }
         }
+        if (SEAT_LABELS[u.starId] && nodes.some((n) => n.op === 'brightness')) {
+            const alt = { convention: 'SCH.BRIGHTNESS', alternative: 'SEAT_LABEL_OWN_TABLE (D-1 alternative, generated; school rule, not a decisive convention)', side: 'both', path: '$', condition: relabel(trees.condition, u.starId), exclusion: relabel(trees.exclusion, u.starId) };
+            const sizes = [alt.condition, alt.exclusion].filter(Boolean).map((t) => walk(t));
+            if (sizes.some((a) => a.length > 64) || [alt.condition, alt.exclusion].filter(Boolean).some((t) => depthOf(t) > 8)) notComputable.push('SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE (exceeds the evaluator limits)');
+            else alternatives.push(alt);
+        }
         // Codex handoff classification (the Ref001 vocabulary, rank order).
         const blockers = new Set();
         for (const c of conventions) { if (DECISION[c.id]) blockers.add(DECISION[c.id]); else if (c.id.startsWith('RU.')) blockers.add(`research ${c.id}${c.operandNote ? ` (${c.operandNote})` : ''}`); }
         const needs = nodes.filter((n) => n.predicateNeed);
         for (const n of needs) blockers.add(`H-P2-1 predicate ${n.predicateNeed}${n.side === 'exclusion' ? ' (exclusion arm)' : ''}`);
         if (u.researchBlocker) blockers.add(`research blocker ${u.researchBlocker}`);
+        if (u.reachabilityNote) blockers.add(`reachability ${u.reachabilityNote} (named members that can never be in the zone)`);
         if (u.existingEncoding) blockers.add(`existing SPECS candidate ${u.existingEncoding.candidateId} (${u.existingEncoding.relation}): migrate, do not encode twice`);
         const b = [...blockers].sort();
-        const encodeStatus = u.researchBlocker ? 'BLOCKED_RESEARCH' : needs.some((n) => n.side === 'condition') ? 'NEEDS_PREDICATE'
+        const encodeStatusIfNew = u.researchBlocker ? 'BLOCKED_RESEARCH' : needs.some((n) => n.side === 'condition') ? 'NEEDS_PREDICATE'
             : b.some((x) => x.startsWith('research') || x.startsWith('H-P2-1')) ? 'ENCODABLE_PENDING_RESEARCH' : b.some((x) => /^D-/.test(x)) ? 'READY_PENDING_DECISION' : 'READY';
+        const encodeStatus = encodeStatusIfNew !== 'BLOCKED_RESEARCH' && u.existingEncoding ? 'MIGRATION_PENDING' : encodeStatusIfNew;
         // Witnesses: one recorded engine-cast witness per authored slot.
         const recorded = W.units[u.unitId] || [];
         for (const s of u.slots) if (!recorded.some((w) => w.id === s.id)) errors.push(`${where}: slot ${s.id} has no recorded witness`);
@@ -168,7 +190,8 @@ export function build({ units: UNITS_IN = UNITS, witnesses: W = existsSync(join(
             conventions, alternatives, notComputable, inadmissible, nodes,
             ...(u.labelPrecedent ? { precedents: ['SEAT-LABEL: CSI-v1-tu_vi-menh-03 (a table grade is a label of the seat, encoded as branch); D-1 may make it a brightness condition'] } : {}),
             expected: { positive: [...new Set(positives.map((w) => w.expected))], decisiveOnPositive: [...new Set(positives.flatMap((w) => w.decisive))].sort(), slots: Object.fromEntries(witnesses.map((w) => [w.id, w.expected])) },
-            notes: u.notes ?? null, witnesses, encodeStatus, blockers: b,
+            notes: u.ex4Lines ? `${u.notes ?? ''} ${EX4_SEAT_LABEL_NOTES[u.starId]}`.trim() : u.notes ?? null, witnesses, encodeStatus, ...(encodeStatus !== encodeStatusIfNew ? { encodeStatusIfNew } : {}), blockers: b,
+            ...(u.reachabilityNote ? { reachabilityNote: u.reachabilityNote } : {}),
             ...(u.researchBlocker ? { researchBlocker: u.researchBlocker } : {}), ...(u.existingEncoding ? { existingEncoding: u.existingEncoding } : {}),
             status: { sourceFidelity: 'NOT_REVIEWED', editorialRelease: 'WITHHELD', traditionalValidation: 'NONE', sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
             publication: 'WITHHELD'

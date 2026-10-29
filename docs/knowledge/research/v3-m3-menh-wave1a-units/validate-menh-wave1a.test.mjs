@@ -31,6 +31,13 @@ test('independent recomputation: J2 file and line hashes, clauses, publication',
         assert.equal(u.publication, 'WITHHELD');
     }
     assert.equal(committed.counts.units, 54);
+    // Review M1/M2/M3: no unit on an existing locator or on an unruled packet convention is READY; the D-1 seat-label
+    // alternative is recorded on every unit with a host brightness leaf.
+    for (const u of committed.units) {
+        if (u.existingEncoding) assert.equal(u.encodeStatus, 'MIGRATION_PENDING', u.unitId);
+        if (u.conventions.some((c) => ['ATT-CONT', 'W1A-YEAR-PILLAR'].includes(c.id))) assert.notEqual(u.encodeStatus, 'READY', u.unitId);
+        if (u.nodes.some((n) => n.op === 'brightness')) assert.ok(u.alternatives.some((a) => a.alternative.startsWith('SEAT_LABEL_OWN_TABLE')), u.unitId);
+    }
     assert.ok(committed.units.every((u) => u.witnesses.filter((w) => w.slot === 'negative').length >= 2 && u.witnesses.some((w) => w.slot === 'positive')));
 });
 

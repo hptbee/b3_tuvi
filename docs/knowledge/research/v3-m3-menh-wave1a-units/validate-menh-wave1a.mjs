@@ -8,7 +8,8 @@
 //     the recorded observed facts and the recorded evaluation (result, decisive set, condition and exclusion status,
 //     live peers, every alternative's result);
 //  6. re-checks research blocker RB-W1A-01 on every witness chart (Thiên Phủ and Thiên Lương never in Phá Quân's
-//     palace, opposite, trines or flanks) and that those charts cover all twelve Tử Vi seats.
+//     palace, opposite, trines or flanks), RB-W1A-02 (Thiên Lương and Thái Âm never in Vũ Khúc's palace, opposite or
+//     trines), and that those charts cover all twelve Tử Vi seats.
 // Run from the repository root: node docs/knowledge/research/v3-m3-menh-wave1a-units/validate-menh-wave1a.mjs
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -88,6 +89,9 @@ export function validate(doc, { recast = true, only = null } = {}) {
                 const b = BRANCHES.indexOf(branchOf('pha_quan'));
                 const near = new Set([0, 4, 8, 6, 1, 11].map((d) => BRANCHES[(b + d) % 12]));
                 for (const s of ['thien_phu', 'thien_luong']) if (near.has(branchOf(s))) problems.push(`RB-W1A-01: ${s} at ${branchOf(s)} is near Phá Quân at ${BRANCHES[b]}`);
+                const vb = BRANCHES.indexOf(branchOf('vu_khuc'));
+                const vzone = new Set([0, 4, 8, 6].map((d) => BRANCHES[(vb + d) % 12]));
+                for (const s of ['thien_luong', 'thai_am']) if (vzone.has(branchOf(s))) problems.push(`RB-W1A-02: ${s} at ${branchOf(s)} is in the zone of Vũ Khúc at ${BRANCHES[vb]}`);
             }
             if (seats.size !== 12) problems.push(`RB-W1A-01: witness charts cover ${seats.size} of 12 Tử Vi seats`);
         }

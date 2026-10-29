@@ -65,7 +65,7 @@ Every `contextual-stars-v2/SPECS.json` dispute that cites a line in J2:182–199
 | --- | --- | --- | --- |
 | DSP-22 | PARTIAL_AGREEMENT, OPEN | 184, 372 | Each line is its own unit, with its own stems. There is no union and no intersection. The pairs are J2:184 vs J2:238 (Vũ Phủ) and J2:372 vs J2:134 (Tử Phá). |
 | DSP-29 | BRIGHTNESS, OPEN | 184 | Table grades are read as seat labels (precedent CSI-v1-tu_vi-menh-03). Grade words outside table rows are brightness leaves, UNRESOLVED under D-1. |
-| DSP-61 | SOURCE_CONFLICT, OPEN | 367, 372 | :04c (一生貧士) is a `contradicts` peer of :16. The relation is extended, as proposed, to :07, :05, :17 and vu_khuc :11 (W1A-F04). |
+| DSP-61 | SOURCE_CONFLICT, OPEN | 367, 372 | :04c (一生貧士) is a `contradicts` peer of :16. The relation is extended, as proposed, to :07, :05, :17 and vu_khuc :11 (W1A-F04). Criterion: wealth or status verdicts only. Following the chosenForm, the clause is a peer, not an EX-4 exclusion. |
 
 Rulings applied by reference rather than by citing these lines:
 - DSP-58: the sex gates;
@@ -101,3 +101,9 @@ Consequences used in the units (the validator checks RB-W1A-01 on every witness 
 - **Thiên Phủ and Thiên Lương** are 2 and 5 branches from Phá Quân, so neither is ever in its palace, opposite, trines or flanks (RB-W1A-01).
   - Sweep: 1,676 charts with Phá Quân in Mệnh, none with either star there.
   - All 12 Tử Vi seats occur among the witness charts.
+- **Thiên Lương and Thái Âm** are always an odd number of branches from Vũ Khúc (13 − 2z and 9 − 2z), so neither is ever in its palace, opposite or trines (RB-W1A-02, vu_khuc :05a).
+  - Sweep: 1,720 charts with Vũ Khúc in Mệnh, none with either star in its zone.
+  - The validator re-checks this on every witness chart.
+- **Seat labels of the host tables** (the D-1 seat-label alternative). This is recorded as `SEAT_LABELS` in units.mjs.
+  - Phá Quân: Tí/Ngọ 入廟, Mão/Dậu 陷地, Thìn/Tuất and Sửu/Mùi 旺地, Dần/Thân 得地. Tị/Hợi has no grade.
+  - Vũ Khúc: Tí/Ngọ 旺地, Mão/Dậu 利益, Dần/Thân 得地, Tị/Hợi 和平, Thìn/Tuất and Sửu/Mùi 入廟. No seat is 陷.

@@ -95,7 +95,8 @@ export function evaluateOnChart(doc, chart) {
             const altCore = core(status, u, Object.hasOwn(a, 'condition') ? a.condition : u.condition, Object.hasOwn(a, 'exclusion') ? a.exclusion : u.exclusion);
             const altResult = finish(u, altCore, []);
             alternatives[`${a.convention}/${a.alternative}@${a.side}:${a.path}`] = altResult;
-            if (altCore !== baseCore) decisive.add(a.convention);
+            // A school-rule alternative (SCH.*: a D-1 / D-3 table switch) is recorded but is not a decisive convention (§7.2 covers PROJECT_CONVENTION nodes).
+            if (altCore !== baseCore && !a.convention.startsWith('SCH.')) decisive.add(a.convention);
         }
         const dec = [...decisive].sort();
         return { result: finish(u, baseCore, dec), decisive: dec, condition: status(u.condition), exclusion: u.exclusion ? status(u.exclusion) : null,
