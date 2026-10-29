@@ -14,7 +14,7 @@ Optional legacy seed: `npm run db:seed`. Combination matching reads JSON and nee
 ## Navigation
 
 - [System architecture](../docs/architecture/ARCHITECTURAL_OVERVIEW.md): request flow, storage and module boundaries.
-- [Active Tử Vi roadmap](../docs/planning/TUVI_ACTIVE_ROADMAP.md): current capabilities and independent release gates.
+- [Current status](../docs/planning/CURRENT_STATUS.md): current capabilities and independent release gates; plans in [MASTER_ROADMAP](../docs/planning/MASTER_ROADMAP.md).
 - [Public API contract](../docs/engineering/PUBLIC_API_CONTRACT_V1.md) and [security](../docs/engineering/PUBLIC_API_SECURITY.md): stable contract paths; concurrent API owner reconciles older status text.
 - [Calendar conventions](../docs/tuvi/ENGINE_CALENDAR_CONVENTIONS.md): Calendar V4 product range and UTC+7 convention.
 - [Test strategy](../docs/engineering/quality/TEST_STRATEGY.md): unit first, then focused integration. `npm run test:unit`, `npm run test:integration`, `npm run test:ci` (coverage floors).
