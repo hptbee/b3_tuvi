@@ -1,0 +1,57 @@
+{
+  "schema": "b3.v3-p1-conventions-extension/1",
+  "about": "Packet-local conventions used by the v3-m3-menh-wave1a-units units, in the P1 registry format (v3-domain-rulings-p1/conventions.json). AI domain research (Claude); not owner decisions. Both are unruled PROJECT_CONVENTIONs: units that depend on them carry the blocker D-8 and are never READY.",
+  "conventions": [
+    {
+      "id": "ATT-CONT",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Continuation attachment: a clause opened by 更 / 若還 / 則, a trailing remark, or the second hemistich of a verse line, carries the condition of the clause it continues",
+      "chosen": "The carried condition is a conjunct of the continuing unit, on either side of the unit (condition, or an EX-4 exclusion arm). This is the narrower reading of the ambiguity (SPECS positiveVsExclusion). Precedent: the Ref001 final hardening round read 再加 as escalating the immediately preceding condition (J2:606, J2:608, J2:612; v3-p2-ref001-star-specs README, Liêm Trinh :1-:4).",
+      "alternatives": [
+        {
+          "id": "INDEPENDENT",
+          "rewrite": "CARRIED_CONDITION_REMOVE",
+          "semantics": "The continuing clause stands alone: the carried node is replaced by TRUE, so it stops constraining the result on either side.",
+          "recordedIn": "this packet"
+        }
+      ],
+      "relationToEx1": "ATT-CONT and EX-1 / DSP-33 / DSP-36 answer different questions. EX-1 decides which clauses an own-entry TAIL excludes, at pair level (the sub-clause it follows, DSP-36) or entry level (the whole entry). ATT-CONT decides which antecedent condition a CONTINUING clause inherits. The chosen ATT-CONT reading is the pair-level analogue: the immediately preceding clause only. INDEPENDENT is the entry-level analogue: no inherited condition beyond the host in Mệnh. Where a continuing clause is also an EX-4 exclusion arm (J2:183 陷地…更遇…, J2:379 身宮…會兇), the carried node sits inside the arm and INDEPENDENT widens the arm.",
+      "applications": {
+        "pha_quan:04d": "J2:367 與文曲同度…，更入水鄉…: 更 continues the Văn Khúc clause.",
+        "pha_quan:09": "J2:367 …於陷宮，爭鬥疾病。僧道宜之: the remark is attached to the preceding 陷宮 clause, because the file writes the same remark after an adverse condition twice (J2:379 不見傷殘定壽夭，只宜僧道度平生; J2:183 陷地巧藝之人及僧道). INDEPENDENT (an entry-level remark on every Phá Quân Mệnh) is the recorded alternative.",
+        "pha_quan:22 and the J2:379 EX-4 arm": "會兇 continues 不喜在身宮.",
+        "vu_khuc:04b": "J2:183 會貪遇火化吉為上格，丙丁庚辛壬癸中格斷: the stem clause continues the meeting clause.",
+        "vu_khuc:06b and the J2:183 EX-4 arm": "更遇廉貞… continues 陷地.",
+        "vu_khuc:16b": "J2:194 天府加之誌氣雄，左右祿存相逢聚…: the second hemistich continues the first."
+      },
+      "evidence": {
+        "lines": ["J2:183", "J2:194", "J2:367", "J2:379", "J2:606", "J2:608", "J2:612"]
+      },
+      "decisiveness": "Decisive where the carried condition is NO_MATCH (or UNRESOLVED) and dropping it changes the result.",
+      "verdict": "Disclosed PROJECT_CONVENTION, unruled: owner decision D-8, alongside EX-1, DSP-33 and DSP-36.",
+      "limitations": "The INDEPENDENT reading is generated mechanically; it is not a source reading.",
+      "codex": "Recognise nodes tagged ATT-CONT. The alternative replaces the node with TRUE. It is not NEUTRALIZE: on the exclusion side, NEUTRALIZE would make the carried conjunct NO_MATCH, which narrows instead of widening."
+    },
+    {
+      "id": "W1A-YEAR-PILLAR",
+      "origin": "PROJECT_CONVENTION",
+      "title": "丙戊寅生人 read as the year pillars Bính Dần and Mậu Dần",
+      "chosen": "丙戊寅 names two stems and one branch. It is read as the year pillars 丙寅 and 戊寅: the birth stem is Bính or Mậu, and the year branch is Dần. The year-branch leaf has no predicate yet (birth_year_branch).",
+      "alternatives": [
+        {
+          "id": "STEMS_ONLY",
+          "rewrite": "CARRIED_CONDITION_REMOVE",
+          "semantics": "寅 does not restrict the year: the condition is the stems Bính/Mậu only. The unit then has the seat and stems of J2:369 (丙戊生人主困) with the harsher verdict.",
+          "recordedIn": "this packet"
+        }
+      ],
+      "evidence": {
+        "lines": ["J2:367", "J2:369"]
+      },
+      "decisiveness": "Decisive on Bính or Mậu charts at Tí/Ngọ: once birth_year_branch exists, a non-Dần year gives DOES_NOT_APPLY under the chosen reading and UNRESOLVED/APPLIES under STEMS_ONLY. Today the placeholder keeps both readings UNRESOLVED.",
+      "verdict": "Disclosed PROJECT_CONVENTION, unruled (D-8).",
+      "limitations": "No other line of the file writes a stem-stem-branch list to compare with.",
+      "codex": "The tagged node is the birth_year_branch placeholder. STEMS_ONLY replaces it with TRUE."
+    }
+  ]
+}
