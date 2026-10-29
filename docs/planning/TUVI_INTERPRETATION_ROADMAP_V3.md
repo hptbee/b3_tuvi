@@ -1,7 +1,5 @@
 # Tử Vi interpretation-first roadmap V3
 
-> **2026-10-29 navigation note.** OD-IR-01 and this file's phase scope and acceptance criteria are unchanged. Current phase status is now in [CURRENT_STATUS.md](CURRENT_STATUS.md), not in the active roadmap. The cross-phase execution order, including the operational and governance milestones, is in [MASTER_ROADMAP.md](MASTER_ROADMAP.md).
-
 **Date:** 2026-10-25. **Status:** active for the **interpretation domain plan**. It records the owner's 2026-10-25 instruction "Interpretation-First Roadmap V3" as owner decision **OD-IR-01**.
 - The [active roadmap](TUVI_ACTIVE_ROADMAP.md) remains the single owner of **current status and release gates**.
 - This file owns **interpretation sequencing, phase scope and acceptance criteria**. It does not duplicate status.

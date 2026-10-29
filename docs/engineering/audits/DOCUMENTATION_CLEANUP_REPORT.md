@@ -61,7 +61,7 @@ The per-file inventory is the generated [DOCUMENTATION_INVENTORY.json](../meta/D
 
 **Updated, with additive notes only:**
 - `docs/planning/TUVI_ACTIVE_ROADMAP.md`: superseded banner.
-- `docs/planning/TUVI_INTERPRETATION_ROADMAP_V3.md`: navigation note.
+- `docs/planning/TUVI_INTERPRETATION_ROADMAP_V3.md`: navigation note added by #261, then **reverted by the review-correction PR**. The file is hash-pinned (`dc7d0a5f…`) by 8 V3 research packets; the edit broke `interpretationV3NatalDossier`, `PalaceDossiers` and `WholeChart` with an input hash mismatch. The original bytes are restored.
 - `docs/planning/CHART_ONLY_RELEASE_READINESS.md`: stale-facts note.
 - `docs/planning/AUTODEV_MASTER_PLAN_V2.md`, `ROADMAP_SPRINT_9_14.md`, `ROADMAP_KNOWLEDGE_RESEARCH.md`: dated pointer.
 
@@ -194,7 +194,7 @@ The per-file inventory is the generated [DOCUMENTATION_INVENTORY.json](../meta/D
 
 **Updated, with additive notes only:**
 - `docs/planning/TUVI_ACTIVE_ROADMAP.md`: superseded banner.
-- `docs/planning/TUVI_INTERPRETATION_ROADMAP_V3.md`: navigation note.
+- `docs/planning/TUVI_INTERPRETATION_ROADMAP_V3.md`: navigation note added by #261, then **reverted by the review-correction PR**. The file is hash-pinned (`dc7d0a5f…`) by 8 V3 research packets; the edit broke `interpretationV3NatalDossier`, `PalaceDossiers` and `WholeChart` with an input hash mismatch. The original bytes are restored.
 - `docs/planning/CHART_ONLY_RELEASE_READINESS.md`: stale-facts note.
 - `docs/planning/AUTODEV_MASTER_PLAN_V2.md`, `ROADMAP_SPRINT_9_14.md`, `ROADMAP_KNOWLEDGE_RESEARCH.md`: dated pointer.
 

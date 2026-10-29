@@ -282,4 +282,8 @@ There is **no overall completion percentage.** Each measure has its own denomina
 
 - Update this file only when a milestone, dependency or priority changes. Feature status changes go to [CURRENT_STATUS.md](CURRENT_STATUS.md).
 - Re-baseline against `main`, merged PRs, hosted CI and the release artifacts; never against a draft PR.
-- **Pinned runtime inputs:** documents hash-pinned as V3 sources must never be edited or moved by documentation cleanups. The main one is `docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md`, which is pinned FULL_FILE_BYTES and copied into the backend image. Any edit silently withholds every V3 release and fails the ledger check.
+- **Pinned runtime inputs:** documents hash-pinned as V3 sources must never be edited or moved by documentation cleanups. Two are pinned:
+  - `docs/planning/TUVI_INTERPRETATION_ROADMAP_V3.md`, pinned by 8 V3 research packets.
+  - `docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md`, pinned FULL_FILE_BYTES and copied into the backend image.
+
+  Before editing any doc, grep for its SHA-256. Any edit silently withholds every V3 release and fails the ledger check.
