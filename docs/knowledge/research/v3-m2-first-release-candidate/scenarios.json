@@ -1,0 +1,957 @@
+{
+  "schema": "b3.m2-first-release-candidate-scenarios/1",
+  "label": "CONSUMPTION CONTRACT FOR ENGINE-CAST TESTS - NOT TESTS - NOTHING RELEASED",
+  "unitId": "P2:vu_khuc:thien_di:2",
+  "token": "v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy",
+  "baseline": "e476b531f1c3e7e6075ad18852d805893b578efe",
+  "method": {
+    "observer": "Scratch ES-module script outside the repository, read-only imports of backend/src/routes/contextualRoutes.js normalizedChartOf, backend/src/calendar/b3Calendar.js convertB3, backend/src/engine/lunar.js solarToLunar + tuviRules.mjs calculateTuVi + normalizeChart.js (legacy alternative only), backend/src/knowledge/v3Release/v3Execution.js createPublishedP2Executor, and backend/src/knowledge/v3Release/v3Runtime.js createV3Interpreter with a SYNTHETIC in-memory authorized record (never written, never a review). No repository file was written by the observer.",
+    "observerSha256": "c6b2881fe4809a69940494268b3355b5bfac58a7add6a3c4d7fc8a21923d5435",
+    "inputConvention": "day/month/year civil solar date, hour = civil hour 0..23 (hourBranchIndex), gender 1 = male, 0 = female; UTC+7 b3-vietnamese-utc7/v1.",
+    "outcomes": "released | no_applicable | not_evaluable are the b3.v3-public-interpretations/1 availability values. none_released is what the canonical runtime returns today for every input because nothing is released.",
+    "fieldNotes": "observedFacts.thienDiBranch / thienDiMain / thienDiMalefics describe the function palace Thiên Di (main stars and malefics there); vuKhucPalace / vuKhucBranch give where Vũ Khúc actually sits. For positives the two coincide. observedGatewayToday is the availability with a SYNTHETIC in-memory authorization only; the canonical runtime returns none_released for every scenario today."
+  },
+  "expectedOrdering": "Selection with no released record -> no_applicable (no chart needed). Otherwise invalid chart -> not_evaluable; BOUNDARY_UNCERTAIN natal date -> not_evaluable (new gate, before occupancy and applicability); star not in palace -> no_applicable; executor DOES_NOT_APPLY/EXCLUDED -> no_applicable; any other non-APPLIES or conventions -> not_evaluable; APPLIES -> released.",
+  "scenarios": [
+    {
+      "id": "P1-REF001-SAT",
+      "kind": "positive",
+      "input": {
+        "day": 10,
+        "month": 3,
+        "year": 1993,
+        "hour": 12,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "COMPUTED",
+        "reason": null
+      },
+      "observedFacts": {
+        "thienDiBranch": "Mão",
+        "thienDiMain": [
+          "vu_khuc",
+          "that_sat"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Mão",
+        "menhBranch": "Dậu",
+        "lunar": "1993-2-18"
+      },
+      "legacyAlternativeFacts": null,
+      "observedExecutor": {
+        "result": "APPLIES",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "released",
+        "withProposedText": "released",
+        "dtoBytesProposed": 2876
+      },
+      "expectedGatewayAfterM2Prerequisite": "released",
+      "httpRoute": "200",
+      "gapToday": null,
+      "note": "Reference Chart 001 (frozen witness REF001). Vũ Khúc + Thất Sát in Thiên Di (Mão)."
+    },
+    {
+      "id": "P2-CAST-PHA",
+      "kind": "positive",
+      "input": {
+        "day": 25,
+        "month": 3,
+        "year": 1960,
+        "hour": 8,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "COMPUTED",
+        "reason": null
+      },
+      "observedFacts": {
+        "thienDiBranch": "Tị",
+        "thienDiMain": [
+          "vu_khuc",
+          "pha_quan"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Tị",
+        "menhBranch": "Hợi",
+        "lunar": "1960-2-28"
+      },
+      "legacyAlternativeFacts": null,
+      "observedExecutor": {
+        "result": "APPLIES",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "released",
+        "withProposedText": "released",
+        "dtoBytesProposed": 2876
+      },
+      "expectedGatewayAfterM2Prerequisite": "released",
+      "httpRoute": "200",
+      "gapToday": null,
+      "note": "Inherited frozen ENGINE_CAST witness (star-specs cast_with_pha_quan; civil hour 8). Vũ Khúc + Phá Quân in Thiên Di (Tị)."
+    },
+    {
+      "id": "P3-FEMALE-SAT",
+      "kind": "positive",
+      "input": {
+        "day": 1,
+        "month": 1,
+        "year": 1994,
+        "hour": 6,
+        "gender": 0
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "COMPUTED",
+        "reason": null
+      },
+      "observedFacts": {
+        "thienDiBranch": "Mão",
+        "thienDiMain": [
+          "vu_khuc",
+          "that_sat"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Mão",
+        "menhBranch": "Dậu",
+        "lunar": "1993-11-20"
+      },
+      "legacyAlternativeFacts": null,
+      "observedExecutor": {
+        "result": "APPLIES",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "released",
+        "withProposedText": "released",
+        "dtoBytesProposed": 2876
+      },
+      "expectedGatewayAfterM2Prerequisite": "released",
+      "httpRoute": "200",
+      "gapToday": null,
+      "note": "Gender is not a condition: a female chart with Vũ Khúc + Thất Sát in Thiên Di applies."
+    },
+    {
+      "id": "P4-MALEFIC-TAIL-PRESENT",
+      "kind": "positive",
+      "input": {
+        "day": 16,
+        "month": 1,
+        "year": 1990,
+        "hour": 4,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "COMPUTED",
+        "reason": null
+      },
+      "observedFacts": {
+        "thienDiBranch": "Tị",
+        "thienDiMain": [
+          "vu_khuc",
+          "pha_quan"
+        ],
+        "thienDiMalefics": [
+          "da_la"
+        ],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Tị",
+        "menhBranch": "Hợi",
+        "lunar": "1989-12-20"
+      },
+      "legacyAlternativeFacts": null,
+      "observedExecutor": {
+        "result": "APPLIES",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "released",
+        "withProposedText": "released",
+        "dtoBytesProposed": 2876
+      },
+      "expectedGatewayAfterM2Prerequisite": "released",
+      "httpRoute": "200",
+      "gapToday": null,
+      "note": "Đà La also in Thiên Di. The adverse tail (unit :3) is not an exclusion of :2, so :2 still applies; the tail is not released and must not be served by this record."
+    },
+    {
+      "id": "P5-FEMALE-PHA",
+      "kind": "positive",
+      "input": {
+        "day": 7,
+        "month": 1,
+        "year": 2000,
+        "hour": 4,
+        "gender": 0
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "COMPUTED",
+        "reason": null
+      },
+      "observedFacts": {
+        "thienDiBranch": "Tị",
+        "thienDiMain": [
+          "vu_khuc",
+          "pha_quan"
+        ],
+        "thienDiMalefics": [
+          "da_la"
+        ],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Tị",
+        "menhBranch": "Hợi",
+        "lunar": "1999-12-1"
+      },
+      "legacyAlternativeFacts": null,
+      "observedExecutor": {
+        "result": "APPLIES",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "released",
+        "withProposedText": "released",
+        "dtoBytesProposed": 2876
+      },
+      "expectedGatewayAfterM2Prerequisite": "released",
+      "httpRoute": "200",
+      "gapToday": null,
+      "note": "Female, Vũ Khúc + Phá Quân (Tị), Đà La present: still applies."
+    },
+    {
+      "id": "N1-VK-ELSEWHERE",
+      "kind": "negative",
+      "input": {
+        "day": 10,
+        "month": 3,
+        "year": 1993,
+        "hour": 2,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "COMPUTED",
+        "reason": null
+      },
+      "observedFacts": {
+        "thienDiBranch": "Thân",
+        "thienDiMain": [
+          "tham_lang"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "quan_loc",
+        "vuKhucBranch": "Ngọ",
+        "menhBranch": "Dần",
+        "lunar": "1993-2-18"
+      },
+      "legacyAlternativeFacts": null,
+      "observedExecutor": {
+        "result": "DOES_NOT_APPLY",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "no_applicable",
+        "withProposedText": "no_applicable",
+        "dtoBytesProposed": 150
+      },
+      "expectedGatewayAfterM2Prerequisite": "no_applicable",
+      "httpRoute": "200",
+      "gapToday": null,
+      "note": "Frozen witness F02-F03-PT: Vũ Khúc in Quan Lộc; Thiên Di holds Tham Lang. Selected star not in the selected palace."
+    },
+    {
+      "id": "N2-VK-THAM-LANG",
+      "kind": "negative",
+      "input": {
+        "day": 4,
+        "month": 1,
+        "year": 1990,
+        "hour": 12,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "COMPUTED",
+        "reason": null
+      },
+      "observedFacts": {
+        "thienDiBranch": "Sửu",
+        "thienDiMain": [
+          "tham_lang",
+          "vu_khuc"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Sửu",
+        "menhBranch": "Mùi",
+        "lunar": "1989-12-8"
+      },
+      "legacyAlternativeFacts": null,
+      "observedExecutor": {
+        "result": "DOES_NOT_APPLY",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "no_applicable",
+        "withProposedText": "no_applicable",
+        "dtoBytesProposed": 150
+      },
+      "expectedGatewayAfterM2Prerequisite": "no_applicable",
+      "httpRoute": "200",
+      "gapToday": null,
+      "note": "Vũ Khúc + Tham Lang in Thiên Di (unit :4 territory): cohost requirement fails."
+    },
+    {
+      "id": "N3-VK-SOLO",
+      "kind": "negative",
+      "input": {
+        "day": 1,
+        "month": 1,
+        "year": 1990,
+        "hour": 18,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "COMPUTED",
+        "reason": null
+      },
+      "observedFacts": {
+        "thienDiBranch": "Tuất",
+        "thienDiMain": [
+          "vu_khuc"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Tuất",
+        "menhBranch": "Thìn",
+        "lunar": "1989-12-5"
+      },
+      "legacyAlternativeFacts": null,
+      "observedExecutor": {
+        "result": "DOES_NOT_APPLY",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "no_applicable",
+        "withProposedText": "no_applicable",
+        "dtoBytesProposed": 150
+      },
+      "expectedGatewayAfterM2Prerequisite": "no_applicable",
+      "httpRoute": "200",
+      "gapToday": null,
+      "note": "Vũ Khúc alone in Thiên Di (Tuất): cohost requirement fails. Opening clause :1 is SCOPE-1 dependent and not released."
+    },
+    {
+      "id": "N4-VK-THIEN-PHU",
+      "kind": "negative",
+      "input": {
+        "day": 11,
+        "month": 1,
+        "year": 1990,
+        "hour": 14,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "COMPUTED",
+        "reason": null
+      },
+      "observedFacts": {
+        "thienDiBranch": "Tí",
+        "thienDiMain": [
+          "thien_phu",
+          "vu_khuc"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Tí",
+        "menhBranch": "Ngọ",
+        "lunar": "1989-12-15"
+      },
+      "legacyAlternativeFacts": null,
+      "observedExecutor": {
+        "result": "DOES_NOT_APPLY",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "no_applicable",
+        "withProposedText": "no_applicable",
+        "dtoBytesProposed": 150
+      },
+      "expectedGatewayAfterM2Prerequisite": "no_applicable",
+      "httpRoute": "200",
+      "gapToday": null,
+      "note": "Vũ Khúc + Thiên Phủ in Thiên Di: cohost requirement fails."
+    },
+    {
+      "id": "N5-VK-THIEN-TUONG",
+      "kind": "negative",
+      "input": {
+        "day": 5,
+        "month": 1,
+        "year": 1990,
+        "hour": 22,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "COMPUTED",
+        "reason": null
+      },
+      "observedFacts": {
+        "thienDiBranch": "Thân",
+        "thienDiMain": [
+          "vu_khuc",
+          "thien_tuong"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Thân",
+        "menhBranch": "Dần",
+        "lunar": "1989-12-9"
+      },
+      "legacyAlternativeFacts": null,
+      "observedExecutor": {
+        "result": "DOES_NOT_APPLY",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "no_applicable",
+        "withProposedText": "no_applicable",
+        "dtoBytesProposed": 150
+      },
+      "expectedGatewayAfterM2Prerequisite": "no_applicable",
+      "httpRoute": "200",
+      "gapToday": null,
+      "note": "Vũ Khúc + Thiên Tướng in Thiên Di: cohost requirement fails."
+    },
+    {
+      "id": "N6-OTHER-PALACE-SELECTION",
+      "kind": "negative",
+      "input": {
+        "day": 10,
+        "month": 3,
+        "year": 1993,
+        "hour": 12,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "menh"
+      },
+      "calendar": {
+        "certainty": "COMPUTED",
+        "reason": null
+      },
+      "observedFacts": {
+        "thienDiBranch": "Mão",
+        "thienDiMain": [
+          "vu_khuc",
+          "that_sat"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Mão",
+        "menhBranch": "Dậu",
+        "lunar": "1993-2-18"
+      },
+      "legacyAlternativeFacts": null,
+      "observedExecutor": {
+        "result": "APPLIES",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "no_applicable",
+        "withProposedText": "no_applicable",
+        "dtoBytesProposed": 146
+      },
+      "expectedGatewayAfterM2Prerequisite": "no_applicable",
+      "httpRoute": "200",
+      "gapToday": null,
+      "note": "Chart matches, but the selection is Vũ Khúc / Mệnh: no released record for that selection."
+    },
+    {
+      "id": "N7-PEER-STAR-SELECTION",
+      "kind": "negative",
+      "input": {
+        "day": 10,
+        "month": 3,
+        "year": 1993,
+        "hour": 12,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "that_sat",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "COMPUTED",
+        "reason": null
+      },
+      "observedFacts": {
+        "thienDiBranch": "Mão",
+        "thienDiMain": [
+          "vu_khuc",
+          "that_sat"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Mão",
+        "menhBranch": "Dậu",
+        "lunar": "1993-2-18"
+      },
+      "legacyAlternativeFacts": null,
+      "observedExecutor": {
+        "result": "APPLIES",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "no_applicable",
+        "withProposedText": "no_applicable",
+        "dtoBytesProposed": 151
+      },
+      "expectedGatewayAfterM2Prerequisite": "no_applicable",
+      "httpRoute": "200",
+      "gapToday": null,
+      "note": "Chart matches, but the selection is Thất Sát / Thiên Di: the peer unit is not released and this record must not be served for it."
+    },
+    {
+      "id": "U1-1967-UNCERTAIN-POSITIVE",
+      "kind": "unknown",
+      "input": {
+        "day": 7,
+        "month": 7,
+        "year": 1967,
+        "hour": 18,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "BOUNDARY_UNCERTAIN",
+        "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+      },
+      "observedFacts": {
+        "thienDiBranch": "Mão",
+        "thienDiMain": [
+          "vu_khuc",
+          "that_sat"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Mão",
+        "menhBranch": "Dậu",
+        "lunar": "1967-5-30"
+      },
+      "legacyAlternativeFacts": {
+        "thienDiBranch": "Mão",
+        "thienDiMain": [
+          "vu_khuc",
+          "that_sat"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Mão",
+        "menhBranch": "Dậu",
+        "lunar": "1967-5-30",
+        "executor": "APPLIES"
+      },
+      "observedExecutor": {
+        "result": "APPLIES",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "released",
+        "withProposedText": "released",
+        "dtoBytesProposed": 2876
+      },
+      "expectedGatewayAfterM2Prerequisite": "not_evaluable",
+      "httpRoute": "200",
+      "gapToday": "CALENDAR_UNCERTAINTY_GATE_MISSING (M4 task 5)",
+      "note": "Inside uncertain span 1967-07-07..1967-08-05 (NEW_MOON_NEAR_LOCAL_MIDNIGHT). Chart would apply; the date is not certain."
+    },
+    {
+      "id": "U2-1967-07-20-UNCERTAIN",
+      "kind": "unknown",
+      "input": {
+        "day": 20,
+        "month": 7,
+        "year": 1967,
+        "hour": 12,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "BOUNDARY_UNCERTAIN",
+        "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+      },
+      "observedFacts": {
+        "thienDiBranch": "Mùi",
+        "thienDiMain": [
+          "thien_co"
+        ],
+        "thienDiMalefics": [
+          "kinh_duong"
+        ],
+        "vuKhucPalace": "dien_trach",
+        "vuKhucBranch": "Thìn",
+        "menhBranch": "Sửu",
+        "lunar": "1967-6-13"
+      },
+      "legacyAlternativeFacts": {
+        "thienDiBranch": "Mùi",
+        "thienDiMain": [
+          "thien_co"
+        ],
+        "thienDiMalefics": [
+          "kinh_duong"
+        ],
+        "vuKhucPalace": "dien_trach",
+        "vuKhucBranch": "Thìn",
+        "menhBranch": "Sửu",
+        "lunar": "1967-6-13",
+        "executor": "DOES_NOT_APPLY"
+      },
+      "observedExecutor": {
+        "result": "DOES_NOT_APPLY",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "no_applicable",
+        "withProposedText": "no_applicable",
+        "dtoBytesProposed": 150
+      },
+      "expectedGatewayAfterM2Prerequisite": "not_evaluable",
+      "httpRoute": "200",
+      "gapToday": "CALENDAR_UNCERTAINTY_GATE_MISSING (M4 task 5)",
+      "note": "M4 boundary fixture date. Vũ Khúc not in Thiên Di on the B3 value; still uncertain."
+    },
+    {
+      "id": "U3-2031-UNCERTAIN-POSITIVE",
+      "kind": "unknown",
+      "input": {
+        "day": 22,
+        "month": 4,
+        "year": 2031,
+        "hour": 2,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "BOUNDARY_UNCERTAIN",
+        "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+      },
+      "observedFacts": {
+        "thienDiBranch": "Dậu",
+        "thienDiMain": [
+          "vu_khuc",
+          "that_sat"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Dậu",
+        "menhBranch": "Mão",
+        "lunar": "2031-3-2L"
+      },
+      "legacyAlternativeFacts": {
+        "thienDiBranch": "Dậu",
+        "thienDiMain": [
+          "vu_khuc",
+          "that_sat"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Dậu",
+        "menhBranch": "Mão",
+        "lunar": "2031-3-2L",
+        "executor": "APPLIES"
+      },
+      "observedExecutor": {
+        "result": "APPLIES",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "released",
+        "withProposedText": "released",
+        "dtoBytesProposed": 2876
+      },
+      "expectedGatewayAfterM2Prerequisite": "not_evaluable",
+      "httpRoute": "200",
+      "gapToday": "CALENDAR_UNCERTAINTY_GATE_MISSING (M4 task 5)",
+      "note": "Inside uncertain span 2031-04-21..2031-05-20, leap lunar month 3. Chart would apply; the date is not certain."
+    },
+    {
+      "id": "U4-2031-05-01-UNCERTAIN",
+      "kind": "unknown",
+      "input": {
+        "day": 1,
+        "month": 5,
+        "year": 2031,
+        "hour": 12,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "BOUNDARY_UNCERTAIN",
+        "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+      },
+      "observedFacts": {
+        "thienDiBranch": "Thìn",
+        "thienDiMain": [
+          "tu_vi",
+          "thien_tuong"
+        ],
+        "thienDiMalefics": [
+          "linh_tinh"
+        ],
+        "vuKhucPalace": "phuc_duc",
+        "vuKhucBranch": "Tí",
+        "menhBranch": "Tuất",
+        "lunar": "2031-3-11L"
+      },
+      "legacyAlternativeFacts": {
+        "thienDiBranch": "Thìn",
+        "thienDiMain": [
+          "tu_vi",
+          "thien_tuong"
+        ],
+        "thienDiMalefics": [
+          "linh_tinh"
+        ],
+        "vuKhucPalace": "phuc_duc",
+        "vuKhucBranch": "Tí",
+        "menhBranch": "Tuất",
+        "lunar": "2031-3-11L",
+        "executor": "DOES_NOT_APPLY"
+      },
+      "observedExecutor": {
+        "result": "DOES_NOT_APPLY",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "no_applicable",
+        "withProposedText": "no_applicable",
+        "dtoBytesProposed": 150
+      },
+      "expectedGatewayAfterM2Prerequisite": "not_evaluable",
+      "httpRoute": "200",
+      "gapToday": "CALENDAR_UNCERTAINTY_GATE_MISSING (M4 task 5)",
+      "note": "M4 boundary fixture date. Vũ Khúc not in Thiên Di on the B3 value; still uncertain."
+    },
+    {
+      "id": "U5-UNCERTAIN-VALUE-FLIP",
+      "kind": "unknown",
+      "input": {
+        "day": 7,
+        "month": 5,
+        "year": 2054,
+        "hour": 12,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "BOUNDARY_UNCERTAIN",
+        "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+      },
+      "observedFacts": {
+        "thienDiBranch": "Thìn",
+        "thienDiMain": [
+          "that_sat"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "quan_loc",
+        "vuKhucBranch": "Dần",
+        "menhBranch": "Tuất",
+        "lunar": "2054-3-30"
+      },
+      "legacyAlternativeFacts": {
+        "thienDiBranch": "Tị",
+        "thienDiMain": [
+          "vu_khuc",
+          "pha_quan"
+        ],
+        "thienDiMalefics": [
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "vuKhucPalace": "thien_di",
+        "vuKhucBranch": "Tị",
+        "menhBranch": "Hợi",
+        "lunar": "2054-4-1",
+        "executor": "APPLIES"
+      },
+      "observedExecutor": {
+        "result": "DOES_NOT_APPLY",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "no_applicable",
+        "withProposedText": "no_applicable",
+        "dtoBytesProposed": 150
+      },
+      "expectedGatewayAfterM2Prerequisite": "not_evaluable",
+      "httpRoute": "200",
+      "gapToday": "CALENDAR_UNCERTAINTY_GATE_MISSING (M4 task 5)",
+      "note": "Uncertain span 2054-05-07..2054-06-05. B3 value (lunar 3/30) gives DOES_NOT_APPLY; the legacy alternative (lunar 4/1) gives Vũ Khúc + Phá Quân in Thiên Di and APPLIES. Demonstrates why uncertain dates must fail closed."
+    },
+    {
+      "id": "U6-OUT-OF-RANGE-1959",
+      "kind": "unknown",
+      "input": {
+        "day": 15,
+        "month": 6,
+        "year": 1959,
+        "hour": 12,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "error": "DATE_OUT_OF_SUPPORTED_RANGE"
+      },
+      "observedFacts": null,
+      "legacyAlternativeFacts": null,
+      "observedExecutor": null,
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "not_evaluable",
+        "withProposedText": "not_evaluable",
+        "dtoBytesProposed": 150
+      },
+      "expectedGatewayAfterM2Prerequisite": "not_evaluable",
+      "httpRoute": "400 (validateChartInput) before the interpreter",
+      "gapToday": null,
+      "note": "Outside the supported calendar range. HTTP route returns 400 DATE_OUT_OF_SUPPORTED_RANGE before the interpreter; the interpreter alone returns not_evaluable."
+    },
+    {
+      "id": "U7-INVALID-DATE",
+      "kind": "unknown",
+      "input": {
+        "day": 31,
+        "month": 2,
+        "year": 1993,
+        "hour": 12,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "error": "INVALID_DATE"
+      },
+      "observedFacts": null,
+      "legacyAlternativeFacts": null,
+      "observedExecutor": null,
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "not_evaluable",
+        "withProposedText": "not_evaluable",
+        "dtoBytesProposed": 150
+      },
+      "expectedGatewayAfterM2Prerequisite": "not_evaluable",
+      "httpRoute": "400 (validateChartInput) before the interpreter",
+      "gapToday": null,
+      "note": "Non-existent civil date. HTTP route returns 400; the interpreter alone returns not_evaluable."
+    },
+    {
+      "id": "C1-1967-08-06-CERTAIN-CONTROL",
+      "kind": "control",
+      "input": {
+        "day": 6,
+        "month": 8,
+        "year": 1967,
+        "hour": 12,
+        "gender": 1
+      },
+      "selection": {
+        "starId": "vu_khuc",
+        "palaceId": "thien_di"
+      },
+      "calendar": {
+        "certainty": "COMPUTED",
+        "reason": null
+      },
+      "observedFacts": {
+        "thienDiBranch": "Thân",
+        "thienDiMain": [
+          "thai_duong",
+          "cu_mon"
+        ],
+        "thienDiMalefics": [],
+        "vuKhucPalace": "no_boc",
+        "vuKhucBranch": "Mùi",
+        "menhBranch": "Dần",
+        "lunar": "1967-7-1"
+      },
+      "legacyAlternativeFacts": null,
+      "observedExecutor": {
+        "result": "DOES_NOT_APPLY",
+        "conventions": []
+      },
+      "observedGatewayToday": {
+        "withSyntheticAuthorization": "no_applicable",
+        "withProposedText": "no_applicable",
+        "dtoBytesProposed": 150
+      },
+      "expectedGatewayAfterM2Prerequisite": "no_applicable",
+      "httpRoute": "200",
+      "gapToday": null,
+      "note": "First COMPUTED day after the 1967 span; control that the gate keys on certainty, not on the year."
+    }
+  ]
+}
