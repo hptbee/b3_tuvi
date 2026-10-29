@@ -46,6 +46,8 @@ Checks cover both disjunctive positives, the host-present negative, uncertainty 
 
 The same candidate with two synthetic authorized matches returns `not_evaluable` in either order without executing predicates or returning either text. This preserves the merged gateway hardening; multiple-record output still needs a new contract.
 
+The V3 builder now uses the existing shared release-warning formatter, so a future eligible record prints the required prominent `WARNING … is RELEASED` with its exact reviewer profile/model/report as well as the existing JSON status. The current all-withheld build emits no release warning. A captured-output unit test uses in-memory synthetic inputs and writes no artifact.
+
 The UI integration uses actual generated charts and HTTP responses through the strict client. It checks both positive arms, adverse wording, OR conditions, exclusions and source disclosure; a newly committed negative chart clears prior prose; an uncertain nominal-positive chart shows no reading; and the canonical withheld server cannot supply the candidate. General star knowledge remains collapsed and optional. No private preview transport is involved. These risks are covered with component/non-browser integration tests.
 
 ## Exact remaining publication gates
@@ -56,6 +58,6 @@ The UI integration uses actual generated charts and HTTP responses through the s
 4. Claude confirms the candidate's source evidence and editorial scope. Reconcile genuine prior Sprint AB/AC rejection reports, immutable hashes, provenance and prior reviewer registration before recording only admissible decisions. Never manufacture a rejection to unlock revision.
 5. Prepare a source-faithful editorial revision under a new digest, then obtain fresh independent review in a separate session under the existing registered Claude default profile; Fable only on documented escalation. This engineering review is not that editorial review.
 6. Resolve the roadmap's layer-sequencing question if the V3-P6 gate is interpreted layer-wide: M2 must then await M3 rather than silently treating a single tested unit as completion of P2.
-7. Use a separate approval-recording/publication PR: inspect the exact report/provenance, regenerate and check the V3 artifact, visibly identify the newly released record and inspect the artifact diff. Only this candidate may advance; the other units remain withheld. Observe all applicable source/rights disclosure and governance requirements. No human/expert approval is invented or required as a substitute for the registered-review gate.
+7. Use a separate approval-recording/publication PR: inspect the exact report/provenance, regenerate and check the V3 artifact, inspect its prominent `WARNING … is RELEASED` and artifact diff. Only this candidate may advance; the other units remain withheld. Observe all applicable source/rights disclosure and governance requirements. No human/expert approval is invented or required as a substitute for the registered-review gate.
 
 No production release can be inferred from these synthetic tests, an engine-cast witness, a merged implementation, or a green local build. Governance and domain decisions remain with their assigned owners.

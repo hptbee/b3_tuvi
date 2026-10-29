@@ -21,7 +21,10 @@ const privateText = /P2:|v3u-|CSI-v|REL-R-|SCOPE-1|D-8a|MIXED|hồ sơ|đơn v�
 function publicOnly(dto) {
     assert.deepEqual(Object.keys(dto).sort(), ['schema','availability','selection','interpretations'].sort());
     assert.doesNotMatch(JSON.stringify(dto), privateText);
-    for (const item of dto.interpretations) assert.deepEqual(Object.keys(item).sort(), [...PUBLIC_FIELDS, 'applicability', 'provenance'].sort());
+    for (const item of dto.interpretations) {
+        assert.deepEqual(Object.keys(item).sort(), [...PUBLIC_FIELDS, 'applicability', 'provenance'].sort());
+        assert.deepEqual(Object.keys(item.provenance).sort(), ['noteVi', 'sourceAuthentication']);
+    }
     assert.ok(!JSON.stringify(dto).includes('M2_PRIVATE_NAME_SENTINEL'));
 }
 
