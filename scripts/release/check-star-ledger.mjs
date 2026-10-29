@@ -383,7 +383,8 @@ export function checkStarLedger({
     const v3=readV3Inputs(V3_LIBRARY,process.cwd(),{read,reports,revisions:v3Revisions});
     head.v3Packet=v3.packet;
     if(head.v3AiLedger!==null&&v3.revisionProblem)revisionProblems.push(`V3 effective packet: ${v3.revisionProblem}`);
-    supersededByLedger.set('v3AiLedger',new Map([[V3_LIBRARY.starIds[0],v3.superseded]]));
+    // Per record (Map starId -> Set): a superseded digest is accepted only for the record whose own chain replaced it.
+    supersededByLedger.set('v3AiLedger',v3.superseded);
     const registries = headRegistries(head, now);
     const baseRegistries = headRegistries({ reviewers: atBase(REVIEWERS_PATH), aiReviewers: atBase(AI_REVIEWERS_PATH) }, now);
     const stats = { appended: 0, statusChanges: 0 };
