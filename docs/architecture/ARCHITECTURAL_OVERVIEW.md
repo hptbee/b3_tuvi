@@ -1,6 +1,6 @@
 # System architecture — b3_tuvi
 
-This is the system map. [TUVI_ACTIVE_ROADMAP](../planning/TUVI_ACTIVE_ROADMAP.md) owns current Tử Vi status and release gates; [canonical sources](../engineering/meta/CANONICAL_SOURCES.md) assigns the other documentation owners.
+This is the system map. [CURRENT_STATUS](../planning/CURRENT_STATUS.md) owns current Tử Vi status and release gates; [canonical sources](../engineering/meta/CANONICAL_SOURCES.md) assigns the other documentation owners.
 
 ## Request and data flow
 
@@ -27,4 +27,4 @@ Research projection is generated, gitignored and research-only; see [projection 
 
 ## Engineering entry points
 
-[Public API contract](../engineering/PUBLIC_API_CONTRACT_V1.md) retains its stable path; concurrent Claude API work owns reconciliation of older calendar/status wording. Use the active roadmap for current merged availability. [Backend guide](../../backend/README.md) and [frontend guide](../../frontend/README.md) cover local commands; [test strategy](../engineering/quality/TEST_STRATEGY.md), [CI routing](../engineering/CI_OPTIMIZATION.md) and [deployment guide](../engineering/DEPLOYMENT.md) own their respective procedures. Container packaging is not evidence of a production deployment.
+[Public API contract](../engineering/PUBLIC_API_CONTRACT_V1.md) retains its stable path; concurrent Claude API work owns reconciliation of older calendar/status wording. Use [CURRENT_STATUS](../planning/CURRENT_STATUS.md) for current merged availability. [Backend guide](../../backend/README.md) and [frontend guide](../../frontend/README.md) cover local commands; [test strategy](../engineering/quality/TEST_STRATEGY.md), [CI routing](../engineering/CI_OPTIMIZATION.md) and [deployment guide](../engineering/DEPLOYMENT.md) own their respective procedures. Container packaging is not evidence of a production deployment.

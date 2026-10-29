@@ -130,3 +130,47 @@ test('two synthetic authorized records for one selection fail closed as not_eval
  assert.doesNotMatch(text,privatePattern);for(const leak of ['SYNTHETIC DUPLICATE',pilot.candidateId,pilot.publicContent.paragraphs[0]])assert.ok(!text.includes(leak));
  const other=await (await h.post({input,selection:{starId:'vu_khuc',palaceId:'thien_di'}})).json();assert.equal(other.availability,'no_applicable');
 });
+
+// Synthetic engineering regression: the current registry has unique selections. Project
+// separately approved identities onto one selection after canonical derivation, in an
+// isolated module, to exercise a future ambiguous state without granting permission.
+test('multiple authorized matches fail closed without execution over HTTP (checked after chart and occupancy)',async t=>{
+ const runtimeUrl=new URL('../src/knowledge/v3Release/v3Runtime.js',import.meta.url);
+ const builderUrl=new URL('../scripts/buildV3Release.mjs',import.meta.url).href;
+ const contentUrl=new URL('../src/knowledge/v3Release/v3Content.js',import.meta.url).href;
+ const {V3_RECORD_IDS}=await import(contentUrl),source=fs.readFileSync(runtimeUrl,'utf8');
+ assert.equal(source.match(/from '\.\.\/\.\.\/\.\.\/scripts\/buildV3Release\.mjs'/gu)?.length,1);
+ assert.equal(source.match(/from '\.\/v3Content\.js'/gu)?.length,1);
+ for(const count of [2,3])for(const reverse of [false,true]){
+  const ids=V3_RECORD_IDS.slice(0,count),x=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:ids});
+  const facade=`export * from ${JSON.stringify(builderUrl)};
+   import {deriveV3Release as original} from ${JSON.stringify(builderUrl)};
+   export function deriveV3Release(inputs, options) {
+    const result=original(inputs, options);
+    for (const item of result.artifact.candidates) if (item.publicContent && ${JSON.stringify(ids)}.includes(item.candidateId)) {
+     item.publicContent.starId=${JSON.stringify(selection.starId)}; item.publicContent.palace=${JSON.stringify(selection.palaceId)};
+    }
+    return result;
+   }`;
+  const facadeUrl='data:text/javascript;base64,'+Buffer.from(facade).toString('base64');
+  const contentFacade=`export * from ${JSON.stringify(contentUrl)}; import {V3_RECORD_IDS as ids} from ${JSON.stringify(contentUrl)}; export const V3_RECORD_IDS=${reverse?'[...ids].reverse()':'ids'};`;
+  const contentFacadeUrl='data:text/javascript;base64,'+Buffer.from(contentFacade).toString('base64');
+  const isolated=source.replace(/from '([^']+)'/gu,(match,specifier)=>{
+   if(specifier==='../../../scripts/buildV3Release.mjs')return `from '${facadeUrl}'`;
+   if(specifier==='./v3Content.js')return `from '${contentFacadeUrl}'`;
+   return `from '${new URL(specifier,runtimeUrl).href}'`;
+  });
+  const {createV3ReleaseRuntime:makeRuntime}=await import('data:text/javascript;base64,'+Buffer.from(isolated).toString('base64'));
+  const {deriveV3Release:derive}=await import(facadeUrl),artifact=derive(x,{now:NOW}).artifact;
+  let calls=0;const runtime=makeRuntime(x,JSON.stringify(artifact),{root,now:NOW,executorFactory:()=>{calls++;return (chart,unitId)=>({unitId,result:'APPLIES',conventions:[]});}});
+  assert.equal(runtime.releasedCount(),count);
+  const expected={schema:'b3.v3-public-interpretations/1',availability:'not_evaluable',selection,interpretations:[]};
+  assert.deepEqual(runtime.interpret(input,selection),expected);
+  assert.deepEqual(runtime.interpret({...input,year:null},selection),expected);
+  const h=await host(t,runtime),res=await h.post();assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');
+  const dto=await res.json();assert.deepEqual(dto,expected);assert.doesNotMatch(JSON.stringify(dto),privatePattern);assert.equal(calls,0);
+  const single=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[ids[0]]});
+  const singleRuntime=makeRuntime(single,JSON.stringify(derive(single,{now:NOW}).artifact),{root,now:NOW});
+  assert.equal(singleRuntime.releasedCount(),1);assert.equal(singleRuntime.interpret(input,selection).availability,'released');
+ }
+});

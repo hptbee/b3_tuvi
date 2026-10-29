@@ -1,4 +1,5 @@
 # B3 Tử Vi — Independent Audit Comparison & Master Roadmap V4
+
 > **Imported evidence.** Owner-supplied comparison of the GPT-6 and Claude feature audits, imported unchanged on 2026-10-29 except that the link to the GPT-6 audit (not in this repository) was turned into plain text. Original file SHA-256 `1999c18ba68b6e54d329c1ca33ecc900d8e41f617f06026f5ba794a436d0416d`. It is a proposal, not an owner decision; the canonical plan derived from it is [MASTER_ROADMAP](../../planning/MASTER_ROADMAP.md).
 
 **Ngày tổng hợp:** 2026-10-29 (Asia/Ho_Chi_Minh)  

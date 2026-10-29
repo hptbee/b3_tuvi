@@ -35,7 +35,7 @@ Do not create a competing master plan or status file: update MASTER_ROADMAP and 
 | --- | --- |
 | [ARCHITECTURAL_OVERVIEW.md](architecture/ARCHITECTURAL_OVERVIEW.md) | Current system architecture (Tử Vi data flow) |
 | [CHART_DOMAIN_MODEL.md](architecture/CHART_DOMAIN_MODEL.md) | Normalized chart model |
-| [PUBLIC_API_CONTRACT_V1.md](engineering/PUBLIC_API_CONTRACT_V1.md) | Public API contract; see the active roadmap for current merged status. Calendar V4 is in §11; concurrent Claude API ownership leaves older status wording pending reconciliation. |
+| [PUBLIC_API_CONTRACT_V1.md](engineering/PUBLIC_API_CONTRACT_V1.md) | Public API contract; see [CURRENT_STATUS](planning/CURRENT_STATUS.md) for current merged status. Calendar V4 is in §11; concurrent Claude API ownership leaves older status wording pending reconciliation. |
 | [PUBLIC_API_SECURITY.md](engineering/PUBLIC_API_SECURITY.md) | Public projection and abuse controls |
 | [TEST_STRATEGY.md](engineering/quality/TEST_STRATEGY.md) | Unit-first test selection |
 | [CI_OPTIMIZATION.md](engineering/CI_OPTIMIZATION.md) | Path-based CI selection and draft behavior |
