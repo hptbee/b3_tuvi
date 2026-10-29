@@ -43,6 +43,8 @@ Bảng hoặc quan hệ có thể đối chiếu với quy ước đã ghi trong
 
 ## Source-comparative fixture
 
+- `luuHaProfile.test.mjs`: Lưu Hà birth-year-stem convention (OD-CALC-LH-01, issue #236). Both ten-stem tables are read from the frozen v3-luu-ha-source-authority contract (T1 Tân Biên p.16 §8.31 and the initial-commit legacy literal), and ten real inputs with independently derived stems and literal p.16 expectations from its fixtures.json are replayed through the public chart route. Covers the three changed and seven unchanged stems, stem-only lookup, invalid stems/tables, one placement, unchanged other stars and the exposed table id. Source-specific, not historical authentication or expert verification.
+
 - `nguyetDucSourceVerification.test.mjs`: annual Thiên Đức / Nguyệt Đức for all 12 lưu-niên branches against tables derived in the test from the page-verified 全書 transcription (Ming 南陽堂 print, 内閣文庫 子060-0001, 卷三 frame 79; `docs/knowledge/research/m4-annual-nguyet-duc-verification/VERIFICATION.json`), with the test's own branch list; Nguyệt Đức invalid inputs fail safely; the natal Nguyệt Đức (engine, start Tị, birth year) is a distinct identity from the annual one (start 子). Pins the VERIFIED_CORRECT classification against that witness; it is not a school decision.
 
 - `modernMajorMutagen.test.mjs`: 24 independently validated reachable charts/288 source-comparative periods/1,152 associations, all 40 pinned default table cells/15 canonical targets and 101 shared-palace periods; source stem/table expectations are independent, B3 identity/physical metadata are engineering observations. Missing/duplicate/conflicting selected-star cases are explicitly synthetic; no natal formula or expert verification.

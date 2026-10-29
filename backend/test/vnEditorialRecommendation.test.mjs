@@ -81,7 +81,7 @@ for (const key of REC.calculation.descriptiveSchoolKeys) {
     const variant = { ...DEFAULT_SCHOOL, [key]: `__variant_${key}` };
     assert.ok(sample.every((args, i) => chartOf(args, variant) === baseline[i]), `${key} is descriptive only`);
 }
-const wiredVariants = { vanTinhNham: 'dau', chuMenhBy: 'menhChi' };
+const wiredVariants = { vanTinhNham: 'dau', chuMenhBy: 'menhChi', luuHaTable: 'b3-legacy-initial' };
 for (const key of REC.calculation.wiredSchoolKeys) {
     const variant = { ...DEFAULT_SCHOOL, [key]: wiredVariants[key] };
     assert.ok(sample.some((args, i) => chartOf(args, variant) !== baseline[i]), `${key} is wired`);

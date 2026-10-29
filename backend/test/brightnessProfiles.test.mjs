@@ -374,7 +374,7 @@ test('default chart brightness path is untouched', () => {
     // V3 H-P0-3 permits exactly one provenance-comment correction. Keep a whole-file
     // pin AND reconstruct the original 0161af3 LF pin: no executable byte may change.
     const PINNED = {
-        'src/engine/tuviRules.mjs': 'd9f2fbcd3a3877eccfe10ce83485d9c50d1ab63b1bfdab93da4a6f6876c8b343',
+        'src/engine/tuviRules.mjs': '38b34638d584f491fe7fc5fb24f1e32d2d85eb8cee2c6d48db88ed4621a597ec',
         'src/data/starStatus.json': '2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f'
     };
     for (const [f, expected] of Object.entries(PINNED)) {
@@ -383,7 +383,21 @@ test('default chart brightness path is untouched', () => {
     }
     const oldComment = '// Vị trí 1 = Tí … 12 = Hợi. Bảng 14 chính tinh theo Tử Vi Đẩu Số Toàn Thư (tách Miếu và Vượng).';
     const correctedComment = '// Vị trí 1 = Tí … 12 = Hợi. 14 chính tinh khớp Tân Biên (T1 §3), không phải bảng Toàn Thư; 8 hàng phụ không có cùng nguồn. Xem docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.md; chưa xác thực nguồn hoặc duyệt dùng độ sáng để luận.';
-    const engineLf = readFileSync(path.join(backend, 'src/engine/tuviRules.mjs'), 'utf8').replace(/\r/g, '');
+    // OD-CALC-LH-01 (issue #236) changed only the Lưu Hà lookup and the stem guard. Reverting exactly those
+    // edits must give back the earlier whole-file pin, so no brightness byte changed with them.
+    const luuHaEdits = [
+        ['import { DEFAULT_SCHOOL, LUU_HA_TABLES, resolveSchool }', 'import { DEFAULT_SCHOOL, resolveSchool }'],
+        ["\n    // Stem-based placements (Lưu Hà among them) need a valid birth-year stem; never guess one.\n    if (!Number.isInteger(canYearIndex) || canYearIndex < 0 || canYearIndex > 9) throw new RangeError('calculateTuVi needs a birth-year stem index 0..9');", ''],
+        ['    // Lưu Hà: tra theo can năm sinh trong bảng của hồ sơ (mặc định Tân Biên §8.31, OD-CALC-LH-01).\n    addBad(LUU_HA_TABLES[school.luuHaTable][canYearIndex], "Lưu Hà");',
+            '    const lHMap = { 0: 10, 1: 11, 2: 8, 3: 9, 4: 6, 5: 7, 6: 4, 7: 5, 8: 12, 9: 3 };\n    addBad(lHMap[canYearIndex], "Lưu Hà");'],
+        ['schoolId: school.id,\n        // Calculation-convention identity: a chart states which Lưu Hà table placed the star.\n        luuHaTable: school.luuHaTable\n', 'schoolId: school.id\n']
+    ];
+    let engineLf = readFileSync(path.join(backend, 'src/engine/tuviRules.mjs'), 'utf8').replace(/\r/g, '');
+    for (const [current, previous] of luuHaEdits) {
+        assert.equal(engineLf.split(current).length - 1, 1, 'exactly one OD-CALC-LH-01 edit');
+        engineLf = engineLf.replace(current, () => previous);
+    }
+    assert.equal(createHash('sha256').update(engineLf).digest('hex'), 'd9f2fbcd3a3877eccfe10ce83485d9c50d1ab63b1bfdab93da4a6f6876c8b343', 'only the OD-CALC-LH-01 edits changed');
     assert.equal(engineLf.split(correctedComment).length - 1, 1, 'exactly the approved comment exists');
     assert.equal(createHash('sha256').update(engineLf.replace(correctedComment, oldComment)).digest('hex'),
         '99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1', 'all bytes outside the approved comment remain identical');

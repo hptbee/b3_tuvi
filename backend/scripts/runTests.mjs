@@ -39,6 +39,7 @@ export const unitTests = [
     'test/interpretationV3Contract.test.mjs',
     'test/interpretationV3PlacementAudit.test.mjs',
     'test/referenceChart001.test.mjs',
+    'test/luuHaProfile.test.mjs',
     'test/publicRateConfig.test.mjs',
     'test/runTestsPool.test.mjs',
     'test/publicAnalysis.test.mjs',

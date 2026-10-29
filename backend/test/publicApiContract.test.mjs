@@ -131,7 +131,7 @@ function assertChartShape(body, input, label) {
     assert.equal(BRANCHES[l.chiIndex - 1], l.chiName);
 
     const tv = body.tuviInfo;
-    for (const key of ['menh', 'than', 'cucInfo', 'boxes', 'nguHanhBanMenh', 'textAmDuong', 'thuanLy', 'cucKhacMenh', 'chuMenh', 'chuThan', 'anSaoMonth', 'isLeapMonth', 'schoolId']) {
+    for (const key of ['menh', 'than', 'cucInfo', 'boxes', 'nguHanhBanMenh', 'textAmDuong', 'thuanLy', 'cucKhacMenh', 'chuMenh', 'chuThan', 'anSaoMonth', 'isLeapMonth', 'schoolId', 'luuHaTable']) {
         assert(Object.hasOwn(tv, key), `${label}: tuviInfo.${key}`);
     }
     assert.equal(tv.schoolId, 'vn-tam-hop-default');

@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {readFileSync,mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
-import {loadWholeChartRuntime,buildWholeChartDossier,validateWholeChartDossier} from '../src/knowledge/semantics/interpretationV3/wholeChartDossier.js';
+import {loadWholeChartRuntime,buildWholeChartDossier,validateWholeChartDossier,P5_SYNTHESIS_PATH} from '../src/knowledge/semantics/interpretationV3/wholeChartDossier.js';
 import {loadP2ExecutionCorpus} from '../src/knowledge/semantics/interpretationV3/p2Corpus.js';
 import {castLocalChart,LOCAL_PROFILE} from '../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
 import {prepareV3Chart} from '../src/knowledge/semantics/interpretationV3/applicability.js';
@@ -99,9 +99,9 @@ test('source/condition/ruling/nested provenance, duplicated/missing citations, s
  let reads=0;const bad=new Proxy({}, {ownKeys(){reads++;throw Error();}});assert.equal(validateWholeChartDossier(bad,dossier,handle).valid,false);assert.equal(reads,0);
 });
 test('P5 full input/pointer pins are checked against actual files; frozen packets are never rewritten',()=>{
- const packet=read('docs/knowledge/research/v3-p5-ref001-whole-chart/chart-synthesis.json'),temp=mkdtempSync(join(tmpdir(),'p5-pins-'));
+ const packet=read(P5_SYNTHESIS_PATH),temp=mkdtempSync(join(tmpdir(),'p5-pins-'));
  try{
-  for(const p of ['docs/knowledge/research/v3-p5-ref001-whole-chart/chart-synthesis.json',...packet.inputs.map(p=>p.path)]){
+  for(const p of [P5_SYNTHESIS_PATH,...packet.inputs.map(p=>p.path)]){
    const target=join(temp,p);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,readFileSync(join(root,p)));
   }
   const source=join(temp,packet.sources[0].path);writeFileSync(source,'corrupted source');

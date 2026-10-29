@@ -52,8 +52,8 @@ export const VN_EDITORIAL_RECOMMENDATION = deepFreeze({
     calculation: {
         baselineSchoolId: 'vn-tam-hop-default',
         keepBaseline: true,
-        // Đo được: chỉ hai khóa hồ sơ này thực sự đổi lá số; các khóa còn lại mô tả quy tắc đã cài cứng trong engine.
-        wiredSchoolKeys: ['vanTinhNham', 'chuMenhBy'],
+        // Đo được: chỉ ba khóa hồ sơ này thực sự đổi lá số (luuHaTable từ OD-CALC-LH-01); các khóa còn lại mô tả quy tắc đã cài cứng trong engine.
+        wiredSchoolKeys: ['vanTinhNham', 'chuMenhBy', 'luuHaTable'],
         descriptiveSchoolKeys: ['chuThanNgo', 'ducBy', 'phaToaiBy', 'duongPhuBy', 'leapMonth', 'tyHour', 'thienThuongSwap']
     },
     tuHoa: { recommendedProfileId: 'P-VN-EDITORIAL', recommendedTable: VN_EDITORIAL_TU_HOA, profiles: TU_HOA_PROFILES,

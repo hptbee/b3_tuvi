@@ -28,15 +28,15 @@ Không được trộn hai cột “mặc định” và “dị bản” trong 
 | Thiên Thương / Thiên Sứ | Cố định Nô Bộc / Tật Ách | Đổi chỗ với Âm nam Dương nữ | Học viện lý số vs Kabala. |
 | Hỏa / Linh chiều đi | Theo âm dương nam nữ (`isThuan`) | Luôn đếm thuận | Hai nhánh `isDuong` trong code cũ giống nhau; chiều thực tế do `isThuan`. |
 | Khôi Việt can Canh | Sửu / Mùi (bảng JSON hiện tại) | Ngọ / Dần | Chưa sửa vì chưa đủ nguồn thống nhất. |
-| Lưu Hà can Đinh, Canh, Tân | Bảng `lHMap` hiện tại | Bảng Kabala khác vài can | P1. |
+| `luuHaTable` (Lưu Hà theo can năm sinh) | `t1-tan-bien-8-31`: Tân Biên p.16 §8.31 (Đinh Thìn, Canh Thân, Tân Mão) | `b3-legacy-initial`: bảng engine cũ (Đinh Thân, Canh Mão, Tân Thìn), không có nguồn, chỉ để tương thích | Quyết định [OD-CALC-LH-01](../planning/OD_CALC_LH_01_DECISION_RECORD.md) (issue #236). Id lạ bị từ chối, không trộn hai bảng. |
 
 **Khóa nào thật sự đổi lá số.**
-- `calculateTuVi` chỉ đọc hai khóa của `schoolProfile`: `chuMenhBy` và `vanTinhNham`.
+- `calculateTuVi` chỉ đọc ba khóa của `schoolProfile`: `chuMenhBy`, `vanTinhNham` và `luuHaTable`.
 - Các khóa còn lại của `DEFAULT_SCHOOL` chỉ **mô tả** quy tắc đã cài cứng trong engine: `chuThanNgo`, `ducBy`, `phaToaiBy`, `duongPhuBy`, `leapMonth`, `tyHour`, `thienThuongSwap`. Ví dụ: tháng nhuận nằm ở `tuviRules.mjs` (`resolveAnSaoMonth`), giờ Tý ở `hourBranch.js`. Truyền giá trị khác cho các khóa này **không** đổi lá số.
 - `backend/test/vnEditorialRecommendation.test.mjs` khóa chặt điều này.
 - Muốn biến một khóa thành tùy chọn thật thì cần một PR engine riêng.
 
-Với Khôi Việt can Canh và Lưu Hà, Tân Biên (T1 §8.10, §8.31) cũng khác engine.
+Với Khôi Việt can Canh, Tân Biên (T1 §8.10) cũng khác engine. Lưu Hà theo T1 §8.31 là mặc định từ OD-CALC-LH-01.
 - Khôi Việt can Canh: giá trị engine (Sửu/Mùi) trùng Toàn Thư (bản Thanh, cùng bản Minh do AI đọc). Tân Biên là ngoại lệ.
 - Chủ Mệnh: Toàn Thư tính theo cung Mệnh (`menhChi`), còn engine mặc định tính theo chi năm. Cả hai thuyết đều được ghi nhận.
 

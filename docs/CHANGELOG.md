@@ -12,6 +12,7 @@ Tất cả các thay đổi đáng chú ý của dự án **Tử Vi Việt Nam (
 
 ### Thay đổi (Changed)
 
+- Lưu Hà theo can năm sinh: mặc định là bảng Tân Biên §8.31 ([OD-CALC-LH-01](planning/OD_CALC_LH_01_DECISION_RECORD.md), issue #236). Lá số can Đinh, Canh, Tân đổi cung Lưu Hà; bảng cũ giữ làm `b3-legacy-initial` để tương thích. `tuviInfo.luuHaTable` ghi bảng đã dùng.
 - Reorganized human-readable docs into `planning/`, `architecture/`, `engineering/`, `tuvi/`, and `archive/`; runtime knowledge JSON and decision trees remain under `docs/knowledge/`.
 - Root README and numerology roadmap/status reconciled with main after PR #31 (chaptered report, 154 readings, five formula-only advanced indicators).
 - Model lá số chuẩn hóa và quan hệ cung (P1.1): `normalizedChart` trên API lập lá số, không đổi `tuviInfo`.
