@@ -1,0 +1,3123 @@
+{
+ "schema": "b3.v3-m3-wave1b-witness-verification/1",
+ "about": "Engine verification of the ENGINE_CAST witnesses of wave1b-units.json. Evidence for the research packet; not normative, not a release, not an independent golden (placements are production-engine output, F-01 open).",
+ "summary": {
+  "units": 49,
+  "witnesses": 217,
+  "witnessesByRole": {
+   "POSITIVE": 54,
+   "NEGATIVE": 102,
+   "UNRESOLVED": 37,
+   "EXCLUDED": 21,
+   "CONTESTED": 3
+  },
+  "failures": 0,
+  "unitsSha256": "de9bcae24acb89a861210503c4f7252b1d1d43f7678699975b41a6a87a646da6",
+  "evaluatedWith": "evaluateContextualEntry per tree + D-3 transformed-operand guard + contract §7.1 (incl. row 3) + anchor invariant + packet relations (LIVE_PEER) + every recorded alternative (§7.2)"
+ },
+ "rows": [
+  {
+   "unitId": "M3:menh:cu_mon:02a",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_scope_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:02b",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_scope_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:03",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-59"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-59"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:04",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:05",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:06",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:07a",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "EX-1"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "EX-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_dsp_11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:07b",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "EX-1"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "EX-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_dsp_11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:07c",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:08a",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_scope_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:08b",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_scope_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:08c",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:08d",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:09",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_dsp_58",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-58",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-58",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_dsp_11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:10",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:cu_mon:07a",
+      "M3:menh:cu_mon:07b"
+     ],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:cu_mon:07a",
+      "M3:menh:cu_mon:07b"
+     ],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:11",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "CONTESTED",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [
+      "menh:thien_co@J2:147"
+     ],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [
+      "menh:thien_co@J2:147"
+     ],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_ex_2",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:12",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_co@J2:149"
+     ],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:13",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_ex_2",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:14",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_dsp_58",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_dsp_11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:15",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_ex_2",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:16",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:17",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_ex_2",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:18",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "EX-1"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "EX-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_dsp_11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:19",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:20",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "DSP-64"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:21a",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:21b",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_decisive_b3_adj_v1_016",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [
+      "B3-ADJ-v1-016"
+     ],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [
+      "B3-ADJ-v1-016"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:21c",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:cu_mon:22",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:02",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:03",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-59"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-59"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:04a",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:04b",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_decisive_b3_adj_v1_016",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [
+      "B3-ADJ-v1-016"
+     ],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [
+      "B3-ADJ-v1-016"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:04c",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:05a",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_scope_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:05b",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:06",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "DSP-59",
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "DSP-59",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "positive_decisive_b3_adj_v1_016",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "B3-ADJ-v1-016",
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "B3-ADJ-v1-016",
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_dsp_64",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:07",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_dsp_59",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:08",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_decisive_m3w1b_row_seat",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [
+      "M3W1B-ROW-SEAT"
+     ],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [
+      "M3W1B-ROW-SEAT"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:09",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "DSP-59",
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "DSP-59",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "positive_decisive_b3_adj_v1_016",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "B3-ADJ-v1-016",
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "B3-ADJ-v1-016",
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded_decisive_dsp_64",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "DSP-64",
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "DSP-64",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_dsp_11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:10",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "DSP-59",
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "DSP-59",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_dsp_58",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded_decisive_dsp_64",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "DSP-59",
+      "DSP-64",
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "DSP-59",
+      "DSP-64",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_dsp_11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:11",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "positive_decisive_b3_adj_v1_016",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "B3-ADJ-v1-016",
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "B3-ADJ-v1-016",
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded_decisive_dsp_59",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "DSP-59",
+      "DSP-64",
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "DSP-59",
+      "DSP-64",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:12",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_branch",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "DSP-59",
+      "DSP-64",
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "DSP-59",
+      "DSP-64",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "positive_decisive_b3_adj_v1_016",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "B3-ADJ-v1-016",
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "B3-ADJ-v1-016",
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_decisive_dsp_11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:13",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "EX-1"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "EX-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:14",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "EX-1",
+      "SCOPE-1"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "EX-1",
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:15a",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_decisive_b3_adj_v1_016",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [
+      "B3-ADJ-v1-016"
+     ],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [
+      "B3-ADJ-v1-016"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:15b",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:16",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "DSP-59",
+      "EX-1"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "DSP-59",
+      "EX-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded_decisive_dsp_64",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "DSP-59",
+      "DSP-64",
+      "EX-1"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "DSP-59",
+      "DSP-64",
+      "EX-1"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_tuong:17",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-64"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_operand",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "positive_decisive_dsp_59",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-59"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-59"
+     ],
+     "livePeers": [],
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  }
+ ]
+}

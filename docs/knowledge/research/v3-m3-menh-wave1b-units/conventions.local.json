@@ -1,0 +1,20 @@
+{
+  "schema": "b3.v3-m3-wave1b-conventions/1",
+  "about": "Packet-local convention registry (authored, Claude; AI domain research, not an owner decision). Same fields as ../v3-domain-rulings-p1/conventions.json and ../v3-p2-ref001-star-specs/p2-conventions.json. build-units.mjs refuses an id found in none of the three registries. Codex must load this file next to the P1 and P2 registries before encoding these units (ENGINEERING_HANDOFF.md).",
+  "conventions": [
+    {
+      "id": "M3W1B-ROW-SEAT",
+      "origin": "PROJECT_CONVENTION",
+      "title": "A seatless stem verdict inside a Mệnh branch-table row is read on that row's seat",
+      "chosen": "J2:315 卯酉宮陷地，乙辛生人吉。甲庚生人主困。: the second sentence names no seat; it is read on the row's seat (Mão/Dậu). Each J2 Mệnh table line is one seat block; where a line covers two seat blocks it names each seat (J2:168 巳宮旺財官格。亥宮陷逢殺孤寡貧窮。).",
+      "alternatives": [
+        { "id": "UNATTACHED", "rewrite": "NEUTRALIZE", "semantics": "The sentence is not bound to the row's seat: the branch leaf is dropped and the stem verdict holds for Thiên Tướng in Mệnh at any seat.", "recordedIn": "units.src.mjs (thien_tuong:08)" }
+      ],
+      "evidence": { "disputes": [], "docs": ["docs/knowledge/research/v3-m3-menh-batch-1/menh-batch.authored.json (M3B1-thien_tuong-08: ATTACHMENT_UNSTATED)"] },
+      "decisiveness": "Not decisive on a Mão/Dậu chart (both readings MATCH). Decisive on a Giáp/Canh chart with Thiên Tướng in Mệnh at another seat (DOES_NOT_APPLY vs APPLIES).",
+      "verdict": "PROJECT_CONVENTION; the row reading follows the table's layout, the unattached reading is not ruled out.",
+      "limitations": "One witness family; no punctuation in the source decides the attachment.",
+      "codex": "Branch leaf tagged M3W1B-ROW-SEAT; alternative removes it."
+    }
+  ]
+}
