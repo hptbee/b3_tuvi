@@ -15,6 +15,7 @@ export const unitTests = [
     'test/interpretationV3NatalDossier.test.mjs',
     'test/interpretationV3NatalRelations.test.mjs',
     'test/v3Publication.test.mjs',
+    'test/m2VuKhucFixtures.test.mjs',
     'test/v3RuntimeSelection.test.mjs',
     'test/interpretationV3WholeChart.test.mjs',
     'test/interpretationV3P3Runtime.test.mjs',
@@ -205,6 +206,7 @@ export const serialTests = [
 export const integrationTests = [
     'test/temporalPreview.integration.test.mjs',
     'test/v3PublicGateway.test.mjs',
+    'test/m2VuKhucPrerequisites.integration.test.mjs',
     'test/interpretationV3LocalPreview.test.mjs',
     'test/interpretationV3PalacePreview.test.mjs',
     'test/interpretationV3ChartPreview.test.mjs',
