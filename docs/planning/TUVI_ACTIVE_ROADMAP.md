@@ -1,5 +1,7 @@
 # Tử Vi active roadmap
 
+> **Superseded as status owner on 2026-10-29.** Current Tử Vi status is in [CURRENT_STATUS.md](CURRENT_STATUS.md). Execution order is in [MASTER_ROADMAP.md](MASTER_ROADMAP.md). The text below is a dated snapshot, last substantively updated on 2026-10-26 (`f6303b6f`). It is kept unchanged as history, so its own claims to be "the single current source of truth" no longer apply. Known stale points are listed in [CURRENT_STATUS §3](CURRENT_STATUS.md#3-known-stale-documents).
+
 **Status:** active. This is the single current source of truth for **Tử Vi status, open work, dependencies and release gates**. Numerology is tracked in [ROADMAP_NUMEROLOGY_A_TO_Z.md](ROADMAP_NUMEROLOGY_A_TO_Z.md) and is **excluded** from every Tử Vi figure here.
 
 **Rules for every status in this file.**

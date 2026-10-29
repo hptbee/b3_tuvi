@@ -1,5 +1,7 @@
 # Tử Vi Đẩu Số — Knowledge-First Research Strategy
 
+> **2026-10-29:** current Tử Vi status moved to [CURRENT_STATUS.md](CURRENT_STATUS.md), and the execution order is in [MASTER_ROADMAP.md](MASTER_ROADMAP.md). The 2026-10-20 note below is kept as history.
+>
 > **Active roadmap — 2026-10-20:** current Tử Vi **status**, capability matrix and release gates are in [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md). This document stays authoritative for the research-first **priority**, research method and the detailed research backlog (KR-01..08).
 >
 > **Priority update — 2026-10-25 (OD-IR-01):** the owner re-prioritised Tử Vi work around source-grounded **interpretation quality** ([TUVI_INTERPRETATION_ROADMAP_V3.md](TUVI_INTERPRETATION_ROADMAP_V3.md)). That roadmap now owns interpretation sequencing and phase acceptance. This document stays authoritative for **research method**, statuses and the KR backlog; research now serves the V3 phases. The text below is kept as adopted on 2026-10-17.

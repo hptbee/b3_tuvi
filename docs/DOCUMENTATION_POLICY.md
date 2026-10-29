@@ -22,7 +22,7 @@ Do **not** create duplicate master plans, roadmaps, or “final final” reports
 
 ## When to update
 
-- **Current Tử Vi status:** update `planning/TUVI_ACTIVE_ROADMAP.md` with merged-code/test evidence. The research roadmap owns research strategy; `AUTODEV_MASTER_PLAN_V2.md` owns task contracts/history. Indexes link to these owners instead of appending duplicate status or research checkpoint summaries.
+- **Current Tử Vi status:** update `planning/CURRENT_STATUS.md` with merged-code/test evidence; update `planning/MASTER_ROADMAP.md` only when milestones, dependencies or priorities change. `planning/TUVI_ACTIVE_ROADMAP.md` is a dated snapshot (2026-10-26) kept for history. The research roadmap owns research strategy; `AUTODEV_MASTER_PLAN_V2.md` owns task contracts/history. Indexes link to these owners instead of appending duplicate status or research checkpoint summaries.
 - **Architecture / AI context:** update when public API boundaries or primary modules change.
 - **Numerology IMPLEMENTATION_STATUS / API_CONTRACT:** update when shipped behavior changes.
 

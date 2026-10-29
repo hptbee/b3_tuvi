@@ -2,7 +2,7 @@
 
 Tài liệu này được thiết kế để cung cấp cho mô hình AI (như Claude, GPT, Gemini) các hướng dẫn kỹ thuật cụ thể để làm việc với codebase này hiệu quả nhất.
 
-For current implementation and release availability, use the [active roadmap](../planning/TUVI_ACTIVE_ROADMAP.md); this handbook owns the module map, not another status tracker. [Canonical ownership](meta/CANONICAL_SOURCES.md) and [protected paths](meta/PATH_SENSITIVE_FILES.md) govern edits.
+For current implementation and release availability, use [CURRENT_STATUS](../planning/CURRENT_STATUS.md) (plans: [MASTER_ROADMAP](../planning/MASTER_ROADMAP.md)); this handbook owns the module map, not another status tracker. [Canonical ownership](meta/CANONICAL_SOURCES.md) and [protected paths](meta/PATH_SENSITIVE_FILES.md) govern edits.
 
 ## Nguyên tắc chung (AI Guidelines)
 

@@ -43,7 +43,7 @@ for (const line of texts.get(canonicalMapPath).split('\n')) {
   }
 }
 const architecture = 'docs/architecture/ARCHITECTURAL_OVERVIEW.md';
-const current = 'docs/planning/TUVI_ACTIVE_ROADMAP.md';
+const current = 'docs/planning/CURRENT_STATUS.md';
 const research = 'docs/planning/ROADMAP_KNOWLEDGE_RESEARCH.md';
 const policy = 'docs/DOCUMENTATION_POLICY.md';
 const pathLocks = new Set(['docs/planning/AUTODEV_MASTER_PLAN_V2.md', 'docs/archive/planning/AUTODEV_MASTER_PLAN.md', 'docs/engineering/TEST_FIXTURES.md']);
