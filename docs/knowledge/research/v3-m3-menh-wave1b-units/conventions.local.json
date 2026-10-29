@@ -1,0 +1,51 @@
+{
+  "schema": "b3.v3-m3-wave1b-conventions/1",
+  "about": "Packet-local convention registry (authored, Claude; AI domain research, not an owner decision). Same fields as ../v3-domain-rulings-p1/conventions.json and ../v3-p2-ref001-star-specs/p2-conventions.json. build-units.mjs refuses an id found in none of the three registries. Codex must load this file next to the P1 and P2 registries before encoding these units (ENGINEERING_HANDOFF.md).",
+  "conventions": [
+    {
+      "id": "M3W1B-ROW-SEAT",
+      "origin": "PROJECT_CONVENTION",
+      "title": "A seatless stem verdict inside a Mệnh branch-table row is read on that row's seat",
+      "chosen": "J2:315 卯酉宮陷地，乙辛生人吉。甲庚生人主困。: the second sentence names no seat; it is read on the row's seat (Mão/Dậu). Each J2 Mệnh table line is one seat block; where a line covers two seat blocks it names each seat (J2:168 巳宮旺財官格。亥宮陷逢殺孤寡貧窮。).",
+      "alternatives": [
+        { "id": "UNATTACHED", "rewrite": "NEUTRALIZE", "semantics": "The sentence is not bound to the row's seat: the branch leaf is dropped and the stem verdict holds for Thiên Tướng in Mệnh at any seat.", "recordedIn": "units.src.mjs (thien_tuong:08)" }
+      ],
+      "evidence": { "disputes": [], "docs": ["docs/knowledge/research/v3-m3-menh-batch-1/menh-batch.authored.json (M3B1-thien_tuong-08: ATTACHMENT_UNSTATED)"] },
+      "decisiveness": "Not decisive on a Mão/Dậu chart (both readings MATCH). Decisive on a Giáp/Canh chart with Thiên Tướng in Mệnh at another seat (DOES_NOT_APPLY vs APPLIES).",
+      "verdict": "PROJECT_CONVENTION; the row reading follows the table's layout, the unattached reading is not ruled out.",
+      "limitations": "One witness family; no punctuation in the source decides the attachment.",
+      "codex": "Branch leaf tagged M3W1B-ROW-SEAT; alternative removes it.",
+      "ownerDecision": "D-8"
+    },
+    {
+      "id": "M3W1B-EX-DOMAIN",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Which own-entry adverse clauses become EX-4 / EX-1 exclusion arms (AI ruling, D-8)",
+      "chosen": "An own-entry adverse clause is an EX-4 arm of a favourable Mệnh table row, or an EX-1 arm of a favourable clause in the same verse block or sentence, only when (a) its verdict domains overlap the clause's domains and (b) its conditions can hold on the same chart (seat, stem, sex). Every other adverse clause is listed in the unit's exclusionRule.notIncluded with the reason, and is shown together (Rule E) instead.",
+      "alternatives": [
+        { "id": "LITERAL_EX4", "rewrite": "NOT_COMPUTABLE_YET", "semantics": "Every adverse own-entry counter-verse and tail is an arm, whatever its domain (the literal EX-4 reading, as in wave 1a). Several such clauses have undefined operands (J2:302 殺星, J2:293 遇), so the rewritten exclusion is not generated.", "recordedIn": "units.src.mjs CATALOG; each unit's exclusionRule.notIncluded" }
+      ],
+      "evidence": { "disputes": ["DSP-58", "DSP-43"], "docs": ["docs/knowledge/research/v3-domain-rulings-p1/conventions.json (EX-4, EX-1)"] },
+      "decisiveness": "Not computable: under LITERAL_EX4 most favourable rows would gain an UNRESOLVED arm and become UNRESOLVED.",
+      "verdict": "PROJECT_CONVENTION, AI ruling (Claude), not an owner decision; escalated under D-8.",
+      "limitations": "Domain tags are B3 classifications of the source verdicts (contract §14), themselves editorial.",
+      "codex": "Use the exclusion trees as given; read exclusionRule for the arm selection.",
+      "ownerDecision": "D-8"
+    },
+    {
+      "id": "M3W1B-ATT-SCOPE",
+      "origin": "PROJECT_CONVENTION",
+      "title": "A list after a grade-keyed clause inherits the grade condition",
+      "chosen": "J2:292 不入廟五短瘦小，作事進退…奔波勞碌: the list after 五短瘦小 is read under 不入廟 (the narrower condition, PVE).",
+      "alternatives": [
+        { "id": "GENERAL", "rewrite": "NEUTRALIZE", "semantics": "The list is said of every Cự Môn Mệnh: the grade leaf is dropped.", "recordedIn": "units.src.mjs (cu_mon:02c)" }
+      ],
+      "evidence": { "disputes": [], "docs": [] },
+      "decisiveness": "Decisive on a solo Cự Môn chart (UNRESOLVED on brightness vs APPLIES).",
+      "verdict": "PROJECT_CONVENTION; escalated under D-8.",
+      "limitations": "No punctuation in the source decides the attachment.",
+      "codex": "Brightness leaf tagged SCH.BRIGHTNESS and M3W1B-ATT-SCOPE; the alternative removes it.",
+      "ownerDecision": "D-8"
+    }
+  ]
+}
