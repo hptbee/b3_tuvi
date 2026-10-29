@@ -41,6 +41,8 @@ Bảng hoặc quan hệ có thể đối chiếu với quy ước đã ghi trong
 
 ## Source-comparative fixture
 
+- `nguyetDucSourceVerification.test.mjs`: annual Thiên Đức / Nguyệt Đức for all 12 lưu-niên branches against tables derived in the test from the page-verified 全書 transcription (Ming 南陽堂 print, 内閣文庫 子060-0001, 卷三 frame 79; `docs/knowledge/research/m4-annual-nguyet-duc-verification/VERIFICATION.json`), with the test's own branch list; Nguyệt Đức invalid inputs fail safely; the natal Nguyệt Đức (engine, start Tị, birth year) is a distinct identity from the annual one (start 子). Pins the VERIFIED_CORRECT classification against that witness; it is not a school decision.
+
 - `modernMajorMutagen.test.mjs`: 24 independently validated reachable charts/288 source-comparative periods/1,152 associations, all 40 pinned default table cells/15 canonical targets and 101 shared-palace periods; source stem/table expectations are independent, B3 identity/physical metadata are engineering observations. Missing/duplicate/conflicting selected-star cases are explicitly synthetic; no natal formula or expert verification.
 
 - `modernMajorStem.test.mjs`: independent pinned-source arithmetic for 24 valid natal charts, 288 periods, 654 age queries and 120 finite stem/branch mappings. Missing/conflicting metadata mutations are synthetic structural cases; pre-change response snapshots are engineering regressions. None is an expert-verified chart or a real-world prediction.
