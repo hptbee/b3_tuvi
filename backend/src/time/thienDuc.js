@@ -44,6 +44,13 @@ export function thienDucBranch(yearBranch) {
     return placeFrom('Dậu', yearBranch);
 }
 
+/**
+ * Annual (lưu-niên) Nguyệt Đức: 月德星從子上起子，順數至流年太歲, so it always falls on the year branch itself.
+ * Page-verified on the Ming 南陽堂 print (内閣文庫 子060-0001, 卷三, frame 79): the print reads 子, not 巳
+ * (docs/knowledge/research/m4-annual-nguyet-duc-verification/VERIFICATION.json): VERIFIED_CORRECT. The natal Nguyệt Đức
+ * of tuviRules.mjs (start Tị, birth-year branch) is a different star layer. One modern web text with an ambiguous year
+ * operand starts an annual star from 巳; serving any other school is an owner decision, never a silent change here.
+ */
 export function nguyetDucBranch(yearBranch) {
     return placeFrom('Tí', yearBranch);
 }
