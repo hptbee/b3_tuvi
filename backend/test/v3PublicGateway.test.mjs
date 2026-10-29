@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {createApp} from '../src/app.js';
 import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
-import {createV3ReleaseRuntime,defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
+import {createV3ReleaseRuntime,createV3Interpreter,defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
 import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
@@ -117,10 +117,24 @@ test('each cohort approval is isolated and exact positive/negative inputs use HT
  const d=await (await h.post({input:{day:25,month:3,year:1960,hour:8,gender:1},selection:cases[0][2]})).json();assert.equal(d.availability,'released');
 });
 
+// Contract /1 has one item per selection; duplicate authorized matches must fail closed over HTTP.
+test('two synthetic authorized records for one selection fail closed as not_evaluable over HTTP; one still releases',async t=>{
+ const pilot=deriveV3Release(approved(),{now:NOW}).artifact.candidates.find(c=>c.publication==='released'&&c.publicContent.starId==='tham_lang');assert.ok(pilot);
+ const dup={...structuredClone(pilot),candidateId:pilot.candidateId+'-dup'};dup.publicContent.paragraphs=['SYNTHETIC DUPLICATE'];
+ const single=await host(t,createV3Interpreter([pilot],{root}));
+ const one=await single.post();assert.equal(one.status,200);assert.equal((await one.json()).availability,'released');
+ const h=await host(t,createV3Interpreter([pilot,dup],{root}));
+ const res=await h.post();assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');
+ const text=await res.text(),body=JSON.parse(text);
+ assert.deepEqual(body,{schema:'b3.v3-public-interpretations/1',availability:'not_evaluable',selection,interpretations:[]});
+ assert.doesNotMatch(text,privatePattern);for(const leak of ['SYNTHETIC DUPLICATE',pilot.candidateId,pilot.publicContent.paragraphs[0]])assert.ok(!text.includes(leak));
+ const other=await (await h.post({input,selection:{starId:'vu_khuc',palaceId:'thien_di'}})).json();assert.equal(other.availability,'no_applicable');
+});
+
 // Synthetic engineering regression: the current registry has unique selections. Project
 // separately approved identities onto one selection after canonical derivation, in an
 // isolated module, to exercise a future ambiguous state without granting permission.
-test('multiple authorized matches fail closed before chart evaluation or execution over HTTP',async t=>{
+test('multiple authorized matches fail closed without execution over HTTP (checked after chart and occupancy)',async t=>{
  const runtimeUrl=new URL('../src/knowledge/v3Release/v3Runtime.js',import.meta.url);
  const builderUrl=new URL('../scripts/buildV3Release.mjs',import.meta.url).href;
  const contentUrl=new URL('../src/knowledge/v3Release/v3Content.js',import.meta.url).href;

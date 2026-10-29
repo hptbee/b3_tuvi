@@ -45,6 +45,10 @@ CONTESTED and convention-dependent results remain unavailable until an explicit
 source-faithful, independently approved typed disclosure is implemented. They are
 never promoted to APPLIES or filled with peer text. DOES_NOT_APPLY/EXCLUDED yield
 no applicable content; missing/unknown execution yields not_evaluable.
+Version 1 carries at most one item per selection: if more than one released
+record matches the selected star and function palace, the gateway fails closed
+with the ordinary empty not_evaluable response (no item, count or identity is
+disclosed). Serving several items requires a new, explicitly versioned contract.
 
 The canonical candidate remains WITHHELD / AI_NO_DECISION. The real default
 endpoint returns none_released. Positive HTTP cases use synthetic isolated
