@@ -283,6 +283,8 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 
 ## V3 intrinsic applicability
 
+- `interpretationV3M3Predicates.test.mjs`: actual engine-cast main-star solo/paired and empty/nonempty palace controls; complete-inventory guards against synthetic main-star deletions, three-valued brightness/logic checks, source/section blockers and unknown required inputs. Named unadopted operators stay refused. ENGINE_CAST is not independent placement verification; no source convention, profile, borrowing or release is approved.
+
 - `interpretationV3Applicability.test.mjs`: literal contract7.1 ordering, Kleene masking, V3 tree/resource bounds, exact P1 decisive nodes, unknown operands, pinned-blocker and profile/hostile-input attacks; engine-derived charts, no expert/source authenticity claim.
 - `interpretationV3Alternatives.test.mjs`: independent literal side/list conditions and reviewed AST tuples, quorum guard retention and direct host/opposite semantics; synthetic star moves are predicate witnesses, never engine-reachable chart claims.
 - `interpretationV3ApplicabilityParity.test.mjs`: P1/P2 accounting, frozen verification/specs hash binding, all158evaluable units on1152fixedcivilinputs (182016decisions); legacy behavior comparison with explicitly justified7.1/anchor differences, not independent domain truth.
