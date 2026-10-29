@@ -470,3 +470,17 @@ test('V3 family is covered by the same base-anchored ledger and current-content 
     assert.deepEqual(headFileProblems({v3Packet:inputs.packet,v3AiLedger:inputs.aiLedger,aiReviewers:inputs.aiReviewers,reviewers:inputs.reviewers}),[]);
     assert.match(headFileProblems({v3Packet:inputs.packet,v3AiLedger:'{}',aiReviewers:inputs.aiReviewers,reviewers:inputs.reviewers}).join('\n'),/AI_LEDGER_MALFORMED/);
 });
+
+test('V3 inputs: a CRLF checkout of the committed LF bytes passes; a genuinely altered byte still fails', () => {
+    // A Windows checkout (core.autocrlf) holds CRLF working files while the committed (and pinned) bytes are LF.
+    // The check reads V3 inputs exactly as the builder does (LF-normalized); normalization never hides a real edit.
+    const POLICY = 'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md';
+    const crlf = (t) => t.replace(/\r\n/g, '\n').replace(/\n/g, '\r\n');
+    const disk = (p) => (fs.existsSync(p) && !fs.lstatSync(p).isSymbolicLink() ? fs.readFileSync(p, 'utf8') : null);
+    const run = (edit = (p, t) => t) => checkStarLedger({ env: { ...process.env, STAR_LEDGER_LOCAL_UNTRUSTED: '1' }, read: (p) => { const t = disk(p); return t === null ? null : edit(p, crlf(t)); } }).problems;
+    assert.ok(crlf(disk(POLICY)).includes('\r\n'), 'the injected reader really serves CRLF text');
+    assert.deepEqual(run(), [], 'CRLF text that is LF-equivalent to the committed bytes is accepted');
+    const altered = run((p, t) => (p === POLICY ? t.replace('Tử Vi', 'Tử  Vi') : t)).join('\n');
+    assert.match(altered, /V3 effective packet: V3_SOURCE_OR_DEFINITION_INVALID/, 'an altered byte in a FULL_FILE_BYTES source fails');
+    assert.match(run((p, t) => (p === POLICY ? t.replace('\r\n', '\r\r\n') : t)).join('\n'), /V3_SOURCE_OR_DEFINITION_INVALID/, 'a stray CR is a real byte change, not a line ending');
+});
