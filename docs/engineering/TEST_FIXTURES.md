@@ -51,6 +51,8 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 
 ## Regression fixture
 
+- `calendarSafety.test.mjs`: actual engine-cast uncertain natal dates and certain near-Tết controls test T01 operand withholding, unchanged viewing-year capability, all modern major/minor profile closures and preserved certain placements. Existing B3 table is the engineering expectation; no new astronomical/source verification or expert golden.
+- `calendarSafety.integration.test.mjs`: real HTTP overlay /2 and V3 uncertainty closure with in-memory synthetic authorization; private evidence stays absent and canonical V3 publication stays withheld. No recorded review or release decision.
 - `interpretationV3P2Cells.test.mjs`: source-pinned cell identity, blocked/unknown behavior and peer-batch parity across existing natal contexts and three packet engine-cast witnesses. These casts are not independently verified chart goldens or source approvals.
 
 - `referenceChart001.integration.test.mjs`: actual mounted HTTP replay of Reference Chart 001's explicitly engine-derived BASELINE; current publication is observed without permanently pinning withheld counts, private prose remains excluded, and display state does not affect generation. No source-verified natal golden or release grant; [reproduction and audit](quality/REFERENCE_CHART_001_BASELINE.md).

@@ -37,11 +37,12 @@ function closed(extra) {
             leapMonthFortune: 'not_evaluated', genderConvention: 'male_forward_female_reverse' }, ...extra };
 }
 
-export function modernMinorCapability(chart, options = {}) {
+export function modernMinorCapability(chart, options = {}, natalCalendar = null) {
     if (!Object.hasOwn(options, 'minorPeriod')) return closed({ status: 'not_applied', reason: 'missing_explicit_profile_and_nominal_age' });
     if (!validateMinorPeriod(options.minorPeriod)) return closed({ status: 'not_applied', reason: 'invalid_minor_period' });
     const { profile, nominalAge } = options.minorPeriod;
     const requested = { profile, nominalAge };
+    if (natalCalendar?.certainty === 'BOUNDARY_UNCERTAIN') return closed({ ...requested, status: 'blocked', reason: 'natal_calendar_uncertain' });
     if (!verifyModernMinorBinding().ok) return closed({ ...requested, status: 'blocked', reason: 'modern_profile_not_approved' });
     const lunar = chart?.lunar;
     if (!chart?.ok || ![1, -1].includes(options.gender) || !Number.isInteger(lunar?.chiIndex)

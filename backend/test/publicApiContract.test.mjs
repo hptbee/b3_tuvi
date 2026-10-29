@@ -350,7 +350,10 @@ function assertAnalysisShape(body, label) {
     assert.equal(new Set(body.statements.map((s) => s.statementId)).size, 13);
 
     const time = body.time;
-    sameKeys(time, ['ok', 'usage', 'natalDecadeLabels', 'capabilities', 'interpretation', 'research', 'boundaries'], `${label}: time`);
+    sameKeys(time, ['ok', 'schemaVersion', 'natalCalendar', 'usage', 'natalDecadeLabels', 'capabilities', 'interpretation', 'research', 'boundaries'], `${label}: time`);
+    assert.equal(time.schemaVersion, 'b3.time-overlay/2');
+    assertCalendarBlock(time.natalCalendar, `${label}: time.natalCalendar`);
+    assert.deepEqual(time.natalCalendar, body.calendar, `${label}: calendar blocks agree`);
     assert.equal(time.ok, true);
     assert.equal(time.usage, 'natal_annotation_only');
     assert.equal(time.interpretation, null);

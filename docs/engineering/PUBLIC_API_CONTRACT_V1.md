@@ -286,7 +286,7 @@ On each of these dates the lunar day shifts by one, and the month (and on 1965-0
 | --- | --- |
 | Dates 1200-01-31..1959-12-31 are now refused with 400 `DATE_OUT_OF_SUPPORTED_RANGE` (previously 200) | Any client that sent pre-1960 dates. The frontend birth form still accepts 1200..2199 (gap G12) and must align (frontend handoff §7). |
 | 120 dates (section 11.4) return different lunar dates and charts | Stored or cached charts for those dates. The API stores nothing. |
-| 1,139 dates carry `certainty: "BOUNDARY_UNCERTAIN"` | Display only. Values equal the previous converter's except 2054-05-07..06-05 (best estimate). **The public `time` overlay (modern Đại hạn/Tiểu hạn placements in `/analyze`) is not gated by this flag:** on a flagged birth date the overlay still places periods from the convention's value, and the `calendar` block is the signal. Gating the overlay would be a separate, versioned contract change. |
+| 1,139 dates carry `certainty: "BOUNDARY_UNCERTAIN"` | Values equal the previous converter's except 2054-05-07..06-05 (best estimate). The original unversioned overlay placed periods on flagged birth dates. **Superseded by `b3.time-overlay/2` below:** requested modern Đại/Tiểu hạn placements now close on these dates; the natal chart remains the convention's best estimate. |
 | Root key `calendar` on `/charts/generate` and `/analyze` | Consumers that assert exact root keys. The current frontend validators ignore unknown root keys (`validAnalysisBody` reads `statements` and `time.capabilities` only; the chart page reads `lunarInfo`/`tuviInfo`). |
 | Numerology (`/api/numerology/*`) | Not affected. It keeps its own range. |
 
@@ -366,3 +366,23 @@ API rate limits, no-store, safe logging and error handling apply. Request/respon
 caps are 8/64 KiB. Full shapes, permitted statuses, disclosure limitations and
 release/deployment behavior: [V3 public gateway](INTERPRETATION_F_PUBLIC_GATEWAY.md).
 The authenticated local research preview remains separate and unavailable here.
+
+## M4 — Natal calendar safety and time overlay /2
+
+`POST /api/interpretations/analyze` now returns `time.schemaVersion: "b3.time-overlay/2"` and `time.natalCalendar`, a copy of the existing server-derived three-field `calendar` block. This versions the behavioral change described in §11.5; the request format and calendar convention/formulas do not change.
+
+For a `BOUNDARY_UNCERTAIN` birth date, a valid explicit `majorPeriod` or `minorPeriod` request returns its existing profile-shaped closed capability with:
+
+- `status: "blocked"`, `reason: "natal_calendar_uncertain"`;
+- `branch`, `palaceId`, `functionId`, `functionLabel` set to `null`;
+- `branchPlacement` and `palaceMapping` set to `"not_applied"`;
+- for Đại hạn, null decade indexes/ages; for stem profiles, null stem and no stem placement; for mutagen profiles, an empty mutagen array and no mutagen placement;
+- `publicFortune: false`, `interpretation: null`, `interpretationStatus: "blocked"`.
+
+No profile or age is inferred. Omitted requests retain `not_applied`; certain dates retain their existing capability results. Raw natal decade labels remain annotations on the nominal chart, not evaluated periods. The UI shows an uncertainty notice and offers no period-focus action for blocked placements. Clients must validate both calendar blocks and the version before accepting the new closed reason; a placed modern period on an uncertain natal date is invalid.
+
+`POST /api/released-interpretations/v3` keeps schema `/1`. With no released records it remains `none_released`. A selection without any authorized record remains `no_applicable`. For an authorized matching selection, an uncertain natal conversion returns `not_evaluable` with an empty interpretation array before casting/evaluating its publication predicates. No source, candidate identity, AST, reviewer evidence or uncertain prose is returned. Multiple matching records still fail closed under the existing contract.
+
+Private T01 readiness and canonical binding also require a certain natal calendar before exposing evaluable natal operands. An uncertain natal date gives blocked readiness, `NOT_EVALUABLE` binding, no operands, and reason `NATAL_CALENDAR_BOUNDARY_UNCERTAIN`. The independent viewing-year pointer capability is unchanged. T01 remains an unadopted proposal with execution denied and publication withheld; this safety check grants no domain, contract or release authorization.
+
+Engineering regression fixtures: [calendarSafetyFixtures.mjs](../../backend/test/fixtures/calendarSafetyFixtures.mjs), [unit tests](../../backend/test/calendarSafety.test.mjs), [HTTP tests](../../backend/test/calendarSafety.integration.test.mjs). They recast actual engine inputs for 1967-07-20, 2031-05-01, 2054-05-20, and the certain 2024-02-09/10 Tết transition. These are engineering regressions against existing calendar evidence, not new astronomical or expert verification.

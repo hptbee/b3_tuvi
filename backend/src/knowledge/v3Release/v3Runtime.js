@@ -6,6 +6,7 @@ import {canonicalJson} from '../stars/starContent.js';
 import {V3_RECORD_IDS,unitIdOf,equal} from './v3Content.js';
 import {createPublishedP2Executor} from './v3Execution.js';
 import {normalizedChartOf} from '../../routes/contextualRoutes.js';
+import {convertB3} from '../../calendar/b3Calendar.js';
 export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/1';
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 const response=(availability,selection,interpretations=[])=>freeze({schema:PUBLIC_V3_SCHEMA,availability,selection:{starId:selection.starId,palaceId:selection.palaceId},interpretations});
@@ -38,6 +39,8 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
    const matches=authorized.filter(r=>r.publicContent.starId===selection.starId&&r.publicContent.palace===selection.palaceId);
    if(!matches.length)return response('no_applicable',selection);
    try{
+    const conversion=convertB3(input);
+    if(!conversion.ok||conversion.calendar.certainty!=='COMPUTED')return response('not_evaluable',selection);
     const chart=normalizedChartOf({...input,name:''});if(!chart?.ok)return response('not_evaluable',selection);
     const released=matches[0],c=released.publicContent;
     const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
