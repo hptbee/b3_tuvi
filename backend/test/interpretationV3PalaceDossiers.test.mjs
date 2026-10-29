@@ -14,6 +14,16 @@ const chart=castLocalChart({day:10,month:3,year:1993,hour:12,gender:1}).normaliz
 const prepare=chart=>prepareV3Chart(chart,{...LOCAL_PROFILE,hourBranch:hourBranchIndex(chart.input.hour)}).handle;
 const handle=prepare(chart),bundle=buildPalaceDossiers(runtime,handle),dossier=(bundle,id)=>bundle.dossiers.find(d=>d.palaceId===id);
 const member=(bundle,palace,kind,id)=>dossier(bundle,palace).sections.find(s=>s.kind===kind)?.citedUnits.includes(id)===true;
+test('three source-packet natal casts build and validate their own deterministic dossiers',()=>{
+    for(const id of ['cast_with_pha_quan','cast_hoa_ky','cast_co_luong']) {
+        const witness=corpus.packet.units.flatMap(u=>u.witnesses??[]).find(w=>w.id===id);
+        const other=prepare(castLocalChart(witness.cast).normalizedChart),actual=buildPalaceDossiers(runtime,other);
+        assert.deepEqual(buildPalaceDossiers(runtime,other),actual);
+        assert.equal(validatePalaceDossiers(actual,runtime,other).valid,true,id);
+        assert.equal(validatePalaceDossiers(actual,runtime,handle).valid,false,id);
+        assert.equal(Object.keys(actual.units).length,119);
+    }
+});
 test('all12 dossiers account for119 identities exactlyonce; grouping follows actual result and original polarity',()=>{
     assert.equal(validatePalaceDossiers(bundle,runtime,handle).valid,true);
     assert.equal(bundle.dossiers.length,12);assert.equal(Object.keys(bundle.units).length,119);

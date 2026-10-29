@@ -1,0 +1,184 @@
+{
+  "schema": "b3.m2-engine-cast-evidence/1",
+  "unitId": "P2:vu_khuc:thien_di:2",
+  "limitations": [
+    "ENGINE_CAST_NOT_INDEPENDENT_ORACLE",
+    "NO_DOMAIN_CONFIRMATION",
+    "NO_EDITORIAL_APPROVAL",
+    "NO_PUBLICATION_AUTHORITY",
+    "UNKNOWN_IS_CALENDAR_SAFETY_CLOSURE_NOT_MISSING_STAR_MUTATION"
+  ],
+  "inputHashes": [
+    {
+      "path": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
+      "hashMethod": "LF_TEXT_UTF8",
+      "sha256": "ea72c43fcc971adb481af207012ab966d725d342f406b2ffc3873add84961a16"
+    },
+    {
+      "path": "backend/src/engine/tuviRules.mjs",
+      "hashMethod": "LF_TEXT_UTF8",
+      "sha256": "d9f2fbcd3a3877eccfe10ce83485d9c50d1ab63b1bfdab93da4a6f6876c8b343"
+    },
+    {
+      "path": "backend/src/engine/normalizeChart.js",
+      "hashMethod": "LF_TEXT_UTF8",
+      "sha256": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b"
+    },
+    {
+      "path": "backend/src/knowledge/v3Release/v3Execution.js",
+      "hashMethod": "LF_TEXT_UTF8",
+      "sha256": "df04bb4ac9652afc7efb3ab68b0d3c77353d0acb5dc28d3f71fb9892ff5fa10a"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "hashMethod": "LF_TEXT_UTF8",
+      "sha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+      "hashMethod": "LF_TEXT_UTF8",
+      "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p6-editorial-cohort/candidates.authored.json",
+      "hashMethod": "LF_TEXT_UTF8",
+      "sha256": "6184e6721ba43bbcaf22ddbff1356110c9bd73f74ae96b8b5c31dd2156f4e47b"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "positive-that-sat",
+      "evidenceClass": "ENGINE_CAST",
+      "input": {
+        "year": 1993,
+        "month": 3,
+        "day": 10,
+        "hour": 12,
+        "gender": 1
+      },
+      "observed": {
+        "branchId": 4,
+        "mainStarIds": [
+          "that_sat",
+          "vu_khuc"
+        ],
+        "calendar": {
+          "convention": "b3-vietnamese-utc7/v1",
+          "certainty": "COMPUTED",
+          "reason": null
+        },
+        "unitResult": "APPLIES"
+      },
+      "expected": {
+        "branchId": 4,
+        "mainStarIds": [
+          "that_sat",
+          "vu_khuc"
+        ],
+        "certainty": "COMPUTED",
+        "unitResult": "APPLIES",
+        "availabilityAfterSyntheticAuthorization": "released"
+      }
+    },
+    {
+      "id": "positive-pha-quan",
+      "evidenceClass": "ENGINE_CAST",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 25,
+        "hour": 8,
+        "gender": 1
+      },
+      "observed": {
+        "branchId": 6,
+        "mainStarIds": [
+          "pha_quan",
+          "vu_khuc"
+        ],
+        "calendar": {
+          "convention": "b3-vietnamese-utc7/v1",
+          "certainty": "COMPUTED",
+          "reason": null
+        },
+        "unitResult": "APPLIES"
+      },
+      "expected": {
+        "branchId": 6,
+        "mainStarIds": [
+          "pha_quan",
+          "vu_khuc"
+        ],
+        "certainty": "COMPUTED",
+        "unitResult": "APPLIES",
+        "availabilityAfterSyntheticAuthorization": "released"
+      }
+    },
+    {
+      "id": "negative-no-cohost",
+      "evidenceClass": "ENGINE_CAST",
+      "input": {
+        "year": 1993,
+        "month": 3,
+        "day": 1,
+        "hour": 22,
+        "gender": 1
+      },
+      "observed": {
+        "branchId": 11,
+        "mainStarIds": [
+          "vu_khuc"
+        ],
+        "calendar": {
+          "convention": "b3-vietnamese-utc7/v1",
+          "certainty": "COMPUTED",
+          "reason": null
+        },
+        "unitResult": "DOES_NOT_APPLY"
+      },
+      "expected": {
+        "branchId": 11,
+        "mainStarIds": [
+          "vu_khuc"
+        ],
+        "certainty": "COMPUTED",
+        "unitResult": "DOES_NOT_APPLY",
+        "availabilityAfterSyntheticAuthorization": "no_applicable"
+      }
+    },
+    {
+      "id": "unknown-natal-calendar",
+      "evidenceClass": "ENGINE_CAST",
+      "input": {
+        "year": 1967,
+        "month": 7,
+        "day": 7,
+        "hour": 18,
+        "gender": 1
+      },
+      "observed": {
+        "branchId": 4,
+        "mainStarIds": [
+          "that_sat",
+          "vu_khuc"
+        ],
+        "calendar": {
+          "convention": "b3-vietnamese-utc7/v1",
+          "certainty": "BOUNDARY_UNCERTAIN",
+          "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT"
+        },
+        "unitResult": "APPLIES"
+      },
+      "expected": {
+        "branchId": 4,
+        "mainStarIds": [
+          "that_sat",
+          "vu_khuc"
+        ],
+        "certainty": "BOUNDARY_UNCERTAIN",
+        "unitResult": "APPLIES",
+        "availabilityAfterSyntheticAuthorization": "not_evaluable"
+      }
+    }
+  ]
+}

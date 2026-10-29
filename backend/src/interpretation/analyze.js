@@ -46,7 +46,7 @@ function responseFor(chart, calendar, timeOptions) {
             calendar,
             palaceFunctions: analysis.statements.filter((statement) => !statement.thanOverlay).map((statement) => statement.functionId),
             wholeChart: synthesize(analysis),
-            time: timeOverlay(chart, timeOptions),
+            time: timeOverlay(chart, timeOptions, calendar),
             palaceCount: PALACE_FUNCTIONS.length
         }
     };

@@ -5,7 +5,8 @@ import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { atPath } from './alternatives.js';
 import { snapshotP2Data } from './p2Encoding.js';
-import { evaluateV3Batch, evaluateUnboundV3Condition, inspectV3Chart, classifyApplicability } from './applicability.js';
+import { evaluateUnboundV3Condition, inspectV3Chart, classifyApplicability } from './applicability.js';
+import { evaluateP2Corpus } from './p2Corpus.js';
 import { evaluateNormalizedFormulas } from '../../../engine/combinationMatch.js';
 const pins = JSON.parse(readFileSync(new URL('./p3-runtime-pins.v1.json', import.meta.url)));
 const directory = 'docs/knowledge/research/v3-p3-ref001-interactions/';
@@ -91,7 +92,7 @@ function formationTrees(rule, chart) {
 export function evaluateP3Runtime(handle,chartHandle) {
     const data=prepared.get(handle), context=inspectV3Chart(chartHandle);
     if (!data || !context) throw Error('P3_UNPREPARED_CONTEXT');
-    const batch=evaluateV3Batch(data.corpus.entries.map(e=>e.handle),chartHandle);
+    const batch=evaluateP2Corpus(data.corpus,chartHandle);
     if (!batch.valid) throw Error('P3_P2_BATCH_FAILED');
     const results=new Map(batch.results.map(r=>[r.unitId,r]));
     const interactions=data.interactions.rules.map(spec=>({projectionId:spec.id,sourceUnitId:spec.sourceUnitId,specification:spec,

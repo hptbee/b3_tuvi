@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
+    'test/calendarSafety.test.mjs',
     'test/annualMa.test.mjs',
     'test/temporalPreview.test.mjs',
     'test/temporalContext.test.mjs',
@@ -15,6 +16,7 @@ export const unitTests = [
     'test/interpretationV3NatalDossier.test.mjs',
     'test/interpretationV3NatalRelations.test.mjs',
     'test/v3Publication.test.mjs',
+    'test/m2VuKhucFixtures.test.mjs',
     'test/v3RuntimeSelection.test.mjs',
     'test/interpretationV3WholeChart.test.mjs',
     'test/interpretationV3P3Runtime.test.mjs',
@@ -22,6 +24,7 @@ export const unitTests = [
     'test/interpretationV3P2Encoding.test.mjs',
     'test/interpretationV3P2Preparation.test.mjs',
     'test/interpretationV3P2Execution.test.mjs',
+    'test/interpretationV3P2Cells.test.mjs',
     'test/interpretationV3Peers.test.mjs',
     'test/interpretationV3Applicability.test.mjs',
     'test/interpretationV3Alternatives.test.mjs',
@@ -202,8 +205,10 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
+    'test/calendarSafety.integration.test.mjs',
     'test/temporalPreview.integration.test.mjs',
     'test/v3PublicGateway.test.mjs',
+    'test/m2VuKhucPrerequisites.integration.test.mjs',
     'test/interpretationV3LocalPreview.test.mjs',
     'test/interpretationV3PalacePreview.test.mjs',
     'test/interpretationV3ChartPreview.test.mjs',

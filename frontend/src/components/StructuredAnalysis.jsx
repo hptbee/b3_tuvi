@@ -304,6 +304,9 @@ export default function StructuredAnalysis({ userInfo, onAnalysis, onTimeFocus, 
         {showPalaces && <p>Chọn một cung để xem sao và quan hệ trên lá số. Công cụ đối chiếu vị trí nằm ở phần chi tiết.</p>}
       </div>
       <div className="evidence-body">
+        {current.status === 'ready' && current.body?.time?.natalCalendar?.certainty === 'BOUNDARY_UNCERTAIN' && (
+          <p role="status">Ngày sinh gần ranh giới lịch chưa chắc chắn; chưa đối chiếu vị trí Đại hạn và Tiểu hạn. Lá số vẫn dùng ngày âm ước tính theo quy ước.</p>
+        )}
         {showPalaces && <p className="evidence-note">{WITHHELD_MESSAGE}</p>}
         {current.status === 'withheld' && <p role="status">{WITHHELD_ANALYSIS_MESSAGE}</p>}
         {loading && <p role="status">Đang tải cấu trúc cung…</p>}
