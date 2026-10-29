@@ -1,6 +1,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import StructuredAnalysis from './StructuredAnalysis';
+import {validAnalysisBody, validMajorResponse, validMinorResponse} from './structuredAnalysisContract.js';
 
 const birth = { day: 15, month: 6, year: 1990, hour: 8, gender: 1 };
 
@@ -1161,5 +1162,62 @@ describe('explicit public time focus and clearing', () => {
     await applyMajorAge(user, '1');
     await screen.findByText(/chưa đến khoảng Đại hạn đầu tiên/);
     expect(screen.queryByRole('button', { name: 'Xem Đại hạn trên lá số' })).not.toBeInTheDocument();
+  });
+});
+
+// /2 engineering contract fixtures; uncertainty is supplied by the server, never
+// inferred from dates in the UI. Actual casts and HTTP shapes are covered in backend.
+function uncertainTimeBody(request) {
+  const body = majorBody(request);
+  body.calendar = {convention: 'b3-vietnamese-utc7/v1', certainty: 'BOUNDARY_UNCERTAIN', reason: 'NEW_MOON_NEAR_LOCAL_MIDNIGHT'};
+  Object.assign(body.time, {schemaVersion: 'b3.time-overlay/2', natalCalendar: {...body.calendar}});
+  for (const [id, option] of [['dai_han_modern', request.majorPeriod], ['tieu_han_modern', request.minorPeriod]]) {
+    if (!option) continue;
+    Object.assign(body.time.capabilities[id], {status: 'blocked', reason: 'natal_calendar_uncertain', branch: null,
+      branchPlacement: 'not_applied', palaceMapping: 'not_applied', palaceId: null, functionId: null, functionLabel: null});
+    if (id === 'dai_han_modern') Object.assign(body.time.capabilities[id], {decadeIndex: null, decadeStartAge: null, decadeEndAge: null});
+  }
+  return body;
+}
+
+describe('calendar safety overlay /2', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it.each([[1967,7,20],[2031,5,1],[2054,5,20]])('discloses uncertain natal %i-%i-%i and never offers a period focus', async (year,month,day) => {
+    vi.stubGlobal('fetch', vi.fn(async (_url, init) => ({ok: true, json: async () => uncertainTimeBody(JSON.parse(init.body))})));
+    const focus = vi.fn(), user = userEvent.setup();
+    render(<StructuredAnalysis userInfo={{year,month,day,hour:12,gender:1}} onTimeFocus={focus}/>);
+    expect(await screen.findByText(/Ngày sinh gần ranh giới lịch chưa chắc chắn/)).toBeVisible();
+    await applyMajorAge(user, '16');
+    await waitFor(() => expect(screen.queryByText(/Đang tải/)).not.toBeInTheDocument());
+    expect(screen.queryByText(/Đại hạn tuổi mụ 16:/)).not.toBeInTheDocument();
+    await applyMinorAge(user, '16');
+    await waitFor(() => expect(screen.getByText(/Ngày sinh gần ranh giới lịch chưa chắc chắn/)).toBeVisible());
+    expect(screen.queryByText(/^Tuổi mụ 16: chi/)).not.toBeInTheDocument();
+    expect(focus.mock.calls.every(([id]) => id === null)).toBe(true);
+    expect(screen.queryByRole('button', {name:/Xem vị trí.*trên lá số/})).not.toBeInTheDocument();
+  });
+  it('accepts the versioned empty closure and rejects uncertainty metadata mismatch or placed periods', () => {
+    const request = {majorPeriod:{profile:majorProfile,nominalAge:16},minorPeriod:{profile:minorProfile,nominalAge:16}};
+    const body = uncertainTimeBody(request);
+    expect(validAnalysisBody(body)).toBe(true);
+    expect(validMajorResponse(body,request.majorPeriod)).toBe(true);
+    expect(validMinorResponse(body,request.minorPeriod)).toBe(true);
+    for (const mutate of [b=>delete b.time.schemaVersion,b=>b.time.natalCalendar.certainty='COMPUTED',b=>b.calendar.reason='forged',
+      b=>b.time.capabilities.dai_han_modern.status='branch_placed']) {
+      const changed=structuredClone(body);mutate(changed);expect(validAnalysisBody(changed)).toBe(false);
+    }
+    for (const id of ['dai_han_modern','tieu_han_modern']) {
+      const changed=structuredClone(body);changed.time.capabilities[id].branch='Tí';
+      expect(id==='dai_han_modern'?validMajorResponse(changed,request.majorPeriod):validMinorResponse(changed,request.minorPeriod)).toBe(false);
+    }
+    const certain=majorBody(request);
+    certain.calendar={convention:'b3-vietnamese-utc7/v1',certainty:'COMPUTED',reason:null};
+    Object.assign(certain.time,{schemaVersion:'b3.time-overlay/2',natalCalendar:{...certain.calendar}});
+    expect(validAnalysisBody(certain)).toBe(true);
+    for (const mutate of [b=>b.time.natalCalendar={...body.calendar}, b=>b.time.natalCalendar.certainty='UNKNOWN',
+      b=>b.time.natalCalendar.reason='NEW_MOON_NEAR_LOCAL_MIDNIGHT', b=>delete b.calendar,
+      b=>b.calendar.private='forged']) {
+      const changed=structuredClone(certain);mutate(changed);expect(validAnalysisBody(changed)).toBe(false);
+    }
   });
 });
