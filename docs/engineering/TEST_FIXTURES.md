@@ -310,6 +310,9 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 
 ## V3 publication infrastructure
 
+- `m2VuKhucFixtures.test.mjs`: ENGINE_CAST evidence for both existing Vũ Khúc cohost alternatives, a real host-present negative and an uncertain nominal positive; deterministic test-only generation, source locator checks and captured synthetic future release warnings. Not an independent placement oracle, domain confirmation or editorial approval.
+- `m2VuKhucPrerequisites.integration.test.mjs`: actual HTTP/canonical P2 pipeline with real natal fixtures, isolated in-memory synthetic authorization, literal public privacy contracts, withheld/negative/unknown states and ambiguous-match closure. No report, ledger or public artifact is written.
+
 - `v3RuntimeSelection.test.mjs`: V3 gateway selection cardinality (0/1/2 authorized matches; duplicate matches fail closed as `not_evaluable`) over synthetic isolated policy3 approvals and synthetic duplicated authorized records. No real reviewer session or canonical publication decision.
 - `v3Publication.test.mjs`: source-comparative pilot identity/content binding; synthetic policy3 approved/rejected/stale/malformed fixtures and isolated recorder/revision lifecycle. No real reviewer session, source authentication or canonical publication decision.
 
