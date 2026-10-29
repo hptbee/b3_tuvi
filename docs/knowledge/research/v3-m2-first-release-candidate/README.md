@@ -5,7 +5,7 @@
 - **Baseline:** `origin/main` `e476b531f1c3e7e6075ad18852d805893b578efe`.
 - **Selected unit:** `P2:vu_khuc:thien_di:2` (token `v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy`). Clause J2:691 `七殺破軍同身心不得靜守`. Host Vũ Khúc, function palace Thiên Di, co-host Thất Sát **or** Phá Quân, unfavourable.
 - **Current canonical digest:** `8eb8605e1f5c60d61f2319ef2d59843fd557dd63281a641c34c82fde27e9f538` (unchanged here).
-- **Proposed digest (conditional, not reachable today):** `17809aa901afb42c10bee26f0842173fb42d04a0c73b62e51b3ef730e938d165`. See [EDITORIAL_CANDIDATE](EDITORIAL_CANDIDATE.md#digest).
+- **Proposed digest (conditional, not reachable today):** `8a5a0e82a7e9ed68cda42ed02e591b98068a4cfafb755c0e89f6ef01dd111ebb`. See [EDITORIAL_CANDIDATE](EDITORIAL_CANDIDATE.md#digest).
 
 ## Contents
 

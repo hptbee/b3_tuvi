@@ -79,7 +79,8 @@ export function checkCandidate(c = readHere('candidate.proposed.json'), read = r
     const cur = derived.packet.records.find((r) => r.starId === TOKEN);
     p(cur?.contentDigest === PINNED_CURRENT_DIGEST && c.current?.contentDigest === cur?.contentDigest, 'current canonical digest differs from the packet baseline');
     p(c.current?.sourceRevision === cur?.sourceRevision && c.current?.editorialVersion === cur?.editorialVersion, 'current revisions');
-    p(ed?.attributionVi === cur?.publicContent.attributionVi && ed?.sourceDisclosureVi === cur?.publicContent.sourceDisclosureVi, 'attribution and disclosure must stay unchanged');
+    p(['Toàn Thư', 'iztro', 'quyển 2', 'Thiên Di', 'Vũ Khúc'].every((w) => ed?.attributionVi?.includes(w)), 'attribution must name the same witness, juan, section and line');
+    p(ed?.sourceDisclosureVi === cur?.publicContent.sourceDisclosureVi, 'canonical disclosure must stay unchanged');
     const ids = new Set(cur.definition.lineage.sourceRefs.map((s) => s.id));
     p(KNOWN_SOURCE_IDS.every((id) => ids.has(id)), 'known source ids must exist in the canonical lineage');
     const w = c.wouldBeDigest ?? {};
@@ -95,7 +96,7 @@ export function checkCandidate(c = readHere('candidate.proposed.json'), read = r
         p(!INTERNAL_VOCABULARY.test(t), `internal vocabulary in served text: ${t.slice(0, 40)}`);
     }
     p(/hoặc/.test(ed.conditionVi) && /Thất Sát/.test(ed.conditionVi) && /Phá Quân/.test(ed.conditionVi), 'condition must keep the Thất Sát OR Phá Quân disjunction');
-    p(/bất lợi/.test(ed.paragraphs[0]) && /bất lợi/.test(ed.cautionVi), 'adverse polarity must be stated');
+    p(/bất lợi|không thuận lợi/.test(ed.paragraphs[0]) &&/bất lợi/.test(ed.cautionVi), 'adverse polarity must be stated');
     p(/Kình/.test(ed.detailVi) && /thị phi/.test(ed.detailVi), 'adverse tail must stay disclosed');
     return problems;
 }

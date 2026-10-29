@@ -8,7 +8,8 @@
     "observer": "Scratch ES-module script outside the repository, read-only imports of backend/src/routes/contextualRoutes.js normalizedChartOf, backend/src/calendar/b3Calendar.js convertB3, backend/src/engine/lunar.js solarToLunar + tuviRules.mjs calculateTuVi + normalizeChart.js (legacy alternative only), backend/src/knowledge/v3Release/v3Execution.js createPublishedP2Executor, and backend/src/knowledge/v3Release/v3Runtime.js createV3Interpreter with a SYNTHETIC in-memory authorized record (never written, never a review). No repository file was written by the observer.",
     "observerSha256": "c6b2881fe4809a69940494268b3355b5bfac58a7add6a3c4d7fc8a21923d5435",
     "inputConvention": "day/month/year civil solar date, hour = civil hour 0..23 (hourBranchIndex), gender 1 = male, 0 = female; UTC+7 b3-vietnamese-utc7/v1.",
-    "outcomes": "released | no_applicable | not_evaluable are the b3.v3-public-interpretations/1 availability values. none_released is what the canonical runtime returns today for every input because nothing is released."
+    "outcomes": "released | no_applicable | not_evaluable are the b3.v3-public-interpretations/1 availability values. none_released is what the canonical runtime returns today for every input because nothing is released.",
+    "fieldNotes": "observedFacts.thienDiBranch / thienDiMain / thienDiMalefics describe the function palace Thiên Di (main stars and malefics there); vuKhucPalace / vuKhucBranch give where Vũ Khúc actually sits. For positives the two coincide. observedGatewayToday is the availability with a SYNTHETIC in-memory authorization only; the canonical runtime returns none_released for every scenario today."
   },
   "expectedOrdering": "Selection with no released record -> no_applicable (no chart needed). Otherwise invalid chart -> not_evaluable; BOUNDARY_UNCERTAIN natal date -> not_evaluable (new gate, before occupancy and applicability); star not in palace -> no_applicable; executor DOES_NOT_APPLY/EXCLUDED -> no_applicable; any other non-APPLIES or conventions -> not_evaluable; APPLIES -> released.",
   "scenarios": [
@@ -50,7 +51,7 @@
       "observedGatewayToday": {
         "withSyntheticAuthorization": "released",
         "withProposedText": "released",
-        "dtoBytesProposed": 2826
+        "dtoBytesProposed": 2876
       },
       "expectedGatewayAfterM2Prerequisite": "released",
       "httpRoute": "200",
@@ -95,7 +96,7 @@
       "observedGatewayToday": {
         "withSyntheticAuthorization": "released",
         "withProposedText": "released",
-        "dtoBytesProposed": 2826
+        "dtoBytesProposed": 2876
       },
       "expectedGatewayAfterM2Prerequisite": "released",
       "httpRoute": "200",
@@ -140,7 +141,7 @@
       "observedGatewayToday": {
         "withSyntheticAuthorization": "released",
         "withProposedText": "released",
-        "dtoBytesProposed": 2826
+        "dtoBytesProposed": 2876
       },
       "expectedGatewayAfterM2Prerequisite": "released",
       "httpRoute": "200",
@@ -187,7 +188,7 @@
       "observedGatewayToday": {
         "withSyntheticAuthorization": "released",
         "withProposedText": "released",
-        "dtoBytesProposed": 2826
+        "dtoBytesProposed": 2876
       },
       "expectedGatewayAfterM2Prerequisite": "released",
       "httpRoute": "200",
@@ -234,7 +235,7 @@
       "observedGatewayToday": {
         "withSyntheticAuthorization": "released",
         "withProposedText": "released",
-        "dtoBytesProposed": 2826
+        "dtoBytesProposed": 2876
       },
       "expectedGatewayAfterM2Prerequisite": "released",
       "httpRoute": "200",
@@ -604,7 +605,7 @@
       "observedGatewayToday": {
         "withSyntheticAuthorization": "released",
         "withProposedText": "released",
-        "dtoBytesProposed": 2826
+        "dtoBytesProposed": 2876
       },
       "expectedGatewayAfterM2Prerequisite": "not_evaluable",
       "httpRoute": "200",
@@ -720,7 +721,7 @@
       "observedGatewayToday": {
         "withSyntheticAuthorization": "released",
         "withProposedText": "released",
-        "dtoBytesProposed": 2826
+        "dtoBytesProposed": 2876
       },
       "expectedGatewayAfterM2Prerequisite": "not_evaluable",
       "httpRoute": "200",

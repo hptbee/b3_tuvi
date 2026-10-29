@@ -48,7 +48,7 @@ J2:691 has four comma-separated clauses. Only the third is this unit. (Short cla
 
 | Current text | Source | Difference | Proposed fix |
 | --- | --- | --- | --- |
-| "thân tâm không được yên tĩnh" | `身心不得靜守` | Loses "stay put / settle in one place" | "thân tâm bất đắc tĩnh thủ", glossed "thân và tâm không được yên, khó giữ mình ở yên một chỗ" |
+| "thân tâm không được yên tĩnh" | `身心不得靜守` | Loses "stay put / settle in one place" | "thân tâm bất đắc tĩnh thủ", glossed "thân và tâm không thể yên, khó giữ mình ở yên một chỗ" |
 | "trạng thái thân và tâm trong hoàn cảnh ra ngoài" | no such limit | Narrows the clause to time away from home | Removed |
 | "Mục … kể Tham Lang, rồi đến Thất Sát/Phá Quân" | the line opens with Vũ Khúc's own clause | Incomplete description | All four clauses named |
 | "không phải xung chiếu, tam hợp hay sao chủ quản" | — | "sao chủ quản" is not a geometry; unclear | Only xung chiếu and tam hợp named |

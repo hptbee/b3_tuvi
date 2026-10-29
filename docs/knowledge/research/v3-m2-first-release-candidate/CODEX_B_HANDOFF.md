@@ -32,7 +32,7 @@ For each scenario assert, in this order:
 | Invalid input | U6, U7 | HTTP 400 from the route; the interpreter alone returns `not_evaluable` |
 | Certain control | C1 | `no_applicable` (the gate keys on certainty, not on year) |
 
-**Expected red before the gate:** U1–U5 fail step 4 today (U1, U3 return `released`; U2, U4, U5 return `no_applicable`). Every other scenario already passes.
+**Expected red before the gate:** U1–U5 fail step 4 today (with a synthetic in-memory authorization, U1 and U3 return `released` and U2, U4, U5 return `no_applicable`; the canonical runtime returns `none_released` for all of them today). Every other scenario already passes.
 
 ## 3. Calendar-uncertainty gate (M4 task 5)
 
@@ -43,12 +43,12 @@ For each scenario assert, in this order:
 
 ## 4. UI and privacy regression
 
-- **Served DTO** for P1 (with a synthetic authorization) contains every field: `paragraphs`, `conditionVi`, `exclusionVi`, `cautionVi`, `sourceExplanationVi`, `relationNoticeVi`, `attributionVi`, `sourceDisclosureVi`, `polarity: 'unfavourable'`, `cohostStarIds: ['that_sat','pha_quan']`, `applicability`, `provenance`. Assert the disjunction and the adverse tail survive: `conditionVi` mentions both Thất Sát and Phá Quân; the DTO is under 64 KiB (observed 2,840 bytes with the proposed text).
+- **Served DTO** for P1 (with a synthetic authorization) contains every field: `paragraphs`, `conditionVi`, `exclusionVi`, `cautionVi`, `sourceExplanationVi`, `relationNoticeVi`, `attributionVi`, `sourceDisclosureVi`, `polarity: 'unfavourable'`, `cohostStarIds: ['that_sat','pha_quan']`, `applicability`, `provenance`. Assert the disjunction and the adverse tail survive: `conditionVi` mentions both Thất Sát and Phá Quân; the DTO is under 64 KiB (observed 2,876 bytes with the proposed text).
 - **Privacy:** no response body matches the existing `privatePattern` of `v3PublicGateway.test.mjs` (unit ids, tokens, `docs/`, reviewer, digests, rights, `QING_IZTRO`), and no birth input is logged.
 - **Frontend:** the star inspector shows the released reading only for Vũ Khúc selected in Thiên Di; other selections show the neutral "no released reading" sentence. Browser E2E only for the uncertainty disclosure and the released display ([TEST_STRATEGY](../../../engineering/quality/TEST_STRATEGY.md)).
 - **No release:** the canonical artifact `backend/src/knowledge/v3Release/v3-release.v1.json` is unchanged; builder `--check` stays clean.
 
 ## 5. Not in this PR
 
-- Registering the revised text (needs the owner correction-path decision; see [CANDIDATE_REASSESSMENT §3](CANDIDATE_REASSESSMENT.md#3-the-blocker-this-reassessment-surfaces)). When it is registered, the builder must print the revised digest; with the record shape of `applyV3Revisions` and the inputs in [candidate.proposed.json](candidate.proposed.json) it is `17809aa901afb42c10bee26f0842173fb42d04a0c73b62e51b3ef730e938d165`. A different value means the inputs differ; do not adjust the text to hit a digest.
+- Registering the revised text (needs the owner correction-path decision; see [CANDIDATE_REASSESSMENT §3](CANDIDATE_REASSESSMENT.md#3-the-blocker-this-reassessment-surfaces)). When it is registered, the builder must print the revised digest; with the record shape of `applyV3Revisions` and the inputs in [candidate.proposed.json](candidate.proposed.json) it is `8a5a0e82a7e9ed68cda42ed02e591b98068a4cfafb755c0e89f6ef01dd111ebb`. A different value means the inputs differ; do not adjust the text to hit a digest.
 - Any review, ledger entry or report; any change to the three other V3 units.

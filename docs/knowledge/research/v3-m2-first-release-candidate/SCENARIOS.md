@@ -24,7 +24,7 @@
 
 ## Scenarios
 
-"Today" is the observed availability with the synthetic authorization; it is identical for the current and the proposed text.
+"Today" is the observed availability **with a synthetic in-memory authorization only**; the canonical runtime returns `none_released` for every scenario today. It is identical for the current and the proposed text. In `scenarios.json`, `observedFacts.thienDiMain` and `thienDiMalefics` list the stars in the function palace Thiên Di; `vuKhucPalace` gives where Vũ Khúc actually sits (the two coincide for positives).
 
 | Id | Input (d/m/y h, sex) | Calendar | Observed chart facts (Thiên Di) | Executor | Today | **Expected** |
 | --- | --- | --- | --- | --- | --- | --- |
