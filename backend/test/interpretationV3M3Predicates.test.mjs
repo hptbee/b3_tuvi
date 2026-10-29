@@ -77,15 +77,26 @@ test('real engine contexts keep brightness unknown despite displayed grades and 
     assert.equal(unknown.status, 'UNRESOLVED'); assert.equal(unknown.invalid, false);
     assert.equal(unknown.trace[0].reasonCode, 'BRIGHTNESS_UNAPPROVED');
     const leaves = {MATCH: present, NO_MATCH: absent, UNRESOLVED: brightness};
-    for (const [left, a] of Object.entries(leaves)) for (const [right, b] of Object.entries(leaves)) for (const op of ['and','or']) {
-        const statuses = [left, right];
-        const expected = op === 'and' ? statuses.includes('NO_MATCH') ? 'NO_MATCH' : statuses.includes('UNRESOLVED') ? 'UNRESOLVED' : 'MATCH'
-            : statuses.includes('MATCH') ? 'MATCH' : statuses.includes('UNRESOLVED') ? 'UNRESOLVED' : 'NO_MATCH';
-        const actual = evaluateV3Condition({op, items: [a,b]}, handle);
+    // Literal Kleene contract oracle, independent of the evaluator's branching code.
+    const truth = [
+        ['MATCH','MATCH','MATCH','MATCH'],
+        ['MATCH','NO_MATCH','NO_MATCH','MATCH'],
+        ['MATCH','UNRESOLVED','UNRESOLVED','MATCH'],
+        ['NO_MATCH','MATCH','NO_MATCH','MATCH'],
+        ['NO_MATCH','NO_MATCH','NO_MATCH','NO_MATCH'],
+        ['NO_MATCH','UNRESOLVED','NO_MATCH','UNRESOLVED'],
+        ['UNRESOLVED','MATCH','UNRESOLVED','MATCH'],
+        ['UNRESOLVED','NO_MATCH','NO_MATCH','UNRESOLVED'],
+        ['UNRESOLVED','UNRESOLVED','UNRESOLVED','UNRESOLVED']
+    ];
+    for (const [left,right,and,or] of truth) for (const [op,expected] of [['and',and],['or',or]]) {
+        const actual = evaluateV3Condition({op, items: [leaves[left],leaves[right]]}, handle);
         assert.equal(actual.status, expected, `${op}(${left},${right})`); assert.equal(actual.invalid, false);
-        if (statuses.includes('UNRESOLVED')) assert.ok(actual.trace.some(t => t.reasonCode === 'BRIGHTNESS_UNAPPROVED'));
+        if (left === 'UNRESOLVED' || right === 'UNRESOLVED') assert.ok(actual.trace.some(t => t.reasonCode === 'BRIGHTNESS_UNAPPROVED'));
     }
-    assert.equal(evaluateV3Condition({op: 'not', item: brightness}, handle).status, 'UNRESOLVED');
+    for (const [input,expected] of [['MATCH','NO_MATCH'],['NO_MATCH','MATCH'],['UNRESOLVED','UNRESOLVED']]) {
+        assert.equal(evaluateV3Condition({op: 'not', item: leaves[input]}, handle).status, expected);
+    }
     assert.equal(classifyApplicability('UNRESOLVED', null), 'UNRESOLVED');
     assert.equal(classifyApplicability('MATCH', 'UNRESOLVED'), 'UNRESOLVED');
 });
