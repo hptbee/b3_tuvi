@@ -66,3 +66,19 @@ Tracked Markdown, source/test, JSON, HTML/reference-link and basename searches f
 The 28 historical checkpoint sections beginning `Knowledge-First Batch 13 checkpoint` were extracted from `docs/README.md` into [RESEARCH_INDEX_CHECKPOINTS_2026-10-23.md](../../archive/sprints/tuvi/RESEARCH_INDEX_CHECKPOINTS_2026-10-23.md). Their original headings and paragraphs are preserved, with relative link targets rebased. Old `docs/README.md` checkpoint fragments map to the same fragments in this archive file. The extraction is not a fifth file move. No tracked fragment consumers were found; unknown external fragment bookmarks require this migration record.
 
 Canonical paths, all `docs/knowledge/**`, pinned Sprint 9/fixture/master-plan paths and concurrent Claude V2/API handoffs remain stable. Star Meaning/Explorer reports remain in `frontend/` because their consumers include stable handoff documents; rewriting those callers would interfere with concurrent ownership. No duplicate evidence was deleted and no release permissions were changed.
+
+## Roadmap rebaseline (2026-10-29)
+
+Base: `26a849335ac2d038a6280c6c444f980f4c376a4d`. Two files were moved with `git mv`:
+
+| Old path | New path | Reason |
+| --- | --- | --- |
+| `SPRINT_AG_GOVERNANCE_AUDIT.md` | `docs/engineering/audits/SPRINT_AG_GOVERNANCE_AUDIT.md` | An audit report sitting in the repository root |
+| `docs/planning/TUVI_SOURCE_COMPLETION_PR_STACK_20261015.md` | `docs/archive/planning/TUVI_SOURCE_COMPLETION_PR_STACK_20261015.md` | An obsolete 2026-10-15 PR-stack note |
+
+**Links and consumers:**
+- The audit's root-relative links were rebased to resolve from its new folder. Its text is otherwise unchanged.
+- Neither old path has a tracked Markdown-link consumer.
+- One historical log literal remains: `.b3/autodev/progress.md:435`. It is left as written and resolves through this record.
+
+**Status ownership:** current status now lives in [CURRENT_STATUS.md](../../planning/CURRENT_STATUS.md), and execution sequencing in [MASTER_ROADMAP.md](../../planning/MASTER_ROADMAP.md). `TUVI_ACTIVE_ROADMAP.md` keeps its path and becomes a dated snapshot. The full report is [DOCUMENTATION_CLEANUP_REPORT.md](../audits/DOCUMENTATION_CLEANUP_REPORT.md).
