@@ -310,6 +310,7 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 
 ## V3 publication infrastructure
 
+- `v3RuntimeSelection.test.mjs`: V3 gateway selection cardinality (0/1/2 authorized matches; duplicate matches fail closed as `not_evaluable`) over synthetic isolated policy3 approvals and synthetic duplicated authorized records. No real reviewer session or canonical publication decision.
 - `v3Publication.test.mjs`: source-comparative pilot identity/content binding; synthetic policy3 approved/rejected/stale/malformed fixtures and isolated recorder/revision lifecycle. No real reviewer session, source authentication or canonical publication decision.
 
 - `v3PublicGateway.test.mjs`: actual public HTTP and source-pinned cohort execution with synthetic per-record approvals, approval isolation, source-derived positive and negative witnesses, and an inherited P2 `ENGINE_CAST` comparison for the Phá Quân branch. The inherited cast is an engine comparison, not a new independent natal golden. Synthetic cohost moves test predicate behavior, not reachable charts. Malformed requests and missing inputs are engineering regression controls. No canonical review or publication decision.
