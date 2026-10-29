@@ -88,6 +88,7 @@ export const unitTests = [
     'test/adjudicationHardeningAudit.test.mjs',
     'test/verificationMutationHarness.test.mjs',
     'test/placement.tables.test.mjs',
+    'test/supportingPlacementOracle.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',
     'test/normalizeChart.test.mjs',
