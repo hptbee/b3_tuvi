@@ -66,7 +66,7 @@ export function parseJ2(method, j2Text) {
     const home = new Array(L.length + 1).fill(null);
     for (let n = 1; n < order[0][1]; n++) home[n] = { region: 'GENERAL' };
     for (let n = method.j2FooterLine; n <= L.length; n++) home[n] = { region: 'FOOTER' };
-    const menhMajor = {};
+    const menhMajor = {}, continuations = [];
     order.forEach(([palaceId, start], k) => {
         const end = k + 1 < order.length ? order[k + 1][1] - 1 : method.j2FooterLine - 1;
         home[start] = { region: 'SECTION', palaceId, entry: 'HEADING' };
@@ -84,13 +84,29 @@ export function parseJ2(method, j2Text) {
                     const r = method.j2StarOrder.indexOf(major);
                     if (r <= last) throw Error(`J2 ${palaceId} entry ${major} out of order at ${n}`);
                     last = r; cur = major;
+                } else if (major) {
+                    // Pair clause 'X同…' continuing the open entry. Ambiguous when X could still open its own entry (not yet seen in order).
+                    continuations.push({ line: n, palaceId, token: method.starTokens[major][0], star: major, continues: cur, ambiguous: method.j2StarOrder.indexOf(major) > last });
                 } else if (method.supportingEntryPrefixes.some((p) => t.startsWith(p))) { cur = 'NON_MAJOR'; last = 99; }
             }
             home[n] = { region: 'SECTION', palaceId, entry: cur ?? 'INTRO' };
         }
     });
     if (JSON.stringify(menhMajor) !== JSON.stringify(method.j2MenhMajorHeadingLines)) throw Error(`J2 Mệnh major headings differ from method: ${JSON.stringify(menhMajor)}`);
-    return { lines: L, home };
+    // For each continuation: would reading it as an entry instead break the section (a later entry of the same star,
+    // or a next entry that is earlier in j2StarOrder)? Recorded so the ambiguous ones can be audited.
+    for (const c of continuations) {
+        let next = null, dup = false;
+        for (let n = c.line + 1; n < L.length && home[n]?.palaceId === c.palaceId; n++) {
+            if (home[n].entry !== home[n - 1].entry && home[n].entry !== 'NON_MAJOR') { if (!next) next = home[n].entry; if (home[n].entry === c.star) dup = true; }
+        }
+        c.nextEntry = next;
+        c.entryReadingBreaksOrder = dup || (next !== null && method.j2StarOrder.indexOf(next) < method.j2StarOrder.indexOf(c.star));
+    }
+    for (const c of continuations) if (c.ambiguous && !c.entryReadingBreaksOrder) throw Error(`J2 ${c.line}: ${c.token}同 could open its own entry without breaking the section order`);
+    const ambiguous = continuations.filter((c) => c.ambiguous).map((c) => c.line);
+    if (JSON.stringify(ambiguous) !== JSON.stringify(method.j2AmbiguousPairContinuationLines)) throw Error(`J2 ambiguous pair continuations differ from method: ${JSON.stringify(ambiguous)}`);
+    return { lines: L, home, continuations };
 }
 
 const names = (text, tokens) => tokens.some((t) => text.includes(t));
@@ -107,6 +123,14 @@ export function lineVerdict(method, j2, isJ2, lineText, n, palaceId, starId) {
         }
     }
     return names(lineText, star) && names(lineText, palace) ? 'VERIFIED_NAMED_UNSECTIONED' : 'REJECTED_UNNAMED_UNSECTIONED';
+}
+
+/** Cell of a SPECS candidate id CSI-v<n>-<starId>-<palaceId>-<nn>; null when it does not parse. */
+export function csiCell(candidateId, palaces) {
+    const m = /^CSI-v\d+-(.+)-(\d+)$/.exec(candidateId);
+    if (!m) return null;
+    for (const p of palaces) if (m[1].endsWith(`-${p}`)) return `${p}:${m[1].slice(0, -p.length - 1)}`;
+    return null;
 }
 
 export function buildPacket(inputs) {
@@ -163,6 +187,20 @@ export function buildPacket(inputs) {
         return out;
     }
     const bestOf = (vs) => vs.reduce((m, v) => (m === null || RANK[v] > RANK[m] ? v : m), null);
+
+    // SPECS affects links (review of PR #276): /disputes[].affects names candidate ids CSI-v<n>-<starId>-<palaceId>-<nn>.
+    const candIndex = new Map(specs.candidates.map((c, n) => [c.id, n]));
+    const affectsByCell = new Map();
+    specs.disputes.forEach((d, n) => (d.affects || []).forEach((cid, k) => {
+        const cellId = csiCell(cid, frozen.palaceOrder);
+        if (!cellId) { problems.push(`SPECS /disputes/${n}/affects/${k}: unparsable candidate id ${cid}`); return; }
+        if (!affectsByCell.has(cellId)) affectsByCell.set(cellId, new Map());
+        const m = affectsByCell.get(cellId);
+        if (!m.has(d.id)) m.set(d.id, { id: d.id, kind: d.kind, state: d.state, evidence: at(i.contextualSpecs, `/disputes/${n}`, { id: d.id, kind: d.kind, state: d.state }), links: [] });
+        const c = candIndex.get(cid);
+        m.get(d.id).links.push({ candidateId: cid, evidence: eqv(i.contextualSpecs, `/disputes/${n}/affects/${k}`, cid),
+            candidate: c === undefined ? null : at(i.contextualSpecs, `/candidates/${c}`, { id: cid }) });
+    }));
 
     const rows = cells.map((cell) => {
         const { fc } = cell;
@@ -226,6 +264,11 @@ export function buildPacket(inputs) {
         const byClass = sortObj(cands.reduce((o, c) => ((o[c.classification] = (o[c.classification] || 0) + 1), o), {}));
 
         const sortById = (a, b) => a.id.localeCompare(b.id);
+        // SPECS_AFFECTS (advisory; not folded into DISPUTED_CORRECTED)
+        const aff = [...(affectsByCell.get(cell.cellId)?.values() ?? [])].sort(sortById);
+        const ownIds = new Set(verified.filter((d) => d.tier === 'OWN').map((d) => d.id));
+        const beyond = aff.filter((d) => !ownIds.has(d.id) && !unitIds.has(d.id)).map((d) => d.id);
+        const affects = { state: !aff.length ? 'NONE' : beyond.length ? 'AFFECTS_LINK_ONLY' : 'CONFIRMED_BY_OVERLAP', ids: aff.map((d) => d.id), affectsOnlyIds: beyond, items: aff };
         verified.sort(sortById); rejected.sort(sortById);
         const own = verified.filter((d) => d.tier === 'OWN'), named = verified.filter((d) => d.tier === 'NAMED');
         const specsState = own.length ? 'VERIFIED_OWN_PASSAGE' : named.length ? 'VERIFIED_NAMED_ONLY' : rejected.length ? 'REJECTED_OVERLAP_ONLY' : 'NO_OVERLAP';
@@ -252,9 +295,11 @@ export function buildPacket(inputs) {
                 items: disp, rejected: dispRejected },
             UNIT_DISPUTE_IDS: { state: !units ? 'NO_UNITS' : unitList.length ? 'PRESENT' : 'NONE', unitCount: units, ids: unitList.map((d) => d.id), items: unitList },
             CANDIDATE_SPECS: { state: cands.length ? 'CANDIDATES' : 'NONE', count: cands.length, byClassification: byClass, candidates: cands },
+            SPECS_AFFECTS: affects,
             DISPUTED_CORRECTED: { state: corrected, frozenState: fc.DISPUTED.state, changed: corrected !== fc.DISPUTED.state, signalFamilies: families, namedOnlyFamilies: namedFamilies,
                 disputeIds: uniqSorted([...own.map((d) => d.id), ...unitList.map((d) => d.id)]), dispositionIds: dispOwn.map((d) => d.id),
-                namedOnlyDisputeIds: named.map((d) => d.id).filter((id) => !unitIds.has(id)), namedOnlyDispositionIds: dispNamed.map((d) => d.id) },
+                namedOnlyDisputeIds: named.map((d) => d.id).filter((id) => !unitIds.has(id)), namedOnlyDispositionIds: dispNamed.map((d) => d.id),
+                advisory: affects.state === 'AFFECTS_LINK_ONLY' ? 'AFFECTS_LINK_ONLY' : null, affectsOnlyIds: beyond },
         };
     });
     if (problems.length) throw Error(problems.join('\n'));
@@ -278,9 +323,52 @@ function crossCheck(disputeIndex) {
     return { note: 'Not a signal of this packet; candidate links are a second, independent cell mapping kept for comparison.', counts: sortObj(counts), notOwnPassage: notOwn };
 }
 
-const AXES = ['SPECS_DISPUTE', 'DISPOSITION', 'UNIT_DISPUTE_IDS', 'CANDIDATE_SPECS', 'DISPUTED_CORRECTED'];
+const AXES = ['SPECS_DISPUTE', 'DISPOSITION', 'UNIT_DISPUTE_IDS', 'CANDIDATE_SPECS', 'SPECS_AFFECTS', 'DISPUTED_CORRECTED'];
 const tally = (rows, axis) => sortObj(rows.reduce((o, r) => ((o[r[axis].state] = (o[r[axis].state] || 0) + 1), o), {}));
-export function summarize(rows, { specs, review, method }) {
+/** Advisory affects links: each (dispute, cell) link classified by what the overlap method found for that cell. */
+function affectsSummary(rows) {
+    const counts = {}, cellsOut = [];
+    for (const r of rows) {
+        const per = {};
+        for (const d of r.SPECS_AFFECTS.items) {
+            const k = r.SPECS_DISPUTE.disputeIds.includes(d.id) ? 'OWN_PASSAGE' : r.UNIT_DISPUTE_IDS.ids.includes(d.id) ? 'UNIT_DISPUTE_ID'
+                : r.SPECS_DISPUTE.namedOnlyIds.includes(d.id) ? 'NAMED_ONLY' : r.SPECS_DISPUTE.rejectedIds.includes(d.id) ? 'REJECTED_OVERLAP' : 'NO_OVERLAP_WITH_RECORD_SPANS';
+            counts[k] = (counts[k] || 0) + 1;
+            if (k !== 'OWN_PASSAGE' && k !== 'UNIT_DISPUTE_ID') per[d.id] = k;
+        }
+        if (r.SPECS_AFFECTS.state === 'AFFECTS_LINK_ONLY') cellsOut.push({ cellId: r.cellId, corrected: r.DISPUTED_CORRECTED.state, affectsOnly: per });
+    }
+    return { note: 'Advisory. SPECS /disputes[].affects names the candidates a dispute bears on; a cell is AFFECTS_LINK_ONLY when such a dispute is not already an OWN-tier or unit signal of the cell. Not folded into DISPUTED_CORRECTED.',
+        links: rows.reduce((n, r) => n + r.SPECS_AFFECTS.items.length, 0), linksByOverlapResult: sortObj(counts), affectsLinkOnlyCells: cellsOut };
+}
+
+/** LOW review item: occurrences of forms the literal token matcher does not read, in J2 lines cited by SPECS disputes, and
+ *  the rejected (cell, line) verdicts whose line holds an alias form of that cell's star. */
+function literalMisses(rows, method, j2) {
+    const forms = method.literalMatcherUnmatchedForms;
+    const cited = new Set();
+    for (const r of rows) for (const d of [...r.SPECS_DISPUTE.verified, ...r.SPECS_DISPUTE.rejected]) for (const o of d.overlaps) if (o.cited.assert.source === 'J2') for (const n of Object.keys(o.lines)) cited.add(Number(n));
+    const occurrences = {};
+    for (const [form, stars] of Object.entries(forms)) {
+        let occ = 0; const lines = [];
+        for (const n of [...cited].sort((a, b) => a - b)) { const c = j2.lines[n - 1].split(form).length - 1; if (c) { occ += c; lines.push(n); } }
+        occurrences[form] = { stars, citedLinesWithForm: lines.length, occurrences: occ, lines };
+    }
+    const rejectedWithAlias = [];
+    for (const r of rows) for (const d of r.SPECS_DISPUTE.rejected) for (const o of d.overlaps) {
+        if (o.cited.assert.source !== 'J2') continue;
+        for (const [n, v] of Object.entries(o.lines)) {
+            if (v !== 'REJECTED_OTHER_STAR_ENTRY') continue;
+            const hit = Object.entries(forms).filter(([f, s]) => s.includes(r.starId) && j2.lines[Number(n) - 1].includes(f)).map(([f]) => f);
+            if (hit.length) rejectedWithAlias.push({ cellId: r.cellId, disputeId: d.id, line: Number(n), forms: hit });
+        }
+    }
+    return { note: 'Counts over distinct J2 lines that are candidate-overlap lines of SPECS disputes. 日 and 月 are single characters that also occur in non-star words (日生, 月 as month), so their counts are upper bounds.',
+        citedLines: cited.size, occurrences, rejectedLinesWithAliasOfCellStar: rejectedWithAlias.length,
+        rejectedCellDisputePairsWithAlias: [...new Set(rejectedWithAlias.map((x) => `${x.cellId}|${x.disputeId}`))].length, rejectedWithAlias };
+}
+
+export function summarize(rows, { specs, review, method, j2 }) {
     const i = method.inputs;
     const pairVerdicts = {}, lineVerdicts = {};
     for (const r of rows) for (const d of [...r.SPECS_DISPUTE.verified, ...r.SPECS_DISPUTE.rejected]) {
@@ -300,7 +388,7 @@ export function summarize(rows, { specs, review, method }) {
     const menh = rows.filter((r) => r.palaceId === 'menh').map((r) => {
         const rc = reviewCells.get(r.cellId), reviewIds = rc ? rc.c.disputes.specsDisputes.map((d) => d.id) : null;
         return { cellId: r.cellId, frozenDisputed: r.frozenLedger.DISPUTED.state, correctedDisputed: r.DISPUTED_CORRECTED.state, specsDisputeIds: r.SPECS_DISPUTE.disputeIds,
-            namedOnlyIds: r.SPECS_DISPUTE.namedOnlyIds, rejectedOverlapIds: r.SPECS_DISPUTE.rejectedIds, dispositionIds: r.DISPOSITION.ids, unitDisputeIds: r.UNIT_DISPUTE_IDS.ids, candidateSpecs: r.CANDIDATE_SPECS.count,
+            namedOnlyIds: r.SPECS_DISPUTE.namedOnlyIds, rejectedOverlapIds: r.SPECS_DISPUTE.rejectedIds, dispositionIds: r.DISPOSITION.ids, unitDisputeIds: r.UNIT_DISPUTE_IDS.ids, affectsOnlyIds: r.SPECS_AFFECTS.affectsOnlyIds, candidateSpecs: r.CANDIDATE_SPECS.count,
             unitAuthored: r.frozenLedger.UNIT_AUTHORED.state,
             reviewPacketSpecsDisputes: rc ? { ids: reviewIds, sameSetAsThisPacket: JSON.stringify([...reviewIds].sort()) === JSON.stringify(r.SPECS_DISPUTE.disputeIds),
                 evidence: at(i.ledgerReview, `/cells/${rc.n}`, { cellId: r.cellId }) } : null };
@@ -324,11 +412,15 @@ export function summarize(rows, { specs, review, method }) {
         },
         changedCells: rows.filter((r) => r.DISPUTED_CORRECTED.changed).map((r) => ({ cellId: r.cellId, frozen: r.frozenLedger.DISPUTED.state, corrected: r.DISPUTED_CORRECTED.state,
             signalFamilies: r.DISPUTED_CORRECTED.signalFamilies, namedOnlyFamilies: r.DISPUTED_CORRECTED.namedOnlyFamilies, specsDisputeIds: r.SPECS_DISPUTE.disputeIds,
-            namedOnlyDisputeIds: r.SPECS_DISPUTE.namedOnlyIds, dispositionIds: r.DISPOSITION.ids, namedOnlyDispositionIds: r.DISPOSITION.namedOnlyIds, unitDisputeIds: r.UNIT_DISPUTE_IDS.ids })),
+            namedOnlyDisputeIds: r.SPECS_DISPUTE.namedOnlyIds, dispositionIds: r.DISPOSITION.ids, namedOnlyDispositionIds: r.DISPOSITION.namedOnlyIds, unitDisputeIds: r.UNIT_DISPUTE_IDS.ids,
+            affectsOnlyIds: r.SPECS_AFFECTS.affectsOnlyIds })),
         unitAuthoredNoneWithCandidates: rows.filter((r) => r.frozenLedger.UNIT_AUTHORED.state === 'NONE' && r.CANDIDATE_SPECS.state === 'CANDIDATES').map((r) => ({ cellId: r.cellId, candidates: r.CANDIDATE_SPECS.count })),
         candidateTotals: { candidates: rows.reduce((n, r) => n + r.CANDIDATE_SPECS.count, 0), specsCandidates: specs.candidates.length, cells: rows.filter((r) => r.CANDIDATE_SPECS.count).length },
         dispositionCells: rows.filter((r) => r.DISPOSITION.state === 'RECORDED').map((r) => ({ cellId: r.cellId, ids: r.DISPOSITION.ids, via: Object.fromEntries(r.DISPOSITION.items.map((d) => [d.id, d.via])) })),
         candidateLinkCrossCheck: crossCheck(disputeIndex),
+        affectsLinks: affectsSummary(rows),
+        literalMatcherMisses: literalMisses(rows, method, j2),
+        j2PairContinuations: j2.continuations,
         unattributedOpenDisputes: disputeIndex.filter((d) => d.state === 'OPEN' && !d.ownPassageCells.length && !d.namedOnlyCells.length && !d.unitCells.length).map((d) => d.id),
         disputeIndex,
         menh,

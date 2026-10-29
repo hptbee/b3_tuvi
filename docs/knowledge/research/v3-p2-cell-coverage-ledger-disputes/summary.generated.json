@@ -25,6 +25,11 @@
    "CANDIDATES": 27,
    "NONE": 141
   },
+  "SPECS_AFFECTS": {
+   "AFFECTS_LINK_ONLY": 18,
+   "CONFIRMED_BY_OVERLAP": 9,
+   "NONE": 141
+  },
   "DISPUTED_CORRECTED": {
    "DISPUTED": 77,
    "DISPUTED_NAMED_ONLY": 27,
@@ -139,7 +144,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "menh:thien_phu",
@@ -173,7 +179,8 @@
     "DSP-59",
     "DSP-64",
     "DSP-65"
-   ]
+   ],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "menh:vu_khuc",
@@ -190,7 +197,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "menh:liem_trinh",
@@ -207,7 +215,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "menh:thai_am",
@@ -226,7 +235,8 @@
     "B10D18"
    ],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "menh:tham_lang",
@@ -242,7 +252,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "menh:thien_tuong",
@@ -258,7 +269,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "menh:that_sat",
@@ -274,7 +286,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "menh:pha_quan",
@@ -291,7 +304,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "phuc_duc:thien_phu",
@@ -316,7 +330,12 @@
    "namedOnlyDispositionIds": [
     "B8D17"
    ],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": [
+    "DSP-29",
+    "DSP-36",
+    "DSP-60"
+   ]
   },
   {
    "cellId": "phuc_duc:thai_duong",
@@ -332,7 +351,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "phuc_duc:vu_khuc",
@@ -352,7 +372,8 @@
    "namedOnlyDispositionIds": [
     "B8D17"
    ],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "phuc_duc:thien_dong",
@@ -372,7 +393,8 @@
    "namedOnlyDispositionIds": [
     "B19D19"
    ],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "phuc_duc:liem_trinh",
@@ -396,7 +418,8 @@
    "namedOnlyDispositionIds": [
     "B8D17"
    ],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "phuc_duc:cu_mon",
@@ -412,7 +435,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "phuc_duc:thien_tuong",
@@ -434,7 +458,8 @@
    "namedOnlyDispositionIds": [
     "B8D17"
    ],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "phuc_duc:thien_luong",
@@ -450,7 +475,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "phuc_duc:that_sat",
@@ -467,7 +493,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "phuc_duc:pha_quan",
@@ -490,7 +517,8 @@
     "B8D17"
    ],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "dien_trach:thien_phu",
@@ -507,7 +535,10 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": [
+    "DSP-04"
+   ]
   },
   {
    "cellId": "dien_trach:vu_khuc",
@@ -524,7 +555,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "dien_trach:liem_trinh",
@@ -544,7 +576,8 @@
    "namedOnlyDispositionIds": [
     "B8D16"
    ],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "dien_trach:tham_lang",
@@ -560,7 +593,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "dien_trach:thien_tuong",
@@ -583,7 +617,8 @@
    "namedOnlyDispositionIds": [
     "B8D16"
    ],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "dien_trach:pha_quan",
@@ -606,7 +641,8 @@
     "B8D16"
    ],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "quan_loc:thien_phu",
@@ -622,7 +658,10 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": [
+    "DSP-29"
+   ]
   },
   {
    "cellId": "quan_loc:thai_duong",
@@ -641,7 +680,8 @@
    "namedOnlyDispositionIds": [
     "B19D20"
    ],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "quan_loc:vu_khuc",
@@ -657,7 +697,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "quan_loc:liem_trinh",
@@ -673,7 +714,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "quan_loc:thai_am",
@@ -692,7 +734,8 @@
    "namedOnlyDispositionIds": [
     "B19D20"
    ],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "quan_loc:tham_lang",
@@ -708,7 +751,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "quan_loc:cu_mon",
@@ -727,7 +771,8 @@
    "namedOnlyDispositionIds": [
     "B19D20"
    ],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "quan_loc:thien_tuong",
@@ -743,7 +788,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "no_boc:tu_vi",
@@ -761,7 +807,11 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": [
+    "DSP-18",
+    "DSP-37"
+   ]
   },
   {
    "cellId": "no_boc:thien_phu",
@@ -785,7 +835,8 @@
     "p1Followups/0"
    ],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "no_boc:thai_duong",
@@ -804,7 +855,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "no_boc:vu_khuc",
@@ -822,7 +874,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "no_boc:thien_dong",
@@ -850,6 +903,9 @@
     "DSP-55",
     "DSP-56",
     "DSP-60"
+   ],
+   "affectsOnlyIds": [
+    "DSP-02"
    ]
   },
   {
@@ -871,7 +927,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "no_boc:thai_am",
@@ -892,7 +949,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "no_boc:tham_lang",
@@ -912,7 +970,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "no_boc:cu_mon",
@@ -930,7 +989,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "no_boc:thien_tuong",
@@ -948,7 +1008,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "no_boc:that_sat",
@@ -964,7 +1025,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "no_boc:pha_quan",
@@ -986,7 +1048,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "thien_di:thien_phu",
@@ -1007,7 +1070,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "thien_di:thien_dong",
@@ -1024,7 +1088,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "thien_di:liem_trinh",
@@ -1041,7 +1106,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "thien_di:thai_am",
@@ -1061,7 +1127,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "thien_di:cu_mon",
@@ -1078,7 +1145,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "thien_di:thien_tuong",
@@ -1098,7 +1166,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "thien_di:thien_luong",
@@ -1114,7 +1183,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "thien_di:pha_quan",
@@ -1131,7 +1201,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "tat_ach:thien_phu",
@@ -1147,7 +1218,8 @@
     "B4D06"
    ],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "tai_bach:tu_vi",
@@ -1164,7 +1236,11 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": [
+    "DSP-28",
+    "DSP-37"
+   ]
   },
   {
    "cellId": "tai_bach:thien_phu",
@@ -1183,7 +1259,14 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": [
+    "DSP-04",
+    "DSP-06",
+    "DSP-25",
+    "DSP-29",
+    "DSP-60"
+   ]
   },
   {
    "cellId": "tai_bach:thai_duong",
@@ -1199,7 +1282,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "tai_bach:vu_khuc",
@@ -1223,7 +1307,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "tai_bach:thien_dong",
@@ -1239,7 +1324,11 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": [
+    "DSP-02",
+    "DSP-55"
+   ]
   },
   {
    "cellId": "tai_bach:liem_trinh",
@@ -1259,7 +1348,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "tai_bach:tham_lang",
@@ -1279,7 +1369,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "tai_bach:cu_mon",
@@ -1295,7 +1386,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "tai_bach:pha_quan",
@@ -1312,7 +1404,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "phu_the:thien_phu",
@@ -1331,7 +1424,10 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": [
+    "DSP-58"
+   ]
   },
   {
    "cellId": "phu_the:thai_am",
@@ -1347,7 +1443,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "phu_the:tham_lang",
@@ -1364,7 +1461,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "phu_the:thien_tuong",
@@ -1381,7 +1479,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "huynh_de:thien_phu",
@@ -1399,7 +1498,11 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": [
+    "DSP-06",
+    "DSP-54"
+   ]
   },
   {
    "cellId": "huynh_de:thai_duong",
@@ -1415,7 +1518,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "huynh_de:vu_khuc",
@@ -1432,7 +1536,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "huynh_de:thien_dong",
@@ -1448,7 +1553,10 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": [
+    "DSP-02"
+   ]
   },
   {
    "cellId": "huynh_de:liem_trinh",
@@ -1468,7 +1576,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "huynh_de:tham_lang",
@@ -1484,7 +1593,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "huynh_de:cu_mon",
@@ -1500,7 +1610,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "huynh_de:thien_tuong",
@@ -1521,7 +1632,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "huynh_de:thien_luong",
@@ -1537,7 +1649,8 @@
    "namedOnlyDisputeIds": [],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   },
   {
    "cellId": "huynh_de:that_sat",
@@ -1553,7 +1666,8 @@
    ],
    "dispositionIds": [],
    "namedOnlyDispositionIds": [],
-   "unitDisputeIds": []
+   "unitDisputeIds": [],
+   "affectsOnlyIds": []
   }
  ],
  "unitAuthoredNoneWithCandidates": [
@@ -2114,6 +2228,402 @@
    }
   ]
  },
+ "affectsLinks": {
+  "note": "Advisory. SPECS /disputes[].affects names the candidates a dispute bears on; a cell is AFFECTS_LINK_ONLY when such a dispute is not already an OWN-tier or unit signal of the cell. Not folded into DISPUTED_CORRECTED.",
+  "links": 102,
+  "linksByOverlapResult": {
+   "NAMED_ONLY": 3,
+   "NO_OVERLAP_WITH_RECORD_SPANS": 30,
+   "OWN_PASSAGE": 62,
+   "REJECTED_OVERLAP": 3,
+   "UNIT_DISPUTE_ID": 4
+  },
+  "affectsLinkOnlyCells": [
+   {
+    "cellId": "menh:thien_dong",
+    "corrected": "DISPUTED",
+    "affectsOnly": {
+     "DSP-02": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-44": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-59": "NO_OVERLAP_WITH_RECORD_SPANS"
+    }
+   },
+   {
+    "cellId": "phuc_duc:tu_vi",
+    "corrected": "DISPUTED",
+    "affectsOnly": {
+     "DSP-09": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-55": "NO_OVERLAP_WITH_RECORD_SPANS"
+    }
+   },
+   {
+    "cellId": "phuc_duc:thien_phu",
+    "corrected": "DISPUTED",
+    "affectsOnly": {
+     "DSP-29": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-36": "NAMED_ONLY",
+     "DSP-60": "NO_OVERLAP_WITH_RECORD_SPANS"
+    }
+   },
+   {
+    "cellId": "dien_trach:tu_vi",
+    "corrected": "DISPUTED",
+    "affectsOnly": {
+     "DSP-37": "NO_OVERLAP_WITH_RECORD_SPANS"
+    }
+   },
+   {
+    "cellId": "dien_trach:thien_phu",
+    "corrected": "DISPUTED_NAMED_ONLY",
+    "affectsOnly": {
+     "DSP-04": "NAMED_ONLY"
+    }
+   },
+   {
+    "cellId": "dien_trach:thien_dong",
+    "corrected": "NONE_RECORDED",
+    "affectsOnly": {
+     "DSP-02": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-55": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-60": "NO_OVERLAP_WITH_RECORD_SPANS"
+    }
+   },
+   {
+    "cellId": "quan_loc:tu_vi",
+    "corrected": "NONE_RECORDED",
+    "affectsOnly": {
+     "DSP-34": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-37": "NO_OVERLAP_WITH_RECORD_SPANS"
+    }
+   },
+   {
+    "cellId": "quan_loc:thien_phu",
+    "corrected": "DISPUTED",
+    "affectsOnly": {
+     "DSP-29": "NO_OVERLAP_WITH_RECORD_SPANS"
+    }
+   },
+   {
+    "cellId": "no_boc:tu_vi",
+    "corrected": "DISPUTED",
+    "affectsOnly": {
+     "DSP-18": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-37": "NO_OVERLAP_WITH_RECORD_SPANS"
+    }
+   },
+   {
+    "cellId": "no_boc:thien_dong",
+    "corrected": "DISPUTED",
+    "affectsOnly": {
+     "DSP-02": "NO_OVERLAP_WITH_RECORD_SPANS"
+    }
+   },
+   {
+    "cellId": "tai_bach:tu_vi",
+    "corrected": "DISPUTED",
+    "affectsOnly": {
+     "DSP-28": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-37": "NO_OVERLAP_WITH_RECORD_SPANS"
+    }
+   },
+   {
+    "cellId": "tai_bach:thien_phu",
+    "corrected": "DISPUTED",
+    "affectsOnly": {
+     "DSP-04": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-06": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-25": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-29": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-60": "NO_OVERLAP_WITH_RECORD_SPANS"
+    }
+   },
+   {
+    "cellId": "tai_bach:thien_dong",
+    "corrected": "DISPUTED",
+    "affectsOnly": {
+     "DSP-02": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-55": "NO_OVERLAP_WITH_RECORD_SPANS"
+    }
+   },
+   {
+    "cellId": "phu_the:thien_phu",
+    "corrected": "DISPUTED_NAMED_ONLY",
+    "affectsOnly": {
+     "DSP-58": "REJECTED_OVERLAP"
+    }
+   },
+   {
+    "cellId": "phu_the:thien_dong",
+    "corrected": "NONE_RECORDED",
+    "affectsOnly": {
+     "DSP-02": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-45": "REJECTED_OVERLAP",
+     "DSP-58": "REJECTED_OVERLAP"
+    }
+   },
+   {
+    "cellId": "huynh_de:tu_vi",
+    "corrected": "DISPUTED",
+    "affectsOnly": {
+     "DSP-54": "NO_OVERLAP_WITH_RECORD_SPANS"
+    }
+   },
+   {
+    "cellId": "huynh_de:thien_phu",
+    "corrected": "DISPUTED_NAMED_ONLY",
+    "affectsOnly": {
+     "DSP-06": "NO_OVERLAP_WITH_RECORD_SPANS",
+     "DSP-54": "NAMED_ONLY"
+    }
+   },
+   {
+    "cellId": "huynh_de:thien_dong",
+    "corrected": "DISPUTED",
+    "affectsOnly": {
+     "DSP-02": "NO_OVERLAP_WITH_RECORD_SPANS"
+    }
+   }
+  ]
+ },
+ "literalMatcherMisses": {
+  "note": "Counts over distinct J2 lines that are candidate-overlap lines of SPECS disputes. 日 and 月 are single characters that also occur in non-star words (日生, 月 as month), so their counts are upper bounds.",
+  "citedLines": 92,
+  "occurrences": {
+   "紫府": {
+    "stars": [
+     "tu_vi",
+     "thien_phu"
+    ],
+    "citedLinesWithForm": 0,
+    "occurrences": 0,
+    "lines": []
+   },
+   "日": {
+    "stars": [
+     "thai_duong"
+    ],
+    "citedLinesWithForm": 2,
+    "occurrences": 2,
+    "lines": [
+     127,
+     798
+    ]
+   },
+   "月": {
+    "stars": [
+     "thai_am"
+    ],
+    "citedLinesWithForm": 2,
+    "occurrences": 2,
+    "lines": [
+     127,
+     211
+    ]
+   },
+   "夫同": {
+    "stars": [
+     "thien_dong"
+    ],
+    "citedLinesWithForm": 1,
+    "occurrences": 1,
+    "lines": [
+     585
+    ]
+   }
+  },
+  "rejectedLinesWithAliasOfCellStar": 2,
+  "rejectedCellDisputePairsWithAlias": 2,
+  "rejectedWithAlias": [
+   {
+    "cellId": "phuc_duc:thai_duong",
+    "disputeId": "DSP-55",
+    "line": 798,
+    "forms": [
+     "日"
+    ]
+   },
+   {
+    "cellId": "phu_the:thien_dong",
+    "disputeId": "DSP-45",
+    "line": 585,
+    "forms": [
+     "夫同"
+    ]
+   }
+  ]
+ },
+ "j2PairContinuations": [
+  {
+   "line": 580,
+   "palaceId": "phu_the",
+   "token": "太陰",
+   "star": "thai_am",
+   "continues": "thai_duong",
+   "ambiguous": true,
+   "nextEntry": "vu_khuc",
+   "entryReadingBreaksOrder": true
+  },
+  {
+   "line": 606,
+   "palaceId": "tu_tuc",
+   "token": "天府",
+   "star": "thien_phu",
+   "continues": "tu_vi",
+   "ambiguous": true,
+   "nextEntry": "thien_co",
+   "entryReadingBreaksOrder": true
+  },
+  {
+   "line": 615,
+   "palaceId": "tu_tuc",
+   "token": "太陽",
+   "star": "thai_duong",
+   "continues": "thai_am",
+   "ambiguous": false,
+   "nextEntry": "tham_lang",
+   "entryReadingBreaksOrder": false
+  },
+  {
+   "line": 619,
+   "palaceId": "tu_tuc",
+   "token": "紫微",
+   "star": "tu_vi",
+   "continues": "thien_tuong",
+   "ambiguous": false,
+   "nextEntry": "thien_luong",
+   "entryReadingBreaksOrder": false
+  },
+  {
+   "line": 635,
+   "palaceId": "tai_bach",
+   "token": "天府",
+   "star": "thien_phu",
+   "continues": "tu_vi",
+   "ambiguous": true,
+   "nextEntry": "thien_co",
+   "entryReadingBreaksOrder": true
+  },
+  {
+   "line": 639,
+   "palaceId": "tai_bach",
+   "token": "七殺",
+   "star": "that_sat",
+   "continues": "vu_khuc",
+   "ambiguous": true,
+   "nextEntry": "thien_dong",
+   "entryReadingBreaksOrder": true
+  },
+  {
+   "line": 642,
+   "palaceId": "tai_bach",
+   "token": "七殺",
+   "star": "that_sat",
+   "continues": "liem_trinh",
+   "ambiguous": true,
+   "nextEntry": "thien_phu",
+   "entryReadingBreaksOrder": true
+  },
+  {
+   "line": 647,
+   "palaceId": "tai_bach",
+   "token": "太陽",
+   "star": "thai_duong",
+   "continues": "cu_mon",
+   "ambiguous": false,
+   "nextEntry": "thien_tuong",
+   "entryReadingBreaksOrder": false
+  },
+  {
+   "line": 650,
+   "palaceId": "tai_bach",
+   "token": "天機",
+   "star": "thien_co",
+   "continues": "thien_luong",
+   "ambiguous": false,
+   "nextEntry": "pha_quan",
+   "entryReadingBreaksOrder": false
+  },
+  {
+   "line": 652,
+   "palaceId": "tai_bach",
+   "token": "武曲",
+   "star": "vu_khuc",
+   "continues": "pha_quan",
+   "ambiguous": false,
+   "nextEntry": null,
+   "entryReadingBreaksOrder": false
+  },
+  {
+   "line": 751,
+   "palaceId": "quan_loc",
+   "token": "武曲",
+   "star": "vu_khuc",
+   "continues": "thien_tuong",
+   "ambiguous": false,
+   "nextEntry": "thien_luong",
+   "entryReadingBreaksOrder": false
+  },
+  {
+   "line": 770,
+   "palaceId": "dien_trach",
+   "token": "天相",
+   "star": "thien_tuong",
+   "continues": "vu_khuc",
+   "ambiguous": true,
+   "nextEntry": "thien_dong",
+   "entryReadingBreaksOrder": true
+  },
+  {
+   "line": 795,
+   "palaceId": "phuc_duc",
+   "token": "七殺",
+   "star": "that_sat",
+   "continues": "vu_khuc",
+   "ambiguous": true,
+   "nextEntry": "thien_dong",
+   "entryReadingBreaksOrder": true
+  },
+  {
+   "line": 804,
+   "palaceId": "phuc_duc",
+   "token": "紫微",
+   "star": "tu_vi",
+   "continues": "that_sat",
+   "ambiguous": false,
+   "nextEntry": "pha_quan",
+   "entryReadingBreaksOrder": false
+  },
+  {
+   "line": 821,
+   "palaceId": "phu_mau",
+   "token": "太陰",
+   "star": "thai_am",
+   "continues": "thien_co",
+   "ambiguous": true,
+   "nextEntry": "thai_duong",
+   "entryReadingBreaksOrder": true
+  },
+  {
+   "line": 823,
+   "palaceId": "phu_mau",
+   "token": "太陰",
+   "star": "thai_am",
+   "continues": "thai_duong",
+   "ambiguous": true,
+   "nextEntry": "vu_khuc",
+   "entryReadingBreaksOrder": true
+  },
+  {
+   "line": 833,
+   "palaceId": "phu_mau",
+   "token": "天同",
+   "star": "thien_dong",
+   "continues": "thien_luong",
+   "ambiguous": false,
+   "nextEntry": "that_sat",
+   "entryReadingBreaksOrder": false
+  }
+ ],
  "unattributedOpenDisputes": [
   "DSP-02",
   "DSP-03",
@@ -4279,6 +4789,7 @@
    "rejectedOverlapIds": [],
    "dispositionIds": [],
    "unitDisputeIds": [],
+   "affectsOnlyIds": [],
    "candidateSpecs": 27,
    "unitAuthored": "NONE",
    "reviewPacketSpecsDisputes": {
@@ -4335,6 +4846,7 @@
     "DSP-64",
     "DSP-65"
    ],
+   "affectsOnlyIds": [],
    "candidateSpecs": 20,
    "unitAuthored": "AUTHORED",
    "reviewPacketSpecsDisputes": {
@@ -4368,6 +4880,7 @@
    "rejectedOverlapIds": [],
    "dispositionIds": [],
    "unitDisputeIds": [],
+   "affectsOnlyIds": [],
    "candidateSpecs": 0,
    "unitAuthored": "NONE",
    "reviewPacketSpecsDisputes": {
@@ -4394,6 +4907,7 @@
    "rejectedOverlapIds": [],
    "dispositionIds": [],
    "unitDisputeIds": [],
+   "affectsOnlyIds": [],
    "candidateSpecs": 0,
    "unitAuthored": "NONE",
    "reviewPacketSpecsDisputes": {
@@ -4432,6 +4946,11 @@
     "B19D19"
    ],
    "unitDisputeIds": [],
+   "affectsOnlyIds": [
+    "DSP-02",
+    "DSP-44",
+    "DSP-59"
+   ],
    "candidateSpecs": 33,
    "unitAuthored": "NONE",
    "reviewPacketSpecsDisputes": {
@@ -4468,6 +4987,7 @@
    "rejectedOverlapIds": [],
    "dispositionIds": [],
    "unitDisputeIds": [],
+   "affectsOnlyIds": [],
    "candidateSpecs": 0,
    "unitAuthored": "NONE",
    "reviewPacketSpecsDisputes": {
@@ -4498,6 +5018,7 @@
     "B10D18"
    ],
    "unitDisputeIds": [],
+   "affectsOnlyIds": [],
    "candidateSpecs": 0,
    "unitAuthored": "NONE",
    "reviewPacketSpecsDisputes": {
@@ -4525,6 +5046,7 @@
    "rejectedOverlapIds": [],
    "dispositionIds": [],
    "unitDisputeIds": [],
+   "affectsOnlyIds": [],
    "candidateSpecs": 0,
    "unitAuthored": "NONE",
    "reviewPacketSpecsDisputes": {
@@ -4550,6 +5072,7 @@
    "rejectedOverlapIds": [],
    "dispositionIds": [],
    "unitDisputeIds": [],
+   "affectsOnlyIds": [],
    "candidateSpecs": 0,
    "unitAuthored": "NONE",
    "reviewPacketSpecsDisputes": {
@@ -4575,6 +5098,7 @@
    "rejectedOverlapIds": [],
    "dispositionIds": [],
    "unitDisputeIds": [],
+   "affectsOnlyIds": [],
    "candidateSpecs": 0,
    "unitAuthored": "NONE",
    "reviewPacketSpecsDisputes": {
@@ -4602,6 +5126,7 @@
     "B4D08"
    ],
    "unitDisputeIds": [],
+   "affectsOnlyIds": [],
    "candidateSpecs": 0,
    "unitAuthored": "NONE",
    "reviewPacketSpecsDisputes": {
@@ -4629,6 +5154,7 @@
     "B4D03"
    ],
    "unitDisputeIds": [],
+   "affectsOnlyIds": [],
    "candidateSpecs": 0,
    "unitAuthored": "NONE",
    "reviewPacketSpecsDisputes": {
@@ -4656,6 +5182,7 @@
    "rejectedOverlapIds": [],
    "dispositionIds": [],
    "unitDisputeIds": [],
+   "affectsOnlyIds": [],
    "candidateSpecs": 0,
    "unitAuthored": "NONE",
    "reviewPacketSpecsDisputes": {
@@ -4684,6 +5211,7 @@
    "rejectedOverlapIds": [],
    "dispositionIds": [],
    "unitDisputeIds": [],
+   "affectsOnlyIds": [],
    "candidateSpecs": 0,
    "unitAuthored": "NONE",
    "reviewPacketSpecsDisputes": {

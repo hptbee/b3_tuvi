@@ -172,7 +172,12 @@ export function recount(method, read = json, readText = text) {
         const unitIds = [...new Set(units.flatMap((u) => u.disputes ?? []))].sort();
         const candidates = specs.candidates.filter((c) => c.starId === starId && c.palaceRole === palaceId).length;
         const ownState = fc.DISPUTED.state === 'DISPUTED' || own.length || dOwn.length || unitIds.length;
-        out[fc.cellId] = { own: own.sort(), named: named.sort(), dispositions: dOwn, dispositionsNamed: dNamed, unitIds, candidates,
+        // Affects links: candidate id 'CSI-v<n>-' + starId + '-' + palaceId + '-<nn>' (matched by building the expected infix).
+        const infix = `-${starId}-${palaceId}-`;
+        const affects = [...new Set(specs.disputes.filter((d) => (d.affects ?? []).some((a) => /^CSI-v\d+-/.test(a) && a.replace(/^CSI-v\d+/, '').replace(/\d+$/, '') === infix)).map((d) => d.id))].sort();
+        const affectsOnly = affects.filter((id) => !own.includes(id) && !unitIds.includes(id));
+        out[fc.cellId] = { own: own.sort(), named: named.sort(), dispositions: dOwn, dispositionsNamed: dNamed, unitIds, candidates, affects, affectsOnly,
+            affectsState: !affects.length ? 'NONE' : affectsOnly.length ? 'AFFECTS_LINK_ONLY' : 'CONFIRMED_BY_OVERLAP',
             state: ownState ? 'DISPUTED' : named.length || dNamed.length ? 'DISPUTED_NAMED_ONLY' : 'NONE_RECORDED' };
     }
     return out;
@@ -188,6 +193,8 @@ export function compareRecount(doc, counts) {
         if (!same(c.DISPOSITION.ids, r.dispositions)) problems.push(`${c.cellId}: disposition ids ${c.DISPOSITION.ids} != recount ${r.dispositions}`);
         if (!same(c.DISPOSITION.namedOnlyIds, r.dispositionsNamed)) problems.push(`${c.cellId}: named disposition ids differ from recount`);
         if (!same(c.UNIT_DISPUTE_IDS.ids, r.unitIds)) problems.push(`${c.cellId}: unit dispute ids differ from recount`);
+        if (!same(c.SPECS_AFFECTS.ids, r.affects) || !same(c.SPECS_AFFECTS.affectsOnlyIds, r.affectsOnly) || c.SPECS_AFFECTS.state !== r.affectsState) problems.push(`${c.cellId}: SPECS_AFFECTS differs from recount`);
+        if (c.DISPUTED_CORRECTED.advisory !== (r.affectsState === 'AFFECTS_LINK_ONLY' ? 'AFFECTS_LINK_ONLY' : null) || !same(c.DISPUTED_CORRECTED.affectsOnlyIds, r.affectsOnly)) problems.push(`${c.cellId}: DISPUTED_CORRECTED advisory differs from recount`);
         if (c.CANDIDATE_SPECS.count !== r.candidates || c.CANDIDATE_SPECS.candidates.length !== r.candidates) problems.push(`${c.cellId}: candidate count differs from recount`);
         if (c.DISPUTED_CORRECTED.state !== r.state) problems.push(`${c.cellId}: DISPUTED_CORRECTED ${c.DISPUTED_CORRECTED.state} != recount ${r.state}`);
         if (c.DISPUTED_CORRECTED.changed !== (c.DISPUTED_CORRECTED.state !== c.frozenLedger.DISPUTED.state)) problems.push(`${c.cellId}: changed flag wrong`);
@@ -202,6 +209,9 @@ export function validateSummary(doc, summary) {
         if (Object.values(t).reduce((a, b) => a + b, 0) !== 168) problems.push(`${axis}: counts do not sum to 168`);
         for (const [s, n] of Object.entries(t)) if (doc.cells.filter((c) => c[axis].state === s).length !== n) problems.push(`${axis}.${s}: summary count differs`);
     }
+    const affOnly = doc.cells.filter((c) => c.SPECS_AFFECTS.state === 'AFFECTS_LINK_ONLY').map((c) => c.cellId);
+    if (JSON.stringify(affOnly) !== JSON.stringify(summary.affectsLinks.affectsLinkOnlyCells.map((c) => c.cellId))) problems.push('affectsLinkOnlyCells differ from the cells');
+    if (summary.affectsLinks.links !== doc.cells.reduce((n, c) => n + c.SPECS_AFFECTS.items.length, 0)) problems.push('affects link count differs from the cells');
     const changed = doc.cells.filter((c) => c.DISPUTED_CORRECTED.changed).map((c) => c.cellId);
     if (JSON.stringify(changed) !== JSON.stringify(summary.changedCells.map((c) => c.cellId))) problems.push('changedCells differ from the cells');
     return problems;

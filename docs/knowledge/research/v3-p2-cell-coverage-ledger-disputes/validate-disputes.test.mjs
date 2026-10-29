@@ -118,6 +118,56 @@ test('tampered state or dispute list fails the recount', () => {
     assert.ok(compareRecount(d2, counts).some((p) => p.includes('quan_loc:vu_khuc')));
 });
 
+test('SPECS affects links: advisory axis reproduces the review of PR #276 and an independent link count', () => {
+    const specs = raw(method.inputs.contextualSpecs);
+    const pairs = new Set();
+    for (const d of specs.disputes) for (const a of d.affects ?? []) {
+        const m = /^CSI-v\d+-(.+)-\d+$/.exec(a);
+        const p = m && ['menh', 'huynh_de', 'phu_the', 'tu_tuc', 'tai_bach', 'tat_ach', 'thien_di', 'no_boc', 'quan_loc', 'dien_trach', 'phuc_duc', 'phu_mau'].find((x) => m[1].endsWith(`-${x}`));
+        assert.ok(p, a);
+        pairs.add(`${d.id}|${p}:${m[1].slice(0, -p.length - 1)}`);
+    }
+    assert.equal(pairs.size, 102);
+    assert.equal(summary.affectsLinks.links, 102);
+    const want = { 'quan_loc:tu_vi': ['NONE_RECORDED', ['DSP-34', 'DSP-37']], 'phu_the:thien_dong': ['NONE_RECORDED', ['DSP-02', 'DSP-45', 'DSP-58']],
+        'dien_trach:thien_dong': ['NONE_RECORDED', ['DSP-02', 'DSP-55', 'DSP-60']], 'huynh_de:thien_phu': ['DISPUTED_NAMED_ONLY', ['DSP-06', 'DSP-54']],
+        'dien_trach:thien_phu': ['DISPUTED_NAMED_ONLY', ['DSP-04']], 'phu_the:thien_phu': ['DISPUTED_NAMED_ONLY', ['DSP-58']] };
+    for (const [id, [state, ids]] of Object.entries(want)) {
+        const c = cell(doc, id);
+        assert.equal(c.DISPUTED_CORRECTED.state, state, id);
+        assert.equal(c.SPECS_AFFECTS.state, 'AFFECTS_LINK_ONLY', id);
+        assert.equal(c.DISPUTED_CORRECTED.advisory, 'AFFECTS_LINK_ONLY', id);
+        assert.deepEqual(c.SPECS_AFFECTS.affectsOnlyIds, ids, id);
+    }
+    const counts = recount(method);
+    const d1 = fresh();
+    cell(d1, 'quan_loc:tu_vi').SPECS_AFFECTS.state = 'NONE';
+    assert.ok(compareRecount(d1, counts).some((p) => p.includes('quan_loc:tu_vi') && p.includes('SPECS_AFFECTS')));
+    const d2 = fresh();
+    cell(d2, 'phu_the:thien_dong').DISPUTED_CORRECTED.advisory = null;
+    assert.ok(compareRecount(d2, counts).some((p) => p.includes('phu_the:thien_dong')));
+    const d3 = fresh();
+    cell(d3, 'quan_loc:tu_vi').SPECS_AFFECTS.items[0].links[0].evidence.pointer = '/disputes/0/affects/0';
+    assert.ok(validatePointers(d3).problems.some((p) => p.includes('is not')));
+});
+
+test('J2 pair continuations: every ambiguous one is pinned and fails the entry reading', () => {
+    const j2 = parseJ2(method, lfText(method.inputs.j2));
+    const amb = j2.continuations.filter((c) => c.ambiguous);
+    assert.deepEqual(amb.map((c) => c.line), method.j2AmbiguousPairContinuationLines);
+    assert.ok(amb.every((c) => c.entryReadingBreaksOrder));
+    const c833 = j2.continuations.find((c) => c.line === 833);
+    assert.equal(c833.token, '天同');
+    assert.equal(c833.continues, 'thien_luong');
+    assert.equal(c833.ambiguous, false);
+    const m = JSON.parse(JSON.stringify(method));
+    m.j2AmbiguousPairContinuationLines = m.j2AmbiguousPairContinuationLines.slice(1);
+    assert.throws(() => parseJ2(m, lfText(method.inputs.j2)), /ambiguous pair continuations/);
+    const lm = summary.literalMatcherMisses;
+    assert.equal(lm.occurrences['紫府'].occurrences, 0);
+    assert.deepEqual(lm.rejectedWithAlias.map((x) => `${x.cellId}|${x.disputeId}|${x.line}`), ['phuc_duc:thai_duong|DSP-55|798', 'phu_the:thien_dong|DSP-45|585']);
+});
+
 test('tampered input pin and shifted J2 layout fail', () => {
     const m = JSON.parse(JSON.stringify(method));
     m.inputSha256LF.contextualSpecs = '0'.repeat(64);

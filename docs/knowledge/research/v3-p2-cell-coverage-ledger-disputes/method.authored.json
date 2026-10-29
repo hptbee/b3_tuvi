@@ -47,20 +47,28 @@
    ],
    "rule": "Count of contextual-stars-v2/SPECS.json /candidates whose palaceRole and starId equal the cell, with counts per classification. A separate axis: it is not UNIT_AUTHORED (Ref001 P2 units) and does not change it. UNIT_AUTHORED NONE with CANDIDATE_SPECS CANDIDATES means existing encodings to migrate, not an empty cell."
   },
+  "SPECS_AFFECTS": {
+   "states": [
+    "AFFECTS_LINK_ONLY",
+    "CONFIRMED_BY_OVERLAP",
+    "NONE"
+   ],
+   "rule": "Advisory axis (review of PR #276). contextual-stars-v2/SPECS.json /disputes[].affects names the candidates a dispute bears on; each candidate id CSI-v<n>-<starId>-<palaceId>-<nn> is parsed to its cell (the id is used even when no /candidates entry carries it). For a cell with at least one such link: CONFIRMED_BY_OVERLAP when every linked dispute is already an OWN-tier SPECS_DISPUTE id or a UNIT_DISPUTE_IDS id of the cell; else AFFECTS_LINK_ONLY (affectsOnlyIds lists the rest). NONE when no link. The axis is not folded into DISPUTED_CORRECTED: an affects link is the dispute author's scope statement about a candidate, not a located line of this cell's passage. It is surfaced as DISPUTED_CORRECTED.advisory so that a NONE_RECORDED or DISPUTED_NAMED_ONLY cell with an explicit link is not read as clean."
+  },
   "DISPUTED_CORRECTED": {
    "states": [
     "DISPUTED",
     "DISPUTED_NAMED_ONLY",
     "NONE_RECORDED"
    ],
-   "rule": "DISPUTED iff the frozen ledger DISPUTED state is DISPUTED, or SPECS_DISPUTE is VERIFIED_OWN_PASSAGE, or DISPOSITION is RECORDED, or UNIT_DISPUTE_IDS is PRESENT (signalFamilies lists which). Else DISPUTED_NAMED_ONLY when the only signals are NAMED-tier (namedOnlyFamilies): the cited line names this star in this palace (a co-host clause inside another entry, or an unsectioned text) but is not in its own entry, so the dispute may or may not concern this cell. Else NONE_RECORDED, which is not proof of agreement. The frozen state is only widened, never narrowed."
+   "rule": "DISPUTED iff the frozen ledger DISPUTED state is DISPUTED, or SPECS_DISPUTE is VERIFIED_OWN_PASSAGE, or DISPOSITION is RECORDED, or UNIT_DISPUTE_IDS is PRESENT (signalFamilies lists which). Else DISPUTED_NAMED_ONLY when the only signals are NAMED-tier (namedOnlyFamilies): the cited line names this star in this palace (a co-host clause inside another entry, or an unsectioned text) but is not in its own entry, so the dispute may or may not concern this cell. Else NONE_RECORDED, which is not proof of agreement. The frozen state is only widened, never narrowed. advisory is AFFECTS_LINK_ONLY when SPECS_AFFECTS is AFFECTS_LINK_ONLY (whatever the state), else null; it never changes the state."
   }
  },
  "lineAttribution": {
   "purpose": "False-positive rule for span overlap. Records of non-Mệnh cells often cite a whole palace section (every star of the section), the general doctrine section (J2:65-85) or the reciprocal Mệnh passage of the same star; a raw overlap there does not place the dispute in this cell's passage.",
   "j2Regions": "J2 lines 1..(menh heading - 1) are GENERAL; the Mệnh section runs from its heading to the line before the huynh_de heading; each other palace section runs from its heading to the line before the next heading; the footer line and after are FOOTER. Heading lines are matched by the palaceSectionHeading pattern and must equal j2HeadingLines.",
   "menhEntries": "Inside the Mệnh section, a line whose trimmed text is exactly two CJK characters is a subsection heading. A heading equal to a major-star token opens that star's entry; any other heading opens a NON_MAJOR entry. The major headings must appear in j2StarOrder and must equal j2MenhMajorHeadingLines.",
-  "palaceEntries": "Inside another palace section, a line starting with a major-star token opens that star's entry, unless the token is immediately followed by 同 and an entry is already open (a pair sub-clause continuing the open entry). A line starting with a supportingEntryPrefixes token opens a NON_MAJOR entry. Any other line continues the open entry, or is INTRO when none is open. Major entries must appear in strictly increasing j2StarOrder.",
+  "palaceEntries": "Inside another palace section, a line starting with a major-star token opens that star's entry, unless the token is immediately followed by 同 and an entry is already open (a pair sub-clause continuing the open entry). A line starting with a supportingEntryPrefixes token opens a NON_MAJOR entry. Any other line continues the open entry, or is INTRO when none is open. Major entries must appear in strictly increasing j2StarOrder. Every such continuation line is listed in summary.j2PairContinuations. A continuation is ambiguous when its star has not yet opened an entry in that section, so it could in principle open one. Guard: every ambiguous continuation must make the entry reading break the section (a later entry of the same star, or a next entry earlier in j2StarOrder), and the ambiguous lines must equal j2AmbiguousPairContinuationLines; otherwise the build fails. At baseline the nine ambiguous lines (J2:580, 606, 635, 639, 642, 770, 795, 821, 823) are pair clauses such as 天府同 inside the Tử Vi entry, and each fails the entry reading. J2:833 天同同… (Phụ Mẫu) is not ambiguous: the Thiên Đồng entry already opened at J2:825, so it continues the Thiên Lương entry.",
   "verdicts": {
    "VERIFIED_OWN_ENTRY": "OWN tier. J2 line in this cell's palace section inside this star's entry.",
    "VERIFIED_NAMED_UNSECTIONED": "NAMED tier. Line of the GENERAL J2 region or of an unsectioned witness (QA excerpt, J3) whose text contains both a token of this star and a token of this palace.",
@@ -70,7 +78,7 @@
    "REJECTED_OTHER_PALACE_SECTION": "J2 line in another palace's section (including the reciprocal Mệnh passage cited by a non-Mệnh record).",
    "REJECTED_BROAD_CITED_SPAN": "The cited span itself (dispute or disposition evidence) covers J2 lines of more than one entry (for example a whole palace section given as context); it cannot place the item in one entry, so every line of it is rejected."
   },
-  "limitations": "Attribution is per line, not per sub-clause: a J2 line that holds several pair clauses names every star in it (NAMED tier, kept apart from OWN). A long unsectioned witness line (a QA answer) that names several palaces names each of them (NAMED tier). Token matching is literal: 日/月 for 太陽/太陰, contractions such as 紫府 and textual variants such as 夫同 for 天同 (DSP-45) are not matched. The rule places a cited line in a passage; it does not interpret the dispute.",
+  "limitations": "Attribution is per line, not per sub-clause: a J2 line that holds several pair clauses names every star in it (NAMED tier, kept apart from OWN). A long unsectioned witness line (a QA answer) that names several palaces names each of them (NAMED tier). Token matching is literal: 日/月 for 太陽/太陰, contractions such as 紫府 and textual variants such as 夫同 for 天同 (DSP-45) are not matched. The rule places a cited line in a passage; it does not interpret the dispute. The forms in literalMatcherUnmatchedForms are counted in summary.literalMatcherMisses, with every rejected line that holds an alias of the cell's star.",
   "verdictPrecedence": "Best verdict wins, in this order: VERIFIED_OWN_ENTRY, VERIFIED_NAMED_UNSECTIONED, VERIFIED_COSTAR_MENTION, REJECTED_OTHER_STAR_ENTRY, REJECTED_UNNAMED_UNSECTIONED, REJECTED_OTHER_PALACE_SECTION, REJECTED_BROAD_CITED_SPAN."
  },
  "j2StarOrder": [
@@ -255,5 +263,31 @@
   "starSpecs": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb",
   "dispositions": "28b3bf2a21607220c246bd488b7fdb1824e9357c99c55321887b1dd02b172cf2",
   "j2": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+ },
+ "j2AmbiguousPairContinuationLines": [
+  580,
+  606,
+  635,
+  639,
+  642,
+  770,
+  795,
+  821,
+  823
+ ],
+ "literalMatcherUnmatchedForms": {
+  "紫府": [
+   "tu_vi",
+   "thien_phu"
+  ],
+  "日": [
+   "thai_duong"
+  ],
+  "月": [
+   "thai_am"
+  ],
+  "夫同": [
+   "thien_dong"
+  ]
  }
 }
