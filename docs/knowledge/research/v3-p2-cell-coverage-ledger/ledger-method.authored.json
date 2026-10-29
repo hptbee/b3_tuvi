@@ -1,0 +1,106 @@
+{
+ "schema": "b3.v3-p2-cell-coverage-ledger.method/1",
+ "roadmapTask": "MASTER_ROADMAP M3 task 1 (168-cell coverage ledger; research only)",
+ "baselineCommit": "3f9f01a46835e42c9a6307143c30afc1aa2fdccd",
+ "scope": "RESEARCH_ONLY",
+ "releaseAuthority": "NONE",
+ "method": "NONE",
+ "meaningAuthored": false,
+ "denominator": "14 major stars (starCatalog category chinh_tinh) x 12 function palaces (PALACE_FUNCTION_ORDER) = 168 cells. A tracked cell is not a reading.",
+ "axes": {
+  "SOURCE_LOCATED": {
+   "states": [
+    "LOCATED",
+    "NOT_LOCATED"
+   ],
+   "rule": "LOCATED iff KNOWLEDGE_RECORD_INDEX.json /cells has an entry with this cellId (a persisted contextual research record). Not source authentication, not interpretation coverage."
+  },
+  "NAVIGATION_LITERAL": {
+   "states": [
+    "PASSAGE_LOCATED",
+    "CONTEXT_MAPPED",
+    "COMPARED",
+    "CONFLICTING",
+    "NOT_RESEARCHED",
+    "NO_PASSAGE_FOUND_IN_SEARCHED_CORPUS"
+   ],
+   "rule": "Verbatim status of the batch-2 168-cell navigation index cell (literal string location in one pinned digital witness). Supporting axis used only to decide NO_SOURCE."
+  },
+  "UNIT_AUTHORED": {
+   "states": [
+    "AUTHORED",
+    "NONE"
+   ],
+   "rule": "AUTHORED iff star-specs.json /units has at least one unit whose starId and palace equal this cell. Units with a supporting-star or null starId are outside the 168 cells and are only counted in the summary."
+  },
+  "EXECUTABLE": {
+   "states": [
+    "ANY_UNIT_EXECUTABLE",
+    "ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS",
+    "ALL_UNITS_BLOCKED",
+    "NO_UNITS"
+   ],
+   "rule": "Per unit: the committed runtime-corpus disposition in v3-p4-palace-meaning-coverage/coverage.authored.json /units. The cell state is an ANY-unit aggregation, not a whole-cell property: ANY_UNIT_EXECUTABLE when at least one unit is EXECUTABLE; else ANY_UNIT_EXECUTABLE_WITH_UNRESOLVED_OPERANDS when at least one unit has that disposition; else ALL_UNITS_BLOCKED (every unit BLOCKED_*); NO_UNITS when no unit. The exact per-unit disposition counts are recorded in unitDispositions and must be read with the state. encodeStatus READY is reported separately. Executable means evaluable by the private P2 corpus, which is locked to the 119 Ref001 units; it is not publication and not arbitrary-chart coverage."
+  },
+  "DISPUTED": {
+   "states": [
+    "DISPUTED",
+    "NONE_RECORDED"
+   ],
+   "rule": "DISPUTED iff at least one recorded signal: KRI record researchStatus CONFLICTING; non-empty record contradicts[]; relation ruling R-P2-2 anchors; research blocker RB-607 units; unit convention SCOPE-1; unit blocker D-8a; unit expected.result CONTESTED. NONE_RECORDED is not proof of agreement."
+  },
+  "NO_SOURCE": {
+   "states": [
+    "KRI_CONTEXTUAL_RECORD",
+    "NAVIGATION_LITERAL_ONLY",
+    "NO_SOURCE"
+   ],
+   "rule": "KRI_CONTEXTUAL_RECORD when SOURCE_LOCATED is LOCATED; else NAVIGATION_LITERAL_ONLY when NAVIGATION_LITERAL is PASSAGE_LOCATED, CONTEXT_MAPPED, COMPARED or CONFLICTING (a literal string location only, not contextual research); else NO_SOURCE. Scoped to the searched corpus; never an all-source absence."
+  },
+  "UNRESOLVED": {
+   "states": [
+    "OPEN_ITEMS",
+    "NONE_RECORDED",
+    "NOT_ASSESSED_NO_UNITS"
+   ],
+   "rule": "Per authored unit, the recorded open items: expected.result UNRESOLVED or CONTESTED; encodeStatus other than READY (when present); each blockers[] entry; runtime disposition other than EXECUTABLE. NOT_ASSESSED_NO_UNITS when the cell has no unit (nothing has been specified, so nothing is resolved either)."
+  },
+  "RELEASED": {
+   "states": [
+    "RELEASED",
+    "NOT_RELEASED"
+   ],
+   "rule": "RELEASED iff a candidate of this cell has publication === 'released' in v3-release.v1.json (candidateId decodes to a unitId via base64url, v3Content.js) or contextual-release.v1.json (CSI-v<n>-<starId>-<palaceId>-<nn>). The general per-star library (star-release.v2.json) is not cell-scoped and is excluded."
+  }
+ },
+ "inputs": {
+  "starCatalog": "backend/src/engine/starCatalog.js",
+  "palaceCatalog": "backend/src/engine/palaceCatalog.js",
+  "knowledgeRecordIndex": "docs/knowledge/research/KNOWLEDGE_RECORD_INDEX.json",
+  "navigationIndex": "docs/knowledge/research/knowledge-first-batch-2/major-star-palace-index.json",
+  "starSpecs": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+  "runtimeCoverage": "docs/knowledge/research/v3-p4-palace-meaning-coverage/coverage.authored.json",
+  "relationRulings": "docs/knowledge/research/v3-domain-rulings-p1/relation-rulings.json",
+  "v3Release": "backend/src/knowledge/v3Release/v3-release.v1.json",
+  "v3Content": "backend/src/knowledge/v3Release/v3Content.js",
+  "contextualRelease": "backend/src/knowledge/contextualRelease/contextual-release.v1.json",
+  "p2Corpus": "backend/src/knowledge/semantics/interpretationV3/p2Corpus.js",
+  "p2Encoding": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
+  "palaceDossiers": "backend/src/knowledge/semantics/interpretationV3/palaceDossiers.js"
+ },
+ "inputSha256LF": {
+  "starCatalog": "5fc308599204b76e6a801a8ecbef1967b297f14514fde8d67c03be4f17188317",
+  "palaceCatalog": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+  "knowledgeRecordIndex": "8079eafa5cadf9f5a23bd9ad2c4b840f6944710040bd11a8b906e220561a0686",
+  "navigationIndex": "c8ed6c450aa6a4e2d69fe60f218271a9b92556c335b524f4b41fae5eae7a5448",
+  "starSpecs": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb",
+  "runtimeCoverage": "0668d02c999622cf5e1915b56ebb033ac37ef8e320c9419c64456b8c12ba323f",
+  "relationRulings": "82abe6a3b96d958d92dbe984ee02e179034450dbfc9d61d1aa87c47b822624dd",
+  "v3Release": "ee2835848643ede54ca363b402440d0d4e9b9eb1f2d3f610286eda40d75335a0",
+  "v3Content": "a903a3394106f78059f76a803705d8584d33f58c79cd29626d780aa836036a42",
+  "contextualRelease": "da8e1f70593ede78d29b44dd593c61335163f4c995664fc596987e0c5b702c58",
+  "p2Corpus": "bf542dd1089d9ac3c9d0d31c4477bbe5cf2788d2c0af53cd5f104c1b7059fdca",
+  "p2Encoding": "d25e27bb76d122b5ddcb06512fdebb493df9038cfc7d7a7fd04487066884ee33",
+  "palaceDossiers": "3b95343865668fe406d70b9a3d05f792edcb18f62ea9eb794ed5f4e74cea0f4b"
+ }
+}
