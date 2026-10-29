@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createApp} from '../src/app.js';
 import {createV3Interpreter, defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
-import {PUBLIC_FIELDS} from '../src/knowledge/v3Release/v3Content.js';
 import {M2_ROOT, M2_SELECTION, m2VuKhucCases} from './fixtures/m2VuKhucFixtures.mjs';
 import {m2SyntheticRelease} from './fixtures/m2VuKhucRuntime.mjs';
 
@@ -18,11 +17,14 @@ async function host(t, runtime) {
     };
 }
 const privateText = /P2:|v3u-|CSI-v|REL-R-|SCOPE-1|D-8a|MIXED|hồ sơ|đơn vị nguồn|docs[\\/]|ai-reviews|reviewer|reportPath|provenanceEvidence|sourceRevision|contentDigest|QING_IZTRO|七殺破軍同身心不得靜守/u;
+// Literal public /1 contract: do not inherit a producer allowlist expansion.
+const publicFields = ['starId','palace','cohostStarIds','polarity','paragraphs','conditionVi','exclusionVi','cautionVi',
+    'sourceExplanationVi','relationNoticeVi','attributionVi','sourceDisclosureVi','applicability','provenance'];
 function publicOnly(dto) {
     assert.deepEqual(Object.keys(dto).sort(), ['schema','availability','selection','interpretations'].sort());
     assert.doesNotMatch(JSON.stringify(dto), privateText);
     for (const item of dto.interpretations) {
-        assert.deepEqual(Object.keys(item).sort(), [...PUBLIC_FIELDS, 'applicability', 'provenance'].sort());
+        assert.deepEqual(Object.keys(item).sort(), [...publicFields].sort());
         assert.deepEqual(Object.keys(item.provenance).sort(), ['noteVi', 'sourceAuthentication']);
     }
     assert.ok(!JSON.stringify(dto).includes('M2_PRIVATE_NAME_SENTINEL'));
