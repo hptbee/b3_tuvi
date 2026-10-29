@@ -159,6 +159,7 @@ export const unitTests = [
     'test/modernMinorBinding.test.mjs',
     'test/modernMinor.test.mjs',
     'test/thienDuc.test.mjs',
+    'test/nguyetDucSourceVerification.test.mjs',
     'test/fixtureClasses.test.mjs',
     'test/knowledgeCatalog.test.mjs',
     'test/sourceHygiene.test.mjs',
