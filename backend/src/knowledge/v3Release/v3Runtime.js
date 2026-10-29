@@ -25,6 +25,7 @@ export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=D
    if(!authorized.size)return response('none_released',selection);
    const matches=[...authorized.values()].filter(r=>r.publicContent.starId===selection.starId&&r.publicContent.palace===selection.palaceId);
    if(!matches.length)return response('no_applicable',selection);
+   if(matches.length>1)return response('not_evaluable',selection);
    try{
     const chart=normalizedChartOf({...input,name:''});if(!chart?.ok)return response('not_evaluable',selection);
     const released=matches[0],c=released.publicContent;
