@@ -7,14 +7,14 @@
 | Independent question | Current state | Who decides |
 | --- | --- | --- |
 | Q1. What provenance evidence does an AI approval need? | Written rule and validator disagree (§2). | Owner; any change is a versioned policy change. |
-| Q2. What happens to the live `tu_vi` release? | `RELEASED` at digest `bac0934f…ee2a5`; its evidence falls short of the written rule. | Owner. |
+| Q2. What happens to the live `tu_vi` release? | `RELEASED` at digest `bac0934f…ee2a5`; its evidence falls short of the written rule under the conservative reading (E13). | Owner. |
 | Q3. Reviewer governance (GPT reviewers) | `NOT_APPROVED` ([OD-P7-T01](OD_P7_T01_SCOPE_DECISION.md) §2). | Not reopened by this brief. |
 
 Q1 and Q2 are independent: any Q1 option can be combined with any Q2 option, with the consequences stated in §6.
 
 ## 1. Problem
 
-The written release policy requires two pieces of review provenance for every recorded review, and requires an approval report to carry them. The validator enforces only that an approval's `provenanceEvidence` is a non-blank, non-placeholder string. The one public release, `tu_vi`, passed the validator and was merged although its evidence states that no API request id was recorded. Claude Code reviewer sessions cannot observe their own request ids, so the written rule, as read conservatively, cannot be met by any future Claude Code approval either. M2 (one governed V3 release) cannot proceed compliantly until Q1 is decided.
+The written release policy requires two pieces of review provenance for every recorded review, and requires an approval report to carry them. The validator enforces only that an approval's `provenanceEvidence` is a non-blank, non-placeholder string. The one public release, `tu_vi`, passed the validator and was merged although its evidence states that no API request id was recorded. Claude Code reviewer sessions cannot observe their own request ids, so under the conservative reading a future Claude Code approval can meet the written rule only if the ids are captured host-side and supplied by the lead, a practice the policy neither defines nor verifies. M2 (one governed V3 release) cannot proceed compliantly until Q1 is decided.
 
 ## 2. Evidence
 
@@ -32,7 +32,7 @@ All citations are at baseline `3f9f01a4`. "Verified" means checked by this prepa
 | E8 | The same field discloses reviewer contamination: while checking claim W1, one grep surfaced short excerpts of `REVISIONS-1.json`, `REVISIONS-2.json` and the earlier report `tu_vi-99b7f5b1dab3.json`. The reviewer states it did not rely on them. Policy requires a separate session "given only the review bundle". | E7 location; [RELEASE_GOVERNANCE_V2.md:148](../tuvi/RELEASE_GOVERNANCE_V2.md) | Verified (disclosure); reliance is the reviewer's own claim |
 | E9 | The recording PR [#197](https://github.com/hptbee/b3_tuvi/pull/197) (commit `00a70d34`, merged 2026-10-25 by `hptbee`) names the session and run window, says the API request id "is not exposed to the session and is not invented", and repeats the grep disclosure. It contains no request id. | PR #197 body | Verified via `gh pr view` |
 | E10 | Prior audits report that Claude Code records a provider request id (`req_…`) on every assistant turn of a subagent transcript although the reviewer cannot see it: 34 ids across the four Sprint AB V3 reviewer transcripts; a cross-check reports 34 = 34, set-equal. They are host-recorded only; none was confirmed with Anthropic. | [2026-10-29_V3_REVIEW_AUDIT.md:16–18, :35, :55, :87–105](progress/2026-10-29_V3_REVIEW_AUDIT.md); [SPRINT_AC_CLAUDE_INDEPENDENT_AUDIT_FROSTY.md:81, :96, :204](../engineering/audits/SPRINT_AC_CLAUDE_INDEPENDENT_AUDIT_FROSTY.md) | **Reported, not verified** |
-| E11 | For `tu_vi`, a candidate host transcript exists on the operator machine at preparation time: subagent `agent-aafc0186da3fc2c1c` of session `d174c077…`, timestamps 18:41:13Z–18:46:00Z, model `claude-opus-5-5` only, containing the reviewed digest and the `reviewedAt` string, with 10 distinct `requestId` values; file sha256 `0e0bf5db…cee6a`. Its first timestamp (18:41Z) does not match the report's stated start (18:36Z); this is unreconciled. The ids are deliberately not reproduced here (§3, C1). | local Claude Code project store (not in the repository) | Located only; not established as the reviewer transcript; not provider-confirmed |
+| E11 | For `tu_vi`, a candidate host subagent transcript exists on the operator's machine at preparation time. It contains the reviewed digest and the `reviewedAt` string, shows model `claude-opus-5-5` only, and carries host-recorded request ids. Its first timestamp (about 18:41Z) does not match the report's stated start (18:36Z); this is unreconciled. Identifiers, hashes and ids are withheld pending an owner ruling on T1+ (§3, C1). | local Claude Code project store (not in the repository) | Located only; not established as the reviewer transcript; not provider-confirmed |
 | E12 | Sprint AG classifies the gap as a confirmed policy/contract/enforcement gap, not a code defect against §9.2, and says no missing-API exception has been approved; passing the validator is insufficient. | [SPRINT_AG_GOVERNANCE_AUDIT.md:29–37](../engineering/audits/SPRINT_AG_GOVERNANCE_AUDIT.md) | Verified (what the audit says) |
 | E13 | "The same reference" has two readings: both elements, or only the session/transcript reference with the request id needed in the PR. The audit recommends operating under the conservative reading and notes an owner interpretive ruling is the smallest remedy. | [SPRINT_AC_CLAUDE_INDEPENDENT_AUDIT_FROSTY.md:184–188](../engineering/audits/SPRINT_AC_CLAUDE_INDEPENDENT_AUDIT_FROSTY.md) | Verified (what the audit says) |
 | E14 | A proposed but unimplemented "revision 3.1: host-attested review provenance" defines an attestation record per report. The cross-audit notes that placing it as `ai-reviews/<report>.attestation.json` would be read as a report and fail the orphan check. | [2026-10-29_V3_REVIEW_AUDIT.md:65–85](progress/2026-10-29_V3_REVIEW_AUDIT.md); [SPRINT_AC_CLAUDE_INDEPENDENT_AUDIT_FROSTY.md:200](../engineering/audits/SPRINT_AC_CLAUDE_INDEPENDENT_AUDIT_FROSTY.md) | Verified (proposal text) |
@@ -70,9 +70,9 @@ Amend the policy (for example `b3-release-policy/3` revision 3.1, or `/4`) so th
 Make the validator require a request id (for example a `req_…` token) inside the approval's `provenanceEvidence`, matching the conservative reading of E1.
 
 - **Code:** a small validator change plus tests; shared by all libraries (E5).
-- **Effect on future reviews:** a Claude Code reviewer cannot observe its own request id (E7, E10), and adding one afterwards would be a lead-side edit of the reviewer's field. Under C1/C2 this **blocks every future Claude Code approval**, including M2, unless reviews move to a host that exposes the id to the reviewer — no such host is in use, and choosing one is a separate decision.
+- **Effect on future reviews:** B requires a request id that Claude Code sessions do not expose to the reviewing model (E7, E10). A compliant approval therefore needs the id to be captured host-side (for example from the subagent transcript) and then written into `provenanceEvidence` by the lead session before the report is committed. The policy contains no rule against a lead filling that field before commit (step 2, [RELEASE_GOVERNANCE_V2.md:183](../tuvi/RELEASE_GOVERNANCE_V2.md), says only that the reviewer "returns" a report; C1/C2 govern reports already committed), and the `tu_vi` report shows that practice (E7). So B does not make future approvals impossible, but it relies on exactly the lead-filled, host-captured evidence that Option A formalizes, without A's defined format, attestation binding (transcript hash, model set, window) or owner verification step. In practice B is A without the safeguards; if the owner instead wants the id to come from the reviewer itself, B blocks every Claude Code approval and M2 until a host exposes the id to the reviewer.
 - **Effect on `tu_vi`:** applied to existing reports, the next build would withhold `tu_vi` — an artifact change that is a withdrawal by validator. It therefore needs an explicit Q2 choice (T3, or a named grandfather list, which is itself a policy carve-out).
-- **M2:** blocked indefinitely.
+- **M2:** possible only with lead-filled host-captured ids (unformalized), or blocked if reviewer-sourced ids are required.
 
 ### Option C — Keep the schema; owner interpretive ruling plus an explicit operator-check record
 
@@ -102,15 +102,15 @@ Record that no approval is recorded until A, B or C is chosen; keep `tu_vi` as i
 | --- | --- | --- | --- |
 | A + T1 | validator and checker change (shared, E5) with a grandfather rule for pre-amendment approvals | none beyond optional regeneration | M2 after A is implemented and tested |
 | A + T2 | as A | new `tu_vi` digest later | M2 and the `tu_vi` re-review are independent; run serially, never in one change |
-| B + T3 | small validator change plus a withdrawal mechanism | `tu_vi` withheld | M2 blocked until a host exposing request ids is adopted |
-| C + T1 | policy text only (plus optional lint) | none | M2 after the ruling is written |
+| B + T3 | small validator change plus a withdrawal mechanism | `tu_vi` withheld | M2 only with lead-filled host-captured ids, or blocked if reviewer-sourced ids are required |
+| C + T1 | policy text only (plus optional lint) | none | M2 after the ruling is written; for the live release the PR side stays unmet, because recording PR #197 also lacks a request id (E9) |
 | D + T1 | none | none | M2 blocked |
 
 ## 7. Recommendation (NON-BINDING)
 
 > **Non-binding recommendation, not a decision.** The preparing agent recommends **Option A + T1**: adopt a versioned host-attested provenance amendment with a structured report format and an attestation record stored outside `ai-reviews/`, with tests for every missing or mismatched component; retain `tu_vi` with an append-only disclosure record that grandfathers it as pre-amendment evidence and states plainly that it does not meet the amended rule; do not add post-hoc ids (no T1+). Consider T2 at the next substantive `tu_vi` revision, not as a cosmetic re-digest.
 >
-> Reasons: A is the only option that both closes the mechanical gap Sprint AG names (E12) and leaves a compliant path for Claude Code reviews and M2; B blocks every future approval; C leaves the validator accepting any non-blank string. T1 avoids an unplanned withdrawal mechanism while keeping the shortfall visible. The owner may reasonably prefer T3 given the E8 contamination; that is a judgement on risk, not a mechanical requirement.
+> Reasons: A is the only option that both closes the mechanical gap Sprint AG names (E12) and gives Claude Code reviews and M2 a defined, verifiable compliant path; B either depends on the same lead-filled host-captured ids without A's format and binding checks, or, if reviewer-sourced ids are required, blocks every Claude Code approval; C leaves the validator accepting any non-blank string. T1 avoids an unplanned withdrawal mechanism while keeping the shortfall visible. The owner may reasonably prefer T3 given the E8 contamination; that is a judgement on risk, not a mechanical requirement.
 
 ## 8. Exact owner statement needed
 
