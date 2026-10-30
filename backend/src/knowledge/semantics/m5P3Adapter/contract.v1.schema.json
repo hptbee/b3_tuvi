@@ -1,0 +1,71 @@
+{
+  "$id": "b3.private-m5-p3-evidence/1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "contextId", "chart", "sourceRevision", "peerContext", "records", "interpretation", "method", "publication", "resultDigest"],
+  "properties": {
+    "schemaVersion": {"const": "b3.private-m5-p3-evidence/1"},
+    "contextId": {"type": "string", "pattern": "^m5p3:[a-f0-9]{64}$"},
+    "resultDigest": {"$ref": "#/$defs/hash"},
+    "sourceRevision": {"$ref": "#/$defs/hash"},
+    "chart": {
+      "type": "object", "additionalProperties": false,
+      "required": ["chartId", "revision", "conventionDigest", "profile", "calendar"],
+      "properties": {
+        "chartId": {"type": "string", "pattern": "^natal:[a-f0-9]{64}$"},
+        "revision": {"$ref": "#/$defs/hash"}, "conventionDigest": {"$ref": "#/$defs/hash"},
+        "profile": {"type": "object"}, "calendar": {"type": "object"}
+      }
+    },
+    "peerContext": {
+      "type": "object", "additionalProperties": false,
+      "required": ["scope", "chartRevision", "sourceRevision", "memberIds", "relations", "starUnitIntegration", "crossWaveOverlap"],
+      "properties": {
+        "scope": {"const": "REGISTERED_M5_ONLY"},
+        "chartRevision": {"$ref": "#/$defs/hash"}, "sourceRevision": {"$ref": "#/$defs/hash"},
+        "memberIds": {"type": "array", "uniqueItems": true, "minItems": 7, "maxItems": 7, "items": {"type": "string"}},
+        "relations": {"type": "array", "maxItems": 64, "items": {"type": "object"}},
+        "starUnitIntegration": {"const": "NOT_INTEGRATED"}, "crossWaveOverlap": {"const": "NOT_DECLARED"}
+      }
+    },
+    "records": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"$ref": "#/$defs/record"}},
+    "interpretation": {"$ref": "#/$defs/interpretation"}, "method": {"const": "NONE"}, "publication": {"const": "WITHHELD"}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "status": {"enum": ["APPLIES", "APPLIES_UNDER_CONVENTION", "UNRESOLVED", "EXCLUDED", "DOES_NOT_APPLY", "NOT_EVALUABLE", "CONTESTED"]},
+    "interpretation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "authority", "execution", "content"],
+      "properties": {"status": {"const": "UNAVAILABLE"}, "authority": {"const": "OWNER_DECISION_BLOCKED"}, "execution": {"const": "NONE"}, "content": {"type": "null"}}
+    },
+    "record": {
+      "type": "object", "additionalProperties": false,
+      "required": ["definitionId", "formationId", "usage", "definitionDigest", "sourceIdentity", "sourceEvidence", "structural", "specification", "m5Evidence", "breakingConditions", "peerReferences", "unresolvedOperands", "conventionDependencies", "interpretation", "reasonCodes", "publication"],
+      "properties": {
+        "definitionId": {"enum": ["FD-01", "FD-02", "FD-03", "FD-04", "FD-05", "FD-06", "FD-P58"]},
+        "formationId": {"type": "string"}, "usage": {"enum": ["source_bound", "unsourced_peer"]},
+        "definitionDigest": {"$ref": "#/$defs/hash"}, "sourceIdentity": {"type": ["object", "null"]},
+        "sourceEvidence": {"type": ["object", "null"]}, "specification": {"type": "object"},
+        "m5Evidence": {"type": "object"}, "breakingConditions": {"type": "object"},
+        "structural": {
+          "type": "object", "additionalProperties": false,
+          "required": ["applicability", "intrinsicResult", "conditionTruth", "interpretation", "publication", "method"],
+          "properties": {
+            "applicability": {"$ref": "#/$defs/status"}, "intrinsicResult": {"$ref": "#/$defs/status"},
+            "conditionTruth": {"enum": ["MATCH", "NO_MATCH", "UNKNOWN"]},
+            "interpretation": {"$ref": "#/$defs/interpretation"}, "publication": {"const": "WITHHELD"}, "method": {"const": "NONE"}
+          }
+        },
+        "peerReferences": {"type": "array", "maxItems": 64, "items": {"type": "object"}},
+        "unresolvedOperands": {"type": "object"}, "conventionDependencies": {"type": "object"},
+        "reasonCodes": {
+          "type": "object", "additionalProperties": false, "required": ["structural", "interpretation"],
+          "properties": {"structural": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "interpretation": {"const": ["D2_NOT_ADOPTED", "M5_P3_ADAPTER_UNWIRED", "STAR_UNIT_PEERS_NOT_INTEGRATED"]}}
+        },
+        "interpretation": {"$ref": "#/$defs/interpretation"}, "publication": {"const": "WITHHELD"}
+      }
+    }
+  }
+}

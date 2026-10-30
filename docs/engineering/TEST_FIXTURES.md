@@ -1,5 +1,7 @@
 # Phân loại test backend
 
+`m5P3Adapter.test.mjs`: private M5/P3 contract projection reuses registered formation definitions and literal source-comparative real-chart cases from the existing M5 tests; raw chart anchors are checked separately. Source span hashes use independently computed SHA-256. Seven-status mapping and identity tampering are synthetic controls; no unattainable natal fixtures or D-2 interpretation approvals are fabricated. Full registered peer context remains private; existing P3/P4 are not wired to the adapter.
+
 `t01ContractVerification.test.mjs`: source-comparative T01 ENGINE_CAST operand checks reuse frozen scenario facts and four alternative Mệnh values; 144 handwritten branch-ring pairs, status precedence hypotheses and adversarial identity/input mutations are synthetic. A test-only probe exercises proposed role, digest and convention fields, not an active `/2` binding. CURRENT_RUNTIME_OBSERVATION, PROPOSED_CONTRACT_EXPECTATION and OWNER_APPROVED_EXPECTATION remain distinct; the last covers scope/withholding only, never applicability adoption. No independent natal golden, source authentication or release permission.
 
 `t01ContractVerification.integration.test.mjs`: real public HTTP withholding/privacy regression with a constructed engine-cast input and synthetic proposed-binding injections. It verifies no temporal publication or test-probe endpoint exists. Existing authenticated temporal-preview integration remains the transport/authentication regression.
