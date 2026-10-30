@@ -6,7 +6,7 @@ import {reviewedDigest} from './reviewedPacket.js';
 import {snapshotP2Data} from './p2Encoding.js';
 import {snapshotData} from '../plainSnapshot.js';
 import {PALACE_FUNCTION_ORDER} from '../../../engine/palaceCatalog.js';
-import {preparedP2Archive} from './p2Preparation.js';
+import {preparedP2Archive, preparedP2Data} from './p2Preparation.js';
 import {getStarById} from '../../../engine/starCatalog.js';
 
 const registries = new WeakMap();
@@ -14,19 +14,23 @@ const freeze = value => {if (value && typeof value === 'object' && !Object.isFro
 const compare = (a,b) => a < b ? -1 : a > b ? 1 : 0;
 const statuses = ['APPLIES','APPLIES_UNDER_CONVENTION','CONTESTED','UNRESOLVED','NOT_EVALUABLE','DOES_NOT_APPLY','EXCLUDED'];
 const fail = code => {throw Error(code);};
+// Existing registries keep 262144 nodes / 8 MiB. Only the separate Wave2 registry (209 records with
+// complete archives and alternative traces) is created with the larger private ceiling below.
+const DEFAULT_EVIDENCE_LIMITS = Object.freeze({nodes:262144, bytes:8<<20});
+const WAVE2_EVIDENCE_LIMITS = Object.freeze({nodes:1<<20, bytes:16<<20});
 
 // A complete private library includes definitions AND traces. The smaller P2
 // encoding budget is for a source packet, not this combined evidence envelope.
 // Reject rather than truncate source text. This envelope is never a public DTO.
-function snapshotEvidence(value) {
-    const copy = snapshotData(value, {nodes:262144, depth:48, keys:1024, string:24000});
+function snapshotEvidence(value, limits = DEFAULT_EVIDENCE_LIMITS) {
+    const copy = snapshotData(value, {nodes:limits.nodes, depth:48, keys:1024, string:24000});
     if (!copy.ok) fail('P2_EVIDENCE_LIMIT');
     // Count exact JSON bytes incrementally. Serializing the entire hostile input
     // before checking this cap could allocate gigabytes of repeated text.
     let bytes=0;
     // The223-record Wave1 library carries full source metadata and alternatives.
     // This private programmatic envelope is not the preview/public wire DTO.
-    const add=n=>{bytes+=n;if(bytes>(8<<20))fail('P2_EVIDENCE_LIMIT');};
+    const add=n=>{bytes+=n;if(bytes>limits.bytes)fail('P2_EVIDENCE_LIMIT');};
     const visit=x=>{
         if (x===null || typeof x!=='object') {add(Buffer.byteLength(JSON.stringify(x),'utf8'));return;}
         const values=Object.entries(x);add(2+Math.max(0,values.length-1));
@@ -60,7 +64,7 @@ function record(handle) {
     return {unitId: unit.unitId, starId: hosts[0].starId, palaceId, definition: unit, archive: data.archive??null,
         executionBlockers: data.executionBlockers, kind: 'PREPARED', handle};
 }
-function register(primary, context) {
+function register(primary, context, limits = DEFAULT_EVIDENCE_LIMITS) {
     const primaryIds = new Set(), pool = new Map();
     for (const row of primary) {
         if (primaryIds.has(row.unitId)) fail('P2_DUPLICATE_UNIT_ID');
@@ -82,7 +86,7 @@ function register(primary, context) {
     const identity = {primary: records.map(r => ({unitId:r.unitId, digest:reviewedDigest(r)})),
         context: ordered.map(([id,h]) => ({unitId:id, digest:reviewedDigest(inspectPreparedP2Unit(h))}))};
     const handle = Object.freeze({kind:'p2-integration-registry'});
-    registries.set(handle, {records:freeze(records), handles:ordered.map(([,h])=>h), registryId:`p2:${reviewedDigest(identity)}`,
+    registries.set(handle, {records:freeze(records), handles:ordered.map(([,h])=>h), registryId:`p2:${reviewedDigest(identity)}`, limits,
         missingContextUnitIds:freeze([...missing].sort(compare))});
     return handle;
 }
@@ -114,6 +118,14 @@ export function createP2IntegrationFromCorpus(corpus, additionalHandles = [], ad
     });
     return register([...primary,...handles(additionalHandles).map(record),...handles(additionalArchives,preparedP2Archive).map(h=>({...preparedP2Archive(h),handle:null}))], handles(corpus.entries.map(e=>e.handle)));
 }
+/** Separate source-family registry (Wave2): validated handles plus pinned source archives; same peer batch semantics. */
+export function createP2IntegrationWithArchives(primaryHandles, archiveHandles = [], contextHandles = primaryHandles) {
+    // The larger evidence ceiling is reserved for Wave2-prepared units only; any other handle is refused.
+    if ([...handles(primaryHandles), ...handles(contextHandles)].some(h => preparedP2Data(h)?.wave !== 2)) fail('P2_WAVE2_REGISTRY_ONLY');
+    const primary = handles(primaryHandles).map(record);
+    const archived = handles(archiveHandles, preparedP2Archive).map(h => ({...preparedP2Archive(h), handle:null}));
+    return register([...primary, ...archived], handles(contextHandles), WAVE2_EVIDENCE_LIMITS);
+}
 export function p2IntegrationUnits(handle) {
     const registry = registries.get(handle); if (!registry) fail('P2_UNREGISTERED_INTEGRATION');
     return registry.records;
@@ -138,10 +150,10 @@ export function buildP2PalaceEvidence(handle, chartHandle) {
     });
     return freeze(snapshotEvidence({schemaVersion:'b3.p2-palace-evidence/1', registryId:registry.registryId,
         calculationRevision:context.contextId, chartRef:context.chartRef, method:'NONE', publication:'WITHHELD',
-        missingContextUnitIds:registry.missingContextUnitIds, units, dossiers}));
+        missingContextUnitIds:registry.missingContextUnitIds, units, dossiers}, registry.limits));
 }
 export function validateP2PalaceEvidence(input, handle, chartHandle) {
-    try {return freeze({valid:isDeepStrictEqual(snapshotEvidence(input),buildP2PalaceEvidence(handle,chartHandle))});}
+    try {return freeze({valid:isDeepStrictEqual(snapshotEvidence(input,registries.get(handle)?.limits),buildP2PalaceEvidence(handle,chartHandle))});}
     catch {return freeze({valid:false});}
 }
 

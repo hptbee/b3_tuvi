@@ -1,6 +1,6 @@
 // Internal capability boundary: staging data alone is never an execution handle.
 import { readFileSync } from 'node:fs';
-import { compileP2Placement, validateP2EncodedUnit, snapshotP2Data, validateP2SourceRecord, wave1Blocked, wave1RelationDigest } from './p2Encoding.js';
+import { compileP2Placement, validateP2EncodedUnit, snapshotP2Data, validateP2SourceRecord, wave1Blocked, wave1RelationDigest, wave2RelationDigest } from './p2Encoding.js';
 import { reviewedDigest } from './reviewedPacket.js';
 import { p2AlternativePlan } from './p2ExecutionPlan.js';
 const pins = JSON.parse(readFileSync(new URL('./reviewed-registry-pins.v1.json', import.meta.url), 'utf8'));
@@ -26,7 +26,7 @@ export function prepareV3P2Unit(input, context, relationRegistry) {
     let relationsSnapshot, contextSnapshot;
     try { relationsSnapshot = snapshotP2Data(relationRegistry); contextSnapshot = snapshotP2Data(context); }
     catch (e) { return invalid([{ path: '/relations', code: e.message }]); }
-    if (reviewedDigest(relationsSnapshot) !== (compiled.wave1?wave1RelationDigest():pins.relations)) return invalid([{ path: '/relations', code: 'RELATION_REGISTRY_MISMATCH' }]);
+    if (reviewedDigest(relationsSnapshot) !== (compiled.wave===2?wave2RelationDigest():compiled.wave1?wave1RelationDigest():pins.relations)) return invalid([{ path: '/relations', code: 'RELATION_REGISTRY_MISMATCH' }]);
     let plan;
     try { plan = p2AlternativePlan(compiled.unit, compiled.sourceArchive, contextSnapshot); }
     catch (e) { return invalid([{ path: '/alternatives', code: e.message }]); }
@@ -36,6 +36,7 @@ export function prepareV3P2Unit(input, context, relationRegistry) {
     const handle = Object.freeze({ unitId: unit.unitId });
     prepared.set(handle, freeze({ unit, plan, relations, disputes: relationsSnapshot.cellDisputes.filter(d => d.cells.includes(cell)),
         executionBlockers: [], schoolGuard: true, sourceArchive: compiled.sourceArchive, dependencies: compiled.dependencies,
-        ...(compiled.wave1?{interpretationAllowed:compiled.interpretationAllowed,archive:archive(compiled.sourceArchive)}:{}) }));
+        ...(compiled.wave1?{interpretationAllowed:compiled.interpretationAllowed,archive:archive(compiled.sourceArchive)}:{}),
+        ...(compiled.wave===2?{wave:2,hoaCarrierGuard:true}:{}) }));
     return freeze({ valid: true, errors: [], handle });
 }
