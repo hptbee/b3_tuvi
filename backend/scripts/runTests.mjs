@@ -15,6 +15,7 @@ export const unitTests = [
     'test/temporalCanonicalProposal.test.mjs',
     'test/temporalClauseReadiness.test.mjs',
     'test/temporalReadinessObservations.test.mjs',
+    'test/t01ContractVerification.test.mjs',
     'test/interpretationV3NatalDossier.test.mjs',
     'test/interpretationV3NatalRelations.test.mjs',
     'test/v3Publication.test.mjs',
@@ -219,6 +220,7 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
+    'test/t01ContractVerification.integration.test.mjs',
     'test/privateCalendarHelpers.integration.test.mjs',
     'test/calendarSafety.integration.test.mjs',
     'test/temporalPreview.integration.test.mjs',

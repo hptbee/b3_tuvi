@@ -1,5 +1,9 @@
 # Phân loại test backend
 
+`t01ContractVerification.test.mjs`: source-comparative T01 ENGINE_CAST operand checks reuse frozen scenario facts and four alternative Mệnh values; 144 handwritten branch-ring pairs, status precedence hypotheses and adversarial identity/input mutations are synthetic. A test-only probe exercises proposed role, digest and convention fields, not an active `/2` binding. CURRENT_RUNTIME_OBSERVATION, PROPOSED_CONTRACT_EXPECTATION and OWNER_APPROVED_EXPECTATION remain distinct; the last covers scope/withholding only, never applicability adoption. No independent natal golden, source authentication or release permission.
+
+`t01ContractVerification.integration.test.mjs`: real public HTTP withholding/privacy regression with a constructed engine-cast input and synthetic proposed-binding injections. It verifies no temporal publication or test-probe endpoint exists. Existing authenticated temporal-preview integration remains the transport/authentication regression.
+
 `interpretationV3Wave1.test.mjs`: 386 frozen source-comparative ENGINE_CAST witnesses over 124 canonical charts; literal research expectations are retained alongside independently specified private-authority gate expectations. Thirteen READY units have APPLIES/convention-positive and negative coverage, two have contested-only positive evidence. Source/hash/AST/convention/archive/proxy/duplicate/migration/unknown-sex mutations are synthetic. No independent natal-formula certification, expert golden or editorial approval.
 
 `interpretationV3Wave1.integration.test.mjs`: source-comparative real positive/negative casts plus synthetic request/URL injections against the actual public gateway; research remains private and existing V3 candidates withheld. No release authorization.
