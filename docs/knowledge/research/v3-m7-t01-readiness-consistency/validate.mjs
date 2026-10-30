@@ -17,7 +17,7 @@ export function validateStatic(data = json('observations.json'), reader = read) 
  if (JSON.stringify(Object.keys(data.pins)) !== JSON.stringify(paths)) problems.push('pin coverage drift');
  if (data.pins[`${historical}source-pins.json`] !== '4c8cc24589c0a6732996cc842afb530c193df29401f5380a75552d82132f1b4c') problems.push('historical pin identity drift');
  for (const [path, pin] of Object.entries(data.pins)) {
-  try { if (createHash('sha256').update(reader(path)).digest('hex') !== pin) problems.push(`pin drift: ${path}`); }
+  try { if (createHash('sha256').update(reader(path).toString('utf8').replace(/\r\n/g, '\n')).digest('hex') !== pin) problems.push(`pin drift: ${path}`); }
   catch { problems.push(`missing pin: ${path}`); }
  }
  const old = JSON.parse(reader(`${data.historicalPacket}scenarios.json`));
