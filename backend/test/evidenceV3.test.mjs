@@ -5,10 +5,12 @@ import { matchCombinations } from '../src/engine/combinationMatch.js';
 import { buildEvidenceV3 } from '../src/engine/evidenceV3.js';
 import catalog from '../src/data/combinations.json' with { type: 'json' };
 
+const branches = ['', 'Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+
 function menhChart() {
     const boxes = {};
     for (let i = 1; i <= 12; i += 1) {
-        boxes[i] = { chiName: 'Dần', cungName: i === 3 ? 'MỆNH' : 'PHÚC ĐỨC', majorStars: [], goodStars: [], badStars: [] };
+        boxes[i] = { chiName: branches[i], cungName: i === 3 ? 'MỆNH' : 'PHÚC ĐỨC', majorStars: [], goodStars: [], badStars: [] };
     }
     boxes[3].majorStars = ['Tử Vi (M)', 'Thiên Phủ (M)'];
     return normalizeChart({ tuviInfo: { boxes, menh: 3, than: null }, input: { schoolId: 'vn-tam-hop-default' } });
@@ -126,7 +128,7 @@ assert.strictEqual(buildEvidenceV3(null), null);
 
 const boxes = {};
 for (let i = 1; i <= 12; i += 1) {
-    boxes[i] = { chiName: 'Dần', cungName: i === 3 ? 'MỆNH' : 'PHÚC ĐỨC', majorStars: [], goodStars: [], badStars: [] };
+    boxes[i] = { chiName: branches[i], cungName: i === 3 ? 'MỆNH' : 'PHÚC ĐỨC', majorStars: [], goodStars: [], badStars: [] };
 }
 boxes[3].majorStars = ['Tử Vi (M)', 'Thiên Phủ (M)'];
 const matched = matchCombinations({ boxes, menhIndex: 3, menhChi: 'Dần' }, catalog).find((item) => item.name === 'Tử Phủ Đồng Cung');

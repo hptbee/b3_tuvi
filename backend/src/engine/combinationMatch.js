@@ -7,6 +7,7 @@ import {
     isTrietAlias
 } from './starNames.js';
 import { branchIndexRelations } from './palaceRelation.js';
+import { DIA_CHI } from './constants.js';
 import { normalizeChart } from './normalizeChart.js';
 import { evaluateRule } from './ruleEngine.js';
 import { getStarById } from './starCatalog.js';
@@ -138,7 +139,7 @@ export function resolveCheckIndices(positions, menhIndex) {
         return null;
     }
     const unknown = pos.filter((p) => !SUPPORTED_POSITIONS.has(p));
-    if (unknown.length === pos.length) {
+    if (unknown.length > 0) {
         return null;
     }
 
@@ -227,11 +228,17 @@ export function matchCombinations(input = {}, catalog = [], options = {}) {
     const { boxes, menhIndex, menhChi } = input;
     if (!boxes || typeof boxes !== 'object' || Array.isArray(boxes)) return [];
     const menh = Number(menhIndex);
-    if (!menh || menh < 1 || menh > 12) return [];
+    if (!Number.isInteger(menh) || menh < 1 || menh > 12) return [];
+    if (!Array.isArray(boxes[menh]?.majorStars)) return [];
+    for (const box of Object.values(boxes)) {
+        if (!box || typeof box !== 'object' || Array.isArray(box)) return [];
+        if (['majorStars', 'goodStars', 'badStars', 'minorStars'].some(key => box[key] != null && !Array.isArray(box[key]))) return [];
+    }
     if (Object.keys(boxes).length === 0) return [];
     if (!Array.isArray(catalog) || catalog.length === 0) return [];
 
     const chart = useV2 ? chartFromMatchInput(boxes, menh) : null;
+    if (useV2 && !validFormationChart(chart)) return [];
     const menhChiNorm = normalizeChi(menhChi || boxes[menh]?.chiName || boxes[menh]?.chi || '');
     const matched = [];
 
@@ -299,9 +306,45 @@ export function matchLegacyCombinations(input, catalog) {
     return matchCombinations(input, catalog, { useV2: false });
 }
 
+// Both palace records and the star index are consumed; reject contradictory identities.
+function validFormationChart(chart) {
+    if (!chart?.ok || !Array.isArray(chart.palaces) || chart.palaces.length !== 12 ||
+        !chart.byStarId || typeof chart.byStarId !== 'object' || Array.isArray(chart.byStarId)) return false;
+    const menh = Number(chart.menhPalaceId);
+    if (!Number.isInteger(menh) || menh < 1 || menh > 12) return false;
+    const branches = new Set();
+    const stars = new Map();
+    let menhLabels = 0;
+    for (const palace of chart.palaces) {
+        const branch = Number(palace?.branchId);
+        if (!Number.isInteger(branch) || branch < 1 || branch > 12 ||
+            palace.id !== String(branch) || normalizeChi(palace.branchName) !== normalizeChi(DIA_CHI[branch]) ||
+            branches.has(branch) || !Array.isArray(palace.stars)) return false;
+        branches.add(branch);
+        if (palace.functionId === 'menh') {
+            if (branch !== menh || ++menhLabels > 1) return false;
+        }
+        for (const star of palace.stars) {
+            if (!star || String(star.palaceId) !== palace.id) return false;
+            if (!star.starId) continue;
+            if (stars.has(star.starId)) return false;
+            stars.set(star.starId, star);
+        }
+    }
+    if (Object.keys(chart.byStarId).length !== stars.size) return false;
+    for (const [id, star] of stars) {
+        const hits = chart.byStarId[id];
+        if (!Array.isArray(hits) || hits.length !== 1) return false;
+        const hit = hits[0];
+        if (!hit || hit.instanceId !== star.instanceId || String(hit.palaceId) !== star.palaceId ||
+            hit.brightness !== star.brightness || hit.list !== star.list) return false;
+    }
+    return true;
+}
+
 /** Formula V1 on a server-normalized chart. Does not read rulesV2 and does not move stars. */
 export function evaluateNormalizedFormulas(chart, catalog = [], options = {}) {
-    if (!chart?.ok || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) return [];
+    if (!validFormationChart(chart)) return [];
     if (!Array.isArray(catalog) || catalog.length === 0) return [];
     const matched = [];
     for (const combo of catalog) {

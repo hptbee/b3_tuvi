@@ -270,7 +270,7 @@ function testDisclaimerOnHung() {
 function boxChart(menh = 5) {
     const boxes = {};
     for (let i = 1; i <= 12; i++) {
-        boxes[i] = { chiName: 'Tí', majorStars: [], goodStars: [], badStars: [], isTuan: false, isTriet: false };
+        boxes[i] = { chiName: ['', 'Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'][i], majorStars: [], goodStars: [], badStars: [], isTuan: false, isTriet: false };
     }
     return { boxes, menhIndex: menh, menhChi: 'Tí' };
 }
@@ -316,12 +316,12 @@ function testHamBoundToRulePalace() {
     }];
     const brightElsewhere = boxChart(3);
     brightElsewhere.boxes[3].majorStars = ['Thái Dương (H)'];
-    brightElsewhere.boxes[9].majorStars = ['Thái Dương (M)'];
+    brightElsewhere.boxes[9].majorStars = ['Thiên Phủ (M)'];
     assert.strictEqual(matchCombinations(brightElsewhere, rule).length, 1);
 
     const hamElsewhereOnly = boxChart(3);
     hamElsewhereOnly.boxes[3].majorStars = ['Thái Dương (M)'];
-    hamElsewhereOnly.boxes[9].majorStars = ['Thái Dương (H)'];
+    hamElsewhereOnly.boxes[9].majorStars = ['Thiên Phủ (H)'];
     assert.strictEqual(matchCombinations(hamElsewhereOnly, rule).length, 0);
     console.log('require_ham bound to palace passed');
 }
