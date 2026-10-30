@@ -13,6 +13,11 @@ const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', impor
 const wave1Pins = JSON.parse(readFileSync(new URL('./wave1-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(wave1Pins);
 export function wave1Family(unitId){return wave1Pins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
+// Wave2 families carry their own pinned star set and relation registry. Same compiler, no second evaluator.
+const wave2Pins = JSON.parse(readFileSync(new URL('./wave2-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(wave2Pins);
+export function wave2Family(unitId){return wave2Pins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
+export function wave2RelationDigest(){return wave2Pins.relations;}
 export function wave1Blocked(raw){return ['MIGRATION_PENDING','BLOCKED_RESEARCH'].includes(raw.encodeStatus);}
 export function wave1RelationDigest(){return wave1Pins.relations;}
 const ajv = new Ajv({ strict: true, allErrors: true, ownProperties: true });
@@ -38,15 +43,17 @@ const hash = text => createHash('sha256').update(text).digest('hex');
 const fail = code => { throw Error(code); };
 function checkedContext(input) {
     const c = snap(input), { raw, source } = c;
-    const family=raw&&wave1Family(raw.unitId), registration=family??{...pins,packetRef};
+    const family1=raw&&wave1Family(raw.unitId), family2=raw&&!family1?wave2Family(raw.unitId):null, family=family1||family2||null, registration=family??{...pins,packetRef};
     if (!raw || reviewedDigest(raw) !== registration.units[raw.unitId] || reviewedDigest(source) !== registration.source
         || reviewedDigest(c.p1Conventions) !== registration.p1Conventions || reviewedDigest(c.p2Conventions) !== registration.p2Conventions) fail('P2_REGISTRY_MISMATCH');
     const text = typeof c.sourceText === 'string' ? c.sourceText.replace(/\r\n/g, '\n') : null;
     if (text === null || hash(text) !== source.fileLfSha256) fail('SOURCE_INTEGRITY_FAILURE');
     const line = text.split('\n')[raw.locator.line - 1];
     if (!line || source.path !== raw.locator.path || raw.locator.source !== 'J2' || hash(line) !== raw.locator.lfLineSha256 || !line.includes(raw.clause)) fail('SOURCE_INTEGRITY_FAILURE');
-    if(family && (raw.palace!=='menh' || !['pha_quan','vu_khuc','cu_mon','thien_tuong'].includes(raw.starId)))fail('WAVE1_INVALID_ANCHOR');
-    return {...c,registration,wave1:!!family};
+    if(family1 && (raw.palace!=='menh' || !['pha_quan','vu_khuc','cu_mon','thien_tuong'].includes(raw.starId)))fail('WAVE1_INVALID_ANCHOR');
+    if(family2 && (raw.palace!=='menh' || !family2.stars.includes(raw.starId)))fail('WAVE2_INVALID_ANCHOR');
+    // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family.
+    return {...c,registration,wave1:!!family,wave:family1?1:family2?2:0};
 }
 export function validateP2SourceRecord(input){
     try{const c=checkedContext(input);return freeze({valid:true,raw:c.raw,wave1:c.wave1,errors:[]});}
@@ -67,7 +74,9 @@ function compile(c) {
         if (matches.length !== 1 || matches[0].op !== node.op) fail('INVALID_NODE_MAPPING');
         const record = matches[0]; visited.add(`${side}:${path}`);
         if ([...record.conventions, ...(record.withinConventions ?? [])].some(id => !known.has(id))) fail('UNKNOWN_CONVENTION');
-        const exclusionLines=c.wave1&&side==='exclusion'?(r.exclusionSourceLines??r.exclusionRule?.included??[]):[];
+        let exclusionLines=c.wave1&&side==='exclusion'?(r.exclusionSourceLines??r.exclusionRule?.included??[]):[];
+        // Wave2 catalogs list several arms per source line; evidence is one locator per distinct line.
+        if(c.wave===2)exclusionLines=exclusionLines.filter((ref,i,all)=>all.findIndex(x=>x.line===ref.line)===i);
         const evidence=exclusionLines.length?exclusionLines.map(ref=>{
             const line=c.sourceText.replaceAll('\r\n','\n').split('\n')[ref.line-1];
             const digest=hash(line);if(ref.lfLineSha256&&digest!==ref.lfLineSha256)fail('SOURCE_INTEGRITY_FAILURE');
@@ -78,8 +87,9 @@ function compile(c) {
         if (node.items) out.items = node.items.map((child, i) => annotate(child, side, `${path}.items[${i}]`, depth + 1, state));
         if (node.item) out.item = annotate(node.item, side, `${path}.item`, depth + 1, state);
         if (node.op === 'unresolved') out.operand = { operand: node.operand,
-            reasonCode: c.wave1&&record.unresolvedReason ? record.unresolvedReason : record.origin === 'PROJECT_CONVENTION' ? 'CONVENTION_OPEN' : record.conventions.includes('RU.READING_OPEN') ? 'READING_OPEN' : 'FORMATION_UNDEFINED',
-            blocker: c.wave1&&(record.predicateNeed||record.placeholderFor)?`WAVE1_${record.predicateNeed??record.placeholderFor}`.replace(/[^A-Za-z0-9._:-]/g,'_').slice(0,128):'P2_RESEARCH_GAP', additionalReasons: [] };
+            // Gap packet's UNDEFINED_SET is the schema's FORMATION_UNDEFINED (RU.UNDEFINED_SET stays attached; archive keeps the original).
+            reasonCode: c.wave===2&&record.unresolvedReason==='UNDEFINED_SET' ? 'FORMATION_UNDEFINED' : c.wave1&&record.unresolvedReason ? record.unresolvedReason : record.origin === 'PROJECT_CONVENTION' ? 'CONVENTION_OPEN' : record.conventions.includes('RU.READING_OPEN') ? 'READING_OPEN' : 'FORMATION_UNDEFINED',
+            blocker: c.wave1&&(record.predicateNeed||record.placeholderFor)?`WAVE${c.wave}_${record.predicateNeed??record.placeholderFor}`.replace(/[^A-Za-z0-9._:-]/g,'_').slice(0,128):'P2_RESEARCH_GAP', additionalReasons: [] };
         return out;
     }
     const condition = annotate(r.condition, 'condition'), exclusion = annotate(r.exclusion, 'exclusion');
@@ -90,8 +100,11 @@ function compile(c) {
         const ids = [node.starId, node.star, ...(node.starIds ?? []), ...(node.stars ?? [])].filter(Boolean);
         if (ids.some(id => !getStarById(id))) fail('INVALID_STAR_IDENTITY');
         const transformed = ids.filter(id => getStarById(id).category === 'tu_hoa');
+        // D-3 records no adoption: a Wave2 Hóa carrier leaf is a guarded dependency too (Wave1/Ref001 unchanged).
+        const carrier = c.wave === 2 && node.op === 'tu_hoa';
+        if (carrier) transformed.push(node.hoa);
         if (transformed.length) dependencies.push({ unitId: r.unitId, side, path, alternativeOrdinal,
-            originalOperand: { op: node.op, starId: node.starId ?? null, star: node.star ?? null, starIds: node.starIds ?? [], stars: node.stars ?? [] },
+            originalOperand: { op: node.op, starId: node.starId ?? null, star: node.star ?? null, starIds: node.starIds ?? [], stars: node.stars ?? [], ...(carrier ? { hoa: node.hoa, target: node.target } : {}) },
             catalogCategory: 'tu_hoa', identities: transformed, schoolBindingStatus: 'UNSPECIFIED_IN_PACKET', carrier: null,
             reasonCode: 'TU_HOA_SCHOOL_VARIANT', blocker: 'TU_HOA_BINDING_UNRESOLVED' });
         node.items?.forEach((n, i) => inspect(n, side, `${path}.items[${i}]`, alternativeOrdinal));
@@ -124,7 +137,7 @@ export function compileP2Placement(context) {
         const c = checkedContext(context), output = compile(c);
         if (!schema(output.unit)) fail(`SCHEMA_VIOLATION:${JSON.stringify(schema.errors)}`);
         return freeze({ valid: true, errors: [], ...output, sourceArchive: c.raw,
-            ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}) });
+            ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}),...(c.wave===2?{wave:2}:{}) });
     } catch (e) { return freeze({ valid: false, errors: [{ path: '/', code: e.message }], unit: null, dependencies: [], sourceArchive: null }); }
 }
 export function loadP2EncodingInputs(root) {

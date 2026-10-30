@@ -8,6 +8,12 @@
 
 `interpretationV3Wave1.integration.test.mjs`: source-comparative real positive/negative casts plus synthetic request/URL injections against the actual public gateway; research remains private and existing V3 candidates withheld. No release authorization.
 
+`interpretationV3Wave2.test.mjs`: 1051 frozen source-comparative ENGINE_CAST witnesses (wave2a 197, wave2b 283, wave2c 547, gap 24) over 372 canonical charts; literal research expectations are retained beside explicitly specified private-authority expectations (143 declared policy differences: authority-pending positive downgrade, archive NOT_EVALUABLE, one D-3 Hóa-carrier guard). Five READY units are allowlisted: four have APPLIES and negative coverage, liem_trinh:15b has contested-only positive evidence; two READY units are withheld by integration review. Source/hash/AST/convention/archive/getter/duplicate/relation-registry mutations are synthetic. No independent natal-formula certification, expert golden or editorial approval.
+
+`interpretationV3Wave2Reconciliation.test.mjs`: read-only reconciliation of the 80 existing Tử Vi/Thiên Đồng/Thiên Phủ Mệnh candidates against the frozen inventory (hash and pointer preconditions, 54/1/25 confirmations), in-memory RFC 6902 overlays F1–F5 with literal handoff parity casts (F5 reported as a blocked research item), and cross-cell anchor guards. Patch/op/input-hash mutations are synthetic. No overlay is applied to runtime; no release authorization.
+
+`interpretationV3Wave2.integration.test.mjs`: Wave2 research stays private behind the actual public gateway; existing V3 candidates withheld. No release authorization.
+
 `interpretationV3P2Integration.test.mjs`: source-comparative ENGINE_CAST checks reuse six frozen P2 cast witnesses plus two explicit J2:691 cohost controls. Eight casts cover six units, not independently certified natal formulas; uncovered units and status axes remain UNVERIFIED/PARTIAL. Registry, AST, source, identity, missing-input, peer and size mutations are synthetic engineering controls, not new interpretation evidence.
 
 `interpretationV3P2Integration.integration.test.mjs`: synthetic public request/URL injection controls against the real withheld release gateway; no editorial review, publication grant or source authentication.
@@ -146,6 +152,7 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 ## Synthetic test case
 
 - `formationsV3Peers.test.mjs`: M5 Rule E over synthetic definitions and relations (a 6 x 6 x 3 literal matrix copied from the V3 oracle, same-anchor and cross-palace relations, unknown and silenced anchors) plus the one real-chart FREL-01 case. Synthetic relations are test seams, not source relations.
+- `httpSecuritySmoke.integration.test.mjs`: synthetic birth and exception sentinels, standalone smoke CLI, and loopback socket rate-limit boundaries; engineering security coverage, not release authorization.
 
 - `interpretationV3Contract.test.mjs`: manually authored V3 units/facts/syntheses and explicit synthetic registries, independent literal LF hash expectations, strict shape/identity/origin/evidence/status/reference failures, safe-object bounds and deterministic errors; a selected fourteen-deletion mutation sample. No real migration, adjudication, expert attestation, release grant, applicability evaluation or prediction ([foundation](INTERPRETATION_V3_P1_FOUNDATION.md)).
 
@@ -361,6 +368,8 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 
 - `v3RuntimeSelection.test.mjs`: V3 gateway selection cardinality (0/1/2 authorized matches; duplicate matches fail closed as `not_evaluable`) over synthetic isolated policy3 approvals and synthetic duplicated authorized records. No real reviewer session or canonical publication decision.
 - `v3Publication.test.mjs`: source-comparative pilot identity/content binding; synthetic policy3 approved/rejected/stale/malformed fixtures and isolated recorder/revision lifecycle. No real reviewer session, source authentication or canonical publication decision.
+
+- `v3RevisionsSuperseded.test.mjs`: in-memory synthetic V3 revision chains and rejection reports proving `supersededByRecord` keys each superseded digest under its own record (first, non-first, concurrent, chained, empty, refused chain) and the `readV3Inputs` pass-through. No real reviewer, ledger entry or publication decision.
 
 - `v3PublicGateway.test.mjs`: actual public HTTP and source-pinned cohort execution with synthetic per-record approvals, approval isolation, source-derived positive and negative witnesses, and an inherited P2 `ENGINE_CAST` comparison for the Phá Quân branch. The inherited cast is an engine comparison, not a new independent natal golden. Synthetic cohost moves test predicate behavior, not reachable charts. Malformed requests and missing inputs are engineering regression controls. No canonical review or publication decision.
 

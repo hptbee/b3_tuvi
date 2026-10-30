@@ -118,7 +118,11 @@ From [PUBLIC_API_SECURITY.md](PUBLIC_API_SECURITY.md) "Rate limits and deploymen
 
 A production ingress still has to provide a shared, multi-instance quota, TLS, and the trusted client identity that nginx gets from the socket here. None of that is configured.
 
-**Availability blocker (MEDIUM): fine for one tester, not for real staging.** The backend sees every request as coming from the nginx container's socket address. All clients therefore share one 120-requests-per-minute budget for the non-numerology API, plus one numerology budget (`NUMEROLOGY_RATE_LIMIT`). One chart view makes several API calls, so a few concurrent users, or one abusive client, can push every other user into 429. Raising `API_RATE_LIMIT` only moves the cap and weakens the per-socket protection. A staging environment with more than one concurrent user needs Codex's trusted-ingress identity contract ([Contracts needed](#contracts-needed) item 3) first, so the backend can key on a client identity vouched for by a specific ingress.
+**Availability blocker (MEDIUM): fine for one tester, not for real staging.** The backend sees every request as coming from the nginx container's socket address. All clients therefore share one 120-requests-per-minute budget for the non-numerology API, plus one numerology budget (`NUMEROLOGY_RATE_LIMIT`). One chart view makes several API calls, so a few concurrent users, or one abusive client, can push every other user into 429. The public limiter deliberately forces `trustProxy: false`, so forwarding headers cannot supply an identity; numerology has a separate budget and trust configuration. `/api/health` consumes the public budget. Raising `API_RATE_LIMIT` only moves the cap and weakens the per-socket protection. A staging environment with more than one concurrent user needs Codex's trusted-ingress identity contract ([Contracts needed](#contracts-needed) item 3) first, so the backend can key on a client identity vouched for by a specific ingress.
+
+**Frontend health probe.** The fixed loopback `/healthz` probe disables wget proxy use so injected proxy environment variables cannot redirect the container health check. Other network calls retain their proxy configuration.
+
+**nginx configuration permissions.** The frontend image sets its two nginx configuration files to read-only mode `0444` after copying them, so the non-root nginx user can read them regardless of checkout permissions or umask.
 
 **nginx upstream resolution.** `backend:5000` is resolved once, when nginx starts. If the backend container is recreated and its IP changes, restart the frontend container too, for example with `docker compose ... up -d --force-recreate frontend` or `restart frontend`. Otherwise nginx keeps proxying to the old address and returns 502.
 
@@ -140,7 +144,7 @@ It is deliberately not added here. Before enabling it, a real-browser check must
 - **Backend:** request lines are `METHOD /route/template` only (`http/requestLog.js`). Errors use fixed labels.
 - **nginx:** the SPA URL `/la-so?name=&day=&month=&year=&hour=&gender=` carries birth inputs. The access log format therefore records only time, method, a fixed route class (`/api/*`, `/assets/*`, `/healthz`, `/*`), status, bytes and duration. It never logs `$request`, `$args` or `$http_referer`. The error log is set to `crit`, because `error`-level entries include the request line and Referer. Upstream failures still show as 502/504 in the access log.
 - `Referrer-Policy: no-referrer` stops the browser from copying the `/la-so` query into the Referer of API calls.
-- `deploy/smoke.mjs` sends fixed sentinel inputs (name `Smoke Sentinel Qzxw`, birth 29/03/1937) to every birth-taking route and to `/la-so?...`. It then scans the logs (`SMOKE_LOG_COMMAND` or `SMOKE_LOG_FILE`) and fails without printing the matching line. CI repeats the scan with `grep` on `docker compose logs`. A log line with the sentinel body injected into a local log file makes the check fail, as intended.
+- `deploy/smoke.mjs` sends fixed sentinel inputs (name `Smoke Sentinel Qzxw`, birth 29/03/1963) to every birth-taking route and to `/la-so?...`. It then scans the logs (`SMOKE_LOG_COMMAND` or `SMOKE_LOG_FILE`) and fails without printing the matching line or values; diagnostics identify the line number and fixed category IDs. CI repeats the scan with `grep` on `docker compose logs`. A log line with the sentinel body injected into a local log file makes the check fail, as intended.
 
 E-05 (safe observability) is still open. This covers only the logs these two containers write.
 
@@ -160,6 +164,8 @@ It checks the following:
 - Analyze exposes no claim ids, and the evidence-in-image checks above pass.
 - `GET /api/combinations`, `POST /api/combinations/match` and `POST /api/interpretations/ask` return 200 with `no-store`. Match, analyze and ask do not echo the sentinel name, and ask returns no prose.
 - Numerology returns 200.
+- Contextual and V3 POSTs check valid, invalid, missing, oversized and forged-preview requests; V3 also checks an unsupported profile and the 1967 uncertain calendar boundary. The supporting-star GET checks the public index, unknown identity and forged-preview behavior. Responses are checked for private metadata.
+- Requests are paced to stay within the nginx 60/minute, burst-30 ingress limit; this does not change either backend budget.
 - `/api/meanings/*` (V1 and V2) returns 403 `INTERPRETATION_WITHHELD`, `/api/test-direct` returns 404 for GET and POST, and an unknown `/api` route returns a JSON 404.
 - API responses carry `no-store`, no `X-Powered-By` and no versioned `Server` header.
 - On the proxy, the SPA root and the `/la-so?…` fallback work, `/healthz` responds, the security headers are present and the bundle uses the expected API base.
@@ -209,7 +215,7 @@ These are listed for Codex (backend/security) and the Lead. None is implemented 
 
 1. **Origin-relative API base (frontend owner).** Let an explicit sentinel (for example `VITE_API_BASE_URL=same-origin`) or an empty value mean relative `/api/...` calls. One frontend image could then serve any origin. Today an empty value falls back to `http://localhost:5000`.
 2. **Optional SQLite init (backend owner).** For a chart-only deployment, either skip `initDatabase()` (and report `database: "not_used"`) or keep the current disposable-tmpfs contract. Today startup requires a writable `SQLITE_PATH`.
-3. **Trusted ingress identity (Codex security).** If production must not share one backend budget across all clients, define how the backend may trust a client identity from a specific ingress (allowlisted peer plus a runtime-injected secret) for non-numerology routes. Today it is deliberately socket-only.
+3. **Trusted ingress identity (Codex security).** If production must not share one backend budget across all clients, define how the backend may trust a client identity from a specific ingress (allowlisted peer plus a runtime-injected secret) for non-numerology routes. Today the public limiter is deliberately socket-only; choosing trusted peers, identity handling, and deployment topology requires the OD-CHART decision.
 4. **CORS (Codex security).** The backend uses `cors()` with any origin. Behind a same-origin proxy no cross-origin access is needed. Restricting it is an `app.js` change and is not made here.
 5. **Readiness (Codex/Lead).** The existing `/api/health` is enough while the service is stateless. If a dependency is ever added, define `/api/ready` separately so probes do not change the health response shape.
 
