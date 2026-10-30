@@ -16,8 +16,8 @@ Rows are ordered by the number of M3 units that carry the blocker. "Unlockable" 
 
 | # | Blocker | Units affected (count; packets) | Unlockable on resolution | Adopted contract or record resolves it? | Owner action |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **D-8** coding conventions: exclusion domain, attachment/seat readings, registry conventions (DSP-59/64/11/12/58/65, B3-ADJ-v1-016) | **199** (W1A 19, W1B 30, W2A 35, W2B 43, W2C 67, GAP 5) | **28** | **No.** Roadmap V3 §5 D-8 open; registry entries are AI research conventions | Choose D8-A / D8-B / D8-C (§3.1) |
-| 2 | **D-1/D-6** brightness binding and grade readings | **165** D-1-tagged; 166 including the Q-BR-01/HWF-10 tags (W1A 23, W1B 27, W2A 27, W2B 27, W2C 62) | **20** (Wave 1: 6 of 10 fully per the D-1 spec) | **No.** [OD-D1-D6](OD_D1_D6_BRIGHTNESS_DECISION.md) is `OWNER_ADOPTION_REQUIRED` | Adopt OD-D1-D6 §6, name two reviewers; settle M3W2C-DN-GRADE (§3.2) |
+| 1 | **D-8** coding conventions: exclusion domain, attachment/seat readings, registry conventions (DSP-59/64/11/12/58/65, B3-ADJ-v1-016) | **199** (W1A 19, W1B 30, W2A 35, W2B 43, W2C 67, GAP 5) | **28** with registry and packet-local scope; **14** with registry scope only (§3.1) | **No.** Roadmap V3 §5 D-8 open; registry entries are AI research conventions | Choose D8-A-registry / D8-B / D8-C, and separately whether packet-local rulings are in scope (§3.1) |
+| 2 | **D-1/D-6** brightness binding and grade readings | **165** strictly D-1-tagged (W1A 23, W1B 27, W2A 26, W2B 27, W2C 62); 166 including the Q-BR-01/HWF-10 tags (W2A 27) | **20** (Wave 1: 6 of 10 fully per the D-1 spec) | **No.** [OD-D1-D6](OD_D1_D6_BRIGHTNESS_DECISION.md) is `OWNER_ADOPTION_REQUIRED` | Adopt OD-D1-D6 §6, name two reviewers; settle M3W2C-DN-GRADE (§3.2) |
 | 3 | **D-3** Tứ Hóa interpretation semantics | **67** (W1A 10, W1B 4, W2A 8, W2B 15, W2C 30) | **2** | **No.** [OD-D3](OD_D3_TUHOA_DECISION.md) outcome is "NO ADOPTION"; §6 unticked | Tick OD-D3 §6 second question (§3.3) |
 | 4 | **Undefined cát/sát star sets** (RU.UNDEFINED_SET) | **52** (W1A 18, W1B 3, W2A 3, W2B 10, W2C 17, GAP 1) | **5** | **No.** Registry: "UNRESOLVED placeholder", open research A-45 | None yet: research first (§3.4) |
 | 5 | **Open readings / disputed source operands** (RU.READING_OPEN, RU.MARKER, RB-W1A) | **47** (W1A 3, W1B 5, W2A 7, W2B 11, W2C 19, GAP 2) | **8** | **No** | None: research (§3.5) |
@@ -35,9 +35,9 @@ Rows are ordered by the number of M3 units that carry the blocker. "Unlockable" 
 - 313 units in six packets, 313 distinct ids; 22 `READY`; **291 distinct blocked units**.
 - Wave 1 blocked: 89 (equals [M3_WAVE1_INTEGRATION_HANDOFF](../engineering/M3_WAVE1_INTEGRATION_HANDOFF.md) "89 units lack positive authority"). Wave 2 and gap units blocked: 202.
 - 269 blocked units carry at least one owner-gated blocker (rows 1, 2, 3, 6, 10). 22 carry only research or predicate blockers. 170 carry only owner-gated blockers.
-- Units per number of blocker groups: 1 group 82; 2 groups 91; 3 groups 63; 4 groups 39; 5 groups 14; 6 groups 2. So 209 of 291 blocked units (72%) need more than one resolution.
+- Units per number of blocker groups, with D-8's three subgroups (EX, REG, ATT) merged into one group as in the "unlockable" rule: 1 group 86; 2 groups 103; 3 groups 75; 4 groups 23; 5 groups 4. So 205 of 291 blocked units (70%) need more than one resolution. (If the D-8 subgroups are counted as separate groups, the histogram is 82 / 91 / 63 / 39 / 14 / 2, with 209 multi-blocker units.)
 
-**Joint resolutions** (units with no blocker outside the named set):
+**Joint resolutions** (units with no blocker outside the named set). Every row that includes D-8 assumes D-8 is resolved for **both** registry and packet-local conventions (§3.1). Under registry scope only, these figures are lower.
 
 | Resolved together | Units unlocked |
 | --- | ---: |
@@ -102,7 +102,7 @@ A ~60-line Node script did the counting. It was kept in the session scratchpad a
 
 ## 3. Decision matrix
 
-### 3.1 D-8: project and packet coding conventions (199 units; 28 unlockable)
+### 3.1 D-8: project and packet coding conventions (199 units; 28 unlockable, 14 of them only with packet-local scope)
 
 **Units.**
 - Exclusion domain (M3W1B/W2A/W2B-EX-DOMAIN, M3W2D-EX-QUATRAIN; which own-entry adverse clauses become EX-4/EX-1 arms): 99.
@@ -113,7 +113,9 @@ Unlockable (28):
 - REG only, 14: cu_mon:03, 20; thien_tuong:03, 15a, 15b, 17; thien_co:03a, 03c; thien_luong:04; liem_trinh:04, 06; that_sat:04, 20; thai_am:13a.
 - EX only, 4: thien_co:17, thien_luong:17a, that_sat:08a, 16a.
 - ATT only, 6: vu_khuc:04b, 16b; liem_trinh:08b; that_sat:07c; thai_am:05c, 05d.
-- Mixed D-8 subgroups, 4: that_sat:07a, 18; liem_trinh:28; thien_phu:16b.
+- Mixed D-8 subgroups, 4: that_sat:07a, 18; liem_trinh:28; thien_phu:16b. Each of these carries at least one packet-local ruling (EX-DOMAIN, SEAT-VARIANT, IDLE-DEF, ABBREV-QU or SANHE-OWN).
+
+**Scope dependency.** Only the 14 REG-only units unlock if D-8 covers the registry conventions alone. The other 14 depend on extending D-8 to packet-local AI rulings: the 10 EX-only or ATT-only units, plus the 4 mixed units.
 
 **Evidence.**
 - Registry: [v3-domain-rulings-p1 conventions.json](../knowledge/research/v3-domain-rulings-p1/conventions.json). Its authority field reads "AI domain research … Owner decisions D-1..D-8 stay open".
@@ -139,8 +141,8 @@ Unlockable (28):
 
 | Option | Meaning | Consequence for M3 |
 | --- | --- | --- |
-| **D8-A (recommended)** | All registered conventions, registry and packet-local, stay disclosed `PROJECT_CONVENTION`s. Results are `APPLIES_UNDER_CONVENTION`; alternatives and decisiveness stay visible. | Unlocks 28 alone, 87 with D-1, 165 with D-1 + D-3 + D-8a. Public text must say "theo quy ước của B3". |
-| D8-A-registry | Same, for the registry conventions (DSP-*, B3-ADJ-v1-016) only. Packet-local AI rulings stay blocked until reviewed one by one. | Unlocks 14. Exclusion-domain rulings (99 units) stay blocked. |
+| **D8-A-registry (recommended default)** | This is what [OWNER_DECISION_OPTIONS D-8](../knowledge/research/v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md) recommends. The p1 registry conventions (DSP-*, B3-ADJ-v1-016) stay disclosed `PROJECT_CONVENTION`s. Results are `APPLIES_UNDER_CONVENTION`, and alternatives and decisiveness stay visible. Packet-local AI rulings stay blocked until the separate choice below is made. | Unlocks 14 alone. Exclusion-domain rulings (99 units) and attachment/seat rulings stay blocked. Public text must say "theo quy ước của B3". |
+| D8-A-extended (separate explicit owner choice) | D8-A-registry, plus the packet-local AI rulings (EX-DOMAIN arm selection, seat and attachment rulings, IDLE-DEF, ABBREV-QU and the others in §3.1) as disclosed conventions. OWNER_DECISION_OPTIONS predates the packet-local registries and does not cover them. | Unlocks 28 alone, 87 with D-1, 165 with D-1 + D-3 + D-8a. Of the 28, 14 depend on this extension. It puts AI arm-selection rulings on 99 units behind a convention label, so it needs its own owner statement. |
 | D8-B | The owner rules individual conventions (for example the DSP-64 zone), as B3 policy. | Unlocks per ruling; slow. Each ruling is reviewable on its own. |
 | D8-C | Drop conventions; every such node is `UNRESOLVED`. | 199 units stay withheld for good. Not recommended. |
 
@@ -184,7 +186,7 @@ The [D-1 spec §9](../engineering/D1_D6_IMPLEMENTATION_SPEC.md) independently na
 
 | Option | Consequence |
 | --- | --- |
-| **Adopt OD-D1-D6 §6 as drafted (recommended)**, with D-1 and D-6 separable | 20 units unlock alone, 87 with D-8. Chart display gains the "theo Tân Biên" label (D-6). Two reviewers must still be named before cells serve. |
+| **Adopt OD-D1-D6 §6 as drafted (recommended)**, with D-1 and D-6 separable | 20 units unlock alone. With D-8 at extended scope (§3.1), 87 unlock. Chart display gains the "theo Tân Biên" label (D-6). Two reviewers must still be named before cells serve. |
 | Adopt D-1 (items 1–6) only; defer D-6 (item 7) | Same M3 effect. No visible chart change yet. |
 | No adoption | 166 units stay withheld; M3 stays `PARTIAL` for every grade-keyed clause. |
 | One universal table (runtime / T1) | Rejected in the research: it changes 37 of the 50 Wave 1 outcomes and imposes one school on another's text (R2, R4). |
@@ -221,7 +223,9 @@ The [D-1 spec §9](../engineering/D1_D6_IMPLEMENTATION_SPEC.md) independently na
 | --- | --- |
 | **L-10: determinate only when every registered profile agrees (recommended)** | No chart change. Non-sensitive units become determinate. Canh/Tân/Nhâm charts on sensitive slots stay `UNRESOLVED` (`TU_HOA_PROFILE_DEPENDENT`). |
 | Evaluate under one named profile (for example `RUNTIME_ENGINE`) | Determinate everywhere. Binds 全書 clauses to a table that differs from 全書 at 壬 Khoa (and from the Ming verse at 庚). |
-| Defer until HW-01/HW31-B-03 and the T1 scan are read | 67 units stay withheld. |
+| No adoption (the interpretation question stays open) | 67 units stay withheld. |
+
+The "defer until HW-01/HW31-B-03 and the T1 scan are read" choice belongs to OD-D3 §6's **chart-casting table** question, not to this interpretation question. The interpretation question offers only L-10 or a named profile.
 
 ### 3.4 Undefined cát/sát star sets (52 units; 5 unlockable)
 
@@ -331,8 +335,9 @@ No new witness has appeared since the D8a-0 recommendation; W1 still awaits huma
 **Safe now.** The structural predicate (§4). Calendar certainty applies, because Thân depends on the birth month and hour (F-02).
 
 **Owner adoption required:**
-- Not for the structural predicate: contract §5.1 needs a source-defined meaning (身宮) and counterexample fixtures. The packets already hold `pos_body` / `unres_not_body` witnesses.
+- Not for the structural fact: contract §5.1 needs a source-defined meaning (身宮) and counterexample fixtures. The packets already hold `pos_body` / `unres_not_body` witnesses.
 - Yes for the 命身 reading (OQ-5, D-8) and for AM-BODY as a contract amendment.
+- **The selector shape is not final.** It depends on the AM-BODY review items: 命身 OR versus AND, whether a tam hợp reference to the Thân palace is allowed, and de-duplication when Thân cư Mệnh. Only the single-palace fact is safe now; any selector built on it waits for that review.
 
 **Owner-ready options for OQ-5:**
 - **Keep the packets' per-clause encoding (recommended).** 命身宮 is a location (Mệnh suffices); 命身相遇 is a meeting (both palaces). Each alternative is recorded.
@@ -409,7 +414,9 @@ No owner adoption is needed for the predicate. It needs contract §5.1 fixtures 
 
 **Adopted record?** No.
 
-**Safe now.** Per-definition evaluation as a pure function (§4). It returns a result per DN id and is never wired as a single answer.
+**Safe now.** Nothing that can be registered as a predicate. AM-DAY-NIGHT requires a reviewed `definitionRef`, and contract §5.1 requires a source-defined meaning; DN-A…DN-D are research candidates, not source definitions.
+
+The most that may be built is an **unwired, research-only** evaluator that reports a result per DN id (§4). It must never be registered, and never combined into a single answer, until owner or domain review of the definition set. Combining the definitions ("all agree → determinate") is itself the owner option recommended below; it is not engineering.
 
 **Owner adoption required:** yes. AM-DAY-NIGHT requires a source-defined boundary or an explicit owner convention.
 
@@ -433,7 +440,7 @@ No owner adoption is needed for the predicate. It needs contract §5.1 fixtures 
 
 **Adopted record?** No. SOLO-DEF is an AI project convention, so it falls under D-8.
 
-**Safe now.** Both readings, reported side by side (§4).
+**Safe now.** Nothing that can be registered. [M3_PREDICATE_READINESS](../engineering/M3_PREDICATE_READINESS.md) says that `NO_OTHER_STAR` is not computable and that raw, unadopted operators are rejected. Main-star solitude is already exact through `host_stars`. Any side-by-side `MAIN_ONLY` / `NO_OTHER_STAR` evaluator is research-only and unwired until the SOLO-DEF definition set is reviewed (§4).
 
 **Owner adoption required:** only through D-8 (D8-A would keep SOLO-DEF as a disclosed convention). VCD borrowing is D-5 and does not affect M3 units.
 
@@ -455,22 +462,30 @@ Clauses that name a 格 (財官格, 石中隱玉格) do so as a verdict, not as 
 
 ## 4. Independently safe predicates (implementable now)
 
-"Safe" means all of these hold:
-- the operand's meaning is a chart fact or a disclosed alternative set;
+"Safe" follows [contract §5.1](../tuvi/INTERPRETATION_DOMAIN_CONTRACT.md). All of these must hold:
+- the operand has a source-defined meaning, or is a plain chart fact;
+- there is a counterexample fixture;
 - it adopts no convention, and output is unchanged until a unit is authorised;
 - it can be tested with positive, negative and unknown engine-cast fixtures.
+
+A disclosed set of alternatives is **not** enough. Where only candidate definitions exist, the row is listed separately below as research-only.
 
 The `interpretationV3` predicate layer belongs to another lead. Only the hook points are named here.
 
 | Predicate (exact name) | Meaning implemented | Not implemented (stays gated) | Hook points | Fixtures already in packets |
 | --- | --- | --- | --- | --- |
 | `birth_year_branch { branches }` | Natal lunar year branch is in the set; `UNRESOLVED` on missing or inconsistent lunar data and on calendar `BOUNDARY_UNCERTAIN` | Year-pillar reading (W1A-YEAR-PILLAR), list readings (D-8) | New resolver beside `birth_stem` in [contextualLeaves.js](../../backend/src/knowledge/semantics/contextualLeaves.js) (`CONTEXTUAL_LEAF_OPS` line 29; validators near line 125; resolvers from line 228; stem read near line 161) | W1A `pos_dan` / `unres_other_year`; W2B liem_trinh:12 (Kỷ Mùi), that_sat:07b |
-| `body_palace { target }` | The Thân palace of the cast chart is `target`; `UNRESOLVED` on calendar uncertainty | 命身 OR/AND (OQ-5), 身宮-in-Mệnh hosting (M3W2D-SHEN-HOST), AM-BODY contract text | [chartFacts.js](../../backend/src/knowledge/conditional/chartFacts.js) validates `isThan` (line 39) but its frozen `palaces` (line 41) do not expose it, so the fact needs exposing first; operator list in [contract.js](../../backend/src/knowledge/conditional/contract.js) `LEAF_OPERATORS` (line 8) or a contextual leaf | W1A :22 `pos_body` / `unres_not_body`; W2B/W2C `observed.thanPalace` |
-| `day_night_birth { phase, definitionRef }` with `definitionRef ∈ {DN-A, DN-B, DN-C, DN-D}` | Per-definition result, plus a cross-definition summary (agree, or `UNRESOLVED` naming the deciding definitions); unknown hour gives `UNRESOLVED`; DN-E is `NOT_COMPUTABLE` | Choosing a definition; DN-GRADE | New pure module; later a resolver in `contextualLeaves.js` | W2C witnesses `dayNightResults`, `observed.hourBranch` |
-| `solo_host { mode }` reporting both `MAIN_ONLY` and `NO_OTHER_STAR` | `MAIN_ONLY` equals today's `host_stars exact`; `NO_OTHER_STAR` counts every star in the roster | Which mode a clause uses (SOLO-DEF, D-8) | Beside `host_stars` in [condition.js](../../backend/src/knowledge/semantics/condition.js) | [m3PredicateCases.mjs](../../backend/test/fixtures/m3PredicateCases.mjs) solo / non-solo casts |
+| `body_palace { target }` (fact only) | The Thân palace of the cast chart is `target`; `UNRESOLVED` on calendar uncertainty | The selector shape, which depends on the AM-BODY review items (命身 OR/AND under OQ-5, tam hợp reference, de-duplication when Thân cư Mệnh); 身宮-in-Mệnh hosting (M3W2D-SHEN-HOST); the AM-BODY contract text | [chartFacts.js](../../backend/src/knowledge/conditional/chartFacts.js) validates `isThan` (line 39) but its frozen `palaces` (line 41) do not expose it, so the fact needs exposing first; operator list in [contract.js](../../backend/src/knowledge/conditional/contract.js) `LEAF_OPERATORS` (line 8) or a contextual leaf | W1A :22 `pos_body` / `unres_not_body`; W2B/W2C `observed.thanPalace` |
 | Tứ Hóa cross-profile evaluation (L-10), as a pure function | Whole tree per profile; agreement or `TU_HOA_PROFILE_DEPENDENT` | Wiring; lifting `TU_HOA_BINDING_UNRESOLVED`; the 化X lexical reading | New file using `tuHoaCarriersAcrossProfiles`; guard stays at [applicability.js](../../backend/src/knowledge/semantics/interpretationV3/applicability.js) lines 106–111 and `p2ExecutionPlan.js` `transformedDependency` | W2B/W2C `tuHoaProfileResults`; D3 spec §5 tests 1–5 |
 | Source-bound brightness leaf adapter, unwired | Map a frozen leaf to `evaluateSourceBoundCondition` (D-1 spec §9 mapping) under test only | `adopted: true`, approval, wiring at `contextualLeaves.js` line 248 and `p3Runtime.js` | `sourceBrightness/` (exists) | Packet `brightnessProjection`, `sourceWords` |
 | `meets_set { setRef, quorum, zone }` placeholder | Typed carrier for RU.UNDEFINED_SET terms; every `setRef` gives `UNDEFINED`, so `UNRESOLVED` | Any membership | Replaces untyped `unresolved` at applicability.js lines 95–98 only when a unit is re-registered | — |
+
+**Research-only, unwired, not registrable.** These have only candidate definitions. Each may exist as a pure research evaluator in new files, never registered as a predicate and never combined into a single answer. Before registration, the owner or a domain reviewer must review the definition set (AM-DAY-NIGHT requires a reviewed `definitionRef`; [M3_PREDICATE_READINESS](../engineering/M3_PREDICATE_READINESS.md) rejects raw, unadopted operators).
+
+| Candidate | What a research evaluator may report | Why it is not safe now | Fixtures |
+| --- | --- | --- | --- |
+| `day_night_birth { phase, definitionRef }`, `definitionRef ∈ {DN-A…DN-D}` | One result per DN id; unknown hour gives `UNRESOLVED`; DN-E is `NOT_COMPUTABLE` | J2 defines no boundary. The cross-definition "all agree" rule is the owner option in §3.10, not engineering. | W2C `dayNightResults`, `observed.hourBranch` |
+| `solo_host { mode }` (`MAIN_ONLY` / `NO_OTHER_STAR`) | Both modes side by side; `MAIN_ONLY` equals today's `host_stars exact` | SOLO-DEF is an AI convention (D-8). M3_PREDICATE_READINESS says `NO_OTHER_STAR` is not computable. | [m3PredicateCases.mjs](../../backend/test/fixtures/m3PredicateCases.mjs) solo / non-solo casts |
 
 Do not implement now:
 - `birthplace_region`: no input.
@@ -480,7 +495,7 @@ Do not implement now:
 
 ## 5. Suggested owner sequence (non-binding)
 
-1. **D-8 (D8-A)** and **D-1 (OD-D1-D6 §6, with reviewers)** together unlock 87 units. This is the largest gain for two statements.
+1. **D-8** and **D-1 (OD-D1-D6 §6, with reviewers)**. Together they unlock 87 units only if D-8 covers packet-local rulings as well (D8-A-extended, a separate owner choice). Under D8-A-registry the figure is lower.
 2. **D-3 (L-10)** brings the total to 122.
 3. **D-8a** brings the total to 165, but only if a non-zero option is chosen. D8a-0 unlocks nothing new.
 4. **DN-GRADE plus a day/night rule** adds the Thái Dương rows (170).
@@ -493,7 +508,7 @@ Do not implement now:
 
 1. **Partial determinacy after D-1.** The "20 unlockable" counts blocker tags. Per-chart `UNRESOLVED` from 閑, no-referent 陷 or UNKNOWN cells was not recomputed for the Wave 2 units. The D-1 spec's stricter Wave 1 figure is 6 of 10.
 2. **Thái Dương scope of DN-GRADE.** The dispute says it reaches "every Thái Dương table row (seat labels)", yet only 5 units carry the tag (thai_duong:17 carries D-1 only). Whether D-1 adoption alone may wire Thái Dương grade leaves is left to the owner.
-3. **Whether D8-A covers packet-local AI rulings.** OWNER_DECISION_OPTIONS predates the packet-local registries. The owner should say explicitly whether D8-A includes them; §3.1 gives the registry-only variant.
+3. **Whether D-8 covers packet-local AI rulings.** OWNER_DECISION_OPTIONS predates the packet-local registries and recommends D8-A for the registry conventions only. §3.1 therefore makes D8-A-registry the default and asks about the packet-local extension as a separate owner choice. 14 of the 28 D-8-unlockable units depend on that extension.
 4. **Classification edges.** `M3W2A-341-READING` (D-8-labelled, HWF-10-dependent) and `which entry governs the pair` (D-8-labelled, migration) are each counted once, under the group stated in §2. A different mapping moves at most 6 units between rows.
 5. **Contract status.** [INTERPRETATION_DOMAIN_CONTRACT](../tuvi/INTERPRETATION_DOMAIN_CONTRACT.md) carries "Status: PROPOSED" in its header while stating that it binds new work once merged. This package relies only on its §5.1 admission rule. It does not treat the contract as adopting any D decision.
 6. **Inherited integrity blocker.** Three reconciliation-packet files fail the frozen-manifest check on CRLF/LF pins ([M3_WAVE1_INTEGRATION_HANDOFF](../engineering/M3_WAVE1_INTEGRATION_HANDOFF.md) "Inherited latest-main integrity blocker"). Counts here read the committed JSON, which is not among the three files.
