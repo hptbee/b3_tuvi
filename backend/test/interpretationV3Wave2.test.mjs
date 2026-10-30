@@ -10,7 +10,7 @@ import {loadP2Wave2} from '../src/knowledge/semantics/interpretationV3/p2Wave2.j
 import {loadWave2Sources} from '../src/knowledge/semantics/interpretationV3/wave2Sources.js';
 import {compileP2Placement} from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
 import {prepareV3P2Unit,prepareP2Archive} from '../src/knowledge/semantics/interpretationV3/p2Preparation.js';
-import {p2IntegrationUnits,buildP2PalaceEvidence,validateP2PalaceEvidence} from '../src/knowledge/semantics/interpretationV3/p2Integration.js';
+import {p2IntegrationUnits,buildP2PalaceEvidence,validateP2PalaceEvidence,createP2IntegrationWithArchives} from '../src/knowledge/semantics/interpretationV3/p2Integration.js';
 import {prepareV3Chart,evaluateV3Batch} from '../src/knowledge/semantics/interpretationV3/applicability.js';
 import {castLocalChart,LOCAL_PROFILE} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import {hourBranchIndex} from '../src/engine/hourBranch.js';
@@ -19,14 +19,14 @@ import {verifyP2Wave2} from '../src/knowledge/semantics/interpretationV3/p2Wave2
 const root=fileURLToPath(new URL('../../',import.meta.url)),wave1=loadP2Wave1(root),wave=loadP2Wave2(root,wave1);
 const units=wave.sources.contexts.flatMap(f=>f.packet.units),handles=wave.handles;
 const raw=id=>units.find(u=>u.unitId===id),ctx=id=>({...wave.sources.contexts.find(f=>f.packet.units.some(u=>u.unitId===id)).context,raw:raw(id)});
-const readyId='M3:menh:thien_luong:06b',ready=compileP2Placement(ctx(readyId));
+const readyId='M3:menh:liem_trinh:08a',ready=compileP2Placement(ctx(readyId));
 const chartFor=input=>prepareV3Chart(castLocalChart(input).normalizedChart,{...LOCAL_PROFILE,hourBranch:hourBranchIndex(input.hour)}).handle;
 const firstChart=chartFor(raw(readyId).witnesses[0].cast),firstBatch=evaluateV3Batch(handles,firstChart);
 const by=(id,batch=firstBatch)=>batch.results.find(r=>r.unitId===id);
 const count=(rows,key)=>rows.reduce((m,r)=>{const k=key(r);m[k]=(m[k]??0)+1;return m;},{});
 const report=verifyP2Wave2(wave);
 
-test('exact 209 inventory by family and encodeStatus; exactly 7 private positive-eligible units; all WITHHELD',()=>{
+test('exact 209 inventory by family and encodeStatus; exactly 5 private positive-eligible units (2 READY withheld); all WITHHELD',()=>{
     assert.equal(wave.inventory.length,209);assert.equal(wave.handles.length,204);assert.equal(wave.archives.length,5);
     const table={};for(const r of wave.inventory){const f=(table[r.family]??={});f[r.encodeStatus]=(f[r.encodeStatus]??0)+1;}
     assert.deepEqual(table,{
@@ -36,7 +36,9 @@ test('exact 209 inventory by family and encodeStatus; exactly 7 private positive
         wave2d:{READY_PENDING_DECISION:2,ENCODABLE_PENDING_RESEARCH:1,NEEDS_PREDICATE:2}});
     assert.deepEqual(count(wave.inventory,r=>r.family),{wave2a:44,wave2b:62,wave2c:98,wave2d:5});
     assert.deepEqual(wave.inventory.filter(r=>r.interpretationAllowed).map(r=>r.unitId).sort(),
-        ['M3:menh:liem_trinh:05','M3:menh:liem_trinh:08a','M3:menh:liem_trinh:09','M3:menh:liem_trinh:15b','M3:menh:thai_am:05a','M3:menh:thai_am:05b','M3:menh:thien_luong:06b']);
+        ['M3:menh:liem_trinh:08a','M3:menh:liem_trinh:09','M3:menh:liem_trinh:15b','M3:menh:thai_am:05a','M3:menh:thai_am:05b']);
+    assert.deepEqual(wave.inventory.filter(r=>r.withheldReason).map(r=>r.unitId).sort(),['M3:menh:liem_trinh:05','M3:menh:thien_luong:06b']);
+    assert.ok(wave.inventory.filter(r=>r.withheldReason).every(r=>r.encodeStatus==='READY'&&!r.interpretationAllowed&&r.authority==='READY_POSITIVE_WITHHELD_BY_INTEGRATION_REVIEW'));
     assert.ok(wave.inventory.every(r=>r.publication==='WITHHELD'));
     assert.equal(new Set(wave.inventory.map(r=>r.unitId)).size,209);
     assert.deepEqual(wave.inventory.filter(r=>!r.compiled).map(r=>r.encodeStatus),Array(5).fill('MIGRATION_PENDING'));
@@ -57,7 +59,7 @@ test('all 1051 ENGINE_CAST witnesses on real charts preserve source expectations
     assert.ok(report.observations.every(o=>o.premiseProblems.length===0));
     // Only authority-pending / archive / pinned policy differences exist, every one carries a rule.
     assert.ok(report.policyDifferences.length>0&&report.policyDifferences.every(d=>d.rule));
-    assert.deepEqual(count(report.policyDifferences,d=>d.rule),{AUTHORITY_PENDING_POSITIVE_DOWNGRADE:110,ARCHIVED_UNIT_NOT_EVALUABLE:30,D3_NO_ADOPTION_TU_HOA_CARRIER_GUARD:1});
+    assert.deepEqual(count(report.policyDifferences,d=>d.rule),{AUTHORITY_PENDING_POSITIVE_DOWNGRADE:112,ARCHIVED_UNIT_NOT_EVALUABLE:30,D3_NO_ADOPTION_TU_HOA_CARRIER_GUARD:1});
     const pinned=report.policyDifferences.find(d=>d.rule==='D3_NO_ADOPTION_TU_HOA_CARRIER_GUARD');
     assert.deepEqual([pinned.unitId,pinned.witnessId,pinned.sourceExpected,pinned.expected],['M3:menh:thien_co:15','negative_1','DOES_NOT_APPLY','UNRESOLVED']);
     // Non-READY units never yield a positive interpretation; archives are never evaluated.
@@ -69,10 +71,10 @@ test('all 1051 ENGINE_CAST witnesses on real charts preserve source expectations
 
 test('READY coverage: positive/negative/contested axes are reported, never over-claimed',()=>{
     const readyRows=report.coverage.filter(r=>r.interpretationAllowed),byId=Object.fromEntries(readyRows.map(r=>[r.unitId,r]));
-    assert.equal(readyRows.length,7);
-    assert.deepEqual(count(report.coverage,r=>r.status),{BLOCKED_OUTCOMES_VERIFIED:202,PARTIAL:1,VERIFIED:6});
+    assert.equal(readyRows.length,5);
+    assert.deepEqual(count(report.coverage,r=>r.status),{BLOCKED_OUTCOMES_VERIFIED:204,PARTIAL:1,VERIFIED:4});
     assert.deepEqual(readyRows.filter(r=>r.status==='VERIFIED').map(r=>r.unitId).sort(),
-        ['M3:menh:liem_trinh:05','M3:menh:liem_trinh:08a','M3:menh:liem_trinh:09','M3:menh:thai_am:05a','M3:menh:thai_am:05b','M3:menh:thien_luong:06b']);
+        ['M3:menh:liem_trinh:08a','M3:menh:liem_trinh:09','M3:menh:thai_am:05a','M3:menh:thai_am:05b']);
     // Contested-only positive: a passing uncontested APPLIES does not exist for this unit.
     assert.equal(byId['M3:menh:liem_trinh:15b'].status,'PARTIAL');assert.equal(byId['M3:menh:liem_trinh:15b'].positive,false);
     assert.equal(byId['M3:menh:liem_trinh:15b'].contested,true);assert.equal(byId['M3:menh:liem_trinh:15b'].negative,true);
@@ -89,7 +91,7 @@ test('compiler preserves exact anchors and source text for every Wave2 handle',(
         assert.equal(c.valid,true,u.unitId);assert.equal(c.wave,2);
         assert.equal(c.unit.anchors.palace.functionPalaceId,'menh');assert.equal(c.unit.anchors.stars[0].starId,u.starId);
         assert.equal(c.unit.statement.clause,u.clause);
-        assert.equal(c.interpretationAllowed,u.encodeStatus==='READY');
+        assert.equal(c.interpretationAllowed,['M3:menh:liem_trinh:08a','M3:menh:liem_trinh:09','M3:menh:liem_trinh:15b','M3:menh:thai_am:05a','M3:menh:thai_am:05b'].includes(u.unitId));
     }
 });
 
@@ -140,20 +142,25 @@ test('tu_hoa carrier leaves of Wave2 units stay UNRESOLVED with a TU_HOA_BINDING
     assert.ok(leaf);assert.equal(leaf.reasonCode,'TU_HOA_BINDING_UNRESOLVED');
     assert.equal(leaf.dependency.unitId,u.unitId);assert.equal(leaf.dependency.blocker,'TU_HOA_BINDING_UNRESOLVED');
     assert.deepEqual(leaf.dependency.identities,['hoa_ky']);
-    // Authority-pending positives are downgraded before Rule E with the explicit marker.
-    const downgraded=wave.inventory.filter(r=>!r.interpretationAllowed&&r.compiled);
-    assert.ok(downgraded.length>0);
 });
 
-test('authority-pending units never return a positive result on any witness chart',()=>{
-    const positive=new Set(['APPLIES','APPLIES_UNDER_CONVENTION','CONTESTED']);
-    const pendingSample=wave.inventory.filter(r=>r.compiled&&!r.interpretationAllowed&&units.find(u=>u.unitId===r.unitId).witnesses.some(w=>positive.has(w.expected))).slice(0,3);
-    assert.ok(pendingSample.length>0);
-    for(const row of pendingSample){
-        const w=units.find(u=>u.unitId===row.unitId).witnesses.find(x=>positive.has(x.expected));
-        const r=by(row.unitId,evaluateV3Batch(handles,chartFor(w.cast)));
-        assert.equal(r.result,'UNRESOLVED');
-        assert.ok((r.errors??[]).some(e=>String(e.code??e).startsWith('WAVE2_AUTHORITY_PENDING:')),row.unitId);
+test('every authority-pending positive witness is UNRESOLVED with an explicit authority marker (incl. withheld READY units)',()=>{
+    const positive=new Set(['APPLIES','APPLIES_UNDER_CONVENTION','CONTESTED']),batches=new Map();
+    const cases=wave.inventory.filter(r=>r.compiled&&!r.interpretationAllowed).flatMap(row=>raw(row.unitId).witnesses.filter(w=>positive.has(w.expected)).map(w=>({row,w})));
+    assert.equal(cases.length,112);
+    let marked=0;
+    for(const {row,w} of cases){
+        const key=JSON.stringify(w.cast);if(!batches.has(key))batches.set(key,evaluateV3Batch(handles,chartFor(w.cast)));
+        const r=by(row.unitId,batches.get(key));
+        assert.equal(r.result,'UNRESOLVED',`${row.unitId}/${w.id}`);
+        if((r.errors??[]).some(e=>String(e.code??e).startsWith('WAVE2_AUTHORITY_PENDING:')))marked++;
+        // A positive that is intrinsically downgraded must carry the marker; an intrinsic UNRESOLVED needs none.
+        if(['APPLIES','APPLIES_UNDER_CONVENTION'].includes(r.intrinsicResult))assert.fail(`${row.unitId}: intrinsic positive leaked`);
+    }
+    assert.ok(marked>0);
+    for(const id of ['M3:menh:thien_luong:06b','M3:menh:liem_trinh:05']){
+        const w=raw(id).witnesses.find(x=>x.expected==='APPLIES'),r=by(id,evaluateV3Batch(handles,chartFor(w.cast)));
+        assert.equal(r.result,'UNRESOLVED');assert.ok(r.errors.some(e=>e.code==='WAVE2_AUTHORITY_PENDING:READY'),id);
     }
 });
 
@@ -163,8 +170,10 @@ test('full twelve-palace evidence on the Wave2 registry is context-bound, privat
     for(const row of wave.inventory){const r=evidence.units[row.unitId];assert.equal(r.starId,row.starId);assert.equal(r.palaceId,'menh');assert.equal(r.publication,'WITHHELD');if(!row.compiled)assert.equal(r.applicability.result,'NOT_EVALUABLE');}
     assert.ok(evidence.dossiers.every(d=>d.method==='NONE'&&d.publication==='WITHHELD'));
     assert.deepEqual(buildP2PalaceEvidence(wave.registry,firstChart),evidence);
+    assert.throws(()=>createP2IntegrationWithArchives(wave1.handles.slice(0,3)),/P2_WAVE2_REGISTRY_ONLY/);
     assert.equal(validateP2PalaceEvidence(evidence,wave.registry,firstChart).valid,true);
-    assert.ok(Buffer.byteLength(JSON.stringify(evidence))<16*1024*1024);
+    // Size band: measured ~8.6 MB; fail well before the 16 MiB Wave2 ceiling is approached.
+    const size=Buffer.byteLength(JSON.stringify(evidence));assert.ok(size>4*1024*1024&&size<12*1024*1024,String(size));
     const bad=structuredClone(evidence);bad.units[readyId].definition.binding.sources[0].locator.hash='0'.repeat(64);
     assert.equal(validateP2PalaceEvidence(bad,wave.registry,firstChart).valid,false);
     assert.equal(validateP2PalaceEvidence(evidence,wave.registry,chartFor(raw(readyId).witnesses[1].cast)).valid,false);

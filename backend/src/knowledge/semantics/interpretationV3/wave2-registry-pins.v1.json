@@ -90,9 +90,10 @@
         "M3:menh:thien_luong:17b": "f547ae5d361da6d130cc63a2fdcbccb7855bf668b21c65122b700e6ab5985ad0",
         "M3:menh:thien_luong:17c": "8dd004f954986a001e9a74c8385bc082bbeb511005948e1370de64ffcf7d176d"
       },
-      "positiveUnitIds": [
-        "M3:menh:thien_luong:06b"
-      ]
+      "positiveUnitIds": [],
+      "withheldReady": {
+        "M3:menh:thien_luong:06b": "J2:332 also states 要入廟方富貴 and 陷地…破局 (units 05a/05b, D-1 open); Hợi is a 陷 seat in J2 and no relation records the conflict; attachment to 逢天機耗殺清閑 open (D-8)"
+      }
     },
     {
       "id": "wave2b",
@@ -173,11 +174,13 @@
         "M3:menh:that_sat:20": "dfa9f55a8ad8eafcf310dca2e90f3bba65a1fe0f2b6df1109fd4680f46b09392"
       },
       "positiveUnitIds": [
-        "M3:menh:liem_trinh:05",
         "M3:menh:liem_trinh:08a",
         "M3:menh:liem_trinh:09",
         "M3:menh:liem_trinh:15b"
-      ]
+      ],
+      "withheldReady": {
+        "M3:menh:liem_trinh:05": "J2:219 此星最喜天相同宮能化其惡 (15b) is unrelated to this adverse clause although it is live on the same charts; scope of 其惡 is a research ruling"
+      }
     },
     {
       "id": "wave2c",
@@ -299,7 +302,8 @@
       "positiveUnitIds": [
         "M3:menh:thai_am:05a",
         "M3:menh:thai_am:05b"
-      ]
+      ],
+      "withheldReady": {}
     },
     {
       "id": "wave2d",
@@ -322,7 +326,8 @@
         "M3W2:menh:tu_vi:21": "bd34962ae042c7c7de1acc7e16c6e7b7d8a2e33112c03beeaa3aa048373359a9",
         "M3W2:menh:thien_phu:16b": "6df33a2b30dd340d170da572fe03e368e35204bcffeccef88435d8b11add3702"
       },
-      "positiveUnitIds": []
+      "positiveUnitIds": [],
+      "withheldReady": {}
     }
   ],
   "relations": "345a78906c3aa039b9bf9f5ecb915b6507e0e9e3f6ea85c4b3fdc9d686d26334"

@@ -1,7 +1,7 @@
 // Private Wave2 source registration. Applicability, editorial verification and publication remain separate.
 // Reuses the existing /3 compiler, preparation boundary, evaluator and integration registry; no second evaluator.
 import {createHash} from 'node:crypto';
-import {loadWave2Sources} from './wave2Sources.js';
+import {loadWave2Sources,wave2Pins} from './wave2Sources.js';
 import {wave1Blocked,compileP2Placement} from './p2Encoding.js';
 import {prepareV3P2Unit,prepareP2Archive} from './p2Preparation.js';
 import {createP2IntegrationWithArchives} from './p2Integration.js';
@@ -50,19 +50,22 @@ export function loadP2Wave2(root,wave1=loadP2Wave1(root)){
     const sources=loadWave2Sources(root),guards=identityGuards(sources,wave1);
     const handles=[],archives=[],inventory=[];
     for(const {family,packet,context} of sources.contexts)for(const raw of packet.units){
-        const input={...context,raw};let unit=null,dependencies=[];
+        const input={...context,raw};let unit=null,dependencies=[],allowed=false;
         if(wave1Blocked(raw))archives.push(prepareP2Archive(input));
         else{
             const compiled=compileP2Placement(input);
             if(!compiled.valid||compiled.wave!==2)throw Error(`WAVE2_ENCODING_FAILED:${raw.unitId}:${compiled.errors.map(e=>e.code).join(',')}`);
             const prepared=prepareV3P2Unit(compiled.unit,input,sources.relations);
             if(!prepared.valid)throw Error(`WAVE2_PREPARATION_FAILED:${raw.unitId}:${prepared.errors.map(e=>e.code).join(',')}`);
-            handles.push(prepared.handle);unit=compiled.unit;dependencies=compiled.dependencies;
-            if(compiled.interpretationAllowed!==(raw.encodeStatus==='READY'))fail(`WAVE2_AUTHORITY_MISMATCH:${raw.unitId}`);
+            handles.push(prepared.handle);unit=compiled.unit;dependencies=compiled.dependencies;allowed=compiled.interpretationAllowed===true;
+            // Positive authority only for READY units on the reviewed allowlist (a strict subset is allowed).
+            if(compiled.interpretationAllowed&&raw.encodeStatus!=='READY')fail(`WAVE2_AUTHORITY_MISMATCH:${raw.unitId}`);
         }
+        const withheld=wave2Pins().families.find(f=>f.id===family).withheldReady[raw.unitId]??null;
+        if(raw.encodeStatus==='READY'&&!!unit&&!withheld!==allowed)fail(`WAVE2_AUTHORITY_MISMATCH:${raw.unitId}`);
         inventory.push({unitId:raw.unitId,family,starId:raw.starId,palaceId:raw.palace,encodeStatus:raw.encodeStatus,
-            authority:AUTHORITY[raw.encodeStatus],source:raw.locator,clauseSha256:sha(raw.clause),compiled:!!unit,
-            interpretationAllowed:!!unit&&raw.encodeStatus==='READY',migration:raw.existingEncoding??null,blockers:raw.blockers,
+            authority:withheld?'READY_POSITIVE_WITHHELD_BY_INTEGRATION_REVIEW':AUTHORITY[raw.encodeStatus],withheldReason:withheld,source:raw.locator,clauseSha256:sha(raw.clause),compiled:!!unit,
+            interpretationAllowed:allowed,migration:raw.existingEncoding??null,blockers:raw.blockers,
             predicateNeeds:[...new Set(raw.nodes.filter(n=>n.predicateNeed).map(n=>n.predicateNeed))],
             guardedHoaDependencies:dependencies.length,witnessCount:raw.witnesses.length,publication:'WITHHELD'});
     }

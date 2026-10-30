@@ -11,7 +11,7 @@ import {readV3Inputs,deriveV3Release} from '../scripts/buildV3Release.mjs';
 
 const wave=loadP2Wave2(fileURLToPath(new URL('../../',import.meta.url)));
 test('Wave2 private positive and negative real charts never authorize public release or expose source data',async t=>{
-    const source=wave.sources.contexts.flatMap(c=>c.packet.units).find(u=>u.unitId==='M3:menh:thien_luong:06b');
+    const source=wave.sources.contexts.flatMap(c=>c.packet.units).find(u=>u.unitId==='M3:menh:liem_trinh:08a');
     const server=createApp({publicRateLimit:{maxRequests:1000}}).listen(0,'127.0.0.1');
     await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});
     t.after(()=>new Promise(resolve=>server.close(resolve)));

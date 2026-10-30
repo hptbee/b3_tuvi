@@ -6,7 +6,7 @@ import {reviewedDigest} from './reviewedPacket.js';
 import {snapshotP2Data} from './p2Encoding.js';
 import {snapshotData} from '../plainSnapshot.js';
 import {PALACE_FUNCTION_ORDER} from '../../../engine/palaceCatalog.js';
-import {preparedP2Archive} from './p2Preparation.js';
+import {preparedP2Archive, preparedP2Data} from './p2Preparation.js';
 import {getStarById} from '../../../engine/starCatalog.js';
 
 const registries = new WeakMap();
@@ -120,6 +120,8 @@ export function createP2IntegrationFromCorpus(corpus, additionalHandles = [], ad
 }
 /** Separate source-family registry (Wave2): validated handles plus pinned source archives; same peer batch semantics. */
 export function createP2IntegrationWithArchives(primaryHandles, archiveHandles = [], contextHandles = primaryHandles) {
+    // The larger evidence ceiling is reserved for Wave2-prepared units only; any other handle is refused.
+    if ([...handles(primaryHandles), ...handles(contextHandles)].some(h => preparedP2Data(h)?.wave !== 2)) fail('P2_WAVE2_REGISTRY_ONLY');
     const primary = handles(primaryHandles).map(record);
     const archived = handles(archiveHandles, preparedP2Archive).map(h => ({...preparedP2Archive(h), handle:null}));
     return register([...primary, ...archived], handles(contextHandles), WAVE2_EVIDENCE_LIMITS);
