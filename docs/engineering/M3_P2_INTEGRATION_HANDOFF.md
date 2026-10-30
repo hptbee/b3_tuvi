@@ -111,6 +111,8 @@ are separate integrations; no frozen source corpus was rewritten here.
 Local environment: Linux, Node v24.19.0, cached base as above; existing locked
 dependencies reused via an ignored node_modules symlink. Final changes were
 tested on this branch; no frozen evidence or release artifact was changed.
+Final unrestricted backend validation used code/test commit
+`d6de9b901244a9b827bd68ef3a4e221ce7f23833`; subsequent handoff changes are docs-only.
 
 | Command (backend directory unless noted) | Result |
 | --- | --- |
@@ -124,7 +126,7 @@ tested on this branch; no frozen evidence or release artifact was changed.
 | Root: `node backend/scripts/buildV3Release.mjs --check` | Pass, four WITHHELD records |
 | Root: `node scripts/research/freeze-research.mjs --check` | Pass, zero added/changed frozen files |
 | `node --test test/interpretationV3P2Integration.integration.test.mjs` | 1/1 pass with unrestricted local socket access |
-| `TEST_JOBS=4 npm run test:ci` | Unrestricted local rerun in progress; initial restricted attempt stopped at runTestsPool subprocess output |
+| `TEST_JOBS=4 npm run test:ci` | PASS, all236 registered files (187unit/49integration), coverage97.45% lines/92.14% branches; initial restricted failure superseded by this unrestricted run |
 | Root: `RESEARCH_CI_BASE=65aa241769ec77548ccb57ed7637c753299525cc node scripts/release/check-star-ledger.mjs` | Pass, trusted base preserved |
 | Root: `RESEARCH_CI_BASE=65aa241769ec77548ccb57ed7637c753299525cc node scripts/research/validate-research.mjs` | Pass, zero problems/policy changes |
 
@@ -136,7 +138,9 @@ engineering review, not editorial approval or domain/source authentication.
 
 The initial sandbox blocked local HTTP listen and Node-spawned processes (`EPERM`).
 The HTTP test and trusted-base validators subsequently passed outside that sandbox;
-the full-CI rerun status is recorded above. GitHub access subsequently succeeded: main was refreshed and no
+the full-CI rerun passed. GitHub access subsequently succeeded: main was refreshed and no
 existing PR for this branch was found. Claude's active research PRs #283/#285 have
 no file overlap with this change. Hosted CI is `PENDING_QUOTA`; no
 workflow is dispatched. No browser E2E is justified by this backend-only change.
+
+Focused PR: https://github.com/hptbee/b3_tuvi/pull/286 (not merged).
