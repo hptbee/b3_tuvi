@@ -74,9 +74,9 @@ Every plan row is covered: a unit, an identity record, or (for none here) a reco
 
 | Id | Kind | Lines | How it is kept |
 | --- | --- | --- | --- |
-| **B4D08** | INTERPRETATION_DIFFERENCE (Thiên Cơ grades: J2 table vs T1 Hàm Số; KRB4/5/6-M-CO) | 148–153 | Every Thiên Cơ grade/seat unit names it. T1 is not bound to J2 clauses under the proposed source-bound D-1, so no J2 result changes; Ming W1C 酉 廟 (AI) vs J2 旺 is HWF-11. Hàm Số table itself is not retained in the repo. |
+| **B4D08** | INTERPRETATION_DIFFERENCE (Thiên Cơ grades; KRB4/5/6-M-CO) | 148–153 | The disposition compares J2 (Q148–153) with **V**, the attributed Tử Vi Hàm Số web witness (Nguyễn Phát Lộc attribution; comparison B4C01, family ham-so-attributed-web; not retained). The reassessment CR-05 states the non-全書 side as **T1**, the Tân Biên table (§3; H1 is a copy of T1); its Thiên Cơ cells (子午丑未 得地, 寅亥 陷) equal the runtime `rt-engine-convention` profile. These are separate witnesses and are not merged. None is bound to J2 clauses under the proposed source-bound D-1, so no J2 result changes; Ming W1C 酉 廟 (AI) vs J2 旺 is HWF-11. Every Thiên Cơ grade/seat unit names B4D08. |
 | **B4D08 / S90 stems** | SOURCE_VARIANT (scan leaf 90, `knowledge-first-batch-6/scan-collation.json`, file SHA-256 `48bf103b…f5cb`) | 148, 150 | 壬 is in J2 but not in S90 for 子午 and 寅申: **M3W2A-WITNESS-VARIANT** keeps Nhâm UNRESOLVED; J2_TEXT and SCAN_S90 both recorded. Other rows: labels and stems agree. |
-| **B4D03** | SOURCE_VARIANT (Thiên Lương at 申: J2:338 陷 vs J2:341 入廟; KRB3-M-LUONG) | 338, 341 | 申 is CONTESTED in SEAT_LABELS (both grades are referents; the leaf is UNRESOLVED there); thien_luong:13 keeps Thân UNRESOLVED (M3W2A-TWO-SEAT); thien_luong:15 keeps the reading open (M3W2A-341-READING, HWF-10). |
+| **B4D03** | SOURCE_VARIANT (Thiên Lương at 申: J2:338 陷 vs J2:341 入廟; KRB3-M-LUONG) | 338, 341 | 申 is CONTESTED in SEAT_LABELS (both grades are referents; the leaf is UNRESOLVED there), which holds only if J2:341 is a grade statement; the SEAT_LIST reading (申 陷 only, as the W2 profile prints) is the generated variant `SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST`, and every unit with a Thiên Lương brightness leaf carries the D-8 / HWF-10 blocker; thien_luong:13 keeps Thân UNRESOLVED (M3W2A-TWO-SEAT); thien_luong:15 keeps the reading open (M3W2A-341-READING, HWF-10). |
 | **DSP-40** | ATTACHMENT, OPEN | 338 (and 335) | J2:338: INTERSECTION and BOTH_SEATS recorded, chosen form UNRESOLVED at Thân. J2:335 (卯入廟 / 酉得地): both favourable, both seats kept (wave 1b thien_tuong:10 precedent). |
 | DSP-29 | BRIGHTNESS labels | all table rows | seat-label precedent; GRADE_AS_CONDITION not computable |
 | DSP-22 pattern (unlisted pairs) | stem lists of the same pair | 149/295, 152/336, 204/338, 150/255,257, 335/166 | SHOWN_TOGETHER, or LIVE_PEER where verdicts are opposite (149/295 Mậu) |
@@ -96,11 +96,11 @@ SEAT_LABELS in units.src.mjs is J2's own Mệnh table for each host. It equals p
 | | Sửu, Mùi | 陷 |
 | Thiên Lương | Tí, Ngọ, Mão, Thìn, Tuất, Sửu, Mùi, Dần | 廟 |
 | | Dậu | 得地 with 閑 overlay (J2:59) |
-| | **Thân** | **CONTESTED: 陷 (J2:338) / 廟 (J2:341)**. The profile prints 陷 only. |
+| | **Thân** | **CONTESTED: 陷 (J2:338) / 廟 (J2:341)** under GRADE_TEMPLE; 陷 only under SEAT_LIST (generated variant). The profile prints 陷 only (OD-D1-D6 R11: 0 contested W2 cells). |
 | | Tị | UNKNOWN (no row; 閑 overlay only) |
 | | Hợi | UNKNOWN (no row) |
 
-Consequences, verified with `seatValue` on all 12 seats: a Thiên Lương 陷 leaf is never MATCH under J2 (NO_MATCH at the eight 廟 seats, UNRESOLVED at Thân, Dậu, Tị, Hợi); a Thiên Lương 廟 leaf is MATCH at eight seats, NO_MATCH at Dậu, UNRESOLVED at Thân, Tị, Hợi; a Thiên Cơ 廟 leaf is MATCH only at Tí/Ngọ; 閑 is UNRESOLVED everywhere.
+Consequences, verified with `seatValue` on all 12 seats (chosen table): a Thiên Lương 陷 leaf is never MATCH (NO_MATCH at the eight 廟 seats, UNRESOLVED at Thân, Dậu, Tị, Hợi); a Thiên Lương 廟 leaf is MATCH at eight seats, NO_MATCH at Dậu, UNRESOLVED at Thân, Tị, Hợi; a Thiên Cơ 廟 leaf is MATCH only at Tí/Ngọ; 閑 is UNRESOLVED everywhere. Under the SEAT_LIST variant a Thiên Lương 陷 leaf is MATCH at Thân and 廟 is NO_MATCH there. OD-D1-D6 item 3 gives a CONTESTED cell a CONTESTED leaf; the three-valued P2 tree evaluator receives UNRESOLVED for it (never NO_MATCH).
 
 ## 5. Tứ Hóa evidence (D-3, five complete profiles)
 

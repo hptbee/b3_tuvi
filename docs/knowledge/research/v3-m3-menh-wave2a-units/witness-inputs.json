@@ -13,9 +13,7 @@
  "neverDecisiveInPool": [
   "M3:menh:thien_co:02a: SCOPE-1/ADD@condition:$.items[1]",
   "M3:menh:thien_co:02b: SCOPE-1/ADD@condition:$.items[1]",
-  "M3:menh:thien_co:04: B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]",
   "M3:menh:thien_co:05: SCOPE-1/ADD@condition:$.items[2]",
-  "M3:menh:thien_co:13: B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]",
   "M3:menh:thien_co:14b: DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[0].items[1]",
   "M3:menh:thien_co:14b: DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]",
   "M3:menh:thien_co:14b: DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]",
@@ -30,7 +28,8 @@
   "M3:menh:thien_luong:06a: DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]",
   "M3:menh:thien_luong:07b: SCOPE-1/ADD@condition:$.items[2]",
   "M3:menh:thien_luong:15: M3W2A-341-READING/GRADE_TEMPLE@condition:$.items[3]",
-  "M3:menh:thien_luong:16: DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]"
+  "M3:menh:thien_luong:16: DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]",
+  "M3:menh:thien_luong:17b: M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$"
  ],
  "unmet": [],
  "witnesses": {
@@ -1676,7 +1675,9 @@
     "oracleCore": "CONTESTED",
     "decisive": [],
     "alternativeResults": {
-     "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "CONTESTED"
+     "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "CONTESTED",
+     "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "CONTESTED",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "CONTESTED"
     },
     "livePeers": [
      "M3:menh:thien_co:03c",
@@ -1782,15 +1783,19 @@
       "thien_di@Mùi:bach_ho+dia_kiep+hoa_cai+thanh_long+thien_khoc+thien_luong"
      ]
     },
-    "expected": "APPLIES",
+    "expected": "APPLIES_UNDER_CONVENTION",
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "MATCH",
-    "decisive": [],
+    "decisive": [
+     "DSP-12"
+    ],
     "alternativeResults": {
-     "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "APPLIES"
+     "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "APPLIES",
+     "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "DOES_NOT_APPLY",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "APPLIES"
     },
     "livePeers": [],
-    "why": "Thiên Cơ solo at Sửu with Kình Dương/Đà La/Hỏa/Linh in the palace and the 03c quorum absent",
+    "why": "Thiên Cơ solo at Sửu/Tị/Hợi with Kình Dương/Đà La/Hỏa/Linh in the palace and the 03c quorum absent: MATCH under the disjunctive 加 list (DSP-12 chosen); the conjunctive reading needs 巨門, never in the palace there, so DSP-12 is decisive",
     "tuHoaProfiles": {
      "profiles": {
       "quanshu-ming-w1-ai": {
@@ -1901,9 +1906,13 @@
     "expected": "UNRESOLVED",
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "UNRESOLVED",
-    "decisive": [],
+    "decisive": [
+     "DSP-12"
+    ],
     "alternativeResults": {
-     "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "UNRESOLVED"
+     "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "UNRESOLVED",
+     "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "DOES_NOT_APPLY",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "UNRESOLVED"
     },
     "livePeers": [
      "M3:menh:thien_co:03c"
@@ -2019,7 +2028,9 @@
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
-     "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "DOES_NOT_APPLY"
+     "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "DOES_NOT_APPLY",
+     "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "DOES_NOT_APPLY",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
     },
     "livePeers": [
      "M3:menh:thien_co:08",
@@ -2137,7 +2148,9 @@
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
-     "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "DOES_NOT_APPLY"
+     "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "DOES_NOT_APPLY",
+     "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "DOES_NOT_APPLY",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "host absent from Mệnh",
@@ -2524,8 +2537,12 @@
     "expected": "UNRESOLVED",
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "UNRESOLVED",
-    "decisive": [],
+    "decisive": [
+     "DSP-59"
+    ],
     "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@condition:$.items[2]": "UNRESOLVED",
      "RD-10/NO_SEX_GATE@condition:$.items[1]": "UNRESOLVED"
     },
     "livePeers": [],
@@ -2585,8 +2602,12 @@
     "expected": "DOES_NOT_APPLY",
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "DOES_NOT_APPLY",
-    "decisive": [],
+    "decisive": [
+     "DSP-64"
+    ],
     "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@condition:$.items[2]": "UNRESOLVED",
      "RD-10/NO_SEX_GATE@condition:$.items[1]": "DOES_NOT_APPLY"
     },
     "livePeers": [],
@@ -2651,6 +2672,8 @@
      "RD-10"
     ],
     "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@condition:$.items[2]": "DOES_NOT_APPLY",
      "RD-10/NO_SEX_GATE@condition:$.items[1]": "UNRESOLVED"
     },
     "livePeers": [],
@@ -2719,6 +2742,8 @@
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@condition:$.items[2]": "DOES_NOT_APPLY",
      "RD-10/NO_SEX_GATE@condition:$.items[1]": "DOES_NOT_APPLY"
     },
     "livePeers": [],
@@ -2731,17 +2756,17 @@
     "role": "POSITIVE",
     "requirement": "positive_0",
     "cast": {
-     "day": 9,
-     "month": 5,
-     "year": 1970,
-     "hour": 10,
-     "gender": -1
+     "day": 6,
+     "month": 8,
+     "year": 1989,
+     "hour": 4,
+     "gender": 1
     },
     "requiredFacts": {
      "palaces": [
       {
        "palace": "menh",
-       "branch": "Tí",
+       "branch": "Ngọ",
        "main": [
         "thien_co"
        ],
@@ -2749,32 +2774,34 @@
        "lacks": []
       }
      ],
-     "birthStem": "Canh",
-     "sex": "female"
+     "birthStem": "Kỷ",
+     "sex": "male"
     },
     "observed": {
-     "birthStem": "Canh",
-     "yearBranch": "Tuất",
-     "sex": "female",
-     "menhBranch": "Tí",
+     "birthStem": "Kỷ",
+     "yearBranch": "Tị",
+     "sex": "male",
+     "menhBranch": "Ngọ",
      "menhMain": [
       "thien_co"
      ],
      "menhOther": [
-      "benh_phu",
-      "dau_quan",
-      "giai_than",
-      "phuong_cac",
-      "tang_mon",
-      "thien_hinh"
+      "bac_si",
+      "dao_hoa",
+      "hoa_ky",
+      "loc_ton",
+      "luu_ha",
+      "thien_khong",
+      "thieu_duong",
+      "van_khuc"
      ],
-     "thanPalace": "phu_the",
+     "thanPalace": "quan_loc",
      "thanBranch": "Tuất",
      "menhZone": [
-      "menh@Tí:benh_phu+dau_quan+giai_than+phuong_cac+tang_mon+thien_co+thien_hinh",
-      "quan_loc@Thìn:dia_kiep+hoa_khoa+quoc_an+thai_am+thien_dieu+thien_hu+thien_la+thien_y+tue_pha+tuong_quan",
-      "tai_bach@Thân:an_quang+bac_si+dieu_khach+hoa_ky+hoa_tinh+linh_tinh+loc_ton+luu_ha+thien_dong+thien_khoc+thien_luong+thien_ma+thien_tho",
-      "thien_di@Ngọ:bach_ho+cu_mon+dia_khong+thanh_long+thien_phuc+thien_quy"
+      "menh@Ngọ:bac_si+dao_hoa+hoa_ky+loc_ton+luu_ha+thien_co+thien_khong+thieu_duong+van_khuc",
+      "quan_loc@Tuất:benh_phu+dia_vong+hong_loan+nguyet_duc+ta_phu+thai_am+tu_phu",
+      "tai_bach@Dần:hoa_khoa+kiep_sat+phuc_duc+quoc_an+thien_dong+thien_duc+thien_giai+thien_luong+thien_phuc+thien_quy+tuong_quan",
+      "thien_di@Tí:an_quang+cu_mon+linh_tinh+long_duc+phi_liem+thien_khoi"
      ]
     },
     "expected": "APPLIES",
@@ -2782,8 +2809,12 @@
     "oracleCore": "MATCH",
     "decisive": [],
     "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+     "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "APPLIES",
-     "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "APPLIES"
+     "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "APPLIES",
+     "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "APPLIES"
     },
     "livePeers": [],
     "why": "Tí/Ngọ, agreed stem (丁己癸甲庚)"
@@ -2845,8 +2876,12 @@
      "M3W2A-WITNESS-VARIANT"
     ],
     "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+     "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "APPLIES",
-     "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY"
+     "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY",
+     "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED"
     },
     "livePeers": [],
     "why": "Nhâm: the J2-only stem (S90 lacks 壬): M3W2A-WITNESS-VARIANT decisive"
@@ -2905,8 +2940,12 @@
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+     "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "DOES_NOT_APPLY",
-     "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY"
+     "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY",
+     "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "stem outside the list (Ất/Bính/Mậu/Tân)"
@@ -2971,8 +3010,12 @@
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+     "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "DOES_NOT_APPLY",
-     "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY"
+     "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY",
+     "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "another seat (Sửu/Mùi), listed stem"
@@ -3040,11 +3083,84 @@
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+     "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "DOES_NOT_APPLY",
-     "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY"
+     "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY",
+     "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "host absent from Mệnh"
+   },
+   {
+    "id": "conv_DSP-59",
+    "role": "POSITIVE",
+    "requirement": null,
+    "cast": {
+     "day": 9,
+     "month": 5,
+     "year": 1970,
+     "hour": 10,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Tí",
+       "main": [
+        "thien_co"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Canh",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Canh",
+     "yearBranch": "Tuất",
+     "sex": "female",
+     "menhBranch": "Tí",
+     "menhMain": [
+      "thien_co"
+     ],
+     "menhOther": [
+      "benh_phu",
+      "dau_quan",
+      "giai_than",
+      "phuong_cac",
+      "tang_mon",
+      "thien_hinh"
+     ],
+     "thanPalace": "phu_the",
+     "thanBranch": "Tuất",
+     "menhZone": [
+      "menh@Tí:benh_phu+dau_quan+giai_than+phuong_cac+tang_mon+thien_co+thien_hinh",
+      "quan_loc@Thìn:dia_kiep+hoa_khoa+quoc_an+thai_am+thien_dieu+thien_hu+thien_la+thien_y+tue_pha+tuong_quan",
+      "tai_bach@Thân:an_quang+bac_si+dieu_khach+hoa_ky+hoa_tinh+linh_tinh+loc_ton+luu_ha+thien_dong+thien_khoc+thien_luong+thien_ma+thien_tho",
+      "thien_di@Ngọ:bach_ho+cu_mon+dia_khong+thanh_long+thien_phuc+thien_quy"
+     ]
+    },
+    "expected": "APPLIES_UNDER_CONVENTION",
+    "expectedSource": "SOURCE_RULE_ORACLE",
+    "oracleCore": "MATCH",
+    "decisive": [
+     "DSP-59",
+     "DSP-64"
+    ],
+    "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+     "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "APPLIES",
+     "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "APPLIES",
+     "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "APPLIES"
+    },
+    "livePeers": [],
+    "why": "convention-sensitive: DSP-59 decisive (contract §11)"
    }
   ],
   "M3:menh:thien_co:08": [
@@ -3111,7 +3227,10 @@
     ],
     "alternativeResults": {
      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "APPLIES",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "APPLIES",
      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED",
      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "APPLIES"
     },
@@ -3221,11 +3340,15 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "CONTESTED",
     "decisive": [
+     "M3W2A-EX-DOMAIN",
      "RD-10"
     ],
     "alternativeResults": {
      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "CONTESTED",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "CONTESTED",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "CONTESTED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "CONTESTED",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "EXCLUDED",
      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED",
      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "CONTESTED"
     },
@@ -3339,11 +3462,15 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "UNRESOLVED",
     "decisive": [
+     "DSP-59",
      "EX-4"
     ],
     "alternativeResults": {
      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "UNRESOLVED",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "UNRESOLVED",
      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED",
      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "UNRESOLVED"
     },
@@ -3457,7 +3584,10 @@
     "decisive": [],
     "alternativeResults": {
      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "DOES_NOT_APPLY",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY",
      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "DOES_NOT_APPLY"
     },
@@ -3578,7 +3708,10 @@
     "decisive": [],
     "alternativeResults": {
      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "DOES_NOT_APPLY",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY",
      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "DOES_NOT_APPLY"
     },
@@ -3695,7 +3828,10 @@
      "RD-10"
     ],
     "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "APPLIES",
      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "APPLIES",
      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "APPLIES",
      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED"
@@ -3761,10 +3897,15 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "UNRESOLVED",
     "decisive": [
-     "EX-4"
+     "DSP-59",
+     "EX-4",
+     "M3W2A-EX-DOMAIN"
     ],
     "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "CONTESTED",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "CONTESTED",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "EXCLUDED",
      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "UNRESOLVED",
      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "UNRESOLVED",
      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED"
@@ -3834,7 +3975,10 @@
      "M3W2A-WITNESS-VARIANT"
     ],
     "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "UNRESOLVED",
      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "APPLIES",
      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "DOES_NOT_APPLY",
      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED"
@@ -3900,7 +4044,10 @@
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY",
      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "DOES_NOT_APPLY",
      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "DOES_NOT_APPLY",
      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
@@ -3971,7 +4118,10 @@
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY",
      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "DOES_NOT_APPLY",
      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "DOES_NOT_APPLY",
      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
@@ -4541,9 +4691,13 @@
     "decisive": [],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "APPLIES",
-     "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "APPLIES",
+     "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+     "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "APPLIES",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "APPLIES"
+     "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "APPLIES",
+     "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES"
     },
     "livePeers": [],
     "why": "Sửu/Mùi, Bính/Đinh/Nhâm, no malefic in the palace (Mùi: the 下局 arm cannot fire)",
@@ -4654,13 +4808,18 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "EXCLUDED",
     "decisive": [
+     "DSP-12",
      "EX-4"
     ],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "EXCLUDED",
-     "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "EXCLUDED",
+     "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+     "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "EXCLUDED",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "EXCLUDED"
+     "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "EXCLUDED",
+     "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "EXCLUDED"
     },
     "livePeers": [],
     "why": "Sửu with Kình/Đà/Hỏa/Linh in the palace: J2:147 下局 arm fires",
@@ -4772,13 +4931,18 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "UNRESOLVED",
     "decisive": [
+     "DSP-12",
      "EX-4"
     ],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "UNRESOLVED",
-     "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "UNRESOLVED",
+     "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+     "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "UNRESOLVED",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "UNRESOLVED"
+     "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED"
     },
     "livePeers": [],
     "why": "Sửu without a malefic: the Hóa Kỵ member of the arm is UNRESOLVED (D-3 guard)",
@@ -4891,9 +5055,13 @@
     ],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "UNRESOLVED",
-     "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "UNRESOLVED",
+     "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "UNRESOLVED",
+     "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "UNRESOLVED",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "APPLIES"
+     "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES"
     },
     "livePeers": [],
     "why": "male Mậu chart (Mùi): the J2:156 化忌落閑宮 arm is open (閑)",
@@ -5006,9 +5174,13 @@
     "decisive": [],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
-     "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "DOES_NOT_APPLY",
+     "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+     "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "DOES_NOT_APPLY",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "DOES_NOT_APPLY"
+     "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "stem outside 丙戊丁壬",
@@ -5124,9 +5296,13 @@
     "decisive": [],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
-     "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "DOES_NOT_APPLY",
+     "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+     "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "DOES_NOT_APPLY",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "DOES_NOT_APPLY"
+     "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "host absent from Mệnh",
@@ -5235,13 +5411,18 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "MATCH",
     "decisive": [
-     "DSP-58"
+     "DSP-58",
+     "DSP-64"
     ],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "APPLIES",
-     "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "UNRESOLVED",
+     "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+     "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "UNRESOLVED",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "APPLIES"
+     "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "APPLIES",
+     "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES"
     },
     "livePeers": [],
     "why": "convention-sensitive: DSP-58 decisive (contract §11)",
@@ -5350,7 +5531,12 @@
     "decisive": [],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "APPLIES",
-     "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+     "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+     "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "APPLIES",
+     "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "APPLIES"
     },
     "livePeers": [],
     "why": "Mùi, Ất/Nhâm",
@@ -5461,11 +5647,17 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "EXCLUDED",
     "decisive": [
+     "DSP-12",
      "EX-4"
     ],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "EXCLUDED",
-     "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+     "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+     "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "EXCLUDED",
+     "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "EXCLUDED"
     },
     "livePeers": [],
     "why": "Sửu with a malefic in the palace",
@@ -5578,7 +5770,12 @@
     "decisive": [],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
-     "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY"
+     "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY",
+     "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "stem outside 乙壬",
@@ -5694,7 +5891,12 @@
     "decisive": [],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
-     "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY"
+     "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY",
+     "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "host absent from Mệnh",
@@ -5738,6 +5940,245 @@
         "branch": "Mão",
         "inMenh": true,
         "inZone": true
+       }
+      }
+     },
+     "agreeAcrossProfiles": {
+      "hoa_ky": true
+     }
+    }
+   },
+   {
+    "id": "conv_DSP-64",
+    "role": "POSITIVE",
+    "requirement": null,
+    "cast": {
+     "day": 17,
+     "month": 3,
+     "year": 1992,
+     "hour": 16,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Mùi",
+       "main": [
+        "thien_co"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Nhâm",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Nhâm",
+     "yearBranch": "Thân",
+     "sex": "female",
+     "menhBranch": "Mùi",
+     "menhMain": [
+      "thien_co"
+     ],
+     "menhOther": [
+      "dia_kiep",
+      "hong_loan",
+      "qua_tu",
+      "quoc_an",
+      "thien_tho",
+      "truc_phu",
+      "tuong_quan"
+     ],
+     "thanPalace": "quan_loc",
+     "thanBranch": "Hợi",
+     "menhZone": [
+      "menh@Mùi:dia_kiep+hong_loan+qua_tu+quoc_an+thien_co+thien_tho+truc_phu+tuong_quan",
+      "quan_loc@Hợi:bac_si+co_than+cu_mon+loc_ton+luu_ha+thieu_am",
+      "tai_bach@Mão:benh_phu+dau_quan+dia_khong+long_duc+thien_dong+thien_khoi+thien_tai",
+      "thien_di@Sửu:hoa_loc+nguyet_duc+phuc_binh+thien_hy+thien_luong+tu_phu"
+     ]
+    },
+    "expected": "APPLIES_UNDER_CONVENTION",
+    "expectedSource": "SOURCE_RULE_ORACLE",
+    "oracleCore": "MATCH",
+    "decisive": [
+     "DSP-64"
+    ],
+    "alternativeResults": {
+     "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "APPLIES",
+     "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+     "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "APPLIES",
+     "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "APPLIES"
+    },
+    "livePeers": [],
+    "why": "convention-sensitive: DSP-64 decisive (contract §11)",
+    "tuHoaProfiles": {
+     "profiles": {
+      "quanshu-ming-w1-ai": {
+       "hoa_ky": {
+        "carrier": "vu_khuc",
+        "branch": "Thìn",
+        "inMenh": false,
+        "inZone": false
+       }
+      },
+      "quanshu-qing-ws2": {
+       "hoa_ky": {
+        "carrier": "vu_khuc",
+        "branch": "Thìn",
+        "inMenh": false,
+        "inZone": false
+       }
+      },
+      "t1-tan-bien-8-23": {
+       "hoa_ky": {
+        "carrier": "vu_khuc",
+        "branch": "Thìn",
+        "inMenh": false,
+        "inZone": false
+       }
+      },
+      "iztro-nanpai-2f00e2ab": {
+       "hoa_ky": {
+        "carrier": "vu_khuc",
+        "branch": "Thìn",
+        "inMenh": false,
+        "inZone": false
+       }
+      },
+      "RUNTIME_ENGINE": {
+       "hoa_ky": {
+        "carrier": "vu_khuc",
+        "branch": "Thìn",
+        "inMenh": false,
+        "inZone": false
+       }
+      }
+     },
+     "agreeAcrossProfiles": {
+      "hoa_ky": true
+     }
+    }
+   },
+   {
+    "id": "conv_M3W1B-ROW-SEAT",
+    "role": "NEGATIVE",
+    "requirement": null,
+    "cast": {
+     "day": 16,
+     "month": 12,
+     "year": 1972,
+     "hour": 20,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Dần",
+       "main": [
+        "thai_am",
+        "thien_co"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Nhâm",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Nhâm",
+     "yearBranch": "Tí",
+     "sex": "female",
+     "menhBranch": "Dần",
+     "menhMain": [
+      "thai_am",
+      "thien_co"
+     ],
+     "menhOther": [
+      "bat_toa",
+      "co_than",
+      "dai_hao",
+      "hoa_khoa",
+      "ta_phu",
+      "tang_mon",
+      "thien_ma",
+      "thien_tai",
+      "van_khuc",
+      "van_tinh"
+     ],
+     "thanPalace": "tai_bach",
+     "thanBranch": "Tuất",
+     "menhZone": [
+      "menh@Dần:bat_toa+co_than+dai_hao+hoa_khoa+ta_phu+tang_mon+thai_am+thien_co+thien_ma+thien_tai+van_khuc+van_tinh",
+      "quan_loc@Ngọ:hoa_loc+tau_thu+thien_giai+thien_hu+thien_khoc+thien_luong+thien_phuc+tue_pha",
+      "tai_bach@Tuất:da_la+dia_vong+dieu_khach+giai_than+luc_si+phuong_cac+qua_tu+thien_dong+thien_quan+thien_tho",
+      "thien_di@Thân:bach_ho+linh_tinh+tieu_hao"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "expectedSource": "SOURCE_RULE_ORACLE",
+    "oracleCore": "DOES_NOT_APPLY",
+    "decisive": [
+     "M3W1B-ROW-SEAT"
+    ],
+    "alternativeResults": {
+     "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+     "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+     "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "UNRESOLVED",
+     "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY"
+    },
+    "livePeers": [],
+    "why": "convention-sensitive: M3W1B-ROW-SEAT decisive (contract §11)",
+    "tuHoaProfiles": {
+     "profiles": {
+      "quanshu-ming-w1-ai": {
+       "hoa_ky": {
+        "carrier": "vu_khuc",
+        "branch": "Hợi",
+        "inMenh": false,
+        "inZone": false
+       }
+      },
+      "quanshu-qing-ws2": {
+       "hoa_ky": {
+        "carrier": "vu_khuc",
+        "branch": "Hợi",
+        "inMenh": false,
+        "inZone": false
+       }
+      },
+      "t1-tan-bien-8-23": {
+       "hoa_ky": {
+        "carrier": "vu_khuc",
+        "branch": "Hợi",
+        "inMenh": false,
+        "inZone": false
+       }
+      },
+      "iztro-nanpai-2f00e2ab": {
+       "hoa_ky": {
+        "carrier": "vu_khuc",
+        "branch": "Hợi",
+        "inMenh": false,
+        "inZone": false
+       }
+      },
+      "RUNTIME_ENGINE": {
+       "hoa_ky": {
+        "carrier": "vu_khuc",
+        "branch": "Hợi",
+        "inMenh": false,
+        "inZone": false
        }
       }
      },
@@ -8873,7 +9314,9 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "MATCH",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "APPLIES"
+    },
     "livePeers": [],
     "why": "female, Thiên Cơ with Thái Âm, stem outside the J2:150 lists (no live peer)"
    },
@@ -8937,12 +9380,16 @@
     "expected": "CONTESTED",
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "CONTESTED",
-    "decisive": [],
-    "alternativeResults": {},
+    "decisive": [
+     "M3W2A-EX-DOMAIN"
+    ],
+    "alternativeResults": {
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "APPLIES"
+    },
     "livePeers": [
      "M3:menh:thien_co:09"
     ],
-    "why": "female, listed J2:150 stem: live peer thien_co:09 (UNRESOLVED there)"
+    "why": "female, listed J2:150 stem: live peer thien_co:09 (UNRESOLVED there), created by M3W2A-EX-DOMAIN clause c, so that convention is decisive (ENTAILED_AS_ARM drops the peer: APPLIES)"
    },
    {
     "id": "negative_2",
@@ -9001,7 +9448,9 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+    },
     "livePeers": [],
     "why": "male chart"
    },
@@ -9060,7 +9509,9 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+    },
     "livePeers": [],
     "why": "female, no Thái Âm (solo)"
    },
@@ -9126,7 +9577,9 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+    },
     "livePeers": [],
     "why": "host absent from Mệnh"
    }
@@ -10009,6 +10462,7 @@
     "decisive": [],
     "alternativeResults": {
      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES",
      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
      "SCOPE-1/REPLACE@condition:$.items[1]": "UNRESOLVED"
     },
@@ -10081,6 +10535,7 @@
     ],
     "alternativeResults": {
      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
     },
@@ -10152,6 +10607,7 @@
     "decisive": [],
     "alternativeResults": {
      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
     },
@@ -10216,6 +10672,7 @@
     "decisive": [],
     "alternativeResults": {
      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
     },
@@ -10293,7 +10750,8 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_HOST@condition:$.items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED",
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES"
     },
     "livePeers": [],
     "why": "Thân (the only J2 陷 seat, contested) with Hỏa/Kình in the palace"
@@ -10369,7 +10827,8 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "neither Hỏa Tinh nor Kình Dương in the zone"
@@ -10442,7 +10901,8 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "host absent from Mệnh"
@@ -10510,7 +10970,8 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED",
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED"
     },
     "livePeers": [],
     "why": "convention-sensitive: DSP-11 decisive (contract §11)"
@@ -10573,7 +11034,8 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_HOST@condition:$.items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED",
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "D-1 source-bound seat-label alternative changes the result (UNRESOLVED -> DOES_NOT_APPLY)"
@@ -11441,6 +11903,7 @@
     "decisive": [],
     "alternativeResults": {
      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES",
      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
      "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
     },
@@ -11502,6 +11965,7 @@
     "decisive": [],
     "alternativeResults": {
      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
     },
@@ -11573,6 +12037,7 @@
     "decisive": [],
     "alternativeResults": {
      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
     },
@@ -11643,6 +12108,7 @@
     ],
     "alternativeResults": {
      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED",
      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
     },
@@ -11710,7 +12176,8 @@
     "oracleCore": "UNRESOLVED",
     "decisive": [],
     "alternativeResults": {
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED"
     },
     "livePeers": [],
     "why": "female at Thân (only possible 陷 seat): 殺 undefined"
@@ -11778,7 +12245,8 @@
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "male chart"
@@ -11847,7 +12315,8 @@
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "host absent from Mệnh"
@@ -11913,7 +12382,8 @@
     "oracleCore": "UNRESOLVED",
     "decisive": [],
     "alternativeResults": {
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "D-1 source-bound seat-label alternative changes the result (UNRESOLVED -> DOES_NOT_APPLY)"
@@ -12407,7 +12877,8 @@
      "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES",
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES"
     },
     "livePeers": [],
     "why": "Mão/Dậu with Thái Dương, Ất/Nhâm/Tân, male, Hỏa/Kình outside the zone"
@@ -12481,7 +12952,8 @@
      "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED"
     },
     "livePeers": [],
     "why": "Hỏa or Kình in the zone: the 陷 arms (J2:332, J2:342) are open"
@@ -12555,7 +13027,8 @@
      "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "stem outside 乙壬辛"
@@ -12634,7 +13107,8 @@
      "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "host absent from Mệnh"
@@ -13410,7 +13884,9 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "MATCH",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "APPLIES"
+    },
     "livePeers": [],
     "why": "Sửu/Mùi, Mậu"
    },
@@ -13467,7 +13943,9 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY"
+    },
     "livePeers": [],
     "why": "not Mậu"
    },
@@ -13526,8 +14004,12 @@
     "expected": "DOES_NOT_APPLY",
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "DOES_NOT_APPLY",
-    "decisive": [],
-    "alternativeResults": {},
+    "decisive": [
+     "M3W1B-ROW-SEAT"
+    ],
+    "alternativeResults": {
+     "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "APPLIES"
+    },
     "livePeers": [],
     "why": "Mậu, another seat"
    },
@@ -13594,7 +14076,9 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY"
+    },
     "livePeers": [],
     "why": "host absent from Mệnh"
    }
@@ -13679,7 +14163,8 @@
      "M3W2A-TWO-SEAT/BOTH_SEATS@condition:$.items[1]": "APPLIES",
      "M3W2A-TWO-SEAT/INTERSECTION@condition:$.items[1]": "APPLIES",
      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES",
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES"
     },
     "livePeers": [],
     "why": "Dần with Thiên Đồng, Đinh/Kỷ/Giáp/Canh, Hỏa/Kình outside the zone, male"
@@ -13763,7 +14248,8 @@
      "M3W2A-TWO-SEAT/BOTH_SEATS@condition:$.items[1]": "APPLIES",
      "M3W2A-TWO-SEAT/INTERSECTION@condition:$.items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED"
     },
     "livePeers": [],
     "why": "Thân (陷 in the row, 入廟 in J2:341): M3W2A-TWO-SEAT decisive"
@@ -13844,7 +14330,8 @@
      "M3W2A-TWO-SEAT/BOTH_SEATS@condition:$.items[1]": "DOES_NOT_APPLY",
      "M3W2A-TWO-SEAT/INTERSECTION@condition:$.items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "stem outside 丁己甲庚"
@@ -13926,7 +14413,8 @@
      "M3W2A-TWO-SEAT/BOTH_SEATS@condition:$.items[1]": "DOES_NOT_APPLY",
      "M3W2A-TWO-SEAT/INTERSECTION@condition:$.items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
     },
     "livePeers": [],
     "why": "host absent from Mệnh"
@@ -15184,8 +15672,12 @@
     "expected": "CONTESTED",
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "CONTESTED",
-    "decisive": [],
-    "alternativeResults": {},
+    "decisive": [
+     "M3W2A-EX-DOMAIN"
+    ],
+    "alternativeResults": {
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "UNRESOLVED"
+    },
     "livePeers": [
      "M3:menh:thien_luong:17b"
     ],
@@ -15250,7 +15742,9 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY"
+    },
     "livePeers": [],
     "why": "female chart"
    },
@@ -15309,7 +15803,9 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY"
+    },
     "livePeers": [],
     "why": "male, another seat"
    },
@@ -15376,7 +15872,9 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY"
+    },
     "livePeers": [],
     "why": "host absent from Mệnh"
    }
@@ -15441,7 +15939,9 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "UNRESOLVED",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "UNRESOLVED"
+    },
     "livePeers": [
      "M3:menh:thien_luong:17a"
     ],
@@ -15502,7 +16002,9 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+    },
     "livePeers": [],
     "why": "male, Thiên Lương elsewhere (Phá Quân not at Mão/Dậu)"
    },
@@ -15569,7 +16071,9 @@
     "expectedSource": "SOURCE_RULE_ORACLE",
     "oracleCore": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+    },
     "livePeers": [],
     "why": "host absent from Mệnh"
    }

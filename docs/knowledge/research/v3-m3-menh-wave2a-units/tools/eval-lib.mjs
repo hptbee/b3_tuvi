@@ -124,14 +124,6 @@ export function evaluateAll(doc, chart) {
     const out = new Map();
     for (const u of doc.units) {
         const baseCore = cores.get(u.unitId);
-        const decisive = new Set(), alternativeCores = {};
-        for (const a of u.alternatives || []) {
-            const alt = core(status, u, a.condition !== undefined ? a.condition : u.condition, a.exclusion !== undefined ? a.exclusion : u.exclusion);
-            alternativeCores[`${a.convention}/${a.alternative.split(' ')[0]}@${a.side}:${a.path}`] = alt;
-            // A school alternative (SCH.*: the D-1 seat-label profile) is recorded but never counted as a decisive
-            // convention (wave 1a practice): D-1 is a school-table choice, not a PROJECT_CONVENTION.
-            if (alt !== baseCore && !a.convention.startsWith('SCH.')) decisive.add(a.convention);
-        }
         const livePeers = [];
         for (const r of doc.relations || []) {
             if (r.peerEffect !== 'LIVE_PEER') continue;
@@ -139,11 +131,24 @@ export function evaluateAll(doc, chart) {
             if (r.right === u.unitId && cores.has(r.left) && live(cores.get(r.left))) livePeers.push(r.left);
             if (r.left === u.unitId && r.external?.condition && live(status(r.external.condition))) livePeers.push(`${r.external.cellId}@J2:${r.external.line}`);
         }
+        // The contract result a core gives with a given peer set. An alternative may drop relations (dropsRelations: the
+        // M3W2A-EX-DOMAIN ENTAILED_AS_ARM reading, review H1), so a convention that creates a LIVE_PEER is decisive when
+        // removing that peer changes the result.
+        const toResult = (c, peers = livePeers) => (c === 'MATCH' ? (peers.length ? 'CONTESTED' : 'APPLIES') : c);
+        const baseResult = toResult(baseCore);
+        const decisive = new Set(), alternativeResultsRaw = {};
+        for (const a of u.alternatives || []) {
+            const altCore = core(status, u, a.condition !== undefined ? a.condition : u.condition, a.exclusion !== undefined ? a.exclusion : u.exclusion);
+            const peers = a.dropsRelations ? livePeers.filter((p) => !a.dropsRelations.includes(p)) : livePeers;
+            const altResult = toResult(altCore, peers);
+            alternativeResultsRaw[`${a.convention}/${a.alternative.split(' ')[0]}@${a.side}:${a.path}`] = altResult;
+            // A school alternative (SCH.*: the D-1 seat-label profile) is recorded but never counted as a decisive
+            // convention (wave 1a practice): D-1 is a school-table choice, not a PROJECT_CONVENTION.
+            if (altResult !== baseResult && !a.convention.startsWith('SCH.')) decisive.add(a.convention);
+        }
         let result = baseCore;
         if (baseCore === 'MATCH') result = livePeers.length ? 'CONTESTED' : decisive.size ? 'APPLIES_UNDER_CONVENTION' : 'APPLIES';
-        // The contract result each alternative would give on this chart (peers applied the same way).
-        const toResult = (c) => (c === 'MATCH' ? (livePeers.length ? 'CONTESTED' : 'APPLIES') : c);
-        const alternativeResults = Object.fromEntries(Object.entries(alternativeCores).sort(([x], [y]) => x.localeCompare(y)).map(([k, c]) => [k, toResult(c)]));
+        const alternativeResults = Object.fromEntries(Object.entries(alternativeResultsRaw).sort(([x], [y]) => x.localeCompare(y)));
         out.set(u.unitId, { result, decisive: [...decisive].sort(), core: baseCore, livePeers: livePeers.sort(), alternativeResults });
     }
     return out;

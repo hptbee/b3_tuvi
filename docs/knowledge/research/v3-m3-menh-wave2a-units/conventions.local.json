@@ -6,17 +6,37 @@
       "id": "M3W2A-EX-DOMAIN",
       "origin": "PROJECT_CONVENTION",
       "title": "Which own-entry adverse clauses become EX-4 / EX-1 exclusion arms (M3W1B-EX-DOMAIN plus an entailment clause; AI ruling, D-8)",
-      "chosen": "An own-entry adverse clause is an EX-4 arm of a favourable Mệnh table row, or an EX-1 arm of a favourable clause in the same verse block or sentence, only when (a) its verdict domains overlap the clause's domains, (b) its conditions can hold on the same chart (seat, stem, sex; for a Tứ Hóa trigger the stems come from the D-3 complete-profile registry), and (c) its trigger is contingent on that chart. If the clause's own condition entails the trigger on every reachable chart (structural co-host geometry: J2:147 加巨門 at Dậu, J2:159 天機與太陰同 at Dần/Thân, J2:343 破軍卯酉 at Thìn/Tuất), the two clauses contradict rather than qualify each other, and the pair is recorded as a LIVE_PEER (CONTESTED, both shown, no winner) instead of an exclusion that would silently pick the adverse side. Each unit's exclusionRule lists the arms included and every catalog arm not included, with the reason.",
+      "chosen": "An own-entry adverse clause is an EX-4 arm of a favourable Mệnh table row, or an EX-1 arm of a favourable clause in the same verse block or sentence, only when (a) its verdict domains overlap the clause's domains, (b) its conditions can hold on the same chart (seat, stem, sex; for a Tứ Hóa trigger the stems come from the D-3 complete-profile registry), and (c) its trigger is contingent on that chart. If, under the chosen (literal) reading of both clauses, the clause's own condition entails the trigger on every reachable chart (structural co-host geometry: J2:147 加巨門 at Dậu, J2:159 天機與太陰同 at Dần/Thân, J2:343 破軍卯酉 at Thìn/Tuất), the two clauses contradict rather than qualify each other, and the pair is recorded as a LIVE_PEER (CONTESTED, both shown, no winner) instead of an exclusion that would silently pick the adverse side. The relation carries `convention: M3W2A-EX-DOMAIN`, so both of its units depend on D-8 and neither can be READY (review H1). The entailment itself can depend on another convention: J2:147 加巨門 is entailed at Dậu only under the disjunctive reading of the 加 list (DSP-12, chosen); under DSP-12/PAIR_CONJUNCTIVE it is contingent. Each unit's exclusionRule lists the arms included and every catalog arm not included, with the reason.",
       "alternatives": [
-        { "id": "LITERAL_EX4", "rewrite": "NOT_COMPUTABLE_YET", "semantics": "Every adverse own-entry counter-clause is an arm, whatever its domain (several have undefined operands).", "recordedIn": "units' notComputable" },
-        { "id": "ENTAILED_AS_ARM", "rewrite": "NOT_COMPUTABLE_YET (a relation, not a tree)", "semantics": "An entailed counter-clause is kept as an exclusion arm (SPECS precedent CSI-v2-thien_dong-menh-09, where the always-holding 女命 counter-verse J2:214 excludes): every chart of the row on which it holds is EXCLUDED.", "recordedIn": "units.src.mjs notComputableExtra of thien_co:08, thien_co:09, thien_luong:17a" }
+        {
+          "id": "LITERAL_EX4",
+          "rewrite": "NOT_COMPUTABLE_YET",
+          "semantics": "Every adverse own-entry counter-clause is an arm, whatever its domain (several have undefined operands).",
+          "recordedIn": "units' notComputable"
+        },
+        {
+          "id": "ENTAILED_AS_ARM",
+          "rewrite": "EXCLUSION_ADD_ARM + RELATION_DROP (computed)",
+          "semantics": "An entailed counter-clause is kept as an exclusion arm (SPECS precedent CSI-v2-thien_dong-menh-09, where the always-holding 女命 counter-verse J2:214 excludes). Computed on both sides of every clause (c) relation: the entailed unit gets the arm added to its exclusion and the LIVE_PEER dropped (thien_co:08 at Dậu → EXCLUDED; thien_co:09 on female charts → EXCLUDED; thien_luong:17a → UNRESOLVED); its peer gets the LIVE_PEER dropped (thien_co:17 → APPLIES). The convention is therefore decisive wherever the relation changes a result.",
+          "recordedIn": "wave2a-units.json alternatives M3W2A-EX-DOMAIN/ENTAILED_AS_ARM (side exclusion or relation, with dropsRelations)"
+        }
       ],
-      "evidence": { "disputes": ["DSP-66 (REPORT_BOTH: a counter-statement that does not merely qualify is a separate candidate, reported together)", "DSP-41"], "docs": ["docs/knowledge/research/v3-m3-menh-wave1b-units/conventions.local.json (M3W1B-EX-DOMAIN)", "docs/knowledge/research/contextual-stars-v2/SPECS.json (CSI-v2-thien_dong-menh-09, DSP-66)"] },
-      "decisiveness": "Clause (c) decides thien_co:08 at Dậu, thien_co:09 on female charts and thien_luong:17a: CONTESTED under the chosen form, EXCLUDED under ENTAILED_AS_ARM.",
+      "evidence": {
+        "disputes": [
+          "DSP-66 (REPORT_BOTH: a counter-statement that does not merely qualify is a separate candidate, reported together)",
+          "DSP-41"
+        ],
+        "docs": [
+          "docs/knowledge/research/v3-m3-menh-wave1b-units/conventions.local.json (M3W1B-EX-DOMAIN)",
+          "docs/knowledge/research/contextual-stars-v2/SPECS.json (CSI-v2-thien_dong-menh-09, DSP-66)"
+        ]
+      },
+      "decisiveness": "Decisive on every chart where a clause (c) LIVE_PEER changes a result: thien_co:08 at Dậu, thien_co:09 / thien_co:17 on female Dần/Thân charts, thien_luong:17a / 17b on male Thìn/Tuất charts.",
       "verdict": "PROJECT_CONVENTION; the two SPECS precedents disagree (DSP-66 report-both against thien_dong-menh-09 exclusion), so the choice is the owner's (D-8).",
       "limitations": "The domain tags are B3 classifications of the source verdicts; the arm selection inherits them.",
       "codex": "Read exclusionRule and the LIVE_PEER relations; never re-derive arms from text.",
-      "ownerDecision": "D-8"
+      "ownerDecision": "D-8",
+      "relationToWave1b": "Clause (c) is new against M3W1B-EX-DOMAIN (wave 1b). No wave 1b arm is entailed by its row (every wave 1b arm needs a stem, sex, malefic or seat the row does not fix), so applying clause (c) to wave 1b would change no wave 1b result (review L2)."
     },
     {
       "id": "M3W2A-WITNESS-VARIANT",
@@ -24,10 +44,28 @@
       "title": "A stem listed in J2 but absent from the same row of the S90 scan witness is UNRESOLVED",
       "chosen": "J2:148 and J2:150 list 丁己癸甲庚壬; the bounded manual transcript of scan leaf 90 (knowledge-first-batch-6/scan-collation.json, excerpt S90, KRB6-M-CO-SCAN; same Quanshu family) lists 丁己癸甲庚 and 丁己甲庚癸, without 壬. Neither witness is authenticated and neither is preferred: a Nhâm chart is UNRESOLVED; the agreed stems are SOURCE_STATED.",
       "alternatives": [
-        { "id": "J2_TEXT", "rewrite": "VARIANT_MEMBER_COUNTS", "semantics": "The J2 list as transcribed: Nhâm charts MATCH.", "recordedIn": "thien_co:07, thien_co:09" },
-        { "id": "SCAN_S90", "rewrite": "VARIANT_MEMBER_DROPPED", "semantics": "The scan list: Nhâm charts DOES_NOT_APPLY.", "recordedIn": "thien_co:07, thien_co:09" }
+        {
+          "id": "J2_TEXT",
+          "rewrite": "VARIANT_MEMBER_COUNTS",
+          "semantics": "The J2 list as transcribed: Nhâm charts MATCH.",
+          "recordedIn": "thien_co:07, thien_co:09"
+        },
+        {
+          "id": "SCAN_S90",
+          "rewrite": "VARIANT_MEMBER_DROPPED",
+          "semantics": "The scan list: Nhâm charts DOES_NOT_APPLY.",
+          "recordedIn": "thien_co:07, thien_co:09"
+        }
       ],
-      "evidence": { "disputes": ["B4D08 (the same records; brightness labels match, stems differ)"], "docs": ["docs/knowledge/research/knowledge-first-batch-6/scan-collation.json#S90", "docs/knowledge/research/knowledge-first-batch-6/knowledge-records.json (KRB6-M-CO-SCAN: Phần can sinh có chữ/độ dài khác Q)"] },
+      "evidence": {
+        "disputes": [
+          "B4D08 (the same records; brightness labels match, stems differ)"
+        ],
+        "docs": [
+          "docs/knowledge/research/knowledge-first-batch-6/scan-collation.json#S90",
+          "docs/knowledge/research/knowledge-first-batch-6/knowledge-records.json (KRB6-M-CO-SCAN: Phần can sinh có chữ/độ dài khác Q)"
+        ]
+      },
       "decisiveness": "Decisive on every Nhâm chart of the two rows (UNRESOLVED / APPLIES / DOES_NOT_APPLY).",
       "verdict": "SOURCE_VARIANT kept open; a human collation of the print (not a vote of mirrors) decides it.",
       "limitations": "The scan transcript is a bounded manual reading, no image is retained; the other four Thiên Cơ rows agree in stems.",
@@ -40,10 +78,29 @@
       "title": "J2:338: the second seat (申, graded 陷 in the row and 入廟 in J2:341) is UNRESOLVED",
       "chosen": "寅宮入廟申宮陷地，與天同同度，丁己甲庚生人財官格: DSP-40 (OPEN) asks whether the stem verdict covers both seats; B4D03 (SOURCE_VARIANT) records that J2:341 lists 申 among the 入廟 seats. Dần is SOURCE_STATED; Thân is UNRESOLVED. The SPECS candidate on the same line (CSI-v2-thien_dong-menh-24) encodes the intersection.",
       "alternatives": [
-        { "id": "INTERSECTION", "rewrite": "SEAT_DROP", "semantics": "Dần only (SPECS DSP-40 chosenForm): Thân charts DOES_NOT_APPLY.", "recordedIn": "thien_luong:13" },
-        { "id": "BOTH_SEATS", "rewrite": "SEAT_KEEP", "semantics": "Both seats (DSP-40 alternative): Thân charts MATCH.", "recordedIn": "thien_luong:13" }
+        {
+          "id": "INTERSECTION",
+          "rewrite": "SEAT_DROP",
+          "semantics": "Dần only (SPECS DSP-40 chosenForm): Thân charts DOES_NOT_APPLY.",
+          "recordedIn": "thien_luong:13"
+        },
+        {
+          "id": "BOTH_SEATS",
+          "rewrite": "SEAT_KEEP",
+          "semantics": "Both seats (DSP-40 alternative): Thân charts MATCH.",
+          "recordedIn": "thien_luong:13"
+        }
       ],
-      "evidence": { "disputes": ["DSP-40", "B4D03"], "docs": ["docs/knowledge/research/contextual-stars-v2/SPECS.json (DSP-40, CSI-v2-thien_dong-menh-24)", "docs/knowledge/research/evidence-integration/dispositions.json (B4D03)"] },
+      "evidence": {
+        "disputes": [
+          "DSP-40",
+          "B4D03"
+        ],
+        "docs": [
+          "docs/knowledge/research/contextual-stars-v2/SPECS.json (DSP-40, CSI-v2-thien_dong-menh-24)",
+          "docs/knowledge/research/evidence-integration/dispositions.json (B4D03)"
+        ]
+      },
       "decisiveness": "Decisive on every Thân chart with Thiên Đồng and a listed stem.",
       "verdict": "Kept open; neither reading is chosen.",
       "limitations": "Only one row needs it in this packet (J2:335 has two favourable grades and keeps both seats).",
@@ -56,13 +113,30 @@
       "title": "J2:341 子午寅申為入廟: seat list or grade statement (B4D03, HWF-10)",
       "chosen": "UNRESOLVED placeholder: the verse either names the Mệnh seats of the 機日文昌左右 configuration, or states that those seats are 入廟 for Thiên Lương. HWF-10 (CONFLICT_REASSESSMENT CR-05) is the open reader question.",
       "alternatives": [
-        { "id": "SEAT_LIST", "rewrite": "PLACEHOLDER_TO_SEATS", "semantics": "Mệnh at Tí, Ngọ, Dần or Thân.", "recordedIn": "thien_luong:15" },
-        { "id": "GRADE_TEMPLE", "rewrite": "PLACEHOLDER_TO_BRIGHTNESS", "semantics": "Thiên Lương in a 廟 seat (a brightness leaf, SCH.BRIGHTNESS: UNRESOLVED until D-1).", "recordedIn": "thien_luong:15" }
+        {
+          "id": "SEAT_LIST",
+          "rewrite": "PLACEHOLDER_TO_SEATS",
+          "semantics": "Mệnh at Tí, Ngọ, Dần or Thân.",
+          "recordedIn": "thien_luong:15"
+        },
+        {
+          "id": "GRADE_TEMPLE",
+          "rewrite": "PLACEHOLDER_TO_BRIGHTNESS",
+          "semantics": "Thiên Lương in a 廟 seat (a brightness leaf, SCH.BRIGHTNESS: UNRESOLVED until D-1).",
+          "recordedIn": "thien_luong:15"
+        }
       ],
-      "evidence": { "disputes": ["B4D03"], "docs": ["docs/knowledge/research/source-reproducibility-v2/conflict-reassessment/CONFLICT_REASSESSMENT.json (CR-05, B4D03 remainingUncertainty)"] },
-      "decisiveness": "Not decisive while the 機日文昌左右同 placeholder of the same unit stays open.",
+      "evidence": {
+        "disputes": [
+          "B4D03"
+        ],
+        "docs": [
+          "docs/knowledge/research/source-reproducibility-v2/conflict-reassessment/CONFLICT_REASSESSMENT.json (CR-05, B4D03 remainingUncertainty)"
+        ]
+      },
+      "decisiveness": "As a placeholder: not decisive while the 機日文昌左右同 RU of thien_luong:15 stays open. Through the seat table: it decides every Thiên Lương 陷 or 廟 leaf at Thân (recorded as a school alternative, not counted as decisive).",
       "verdict": "Reading question kept open.",
-      "limitations": "Under the GRADE_TEMPLE reading the W2 profile cell 天梁 申 would carry two J2 grades (CONTESTED), which the profile does not record (README F4).",
+      "limitations": "The packet's SEAT_LABELS mark 天梁 申 CONTESTED, which is right only under GRADE_TEMPLE. Under SEAT_LIST J2 grades 申 陷 only (J2:338), as profile w2-iztro-juan2 v1 prints (OD-D1-D6 R11: 0 contested W2 cells). Both are generated: SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE (CONTESTED 申) and SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST (申 陷). Under the second a Thiên Lương 陷 clause can MATCH at Thân after D-1 (thien_luong:05b). Every unit with a Thiên Lương brightness leaf therefore carries a D-8 (M3W2A-341-READING) / HWF-10 blocker.",
       "codex": "Placeholder node with two recorded alternatives.",
       "ownerDecision": "D-8"
     }

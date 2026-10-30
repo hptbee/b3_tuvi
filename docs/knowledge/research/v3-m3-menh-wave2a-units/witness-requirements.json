@@ -360,7 +360,7 @@
    {
     "id": "positive_1",
     "role": "POSITIVE",
-    "why": "Thiên Cơ solo at Sửu with Kình Dương/Đà La/Hỏa/Linh in the palace and the 03c quorum absent",
+    "why": "Thiên Cơ solo at Sửu/Tị/Hợi with Kình Dương/Đà La/Hỏa/Linh in the palace and the 03c quorum absent: MATCH under the disjunctive 加 list (DSP-12 chosen); the conjunctive reading needs 巨門, never in the palace there, so DSP-12 is decisive",
     "constraints": {
      "menhIn": [
       "Sửu",
@@ -389,7 +389,7 @@
       "max": 0
      }
     },
-    "expectedFromRule": "APPLIES"
+    "expectedFromRule": "APPLIES_UNDER_CONVENTION"
    },
    {
     "id": "unresolved_2",
@@ -1519,7 +1519,7 @@
    {
     "id": "contested_1",
     "role": "CONTESTED",
-    "why": "female, listed J2:150 stem: live peer thien_co:09 (UNRESOLVED there)",
+    "why": "female, listed J2:150 stem: live peer thien_co:09 (UNRESOLVED there), created by M3W2A-EX-DOMAIN clause c, so that convention is decisive (ENTAILED_AS_ARM drops the peer: APPLIES)",
     "constraints": {
      "sex": "female",
      "mainEq": [

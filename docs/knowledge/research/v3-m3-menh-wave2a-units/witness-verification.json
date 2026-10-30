@@ -3,16 +3,16 @@
  "about": "Engine verification of the ENGINE_CAST witnesses of wave2a-units.json. Evidence for the research packet; not normative, not a release, not an independent golden (placements are production-engine output, F-01 open).",
  "summary": {
   "units": 44,
-  "witnesses": 194,
+  "witnesses": 197,
   "witnessesByRole": {
-   "POSITIVE": 48,
+   "POSITIVE": 50,
    "UNRESOLVED": 39,
-   "NEGATIVE": 100,
+   "NEGATIVE": 101,
    "CONTESTED": 4,
    "EXCLUDED": 3
   },
   "failures": 0,
-  "unitsSha256": "6a010d38b0936d0723e21762819264a5956e2df591552ba7267f5deb0913f0db",
+  "unitsSha256": "ef645dc1a73e4492fe2a630589c66220ea118a3449a8a84c6612e28f59f91dee",
   "evaluatedWith": "evaluateContextualEntry per tree + D-3 transformed-operand guard + contract §7.1 (incl. row 3) + anchor invariant + packet relations (LIVE_PEER) + every recorded alternative (§7.2)"
  },
  "rows": [
@@ -513,7 +513,9 @@
       "M3:menh:thien_co:08"
      ],
      "alternativeResults": {
-      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "CONTESTED"
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "CONTESTED",
+      "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "CONTESTED",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "CONTESTED"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -522,13 +524,19 @@
     {
      "id": "positive_1",
      "role": "POSITIVE",
-     "expected": "APPLIES",
-     "expectedDecisive": [],
-     "observed": "APPLIES",
-     "decisive": [],
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-12"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-12"
+     ],
      "livePeers": [],
      "alternativeResults": {
-      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "APPLIES"
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "APPLIES",
+      "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "APPLIES"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -538,14 +546,20 @@
      "id": "unresolved_2",
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
-     "expectedDecisive": [],
+     "expectedDecisive": [
+      "DSP-12"
+     ],
      "observed": "UNRESOLVED",
-     "decisive": [],
+     "decisive": [
+      "DSP-12"
+     ],
      "livePeers": [
       "M3:menh:thien_co:03c"
      ],
      "alternativeResults": {
-      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "UNRESOLVED"
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "UNRESOLVED",
+      "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -563,7 +577,9 @@
       "menh:cu_mon@J2:295"
      ],
      "alternativeResults": {
-      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "DOES_NOT_APPLY"
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -578,7 +594,9 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
-      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "DOES_NOT_APPLY"
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -672,11 +690,17 @@
      "id": "positive_0",
      "role": "POSITIVE",
      "expected": "UNRESOLVED",
-     "expectedDecisive": [],
+     "expectedDecisive": [
+      "DSP-59"
+     ],
      "observed": "UNRESOLVED",
-     "decisive": [],
+     "decisive": [
+      "DSP-59"
+     ],
      "livePeers": [],
      "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@condition:$.items[2]": "UNRESOLVED",
       "RD-10/NO_SEX_GATE@condition:$.items[1]": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
@@ -687,11 +711,17 @@
      "id": "negative_1",
      "role": "NEGATIVE",
      "expected": "DOES_NOT_APPLY",
-     "expectedDecisive": [],
+     "expectedDecisive": [
+      "DSP-64"
+     ],
      "observed": "DOES_NOT_APPLY",
-     "decisive": [],
+     "decisive": [
+      "DSP-64"
+     ],
      "livePeers": [],
      "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@condition:$.items[2]": "UNRESOLVED",
       "RD-10/NO_SEX_GATE@condition:$.items[1]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -711,6 +741,8 @@
      ],
      "livePeers": [],
      "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@condition:$.items[2]": "DOES_NOT_APPLY",
       "RD-10/NO_SEX_GATE@condition:$.items[1]": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
@@ -726,6 +758,8 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@condition:$.items[2]": "DOES_NOT_APPLY",
       "RD-10/NO_SEX_GATE@condition:$.items[1]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -747,8 +781,12 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "APPLIES",
-      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "APPLIES"
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "APPLIES"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -767,8 +805,12 @@
      ],
      "livePeers": [],
      "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
       "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "APPLIES",
-      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY"
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -783,8 +825,12 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "DOES_NOT_APPLY",
-      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY"
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -799,8 +845,12 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "DOES_NOT_APPLY",
-      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY"
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -815,8 +865,38 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "DOES_NOT_APPLY",
-      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY"
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_DSP-59",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-59",
+      "DSP-64"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-59",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "APPLIES",
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "APPLIES"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -842,7 +922,10 @@
      "livePeers": [],
      "alternativeResults": {
       "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "APPLIES",
       "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED",
       "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "APPLIES"
      },
@@ -855,10 +938,12 @@
      "role": "CONTESTED",
      "expected": "CONTESTED",
      "expectedDecisive": [
+      "M3W2A-EX-DOMAIN",
       "RD-10"
      ],
      "observed": "CONTESTED",
      "decisive": [
+      "M3W2A-EX-DOMAIN",
       "RD-10"
      ],
      "livePeers": [
@@ -866,7 +951,10 @@
      ],
      "alternativeResults": {
       "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "CONTESTED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "CONTESTED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "CONTESTED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "CONTESTED",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "EXCLUDED",
       "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED",
       "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "CONTESTED"
      },
@@ -879,16 +967,21 @@
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
+      "DSP-59",
       "EX-4"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
+      "DSP-59",
       "EX-4"
      ],
      "livePeers": [],
      "alternativeResults": {
       "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "UNRESOLVED",
       "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED",
       "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "UNRESOLVED"
      },
@@ -909,7 +1002,10 @@
      ],
      "alternativeResults": {
       "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY",
       "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "DOES_NOT_APPLY"
      },
@@ -927,7 +1023,10 @@
      "livePeers": [],
      "alternativeResults": {
       "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY",
       "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "DOES_NOT_APPLY"
      },
@@ -954,7 +1053,10 @@
      ],
      "livePeers": [],
      "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "APPLIES",
       "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "APPLIES",
       "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "APPLIES",
       "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED"
@@ -968,17 +1070,24 @@
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "EX-4"
+      "DSP-59",
+      "EX-4",
+      "M3W2A-EX-DOMAIN"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "EX-4"
+      "DSP-59",
+      "EX-4",
+      "M3W2A-EX-DOMAIN"
      ],
      "livePeers": [
       "M3:menh:thien_co:17"
      ],
      "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "CONTESTED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "CONTESTED",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "EXCLUDED",
       "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "UNRESOLVED",
       "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "UNRESOLVED",
       "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED"
@@ -1000,7 +1109,10 @@
      ],
      "livePeers": [],
      "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "UNRESOLVED",
       "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "APPLIES",
       "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "DOES_NOT_APPLY",
       "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED"
@@ -1018,7 +1130,10 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY",
       "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "DOES_NOT_APPLY",
       "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "DOES_NOT_APPLY",
       "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
@@ -1036,7 +1151,10 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY",
       "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "DOES_NOT_APPLY",
       "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "DOES_NOT_APPLY",
       "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
@@ -1181,9 +1299,13 @@
      "livePeers": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "APPLIES",
-      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "APPLIES",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "APPLIES"
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -1194,18 +1316,24 @@
      "role": "EXCLUDED",
      "expected": "EXCLUDED",
      "expectedDecisive": [
+      "DSP-12",
       "EX-4"
      ],
      "observed": "EXCLUDED",
      "decisive": [
+      "DSP-12",
       "EX-4"
      ],
      "livePeers": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "EXCLUDED",
-      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "EXCLUDED",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "EXCLUDED"
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "EXCLUDED",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "EXCLUDED"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -1216,18 +1344,24 @@
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
+      "DSP-12",
       "EX-4"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
+      "DSP-12",
       "EX-4"
      ],
      "livePeers": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "UNRESOLVED",
-      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "UNRESOLVED",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "UNRESOLVED"
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -1247,9 +1381,13 @@
      "livePeers": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "UNRESOLVED",
-      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "UNRESOLVED",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "APPLIES"
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -1265,9 +1403,13 @@
      "livePeers": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
-      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "DOES_NOT_APPLY"
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -1283,9 +1425,13 @@
      "livePeers": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
-      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "DOES_NOT_APPLY"
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -1296,18 +1442,24 @@
      "role": "POSITIVE",
      "expected": "APPLIES_UNDER_CONVENTION",
      "expectedDecisive": [
-      "DSP-58"
+      "DSP-58",
+      "DSP-64"
      ],
      "observed": "APPLIES_UNDER_CONVENTION",
      "decisive": [
-      "DSP-58"
+      "DSP-58",
+      "DSP-64"
      ],
      "livePeers": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "APPLIES",
-      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "UNRESOLVED",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "APPLIES"
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -1329,7 +1481,12 @@
      "livePeers": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "APPLIES",
-      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "APPLIES"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -1340,16 +1497,23 @@
      "role": "EXCLUDED",
      "expected": "EXCLUDED",
      "expectedDecisive": [
+      "DSP-12",
       "EX-4"
      ],
      "observed": "EXCLUDED",
      "decisive": [
+      "DSP-12",
       "EX-4"
      ],
      "livePeers": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "EXCLUDED",
-      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES"
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "EXCLUDED",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "EXCLUDED"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -1365,7 +1529,12 @@
      "livePeers": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
-      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY"
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -1381,7 +1550,62 @@
      "livePeers": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
-      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY"
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_DSP-64",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-64"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_M3W1B-ROW-SEAT",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [
+      "M3W1B-ROW-SEAT"
+     ],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [
+      "M3W1B-ROW-SEAT"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "UNRESOLVED",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -1899,7 +2123,9 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "APPLIES"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -1908,13 +2134,19 @@
      "id": "contested_1",
      "role": "CONTESTED",
      "expected": "CONTESTED",
-     "expectedDecisive": [],
+     "expectedDecisive": [
+      "M3W2A-EX-DOMAIN"
+     ],
      "observed": "CONTESTED",
-     "decisive": [],
+     "decisive": [
+      "M3W2A-EX-DOMAIN"
+     ],
      "livePeers": [
       "M3:menh:thien_co:09"
      ],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "APPLIES"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -1927,7 +2159,9 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -1940,7 +2174,9 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -1953,7 +2189,9 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -2206,6 +2444,7 @@
      "livePeers": [],
      "alternativeResults": {
       "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES",
       "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
       "SCOPE-1/REPLACE@condition:$.items[1]": "UNRESOLVED"
      },
@@ -2227,6 +2466,7 @@
      "livePeers": [],
      "alternativeResults": {
       "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
       "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
       "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
      },
@@ -2244,6 +2484,7 @@
      "livePeers": [],
      "alternativeResults": {
       "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
       "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
       "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
      },
@@ -2261,6 +2502,7 @@
      "livePeers": [],
      "alternativeResults": {
       "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
       "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
       "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
      },
@@ -2287,7 +2529,8 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_HOST@condition:$.items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED",
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -2306,7 +2549,8 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -2325,7 +2569,8 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -2350,7 +2595,8 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED",
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -2369,7 +2615,8 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_HOST@condition:$.items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED",
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -2607,6 +2854,7 @@
      "livePeers": [],
      "alternativeResults": {
       "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES",
       "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
       "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
      },
@@ -2624,6 +2872,7 @@
      "livePeers": [],
      "alternativeResults": {
       "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
       "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
       "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
      },
@@ -2641,6 +2890,7 @@
      "livePeers": [],
      "alternativeResults": {
       "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
       "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
       "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
      },
@@ -2662,6 +2912,7 @@
      "livePeers": [],
      "alternativeResults": {
       "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED",
       "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
       "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
      },
@@ -2684,7 +2935,8 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -2699,7 +2951,8 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -2714,7 +2967,8 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -2729,7 +2983,8 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -2906,7 +3161,8 @@
       "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES",
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -2935,7 +3191,8 @@
       "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -2960,7 +3217,8 @@
       "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -2985,7 +3243,8 @@
       "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -3245,7 +3504,9 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "APPLIES"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -3258,7 +3519,9 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -3267,11 +3530,17 @@
      "id": "negative_2",
      "role": "NEGATIVE",
      "expected": "DOES_NOT_APPLY",
-     "expectedDecisive": [],
+     "expectedDecisive": [
+      "M3W1B-ROW-SEAT"
+     ],
      "observed": "DOES_NOT_APPLY",
-     "decisive": [],
+     "decisive": [
+      "M3W1B-ROW-SEAT"
+     ],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "APPLIES"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -3284,7 +3553,9 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -3323,7 +3594,8 @@
       "M3W2A-TWO-SEAT/BOTH_SEATS@condition:$.items[1]": "APPLIES",
       "M3W2A-TWO-SEAT/INTERSECTION@condition:$.items[1]": "APPLIES",
       "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES",
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -3355,7 +3627,8 @@
       "M3W2A-TWO-SEAT/BOTH_SEATS@condition:$.items[1]": "APPLIES",
       "M3W2A-TWO-SEAT/INTERSECTION@condition:$.items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -3383,7 +3656,8 @@
       "M3W2A-TWO-SEAT/BOTH_SEATS@condition:$.items[1]": "DOES_NOT_APPLY",
       "M3W2A-TWO-SEAT/INTERSECTION@condition:$.items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -3411,7 +3685,8 @@
       "M3W2A-TWO-SEAT/BOTH_SEATS@condition:$.items[1]": "DOES_NOT_APPLY",
       "M3W2A-TWO-SEAT/INTERSECTION@condition:$.items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],
@@ -3801,13 +4076,19 @@
      "id": "positive_0",
      "role": "POSITIVE",
      "expected": "CONTESTED",
-     "expectedDecisive": [],
+     "expectedDecisive": [
+      "M3W2A-EX-DOMAIN"
+     ],
      "observed": "CONTESTED",
-     "decisive": [],
+     "decisive": [
+      "M3W2A-EX-DOMAIN"
+     ],
      "livePeers": [
       "M3:menh:thien_luong:17b"
      ],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "UNRESOLVED"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -3820,7 +4101,9 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -3833,7 +4116,9 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -3846,7 +4131,9 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -3867,7 +4154,9 @@
      "livePeers": [
       "M3:menh:thien_luong:17a"
      ],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "UNRESOLVED"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -3880,7 +4169,9 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -3893,7 +4184,9 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true

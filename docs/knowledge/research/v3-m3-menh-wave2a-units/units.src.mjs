@@ -140,31 +140,57 @@ const SEXARM = (sex, trigger, conv = 'DSP-58') => PC([conv], and(SEX(sex), trigg
 const EX4 = (...arms) => PC(['EX-4'], or(...arms), [{ conv: 'EX-4', id: 'NOT_EXCLUSION', rewrite: 'NEUTRALIZE', replace: NEUTRAL }]);
 const EX1 = (...arms) => PC(['EX-1'], or(...arms), [{ conv: 'EX-1', id: 'NO_TAIL', rewrite: 'NEUTRALIZE', replace: NEUTRAL }]);
 
+// M3W1B-ROW-SEAT (wave 1b registry, D-8): a stem verdict that follows another verdict inside a table row is read on the
+// row's seat; UNATTACHED drops the branch leaf (review L4: J2:153 乙壬生人祿合格, J2:337 六戊生人大貴).
+const ROWSEAT = (...names) => PC(['M3W1B-ROW-SEAT'], br(...names), [{ conv: 'M3W1B-ROW-SEAT', id: 'UNATTACHED', rewrite: 'NEUTRALIZE', replace: NEUTRAL }]);
+
 // ---- counter-condition triggers (shared by units and exclusion arms)
 const CO_LIST_04 = ['cu_mon', 'kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'hoa_ky'];
-const CO_04 = () => S(and(BR('Tị', 'Dậu', 'Sửu', 'Hợi'), ADD_LIST(CO_LIST_04)));                  // J2:147 加巨門羊陀火鈴忌，巳酉丑亥為下局
-const CO_06 = () => S(and(ANY_COHOST('thien_luong', 'thai_am', 'cu_mon'), RUN('RU.READING_OPEN', '見羊陀火鈴忌沖合財帛 (malefics and Kỵ seen clashing with or joining the Tài Bạch palace: zone and quorum open)'))); // J2:147
+// J2:147 加巨門羊陀火鈴忌: B3-ADJ-v1-016 host presence, the list read disjunctively (DSP-12, chosen). Review M1: the
+// conjunctive reading (巨門 together with one of 羊陀火鈴忌, the wave 1b thien_tuong:15a shape) is recorded as
+// DSP-12/PAIR_CONJUNCTIVE. Under it the trigger is no longer always true at Dậu, so the J2:147/J2:149 contradiction
+// (README F1) holds only under the chosen disjunctive reading.
+const ADD_LIST_04 = () => PC(['B3-ADJ-v1-016', 'DSP-12'], or(...CO_LIST_04.map(hostLeaf)), [
+    { conv: 'B3-ADJ-v1-016', id: 'HOST_PLUS_OPPOSITE', rewrite: 'HOST_PLUS_OPPOSITE_UNRESOLVED', replace: S(or(S(or(...CO_LIST_04.map(hostLeaf))), S(and(S(or(...CO_LIST_04.map((s) => S({ op: 'opposite', target: 'menh', starIds: [s] })))), PCw(unres('formation')))))) },
+    { conv: 'DSP-12', id: 'PAIR_CONJUNCTIVE', rewrite: 'LIST_CONJUNCTIVE (巨門 together with one of 羊陀火鈴忌; wave 1b thien_tuong:15a shape)', replace: S(and(HOST('cu_mon'), S(or(...CO_LIST_04.slice(1).map(hostLeaf))))) },
+]);
+const CO_04 = () => S(and(BR('Tị', 'Dậu', 'Sửu', 'Hợi'), ADD_LIST_04()));                         // J2:147 加巨門羊陀火鈴忌，巳酉丑亥為下局
+// J2:147 天梁太陰巨門見…: any one of Thiên Cơ's three possible co-hosts in the palace (DSP-12 practice, chosen). Review
+// M2: 見 names no zone; the zone readings are recorded: any one in tam phương tứ chính (DSP-64) and all three there
+// (DSP-59 ALL_MEMBERS, reachable only at Tí/Ngọ: engine geometry).
+const CO_06_HOSTS = () => PC(['DSP-12', 'DSP-64'], or(HOST('thien_luong'), HOST('thai_am'), HOST('cu_mon')), [
+    { conv: 'DSP-64', id: 'ZONE_TAM_PHUONG', rewrite: 'HOST_TO_ZONE (見: any of 梁陰巨 in tam phương tứ chính)', replace: S(or(S(tp(['thien_luong'])), S(tp(['thai_am'])), S(tp(['cu_mon'])))) },
+    { conv: 'DSP-59', id: 'ALL_MEMBERS', rewrite: 'QUORUM_ALL_MEMBERS (all three in tam phương tứ chính; only at Tí/Ngọ)', replace: S(tp(['thien_luong', 'thai_am', 'cu_mon'])) },
+]);
+const CO_06 = () => S(and(CO_06_HOSTS(), RUN('RU.READING_OPEN', '見羊陀火鈴忌沖合財帛 (malefics and Kỵ seen clashing with or joining the Tài Bạch palace: zone and quorum open)'))); // J2:147
 const CO_15 = () => S(and(TUHOA('thien_co', 'hoa_ky'), IDLE('thien_co', ['Tị'])));               // J2:156 天機化忌落閑宮
 const CO_17 = () => HOST('thai_am');                                                             // J2:159 天機星與太陰同 (female heading)
 const TL_05B = () => S(and(BRIGHT('thien_luong', ['H'], '陷地'), meetEX2(['hoa_tinh', 'kinh_duong']))); // J2:332 陷地遇火羊破局
 const TL_07C = () => S(and(BRIGHT('thien_luong', ['H'], '陷地'), RUN('RU.UNDEFINED_SET', '殺 (加殺: which malefics)')));  // J2:333 陷地加殺
 const TL_16 = () => S(and(meetEX2(['hoa_tinh']), IDLE('thien_luong', ['Tị', 'Dậu'])));               // J2:342 天梁遇火落閑宮
+const TL_17B = () => S(and(FDEF_SEATS(['Thìn', 'Tuất']), RUN('RU.READING_OPEN', '破軍卯酉 (as thien_luong:17b)')));  // J2:343 破軍卯酉不為良 (ENTAILED_AS_ARM only)
 
 // ---- M3W2A-EX-DOMAIN (packet-local AI ruling, D-8). It is M3W1B-EX-DOMAIN plus clause (c):
 // An own-entry adverse clause is an EX-4 arm of a favourable Mệnh table row (or an EX-1 arm of a favourable clause in
 // the same verse block or sentence) only when (a) its verdict domains overlap the clause's domains, (b) its conditions
-// can hold on the same chart (seat, stem, sex), and (c) its trigger is CONTINGENT on that chart: if the row's own
-// condition entails the arm's trigger on every reachable chart (structural co-host geometry), the two clauses
-// contradict rather than qualify each other, and the pair is a LIVE_PEER (CONTESTED, both shown, no winner; SPECS
-// DSP-66 precedent) instead of an exclusion that would silently pick the adverse side. The arm reading of such a pair
-// (SPECS precedent CSI-v2-thien_dong-menh-09, where an always-holding counter-verse excludes) is recorded per unit as
-// M3W2A-EX-DOMAIN/ENTAILED_AS_ARM (NOT_COMPUTABLE_YET here: a relation, not a tree). Stems in (b) for a Tứ Hóa
+// can hold on the same chart (seat, stem, sex), and (c) its trigger is CONTINGENT on that chart: if, under the chosen
+// (literal) reading of both clauses, the row's own condition entails the arm's trigger on every reachable chart
+// (structural co-host geometry), the two clauses contradict rather than qualify each other, and the pair is a
+// LIVE_PEER (CONTESTED, both shown, no winner; SPECS DSP-66 precedent) instead of an exclusion that would silently
+// pick the adverse side. The relation carries `convention: M3W2A-EX-DOMAIN`, so both of its units depend on D-8 and
+// neither can be READY. The arm reading (SPECS precedent CSI-v2-thien_dong-menh-09, where an always-holding
+// counter-verse excludes) is the computed alternative M3W2A-EX-DOMAIN/ENTAILED_AS_ARM: on the entailed unit the arm is
+// added to the exclusion and the relation dropped; on its peer the relation is dropped. Clause (c) is new against
+// M3W1B-EX-DOMAIN; no wave 1b arm is entailed (checked: every wave 1b arm needs a stem, sex, malefic or seat the row
+// does not fix), so wave 1b results are unchanged by it (review L2). Stems in (b) for a Tứ Hóa
 // trigger come from the D-3 profile registry (backend/src/knowledge/tuHoa/profiles.v1.json): an arm is not selected
 // where no registered complete profile can give the trigger for any of the row's stems.
 const CATALOG = {
     CO_TABLE: { kind: 'EX-4', arms: [
         { ref: 'thien_co:04', line: 147, domains: ['STATUS', 'WEALTH', 'VOCATION'], seats: ['Tị', 'Dậu', 'Sửu', 'Hợi'], tree: CO_04 },
-        { ref: 'thien_co:06', line: 147, domains: ['MORALITY', 'STATUS', 'MARRIAGE', 'CHILDREN'], sex: 'female', sexConv: 'RD-10', seats: ['Dần', 'Thân', 'Mão', 'Dậu', 'Thìn', 'Tuất'], seatsWhy: 'the trigger needs a Thiên Lương, Thái Âm or Cự Môn co-host, which Thiên Cơ has only at these seats', tree: CO_06 },
+        // No seat restriction (review M2): under the chosen in-palace reading the trigger can hold only at the co-hosted
+        // seats, but under the recorded zone readings (DSP-64, DSP-59 ALL_MEMBERS at Tí/Ngọ) it can hold elsewhere.
+        { ref: 'thien_co:06', line: 147, domains: ['MORALITY', 'STATUS', 'MARRIAGE', 'CHILDREN'], sex: 'female', sexConv: 'RD-10', tree: CO_06 },
         { ref: 'thien_co:15', line: 156, domains: ['STATUS', 'WEALTH', 'LONGEVITY', 'VOCATION'], sex: 'male', stems: ['Mậu'], stemsWhy: 'every registered D-3 profile gives Thiên Cơ Hóa Kỵ for Mậu only', tree: CO_15 },
         { ref: 'thien_co:17', line: 159, domains: ['MORALITY', 'STATUS', 'WEALTH'], sex: 'female', seats: ['Dần', 'Thân'], seatsWhy: 'Thái Âm shares Thiên Cơ\'s palace only at Dần/Thân', tree: CO_17 },
     ] },
@@ -178,12 +204,12 @@ const CATALOG = {
         { ref: 'thien_luong:05b', line: 332, domains: ['STATUS', 'KIN', 'LONGEVITY'], seats: ['Thân', 'Dậu', 'Tị', 'Hợi'], seatsWhy: 'a 陷 leaf is NO_MATCH at every seat the J2 table grades otherwise (source-bound); it can hold only at Thân (陷, contested B4D03), Dậu (得地;閑, Q-BR-01 A) and Tị/Hợi (ungraded)', tree: TL_05B },
         { ref: 'thien_luong:07c', line: 333, domains: ['MARRIAGE', 'CHILDREN', 'MORALITY', 'STATUS'], sex: 'female', seats: ['Thân', 'Dậu', 'Tị', 'Hợi'], seatsWhy: 'as thien_luong:05b (陷 leaf)', tree: TL_07C },
         { ref: 'thien_luong:16', line: 342, domains: ['KIN', 'HEALTH', 'WEALTH', 'VOCATION'], sex: 'male', tree: TL_16 },
-        { ref: 'thien_luong:17b', line: 343, domains: ['FORTUNE'], sex: 'male', seats: ['Thìn', 'Tuất'] },
+        { ref: 'thien_luong:17b', line: 343, domains: ['FORTUNE'], sex: 'male', seats: ['Thìn', 'Tuất'], tree: TL_17B },
         { ref: 'thien_luong:17c', line: 343, domains: ['KIN', 'MARRIAGE', 'CHILDREN'], sex: 'female' },
     ] },
     TL_MALE: { kind: 'EX-1', arms: [
         { ref: 'thien_luong:16', line: 342, domains: ['KIN', 'HEALTH', 'WEALTH', 'VOCATION'], sex: 'male', tree: TL_16 },
-        { ref: 'thien_luong:17b', line: 343, domains: ['FORTUNE'], sex: 'male', seats: ['Thìn', 'Tuất'] },
+        { ref: 'thien_luong:17b', line: 343, domains: ['FORTUNE'], sex: 'male', seats: ['Thìn', 'Tuất'], tree: TL_17B },
     ] },
 };
 function applyExclusionRule(u) {
@@ -196,7 +222,7 @@ function applyExclusionRule(u) {
         .concat(items.filter((i) => i._c?.includes('M3W2A-WITNESS-VARIANT')).flatMap((i) => [...i.items[0].stems, ...i.items[1].items[0].stems]));
     const sex = items.find((i) => i.op === 'native_sex')?.sex ?? null;
     const entailed = new Set((u.entailedArms || []).map((e) => e.ref));
-    const included = [], notIncluded = [], arms = [];
+    const included = [], notIncluded = [], arms = [], entailedTrees = [];
     for (const a of cat.arms) {
         if (a.ref === u.id) continue;
         const why = [];
@@ -204,14 +230,21 @@ function applyExclusionRule(u) {
         if (a.seats && seats.length && !a.seats.some((s) => seats.includes(s))) why.push(`seats ${a.seats.join('/')} cannot hold with ${seats.join('/')}${a.seatsWhy ? ` (${a.seatsWhy})` : ''}`);
         if (a.stems && stems.length && !a.stems.some((s) => stems.includes(s))) why.push(`stems ${a.stems.join('/')} cannot hold with ${stems.join('/')}${a.stemsWhy ? ` (${a.stemsWhy})` : ''}`);
         if (a.sex && sex && a.sex !== sex) why.push(`sex ${a.sex} cannot hold with ${sex}`);
-        if (!why.length && entailed.has(a.ref)) why.push(`ENTAILED (clause c): ${u.entailedArms.find((e) => e.ref === a.ref).why}; recorded as a LIVE_PEER`);
+        if (!why.length && entailed.has(a.ref)) {
+            why.push(`ENTAILED (clause c): ${u.entailedArms.find((e) => e.ref === a.ref).why}; recorded as a LIVE_PEER (ENTAILED_AS_ARM computed as an alternative)`);
+            if (!a.tree) throw new Error(`${u.id}: entailed arm ${a.ref} has no trigger for ENTAILED_AS_ARM`);
+            entailedTrees.push(a.sex && !sex ? SEXARM(a.sex, a.tree(), a.sexConv) : a.tree());
+        }
         if (why.length) { notIncluded.push({ ref: `M3:menh:${a.ref}`, line: a.line, reason: why.join('; ') }); continue; }
         if (!a.tree) throw new Error(`${u.id}: arm ${a.ref} selected but has no encodable trigger`);
         included.push({ ref: `M3:menh:${a.ref}`, line: a.line, domains: a.domains });
         arms.push(a.sex && !sex ? SEXARM(a.sex, a.tree(), a.sexConv) : a.tree());
     }
     const exclusion = arms.length ? (cat.kind === 'EX-4' ? EX4(...arms) : EX1(...arms)) : null;
-    return { ...u, exclusion, exclusionRule: { convention: 'M3W2A-EX-DOMAIN', kind: cat.kind, catalog: u.ex, included, notIncluded } };
+    // ENTAILED_AS_ARM: the exclusion this unit would have if every entailed counter-clause were an arm (a full tree, with
+    // its own origin wrappers; the builder cleans it and drops the LIVE_PEER relations to those units).
+    const entailedAlt = entailedTrees.length ? { exclusion: S(or(...arms, ...entailedTrees)), drops: [...entailed] } : null;
+    return { ...u, exclusion, ...(entailedAlt ? { entailedAlt } : {}), exclusionRule: { convention: 'M3W2A-EX-DOMAIN', kind: cat.kind, catalog: u.ex, included, notIncluded } };
 }
 
 // ---- D-1: the source-bound seat-label alternative (SCH.BRIGHTNESS / SEAT_LABEL_OWN_TABLE), same id as wave 1a/1b but
@@ -243,11 +276,30 @@ export const SEAT_LABELS = {
         Hợi: { status: 'UNKNOWN', note: 'no table row for 巳亥 (NOT_LISTED)' },
     } },
 };
+// Review M3: 天梁 申 is CONTESTED only if J2:341 is a grade statement (M3W2A-341-READING/GRADE_TEMPLE). Under SEAT_LIST
+// J2 grades 申 陷 only (J2:338), which is also what profile w2-iztro-juan2 v1 prints (OD-D1-D6 R11 counts 0 contested
+// W2 cells). The chosen SEAT_LABELS keep the open state (CONTESTED); this variant is generated as a second seat-label
+// alternative, so the SEAT_LIST × D-1 combination is recorded. Every unit with a Thiên Lương brightness leaf therefore
+// also depends on M3W2A-341-READING / HWF-10 (blocker derived by the builder).
+// On the leaf value: OD-D1-D6 item 3 says a CONTESTED cell gives a CONTESTED leaf. The P2 tree evaluator is three-valued
+// (MATCH / NO_MATCH / UNRESOLVED) and has no CONTESTED leaf, so the packet emits UNRESOLVED for such a seat; a unit's
+// CONTESTED result is reserved for live peers (contract §7.1). A source-bound runtime that keeps a CONTESTED leaf must
+// still never turn it into NO_MATCH; the two agree on every result in this packet.
+export const SEAT_LABEL_VARIANTS = {
+    thien_luong: [{ id: 'M3W2A-341-READING/SEAT_LIST', seats: { Thân: { grade: '陷', printed: '陷地 (J2:338; J2:341 read as a seat list)' } } }],
+};
 const FOLD = { 入廟: '廟', 庙: '廟', 旺地: '旺', 旺宮: '旺', 陷地: '陷', 陷宮: '陷', 和平: '平和' };
 const LETTER_WORD = { M: '廟', V: '旺', 'Đ': '得地', B: '平和', H: '陷' };
+const tableOf = (host, variantId) => {
+    const t = SEAT_LABELS[host];
+    if (!t || !variantId) return t;
+    const v = (SEAT_LABEL_VARIANTS[host] || []).find((x) => x.id === variantId);
+    if (!v) throw new Error(`unknown seat-label variant ${variantId} for ${host}`);
+    return { ...t, seats: { ...t.seats, ...v.seats } };
+};
 /** Source-bound value of one brightness leaf at one seat: 'MATCH' | 'NO_MATCH' | 'UNRESOLVED'. */
-export function seatValue(host, leaf, branchName) {
-    const table = SEAT_LABELS[host];
+export function seatValue(host, leaf, branchName, variantId = null) {
+    const table = tableOf(host, variantId);
     if (!table) return 'UNRESOLVED';
     let words, negated = false;
     if (leaf._w === '閑') return 'UNRESOLVED';
@@ -268,17 +320,17 @@ export function seatValue(host, leaf, branchName) {
     return vals[0] ? 'MATCH' : 'NO_MATCH';
 }
 /** The rewritten leaf (a clean tree) for the generated alternative. */
-export function seatLabelLeaf(host, leaf) {
+export function seatLabelLeaf(host, leaf, variantId = null) {
     const names = Object.keys(BRANCH);
-    const hit = names.filter((b) => seatValue(host, leaf, b) === 'MATCH');
-    const open = names.filter((b) => seatValue(host, leaf, b) === 'UNRESOLVED');
+    const hit = names.filter((b) => seatValue(host, leaf, b, variantId) === 'MATCH');
+    const open = names.filter((b) => seatValue(host, leaf, b, variantId) === 'UNRESOLVED');
     const parts = [...(hit.length ? [br(...hit)] : []), ...(open.length ? [and(br(...open), unres('brightness'))] : [])];
     if (!parts.length) return and(sp(host), { op: 'not', item: sp(host) }); // never MATCH, never UNRESOLVED (no such case here)
     return parts.length === 1 ? parts[0] : or(...parts);
 }
 
 const SEAT_LABEL_NOTE = 'Seat-label precedent (CSI-v1-tu_vi-menh-03): the grade written in the row labels the seat; it is not a brightness leaf. Under D-1 the label may be read as a condition (SCH.BRIGHTNESS/GRADE_AS_CONDITION, NOT_COMPUTABLE_YET).';
-const B4D08_NOTE = 'B4D08 (INTERPRETATION_DIFFERENCE): the T1 (Tân Biên) table grades Thiên Cơ differently (子午丑未 đắc, 寅亥 hãm). Under the proposed source-bound D-1 a J2 clause is never evaluated with T1, so the variant changes no J2 result; it is a cross-profile difference kept visible, not resolved. Ming W1C (AI read) prints 酉 廟 where J2:149 prints 旺地 (HWF-11 open).';
+const B4D08_NOTE = 'B4D08 (INTERPRETATION_DIFFERENCE, KRB4-M-CO, comparison B4C01): the attributed Tử Vi Hàm Số web witness (Nguyễn Phát Lộc attribution, family ham-so-attributed-web, not retained; disposition basis "Q148–153 and V2158–2166") grades Thiên Cơ differently from J2:148–153. The source-reproducibility reassessment CR-05 compares the 全書 side with the Tân Biên table (T1 §3; H1 a copy of T1), whose cells (子午丑未 得地, 寅亥 陷) equal the runtime rt-engine-convention profile. Under the proposed source-bound D-1 a J2 clause is never evaluated with any of these tables, so no J2 result changes; the difference stays visible, not resolved. Ming W1C (AI read) prints 酉 廟 where J2:149 prints 旺地 (HWF-11 open).';
 
 const RAW_UNITS = [
     // ===================================================== Thiên Cơ (天機), J2:147-159
@@ -358,8 +410,8 @@ const RAW_UNITS = [
         glossVi: 'Thiên Lương, Thái Âm, Cự Môn gặp Kình, Đà, Hỏa, Linh, Kỵ xung hợp cung Tài Bạch: dâm tiện, thiên phòng, xướng tì; nếu không thì thương phu khắc tử (hình ảnh truyền thống).',
         valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_WORDING (淫賤, 傷夫克子)', domains: ['MORALITY', 'STATUS', 'MARRIAGE', 'CHILDREN'], kinRole: 'SPOUSE_AND_CHILDREN',
         condition: S(and(HOST('thien_co'), PC(['RD-10'], { op: 'native_sex', sex: 'female' }, [{ conv: 'RD-10', id: 'NO_SEX_GATE', rewrite: 'SEX_GATE_REMOVE', replace: NEUTRAL }]), ...CO_06().items)), exclusion: null,
-        encodeStatus: 'ENCODABLE_PENDING_RESEARCH', blockers: ['DSP-12', 'RU.READING_OPEN (見…沖合財帛)'],
-        notes: 'OTHER_PALACE-conditioned: the malefics are tied to the Tài Bạch palace (沖合財帛), which no target-menh operator expresses; kept as RU.READING_OPEN. 天梁太陰巨門 are exactly Thiên Cơ\'s three possible co-hosts (Thìn/Tuất, Dần/Thân, Mão/Dậu: engine geometry), read as any one in the palace (DSP-12 practice). The sentence follows the 女命 sentence and names the husband (傷夫): RD-10 gate (female). 否則 gives the alternative outcome under the same condition; kept in one unit. OD-INTERP-02: kept whole; Rule G.',
+        encodeStatus: 'ENCODABLE_PENDING_RESEARCH', blockers: ['DSP-12', 'DSP-64', 'RU.READING_OPEN (見…沖合財帛)'],
+        notes: 'OTHER_PALACE-conditioned: the malefics are tied to the Tài Bạch palace (沖合財帛), which no target-menh operator expresses; kept as RU.READING_OPEN. 天梁太陰巨門 are exactly Thiên Cơ\'s three possible co-hosts (Thìn/Tuất, Dần/Thân, Mão/Dậu: engine geometry), read as any one in the palace (DSP-12 practice, chosen). 見 names no zone, so the zone readings are recorded: any one in tam phương tứ chính (DSP-64/ZONE_TAM_PHUONG) and all three there (DSP-59/ALL_MEMBERS, reachable only at Tí/Ngọ). The sentence follows the 女命 sentence and names the husband (傷夫): RD-10 gate (female). 否則 gives the alternative outcome under the same condition; kept in one unit. OD-INTERP-02: kept whole; Rule G.',
     },
     // ---- branch table J2:148-153
     {
@@ -380,7 +432,6 @@ const RAW_UNITS = [
         condition: S(and(HOST('thien_co'), BR('Mão', 'Dậu'), HOST('cu_mon'), STEM('Ất', 'Tân', 'Mậu', 'Quý'))), ex: 'CO_TABLE',
         entailedArms: [{ ref: 'thien_co:04', why: 'at Dậu Cự Môn always shares Thiên Cơ\'s palace, so 加巨門 (J2:147) holds on every Dậu chart of this row' }],
         encodeStatus: 'READY_PENDING_DECISION', blockers: ['D-1 (seat label)'], disputes: ['DSP-29', 'B4D08'],
-        notComputableExtra: ['M3W2A-EX-DOMAIN/ENTAILED_AS_ARM (J2:147 加巨門… as an EX-4 arm at Dậu, SPECS CSI-v2-thien_dong-menh-09 precedent: every Dậu chart EXCLUDED; NOT_COMPUTABLE_YET: recorded as a relation)'],
         notes: `${SEAT_LABEL_NOTE} Live peers (Rule E, unruled): (1) thien_co:04 at Dậu (the own-entry 下局 clause always holds there: M3W2A-EX-DOMAIN clause c); (2) the Cự Môn table J2:295 丁戊生人有成敗 for Mậu (same pair, same seats; DSP-22 pattern not listed in DSP-22; wave 1b recorded the same pair from the Cự Môn side). Ất/Tân agree with J2:295 (財官格 both); Quý only here. Seat-label difference: W1C (Ming, AI read) prints 酉 廟 (HWF-11). ${B4D08_NOTE}`,
     },
     {
@@ -392,7 +443,6 @@ const RAW_UNITS = [
         entailedArms: [{ ref: 'thien_co:17', why: 'Thái Âm always shares the palace at Dần/Thân, so the 女命 counter-verse J2:159 (天機星與太陰同) holds on every female chart of this row' }],
         encodeStatus: 'READY_PENDING_DECISION', blockers: ['D-1 (seat label)', 'D-8 (M3W2A-WITNESS-VARIANT)'], disputes: ['DSP-29', 'B4D08'],
         variantEvidence: { witness: 'S90 (KRB6-M-CO-SCAN)', path: 'docs/knowledge/research/knowledge-first-batch-6/scan-collation.json', excerpt: 'S90', scanRow: '寅申宮得地太陰同丁己甲庚癸生人財官格', j2Only: ['壬'] },
-        notComputableExtra: ['M3W2A-EX-DOMAIN/ENTAILED_AS_ARM (J2:159 as an EX-4 arm on female charts, SPECS CSI-v2-thien_dong-menh-09 precedent with the parallel J2:214: every female chart EXCLUDED; NOT_COMPUTABLE_YET: recorded as a relation)'],
         notes: `${SEAT_LABEL_NOTE} Stem variant as thien_co:07 (S90 has no 壬). On female charts the J2:159 verse always holds (entailment): LIVE_PEER, so a female chart that matches is CONTESTED, not EXCLUDED. Shown with the Thái Âm rows J2:255 (Dần: 丁戊) and J2:257 (Thân: 丁庚甲). ${B4D08_NOTE}`,
     },
     {
@@ -427,9 +477,9 @@ const RAW_UNITS = [
         clause: '乙壬生人祿合格',
         gloss: 'Sửu/Mùi: Ất and Nhâm births form the "emolument-joined" pattern.', glossVi: 'Cung Sửu, Mùi: người sinh năm Ất, Nhâm được cách Lộc hợp.',
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_WORDING (named 格)', domains: ['WEALTH', 'STATUS'],
-        condition: S(and(HOST('thien_co'), BR('Sửu', 'Mùi'), STEM('Ất', 'Nhâm'))), ex: 'CO_TABLE',
+        condition: S(and(HOST('thien_co'), ROWSEAT('Sửu', 'Mùi'), STEM('Ất', 'Nhâm'))), ex: 'CO_TABLE',
         encodeStatus: 'READY_PENDING_DECISION', blockers: ['D-1 (seat label)'], disputes: ['DSP-29', 'B4D08'],
-        notes: `${SEAT_LABEL_NOTE} 祿合格 is the verdict (a named pattern); its formation is not defined in the line and is not encoded as a condition. Nhâm appears in both J2:153 sentences (thien_co:12 and :13), both favourable.`,
+        notes: `${SEAT_LABEL_NOTE} 祿合格 is the verdict (a named pattern); its formation is not defined in the line and is not encoded as a condition. Nhâm appears in both J2:153 sentences (thien_co:12 and :13), both favourable. The second verdict names no seat: it is read on the row's seat (M3W1B-ROW-SEAT; UNATTACHED recorded, review L4).`,
     },
     // ---- 男命 verses J2:155-156 (heading J2:154)
     {
@@ -491,8 +541,8 @@ const RAW_UNITS = [
         glossVi: 'Thiên Cơ cùng Thái Âm, nữ mệnh gặp thì dâm, khéo dung nhan; y lộc dồi dào nhưng rốt cuộc không đẹp; làm xướng làm thiếp, chủ dâm phong (hình ảnh truyền thống).',
         valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_WORDING (終不美, 主淫風)', domains: ['MORALITY', 'STATUS', 'WEALTH'],
         condition: S(and(SEX('female'), HOST('thien_co'), HOST('thai_am'))), exclusion: null,
-        encodeStatus: 'READY', blockers: [],
-        notes: '同 is the shared palace (Dần/Thân, the only seats where Thái Âm co-hosts). 衣祿豐饒 is a favourable phrase inside an adverse verdict (終不美): kept whole, domains include WEALTH. Same wording family as the Thiên Đồng verse J2:214 (天同若與太陰同，女命逢之淫巧容…), which SPECS uses as an exclusion of Thiên Đồng rows (DSP-41); here it is a live peer of thien_co:09 on female charts (M3W2A-EX-DOMAIN clause c). OD-INTERP-02: kept whole; Rule G.',
+        encodeStatus: 'READY_PENDING_DECISION', blockers: [],
+        notes: 'Not READY (review H1): its result depends on M3W2A-EX-DOMAIN clause (c) through the LIVE_PEER with thien_co:09 (CONTESTED on female charts with a J2:150 stem; under ENTAILED_AS_ARM the peer is dropped and this unit APPLIES); the builder derives the D-8 blocker from the relation. 同 is the shared palace (Dần/Thân, the only seats where Thái Âm co-hosts). 衣祿豐饒 is a favourable phrase inside an adverse verdict (終不美): kept whole, domains include WEALTH. Same wording family as the Thiên Đồng verse J2:214 (天同若與太陰同，女命逢之淫巧容…), which SPECS uses as an exclusion of Thiên Đồng rows (DSP-41); here it is a live peer of thien_co:09 on female charts (M3W2A-EX-DOMAIN clause c). OD-INTERP-02: kept whole; Rule G.',
     },
     // ===================================================== Thiên Lương (天梁), J2:332-343
     {
@@ -627,9 +677,9 @@ const RAW_UNITS = [
         clause: '六戊生人大貴',
         gloss: 'Sửu/Mùi: Mậu births are greatly noble.', glossVi: 'Cung Sửu, Mùi: người sinh năm Mậu đại quý.',
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_WORDING (大貴)', domains: ['STATUS'],
-        condition: S(and(HOST('thien_luong'), BR('Sửu', 'Mùi'), STEM('Mậu'))), ex: 'TL_TABLE',
+        condition: S(and(HOST('thien_luong'), ROWSEAT('Sửu', 'Mùi'), STEM('Mậu'))), ex: 'TL_TABLE',
         encodeStatus: 'READY_PENDING_DECISION', blockers: ['D-1 (seat label)'], disputes: ['DSP-29'],
-        notes: SEAT_LABEL_NOTE,
+        notes: `${SEAT_LABEL_NOTE} The second verdict of J2:337 names no seat: it is read on the row's seat (M3W1B-ROW-SEAT; UNATTACHED recorded, review L4).`,
     },
     {
         id: 'thien_luong:13', host: 'thien_luong', line: 338, plan: 'M3B1-thien_luong-13', layer: 'BRANCH_TABLE', kind: 'TABLE_ROW', seatLabel: '寅入廟／申陷地',
@@ -690,7 +740,6 @@ const RAW_UNITS = [
         condition: S(and(SEX('male'), HOST('thien_luong'), BR('Thìn', 'Tuất'), HOST('thien_co'))), ex: 'TL_MALE',
         entailedArms: [{ ref: 'thien_luong:17b', why: 'Phá Quân sits at Mão/Dậu exactly when Thiên Lương is at Tuất/Thìn (engine geometry), so the next hemistich holds on every chart of this one' }],
         encodeStatus: 'READY_PENDING_DECISION', blockers: [],
-        notComputableExtra: ['M3W2A-EX-DOMAIN/ENTAILED_AS_ARM (破軍卯酉不為良 as an EX-1 arm: every chart EXCLUDED; NOT_COMPUTABLE_YET: recorded as a relation)'],
         notes: 'Live peer: thien_luong:17b in the same verse line (破軍卯酉不為良), which on its literal reading holds on exactly these charts: the two hemistichs contradict (M3W2A-EX-DOMAIN clause c), so every matching chart is CONTESTED. The other reading of 17b (a Phá Quân Mệnh at Mão/Dậu, a different chart) would leave this unit APPLIES; it is not computable here (17b is RU.READING_OPEN).',
     },
     {
@@ -701,7 +750,7 @@ const RAW_UNITS = [
         condition: S(and(SEX('male'), HOST('thien_luong'), FDEF_SEATS(['Thìn', 'Tuất'], 'Phá Quân at Mão/Dậu ⇔ Thiên Lương at Tuất/Thìn (structural, engine-verified)'), RUN('RU.READING_OPEN', '破軍卯酉: Phá Quân placed at Mão/Dậu on this Thiên Lương chart, or a Phá Quân Mệnh at Mão/Dậu (another chart, not this cell)'))), exclusion: null,
         encodeStatus: 'ENCODABLE_PENDING_RESEARCH', blockers: ['RU.READING_OPEN (破軍卯酉)'],
         inadmissible: ['破軍 in Thiên Lương\'s tam phương tứ chính: Phá Quân is never in the zone (engine geometry, all 12 seats), so a meeting reading is impossible (A3).'],
-        notes: 'No operator states "star X at branch Y" for a non-Mệnh palace; the FDEF seat leaf is the exact structural equivalent (Phá Quân at Dậu when Thiên Lương is at Thìn, at Mão when it is at Tuất). The reading itself stays open (RU), so the unit is UNRESOLVED on those charts and DOES_NOT_APPLY elsewhere.',
+        notes: 'FDEF is used here beyond its registered scope (P1 registry: structural completeness of a named formation, D-2): it states a star-position equivalence instead, verified on the engine pool (review L1); a star_at_branch predicate would remove it. No operator states "star X at branch Y" for a non-Mệnh palace; the FDEF seat leaf is the exact structural equivalent (Phá Quân at Dậu when Thiên Lương is at Thìn, at Mão when it is at Tuất). The reading itself stays open (RU), so the unit is UNRESOLVED on those charts and DOES_NOT_APPLY elsewhere.',
     },
     {
         id: 'thien_luong:17c', host: 'thien_luong', line: 343, plan: 'M3B1-thien_luong-17', split: 'c', layer: 'VERSE_MALE', kind: 'VERSE',
@@ -732,10 +781,10 @@ export const NOT_AUTHORED = [
 const ext = (cellId, plan, line, clause, extra = {}) => ({ cellId, planClauseId: plan, line, clause, ...extra });
 export const AUTHORED_RELATIONS = [
     // ---- live peers (unruled, fail-closed)
-    { left: 'thien_co:08', right: 'thien_co:04', type: null, relationStatus: 'UNRESOLVED', peerEffect: 'LIVE_PEER', basis: 'Dậu: 財官格 (J2:149) against 下局，孤窮 (J2:147); Cự Môn always co-hosts at Dậu, so the adverse clause holds on every Dậu chart of the row (M3W2A-EX-DOMAIN clause c: contradiction, not qualification).' },
-    { left: 'thien_co:09', right: 'thien_co:17', type: null, relationStatus: 'UNRESOLVED', peerEffect: 'LIVE_PEER', basis: 'Female Dần/Thân: 財官格 (J2:150) against 終不美，為娼為妾 (J2:159, STATUS/WEALTH); Thái Âm always co-hosts there (clause c).' },
+    { left: 'thien_co:08', right: 'thien_co:04', convention: 'M3W2A-EX-DOMAIN', type: null, relationStatus: 'UNRESOLVED', peerEffect: 'LIVE_PEER', basis: 'Dậu: 財官格 (J2:149) against 下局，孤窮 (J2:147); under the chosen disjunctive reading of the 加 list (DSP-12) Cự Môn alone triggers it and always co-hosts at Dậu, so the adverse clause holds on every Dậu chart of the row (M3W2A-EX-DOMAIN clause c). Under DSP-12/PAIR_CONJUNCTIVE (巨門 with a malefic) it would be contingent, i.e. an ordinary arm.' },
+    { left: 'thien_co:09', right: 'thien_co:17', convention: 'M3W2A-EX-DOMAIN', type: null, relationStatus: 'UNRESOLVED', peerEffect: 'LIVE_PEER', basis: 'Female Dần/Thân: 財官格 (J2:150) against 終不美，為娼為妾 (J2:159, STATUS/WEALTH); Thái Âm always co-hosts there (clause c).' },
     { left: 'thien_co:03c', right: 'thien_co:04', type: null, relationStatus: 'UNRESOLVED', peerEffect: 'LIVE_PEER', basis: 'Tị/Dậu/Sửu/Hợi: 大貴極品 against 下局 (both STATUS); different sentences of J2:147, so neither is the other\'s EX-1 arm; no ruling.' },
-    { left: 'thien_luong:17a', right: 'thien_luong:17b', type: null, relationStatus: 'UNRESOLVED', peerEffect: 'LIVE_PEER', basis: 'J2:343: 辰戌機梁非小補 against 破軍卯酉不為良 (FORTUNE); on the literal reading of 17b both hold on exactly the same charts (clause c).' },
+    { left: 'thien_luong:17a', right: 'thien_luong:17b', convention: 'M3W2A-EX-DOMAIN', type: null, relationStatus: 'UNRESOLVED', peerEffect: 'LIVE_PEER', basis: 'J2:343: 辰戌機梁非小補 against 破軍卯酉不為良 (FORTUNE); on the literal reading of 17b both hold on exactly the same charts (clause c).' },
     { left: 'thien_co:11', right: 'thien_luong:17b', type: null, relationStatus: 'UNRESOLVED', peerEffect: 'LIVE_PEER', basis: 'Male Thìn/Tuất Cơ–Lương charts: 為福 (J2:152, FORTUNE) against 不為良 (J2:343, FORTUNE); cross-cell, same charts.' },
     { left: 'thien_co:08', external: ext('menh:cu_mon', 'M3B1-cu_mon-12 (wave 1b unit; cited by line)', 295, '丁戊生人有成敗', {
         condition: and(sp('thien_co'), sp('cu_mon'), br('Mão', 'Dậu'), stem('Đinh', 'Mậu')),

@@ -30,8 +30,8 @@ export const ENCODE_STATUSES = ['READY', 'READY_PENDING_DECISION', 'ENCODABLE_PE
 const STATUS_RANK = ['READY', 'READY_PENDING_DECISION', 'ENCODABLE_PENDING_RESEARCH', 'NEEDS_PREDICATE'];
 // Owner decisions behind conventions (review MEDIUM-3): a unit that depends on one is never READY.
 const DECISION = { 'SCH.BRIGHTNESS': 'D-1', 'SCH.TU_HOA': 'D-3', 'SCOPE-1': 'D-8a', 'M3W1B-ROW-SEAT': 'D-8', 'M3W1B-ATT-SCOPE': 'D-8', 'M3W1B-EX-DOMAIN': 'D-8', 'ATT-CONT': 'D-8', 'M3W2A-EX-DOMAIN': 'D-8', 'M3W2A-WITNESS-VARIANT': 'D-8', 'M3W2A-TWO-SEAT': 'D-8', 'M3W2A-341-READING': 'D-8' };
-const relabelRaw = (n, host) => (!n ? n : n.op === 'brightness' && n.star === host ? SRC.seatLabelLeaf(host, n)
-    : { ...n, ...(n.items ? { items: n.items.map((c) => relabelRaw(c, host)) } : {}), ...(n.item ? { item: relabelRaw(n.item, host) } : {}) });
+const relabelRaw = (n, host, variant = null) => (!n ? n : n.op === 'brightness' && n.star === host ? SRC.seatLabelLeaf(host, n, variant)
+    : { ...n, ...(n.items ? { items: n.items.map((c) => relabelRaw(c, host, variant)) } : {}), ...(n.item ? { item: relabelRaw(n.item, host, variant) } : {}) });
 export const ROLES = ['POSITIVE', 'NEGATIVE', 'UNRESOLVED', 'EXCLUDED', 'CONTESTED'];
 const OPS = new Set(['and', 'or', 'not', 'star_present', 'star_absent', 'same_palace', 'opposite', 'branch', 'tam_hop', 'tam_phuong_tu_chinh', 'host_stars', 'birth_stem', 'native_sex', 'tu_hoa', 'brightness', 'unresolved']);
 // The stricter of the two bounds: the per-entry leaf evaluator (conditional/contract.js LIMITS: 64 nodes, depth 8,
@@ -103,8 +103,10 @@ function registry() {
     const p1 = json('docs/knowledge/research/v3-domain-rulings-p1/conventions.json').conventions;
     const p2 = json('docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json').conventions;
     const attCont = json('docs/knowledge/research/v3-m3-menh-wave1a-units/m3w1a-conventions.json').conventions.filter((c) => c.id === 'ATT-CONT');
+    // M3W1B-ROW-SEAT only (review L4: seatless second verdicts inside a table row).
+    const rowSeat = json('docs/knowledge/research/v3-m3-menh-wave1b-units/conventions.local.json').conventions.filter((c) => c.id === 'M3W1B-ROW-SEAT');
     const local = JSON.parse(lf(readFileSync(join(HERE, 'conventions.local.json'), 'utf8'))).conventions;
-    return new Map([...p1, ...p2, ...attCont, ...local].map((c) => [c.id, c]));
+    return new Map([...p1, ...p2, ...attCont, ...rowSeat, ...local].map((c) => [c.id, c]));
 }
 
 export function build({ src = SRC, witnessInputs } = {}) {
@@ -120,6 +122,13 @@ export function build({ src = SRC, witnessInputs } = {}) {
     const wi = witnessInputs ?? (existsSync(join(HERE, 'witness-inputs.json')) ? JSON.parse(lf(readFileSync(join(HERE, 'witness-inputs.json'), 'utf8'))) : { witnesses: {} });
     const units = [];
     const ids = new Set();
+    // Relations created by a convention (M3W2A-EX-DOMAIN clause c): both units depend on that convention (review H1).
+    const convRel = new Map();
+    for (const r of src.RELATIONS) {
+        if (!r.convention) continue;
+        if (!r.right) { errors.push(`relation ${r.left}: a convention relation needs an internal right side`); continue; }
+        for (const [me, other] of [[r.left, r.right], [r.right, r.left]]) { if (!convRel.has(me)) convRel.set(me, []); convRel.get(me).push({ other, convention: r.convention }); }
+    }
     for (const a of src.UNITS) {
         const unitId = `M3:menh:${a.id}`;
         const err = (m) => errors.push(`${unitId}: ${m}`);
@@ -197,6 +206,13 @@ export function build({ src = SRC, witnessInputs } = {}) {
             const lim = limitProblem(alt.condition) || limitProblem(alt.exclusion);
             if (lim) err(`seat-label alternative: ${lim}`); else alternatives.push(alt);
         }
+        // Seat-label variants (review M3): the same projection under another reading of the host's own table.
+        const variantIds = nodes.some((n) => n.op === 'brightness') ? (src.SEAT_LABEL_VARIANTS?.[a.host] || []).map((v) => v.id) : [];
+        for (const vid of variantIds) {
+            const alt = { convention: 'SCH.BRIGHTNESS', alternative: `SEAT_LABEL_OWN_TABLE×${vid} (D-1 alternative under the ${vid} reading; generated, source-bound; school rule, not a decisive convention)`, rewrite: `SCHOOL_TABLE with the ${vid} seat grades`, side: 'both', path: '$', condition: clean(relabelRaw(a.condition, a.host, vid)), exclusion: a.exclusion ? clean(relabelRaw(a.exclusion, a.host, vid)) : null };
+            const lim = limitProblem(alt.condition) || limitProblem(alt.exclusion);
+            if (lim) err(`seat-label variant alternative: ${lim}`); else alternatives.push(alt);
+        }
         if (a.existingEncoding?.specsExclusionAlternative) {
             const cand = json('docs/knowledge/research/contextual-stars-v2/SPECS.json').candidates.find((c) => c.id === a.existingEncoding.candidateId);
             if (!cand) err(`unknown SPECS candidate ${a.existingEncoding.candidateId}`);
@@ -208,6 +224,15 @@ export function build({ src = SRC, witnessInputs } = {}) {
                 alternatives.push({ convention: 'EX-4', alternative: `WHICH_ENTRY_${a.existingEncoding.entryStar.toUpperCase()} (D-8: the exclusion of ${cand.id}, from the ${a.existingEncoding.entryStar} entry counter-verses)`, rewrite: 'EXCLUSION_REPLACE (existing SPECS encoding of the same locator)', side: 'exclusion', path: '$', exclusion: cand.exclusion });
             }
         }
+        // ENTAILED_AS_ARM (review H1): computed on both sides of every convention relation.
+        const myRel = convRel.get(a.id) || [];
+        if (a.entailedAlt) {
+            for (const d of a.entailedAlt.drops) if (!myRel.some((r) => r.other === d)) err(`entailed arm ${d} has no convention LIVE_PEER relation`);
+            const ex = clean(a.entailedAlt.exclusion); const lim = limitProblem(ex);
+            if (lim) err(`ENTAILED_AS_ARM: ${lim}`);
+            else alternatives.push({ convention: 'M3W2A-EX-DOMAIN', alternative: 'ENTAILED_AS_ARM (clause c reversed: the entailed counter-clause becomes an exclusion arm; SPECS CSI-v2-thien_dong-menh-09 precedent)', rewrite: 'EXCLUSION_ADD_ARM + RELATION_DROP', side: 'exclusion', path: '$', exclusion: ex, dropsRelations: a.entailedAlt.drops.map((d) => `M3:menh:${d}`) });
+        }
+        for (const r of myRel) if (!(a.entailedAlt?.drops || []).includes(r.other)) alternatives.push({ convention: r.convention, alternative: 'ENTAILED_AS_ARM (clause c reversed: this clause becomes the exclusion arm of its peer, so the LIVE_PEER is dropped)', rewrite: 'RELATION_DROP', side: 'relation', path: '$', dropsRelations: [`M3:menh:${r.other}`] });
         const has = (id) => conventions.some((c) => c.id === id);
         const notComputable = [];
         if (has('SCH.BRIGHTNESS')) notComputable.push('SCH.BRIGHTNESS (profile or table not approved: D-1)');
@@ -233,7 +258,8 @@ export function build({ src = SRC, witnessInputs } = {}) {
         for (const c of conventions) if (DECISION[c.id]) blockers.add(`${DECISION[c.id]} (${c.id})`);
         if (a.layer === 'BRANCH_TABLE') blockers.add('D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)');
         if (a.exclusionRule) blockers.add('D-8 (M3W2A-EX-DOMAIN arm selection)');
-        if (a.entailedArms?.length) blockers.add('D-8 (M3W2A-EX-DOMAIN clause c: entailed counter-clause as LIVE_PEER)');
+        for (const r of myRel) blockers.add(`${DECISION[r.convention]} (${r.convention} clause c via LIVE_PEER ${r.other})`);
+        for (const vid of variantIds) blockers.add(`D-8 (${vid.split('/')[0]}: ${a.host} seat grade under ${vid}, HWF-10)`);
         for (const n of nodes) if (n.predicateNeed) blockers.add(`H-P2-1 ${n.predicateNeed}${n.side === 'exclusion' ? ' (exclusion arm)' : ''}`);
         if (a.existingEncoding) { blockers.add(`existing SPECS candidate ${a.existingEncoding.candidateId} (${a.existingEncoding.relation}): migrate, do not encode twice`); blockers.add('D-8 (which entry governs the pair)'); }
         const derivedDecision = [...blockers].some((b) => /^D-/.test(b));
@@ -279,6 +305,7 @@ export function build({ src = SRC, witnessInputs } = {}) {
         if (!unitIds.has(left)) errors.push(`relation: unknown unit ${left}`);
         if (right && !unitIds.has(right)) errors.push(`relation: unknown unit ${right}`);
         if (!['LIVE_PEER', 'SHOWN_TOGETHER', 'NONE', 'REPLACES_RIGHT'].includes(r.peerEffect)) errors.push(`relation ${left}: peerEffect ${r.peerEffect}`);
+        if (r.convention && (!reg.has(r.convention) || r.peerEffect !== 'LIVE_PEER')) errors.push(`relation ${left}: convention ${r.convention} must be registered and on a LIVE_PEER`);
         let external = null;
         if (r.external) {
             const t = L[r.external.line - 1] || '';
@@ -286,7 +313,7 @@ export function build({ src = SRC, witnessInputs } = {}) {
             if (r.peerEffect === 'LIVE_PEER' && !r.external.condition) errors.push(`relation ${left}: external live peer needs its literal condition`);
             external = { ...r.external, lfLineSha256: sha(t), clauseSha256: sha(r.external.clause) };
         }
-        return { left, ...(right ? { right } : {}), ...(external ? { external } : {}), type: r.type, relationStatus: r.relationStatus, peerEffect: r.peerEffect, basis: r.basis };
+        return { left, ...(right ? { right } : {}), ...(external ? { external } : {}), ...(r.convention ? { convention: r.convention } : {}), type: r.type, relationStatus: r.relationStatus, peerEffect: r.peerEffect, basis: r.basis };
     });
     for (const u of units) u.relations = relations.filter((r) => r.left === u.unitId || r.right === u.unitId).map((r) => ({ with: r.left === u.unitId ? (r.right || `${r.external.cellId} J2:${r.external.line}`) : r.left, peerEffect: r.peerEffect, relationStatus: r.relationStatus }));
     const tally = (xs) => xs.reduce((m, k) => ((m[k] = (m[k] || 0) + 1), m), {});
@@ -296,7 +323,7 @@ export function build({ src = SRC, witnessInputs } = {}) {
         method: 'NONE', releaseAuthority: 'NONE', scope: 'RESEARCH_ONLY',
         inputs: {
             j2: { path: J2_PATH, fileLfSha256: J2_SHA }, plan: PLAN_PATH,
-            conventionRegistries: ['docs/knowledge/research/v3-domain-rulings-p1/conventions.json', 'docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json', 'docs/knowledge/research/v3-m3-menh-wave1a-units/m3w1a-conventions.json', 'docs/knowledge/research/v3-m3-menh-wave2a-units/conventions.local.json'],
+            conventionRegistries: ['docs/knowledge/research/v3-domain-rulings-p1/conventions.json', 'docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json', 'docs/knowledge/research/v3-m3-menh-wave1a-units/m3w1a-conventions.json', 'docs/knowledge/research/v3-m3-menh-wave1b-units/conventions.local.json', 'docs/knowledge/research/v3-m3-menh-wave2a-units/conventions.local.json'],
         },
         counts: {
             units: units.length, byCell: tally(units.map((u) => u.cellId)), byEncodeStatus: tally(units.map((u) => u.encodeStatus)),

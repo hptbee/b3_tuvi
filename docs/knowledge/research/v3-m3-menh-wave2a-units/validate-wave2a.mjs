@@ -27,11 +27,12 @@ const CELLS = ['thien_co', 'thien_luong'];
 const hash = (t) => createHash('sha256').update(t, 'utf8').digest('hex'); // independent of the builder's sha
 const EXPECTED_COUNTS = {
     units: 44, byCell: { 'menh:thien_co': 21, 'menh:thien_luong': 23 },
-    byEncodeStatus: { READY: 2, READY_PENDING_DECISION: 29, ENCODABLE_PENDING_RESEARCH: 12, MIGRATION_PENDING: 1 },
+    byEncodeStatus: { READY: 1, READY_PENDING_DECISION: 30, ENCODABLE_PENDING_RESEARCH: 12, MIGRATION_PENDING: 1 },
     byPositiveResult: { APPLIES: 14, APPLIES_UNDER_CONVENTION: 10, CONTESTED: 2, UNRESOLVED: 18 },
-    witnesses: 194, witnessesByRole: { POSITIVE: 48, NEGATIVE: 100, UNRESOLVED: 39, CONTESTED: 4, EXCLUDED: 3 }, relations: 39, livePeers: 7,
+    witnesses: 197, witnessesByRole: { POSITIVE: 50, NEGATIVE: 101, UNRESOLVED: 39, CONTESTED: 4, EXCLUDED: 3 }, relations: 42, livePeers: 7,
 };
-const READY_UNITS = ['M3:menh:thien_co:17', 'M3:menh:thien_luong:06b'];
+// thien_co:17 is not READY (review H1): its result depends on the M3W2A-EX-DOMAIN clause (c) LIVE_PEER with thien_co:09.
+const READY_UNITS = ['M3:menh:thien_luong:06b'];
 const MIGRATION_HITS = { 338: 'CSI-v2-thien_dong-menh-24' };
 const BRANCHES = ['Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
 const WORDS = { 入廟: { _w: '入廟', grades: ['M'] }, 陷地: { _w: '陷地', grades: ['H'] }, 閑: { _w: '閑', grades: [] } };
@@ -146,10 +147,20 @@ function seatLabels(doc, src) {
     const p = [];
     const sv = src.seatValue ?? SRC.seatValue;
     for (const u of doc.units) {
-        const alts = u.alternatives.filter((a) => a.convention === 'SCH.BRIGHTNESS' && a.alternative.startsWith('SEAT_LABEL_OWN_TABLE'));
+        const all = u.alternatives.filter((a) => a.convention === 'SCH.BRIGHTNESS' && a.alternative.startsWith('SEAT_LABEL_OWN_TABLE'));
+        const alts = all.filter((a) => a.alternative.startsWith('SEAT_LABEL_OWN_TABLE ')); // the base projection
+        const variants = all.filter((a) => a.alternative.startsWith('SEAT_LABEL_OWN_TABLE×'));
         const bright = u.nodes.some((n) => n.op === 'brightness');
         if (bright && alts.length !== 1) p.push(`${u.unitId}: a brightness leaf needs exactly one SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE alternative (has ${alts.length})`);
-        if (!bright && alts.length) p.push(`${u.unitId}: SEAT_LABEL_OWN_TABLE alternative without a brightness leaf`);
+        if (!bright && all.length) p.push(`${u.unitId}: SEAT_LABEL_OWN_TABLE alternative without a brightness leaf`);
+        // Review M3: every seat-label variant of the host (M3W2A-341-READING/SEAT_LIST for thien_luong) is generated once,
+        // and the unit carries the matching D-8 / HWF-10 blocker.
+        const want = bright ? (src.SEAT_LABEL_VARIANTS ?? SRC.SEAT_LABEL_VARIANTS)?.[u.starId] ?? [] : [];
+        for (const v of want) {
+            if (variants.filter((a) => a.alternative.startsWith(`SEAT_LABEL_OWN_TABLE×${v.id} `)).length !== 1) p.push(`${u.unitId}: needs exactly one SEAT_LABEL_OWN_TABLE×${v.id} alternative`);
+            if (!u.blockers.some((b) => b.includes(v.id) && /HWF-10/.test(b))) p.push(`${u.unitId}: missing the ${v.id} / HWF-10 blocker`);
+        }
+        if (variants.length !== want.length) p.push(`${u.unitId}: ${variants.length} seat-label variant alternatives, expected ${want.length}`);
     }
     for (const host of CELLS) for (const [word, want] of Object.entries(SEAT_EXPECT[host])) {
         const got = BRANCHES.map((b) => ({ MATCH: 'M', NO_MATCH: 'N', UNRESOLVED: 'U' }[sv(host, WORDS[word], b)])).join('');
@@ -181,6 +192,14 @@ function exclusions(doc) {
         for (const i of u.exclusionRule?.included || []) {
             const ref = typeof i === 'string' ? i : i.ref;
             if (!rel(u.unitId, ref, 'ENCODED_AS_EXCLUSION')) p.push(`${u.unitId}: included arm ${ref} has no ENCODED_AS_EXCLUSION relation`);
+        }
+        // Review H1: a relation created by a convention makes both units depend on it. Each side carries the computed
+        // ENTAILED_AS_ARM alternative dropping that relation, and a 'clause c via LIVE_PEER' blocker.
+        for (const r of doc.relations.filter((x) => x.convention && (x.left === u.unitId || x.right === u.unitId))) {
+            const other = r.left === u.unitId ? r.right : r.left;
+            if (r.peerEffect !== 'LIVE_PEER') p.push(`${u.unitId}: convention relation with ${other} is not a LIVE_PEER`);
+            if (!u.alternatives.some((a) => a.convention === r.convention && a.alternative.startsWith('ENTAILED_AS_ARM') && (a.dropsRelations || []).includes(other))) p.push(`${u.unitId}: no ${r.convention}/ENTAILED_AS_ARM alternative dropping ${other}`);
+            if (!u.blockers.some((b) => b.includes(`${r.convention} clause c via LIVE_PEER ${other.replace('M3:menh:', '')}`))) p.push(`${u.unitId}: no blocker for the ${r.convention} LIVE_PEER with ${other}`);
         }
         for (const e of u.entailedArms || []) {
             const ref = e.ref.startsWith('M3:') ? e.ref : `M3:menh:${e.ref}`;
@@ -215,6 +234,8 @@ function readyUnits(doc) {
         if (u.blockers.some((b) => /^D-/.test(b))) p.push(`${u.unitId}: READY with a D-* blocker`);
         if (u.nodes.some((n) => n.origin !== 'SOURCE_STATED' || n.conventions.length)) p.push(`${u.unitId}: READY unit must have only SOURCE_STATED nodes without conventions`);
         if (u.nodes.some((n) => n.op === 'brightness')) p.push(`${u.unitId}: READY unit with a brightness leaf`);
+        // Review H1 invariant: no READY unit may have a convention-created live peer.
+        if (doc.relations.some((r) => r.convention && (r.left === u.unitId || r.right === u.unitId))) p.push(`${u.unitId}: READY unit with a convention-created LIVE_PEER`);
     }
     return p;
 }

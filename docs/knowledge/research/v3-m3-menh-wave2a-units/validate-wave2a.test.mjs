@@ -10,7 +10,7 @@ const json = (f) => JSON.parse(readFileSync(join(HERE, f), 'utf8'));
 const clone = (x) => JSON.parse(JSON.stringify(x));
 // A src copy whose units can be edited (trees keep their origin metadata through a JSON clone). seatValue stays the module's.
 const srcWith = (edit) => {
-    const s = { UNITS: clone(SRC.UNITS), RELATIONS: clone(SRC.RELATIONS), IDENTITY_CLAUSES: clone(SRC.IDENTITY_CLAUSES), NOT_AUTHORED: clone(SRC.NOT_AUTHORED), SEAT_LABELS: clone(SRC.SEAT_LABELS), seatValue: SRC.seatValue, seatLabelLeaf: SRC.seatLabelLeaf };
+    const s = { UNITS: clone(SRC.UNITS), RELATIONS: clone(SRC.RELATIONS), IDENTITY_CLAUSES: clone(SRC.IDENTITY_CLAUSES), NOT_AUTHORED: clone(SRC.NOT_AUTHORED), SEAT_LABELS: clone(SRC.SEAT_LABELS), SEAT_LABEL_VARIANTS: clone(SRC.SEAT_LABEL_VARIANTS), seatValue: SRC.seatValue, seatLabelLeaf: SRC.seatLabelLeaf };
     edit(s);
     return s;
 };
@@ -84,8 +84,8 @@ test('tamper 6: a non-migration unit marked MIGRATION_PENDING is refused', () =>
 });
 
 test('tamper 7: a READY unit given an SCH.BRIGHTNESS node is refused (READY cannot depend on a D-* decision)', () => {
-    const s = srcWith((x) => { unit(x, 'thien_co:17').condition.items.push({ op: 'brightness', target: 'menh', star: 'thien_co', grades: ['M'], _o: 'SCHOOL_RULE', _c: ['SCH.BRIGHTNESS'], _w: '入廟' }); });
-    assert.match(joined(validate({ src: s })), /thien_co:17: READY but depends on an owner decision/);
+    const s = srcWith((x) => { unit(x, 'thien_luong:06b').condition.items.push({ op: 'brightness', target: 'menh', star: 'thien_luong', grades: ['M'], _o: 'SCHOOL_RULE', _c: ['SCH.BRIGHTNESS'], _w: '入廟' }); });
+    assert.match(joined(validate({ src: s })), /thien_luong:06b: READY but depends on an owner decision/);
 });
 
 test('tamper 8: the seat-label alternative removed from a unit with a brightness leaf is refused', () => {
@@ -127,7 +127,7 @@ test('tamper 11 (engine): the re-cast of a changed birth input fails on the engi
 
 test('tamper 12: an entailedArms entry whose LIVE_PEER relation is removed is refused', () => {
     const s = srcWith((x) => { x.RELATIONS = x.RELATIONS.filter((r) => !(r.left === 'thien_co:08' && r.right === 'thien_co:04' && r.peerEffect === 'LIVE_PEER')); });
-    assert.match(joined(validate({ src: s })), /thien_co:08: entailed arm thien_co:04 has no LIVE_PEER relation/);
+    assert.match(joined(validate({ src: s })), /thien_co:08: entailed arm thien_co:04 has no (convention )?LIVE_PEER relation/);
 });
 
 test('tamper 13 (engine): a changed tuHoaProfiles carrier is refused by the profile recomputation', engine, () => {
@@ -192,11 +192,64 @@ test('checkDoc: a POSITIVE witness cannot be DOES_NOT_APPLY and a NEGATIVE must 
 
 test('the packet counts, READY units and the single migration unit are the reviewed ones', () => {
     const doc = json('wave2a-units.json');
-    assert.deepEqual(doc.units.filter((u) => u.encodeStatus === 'READY').map((u) => u.unitId).sort(), ['M3:menh:thien_co:17', 'M3:menh:thien_luong:06b']);
+    assert.deepEqual(doc.units.filter((u) => u.encodeStatus === 'READY').map((u) => u.unitId).sort(), ['M3:menh:thien_luong:06b']);
     const m = doc.units.filter((u) => u.encodeStatus === 'MIGRATION_PENDING');
     assert.deepEqual(m.map((u) => u.unitId), ['M3:menh:thien_luong:13']);
     assert.equal(m[0].existingEncoding.candidateId, 'CSI-v2-thien_dong-menh-24');
     assert.equal(m[0].encodeStatusIfNew, 'READY_PENDING_DECISION');
     assert.ok(m[0].alternatives.some((a) => a.convention === 'EX-4' && a.alternative.startsWith('WHICH_ENTRY_THIEN_DONG')));
     assert.ok(!doc.units.some((u) => u.encodeStatus === 'READY' && u.blockers.some((b) => /^D-/.test(b))));
+});
+
+// ---- review fixes (H1, M1-M3)
+test('H1: thien_co:17 is not READY; its CONTESTED witness names M3W2A-EX-DOMAIN as decisive and ENTAILED_AS_ARM gives APPLIES', () => {
+    const doc = json('wave2a-units.json');
+    const u = docUnit(doc, 'thien_co:17');
+    assert.equal(u.encodeStatus, 'READY_PENDING_DECISION');
+    assert.ok(u.blockers.includes('D-8 (M3W2A-EX-DOMAIN clause c via LIVE_PEER thien_co:09)'));
+    const w = u.witnesses.find((x) => x.expected === 'CONTESTED');
+    assert.deepEqual(w.decisive, ['M3W2A-EX-DOMAIN']);
+    assert.equal(w.alternativeResults['M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$'], 'APPLIES');
+    const w09 = docUnit(doc, 'thien_co:08').witnesses.find((x) => x.expected === 'CONTESTED');
+    assert.equal(w09.alternativeResults['M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$'], 'EXCLUDED');
+});
+
+test('H1 invariant: a READY unit with a convention-created LIVE_PEER is refused (builder and validator)', () => {
+    const s = srcWith((x) => { unit(x, 'thien_co:17').encodeStatus = 'READY'; });
+    assert.match(joined(validate({ src: s })), /thien_co:17: READY but depends on an owner decision/);
+    const doc = json('wave2a-units.json');
+    docUnit(doc, 'thien_co:17').encodeStatus = 'READY';
+    docUnit(doc, 'thien_co:17').blockers = [];
+    assert.match(joined(validate({ doc })), /thien_co:17: READY unit with a convention-created LIVE_PEER/);
+});
+
+test('H1: a convention relation without its ENTAILED_AS_ARM alternative is refused', () => {
+    const doc = json('wave2a-units.json');
+    const u = docUnit(doc, 'thien_luong:17a');
+    u.alternatives = u.alternatives.filter((a) => !a.alternative.startsWith('ENTAILED_AS_ARM'));
+    assert.match(joined(validate({ doc })), /thien_luong:17a: no M3W2A-EX-DOMAIN\/ENTAILED_AS_ARM alternative dropping M3:menh:thien_luong:17b/);
+});
+
+test('M1/M2: the conjunctive 加-list and the 見 zone readings are recorded alternatives', () => {
+    const doc = json('wave2a-units.json');
+    assert.ok(docUnit(doc, 'thien_co:04').alternatives.some((a) => a.convention === 'DSP-12' && a.alternative === 'PAIR_CONJUNCTIVE'));
+    const a06 = docUnit(doc, 'thien_co:06').alternatives.map((a) => `${a.convention}/${a.alternative}`);
+    assert.ok(a06.includes('DSP-64/ZONE_TAM_PHUONG') && a06.includes('DSP-59/ALL_MEMBERS'));
+    assert.ok(docUnit(doc, 'thien_co:06').blockers.includes('DSP-64'));
+});
+
+test('M3: the SEAT_LIST x D-1 combination is generated and a Thiên Lương 陷 clause can MATCH under it', () => {
+    const doc = json('wave2a-units.json');
+    const u = docUnit(doc, 'thien_luong:05b');
+    const w = u.witnesses.find((x) => x.role === 'POSITIVE');
+    assert.equal(w.alternativeResults['SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$'], 'APPLIES');
+    assert.equal(SRC.seatValue('thien_luong', { _w: '陷地' }, 'Thân', 'M3W2A-341-READING/SEAT_LIST'), 'MATCH');
+    assert.equal(SRC.seatValue('thien_luong', { _w: '陷地' }, 'Thân'), 'UNRESOLVED');
+});
+
+test('M3: a seat-label variant alternative removed is refused', () => {
+    const doc = json('wave2a-units.json');
+    const u = docUnit(doc, 'thien_luong:05a');
+    u.alternatives = u.alternatives.filter((a) => !a.alternative.startsWith('SEAT_LABEL_OWN_TABLE×'));
+    assert.match(joined(validate({ doc })), /thien_luong:05a: needs exactly one SEAT_LABEL_OWN_TABLE×M3W2A-341-READING\/SEAT_LIST alternative/);
 });
