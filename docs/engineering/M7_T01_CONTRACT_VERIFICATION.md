@@ -19,14 +19,14 @@ No production source file is changed by this PR.
 | Contract requirement | Classification | Current implementation / exact reference | New verification / remaining gap |
 | --- | --- | --- | --- |
 | Natal chart identity and revision | IMPLEMENTED_AND_VERIFIED | `temporalContext.js:81–95`, `prepareTemporalNatal`: exact LOCAL_PROFILE, recast and chart digest | Real casts; changed chart, stale digest, wrong profile and replay rejection |
-| Viewing lunar-year identity | IMPLEMENTED_AND_VERIFIED | `temporalClauseReadiness.js:14–15`; `temporalCanonicalProposal.js:72–81` | #287 already fixed branch-only S-U06; missing year cannot acquire operands |
+| Viewing lunar-year identity | IMPLEMENTED_AND_VERIFIED | `temporalClauseReadiness.js:14–19`; `temporalCanonicalProposal.js:72–82` | #287 already fixed branch-only S-U06; missing year withholds the required pointer and canonical binding operands. Readiness may retain natal-Mệnh diagnostic facts |
 | Temporal calculation / research tuple | IMPLEMENTED_AND_VERIFIED | `temporalContext.js:105–111`; `temporalCanonicalProposal.js:67–69` | Exact technical labels only; foreign family/profile/period rejected; equal geometry is not identity |
 | Source-family role mapping | OWNER_ADOPTION_REQUIRED | `temporalCanonicalProposal.js:46–49,73–77`; `temporalClauseContract.js:60–68` | Existing overloaded `sourceProfileId` retained. Proposed explicit roles tested only; E-6 / D-T01-4 |
-| Required operands | IMPLEMENTED_AND_VERIFIED | `temporalCanonicalProposal.js:71–83`; `temporalContext.js:192–204` | Ordered pointer / physical natal Mệnh, integer TY_ZERO; null/unavailable and wrong-origin mutation controls |
-| Calendar provenance and uncertainty | IMPLEMENTED_AND_VERIFIED | `temporalContext.js:162–166,200–204`; `temporalClauseReadiness.js:11–19` | Three uncertain natal dates, uncertain viewing-year fixture, missing timezone/year boundary; no formula changes |
+| Required operands | IMPLEMENTED_AND_VERIFIED | `temporalCanonicalProposal.js:71–83`; `temporalContext.js:174–185` | Ordered pointer / physical natal Mệnh, integer TY_ZERO; null/unavailable and wrong-origin mutation controls |
+| Calendar provenance and uncertainty | IMPLEMENTED_AND_VERIFIED | `temporalContext.js:148–160,182–185`; `temporalClauseReadiness.js:11–19` | Three uncertain natal dates, uncertain viewing-year fixture, missing timezone/year boundary; no formula changes |
 | Source hashes and exact occurrences | IMPLEMENTED_AND_VERIFIED | `temporalCanonicalProposal.js:20–38`; `temporalClauseContract.js:21–43` | Existing source/span deletion and W1 repeated-occurrence tests reused, not reimplemented. New digest/span forgery controls retain all four source records |
 | Missing / foreign / forged / stale binding | IMPLEMENTED_AND_VERIFIED | `temporalCanonicalProposal.js:86–90`, `validateTemporalCanonicalBinding` | Exact rederivation of /1 preserved; proposed fixture additionally verifies rehashed identity forgeries |
-| Deterministic result identity | IMPLEMENTED_AND_VERIFIED for context; OWNER_ADOPTION_REQUIRED for result/operand revision | `temporalContext.js:150–161` hashes request, natal and evidence | Key-order invariance and same-branch 12-year replay. No active interpretation-result identity exists |
+| Deterministic result identity | IMPLEMENTED_AND_VERIFIED for context; OWNER_ADOPTION_REQUIRED for result/operand revision | `temporalContext.js:135–147` hashes request, natal and evidence | Key-order invariance and same-branch 12-year replay. No active interpretation-result identity exists |
 | Typed shape, bounded identity hashing, per-operand digest experiment | SAFE_TO_IMPLEMENT in tests only | New `backend/test/fixtures/t01ContractProbe.mjs` | Implemented, frozen and bounded; no runtime importers. E-6 still gated |
 | Rejection statuses and convention registry | OWNER_ADOPTION_REQUIRED | /1 has no `REJECTED_REQUEST` / `REJECTED_BINDING` result axis; enum strings are schema-bounded but not registered | E-2 / E-5 differences explicitly tested, no /2 emitted |
 | Operand alternative decisiveness | OWNER_ADOPTION_REQUIRED | #288 helpers are calculation-only, not attached to /1 | Four source-comparative alternatives in test fixture only; E-3b remains open |
@@ -169,6 +169,79 @@ in the PR and completion report. Existing temporal/context/source/calendar and
 authenticated preview tests are reused alongside public privacy/security tests.
 No browser E2E or hosted workflow dispatch is required. Hosted CI: NOT_RUN /
 PENDING_QUOTA as instructed.
+
+Implementation tested at `c7ebb78fd08f4fcb55791f24f32435fd9f5603d7` (Linux, Node
+24.19.0, locked dependencies reused through an ignored symlink):
+
+- New unit tests: 13/13 PASS; new real-HTTP test: 1/1 PASS.
+- Focused regression: 24 files PASS through the existing `runPool`, four workers,
+  with `temporalPreview.integration` and `backendHardening` serial. This includes
+  the new tests, existing temporal definition/context/readiness/source tests,
+  private calendar helpers, calendar safety, time context, public API/privacy,
+  gateway and runner regressions. No full-backend/coverage claim is made for this
+  test-only change; no unrelated browser run.
+- Successor `v3-m7-t01-readiness-consistency/validate.mjs`: static pins and all
+  recorded runtime observations PASS. The old #283 packet remains historical;
+  its already documented #287 drift is not rewritten.
+- Release ledger checker at base `e225984a8cdf24267bfa3d58c8dce99cc7c482f0`: PASS.
+  V3 release builder `--check`: four WITHHELD; documentation links and diff checks:
+  PASS.
+- Research-integrity validator and frozen-research check: FAIL on exactly the
+  three unchanged inherited files below. Nothing in this PR is newly frozen or
+  modifies research. These are not passing checks.
+- Independent read-only code/security and handoff review: no confirmed HIGH or
+  MEDIUM findings; 13/13 unit tests independently passed. Two LOW documentation
+  locator/diagnostic-wording findings were corrected. The reviewer did not rerun
+  the parent HTTP or 24-file suites, authenticate sources or approve semantics.
+- Hosted CI: NOT_RUN / PENDING_QUOTA. No dispatch or settings changes. The token
+  cannot read Actions permissions (HTTP 403), so no claim of independently verified
+  administrator configuration is made.
+
+Reproduce the new tests from `backend/`:
+
+```sh
+node --test --test-isolation=none test/t01ContractVerification.test.mjs
+node --test --test-isolation=none test/t01ContractVerification.integration.test.mjs
+```
+
+The 24-file command used the existing runner pool (the two wall-clock-sensitive
+files run alone after the concurrent group):
+
+```sh
+node --input-type=module <<'JS'
+import {runPool} from './scripts/runTests.mjs';
+const files = [
+ 't01ContractVerification.test.mjs', 't01ContractVerification.integration.test.mjs',
+ 'temporalCanonicalProposal.test.mjs', 'temporalClauseContract.test.mjs',
+ 'temporalClauseReadiness.test.mjs', 'temporalContext.test.mjs',
+ 'temporalPreview.test.mjs', 'temporalStructure.test.mjs', 'temporalEvidence.test.mjs',
+ 'temporalReadinessObservations.test.mjs', 'privateCalendarHelpers.test.mjs',
+ 'privateCalendarHelpers.integration.test.mjs', 'calendarSafety.test.mjs',
+ 'calendarSafety.integration.test.mjs', 'calendarConventions.test.mjs',
+ 'timeContext.test.mjs', 'temporalPreview.integration.test.mjs',
+ 'v3PublicGateway.test.mjs', 'publicApiContract.test.mjs',
+ 'apiPrivacy.integration.test.mjs', 'logPrivacy.integration.test.mjs',
+ 'backendHardening.test.mjs', 'safeErrorLog.test.mjs', 'runTestsPool.test.mjs'
+];
+const serial = ['temporalPreview.integration.test.mjs', 'backendHardening.test.mjs'];
+let result = await runPool(files.filter(f=>!serial.includes(f)).map(f=>'test/'+f),4);
+if (!result) result = await runPool(serial.map(f=>'test/'+f),1);
+if (result) process.exit(result.code);
+console.log('M7_T01_24_REGRESSION_FILES_PASSED');
+JS
+```
+
+From repository root, the remaining checks were:
+
+```sh
+node docs/knowledge/research/v3-m7-t01-readiness-consistency/validate.mjs
+RESEARCH_CI_BASE=e225984a8cdf24267bfa3d58c8dce99cc7c482f0 node scripts/release/check-star-ledger.mjs
+node backend/scripts/buildV3Release.mjs --check
+node scripts/check-doc-links.mjs
+git diff --check
+RESEARCH_CI_BASE=e225984a8cdf24267bfa3d58c8dce99cc7c482f0 node scripts/research/validate-research.mjs
+node scripts/research/freeze-research.mjs --check
+```
 
 Baseline integrity already fails on three unchanged Wave2 reconciliation files:
 `SONNET_BUILD_SPEC.md`, `tools/verify-witnesses.mjs`, and
