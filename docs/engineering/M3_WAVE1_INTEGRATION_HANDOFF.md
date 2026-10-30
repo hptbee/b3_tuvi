@@ -1,6 +1,7 @@
 # M3 P2 Wave 1 private integration
 
-Base: merged #286 at `8c267ea`. Source packets: merged #278 (wave1a), #280 (wave1b).
+Initial base: merged #286 at `8c267ea`. Latest main synchronized at `dd891f9`.
+Source packets: merged #278 (wave1a), #280 (wave1b).
 This is engineering registration and verification, not source authentication,
 editorial approval, owner adoption or publication. All 104 records remain WITHHELD.
 
@@ -153,26 +154,70 @@ It writes no birth data, ledger, approval or public artifact.
 
 ## Validation and independent review
 
-Linux/Node 24.19.0; base 8c267ea; dependencies reused from the existing locked install
+Linux/Node 24.19.0; initial base 8c267ea; dependencies reused from the existing locked install
 through an ignored node_modules symlink. Exact final commands, counts and tested
 commit are recorded in the PR and completion update.
 
-- Wave1 units include 386 witness checks. The focused selector/guard suite passed 2/2; PR286 registry regression passed 9/9.
+- Wave1 units: 10/10 passed, including all 386 witness checks. The focused
+  selector/guard suite passed 2/2; PR286 registry regression passed 9/9.
+- `TEST_JOBS=4 npm run test:ci` passed all 239 registered backend files, including
+  the new real-HTTP withholding/privacy test and existing P2/P3/P4, public API,
+  revision and source-registry regressions. Coverage floor passed at 97.48% lines
+  and 92.16% branches. Runtime implementation tested: `7cf5bb6258f5cf5c91a449709c94c77beb1e4579`;
+  the only subsequent pre-merge change was this handoff's review notes (`dcb6a7b`).
 - Backend test classifications pass; registration regeneration passes.
-- Frozen research check: zero additions or changes. V3 builder: four WITHHELD.
+- At the initial base, frozen research checks passed with zero additions or
+  changes. At latest main, the three inherited failures below block readiness.
+  V3 builder still verifies four WITHHELD candidates.
 - Independent read-only compiler/security review and fresh final review found no
   confirmed HIGH/MEDIUM issue after the guard fix. The final reviewer checked
   registry, migration and absence-guard cases; full 386 execution is parent-run.
   A separate final delta review independently passed unchanged public import
   isolation (1/1) and migration/absence-guard/cell selection controls (3/3), with no
   confirmed HIGH/MEDIUM findings. No human/expert/editorial approval is claimed.
-- One HTTP test attempt was interrupted before completion. The first full CI run
-  caught an import-isolation violation: the intrinsic compiler reached the research
-  loader. The fix keeps only immutable hash registration metadata in the existing
-  compiler; research-file I/O stays private. The exact isolation allowlist test is
-  unchanged and now passes. A full regression rerun is required; pending is not PASS.
-- Hosted CI: PENDING_QUOTA unless verified otherwise; no workflow dispatch.
+- Earlier attempts were interrupted or blocked by sandbox network restrictions.
+  The initial full CI run also caught an import-isolation violation: the intrinsic
+  compiler reached the research loader. The fix keeps only immutable hash
+  registration metadata in the existing compiler; research-file I/O stays private.
+  The exact isolation allowlist test is unchanged and passes in the final full run.
+- Latest-main integration (`ea2b73fa4acb5375bfed7cdff59a49b3805e0132`) preserved the
+  Wave1 runtime diff. Only test registrations and fixture classifications required
+  automatic shared-file merges. The new brightness and Tứ Hóa infrastructure is
+  not adopted or imported here: the merged D-1/D-6 and D-3 records still explicitly
+  require owner adoption. Post-merge regression passed 17 files: all ten newly
+  added/changed test files from main, both Wave1 files, unchanged contextual/V3
+  import isolation, and four existing P2 compiler/preparation/execution/registry
+  suites. The existing temporal preview HTTP file ran alone. This includes all
+  386 witnesses again; no redundant full CI was run after the merge. The current
+  runner registers 247 files (196 unit, 51 integration; seven are serial subsets).
+- Hosted CI: no check runs reported on draft PR #298 at validation time; not PASS.
+  No workflow dispatch.
 - No browser E2E is justified by this backend-only change.
+
+### Inherited latest-main integrity blocker
+
+`validate-research.mjs` (base `dd891f99a85fab41865bfcaa3eb4aa0442c11985`) and
+`freeze-research.mjs --check` both reject three files in
+`docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/`.
+Their local bytes exactly equal `git show dd891f9:<path>`; none is changed by this
+PR. For each, the manifest pin equals the SHA-256 of its CRLF variant, while the
+committed blob uses LF. This is a reproducible inherited mismatch, not permission
+to rewrite a frozen hash or reconstruct historical evidence.
+
+| Relative file | Committed LF SHA-256 | Existing manifest pin (matches CRLF variant) |
+| --- | --- | --- |
+| SONNET_BUILD_SPEC.md | `8fed5e3993dbf5e39cf0e36c5e6b5f2f5a5c8bed7084a59c96ddde35c0d2c981` | `7fcf82a9ec187609bd2286fab7860e10c12862dd0aa8fbcca742e934f5e40db3` |
+| tools/verify-witnesses.mjs | `ef8cc0a4f504a317bbfa2de04a8a753abf2391e047e0e8d0c9395a19eadb33f1` | `01f1379f9480094f9a23252ae06cb82e745d045f5437c92dc273d35c2acb5890` |
+| validate-reconciliation.test.mjs | `3b6f877b2a6bd6c65de82e9b8ddf14db90aa060767fe7e42534a19606fabe202` | `7a3344016b9e7f128967371ee0ddea669e91b1dbab91019d5de90e618f89949c` |
+
+PR #298 stays DRAFT / BLOCKED on this upstream integrity correction. The owning
+research/integrity workstream must preserve authenticated historical bytes and
+provide a governed correction, then these checks must be repeated. This branch
+does not change the files, manifest, validator, attributes or owner authority to
+make the failures disappear. The Wave1 registrations and runtime checks remain
+separate from this repository-wide failure.
+The independent reviewer reproduced the same three failures and Git-blob/hash
+comparisons, and confirmed the Wave1 runtime diff was unchanged after main sync.
 
 ## Remaining domain work and acceptance
 
@@ -186,6 +231,7 @@ historical definitions or co-host anchors change.
 
 The integration path and all 104 dispositions are delivered. Full M3 interpretation
 coverage remains PARTIAL: 89 units lack positive authority and two READY units lack
-an uncontested positive witness. Expand justified source coverage/migrations and
-168-cell applicability next, then satisfy the separate governed M2 release gates.
+an uncontested positive witness. Integrate the separately merged Wave2 packets in
+a successor workstream, expand justified source coverage/migrations and 168-cell
+applicability, then satisfy the separate governed M2 release gates.
 No public release follows from this engineering PR.
