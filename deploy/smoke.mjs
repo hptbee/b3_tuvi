@@ -18,6 +18,7 @@
 // inputs (SENTINEL below) so log scans can prove they were not logged. It never prints response bodies.
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 const SENTINEL = Object.freeze({
     // Letters and spaces only: the numerology name validator rejects digits and punctuation.
@@ -31,17 +32,37 @@ const LEAK_PATTERNS = [
     /year\D{0,6}1963/i,
     /1963-0?3-29/,
     /29[/.-]0?3[/.-]1963/,
-    /day\D{0,6}29\D{1,12}month\D{0,6}3\b/i
+    /day\D{0,6}29\D{1,12}month\D{0,6}3\b/i,
+    /["']?(?:hour|time)["']?\s*[=:]\s*["']?14\b/i,
+    /["']?(?:chartId|chart_id)["']?\s*[=:]/i,
+    /["']?(?:privateAST|private_ast|reviewerArtifact|sourceArtifact)["']?\s*[=:]/i,
+    /PRIVATE_AST_SENTINEL|SYNTHETIC_REVIEWER_ARTIFACT|SYNTHETIC_SOURCE_ARTIFACT/i
 ];
 
 const TIMEOUT = Number(process.env.SMOKE_TIMEOUT_MS) || 15000;
+// nginx admits 60 requests/minute with burst 30. Retain a safety margin even
+// as checks are added: at most 20 immediate requests, then one per second.
+let nextRequestAt = 0;
+let requestCount = 0;
+const MIN_REQUEST_INTERVAL_MS = 250;
+async function paceRequest() {
+    const now = Date.now();
+    const target = Math.max(now, nextRequestAt);
+    if (target > now) await new Promise(resolve => setTimeout(resolve, target - now));
+    requestCount += 1;
+    nextRequestAt = Date.now() + (requestCount < 20 ? MIN_REQUEST_INTERVAL_MS : 1000);
+}
 const results = [];
 const record = (name, ok, detail = '') => {
-    results.push({ name, ok, detail });
-    console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  -- ${detail}` : ''}`);
+    // Only bounded numeric HTTP status is safe to carry from a response into diagnostics.
+    const match = /^(?:status|http) ([1-5][0-9]{2})$/.exec(detail);
+    const safeDetail = match ? `status ${match[1]}` : '';
+    results.push({ name, ok, detail: safeDetail });
+    console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${safeDetail ? `  -- ${safeDetail}` : ''}`);
 };
 
 async function request(base, path, { method = 'GET', body, headers = {} } = {}) {
+    await paceRequest();
     const init = { method, headers: { ...headers }, signal: AbortSignal.timeout(TIMEOUT), redirect: 'manual' };
     if (body !== undefined) {
         init.headers['content-type'] = 'application/json';
@@ -64,13 +85,18 @@ function checkApiHeaders(name, res) {
 
 // Echo check uses the name patterns only: structural responses legitimately carry the computed solar/lunar year.
 const NAME_PATTERNS = LEAK_PATTERNS.slice(0, 2);
+function checkPublicProjection(name, res) {
+    const forbidden = /["'](?:privateAST|private_ast|reviewerId|reviewerArtifact|sourceArtifact|sourceRevision|contentDigest|reportPath|chartId)["']\s*:/i;
+    record(`${name}: no private metadata`, !forbidden.test(res.text));
+}
+
 function checkNoEcho(name, res) {
     const leaked = NAME_PATTERNS.filter(pattern => pattern.test(res.text));
-    record(`${name}: response does not echo the sentinel name`, leaked.length === 0, leaked.map(String).join(', '));
+    record(`${name}: response does not echo the sentinel name`, leaked.length === 0, '');
 }
 
 async function check(name, fn) {
-    try { await fn(); } catch (error) { record(name, false, `${error.name}: ${error.message}`); }
+    try { await fn(); } catch { record(name, false); }
 }
 
 function readLogs() {
@@ -87,9 +113,9 @@ function readLogs() {
 
 async function runSmoke(baseInput) {
     const base = String(baseInput || '').replace(/\/+$/, '');
-    if (!/^https?:\/\/[^/]+$/i.test(base)) throw new Error(`base URL must be an origin like http://localhost:8080 (got "${baseInput}")`);
+    if (!/^https?:\/\/[^/]+$/i.test(base)) throw new Error('invalid base URL');
     const birth = { name: SENTINEL.name, day: SENTINEL.day, month: SENTINEL.month, year: SENTINEL.year, hour: SENTINEL.hour, gender: SENTINEL.gender };
-    console.log(`smoke target: ${base}`);
+    console.log('smoke target configured');
 
     await check('GET /api/health', async () => {
         const res = await request(base, '/api/health');
@@ -192,6 +218,58 @@ async function runSmoke(baseInput) {
         record('GET /api/stars/TU_VI does not echo the id', !/TU_VI/i.test(missing.text), missing.text.slice(0, 120));
     });
 
+    // These routes are public projections; credentials and preview flags cannot grant release.
+    await check('contextual HTTP boundary', async () => {
+        const path = '/api/contextual-interpretations';
+        const normal = await request(base, path, { method: 'POST', body: birth });
+        record('contextual valid request', normal.status === 200 && Array.isArray(normal.json?.interpretations));
+        checkApiHeaders('contextual', normal);
+        checkNoEcho('contextual', normal);
+        checkPublicProjection('contextual', normal);
+        const forged = await request(base, path + '?preview=1&includeWithheld=1', { method: 'POST', body: birth, headers: { authorization: 'Bearer forged', 'x-role': 'admin' } });
+        record('contextual preview flags do not change response', forged.status === normal.status && forged.text === normal.text);
+        for (const [label, body] of [['missing', {}], ['invalid', { ...birth, month: 13 }], ['missing hour', { ...birth, hour: null }]]) {
+            const res = await request(base, path, { method: 'POST', body });
+            record(`contextual rejects ${label} input`, res.status === 400);
+            checkNoEcho(`contextual ${label}`, res);
+        }
+        const oversized = await request(base, path, { method: 'POST', body: { ...birth, extra: 'x'.repeat(270000) } });
+        record('contextual rejects oversized input', oversized.status === 413);
+        checkNoEcho('contextual oversized', oversized);
+    });
+
+    await check('V3 HTTP boundary', async () => {
+        const path = '/api/released-interpretations/v3';
+        const body = { input: birth, selection: { starId: 'tu_vi', palaceId: 'menh' } };
+        const normal = await request(base, path, { method: 'POST', body });
+        record('V3 valid request', normal.status === 200 && Array.isArray(normal.json?.interpretations));
+        checkApiHeaders('V3', normal);
+        checkNoEcho('V3', normal);
+        checkPublicProjection('V3', normal);
+        const uncertain = await request(base, path, { method: 'POST', body: { ...body, input: { ...birth, day: 20, month: 7, year: 1967 } } });
+        record('V3 uncertain calendar withholds interpretations', uncertain.status === 200 && ['none_released', 'not_evaluable'].includes(uncertain.json?.availability) && Array.isArray(uncertain.json?.interpretations) && uncertain.json.interpretations.length === 0);
+        checkPublicProjection('V3 uncertain calendar', uncertain);
+        const forged = await request(base, path + '?preview=1&includeWithheld=1', { method: 'POST', body, headers: { authorization: 'Bearer forged', 'x-role': 'admin' } });
+        record('V3 preview flags do not change response', forged.status === normal.status && forged.text === normal.text);
+        for (const [label, value] of [['missing', {}], ['invalid', { ...body, input: { ...birth, month: 13 } }], ['missing hour', { ...body, input: { ...birth, hour: null } }], ['unsupported profile', { ...body, sourceProfile: 'unsupported' }], ['oversized', { ...body, extra: 'x'.repeat(9000) }]]) {
+            const res = await request(base, path, { method: 'POST', body: value });
+            record(`V3 rejects ${label} input`, res.status === 400 || (label === 'oversized' && res.status === 413));
+            checkNoEcho(`V3 ${label}`, res);
+        }
+    });
+
+    await check('supporting stars HTTP boundary', async () => {
+        const path = '/api/supporting-stars';
+        const normal = await request(base, path);
+        record('supporting stars index', normal.status === 200 && Array.isArray(normal.json?.stars));
+        checkApiHeaders('supporting stars', normal);
+        checkPublicProjection('supporting stars', normal);
+        const forged = await request(base, path + '?preview=1&includeWithheld=1', { headers: { authorization: 'Bearer forged', 'x-role': 'admin' } });
+        record('supporting stars preview flags do not change response', forged.status === normal.status && forged.text === normal.text);
+        const missing = await request(base, path + '/unknown');
+        record('unknown supporting star is withheld', missing.status === 404);
+    });
+
     await check('GET /api/test-direct', async () => {
         const res = await request(base, '/api/test-direct');
         record('GET /api/test-direct is 404', res.status === 404, `status ${res.status}`);
@@ -229,13 +307,13 @@ async function runSmoke(baseInput) {
             const bundle = await request(base, script.startsWith('/') ? script : `/${script}`);
             record('bundle is served', bundle.status === 200, `status ${bundle.status}`);
             const expected = process.env.SMOKE_EXPECT_API_BASE;
-            if (expected) record(`bundle uses API base ${expected}`, bundle.text.includes(expected));
+            if (expected) record('bundle uses configured API base', bundle.text.includes(expected));
         }
     });
 
     const logs = await (async () => {
         await new Promise(resolve => setTimeout(resolve, 1500)); // let container log drivers flush
-        try { return readLogs(); } catch (error) { record('read service logs', false, error.message); return undefined; }
+        try { return readLogs(); } catch { record('read service logs', false); return undefined; }
     })();
     if (logs === null) {
         if (process.env.SMOKE_REQUIRE_LOGS === '1') {
@@ -252,10 +330,14 @@ async function runSmoke(baseInput) {
             record('service logs include nginx access lines', /\sGET \/\* 200\s/.test(logs) && /\sPOST \/api\/\* 200\s/.test(logs),
                 'expected "GET /* 200" and "POST /api/* 200" route-class lines');
         }
-        const leaks = logs.split(/\r?\n/).filter(line => LEAK_PATTERNS.some(pattern => pattern.test(line)));
-        // Never print the leaking line itself: report its position and the matching pattern only.
-        record('service logs contain no sentinel birth inputs', leaks.length === 0,
-            leaks.length ? `${leaks.length} line(s) matched ${LEAK_PATTERNS.filter(p => leaks.some(l => p.test(l))).map(String).join(', ')}` : '');
+        const leaks = [];
+        for (const [index, line] of logs.split(/\r?\n/).entries()) {
+            const ids = LEAK_PATTERNS.flatMap((pattern, i) => pattern.test(line) ? [i + 1] : []);
+            if (ids.length) leaks.push({ line: index + 1, ids });
+        }
+        record('service logs contain no sentinel birth inputs', leaks.length === 0);
+        // Line numbers and fixed category IDs contain no captured log text or sentinel values.
+        if (leaks.length) console.log(`info  sentinel matches: ${leaks.length} line(s); first line ${leaks[0].line}, category IDs ${leaks[0].ids.join(',')}`);
     }
 
     const failed = results.filter(r => !r.ok);
@@ -264,5 +346,9 @@ async function runSmoke(baseInput) {
     return failed.length === 0;
 }
 
-runSmoke(process.argv[2] || process.env.SMOKE_BASE_URL)
-    .then(ok => process.exit(ok ? 0 : 1), error => { console.error(`smoke aborted: ${error.message}`); process.exit(1); });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    runSmoke(process.argv[2] || process.env.SMOKE_BASE_URL)
+        .then(ok => { process.exitCode = ok ? 0 : 1; }, () => { console.error('smoke aborted: invalid target or unexpected failure'); process.exitCode = 1; });
+}
+
+export { LEAK_PATTERNS };

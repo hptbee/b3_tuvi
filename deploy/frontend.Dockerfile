@@ -40,6 +40,8 @@ FROM ${NGINX_IMAGE} AS runtime
 RUN rm -f /etc/nginx/conf.d/*.conf
 COPY deploy/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY deploy/nginx/security-headers.conf /etc/nginx/security-headers.conf
+# Checkout file modes vary; the non-root runtime must always be able to read its configuration.
+RUN chmod 0444 /etc/nginx/nginx.conf /etc/nginx/security-headers.conf
 COPY --from=build /app/frontend/dist /usr/share/nginx/html
 # nginx resolves the upstream "backend" at startup, so `nginx -t` cannot run at build time; CI's
 # compose start is the config test (nginx exits with "host not found in upstream" if it is wrong).

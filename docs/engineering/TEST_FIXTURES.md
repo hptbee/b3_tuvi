@@ -137,6 +137,8 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 
 ## Synthetic test case
 
+- `httpSecuritySmoke.integration.test.mjs`: synthetic birth and exception sentinels, standalone smoke CLI, and loopback socket rate-limit boundaries; engineering security coverage, not release authorization.
+
 - `interpretationV3Contract.test.mjs`: manually authored V3 units/facts/syntheses and explicit synthetic registries, independent literal LF hash expectations, strict shape/identity/origin/evidence/status/reference failures, safe-object bounds and deterministic errors; a selected fourteen-deletion mutation sample. No real migration, adjudication, expert attestation, release grant, applicability evaluation or prediction ([foundation](INTERPRETATION_V3_P1_FOUNDATION.md)).
 
 - `adjudicationHardeningAudit.test.mjs`: independent approval/profile/relation/adapter shape and gate boundaries, malformed metadata and bounded execution; tests actual safe contracts without treating thrown getters or sparse approvals as proof of hardening. Synthetic fixtures and selected mutation detectors, not source adjudication.

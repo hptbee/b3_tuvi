@@ -233,6 +233,7 @@ export const integrationTests = [
     'test/semanticShadowIsolation.integration.test.mjs',
     'test/contextualRoutes.integration.test.mjs',
     'test/publicApiSecurity.integration.test.mjs',
+    'test/httpSecuritySmoke.integration.test.mjs',
     'test/numerologyRateCapacity.integration.test.mjs',
     'test/apiPrivacy.integration.test.mjs',
     'test/timeContext.integration.test.mjs',
