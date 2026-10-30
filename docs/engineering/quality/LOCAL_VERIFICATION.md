@@ -23,7 +23,7 @@ Output directories must be new and stay under `.b3/verification`; existing evide
 
 ## Evidence and statuses
 
-Each command retains raw stdout and stderr logs, exact exit code/signal, elapsed wall time and output-byte cost. Both streams are also printed live. The report records HEAD, a working-tree fingerprint, the base SHA, Node version/platform, bounded parallelism and whether the tree stayed coherent. A changed tree fails the gate. An uncommitted tooling run is explicitly dirty evidence; commit the implementation before the definitive run.
+Each command retains raw stdout and stderr logs, exact exit code/signal, elapsed wall time and output-byte cost. Both streams are also printed live. The trusted base is injected only into the actual research validator, freeze check, ledger check and attestation enforcement command. Test suites retain their synthetic-repository trust setup; explicit caller environment values are preserved. The report records HEAD, a working-tree fingerprint, the base SHA, Node version/platform, bounded parallelism and whether the tree stayed coherent. A changed tree fails the gate. An uncommitted tooling run is explicitly dirty evidence; commit the implementation before the definitive run.
 
 Exit0 means every selected command passed. Exit1 means at least one selected check failed. Exit2 means only BLOCKED/BASELINE_BLOCKED results remain. Raw child exits are retained: a known baseline exit1 is not relabelled as a successful child. Missing dependencies, unavailable process startup, signal termination and timeout are incomplete evidence. Other selected checks continue after a failure so the report remains useful. Test stdout/stderr is not discarded.
 

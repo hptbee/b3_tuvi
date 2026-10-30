@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { Writable } from 'node:stream';
-import { parseArgs, observeOutput, classify, runCommand, selectedExit, findNpmCli } from './local-gate.mjs';
+import { parseArgs, observeOutput, classify, runCommand, selectedExit, findNpmCli, commandEnvironment } from './local-gate.mjs';
 import { buildPlan, BACKEND_REGISTRY } from './local-plan.mjs';
 import { unitTests, integrationTests, serialTests } from '../../backend/scripts/runTests.mjs';
 import { EOL_FILES } from './eol-audit.mjs';
@@ -140,4 +140,25 @@ test('LV002 all known AJV consumers declare dependency preflight, without skippi
     assert.equal(plan.find(s => s.id === 'ledger-tests').dependencies, undefined);
     assert.ok(buildPlan('npm-cli.js', 1).find(s => s.id === 'frontend-components').args.includes('--maxWorkers=1'));
     assert.ok(buildPlan('npm-cli.js', 1).find(s => s.id === 'tooling-tests').args.includes('--test-concurrency=1'));
+});
+
+test('LV003 trusted-base injection is scoped; synthetic repositories retain their own trust configuration', async t => {
+    const plan = buildPlan('npm-cli.js');
+    assert.deepEqual(plan.filter(s => s.trustedBase).map(s => s.id), ['research-validation','freeze-check','ledger-check','attestation-enforcement']);
+    const parent = { Path: 'SYNTHETIC_PATH', SENTINEL: 'retained' };
+    for (const step of plan) {
+        const env = commandEnvironment(step, { parent, base: 'trusted-base', jobs: 2 });
+        assert.equal(env.RESEARCH_CI_BASE, step.trustedBase ? 'trusted-base' : undefined, step.id);
+        assert.equal(env.TEST_JOBS, '2'); assert.equal(env.SENTINEL, 'retained');
+    }
+    assert.deepEqual(parent, { Path: 'SYNTHETIC_PATH', SENTINEL: 'retained' });
+    assert.equal(commandEnvironment({}, { parent: { RESEARCH_CI_BASE: 'caller-owned' }, base: 'injected', jobs: 1 }).RESEARCH_CI_BASE, 'caller-owned');
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-env-scope-'));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    for (const trustedBase of [false, true]) {
+        const step = { id: 'scope-' + trustedBase, trustedBase, command: process.execPath, cwd: '.', args: ['-e', 'console.log(JSON.stringify(process.env.RESEARCH_CI_BASE ?? null))'] };
+        const result = await runCommand(step, { root, directory: root, env: commandEnvironment(step, { parent, base: 'trusted-base', jobs: 1 }), out: sink(), err: sink() });
+        assert.equal(result.exitCode, 0);
+        assert.equal(JSON.parse(result.stdoutTail), trustedBase ? 'trusted-base' : null);
+    }
 });

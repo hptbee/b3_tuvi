@@ -48,6 +48,14 @@ export function observeOutput() {
         if (vitest) state.vitest = { total: Number(vitest[2]), pass: Number(/(\d+) passed/.exec(vitest[1])?.[1] ?? 0), fail: Number(/(\d+) failed/.exec(vitest[1])?.[1] ?? 0), skipped: Number(/(\d+) skipped/.exec(vitest[1])?.[1] ?? 0) };
     } };
 }
+export function commandEnvironment(step, { parent = process.env, base, jobs } = {}) {
+    const env = { ...parent, TEST_JOBS: String(jobs) };
+    // Only repository trust checks receive an injected base; synthetic repositories own their trust setup.
+    if (step.trustedBase) env.RESEARCH_CI_BASE = base;
+    const pathKey = Object.keys(env).find(k => k.toLowerCase() === 'path') ?? 'PATH';
+    env[pathKey] = path.dirname(process.execPath) + path.delimiter + (env[pathKey] ?? '');
+    return env;
+}
 export async function runCommand(step, { root, directory, env, out = process.stdout, err = process.stderr, timeoutMs = 60 * 60 * 1000 }) {
     const started = Date.now(), observer = observeOutput(), decoder = new StringDecoder('utf8');
     const stdoutPath = path.join(directory, `${step.id}.stdout.log`), stderrPath = path.join(directory, `${step.id}.stderr.log`);
@@ -151,9 +159,6 @@ export async function verify(options, { root = ROOT, out = process.stdout, err =
     const started = Date.now(); let eol = null;
     try {
         const before = treeIdentity(root), base = git(root, ['merge-base', 'HEAD', 'origin/main']);
-        const env = { ...process.env, TEST_JOBS: String(options.jobs), RESEARCH_CI_BASE: base };
-        const pathKey = Object.keys(env).find(k => k.toLowerCase() === 'path') ?? 'PATH';
-        env[pathKey] = path.dirname(process.execPath) + path.delimiter + (env[pathKey] ?? '');
         const steps = [];
         for (const step of plan) {
             const record = { ...step };
@@ -163,7 +168,7 @@ export async function verify(options, { root = ROOT, out = process.stdout, err =
             if (step.requiresNpm && !npmCli) missing.push('npm CLI');
             if (missing.length) { steps.push({ ...record, status: 'BLOCKED', reason: `MISSING_DEPENDENCY:${missing.join(',')}`, exitCode: null }); continue; }
             out.write(`\n[local verification] ${step.id}\n`);
-            const raw = await runCommand(step, { root, directory, env, out, err });
+            const raw = await runCommand(step, { root, directory, env: commandEnvironment(step, { base, jobs: options.jobs }), out, err });
             const outcome = classify(step, raw, eol); if (outcome.eol) eol = outcome.eol;
             if (['backend-ci','frontend-components'].includes(step.id) && outcome.status === 'PASS') {
                 try { raw.coverage = JSON.parse(fs.readFileSync(path.join(root, step.backend ? 'backend' : 'frontend', 'coverage/coverage-summary.json'), 'utf8')).total; }
