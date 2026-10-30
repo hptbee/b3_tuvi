@@ -178,6 +178,19 @@ test('tamper 14: replacing the witness-verification unitsSha256 is refused', () 
 
 // ---- Further guards ---------------------------------------------------------------------------------------------------
 
+test('LIVE_PEER reachability: every live peer is reachable under some D-3 profile; an unreachable one is refused', () => {
+    const v = json('witness-verification.json');
+    const doc = json('wave2c-units.json');
+    const peers = doc.relations.filter((r) => r.peerEffect === 'LIVE_PEER');
+    assert.equal(v.summary.livePeerReachability.length, peers.length);
+    assert.ok(v.summary.livePeerReachability.every((r) => r.reachable));
+    assert.ok(!peers.some((r) => r.left === 'M3:menh:thai_duong:20a' && r.right === 'M3:menh:thai_am:05a'), 'the guard-only J2:173 / J2:254 pair is not a live peer');
+    const t = JSON.parse(JSON.stringify(v)); t.summary.livePeerReachability[0].reachable = false;
+    assert.match(joined(validate({ verification: t })), /is not reachable under any D-3 profile/);
+    const t2 = JSON.parse(JSON.stringify(v)); t2.summary.livePeerReachability = t2.summary.livePeerReachability.slice(1);
+    assert.match(joined(validate({ verification: t2 })), /is not reachable under any D-3 profile/);
+});
+
 test('a failed engine witness in the verification is refused', () => {
     const v = json('witness-verification.json');
     v.summary.failures = 1; v.rows[0].ok = false;
@@ -218,9 +231,10 @@ test('Tu Hoa sensitivity: [] for thai_am:12 and tham_lang:15b, Canh for thai_am:
     assert.ok(docUnit(doc, 'thai_am:03b').tuHoa.sensitiveStems.includes('Canh'));
 });
 
-test('the READY units are exactly thai_duong:04c, thai_am:05a, thai_am:05b, and the migrations are tham_lang:08a/08b', () => {
+test('the READY units are exactly thai_am:05a, thai_am:05b (thai_duong:04c is inside M3W2C-DN-GRADE), and the migrations are tham_lang:08a/08b', () => {
     const doc = json('wave2c-units.json');
-    assert.deepEqual(doc.units.filter((u) => u.encodeStatus === 'READY').map((u) => u.unitId).sort(), ['M3:menh:thai_am:05a', 'M3:menh:thai_am:05b', 'M3:menh:thai_duong:04c']);
+    assert.deepEqual(doc.units.filter((u) => u.encodeStatus === 'READY').map((u) => u.unitId).sort(), ['M3:menh:thai_am:05a', 'M3:menh:thai_am:05b']);
+    assert.equal(docUnit(doc, 'thai_duong:04c').encodeStatus, 'READY_PENDING_DECISION');
     assert.equal(docUnit(doc, 'tham_lang:08a').existingEncoding.candidateId, 'CSI-v1-tu_vi-menh-22');
     assert.equal(docUnit(doc, 'tham_lang:08b').existingEncoding.candidateId, 'CSI-v1-tu_vi-menh-21');
 });

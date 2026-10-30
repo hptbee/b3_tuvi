@@ -175,6 +175,31 @@ export function evaluateAll(doc, chart, hourBranch, only = null, treeFor = profi
     return out;
 }
 const same = (a, b) => [...a].sort().join() === [...b].sort().join();
+/**
+ * LIVE_PEER reachability (review M1): a live peer must be reachable with the D-3 guard lifted, i.e. on at least one
+ * witness chart, under at least one complete profile (the whole tree of BOTH sides under that same profile), both sides
+ * are live (core MATCH or UNRESOLVED). A conflict that only the guard produces is not a live peer.
+ */
+export function livePeerReachability(doc, treeFor = profileTree) {
+    const byId = new Map(doc.units.map((u) => [u.unitId, u]));
+    const casts = [...new Map(doc.units.flatMap((u) => u.witnesses || []).map((w) => [JSON.stringify(w.cast), w.cast])).values()];
+    const rels = (doc.relations || []).filter((r) => r.peerEffect === 'LIVE_PEER');
+    const found = new Map(rels.map((r) => [r, null]));
+    for (const cast of casts) {
+        if ([...found.values()].every(Boolean)) break;
+        const { chart } = castChart(cast); const raw = evaluator(chart, false); const si = TU_HOA_STEMS.indexOf(chart.lunar.canName);
+        for (const r of rels) {
+            if (found.get(r)) continue;
+            const L = byId.get(r.left);
+            for (const p of TU_HOA_PROFILE_IDS) {
+                if (!live(core(raw, L, treeFor(L.condition, p, si), treeFor(L.exclusion, p, si)))) continue;
+                const other = r.right ? core(raw, byId.get(r.right), treeFor(byId.get(r.right).condition, p, si), treeFor(byId.get(r.right).exclusion, p, si)) : raw(treeFor(r.external.condition, p, si));
+                if (live(other)) { found.set(r, { cast, profile: p }); break; }
+            }
+        }
+    }
+    return rels.map((r) => ({ left: r.left, right: r.right || `${r.external.cellId}@J2:${r.external.line}`, reachable: !!found.get(r), ...(found.get(r) || {}) }));
+}
 export function verifyWitnesses(doc, treeFor = profileTree) {
     const rows = []; let failures = 0, total = 0; const byRole = {}; const cache = new Map();
     for (const u of doc.units) {

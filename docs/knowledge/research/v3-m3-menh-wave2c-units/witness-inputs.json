@@ -17,7 +17,7 @@
   "M3:menh:thai_duong:06a: SCOPE-1/ADD@condition:$.items[1]",
   "M3:menh:thai_duong:06b: RU.READING_OPEN/CONCESSIVE_AS_CONDITION@condition:$.items[2]",
   "M3:menh:thai_duong:06b: SCOPE-1/ADD@condition:$.items[1]",
-  "M3:menh:thai_duong:07d: SCH.TU_HOA/HOST_CARRIER@condition:$.items[2]",
+  "M3:menh:thai_duong:07d: RU.READING_OPEN/HOST_CARRIER@condition:$.items[2]",
   "M3:menh:thai_duong:07d: D-3 profiles never disagree in the pool (sensitive stems Canh)",
   "M3:menh:thai_duong:08a: SCOPE-1/ADD@condition:$.items[2]",
   "M3:menh:thai_duong:08b: B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[1]",
@@ -128,7 +128,11 @@
   "M3:menh:thai_duong:22b: EX-1/NO_TAIL@exclusion:$",
   "M3:menh:thai_duong:23a: SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$",
   "M3:menh:thai_duong:23a: SCOPE-1/ADD@condition:$.items[2]",
+  "M3:menh:thai_am:03b: RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]",
+  "M3:menh:thai_am:03c: RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]",
   "M3:menh:thai_am:04: DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1].items[4]",
+  "M3:menh:thai_am:04: RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]",
+  "M3:menh:thai_am:05e: RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[2]",
   "M3:menh:thai_am:05e: D-3 profiles never disagree in the pool (sensitive stems Canh)",
   "M3:menh:thai_am:06a: DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]",
   "M3:menh:thai_am:07: DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[4]",
@@ -138,6 +142,7 @@
   "M3:menh:thai_am:07: DSP-59/HOST_ANY@exclusion:$.items[3].items[1].items[2]",
   "M3:menh:thai_am:07: DSP-64/ZONE_HOST@exclusion:$.items[3].items[1].items[2]",
   "M3:menh:thai_am:07: DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]",
+  "M3:menh:thai_am:07: RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]",
   "M3:menh:thai_am:07: D-3 profiles never disagree in the pool (sensitive stems Canh)",
   "M3:menh:thai_am:09: DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[4]",
   "M3:menh:thai_am:09: DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[2].items[1].items[2].items[1]",
@@ -146,6 +151,7 @@
   "M3:menh:thai_am:09: DSP-59/HOST_ANY@exclusion:$.items[2].items[1].items[2]",
   "M3:menh:thai_am:09: DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[2]",
   "M3:menh:thai_am:09: DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]",
+  "M3:menh:thai_am:09: RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]",
   "M3:menh:thai_am:10a: DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[4]",
   "M3:menh:thai_am:10a: DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[2].items[1].items[2].items[1]",
   "M3:menh:thai_am:10a: DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[2].items[1].items[2].items[1]",
@@ -153,6 +159,7 @@
   "M3:menh:thai_am:10a: DSP-59/HOST_ANY@exclusion:$.items[2].items[1].items[2]",
   "M3:menh:thai_am:10a: DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[2]",
   "M3:menh:thai_am:10a: DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]",
+  "M3:menh:thai_am:10a: RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]",
   "M3:menh:thai_am:10a: D-3 profiles never disagree in the pool (sensitive stems Canh)",
   "M3:menh:thai_am:10b: DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[4]",
   "M3:menh:thai_am:10b: DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[4]",
@@ -160,6 +167,7 @@
   "M3:menh:thai_am:10b: DSP-64/ZONE_HOST@exclusion:$.items[0].items[1]",
   "M3:menh:thai_am:10b: DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]",
   "M3:menh:thai_am:10b: EX-4/NOT_EXCLUSION@exclusion:$",
+  "M3:menh:thai_am:10b: RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]",
   "M3:menh:thai_am:10b: SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$",
   "M3:menh:thai_am:10b: SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$",
   "M3:menh:thai_am:10b: D-3 profiles never disagree in the pool (sensitive stems Canh)",
@@ -186,7 +194,7 @@
   "M3:menh:tham_lang:02b: SCOPE-1/ADD@condition:$.items[1]",
   "M3:menh:tham_lang:02c: SCOPE-1/ADD@condition:$.items[1]",
   "M3:menh:tham_lang:03: B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[1].items[1]",
-  "M3:menh:tham_lang:03: SCH.TU_HOA/HOST_CARRIER@condition:$.items[1].items[1].items[2]",
+  "M3:menh:tham_lang:03: RU.READING_OPEN/HOST_CARRIER@condition:$.items[1].items[1].items[2]",
   "M3:menh:tham_lang:03: D-3 profiles never disagree in the pool (sensitive stems Canh)",
   "M3:menh:tham_lang:04a: SCOPE-1/ADD@condition:$.items[1]",
   "M3:menh:tham_lang:04b: DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[2]",
@@ -211,7 +219,7 @@
   "M3:menh:tham_lang:08b: DSP-58/ALL_CHARTS@exclusion:$.items[2]",
   "M3:menh:tham_lang:08b: DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]",
   "M3:menh:tham_lang:08b: DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]",
-  "M3:menh:tham_lang:08b: SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]",
+  "M3:menh:tham_lang:08b: RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]",
   "M3:menh:tham_lang:08b: D-3 profiles never disagree in the pool (sensitive stems Canh)",
   "M3:menh:tham_lang:09: B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]",
   "M3:menh:tham_lang:09: DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[2].items[1].items[0].items[1]",
@@ -220,7 +228,7 @@
   "M3:menh:tham_lang:09: DSP-58/ALL_CHARTS@exclusion:$.items[2]",
   "M3:menh:tham_lang:09: DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]",
   "M3:menh:tham_lang:09: DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]",
-  "M3:menh:tham_lang:09: SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]",
+  "M3:menh:tham_lang:09: RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]",
   "M3:menh:tham_lang:09: D-3 profiles never disagree in the pool (sensitive stems Canh)",
   "M3:menh:tham_lang:11: B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]",
   "M3:menh:tham_lang:11: DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[2].items[1].items[0].items[1]",
@@ -229,7 +237,7 @@
   "M3:menh:tham_lang:11: DSP-58/ALL_CHARTS@exclusion:$.items[2]",
   "M3:menh:tham_lang:11: DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]",
   "M3:menh:tham_lang:11: DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]",
-  "M3:menh:tham_lang:11: SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]",
+  "M3:menh:tham_lang:11: RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]",
   "M3:menh:tham_lang:11: D-3 profiles never disagree in the pool (sensitive stems Canh)",
   "M3:menh:tham_lang:13a: DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[0].items[1]",
   "M3:menh:tham_lang:13a: DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[0].items[1]",
@@ -243,6 +251,7 @@
   "M3:menh:tham_lang:15a: DSP-64/ZONE_HOST@exclusion:$.items[0].items[0]",
   "M3:menh:tham_lang:15a: DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[0]",
   "M3:menh:tham_lang:15a: EX-1/NO_TAIL@exclusion:$",
+  "M3:menh:tham_lang:15b: RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]",
   "M3:menh:tham_lang:16b: ATT-CONT/INDEPENDENT@condition:$.items[2]",
   "M3:menh:tham_lang:16b: DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[2]",
   "M3:menh:tham_lang:16b: EX-1/NO_TAIL@exclusion:$"
@@ -251,7 +260,7 @@
  "witnessesByRole": {
   "POSITIVE": 116,
   "NEGATIVE": 216,
-  "UNRESOLVED": 202,
+  "UNRESOLVED": 203,
   "CONTESTED": 5,
   "EXCLUDED": 7
  },
@@ -5166,8 +5175,8 @@
     "decisive": [],
     "alternativeResults": {
      "ATT-CONT/INDEPENDENT@condition:$.items[1]": "UNRESOLVED",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED",
-     "SCH.TU_HOA/HOST_CARRIER@condition:$.items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@condition:$.items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -5236,8 +5245,8 @@
     "decisive": [],
     "alternativeResults": {
      "ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-     "SCH.TU_HOA/HOST_CARRIER@condition:$.items[2]": "DOES_NOT_APPLY"
+     "RU.READING_OPEN/HOST_CARRIER@condition:$.items[2]": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -5301,8 +5310,8 @@
     "decisive": [],
     "alternativeResults": {
      "ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-     "SCH.TU_HOA/HOST_CARRIER@condition:$.items[2]": "DOES_NOT_APPLY"
+     "RU.READING_OPEN/HOST_CARRIER@condition:$.items[2]": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -5372,8 +5381,8 @@
     ],
     "alternativeResults": {
      "ATT-CONT/INDEPENDENT@condition:$.items[1]": "UNRESOLVED",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-     "SCH.TU_HOA/HOST_CARRIER@condition:$.items[2]": "DOES_NOT_APPLY"
+     "RU.READING_OPEN/HOST_CARRIER@condition:$.items[2]": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -5441,8 +5450,8 @@
     "decisive": [],
     "alternativeResults": {
      "ATT-CONT/INDEPENDENT@condition:$.items[1]": "UNRESOLVED",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-     "SCH.TU_HOA/HOST_CARRIER@condition:$.items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@condition:$.items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -5508,8 +5517,8 @@
     "decisive": [],
     "alternativeResults": {
      "ATT-CONT/INDEPENDENT@condition:$.items[1]": "UNRESOLVED",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED",
-     "SCH.TU_HOA/HOST_CARRIER@condition:$.items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@condition:$.items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -8504,7 +8513,8 @@
     },
     "expected": "UNRESOLVED",
     "decisive": [
-     "EX-4"
+     "EX-4",
+     "M3W2C-SEAT-PAIR"
     ],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
@@ -8517,6 +8527,7 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[4].items[1].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[4].items[1].items[1]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "M3W2C-SEAT-PAIR/STRONGER_GRADED_SEAT_ONLY@condition:$.items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
@@ -8596,6 +8607,7 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[4].items[1].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[4].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2C-SEAT-PAIR/STRONGER_GRADED_SEAT_ONLY@condition:$.items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -8677,6 +8689,7 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[4].items[1].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[4].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2C-SEAT-PAIR/STRONGER_GRADED_SEAT_ONLY@condition:$.items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -8762,6 +8775,7 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[4].items[1].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[4].items[1].items[1]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "M3W2C-SEAT-PAIR/STRONGER_GRADED_SEAT_ONLY@condition:$.items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
@@ -8773,6 +8787,92 @@
     },
     "tuHoaCrossProfile": "UNRESOLVED",
     "why": "EX-4/NOT_EXCLUSION@exclusion:$ changes the result here (UNRESOLVED -> APPLIES)."
+   },
+   {
+    "id": "alt_M3W2C_SEAT_PAIR_STRONGER_GRADED_SEAT_ONLY",
+    "role": "UNRESOLVED",
+    "cast": {
+     "day": 24,
+     "month": 9,
+     "year": 2014,
+     "hour": 4,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Thân",
+       "main": [
+        "cu_mon",
+        "thai_duong"
+       ],
+       "has": [
+        "cu_mon"
+       ],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Giáp",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Giáp",
+     "yearBranch": "Ngọ",
+     "hour": 4,
+     "hourBranch": "Dần",
+     "sex": "female",
+     "menhBranch": "Thân",
+     "menhMain": [
+      "cu_mon",
+      "thai_duong"
+     ],
+     "menhOther": [
+      "co_than",
+      "hoa_ky",
+      "phi_liem",
+      "tang_mon",
+      "thai_phu",
+      "thien_ma",
+      "van_xuong"
+     ],
+     "thanPalace": "quan_loc",
+     "thanBranch": "Tí",
+     "menhZone": [
+      "menh@Thân:co_than+cu_mon+hoa_ky+phi_liem+tang_mon+thai_duong+thai_phu+thien_ma+van_xuong",
+      "quan_loc@Tí:dau_quan+ta_phu+tam_thai+thanh_long+thien_hu+thien_khoc+tue_pha",
+      "tai_bach@Thìn:dieu_khach+giai_than+phong_cao+phuc_binh+phuong_cac+qua_tu+thien_giai+thien_la",
+      "thien_di@Dần:bac_si+bach_ho+bat_toa+huu_bat+loc_ton+thien_tai"
+     ]
+    },
+    "expected": "UNRESOLVED",
+    "decisive": [
+     "EX-4",
+     "M3W2C-SEAT-PAIR"
+    ],
+    "alternativeResults": {
+     "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
+     "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[4].items[1].items[1].items[1]": "UNRESOLVED",
+     "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[4].items[1].items[1].items[1]": "UNRESOLVED",
+     "DSP-58/ALL_CHARTS@exclusion:$.items[3]": "UNRESOLVED",
+     "DSP-58/ALL_CHARTS@exclusion:$.items[4]": "UNRESOLVED",
+     "DSP-58/ALL_CHARTS@exclusion:$.items[5]": "UNRESOLVED",
+     "DSP-58/ALL_CHARTS@exclusion:$.items[6]": "UNRESOLVED",
+     "DSP-64/ZONE_HOST@exclusion:$.items[4].items[1].items[1]": "UNRESOLVED",
+     "DSP-64/ZONE_TAM_HOP@exclusion:$.items[4].items[1].items[1]": "UNRESOLVED",
+     "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "M3W2C-SEAT-PAIR/STRONGER_GRADED_SEAT_ONLY@condition:$.items[1]": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
+    },
+    "tuHoaProfileResults": {
+     "quanshu-ming-w1-ai": "UNRESOLVED",
+     "quanshu-qing-ws2": "UNRESOLVED",
+     "t1-tan-bien-8-23": "UNRESOLVED",
+     "iztro-nanpai-2f00e2ab": "UNRESOLVED",
+     "RUNTIME_ENGINE": "UNRESOLVED"
+    },
+    "tuHoaCrossProfile": "UNRESOLVED",
+    "why": "M3W2C-SEAT-PAIR/STRONGER_GRADED_SEAT_ONLY@condition:$.items[1] changes the result here (UNRESOLVED -> DOES_NOT_APPLY)."
    }
   ],
   "M3:menh:thai_duong:14": [
@@ -14631,6 +14731,7 @@
     "expected": "UNRESOLVED",
     "decisive": [],
     "alternativeResults": {
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
@@ -14703,6 +14804,7 @@
     "expected": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -14771,6 +14873,7 @@
     "expected": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -14839,6 +14942,7 @@
     "expected": "UNRESOLVED",
     "decisive": [],
     "alternativeResults": {
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -14910,6 +15014,7 @@
     "expected": "UNRESOLVED",
     "decisive": [],
     "alternativeResults": {
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -14982,6 +15087,7 @@
     "expected": "UNRESOLVED",
     "decisive": [],
     "alternativeResults": {
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -15053,6 +15159,7 @@
     "expected": "UNRESOLVED",
     "decisive": [],
     "alternativeResults": {
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -15127,6 +15234,7 @@
     ],
     "alternativeResults": {
      "ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
@@ -15197,6 +15305,7 @@
     "decisive": [],
     "alternativeResults": {
      "ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -15266,6 +15375,7 @@
     "decisive": [],
     "alternativeResults": {
      "ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -15337,6 +15447,7 @@
     ],
     "alternativeResults": {
      "ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -15411,6 +15522,7 @@
     ],
     "alternativeResults": {
      "ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -15485,6 +15597,7 @@
     ],
     "alternativeResults": {
      "ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -15560,6 +15673,7 @@
     ],
     "alternativeResults": {
      "ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -15633,6 +15747,7 @@
     ],
     "alternativeResults": {
      "ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
@@ -15712,6 +15827,7 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "UNRESOLVED",
      "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
@@ -15786,6 +15902,7 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -15859,6 +15976,7 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -15936,6 +16054,7 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "UNRESOLVED",
      "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
@@ -16015,6 +16134,7 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -16098,6 +16218,7 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -16174,6 +16295,7 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
@@ -16256,6 +16378,7 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -16334,6 +16457,7 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -16413,6 +16537,7 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -16493,6 +16618,7 @@
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -16689,65 +16815,62 @@
     "id": "contested",
     "role": "CONTESTED",
     "cast": {
-     "day": 18,
-     "month": 5,
-     "year": 2022,
-     "hour": 20,
+     "day": 13,
+     "month": 4,
+     "year": 1988,
+     "hour": 0,
      "gender": 1
     },
     "requiredFacts": {
      "palaces": [
       {
        "palace": "menh",
-       "branch": "Mùi",
+       "branch": "Mão",
        "main": [
-        "thai_am",
-        "thai_duong"
+        "thai_am"
        ],
        "has": [],
        "lacks": []
       }
      ],
-     "birthStem": "Nhâm",
+     "birthStem": "Mậu",
      "sex": "male"
     },
     "observed": {
-     "birthStem": "Nhâm",
-     "yearBranch": "Dần",
-     "hour": 20,
-     "hourBranch": "Tuất",
+     "birthStem": "Mậu",
+     "yearBranch": "Thìn",
+     "hour": 0,
+     "hourBranch": "Tí",
      "sex": "male",
-     "menhBranch": "Mùi",
+     "menhBranch": "Mão",
      "menhMain": [
-      "thai_am",
-      "thai_duong"
+      "thai_am"
      ],
      "menhOther": [
-      "benh_phu",
-      "hoa_khoa",
-      "huu_bat",
-      "nguyet_duc",
-      "quoc_an",
-      "ta_phu",
-      "thien_hy",
-      "tu_phu"
+      "dau_quan",
+      "hoa_quyen",
+      "phuc_binh",
+      "thien_phuc",
+      "thien_quan",
+      "thien_quy",
+      "truc_phu"
      ],
-     "thanPalace": "tai_bach",
+     "thanPalace": "menh",
      "thanBranch": "Mão",
      "menhZone": [
-      "menh@Mùi:benh_phu+hoa_khoa+huu_bat+nguyet_duc+quoc_an+ta_phu+thai_am+thai_duong+thien_hy+tu_phu",
-      "quan_loc@Hợi:bac_si+hoa_loc+hoa_tinh+kiep_sat+loc_ton+luu_ha+phuc_duc+thien_duc+thien_giai+thien_luong",
-      "tai_bach@Mão:dao_hoa+thien_khoi+thien_khong+thieu_duong+tuong_quan",
-      "thien_di@Sửu:dia_khong+hong_loan+qua_tu+thanh_long+truc_phu"
+      "menh@Mão:dau_quan+hoa_quyen+phuc_binh+thai_am+thien_phuc+thien_quan+thien_quy+truc_phu",
+      "quan_loc@Mùi:bat_toa+tam_thai+thanh_long+thien_luong+thien_tai+thien_tho+thien_viet+thieu_am",
+      "tai_bach@Hợi:an_quang+dia_khong+dia_kiep+hong_loan+long_duc+phi_liem+thai_duong",
+      "thien_di@Dậu:dao_hoa+hoa_khoa+huu_bat+nguyet_duc+thien_dong+thien_giai+tu_phu+tuong_quan"
      ]
     },
     "expected": "CONTESTED",
     "decisive": [],
     "alternativeResults": {},
     "livePeers": [
-     "M3:menh:thai_duong:20a"
+     "M3:menh:thai_am:08"
     ],
-    "why": "A real chart giving CONTESTED (live peer M3:menh:thai_duong:20a)."
+    "why": "A real chart giving CONTESTED (live peer M3:menh:thai_am:08)."
    }
   ],
   "M3:menh:thai_am:05b": [
@@ -17482,7 +17605,9 @@
     },
     "expected": "UNRESOLVED",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[2]": "UNRESOLVED"
+    },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "CONTESTED",
      "quanshu-qing-ws2": "CONTESTED",
@@ -17551,7 +17676,9 @@
     },
     "expected": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[2]": "DOES_NOT_APPLY"
+    },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
      "quanshu-qing-ws2": "DOES_NOT_APPLY",
@@ -17618,7 +17745,9 @@
     },
     "expected": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[2]": "DOES_NOT_APPLY"
+    },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
      "quanshu-qing-ws2": "DOES_NOT_APPLY",
@@ -17690,7 +17819,9 @@
     },
     "expected": "UNRESOLVED",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[2]": "UNRESOLVED"
+    },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "CONTESTED",
      "quanshu-qing-ws2": "CONTESTED",
@@ -18494,6 +18625,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -18583,6 +18715,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -18671,6 +18804,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -18769,6 +18903,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -18873,6 +19008,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
@@ -18971,6 +19107,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -19072,6 +19209,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
@@ -19169,6 +19307,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -19263,6 +19402,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -19358,6 +19498,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -19455,6 +19596,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
@@ -19554,6 +19696,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "EXCLUDED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "EXCLUDED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "EXCLUDED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "EXCLUDED"
     },
@@ -19652,6 +19795,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -19746,6 +19890,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "EXCLUDED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "EXCLUDED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "EXCLUDED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "EXCLUDED"
     },
@@ -19844,6 +19989,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -19942,6 +20088,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "EXCLUDED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "EXCLUDED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "EXCLUDED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "EXCLUDED"
     },
@@ -20040,6 +20187,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -20134,6 +20282,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -20226,6 +20375,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -20318,6 +20468,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -20646,6 +20797,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -20736,6 +20888,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -20823,6 +20976,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -20916,6 +21070,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "EXCLUDED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -21007,6 +21162,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -21098,6 +21254,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "EXCLUDED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -21187,6 +21344,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -21277,6 +21435,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -21366,6 +21525,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -21457,6 +21617,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -21545,6 +21706,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -21631,6 +21793,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -21718,6 +21881,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -21812,6 +21976,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "EXCLUDED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -21903,6 +22068,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -21992,6 +22158,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -22079,6 +22246,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -22163,6 +22331,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -22250,6 +22419,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -22338,6 +22508,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -22427,6 +22598,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -22512,6 +22684,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -22596,6 +22769,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -22681,6 +22855,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -22769,6 +22944,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -22854,6 +23030,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -22938,6 +23115,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -23026,6 +23204,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -23108,6 +23287,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
@@ -23188,6 +23368,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "UNRESOLVED",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
@@ -23267,6 +23448,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "UNRESOLVED",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -23343,6 +23525,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -23424,6 +23607,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "UNRESOLVED",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
@@ -23502,6 +23686,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "UNRESOLVED",
+     "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
@@ -29300,8 +29485,8 @@
     "decisive": [],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[1].items[1]": "UNRESOLVED",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-     "SCH.TU_HOA/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -29370,8 +29555,8 @@
     "decisive": [],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-     "SCH.TU_HOA/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "DOES_NOT_APPLY"
+     "RU.READING_OPEN/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -29436,8 +29621,8 @@
     "decisive": [],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-     "SCH.TU_HOA/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "DOES_NOT_APPLY"
+     "RU.READING_OPEN/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -29508,8 +29693,8 @@
     "decisive": [],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[1].items[1]": "UNRESOLVED",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-     "SCH.TU_HOA/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -29582,8 +29767,8 @@
     "decisive": [],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[1].items[1]": "UNRESOLVED",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED",
-     "SCH.TU_HOA/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -33183,8 +33368,8 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "APPLIES",
@@ -33262,8 +33447,8 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -33341,8 +33526,8 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -33424,8 +33609,8 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -33506,8 +33691,8 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "EXCLUDED",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "APPLIES",
@@ -33590,8 +33775,8 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "UNRESOLVED",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -33675,8 +33860,8 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "UNRESOLVED",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "APPLIES",
@@ -33759,8 +33944,8 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "APPLIES",
@@ -33838,8 +34023,8 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -33918,8 +34103,8 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -33998,8 +34183,8 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -34076,8 +34261,8 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "APPLIES",
@@ -34156,8 +34341,8 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "APPLIES",
@@ -34422,8 +34607,8 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -34497,8 +34682,8 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -34573,8 +34758,8 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -34652,8 +34837,8 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -34734,8 +34919,8 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -34814,8 +34999,8 @@
      "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-     "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+     "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+     "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "APPLIES",
@@ -37191,6 +37376,7 @@
      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "UNRESOLVED",
      "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "UNRESOLVED",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
@@ -37261,6 +37447,7 @@
      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "DOES_NOT_APPLY",
      "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -37332,6 +37519,7 @@
      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "DOES_NOT_APPLY",
      "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -37408,6 +37596,7 @@
      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "UNRESOLVED",
      "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -37480,6 +37669,7 @@
      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "UNRESOLVED",
      "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -37554,6 +37744,7 @@
      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "UNRESOLVED",
      "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
@@ -37629,6 +37820,7 @@
      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "UNRESOLVED",
      "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -37704,6 +37896,7 @@
      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "UNRESOLVED",
      "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "UNRESOLVED",
      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {

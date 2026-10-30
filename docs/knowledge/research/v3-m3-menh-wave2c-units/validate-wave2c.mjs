@@ -28,13 +28,13 @@ const CELLS = ['thai_duong', 'thai_am', 'tham_lang'];
 export const EXPECTED = {
     units: 98,
     byCell: { 'menh:thai_duong': 44, 'menh:thai_am': 27, 'menh:tham_lang': 27 },
-    byEncodeStatus: { READY: 3, READY_PENDING_DECISION: 53, ENCODABLE_PENDING_RESEARCH: 29, NEEDS_PREDICATE: 11, MIGRATION_PENDING: 2 },
+    byEncodeStatus: { READY: 2, READY_PENDING_DECISION: 54, ENCODABLE_PENDING_RESEARCH: 29, NEEDS_PREDICATE: 11, MIGRATION_PENDING: 2 },
     byPositiveResult: { APPLIES: 13, APPLIES_UNDER_CONVENTION: 7, CONTESTED: 1, UNRESOLVED: 77 },
-    witnesses: 546,
-    witnessesByRole: { POSITIVE: 116, NEGATIVE: 216, UNRESOLVED: 202, EXCLUDED: 7, CONTESTED: 5 },
-    relations: 116, livePeers: 6, identityClauses: 3, notAuthored: 3, planGaps: 2,
+    witnesses: 547,
+    witnessesByRole: { POSITIVE: 116, NEGATIVE: 216, UNRESOLVED: 203, EXCLUDED: 7, CONTESTED: 5 },
+    relations: 116, livePeers: 5, identityClauses: 3, notAuthored: 3, planGaps: 2,
 };
-const READY_UNITS = ['M3:menh:thai_am:05a', 'M3:menh:thai_am:05b', 'M3:menh:thai_duong:04c'];
+const READY_UNITS = ['M3:menh:thai_am:05a', 'M3:menh:thai_am:05b'];
 const MIGRATIONS = { 'M3:menh:tham_lang:08a': 'CSI-v1-tu_vi-menh-22', 'M3:menh:tham_lang:08b': 'CSI-v1-tu_vi-menh-21' };
 const DAY_NIGHT_UNITS = ['M3:menh:thai_duong:02b', 'M3:menh:thai_duong:02c', 'M3:menh:thai_duong:02d'];
 const DAY_NIGHT_IDS = ['DN-A_MAO_THAN', 'DN-B_DAN_MUI', 'DN-C_THIN_DAU', 'DN-D_CLOCK_06_18', 'DN-E_SUNRISE_SUNSET'];
@@ -285,6 +285,14 @@ export function validate({ src, witnessInputs, doc: docOverride, verification } 
     const ok = new Set((v.rows || []).filter((r) => r.ok && r.witnesses.length).map((r) => r.unitId));
     for (const u of doc.units) if (!ok.has(u.unitId)) problems.push(`${u.unitId}: witnesses not verified on the engine`);
     if (v.summary?.witnesses !== doc.counts.witnesses) problems.push('witness count differs from the verification');
+    // LIVE_PEER reachability (review M1): every live peer must be reachable on a witness chart under at least one complete
+    // D-3 profile with the guard lifted; a conflict produced only by the D-3 guard is not a live peer.
+    const reach = v.summary?.livePeerReachability || [];
+    for (const r of doc.relations.filter((x) => x.peerEffect === 'LIVE_PEER')) {
+        const other = r.right || `${r.external.cellId}@J2:${r.external.line}`;
+        const e = reach.find((x) => x.left === r.left && x.right === other);
+        if (!e || !e.reachable) problems.push(`LIVE_PEER ${r.left} / ${other} is not reachable under any D-3 profile on the witness charts`);
+    }
     return problems;
 }
 

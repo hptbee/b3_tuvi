@@ -15,14 +15,21 @@
 | --- | --- | --- |
 | [units.src.mjs](units.src.mjs) | authored | 98 units, 3 identity clauses, 3 temporal spans not authored, the EX catalogs, 116 Rule E relations, 3 packet disputes, the day/night alternative set, and the QA variant |
 | [conventions.local.json](conventions.local.json) | authored | DSP-40 (the SPECS chosen form, registered unchanged), M3W2C-SEAT-SPLIT and M3W2C-SEAT-PAIR. All are D-8. It reuses ATT-CONT, W1A-YEAR-PILLAR (wave 1a) and M3W1B-EX-DOMAIN, -ATT-SCOPE, -ROW-SEAT (wave 1b). |
-| [witness-inputs.json](witness-inputs.json) | fixtures | 546 ENGINE_CAST witnesses: each with requirements, the cast input, observed facts, the expected result and its decisive set, every alternative result, the per-profile D-3 results and the per-set day/night results |
+| [witness-inputs.json](witness-inputs.json) | fixtures | 547 ENGINE_CAST witnesses: each with requirements, the cast input, observed facts, the expected result and its decisive set, every alternative result, the per-profile D-3 results and the per-set day/night results |
 | [SOURCE_EVIDENCE.md](SOURCE_EVIDENCE.md) | evidence | Pin, line hashes, the full clause inventory (identity, other-palace, temporal), day/night, D-1, D-3, geometry, disputes and existing encodings |
 | [ENGINEERING_HANDOFF.md](ENGINEERING_HANDOFF.md) | handoff | For Codex P/B: encode status, predicate requirements, D-1/D-3 notes and new fields |
-| [SONNET_BUILD_SPEC.md](SONNET_BUILD_SPEC.md) | spec | The remaining mechanical work: the builder, the generated `wave2c-units.json`, the evaluator, the witness verifier, the validator and 14 tamper tests |
+| [SONNET_BUILD_SPEC.md](SONNET_BUILD_SPEC.md) | spec | The mechanical build: the builder, the generated `wave2c-units.json`, the evaluator, the witness verifier, the validator and the tamper tests |
+| [build-units.mjs](build-units.mjs), [wave2c-units.json](wave2c-units.json) | build / derived | Built by Sonnet per the spec; `--check` verifies the committed file |
+| [tools/eval-lib.mjs](tools/eval-lib.mjs), [tools/verify-witnesses.mjs](tools/verify-witnesses.mjs), [witness-verification.json](witness-verification.json) | evidence | Re-casts every witness on the production engine: 547 of 547 match, 0 failures. Also checks that every LIVE_PEER is reachable under at least one D-3 profile with the guard lifted. |
+| [validate-wave2c.mjs](validate-wave2c.mjs), [validate-wave2c.test.mjs](validate-wave2c.test.mjs) | research CI | Static validator and node:test, including the tamper tests and the LIVE_PEER-reachability test |
 
-The builder, the generated JSON, the validator and the verification evidence are **not yet in this packet**. Sonnet builds them per SONNET_BUILD_SPEC.md.
-
-A reference implementation was used for authoring and outside the repository. It built the 98 units with 0 errors, then re-cast and re-evaluated all 546 witnesses with **0 failures**: result, decisive set, every alternative, every D-3 profile and every day/night set.
+Revised 2026-10-30 after an independent Opus review: 0 CRITICAL, 0 HIGH, 5 MEDIUM and 4 LOW findings, all fixed.
+- M1: the J2:173 / J2:254 pair is unreachable under every D-3 profile, so it is no longer a live peer.
+- M2: thai_duong:04c and 04d are inside M3W2C-DN-GRADE; 04c is no longer READY.
+- M3: the polarity of 得地 and 利益 is an explicit, unglossed premise; thai_duong:13 now takes M3W2C-SEAT-PAIR.
+- M4: the SPECS citation of J2:257 is stated as support for the BOTH_SEATS reading only.
+- M5: the full DN-GRADE conflict set is listed.
+- L1–L4: 化X readings and their RU.READING_OPEN alternatives, blockers, the spec text, and the 反背 note.
 
 ## Method (deltas from wave 1b)
 
@@ -66,7 +73,9 @@ A reference implementation was used for authoring and outside the repository. It
 5. **Conventions.**
    - Wave 1a and 1b conventions are reused unchanged.
    - M3W1B-EX-DOMAIN picks the EX-4/EX-1 arms, with one refinement: an arm subsumed by an included arm (absorption) is listed under `notIncluded`.
-   - Two-seat rows that DSP-40 does not rule get the unruled M3W2C-SEAT-SPLIT (adverse verdict) or M3W2C-SEAT-PAIR (廟/和平).
+   - Two-seat rows that DSP-40 does not rule get the unruled M3W2C-SEAT-SPLIT (adverse verdict) or M3W2C-SEAT-PAIR (no 陷 seat: 廟/和平, 旺/得地).
+   - Every DSP-40 pick rests on an explicit premise: the polarity of 得地 and 利益 is unglossed (OD-D1-D6 R3).
+   - 化X readings follow one rule: right after the host it means the host carrier; in an added list it means the marker in the host palace. The other reading is always an RU.READING_OPEN alternative.
    - No unruled convention is READY.
 6. **Existing encodings.** Only J2:274 is a primary locator: CSI-v1-tu_vi-menh-21 and -22. tham_lang:08b and :08a are therefore MIGRATION_PENDING (`encodeStatusIfNew: READY_PENDING_DECISION`), with the SPECS exclusion kept as `EX-4/WHICH_ENTRY_TU_VI`. This agrees with the wave 2 existing-content reconciliation (J2:274 ×2 reserved for menh:tham_lang).
 7. **Witnesses.**
@@ -89,7 +98,7 @@ P / N / other counts POSITIVE, NEGATIVE and other witnesses. A result in braces 
 | `thai_duong:03` | 164 | 若會左右昌曲 | FAVOURABLE | ENCODABLE_PENDING_RESEARCH | UNRESOLVED {DSP-59} | 1 / 2 / 5 |
 | `thai_duong:04a` | 164 | 身逢吉聚貴人 | FAVOURABLE | NEEDS_PREDICATE | UNRESOLVED | 1 / 2 / 0 |
 | `thai_duong:04b` | 164 | 否則公卿走卒 | UNFAVOURABLE | NEEDS_PREDICATE | UNRESOLVED | 1 / 2 / 0 |
-| `thai_duong:04c` | 164 | 六庚生人命坐 | FAVOURABLE | READY | CONTESTED | 1 / 2 / 0 |
+| `thai_duong:04c` | 164 | 六庚生人命坐 | FAVOURABLE | READY_PENDING_DECISION | CONTESTED | 1 / 2 / 0 |
 | `thai_duong:04d` | 164 | 六壬次之 | FAVOURABLE | READY_PENDING_DECISION | APPLIES | 1 / 3 / 0 |
 | `thai_duong:05a` | 164 | 命在亥，申生 | UNFAVOURABLE | NEEDS_PREDICATE | UNRESOLVED | 1 / 2 / 0 |
 | `thai_duong:05b` | 164 | 否則夭壽貧窮 | UNFAVOURABLE | NEEDS_PREDICATE | UNRESOLVED | 1 / 2 / 0 |
@@ -108,7 +117,7 @@ P / N / other counts POSITIVE, NEGATIVE and other witnesses. A result in braces 
 | `thai_duong:10` | 165 | 壬丙戊生人悔 | UNFAVOURABLE | READY_PENDING_DECISION | APPLIES_UNDER_CONVENTION {M3W2C-SEAT-SPLIT} | 3 / 2 / 0 |
 | `thai_duong:11` | 166 | 卯宮廟酉宮和 | FAVOURABLE | READY_PENDING_DECISION | UNRESOLVED {EX-4} | 1 / 2 / 2 |
 | `thai_duong:12` | 166 | 甲庚生人困 | UNFAVOURABLE | READY_PENDING_DECISION | APPLIES | 2 / 2 / 1 |
-| `thai_duong:13` | 167 | 寅宮旺申宮得 | FAVOURABLE | READY_PENDING_DECISION | UNRESOLVED {EX-4} | 1 / 2 / 1 |
+| `thai_duong:13` | 167 | 寅宮旺申宮得 | FAVOURABLE | READY_PENDING_DECISION | UNRESOLVED {EX-4, M3W2C-SEAT-PAIR} | 1 / 2 / 2 |
 | `thai_duong:14` | 168 | 巳宮旺財官格 | FAVOURABLE | READY_PENDING_DECISION | UNRESOLVED {EX-4} | 1 / 2 / 1 |
 | `thai_duong:15` | 168 | 亥宮陷逢殺孤 | UNFAVOURABLE | ENCODABLE_PENDING_RESEARCH | UNRESOLVED | 1 / 2 / 0 |
 | `thai_duong:16` | 169 | 辰宮旺財官格 | FAVOURABLE | READY_PENDING_DECISION | UNRESOLVED {EX-4} | 1 / 2 / 1 |
@@ -185,12 +194,12 @@ P / N / other counts POSITIVE, NEGATIVE and other witnesses. A result in braces 
 
 **Units.**
 - 98 in total: thai_duong 44, thai_am 27, tham_lang 27.
-- encodeStatus: 3 READY, 53 READY_PENDING_DECISION, 29 ENCODABLE_PENDING_RESEARCH, 11 NEEDS_PREDICATE, 2 MIGRATION_PENDING.
+- encodeStatus: 2 READY, 54 READY_PENDING_DECISION, 29 ENCODABLE_PENDING_RESEARCH, 11 NEEDS_PREDICATE, 2 MIGRATION_PENDING.
 - Positive-witness result: 13 APPLIES, 7 APPLIES_UNDER_CONVENTION, 1 CONTESTED, 77 UNRESOLVED.
 
-**Witnesses.** 546 in total: 116 POSITIVE, 216 NEGATIVE, 202 UNRESOLVED, 7 EXCLUDED and 5 CONTESTED.
+**Witnesses.** 547 in total: 116 POSITIVE, 216 NEGATIVE, 203 UNRESOLVED, 7 EXCLUDED and 5 CONTESTED.
 
-**Relations.** 116, of which 6 are LIVE_PEER.
+**Relations.** 116, of which 5 are LIVE_PEER and 1 is UNREACHABLE.
 
 What the results show:
 - **Favourable Thái Dương table rows are UNRESOLVED on every chart, with EX-4 decisive.** Their own-entry arms include J2:164 陷地… (brightness, D-1) and the body-palace 否則 (no predicate).
@@ -203,12 +212,12 @@ What the results show:
 - **Day/night units** (02b–02d) are UNRESOLVED on every chart. The witnesses show each result under every set: unanimous at 午/子 hours, split at boundary hours.
 - **D-3 profile dependence** appears in the pool only for the Thái Âm 化吉科權祿 units on Canh charts (Ming W1).
   - Hóa Kỵ markers are Canh-sensitive in principle, but the cell geometry hides it: Thiên Đồng and Thiên Tướng are never in a Thái Dương or Tham Lang Mệnh. This is recorded in `neverDecisiveInPool`.
-- **Live peers** (CONTESTED where both sides match):
+- **Live peers** (CONTESTED where both sides match). All 5 are reachable under at least one D-3 profile on a witness chart:
   - J2:164 庚卯 第一廟所 against J2:166 甲庚困;
   - J2:254 壬戊 合局 against J2:256 孤寡不耐久 at 卯;
   - J2:254 丁戊 化科權祿吉 against J2:256 and J2:254 陷地化吉…兇;
-  - J2:173 日月丑未 三方無化 against J2:254 合局 (未);
   - J2:262 against Thiên Cơ J2:150.
+- **Not a live peer:** J2:173 日月丑未 三方無化 against J2:254 合局 (未) is UNREACHABLE. With Sun and Moon at Mùi, a Nhâm or Mậu chart always has a Hóa in the Mệnh tam hợp under every profile. The earlier CONTESTED came only from the D-3 guard.
 
 ## Unreachable conditions (A3, verified on 16,635 cast charts)
 
@@ -225,7 +234,7 @@ Thái Âm sits in Thái Dương's zone only when the Sun is at Sửu, Mùi, Thì
 2. **M3W2C-DN-GRADE**: the birth-time grade against the seat grade.
 3. **A within-entry seat-label variant**: J2:258 入廟 against J2:260 得地 (M3W2C-TA-SEAT-LABEL).
 4. **Text anomaly** J2:257 甲入生人 (M3W2C-TA-STEM-TEXT). It is read as written.
-5. **Three internal contradictions**, recorded as live peers (above).
+5. **Three internal contradictions**, recorded as live peers: 第一廟所 / 困 (Canh at Mão); 合局 / 孤寡不耐久 (Nhâm and Mậu at Mão); 化科權祿吉 / 孤寡不耐久 and 反以兇論. The J2:173 / J2:254 pair is not one of them: it is unreachable.
 6. **Unlisted instances of the DSP-22 pattern**: J2:166 against J2:335, and J2:167 against J2:296.
 7. **Ledger blind spot**: the cell ledger shows 0 candidates for menh:tham_lang, but J2:274 is already encoded twice under starId tu_vi.
 

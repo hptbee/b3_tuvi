@@ -82,7 +82,11 @@ Each class is labelled SOURCE_FACT (it is written in the text), DOMAIN_INTERPRET
 
   Every computable set agrees that 巳午未 is day and 亥子丑 is night. 寅卯辰申酉戌 are boundary-sensitive. Each witness records the result under each set.
 - **DOMAIN_INTERPRETATION (open, not chosen).** The SEAT_HALF reading takes 夜生/日生 to describe the Sun's seat (compare the QA 戌亥子為失輝). No source defines its seat set.
-- **OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE).** The birth-time grade contradicts the seat table J2:165–170 for day births at Tí/Sửu/Tuất/Hợi and for night births at Dần–Ngọ. Every Thái Dương brightness leaf therefore carries the not-computable `SCH.BRIGHTNESS/DN_GRADE` reading.
+- **OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE).** The birth-time grade differs from the seat table J2:165–170 (the words are distinct under R15).
+  - A day birth (廟旺) conflicts at Tí, Sửu, Tuất, Hợi (陷), Mùi, Thân (得地) and Dậu (和平).
+  - A night birth (陷) conflicts at Dần, Mão, Thìn, Tị, Ngọ (廟/旺), Mùi, Thân (得地) and Dậu (和平).
+  - Every Thái Dương brightness leaf therefore carries the not-computable `SCH.BRIGHTNESS/DN_GRADE` reading.
+  - The seat-grade claims 第一廟所 / 次之 (thai_duong:04c/04d) are inside the dispute as well.
 
 ## Brightness (D-1)
 
@@ -148,7 +152,7 @@ None is an RB-607-like unreachable row.
 
 | Id | Kind | Lines | Use here |
 | --- | --- | --- | --- |
-| DSP-40 | ATTACHMENT (SPECS, OPEN) | 257 (cited); applied to 165, 170 | Registered locally with the SPECS chosen form unchanged. Alternatives: BOTH_SEATS, B10D18_QA_VARIANT. |
+| DSP-40 | ATTACHMENT (SPECS, OPEN) | 257 is cited by SPECS for its BOTH_SEATS alternative (not the chosen form); applied to 165, 170, 257 with the explicit premise that the polarity of 得地 / 利益 is unglossed (R3) | Registered locally with the SPECS chosen form unchanged. Alternatives: BOTH_SEATS, B10D18_QA_VARIANT. |
 | DSP-22 | PARTIAL_AGREEMENT (SPECS, OPEN) | 274 (listed L130/L274) | tham_lang:08b against Tử Vi J2:130. Unlisted instances of the same pattern: 166/335, 167/296. |
 | DSP-29 | BRIGHTNESS | every table row | Seat-label precedent. GRADE_AS_CONDITION is not computable. |
 | B10D18 | SOURCE_VARIANT | 253–258 against QA | See Brightness. |
@@ -160,7 +164,7 @@ None is an RB-607-like unreachable row.
 - J2:164 庚 at 卯 第一廟所 against J2:166 甲庚生人困;
 - J2:254 壬戊 at 亥卯未 合局 against J2:256 乙壬戊 at 卯辰巳 孤寡不耐久;
 - J2:254 丁戊 化科權祿吉 against J2:256 and against J2:254 陷地化吉…反以兇論;
-- J2:173 日月丑未 三方無化 against J2:254 合局 (Mùi, Nhâm/Mậu, male).
+- **Not a live peer:** J2:173 日月丑未 三方無化 against J2:254 合局 is UNREACHABLE under every D-3 profile. With Sun and Moon at Mùi, Nhâm puts Hóa Lộc on Thiên Lương in the tam hợp, and Mậu puts Hóa Quyền on Thái Âm in Mệnh.
 
 **Cross-entry live peer:** J2:262 (Dần, Thiên Cơ with Thái Âm, 不豐隆) against Thiên Cơ J2:150 (財官格).
 

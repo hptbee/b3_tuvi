@@ -84,10 +84,10 @@
    "menh:tham_lang": 27
   },
   "byEncodeStatus": {
-   "READY_PENDING_DECISION": 53,
+   "READY_PENDING_DECISION": 54,
    "NEEDS_PREDICATE": 11,
    "ENCODABLE_PENDING_RESEARCH": 29,
-   "READY": 3,
+   "READY": 2,
    "MIGRATION_PENDING": 2
   },
   "byPositiveResult": {
@@ -96,16 +96,16 @@
    "APPLIES": 13,
    "APPLIES_UNDER_CONVENTION": 7
   },
-  "witnesses": 546,
+  "witnesses": 547,
   "witnessesByRole": {
    "POSITIVE": 116,
    "NEGATIVE": 216,
-   "UNRESOLVED": 202,
+   "UNRESOLVED": 203,
    "CONTESTED": 5,
    "EXCLUDED": 7
   },
   "relations": 116,
-  "livePeers": 6
+  "livePeers": 5
  },
  "units": [
   {
@@ -820,7 +820,7 @@
     "decisive": [],
     "witness": "positive"
    },
-   "notes": "A grade-assignment clause (SEAT_GRADE), not a placement verdict. It contradicts the seat table (J2:165-170) on day births at Tí, Sửu, Tuất, Hợi and on night births at Dần-Thìn-Tị-Ngọ-Mão: dispute M3W2C-DN-GRADE (SOURCE_FACT: both written; OWNER_DECISION_REQUIRED: whether birth time overrides, combines with, or is independent of the seat grade). Never chosen.",
+   "notes": "A grade-assignment clause (SEAT_GRADE), not a placement verdict. Its words differ from the seat table (J2:165-170; words are distinct under OD-D1-D6 R15) for a day birth (廟旺) at Tí, Sửu, Tuất, Hợi (陷), Mùi, Thân (得地) or Dậu (和平), and for a night birth (陷) at Dần, Mão, Thìn, Tị, Ngọ (廟/旺), Mùi, Thân (得地) or Dậu (和平): dispute M3W2C-DN-GRADE (SOURCE_FACT: both written; OWNER_DECISION_REQUIRED: whether birth time overrides, combines with, or is independent of the seat grade). Never chosen.",
    "witnesses": [
     {
      "kind": "ENGINE_CAST",
@@ -2396,7 +2396,8 @@
    "blockers": [
     "D-8 (ATT-CONT)",
     "D-8a (SCOPE-1)",
-    "H-P2-1 day_night_birth"
+    "H-P2-1 day_night_birth",
+    "OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: birth-time grade against the seat table)"
    ],
    "status": {
     "sourceFidelity": "NOT_REVIEWED",
@@ -6036,7 +6037,7 @@
     "decisive": [],
     "witness": "positive"
    },
-   "notes": "Agrees with the J2:166 seat label (卯宮廟). Thiên Lương always co-hosts at Mão (a stem-seat clause; SCOPE-1 does not apply). Live peer (Rule E): J2:166 甲庚生人困 at Mão/Dậu names Canh too (opposite polarity, FORTUNE). Structural fact: Canh births give Thái Dương Hóa Lộc in every registered profile (not stated; not a condition).",
+   "notes": "第一廟所 is a grade claim about the seat, so it lies inside M3W2C-DN-GRADE: under BIRTH_TIME_GOVERNS a Canh night birth at Mão would be 陷 (review M2). Agrees with the J2:166 seat label (卯宮廟). Thiên Lương always co-hosts at Mão (a stem-seat clause; SCOPE-1 does not apply). Live peer (Rule E): J2:166 甲庚生人困 at Mão/Dậu names Canh too (opposite polarity, FORTUNE). Structural fact: Canh births give Thái Dương Hóa Lộc in every registered profile (not stated; not a condition).",
    "witnesses": [
     {
      "kind": "ENGINE_CAST",
@@ -6218,8 +6219,10 @@
      "why": "Host absent from Mệnh (Mệnh at Mão); other stated operands hold."
     }
    ],
-   "encodeStatus": "READY",
-   "blockers": [],
+   "encodeStatus": "READY_PENDING_DECISION",
+   "blockers": [
+    "OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: 第一廟所 is a seat-grade claim)"
+   ],
    "status": {
     "sourceFidelity": "NOT_REVIEWED",
     "editorialRelease": "WITHHELD",
@@ -6392,7 +6395,7 @@
     "decisive": [],
     "witness": "positive"
    },
-   "notes": "次之 continues 命坐卯宮 (ATT-CONT). Agrees with Thiên Lương J2:335 (卯 與太陽同度, 壬 財官格).",
+   "notes": "次之 continues 命坐卯宮 (ATT-CONT) and ranks the 第一廟所 seat-grade claim, so it lies inside M3W2C-DN-GRADE. Agrees with Thiên Lương J2:335 (卯 與太陽同度, 壬 財官格).",
    "witnesses": [
     {
      "kind": "ENGINE_CAST",
@@ -6644,7 +6647,8 @@
    ],
    "encodeStatus": "READY_PENDING_DECISION",
    "blockers": [
-    "D-8 (ATT-CONT)"
+    "D-8 (ATT-CONT)",
+    "OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: 次之 ranks a seat-grade claim)"
    ],
    "status": {
     "sourceFidelity": "NOT_REVIEWED",
@@ -11105,7 +11109,7 @@
      }
     },
     {
-     "convention": "SCH.TU_HOA",
+     "convention": "RU.READING_OPEN",
      "alternative": "HOST_CARRIER",
      "rewrite": "MARKER_TO_CARRIER (the host itself carries Hóa Kỵ)",
      "side": "condition",
@@ -11441,8 +11445,8 @@
      "decisive": [],
      "alternativeResults": {
       "ATT-CONT/INDEPENDENT@condition:$.items[1]": "UNRESOLVED",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED",
-      "SCH.TU_HOA/HOST_CARRIER@condition:$.items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@condition:$.items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -11512,8 +11516,8 @@
      "decisive": [],
      "alternativeResults": {
       "ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-      "SCH.TU_HOA/HOST_CARRIER@condition:$.items[2]": "DOES_NOT_APPLY"
+      "RU.READING_OPEN/HOST_CARRIER@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -11578,8 +11582,8 @@
      "decisive": [],
      "alternativeResults": {
       "ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-      "SCH.TU_HOA/HOST_CARRIER@condition:$.items[2]": "DOES_NOT_APPLY"
+      "RU.READING_OPEN/HOST_CARRIER@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -11650,8 +11654,8 @@
      ],
      "alternativeResults": {
       "ATT-CONT/INDEPENDENT@condition:$.items[1]": "UNRESOLVED",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-      "SCH.TU_HOA/HOST_CARRIER@condition:$.items[2]": "DOES_NOT_APPLY"
+      "RU.READING_OPEN/HOST_CARRIER@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -11720,8 +11724,8 @@
      "decisive": [],
      "alternativeResults": {
       "ATT-CONT/INDEPENDENT@condition:$.items[1]": "UNRESOLVED",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-      "SCH.TU_HOA/HOST_CARRIER@condition:$.items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@condition:$.items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -11788,8 +11792,8 @@
      "decisive": [],
      "alternativeResults": {
       "ATT-CONT/INDEPENDENT@condition:$.items[1]": "UNRESOLVED",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED",
-      "SCH.TU_HOA/HOST_CARRIER@condition:$.items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@condition:$.items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -18627,7 +18631,7 @@
      }
     ]
    },
-   "notes": "Seat-label precedent (CSI-v1-tu_vi-menh-03): the grade written in the row labels the seat; it is not a brightness leaf. Under D-1 the label may be read as a condition (SCH.BRIGHTNESS/GRADE_AS_CONDITION, not computable). DSP-40 (chosen intersection): the favourable verdict at the favourably graded seat (Ngọ) only; BOTH_SEATS is recorded. Tí and Ngọ are solo seats.",
+   "notes": "Seat-label precedent (CSI-v1-tu_vi-menh-03): the grade written in the row labels the seat; it is not a brightness leaf. Under D-1 the label may be read as a condition (SCH.BRIGHTNESS/GRADE_AS_CONDITION, not computable). DSP-40 (chosen intersection): the favourable verdict at the favourably graded seat (Ngọ) only; BOTH_SEATS is recorded. Premise: 陷 is read as the unfavourable grade against 旺 for this seat choice only; no source glosses the grades (OD-D1-D6 R3). Tí and Ngọ are solo seats.",
    "witnesses": [
     {
      "kind": "ENGINE_CAST",
@@ -24200,6 +24204,11 @@
    },
    "conventions": [
     {
+     "id": "M3W2C-SEAT-PAIR",
+     "side": "condition",
+     "path": "$.items[1]"
+    },
+    {
      "id": "EX-4",
      "side": "exclusion",
      "path": "$"
@@ -24301,6 +24310,44 @@
     }
    ],
    "alternatives": [
+    {
+     "convention": "M3W2C-SEAT-PAIR",
+     "alternative": "STRONGER_GRADED_SEAT_ONLY",
+     "rewrite": "SEAT_NARROW",
+     "side": "condition",
+     "path": "$.items[1]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "thai_duong"
+       },
+       {
+        "op": "branch",
+        "target": "menh",
+        "branchIds": [
+         3
+        ]
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "cu_mon"
+       },
+       {
+        "op": "birth_stem",
+        "stems": [
+         "Đinh",
+         "Kỷ",
+         "Giáp",
+         "Canh"
+        ]
+       }
+      ]
+     }
+    },
     {
      "convention": "EX-4",
      "alternative": "NOT_EXCLUSION",
@@ -26445,8 +26492,10 @@
      "side": "condition",
      "path": "$.items[1]",
      "op": "branch",
-     "origin": "SOURCE_STATED",
-     "conventions": []
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "M3W2C-SEAT-PAIR"
+     ]
     },
     {
      "side": "condition",
@@ -27063,12 +27112,14 @@
     "rule": "L-10: one profile per whole tree; determinate only when every profile agrees, otherwise UNRESOLVED (TU_HOA_PROFILE_DEPENDENT). The primary result keeps TU_HOA_BINDING_UNRESOLVED."
    },
    "disputes": [
-    "DSP-29"
+    "DSP-29",
+    "DSP-40"
    ],
    "expected": {
     "result": "UNRESOLVED",
     "decisive": [
-     "EX-4"
+     "EX-4",
+     "M3W2C-SEAT-PAIR"
     ],
     "witness": "positive"
    },
@@ -27204,7 +27255,7 @@
      }
     ]
    },
-   "notes": "Seat-label precedent (CSI-v1-tu_vi-menh-03): the grade written in the row labels the seat; it is not a brightness leaf. Under D-1 the label may be read as a condition (SCH.BRIGHTNESS/GRADE_AS_CONDITION, not computable). Both seat grades favourable (旺, 得地): both seats (wave 1b thien_tuong:10). Shown with Cự Môn J2:296 (wave 1b cu_mon:13; Canh agrees; DSP-22 pattern, unlisted).",
+   "notes": "Seat-label precedent (CSI-v1-tu_vi-menh-03): the grade written in the row labels the seat; it is not a brightness leaf. Under D-1 the label may be read as a condition (SCH.BRIGHTNESS/GRADE_AS_CONDITION, not computable). Two different grades (旺, 得地); the polarity of 得地 is unglossed (OD-D1-D6 R3), so the seat attachment is the unruled M3W2C-SEAT-PAIR: both seats kept (as wave 1b thien_tuong:10), Dần only recorded. Shown with Cự Môn J2:296 (wave 1b cu_mon:13; Canh agrees; DSP-22 pattern, unlisted).",
    "witnesses": [
     {
      "kind": "ENGINE_CAST",
@@ -27265,7 +27316,8 @@
      },
      "expected": "UNRESOLVED",
      "decisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2C-SEAT-PAIR"
      ],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
@@ -27278,6 +27330,7 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[4].items[1].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[4].items[1].items[1]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2C-SEAT-PAIR/STRONGER_GRADED_SEAT_ONLY@condition:$.items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
      "tuHoaProfileResults": {
@@ -27358,6 +27411,7 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[4].items[1].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[4].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2C-SEAT-PAIR/STRONGER_GRADED_SEAT_ONLY@condition:$.items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
@@ -27440,6 +27494,7 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[4].items[1].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[4].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2C-SEAT-PAIR/STRONGER_GRADED_SEAT_ONLY@condition:$.items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
@@ -27526,6 +27581,7 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[4].items[1].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[4].items[1].items[1]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2C-SEAT-PAIR/STRONGER_GRADED_SEAT_ONLY@condition:$.items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
      "tuHoaProfileResults": {
@@ -27537,6 +27593,93 @@
      },
      "tuHoaCrossProfile": "UNRESOLVED",
      "why": "EX-4/NOT_EXCLUSION@exclusion:$ changes the result here (UNRESOLVED -> APPLIES)."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "alt_M3W2C_SEAT_PAIR_STRONGER_GRADED_SEAT_ONLY",
+     "role": "UNRESOLVED",
+     "cast": {
+      "day": 24,
+      "month": 9,
+      "year": 2014,
+      "hour": 4,
+      "gender": -1
+     },
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Thân",
+        "main": [
+         "cu_mon",
+         "thai_duong"
+        ],
+        "has": [
+         "cu_mon"
+        ],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Giáp",
+      "sex": "female"
+     },
+     "observed": {
+      "birthStem": "Giáp",
+      "yearBranch": "Ngọ",
+      "hour": 4,
+      "hourBranch": "Dần",
+      "sex": "female",
+      "menhBranch": "Thân",
+      "menhMain": [
+       "cu_mon",
+       "thai_duong"
+      ],
+      "menhOther": [
+       "co_than",
+       "hoa_ky",
+       "phi_liem",
+       "tang_mon",
+       "thai_phu",
+       "thien_ma",
+       "van_xuong"
+      ],
+      "thanPalace": "quan_loc",
+      "thanBranch": "Tí",
+      "menhZone": [
+       "menh@Thân:co_than+cu_mon+hoa_ky+phi_liem+tang_mon+thai_duong+thai_phu+thien_ma+van_xuong",
+       "quan_loc@Tí:dau_quan+ta_phu+tam_thai+thanh_long+thien_hu+thien_khoc+tue_pha",
+       "tai_bach@Thìn:dieu_khach+giai_than+phong_cao+phuc_binh+phuong_cac+qua_tu+thien_giai+thien_la",
+       "thien_di@Dần:bac_si+bach_ho+bat_toa+huu_bat+loc_ton+thien_tai"
+      ]
+     },
+     "expected": "UNRESOLVED",
+     "decisive": [
+      "EX-4",
+      "M3W2C-SEAT-PAIR"
+     ],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[4].items[1].items[1].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[4].items[1].items[1].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[3]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[4]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[5]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[6]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@exclusion:$.items[4].items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[4].items[1].items[1]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2C-SEAT-PAIR/STRONGER_GRADED_SEAT_ONLY@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
+     },
+     "tuHoaProfileResults": {
+      "quanshu-ming-w1-ai": "UNRESOLVED",
+      "quanshu-qing-ws2": "UNRESOLVED",
+      "t1-tan-bien-8-23": "UNRESOLVED",
+      "iztro-nanpai-2f00e2ab": "UNRESOLVED",
+      "RUNTIME_ENGINE": "UNRESOLVED"
+     },
+     "tuHoaCrossProfile": "UNRESOLVED",
+     "why": "M3W2C-SEAT-PAIR/STRONGER_GRADED_SEAT_ONLY@condition:$.items[1] changes the result here (UNRESOLVED -> DOES_NOT_APPLY)."
     }
    ],
    "encodeStatus": "READY_PENDING_DECISION",
@@ -27545,6 +27688,7 @@
     "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
     "D-3 (SCH.TU_HOA)",
     "D-8 (M3W1B-EX-DOMAIN arm selection)",
+    "D-8 (M3W2C-SEAT-PAIR)",
     "H-P2-1 body_palace (exclusion arm)"
    ],
    "status": {
@@ -35243,7 +35387,7 @@
     "decisive": [],
     "witness": "positive"
    },
-   "notes": "Seat-label precedent (CSI-v1-tu_vi-menh-03): the grade written in the row labels the seat; it is not a brightness leaf. Under D-1 the label may be read as a condition (SCH.BRIGHTNESS/GRADE_AS_CONDITION, not computable). 反背 here labels the seat (with 陷); it is not a condition. Its meaning is undefined (also J2:174, 270, 818). OD-INTERP-02.",
+   "notes": "Seat-label precedent (CSI-v1-tu_vi-menh-03): the grade written in the row labels the seat; it is not a brightness leaf. Under D-1 the label may be read as a condition (SCH.BRIGHTNESS/GRADE_AS_CONDITION, not computable). 反背 sits in a table row after the seat and its grade (戌宮陷反背), so under the seat-label precedent it labels the seat and the seat is the condition. In the J2:174 verse (失陷太陽居反背) it is the predicate of a seatless condition with no seat to carry it, so there it stays an RU.READING_OPEN placeholder (thai_duong:21a). Its meaning is undefined (also J2:270, 818). OD-INTERP-02.",
    "witnesses": [
     {
      "kind": "ENGINE_CAST",
@@ -39485,7 +39629,7 @@
      }
     ]
    },
-   "notes": "Seat-label precedent (CSI-v1-tu_vi-menh-03): the grade written in the row labels the seat; it is not a brightness leaf. Under D-1 the label may be read as a condition (SCH.BRIGHTNESS/GRADE_AS_CONDITION, not computable). DSP-40 chosen: Mùi only (Sửu 陷). Pair line: the same configuration is Thái Âm in Mệnh (menh:thai_am, J2:255 Sửu / J2:257 Mùi rows; shown together, not duplicated).",
+   "notes": "Seat-label precedent (CSI-v1-tu_vi-menh-03): the grade written in the row labels the seat; it is not a brightness leaf. Under D-1 the label may be read as a condition (SCH.BRIGHTNESS/GRADE_AS_CONDITION, not computable). DSP-40 chosen: Mùi only (Sửu 陷). Premise: 得地 is taken as the favourable side against 陷 for this seat choice only; its polarity is unglossed (OD-D1-D6 R3); BOTH_SEATS recorded. Pair line: the same configuration is Thái Âm in Mệnh (menh:thai_am, J2:255 Sửu / J2:257 Mùi rows; shown together, not duplicated).",
    "witnesses": [
     {
      "kind": "ENGINE_CAST",
@@ -45371,8 +45515,8 @@
    "relations": [
     {
      "with": "M3:menh:thai_am:05a",
-     "peerEffect": "LIVE_PEER",
-     "relationStatus": "UNRESOLVED"
+     "peerEffect": "NONE",
+     "relationStatus": "UNREACHABLE"
     },
     {
      "with": "M3:menh:thai_am:07",
@@ -47035,7 +47179,7 @@
    ],
    "notComputable": [
     "SCH.TU_HOA (D-3 not adopted: TU_HOA_BINDING_UNRESOLVED in the primary result; per-profile results are recorded per witness)",
-    "SCH.TU_HOA/HOST_CARRIER (化忌逢之 read as Thái Dương itself carrying Hóa Kỵ; recorded, not generated inside the DSP-64 shape)"
+    "RU.READING_OPEN/HOST_CARRIER (化忌逢之 read as Thái Dương itself carrying Hóa Kỵ; recorded, not generated inside the DSP-64 shape)"
    ],
    "inadmissible": [],
    "nodes": [
@@ -51928,6 +52072,56 @@
    ],
    "alternatives": [
     {
+     "convention": "RU.READING_OPEN",
+     "alternative": "MARKER_IN_HOST",
+     "rewrite": "CARRIER_TO_MARKER (化X read as the Hóa marker in the host palace, any carrier)",
+     "side": "condition",
+     "path": "$.items[1].items[1]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "thai_am"
+       },
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "brightness",
+          "target": "menh",
+          "star": "thai_am",
+          "grades": [
+           "H"
+          ]
+         },
+         {
+          "op": "or",
+          "items": [
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_khoa"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_quyen"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_loc"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
      "convention": "SCH.BRIGHTNESS",
      "alternative": "SOURCE_BOUND_W2 (D-1 projection: w2-iztro-juan2 v1 as if OD-D1-D6 were adopted; school rule, never decisive)",
      "rewrite": "SOURCE_TABLE (R12 閑 set rule, R13 no-referent UNRESOLVED, R14 利/利益 pending, R15 words distinct)",
@@ -52243,6 +52437,7 @@
      "expected": "UNRESOLVED",
      "decisive": [],
      "alternativeResults": {
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
@@ -52316,6 +52511,7 @@
      "expected": "DOES_NOT_APPLY",
      "decisive": [],
      "alternativeResults": {
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -52385,6 +52581,7 @@
      "expected": "DOES_NOT_APPLY",
      "decisive": [],
      "alternativeResults": {
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -52454,6 +52651,7 @@
      "expected": "UNRESOLVED",
      "decisive": [],
      "alternativeResults": {
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -52526,6 +52724,7 @@
      "expected": "UNRESOLVED",
      "decisive": [],
      "alternativeResults": {
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -52599,6 +52798,7 @@
      "expected": "UNRESOLVED",
      "decisive": [],
      "alternativeResults": {
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -52671,6 +52871,7 @@
      "expected": "UNRESOLVED",
      "decisive": [],
      "alternativeResults": {
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -52842,6 +53043,56 @@
       "op": "star_present",
       "target": "menh",
       "starId": "thai_am"
+     }
+    },
+    {
+     "convention": "RU.READING_OPEN",
+     "alternative": "MARKER_IN_HOST",
+     "rewrite": "CARRIER_TO_MARKER (化X read as the Hóa marker in the host palace, any carrier)",
+     "side": "condition",
+     "path": "$.items[1].items[0].items[1]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "thai_am"
+       },
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "brightness",
+          "target": "menh",
+          "star": "thai_am",
+          "grades": [
+           "H"
+          ]
+         },
+         {
+          "op": "or",
+          "items": [
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_khoa"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_quyen"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_loc"
+           }
+          ]
+         }
+        ]
+       }
+      ]
      }
     },
     {
@@ -53196,6 +53447,7 @@
      ],
      "alternativeResults": {
       "ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
@@ -53267,6 +53519,7 @@
      "decisive": [],
      "alternativeResults": {
       "ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -53337,6 +53590,7 @@
      "decisive": [],
      "alternativeResults": {
       "ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -53409,6 +53663,7 @@
      ],
      "alternativeResults": {
       "ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -53484,6 +53739,7 @@
      ],
      "alternativeResults": {
       "ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -53559,6 +53815,7 @@
      ],
      "alternativeResults": {
       "ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -53635,6 +53892,7 @@
      ],
      "alternativeResults": {
       "ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -53709,6 +53967,7 @@
      ],
      "alternativeResults": {
       "ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
@@ -54022,6 +54281,128 @@
            {
             "op": "unresolved",
             "operand": "formation"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "convention": "RU.READING_OPEN",
+     "alternative": "MARKER_IN_HOST",
+     "rewrite": "CARRIER_TO_MARKER (化X read as the Hóa marker in the host palace, any carrier)",
+     "side": "condition",
+     "path": "$.items[1].items[0].items[0].items[1]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "thai_am"
+       },
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "and",
+          "items": [
+           {
+            "op": "brightness",
+            "target": "menh",
+            "star": "thai_am",
+            "grades": [
+             "H"
+            ]
+           },
+           {
+            "op": "or",
+            "items": [
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_khoa"
+             },
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_quyen"
+             },
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_loc"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "or",
+          "items": [
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "kinh_duong"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "da_la"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_tinh"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "linh_tinh"
+           },
+           {
+            "op": "and",
+            "items": [
+             {
+              "op": "or",
+              "items": [
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "kinh_duong"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "da_la"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "hoa_tinh"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "linh_tinh"
+                ]
+               }
+              ]
+             },
+             {
+              "op": "unresolved",
+              "operand": "formation"
+             }
+            ]
            }
           ]
          }
@@ -55073,6 +55454,7 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "UNRESOLVED",
       "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
@@ -55148,6 +55530,7 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -55222,6 +55605,7 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -55300,6 +55684,7 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "UNRESOLVED",
       "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
@@ -55380,6 +55765,7 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -55464,6 +55850,7 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -55541,6 +55928,7 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
@@ -55624,6 +56012,7 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -55703,6 +56092,7 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -55783,6 +56173,7 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -55864,6 +56255,7 @@
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1].items[4]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@condition:$.items[1].items[1]": "UNRESOLVED",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[1].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -56210,65 +56602,62 @@
      "id": "contested",
      "role": "CONTESTED",
      "cast": {
-      "day": 18,
-      "month": 5,
-      "year": 2022,
-      "hour": 20,
+      "day": 13,
+      "month": 4,
+      "year": 1988,
+      "hour": 0,
       "gender": 1
      },
      "requiredFacts": {
       "palaces": [
        {
         "palace": "menh",
-        "branch": "Mùi",
+        "branch": "Mão",
         "main": [
-         "thai_am",
-         "thai_duong"
+         "thai_am"
         ],
         "has": [],
         "lacks": []
        }
       ],
-      "birthStem": "Nhâm",
+      "birthStem": "Mậu",
       "sex": "male"
      },
      "observed": {
-      "birthStem": "Nhâm",
-      "yearBranch": "Dần",
-      "hour": 20,
-      "hourBranch": "Tuất",
+      "birthStem": "Mậu",
+      "yearBranch": "Thìn",
+      "hour": 0,
+      "hourBranch": "Tí",
       "sex": "male",
-      "menhBranch": "Mùi",
+      "menhBranch": "Mão",
       "menhMain": [
-       "thai_am",
-       "thai_duong"
+       "thai_am"
       ],
       "menhOther": [
-       "benh_phu",
-       "hoa_khoa",
-       "huu_bat",
-       "nguyet_duc",
-       "quoc_an",
-       "ta_phu",
-       "thien_hy",
-       "tu_phu"
+       "dau_quan",
+       "hoa_quyen",
+       "phuc_binh",
+       "thien_phuc",
+       "thien_quan",
+       "thien_quy",
+       "truc_phu"
       ],
-      "thanPalace": "tai_bach",
+      "thanPalace": "menh",
       "thanBranch": "Mão",
       "menhZone": [
-       "menh@Mùi:benh_phu+hoa_khoa+huu_bat+nguyet_duc+quoc_an+ta_phu+thai_am+thai_duong+thien_hy+tu_phu",
-       "quan_loc@Hợi:bac_si+hoa_loc+hoa_tinh+kiep_sat+loc_ton+luu_ha+phuc_duc+thien_duc+thien_giai+thien_luong",
-       "tai_bach@Mão:dao_hoa+thien_khoi+thien_khong+thieu_duong+tuong_quan",
-       "thien_di@Sửu:dia_khong+hong_loan+qua_tu+thanh_long+truc_phu"
+       "menh@Mão:dau_quan+hoa_quyen+phuc_binh+thai_am+thien_phuc+thien_quan+thien_quy+truc_phu",
+       "quan_loc@Mùi:bat_toa+tam_thai+thanh_long+thien_luong+thien_tai+thien_tho+thien_viet+thieu_am",
+       "tai_bach@Hợi:an_quang+dia_khong+dia_kiep+hong_loan+long_duc+phi_liem+thai_duong",
+       "thien_di@Dậu:dao_hoa+hoa_khoa+huu_bat+nguyet_duc+thien_dong+thien_giai+tu_phu+tuong_quan"
       ]
      },
      "expected": "CONTESTED",
      "decisive": [],
      "alternativeResults": {},
      "livePeers": [
-      "M3:menh:thai_duong:20a"
+      "M3:menh:thai_am:08"
      ],
-     "why": "A real chart giving CONTESTED (live peer M3:menh:thai_duong:20a)."
+     "why": "A real chart giving CONTESTED (live peer M3:menh:thai_am:08)."
     }
    ],
    "encodeStatus": "READY",
@@ -56289,8 +56678,8 @@
     },
     {
      "with": "M3:menh:thai_duong:20a",
-     "peerEffect": "LIVE_PEER",
-     "relationStatus": "UNRESOLVED"
+     "peerEffect": "NONE",
+     "relationStatus": "UNREACHABLE"
     }
    ]
   },
@@ -57551,7 +57940,52 @@
      "path": "$.items[2].items[2]"
     }
    ],
-   "alternatives": [],
+   "alternatives": [
+    {
+     "convention": "RU.READING_OPEN",
+     "alternative": "MARKER_IN_HOST",
+     "rewrite": "CARRIER_TO_MARKER (化X read as the Hóa marker in the host palace, any carrier)",
+     "side": "condition",
+     "path": "$.items[2]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "thai_am"
+       },
+       {
+        "op": "birth_stem",
+        "stems": [
+         "Đinh",
+         "Mậu"
+        ]
+       },
+       {
+        "op": "or",
+        "items": [
+         {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "hoa_khoa"
+         },
+         {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "hoa_quyen"
+         },
+         {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "hoa_loc"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
    "notComputable": [
     "SCH.TU_HOA (D-3 not adopted: TU_HOA_BINDING_UNRESOLVED in the primary result; per-profile results are recorded per witness)"
    ],
@@ -57724,7 +58158,9 @@
      },
      "expected": "UNRESOLVED",
      "decisive": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[2]": "UNRESOLVED"
+     },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "CONTESTED",
       "quanshu-qing-ws2": "CONTESTED",
@@ -57794,7 +58230,9 @@
      },
      "expected": "DOES_NOT_APPLY",
      "decisive": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
       "quanshu-qing-ws2": "DOES_NOT_APPLY",
@@ -57862,7 +58300,9 @@
      },
      "expected": "DOES_NOT_APPLY",
      "decisive": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
       "quanshu-qing-ws2": "DOES_NOT_APPLY",
@@ -57935,7 +58375,9 @@
      },
      "expected": "UNRESOLVED",
      "decisive": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[2]": "UNRESOLVED"
+     },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "CONTESTED",
       "quanshu-qing-ws2": "CONTESTED",
@@ -59854,6 +60296,274 @@
            {
             "op": "unresolved",
             "operand": "formation"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "native_sex",
+          "sex": "female"
+         },
+         {
+          "op": "brightness",
+          "target": "menh",
+          "star": "thai_am",
+          "grades": [
+           "H"
+          ]
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "native_sex",
+          "sex": "male"
+         },
+         {
+          "op": "and",
+          "items": [
+           {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+             3
+            ]
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "thien_co"
+           },
+           {
+            "op": "or",
+            "items": [
+             {
+              "op": "tam_phuong_tu_chinh",
+              "target": "menh",
+              "starIds": [
+               "van_xuong",
+               "van_khuc"
+              ]
+             },
+             {
+              "op": "and",
+              "items": [
+               {
+                "op": "or",
+                "items": [
+                 {
+                  "op": "tam_phuong_tu_chinh",
+                  "target": "menh",
+                  "starIds": [
+                   "van_xuong"
+                  ]
+                 },
+                 {
+                  "op": "tam_phuong_tu_chinh",
+                  "target": "menh",
+                  "starIds": [
+                   "van_khuc"
+                  ]
+                 }
+                ]
+               },
+               {
+                "op": "unresolved",
+                "operand": "formation"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "native_sex",
+          "sex": "male"
+         },
+         {
+          "op": "and",
+          "items": [
+           {
+            "op": "brightness",
+            "target": "menh",
+            "star": "thai_am",
+            "grades": [
+             "H"
+            ]
+           },
+           {
+            "op": "unresolved",
+            "operand": "formation"
+           },
+           {
+            "op": "or",
+            "items": [
+             {
+              "op": "tam_phuong_tu_chinh",
+              "target": "menh",
+              "starIds": [
+               "da_la",
+               "hoa_tinh"
+              ]
+             },
+             {
+              "op": "and",
+              "items": [
+               {
+                "op": "or",
+                "items": [
+                 {
+                  "op": "tam_phuong_tu_chinh",
+                  "target": "menh",
+                  "starIds": [
+                   "da_la"
+                  ]
+                 },
+                 {
+                  "op": "tam_phuong_tu_chinh",
+                  "target": "menh",
+                  "starIds": [
+                   "hoa_tinh"
+                  ]
+                 }
+                ]
+               },
+               {
+                "op": "unresolved",
+                "operand": "formation"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "convention": "RU.READING_OPEN",
+     "alternative": "MARKER_IN_HOST",
+     "rewrite": "CARRIER_TO_MARKER (化X read as the Hóa marker in the host palace, any carrier)",
+     "side": "exclusion",
+     "path": "$.items[0].items[0].items[0].items[1]",
+     "exclusion": {
+      "op": "or",
+      "items": [
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "and",
+          "items": [
+           {
+            "op": "brightness",
+            "target": "menh",
+            "star": "thai_am",
+            "grades": [
+             "H"
+            ]
+           },
+           {
+            "op": "or",
+            "items": [
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_khoa"
+             },
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_quyen"
+             },
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_loc"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "or",
+          "items": [
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "kinh_duong"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "da_la"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_tinh"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "linh_tinh"
+           },
+           {
+            "op": "and",
+            "items": [
+             {
+              "op": "or",
+              "items": [
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "kinh_duong"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "da_la"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "hoa_tinh"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "linh_tinh"
+                ]
+               }
+              ]
+             },
+             {
+              "op": "unresolved",
+              "operand": "formation"
+             }
+            ]
            }
           ]
          }
@@ -66397,6 +67107,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -66487,6 +67198,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -66576,6 +67288,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -66675,6 +67388,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -66780,6 +67494,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
@@ -66879,6 +67594,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -66981,6 +67697,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
@@ -67079,6 +67796,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -67174,6 +67892,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -67270,6 +67989,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -67368,6 +68088,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
@@ -67468,6 +68189,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "EXCLUDED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "EXCLUDED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "EXCLUDED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "EXCLUDED"
      },
@@ -67567,6 +68289,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -67662,6 +68385,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "EXCLUDED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "EXCLUDED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "EXCLUDED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "EXCLUDED"
      },
@@ -67761,6 +68485,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -67860,6 +68585,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "EXCLUDED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "EXCLUDED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "EXCLUDED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "EXCLUDED"
      },
@@ -67959,6 +68685,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -68054,6 +68781,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -68147,6 +68875,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -68240,6 +68969,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[3].items[1].items[2]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -69210,6 +69940,207 @@
            {
             "op": "unresolved",
             "operand": "formation"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "native_sex",
+          "sex": "female"
+         },
+         {
+          "op": "brightness",
+          "target": "menh",
+          "star": "thai_am",
+          "grades": [
+           "H"
+          ]
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "native_sex",
+          "sex": "male"
+         },
+         {
+          "op": "and",
+          "items": [
+           {
+            "op": "brightness",
+            "target": "menh",
+            "star": "thai_am",
+            "grades": [
+             "H"
+            ]
+           },
+           {
+            "op": "unresolved",
+            "operand": "formation"
+           },
+           {
+            "op": "or",
+            "items": [
+             {
+              "op": "tam_phuong_tu_chinh",
+              "target": "menh",
+              "starIds": [
+               "da_la",
+               "hoa_tinh"
+              ]
+             },
+             {
+              "op": "and",
+              "items": [
+               {
+                "op": "or",
+                "items": [
+                 {
+                  "op": "tam_phuong_tu_chinh",
+                  "target": "menh",
+                  "starIds": [
+                   "da_la"
+                  ]
+                 },
+                 {
+                  "op": "tam_phuong_tu_chinh",
+                  "target": "menh",
+                  "starIds": [
+                   "hoa_tinh"
+                  ]
+                 }
+                ]
+               },
+               {
+                "op": "unresolved",
+                "operand": "formation"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "convention": "RU.READING_OPEN",
+     "alternative": "MARKER_IN_HOST",
+     "rewrite": "CARRIER_TO_MARKER (化X read as the Hóa marker in the host palace, any carrier)",
+     "side": "exclusion",
+     "path": "$.items[0].items[0].items[0].items[1]",
+     "exclusion": {
+      "op": "or",
+      "items": [
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "and",
+          "items": [
+           {
+            "op": "brightness",
+            "target": "menh",
+            "star": "thai_am",
+            "grades": [
+             "H"
+            ]
+           },
+           {
+            "op": "or",
+            "items": [
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_khoa"
+             },
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_quyen"
+             },
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_loc"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "or",
+          "items": [
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "kinh_duong"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "da_la"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_tinh"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "linh_tinh"
+           },
+           {
+            "op": "and",
+            "items": [
+             {
+              "op": "or",
+              "items": [
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "kinh_duong"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "da_la"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "hoa_tinh"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "linh_tinh"
+                ]
+               }
+              ]
+             },
+             {
+              "op": "unresolved",
+              "operand": "formation"
+             }
+            ]
            }
           ]
          }
@@ -72700,7 +73631,7 @@
      }
     ]
    },
-   "notes": "Seat-label precedent (CSI-v1-tu_vi-menh-03): the grade written in the row labels the seat; it is not a brightness leaf. Under D-1 the label may be read as a condition (SCH.BRIGHTNESS/GRADE_AS_CONDITION, not computable). DSP-40 (the line itself is cited by DSP-40): chosen Mùi and Thân (利益 is treated as the favourable label against 陷 only for the DSP-40 seat choice; no gloss of 利益 is claimed, R15). BOTH_SEATS and the B10D18 QA variant (Thân only) are recorded. Text anomaly: 甲入生人 (入 has no reading; possibly corrupt); the stems read are 丁庚甲, nothing is added.",
+   "notes": "Seat-label precedent (CSI-v1-tu_vi-menh-03): the grade written in the row labels the seat; it is not a brightness leaf. Under D-1 the label may be read as a condition (SCH.BRIGHTNESS/GRADE_AS_CONDITION, not computable). DSP-40 applied mechanically: chosen Mùi and Thân. Premise: 利益 is taken as the favourable side against 陷 for this seat choice only; its polarity is unglossed (OD-D1-D6 R3, R15). SPECS DSP-40 cites J2:257 for its ALTERNATIVE (both seats; at Ngọ the Thái Âm table supports Đinh), so that citation is the BOTH_SEATS reading and gives the chosen form here no support. BOTH_SEATS and the B10D18 QA variant (Thân only) are recorded. Text anomaly: 甲入生人 (入 has no reading; possibly corrupt); the stems read are 丁庚甲, nothing is added.",
    "witnesses": [
     {
      "kind": "ENGINE_CAST",
@@ -72780,6 +73711,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -72871,6 +73803,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -72959,6 +73892,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -73053,6 +73987,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "EXCLUDED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -73145,6 +74080,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -73237,6 +74173,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "EXCLUDED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -73327,6 +74264,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -73418,6 +74356,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -73508,6 +74447,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -73600,6 +74540,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -73689,6 +74630,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -73776,6 +74718,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -73864,6 +74807,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -73959,6 +74903,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "EXCLUDED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -74051,6 +74996,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -74141,6 +75087,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -74639,6 +75586,207 @@
            {
             "op": "unresolved",
             "operand": "formation"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "native_sex",
+          "sex": "female"
+         },
+         {
+          "op": "brightness",
+          "target": "menh",
+          "star": "thai_am",
+          "grades": [
+           "H"
+          ]
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "native_sex",
+          "sex": "male"
+         },
+         {
+          "op": "and",
+          "items": [
+           {
+            "op": "brightness",
+            "target": "menh",
+            "star": "thai_am",
+            "grades": [
+             "H"
+            ]
+           },
+           {
+            "op": "unresolved",
+            "operand": "formation"
+           },
+           {
+            "op": "or",
+            "items": [
+             {
+              "op": "tam_phuong_tu_chinh",
+              "target": "menh",
+              "starIds": [
+               "da_la",
+               "hoa_tinh"
+              ]
+             },
+             {
+              "op": "and",
+              "items": [
+               {
+                "op": "or",
+                "items": [
+                 {
+                  "op": "tam_phuong_tu_chinh",
+                  "target": "menh",
+                  "starIds": [
+                   "da_la"
+                  ]
+                 },
+                 {
+                  "op": "tam_phuong_tu_chinh",
+                  "target": "menh",
+                  "starIds": [
+                   "hoa_tinh"
+                  ]
+                 }
+                ]
+               },
+               {
+                "op": "unresolved",
+                "operand": "formation"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "convention": "RU.READING_OPEN",
+     "alternative": "MARKER_IN_HOST",
+     "rewrite": "CARRIER_TO_MARKER (化X read as the Hóa marker in the host palace, any carrier)",
+     "side": "exclusion",
+     "path": "$.items[0].items[0].items[0].items[1]",
+     "exclusion": {
+      "op": "or",
+      "items": [
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "and",
+          "items": [
+           {
+            "op": "brightness",
+            "target": "menh",
+            "star": "thai_am",
+            "grades": [
+             "H"
+            ]
+           },
+           {
+            "op": "or",
+            "items": [
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_khoa"
+             },
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_quyen"
+             },
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_loc"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "or",
+          "items": [
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "kinh_duong"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "da_la"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_tinh"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "linh_tinh"
+           },
+           {
+            "op": "and",
+            "items": [
+             {
+              "op": "or",
+              "items": [
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "kinh_duong"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "da_la"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "hoa_tinh"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "linh_tinh"
+                ]
+               }
+              ]
+             },
+             {
+              "op": "unresolved",
+              "operand": "formation"
+             }
+            ]
            }
           ]
          }
@@ -78199,6 +79347,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -78284,6 +79433,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -78372,6 +79522,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -78461,6 +79612,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -78551,6 +79703,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -78637,6 +79790,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -78722,6 +79876,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -78808,6 +79963,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -78897,6 +80053,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -78983,6 +80140,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -79068,6 +80226,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -79157,6 +80316,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -79240,6 +80400,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "APPLIES",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[2]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "APPLIES",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "APPLIES",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
@@ -79668,6 +80829,140 @@
            {
             "op": "unresolved",
             "operand": "formation"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "native_sex",
+          "sex": "female"
+         },
+         {
+          "op": "brightness",
+          "target": "menh",
+          "star": "thai_am",
+          "grades": [
+           "H"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "convention": "RU.READING_OPEN",
+     "alternative": "MARKER_IN_HOST",
+     "rewrite": "CARRIER_TO_MARKER (化X read as the Hóa marker in the host palace, any carrier)",
+     "side": "exclusion",
+     "path": "$.items[0].items[0].items[0].items[1]",
+     "exclusion": {
+      "op": "or",
+      "items": [
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "and",
+          "items": [
+           {
+            "op": "brightness",
+            "target": "menh",
+            "star": "thai_am",
+            "grades": [
+             "H"
+            ]
+           },
+           {
+            "op": "or",
+            "items": [
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_khoa"
+             },
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_quyen"
+             },
+             {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_loc"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "or",
+          "items": [
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "kinh_duong"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "da_la"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_tinh"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "linh_tinh"
+           },
+           {
+            "op": "and",
+            "items": [
+             {
+              "op": "or",
+              "items": [
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "kinh_duong"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "da_la"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "hoa_tinh"
+                ]
+               },
+               {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                 "linh_tinh"
+                ]
+               }
+              ]
+             },
+             {
+              "op": "unresolved",
+              "operand": "formation"
+             }
+            ]
            }
           ]
          }
@@ -81159,6 +82454,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
       "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "UNRESOLVED",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
@@ -81239,6 +82535,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "UNRESOLVED",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -81316,6 +82613,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -81398,6 +82696,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
       "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "UNRESOLVED",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "UNRESOLVED",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
@@ -81477,6 +82776,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "UNRESOLVED",
+      "RU.READING_OPEN/MARKER_IN_HOST@exclusion:$.items[0].items[0].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/B10D18_QA_LAYER@both:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
@@ -94937,7 +96237,7 @@
      }
     },
     {
-     "convention": "SCH.TU_HOA",
+     "convention": "RU.READING_OPEN",
      "alternative": "HOST_CARRIER",
      "rewrite": "MARKER_TO_CARRIER (the host itself carries Hóa Kỵ)",
      "side": "condition",
@@ -95250,8 +96550,8 @@
      "decisive": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[1].items[1]": "UNRESOLVED",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-      "SCH.TU_HOA/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -95321,8 +96621,8 @@
      "decisive": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-      "SCH.TU_HOA/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "DOES_NOT_APPLY"
+      "RU.READING_OPEN/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -95388,8 +96688,8 @@
      "decisive": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-      "SCH.TU_HOA/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "DOES_NOT_APPLY"
+      "RU.READING_OPEN/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -95461,8 +96761,8 @@
      "decisive": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[1].items[1]": "UNRESOLVED",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-      "SCH.TU_HOA/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -95536,8 +96836,8 @@
      "decisive": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[1].items[1]": "UNRESOLVED",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED",
-      "SCH.TU_HOA/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@condition:$.items[1].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -105208,7 +106508,7 @@
      }
     },
     {
-     "convention": "SCH.TU_HOA",
+     "convention": "RU.READING_OPEN",
      "alternative": "HOST_CARRIER",
      "rewrite": "MARKER_TO_CARRIER (the host itself carries Hóa Kỵ)",
      "side": "exclusion",
@@ -106947,8 +108247,8 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "APPLIES",
@@ -107027,8 +108327,8 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -107107,8 +108407,8 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -107191,8 +108491,8 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -107274,8 +108574,8 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "EXCLUDED",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "APPLIES",
@@ -107359,8 +108659,8 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "UNRESOLVED",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -107445,8 +108745,8 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "UNRESOLVED",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "APPLIES",
@@ -107909,7 +109209,7 @@
      }
     },
     {
-     "convention": "SCH.TU_HOA",
+     "convention": "RU.READING_OPEN",
      "alternative": "HOST_CARRIER",
      "rewrite": "MARKER_TO_CARRIER (the host itself carries Hóa Kỵ)",
      "side": "exclusion",
@@ -109368,8 +110668,8 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "APPLIES",
@@ -109448,8 +110748,8 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -109529,8 +110829,8 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -109610,8 +110910,8 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -109689,8 +110989,8 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "APPLIES",
@@ -109770,8 +111070,8 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "APPLIES",
@@ -110566,7 +111866,7 @@
      }
     },
     {
-     "convention": "SCH.TU_HOA",
+     "convention": "RU.READING_OPEN",
      "alternative": "HOST_CARRIER",
      "rewrite": "MARKER_TO_CARRIER (the host itself carries Hóa Kỵ)",
      "side": "exclusion",
@@ -112023,8 +113323,8 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -112099,8 +113399,8 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -112176,8 +113476,8 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -112256,8 +113556,8 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -112339,8 +113639,8 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -112420,8 +113720,8 @@
       "DSP-64/ZONE_HOST@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
-      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES",
-      "SCH.TU_HOA/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED"
+      "RU.READING_OPEN/HOST_CARRIER@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "APPLIES"
      },
      "tuHoaProfileResults": {
       "quanshu-ming-w1-ai": "APPLIES",
@@ -118747,6 +120047,80 @@
      }
     },
     {
+     "convention": "RU.READING_OPEN",
+     "alternative": "MARKER_IN_HOST",
+     "rewrite": "CARRIER_TO_MARKER (化X read as the Hóa marker in the host palace, any carrier)",
+     "side": "condition",
+     "path": "$.items[3]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "native_sex",
+        "sex": "male"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "tham_lang"
+       },
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "unresolved",
+          "operand": "formation"
+         },
+         {
+          "op": "brightness",
+          "target": "menh",
+          "star": "tham_lang",
+          "grades": [
+           "M",
+           "V"
+          ]
+         },
+         {
+          "op": "or",
+          "items": [
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "ta_phu"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "huu_bat"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "or",
+        "items": [
+         {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "hoa_khoa"
+         },
+         {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "hoa_quyen"
+         },
+         {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "hoa_loc"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
      "convention": "SCH.BRIGHTNESS",
      "alternative": "SOURCE_BOUND_W2 (D-1 projection: w2-iztro-juan2 v1 as if OD-D1-D6 were adopted; school rule, never decisive)",
      "rewrite": "SOURCE_TABLE (R12 閑 set rule, R13 no-referent UNRESOLVED, R14 利/利益 pending, R15 words distinct)",
@@ -119156,6 +120530,7 @@
       "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "UNRESOLVED",
       "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "UNRESOLVED",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
      "tuHoaProfileResults": {
@@ -119227,6 +120602,7 @@
       "ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "DOES_NOT_APPLY",
       "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
@@ -119299,6 +120675,7 @@
       "ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "DOES_NOT_APPLY",
       "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
@@ -119376,6 +120753,7 @@
       "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "UNRESOLVED",
       "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
@@ -119449,6 +120827,7 @@
       "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "UNRESOLVED",
       "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
@@ -119524,6 +120903,7 @@
       "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "UNRESOLVED",
       "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
      "tuHoaProfileResults": {
@@ -119600,6 +120980,7 @@
       "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "UNRESOLVED",
       "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "DOES_NOT_APPLY"
      },
      "tuHoaProfileResults": {
@@ -119676,6 +121057,7 @@
       "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2].items[0].items[2]": "UNRESOLVED",
       "RU.READING_OPEN/FOUR_TOMBS_THIN_TUAT_SUU_MUI@condition:$.items[2].items[0].items[0]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/MARKER_IN_HOST@condition:$.items[3]": "UNRESOLVED",
       "SCH.BRIGHTNESS/SOURCE_BOUND_W2@both:$": "UNRESOLVED"
      },
      "tuHoaProfileResults": {
@@ -122096,9 +123478,9 @@
    "left": "M3:menh:thai_duong:20a",
    "right": "M3:menh:thai_am:05a",
    "type": null,
-   "relationStatus": "UNRESOLVED",
-   "peerEffect": "LIVE_PEER",
-   "basis": "Male charts, Sun and Moon at Mùi, Nhâm/Mậu: 三方無化福難豐 (J2:173) against 合局 (J2:254); FORTUNE both; no ruling. Fail-closed."
+   "relationStatus": "UNREACHABLE",
+   "peerEffect": "NONE",
+   "basis": "Unreachable under every D-3 profile (review M1): with Sun and Moon at Mùi, a Nhâm or Mậu chart always has a Hóa in the Mệnh tam hợp (Mậu: Hóa Quyền on Thái Âm in Mệnh; Nhâm: Hóa Lộc on Thiên Lương, in the tam hợp), so 三方無化 never holds where 合局 does. The CONTESTED seen earlier came only from the D-3 guard. Not a live peer."
   },
   {
    "left": "M3:menh:thai_duong:20a",
@@ -123141,7 +124523,7 @@
      "lfLineSha256": "9a28f8ea9d6212e7173b763e9786ec18ea9fb20c2b2f6acc0fa1c930b42ff3bd"
     }
    ],
-   "topic": "J2:164 夜生陷日生廟旺 grades Thái Dương by birth time; J2:165-170 (and the W2 profile) grade it by seat. Both are SOURCE_FACT. They disagree for a day birth at Tí/Sửu/Tuất/Hợi (table 陷) and a night birth at Dần/Mão/Thìn/Tị/Ngọ (table 廟/旺).",
+   "topic": "J2:164 夜生陷日生廟旺 grades Thái Dương by birth time; J2:165-170 (and the W2 profile) grade it by seat. Both are SOURCE_FACT. Their words differ (distinct under R15) for a day birth (廟旺) at Tí, Sửu, Tuất, Hợi (陷), Mùi, Thân (得地) and Dậu (和平), and for a night birth (陷) at Dần, Mão, Thìn, Tị, Ngọ (廟/旺), Mùi, Thân (得地) and Dậu (和平). They agree only for a day birth at Dần-Ngọ and a night birth at Tí, Sửu, Tuất, Hợi.",
    "alternatives": [
     "SEAT_TABLE_GOVERNS (birth time ignored for grade leaves)",
     "BIRTH_TIME_GOVERNS (every Thái Dương grade leaf needs day_night_birth)",
@@ -123151,6 +124533,8 @@
    "affects": [
     "thai_duong:02a",
     "thai_duong:02b",
+    "thai_duong:04c",
+    "thai_duong:04d",
     "thai_duong:02c",
     "thai_duong:02d",
     "thai_duong:06a",

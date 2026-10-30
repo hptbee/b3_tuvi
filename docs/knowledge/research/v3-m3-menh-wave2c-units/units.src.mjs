@@ -125,9 +125,13 @@ const SEATPAIR = (all, strong) => PC(['M3W2C-SEAT-PAIR'], br(...all), [
 const FOURTOMB = () => RUN('RU.READING_OPEN', '四墓 (the four tomb palaces): not defined in J2; conventionally 辰戌丑未, not chosen', [
     { conv: 'RU.READING_OPEN', id: 'FOUR_TOMBS_THIN_TUAT_SUU_MUI', rewrite: 'PLACEHOLDER_TO_BRANCHES (unruled reading, recorded only)', replace: S(br('Thìn', 'Tuất', 'Sửu', 'Mùi')) }]);
 // 化 + one of the host's own Tứ Hóa slots, read disjunctively (DSP-12): the host carries any listed slot.
-const HUA = (star, slots) => PC(['DSP-12'], or(...slots.map((h) => TH(star, h))));
+// 化X readings (review L1): 化X written right after the host itself (陷地化…, 入廟化…, 再化…, 生人…化…) = the host carries the
+// slot; 化X in a list of added stars (加/見…忌) or after another added operand (化忌目疾 after 加兇殺) = the Hóa marker in the
+// host palace. The other reading is always a recorded RU.READING_OPEN alternative, so it can be decisive.
+const HUA = (star, slots) => PC(['DSP-12'], or(...slots.map((h) => TH(star, h))), [
+    { conv: 'RU.READING_OPEN', id: 'MARKER_IN_HOST', rewrite: 'CARRIER_TO_MARKER (化X read as the Hóa marker in the host palace, any carrier)', replace: S(or(...slots.map((h) => SR(['SCH.TU_HOA'], sp(h))))) }]);
 // 化忌 as a marker in the host palace, with the host-carrier reading as a school alternative (both D-3).
-const KY_HOST = (star) => SR(['SCH.TU_HOA'], sp('hoa_ky'), [{ conv: 'SCH.TU_HOA', id: 'HOST_CARRIER', rewrite: 'MARKER_TO_CARRIER (the host itself carries Hóa Kỵ)', replace: TH(star, 'hoa_ky') }]);
+const KY_HOST = (star) => SR(['SCH.TU_HOA'], sp('hoa_ky'), [{ conv: 'RU.READING_OPEN', id: 'HOST_CARRIER', rewrite: 'MARKER_TO_CARRIER (the host itself carries Hóa Kỵ)', replace: TH(star, 'hoa_ky') }]);
 // A placeholder joined with a computable necessary condition: the condition can fail on the chart, never pass alone.
 const NECESSARY = (nec, placeholder) => S(and(nec, placeholder));
 
@@ -287,9 +291,9 @@ const RAW_UNITS = [
         gloss: 'Born at night: fallen.', glossVi: 'Sinh ban đêm thì hãm.',
         valence: 'NEUTRAL', valenceBasis: 'B3_ENCODING (a grade assignment, no verdict)', domains: ['SEAT_GRADE'],
         condition: S(and(HOST('thai_duong'), DN('NIGHT', '夜生: born at night (J2 gives no boundary)'))), exclusion: null,
-        encodeStatus: 'NEEDS_PREDICATE', blockers: ['OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: birth-time grade against the seat table)'],
+        encodeStatus: 'NEEDS_PREDICATE', blockers: ['H-P2-1 day_night_birth', 'OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: birth-time grade against the seat table)'],
         predicateQuestion: 'day_night_birth (J2:164 夜生 / 日生): which births are "night" and which "day"? J2 writes no boundary; J2:818 只以人之本生時 confirms that birth time is meant in the Phụ Mẫu section but gives none either. Unruled alternatives (recorded, never chosen; evaluated per witness): DN-A hour branches 卯-申 day; DN-B 寅-未 day; DN-C 辰-酉 day; DN-D clock 06:00-18:00; DN-E local sunrise to sunset (needs the birthplace). Every set agrees on the hour branches 巳 午 未 (day) and 亥 子 丑 (night); 寅 卯 申 酉 (and 辰, 戌 under DN-C/B) are boundary-sensitive. A second reading, SEAT_HALF (夜生 / 日生 as the Sun at a night-half or day-half seat, compare the QA layer 戌亥子為失輝), is RU.READING_OPEN and needs a seat set that no source defines.',
-        notes: 'A grade-assignment clause (SEAT_GRADE), not a placement verdict. It contradicts the seat table (J2:165-170) on day births at Tí, Sửu, Tuất, Hợi and on night births at Dần-Thìn-Tị-Ngọ-Mão: dispute M3W2C-DN-GRADE (SOURCE_FACT: both written; OWNER_DECISION_REQUIRED: whether birth time overrides, combines with, or is independent of the seat grade). Never chosen.',
+        notes: 'A grade-assignment clause (SEAT_GRADE), not a placement verdict. Its words differ from the seat table (J2:165-170; words are distinct under OD-D1-D6 R15) for a day birth (廟旺) at Tí, Sửu, Tuất, Hợi (陷), Mùi, Thân (得地) or Dậu (和平), and for a night birth (陷) at Dần, Mão, Thìn, Tị, Ngọ (廟/旺), Mùi, Thân (得地) or Dậu (和平): dispute M3W2C-DN-GRADE (SOURCE_FACT: both written; OWNER_DECISION_REQUIRED: whether birth time overrides, combines with, or is independent of the seat grade). Never chosen.',
     },
     {
         id: 'thai_duong:02c', host: 'thai_duong', line: 164, plan: 'M3B1-thai_duong-02', split: 'c', layer: 'PROSE', kind: 'BIRTH_TIME_GRADE',
@@ -297,7 +301,7 @@ const RAW_UNITS = [
         gloss: 'Born by day: in a temple or strong grade.', glossVi: 'Sinh ban ngày thì miếu vượng.',
         valence: 'NEUTRAL', valenceBasis: 'B3_ENCODING (a grade assignment, no verdict)', domains: ['SEAT_GRADE'],
         condition: S(and(HOST('thai_duong'), DN('DAY', '日生: born by day (J2 gives no boundary)'))), exclusion: null,
-        encodeStatus: 'NEEDS_PREDICATE', blockers: ['OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: birth-time grade against the seat table)'],
+        encodeStatus: 'NEEDS_PREDICATE', blockers: ['H-P2-1 day_night_birth', 'OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: birth-time grade against the seat table)'],
         predicateQuestion: 'day_night_birth: see thai_duong:02b (same question and alternatives).',
         notes: 'See thai_duong:02b. 廟旺 here is the grade the clause assigns, not a condition.',
     },
@@ -307,7 +311,7 @@ const RAW_UNITS = [
         gloss: 'A kind heart, a ruddy face, fond of charity.', glossVi: 'Lòng nhân từ, mặt sắc tía, thích cứu giúp bố thí.',
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_WORDING (心慈, 好濟施)', domains: ['CHARACTER'],
         condition: S(and(HOST('thai_duong'), SCOPE1('thai_duong'), CARRY(DN('DAY', '日生 (carried): born by day (J2 gives no boundary)')))), exclusion: null,
-        encodeStatus: 'NEEDS_PREDICATE', blockers: ['D-8 (ATT-CONT)', 'D-8a'],
+        encodeStatus: 'NEEDS_PREDICATE', blockers: ['D-8 (ATT-CONT)', 'D-8a', 'H-P2-1 day_night_birth', 'OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: birth-time grade against the seat table)'],
         notes: 'Trailing remark after 日生廟旺: ATT-CONT carries the day-birth condition (INDEPENDENT: every Thái Dương Mệnh). A third reading carries the grade 廟旺 instead of the birth time; it is recorded here, not computed.',
     },
     {
@@ -346,8 +350,8 @@ const RAW_UNITS = [
         gloss: 'Canh births with Mệnh at Mão: the foremost temple seat.', glossVi: 'Người sinh năm Canh, Mệnh tọa cung Mão: là chỗ miếu bậc nhất.',
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_WORDING (第一廟所)', domains: ['FORTUNE', 'SEAT_GRADE'],
         condition: S(and(HOST('thai_duong'), BR('Mão'), STEM('Canh'))), exclusion: null,
-        encodeStatus: 'READY', blockers: [],
-        notes: 'Agrees with the J2:166 seat label (卯宮廟). Thiên Lương always co-hosts at Mão (a stem-seat clause; SCOPE-1 does not apply). Live peer (Rule E): J2:166 甲庚生人困 at Mão/Dậu names Canh too (opposite polarity, FORTUNE). Structural fact: Canh births give Thái Dương Hóa Lộc in every registered profile (not stated; not a condition).',
+        encodeStatus: 'READY_PENDING_DECISION', blockers: ['OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: 第一廟所 is a seat-grade claim)'],
+        notes: '第一廟所 is a grade claim about the seat, so it lies inside M3W2C-DN-GRADE: under BIRTH_TIME_GOVERNS a Canh night birth at Mão would be 陷 (review M2). Agrees with the J2:166 seat label (卯宮廟). Thiên Lương always co-hosts at Mão (a stem-seat clause; SCOPE-1 does not apply). Live peer (Rule E): J2:166 甲庚生人困 at Mão/Dậu names Canh too (opposite polarity, FORTUNE). Structural fact: Canh births give Thái Dương Hóa Lộc in every registered profile (not stated; not a condition).',
     },
     {
         id: 'thai_duong:04d', host: 'thai_duong', line: 164, plan: 'M3B1-thai_duong-04', split: 'd', layer: 'PROSE', kind: 'STEM_SEAT',
@@ -355,8 +359,8 @@ const RAW_UNITS = [
         gloss: 'Nhâm births (at Mão) come next.', glossVi: 'Người sinh năm Nhâm (Mệnh ở Mão) đứng thứ nhì.',
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_WORDING (次之, after 第一廟所)', domains: ['FORTUNE', 'SEAT_GRADE'],
         condition: S(and(HOST('thai_duong'), CARRY(BR('Mão')), STEM('Nhâm'))), exclusion: null,
-        encodeStatus: 'READY_PENDING_DECISION', blockers: ['D-8 (ATT-CONT)'],
-        notes: '次之 continues 命坐卯宮 (ATT-CONT). Agrees with Thiên Lương J2:335 (卯 與太陽同度, 壬 財官格).',
+        encodeStatus: 'READY_PENDING_DECISION', blockers: ['D-8 (ATT-CONT)', 'OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: 次之 ranks a seat-grade claim)'],
+        notes: '次之 continues 命坐卯宮 (ATT-CONT) and ranks the 第一廟所 seat-grade claim, so it lies inside M3W2C-DN-GRADE. Agrees with Thiên Lương J2:335 (卯 與太陽同度, 壬 財官格).',
     },
     {
         id: 'thai_duong:05a', host: 'thai_duong', line: 164, plan: 'M3B1-thai_duong-05', split: 'a', layer: 'PROSE', kind: 'YEAR_BRANCH',
@@ -491,7 +495,7 @@ const RAW_UNITS = [
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_WORDING (財官格)', domains: ['STATUS', 'WEALTH'],
         condition: S(and(HOST('thai_duong'), DSP40(['Ngọ'], ['Tí', 'Ngọ']), STEM('Đinh', 'Kỷ'))), ex: 'TD_TABLE',
         encodeStatus: 'READY_PENDING_DECISION', blockers: ['DSP-40'], disputes: ['DSP-29', 'DSP-40'],
-        notes: `${SEAT_LABEL_NOTE} DSP-40 (chosen intersection): the favourable verdict at the favourably graded seat (Ngọ) only; BOTH_SEATS is recorded. Tí and Ngọ are solo seats.`,
+        notes: `${SEAT_LABEL_NOTE} DSP-40 (chosen intersection): the favourable verdict at the favourably graded seat (Ngọ) only; BOTH_SEATS is recorded. Premise: 陷 is read as the unfavourable grade against 旺 for this seat choice only; no source glosses the grades (OD-D1-D6 R3). Tí and Ngọ are solo seats.`,
     },
     {
         id: 'thai_duong:10', host: 'thai_duong', line: 165, plan: 'M3B1-thai_duong-10', layer: 'BRANCH_TABLE', kind: 'TABLE_ROW', seatLabel: '子陷／午旺', seatText: '子宮陷午宮旺',
@@ -527,9 +531,9 @@ const RAW_UNITS = [
         clause: '寅宮旺申宮得地與巨門同度，丁己甲庚生人財官格',
         gloss: 'Dần strong / Thân fitting, with Cự Môn: Đinh, Kỷ, Giáp, Canh births form a wealth-and-office pattern.', glossVi: 'Dần vượng, Thân đắc địa, đồng độ Cự Môn: người sinh năm Đinh, Kỷ, Giáp, Canh được cách tài quan.',
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_WORDING (財官格)', domains: ['STATUS', 'WEALTH'],
-        condition: S(and(HOST('thai_duong'), BR('Dần', 'Thân'), HOST('cu_mon'), STEM('Đinh', 'Kỷ', 'Giáp', 'Canh'))), ex: 'TD_TABLE',
-        encodeStatus: 'READY_PENDING_DECISION', blockers: ['D-1 (seat label)'], disputes: TABLE_DISPUTES,
-        notes: `${SEAT_LABEL_NOTE} Both seat grades favourable (旺, 得地): both seats (wave 1b thien_tuong:10). Shown with Cự Môn J2:296 (wave 1b cu_mon:13; Canh agrees; DSP-22 pattern, unlisted).`,
+        condition: S(and(HOST('thai_duong'), SEATPAIR(['Dần', 'Thân'], ['Dần']), HOST('cu_mon'), STEM('Đinh', 'Kỷ', 'Giáp', 'Canh'))), ex: 'TD_TABLE',
+        encodeStatus: 'READY_PENDING_DECISION', blockers: ['D-1 (seat label)', 'D-8 (M3W2C-SEAT-PAIR)'], disputes: ['DSP-29', 'DSP-40'],
+        notes: `${SEAT_LABEL_NOTE} Two different grades (旺, 得地); the polarity of 得地 is unglossed (OD-D1-D6 R3), so the seat attachment is the unruled M3W2C-SEAT-PAIR: both seats kept (as wave 1b thien_tuong:10), Dần only recorded. Shown with Cự Môn J2:296 (wave 1b cu_mon:13; Canh agrees; DSP-22 pattern, unlisted).`,
     },
     {
         id: 'thai_duong:14', host: 'thai_duong', line: 168, plan: 'M3B1-thai_duong-14', layer: 'BRANCH_TABLE', kind: 'TABLE_ROW', seatLabel: '旺',
@@ -565,7 +569,7 @@ const RAW_UNITS = [
         valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_WORDING (孤寡)', domains: ['KIN'],
         condition: S(and(HOST('thai_duong'), BR('Tuất'))), exclusion: null,
         encodeStatus: 'READY_PENDING_DECISION', blockers: ['D-1 (seat label)'], disputes: TABLE_DISPUTES,
-        notes: `${SEAT_LABEL_NOTE} 反背 here labels the seat (with 陷); it is not a condition. Its meaning is undefined (also J2:174, 270, 818). OD-INTERP-02.`,
+        notes: `${SEAT_LABEL_NOTE} 反背 sits in a table row after the seat and its grade (戌宮陷反背), so under the seat-label precedent it labels the seat and the seat is the condition. In the J2:174 verse (失陷太陽居反背) it is the predicate of a seatless condition with no seat to carry it, so there it stays an RU.READING_OPEN placeholder (thai_duong:21a). Its meaning is undefined (also J2:270, 818). OD-INTERP-02.`,
     },
     {
         id: 'thai_duong:18', host: 'thai_duong', line: 170, plan: 'M3B1-thai_duong-18', layer: 'BRANCH_TABLE', kind: 'TABLE_ROW', seatLabel: '丑陷／未得地',
@@ -574,7 +578,7 @@ const RAW_UNITS = [
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_WORDING (財官格)', domains: ['STATUS', 'WEALTH'],
         condition: S(and(HOST('thai_duong'), DSP40(['Mùi'], ['Sửu', 'Mùi']), HOST('thai_am'), RUN('RU.UNDEFINED_SET', '吉星 (which auspicious stars)'))), ex: 'TD_TABLE',
         encodeStatus: 'ENCODABLE_PENDING_RESEARCH', blockers: ['DSP-40', 'RU.UNDEFINED_SET (吉星)'], disputes: ['DSP-29', 'DSP-40'],
-        notes: `${SEAT_LABEL_NOTE} DSP-40 chosen: Mùi only (Sửu 陷). Pair line: the same configuration is Thái Âm in Mệnh (menh:thai_am, J2:255 Sửu / J2:257 Mùi rows; shown together, not duplicated).`,
+        notes: `${SEAT_LABEL_NOTE} DSP-40 chosen: Mùi only (Sửu 陷). Premise: 得地 is taken as the favourable side against 陷 for this seat choice only; its polarity is unglossed (OD-D1-D6 R3); BOTH_SEATS recorded. Pair line: the same configuration is Thái Âm in Mệnh (menh:thai_am, J2:255 Sửu / J2:257 Mùi rows; shown together, not duplicated).`,
     },
     // ---- 男命 verses J2:172-174 (heading J2:171)
     {
@@ -634,7 +638,7 @@ const RAW_UNITS = [
         valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_WORDING (蹇昧, 破家財)', domains: ['FORTUNE', 'WEALTH'],
         condition: S(and(SEX('male'), HOST('thai_duong'), TD_21CORE())), exclusion: null,
         encodeStatus: 'ENCODABLE_PENDING_RESEARCH', blockers: ['D-3', 'DSP-11', 'DSP-64', 'RU.READING_OPEN (失陷 / 反背)'],
-        notComputableExtra: ['SCH.TU_HOA/HOST_CARRIER (化忌逢之 read as Thái Dương itself carrying Hóa Kỵ; recorded, not generated inside the DSP-64 shape)'],
+        notComputableExtra: ['RU.READING_OPEN/HOST_CARRIER (化忌逢之 read as Thái Dương itself carrying Hóa Kỵ; recorded, not generated inside the DSP-64 shape)'],
         notes: '失陷 is not a word of the J2 table (陷, 陷地, 陷宮 are), so it is not a brightness leaf; 反背 is undefined. 化忌逢之: a single-star meeting verb (DSP-64 shape, wave 1b).',
     },
     {
@@ -834,7 +838,7 @@ const RAW_UNITS = [
             { conv: 'DSP-40', id: 'B10D18_QA_VARIANT', rewrite: 'SEAT_NARROW (QA layer grades 未 陷: the favourable seat is Thân only)', replace: S(br('Thân')) }]), STEM('Đinh', 'Canh', 'Giáp'))), ex: 'TA_TABLE',
         encodeStatus: 'READY_PENDING_DECISION', blockers: ['DSP-40'], disputes: ['DSP-29', 'DSP-40', 'B10D18'],
         inadmissible: ['SCOPE-1/REPLACE: every seat has an unstated co-host (Thiên Đồng at Ngọ, Thái Dương at Mùi, Thiên Cơ at Thân); no SCOPE-1 node (A3).'],
-        notes: `${SEAT_LABEL_NOTE} DSP-40 (the line itself is cited by DSP-40): chosen Mùi and Thân (利益 is treated as the favourable label against 陷 only for the DSP-40 seat choice; no gloss of 利益 is claimed, R15). BOTH_SEATS and the B10D18 QA variant (Thân only) are recorded. Text anomaly: 甲入生人 (入 has no reading; possibly corrupt); the stems read are 丁庚甲, nothing is added.`,
+        notes: `${SEAT_LABEL_NOTE} DSP-40 applied mechanically: chosen Mùi and Thân. Premise: 利益 is taken as the favourable side against 陷 for this seat choice only; its polarity is unglossed (OD-D1-D6 R3, R15). SPECS DSP-40 cites J2:257 for its ALTERNATIVE (both seats; at Ngọ the Thái Âm table supports Đinh), so that citation is the BOTH_SEATS reading and gives the chosen form here no support. BOTH_SEATS and the B10D18 QA variant (Thân only) are recorded. Text anomaly: 甲入生人 (入 has no reading; possibly corrupt); the stems read are 丁庚甲, nothing is added.`,
     },
     {
         id: 'thai_am:10a', host: 'thai_am', line: 258, plan: 'M3B1-thai_am-10', layer: 'BRANCH_TABLE', kind: 'TABLE_ROW', seatLabel: '入廟',
@@ -1238,7 +1242,7 @@ const AUTHORED_RELATIONS = [
     { left: 'thai_duong:06a', right: 'thai_duong:12', type: null, relationStatus: 'COMPATIBLE_NO_RELATION', peerEffect: 'SHOWN_TOGETHER', basis: 'WEALTH/STATUS against FORTUNE (domain rule): shown together.' },
     { left: 'thai_duong:18', right: 'thai_am:07', type: null, relationStatus: 'COMPATIBLE_NO_RELATION', peerEffect: 'SHOWN_TOGETHER', basis: 'Same pair (Sun and Moon at Sửu): both favourable; the two entries grade their own star.' },
     { left: 'thai_duong:18', right: 'thai_am:09', type: null, relationStatus: 'COMPATIBLE_NO_RELATION', peerEffect: 'SHOWN_TOGETHER', basis: 'Same pair at Mùi: both favourable.' },
-    { left: 'thai_duong:20a', right: 'thai_am:05a', type: null, relationStatus: 'UNRESOLVED', peerEffect: 'LIVE_PEER', basis: 'Male charts, Sun and Moon at Mùi, Nhâm/Mậu: 三方無化福難豐 (J2:173) against 合局 (J2:254); FORTUNE both; no ruling. Fail-closed.' },
+    { left: 'thai_duong:20a', right: 'thai_am:05a', type: null, relationStatus: 'UNREACHABLE', peerEffect: 'NONE', basis: 'Unreachable under every D-3 profile (review M1): with Sun and Moon at Mùi, a Nhâm or Mậu chart always has a Hóa in the Mệnh tam hợp (Mậu: Hóa Quyền on Thái Âm in Mệnh; Nhâm: Hóa Lộc on Thiên Lương, in the tam hợp), so 三方無化 never holds where 合局 does. The CONTESTED seen earlier came only from the D-3 guard. Not a live peer.' },
     { left: 'thai_duong:20a', right: 'thai_am:07', type: null, relationStatus: 'COMPATIBLE_NO_RELATION', peerEffect: 'SHOWN_TOGETHER', basis: 'FORTUNE against STATUS/WEALTH (domain rule).' },
     { left: 'thai_am:05b', right: 'thai_am:05d', type: null, relationStatus: 'COMPATIBLE_NO_RELATION', peerEffect: 'SHOWN_TOGETHER', basis: 'Ất at Hợi: 上格 and 合格 (same polarity, different degree).' },
     { left: 'thai_am:05c', right: 'thai_am:10a', type: 'supports', relationStatus: 'SAME_FAMILY', peerEffect: 'SHOWN_TOGETHER', basis: 'Đinh at Hợi favourable in both (J2:254, J2:258); same file, not corroboration.' },
@@ -1266,9 +1270,9 @@ const AUTHORED_RELATIONS = [
 // Packet-local disputes (none is resolved here; each stays visible until the owner decides).
 export const PACKET_DISPUTES = [
     { id: 'M3W2C-DN-GRADE', kind: 'SOURCE_CONFLICT', state: 'OPEN', label: 'OWNER_DECISION_REQUIRED (D-1 adjacent)', lines: [164, 165, 166, 167, 168, 169, 170],
-        topic: 'J2:164 夜生陷日生廟旺 grades Thái Dương by birth time; J2:165-170 (and the W2 profile) grade it by seat. Both are SOURCE_FACT. They disagree for a day birth at Tí/Sửu/Tuất/Hợi (table 陷) and a night birth at Dần/Mão/Thìn/Tị/Ngọ (table 廟/旺).',
+        topic: 'J2:164 夜生陷日生廟旺 grades Thái Dương by birth time; J2:165-170 (and the W2 profile) grade it by seat. Both are SOURCE_FACT. Their words differ (distinct under R15) for a day birth (廟旺) at Tí, Sửu, Tuất, Hợi (陷), Mùi, Thân (得地) and Dậu (和平), and for a night birth (陷) at Dần, Mão, Thìn, Tị, Ngọ (廟/旺), Mùi, Thân (得地) and Dậu (和平). They agree only for a day birth at Dần-Ngọ and a night birth at Tí, Sửu, Tuất, Hợi.',
         alternatives: ['SEAT_TABLE_GOVERNS (birth time ignored for grade leaves)', 'BIRTH_TIME_GOVERNS (every Thái Dương grade leaf needs day_night_birth)', 'COMBINED (both must agree; otherwise UNRESOLVED)', 'SEAT_HALF reading of 夜生/日生 (no conflict, but needs an undefined seat set)'],
-        affects: ['thai_duong:02a', 'thai_duong:02b', 'thai_duong:02c', 'thai_duong:02d', 'thai_duong:06a', 'thai_duong:06b', 'thai_duong:08a', 'thai_duong:23b', 'every Thái Dương table row (seat labels)'] },
+        affects: ['thai_duong:02a', 'thai_duong:02b', 'thai_duong:04c', 'thai_duong:04d', 'thai_duong:02c', 'thai_duong:02d', 'thai_duong:06a', 'thai_duong:06b', 'thai_duong:08a', 'thai_duong:23b', 'every Thái Dương table row (seat labels)'] },
     { id: 'M3W2C-TA-SEAT-LABEL', kind: 'SOURCE_VARIANT', state: 'OPEN', label: 'SOURCE_VARIANT', lines: [258, 260],
         topic: 'Thái Âm at Dậu/Tuất/Hợi: the table J2:258 (and W2) writes 入廟; the male verse J2:260 writes 酉戌亥垣為得地. The QA layer (B10D18 record) writes 以酉戌亥子丑為得垣.',
         alternatives: ['TABLE_LABEL 入廟', 'VERSE_LABEL 得地'], affects: ['thai_am:10a', 'thai_am:11b'] },

@@ -105,10 +105,10 @@ If it exists, you may read it, but the specification below governs. Do not copy 
     - Copy `healthStatus` onto units when it is authored.
 15. **Expected build counts** (assert in the validator):
     - 98 units: thai_duong 44, thai_am 27, tham_lang 27.
-    - encodeStatus: READY 3, READY_PENDING_DECISION 53, ENCODABLE_PENDING_RESEARCH 29, NEEDS_PREDICATE 11, MIGRATION_PENDING 2.
-    - 116 relations, 6 LIVE_PEER.
+    - encodeStatus: READY 2, READY_PENDING_DECISION 54, ENCODABLE_PENDING_RESEARCH 29, NEEDS_PREDICATE 11, MIGRATION_PENDING 2.
+    - 116 relations, 5 LIVE_PEER (one more is UNREACHABLE, peerEffect NONE).
     - 3 identity clauses, 3 notAuthored spans, 2 planGaps.
-    - 546 witnesses: POSITIVE 116, NEGATIVE 216, UNRESOLVED 202, EXCLUDED 7, CONTESTED 5. Witness ids are unique within a unit.
+    - 547 witnesses: POSITIVE 116, NEGATIVE 216, UNRESOLVED 203, EXCLUDED 7, CONTESTED 5. Witness ids are unique within a unit.
     - Positive results: APPLIES 13, APPLIES_UNDER_CONVENTION 7, CONTESTED 1, UNRESOLVED 77.
 
 ## 3. Evaluator changes (relative to wave 1b `tools/eval-lib.mjs`)
@@ -148,7 +148,7 @@ Copy the wave 1b checks (re-hash, plan coverage, MIGRATION_PENDING, tree limits,
 2. **No missing clause.** Every plan row of the three cells is covered by a unit or an identity record, and the two plan gaps are exactly: J2:258 `吉星眾大貴` and J2:274 `，財官格`.
 3. **Status rules:**
    - No unit is `READY` if any blocker begins with `D-` or names a PROJECT_CONVENTION.
-   - The `READY` units are exactly `thai_duong:04c`, `thai_am:05a` and `thai_am:05b`.
+   - The `READY` units are exactly `thai_am:05a` and `thai_am:05b`. (`thai_duong:04c` became READY_PENDING_DECISION after review M2.)
 4. **Migrations.** MIGRATION_PENDING units are exactly:
    - `tham_lang:08a` → CSI-v1-tu_vi-menh-22;
    - `tham_lang:08b` → CSI-v1-tu_vi-menh-21.
@@ -170,7 +170,10 @@ Copy the wave 1b checks (re-hash, plan coverage, MIGRATION_PENDING, tree limits,
 8. **Witnesses:**
    - Every unit has ≥ 1 POSITIVE and ≥ 2 NEGATIVE witnesses, including one whose required Mệnh main set lacks the host.
    - Every witness is `ENGINE_CAST` with integer cast fields.
-9. **Placeholders.** Every `unresolved` node has `placeholderFor`, and every NEED node has `predicateNeed` and `unresolvedReason: PREDICATE_UNSUPPORTED`.
+9. **Placeholders.**
+   - Every `unresolved` node has `placeholderFor`, except CONVENTION_OPEN placeholders. Those are nodes of origin PROJECT_CONVENTION, named by their convention ids, as in wave 1b; there are 53.
+   - Every NEED node has `predicateNeed` and `unresolvedReason: PREDICATE_UNSUPPORTED`.
+11. **LIVE_PEER reachability (review M1).** `witness-verification.json` `summary.livePeerReachability` must hold an entry with `reachable: true` for every LIVE_PEER relation. `tools/eval-lib.mjs` `livePeerReachability` sets `reachable` when both sides are live on one witness chart under one complete D-3 profile, with the guard lifted.
 10. **Verification binding.** `witness-verification.json` `summary.unitsSha256` equals the SHA-256 of `wave2c-units.json`, and `failures === 0`.
 
 ## 5. Tamper tests (node:test). Each must make the validator or the builder fail.

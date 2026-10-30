@@ -8,8 +8,8 @@ This handoff is AI domain research by Claude (claude-opus-5-5). It is research o
 
 | Status | Count | Action |
 | --- | ---: | --- |
-| READY | 3 | Encode now: `thai_duong:04c`, `thai_am:05a`, `thai_am:05b`. They are stem-and-seat clauses with no convention. `05a` and `04c` have live peers, so on a matching chart they evaluate CONTESTED, not APPLIES. |
-| READY_PENDING_DECISION | 53 | Encode now. Each stays fail-closed until its D-1, D-3 or D-8 blocker is decided. |
+| READY | 2 | Encode now: `thai_am:05a` and `thai_am:05b`, stem-and-seat clauses with no convention. `05a` has a live peer (J2:256), so a matching Mão chart evaluates CONTESTED. `thai_duong:04c` is no longer READY: its 第一廟所 is a seat-grade claim inside M3W2C-DN-GRADE. |
+| READY_PENDING_DECISION | 54 | Encode now. Each stays fail-closed until its D-1, D-3 or D-8 blocker is decided. |
 | ENCODABLE_PENDING_RESEARCH | 29 | Encode with placeholders. They stay UNRESOLVED until a definition exists (殺, 吉星, 惡殺, 四墓, 反背, 正照/反照, 守照官祿, 會同陽, 沖破). |
 | NEEDS_PREDICATE | 11 | Wait for H-P2-1: day_night_birth (3), body_palace (5), birth_year_branch (3). |
 | MIGRATION_PENDING | 2 | `tham_lang:08a` → CSI-v1-tu_vi-menh-22 and `tham_lang:08b` → CSI-v1-tu_vi-menh-21, both on primary J2:274. Migrate them (H-P1-3) and add the menh:tham_lang anchor. **Do not encode them twice.** This agrees with the existing-content reconciliation inventory. |
@@ -38,6 +38,8 @@ None of these is enabled by this packet. Do not add a guessed operator.
 - Each witness records `tuHoaProfileResults` for the five complete profiles (the whole tree under one profile) and `tuHoaCrossProfile` (L-10). These are fixtures for D3_IMPLEMENTATION_SPEC §5, tests 1–5:
   - Sensitive units (Canh/Tân/Nhâm): `tuHoa.sensitiveStems`.
   - Non-sensitive units: thai_am:12 and tham_lang:15b. Their profiles never disagree.
+- 化X readings follow one rule: right after the host it means the host carrier; in an added list it means the marker in the host palace. The other reading is always an RU.READING_OPEN alternative (`MARKER_IN_HOST`, `HOST_CARRIER`), so it can be decisive.
+- LIVE_PEER relations must be reachable under at least one profile with the guard lifted. `witness-verification.json` → `summary.livePeerReachability` records this, and the validator checks it.
 - Concessive Hóa (J2:164 雖化權祿, J2:174 命強化祿也無益) is **not** a condition. Its conditional reading is a recorded alternative (`RU.READING_OPEN/CONCESSIVE_AS_CONDITION` on thai_duong:06b).
 
 ## 5. Fields beyond wave 1b
