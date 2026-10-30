@@ -1,0 +1,4272 @@
+{
+ "schema": "b3.v3-m3-wave2a-witness-verification/1",
+ "about": "Engine verification of the ENGINE_CAST witnesses of wave2a-units.json. Evidence for the research packet; not normative, not a release, not an independent golden (placements are production-engine output, F-01 open).",
+ "summary": {
+  "units": 44,
+  "witnesses": 197,
+  "witnessesByRole": {
+   "POSITIVE": 50,
+   "UNRESOLVED": 39,
+   "NEGATIVE": 101,
+   "CONTESTED": 4,
+   "EXCLUDED": 3
+  },
+  "failures": 0,
+  "unitsSha256": "ef645dc1a73e4492fe2a630589c66220ea118a3449a8a84c6612e28f59f91dee",
+  "evaluatedWith": "evaluateContextualEntry per tree + D-3 transformed-operand guard + contract §7.1 (incl. row 3) + anchor invariant + packet relations (LIVE_PEER) + every recorded alternative (§7.2)"
+ },
+ "rows": [
+  {
+   "unitId": "M3:menh:thien_co:02a",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_SCOPE-1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:02b",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "ATT-CONT"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "ATT-CONT"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "ATT-CONT"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "ATT-CONT"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_SCOPE-1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:03a",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "APPLIES",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "APPLIES",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "DSP-64"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:03b",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "seat_label",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "hoaStatementOk": true,
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:03c",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-59",
+      "DSP-64"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-59",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "APPLIES",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_1",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [
+      "DSP-59",
+      "DSP-64"
+     ],
+     "observed": "CONTESTED",
+     "decisive": [
+      "DSP-59",
+      "DSP-64"
+     ],
+     "livePeers": [
+      "M3:menh:thien_co:04"
+     ],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "CONTESTED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "CONTESTED",
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_2",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_4",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:04",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:thien_co:03c",
+      "M3:menh:thien_co:08"
+     ],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "CONTESTED",
+      "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "CONTESTED",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "CONTESTED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "positive_1",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-12"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-12"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "APPLIES",
+      "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_2",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-12"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-12"
+     ],
+     "livePeers": [
+      "M3:menh:thien_co:03c"
+     ],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "UNRESOLVED",
+      "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:thien_co:08",
+      "menh:cu_mon@J2:295"
+     ],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_4",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-12/PAIR_CONJUNCTIVE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:05",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_SCOPE-1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:06",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-59"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-59"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@condition:$.items[2]": "UNRESOLVED",
+      "RD-10/NO_SEX_GATE@condition:$.items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [
+      "DSP-64"
+     ],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@condition:$.items[2]": "UNRESOLVED",
+      "RD-10/NO_SEX_GATE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [
+      "RD-10"
+     ],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [
+      "RD-10"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@condition:$.items[2]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@condition:$.items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@condition:$.items[2]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:07",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "APPLIES",
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "M3W2A-WITNESS-VARIANT"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "M3W2A-WITNESS-VARIANT"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
+      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "APPLIES",
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "DOES_NOT_APPLY",
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "DOES_NOT_APPLY",
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_4",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "DOES_NOT_APPLY",
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_DSP-59",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-59",
+      "DSP-64"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-59",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[2]": "APPLIES",
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[2]": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:08",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "RD-10"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "RD-10"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_1",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [
+      "M3W2A-EX-DOMAIN",
+      "RD-10"
+     ],
+     "observed": "CONTESTED",
+     "decisive": [
+      "M3W2A-EX-DOMAIN",
+      "RD-10"
+     ],
+     "livePeers": [
+      "M3:menh:thien_co:04"
+     ],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "CONTESTED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "CONTESTED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "CONTESTED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "CONTESTED",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "EXCLUDED",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "CONTESTED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_2",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-59",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-59",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "UNRESOLVED",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:thien_co:04",
+      "menh:cu_mon@J2:295"
+     ],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_4",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[1].items[1].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:09",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "RD-10"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "RD-10"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "APPLIES",
+      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "APPLIES",
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-59",
+      "EX-4",
+      "M3W2A-EX-DOMAIN"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-59",
+      "EX-4",
+      "M3W2A-EX-DOMAIN"
+     ],
+     "livePeers": [
+      "M3:menh:thien_co:17"
+     ],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "CONTESTED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "CONTESTED",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "EXCLUDED",
+      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "UNRESOLVED",
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "UNRESOLVED",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_2",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "M3W2A-WITNESS-VARIANT"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "M3W2A-WITNESS-VARIANT"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "UNRESOLVED",
+      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "APPLIES",
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "DOES_NOT_APPLY",
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_4",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-WITNESS-VARIANT/J2_TEXT@condition:$.items[3]": "DOES_NOT_APPLY",
+      "M3W2A-WITNESS-VARIANT/SCAN_S90@condition:$.items[3]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[0]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:10",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:11",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_1",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:thien_luong:17b"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:thien_luong:17b"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:12",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded_1",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "DSP-12",
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "DSP-12",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "EXCLUDED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "EXCLUDED",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "EXCLUDED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_2",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-12",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-12",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_3",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_4",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_5",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_DSP-58",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58",
+      "DSP-64"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:13",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded_1",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "DSP-12",
+      "EX-4"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "DSP-12",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "EXCLUDED",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "EXCLUDED",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "EXCLUDED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_DSP-64",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-64"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "APPLIES",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_M3W1B-ROW-SEAT",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [
+      "M3W1B-ROW-SEAT"
+     ],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [
+      "M3W1B-ROW-SEAT"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-12/PAIR_CONJUNCTIVE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_PHUONG@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "UNRESOLVED",
+      "RD-10/NO_SEX_GATE@exclusion:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:14a",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-64"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "APPLIES",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "APPLIES",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "APPLIES",
+      "EX-1/NO_TAIL@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_4",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_EX-1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "EX-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "EX-1"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:14b",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-59",
+      "DSP-64"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-59",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@condition:$.items[2].items[0]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[3]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@condition:$.items[2].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[3]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2].items[0]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2].items[0]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [
+      "ATT-CONT"
+     ],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [
+      "ATT-CONT"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2].items[0]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2].items[0]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_DSP-11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "UNRESOLVED",
+      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "UNRESOLVED",
+      "DSP-59/HOST_ANY@condition:$.items[2].items[0]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[3]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@condition:$.items[2].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[3]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2].items[0]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:15",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "hoaStatementOk": true,
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:16a",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:16b",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "excluded_1",
+     "role": "EXCLUDED",
+     "expected": "EXCLUDED",
+     "expectedDecisive": [
+      "EX-1"
+     ],
+     "observed": "EXCLUDED",
+     "decisive": [
+      "EX-1"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "EXCLUDED",
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_co:17",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_1",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [
+      "M3W2A-EX-DOMAIN"
+     ],
+     "observed": "CONTESTED",
+     "decisive": [
+      "M3W2A-EX-DOMAIN"
+     ],
+     "livePeers": [
+      "M3:menh:thien_co:09"
+     ],
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_4",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:02",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[1]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[1]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:03",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:04",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-59",
+      "DSP-64"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-59",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[1]": "APPLIES",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:05a",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES",
+      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:05b",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[2]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[2]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[2]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_DSP-11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "DSP-64"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[2]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "seat_label",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[2]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[2]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:06a",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_DSP-11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "DSP-64"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[1].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[1].items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:06b",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:07a",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_SCOPE-1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:07b",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES",
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_SCOPE-1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED",
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:07c",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "seat_label",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:08",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "positive_1",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "APPLIES",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_2",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_4",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_DSP-11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:09",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[2]": "APPLIES",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[2].items[1].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[2]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[2].items[1].items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "APPLIES",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1]": "APPLIES",
+      "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[2].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[2].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "UNRESOLVED",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[2].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[2].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[2].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[2].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:10",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "APPLIES",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "EX-4"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_DSP-11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_DSP-58",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:11",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_DSP-11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "EX-2",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:12",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [
+      "M3W1B-ROW-SEAT"
+     ],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [
+      "M3W1B-ROW-SEAT"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W1B-ROW-SEAT/UNATTACHED@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:13",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-58",
+      "EX-4"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-58",
+      "EX-4"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[2]": "APPLIES",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[2].items[1].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[2]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[2].items[1].items[0].items[1]": "APPLIES",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "APPLIES",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1]": "APPLIES",
+      "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "APPLIES",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "EX-4/WHICH_ENTRY_THIEN_DONG@exclusion:$": "UNRESOLVED",
+      "M3W2A-TWO-SEAT/BOTH_SEATS@condition:$.items[1]": "APPLIES",
+      "M3W2A-TWO-SEAT/INTERSECTION@condition:$.items[1]": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "APPLIES",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "M3W2A-TWO-SEAT"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "M3W2A-TWO-SEAT"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[2].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[2]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[2].items[1].items[0].items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "UNRESOLVED",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "UNRESOLVED",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "UNRESOLVED",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
+      "EX-4/WHICH_ENTRY_THIEN_DONG@exclusion:$": "UNRESOLVED",
+      "M3W2A-TWO-SEAT/BOTH_SEATS@condition:$.items[1]": "APPLIES",
+      "M3W2A-TWO-SEAT/INTERSECTION@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "UNRESOLVED",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[2].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[2].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "EX-4/WHICH_ENTRY_THIEN_DONG@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-TWO-SEAT/BOTH_SEATS@condition:$.items[1]": "DOES_NOT_APPLY",
+      "M3W2A-TWO-SEAT/INTERSECTION@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[2].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[1].items[2]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[2].items[1].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[1]": "DOES_NOT_APPLY",
+      "DSP-58/ALL_CHARTS@exclusion:$.items[2]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[2].items[1].items[0]": "DOES_NOT_APPLY",
+      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "EX-4/WHICH_ENTRY_THIEN_DONG@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2A-TWO-SEAT/BOTH_SEATS@condition:$.items[1]": "DOES_NOT_APPLY",
+      "M3W2A-TWO-SEAT/INTERSECTION@condition:$.items[1]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE@both:$": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/SEAT_LABEL_OWN_TABLE×M3W2A-341-READING/SEAT_LIST@both:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:14a",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_SCOPE-1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "SCOPE-1"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:14b",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "DSP-59",
+      "DSP-64"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "DSP-59",
+      "DSP-64"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[0].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "APPLIES",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[0].items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "APPLIES",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[0]": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "unresolved_1",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64",
+      "EX-1",
+      "EX-2"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64",
+      "EX-1",
+      "EX-2"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[0].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[0].items[1]": "APPLIES",
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "APPLIES",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[0]": "APPLIES",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[0]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@exclusion:$.items[0].items[0].items[1]": "DOES_NOT_APPLY",
+      "DSP-59/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@condition:$.items[2]": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[2]": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@exclusion:$.items[0].items[0]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:15",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2A-341-READING/GRADE_TEMPLE@condition:$.items[3]": "UNRESOLVED",
+      "M3W2A-341-READING/SEAT_LIST@condition:$.items[3]": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2A-341-READING/GRADE_TEMPLE@condition:$.items[3]": "DOES_NOT_APPLY",
+      "M3W2A-341-READING/SEAT_LIST@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2A-341-READING/GRADE_TEMPLE@condition:$.items[3]": "DOES_NOT_APPLY",
+      "M3W2A-341-READING/SEAT_LIST@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_M3W2A-341-READING",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "M3W2A-341-READING"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "M3W2A-341-READING"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2A-341-READING/GRADE_TEMPLE@condition:$.items[3]": "UNRESOLVED",
+      "M3W2A-341-READING/SEAT_LIST@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:16",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "UNRESOLVED",
+      "EX-2/NO_ZONE@condition:$.items[2]": "UNRESOLVED",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "conv_DSP-11",
+     "role": "UNRESOLVED",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "DSP-11",
+      "EX-2"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "DSP-11",
+      "EX-2"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[2].items[1]": "UNRESOLVED",
+      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[2].items[1]": "DOES_NOT_APPLY",
+      "EX-2/NO_ZONE@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCH.BRIGHTNESS/IDLE_SEAT_J2_59@condition:$.items[3]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:17a",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "CONTESTED",
+     "expectedDecisive": [
+      "M3W2A-EX-DOMAIN"
+     ],
+     "observed": "CONTESTED",
+     "decisive": [
+      "M3W2A-EX-DOMAIN"
+     ],
+     "livePeers": [
+      "M3:menh:thien_luong:17b"
+     ],
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@exclusion:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:17b",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [],
+     "observed": "UNRESOLVED",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:thien_luong:17a"
+     ],
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "UNRESOLVED"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2A-EX-DOMAIN/ENTAILED_AS_ARM@relation:$": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_luong:17c",
+   "witnesses": [
+    {
+     "id": "positive_0",
+     "role": "POSITIVE",
+     "expected": "UNRESOLVED",
+     "expectedDecisive": [
+      "ATT-CONT"
+     ],
+     "observed": "UNRESOLVED",
+     "decisive": [
+      "ATT-CONT"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_1",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [
+      "ATT-CONT"
+     ],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [
+      "ATT-CONT"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "APPLIES"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_2",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_3",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {
+      "ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  }
+ ]
+}

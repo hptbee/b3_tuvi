@@ -1,0 +1,90 @@
+{
+ "schema": "b3.v3-m3-wave2-reconciliation-conventions/1",
+ "about": "Packet-local convention registry (authored, Claude; AI domain research, not an owner decision). Same fields as ../v3-domain-rulings-p1/conventions.json, ../v3-p2-ref001-star-specs/p2-conventions.json and ../v3-m3-menh-wave1b-units/conventions.local.json. All three entries are unruled (D-8). Codex must load this file next to the P1 and P2 registries before encoding the gap units.",
+ "conventions": [
+  {
+   "id": "M3W2D-SANHE-OWN",
+   "origin": "PROJECT_CONVENTION",
+   "title": "三合照 (a star shining from the three harmonies): does the palace itself count?",
+   "chosen": "Yes: tam_hop as the evaluator defines it (the target palace and its two trine partners). J2:248 更得紫微三合照 then holds for a female chart with Tử Phủ sharing Mệnh at Dần/Thân, as well as for Thiên Phủ with Vũ Khúc (Tí/Ngọ) or Liêm Trinh (Thìn/Tuất) whose tam hợp holds Tử Vi. The same choice is used by fix F1 (CSI-v1-tu_vi-menh-13, J2:127 三合嘉會): its tam_hop members include Mệnh itself.",
+   "alternatives": [
+    {
+     "id": "TRINE_PARTNERS_ONLY",
+     "rewrite": "HAND_TREE",
+     "semantics": "Only the two trine partners: and(tam_hop, not(star_present tu_vi)).",
+     "recordedIn": "gap-units.json (M3W2:menh:thien_phu:16b); migration-inventory.json fix F1 (not computed there: the candidate is SPEC_ONLY)"
+    }
+   ],
+   "evidence": {
+    "disputes": [],
+    "docs": [
+     "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json (ZHAO-ZONE: 照 elsewhere in J2)",
+     "backend/src/engine/conditionEval.js (tam_hop includes the target palace)"
+    ]
+   },
+   "decisiveness": "Decisive on every female chart with Tử Phủ in Mệnh (APPLIES vs DOES_NOT_APPLY); not decisive where Tử Vi sits in a partner palace. A solo Thiên Phủ never has Tử Vi in its tam hợp (pool sweep of 8,975 pool charts with Tử Vi, Thiên Phủ or Phá Quân in Mệnh). For F1 it is never decisive on its own, because the 極急 placeholder keeps every matching chart UNRESOLVED.",
+   "verdict": "PROJECT_CONVENTION pending D-8.",
+   "limitations": "The verse states 三合 but not whether the own palace is one of the three.",
+   "codex": "Encode the tam_hop node with this convention id and register the alternative tree."
+  },
+  {
+   "id": "M3W2D-EX-QUATRAIN",
+   "origin": "PROJECT_CONVENTION",
+   "title": "Which adverse verse clauses become EX-1 arms of a favourable verse clause",
+   "chosen": "Only adverse clauses inside the same verse line (quatrain) whose verdict domains overlap the favourable clause's domains, and whose operands are defined. J2:137 紫微守命最為良 gets the 羊陀火鈴來相會 arm (same quatrain); 二殺逢之壽不長 is not an arm (LONGEVITY, and 二殺 is undefined, DSP-10). Clauses in other quatrains of the same 男命/女命 block are not arms. This is the verse-level counterpart of M3W1B-EX-DOMAIN.",
+   "alternatives": [
+    {
+     "id": "LITERAL_BLOCK",
+     "rewrite": "NOT_COMPUTABLE_YET",
+     "semantics": "Every adverse clause of the whole 男命 or 女命 block is an arm.",
+     "recordedIn": "gap-units.json exclusionRule.notIncluded (each unit)"
+    },
+    {
+     "id": "NO_TAIL",
+     "rewrite": "NEUTRALIZE",
+     "semantics": "The same-quatrain clause is not an exclusion at all (EX-1/NO_TAIL).",
+     "recordedIn": "gap-units.json alternatives (EX-1/NO_TAIL)"
+    }
+   ],
+   "evidence": {
+    "disputes": [
+     "DSP-10",
+     "DSP-58"
+    ],
+    "docs": [
+     "docs/knowledge/research/v3-m3-menh-wave1b-units/conventions.local.json (M3W1B-EX-DOMAIN)",
+     "docs/knowledge/research/v3-domain-rulings-p1/conventions.json (EX-1)"
+    ]
+   },
+   "decisiveness": "On M3W2:menh:tu_vi:18a the arm decides EXCLUDED vs APPLIES on male solo-Tử Vi charts with two or more of the four sát in the zone (witness 'excluded').",
+   "verdict": "PROJECT_CONVENTION pending D-8.",
+   "limitations": "Verse lines are read as independent quatrains; the source does not say so.",
+   "codex": "Apply only through the recorded exclusionRule of each unit; never infer arms."
+  },
+  {
+   "id": "M3W2D-SHEN-HOST",
+   "origin": "PROJECT_CONVENTION",
+   "title": "A 身宮 (Thân palace) clause hosted in the Mệnh cell",
+   "chosen": "J2:141 紫微女命守身宮 states the Thân palace. It is hosted in the Mệnh cell (plan row M3B1-tu_vi-21) with its co-host node targeting Mệnh and a body_palace placeholder; it can apply only on charts where Mệnh and Thân share the palace (命身同宮).",
+   "alternatives": [
+    {
+     "id": "THAN_PALACE_TARGET",
+     "rewrite": "NOT_COMPUTABLE_YET",
+     "semantics": "Target the Thân palace itself (any function palace), outside the Mệnh cell; needs the body_palace predicate.",
+     "recordedIn": "gap-units.json (M3W2:menh:tu_vi:21 notComputable)"
+    }
+   ],
+   "evidence": {
+    "disputes": [],
+    "docs": [
+     "docs/knowledge/research/v3-m3-menh-batch-1/menh-batch.authored.json (M3B1-tu_vi-21 predicateNeeds body_palace)",
+     "docs/knowledge/research/v3-domain-rulings-p1/R-P1-3_MIGRATION_DECISIONS.md (M-D6)"
+    ]
+   },
+   "decisiveness": "Not computable until body_palace exists; today every chart with the co-host pair is UNRESOLVED.",
+   "verdict": "PROJECT_CONVENTION pending D-8.",
+   "limitations": "The plan files the verse under the Mệnh entry; the text names the body palace.",
+   "codex": "Keep the placeholder; never treat Mệnh as the Thân palace."
+  }
+ ]
+}

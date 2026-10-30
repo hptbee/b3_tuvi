@@ -1,0 +1,629 @@
+{
+  "schema": "b3/tu-hoa-profiles/v1",
+  "status": "INFRASTRUCTURE_ONLY_NOT_WIRED",
+  "authority": "Complete single-source Tứ Hóa profiles from the D-3 research packet. No profile is adopted; RUNTIME_ENGINE remains the only chart-casting table (OD-D3-TUHOA/v1).",
+  "evidencePacket": {
+    "path": "docs/knowledge/research/v3-d3-tuhoa-authority/tuhoa-authority.json",
+    "lfSha256": "a1235b2528da8de6a830ec8ae807112a4e25f223db7422368695da66b46ee144"
+  },
+  "stems": [
+    "Giáp",
+    "Ất",
+    "Bính",
+    "Đinh",
+    "Mậu",
+    "Kỷ",
+    "Canh",
+    "Tân",
+    "Nhâm",
+    "Quý"
+  ],
+  "slots": [
+    "hoa_loc",
+    "hoa_quyen",
+    "hoa_khoa",
+    "hoa_ky"
+  ],
+  "defaultChartCastingProfileId": "RUNTIME_ENGINE",
+  "profiles": [
+    {
+      "profileId": "quanshu-ming-w1-ai",
+      "version": 1,
+      "witness": "MING_W1_AI",
+      "sourceId": "ziwei-quanshu-tradition",
+      "sourceClass": "AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED",
+      "status": "RESEARCH_PROFILE_NOT_ADOPTED",
+      "flags": [
+        "AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED",
+        "INTERNALLY_INCONSISTENT_CANH"
+      ],
+      "rows": {
+        "Giáp": [
+          "liem_trinh",
+          "pha_quan",
+          "vu_khuc",
+          "thai_duong"
+        ],
+        "Ất": [
+          "thien_co",
+          "thien_luong",
+          "tu_vi",
+          "thai_am"
+        ],
+        "Bính": [
+          "thien_dong",
+          "thien_co",
+          "van_xuong",
+          "liem_trinh"
+        ],
+        "Đinh": [
+          "thai_am",
+          "thien_dong",
+          "thien_co",
+          "cu_mon"
+        ],
+        "Mậu": [
+          "tham_lang",
+          "thai_am",
+          "huu_bat",
+          "thien_co"
+        ],
+        "Kỷ": [
+          "vu_khuc",
+          "tham_lang",
+          "thien_luong",
+          "van_khuc"
+        ],
+        "Canh": [
+          "thai_duong",
+          "vu_khuc",
+          "thien_dong",
+          "thien_tuong"
+        ],
+        "Tân": [
+          "cu_mon",
+          "thai_duong",
+          "van_khuc",
+          "van_xuong"
+        ],
+        "Nhâm": [
+          "thien_luong",
+          "tu_vi",
+          "thien_phu",
+          "vu_khuc"
+        ],
+        "Quý": [
+          "pha_quan",
+          "cu_mon",
+          "thai_am",
+          "tham_lang"
+        ]
+      },
+      "contentSha256": "2cc2ac722e342f0656645d33d9af8ede58cdcbc3dfdfbf82d6f57d67d4e0e085",
+      "trace": {
+        "packetWitness": "MING_W1_AI",
+        "lfSha256": "a1235b2528da8de6a830ec8ae807112a4e25f223db7422368695da66b46ee144",
+        "rowLines": {
+          "Giáp": {
+            "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+            "line": 52,
+            "lineSha256": "5618a61487c2738971b6b3765946034e8624af9289300b3aa324431f9f866fe4"
+          },
+          "Ất": {
+            "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+            "line": 52,
+            "lineSha256": "5618a61487c2738971b6b3765946034e8624af9289300b3aa324431f9f866fe4"
+          },
+          "Bính": {
+            "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+            "line": 52,
+            "lineSha256": "5618a61487c2738971b6b3765946034e8624af9289300b3aa324431f9f866fe4"
+          },
+          "Đinh": {
+            "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+            "line": 53,
+            "lineSha256": "97b7b4422d06e929ce16f0881383f6a5d3b5fe31c585ad0dffb7deb7a42689eb"
+          },
+          "Mậu": {
+            "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+            "line": 53,
+            "lineSha256": "97b7b4422d06e929ce16f0881383f6a5d3b5fe31c585ad0dffb7deb7a42689eb"
+          },
+          "Kỷ": {
+            "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+            "line": 53,
+            "lineSha256": "97b7b4422d06e929ce16f0881383f6a5d3b5fe31c585ad0dffb7deb7a42689eb"
+          },
+          "Canh": {
+            "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+            "line": 54,
+            "lineSha256": "e246678c61b29b557ab04beb427b68225b24149e6a7ce1e4b0d00d3b352c7d5e"
+          },
+          "Tân": {
+            "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+            "line": 54,
+            "lineSha256": "e246678c61b29b557ab04beb427b68225b24149e6a7ce1e4b0d00d3b352c7d5e"
+          },
+          "Nhâm": {
+            "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+            "line": 54,
+            "lineSha256": "e246678c61b29b557ab04beb427b68225b24149e6a7ce1e4b0d00d3b352c7d5e"
+          },
+          "Quý": {
+            "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+            "line": 57,
+            "lineSha256": "e03289311b324fac990c890af6b45e628c02501c2a7b27c10c4108e32e34a2ff"
+          }
+        }
+      }
+    },
+    {
+      "profileId": "quanshu-qing-ws2",
+      "version": 1,
+      "witness": "QING_WS2",
+      "sourceId": "ziwei-quanshu-tradition",
+      "sourceClass": "UNAUTHENTICATED_TRANSCRIPTION",
+      "status": "RESEARCH_PROFILE_NOT_ADOPTED",
+      "flags": [],
+      "rows": {
+        "Giáp": [
+          "liem_trinh",
+          "pha_quan",
+          "vu_khuc",
+          "thai_duong"
+        ],
+        "Ất": [
+          "thien_co",
+          "thien_luong",
+          "tu_vi",
+          "thai_am"
+        ],
+        "Bính": [
+          "thien_dong",
+          "thien_co",
+          "van_xuong",
+          "liem_trinh"
+        ],
+        "Đinh": [
+          "thai_am",
+          "thien_dong",
+          "thien_co",
+          "cu_mon"
+        ],
+        "Mậu": [
+          "tham_lang",
+          "thai_am",
+          "huu_bat",
+          "thien_co"
+        ],
+        "Kỷ": [
+          "vu_khuc",
+          "tham_lang",
+          "thien_luong",
+          "van_khuc"
+        ],
+        "Canh": [
+          "thai_duong",
+          "vu_khuc",
+          "thai_am",
+          "thien_dong"
+        ],
+        "Tân": [
+          "cu_mon",
+          "thai_duong",
+          "van_khuc",
+          "van_xuong"
+        ],
+        "Nhâm": [
+          "thien_luong",
+          "tu_vi",
+          "thien_phu",
+          "vu_khuc"
+        ],
+        "Quý": [
+          "pha_quan",
+          "cu_mon",
+          "thai_am",
+          "tham_lang"
+        ]
+      },
+      "contentSha256": "0158f95fc7f632a623ba866c0d0efbe611033eaa7a7de855bfdfbfb2cf58028b",
+      "trace": {
+        "packetWitness": "QING_WS2",
+        "lfSha256": "a1235b2528da8de6a830ec8ae807112a4e25f223db7422368695da66b46ee144",
+        "rowLines": {
+          "Giáp": {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+            "line": 23,
+            "lineSha256": "ab1ac6e9758727f933b72400968ae0c4c80be79127a52b94138abeb5e111c57c"
+          },
+          "Ất": {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+            "line": 23,
+            "lineSha256": "ab1ac6e9758727f933b72400968ae0c4c80be79127a52b94138abeb5e111c57c"
+          },
+          "Bính": {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+            "line": 23,
+            "lineSha256": "ab1ac6e9758727f933b72400968ae0c4c80be79127a52b94138abeb5e111c57c"
+          },
+          "Đinh": {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+            "line": 23,
+            "lineSha256": "ab1ac6e9758727f933b72400968ae0c4c80be79127a52b94138abeb5e111c57c"
+          },
+          "Mậu": {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+            "line": 25,
+            "lineSha256": "b50bb9a05729e9e2b01b0845cb29a38c50570a860da255bc2d943b56f0ef1785"
+          },
+          "Kỷ": {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+            "line": 25,
+            "lineSha256": "b50bb9a05729e9e2b01b0845cb29a38c50570a860da255bc2d943b56f0ef1785"
+          },
+          "Canh": {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+            "line": 25,
+            "lineSha256": "b50bb9a05729e9e2b01b0845cb29a38c50570a860da255bc2d943b56f0ef1785"
+          },
+          "Tân": {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+            "line": 25,
+            "lineSha256": "b50bb9a05729e9e2b01b0845cb29a38c50570a860da255bc2d943b56f0ef1785"
+          },
+          "Nhâm": {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+            "line": 27,
+            "lineSha256": "28b81ea777cd2b63f1d7bb58750e3bae374558a5bb1069a944698a154704e211"
+          },
+          "Quý": {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+            "line": 27,
+            "lineSha256": "28b81ea777cd2b63f1d7bb58750e3bae374558a5bb1069a944698a154704e211"
+          }
+        }
+      }
+    },
+    {
+      "profileId": "t1-tan-bien-8-23",
+      "version": 1,
+      "witness": "T1_TANBIEN",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "sourceClass": "DIGITAL_WORKING_EDITION_NOT_AUTHENTICATED_ORIGINAL",
+      "status": "RESEARCH_PROFILE_NOT_ADOPTED",
+      "flags": [
+        "SINGLE_WITNESS_TAN_QUYEN"
+      ],
+      "rows": {
+        "Giáp": [
+          "liem_trinh",
+          "pha_quan",
+          "vu_khuc",
+          "thai_duong"
+        ],
+        "Ất": [
+          "thien_co",
+          "thien_luong",
+          "tu_vi",
+          "thai_am"
+        ],
+        "Bính": [
+          "thien_dong",
+          "thien_co",
+          "van_xuong",
+          "liem_trinh"
+        ],
+        "Đinh": [
+          "thai_am",
+          "thien_dong",
+          "thien_co",
+          "cu_mon"
+        ],
+        "Mậu": [
+          "tham_lang",
+          "thai_am",
+          "huu_bat",
+          "thien_co"
+        ],
+        "Kỷ": [
+          "vu_khuc",
+          "tham_lang",
+          "thien_luong",
+          "van_khuc"
+        ],
+        "Canh": [
+          "thai_duong",
+          "vu_khuc",
+          "thai_am",
+          "thien_dong"
+        ],
+        "Tân": [
+          "cu_mon",
+          "thien_luong",
+          "van_khuc",
+          "van_xuong"
+        ],
+        "Nhâm": [
+          "thien_luong",
+          "tu_vi",
+          "ta_phu",
+          "vu_khuc"
+        ],
+        "Quý": [
+          "pha_quan",
+          "cu_mon",
+          "thai_am",
+          "tham_lang"
+        ]
+      },
+      "contentSha256": "cbf8f23a15193169bece7bf6483a24b885a6d2d0445a017956c5c3e603612b77",
+      "trace": {
+        "packetWitness": "T1_TANBIEN",
+        "lfSha256": "a1235b2528da8de6a830ec8ae807112a4e25f223db7422368695da66b46ee144",
+        "rowLines": {
+          "Giáp": {
+            "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/t1-calculation-spans.txt",
+            "line": 18,
+            "lineSha256": "82b809f67f315a9489acb57a8f1b9397674ab5c3abc9d67e22194cb8b973479b"
+          },
+          "Ất": {
+            "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/t1-calculation-spans.txt",
+            "line": 19,
+            "lineSha256": "2bc84e8ff2114014e00f076c882c8c56e1cd9a3ae6e222197c6fcb39f5eecaaf"
+          },
+          "Bính": {
+            "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/t1-calculation-spans.txt",
+            "line": 20,
+            "lineSha256": "9b3476593163f36fe65210b7dc432bcfc266b05ee6178c41e395907ddb4d0108"
+          },
+          "Đinh": {
+            "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/t1-calculation-spans.txt",
+            "line": 21,
+            "lineSha256": "be5e68800c2b01b3b6e0f6858ed4ab28b8dc2b4d63fe35e5f554182c5d5599f2"
+          },
+          "Mậu": {
+            "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/t1-calculation-spans.txt",
+            "line": 22,
+            "lineSha256": "5c70230e867fe849c9ff1df7636c999029c2cc164ea7d4f093ebd4dc91920c0c"
+          },
+          "Kỷ": {
+            "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/t1-calculation-spans.txt",
+            "line": 23,
+            "lineSha256": "08223ecc994fa3d2a3c364b9596c71e7910dd40e26dacb757a606e05a384c259"
+          },
+          "Canh": {
+            "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/t1-calculation-spans.txt",
+            "line": 24,
+            "lineSha256": "574e1ec6d733ddb6cc9facd1597b4e98d08ca8351bc73a4c19cb2a3e06bea641"
+          },
+          "Tân": {
+            "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/t1-calculation-spans.txt",
+            "line": 25,
+            "lineSha256": "9e1fcc3edcf9d51ca9ae99a1600257a495dc684a2300b29366d96b0618f68433"
+          },
+          "Nhâm": {
+            "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/t1-calculation-spans.txt",
+            "line": 26,
+            "lineSha256": "d6814ad50c30431c52c276d4cd67331bddcf318e7973e218603f6e6ef738e38a"
+          },
+          "Quý": {
+            "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/t1-calculation-spans.txt",
+            "line": 27,
+            "lineSha256": "dab5e46f41ef3bcea7bd60cda29dc6ad3993c50a75fb48665fa7f3f4df34a980"
+          }
+        }
+      }
+    },
+    {
+      "profileId": "iztro-nanpai-2f00e2ab",
+      "version": 1,
+      "witness": "IZTRO_DOC",
+      "sourceId": "iztro-modern-software",
+      "sourceClass": "MODERN_SOFTWARE_DOCUMENTATION",
+      "status": "RESEARCH_PROFILE_NOT_ADOPTED",
+      "flags": [
+        "MODERN_SELF_LABELLED_NANPAI"
+      ],
+      "rows": {
+        "Giáp": [
+          "liem_trinh",
+          "pha_quan",
+          "vu_khuc",
+          "thai_duong"
+        ],
+        "Ất": [
+          "thien_co",
+          "thien_luong",
+          "tu_vi",
+          "thai_am"
+        ],
+        "Bính": [
+          "thien_dong",
+          "thien_co",
+          "van_xuong",
+          "liem_trinh"
+        ],
+        "Đinh": [
+          "thai_am",
+          "thien_dong",
+          "thien_co",
+          "cu_mon"
+        ],
+        "Mậu": [
+          "tham_lang",
+          "thai_am",
+          "huu_bat",
+          "thien_co"
+        ],
+        "Kỷ": [
+          "vu_khuc",
+          "tham_lang",
+          "thien_luong",
+          "van_khuc"
+        ],
+        "Canh": [
+          "thai_duong",
+          "vu_khuc",
+          "thai_am",
+          "thien_dong"
+        ],
+        "Tân": [
+          "cu_mon",
+          "thai_duong",
+          "van_khuc",
+          "van_xuong"
+        ],
+        "Nhâm": [
+          "thien_luong",
+          "tu_vi",
+          "ta_phu",
+          "vu_khuc"
+        ],
+        "Quý": [
+          "pha_quan",
+          "cu_mon",
+          "thai_am",
+          "tham_lang"
+        ]
+      },
+      "contentSha256": "0ee546cdad86a5cae0db845f86a4210497efab7befc83e260af464a33a3f668b",
+      "trace": {
+        "packetWitness": "IZTRO_DOC",
+        "lfSha256": "a1235b2528da8de6a830ec8ae807112a4e25f223db7422368695da66b46ee144",
+        "rowLines": {
+          "Giáp": {
+            "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+            "line": 2529,
+            "lineSha256": "79ba2e3498b026ef1fc556f7f68345cc275fa17e03eeede55f251ead47f3236e"
+          },
+          "Ất": {
+            "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+            "line": 2529,
+            "lineSha256": "79ba2e3498b026ef1fc556f7f68345cc275fa17e03eeede55f251ead47f3236e"
+          },
+          "Bính": {
+            "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+            "line": 2530,
+            "lineSha256": "326fabf10046a207c6eaec4e84ff1e42ae51f6fa5ed0a9068347c9b4e75e7572"
+          },
+          "Đinh": {
+            "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+            "line": 2530,
+            "lineSha256": "326fabf10046a207c6eaec4e84ff1e42ae51f6fa5ed0a9068347c9b4e75e7572"
+          },
+          "Mậu": {
+            "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+            "line": 2531,
+            "lineSha256": "526b26edbbe6cc905234f9cfee06fd5a4a4545051e8e918b53c4b1374fe26be9"
+          },
+          "Kỷ": {
+            "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+            "line": 2531,
+            "lineSha256": "526b26edbbe6cc905234f9cfee06fd5a4a4545051e8e918b53c4b1374fe26be9"
+          },
+          "Canh": {
+            "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+            "line": 2532,
+            "lineSha256": "da6a3cd4cd090941dd08363a2ea86092202a874d0ce21f1041e6ce9441d1149c"
+          },
+          "Tân": {
+            "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+            "line": 2532,
+            "lineSha256": "da6a3cd4cd090941dd08363a2ea86092202a874d0ce21f1041e6ce9441d1149c"
+          },
+          "Nhâm": {
+            "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+            "line": 2533,
+            "lineSha256": "f8786a5cb5215d7175776679e393f27720979fa919a1d1ca94b7176c29f1aef0"
+          },
+          "Quý": {
+            "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+            "line": 2533,
+            "lineSha256": "f8786a5cb5215d7175776679e393f27720979fa919a1d1ca94b7176c29f1aef0"
+          }
+        }
+      }
+    },
+    {
+      "profileId": "RUNTIME_ENGINE",
+      "version": 1,
+      "witness": "RUNTIME",
+      "sourceId": null,
+      "sourceClass": "ENGINE_TABLE_NO_DECLARED_SOURCE",
+      "status": "DEFAULT_CHART_CASTING_UNCHANGED",
+      "flags": [
+        "NO_DECLARED_SOURCE",
+        "OBSERVED_EQUAL_IZTRO_NANPAI"
+      ],
+      "rows": {
+        "Giáp": [
+          "liem_trinh",
+          "pha_quan",
+          "vu_khuc",
+          "thai_duong"
+        ],
+        "Ất": [
+          "thien_co",
+          "thien_luong",
+          "tu_vi",
+          "thai_am"
+        ],
+        "Bính": [
+          "thien_dong",
+          "thien_co",
+          "van_xuong",
+          "liem_trinh"
+        ],
+        "Đinh": [
+          "thai_am",
+          "thien_dong",
+          "thien_co",
+          "cu_mon"
+        ],
+        "Mậu": [
+          "tham_lang",
+          "thai_am",
+          "huu_bat",
+          "thien_co"
+        ],
+        "Kỷ": [
+          "vu_khuc",
+          "tham_lang",
+          "thien_luong",
+          "van_khuc"
+        ],
+        "Canh": [
+          "thai_duong",
+          "vu_khuc",
+          "thai_am",
+          "thien_dong"
+        ],
+        "Tân": [
+          "cu_mon",
+          "thai_duong",
+          "van_khuc",
+          "van_xuong"
+        ],
+        "Nhâm": [
+          "thien_luong",
+          "tu_vi",
+          "ta_phu",
+          "vu_khuc"
+        ],
+        "Quý": [
+          "pha_quan",
+          "cu_mon",
+          "thai_am",
+          "tham_lang"
+        ]
+      },
+      "contentSha256": "0ee546cdad86a5cae0db845f86a4210497efab7befc83e260af464a33a3f668b",
+      "trace": {
+        "file": "backend/src/data/tuHoaMap.json",
+        "encoding": "keys 0-9 = Giáp..Quý; display names",
+        "lfSha256": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494"
+      }
+    }
+  ]
+}

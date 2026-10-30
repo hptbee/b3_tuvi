@@ -1,0 +1,2927 @@
+{
+ "schema": "b3.v3-m3-wave2a-witness-requirements/1",
+ "about": "Source-justified witness requirements, authored before the chart search (Claude, claude-opus-5-5; AI research). Each requirement names the chart facts the source rule needs and the result the rule gives. Contract §11 minimum per unit: >=1 POSITIVE (all stated conditions hold), >=2 NEGATIVE (one stated operand varied with the host in Mệnh, and the host absent from Mệnh), plus UNRESOLVED / EXCLUDED / CONTESTED where reachable, one chart per decisive convention, and one chart where the source-bound D-1 seat-label alternative changes the result. Constraint keys: menhIn, menhNotIn, stemIn, stemNotIn, sex, mainEq (exact Mệnh main-star set), menhHas, menhLacks, menhAny, zoneHas, zoneLacks, zoneAny, zoneCount{stars,min,max} (zone = tam phương tứ chính of Mệnh).",
+ "units": {
+  "M3:menh:thien_co:02a": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Thiên Cơ solo at a J2 廟 seat (Tí/Ngọ): the stated grade holds under the host's own table; base D-1 leaf UNRESOLVED",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "unresolved_1",
+    "role": "UNRESOLVED",
+    "why": "non-temple solo seat (Sửu, 陷): base UNRESOLVED; the source-bound seat-label alternative gives DOES_NOT_APPLY",
+    "constraints": {
+     "menhIn": [
+      "Sửu",
+      "Mùi"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent (Thiên Lương solo Mệnh)",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent (Thiên Lương with Thái Dương)",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ],
+     "mainEq": [
+      "thai_duong",
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:02b": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "as 02a (carried 入廟)",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "unresolved_1",
+    "role": "UNRESOLVED",
+    "why": "solo non-temple seat: ATT-CONT INDEPENDENT is decisive (UNRESOLVED vs APPLIES)",
+    "constraints": {
+     "menhIn": [
+      "Tị",
+      "Hợi"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent (Thiên Lương with Thiên Đồng)",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ],
+     "mainEq": [
+      "thien_dong",
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:03a": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Thiên Lương shares the palace (Thìn/Tuất): 會合 by host presence",
+    "constraints": {
+     "menhIn": [
+      "Thìn",
+      "Tuất"
+     ],
+     "mainEq": [
+      "thien_co",
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "unresolved_1",
+    "role": "UNRESOLVED",
+    "why": "Thiên Lương only elsewhere in tam phương tứ chính (Tí): DSP-11 single arm",
+    "constraints": {
+     "menhIn": [
+      "Tí"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "Thiên Lương outside the zone (Mão, with Cự Môn)",
+    "constraints": {
+     "menhIn": [
+      "Mão"
+     ],
+     "mainEq": [
+      "cu_mon",
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:03b": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Ất/Bính/Đinh birth, Thiên Cơ at a 廟 seat (Tí/Ngọ): 遇之 open, grade D-1",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "stemIn": [
+      "Ất",
+      "Bính",
+      "Đinh"
+     ],
+     "menhHas": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "stem outside 乙丙丁 (Giáp) at Tí/Ngọ",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "stemIn": [
+      "Giáp",
+      "Mậu",
+      "Kỷ",
+      "Canh",
+      "Tân",
+      "Nhâm",
+      "Quý"
+     ],
+     "menhHas": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:03c": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "a listed seat (巳酉丑亥卯未) with two or more of 左右昌曲魁鉞太陰 in the zone, and no 加巨門羊陀火鈴忌 peer (Mão or Mùi)",
+    "constraints": {
+     "menhIn": [
+      "Mão",
+      "Mùi"
+     ],
+     "menhHas": [
+      "thien_co"
+     ],
+     "zoneCount": {
+      "stars": [
+       "ta_phu",
+       "huu_bat",
+       "van_xuong",
+       "van_khuc",
+       "thien_khoi",
+       "thien_viet",
+       "thai_am"
+      ],
+      "min": 2
+     }
+    },
+    "expectedFromRule": "APPLIES_UNDER_CONVENTION"
+   },
+   {
+    "id": "contested_1",
+    "role": "CONTESTED",
+    "why": "a shared seat (Tị/Dậu/Sửu/Hợi) where J2:147 下局 is live",
+    "constraints": {
+     "menhIn": [
+      "Dậu"
+     ],
+     "menhHas": [
+      "thien_co"
+     ],
+     "zoneCount": {
+      "stars": [
+       "ta_phu",
+       "huu_bat",
+       "van_xuong",
+       "van_khuc",
+       "thien_khoi",
+       "thien_viet",
+       "thai_am"
+      ],
+      "min": 2
+     }
+    },
+    "expectedFromRule": "CONTESTED"
+   },
+   {
+    "id": "unresolved_2",
+    "role": "UNRESOLVED",
+    "why": "exactly one listed star in the zone (quorum short)",
+    "constraints": {
+     "menhIn": [
+      "Mão",
+      "Mùi"
+     ],
+     "menhHas": [
+      "thien_co"
+     ],
+     "zoneCount": {
+      "stars": [
+       "ta_phu",
+       "huu_bat",
+       "van_xuong",
+       "van_khuc",
+       "thien_khoi",
+       "thien_viet",
+       "thai_am"
+      ],
+      "min": 1,
+      "max": 1
+     }
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "a seat outside the list (Tí)",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "menhHas": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_4",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:04": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Thiên Cơ at Dậu (Cự Môn always added): 下局; live peers make it CONTESTED",
+    "constraints": {
+     "menhIn": [
+      "Dậu"
+     ],
+     "menhHas": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "CONTESTED"
+   },
+   {
+    "id": "positive_1",
+    "role": "POSITIVE",
+    "why": "Thiên Cơ solo at Sửu/Tị/Hợi with Kình Dương/Đà La/Hỏa/Linh in the palace and the 03c quorum absent: MATCH under the disjunctive 加 list (DSP-12 chosen); the conjunctive reading needs 巨門, never in the palace there, so DSP-12 is decisive",
+    "constraints": {
+     "menhIn": [
+      "Sửu",
+      "Tị",
+      "Hợi"
+     ],
+     "menhHas": [
+      "thien_co"
+     ],
+     "menhAny": [
+      "kinh_duong",
+      "da_la",
+      "hoa_tinh",
+      "linh_tinh"
+     ],
+     "zoneCount": {
+      "stars": [
+       "ta_phu",
+       "huu_bat",
+       "van_xuong",
+       "van_khuc",
+       "thien_khoi",
+       "thien_viet",
+       "thai_am"
+      ],
+      "max": 0
+     }
+    },
+    "expectedFromRule": "APPLIES_UNDER_CONVENTION"
+   },
+   {
+    "id": "unresolved_2",
+    "role": "UNRESOLVED",
+    "why": "Tị/Sửu/Hợi with none of 巨羊陀火鈴 in the palace: the Hóa Kỵ member stays UNRESOLVED (D-3 guard)",
+    "constraints": {
+     "menhIn": [
+      "Sửu",
+      "Tị",
+      "Hợi"
+     ],
+     "menhHas": [
+      "thien_co"
+     ],
+     "menhLacks": [
+      "cu_mon",
+      "kinh_duong",
+      "da_la",
+      "hoa_tinh",
+      "linh_tinh"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "a seat outside 巳酉丑亥 (Mão, Cự Môn present)",
+    "constraints": {
+     "menhIn": [
+      "Mão"
+     ],
+     "menhHas": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_4",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:05": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "female, solo at a 廟 seat (Tí/Ngọ)",
+    "constraints": {
+     "sex": "female",
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "male chart (sex gate)",
+    "constraints": {
+     "sex": "male",
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:06": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "female, Thiên Cơ with one of 天梁/太陰/巨門: the 沖合財帛 reading is open",
+    "constraints": {
+     "sex": "female",
+     "menhHas": [
+      "thien_co"
+     ],
+     "mainEq": [
+      "thai_am",
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "female, solo Thiên Cơ (no 梁陰巨 co-host)",
+    "constraints": {
+     "sex": "female",
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "male chart (RD-10 gate)",
+    "constraints": {
+     "sex": "male",
+     "mainEq": [
+      "cu_mon",
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:07": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Tí/Ngọ, agreed stem (丁己癸甲庚)",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "mainEq": [
+      "thien_co"
+     ],
+     "stemIn": [
+      "Đinh",
+      "Kỷ",
+      "Quý",
+      "Giáp",
+      "Canh"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "unresolved_1",
+    "role": "UNRESOLVED",
+    "why": "Nhâm: the J2-only stem (S90 lacks 壬): M3W2A-WITNESS-VARIANT decisive",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "mainEq": [
+      "thien_co"
+     ],
+     "stemIn": [
+      "Nhâm"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "stem outside the list (Ất/Bính/Mậu/Tân)",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "mainEq": [
+      "thien_co"
+     ],
+     "stemIn": [
+      "Ất",
+      "Bính",
+      "Mậu",
+      "Tân"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "another seat (Sửu/Mùi), listed stem",
+    "constraints": {
+     "menhIn": [
+      "Sửu",
+      "Mùi"
+     ],
+     "mainEq": [
+      "thien_co"
+     ],
+     "stemIn": [
+      "Đinh",
+      "Kỷ",
+      "Quý",
+      "Giáp",
+      "Canh"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_4",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:08": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Mão with Cự Môn, Ất/Tân/Quý, male (no live peer at Mão for these stems)",
+    "constraints": {
+     "menhIn": [
+      "Mão"
+     ],
+     "sex": "male",
+     "stemIn": [
+      "Ất",
+      "Tân",
+      "Quý"
+     ],
+     "mainEq": [
+      "cu_mon",
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "APPLIES_UNDER_CONVENTION"
+   },
+   {
+    "id": "contested_1",
+    "role": "CONTESTED",
+    "why": "Dậu: J2:147 下局 always holds (clause c) and J2:295 is live for Ất/Tân",
+    "constraints": {
+     "menhIn": [
+      "Dậu"
+     ],
+     "sex": "male",
+     "stemIn": [
+      "Ất",
+      "Tân",
+      "Quý"
+     ],
+     "mainEq": [
+      "cu_mon",
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "CONTESTED"
+   },
+   {
+    "id": "unresolved_2",
+    "role": "UNRESOLVED",
+    "why": "female Mão chart: the RD-10 female arm J2:147 (梁陰巨 … 沖合財帛) is open",
+    "constraints": {
+     "menhIn": [
+      "Mão"
+     ],
+     "sex": "female",
+     "stemIn": [
+      "Ất",
+      "Tân",
+      "Quý"
+     ],
+     "mainEq": [
+      "cu_mon",
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "stem outside 乙辛戊癸",
+    "constraints": {
+     "menhIn": [
+      "Mão",
+      "Dậu"
+     ],
+     "stemNotIn": [
+      "Ất",
+      "Tân",
+      "Mậu",
+      "Quý"
+     ],
+     "mainEq": [
+      "cu_mon",
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_4",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:09": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Dần/Thân with Thái Âm, male, agreed stem",
+    "constraints": {
+     "menhIn": [
+      "Dần",
+      "Thân"
+     ],
+     "sex": "male",
+     "stemIn": [
+      "Đinh",
+      "Kỷ",
+      "Quý",
+      "Giáp",
+      "Canh"
+     ],
+     "mainEq": [
+      "thai_am",
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "APPLIES_UNDER_CONVENTION"
+   },
+   {
+    "id": "unresolved_1",
+    "role": "UNRESOLVED",
+    "why": "female chart: the RD-10 arm is open (the J2:159 live peer is masked)",
+    "constraints": {
+     "menhIn": [
+      "Dần",
+      "Thân"
+     ],
+     "sex": "female",
+     "stemIn": [
+      "Đinh",
+      "Kỷ",
+      "Quý",
+      "Giáp",
+      "Canh"
+     ],
+     "mainEq": [
+      "thai_am",
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "unresolved_2",
+    "role": "UNRESOLVED",
+    "why": "Nhâm (J2-only stem), male",
+    "constraints": {
+     "menhIn": [
+      "Dần",
+      "Thân"
+     ],
+     "sex": "male",
+     "stemIn": [
+      "Nhâm"
+     ],
+     "mainEq": [
+      "thai_am",
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "stem outside the list",
+    "constraints": {
+     "menhIn": [
+      "Dần",
+      "Thân"
+     ],
+     "stemIn": [
+      "Ất",
+      "Bính",
+      "Mậu",
+      "Tân"
+     ],
+     "mainEq": [
+      "thai_am",
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_4",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:10": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Tị/Hợi solo, Bính/Nhâm/Mậu",
+    "constraints": {
+     "menhIn": [
+      "Tị",
+      "Hợi"
+     ],
+     "stemIn": [
+      "Bính",
+      "Nhâm",
+      "Mậu"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "stem outside 丙壬戊",
+    "constraints": {
+     "menhIn": [
+      "Tị",
+      "Hợi"
+     ],
+     "stemNotIn": [
+      "Bính",
+      "Nhâm",
+      "Mậu"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "another seat (Tí), listed stem",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "stemIn": [
+      "Bính",
+      "Nhâm",
+      "Mậu"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:11": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Thìn/Tuất with Thiên Lương, Nhâm/Canh/Đinh, female (the male-only J2:343 peer cannot hold)",
+    "constraints": {
+     "menhIn": [
+      "Thìn",
+      "Tuất"
+     ],
+     "sex": "female",
+     "stemIn": [
+      "Nhâm",
+      "Canh",
+      "Đinh"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "contested_1",
+    "role": "CONTESTED",
+    "why": "male chart: J2:343 破軍卯酉不為良 is live on the same chart",
+    "constraints": {
+     "menhIn": [
+      "Thìn",
+      "Tuất"
+     ],
+     "sex": "male",
+     "stemIn": [
+      "Nhâm",
+      "Canh",
+      "Đinh"
+     ]
+    },
+    "expectedFromRule": "CONTESTED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "stem outside 壬庚丁",
+    "constraints": {
+     "menhIn": [
+      "Thìn",
+      "Tuất"
+     ],
+     "stemNotIn": [
+      "Nhâm",
+      "Canh",
+      "Đinh"
+     ],
+     "menhHas": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:12": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Sửu/Mùi, Bính/Đinh/Nhâm, no malefic in the palace (Mùi: the 下局 arm cannot fire)",
+    "constraints": {
+     "menhIn": [
+      "Mùi"
+     ],
+     "stemIn": [
+      "Bính",
+      "Đinh",
+      "Nhâm"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "excluded_1",
+    "role": "EXCLUDED",
+    "why": "Sửu with Kình/Đà/Hỏa/Linh in the palace: J2:147 下局 arm fires",
+    "constraints": {
+     "menhIn": [
+      "Sửu"
+     ],
+     "stemIn": [
+      "Bính",
+      "Đinh",
+      "Nhâm",
+      "Mậu"
+     ],
+     "mainEq": [
+      "thien_co"
+     ],
+     "menhAny": [
+      "kinh_duong",
+      "da_la",
+      "hoa_tinh",
+      "linh_tinh"
+     ]
+    },
+    "expectedFromRule": "EXCLUDED"
+   },
+   {
+    "id": "unresolved_2",
+    "role": "UNRESOLVED",
+    "why": "Sửu without a malefic: the Hóa Kỵ member of the arm is UNRESOLVED (D-3 guard)",
+    "constraints": {
+     "menhIn": [
+      "Sửu"
+     ],
+     "stemIn": [
+      "Bính",
+      "Đinh",
+      "Nhâm"
+     ],
+     "mainEq": [
+      "thien_co"
+     ],
+     "menhLacks": [
+      "kinh_duong",
+      "da_la",
+      "hoa_tinh",
+      "linh_tinh"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "unresolved_3",
+    "role": "UNRESOLVED",
+    "why": "male Mậu chart (Mùi): the J2:156 化忌落閑宮 arm is open (閑)",
+    "constraints": {
+     "menhIn": [
+      "Mùi"
+     ],
+     "stemIn": [
+      "Mậu"
+     ],
+     "sex": "male",
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_4",
+    "role": "NEGATIVE",
+    "why": "stem outside 丙戊丁壬",
+    "constraints": {
+     "menhIn": [
+      "Sửu",
+      "Mùi"
+     ],
+     "stemNotIn": [
+      "Bính",
+      "Mậu",
+      "Đinh",
+      "Nhâm"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_5",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:13": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Mùi, Ất/Nhâm",
+    "constraints": {
+     "menhIn": [
+      "Mùi"
+     ],
+     "stemIn": [
+      "Ất",
+      "Nhâm"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "excluded_1",
+    "role": "EXCLUDED",
+    "why": "Sửu with a malefic in the palace",
+    "constraints": {
+     "menhIn": [
+      "Sửu"
+     ],
+     "stemIn": [
+      "Ất",
+      "Nhâm"
+     ],
+     "mainEq": [
+      "thien_co"
+     ],
+     "menhAny": [
+      "kinh_duong",
+      "da_la",
+      "hoa_tinh",
+      "linh_tinh"
+     ]
+    },
+    "expectedFromRule": "EXCLUDED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "stem outside 乙壬",
+    "constraints": {
+     "menhIn": [
+      "Sửu",
+      "Mùi"
+     ],
+     "stemNotIn": [
+      "Ất",
+      "Nhâm"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:14a": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "male, Thái Âm and Thiên Lương both in the zone, not Mậu",
+    "constraints": {
+     "sex": "male",
+     "menhHas": [
+      "thien_co"
+     ],
+     "zoneCount": {
+      "stars": [
+       "thai_am",
+       "thien_luong"
+      ],
+      "min": 2
+     },
+     "stemNotIn": [
+      "Mậu"
+     ]
+    },
+    "expectedFromRule": "APPLIES_UNDER_CONVENTION"
+   },
+   {
+    "id": "unresolved_1",
+    "role": "UNRESOLVED",
+    "why": "male, only one of 月/梁 in the zone",
+    "constraints": {
+     "sex": "male",
+     "menhHas": [
+      "thien_co"
+     ],
+     "zoneCount": {
+      "stars": [
+       "thai_am",
+       "thien_luong",
+       "thai_duong"
+      ],
+      "min": 1,
+      "max": 1
+     },
+     "stemNotIn": [
+      "Mậu"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "female chart (男命 heading)",
+    "constraints": {
+     "sex": "female",
+     "menhHas": [
+      "thien_co"
+     ],
+     "zoneCount": {
+      "stars": [
+       "thai_am",
+       "thien_luong"
+      ],
+      "min": 2
+     }
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "male, none of 月梁陽 in the zone (Mão)",
+    "constraints": {
+     "sex": "male",
+     "menhHas": [
+      "thien_co"
+     ],
+     "zoneCount": {
+      "stars": [
+       "thai_am",
+       "thien_luong",
+       "thai_duong"
+      ],
+      "max": 0
+     }
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_4",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:14b": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "male, 機月天梁 quorum met: the 科權祿 quorum is UNRESOLVED (D-3 guard); per-profile Hóa positions recorded",
+    "constraints": {
+     "sex": "male",
+     "menhHas": [
+      "thien_co"
+     ],
+     "zoneCount": {
+      "stars": [
+       "thai_am",
+       "thien_luong"
+      ],
+      "min": 2
+     },
+     "stemIn": [
+      "Canh",
+      "Tân",
+      "Nhâm"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "female chart",
+    "constraints": {
+     "sex": "female",
+     "menhHas": [
+      "thien_co"
+     ],
+     "zoneCount": {
+      "stars": [
+       "thai_am",
+       "thien_luong"
+      ],
+      "min": 2
+     }
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "male, carried quorum NO_MATCH (Mão)",
+    "constraints": {
+     "sex": "male",
+     "menhHas": [
+      "thien_co"
+     ],
+     "zoneCount": {
+      "stars": [
+       "thai_am",
+       "thien_luong",
+       "thai_duong"
+      ],
+      "max": 0
+     }
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:15": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "male, Mậu (Thiên Cơ Hóa Kỵ in every profile): 落閑宮 open",
+    "constraints": {
+     "sex": "male",
+     "stemIn": [
+      "Mậu"
+     ],
+     "menhHas": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "male, not Mậu (no profile gives Thiên Cơ Kỵ)",
+    "constraints": {
+     "sex": "male",
+     "stemNotIn": [
+      "Mậu"
+     ],
+     "menhHas": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "female chart (男命 heading)",
+    "constraints": {
+     "sex": "female",
+     "stemIn": [
+      "Mậu"
+     ],
+     "menhHas": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:16a": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "female Thiên Cơ Mệnh: 吉星 undefined",
+    "constraints": {
+     "sex": "female",
+     "menhHas": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "male chart",
+    "constraints": {
+     "sex": "male",
+     "menhHas": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:16b": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "female Thiên Cơ Mệnh without Thái Âm co-host",
+    "constraints": {
+     "sex": "female",
+     "menhHas": [
+      "thien_co"
+     ],
+     "menhLacks": [
+      "thai_am"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "excluded_1",
+    "role": "EXCLUDED",
+    "why": "female with Thái Âm (J2:159 EX-1 arm fires)",
+    "constraints": {
+     "sex": "female",
+     "mainEq": [
+      "thai_am",
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "EXCLUDED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "male chart",
+    "constraints": {
+     "sex": "male",
+     "menhHas": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_co:17": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "female, Thiên Cơ with Thái Âm, stem outside the J2:150 lists (no live peer)",
+    "constraints": {
+     "sex": "female",
+     "mainEq": [
+      "thai_am",
+      "thien_co"
+     ],
+     "stemIn": [
+      "Ất",
+      "Bính",
+      "Mậu",
+      "Tân"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "contested_1",
+    "role": "CONTESTED",
+    "why": "female, listed J2:150 stem: live peer thien_co:09 (UNRESOLVED there), created by M3W2A-EX-DOMAIN clause c, so that convention is decisive (ENTAILED_AS_ARM drops the peer: APPLIES)",
+    "constraints": {
+     "sex": "female",
+     "mainEq": [
+      "thai_am",
+      "thien_co"
+     ],
+     "stemIn": [
+      "Đinh",
+      "Kỷ",
+      "Quý",
+      "Giáp",
+      "Canh",
+      "Nhâm"
+     ]
+    },
+    "expectedFromRule": "CONTESTED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "male chart",
+    "constraints": {
+     "sex": "male",
+     "mainEq": [
+      "thai_am",
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "female, no Thái Âm (solo)",
+    "constraints": {
+     "sex": "female",
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_4",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:02": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Thiên Lương solo (SCOPE-1 MATCH)",
+    "constraints": {
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "unresolved_1",
+    "role": "UNRESOLVED",
+    "why": "co-hosted (with Thái Dương): SCOPE-1 open",
+    "constraints": {
+     "mainEq": [
+      "thai_duong",
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent (Thiên Cơ with Cự Môn)",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ],
+     "mainEq": [
+      "cu_mon",
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:03": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Thìn/Tuất: Thiên Cơ shares the palace",
+    "constraints": {
+     "menhIn": [
+      "Thìn",
+      "Tuất"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "unresolved_1",
+    "role": "UNRESOLVED",
+    "why": "Thiên Cơ only elsewhere in the zone (Tí)",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "Thiên Cơ outside the zone (Mão)",
+    "constraints": {
+     "menhIn": [
+      "Mão",
+      "Dậu",
+      "Tị",
+      "Hợi"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:04": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "two or more of 左右昌曲 in the zone",
+    "constraints": {
+     "menhHas": [
+      "thien_luong"
+     ],
+     "zoneCount": {
+      "stars": [
+       "ta_phu",
+       "huu_bat",
+       "van_xuong",
+       "van_khuc"
+      ],
+      "min": 2
+     }
+    },
+    "expectedFromRule": "APPLIES_UNDER_CONVENTION"
+   },
+   {
+    "id": "unresolved_1",
+    "role": "UNRESOLVED",
+    "why": "exactly one in the zone",
+    "constraints": {
+     "menhHas": [
+      "thien_luong"
+     ],
+     "zoneCount": {
+      "stars": [
+       "ta_phu",
+       "huu_bat",
+       "van_xuong",
+       "van_khuc"
+      ],
+      "min": 1,
+      "max": 1
+     }
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "none in the zone",
+    "constraints": {
+     "menhHas": [
+      "thien_luong"
+     ],
+     "zoneCount": {
+      "stars": [
+       "ta_phu",
+       "huu_bat",
+       "van_xuong",
+       "van_khuc"
+      ],
+      "max": 0
+     }
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:05a": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "solo at a J2 廟 seat (Tí)",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ",
+      "Sửu",
+      "Mùi"
+     ],
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "unresolved_1",
+    "role": "UNRESOLVED",
+    "why": "Thân (contested 陷/入廟, B4D03): the seat-label alternative is also UNRESOLVED",
+    "constraints": {
+     "menhIn": [
+      "Thân"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent (Thiên Cơ solo)",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ],
+     "mainEq": [
+      "thien_co"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:05b": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Thân (the only J2 陷 seat, contested) with Hỏa/Kình in the palace",
+    "constraints": {
+     "menhIn": [
+      "Thân"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ],
+     "menhAny": [
+      "hoa_tinh",
+      "kinh_duong"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "neither Hỏa Tinh nor Kình Dương in the zone",
+    "constraints": {
+     "menhHas": [
+      "thien_luong"
+     ],
+     "zoneLacks": [
+      "hoa_tinh",
+      "kinh_duong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:06a": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Thiên Cơ in the palace (Thìn/Tuất): 耗殺 undefined",
+    "constraints": {
+     "menhIn": [
+      "Thìn",
+      "Tuất"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "Thiên Cơ outside the zone",
+    "constraints": {
+     "menhIn": [
+      "Mão",
+      "Dậu",
+      "Tị",
+      "Hợi"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:06b": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Nhâm, Mệnh at Hợi/Mão/Mùi",
+    "constraints": {
+     "menhIn": [
+      "Hợi",
+      "Mão",
+      "Mùi"
+     ],
+     "stemIn": [
+      "Nhâm"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "not Nhâm",
+    "constraints": {
+     "menhIn": [
+      "Hợi",
+      "Mão",
+      "Mùi"
+     ],
+     "stemNotIn": [
+      "Nhâm"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "Nhâm, another seat (Tí)",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ",
+      "Sửu"
+     ],
+     "stemIn": [
+      "Nhâm"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:07a": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "female, solo",
+    "constraints": {
+     "sex": "female",
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "male chart",
+    "constraints": {
+     "sex": "male",
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:07b": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "female, solo at a J2 廟 seat",
+    "constraints": {
+     "sex": "female",
+     "menhIn": [
+      "Tí",
+      "Ngọ",
+      "Sửu",
+      "Mùi"
+     ],
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "male chart",
+    "constraints": {
+     "sex": "male",
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:07c": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "female at Thân (only possible 陷 seat): 殺 undefined",
+    "constraints": {
+     "sex": "female",
+     "menhIn": [
+      "Thân"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "male chart",
+    "constraints": {
+     "sex": "male",
+     "menhIn": [
+      "Thân"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:08": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Tí/Ngọ, Đinh/Kỷ/Quý, female (the male J2:342 arm cannot hold)",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "stemIn": [
+      "Đinh",
+      "Kỷ",
+      "Quý"
+     ],
+     "sex": "female",
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "APPLIES_UNDER_CONVENTION"
+   },
+   {
+    "id": "positive_1",
+    "role": "POSITIVE",
+    "why": "male, Hỏa Tinh outside the zone",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "stemIn": [
+      "Đinh",
+      "Kỷ",
+      "Quý"
+     ],
+     "sex": "male",
+     "mainEq": [
+      "thien_luong"
+     ],
+     "zoneLacks": [
+      "hoa_tinh"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "unresolved_2",
+    "role": "UNRESOLVED",
+    "why": "male with Hỏa Tinh in the zone: J2:342 arm (落閑宮 open)",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "stemIn": [
+      "Đinh",
+      "Kỷ",
+      "Quý"
+     ],
+     "sex": "male",
+     "mainEq": [
+      "thien_luong"
+     ],
+     "zoneHas": [
+      "hoa_tinh"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "stem outside 丁己癸",
+    "constraints": {
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "stemNotIn": [
+      "Đinh",
+      "Kỷ",
+      "Quý"
+     ],
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_4",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:09": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Mão/Dậu with Thái Dương, Ất/Nhâm/Tân, male, Hỏa/Kình outside the zone",
+    "constraints": {
+     "menhIn": [
+      "Mão",
+      "Dậu"
+     ],
+     "stemIn": [
+      "Ất",
+      "Nhâm",
+      "Tân"
+     ],
+     "sex": "male",
+     "zoneLacks": [
+      "hoa_tinh",
+      "kinh_duong"
+     ]
+    },
+    "expectedFromRule": "APPLIES_UNDER_CONVENTION"
+   },
+   {
+    "id": "unresolved_1",
+    "role": "UNRESOLVED",
+    "why": "Hỏa or Kình in the zone: the 陷 arms (J2:332, J2:342) are open",
+    "constraints": {
+     "menhIn": [
+      "Mão",
+      "Dậu"
+     ],
+     "stemIn": [
+      "Ất",
+      "Nhâm",
+      "Tân"
+     ],
+     "zoneAny": [
+      "hoa_tinh",
+      "kinh_duong"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "stem outside 乙壬辛",
+    "constraints": {
+     "menhIn": [
+      "Mão",
+      "Dậu"
+     ],
+     "stemNotIn": [
+      "Ất",
+      "Nhâm",
+      "Tân"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:10": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Thìn/Tuất with Thiên Cơ, Đinh/Kỷ/Nhâm/Canh, male, Hỏa outside the zone",
+    "constraints": {
+     "menhIn": [
+      "Thìn",
+      "Tuất"
+     ],
+     "stemIn": [
+      "Đinh",
+      "Kỷ",
+      "Nhâm",
+      "Canh"
+     ],
+     "sex": "male",
+     "zoneLacks": [
+      "hoa_tinh"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "unresolved_1",
+    "role": "UNRESOLVED",
+    "why": "male with Hỏa Tinh in the zone",
+    "constraints": {
+     "menhIn": [
+      "Thìn",
+      "Tuất"
+     ],
+     "stemIn": [
+      "Đinh",
+      "Kỷ",
+      "Nhâm",
+      "Canh"
+     ],
+     "sex": "male",
+     "zoneHas": [
+      "hoa_tinh"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "stem outside 丁己壬庚",
+    "constraints": {
+     "menhIn": [
+      "Thìn",
+      "Tuất"
+     ],
+     "stemNotIn": [
+      "Đinh",
+      "Kỷ",
+      "Nhâm",
+      "Canh"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:11": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Sửu/Mùi, Nhâm/Ất, female",
+    "constraints": {
+     "menhIn": [
+      "Sửu",
+      "Mùi"
+     ],
+     "stemIn": [
+      "Nhâm",
+      "Ất"
+     ],
+     "sex": "female",
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "APPLIES_UNDER_CONVENTION"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "stem outside 壬乙",
+    "constraints": {
+     "menhIn": [
+      "Sửu",
+      "Mùi"
+     ],
+     "stemNotIn": [
+      "Nhâm",
+      "Ất"
+     ],
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:12": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Sửu/Mùi, Mậu",
+    "constraints": {
+     "menhIn": [
+      "Sửu",
+      "Mùi"
+     ],
+     "stemIn": [
+      "Mậu"
+     ],
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "not Mậu",
+    "constraints": {
+     "menhIn": [
+      "Sửu",
+      "Mùi"
+     ],
+     "stemNotIn": [
+      "Mậu"
+     ],
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "Mậu, another seat",
+    "constraints": {
+     "menhNotIn": [
+      "Sửu",
+      "Mùi"
+     ],
+     "stemIn": [
+      "Mậu"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:13": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "Dần with Thiên Đồng, Đinh/Kỷ/Giáp/Canh, Hỏa/Kình outside the zone, male",
+    "constraints": {
+     "menhIn": [
+      "Dần"
+     ],
+     "stemIn": [
+      "Đinh",
+      "Kỷ",
+      "Giáp",
+      "Canh"
+     ],
+     "sex": "male",
+     "zoneLacks": [
+      "hoa_tinh",
+      "kinh_duong"
+     ]
+    },
+    "expectedFromRule": "APPLIES_UNDER_CONVENTION"
+   },
+   {
+    "id": "unresolved_1",
+    "role": "UNRESOLVED",
+    "why": "Thân (陷 in the row, 入廟 in J2:341): M3W2A-TWO-SEAT decisive",
+    "constraints": {
+     "menhIn": [
+      "Thân"
+     ],
+     "stemIn": [
+      "Đinh",
+      "Kỷ",
+      "Giáp",
+      "Canh"
+     ],
+     "zoneLacks": [
+      "hoa_tinh",
+      "kinh_duong"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "stem outside 丁己甲庚",
+    "constraints": {
+     "menhIn": [
+      "Dần",
+      "Thân"
+     ],
+     "stemNotIn": [
+      "Đinh",
+      "Kỷ",
+      "Giáp",
+      "Canh"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:14a": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "male, solo",
+    "constraints": {
+     "sex": "male",
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "APPLIES"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "female chart",
+    "constraints": {
+     "sex": "female",
+     "mainEq": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:14b": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "male, two or more of 左右昌曲 in the zone, Hỏa outside the zone",
+    "constraints": {
+     "sex": "male",
+     "menhHas": [
+      "thien_luong"
+     ],
+     "zoneCount": {
+      "stars": [
+       "ta_phu",
+       "huu_bat",
+       "van_xuong",
+       "van_khuc"
+      ],
+      "min": 2
+     },
+     "zoneLacks": [
+      "hoa_tinh"
+     ]
+    },
+    "expectedFromRule": "APPLIES_UNDER_CONVENTION"
+   },
+   {
+    "id": "unresolved_1",
+    "role": "UNRESOLVED",
+    "why": "male, quorum met, Hỏa in the zone (J2:342 EX-1 arm open)",
+    "constraints": {
+     "sex": "male",
+     "menhHas": [
+      "thien_luong"
+     ],
+     "zoneCount": {
+      "stars": [
+       "ta_phu",
+       "huu_bat",
+       "van_xuong",
+       "van_khuc"
+      ],
+      "min": 2
+     },
+     "zoneHas": [
+      "hoa_tinh"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "female chart",
+    "constraints": {
+     "sex": "female",
+     "menhHas": [
+      "thien_luong"
+     ],
+     "zoneCount": {
+      "stars": [
+       "ta_phu",
+       "huu_bat",
+       "van_xuong",
+       "van_khuc"
+      ],
+      "min": 2
+     }
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:15": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "male at Tí/Ngọ (機日 both in the zone)",
+    "constraints": {
+     "sex": "male",
+     "menhIn": [
+      "Tí",
+      "Ngọ"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "female chart",
+    "constraints": {
+     "sex": "female",
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:16": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "male with Hỏa Tinh in the palace: 落閑宮 open",
+    "constraints": {
+     "sex": "male",
+     "menhHas": [
+      "thien_luong"
+     ],
+     "menhAny": [
+      "hoa_tinh"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "male, Hỏa Tinh outside the zone",
+    "constraints": {
+     "sex": "male",
+     "menhHas": [
+      "thien_luong"
+     ],
+     "zoneLacks": [
+      "hoa_tinh"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "female chart",
+    "constraints": {
+     "sex": "female",
+     "menhHas": [
+      "thien_luong"
+     ],
+     "menhAny": [
+      "hoa_tinh"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:17a": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "male, Thìn/Tuất Cơ–Lương: live peer 17b on the same chart",
+    "constraints": {
+     "sex": "male",
+     "menhIn": [
+      "Thìn",
+      "Tuất"
+     ]
+    },
+    "expectedFromRule": "CONTESTED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "female chart",
+    "constraints": {
+     "sex": "female",
+     "menhIn": [
+      "Thìn",
+      "Tuất"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "male, another seat",
+    "constraints": {
+     "sex": "male",
+     "menhNotIn": [
+      "Thìn",
+      "Tuất"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:17b": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "male, Thiên Lương at Thìn/Tuất (Phá Quân at Dậu/Mão): reading open",
+    "constraints": {
+     "sex": "male",
+     "menhIn": [
+      "Thìn",
+      "Tuất"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "male, Thiên Lương elsewhere (Phá Quân not at Mão/Dậu)",
+    "constraints": {
+     "sex": "male",
+     "menhNotIn": [
+      "Thìn",
+      "Tuất"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ],
+  "M3:menh:thien_luong:17c": [
+   {
+    "id": "positive_0",
+    "role": "POSITIVE",
+    "why": "female, Thìn/Tuất: 得此 antecedent open",
+    "constraints": {
+     "sex": "female",
+     "menhIn": [
+      "Thìn",
+      "Tuất"
+     ]
+    },
+    "expectedFromRule": "UNRESOLVED"
+   },
+   {
+    "id": "negative_1",
+    "role": "NEGATIVE",
+    "why": "female, another seat: DOES_NOT_APPLY under the carried condition; ATT-CONT INDEPENDENT gives UNRESOLVED (decisive)",
+    "constraints": {
+     "sex": "female",
+     "menhNotIn": [
+      "Thìn",
+      "Tuất"
+     ],
+     "menhHas": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_2",
+    "role": "NEGATIVE",
+    "why": "male chart",
+    "constraints": {
+     "sex": "male",
+     "menhIn": [
+      "Thìn",
+      "Tuất"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   },
+   {
+    "id": "negative_3",
+    "role": "NEGATIVE",
+    "why": "host absent from Mệnh",
+    "constraints": {
+     "menhLacks": [
+      "thien_luong"
+     ]
+    },
+    "expectedFromRule": "DOES_NOT_APPLY"
+   }
+  ]
+ }
+}
