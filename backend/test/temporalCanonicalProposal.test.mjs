@@ -74,3 +74,42 @@ test('isolated source and retained span drift or deletion fails closed on every 
   for(const path of new Set(paths)) {const target=join(tmp,path), original=readFileSync(target); writeFileSync(target,Buffer.concat([original,Buffer.from('tampered')])); assert.throws(()=>isolated.prepareTemporalCanonicalProposal('P7-T01')); unlinkSync(target); assert.throws(()=>isolated.prepareTemporalCanonicalProposal('P7-T01')); writeFileSync(target,original);}
  } finally {rmSync(tmp,{recursive:true,force:true});}
 });
+
+test('W1 repeated phrase cannot replace the exact source-bound occurrence', async () => {
+ const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import('node:fs');
+ const { tmpdir } = await import('node:os'); const { join, dirname } = await import('node:path'); const { fileURLToPath, pathToFileURL } = await import('node:url');
+ const root=fileURLToPath(new URL('../../',import.meta.url)), tmp=mkdtempSync(join(tmpdir(),'aa-w1-identity-'));
+ const module='backend/src/knowledge/semantics/interpretationV3/temporalCanonicalProposal.js';
+ const bindingPath='docs/knowledge/research/v3-p7-t01-editorial-candidate/source-binding.authored.json';
+ try {
+  const proposal=prepareTemporalCanonicalProposal('P7-T01'), w1=proposal.sourceBinding.sourceRecords.find(r=>r.id==='W1-TAISUI');
+  assert.deepEqual([w1.path,w1.startLine,w1.endLine,w1.locator,w1.lfSha256,w1.fileSha256], ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt',154,157,'冊2 frame35L cols5–8; local L154–157','f5ce7ca215265b9f711b17abb8028843911f862e313fff1def4e9ce4ff923475','5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198']);
+  const raw=readFileSync(join(root,w1.path),'utf8'), lines=raw.replace(/\r\n/g,'\n').split('\n');
+  assert.deepEqual(lines.flatMap((line,i)=>line.includes('禍福尤緊')?[i+1]:[]),[145,156]);
+  assert.equal(sha256Hex(raw),w1.fileSha256); assert.equal(lines.slice(153,157).join('\n'),w1.retainedText); assert.equal(sha256Hex(w1.retainedText),w1.lfSha256);
+  const alternate=lines.slice(141,146).join('\n'); assert.match(alternate,/禍福尤緊/); assert.match(w1.retainedText,/禍福尤緊/);
+  for(const path of new Set([...Object.keys(proposal.sourcePins),...proposal.sourceBinding.sourceRecords.map(r=>r.path)])) {mkdirSync(dirname(join(tmp,path)),{recursive:true});writeFileSync(join(tmp,path),readFileSync(join(root,path)));}
+  mkdirSync(dirname(join(tmp,module)),{recursive:true}); writeFileSync(join(tmp,'package.json'),' {"type":"module"}');
+  const url=pathToFileURL(join(root,module)); let source=readFileSync(url,'utf8');
+  for(const rel of ['../../stars/starContent.js','../plainSnapshot.js','./temporalClauseContract.js','./temporalContext.js']) source=source.replace(`'${rel}'`,`'${new URL(rel,url).href}'`);
+  const originalBinding=readFileSync(join(root,bindingPath),'utf8');
+  async function rederive(edit, suffix) {
+   const binding=JSON.parse(originalBinding), record=binding.sourceRecords.find(r=>r.id==='W1-TAISUI'); edit(record);
+   const serialized=JSON.stringify(binding,null,2)+'\n'; writeFileSync(join(tmp,bindingPath),serialized);
+   // Re-pin only the private test copy so the source-identity checks themselves are exercised.
+   writeFileSync(join(tmp,module),source.replace(proposal.sourcePins[bindingPath],sha256Hex(serialized)));
+   return import(`${pathToFileURL(join(tmp,module)).href}?case=${suffix}`);
+  }
+  const baseline=await rederive(()=>{},'baseline'); const p=baseline.prepareTemporalCanonicalProposal('P7-T01'); assert.equal(baseline.validateTemporalCanonicalProposal(p).valid,true);
+  for(const [label,edit] of [
+   ['moved',r=>{r.startLine=142;r.endLine=146;}],
+   ['substituted',r=>{r.retainedText=alternate;r.lfSha256=sha256Hex(alternate);}],
+   // All local span fields agree with the earlier occurrence; inherited W1-TAISUI identity still differs.
+   ['coherent alternate',r=>{r.startLine=142;r.endLine=146;r.locator='冊2 frame35R cols5–9; local L142–146';r.retainedText=alternate;r.lfSha256=sha256Hex(alternate);}]
+  ]) {
+   const isolated=await rederive(edit,label);
+   assert.throws(()=>isolated.prepareTemporalCanonicalProposal('P7-T01'),/TEMPORAL_CANONICAL_SOURCE_PIN_MISMATCH/,label);
+   assert.equal(isolated.validateTemporalCanonicalProposal(p).valid,false,label);
+  }
+ } finally {rmSync(tmp,{recursive:true,force:true});}
+});
