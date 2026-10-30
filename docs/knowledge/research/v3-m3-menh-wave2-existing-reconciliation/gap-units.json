@@ -1,0 +1,6350 @@
+{
+ "schema": "b3.v3-m3-wave2-reconciliation-gap-units/1",
+ "about": "Genuine-gap Mệnh units found by the M3 Wave 2 existing-content reconciliation (menh:tu_vi, menh:thien_phu; none for menh:thien_dong). Wave-1 layout (v3-m3-menh-wave1b-units/wave1b-units.json). Research only: method NONE, releaseAuthority NONE, every unit WITHHELD.",
+ "method": "NONE",
+ "releaseAuthority": "NONE",
+ "scope": "RESEARCH_ONLY",
+ "inputs": {
+  "j2": {
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  "plan": "docs/knowledge/research/v3-m3-menh-batch-1/menh-batch.authored.json",
+  "conventionRegistries": [
+   "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/conventions.local.json"
+  ],
+  "evaluator": "docs/knowledge/research/v3-m3-menh-wave1b-units/tools/eval-lib.mjs (production engine, read-only)"
+ },
+ "witnessSearch": {
+  "pool": "deterministic mulberry32 seed 20261030; 60,000 inputs (day 1-28, month 1-12, year 1930-2020, hour 0-23, gender ±1); calendar certainty COMPUTED only",
+  "chartsKeptWithHostInMenh": 8975,
+  "script": "outside the repository (scratch, read-only engine use)"
+ },
+ "counts": {
+  "units": 5,
+  "witnesses": 24,
+  "witnessesByRole": {
+   "POSITIVE": 6,
+   "UNRESOLVED": 6,
+   "NEGATIVE": 10,
+   "EXCLUDED": 1,
+   "CONTESTED": 1
+  },
+  "relations": 42,
+  "livePeers": 11
+ },
+ "units": [
+  {
+   "source": "M3W2_AUTHORED",
+   "coverage": "RESEARCH_ONLY",
+   "palace": "menh",
+   "supporting": false,
+   "unitId": "M3W2:menh:tu_vi:17a",
+   "cellId": "menh:tu_vi",
+   "starId": "tu_vi",
+   "kind": "VERSE_CLAUSE",
+   "layer": "VERSE_MALE",
+   "planClauseId": "M3B1-tu_vi-17",
+   "split": "a",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 136,
+    "lfLineSha256": "6a31077e069f7f746f29bfd10bce83e5d3f89a151f08fc5d8ec532ddf27cd4a9"
+   },
+   "clause": "命身相遇福財興",
+   "gloss": "Male verse: [Tử Vi] met in Mệnh and Thân: fortune and wealth flourish.",
+   "glossVi": "Thơ nam mệnh: [Tử Vi] gặp ở Mệnh, Thân thì phúc, tài hưng vượng.",
+   "valence": "FAVOURABLE",
+   "valenceBasis": "SOURCE_WORDING (福財興)",
+   "domains": [
+    "FORTUNE",
+    "WEALTH"
+   ],
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "native_sex",
+      "sex": "male"
+     },
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "tu_vi"
+     },
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "host_stars",
+        "target": "menh",
+        "stars": [
+         "tu_vi"
+        ],
+        "mode": "exact"
+       },
+       {
+        "op": "unresolved",
+        "operand": "formation"
+       }
+      ]
+     },
+     {
+      "op": "unresolved",
+      "operand": "formation"
+     }
+    ]
+   },
+   "exclusion": null,
+   "alternatives": [
+    {
+     "convention": "SCOPE-1",
+     "alternative": "REPLACE",
+     "rewrite": "SOLO_GATE (written out)",
+     "side": "condition",
+     "path": "$.items[2]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "native_sex",
+        "sex": "male"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "tu_vi"
+       },
+       {
+        "op": "host_stars",
+        "target": "menh",
+        "stars": [
+         "tu_vi"
+        ],
+        "mode": "exact"
+       },
+       {
+        "op": "unresolved",
+        "operand": "formation"
+       }
+      ]
+     }
+    },
+    {
+     "convention": "SCOPE-1",
+     "alternative": "ADD",
+     "rewrite": "SOLO_GATE_REMOVE",
+     "side": "condition",
+     "path": "$.items[2]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "native_sex",
+        "sex": "male"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "tu_vi"
+       },
+       {
+        "op": "unresolved",
+        "operand": "formation"
+       }
+      ]
+     }
+    }
+   ],
+   "readingAlternatives": [
+    {
+     "reading": "RU.READING_OPEN/MENH_OR_THAN",
+     "semantics": "命身相遇 read as \"met in Mệnh or in Thân\": Tử Vi in Mệnh suffices (the body_palace placeholder is dropped).",
+     "side": "condition",
+     "path": "$.items[3]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "native_sex",
+        "sex": "male"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "tu_vi"
+       },
+       {
+        "op": "or",
+        "items": [
+         {
+          "op": "host_stars",
+          "target": "menh",
+          "stars": [
+           "tu_vi"
+          ],
+          "mode": "exact"
+         },
+         {
+          "op": "unresolved",
+          "operand": "formation"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "notComputable": [
+    "SCOPE-1/DIRECTIONAL (NOT_COMPUTABLE_YET)",
+    "body_palace predicate (H-P2-1; not in the evaluator)"
+   ],
+   "inadmissible": [],
+   "disputes": [
+    "DSP-58"
+   ],
+   "encodeStatus": "NEEDS_PREDICATE",
+   "blockers": [
+    "H-P2-1 body_palace",
+    "RU.READING_OPEN (命身相遇: Mệnh and Thân, or either)",
+    "D-8a (SCOPE-1)",
+    "DSP-58 (男命 heading; ruled sex gate, open dispute)"
+   ],
+   "exclusionRule": {
+    "included": [],
+    "notIncluded": [
+     {
+      "clause": "二殺逢之壽不長",
+      "line": 137,
+      "reason": "Different quatrain (J2:137); LONGEVITY domain does not overlap; 二殺 identity open (DSP-10)"
+     },
+     {
+      "clause": "羊陀火鈴來相會，只好空門禮梵王",
+      "line": 137,
+      "reason": "Different quatrain (J2:137): M3W2D-EX-QUATRAIN keeps EX-1 arms inside the clause's own verse line"
+     },
+     {
+      "clause": "火鈴羊陀來相會，七殺同宮多不貴，欺人孤獨更刑傷",
+      "line": 139,
+      "reason": "Different quatrain; seat-bound to Tử Sát (Tị/Hợi)"
+     },
+     {
+      "clause": "紫微辰戌遇破軍，富而不貴有虛名 / 若逢貪狼在卯酉，為臣失義",
+      "line": 138,
+      "reason": "Different quatrain; seat-bound clauses already candidates (CSI-v1-tu_vi-menh-18/-19)"
+     }
+    ]
+   },
+   "notes": "Opening phrase 紫微天中第一星 of the same line is a star-identity phrase (no verdict) and is not a unit. 命身相遇 is the predicate need the plan lists for M3B1-tu_vi-17 (body_palace).",
+   "timing": "NATAL",
+   "nature": "TRADITIONAL_SYMBOLIC",
+   "conventions": [
+    {
+     "id": "SCOPE-1",
+     "side": "condition",
+     "path": "$.items[2]"
+    }
+   ],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "rule": "男命 verse header J2:135 (DSP-58 ruling: sex-gated)"
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "or",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "SCOPE-1"
+     ]
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2].items[0]",
+     "op": "host_stars",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "withinConventions": [
+      "SCOPE-1"
+     ]
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2].items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [],
+     "unresolvedReason": "CONVENTION_OPEN",
+     "withinConventions": [
+      "SCOPE-1"
+     ]
+    },
+    {
+     "side": "condition",
+     "path": "$.items[3]",
+     "op": "unresolved",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "placeholderFor": "命身相遇: whether the Thân (body) palace must also hold Tử Vi",
+     "predicateNeed": "body_palace",
+     "unresolvedReason": "PREDICATE_UNSUPPORTED"
+    }
+   ],
+   "status": {
+    "sourceFidelity": "NOT_REVIEWED",
+    "editorialRelease": "WITHHELD",
+    "traditionalValidation": "NONE",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "publication": "WITHHELD",
+   "clauseSha256": "00cae457b3ec73d09e327ee5ced5263d51f59a536e14c2b82081853b419f81c6",
+   "planClause": {
+    "pointer": "/cells/0/clauses/16",
+    "segments": [
+     [
+      0,
+      32
+     ]
+    ],
+    "text": "紫微天中第一星，命身相遇福財興，若逢相佐宮中會，富貴雙全播令名。",
+    "clauseSha256": "6a31077e069f7f746f29bfd10bce83e5d3f89a151f08fc5d8ec532ddf27cd4a9"
+   },
+   "relations": [
+    {
+     "with": "CSI-v1-tu_vi-menh-02",
+     "peerEffect": "LIVE_PEER",
+     "relationStatus": "UNRESOLVED"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-04",
+     "peerEffect": "LIVE_PEER",
+     "relationStatus": "UNRESOLVED"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-11",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-12",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-16",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-17",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-19",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-20",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v2-tu_vi-menh-01",
+     "peerEffect": "LIVE_PEER",
+     "relationStatus": "UNRESOLVED"
+    }
+   ],
+   "witnesses": [
+    {
+     "kind": "ENGINE_CAST",
+     "id": "positive",
+     "role": "POSITIVE",
+     "cast": {
+      "day": 24,
+      "month": 6,
+      "year": 2006,
+      "hour": 23,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Ngọ",
+        "main": [
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Bính",
+      "sex": "male"
+     },
+     "observed": {
+      "birthStem": "Bính",
+      "yearBranch": "Tuất",
+      "sex": "male",
+      "menhBranch": "Ngọ",
+      "menhMain": [
+       "tu_vi"
+      ],
+      "menhOther": [
+       "bach_ho",
+       "dau_quan",
+       "huu_bat",
+       "kinh_duong",
+       "luc_si",
+       "thai_phu"
+      ],
+      "thanPalace": "menh",
+      "thanBranch": "Ngọ",
+      "menhZone": [
+       "menh@Ngọ:bach_ho+dau_quan+huu_bat+kinh_duong+luc_si+thai_phu+tu_vi",
+       "quan_loc@Tuất:dia_vong+duong_phu+hoa_cai+hoa_khoa+hoa_ky+liem_trinh+tau_thu+thai_tue+thien_phu+van_xuong",
+       "tai_bach@Dần:bat_toa+dai_hao+long_tri+phong_cao+quan_phu_f9+thien_tuong+vu_khuc",
+       "thien_di@Tí:giai_than+hi_than+phuong_cac+tam_thai+tang_mon+tham_lang+thien_giai+thien_phuc+thien_tru"
+      ]
+     },
+     "expected": "UNRESOLVED",
+     "decisive": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
+     },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_OR_THAN": "APPLIES"
+     },
+     "livePeers": [
+      "menh:tu_vi@J2:129"
+     ],
+     "why": "Male chart, Tử Vi alone in Mệnh and Thân in the same palace (命身同宮): the chart the clause describes under both readings. The evaluator has no body_palace predicate, so it is UNRESOLVED (PREDICATE_UNSUPPORTED) today; once body_palace lands it APPLIES."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "unresolved_than_elsewhere",
+     "role": "UNRESOLVED",
+     "cast": {
+      "day": 6,
+      "month": 7,
+      "year": 1987,
+      "hour": 1,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Ngọ",
+        "main": [
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Đinh",
+      "sex": "male"
+     },
+     "observed": {
+      "birthStem": "Đinh",
+      "yearBranch": "Mão",
+      "sex": "male",
+      "menhBranch": "Ngọ",
+      "menhMain": [
+       "tu_vi"
+      ],
+      "menhOther": [
+       "an_quang",
+       "bac_si",
+       "loc_ton",
+       "thien_dieu",
+       "thien_hy",
+       "thien_y",
+       "thieu_am"
+      ],
+      "thanPalace": "phuc_duc",
+      "thanBranch": "Thân",
+      "menhZone": [
+       "menh@Ngọ:an_quang+bac_si+loc_ton+thien_dieu+thien_hy+thien_y+thieu_am+tu_vi",
+       "quan_loc@Tuất:benh_phu+dia_khong+dia_vong+liem_trinh+long_duc+thien_phu",
+       "tai_bach@Dần:quoc_an+thien_hinh+thien_quan+thien_tuong+truc_phu+tuong_quan+vu_khuc",
+       "thien_di@Tí:dao_hoa+dia_giai+dia_kiep+hong_loan+phi_liem+phuc_duc+tham_lang+thien_duc"
+      ]
+     },
+     "expected": "UNRESOLVED",
+     "decisive": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
+     },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_OR_THAN": "APPLIES"
+     },
+     "why": "Male chart, Tử Vi alone in Mệnh, Thân elsewhere: UNRESOLVED today; under the encoded reading (Thân must hold Tử Vi too) it becomes DOES_NOT_APPLY once body_palace lands, and under MENH_OR_THAN it APPLIES. Not a positive."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "negative_sex",
+     "role": "NEGATIVE",
+     "cast": {
+      "day": 23,
+      "month": 6,
+      "year": 1979,
+      "hour": 23,
+      "gender": -1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Ngọ",
+        "main": [
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Kỷ",
+      "sex": "female"
+     },
+     "observed": {
+      "birthStem": "Kỷ",
+      "yearBranch": "Mùi",
+      "sex": "female",
+      "menhBranch": "Ngọ",
+      "menhMain": [
+       "tu_vi"
+      ],
+      "menhOther": [
+       "bac_si",
+       "huu_bat",
+       "loc_ton",
+       "luu_ha",
+       "thai_phu",
+       "truc_phu"
+      ],
+      "thanPalace": "menh",
+      "thanBranch": "Ngọ",
+      "menhZone": [
+       "menh@Ngọ:bac_si+huu_bat+loc_ton+luu_ha+thai_phu+truc_phu+tu_vi",
+       "quan_loc@Tuất:dia_vong+liem_trinh+linh_tinh+thien_phu+thieu_am+tuong_quan+van_xuong",
+       "tai_bach@Dần:bat_toa+benh_phu+hoa_loc+long_duc+phong_cao+quoc_an+thien_hy+thien_phuc+thien_tuong+vu_khuc",
+       "thien_di@Tí:dao_hoa+hoa_quyen+nguyet_duc+phi_liem+tam_thai+tham_lang+thien_giai+thien_khoi+tu_phu"
+      ]
+     },
+     "expected": "DOES_NOT_APPLY",
+     "decisive": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_OR_THAN": "DOES_NOT_APPLY"
+     },
+     "why": "Female chart, Tử Vi alone in Mệnh: the 男命 heading gate (DSP-58 ruling) fails. DOES_NOT_APPLY."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "cast": {
+      "day": 15,
+      "month": 11,
+      "year": 1997,
+      "hour": 8,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Mùi",
+        "main": [
+         "thien_phu"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Đinh",
+      "sex": "male"
+     },
+     "observed": {
+      "birthStem": "Đinh",
+      "yearBranch": "Sửu",
+      "sex": "male",
+      "menhBranch": "Mùi",
+      "menhMain": [
+       "thien_phu"
+      ],
+      "menhOther": [
+       "dia_khong",
+       "kinh_duong",
+       "quan_phu_1ee7",
+       "thien_hu",
+       "tue_pha"
+      ],
+      "thanPalace": "tai_bach",
+      "thanBranch": "Mão",
+      "menhZone": [
+       "menh@Mùi:dia_khong+kinh_duong+quan_phu_1ee7+thien_hu+thien_phu+tue_pha",
+       "quan_loc@Hợi:dieu_khach+duong_phu+hi_than+hoa_tinh+thien_khoi+thien_ma+thien_phuc+thien_tuong",
+       "tai_bach@Mão:dia_kiep+tang_mon+tieu_hao",
+       "thien_di@Sửu:hoa_cai+huu_bat+liem_trinh+pha_toai+ta_phu+tau_thu+thai_tue+that_sat"
+      ]
+     },
+     "expected": "DOES_NOT_APPLY",
+     "decisive": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_OR_THAN": "DOES_NOT_APPLY"
+     },
+     "why": "Male chart, Mệnh holds Thiên Phủ only: host absent. DOES_NOT_APPLY."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "unresolved_decisive_scope_1",
+     "role": "UNRESOLVED",
+     "cast": {
+      "day": 28,
+      "month": 9,
+      "year": 1976,
+      "hour": 13,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Dần",
+        "main": [
+         "thien_phu",
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Bính",
+      "sex": "male"
+     },
+     "observed": {
+      "birthStem": "Bính",
+      "yearBranch": "Thìn",
+      "sex": "male",
+      "menhBranch": "Dần",
+      "menhMain": [
+       "thien_phu",
+       "tu_vi"
+      ],
+      "menhOther": [
+       "dai_hao",
+       "dia_giai",
+       "dieu_khach",
+       "thien_khoc",
+       "thien_ma"
+      ],
+      "thanPalace": "phuc_duc",
+      "thanBranch": "Thìn",
+      "menhZone": [
+       "menh@Dần:dai_hao+dia_giai+dieu_khach+thien_khoc+thien_ma+thien_phu+tu_vi",
+       "quan_loc@Ngọ:an_quang+dia_kiep+giai_than+hoa_ky+kinh_duong+liem_trinh+luc_si+phuong_cac+tang_mon+thien_tai+thien_tuong",
+       "tai_bach@Tuất:dia_vong+duong_phu+tau_thu+thien_hu+tue_pha+vu_khuc",
+       "thien_di@Thân:long_tri+quan_phu_f9+that_sat+thien_dieu+thien_quy+thien_tho+thien_y+tieu_hao+van_tinh"
+      ]
+     },
+     "expected": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_OR_THAN": "UNRESOLVED"
+     },
+     "why": "Male chart, Tử Vi with Thiên Phủ: the SCOPE-1 node is open (REPLACE would give DOES_NOT_APPLY), and body_palace is open. UNRESOLVED; SCOPE-1 decisive."
+    }
+   ],
+   "expected": {
+    "result": "UNRESOLVED",
+    "decisive": [],
+    "witness": "positive"
+   }
+  },
+  {
+   "source": "M3W2_AUTHORED",
+   "coverage": "RESEARCH_ONLY",
+   "palace": "menh",
+   "supporting": false,
+   "unitId": "M3W2:menh:tu_vi:17b",
+   "cellId": "menh:tu_vi",
+   "starId": "tu_vi",
+   "kind": "VERSE_CLAUSE",
+   "layer": "VERSE_MALE",
+   "planClauseId": "M3B1-tu_vi-17",
+   "split": "b",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 136,
+    "lfLineSha256": "6a31077e069f7f746f29bfd10bce83e5d3f89a151f08fc5d8ec532ddf27cd4a9"
+   },
+   "clause": "若逢相佐宮中會，富貴雙全播令名",
+   "gloss": "Male verse: if it meets 相佐 within the palace, wealth and rank are both complete and a good name spreads.",
+   "glossVi": "Thơ nam mệnh: nếu gặp 相佐 hội trong cung thì phú quý song toàn, danh thơm truyền xa.",
+   "valence": "FAVOURABLE",
+   "valenceBasis": "SOURCE_WORDING (富貴雙全)",
+   "domains": [
+    "STATUS",
+    "WEALTH"
+   ],
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "native_sex",
+      "sex": "male"
+     },
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "tu_vi"
+     },
+     {
+      "op": "unresolved",
+      "operand": "formation"
+     }
+    ]
+   },
+   "exclusion": null,
+   "alternatives": [],
+   "readingAlternatives": [
+    {
+     "reading": "RU.READING_OPEN/XIANG_ZUO_ANY",
+     "semantics": "相佐 = 天相 or 左輔 (Tả Phù), either one in Mệnh (宮中).",
+     "side": "condition",
+     "path": "$.items[2]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "native_sex",
+        "sex": "male"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "tu_vi"
+       },
+       {
+        "op": "or",
+        "items": [
+         {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "thien_tuong"
+         },
+         {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "ta_phu"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "reading": "RU.READING_OPEN/XIANG_ZUOYOU_ANY",
+     "semantics": "相佐 = 天相 or the assistants 左右 (Tả Phù or Hữu Bật), any one in Mệnh (宮中).",
+     "side": "condition",
+     "path": "$.items[2]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "native_sex",
+        "sex": "male"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "tu_vi"
+       },
+       {
+        "op": "or",
+        "items": [
+         {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "thien_tuong"
+         },
+         {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "ta_phu"
+         },
+         {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "huu_bat"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "reading": "RU.READING_OPEN/XIANG_ZUO_BOTH",
+     "semantics": "相佐 = 天相 and 左輔 (Tả Phù), both in Mệnh (宮中).",
+     "side": "condition",
+     "path": "$.items[2]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "native_sex",
+        "sex": "male"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "tu_vi"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "thien_tuong"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "ta_phu"
+       }
+      ]
+     }
+    }
+   ],
+   "notComputable": [
+    "RU.READING_OPEN/ASSISTING_STARS_GENERAL (相佐 as an undefined set of assisting stars)",
+    "ATTACHMENT (whether 若逢 inherits 命身相遇 of 17a)"
+   ],
+   "inadmissible": [],
+   "disputes": [
+    "DSP-58"
+   ],
+   "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+   "blockers": [
+    "RU.READING_OPEN (相佐: named stars or assisting set; 宮中會)",
+    "DSP-58 (男命 heading; ruled sex gate, open dispute)"
+   ],
+   "exclusionRule": {
+    "included": [],
+    "notIncluded": [
+     {
+      "clause": "羊陀火鈴來相會，只好空門禮梵王",
+      "line": 137,
+      "reason": "Different quatrain (M3W2D-EX-QUATRAIN)"
+     },
+     {
+      "clause": "二殺逢之壽不長",
+      "line": 137,
+      "reason": "Different quatrain; LONGEVITY; DSP-10"
+     }
+    ]
+   },
+   "notes": "宮中會 states the zone (in the palace), so no DSP-11/DSP-64 zone convention is needed; what meets is open.",
+   "timing": "NATAL",
+   "nature": "TRADITIONAL_SYMBOLIC",
+   "conventions": [],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "rule": "男命 verse header J2:135 (DSP-58 ruling: sex-gated)"
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "unresolved",
+     "origin": "RESEARCH_UNRESOLVED",
+     "conventions": [
+      "RU.READING_OPEN"
+     ],
+     "placeholderFor": "相佐 (identity open: Thiên Tướng and Tả Phù named, or \"assisting stars\" in general) met in the palace (宮中會)",
+     "unresolvedReason": "READING_OPEN"
+    }
+   ],
+   "status": {
+    "sourceFidelity": "NOT_REVIEWED",
+    "editorialRelease": "WITHHELD",
+    "traditionalValidation": "NONE",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "publication": "WITHHELD",
+   "clauseSha256": "1e317187e2ab3c1a73a96559581f671fb1d3b5125010fa5cafad8aa1b5eb9736",
+   "planClause": {
+    "pointer": "/cells/0/clauses/16",
+    "segments": [
+     [
+      0,
+      32
+     ]
+    ],
+    "text": "紫微天中第一星，命身相遇福財興，若逢相佐宮中會，富貴雙全播令名。",
+    "clauseSha256": "6a31077e069f7f746f29bfd10bce83e5d3f89a151f08fc5d8ec532ddf27cd4a9"
+   },
+   "relations": [
+    {
+     "with": "CSI-v1-tu_vi-menh-02",
+     "peerEffect": "LIVE_PEER",
+     "relationStatus": "UNRESOLVED"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-04",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-11",
+     "peerEffect": "LIVE_PEER",
+     "relationStatus": "UNRESOLVED"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-12",
+     "peerEffect": "LIVE_PEER",
+     "relationStatus": "UNRESOLVED"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-16",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-17",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-19",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-20",
+     "peerEffect": "LIVE_PEER",
+     "relationStatus": "UNRESOLVED"
+    },
+    {
+     "with": "CSI-v2-tu_vi-menh-01",
+     "peerEffect": "LIVE_PEER",
+     "relationStatus": "UNRESOLVED"
+    }
+   ],
+   "witnesses": [
+    {
+     "kind": "ENGINE_CAST",
+     "id": "positive",
+     "role": "POSITIVE",
+     "cast": {
+      "day": 15,
+      "month": 3,
+      "year": 2016,
+      "hour": 22,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Thìn",
+        "main": [
+         "thien_tuong",
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Bính",
+      "sex": "male"
+     },
+     "observed": {
+      "birthStem": "Bính",
+      "yearBranch": "Thân",
+      "sex": "male",
+      "menhBranch": "Thìn",
+      "menhMain": [
+       "thien_tuong",
+       "tu_vi"
+      ],
+      "menhOther": [
+       "an_quang",
+       "bach_ho",
+       "da_la",
+       "hoa_cai",
+       "quan_phu_1ee7",
+       "thien_la"
+      ],
+      "thanPalace": "phu_the",
+      "thanBranch": "Dần",
+      "menhZone": [
+       "menh@Thìn:an_quang+bach_ho+da_la+hoa_cai+quan_phu_1ee7+thien_la+thien_tuong+tu_vi",
+       "quan_loc@Thân:dia_giai+hoa_ky+liem_trinh+thai_tue+tieu_hao+van_tinh",
+       "tai_bach@Tí:dia_khong+hi_than+long_tri+quan_phu_f9+thien_phu+thien_phuc+thien_tai+thien_tru+vu_khuc",
+       "thien_di@Tuất:dia_kiep+dia_vong+duong_phu+pha_quan+tang_mon+tau_thu+thien_hinh+thien_khoc+thien_quy+thien_tho"
+      ]
+     },
+     "expected": "UNRESOLVED",
+     "decisive": [],
+     "alternativeResults": {},
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/XIANG_ZUO_ANY": "APPLIES",
+      "RU.READING_OPEN/XIANG_ZUOYOU_ANY": "APPLIES",
+      "RU.READING_OPEN/XIANG_ZUO_BOTH": "DOES_NOT_APPLY"
+     },
+     "livePeers": [
+      "menh:tu_vi@J2:127"
+     ],
+     "why": "Male chart, Tử Vi with Thiên Tướng in Mệnh (Thìn/Tuất). 相佐 is open (RU.READING_OPEN): UNRESOLVED. Under XIANG_ZUO_ANY it would APPLY."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "positive_no_named_star",
+     "role": "UNRESOLVED",
+     "cast": {
+      "day": 6,
+      "month": 7,
+      "year": 1987,
+      "hour": 1,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Ngọ",
+        "main": [
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": [
+         "ta_phu"
+        ]
+       }
+      ],
+      "birthStem": "Đinh",
+      "sex": "male"
+     },
+     "observed": {
+      "birthStem": "Đinh",
+      "yearBranch": "Mão",
+      "sex": "male",
+      "menhBranch": "Ngọ",
+      "menhMain": [
+       "tu_vi"
+      ],
+      "menhOther": [
+       "an_quang",
+       "bac_si",
+       "loc_ton",
+       "thien_dieu",
+       "thien_hy",
+       "thien_y",
+       "thieu_am"
+      ],
+      "thanPalace": "phuc_duc",
+      "thanBranch": "Thân",
+      "menhZone": [
+       "menh@Ngọ:an_quang+bac_si+loc_ton+thien_dieu+thien_hy+thien_y+thieu_am+tu_vi",
+       "quan_loc@Tuất:benh_phu+dia_khong+dia_vong+liem_trinh+long_duc+thien_phu",
+       "tai_bach@Dần:quoc_an+thien_hinh+thien_quan+thien_tuong+truc_phu+tuong_quan+vu_khuc",
+       "thien_di@Tí:dao_hoa+dia_giai+dia_kiep+hong_loan+phi_liem+phuc_duc+tham_lang+thien_duc"
+      ]
+     },
+     "expected": "UNRESOLVED",
+     "decisive": [],
+     "alternativeResults": {},
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/XIANG_ZUO_ANY": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/XIANG_ZUOYOU_ANY": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/XIANG_ZUO_BOTH": "DOES_NOT_APPLY"
+     },
+     "livePeers": [
+      "menh:tu_vi@J2:127"
+     ],
+     "why": "Male chart, Tử Vi alone, no Tả Phù in Mệnh: UNRESOLVED (reading open); both named-star readings give DOES_NOT_APPLY."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "negative_sex",
+     "role": "NEGATIVE",
+     "cast": {
+      "day": 13,
+      "month": 7,
+      "year": 2006,
+      "hour": 18,
+      "gender": -1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Tuất",
+        "main": [
+         "thien_tuong",
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Bính",
+      "sex": "female"
+     },
+     "observed": {
+      "birthStem": "Bính",
+      "yearBranch": "Tuất",
+      "sex": "female",
+      "menhBranch": "Tuất",
+      "menhMain": [
+       "thien_tuong",
+       "tu_vi"
+      ],
+      "menhOther": [
+       "dia_vong",
+       "duong_phu",
+       "hi_than",
+       "hoa_cai",
+       "thai_tue"
+      ],
+      "thanPalace": "thien_di",
+      "thanBranch": "Thìn",
+      "menhZone": [
+       "menh@Tuất:dia_vong+duong_phu+hi_than+hoa_cai+thai_tue+thien_tuong+tu_vi",
+       "quan_loc@Dần:dau_quan+dia_khong+hoa_ky+liem_trinh+long_tri+quan_phu_f9+thien_hinh+thien_tho+tieu_hao",
+       "tai_bach@Ngọ:an_quang+bach_ho+kinh_duong+quan_phu_1ee7+thien_dieu+thien_phu+thien_y+vu_khuc",
+       "thien_di@Thìn:da_la+hoa_tinh+luc_si+pha_quan+thien_hu+thien_la+tue_pha"
+      ]
+     },
+     "expected": "DOES_NOT_APPLY",
+     "decisive": [],
+     "alternativeResults": {},
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/XIANG_ZUO_ANY": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/XIANG_ZUOYOU_ANY": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/XIANG_ZUO_BOTH": "DOES_NOT_APPLY"
+     },
+     "livePeers": [
+      "menh:tu_vi@J2:127"
+     ],
+     "why": "Female chart, Tử Tướng in Mệnh: 男命 gate fails. DOES_NOT_APPLY."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "cast": {
+      "day": 2,
+      "month": 7,
+      "year": 1969,
+      "hour": 16,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Tuất",
+        "main": [
+         "pha_quan"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Kỷ",
+      "sex": "male"
+     },
+     "observed": {
+      "birthStem": "Kỷ",
+      "yearBranch": "Dậu",
+      "sex": "male",
+      "menhBranch": "Tuất",
+      "menhMain": [
+       "pha_quan"
+      ],
+      "menhOther": [
+       "benh_phu",
+       "dia_vong",
+       "phong_cao",
+       "thien_khong",
+       "thieu_duong"
+      ],
+      "thanPalace": "quan_loc",
+      "thanBranch": "Dần",
+      "menhZone": [
+       "menh@Tuất:benh_phu+dia_vong+pha_quan+phong_cao+thien_khong+thieu_duong",
+       "quan_loc@Dần:hoa_quyen+kiep_sat+nguyet_duc+quoc_an+thai_phu+tham_lang+thien_phuc+tu_phu+tuong_quan+van_xuong",
+       "tai_bach@Ngọ:an_quang+bac_si+dao_hoa+hong_loan+huu_bat+linh_tinh+loc_ton+luu_ha+phuc_duc+that_sat+thien_duc",
+       "thien_di@Thìn:long_duc+thanh_long+thien_la+thien_tuong+tu_vi"
+      ]
+     },
+     "expected": "DOES_NOT_APPLY",
+     "decisive": [],
+     "alternativeResults": {},
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/XIANG_ZUO_ANY": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/XIANG_ZUOYOU_ANY": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/XIANG_ZUO_BOTH": "DOES_NOT_APPLY"
+     },
+     "why": "Male chart, Mệnh holds Phá Quân only: host absent. DOES_NOT_APPLY."
+    }
+   ],
+   "expected": {
+    "result": "UNRESOLVED",
+    "decisive": [],
+    "witness": "positive"
+   }
+  },
+  {
+   "source": "M3W2_AUTHORED",
+   "coverage": "RESEARCH_ONLY",
+   "palace": "menh",
+   "supporting": false,
+   "unitId": "M3W2:menh:tu_vi:18a",
+   "cellId": "menh:tu_vi",
+   "starId": "tu_vi",
+   "kind": "VERSE_CLAUSE",
+   "layer": "VERSE_MALE",
+   "planClauseId": "M3B1-tu_vi-18",
+   "split": "a",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 137,
+    "lfLineSha256": "12d204d9d9d95c34be2f0baa805b2f64a05bf653d3c1c2a56e679351737448b4"
+   },
+   "clause": "紫微守命最為良",
+   "gloss": "Male verse: Tử Vi guarding Mệnh is the best.",
+   "glossVi": "Thơ nam mệnh: Tử Vi thủ Mệnh là tốt nhất.",
+   "valence": "FAVOURABLE",
+   "valenceBasis": "SOURCE_WORDING (最為良)",
+   "domains": [
+    "FORTUNE"
+   ],
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "native_sex",
+      "sex": "male"
+     },
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "tu_vi"
+     },
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "host_stars",
+        "target": "menh",
+        "stars": [
+         "tu_vi"
+        ],
+        "mode": "exact"
+       },
+       {
+        "op": "unresolved",
+        "operand": "formation"
+       }
+      ]
+     }
+    ]
+   },
+   "exclusion": {
+    "op": "or",
+    "items": [
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "menh",
+        "starIds": [
+         "kinh_duong",
+         "da_la"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "menh",
+        "starIds": [
+         "kinh_duong",
+         "hoa_tinh"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "menh",
+        "starIds": [
+         "kinh_duong",
+         "linh_tinh"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "menh",
+        "starIds": [
+         "da_la",
+         "hoa_tinh"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "menh",
+        "starIds": [
+         "da_la",
+         "linh_tinh"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "menh",
+        "starIds": [
+         "hoa_tinh",
+         "linh_tinh"
+        ]
+       }
+      ]
+     },
+     {
+      "op": "and",
+      "items": [
+       {
+        "op": "or",
+        "items": [
+         {
+          "op": "tam_phuong_tu_chinh",
+          "target": "menh",
+          "starIds": [
+           "kinh_duong"
+          ]
+         },
+         {
+          "op": "tam_phuong_tu_chinh",
+          "target": "menh",
+          "starIds": [
+           "da_la"
+          ]
+         },
+         {
+          "op": "tam_phuong_tu_chinh",
+          "target": "menh",
+          "starIds": [
+           "hoa_tinh"
+          ]
+         },
+         {
+          "op": "tam_phuong_tu_chinh",
+          "target": "menh",
+          "starIds": [
+           "linh_tinh"
+          ]
+         }
+        ]
+       },
+       {
+        "op": "unresolved",
+        "operand": "formation"
+       }
+      ]
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "convention": "SCOPE-1",
+     "alternative": "REPLACE",
+     "rewrite": "SOLO_GATE (written out)",
+     "side": "condition",
+     "path": "$.items[2]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "native_sex",
+        "sex": "male"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "tu_vi"
+       },
+       {
+        "op": "host_stars",
+        "target": "menh",
+        "stars": [
+         "tu_vi"
+        ],
+        "mode": "exact"
+       }
+      ]
+     }
+    },
+    {
+     "convention": "SCOPE-1",
+     "alternative": "ADD",
+     "rewrite": "SOLO_GATE_REMOVE",
+     "side": "condition",
+     "path": "$.items[2]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "native_sex",
+        "sex": "male"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "tu_vi"
+       }
+      ]
+     }
+    },
+    {
+     "convention": "EX-1",
+     "alternative": "NO_TAIL",
+     "rewrite": "NEUTRALIZE",
+     "side": "exclusion",
+     "path": "$",
+     "exclusion": null
+    },
+    {
+     "convention": "DSP-59",
+     "alternative": "ALL_MEMBERS",
+     "rewrite": "ALL_MEMBERS",
+     "side": "exclusion",
+     "path": "$",
+     "exclusion": {
+      "op": "tam_phuong_tu_chinh",
+      "target": "menh",
+      "starIds": [
+       "kinh_duong",
+       "da_la",
+       "hoa_tinh",
+       "linh_tinh"
+      ]
+     }
+    },
+    {
+     "convention": "DSP-59",
+     "alternative": "HOST_ANY",
+     "rewrite": "HOST_ANY",
+     "side": "exclusion",
+     "path": "$",
+     "exclusion": {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "kinh_duong"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "da_la"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "hoa_tinh"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "linh_tinh"
+       }
+      ]
+     }
+    },
+    {
+     "convention": "DSP-64",
+     "alternative": "ZONE_HOST",
+     "rewrite": "ZONE_HOST",
+     "side": "exclusion",
+     "path": "$",
+     "exclusion": {
+      "op": "or",
+      "items": [
+       {
+        "op": "or",
+        "items": [
+         {
+          "op": "same_palace",
+          "target": "menh",
+          "starIds": [
+           "kinh_duong",
+           "da_la"
+          ]
+         },
+         {
+          "op": "same_palace",
+          "target": "menh",
+          "starIds": [
+           "kinh_duong",
+           "hoa_tinh"
+          ]
+         },
+         {
+          "op": "same_palace",
+          "target": "menh",
+          "starIds": [
+           "kinh_duong",
+           "linh_tinh"
+          ]
+         },
+         {
+          "op": "same_palace",
+          "target": "menh",
+          "starIds": [
+           "da_la",
+           "hoa_tinh"
+          ]
+         },
+         {
+          "op": "same_palace",
+          "target": "menh",
+          "starIds": [
+           "da_la",
+           "linh_tinh"
+          ]
+         },
+         {
+          "op": "same_palace",
+          "target": "menh",
+          "starIds": [
+           "hoa_tinh",
+           "linh_tinh"
+          ]
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "or",
+          "items": [
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "kinh_duong"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "da_la"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_tinh"
+           },
+           {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "linh_tinh"
+           }
+          ]
+         },
+         {
+          "op": "unresolved",
+          "operand": "formation"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "convention": "DSP-64",
+     "alternative": "ZONE_TAM_HOP",
+     "rewrite": "ZONE_TAM_HOP",
+     "side": "exclusion",
+     "path": "$",
+     "exclusion": {
+      "op": "or",
+      "items": [
+       {
+        "op": "or",
+        "items": [
+         {
+          "op": "tam_hop",
+          "target": "menh",
+          "starIds": [
+           "kinh_duong",
+           "da_la"
+          ]
+         },
+         {
+          "op": "tam_hop",
+          "target": "menh",
+          "starIds": [
+           "kinh_duong",
+           "hoa_tinh"
+          ]
+         },
+         {
+          "op": "tam_hop",
+          "target": "menh",
+          "starIds": [
+           "kinh_duong",
+           "linh_tinh"
+          ]
+         },
+         {
+          "op": "tam_hop",
+          "target": "menh",
+          "starIds": [
+           "da_la",
+           "hoa_tinh"
+          ]
+         },
+         {
+          "op": "tam_hop",
+          "target": "menh",
+          "starIds": [
+           "da_la",
+           "linh_tinh"
+          ]
+         },
+         {
+          "op": "tam_hop",
+          "target": "menh",
+          "starIds": [
+           "hoa_tinh",
+           "linh_tinh"
+          ]
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "items": [
+         {
+          "op": "or",
+          "items": [
+           {
+            "op": "tam_hop",
+            "target": "menh",
+            "starIds": [
+             "kinh_duong"
+            ]
+           },
+           {
+            "op": "tam_hop",
+            "target": "menh",
+            "starIds": [
+             "da_la"
+            ]
+           },
+           {
+            "op": "tam_hop",
+            "target": "menh",
+            "starIds": [
+             "hoa_tinh"
+            ]
+           },
+           {
+            "op": "tam_hop",
+            "target": "menh",
+            "starIds": [
+             "linh_tinh"
+            ]
+           }
+          ]
+         },
+         {
+          "op": "unresolved",
+          "operand": "formation"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "convention": "EX-2",
+     "alternative": "ANY_SINGLE",
+     "rewrite": "ANY_SINGLE",
+     "side": "exclusion",
+     "path": "$",
+     "exclusion": {
+      "op": "or",
+      "items": [
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "menh",
+        "starIds": [
+         "kinh_duong"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "menh",
+        "starIds": [
+         "da_la"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "menh",
+        "starIds": [
+         "hoa_tinh"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "menh",
+        "starIds": [
+         "linh_tinh"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "readingAlternatives": [],
+   "notComputable": [
+    "SCOPE-1/DIRECTIONAL (NOT_COMPUTABLE_YET)",
+    "M3W2D-EX-QUATRAIN/LITERAL_BLOCK (every adverse clause of the 男命 block J2:136-139 as an arm; NOT_COMPUTABLE_YET: 二殺 undefined, DSP-10)"
+   ],
+   "inadmissible": [],
+   "disputes": [
+    "DSP-58",
+    "DSP-59",
+    "DSP-64"
+   ],
+   "encodeStatus": "READY_PENDING_DECISION",
+   "blockers": [
+    "D-8a (SCOPE-1)",
+    "D-8 (M3W2D-EX-QUATRAIN arm selection)",
+    "DSP-59",
+    "DSP-64",
+    "DSP-58 (男命 heading; ruled sex gate, open dispute)"
+   ],
+   "exclusionRule": {
+    "included": [
+     {
+      "clause": "羊陀火鈴來相會，只好空門禮梵王",
+      "line": 137,
+      "as": "EX-1 arm (same quatrain; the existing candidate CSI-v1-tu_vi-menh-16 encodes it as its own unit)",
+      "shape": "DSP-59 quorum in tam phương tứ chính (DSP-64), CSI-v1-tu_vi-menh-01 shape"
+     }
+    ],
+    "notIncluded": [
+     {
+      "clause": "二殺逢之壽不長",
+      "line": 137,
+      "reason": "LONGEVITY domain does not overlap FORTUNE (M3W1B-EX-DOMAIN analogue); 二殺 identity open (DSP-10); the existing CSI-v1-tu_vi-menh-17 keeps it"
+     }
+    ]
+   },
+   "notes": "Not encoded by any SPECS candidate: CSI-v1-tu_vi-menh-16 and -17 encode only the two counter-clauses of the same line. A Mệnh table row with its own grade (J2:128-134) is a separate candidate; this verse states no seat.",
+   "timing": "NATAL",
+   "nature": "TRADITIONAL_SYMBOLIC",
+   "conventions": [
+    {
+     "id": "SCOPE-1",
+     "side": "condition",
+     "path": "$.items[2]"
+    },
+    {
+     "id": "EX-1",
+     "side": "exclusion",
+     "path": "$"
+    },
+    {
+     "id": "M3W2D-EX-QUATRAIN",
+     "side": "exclusion",
+     "path": "$"
+    },
+    {
+     "id": "DSP-59",
+     "side": "exclusion",
+     "path": "$"
+    },
+    {
+     "id": "DSP-64",
+     "side": "exclusion",
+     "path": "$"
+    },
+    {
+     "id": "EX-2",
+     "side": "exclusion",
+     "path": "$"
+    }
+   ],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "rule": "男命 verse header J2:135 (DSP-58 ruling: sex-gated)"
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "or",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "SCOPE-1"
+     ]
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2].items[0]",
+     "op": "host_stars",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "withinConventions": [
+      "SCOPE-1"
+     ]
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2].items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [],
+     "unresolvedReason": "CONVENTION_OPEN",
+     "withinConventions": [
+      "SCOPE-1"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$",
+     "op": "or",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0]",
+     "op": "or",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [],
+     "withinConventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0].items[0]",
+     "op": "tam_phuong_tu_chinh",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "withinConventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0].items[1]",
+     "op": "tam_phuong_tu_chinh",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "withinConventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0].items[2]",
+     "op": "tam_phuong_tu_chinh",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "withinConventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0].items[3]",
+     "op": "tam_phuong_tu_chinh",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "withinConventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0].items[4]",
+     "op": "tam_phuong_tu_chinh",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "withinConventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[0].items[5]",
+     "op": "tam_phuong_tu_chinh",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "withinConventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1]",
+     "op": "and",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [],
+     "withinConventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1].items[0]",
+     "op": "or",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [],
+     "withinConventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1].items[0].items[0]",
+     "op": "tam_phuong_tu_chinh",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "withinConventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1].items[0].items[1]",
+     "op": "tam_phuong_tu_chinh",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "withinConventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1].items[0].items[2]",
+     "op": "tam_phuong_tu_chinh",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "withinConventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1].items[0].items[3]",
+     "op": "tam_phuong_tu_chinh",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "withinConventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    },
+    {
+     "side": "exclusion",
+     "path": "$.items[1].items[1]",
+     "op": "unresolved",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [],
+     "unresolvedReason": "CONVENTION_OPEN",
+     "withinConventions": [
+      "EX-1",
+      "M3W2D-EX-QUATRAIN",
+      "DSP-59",
+      "DSP-64",
+      "EX-2"
+     ]
+    }
+   ],
+   "status": {
+    "sourceFidelity": "NOT_REVIEWED",
+    "editorialRelease": "WITHHELD",
+    "traditionalValidation": "NONE",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "publication": "WITHHELD",
+   "clauseSha256": "d5cfc01a9ace0b5eaa77a13571f3a6f71245e8b290085e5793c8ba3179902cda",
+   "planClause": {
+    "pointer": "/cells/0/clauses/17",
+    "segments": [
+     [
+      0,
+      32
+     ]
+    ],
+    "text": "紫微守命最為良，二殺逢之壽不長，羊陀火鈴來相會，只好空門禮梵王。",
+    "clauseSha256": "12d204d9d9d95c34be2f0baa805b2f64a05bf653d3c1c2a56e679351737448b4"
+   },
+   "relations": [
+    {
+     "with": "CSI-v1-tu_vi-menh-02",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-04",
+     "peerEffect": "LIVE_PEER",
+     "relationStatus": "UNRESOLVED"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-11",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-12",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-16",
+     "peerEffect": "NONE",
+     "relationStatus": "ENCODED_AS_EXCLUSION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-17",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-19",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-20",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v2-tu_vi-menh-01",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    }
+   ],
+   "witnesses": [
+    {
+     "kind": "ENGINE_CAST",
+     "id": "positive",
+     "role": "POSITIVE",
+     "cast": {
+      "day": 6,
+      "month": 7,
+      "year": 1987,
+      "hour": 1,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Ngọ",
+        "main": [
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Đinh",
+      "sex": "male",
+      "zoneLacks": [
+       "kinh_duong",
+       "da_la",
+       "hoa_tinh",
+       "linh_tinh"
+      ]
+     },
+     "observed": {
+      "birthStem": "Đinh",
+      "yearBranch": "Mão",
+      "sex": "male",
+      "menhBranch": "Ngọ",
+      "menhMain": [
+       "tu_vi"
+      ],
+      "menhOther": [
+       "an_quang",
+       "bac_si",
+       "loc_ton",
+       "thien_dieu",
+       "thien_hy",
+       "thien_y",
+       "thieu_am"
+      ],
+      "thanPalace": "phuc_duc",
+      "thanBranch": "Thân",
+      "menhZone": [
+       "menh@Ngọ:an_quang+bac_si+loc_ton+thien_dieu+thien_hy+thien_y+thieu_am+tu_vi",
+       "quan_loc@Tuất:benh_phu+dia_khong+dia_vong+liem_trinh+long_duc+thien_phu",
+       "tai_bach@Dần:quoc_an+thien_hinh+thien_quan+thien_tuong+truc_phu+tuong_quan+vu_khuc",
+       "thien_di@Tí:dao_hoa+dia_giai+dia_kiep+hong_loan+phi_liem+phuc_duc+tham_lang+thien_duc"
+      ]
+     },
+     "expected": "APPLIES",
+     "decisive": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$": "APPLIES",
+      "DSP-59/HOST_ANY@exclusion:$": "APPLIES",
+      "DSP-64/ZONE_HOST@exclusion:$": "APPLIES",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$": "APPLIES",
+      "EX-1/NO_TAIL@exclusion:$": "APPLIES",
+      "EX-2/ANY_SINGLE@exclusion:$": "APPLIES",
+      "SCOPE-1/ADD@condition:$.items[2]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "APPLIES"
+     },
+     "why": "Male chart, Tử Vi alone in Mệnh (SCOPE-1 solo gate holds), none of Kình, Đà, Hỏa, Linh in tam phương tứ chính: the EX-1 arm is NO_MATCH. APPLIES; no recorded alternative changes it."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "negative_sex",
+     "role": "NEGATIVE",
+     "cast": {
+      "day": 7,
+      "month": 4,
+      "year": 1964,
+      "hour": 17,
+      "gender": -1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Ngọ",
+        "main": [
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Giáp",
+      "sex": "female",
+      "zoneLacks": [
+       "kinh_duong",
+       "da_la",
+       "hoa_tinh",
+       "linh_tinh"
+      ]
+     },
+     "observed": {
+      "birthStem": "Giáp",
+      "yearBranch": "Thìn",
+      "sex": "female",
+      "menhBranch": "Ngọ",
+      "menhMain": [
+       "tu_vi"
+      ],
+      "menhOther": [
+       "benh_phu",
+       "giai_than",
+       "phuong_cac",
+       "tang_mon"
+      ],
+      "thanPalace": "thien_di",
+      "thanBranch": "Tí",
+      "menhZone": [
+       "menh@Ngọ:benh_phu+giai_than+phuong_cac+tang_mon+tu_vi",
+       "quan_loc@Tuất:dia_vong+hoa_loc+liem_trinh+quoc_an+thien_hinh+thien_hu+thien_phu+thien_tai+tue_pha+tuong_quan",
+       "tai_bach@Dần:bac_si+dia_khong+dieu_khach+hoa_khoa+loc_ton+thien_dieu+thien_khoc+thien_ma+thien_quy+thien_tuong+thien_y+vu_khuc",
+       "thien_di@Tí:an_quang+bach_ho+dau_quan+tham_lang+thanh_long"
+      ]
+     },
+     "expected": "DOES_NOT_APPLY",
+     "decisive": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@exclusion:$": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@exclusion:$": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "EX-2/ANY_SINGLE@exclusion:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "why": "Female chart, Tử Vi alone, no sát in the zone: 男命 gate fails. DOES_NOT_APPLY."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "negative_host_absent",
+     "role": "NEGATIVE",
+     "cast": {
+      "day": 20,
+      "month": 10,
+      "year": 2015,
+      "hour": 21,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Hợi",
+        "main": [
+         "thien_phu"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Ất",
+      "sex": "male",
+      "zoneLacks": [
+       "kinh_duong",
+       "da_la",
+       "hoa_tinh",
+       "linh_tinh"
+      ]
+     },
+     "observed": {
+      "birthStem": "Ất",
+      "yearBranch": "Mùi",
+      "sex": "male",
+      "menhBranch": "Hợi",
+      "menhMain": [
+       "thien_phu"
+      ],
+      "menhOther": [
+       "long_tri",
+       "quan_phu_f9",
+       "quoc_an",
+       "thien_khoc",
+       "tuong_quan",
+       "van_xuong"
+      ],
+      "thanPalace": "phu_the",
+      "thanBranch": "Dậu",
+      "menhZone": [
+       "menh@Hợi:long_tri+quan_phu_f9+quoc_an+thien_khoc+thien_phu+tuong_quan+van_xuong",
+       "quan_loc@Mão:bac_si+bach_ho+dia_giai+giai_than+loc_ton+phuong_cac+thien_tuong+van_khuc",
+       "tai_bach@Mùi:bat_toa+benh_phu+hoa_cai+tam_thai+thai_tue",
+       "thien_di@Tị:an_quang+dieu_khach+hoa_khoa+phuc_binh+thai_phu+that_sat+thien_hinh+thien_ma+tu_vi"
+      ]
+     },
+     "expected": "DOES_NOT_APPLY",
+     "decisive": [],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$": "DOES_NOT_APPLY",
+      "DSP-59/HOST_ANY@exclusion:$": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_HOST@exclusion:$": "DOES_NOT_APPLY",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$": "DOES_NOT_APPLY",
+      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
+      "EX-2/ANY_SINGLE@exclusion:$": "DOES_NOT_APPLY",
+      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "why": "Male chart, Thiên Phủ alone in Mệnh: host absent. DOES_NOT_APPLY."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "unresolved_decisive_scope_1",
+     "role": "UNRESOLVED",
+     "cast": {
+      "day": 24,
+      "month": 3,
+      "year": 1993,
+      "hour": 3,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Dần",
+        "main": [
+         "thien_phu",
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Quý",
+      "sex": "male",
+      "zoneLacks": [
+       "kinh_duong",
+       "da_la",
+       "hoa_tinh",
+       "linh_tinh"
+      ]
+     },
+     "observed": {
+      "birthStem": "Quý",
+      "yearBranch": "Dậu",
+      "sex": "male",
+      "menhBranch": "Dần",
+      "menhMain": [
+       "thien_phu",
+       "tu_vi"
+      ],
+      "menhOther": [
+       "kiep_sat",
+       "luu_ha",
+       "nguyet_duc",
+       "phuc_binh",
+       "tu_phu"
+      ],
+      "thanPalace": "quan_loc",
+      "thanBranch": "Ngọ",
+      "menhZone": [
+       "menh@Dần:kiep_sat+luu_ha+nguyet_duc+phuc_binh+thien_phu+tu_phu+tu_vi",
+       "quan_loc@Ngọ:dao_hoa+hong_loan+liem_trinh+phi_liem+phuc_duc+ta_phu+thien_duc+thien_quan+thien_quy+thien_tuong+van_khuc",
+       "tai_bach@Tuất:dia_vong+thanh_long+thien_giai+thien_khong+thien_tru+thieu_duong+vu_khuc",
+       "thien_di@Thân:an_quang+huu_bat+quoc_an+thai_phu+that_sat+truc_phu+tuong_quan+van_xuong"
+      ]
+     },
+     "expected": "UNRESOLVED",
+     "decisive": [
+      "SCOPE-1"
+     ],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$": "UNRESOLVED",
+      "DSP-59/HOST_ANY@exclusion:$": "UNRESOLVED",
+      "DSP-64/ZONE_HOST@exclusion:$": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED",
+      "EX-2/ANY_SINGLE@exclusion:$": "UNRESOLVED",
+      "SCOPE-1/ADD@condition:$.items[2]": "APPLIES",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "why": "Male chart, Tử Vi with Thiên Phủ, no sát: the SCOPE-1 node is open. UNRESOLVED; SCOPE-1 decisive (REPLACE: DOES_NOT_APPLY; ADD: APPLIES)."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "unresolved_quorum_one",
+     "role": "UNRESOLVED",
+     "cast": {
+      "day": 24,
+      "month": 6,
+      "year": 2006,
+      "hour": 23,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Ngọ",
+        "main": [
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Bính",
+      "sex": "male"
+     },
+     "observed": {
+      "birthStem": "Bính",
+      "yearBranch": "Tuất",
+      "sex": "male",
+      "menhBranch": "Ngọ",
+      "menhMain": [
+       "tu_vi"
+      ],
+      "menhOther": [
+       "bach_ho",
+       "dau_quan",
+       "huu_bat",
+       "kinh_duong",
+       "luc_si",
+       "thai_phu"
+      ],
+      "thanPalace": "menh",
+      "thanBranch": "Ngọ",
+      "menhZone": [
+       "menh@Ngọ:bach_ho+dau_quan+huu_bat+kinh_duong+luc_si+thai_phu+tu_vi",
+       "quan_loc@Tuất:dia_vong+duong_phu+hoa_cai+hoa_khoa+hoa_ky+liem_trinh+tau_thu+thai_tue+thien_phu+van_xuong",
+       "tai_bach@Dần:bat_toa+dai_hao+long_tri+phong_cao+quan_phu_f9+thien_tuong+vu_khuc",
+       "thien_di@Tí:giai_than+hi_than+phuong_cac+tam_thai+tang_mon+tham_lang+thien_giai+thien_phuc+thien_tru"
+      ]
+     },
+     "expected": "UNRESOLVED",
+     "decisive": [
+      "DSP-59",
+      "EX-1",
+      "EX-2"
+     ],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$": "CONTESTED",
+      "DSP-59/HOST_ANY@exclusion:$": "EXCLUDED",
+      "DSP-64/ZONE_HOST@exclusion:$": "UNRESOLVED",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "CONTESTED",
+      "EX-2/ANY_SINGLE@exclusion:$": "EXCLUDED",
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
+     },
+     "livePeers": [
+      "menh:tu_vi@J2:129"
+     ],
+     "why": "Male chart, Tử Vi alone, exactly one of the four sát in the zone: the DSP-59 quorum is UNRESOLVED (one member). UNRESOLVED."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "excluded",
+     "role": "EXCLUDED",
+     "cast": {
+      "day": 21,
+      "month": 1,
+      "year": 1999,
+      "hour": 2,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Tí",
+        "main": [
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Mậu",
+      "sex": "male"
+     },
+     "observed": {
+      "birthStem": "Mậu",
+      "yearBranch": "Dần",
+      "sex": "male",
+      "menhBranch": "Tí",
+      "menhMain": [
+       "tu_vi"
+      ],
+      "menhOther": [
+       "an_quang",
+       "dia_kiep",
+       "dieu_khach",
+       "hi_than",
+       "thien_dieu",
+       "thien_y"
+      ],
+      "thanPalace": "phuc_duc",
+      "thanBranch": "Dần",
+      "menhZone": [
+       "menh@Tí:an_quang+dia_kiep+dieu_khach+hi_than+thien_dieu+thien_y+tu_vi",
+       "quan_loc@Thìn:da_la+dau_quan+liem_trinh+quan_phu_1ee7+tang_mon+thien_khoc+thien_la+thien_phu+thien_tho",
+       "tai_bach@Thân:giai_than+phuong_cac+thien_hinh+thien_hu+thien_ma+thien_tuong+tieu_hao+tue_pha+van_tinh+vu_khuc",
+       "thien_di@Ngọ:dia_giai+hoa_loc+kinh_duong+long_tri+luc_si+quan_phu_f9+tham_lang+thien_tru"
+      ]
+     },
+     "expected": "EXCLUDED",
+     "decisive": [
+      "DSP-59",
+      "DSP-64",
+      "EX-1"
+     ],
+     "alternativeResults": {
+      "DSP-59/ALL_MEMBERS@exclusion:$": "APPLIES",
+      "DSP-59/HOST_ANY@exclusion:$": "APPLIES",
+      "DSP-64/ZONE_HOST@exclusion:$": "APPLIES",
+      "DSP-64/ZONE_TAM_HOP@exclusion:$": "UNRESOLVED",
+      "EX-1/NO_TAIL@exclusion:$": "APPLIES",
+      "EX-2/ANY_SINGLE@exclusion:$": "EXCLUDED",
+      "SCOPE-1/ADD@condition:$.items[2]": "EXCLUDED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "EXCLUDED"
+     },
+     "why": "Male chart, Tử Vi alone, two or more of the four sát in tam phương tứ chính: the J2:137 counter-clause (EX-1 arm) MATCHes. EXCLUDED."
+    }
+   ],
+   "expected": {
+    "result": "APPLIES",
+    "decisive": [],
+    "witness": "positive"
+   }
+  },
+  {
+   "source": "M3W2_AUTHORED",
+   "coverage": "RESEARCH_ONLY",
+   "palace": "menh",
+   "supporting": false,
+   "unitId": "M3W2:menh:tu_vi:21",
+   "cellId": "menh:tu_vi",
+   "starId": "tu_vi",
+   "kind": "VERSE_CLAUSE",
+   "layer": "VERSE_FEMALE",
+   "planClauseId": "M3B1-tu_vi-21",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 141,
+    "lfLineSha256": "66451291c2ef869a2b1c883b8f5bab31ba83b2d32cd08bba04a5c80f53730811"
+   },
+   "clause": "紫微女命守身宮，天府尊星同到宮，更得吉星同主照，金冠封贈福滔滔。",
+   "gloss": "Female verse: Tử Vi guarding the Thân palace with Thiên Phủ in the same palace, and auspicious stars shining too: a golden crown, enfeoffment, abundant fortune.",
+   "glossVi": "Thơ nữ mệnh: Tử Vi thủ cung Thân, Thiên Phủ đồng cung, lại được cát tinh cùng chiếu: mũ vàng, phong tặng, phúc dồi dào.",
+   "valence": "FAVOURABLE",
+   "valenceBasis": "SOURCE_WORDING (金冠封贈)",
+   "domains": [
+    "STATUS",
+    "FORTUNE"
+   ],
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "native_sex",
+      "sex": "female"
+     },
+     {
+      "op": "same_palace",
+      "target": "menh",
+      "starIds": [
+       "tu_vi",
+       "thien_phu"
+      ]
+     },
+     {
+      "op": "unresolved",
+      "operand": "formation"
+     },
+     {
+      "op": "unresolved",
+      "operand": "formation"
+     }
+    ]
+   },
+   "exclusion": null,
+   "alternatives": [],
+   "readingAlternatives": [],
+   "notComputable": [
+    "body_palace predicate (H-P2-1)",
+    "RU.UNDEFINED_SET (吉星)",
+    "M3W2D-SHEN-HOST/THAN_PALACE_TARGET (target the Thân palace itself; needs body_palace)"
+   ],
+   "inadmissible": [],
+   "disputes": [
+    "DSP-58",
+    "DSP-11"
+   ],
+   "encodeStatus": "NEEDS_PREDICATE",
+   "blockers": [
+    "H-P2-1 body_palace",
+    "RU.UNDEFINED_SET (吉星同主照)",
+    "D-8 (M3W2D-SHEN-HOST: a 身宮 clause hosted in the Mệnh cell)",
+    "DSP-58 (女命 heading; ruled sex gate, open dispute)"
+   ],
+   "exclusionRule": {
+    "included": [],
+    "notIncluded": [
+     {
+      "clause": "若逢殺破來沖破，衣祿盈余淫巧容",
+      "line": 142,
+      "reason": "Different quatrain; J2:142 concerns 夫宮 (Phu Thê), routed out of cell"
+     }
+    ]
+   },
+   "notes": "Tử Vi and Thiên Phủ share a palace only at Dần/Thân, so no branch leaf is needed. The clause is a Thân-palace statement; it belongs to this cell only on 命身同宮 charts, which the body_palace placeholder keeps open.",
+   "timing": "NATAL",
+   "nature": "TRADITIONAL_SYMBOLIC",
+   "conventions": [
+    {
+     "id": "M3W2D-SHEN-HOST",
+     "side": "condition",
+     "path": "$.items[1]"
+    }
+   ],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "rule": "女命 verse header J2:140 (DSP-58 ruling: sex-gated)"
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "same_palace",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "M3W2D-SHEN-HOST"
+     ],
+     "rule": "The text says 身宮 (Thân palace), not Mệnh: the same_palace node targets Mệnh only because the clause is hosted in the Mệnh cell (applies when Mệnh and Thân coincide)"
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "unresolved",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "placeholderFor": "守身宮: Tử Vi in the Thân (body) palace; in the Mệnh cell only when Mệnh and Thân share the palace",
+     "predicateNeed": "body_palace",
+     "unresolvedReason": "PREDICATE_UNSUPPORTED"
+    },
+    {
+     "side": "condition",
+     "path": "$.items[3]",
+     "op": "unresolved",
+     "origin": "RESEARCH_UNRESOLVED",
+     "conventions": [
+      "RU.UNDEFINED_SET"
+     ],
+     "placeholderFor": "吉星同主照 (吉星 undefined; zone of 照 open)",
+     "unresolvedReason": "UNDEFINED_SET"
+    }
+   ],
+   "status": {
+    "sourceFidelity": "NOT_REVIEWED",
+    "editorialRelease": "WITHHELD",
+    "traditionalValidation": "NONE",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "publication": "WITHHELD",
+   "clauseSha256": "66451291c2ef869a2b1c883b8f5bab31ba83b2d32cd08bba04a5c80f53730811",
+   "planClause": {
+    "pointer": "/cells/0/clauses/20",
+    "segments": [
+     [
+      0,
+      32
+     ]
+    ],
+    "text": "紫微女命守身宮，天府尊星同到宮，更得吉星同主照，金冠封贈福滔滔。",
+    "clauseSha256": "66451291c2ef869a2b1c883b8f5bab31ba83b2d32cd08bba04a5c80f53730811"
+   },
+   "relations": [
+    {
+     "with": "CSI-v1-tu_vi-menh-02",
+     "peerEffect": "NONE",
+     "relationStatus": "DISJOINT_OPERANDS"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-04",
+     "peerEffect": "NONE",
+     "relationStatus": "DISJOINT_OPERANDS"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-11",
+     "peerEffect": "NONE",
+     "relationStatus": "DISJOINT_OPERANDS"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-12",
+     "peerEffect": "LIVE_PEER",
+     "relationStatus": "UNRESOLVED"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-16",
+     "peerEffect": "NONE",
+     "relationStatus": "DISJOINT_OPERANDS"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-17",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-19",
+     "peerEffect": "NONE",
+     "relationStatus": "DISJOINT_OPERANDS"
+    },
+    {
+     "with": "CSI-v1-tu_vi-menh-20",
+     "peerEffect": "NONE",
+     "relationStatus": "DISJOINT_OPERANDS"
+    },
+    {
+     "with": "CSI-v2-tu_vi-menh-01",
+     "peerEffect": "NONE",
+     "relationStatus": "DISJOINT_OPERANDS"
+    }
+   ],
+   "witnesses": [
+    {
+     "kind": "ENGINE_CAST",
+     "id": "positive",
+     "role": "POSITIVE",
+     "cast": {
+      "day": 10,
+      "month": 8,
+      "year": 2003,
+      "hour": 0,
+      "gender": -1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Thân",
+        "main": [
+         "thien_phu",
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Quý",
+      "sex": "female"
+     },
+     "observed": {
+      "birthStem": "Quý",
+      "yearBranch": "Mùi",
+      "sex": "female",
+      "menhBranch": "Thân",
+      "menhMain": [
+       "thien_phu",
+       "tu_vi"
+      ],
+      "menhOther": [
+       "benh_phu",
+       "co_than",
+       "hong_loan",
+       "kiep_sat",
+       "quoc_an",
+       "thien_khong",
+       "thieu_duong"
+      ],
+      "thanPalace": "menh",
+      "thanBranch": "Thân",
+      "menhZone": [
+       "menh@Thân:benh_phu+co_than+hong_loan+kiep_sat+quoc_an+thien_khong+thien_phu+thieu_duong+tu_vi",
+       "quan_loc@Tí:bac_si+dao_hoa+liem_trinh+loc_ton+nguyet_duc+thien_tuong+tu_phu",
+       "tai_bach@Thìn:bat_toa+huu_bat+phuc_duc+qua_tu+thien_duc+thien_la+tuong_quan+van_khuc+vu_khuc",
+       "thien_di@Dần:long_duc+luu_ha+phong_cao+thanh_long+that_sat+thien_giai+thien_hy"
+      ]
+     },
+     "expected": "UNRESOLVED",
+     "decisive": [],
+     "alternativeResults": {},
+     "livePeers": [
+      "menh:tu_vi@J2:127"
+     ],
+     "why": "Female chart, Tử Phủ in Mệnh and Thân in the same palace (命身同宮): the only case in which this 身宮 clause belongs to the Mệnh cell. UNRESOLVED today (no body_palace predicate; 吉星 undefined)."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "unresolved_than_elsewhere",
+     "role": "UNRESOLVED",
+     "cast": {
+      "day": 13,
+      "month": 3,
+      "year": 2013,
+      "hour": 2,
+      "gender": -1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Dần",
+        "main": [
+         "thien_phu",
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Quý",
+      "sex": "female"
+     },
+     "observed": {
+      "birthStem": "Quý",
+      "yearBranch": "Tị",
+      "sex": "female",
+      "menhBranch": "Dần",
+      "menhMain": [
+       "thien_phu",
+       "tu_vi"
+      ],
+      "menhOther": [
+       "kiep_sat",
+       "luu_ha",
+       "phuc_duc",
+       "thanh_long",
+       "thien_dieu",
+       "thien_duc",
+       "thien_y"
+      ],
+      "thanPalace": "phuc_duc",
+      "thanBranch": "Thìn",
+      "menhZone": [
+       "menh@Dần:kiep_sat+luu_ha+phuc_duc+thanh_long+thien_dieu+thien_duc+thien_phu+thien_y+tu_vi",
+       "quan_loc@Ngọ:dao_hoa+liem_trinh+phi_liem+tam_thai+thien_khong+thien_quan+thien_tuong+thieu_duong",
+       "tai_bach@Tuất:dia_khong+dia_vong+hong_loan+nguyet_duc+phuc_binh+thien_hinh+thien_tru+tu_phu+vu_khuc",
+       "thien_di@Thân:bat_toa+benh_phu+co_than+dia_giai+quoc_an+that_sat+thieu_am"
+      ]
+     },
+     "expected": "UNRESOLVED",
+     "decisive": [],
+     "alternativeResults": {},
+     "livePeers": [
+      "menh:tu_vi@J2:127"
+     ],
+     "why": "Female chart, Tử Phủ in Mệnh, Thân elsewhere: UNRESOLVED today; it becomes DOES_NOT_APPLY once body_palace lands (Tử Vi is not in the Thân palace). Not a positive."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "negative_sex",
+     "role": "NEGATIVE",
+     "cast": {
+      "day": 28,
+      "month": 9,
+      "year": 1976,
+      "hour": 13,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Dần",
+        "main": [
+         "thien_phu",
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Bính",
+      "sex": "male"
+     },
+     "observed": {
+      "birthStem": "Bính",
+      "yearBranch": "Thìn",
+      "sex": "male",
+      "menhBranch": "Dần",
+      "menhMain": [
+       "thien_phu",
+       "tu_vi"
+      ],
+      "menhOther": [
+       "dai_hao",
+       "dia_giai",
+       "dieu_khach",
+       "thien_khoc",
+       "thien_ma"
+      ],
+      "thanPalace": "phuc_duc",
+      "thanBranch": "Thìn",
+      "menhZone": [
+       "menh@Dần:dai_hao+dia_giai+dieu_khach+thien_khoc+thien_ma+thien_phu+tu_vi",
+       "quan_loc@Ngọ:an_quang+dia_kiep+giai_than+hoa_ky+kinh_duong+liem_trinh+luc_si+phuong_cac+tang_mon+thien_tai+thien_tuong",
+       "tai_bach@Tuất:dia_vong+duong_phu+tau_thu+thien_hu+tue_pha+vu_khuc",
+       "thien_di@Thân:long_tri+quan_phu_f9+that_sat+thien_dieu+thien_quy+thien_tho+thien_y+tieu_hao+van_tinh"
+      ]
+     },
+     "expected": "DOES_NOT_APPLY",
+     "decisive": [],
+     "alternativeResults": {},
+     "livePeers": [
+      "menh:tu_vi@J2:127"
+     ],
+     "why": "Male chart, Tử Phủ in Mệnh: 女命 gate fails. DOES_NOT_APPLY."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "negative_cohost_absent",
+     "role": "NEGATIVE",
+     "cast": {
+      "day": 23,
+      "month": 6,
+      "year": 1979,
+      "hour": 23,
+      "gender": -1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Ngọ",
+        "main": [
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Kỷ",
+      "sex": "female"
+     },
+     "observed": {
+      "birthStem": "Kỷ",
+      "yearBranch": "Mùi",
+      "sex": "female",
+      "menhBranch": "Ngọ",
+      "menhMain": [
+       "tu_vi"
+      ],
+      "menhOther": [
+       "bac_si",
+       "huu_bat",
+       "loc_ton",
+       "luu_ha",
+       "thai_phu",
+       "truc_phu"
+      ],
+      "thanPalace": "menh",
+      "thanBranch": "Ngọ",
+      "menhZone": [
+       "menh@Ngọ:bac_si+huu_bat+loc_ton+luu_ha+thai_phu+truc_phu+tu_vi",
+       "quan_loc@Tuất:dia_vong+liem_trinh+linh_tinh+thien_phu+thieu_am+tuong_quan+van_xuong",
+       "tai_bach@Dần:bat_toa+benh_phu+hoa_loc+long_duc+phong_cao+quoc_an+thien_hy+thien_phuc+thien_tuong+vu_khuc",
+       "thien_di@Tí:dao_hoa+hoa_quyen+nguyet_duc+phi_liem+tam_thai+tham_lang+thien_giai+thien_khoi+tu_phu"
+      ]
+     },
+     "expected": "DOES_NOT_APPLY",
+     "decisive": [],
+     "alternativeResults": {},
+     "why": "Female chart, Tử Vi alone in Mệnh: Thiên Phủ is not in the palace (天府尊星同到宮). DOES_NOT_APPLY."
+    }
+   ],
+   "expected": {
+    "result": "UNRESOLVED",
+    "decisive": [],
+    "witness": "positive"
+   }
+  },
+  {
+   "source": "M3W2_AUTHORED",
+   "coverage": "RESEARCH_ONLY",
+   "palace": "menh",
+   "supporting": false,
+   "unitId": "M3W2:menh:thien_phu:16b",
+   "cellId": "menh:thien_phu",
+   "starId": "thien_phu",
+   "kind": "VERSE_CLAUSE",
+   "layer": "VERSE_FEMALE",
+   "planClauseId": "M3B1-thien_phu-16",
+   "split": "b",
+   "splitFrom": "CSI-v1-thien_phu-menh-16",
+   "locator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 248,
+    "lfLineSha256": "24a1a5bc3f265a4a9635578d52f0b2db4c5edd9fdc7135f2adc9f526f2d851b1"
+   },
+   "clause": "更得紫微三合照，金冠霞佩受皇封",
+   "gloss": "Female verse: further with Tử Vi shining from the three harmonies, a golden crown and rosy robe: she receives an imperial title.",
+   "glossVi": "Thơ nữ mệnh: lại được Tử Vi tam hợp chiếu thì mũ vàng áo ráng, được vua phong.",
+   "valence": "FAVOURABLE",
+   "valenceBasis": "SOURCE_WORDING (受皇封)",
+   "domains": [
+    "STATUS"
+   ],
+   "condition": {
+    "op": "and",
+    "items": [
+     {
+      "op": "native_sex",
+      "sex": "female"
+     },
+     {
+      "op": "star_present",
+      "target": "menh",
+      "starId": "thien_phu"
+     },
+     {
+      "op": "tam_hop",
+      "target": "menh",
+      "starIds": [
+       "tu_vi"
+      ]
+     }
+    ]
+   },
+   "exclusion": null,
+   "alternatives": [
+    {
+     "convention": "M3W2D-SANHE-OWN",
+     "alternative": "TRINE_PARTNERS_ONLY",
+     "rewrite": "HAND_TREE",
+     "side": "condition",
+     "path": "$.items[2]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "native_sex",
+        "sex": "female"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "thien_phu"
+       },
+       {
+        "op": "tam_hop",
+        "target": "menh",
+        "starIds": [
+         "tu_vi"
+        ]
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "star_present",
+         "target": "menh",
+         "starId": "tu_vi"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "readingAlternatives": [
+    {
+     "reading": "RU.READING_OPEN/MENH_AND_THAN",
+     "semantics": "命身宮 read as \"Thiên Phủ in both Mệnh and Thân\" (命身同宮), the reading 17a encodes for 命身相遇: adds the body_palace placeholder.",
+     "side": "condition",
+     "path": "$",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "native_sex",
+        "sex": "female"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "thien_phu"
+       },
+       {
+        "op": "tam_hop",
+        "target": "menh",
+        "starIds": [
+         "tu_vi"
+        ]
+       },
+       {
+        "op": "unresolved",
+        "operand": "formation"
+       }
+      ]
+     }
+    }
+   ],
+   "notComputable": [
+    "ZHAO-ZONE/TAM_PHUONG (照 also from the opposite palace): not admissible here, 三合 states the zone"
+   ],
+   "inadmissible": [],
+   "disputes": [
+    "DSP-58"
+   ],
+   "encodeStatus": "READY_PENDING_DECISION",
+   "blockers": [
+    "D-8 (M3W2D-SANHE-OWN: does 三合照 include Tử Vi in Mệnh itself)",
+    "DSP-58 (女命 heading; ruled sex gate, open dispute)"
+   ],
+   "exclusionRule": {
+    "included": [],
+    "notIncluded": [
+     {
+      "clause": "火鈴羊陀來沖會，性格庸常多蹇昧…",
+      "line": 249,
+      "reason": "Different quatrain (M3W2D-EX-QUATRAIN); it is CSI-v2-thien_phu-menh-04"
+     }
+    ]
+   },
+   "notes": "Split from CSI-v1-thien_phu-menh-16 (same precedent as CSI-v2-thien_dong-menh-33 split from -22 on J2:213). -16 keeps the first half 女人天府命身宮，性格聰明花樣容 and is narrowed by the migration inventory, so the imperial-title verdict is encoded once, here. 命身宮: Thiên Phủ in Mệnh suffices in this cell; the Thân half belongs to the body palace.",
+   "timing": "NATAL",
+   "nature": "TRADITIONAL_SYMBOLIC",
+   "conventions": [
+    {
+     "id": "M3W2D-SANHE-OWN",
+     "side": "condition",
+     "path": "$.items[2]"
+    }
+   ],
+   "nodes": [
+    {
+     "side": "condition",
+     "path": "$",
+     "op": "and",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[0]",
+     "op": "native_sex",
+     "origin": "SOURCE_STATED",
+     "conventions": [],
+     "rule": "女命 verse header J2:247 (DSP-58 ruling: sex-gated)"
+    },
+    {
+     "side": "condition",
+     "path": "$.items[1]",
+     "op": "star_present",
+     "origin": "SOURCE_STATED",
+     "conventions": []
+    },
+    {
+     "side": "condition",
+     "path": "$.items[2]",
+     "op": "tam_hop",
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "M3W2D-SANHE-OWN"
+     ]
+    }
+   ],
+   "status": {
+    "sourceFidelity": "NOT_REVIEWED",
+    "editorialRelease": "WITHHELD",
+    "traditionalValidation": "NONE",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+   },
+   "publication": "WITHHELD",
+   "clauseSha256": "227cbd48a716896afbe04af62c79e11b59a791f20dfb6b1f6bbfc02fff59f9f3",
+   "planClause": {
+    "pointer": "/cells/1/clauses/15",
+    "segments": [
+     [
+      0,
+      32
+     ]
+    ],
+    "text": "女人天府命身宮，性格聰明花樣容，更得紫微三合照，金冠霞佩受皇封。",
+    "clauseSha256": "24a1a5bc3f265a4a9635578d52f0b2db4c5edd9fdc7135f2adc9f526f2d851b1"
+   },
+   "relations": [
+    {
+     "with": "CSI-v1-thien_phu-menh-03",
+     "peerEffect": "LIVE_PEER",
+     "relationStatus": "UNRESOLVED"
+    },
+    {
+     "with": "CSI-v1-thien_phu-menh-12",
+     "peerEffect": "NONE",
+     "relationStatus": "DISJOINT_OPERANDS"
+    },
+    {
+     "with": "CSI-v1-thien_phu-menh-13",
+     "peerEffect": "NONE",
+     "relationStatus": "DISJOINT_OPERANDS"
+    },
+    {
+     "with": "CSI-v2-thien_phu-menh-01",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v2-thien_phu-menh-04",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION"
+    },
+    {
+     "with": "CSI-v1-thien_phu-menh-16",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "SPLIT_FROM"
+    }
+   ],
+   "witnesses": [
+    {
+     "kind": "ENGINE_CAST",
+     "id": "positive",
+     "role": "POSITIVE",
+     "cast": {
+      "day": 12,
+      "month": 2,
+      "year": 1979,
+      "hour": 8,
+      "gender": -1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Tuất",
+        "main": [
+         "liem_trinh",
+         "thien_phu"
+        ],
+        "has": [],
+        "lacks": []
+       },
+       {
+        "palace": "tai_bach",
+        "branch": "Ngọ",
+        "has": [
+         "tu_vi"
+        ]
+       }
+      ],
+      "birthStem": "Kỷ",
+      "sex": "female"
+     },
+     "observed": {
+      "birthStem": "Kỷ",
+      "yearBranch": "Mùi",
+      "sex": "female",
+      "menhBranch": "Tuất",
+      "menhMain": [
+       "liem_trinh",
+       "thien_phu"
+      ],
+      "menhOther": [
+       "dia_vong",
+       "huu_bat",
+       "thai_phu",
+       "thieu_am",
+       "tuong_quan"
+      ],
+      "thanPalace": "tai_bach",
+      "thanBranch": "Ngọ",
+      "menhZone": [
+       "menh@Tuất:dia_vong+huu_bat+liem_trinh+thai_phu+thien_phu+thieu_am+tuong_quan",
+       "quan_loc@Dần:benh_phu+hoa_loc+long_duc+quoc_an+thien_hy+thien_phuc+thien_tuong+vu_khuc",
+       "tai_bach@Ngọ:bac_si+linh_tinh+loc_ton+luu_ha+phong_cao+thien_quy+truc_phu+tu_vi+van_xuong",
+       "thien_di@Thìn:phuc_binh+phuc_duc+qua_tu+ta_phu+that_sat+thien_duc+thien_la"
+      ]
+     },
+     "expected": "APPLIES",
+     "decisive": [],
+     "alternativeResults": {
+      "M3W2D-SANHE-OWN/TRINE_PARTNERS_ONLY@condition:$.items[2]": "APPLIES"
+     },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_AND_THAN": "UNRESOLVED"
+     },
+     "why": "Female chart, Thiên Phủ in Mệnh with its co-host (Vũ Khúc at Tí/Ngọ or Liêm Trinh at Thìn/Tuất), Tử Vi in a tam hợp partner palace (三合照). APPLIES; M3W2D-SANHE-OWN is not decisive (Tử Vi is not in Mệnh itself). A solo Thiên Phủ never has Tử Vi in its tam hợp (pool sweep)."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "applies_under_convention",
+     "role": "POSITIVE",
+     "cast": {
+      "day": 10,
+      "month": 8,
+      "year": 2003,
+      "hour": 0,
+      "gender": -1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Thân",
+        "main": [
+         "thien_phu",
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Quý",
+      "sex": "female"
+     },
+     "observed": {
+      "birthStem": "Quý",
+      "yearBranch": "Mùi",
+      "sex": "female",
+      "menhBranch": "Thân",
+      "menhMain": [
+       "thien_phu",
+       "tu_vi"
+      ],
+      "menhOther": [
+       "benh_phu",
+       "co_than",
+       "hong_loan",
+       "kiep_sat",
+       "quoc_an",
+       "thien_khong",
+       "thieu_duong"
+      ],
+      "thanPalace": "menh",
+      "thanBranch": "Thân",
+      "menhZone": [
+       "menh@Thân:benh_phu+co_than+hong_loan+kiep_sat+quoc_an+thien_khong+thien_phu+thieu_duong+tu_vi",
+       "quan_loc@Tí:bac_si+dao_hoa+liem_trinh+loc_ton+nguyet_duc+thien_tuong+tu_phu",
+       "tai_bach@Thìn:bat_toa+huu_bat+phuc_duc+qua_tu+thien_duc+thien_la+tuong_quan+van_khuc+vu_khuc",
+       "thien_di@Dần:long_duc+luu_ha+phong_cao+thanh_long+that_sat+thien_giai+thien_hy"
+      ]
+     },
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "M3W2D-SANHE-OWN"
+     ],
+     "alternativeResults": {
+      "M3W2D-SANHE-OWN/TRINE_PARTNERS_ONLY@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_AND_THAN": "UNRESOLVED"
+     },
+     "why": "Female chart, Tử Phủ in Mệnh (Dần/Thân): Tử Vi is in the tam hợp only through Mệnh itself. APPLIES_UNDER_CONVENTION {M3W2D-SANHE-OWN}: TRINE_PARTNERS_ONLY gives DOES_NOT_APPLY."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "negative_sex",
+     "role": "NEGATIVE",
+     "cast": {
+      "day": 16,
+      "month": 7,
+      "year": 2001,
+      "hour": 0,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Ngọ",
+        "main": [
+         "thien_phu",
+         "vu_khuc"
+        ],
+        "has": [],
+        "lacks": []
+       },
+       {
+        "palace": "quan_loc",
+        "branch": "Tuất",
+        "has": [
+         "tu_vi"
+        ]
+       }
+      ],
+      "birthStem": "Tân",
+      "sex": "male"
+     },
+     "observed": {
+      "birthStem": "Tân",
+      "yearBranch": "Tị",
+      "sex": "male",
+      "menhBranch": "Ngọ",
+      "menhMain": [
+       "thien_phu",
+       "vu_khuc"
+      ],
+      "menhOther": [
+       "dao_hoa",
+       "huu_bat",
+       "thai_phu",
+       "thien_khoi",
+       "thien_khong",
+       "thien_tru",
+       "thieu_duong",
+       "tieu_hao"
+      ],
+      "thanPalace": "menh",
+      "thanBranch": "Ngọ",
+      "menhZone": [
+       "menh@Ngọ:dao_hoa+huu_bat+thai_phu+thien_khoi+thien_khong+thien_phu+thien_tru+thieu_duong+tieu_hao+vu_khuc",
+       "quan_loc@Tuất:an_quang+dia_vong+hoa_ky+hong_loan+kinh_duong+linh_tinh+nguyet_duc+quan_phu_1ee7+thien_tuong+tu_phu+tu_vi+van_xuong",
+       "tai_bach@Dần:duong_phu+hi_than+kiep_sat+liem_trinh+phong_cao+phuc_duc+thien_duc+thien_viet",
+       "thien_di@Tí:dai_hao+long_duc+that_sat+thien_giai+van_tinh"
+      ]
+     },
+     "expected": "DOES_NOT_APPLY",
+     "decisive": [],
+     "alternativeResults": {
+      "M3W2D-SANHE-OWN/TRINE_PARTNERS_ONLY@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_AND_THAN": "DOES_NOT_APPLY"
+     },
+     "why": "Male chart, same geometry: 女命 gate fails. DOES_NOT_APPLY."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "negative_no_sanhe",
+     "role": "NEGATIVE",
+     "cast": {
+      "day": 10,
+      "month": 1,
+      "year": 2007,
+      "hour": 6,
+      "gender": -1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Dậu",
+        "main": [
+         "thien_phu"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Bính",
+      "sex": "female"
+     },
+     "observed": {
+      "birthStem": "Bính",
+      "yearBranch": "Tuất",
+      "sex": "female",
+      "menhBranch": "Dậu",
+      "menhMain": [
+       "thien_phu"
+      ],
+      "menhOther": [
+       "benh_phu",
+       "thai_phu",
+       "thien_viet",
+       "truc_phu"
+      ],
+      "thanPalace": "thien_di",
+      "thanBranch": "Mão",
+      "menhZone": [
+       "menh@Dậu:benh_phu+thai_phu+thien_phu+thien_viet+truc_phu",
+       "quan_loc@Sửu:pha_toai+quoc_an+thien_tho+thien_tuong+thieu_am+tuong_quan",
+       "tai_bach@Tị:bac_si+dia_giai+hong_loan+loc_ton+long_duc+phong_cao+thien_quan",
+       "thien_di@Mão:an_quang+bat_toa+dao_hoa+dau_quan+nguyet_duc+thanh_long+that_sat+tu_phu+vu_khuc"
+      ]
+     },
+     "expected": "DOES_NOT_APPLY",
+     "decisive": [],
+     "alternativeResults": {
+      "M3W2D-SANHE-OWN/TRINE_PARTNERS_ONLY@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_AND_THAN": "DOES_NOT_APPLY"
+     },
+     "why": "Female chart, Thiên Phủ in Mệnh, Tử Vi outside Mệnh's tam hợp. DOES_NOT_APPLY."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "contested",
+     "role": "CONTESTED",
+     "cast": {
+      "day": 17,
+      "month": 11,
+      "year": 1984,
+      "hour": 13,
+      "gender": -1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Thìn",
+        "main": [
+         "liem_trinh",
+         "thien_phu"
+        ],
+        "has": [],
+        "lacks": []
+       },
+       {
+        "palace": "tai_bach",
+        "branch": "Tí",
+        "has": [
+         "tu_vi"
+        ]
+       }
+      ],
+      "birthStem": "Giáp",
+      "sex": "female"
+     },
+     "observed": {
+      "birthStem": "Giáp",
+      "yearBranch": "Tí",
+      "sex": "female",
+      "menhBranch": "Thìn",
+      "menhMain": [
+       "liem_trinh",
+       "thien_phu"
+      ],
+      "menhOther": [
+       "dia_giai",
+       "dia_khong",
+       "hoa_cai",
+       "hoa_loc",
+       "long_tri",
+       "phuc_binh",
+       "quan_phu_f9",
+       "thien_la",
+       "thien_tai"
+      ],
+      "thanPalace": "phuc_duc",
+      "thanBranch": "Ngọ",
+      "menhZone": [
+       "menh@Thìn:dia_giai+dia_khong+hoa_cai+hoa_loc+liem_trinh+long_tri+phuc_binh+quan_phu_f9+thien_la+thien_phu+thien_tai",
+       "quan_loc@Thân:bach_ho+hoa_khoa+phi_liem+thien_tuong+vu_khuc",
+       "tai_bach@Tí:thai_tue+thanh_long+thien_quy+tu_vi",
+       "thien_di@Tuất:dau_quan+dia_vong+dieu_khach+giai_than+phuong_cac+qua_tu+quoc_an+that_sat+thien_dieu+thien_y+tuong_quan"
+      ]
+     },
+     "expected": "CONTESTED",
+     "decisive": [],
+     "alternativeResults": {
+      "M3W2D-SANHE-OWN/TRINE_PARTNERS_ONLY@condition:$.items[2]": "CONTESTED"
+     },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_AND_THAN": "UNRESOLVED"
+     },
+     "livePeers": [
+      "menh:thien_phu@J2:237"
+     ],
+     "why": "Female chart, Thiên Phủ in Mệnh at a J2:237 甲庚 不貴 seat, Giáp/Canh, Tử Vi in tam hợp: live peer CSI-v1-thien_phu-menh-03 (STATUS) matches. CONTESTED."
+    }
+   ],
+   "expected": {
+    "result": "APPLIES",
+    "decisive": [],
+    "witness": "positive"
+   }
+  }
+ ],
+ "relations": [
+  {
+   "left": "M3W2:menh:tu_vi:17a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-02",
+    "line": 128,
+    "specsPointer": "/candidates/1",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        1
+       ]
+      },
+      {
+       "op": "birth_stem",
+       "stems": [
+        "Nhâm",
+        "Quý"
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "LIVE_PEER",
+   "relationStatus": "UNRESOLVED",
+   "basis": "opposite valence, overlapping domains WEALTH, co-live on 10 pool charts",
+   "poolCoLive": 10,
+   "domainsOverlap": [
+    "WEALTH"
+   ]
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-04",
+    "line": 129,
+    "specsPointer": "/candidates/3",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        7
+       ]
+      },
+      {
+       "op": "birth_stem",
+       "stems": [
+        "Bính",
+        "Mậu"
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "LIVE_PEER",
+   "relationStatus": "UNRESOLVED",
+   "basis": "opposite valence, overlapping domains FORTUNE, co-live on 37 pool charts",
+   "poolCoLive": 37,
+   "domainsOverlap": [
+    "FORTUNE"
+   ]
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-11",
+    "line": 127,
+    "specsPointer": "/candidates/10",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "pha_quan"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        2,
+        8
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 265,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-12",
+    "line": 127,
+    "specsPointer": "/candidates/11",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "star_absent",
+       "target": "menh",
+       "starId": "ta_phu"
+      },
+      {
+       "op": "star_absent",
+       "target": "menh",
+       "starId": "huu_bat"
+      },
+      {
+       "op": "brightness",
+       "target": "menh",
+       "star": "tu_vi",
+       "grades": [
+        "V",
+        "Đ",
+        "B",
+        "H"
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 1376,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-16",
+    "line": 137,
+    "specsPointer": "/candidates/15",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "da_la"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "hoa_tinh",
+            "linh_tinh"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "kinh_duong"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "da_la"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "hoa_tinh"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "linh_tinh"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 1291,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-17",
+    "line": 137,
+    "specsPointer": "/candidates/16",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "unresolved",
+       "operand": "formation"
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 1621,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-19",
+    "line": 138,
+    "specsPointer": "/candidates/18",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "tham_lang"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        4,
+        10
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 282,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-20",
+    "line": 139,
+    "specsPointer": "/candidates/19",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "that_sat"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        6,
+        12
+       ]
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "da_la"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "hoa_tinh",
+            "linh_tinh"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "kinh_duong"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "da_la"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "hoa_tinh"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "linh_tinh"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 226,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v2-tu_vi-menh-01",
+    "line": 367,
+    "specsPointer": "/candidates/26",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "pha_quan"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        2,
+        8
+       ]
+      },
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "van_khuc"
+      }
+     ]
+    }
+   },
+   "peerEffect": "LIVE_PEER",
+   "relationStatus": "UNRESOLVED",
+   "basis": "opposite valence, overlapping domains WEALTH, co-live on 13 pool charts",
+   "poolCoLive": 13,
+   "domainsOverlap": [
+    "WEALTH"
+   ]
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17b",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-02",
+    "line": 128,
+    "specsPointer": "/candidates/1",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        1
+       ]
+      },
+      {
+       "op": "birth_stem",
+       "stems": [
+        "Nhâm",
+        "Quý"
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "LIVE_PEER",
+   "relationStatus": "UNRESOLVED",
+   "basis": "opposite valence, overlapping domains STATUS/WEALTH, co-live on 10 pool charts",
+   "poolCoLive": 10,
+   "domainsOverlap": [
+    "STATUS",
+    "WEALTH"
+   ]
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17b",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-04",
+    "line": 129,
+    "specsPointer": "/candidates/3",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        7
+       ]
+      },
+      {
+       "op": "birth_stem",
+       "stems": [
+        "Bính",
+        "Mậu"
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 37,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17b",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-11",
+    "line": 127,
+    "specsPointer": "/candidates/10",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "pha_quan"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        2,
+        8
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "LIVE_PEER",
+   "relationStatus": "UNRESOLVED",
+   "basis": "opposite valence, overlapping domains STATUS, co-live on 265 pool charts",
+   "poolCoLive": 265,
+   "domainsOverlap": [
+    "STATUS"
+   ]
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17b",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-12",
+    "line": 127,
+    "specsPointer": "/candidates/11",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "star_absent",
+       "target": "menh",
+       "starId": "ta_phu"
+      },
+      {
+       "op": "star_absent",
+       "target": "menh",
+       "starId": "huu_bat"
+      },
+      {
+       "op": "brightness",
+       "target": "menh",
+       "star": "tu_vi",
+       "grades": [
+        "V",
+        "Đ",
+        "B",
+        "H"
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "LIVE_PEER",
+   "relationStatus": "UNRESOLVED",
+   "basis": "opposite valence, overlapping domains STATUS, co-live on 1376 pool charts",
+   "poolCoLive": 1376,
+   "domainsOverlap": [
+    "STATUS"
+   ]
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17b",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-16",
+    "line": 137,
+    "specsPointer": "/candidates/15",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "da_la"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "hoa_tinh",
+            "linh_tinh"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "kinh_duong"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "da_la"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "hoa_tinh"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "linh_tinh"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 1291,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17b",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-17",
+    "line": 137,
+    "specsPointer": "/candidates/16",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "unresolved",
+       "operand": "formation"
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 1621,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17b",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-19",
+    "line": 138,
+    "specsPointer": "/candidates/18",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "tham_lang"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        4,
+        10
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 282,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17b",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-20",
+    "line": 139,
+    "specsPointer": "/candidates/19",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "that_sat"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        6,
+        12
+       ]
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "da_la"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "hoa_tinh",
+            "linh_tinh"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "kinh_duong"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "da_la"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "hoa_tinh"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "linh_tinh"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "LIVE_PEER",
+   "relationStatus": "UNRESOLVED",
+   "basis": "opposite valence, overlapping domains STATUS, co-live on 226 pool charts",
+   "poolCoLive": 226,
+   "domainsOverlap": [
+    "STATUS"
+   ]
+  },
+  {
+   "left": "M3W2:menh:tu_vi:17b",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v2-tu_vi-menh-01",
+    "line": 367,
+    "specsPointer": "/candidates/26",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "pha_quan"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        2,
+        8
+       ]
+      },
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "van_khuc"
+      }
+     ]
+    }
+   },
+   "peerEffect": "LIVE_PEER",
+   "relationStatus": "UNRESOLVED",
+   "basis": "opposite valence, overlapping domains WEALTH/STATUS, co-live on 13 pool charts",
+   "poolCoLive": 13,
+   "domainsOverlap": [
+    "WEALTH",
+    "STATUS"
+   ]
+  },
+  {
+   "left": "M3W2:menh:tu_vi:18a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-02",
+    "line": 128,
+    "specsPointer": "/candidates/1",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        1
+       ]
+      },
+      {
+       "op": "birth_stem",
+       "stems": [
+        "Nhâm",
+        "Quý"
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 8,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:18a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-04",
+    "line": 129,
+    "specsPointer": "/candidates/3",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        7
+       ]
+      },
+      {
+       "op": "birth_stem",
+       "stems": [
+        "Bính",
+        "Mậu"
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "LIVE_PEER",
+   "relationStatus": "UNRESOLVED",
+   "basis": "opposite valence, overlapping domains FORTUNE, co-live on 24 pool charts",
+   "poolCoLive": 24,
+   "domainsOverlap": [
+    "FORTUNE"
+   ]
+  },
+  {
+   "left": "M3W2:menh:tu_vi:18a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-11",
+    "line": 127,
+    "specsPointer": "/candidates/10",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "pha_quan"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        2,
+        8
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 132,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:18a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-12",
+    "line": 127,
+    "specsPointer": "/candidates/11",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "star_absent",
+       "target": "menh",
+       "starId": "ta_phu"
+      },
+      {
+       "op": "star_absent",
+       "target": "menh",
+       "starId": "huu_bat"
+      },
+      {
+       "op": "brightness",
+       "target": "menh",
+       "star": "tu_vi",
+       "grades": [
+        "V",
+        "Đ",
+        "B",
+        "H"
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 828,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:18a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-16",
+    "line": 137,
+    "specsPointer": "/candidates/15",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "da_la"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "hoa_tinh",
+            "linh_tinh"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "kinh_duong"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "da_la"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "hoa_tinh"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "linh_tinh"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "NONE",
+   "relationStatus": "ENCODED_AS_EXCLUSION",
+   "basis": "the candidate's clause is this unit's EX-1 arm",
+   "poolCoLive": 636,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:18a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-17",
+    "line": 137,
+    "specsPointer": "/candidates/16",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "unresolved",
+       "operand": "formation"
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 966,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:18a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-19",
+    "line": 138,
+    "specsPointer": "/candidates/18",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "tham_lang"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        4,
+        10
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 172,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:18a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-20",
+    "line": 139,
+    "specsPointer": "/candidates/19",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "that_sat"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        6,
+        12
+       ]
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "da_la"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "hoa_tinh",
+            "linh_tinh"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "kinh_duong"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "da_la"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "hoa_tinh"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "linh_tinh"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 111,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:18a",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v2-tu_vi-menh-01",
+    "line": 367,
+    "specsPointer": "/candidates/26",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "pha_quan"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        2,
+        8
+       ]
+      },
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "van_khuc"
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 4,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:21",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-02",
+    "line": 128,
+    "specsPointer": "/candidates/1",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        1
+       ]
+      },
+      {
+       "op": "birth_stem",
+       "stems": [
+        "Nhâm",
+        "Quý"
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "NONE",
+   "relationStatus": "DISJOINT_OPERANDS",
+   "basis": "never co-live in the pool (sex, seat, stem or co-host disjoint)",
+   "poolCoLive": 0,
+   "domainsOverlap": [
+    "STATUS"
+   ]
+  },
+  {
+   "left": "M3W2:menh:tu_vi:21",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-04",
+    "line": 129,
+    "specsPointer": "/candidates/3",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        7
+       ]
+      },
+      {
+       "op": "birth_stem",
+       "stems": [
+        "Bính",
+        "Mậu"
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "NONE",
+   "relationStatus": "DISJOINT_OPERANDS",
+   "basis": "never co-live in the pool (sex, seat, stem or co-host disjoint)",
+   "poolCoLive": 0,
+   "domainsOverlap": [
+    "FORTUNE"
+   ]
+  },
+  {
+   "left": "M3W2:menh:tu_vi:21",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-11",
+    "line": 127,
+    "specsPointer": "/candidates/10",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "pha_quan"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        2,
+        8
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "NONE",
+   "relationStatus": "DISJOINT_OPERANDS",
+   "basis": "never co-live in the pool (sex, seat, stem or co-host disjoint)",
+   "poolCoLive": 0,
+   "domainsOverlap": [
+    "STATUS"
+   ]
+  },
+  {
+   "left": "M3W2:menh:tu_vi:21",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-12",
+    "line": 127,
+    "specsPointer": "/candidates/11",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "star_absent",
+       "target": "menh",
+       "starId": "ta_phu"
+      },
+      {
+       "op": "star_absent",
+       "target": "menh",
+       "starId": "huu_bat"
+      },
+      {
+       "op": "brightness",
+       "target": "menh",
+       "star": "tu_vi",
+       "grades": [
+        "V",
+        "Đ",
+        "B",
+        "H"
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "LIVE_PEER",
+   "relationStatus": "UNRESOLVED",
+   "basis": "opposite valence, overlapping domains STATUS, co-live on 240 pool charts",
+   "poolCoLive": 240,
+   "domainsOverlap": [
+    "STATUS"
+   ]
+  },
+  {
+   "left": "M3W2:menh:tu_vi:21",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-16",
+    "line": 137,
+    "specsPointer": "/candidates/15",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "da_la"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "hoa_tinh",
+            "linh_tinh"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "kinh_duong"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "da_la"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "hoa_tinh"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "linh_tinh"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "NONE",
+   "relationStatus": "DISJOINT_OPERANDS",
+   "basis": "never co-live in the pool (sex, seat, stem or co-host disjoint)",
+   "poolCoLive": 0,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:21",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-17",
+    "line": 137,
+    "specsPointer": "/candidates/16",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "tu_vi"
+      },
+      {
+       "op": "unresolved",
+       "operand": "formation"
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 300,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:21",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-19",
+    "line": 138,
+    "specsPointer": "/candidates/18",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "tham_lang"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        4,
+        10
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "NONE",
+   "relationStatus": "DISJOINT_OPERANDS",
+   "basis": "never co-live in the pool (sex, seat, stem or co-host disjoint)",
+   "poolCoLive": 0,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:tu_vi:21",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v1-tu_vi-menh-20",
+    "line": 139,
+    "specsPointer": "/candidates/19",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "that_sat"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        6,
+        12
+       ]
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "da_la"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "hoa_tinh",
+            "linh_tinh"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "kinh_duong"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "da_la"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "hoa_tinh"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "linh_tinh"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "NONE",
+   "relationStatus": "DISJOINT_OPERANDS",
+   "basis": "never co-live in the pool (sex, seat, stem or co-host disjoint)",
+   "poolCoLive": 0,
+   "domainsOverlap": [
+    "STATUS"
+   ]
+  },
+  {
+   "left": "M3W2:menh:tu_vi:21",
+   "right": null,
+   "external": {
+    "cellId": "menh:tu_vi",
+    "candidateId": "CSI-v2-tu_vi-menh-01",
+    "line": 367,
+    "specsPointer": "/candidates/26",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "same_palace",
+       "target": "menh",
+       "starIds": [
+        "tu_vi",
+        "pha_quan"
+       ]
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        2,
+        8
+       ]
+      },
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "van_khuc"
+      }
+     ]
+    }
+   },
+   "peerEffect": "NONE",
+   "relationStatus": "DISJOINT_OPERANDS",
+   "basis": "never co-live in the pool (sex, seat, stem or co-host disjoint)",
+   "poolCoLive": 0,
+   "domainsOverlap": [
+    "STATUS"
+   ]
+  },
+  {
+   "left": "M3W2:menh:thien_phu:16b",
+   "right": null,
+   "external": {
+    "cellId": "menh:thien_phu",
+    "candidateId": "CSI-v1-thien_phu-menh-03",
+    "line": 237,
+    "specsPointer": "/candidates/91",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "thien_phu"
+      },
+      {
+       "op": "branch",
+       "target": "menh",
+       "branchIds": [
+        12,
+        4,
+        8,
+        5,
+        10
+       ]
+      },
+      {
+       "op": "birth_stem",
+       "stems": [
+        "Giáp",
+        "Canh"
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "LIVE_PEER",
+   "relationStatus": "UNRESOLVED",
+   "basis": "opposite valence, overlapping domains STATUS, co-live on 13 pool charts",
+   "poolCoLive": 13,
+   "domainsOverlap": [
+    "STATUS"
+   ]
+  },
+  {
+   "left": "M3W2:menh:thien_phu:16b",
+   "right": null,
+   "external": {
+    "cellId": "menh:thien_phu",
+    "candidateId": "CSI-v1-thien_phu-menh-12",
+    "line": 246,
+    "specsPointer": "/candidates/100",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "thien_phu"
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "tam_hop",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "da_la"
+           ]
+          },
+          {
+           "op": "tam_hop",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_hop",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_hop",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_hop",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_hop",
+           "target": "menh",
+           "starIds": [
+            "hoa_tinh",
+            "linh_tinh"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "tam_hop",
+             "target": "menh",
+             "starIds": [
+              "kinh_duong"
+             ]
+            },
+            {
+             "op": "tam_hop",
+             "target": "menh",
+             "starIds": [
+              "da_la"
+             ]
+            },
+            {
+             "op": "tam_hop",
+             "target": "menh",
+             "starIds": [
+              "hoa_tinh"
+             ]
+            },
+            {
+             "op": "tam_hop",
+             "target": "menh",
+             "starIds": [
+              "linh_tinh"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "NONE",
+   "relationStatus": "DISJOINT_OPERANDS",
+   "basis": "never co-live in the pool (sex, seat, stem or co-host disjoint)",
+   "poolCoLive": 0,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:thien_phu:16b",
+   "right": null,
+   "external": {
+    "cellId": "menh:thien_phu",
+    "candidateId": "CSI-v1-thien_phu-menh-13",
+    "line": 246,
+    "specsPointer": "/candidates/101",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "thien_phu"
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "star_present",
+         "target": "menh",
+         "starId": "dia_khong"
+        },
+        {
+         "op": "star_present",
+         "target": "menh",
+         "starId": "dia_kiep"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "NONE",
+   "relationStatus": "DISJOINT_OPERANDS",
+   "basis": "never co-live in the pool (sex, seat, stem or co-host disjoint)",
+   "poolCoLive": 0,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:thien_phu:16b",
+   "right": null,
+   "external": {
+    "cellId": "menh:thien_phu",
+    "candidateId": "CSI-v2-thien_phu-menh-01",
+    "line": 237,
+    "specsPointer": "/candidates/105",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "thien_phu"
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "da_la"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "hoa_tinh",
+            "linh_tinh"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "kinh_duong"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "da_la"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "hoa_tinh"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "linh_tinh"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 661,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:thien_phu:16b",
+   "right": null,
+   "external": {
+    "cellId": "menh:thien_phu",
+    "candidateId": "CSI-v2-thien_phu-menh-04",
+    "line": 249,
+    "specsPointer": "/candidates/108",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "female"
+      },
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "thien_phu"
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "da_la"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "kinh_duong",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "hoa_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "da_la",
+            "linh_tinh"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "hoa_tinh",
+            "linh_tinh"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "kinh_duong"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "da_la"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "hoa_tinh"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "linh_tinh"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "basis": "disjoint verdict domains",
+   "poolCoLive": 661,
+   "domainsOverlap": []
+  },
+  {
+   "left": "M3W2:menh:thien_phu:16b",
+   "right": null,
+   "external": {
+    "cellId": "menh:thien_phu",
+    "candidateId": "CSI-v1-thien_phu-menh-16",
+    "line": 248,
+    "specsPointer": "/candidates/104"
+   },
+   "peerEffect": "SHOWN_TOGETHER",
+   "relationStatus": "SPLIT_FROM",
+   "basis": "same line, same polarity: the first half stays in the narrowed candidate (EDITORIAL_SPLIT)"
+  }
+ ]
+}
