@@ -68,6 +68,7 @@ node scripts/research/replay-checkpoint.mjs docs/knowledge/research/knowledge-fi
 
 ## Limits
 
+- `freeze-research.mjs` pins the bytes Git will store, not the raw working-copy bytes: it asks `git hash-object --path` for the clean-filtered blob id and pins the raw or CRLF-to-LF content that reproduces it, refusing to pin otherwise. `--check` also verifies every index-tracked pin against the committed blob (`Frozen pin does not match committed (index) blob`, counted as `pinBlobMismatch`), so a CRLF hash of an LF blob fails before CI. Write mode exits 1 without writing the manifest if a new pin would not match. It never rewrites an existing entry.
 - The validator code, `.github/scripts/browser-test-scope.mjs` and the workflow are not self-protecting; review is the control.
   - Recommended: branch protection on `main` and a CODEOWNERS entry for `scripts/research/**`, `.github/**` and `docs/knowledge/interpretation-*`. These are repository settings and were not changed here.
 - `policyChanges` and `frozenOverrides` are declarations visible in the diff and the step summary. They are not cryptographic authorization.
