@@ -6,7 +6,7 @@ export function backendAreas(file) {
     const areas = ['Backend'];
     if (/Wave1/.test(file)) areas.push('M3 Wave 1');
     if (/Wave2/.test(file)) areas.push('M3 Wave 2');
-    if (/formationsV3/.test(file)) areas.push('M5');
+    if (/formationsV3|m5P3Adapter/.test(file)) areas.push('M5');
     if (/t01ContractVerification|temporal/.test(file)) areas.push('M7');
     return areas;
 }

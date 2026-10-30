@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { Writable } from 'node:stream';
 import { parseArgs, observeOutput, classify, runCommand, selectedExit, findNpmCli, commandEnvironment } from './local-gate.mjs';
-import { buildPlan, BACKEND_REGISTRY } from './local-plan.mjs';
+import { buildPlan, BACKEND_REGISTRY, backendAreas } from './local-plan.mjs';
 import { unitTests, integrationTests, serialTests } from '../../backend/scripts/runTests.mjs';
 import { EOL_FILES } from './eol-audit.mjs';
 const sink = () => new Writable({ write(_chunk, _encoding, done) { done(); } });
@@ -135,6 +135,7 @@ test('LV001 serial backend mode uses canonical exit/TAP/coverage evidence; concu
 });
 
 test('LV002 all known AJV consumers declare dependency preflight, without skipping independent ledger tests', () => {
+    assert.ok(backendAreas('test/m5P3Adapter.test.mjs').includes('M5'));
     const plan = buildPlan('npm-cli.js');
     for (const id of ['wave1-registration','wave2-registration','existing-reconciliation','backend-ci','frontend-components','v3-release-check']) assert.ok(plan.find(s => s.id === id).dependencies.includes('backend/node_modules/ajv/package.json'), id);
     assert.equal(plan.find(s => s.id === 'ledger-tests').dependencies, undefined);
