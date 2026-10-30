@@ -7,7 +7,8 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { buildWave2Reconciliation, applyJsonPatch, INVENTORY_PATH } from '../src/knowledge/semantics/interpretationV3/wave2Reconciliation.js';
+import { buildWave2Reconciliation, applyJsonPatch, applyJsonPatchVerified, verifyPatchAnchors, loadSuccessors, canonicalDigest, INVENTORY_PATH } from '../src/knowledge/semantics/interpretationV3/wave2Reconciliation.js';
+import { validateReviewedPacket } from '../src/knowledge/semantics/interpretationV3/reviewedPacket.js';
 import { loadApplicabilityCorpus } from '../src/knowledge/semantics/interpretationV3/applicabilityReport.js';
 import { loadP2Wave2 } from '../src/knowledge/semantics/interpretationV3/p2Wave2.js';
 import { loadP2Wave1 } from '../src/knowledge/semantics/interpretationV3/p2Wave1.js';
@@ -85,7 +86,7 @@ test('F1-F5 patches apply strictly (every test op passes) with the handoff parit
     assert.deepEqual(fix('F4').patchedCondition, { op: 'and', items: [{ op: 'star_present', target: 'menh', starId: 'pha_quan' }, { op: 'same_palace', target: 'menh', starIds: ['pha_quan', 'van_khuc'] }] });
     assert.equal(fix('F4').satisfiesWave1, 'P2M3:pha_quan:menh:04c');
     // Patched units cannot validate through the existing digest-pinned adapter: a new pin version is a (separate, gated) runtime change.
-    for (const id of ['F1', 'F2', 'F3', 'F4']) { assert.equal(fix(id).compile.current, 'VALID'); assert.equal(fix(id).compile.patched, 'PIN_MISMATCH_ONLY_STRUCTURAL_CHECKS_NOT_RUN'); assert.equal(fix(id).patchedPacketValidation, 'UNKNOWN_INCOMPLETE'); }
+    for (const id of ['F1', 'F2', 'F3', 'F4']) { assert.equal(fix(id).compile.current, 'VALID'); assert.equal(fix(id).compile.patched, 'PIN_MISMATCH_ONLY_STRUCTURAL_CHECKS_NOT_RUN'); assert.equal(fix(id).patchedPacketValidation, 'STRUCTURALLY_VALID_PINS_NOT_ADOPTED'); assert.equal(fix(id).structuralValidation.pinsChecked, false); }
 });
 
 test('F3 retired locators are owned by the identities named in the handoff', () => {
@@ -104,7 +105,11 @@ test('KNOWN DISCREPANCY: F5 overlay cites unbound evidence J2:135, so the compil
     assert.equal(report.status, 'UNKNOWN_INCOMPLETE');
     assert.equal(fix('F5').gate, 'BLOCKED_RESEARCH_OVERLAY_EVIDENCE_GAP'); assert.equal(fix('F5').stillBlocked, true);
     assert.deepEqual(report.failures, []);
-    assert.deepEqual(report.blockedItems, [{ code: 'FIX_OVERLAY_EVIDENCE_GAP', detail: { fixId: 'F5', candidateId: 'CSI-v1-tu_vi-menh-17', problems: [KNOWN_F5_DISCREPANCY] } }]);
+    // The frozen overlay is never edited; a proposed (unreviewed) successor is verified and reported but never effective.
+    assert.deepEqual(report.blockedItems, [{ code: 'FIX_OVERLAY_EVIDENCE_GAP', detail: { fixId: 'F5', candidateId: 'CSI-v1-tu_vi-menh-17', problems: [KNOWN_F5_DISCREPANCY],
+        successor: { id: 'F5-S1', state: 'PENDING_REVIEW', structurallyValid: true, effective: false } } }]);
+    assert.equal(fix('F5').patchedPacketValidation, 'NOT_COMPILED');
+    assert.deepEqual(fix('F5').structuralValidation.packetErrors, ['MISSING_NODE_EVIDENCE']);
     const specsEvidence = inventory.fixes.find(f => f.id === 'F5').specsPatch.map(o => o.path).filter(p => p.includes('evidence'));
     const originPaths = inventory.fixes.find(f => f.id === 'F5').nodeOriginsPatch.map(o => o.path);
     assert.deepEqual(specsEvidence, []); assert.deepEqual(originPaths, ['/units/16/nodes', '/units/16/nodes']);
@@ -194,4 +199,179 @@ test('read-only: committed SPECS, node-origins, register and inventory are byte-
     assert.deepEqual(fresh.entries.map(e => [e.id, e.unit.provenance.migration.disposition, e.unit.provenance.migration.blockers, e.unit.provenance.migration.unresolvedFields]),
         corpus.entries.map(e => [e.id, e.unit.provenance.migration.disposition, e.unit.provenance.migration.blockers, e.unit.provenance.migration.unresolvedFields]));
     for (const f of COMMITTED) assert.equal(fileSha(f), hashesBefore[f], f);
+});
+
+// ---- Hardening: complete structural validation, verified operations, anchors, identities, successor mechanism ----------------------
+const docs = corpus.inputs.documents;
+const packetOf = d => ({ nodeOrigins: d.nodeOrigins, conventions: d.conventions, relations: d.relations, specs: { sources: d.specs.sources }, migrationRegister: d.register });
+const indexIn = (doc, collection, key, id) => doc[collection].findIndex(e => e[key] === id);
+const mutatedTree = fn => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'w2recon-h-'));
+    const paths = new Set([INVENTORY_PATH, 'docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/conventions.local.json', ...Object.values(inventory.inputs).map(i => i.path)]);
+    (function walk(x) { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') { if (typeof x.path === 'string' && typeof x.pointer === 'string') paths.add(x.path); Object.values(x).forEach(walk); } })(inventory);
+    for (const rel of paths) { const dest = path.join(tmp, rel); fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.copyFileSync(path.join(root, rel), dest); }
+    const mutated = structuredClone(inventory); fn(mutated);
+    fs.writeFileSync(path.join(tmp, INVENTORY_PATH), JSON.stringify(mutated, null, 1));
+    return tmp;
+};
+
+test('every RFC 6902 operation of F1-F5 is verified after it runs, anchored to its own entry, with pre/post digests', () => {
+    for (const f of inventory.fixes) {
+        const rec = fix(f.id);
+        const expected = { specs: f.specsPatch, nodeOrigins: f.nodeOriginsPatch, register: f.registerPatch };
+        assert.equal(rec.patchOps.total, f.specsPatch.length + f.nodeOriginsPatch.length + f.registerPatch.length, f.id);
+        for (const [name, ops] of Object.entries(expected)) {
+            const doc = rec.patchOps.documents[name], steps = rec.patchOps.steps[name];
+            assert.equal(doc.operations, ops.length, `${f.id}/${name}`); assert.equal(doc.verified, true);
+            assert.deepEqual(steps.map(s => [s.index, s.op, s.path]), ops.map((o, i) => [i, o.op, o.path]));
+            assert.ok(steps.every(s => s.verified === true));
+            assert.ok(steps.filter(s => s.op === 'replace').every(s => /^[0-9a-f]{64}$/.test(s.preImageDigest) && /^[0-9a-f]{64}$/.test(s.postImageDigest)));
+            // Independent guard computation: a mutation is guarded when an earlier test op covers its path or ancestor.
+            const unguarded = ops.flatMap((o, i) => o.op === 'test' ? [] : ops.slice(0, i).some(t => t.op === 'test' && (o.path === t.path || o.path.startsWith(`${t.path}/`)
+                || (o.op === 'add' && o.path.slice(0, o.path.lastIndexOf('/')) === t.path))) ? [] : [[i, o.op, o.path]]);
+            assert.deepEqual(doc.unguardedMutations.map(m => [m.index, m.op, m.path]), unguarded, `${f.id}/${name}`);
+            if (ops.length) assert.deepEqual(doc.changedEntries, [doc.entry]); else assert.deepEqual(doc.changedEntries, []);
+        }
+        const cid = f.candidate;
+        assert.deepEqual([rec.patchOps.documents.specs.entry, rec.patchOps.documents.nodeOrigins.entry, rec.patchOps.documents.register.entry],
+            [indexIn(docs.specs, 'candidates', 'id', cid), indexIn(docs.nodeOrigins, 'units', 'unit', cid), indexIn(docs.register, 'rows', 'unit', cid)]);
+    }
+});
+
+test('verified patch engine: postconditions per operation, guard flags, no input mutation, malformed and failing ops throw', () => {
+    const doc = { a: [1, 2, { b: 'x' }], c: { d: 1, e: [] } }, before = structuredClone(doc);
+    const ops = [{ op: 'test', path: '/c', value: { d: 1, e: [] } }, { op: 'replace', path: '/c/d', value: 2 }, { op: 'add', path: '/a/-', value: 9 }, { op: 'add', path: '/a/1', value: 'ins' },
+        { op: 'remove', path: '/a/0' }, { op: 'remove', path: '/c/e' }, { op: 'copy', from: '/c', path: '/k' }, { op: 'move', from: '/k/d', path: '/m' }, { op: 'replace', path: '/a/0', value: 'z' }];
+    const out = applyJsonPatchVerified(doc, ops);
+    assert.deepEqual(out.document, applyJsonPatch(doc, ops)); assert.deepEqual(doc, before);
+    assert.deepEqual(out.steps.map(s => s.guarded), [true, true, false, false, false, true, false, false, false], 'only /c/d and /c/e are covered by the earlier test of /c');
+    assert.ok(out.steps.every(s => s.verified));
+    assert.equal(out.steps[4].postImageDigest, null); assert.equal(out.steps[2].preImageDigest, null);
+    assert.throws(() => applyJsonPatchVerified(doc, [{ op: 'test', path: '/c/d', value: 7 }]), /PATCH_TEST_FAILED/);
+    assert.throws(() => applyJsonPatchVerified(doc, [{ op: 'replace', path: '/nope', value: 1 }]), /PATCH_PATH_MISSING/);
+    assert.throws(() => applyJsonPatchVerified(doc, [{ op: 'add', path: '/c/d' }]), /PATCH_MALFORMED_OP/);
+    assert.throws(() => applyJsonPatchVerified(doc, [{ op: 'frob', path: '/c' }]), /PATCH_UNKNOWN_OP/);
+    assert.throws(() => applyJsonPatchVerified(doc, [null]), /PATCH_MALFORMED_OP/);
+    assert.throws(() => applyJsonPatchVerified(doc, 'x'), /PATCH_NOT_AN_ARRAY/);
+});
+
+test('patch anchors: an operation on another entry, a collateral edit, a length change or an empty effect is rejected', () => {
+    const original = { candidates: [{ id: 'A', v: 1 }, { id: 'B', v: 1 }], note: 'n' };
+    const run = (patch) => verifyPatchAnchors('specs', original, patch, applyJsonPatch(original, patch), 'A');
+    assert.deepEqual(run([{ op: 'replace', path: '/candidates/0/v', value: 2 }]).problems, []);
+    assert.deepEqual(run([{ op: 'replace', path: '/candidates/1/v', value: 2 }]).problems.sort(), ['ANCHOR_MISMATCH:specs:/candidates/1/v', 'COLLATERAL_CHANGE:specs:1', 'PATCH_HAS_NO_EFFECT:specs']);
+    assert.ok(run([{ op: 'replace', path: '/candidates/0/v', value: 2 }, { op: 'replace', path: '/candidates/1/v', value: 3 }]).problems.includes('COLLATERAL_CHANGE:specs:0,1'));
+    assert.ok(run([{ op: 'replace', path: '/note', value: 'x' }]).problems.includes('COLLATERAL_KEY:specs:note'));
+    assert.ok(run([{ op: 'add', path: '/candidates/-', value: { id: 'C' } }]).problems.includes('ANCHOR_COLLECTION_LENGTH:specs'));
+    assert.deepEqual(run([{ op: 'test', path: '/candidates/0/id', value: 'A' }]).problems, ['PATCH_HAS_NO_EFFECT:specs']);
+    assert.deepEqual(verifyPatchAnchors('specs', original, [], original, 'Z').problems, ['ANCHOR_NOT_UNIQUE:specs:0']);
+    assert.deepEqual(verifyPatchAnchors('specs', { candidates: [{ id: 'A' }, { id: 'A' }] }, [], { candidates: [{ id: 'A' }, { id: 'A' }] }, 'A').problems, ['ANCHOR_NOT_UNIQUE:specs:2']);
+    assert.deepEqual(verifyPatchAnchors('register', { rows: [{ unit: 'A' }] }, [{ op: 'add', path: '/rows/0/x', value: 1 }], { rows: [{ unit: 'A', x: 1 }] }, 'A').problems, []);
+});
+
+test('patched overlays pass the complete structural validator; only the pin comparison is skipped and the default still pins', () => {
+    assert.equal(validateReviewedPacket(packetOf(docs)).valid, true); assert.equal(validateReviewedPacket(packetOf(docs), { pins: false }).valid, true);
+    assert.equal(report.preconditions.baselineStructure, 'VALID'); assert.equal(report.preconditions.baselinePins, 'VALID');
+    for (const id of ['F1', 'F2', 'F3', 'F4']) {
+        const f = fix(id);
+        assert.deepEqual(f.structuralValidation, { packet: 'VALID', packetErrors: [], unit: 'VALID', unitErrors: [], pinsChecked: false }, id);
+        assert.equal(f.proposedPins.adopted, false); assert.match(f.proposedPins.unit, /^[0-9a-f]{64}$/); assert.match(f.proposedPins.register, /^[0-9a-f]{64}$/);
+    }
+    // Mutants: a changed reviewed record fails the pinned check but passes the unpinned one only if it is structurally sound.
+    const sound = structuredClone(packetOf(docs)); sound.nodeOrigins.units[0].extraReviewNote = 'x';
+    assert.equal(validateReviewedPacket(sound).valid, false); assert.equal(validateReviewedPacket(sound, { pins: false }).valid, true);
+    const broken = structuredClone(packetOf(docs)); broken.nodeOrigins.units[0].nodes[0].evidence = ['J2:99999'];
+    assert.equal(validateReviewedPacket(broken).valid, false);
+    assert.equal(validateReviewedPacket(broken, { pins: false }).errors[0].code, 'MISSING_NODE_EVIDENCE');
+    const badPath = structuredClone(packetOf(docs)); badPath.nodeOrigins.units[0].nodes[0].path = '$.bad';
+    assert.equal(validateReviewedPacket(badPath, { pins: false }).errors[0].code, 'INVALID_NODE_PATH');
+    const unknownConvention = structuredClone(packetOf(docs)); unknownConvention.nodeOrigins.units[0].nodes[0].conventions = ['NO-SUCH'];
+    assert.equal(validateReviewedPacket(unknownConvention, { pins: false }).errors[0].code, 'UNKNOWN_CONVENTION');
+    const dupNode = structuredClone(packetOf(docs)); dupNode.nodeOrigins.units[0].nodes.push(structuredClone(dupNode.nodeOrigins.units[0].nodes[0]));
+    assert.equal(validateReviewedPacket(dupNode, { pins: false }).errors[0].code, 'AMBIGUOUS_NODE_MAPPING');
+    const badRelation = structuredClone(packetOf(docs)); badRelation.relations.relations[0].left = badRelation.relations.relations[0].right;
+    assert.equal(validateReviewedPacket(badRelation, { pins: false }).errors[0].code, 'INVALID_RELATION_REFERENCE');
+});
+
+test('F5: the frozen overlay stays invalid; its reviewed-successor mechanism is verified, tamper-evident and never effective', () => {
+    const f5 = fix('F5'), s = f5.successor;
+    assert.equal(f5.ok, false); assert.equal(f5.structuralValidation.packet, 'INVALID');
+    assert.deepEqual([s.id, s.supersedes, s.state, s.reviewState, s.structurallyValid, s.effective, s.stillBlocked], ['F5-S1', 'F5', 'PENDING_REVIEW', 'PROPOSED_NOT_REVIEWED', true, false, true]);
+    assert.deepEqual(s.problems, []); assert.equal(s.sourceSpanVerified, true);
+    assert.deepEqual(s.evidenceCopies.map(c => [c.document, c.record, c.identical]), [['specs', 'J2:135', true], ['nodeOrigins', 'J2:135', true]]);
+    assert.deepEqual(s.structuralValidation, { packet: 'VALID', packetErrors: [], unit: 'VALID', unitErrors: [], pinsChecked: false });
+    assert.deepEqual([s.parity.current, s.parity.patched, s.parity.ok], ['UNRESOLVED', 'DOES_NOT_APPLY', true]);
+    assert.equal(s.baseOverlayDigest, f5.overlayDigest, 'bound to the frozen overlay');
+    assert.equal(s.proposedPins.adopted, false);
+    // Evidence only: the successor adds exactly the J2:135 record that the sibling unit already cites, nothing else.
+    const file = JSON.parse(fs.readFileSync(path.join(root, 'backend/src/knowledge/semantics/interpretationV3/wave2-overlay-successors.v1.json'), 'utf8'));
+    assert.deepEqual(file.successors[0].registerPatchAppend, []);
+    assert.deepEqual(file.successors[0].nodeOriginsPatchAppend, [{ op: 'add', path: '/units/16/evidence/J2:135', value: docs.nodeOrigins.units[15].evidence['J2:135'] }]);
+    assert.deepEqual(file.successors[0].specsPatchAppend.map(o => [o.op, o.path]), [['add', '/candidates/16/evidence/-']]);
+    assert.equal(file.successors[0].review.registeredReviewer, null);
+    assert.ok(loadSuccessors(m => { throw Error(m); }).every(x => x.reviewState === 'PROPOSED_NOT_REVIEWED'));
+    // Nothing was applied to a runtime registry: the legacy unit for F5's candidate is the unmodified historical one.
+    assert.equal(f5.activation, 'INACTIVE'); assert.equal(f5.stillBlocked, true);
+});
+
+test('successor tamper controls: digest, copy identity, review claims, base binding and unknown targets are all refused', () => {
+    const file = JSON.parse(fs.readFileSync(path.join(root, 'backend/src/knowledge/semantics/interpretationV3/wave2-overlay-successors.v1.json'), 'utf8'));
+    const seal = body => ({ ...body, successorDigest: canonicalDigest(body) });
+    const { successorDigest, ...body } = file.successors[0];
+    // 1. Edited body with the old digest, plus a successor naming a fix that does not exist.
+    const a = buildWave2Reconciliation(root, { corpus, wave2, successors: { ...file, successors: [{ ...file.successors[0], reason: 'edited' }, seal({ ...body, id: 'F9-S1', supersedes: 'F9' })] } });
+    assert.equal(a.status, 'FAIL');
+    assert.deepEqual(a.failures.map(f => f.code).sort(), ['SUCCESSOR_DIGEST_MISMATCH', 'SUCCESSOR_TARGET_UNKNOWN']);
+    // 2. Resealed successor that changes a copied record, claims a review and rebinds to another overlay: invalid, never effective.
+    const forged = structuredClone(body);
+    forged.reviewState = 'AI_EDITORIAL_VERIFIED'; forged.review = { registeredReviewer: 'claude-opus', boundDigest: 'x' }; forged.baseOverlayDigest = '0'.repeat(64);
+    forged.nodeOriginsPatchAppend[0].value.role = 'primary';
+    const b = buildWave2Reconciliation(root, { corpus, wave2, successors: { ...file, successors: [seal(forged)] } });
+    const s = b.fixes.find(f => f.fixId === 'F5').successor;
+    assert.deepEqual([b.status, s.state, s.structurallyValid, s.effective], ['UNKNOWN_INCOMPLETE', 'INVALID', false, false]);
+    for (const code of ['SUCCESSOR_BASE_MISMATCH', 'SUCCESSOR_REVIEW_STATE_UNSUPPORTED', 'SUCCESSOR_REVIEW_CLAIM_UNVERIFIABLE', 'SUCCESSOR_COPY_NOT_IDENTICAL:nodeOrigins']) assert.ok(s.problems.includes(code), code);
+    // 3. No successor at all: the F5 gap is still reported, with nothing attached.
+    const c = buildWave2Reconciliation(root, { corpus, wave2, successors: { ...file, successors: [] } });
+    assert.equal(c.status, 'UNKNOWN_INCOMPLETE'); assert.equal(Object.hasOwn(c.fixes.find(f => f.fixId === 'F5'), 'successor'), false);
+    assert.deepEqual(c.blockedItems.map(i => i.detail.successor), [undefined]);
+});
+
+test('inventory mutants: cross-entry anchors, owner gates and an off-entry operation are refused', () => {
+    const tmp = mutatedTree(m => {
+        m.crossCellAnchors[0].hostCell = 'menh:thien_dong';                      // anchor no longer matches the hosted candidate
+        m.crossCellAnchors[8].otherCell = m.crossCellAnchors[8].hostCell;       // an anchor to its own cell
+        m.fixes.find(f => f.id === 'F2').requiresDecision = ['D-1'];             // decision-free gate claims an owner decision
+        m.fixes.find(f => f.id === 'F1').requiresDecision = [];                  // owner-gated fix drops its decision
+        const f3 = m.fixes.find(f => f.id === 'F3');                              // an operation that addresses the neighbouring entry
+        f3.specsPatch.push({ op: 'test', path: '/candidates/105/id', value: 'CSI-v2-thien_phu-menh-01' }, { op: 'replace', path: '/candidates/105/id', value: 'CSI-v2-thien_phu-menh-01' });
+    });
+    try {
+        const r = buildWave2Reconciliation(tmp, { corpus, wave2 });
+        const anchor = r.failures.filter(f => f.code === 'CROSS_ENTRY_ANCHOR_INVALID');
+        assert.ok(anchor.some(f => f.detail.candidateId === 'CSI-v1-tu_vi-menh-21' && f.detail.problems.includes('HOST_CELL_MISMATCH')));
+        assert.ok(anchor.some(f => f.detail.problems.includes('CELL_INVALID')));
+        assert.deepEqual(r.failures.filter(f => f.code === 'OWNER_GATE_INCONSISTENT').map(f => f.detail.fixId).sort(), ['F1', 'F2']);
+        const verification = r.failures.find(f => f.code === 'FIX_VERIFICATION_FAILED' && f.detail.fixId === 'F3');
+        assert.ok(verification.detail.problems.some(p => p.startsWith('ANCHOR_MISMATCH:specs:/candidates/105/id')));
+        assert.equal(r.status, 'FAIL');
+    } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test('identity: a second active claim on a historical candidate is refused; historical and owner-gated units stay inert', () => {
+    const claims = wave2.sources.contexts.flatMap(c => c.packet.units).filter(u => u.existingEncoding?.candidateId);
+    assert.equal(claims.length, 5);
+    const victim = wave2.sources.contexts.flatMap(c => c.packet.units).find(u => u.encodeStatus === 'READY');
+    const mutate = c => ({ ...c, packet: { ...c.packet, units: c.packet.units.map(u => u.unitId === victim.unitId ? { ...u, existingEncoding: { candidateId: 'CSI-v1-tu_vi-menh-21' } } : u) } });
+    const twice = buildWave2Reconciliation(root, { corpus, wave2: { ...wave2, sources: { ...wave2.sources, contexts: wave2.sources.contexts.map(mutate) } } });
+    assert.equal(twice.status, 'FAIL');
+    assert.ok(twice.failures.some(f => f.code === 'ACTIVE_IDENTITY_CLAIMED_TWICE' && f.detail.candidateId === 'CSI-v1-tu_vi-menh-21'));
+    // The unmodified report: every one of the 80 historical units unchanged; the two owner-gated fixes inactive; 9 archived twins hold the claims.
+    assert.deepEqual([report.guards.identity.historicalUnitsPreserved, report.guards.identity.ownerGatedInactive, report.guards.identity.migrationClaims], [80, 2, 9]);
+    assert.equal(report.guards.identity.frozenDocumentsDigest, canonicalDigest({ specs: docs.specs, nodeOrigins: docs.nodeOrigins, register: docs.register, conventions: docs.conventions, relations: docs.relations }));
+    assert.deepEqual(report.fixes.map(f => [f.fixId, f.activation, f.requiresDecision.length > 0]), [['F1', 'INACTIVE', true], ['F2', 'INACTIVE', false], ['F3', 'INACTIVE', false], ['F4', 'INACTIVE', true], ['F5', 'INACTIVE', false]]);
+    for (const id of ['CSI-v1-tu_vi-menh-13', 'CSI-v2-tu_vi-menh-01']) {
+        const entry = corpus.entries.find(e => e.id === id);
+        assert.equal(entry.unit.provenance.migration.disposition, report.candidates.find(c => c.id === id).legacy.disposition, id);
+        assert.ok(!wave2.inventory.some(r => r.compiled && r.migration?.candidateId === id) && !wave1.inventory.some(r => r.compiled && r.migration?.candidateId === id));
+    }
 });

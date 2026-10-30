@@ -1,0 +1,78 @@
+{
+  "schema": "b3.wave2-overlay-successors/1",
+  "about": "Reviewed-successor mechanism for frozen Wave 2 reconciliation overlays. Frozen research packets and the frozen inventory are never edited; a successor appends records to an in-memory overlay only.",
+  "successors": [
+    {
+      "id": "F5-S1",
+      "supersedes": "F5",
+      "candidate": "CSI-v1-tu_vi-menh-17",
+      "reviewState": "PROPOSED_NOT_REVIEWED",
+      "reason": "The F5 overlay (frozen) cites evidence J2:135 on its patched nodes, but neither the SPECS candidate evidence nor the node-origins unit evidence map holds J2:135 and no F5 patch adds it, so the compiler refuses the patched candidate (MISSING_NODE_EVIDENCE). This successor adds only that one evidence record, copied byte-for-byte from the sibling record CSI-v1-tu_vi-menh-16 that cites the same line with the same role, and leaves every frozen packet and the frozen overlay untouched.",
+      "baseOverlayDigest": "07b77e10e1b5b24150e2b658c4438bb31cc1fdf1888516c27706a9e8b2b8728b",
+      "evidenceCopies": [
+        {
+          "document": "specs",
+          "record": "J2:135",
+          "copyOf": {
+            "path": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
+            "pointer": "/candidates/15/evidence",
+            "evidenceId": "J2:135"
+          },
+          "target": "/candidates/16/evidence/-"
+        },
+        {
+          "document": "nodeOrigins",
+          "record": "J2:135",
+          "copyOf": {
+            "path": "docs/knowledge/research/v3-domain-rulings-p1/node-origins.json",
+            "pointer": "/units/15/evidence/J2:135"
+          },
+          "target": "/units/16/evidence/J2:135"
+        }
+      ],
+      "sourceSpan": {
+        "source": "J2",
+        "startLine": 135,
+        "endLine": 135,
+        "lfSha256": "051613a79aabc887c7c7fcfb5ff1a26626991189848046b1a05d13d51cd7b5bb"
+      },
+      "specsPatchAppend": [
+        {
+          "op": "add",
+          "path": "/candidates/16/evidence/-",
+          "value": {
+            "id": "J2:135",
+            "source": "J2",
+            "startLine": 135,
+            "endLine": 135,
+            "lfSha256": "051613a79aabc887c7c7fcfb5ff1a26626991189848046b1a05d13d51cd7b5bb",
+            "role": "condition"
+          }
+        }
+      ],
+      "nodeOriginsPatchAppend": [
+        {
+          "op": "add",
+          "path": "/units/16/evidence/J2:135",
+          "value": {
+            "source": "J2",
+            "startLine": 135,
+            "endLine": 135,
+            "lfSha256": "051613a79aabc887c7c7fcfb5ff1a26626991189848046b1a05d13d51cd7b5bb",
+            "role": "condition",
+            "verified": true
+          }
+        }
+      ],
+      "registerPatchAppend": [],
+      "effect": "Evidence only: no condition, anchor, blocker, convention, owner decision or runtime behavior changes. The candidate stays SPEC_ONLY_NOT_EVALUABLE (BLOCKED).",
+      "review": {
+        "requiredBefore": "any use of this successor as the effective F5 overlay",
+        "registeredReviewer": null,
+        "boundDigest": null,
+        "note": "No reviewer is registered or implied. The reconciliation reports this successor as structurally valid and pending review; it never promotes it."
+      },
+      "successorDigest": "1f37d6786a9e1aaf72f35100f5bfb7cbf2c09a07ae591b934fab645d7f3b2ed8"
+    }
+  ]
+}

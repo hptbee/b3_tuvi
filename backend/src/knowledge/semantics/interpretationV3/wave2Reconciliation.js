@@ -8,7 +8,9 @@ import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { loadMigrationInputs } from './migration.js';
-import { compileMigrationUnit } from './contextualMigration.js';
+import { compileMigrationUnit, migrationPacket } from './contextualMigration.js';
+import { reviewedUnitChecks } from './reviewedV2.js';
+import { validateReviewedPacket, reviewedDigest } from './reviewedPacket.js';
 import { loadApplicabilityCorpus } from './applicabilityReport.js';
 import { loadP2Wave2 } from './p2Wave2.js';
 import { wave1Blocked } from './p2Encoding.js';
@@ -27,6 +29,7 @@ const EXPECTED_RESERVED = Object.freeze({
     'CSI-v1-tu_vi-menh-21': 'M3:menh:tham_lang:08b', 'CSI-v1-tu_vi-menh-22': 'M3:menh:tham_lang:08a', 'CSI-v1-tu_vi-menh-24': 'M3:menh:that_sat:15',
     'CSI-v1-thien_phu-menh-11': 'M3:menh:liem_trinh:22', 'CSI-v2-thien_dong-menh-24': 'M3:menh:thien_luong:13' });
 
+const SUCCESSORS_URL = new URL('./wave2-overlay-successors.v1.json', import.meta.url);
 const sha = text => createHash('sha256').update(text, 'utf8').digest('hex');
 const lf = text => text.replace(/\r\n/g, '\n');
 const same = isDeepStrictEqual;
@@ -95,44 +98,104 @@ function remove(doc, pointer) {
     if (Array.isArray(parent)) parent.splice(key, 1); else delete parent[key];
     return doc;
 }
+function applyOperation(doc, operation, index) {
+    const at = `op ${index}`;
+    if (!operation || typeof operation !== 'object' || typeof operation.path !== 'string') throw patchError('PATCH_MALFORMED_OP', at);
+    const { op, path } = operation;
+    switch (op) {
+        case 'test':
+            if (!Object.hasOwn(operation, 'value')) throw patchError('PATCH_MALFORMED_OP', at);
+            if (!same(read(doc, path), operation.value)) throw patchError('PATCH_TEST_FAILED', `${at} ${path}`);
+            return doc;
+        case 'add':
+            if (!Object.hasOwn(operation, 'value')) throw patchError('PATCH_MALFORMED_OP', at);
+            return insert(doc, path, structuredClone(operation.value));
+        case 'replace': {
+            if (!Object.hasOwn(operation, 'value')) throw patchError('PATCH_MALFORMED_OP', at);
+            read(doc, path); // must exist
+            if (path === '') return structuredClone(operation.value);
+            const { parent, last } = locate(doc, path);
+            parent[step(parent, last)] = structuredClone(operation.value); return doc;
+        }
+        case 'remove': read(doc, path); return remove(doc, path);
+        case 'move': case 'copy': {
+            if (typeof operation.from !== 'string') throw patchError('PATCH_MALFORMED_OP', at);
+            const value = structuredClone(read(doc, operation.from));
+            if (op === 'move') {
+                if (path === operation.from) return doc;
+                if (path.startsWith(`${operation.from}/`)) throw patchError('PATCH_MOVE_INTO_SELF', at);
+                doc = remove(doc, operation.from);
+            }
+            return insert(doc, path, value);
+        }
+        default: throw patchError('PATCH_UNKNOWN_OP', `${at} ${String(op)}`);
+    }
+}
 /** Strict RFC 6902 on a structuredClone. Every `test` must pass; an unknown op or a missing target throws. Never mutates its input. */
 export function applyJsonPatch(document, operations) {
     if (!Array.isArray(operations)) throw patchError('PATCH_NOT_AN_ARRAY');
     let doc = structuredClone(document);
+    operations.forEach((operation, index) => { doc = applyOperation(doc, operation, index); });
+    return doc;
+}
+
+const isAncestorOrSelf = (ancestor, pointer) => ancestor === '' || pointer === ancestor || pointer.startsWith(`${ancestor}/`);
+const parentPointer = pointer => pointer.slice(0, pointer.lastIndexOf('/'));
+const digestOf = (doc, pointer) => { const r = getAtPointer(doc, pointer); return r.ok ? canonicalDigest(r.value) : null; };
+/**
+ * Applies the patch one operation at a time and independently re-reads the document after EACH operation: an operation passes only if its
+ * postcondition holds (add/replace/copy/move leave the declared value at the path, remove leaves the member or element absent and an array
+ * one shorter, test matched). `guarded` records whether a prior `test` of the same patch covers the touched path (disclosure, not a pass criterion).
+ * Pre- and post-image digests make every change reviewable. Never mutates its input.
+ */
+export function applyJsonPatchVerified(document, operations) {
+    if (!Array.isArray(operations)) throw patchError('PATCH_NOT_AN_ARRAY');
+    let doc = structuredClone(document);
+    const steps = [], tested = [];
     operations.forEach((operation, index) => {
         const at = `op ${index}`;
         if (!operation || typeof operation !== 'object' || typeof operation.path !== 'string') throw patchError('PATCH_MALFORMED_OP', at);
         const { op, path } = operation;
-        switch (op) {
-            case 'test':
-                if (!Object.hasOwn(operation, 'value')) throw patchError('PATCH_MALFORMED_OP', at);
-                if (!same(read(doc, path), operation.value)) throw patchError('PATCH_TEST_FAILED', `${at} ${path}`);
-                break;
-            case 'add':
-                if (!Object.hasOwn(operation, 'value')) throw patchError('PATCH_MALFORMED_OP', at);
-                doc = insert(doc, path, structuredClone(operation.value)); break;
-            case 'replace': {
-                if (!Object.hasOwn(operation, 'value')) throw patchError('PATCH_MALFORMED_OP', at);
-                read(doc, path); // must exist
-                if (path === '') { doc = structuredClone(operation.value); break; }
-                const { parent, last } = locate(doc, path);
-                parent[step(parent, last)] = structuredClone(operation.value); break;
-            }
-            case 'remove': read(doc, path); doc = remove(doc, path); break;
-            case 'move': case 'copy': {
-                if (typeof operation.from !== 'string') throw patchError('PATCH_MALFORMED_OP', at);
-                const value = structuredClone(read(doc, operation.from));
-                if (op === 'move') {
-                    if (path === operation.from) break;
-                    if (path.startsWith(`${operation.from}/`)) throw patchError('PATCH_MOVE_INTO_SELF', at);
-                    doc = remove(doc, operation.from);
-                }
-                doc = insert(doc, path, value); break;
-            }
-            default: throw patchError('PATCH_UNKNOWN_OP', `${at} ${String(op)}`);
-        }
+        const parentBefore = path === '' ? null : getAtPointer(doc, parentPointer(path)), from = typeof operation.from === 'string' ? getAtPointer(doc, operation.from) : null;
+        const preImage = digestOf(doc, path), arrayLength = parentBefore?.ok && Array.isArray(parentBefore.value) ? parentBefore.value.length : null;
+        const guards = [path, ...(op === 'add' && path !== '' ? [parentPointer(path)] : [])];
+        const guarded = op === 'test' ? true : tested.some(t => guards.some(g => isAncestorOrSelf(t, g)));
+        doc = applyOperation(doc, operation, index);
+        const post = getAtPointer(doc, path), parentAfter = path === '' ? null : getAtPointer(doc, parentPointer(path));
+        let ok;
+        if (op === 'test') { ok = true; tested.push(path); }
+        else if (op === 'add') ok = path === '' ? same(doc, operation.value)
+            : tokens(path).at(-1) === '-' && arrayLength !== null ? parentAfter.value.length === arrayLength + 1 && same(parentAfter.value.at(-1), operation.value)
+                : post.ok && same(post.value, operation.value) && (arrayLength === null || parentAfter.value.length === arrayLength + 1);
+        else if (op === 'replace') ok = path === '' ? same(doc, operation.value) : post.ok && same(post.value, operation.value) && (arrayLength === null || parentAfter.value.length === arrayLength);
+        else if (op === 'remove') ok = preImage !== null && (arrayLength !== null ? parentAfter.value.length === arrayLength - 1 : !post.ok);
+        else if (op === 'copy') ok = !!from?.ok && post.ok && same(post.value, from.value);
+        else if (op === 'move') ok = !!from?.ok && post.ok && same(post.value, from.value);
+        else ok = false;
+        if (!ok) throw patchError('PATCH_POSTCONDITION_FAILED', `${at} ${op} ${path}`);
+        steps.push({ index, op, path, ...(typeof operation.from === 'string' ? { from: operation.from } : {}), guarded, preImageDigest: preImage, postImageDigest: op === 'remove' ? null : digestOf(doc, path), verified: true });
     });
-    return doc;
+    return { document: doc, steps };
+}
+
+const COLLECTIONS = Object.freeze({ specs: ['candidates', c => c.id], nodeOrigins: ['units', u => u.unit], register: ['rows', r => r.unit] });
+/** Every operation must address the one entry of its own document that belongs to the fix's candidate; nothing else may differ afterwards. */
+export function verifyPatchAnchors(name, original, patch, patched, candidateId) {
+    const [collection, idOf] = COLLECTIONS[name], problems = [], entries = original[collection] ?? [];
+    const indexes = entries.flatMap((e, i) => idOf(e) === candidateId ? [i] : []);
+    if (indexes.length !== 1) { problems.push(`ANCHOR_NOT_UNIQUE:${name}:${indexes.length}`); return { collection, index: null, changed: [], problems }; }
+    const index = indexes[0];
+    for (const operation of patch) for (const pointer of [operation.path, operation.from].filter(x => typeof x === 'string')) {
+        const t = tokens(pointer);
+        if (t[0] !== collection || t[1] !== String(index)) problems.push(`ANCHOR_MISMATCH:${name}:${pointer}`);
+    }
+    const after = patched[collection] ?? [];
+    if (after.length !== entries.length) problems.push(`ANCHOR_COLLECTION_LENGTH:${name}`);
+    const changed = entries.flatMap((e, i) => same(e, after[i]) ? [] : [i]);
+    if (changed.some(i => i !== index)) problems.push(`COLLATERAL_CHANGE:${name}:${changed.join(',')}`);
+    if (patch.length && !changed.includes(index)) problems.push(`PATCH_HAS_NO_EFFECT:${name}`);
+    for (const key of Object.keys(original)) if (key !== collection && !same(original[key], patched[key])) problems.push(`COLLATERAL_KEY:${name}:${key}`);
+    return { collection, index, changed, problems };
 }
 
 // ---- evidence helpers ----------------------------------------------------------------------------------------------------------
@@ -177,6 +240,52 @@ function castWitness(cast) {
     return { handle: prepared.handle, facts };
 }
 
+// ---- reviewed successor overlays (frozen overlays are never edited) -------------------------------------------------------------
+/**
+ * A successor appends records to an in-memory overlay. It is tamper-evident (its own digest and the digest of the frozen overlay it supersedes)
+ * and may only copy evidence records that already exist, byte for byte, in the frozen packets. Only a successor with a registered review is ever
+ * effective; no review adapter exists yet, so every successor is reported as PENDING_REVIEW and none is applied to a registry.
+ */
+export function loadSuccessors(fail, supplied = null) {
+    const doc = supplied ?? JSON.parse(lf(readFileSync(SUCCESSORS_URL, 'utf8')));
+    if (doc.schema !== 'b3.wave2-overlay-successors/1' || !Array.isArray(doc.successors)) fail('SUCCESSOR_FILE_INVALID');
+    const seen = new Set();
+    for (const { successorDigest, ...body } of doc.successors) {
+        if (seen.has(body.id) || canonicalDigest(body) !== successorDigest) fail('SUCCESSOR_DIGEST_MISMATCH', { id: body.id });
+        seen.add(body.id);
+    }
+    return doc.successors;
+}
+function evaluateSuccessor(successor, fix, { runFix, documents, specs, root }) {
+    if (!successor) return null;
+    const problems = [];
+    const base = canonicalDigest({ fixId: fix.id, candidate: fix.candidate, specsPatch: fix.specsPatch, nodeOriginsPatch: fix.nodeOriginsPatch, registerPatch: fix.registerPatch });
+    if (successor.candidate !== fix.candidate || successor.baseOverlayDigest !== base) problems.push('SUCCESSOR_BASE_MISMATCH');
+    if (successor.reviewState !== 'PROPOSED_NOT_REVIEWED') problems.push('SUCCESSOR_REVIEW_STATE_UNSUPPORTED');
+    if (successor.review?.registeredReviewer !== null || successor.review?.boundDigest !== null) problems.push('SUCCESSOR_REVIEW_CLAIM_UNVERIFIABLE');
+    const j2 = specs.sources.J2, text = fileHashes(root, j2.path), lines = text === null ? null : text.split('\n');
+    const span = successor.sourceSpan, spanHash = lines && span.startLine >= 1 && span.endLine <= lines.length ? sha(lines.slice(span.startLine - 1, span.endLine).join('\n')) : null;
+    if (lines === null) problems.push('SUCCESSOR_SOURCE_UNAVAILABLE');
+    else if (spanHash !== span.lfSha256) problems.push('SUCCESSOR_SOURCE_SPAN_HASH');
+    const appended = { specs: successor.specsPatchAppend, nodeOrigins: successor.nodeOriginsPatchAppend };
+    const copies = successor.evidenceCopies.map(copy => {
+        const doc = documents[copy.document], source = doc ? getAtPointer(doc, copy.copyOf.pointer) : { ok: false };
+        const found = !source.ok ? undefined : Array.isArray(source.value) ? source.value.find(e => e.id === copy.copyOf.evidenceId) : source.value;
+        const added = appended[copy.document]?.find(o => o.op === 'add' && o.path === copy.target)?.value;
+        const identical = found !== undefined && added !== undefined && same(found, added) && found.lfSha256 === span.lfSha256 && (found.startLine ?? span.startLine) === span.startLine;
+        if (!identical) problems.push(`SUCCESSOR_COPY_NOT_IDENTICAL:${copy.document}`);
+        return { document: copy.document, record: copy.record, copyOf: copy.copyOf, identical };
+    });
+    const combined = { ...fix, specsPatch: [...fix.specsPatch, ...successor.specsPatchAppend], nodeOriginsPatch: [...fix.nodeOriginsPatch, ...successor.nodeOriginsPatchAppend],
+        registerPatch: [...fix.registerPatch, ...successor.registerPatchAppend] };
+    const record = runFix(combined);
+    const structurallyValid = problems.length === 0 && record.ok && record.patchedPacketValidation === 'STRUCTURALLY_VALID_PINS_NOT_ADOPTED' && record.parity?.ok === true && record.stillBlocked === true;
+    return { id: successor.id, supersedes: successor.supersedes, state: structurallyValid ? 'PENDING_REVIEW' : 'INVALID', reviewState: successor.reviewState, structurallyValid, effective: false,
+        successorDigest: successor.successorDigest, baseOverlayDigest: successor.baseOverlayDigest, sourceSpanVerified: spanHash === span.lfSha256, evidenceCopies: copies,
+        problems: [...problems, ...record.problems], compile: record.compile, parity: record.parity, stillBlocked: record.stillBlocked, structuralValidation: record.structuralValidation,
+        proposedPins: record.proposedPins, patchOps: Object.fromEntries(Object.entries(record.patchOps.documents)) };
+}
+
 export function buildWave2Reconciliation(root, options = {}) {
     const failures = [], fail = (code, detail = null) => failures.push(detail === null ? { code } : { code, detail });
     const inventoryText = lf(readFileSync(resolve(root, INVENTORY_PATH), 'utf8')), inventory = JSON.parse(inventoryText);
@@ -184,6 +293,12 @@ export function buildWave2Reconciliation(root, options = {}) {
     const wave2 = options.wave2 ?? loadP2Wave2(root);
     const documents = corpus.inputs.documents, specs = documents.specs;
     const byId = new Map(corpus.entries.map(e => [e.id, e]));
+    // Everything below patches clones. These digests prove, at the end, that no frozen document and no legacy unit was touched.
+    const packetOf = docs => ({ nodeOrigins: docs.nodeOrigins, conventions: docs.conventions, relations: docs.relations, specs: { sources: docs.specs.sources }, migrationRegister: docs.register });
+    const frozenDigest = () => canonicalDigest({ specs: documents.specs, nodeOrigins: documents.nodeOrigins, register: documents.register, conventions: documents.conventions, relations: documents.relations });
+    const frozenBefore = frozenDigest();
+    const legacyDigest = e => canonicalDigest([e.unit.provenance.contentDigest, e.unit.provenance.migration, e.unit.status]);
+    const legacyBefore = new Map(corpus.entries.map(e => [e.id, legacyDigest(e)]));
 
     // ---- 1. preconditions -------------------------------------------------------------------------------------------------------
     const inputChecks = Object.entries(inventory.inputs).map(([name, input]) => {
@@ -220,7 +335,16 @@ export function buildWave2Reconciliation(root, options = {}) {
         return { cellId: cell.cellId, specsCandidates: fromSpecs.length, inventoryCandidates: listed.length, equal: ok };
     });
     if (inventory.cells.length !== 3 || !same(inventory.cells.map(c => c.cellId).sort(), Object.keys(EXPECTED_CELLS).sort())) fail('CELL_LIST_MISMATCH');
-    const preconditions = { baselineCommit: inventory.baselineCommit, inputsChecked: inputChecks.length, inputs: inputChecks, drift: inputChecks.filter(i => !i.ok).map(({ input, path, expected, actual }) => ({ input, path, expected, actual })),
+    // The unpatched documents must pass the SAME structural validator that patched overlays are later held to (pins skipped, nothing else).
+    const baselineStructure = validateReviewedPacket(packetOf(documents), { pins: false }), baselinePins = validateReviewedPacket(packetOf(documents));
+    if (!baselineStructure.valid) fail('BASELINE_STRUCTURE_INVALID', baselineStructure.errors.map(e => e.code));
+    if (!baselinePins.valid) fail('BASELINE_PINS_INVALID', baselinePins.errors.map(e => e.code));
+    const uniqueIds = (list, idOf) => new Set(list.map(idOf)).size === list.length;
+    if (!uniqueIds(specs.candidates, c => c.id)) fail('DUPLICATE_SPECS_CANDIDATE_ID');
+    if (!uniqueIds(documents.nodeOrigins.units, u => u.unit)) fail('DUPLICATE_NODE_ORIGIN_UNIT');
+    if (!uniqueIds(documents.register.rows, r => r.unit)) fail('DUPLICATE_REGISTER_ROW');
+    if (!uniqueIds(inventory.fixes, f => f.id) || !uniqueIds(inventory.fixes, f => f.candidate)) fail('DUPLICATE_FIX_IDENTITY');
+    const preconditions = { baselineStructure: baselineStructure.valid ? 'VALID' : 'INVALID', baselinePins: baselinePins.valid ? 'VALID' : 'INVALID', baselineCommit: inventory.baselineCommit, inputsChecked: inputChecks.length, inputs: inputChecks, drift: inputChecks.filter(i => !i.ok).map(({ input, path, expected, actual }) => ({ input, path, expected, actual })),
         pointersChecked: pointers.length, pointerFailures, cellSets };
 
     // ---- 2./3. per-candidate verification -------------------------------------------------------------------------------------
@@ -245,6 +369,9 @@ export function buildWave2Reconciliation(root, options = {}) {
         }
         if (!ok) fail('CANDIDATE_DISPOSITION_MISMATCH', { id: rec.id, inventory: rec.disposition, legacy: migration ? { disposition: migration.disposition, blockers: migration.blockers, unresolvedFields: migration.unresolvedFields } : null });
         const cell = rec.cellId;
+        const resolvable = [specs.candidates.filter(c => c.id === rec.id).length, documents.nodeOrigins.units.filter(u => u.unit === rec.id).length, documents.register.rows.filter(r => r.unit === rec.id).length];
+        if (!entry || resolvable.some(n => n !== 1)) fail('HISTORICAL_UNIT_NOT_PRESERVED', { id: rec.id, entry: !!entry, resolvable });
+        if (source && source.starId !== rec.starId) fail('CANDIDATE_CELL_STAR_MISMATCH', { id: rec.id, specs: source.starId, inventory: rec.starId });
         dispositionCount[verified] = (dispositionCount[verified] ?? 0) + (ok ? 1 : 0);
         candidates.push({ id: rec.id, cellId: cell, inventoryDisposition: rec.disposition, disposition: ok ? verified : 'MISMATCH',
             legacy: migration ? { disposition: migration.disposition, blockers: [...migration.blockers], unresolvedFields: [...migration.unresolvedFields] } : null,
@@ -275,15 +402,25 @@ export function buildWave2Reconciliation(root, options = {}) {
             host: attempt.result.unit.anchors.stars.find(s => s.role === 'host').starId, palace: attempt.result.unit.anchors.palace.functionPalaceId }
         : { basis: 'SPECS_CANDIDATE_TREE', condition: attempt.source.condition, exclusion: attempt.source.exclusion ?? null, host: attempt.row.anchors.host, palace: attempt.row.anchors.functionPalaceId };
     const blockedItems = [];
-    const fixes = inventory.fixes.map(fix => {
+    const runFix = fix => {
         const record = { fixId: fix.id, candidateId: fix.candidate, gate: GATES[fix.id] ?? 'UNKNOWN_GATE', patchesApply: false, testsPassed: 0 };
         const problems = [];
         try {
             const testsIn = ops => ops.filter(o => o.op === 'test').length;
-            const patched = {
-                specs: applyJsonPatch(documents.specs, fix.specsPatch), nodeOrigins: applyJsonPatch(documents.nodeOrigins, fix.nodeOriginsPatch),
-                register: applyJsonPatch(documents.register, fix.registerPatch) };
+            // Each operation is re-read after it runs and must leave exactly what it declares; each patch must address only the fix's own entry.
+            const applied = { specs: applyJsonPatchVerified(documents.specs, fix.specsPatch), nodeOrigins: applyJsonPatchVerified(documents.nodeOrigins, fix.nodeOriginsPatch),
+                register: applyJsonPatchVerified(documents.register, fix.registerPatch) };
+            const patched = { specs: applied.specs.document, nodeOrigins: applied.nodeOrigins.document, register: applied.register.document };
             record.patchesApply = true;
+            const anchorChecks = { specs: verifyPatchAnchors('specs', documents.specs, fix.specsPatch, patched.specs, fix.candidate),
+                nodeOrigins: verifyPatchAnchors('nodeOrigins', documents.nodeOrigins, fix.nodeOriginsPatch, patched.nodeOrigins, fix.candidate),
+                register: verifyPatchAnchors('register', documents.register, fix.registerPatch, patched.register, fix.candidate) };
+            for (const check of Object.values(anchorChecks)) problems.push(...check.problems);
+            const stepsOf = name => applied[name].steps;
+            record.patchOps = { documents: Object.fromEntries(Object.keys(applied).map(name => [name, { operations: stepsOf(name).length, verified: stepsOf(name).every(x => x.verified),
+                entry: anchorChecks[name].index, changedEntries: anchorChecks[name].changed,
+                unguardedMutations: stepsOf(name).filter(x => !x.guarded).map(({ index, op, path }) => ({ index, op, path })) }])),
+                total: Object.keys(applied).reduce((n, name) => n + stepsOf(name).length, 0), steps: Object.fromEntries(Object.keys(applied).map(name => [name, stepsOf(name)])) };
             record.testsPassed = testsIn(fix.specsPatch) + testsIn(fix.nodeOriginsPatch) + testsIn(fix.registerPatch);
             // In-memory only: the packet-local convention registry (same format as P1/P2) is merged for the patched compile.
             const conventions = { ...documents.conventions, conventions: [...documents.conventions.conventions, ...localConventions.conventions.filter(c => !documents.conventions.conventions.some(b => b.id === c.id))] };
@@ -292,9 +429,20 @@ export function buildWave2Reconciliation(root, options = {}) {
             record.compile = { current: current.ok ? current.validation : `THROWS:${current.error}`, patched: fixed.ok ? fixed.validation : `THROWS:${fixed.error}`,
                 patchedErrorCodes: fixed.ok ? fixed.errorCodes : [] };
             record.pinnedOverlayRequired = fixed.ok && fixed.validation === 'PIN_MISMATCH_ONLY_STRUCTURAL_CHECKS_NOT_RUN';
-            // validateReviewedPacket stops at the first pin mismatch, so packet-level structural checks of the
-            // patched overlay were not executed. This is not a validation of the overlay.
-            record.patchedPacketValidation = fixed.ok ? 'UNKNOWN_INCOMPLETE' : 'NOT_COMPILED';
+            // The committed pin version cannot match a patched overlay, so the pin comparison is the only check skipped. Every other
+            // reviewed-packet check runs on the WHOLE patched packet and on the compiled unit, so the overlay IS structurally validated.
+            const patchedDocs = patchedInputs.documents, patchedRow = patchedDocs.register.rows.find(r => r.unit === fix.candidate), patchedOrigin = patchedDocs.nodeOrigins.units.find(u => u.unit === fix.candidate);
+            const packetCheck = validateReviewedPacket(packetOf(patchedDocs), { pins: false }), unitErrors = [];
+            if (fixed.ok && fixed.result.unit) {
+                try { reviewedUnitChecks(fixed.result.unit, migrationPacket(patchedDocs, patchedOrigin, patchedRow), unitErrors, { pins: false }); }
+                catch (e) { unitErrors.push({ code: e.code ?? 'REVIEWED_UNIT_CHECK_THREW' }); }
+            }
+            record.structuralValidation = { packet: packetCheck.valid ? 'VALID' : 'INVALID', packetErrors: packetCheck.errors.map(e => e.code),
+                unit: fixed.ok && fixed.result.unit ? (unitErrors.length ? 'INVALID' : 'VALID') : 'NOT_COMPILED', unitErrors: unitErrors.map(e => e.code), pinsChecked: false };
+            record.patchedPacketValidation = !fixed.ok ? 'NOT_COMPILED' : packetCheck.valid && !unitErrors.length ? 'STRUCTURALLY_VALID_PINS_NOT_ADOPTED' : 'STRUCTURALLY_INVALID';
+            // Successor pin candidates, for a reviewer. Never adopted here: the committed pin file is a separate, gated runtime change.
+            record.proposedPins = { unit: reviewedDigest(patchedOrigin), register: reviewedDigest(patchedRow), adopted: false };
+            if (record.patchedPacketValidation === 'STRUCTURALLY_INVALID') problems.push(`PATCHED_STRUCTURE_INVALID:${[...record.structuralValidation.packetErrors, ...record.structuralValidation.unitErrors].join(',')}`);
             if (!current.ok || current.validation !== 'VALID') problems.push('CURRENT_COMPILE_NOT_VALID');
             if (!fixed.ok) problems.push(`PATCHED_COMPILE_FAILED:${fixed.error}`);
             else if (fixed.validation === 'INVALID') problems.push(`PATCHED_UNIT_INVALID:${fixed.errorCodes.join(',')}`);
@@ -338,13 +486,26 @@ export function buildWave2Reconciliation(root, options = {}) {
         record.problems = problems; record.ok = problems.length === 0 && record.patchesApply;
         record.overlayDigest = canonicalDigest({ fixId: fix.id, candidate: fix.candidate, specsPatch: fix.specsPatch, nodeOriginsPatch: fix.nodeOriginsPatch, registerPatch: fix.registerPatch });
         record.requiresDecision = fix.requiresDecision ?? [];
+        return record;
+    };
+    const successors = loadSuccessors(fail, options.successors ?? null);
+    const fixes = inventory.fixes.map(fix => {
+        const record = runFix(fix), problems = record.problems;
+        // An owner-gated fix must be a PENDING gate and stay inert; a decision-free gate must carry no owner decision.
+        if (record.requiresDecision.length ? !record.gate.startsWith('PENDING') : record.gate.startsWith('PENDING')) fail('OWNER_GATE_INCONSISTENT', { fixId: fix.id, requiresDecision: record.requiresDecision, gate: record.gate });
         // A decision-free overlay whose patched tree cites evidence the frozen packet never adds cannot be
         // stored as a verified fix. The candidate stays blocked (no runtime change); the defect is a research blocker.
         if (!record.ok && record.patchesApply && record.parity?.ok && problems.length === 1 && problems[0] === 'PATCHED_COMPILE_FAILED:MISSING_NODE_EVIDENCE' && record.stillBlocked === true) {
-            record.gate = 'BLOCKED_RESEARCH_OVERLAY_EVIDENCE_GAP'; blockedItems.push({ code: 'FIX_OVERLAY_EVIDENCE_GAP', detail: { fixId: fix.id, candidateId: fix.candidate, problems } });
+            record.gate = 'BLOCKED_RESEARCH_OVERLAY_EVIDENCE_GAP';
+            // Corrective path: a reviewed SUCCESSOR appends evidence records copied from existing frozen records. It is verified here
+            // exactly like a fix, but a successor that is not reviewed is never effective: the gap stays an open research blocker.
+            const successor = evaluateSuccessor(successors.find(x => x.supersedes === fix.id), fix, { runFix, documents, specs, root, fail });
+            if (successor) record.successor = successor;
+            blockedItems.push({ code: 'FIX_OVERLAY_EVIDENCE_GAP', detail: { fixId: fix.id, candidateId: fix.candidate, problems, ...(successor ? { successor: { id: successor.id, state: successor.state, structurallyValid: successor.structurallyValid, effective: successor.effective } } : {}) } });
         } else if (!record.ok) fail('FIX_VERIFICATION_FAILED', { fixId: fix.id, problems });
         return record;
     });
+    if (successors.some(x => !inventory.fixes.some(f => f.id === x.supersedes))) fail('SUCCESSOR_TARGET_UNKNOWN');
     if (!same(fixes.map(f => f.fixId), ['F1', 'F2', 'F3', 'F4', 'F5'])) fail('FIX_SET_MISMATCH', fixes.map(f => f.fixId));
 
     // ---- 5. cross-cell guards -------------------------------------------------------------------------------------------------
@@ -368,6 +529,29 @@ export function buildWave2Reconciliation(root, options = {}) {
     });
     if (wave1Rows.length !== 4) fail('WAVE1_PENDING_COUNT', wave1Rows.length);
     const hostOf = new Map(allCandidates.map(c => [c.id, c.cellId]));
+    // Cross-entry anchors: each anchor names a hosted candidate, a different cell, and a source line the candidate actually cites.
+    const anchorKeys = new Set();
+    for (const a of anchors) {
+        const candidate = specs.candidates.find(c => c.id === a.candidateId), line = Number(String(a.line).replace(/^J2:/, ''));
+        const key = `${a.candidateId}|${a.otherCell}`;
+        const problems = [];
+        if (!candidate) problems.push('CANDIDATE_UNKNOWN');
+        if (hostOf.get(a.candidateId) !== a.hostCell) problems.push('HOST_CELL_MISMATCH');
+        if (a.hostCell === a.otherCell || !EXPECTED_CELLS[a.hostCell]) problems.push('CELL_INVALID');
+        if (candidate && !candidate.evidence.some(e => e.source === 'J2' && e.startLine <= line && line <= e.endLine)) problems.push('LINE_NOT_CITED_BY_CANDIDATE');
+        if (!/^menh:[a-z_]+$/.test(a.otherCell) || (a.state !== 'IN_SCOPE_PAIR' && !a.otherPlanRow)) problems.push('OTHER_CELL_UNBOUND');
+        if (a.state === 'WAVE1_MIGRATION_PENDING' && w1Units.get(a.wave1Unit)?.starId !== a.otherCell.split(':')[1]) problems.push('WAVE1_UNIT_STAR_MISMATCH');
+        if (a.state !== 'WAVE1_MIGRATION_PENDING' && a.wave1Unit) problems.push('UNEXPECTED_WAVE1_UNIT');
+        if (anchorKeys.has(key)) problems.push('ANCHOR_DUPLICATE');
+        anchorKeys.add(key);
+        if (problems.length) fail('CROSS_ENTRY_ANCHOR_INVALID', { candidateId: a.candidateId, problems });
+    }
+    // The F4 successor-cell listing and patched host must agree with the Wave 1 identity it satisfies.
+    for (const f of fixes.filter(x => x.satisfiesWave1)) {
+        const anchor = anchors.find(a => a.wave1Unit === f.satisfiesWave1), wanted = inventory.fixes.find(x => x.id === f.fixId);
+        if (!anchor || anchor.candidateId !== f.candidateId || w1Units.get(f.satisfiesWave1)?.starId !== f.patchedAnchors.host || `menh:${f.patchedAnchors.host}` !== anchor.otherCell
+            || wanted.secondaryCellAnchor?.cellId !== anchor.hostCell) fail('FIX_ANCHOR_MISMATCH', { fixId: f.fixId, wave1Unit: f.satisfiesWave1 });
+    }
     const pairIds = ['CSI-v1-tu_vi-menh-06', 'CSI-v1-thien_phu-menh-06', 'CSI-v2-thien_phu-menh-03'];
     const inScopePairs = pairIds.map(id => {
         const a = anchors.find(x => x.candidateId === id && x.state === 'IN_SCOPE_PAIR');
@@ -411,7 +595,26 @@ export function buildWave2Reconciliation(root, options = {}) {
     const candidateIdsAsUnits = [...w1Units.keys(), ...w2Units.keys()].filter(id => specs.candidates.some(c => c.id === id));
     if (duplicateActive.length) fail('DUPLICATE_ACTIVE_UNIT', [...new Set(duplicateActive)]);
     if (candidateIdsAsUnits.length) fail('CANDIDATE_ID_REUSED_AS_PACKET_UNIT', candidateIdsAsUnits);
-    const identity = { activeUnits: activeIds.length, duplicateActiveUnitIds: [...new Set(duplicateActive)], candidateIdsReusedByPackets: candidateIdsAsUnits };
+    // One active identity per historical candidate: a packet unit that names a candidate must be its archived MIGRATION_PENDING twin, never a second active unit.
+    const claims = [...wave2.sources.wave1Packets.flatMap(p => p.units), ...w2Units.values()].filter(u => u.existingEncoding?.candidateId);
+    const claimed = new Map();
+    for (const u of claims) {
+        const id = u.existingEncoding.candidateId, compiled = !wave1Blocked(u);
+        if (claimed.has(id) || compiled || u.encodeStatus !== 'MIGRATION_PENDING' || !byId.has(id)) fail('ACTIVE_IDENTITY_CLAIMED_TWICE', { candidateId: id, unitId: u.unitId, previous: claimed.get(id) ?? null, compiled });
+        claimed.set(id, u.unitId);
+    }
+    // Identity across the three documents: a unit id never doubles as a candidate id of another document row.
+    const frozenAfter = frozenDigest();
+    if (frozenAfter !== frozenBefore) fail('FROZEN_DOCUMENT_MUTATED');
+    const historical = allCandidates.map(c => ({ id: c.id, preserved: legacyBefore.get(c.id) === legacyDigest(byId.get(c.id)), ownerGated: fixes.some(f => f.candidateId === c.id && f.requiresDecision.length > 0) }));
+    if (historical.some(h => !h.preserved)) fail('HISTORICAL_UNIT_CHANGED', historical.filter(h => !h.preserved).map(h => h.id));
+    for (const f of fixes) {
+        const entry = byId.get(f.candidateId);
+        // Inactive: the committed corpus unit is the unmodified historical one and no registry holds a patched variant.
+        f.activation = entry && legacyBefore.get(f.candidateId) === legacyDigest(entry) ? 'INACTIVE' : 'UNKNOWN';
+        if (f.activation !== 'INACTIVE') fail('OVERLAY_ACTIVATED', { fixId: f.fixId });
+    }
+    const identity = { frozenDocumentsDigest: frozenAfter, historicalUnitsPreserved: historical.filter(h => h.preserved).length, ownerGatedInactive: historical.filter(h => h.ownerGated).length, migrationClaims: claimed.size, activeUnits: activeIds.length, duplicateActiveUnitIds: [...new Set(duplicateActive)], candidateIdsReusedByPackets: candidateIdsAsUnits };
 
     const driftOnly = failures.some(f => f.code === 'INPUT_HASH_MISMATCH');
     const status = failures.length ? (driftOnly ? 'BLOCKED_INPUT_DRIFT' : 'FAIL') : blockedItems.length ? 'UNKNOWN_INCOMPLETE' : 'PASS';
