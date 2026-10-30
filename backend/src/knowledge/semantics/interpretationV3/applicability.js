@@ -13,7 +13,7 @@ import { listCatalogStars } from '../../../engine/starCatalog.js';
 import { conventionAlternatives } from './alternatives.js';
 import { resolveRuleE } from './peers.js';
 import { preparedP2Data } from './p2Preparation.js';
-import { transformedDependency } from './p2ExecutionPlan.js';
+import { transformedDependency, hoaCarrierDependency } from './p2ExecutionPlan.js';
 import {preparedNatalRelationData,evaluateNatalRelationLeaf} from './natalRelationUnit.js';
 
 const units = new WeakMap(), charts = new WeakMap();
@@ -67,7 +67,7 @@ export function classifyApplicability(condition, exclusion, requiredInputMissing
 }
 
 /** Bounded V3 logic over the SAME existing structural and school-aware leaf evaluators. */
-function runTree(tree, side, chart, { overrides = new Map(), constants = false, schoolGuard = false, unitId = null, natalUnit = null } = {}) {
+function runTree(tree, side, chart, { overrides = new Map(), constants = false, schoolGuard = false, hoaCarrierGuard = false, unitId = null, natalUnit = null } = {}) {
     if (tree === null) return { status: N, trace: [], invalid: false };
     let count = 0, invalid = false, requiredInputMissing = false; const trace = [];
     const discloseUnresolved = (row, operand) => {
@@ -103,9 +103,10 @@ function runTree(tree, side, chart, { overrides = new Map(), constants = false, 
             Object.assign(row,{reasonCode:answer.reasonCode,origin:node.origin,originRef:node.originRef,
                 ...(answer.operands?{operands:answer.operands}:{}),...(answer.relation?{relation:answer.relation}:{})});
         }
-        else if (schoolGuard && transformedDependency(node, {})) {
+        else if (schoolGuard && (transformedDependency(node, {}) || hoaCarrierGuard && hoaCarrierDependency(node, {}))) {
             status = U;
-            const dependency = transformedDependency(node, { unitId, side, path, alternativeOrdinal: node.originRef?.alternativeOrdinal ?? null });
+            const identity = { unitId, side, path, alternativeOrdinal: node.originRef?.alternativeOrdinal ?? null };
+            const dependency = transformedDependency(node, identity) ?? hoaCarrierDependency(node, identity);
             row.dependency = dependency; row.operandIdentity = dependency.originalOperand;
             discloseUnresolved(row, { operand: node.op, reasonCode: 'TU_HOA_BINDING_UNRESOLVED',
                 blocker: 'TU_HOA_BINDING_UNRESOLVED', additionalReasons: [] });
@@ -236,10 +237,10 @@ export function inspectPreparedP2Unit(handle) {
         executionBlockers: [...(data.executionBlockers ?? data.unit.provenance.migration.blockers)]});
 }
 
-function intrinsic(unit, chart, trees = unit, overrides = new Map(), constants = false, schoolGuard = false) {
+function intrinsic(unit, chart, trees = unit, overrides = new Map(), constants = false, schoolGuard = false, hoaCarrierGuard = false) {
     const natalUnit=unit.scope==='NATAL_RELATION'?unit:null;
-    const condition = runTree(trees.condition, 'condition', chart, { overrides, constants, schoolGuard, unitId: unit.unitId, natalUnit });
-    const exclusion = runTree(trees.exclusion, 'exclusion', chart, { overrides, constants, schoolGuard, unitId: unit.unitId, natalUnit });
+    const condition = runTree(trees.condition, 'condition', chart, { overrides, constants, schoolGuard, hoaCarrierGuard, unitId: unit.unitId, natalUnit });
+    const exclusion = runTree(trees.exclusion, 'exclusion', chart, { overrides, constants, schoolGuard, hoaCarrierGuard, unitId: unit.unitId, natalUnit });
     if(natalUnit)return {result:condition.invalid||exclusion.invalid?'NOT_EVALUABLE':classifyApplicability(condition.status,exclusion.status,chart.missing||condition.requiredInputMissing||exclusion.requiredInputMissing),condition,exclusion};
     const target = unit.anchors.palace.functionPalaceId, starId = unit.anchors.stars.find(s => s.role === 'host').starId;
     const cacheKey = `anchor:${target}:${starId}`;
@@ -269,7 +270,7 @@ export function evaluateV3Applicability(unitHandle, chartHandle) {
     const { unit } = data;
     const blockers = data.executionBlockers ?? unit.provenance.migration.blockers;
     if (blockers.length || unit.provenance.migration?.disposition === 'BLOCKED_SOURCE_OR_DOMAIN') return freeze({ ...base, errors: blockers.map(code => fault('/provenance/migration/blockers', code)) });
-    const execute = (trees = unit, overrides = new Map(), constants = false) => intrinsic(unit, chart, trees, overrides, constants, data.schoolGuard === true);
+    const execute = (trees = unit, overrides = new Map(), constants = false) => intrinsic(unit, chart, trees, overrides, constants, data.schoolGuard === true, data.hoaCarrierGuard === true);
     const current = execute(); base.result = current.result;
     if(data.natalRelation&&(current.condition.requiredInputMissing||current.exclusion.requiredInputMissing))base.errors.push(fault('/chart/facts','NATAL_REQUIRED_FACT_MISSING'));
     if (chart.missing) return freeze({ ...base, errors: [fault('/chart/input', 'REQUIRED_INPUT_MISSING')] });
@@ -300,7 +301,7 @@ export function evaluateV3Applicability(unitHandle, chartHandle) {
     base.nonDecisiveConventions = [...nonDecisive].filter(id => !decisive.has(id) && !unknown.has(id)).sort();
     if (base.result === 'APPLIES' && decisive.size) base.result = 'APPLIES_UNDER_CONVENTION';
     if(data.interpretationAllowed===false && ['APPLIES','APPLIES_UNDER_CONVENTION'].includes(base.result)){
-        base.result='UNRESOLVED';base.errors.push(fault('/provenance/encodeStatus',`WAVE1_AUTHORITY_PENDING:${unit.provenance.encodeStatus}`));
+        base.result='UNRESOLVED';base.errors.push(fault('/provenance/encodeStatus',`WAVE${data.wave===2?2:1}_AUTHORITY_PENDING:${unit.provenance.encodeStatus}`));
     }
     return freeze(base);
 }
@@ -346,7 +347,7 @@ export function evaluateV3Batch(handles, chartHandle) {
             let absenceProof=null;
             const absenceGuard=relation.absenceGuards?.[peerId];
             if(!other&&absenceGuard){
-                const guard=runTree(absenceGuard.condition,'condition',charts.get(chartHandle),{schoolGuard:true,unitId:peerId});
+                const guard=runTree(absenceGuard.condition,'condition',charts.get(chartHandle),{schoolGuard:true,hoaCarrierGuard:absenceGuard.hoaCarrierGuard===true,unitId:peerId});
                 absenceProof={source:absenceGuard.source,status:guard.status,trace:guard.trace};
                 if(!guard.invalid&&!guard.requiredInputMissing&&guard.status===N)result='DOES_NOT_APPLY';
             }
