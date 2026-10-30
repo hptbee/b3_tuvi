@@ -12,7 +12,7 @@ test('private P2 integration cannot be enabled by a public request or research U
     const selection={starId:'vu_khuc',palaceId:'thien_di'};
     const post=extra=>fetch(`${base}/api/released-interpretations/v3`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input,selection,...extra})});
     const valid=await post({}),dto=await valid.json();
-    assert.equal(valid.status,200);assert.equal(dto.availability,'withheld');assert.deepEqual(dto.interpretations,[]);
+    assert.equal(valid.status,200);assert.equal(dto.availability,'none_released');assert.deepEqual(dto.interpretations,[]);
     assert.equal(valid.headers.get('cache-control'),'no-store');
     assert.doesNotMatch(JSON.stringify(dto),/P2:|CSI-v|condition|reviewer|七殺|P2_PRIVATE_NAME_SENTINEL|registryId|sourceRevision/);
     for(const extra of [{registry:{kind:'p2-integration-registry'}},{unit:{condition:{op:'true'}}},{includeResearch:true},{schemaVersion:'b3.p2-palace-evidence/1'}]){

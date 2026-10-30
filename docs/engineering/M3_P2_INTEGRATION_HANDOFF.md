@@ -1,9 +1,12 @@
 # M3 P2 integration and engine-cast verification
 
-Baseline: `b1786c50252f67e05606fd018fae9c9f72864094` (merged #273/#277).
+Implementation began at `b1786c50252f67e05606fd018fae9c9f72864094` (#273/#277),
+then rebased onto `65aa241` (merged through #282/#281).
 This engineering change adopts no new source meaning, predicate convention,
-reviewer, release decision or research artifact. Claude's new Mệnh source batch
-is not yet available in this baseline. Codex P's formation code is untouched.
+reviewer, release decision or research artifact. Claude's Mệnh wave1a/wave1b packets
+are now merged (#278/#280). They remain research-only and require source-adapter,
+convention/alternative and migration registration; they are not silently activated
+by this capability-registry change. Codex P's formation code is untouched.
 
 ## Integration contract
 
@@ -85,6 +88,12 @@ private nominal chart evaluation is never permission to release content.
    does not turn an arbitrary new JSON manifest into trusted executable source.
    Once that adapter produces validated placement handles, pass them as primary
    handles with the complete peer context; no chart-specific integration is needed.
+   The merged wave1a/wave1b handoffs additionally require packet-local conventions,
+   precise unresolved predicate reason codes, school-profile alternatives and
+   migration-only identities. Do not encode wave1a's three migration rows or
+   wave1b's existing Tử Vi/Thiên Tướng candidate as duplicate units. Those
+   registrations remain follow-up engineering and domain-contract work; integration
+   of the authored waves is not claimed complete by this PR.
 4. Supply literal independently justified expected outcomes and actual-cast
    placement premises. Record missing positive/negative/unknown witnesses as
    evidence gaps. Add declarations to the verifier and keep coverage PARTIAL until
@@ -108,14 +117,16 @@ tested on this branch; no frozen evidence or release artifact was changed.
 | `node test/interpretationV3P2Integration.test.mjs` | 9/9 pass, zero skipped |
 | `node test/interpretationV3P2Cells.test.mjs` | 3/3 pass |
 | `node test/interpretationV3M3Predicates.test.mjs` | 11/11 pass |
+| `node test/v3Publication.test.mjs` | 7/7 pass |
 | `node test/fixtureClasses.test.mjs` | All backend tests classified exactly once |
 | `node scripts/verifyP2Integration.mjs` | 8/8 declared casts pass, six units PARTIAL |
-| Root: `node scripts/check-doc-links.mjs` | Pass, 1248 Markdown files scanned |
+| Root: `node scripts/check-doc-links.mjs` | Pass, 1259 Markdown files scanned after rebase |
 | Root: `node backend/scripts/buildV3Release.mjs --check` | Pass, four WITHHELD records |
 | Root: `node scripts/research/freeze-research.mjs --check` | Pass, zero added/changed frozen files |
-| `node test/interpretationV3P2Integration.integration.test.mjs` | INCOMPLETE: listen EPERM, not a pass |
-| `TEST_JOBS=4 npm run test:ci` | INCOMPLETE: stopped at existing runTestsPool subprocess-output failure; no full coverage pass |
-| Root: `node scripts/release/check-star-ledger.mjs` | INCOMPLETE: sandbox Git cannot resolve trusted base |
+| `node --test test/interpretationV3P2Integration.integration.test.mjs` | 1/1 pass with unrestricted local socket access |
+| `TEST_JOBS=4 npm run test:ci` | Unrestricted local rerun in progress; initial restricted attempt stopped at runTestsPool subprocess output |
+| Root: `RESEARCH_CI_BASE=65aa241769ec77548ccb57ed7637c753299525cc node scripts/release/check-star-ledger.mjs` | Pass, trusted base preserved |
+| Root: `RESEARCH_CI_BASE=65aa241769ec77548ccb57ed7637c753299525cc node scripts/research/validate-research.mjs` | Pass, zero problems/policy changes |
 
 Independent code/security review and re-review found all confirmed findings fixed:
 aggregate byte counting before serialization, preservation of blocked source
@@ -123,8 +134,9 @@ uncertainty metadata, strict witness premise/ID validation, and engine-only cast
 imports. The reviewer independently ran the final unit suite: 9/9 pass. This is
 engineering review, not editorial approval or domain/source authentication.
 
-The sandbox blocks local HTTP listen and
-Node-spawned processes (`EPERM`); blocked HTTP/full-CI checks are INCOMPLETE, not
-passing tests. GitHub proxy access also blocks refreshing main and identifying an
-existing PR until permission is available. Hosted CI is `PENDING_QUOTA`; no
+The initial sandbox blocked local HTTP listen and Node-spawned processes (`EPERM`).
+The HTTP test and trusted-base validators subsequently passed outside that sandbox;
+the full-CI rerun status is recorded above. GitHub access subsequently succeeded: main was refreshed and no
+existing PR for this branch was found. Claude's active research PRs #283/#285 have
+no file overlap with this change. Hosted CI is `PENDING_QUOTA`; no
 workflow is dispatched. No browser E2E is justified by this backend-only change.
