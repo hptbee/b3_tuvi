@@ -15,6 +15,9 @@ const req = date => ({schemaVersion:'b3.temporal-context-request/1',periodKind:'
 const date = (year,month=7,day=1) => ({year,month,day});
 test('exact source-bound definition remains unadopted and rejects tampering', () => {
  const p = prepareTemporalCanonicalProposal('P7-T01'); assert.equal(validateTemporalCanonicalProposal(p).valid,true);
+ assert.equal(p.contentDigest,'ac68227f898c03a6e73c7c36e349452959f443a326b58f5685dce7bc808c20e9');
+ assert.equal(p.sourceDefinition.contentDigest,'fb9bf287737c3600265adf992b491cf8027b5cf6d56e22a95beae25788ec0d6e');
+ assert.equal(p.sourceDefinition.evidenceRevision,'d356d38604560685f50feb09dd8745b2d4eb314ad832005813aee85170a806c1');
  assert.deepEqual(p.sourceBinding.sourceRecords.map(r=>r.id),['Q-TAISUI','W1-TAISUI','Q-HEADINGS','Q-ANNUAL']);
  assert.equal(p.sourceDefinition.condition.op,'same_branch'); assert.equal(p.sourceDefinition.condition.left.kind,'PERIOD_POINTER_BRANCH'); assert.equal(p.sourceDefinition.condition.right.kind,'NATAL_MENH_BRANCH');
  assert.equal(p.mapping.sourceOperandLayer,p.sourceBinding.predicate.left.originLayer); assert.equal(p.mapping.preparationOperandLayer,p.sourceDefinition.condition.left.originLayer); assert.equal(p.mapping.technicalPointerLayer,'LUU_THAI_TUE_POINTER');
