@@ -1,0 +1,83 @@
+{
+  "schema": "b3.v3-m3-wave2b-conventions/1",
+  "about": "Packet-local convention registry (authored, Claude claude-opus-5-5; AI domain research, not an owner decision). Same fields as ../v3-domain-rulings-p1/conventions.json, ../v3-p2-ref001-star-specs/p2-conventions.json and ../v3-m3-menh-wave1b-units/conventions.local.json. Every entry is unruled and maps to owner decision D-8, so no unit that depends on one is READY. The builder must refuse an id found in none of the P1, P2 and this registry. Codex must load this file next to the P1 and P2 registries before encoding these units (ENGINEERING_HANDOFF.md).",
+  "conventions": [
+    {
+      "id": "M3W2B-EX-DOMAIN",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Which own-entry adverse or MIXED clauses become EX-4 / EX-1 exclusion arms (AI ruling, D-8)",
+      "sameRuleAs": "M3W1B-EX-DOMAIN (../v3-m3-menh-wave1b-units/conventions.local.json), restated for this packet without change",
+      "chosen": "An own-entry adverse or MIXED clause is an EX-4 arm of a favourable Mệnh table row, or an EX-1 arm of a favourable clause in the same verse block or sentence, only when (a) its verdict domains overlap the clause's domains and (b) its conditions can hold on the same chart (seat, stem, sex). A grade word is not used to refuse an arm (grades are undecided under D-1). Every other catalog clause is listed in the unit's exclusionRule.notIncluded with the reason, and is shown together (Rule E) instead.",
+      "alternatives": [
+        { "id": "LITERAL_EX4", "rewrite": "NOT_COMPUTABLE_YET", "semantics": "Every adverse own-entry counter-verse and tail is an arm, whatever its domain. Several such clauses have undefined operands (J2:219 惡殺, J2:349 兇曜 / 刑囚, J2:358 殺強無製伏), so the rewritten exclusion is not generated.", "recordedIn": "units.src.mjs CATALOG; each unit's exclusionRule.notIncluded" }
+      ],
+      "evidence": { "disputes": ["DSP-58"], "docs": ["docs/knowledge/research/v3-domain-rulings-p1/conventions.json (EX-4, EX-1)", "docs/knowledge/research/v3-m3-menh-wave1b-units/conventions.local.json (M3W1B-EX-DOMAIN)"] },
+      "decisiveness": "Not computable as a whole. Its consequences are visible: J2:349 落空亡無威力 (STATUS/CHARACTER, RU.MARKER) is an arm of every STATUS Thất Sát row, so those rows stay UNRESOLVED; the EX-4/NOT_EXCLUSION alternative shows each row alone.",
+      "verdict": "PROJECT_CONVENTION, AI ruling (Claude), not an owner decision; escalated under D-8.",
+      "limitations": "The domain tags are B3 classifications of the source verdicts (contract §14), themselves editorial.",
+      "codex": "Use the exclusion trees as given; read exclusionRule for the arm selection.",
+      "ownerDecision": "D-8"
+    },
+    {
+      "id": "M3W2B-ATT-CONT",
+      "origin": "PROJECT_CONVENTION",
+      "title": "An elliptic or continuation clause carries the preceding clause's condition (PVE)",
+      "sameRuleAs": "ATT-CONT (../v3-m3-menh-wave1a-units/m3w1a-conventions.json) with the wave 1b M3W1B-ATT-SCOPE choice of the narrower reading",
+      "chosen": "A clause opened by 更 / 若 / 若是, a stem verdict with no seat of its own (次之), the second line of a verse, or a 遇 clause directly after a grade clause carries the preceding condition (the narrower condition: PVE). Applied to J2:219 遇府相… (入廟), 丁己生人次之 (命坐寅申), 若丙戊生人… (四墓宮); J2:229 更加惡殺 (落陷入閑宮); J2:349 遇紫微… (廟旺); J2:357 second line (寅申子午); J2:358 若是殺強… (陷地).",
+      "alternatives": [
+        { "id": "INDEPENDENT", "rewrite": "NEUTRALIZE", "semantics": "The clause stands alone: the carried node is dropped.", "recordedIn": "units.src.mjs (ATTC nodes)" }
+      ],
+      "evidence": { "disputes": [], "docs": ["docs/knowledge/research/v3-domain-rulings-p1/conventions.json (PVE)"] },
+      "decisiveness": "Decisive wherever the carried node is not MATCH (e.g. liem_trinh:08b off Dần/Thân; liem_trinh:03b and that_sat:03b while the carried grade is unresolved).",
+      "verdict": "PROJECT_CONVENTION; escalated under D-8.",
+      "limitations": "The source has no punctuation that decides an attachment.",
+      "codex": "The carried node is an and() child tagged M3W2B-ATT-CONT; the alternative removes it.",
+      "ownerDecision": "D-8"
+    },
+    {
+      "id": "M3W2B-IDLE-DEF",
+      "origin": "PROJECT_CONVENTION",
+      "title": "落閑宮 in a star's Mệnh verse means the seats J2:56-60 lists as that star's 閑宮",
+      "chosen": "J2:56 定十二宮星辰落閑, J2:57-60 list the 閑宮 of eight stars (紫微 子辰亥, 貪狼 寅辰, 天相 辰戌, 七殺 辰亥, 天梁 巳酉, 天機 巳, 破軍 巳申, 武曲 申). J2:359 七殺居命落閑宮 is read as Thất Sát in Mệnh at Thìn or Hợi (J2:58). These are the same seats as the 閑 overlay of profile w2-iztro-juan2. A star the list does not name (廉貞, J2:228/229) has no 閑宮 seat: its 落閑宮 stays a RESEARCH_UNRESOLVED placeholder (RU.READING_OPEN), never NO_MATCH.",
+      "alternatives": [
+        { "id": "OPEN_READING", "rewrite": "PLACEHOLDER", "semantics": "落閑宮 is not bound to J2:56-60 (the list's scope, and the meaning of 閑 under Q-BR-01 part A, are open): the node is a placeholder.", "recordedIn": "units.src.mjs (IDLE_TS)" }
+      ],
+      "evidence": { "disputes": ["DSP-52"], "docs": ["docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt J2:56-60", "docs/planning/OD_D1_D6_BRIGHTNESS_DECISION.md (R12, Q-BR-01 part A)"] },
+      "decisiveness": "Decisive for that_sat:18 on every Thất Sát chart where the quorum is not NO_MATCH.",
+      "verdict": "PROJECT_CONVENTION; the definition is in the source, the binding of a verse term to a general section is a project reading; escalated under D-8. The plan (menh-batch.authored.json predicateNeeds idle_palace_definition) did not cite J2:56-60.",
+      "limitations": "One witness family. J2:58 also puts 閑 on Thìn, which the Thất Sát table grades 入廟 (J2:352); the seat set is unaffected.",
+      "codex": "Branch leaf tagged M3W2B-IDLE-DEF; the alternative replaces it by an unresolved placeholder.",
+      "ownerDecision": "D-8"
+    },
+    {
+      "id": "M3W2B-ABBREV-QU",
+      "origin": "PROJECT_CONVENTION",
+      "title": "曲 in J2:232 廉貞貪破曲相逢 is read as 文曲",
+      "chosen": "文曲 (van_khuc): J2 abbreviates the pair 文昌文曲 as 昌曲 (J2:219), and writes 武曲 in full in these entries (J2:183-195, J2:351).",
+      "alternatives": [
+        { "id": "VU_KHUC", "rewrite": "MEMBER_REPLACE", "semantics": "曲 = 武曲 (a main star, like 貪 and 破 beside it). Vũ Khúc is always in Liêm Trinh's tam hợp, so under this reading the quorum gains a member on every chart.", "recordedIn": "units.src.mjs (QU_QUORUM)" }
+      ],
+      "evidence": { "disputes": ["DSP-12"], "docs": [] },
+      "decisiveness": "Decisive on female Liêm Trinh charts where exactly one of 貪 / 破 is in the zone and Văn Khúc is not (UNRESOLVED vs APPLIES).",
+      "verdict": "PROJECT_CONVENTION; never resolved from a star name; escalated under D-8.",
+      "limitations": "No second witness of the verse is retained.",
+      "codex": "Quorum wrapped in an and() tagged M3W2B-ABBREV-QU; the alternative replaces the member.",
+      "ownerDecision": "D-8"
+    },
+    {
+      "id": "M3W2B-STEM-BRANCH-LIST",
+      "origin": "PROJECT_CONVENTION",
+      "title": "J2:349 不喜壬癸午戌生人: a stem list and a year-branch list read disjunctively",
+      "chosen": "A birth with a Nhâm or Quý stem, or with a Ngọ or Tuất year branch (birth_year_branch, PREDICATE_UNSUPPORTED).",
+      "alternatives": [
+        { "id": "YEAR_PILLAR", "rewrite": "REPLACE", "semantics": "Year pillars 壬午 and 壬戌 only (the wave 1a W1A-YEAR-PILLAR reading of 丙戊寅生人); 癸 cannot pair with 午 or 戌, which counts against this reading.", "recordedIn": "units.src.mjs (YEARLIST)" }
+      ],
+      "evidence": { "disputes": [], "docs": ["docs/knowledge/research/v3-m3-menh-wave1a-units/m3w1a-conventions.json (W1A-YEAR-PILLAR)"] },
+      "decisiveness": "Decisive on Quý charts at the four seats (APPLIES vs DOES_NOT_APPLY) and on Bính/Mậu/Giáp/Canh charts (UNRESOLVED vs DOES_NOT_APPLY).",
+      "verdict": "PROJECT_CONVENTION; escalated under D-8.",
+      "limitations": "The year-branch arm cannot be evaluated until a birth_year_branch predicate exists.",
+      "codex": "or(stem, year-branch placeholder) tagged M3W2B-STEM-BRANCH-LIST.",
+      "ownerDecision": "D-8"
+    }
+  ]
+}
