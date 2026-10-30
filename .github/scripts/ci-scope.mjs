@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync, appendFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { readFileSync, appendFileSync, statSync, readdirSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 
 // Change classification for the `scope` job of .github/workflows/ci.yml.
 //
@@ -20,32 +21,102 @@ export const JOBS = ['docs_windows', 'backend', 'backend_windows', 'frontend', '
 
 const FULL_REASON = 'complete validation';
 
-const RUNTIME_KNOWLEDGE = [
-    /^docs\/knowledge\/[^/]+\.json$/,
-    /^docs\/knowledge\/(?:decisions|interpretation-decisions|passages|reviews)\//,
-    /^docs\/knowledge\/research\/(?:fortune|juan2-palace)\//,
-    // Exact canonical JSON inputs of the V3 public gateway and existing P2 compiler.
-    /^docs\/knowledge\/research\/v3-p6-release-candidate-pilot\/candidate\.json$/,
-    /^docs\/knowledge\/research\/v3-p2-ref001-star-specs\/(?:star-specs|p2-conventions)\.json$/,
-    /^docs\/knowledge\/research\/v3-domain-rulings-p1\/(?:relations|conventions)\.json$/,
-    /^docs\/knowledge\/research\/contextual-stars-v2\/SPECS\.json$/,
-    // Star Knowledge V2: the packet and the release governance files feed backend/src/knowledge/stars/star-release.v2.json
-    // (buildStarRelease.mjs --check in the backend job). The image ships only that artifact, never these files.
-    /^docs\/knowledge\/research\/star-library-v2\//,
-    // Supporting Star Knowledge V1: same rule for its packet; its ledger is under docs/knowledge/releases/.
-    /^docs\/knowledge\/research\/supporting-stars-v1\//,
-    /^docs\/knowledge\/releases\//,
-];
+// Match COPY sources directly, including descendants of directories and future/deleted files.
+// Unsupported syntax or unresolved sources returns null, causing complete validation.
+export function imageCopyMatchers(dockerfiles, root) {
+    try {
+        const matchers = [];
+        for (const contents of dockerfiles) {
+            const stages = new Set();
+            let stageCount = 0;
+            const logical = contents.replace(/\\\r?\n/g, ' ');
+            for (const raw of logical.split(/\r?\n/)) {
+                const line = raw.trim();
+                if (!line || line.startsWith('#')) continue;
+                const from = line.match(/^FROM\s+\S+(?:\s+AS\s+([\w.-]+))?\s*$/i);
+                if (from) {
+                    stages.add(String(stageCount++));
+                    if (from[1]) stages.add(from[1].toLowerCase());
+                    continue;
+                }
+                if (/^FROM(?:\s|$)/i.test(line)) throw Error('unsupported FROM');
+                // ADD and RUN mounts other than secrets may read build-context files.
+                if (/^ADD(?:\s|$)/i.test(line)) throw Error('unsupported ADD');
+                if (/^RUN\s/i.test(line) && /(?:^|\s)--mount=/.test(line)) {
+                    const mounts = [...line.matchAll(/(?:^|\s)--mount=([^\s]+)/g)];
+                    if (!mounts.length || mounts.some(([, options]) => !/(?:^|,)type=secret(?:,|$)/.test(options))) throw Error('unsupported RUN mount');
+                }
+                if (!/^COPY(?:\s|$)/i.test(line)) continue;
+                let rest = line.replace(/^COPY\s+/i, '');
+                let stage;
+                if (rest.startsWith('--')) {
+                    const flag = rest.match(/^--from=([\w.-]+)\s+/);
+                    if (!flag || !stages.has(flag[1].toLowerCase())) throw Error('unsupported COPY flag');
+                    stage = flag[1];
+                    rest = rest.slice(flag[0].length);
+                }
+                let parts;
+                if (rest.startsWith('[')) {
+                    parts = JSON.parse(rest);
+                    if (!Array.isArray(parts) || parts.some(p => typeof p !== 'string')) throw Error('invalid COPY');
+                } else {
+                    if (/["'\\]/.test(rest)) throw Error('unsupported COPY quoting');
+                    parts = rest.split(/\s+/);
+                }
+                if (parts.length < 2 || parts.some(p => !p || /[$`<>]/.test(p))) throw Error('invalid COPY');
+                if (stage) continue; // Container stage paths are not build-context paths.
+                for (let source of parts.slice(0, -1)) {
+                    source = source.replace(/\/$/, '');
+                    if (!source || source.startsWith('/') || source.split('/').some(p => !p || p === '.' || p === '..') || /[\[\]{}!:#]/.test(source)) throw Error('unsupported source');
+                    const wildcard = /[*?]/.test(source);
+                    if (wildcard) {
+                        const slash = source.lastIndexOf('/');
+                        const dir = slash < 0 ? '.' : source.slice(0, slash);
+                        const pattern = source.slice(slash + 1);
+                        if (/[*?]/.test(dir)) throw Error('unsupported glob');
+                        const regex = new RegExp('^' + pattern.replace(/[.+^${}()|\\]/g, '\\$&').replace(/\*/g, '[^/]*').replace(/\?/g, '[^/]') + '$', 'u');
+                        if (!readdirSync(resolve(root, dir)).some(name => regex.test(name))) throw Error('unresolved glob');
+                        matchers.push(path => path.startsWith(dir === '.' ? '' : dir + '/') && regex.test(path.slice(dir === '.' ? 0 : dir.length + 1).split('/')[0]));
+                    } else {
+                        statSync(resolve(root, source)); // Missing source makes the Docker build unreliable.
+                        matchers.push(path => path === source || path.startsWith(source + '/'));
+                    }
+                }
+            }
+        }
+        return matchers.length ? matchers : null;
+    } catch { return null; }
+}
+
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+let imageMatchers;
+try {
+    imageMatchers = imageCopyMatchers(['deploy/backend.Dockerfile', 'deploy/frontend.Dockerfile']
+        .map(file => readFileSync(resolve(repoRoot, file), 'utf8')), repoRoot);
+} catch { imageMatchers = null; }
+
 const BACKEND_COUPLED_DOCS = /^docs\/(?:engineering|archive|planning|tuvi)\//;
 
 /** Returns { category, jobs } for one repository-relative POSIX path. jobs = set of optional jobs it requires. */
 export function classifyPath(file) {
-    const path = String(file).replace(/\\/g, '/');
+    const path = typeof file === 'string' ? file.replace(/\\/g, '/') : '';
+    if (!path || path.startsWith('/') || path.split('/').some(part => !part || part === '.' || part === '..') || /[\x00-\x1f]/.test(path)) return { category: 'unknown', jobs: new Set(JOBS) };
+    if (!imageMatchers) return { category: 'unknown', jobs: new Set(JOBS) };
+    const imageInput = imageMatchers.some(match => match(path));
+    if (imageInput) {
+        // Preserve other job coupling while adding image coverage for COPY sources.
+        const result = classifyNonImagePath(path);
+        result.jobs.add('images');
+        return result;
+    }
+    return classifyNonImagePath(path);
+}
+
+function classifyNonImagePath(path) {
     const none = new Set();
     const all = new Set(JOBS);
     const backendRun = ['backend', 'backend_windows'];
     const withBackend = (...extra) => new Set([...backendRun, ...extra]);
-
     if (/^\.github\//.test(path) || /^deploy\//.test(path) || path === '.dockerignore' || path === '.gitattributes') {
         return { category: 'deployment', jobs: all };
     }
@@ -66,7 +137,7 @@ export function classifyPath(file) {
     if (/^frontend\//.test(path)) return { category: 'frontend', jobs: new Set(['frontend']) };
     if (/^scripts\/research\//.test(path) || /^docs\/knowledge\//.test(path)) {
         // Research integrity itself always runs; the data is also read by backend tests and (runtime subset) baked into the image.
-        const jobs = withBackend(...(RUNTIME_KNOWLEDGE.some(re => re.test(path)) ? ['images'] : []));
+        const jobs = withBackend(...(/^docs\/knowledge\/(?:research\/(?:star-library-v2|supporting-stars-v1)\/|releases\/)/.test(path) ? ['images'] : []));
         return { category: 'research-knowledge', jobs };
     }
     if (BACKEND_COUPLED_DOCS.test(path)) return { category: 'documentation-backend-coupled', jobs: withBackend() };
@@ -85,7 +156,7 @@ export function selectScope({ mode, files }) {
     const selected = new Set();
     const categories = new Set();
     let reason;
-    if (mode === 'full' || files === null) {
+    if (mode !== 'scoped' || !Array.isArray(files) || files.some(file => typeof file !== 'string')) {
         JOBS.forEach(job => selected.add(job));
         categories.add(mode === 'full' ? 'full' : 'unknown');
         reason = mode === 'full' ? FULL_REASON : 'change list unavailable, failing safe to complete validation';
@@ -128,6 +199,7 @@ export function comparison(eventName, event, git) {
         const mergeBase = git(['merge-base', base, head]).trim();
         if (!sha(mergeBase)) return { mode: 'scoped', files: null };
         const out = git(['diff', '--name-only', '--no-renames', '-z', mergeBase, head, '--']);
+        if (typeof out !== 'string' || (out && (!out.endsWith('\0') || out.startsWith('\0'))) || out.includes('\0\0') || /[\x01-\x1f\x7f]/.test(out)) return { mode: 'scoped', files: null };
         return { mode: 'scoped', files: out.split('\0').filter(Boolean) };
     } catch {
         return { mode: 'scoped', files: null };

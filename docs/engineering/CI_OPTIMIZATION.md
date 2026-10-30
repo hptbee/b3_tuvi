@@ -36,25 +36,26 @@ validators can never skip them.
 
 | Change | backend (ubuntu + Windows) | frontend | images | docs on Windows |
 | --- | --- | --- | --- | --- |
-| `frontend/src`, tests, e2e | | yes | | |
+| `frontend/src`, tests, e2e | | yes | yes | |
 | `frontend/package*.json`, vite config, `index.html`, `public/` | | yes | yes | |
-| `frontend/src/components/structuredAnalysisContract*.js` (imported by four backend tests) | yes | yes | | yes |
+| `frontend/src/components/structuredAnalysisContract*.js` (imported by four backend tests) | yes | yes | yes | yes |
 | `backend/src`, `server.js`, `package*.json` (shared contract: frontend tests import `backend/src`) | yes | yes | yes | yes |
 | `backend/test`, `backend/scripts`, `backend/data` | yes | | | yes |
 | `docs/knowledge/**`, `scripts/research/**` | yes | | runtime subset only | yes |
-| `docs/{engineering,archive,planning,tuvi}/**` (read by backend tests) | yes | | | yes |
+| `docs/{engineering,archive,planning,tuvi}/**` (read by backend tests) | yes | | copied inputs | yes |
 | Other markdown (`README.md`, other `docs/`, `rules/`, `.cursor/`) | | | | |
 | `scripts/check-doc-links*`, doc migration tooling | | | | yes |
 | `.github/**`, `deploy/**`, `.dockerignore`, `.gitattributes` | yes | yes | yes | yes |
 | Anything unrecognised, an empty or unreadable diff, unsupported event | complete | complete | complete | complete |
+
+Image inputs are derived from COPY sources in both Dockerfiles, including directory descendants and wildcard matches. The classifier conservatively includes ignored files beneath copied directories, so additions and deletions cannot escape coverage. Unsupported or unresolved COPY syntax selects all jobs. Stage-to-stage copies do not refer to repository paths. This deliberately over-selects ignored paths: at this revision, at least 86 tracked frontend test, test-support and e2e files are ignored by Docker but still select images (as does the ignored Playwright configuration). The frontend README is included in the build context and also selects images. This costs extra image runs for those test-only changes but avoids an incomplete reimplementation of Docker ignore semantics.
 
 The PR file list is `git diff --no-renames merge-base(base, head) head`, so a base that advanced does not widen the scope and a
 rename classifies both paths. Any git failure selects everything. `push` and `workflow_dispatch` never consult it.
 
 Windows is retained for every change that can alter backend behaviour (CRLF-sensitive regressions, frozen-hash reads) and for
 all of `main`; it is skipped only for frontend-only and inert-documentation pull requests. Docker images are built for
-deployment, runtime backend, runtime knowledge and frontend build-config changes, and always on `main`; `npm run build`
-covers frontend source changes below that.
+deployment changes and Docker COPY inputs from the backend and frontend, including frontend source, and always on `main`.
 
 ### `ci-gate`
 
