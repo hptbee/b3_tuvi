@@ -1,0 +1,74 @@
+{
+ "schemaVersion": "b3.m7-t01-source-pins/1",
+ "status": "RESEARCH_EVIDENCE_PINS_NOT_RELEASE_DIGESTS",
+ "hashConvention": "fileSha256 = raw bytes of the file; span lfSha256 = inclusive lines, CRLF normalized to LF, joined with LF and no trailing LF (the frozen T01 convention); upstream lfSha256 = whole file with CRLF normalized to LF. mustContain is checked after removing W1 column prefixes and whitespace.",
+ "authentication": "No span is authenticated. Q spans are a modern iztro mirror of a Qing transcription family; W1 spans are an inherited single-pass AI transcription of the Ming print NAJ 子060-0001. Rights UNRESOLVED.",
+ "files": [
+  {
+   "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+   "witnessFamily": "QING_TRANSCRIPTION_FAMILY (iztro 2f00e2ab0c80 docs/zh_TW/learn/ancientBook-3.html, derived text)",
+   "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+   "spans": [
+    {"id": "Q-TAISUI", "startLine": 148, "endLine": 149, "lfSha256": "2f197ef9ba0656ee0801b659436bbb26b8bf1c0fccafdd751060f2039dd5d7e1", "role": "T01 clause, its preceding 三方對照 instruction and the following 子/癸 example (complete section)",
+     "mustContain": ["論流年太歲吉兇星殺", "凡太歲看三方對照星辰吉兇何如以定禍福", "太歲在命宮行者禍福尤緊", "如命在子宮太歲到子", "又癸生人逢吉則吉逢兇則兇"]},
+    {"id": "Q-SEPARATE-POINTER", "startLine": 141, "endLine": 143, "lfSha256": "2008019d73846cdca3640fc2fc14d4255c27b27202c52ebffe6068d7a8a985f6", "role": "太歲 judged alone and against 大限/小限: a pointer distinct from both limits (E-A5-02)",
+     "mustContain": ["太歲獨守吉兇何如", "大限與小限相逢吉兇何如", "小限逢太歲吉兇何如", "禍福所定"]},
+    {"id": "Q-HEADINGS-OPEN", "startLine": 175, "endLine": 176, "lfSha256": "60b716e9d368d73a134264fd97672cd9c6d5e8ab7beff978934876400a7a384b", "role": "行年 section heading and first year-branch heading (year X, palace X); the frozen Q-HEADINGS record covers L175-244",
+     "mustContain": ["行年", "子年太歲並小限到子宮"]}
+   ],
+   "phraseCounts": [{"phrase": "禍福尤緊", "count": 1}, {"phrase": "太歲在命宮", "count": 1}]
+  },
+  {
+   "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+   "witnessFamily": "MING_PRINT_AI_ONLY (NAJ 子060-0001, 冊2 frame 35L; inherited AI transcription, no new image reading here)",
+   "fileSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+   "spans": [
+    {"id": "W1-TAISUI", "startLine": 154, "endLine": 157, "lfSha256": "f5ce7ca215265b9f711b17abb8028843911f862e313fff1def4e9ce4ff923475", "role": "Ming parallel of Q-TAISUI; clause wraps across columns 6-7",
+     "mustContain": ["論流年太歲逢吉凶星殺", "太歲在命宮行者禍福尤緊", "如命在子宮太歲到子又癸生人逢吉則吉遇凶則凶"]},
+    {"id": "W1-ERXIAN", "startLine": 142, "endLine": 146, "lfSha256": "9b162a7b20fa854ecbb91cdd08f154f4b4393d070db6a3767594bc300a1d251b", "role": "Ming parallel of Q-SEPARATE-POINTER; 禍福尤緊 closes a list of three comparisons (大限與小限相逢 / 大限(W1: 太限)逢太歲 / 小限逢太歲), none of them Mệnh; the Qing closes the same list with 禍福所定",
+     "mustContain": ["太歲獨守吉凶何如", "大限與小限相逢吉凶何如", "太限逢太歲吉凶何如", "小限逢太歲吉凶何如禍福尤緊", "然後可斷壽夭"]}
+   ],
+   "phraseCounts": [{"phrase": "禍福尤緊", "count": 2}, {"phrase": "太歲在命宮", "count": 1}]
+  },
+  {
+   "path": "docs/knowledge/research/fortune/ziwei-quanshu-juan2-annual-stars.txt",
+   "witnessFamily": "QING_TRANSCRIPTION_FAMILY (Wikisource 卷二 rev 1963110 excerpt)",
+   "fileSha256": "402e471c4329b5119831c84ccf40e8e6694d07d607d148d85c338a348991d24c",
+   "spans": [
+    {"id": "Q-ANNUAL", "startLine": 5, "endLine": 13, "lfSha256": "9c5933ba265545a7c0c8e19c3b0addb41a20d79b6531e4d087a9cd8633df6a10", "role": "流年太歲 used as a branch to count to (annual ring and 天德/月德 anchors)",
+     "mustContain": ["流年太歲前二位是喪門", "順數至流年太歲上是也"]}
+   ]
+  },
+  {
+   "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+   "witnessFamily": "QING_TRANSCRIPTION_FAMILY (simplified-character excerpt of the same Wikisource revision)",
+   "fileSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+   "spans": [
+    {"id": "WS2-L59", "startLine": 59, "endLine": 59, "lfSha256": "ee962362634c4e4e9f90934da4330a19ddb448c21be3adf09b6acee170620471", "role": "正月 counted from the 流年太岁 palace; does not state Tết or Lập Xuân", "mustContain": ["于流年太岁宫起正月"]},
+    {"id": "WS2-L67", "startLine": 67, "endLine": 67, "lfSha256": "d176f4b7955aba260b3b7c28079b06dd9d08d032bd814c6c5adab8b00dfd71db", "role": "当生年太岁: the same word for the natal year, a different qualifier", "mustContain": ["当生年太岁"]}
+   ]
+  }
+ ],
+ "upstream": [
+  {"path": "docs/planning/OD_P7_T01_SCOPE_DECISION.md", "lfSha256": "c9b203efe450a1c6f3af962dc0df6b7277ba2327e409fdbb611f6fb56e9db1fe", "role": "Owner scope record OD-P7-T01-SCOPE-01/v1"},
+  {"path": "docs/knowledge/research/v3-p7-t01-editorial-candidate/source-binding.authored.json", "lfSha256": "5e5c312a98c77d9691dc2fd86359723dbe27d708e341f46ba2ec509fac878ab1", "role": "Frozen T01 source binding (pinned by temporalCanonicalProposal.js)"},
+  {"path": "docs/knowledge/research/v3-p7-t01-editorial-candidate/editorial.authored.json", "lfSha256": "c0cab804e1ad9d006fb72df6abdd6ce8290edf1e1a3987eb0aca15db8b16d767", "role": "Frozen proposed editorial (not reviewed, not released)"},
+  {"path": "docs/knowledge/research/v3-p7-t01-editorial-candidate/semantic-attestation.authored.json", "lfSha256": "f902945c961e2b3f5798631c6da53a2bb5185eb29ceec1c66c75a61d0adfede3", "role": "Frozen research attestation"},
+  {"path": "docs/knowledge/research/v3-p7-temporal-domain/sources.authored.json", "lfSha256": "af9763f5f0e2c032aeb55b82c0895ad969eb4c5d3f5ecd2f213f003ed2a06627", "role": "Frozen P7 source records"},
+  {"path": "docs/knowledge/research/v3-p7-contract-and-source-hardening/source-refs.json", "lfSha256": "e52868f7ca3b12268d13f1e4d75a2da717b4dd6331d35d1ce3c18075a38a3d93", "role": "Frozen source references"},
+  {"path": "docs/knowledge/research/v3-p7-contract-and-source-hardening/research-evidence.json", "lfSha256": "efe5f08a630cddda6bfffce65922142914f708fbf737770550ef76daadc5c152", "role": "Frozen CLAUSE_UNIT_PROPOSAL G:P7-T01"},
+  {"path": "docs/knowledge/research/v3-p7-contract-and-source-hardening/status-contract.authored.json", "lfSha256": "5309251a113db6a8fd5170a8f4858cc11dc5a50bd32df6a7ffe1137adfad9990", "role": "Frozen eight-row status contract"},
+  {"path": "docs/knowledge/research/v3-p7-d7-annual-ma-readiness/t01.authored.json", "lfSha256": "f58011cb5581260eeb1631e75eb8ae7113b22ec38fd7890b040bae3c3e2d7111", "role": "Frozen T01 domain acceptance"},
+  {"path": "backend/src/knowledge/semantics/interpretationV3/temporalCanonicalProposal.js", "lfSha256": "e95100d46d8fe1c0f983f39db2e62dd8498a567d05a247b9ac36bed6bf43688e", "role": "Observed code: canonical proposal and binding"},
+  {"path": "backend/src/knowledge/semantics/interpretationV3/temporalClauseReadiness.js", "lfSha256": "4521481a21f4f77d10d40ff32f1d7e077fc127f8d204b812c5393ac217026e74", "role": "Observed code: readiness"},
+  {"path": "backend/src/knowledge/semantics/interpretationV3/temporalClauseContract.js", "lfSha256": "566bda814136b8c41280256a5020fdf148fe9274eb0956ef279d42d3b646d8b1", "role": "Observed code: prepared definition"},
+  {"path": "backend/src/knowledge/semantics/interpretationV3/temporalContext.js", "lfSha256": "22789fc8ecbe797fe4b0873b931f2741351b4d197a4afee892e2c6c3e5f89e28", "role": "Observed code: temporal context"},
+  {"path": "backend/src/knowledge/semantics/interpretationV3/temporal-evidence-pins.v1.json", "lfSha256": "1563e67389debc1eacda45a12b04cf7fcf2e06cd2ca8e51fca9e1096d6b8a3e4", "role": "Observed code: profile evidence pins"},
+  {"path": "backend/src/time/temporalStructure.js", "lfSha256": "bb24485825326c248d0ffca3736bba5d0c54a7049651adb6f6804cdf9a75867e", "role": "Observed code: Lưu Thái Tuế pointer"},
+  {"path": "backend/src/time/timeContext.js", "lfSha256": "b353ce323d874874fec9ad77474678d1fd4a2ff2b27b60587a06cf62a0835047", "role": "Observed code: fortune time context"},
+  {"path": "backend/src/time/calendarEvidence.js", "lfSha256": "fc0a0442fd5bb1a8a2587ad41363e8af79e0753016166448272fd45a46a2856e", "role": "Observed code: view-date classification"},
+  {"path": "backend/src/calendar/b3Calendar.js", "lfSha256": "6840c7c9a3031af860d05362d6e8131c0940dd7ce0b1aff14ea41eec344b43ee", "role": "Observed code and oracle calendar"},
+  {"path": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json", "lfSha256": "ea72c43fcc971adb481af207012ab966d725d342f406b2ffc3873add84961a16", "role": "B3 calendar override/uncertainty table"},
+  {"path": "backend/test/fixtures/calendarSafetyFixtures.mjs", "lfSha256": "9d568d3b5c1947aaade7cb1f2bf7d0f1f9e77f360dbdf15320667355c7c4c9a5", "role": "PR #270 calendar-safety fixture dates reused by S-U01..U03"}
+ ]
+}

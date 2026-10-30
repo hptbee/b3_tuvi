@@ -1,0 +1,3662 @@
+{
+ "schemaVersion": "b3.m7-t01-contract-readiness-scenarios/1",
+ "status": "PROPOSED_NOT_ADOPTED",
+ "executionAuthorization": "NONE",
+ "interpretation": null,
+ "publication": "WITHHELD",
+ "method": "NONE",
+ "candidateId": "P7-T01",
+ "scopeTuple": {
+  "sourceFamily": "QUANSHU_MING_QING",
+  "researchProfileId": "P7-C-TAISUI",
+  "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+  "domainPeriod": "LUU_THAI_TUE",
+  "valence": "MIXED",
+  "claimKind": "EMPHASIS_ONLY"
+ },
+ "observedAgainst": {
+  "baseCommit": "65aa241769ec77548ccb57ed7637c753299525cc",
+  "note": "Engine observations recorded from this base; the node:test file re-observes against the checked-out code."
+ },
+ "branchConvention": "TY_ZERO (Tý 0 ... Hợi 11)",
+ "expectedOutcomeBasis": "CONTRACT_READINESS.md section 6 (PROPOSED delta, not adopted). Expectations were authored by hand and checked against the packet reference function; they are not runtime evaluator results.",
+ "tetWindow": {
+  "earliest": "01-21",
+  "latest": "02-20",
+  "source": "scanned from backend/src/calendar/b3Calendar.js convertB3, civil years 1960-2199"
+ },
+ "lapXuanRange": {
+  "from": "02-03",
+  "to": "02-05",
+  "evidence": "AI_RECALL_NOT_REPOSITORY_SOURCED"
+ },
+ "privacy": "Constructed engineering inputs, not personal data; the five calendar-safety dates reuse backend/test/fixtures/calendarSafetyFixtures.mjs.",
+ "scenarios": [
+  {
+   "id": "S-P01",
+   "class": "POSITIVE",
+   "title": "Mid-year match, Mệnh Tý, Nhâm Tý year",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0,
+     "PERIOD_POINTER_BRANCH": 0
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 0,
+     "NATAL_MENH_BRANCH": 0
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "MATCH",
+    "status": "APPLIES",
+    "decisiveConventions": [],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-P02",
+   "class": "POSITIVE",
+   "title": "Tết day 2032 itself: Tý year begins; boundary window disclosure",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 2,
+      "day": 11
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0,
+     "PERIOD_POINTER_BRANCH": 0
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 0,
+     "NATAL_MENH_BRANCH": 0
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "MATCH",
+    "status": "APPLIES",
+    "decisiveConventions": [],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-P03",
+   "class": "POSITIVE",
+   "title": "Natal Thái Tuế star sits in Mệnh (Ngọ); match only in a Ngọ viewing year",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 21,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2026,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 6,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2026,
+    "pointerBranch": 6,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 6,
+     "PERIOD_POINTER_BRANCH": 6
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 6,
+     "NATAL_MENH_BRANCH": 6
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 6,
+    "alternativeMenh": {},
+    "viewLunarYear": 2026,
+    "pointerBranch": 6,
+    "boundaryInWindow": false,
+    "tet": "2026-02-17"
+   },
+   "expected": {
+    "predicate": "MATCH",
+    "status": "APPLIES",
+    "decisiveConventions": [],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-P04",
+   "class": "POSITIVE",
+   "title": "Natal born Tết eve (lunar 12/30, Mệnh Mùi) viewed in Đinh Mùi 2027",
+   "natal": {
+    "year": 2024,
+    "month": 2,
+    "day": 9,
+    "hour": 12,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2027,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 7,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2027,
+    "pointerBranch": 7,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 7,
+     "PERIOD_POINTER_BRANCH": 7
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 7,
+     "NATAL_MENH_BRANCH": 7
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 7,
+    "alternativeMenh": {},
+    "viewLunarYear": 2027,
+    "pointerBranch": 7,
+    "boundaryInWindow": false,
+    "tet": "2027-02-06"
+   },
+   "expected": {
+    "predicate": "MATCH",
+    "status": "APPLIES",
+    "decisiveConventions": [],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-P05",
+   "class": "POSITIVE",
+   "title": "Female chart; sex is not an operand",
+   "natal": {
+    "year": 1985,
+    "month": 11,
+    "day": 3,
+    "hour": 4,
+    "gender": -1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2028,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 8,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2028,
+    "pointerBranch": 8,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 8,
+     "PERIOD_POINTER_BRANCH": 8
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 8,
+     "NATAL_MENH_BRANCH": 8
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 8,
+    "alternativeMenh": {},
+    "viewLunarYear": 2028,
+    "pointerBranch": 8,
+    "boundaryInWindow": false,
+    "tet": "2028-01-26"
+   },
+   "expected": {
+    "predicate": "MATCH",
+    "status": "APPLIES",
+    "decisiveConventions": [],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-P06",
+   "class": "POSITIVE",
+   "title": "Natal leap month 4 day 10: ENGINE_DAY15_SPLIT decides Mệnh",
+   "natal": {
+    "year": 2020,
+    "month": 6,
+    "day": 1,
+    "hour": 8,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2033,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 1,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2033,
+    "pointerBranch": 1,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 1,
+     "PERIOD_POINTER_BRANCH": 1
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 1,
+     "NATAL_MENH_BRANCH": 1
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "NATAL_LEAP_MONTH_CONVENTION",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 1,
+    "alternativeMenh": {
+     "NATAL_LEAP_MONTH_CONVENTION": 2
+    },
+    "viewLunarYear": 2033,
+    "pointerBranch": 1,
+    "boundaryInWindow": false,
+    "tet": "2033-01-31"
+   },
+   "expected": {
+    "predicate": "MATCH",
+    "status": "APPLIES_UNDER_CONVENTION",
+    "decisiveConventions": [
+     "NATAL_LEAP_MONTH_CONVENTION"
+    ],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-P07",
+   "class": "POSITIVE",
+   "title": "23:xx birth on Tết eve: Tý-hour day rollover decides Mệnh",
+   "natal": {
+    "year": 2024,
+    "month": 2,
+    "day": 9,
+    "hour": 23,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2033,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 1,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2033,
+    "pointerBranch": 1,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 1,
+     "PERIOD_POINTER_BRANCH": 1
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 1,
+     "NATAL_MENH_BRANCH": 1
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "NATAL_YEAR_TY_ROLLOVER_CONVENTION",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 1,
+    "alternativeMenh": {
+     "NATAL_YEAR_TY_ROLLOVER_CONVENTION": 2
+    },
+    "viewLunarYear": 2033,
+    "pointerBranch": 1,
+    "boundaryInWindow": false,
+    "tet": "2033-01-31"
+   },
+   "expected": {
+    "predicate": "MATCH",
+    "status": "APPLIES_UNDER_CONVENTION",
+    "decisiveConventions": [
+     "NATAL_YEAR_TY_ROLLOVER_CONVENTION"
+    ],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-P08",
+   "class": "POSITIVE",
+   "title": "View in the natal lunar year before the birthday (TSV-20 convention)",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 21,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 1990,
+      "month": 3,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 6,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 1990,
+    "pointerBranch": 6,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 6,
+     "PERIOD_POINTER_BRANCH": 6
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 6,
+     "NATAL_MENH_BRANCH": 6
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "VIEW_PRECEDES_BIRTH_IN_NATAL_YEAR",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 6,
+    "alternativeMenh": {},
+    "viewLunarYear": 1990,
+    "pointerBranch": 6,
+    "boundaryInWindow": false,
+    "tet": "1990-01-27"
+   },
+   "expected": {
+    "predicate": "MATCH",
+    "status": "APPLIES_UNDER_CONVENTION",
+    "decisiveConventions": [
+     "VIEW_PRECEDES_BIRTH_IN_NATAL_YEAR"
+    ],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-P09",
+   "class": "POSITIVE",
+   "title": "Irrelevant nominal age and a registered derived-age convention do not block the equality",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "nominalAge": 43,
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "lunar_year_difference_plus_one",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0,
+     "PERIOD_POINTER_BRANCH": 0
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 0,
+     "NATAL_MENH_BRANCH": 0
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "MATCH",
+    "status": "APPLIES",
+    "decisiveConventions": [],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-P10",
+   "class": "POSITIVE",
+   "title": "Explicit yearBranch that agrees with the dated view",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "yearBranch": "Tí",
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0,
+     "PERIOD_POINTER_BRANCH": 0
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 0,
+     "NATAL_MENH_BRANCH": 0
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "MATCH",
+    "status": "APPLIES",
+    "decisiveConventions": [],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-N01",
+   "class": "NEGATIVE",
+   "title": "Mid-year non-match (Ất Tỵ 2025 vs Mệnh Tý)",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2025,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2025,
+    "pointerBranch": 5,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0,
+     "PERIOD_POINTER_BRANCH": 5
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 5,
+     "NATAL_MENH_BRANCH": 0
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2025,
+    "pointerBranch": 5,
+    "boundaryInWindow": false,
+    "tet": "2025-01-29"
+   },
+   "expected": {
+    "predicate": "NO_MATCH",
+    "status": "DOES_NOT_APPLY",
+    "decisiveConventions": [],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-N02",
+   "class": "NEGATIVE",
+   "title": "Eve of Tết 2032: still Tân Hợi year; a Lập Xuân reading would be Tý",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 2,
+      "day": 10
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2031,
+    "pointerBranch": 11,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0,
+     "PERIOD_POINTER_BRANCH": 11
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 11,
+     "NATAL_MENH_BRANCH": 0
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2031,
+    "pointerBranch": 11,
+    "boundaryInWindow": true,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "NO_MATCH",
+    "status": "DOES_NOT_APPLY",
+    "decisiveConventions": [
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-N03",
+   "class": "NEGATIVE",
+   "title": "Between Lập Xuân and Tết 2032",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 2,
+      "day": 6
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2031,
+    "pointerBranch": 11,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0,
+     "PERIOD_POINTER_BRANCH": 11
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 11,
+     "NATAL_MENH_BRANCH": 0
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2031,
+    "pointerBranch": 11,
+    "boundaryInWindow": true,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "NO_MATCH",
+    "status": "DOES_NOT_APPLY",
+    "decisiveConventions": [
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-N04",
+   "class": "NEGATIVE",
+   "title": "Natal Thái Tuế star in Mệnh does not substitute for the viewing-year pointer",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 21,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2025,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 6,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2025,
+    "pointerBranch": 5,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 6,
+     "PERIOD_POINTER_BRANCH": 5
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 5,
+     "NATAL_MENH_BRANCH": 6
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 6,
+    "alternativeMenh": {},
+    "viewLunarYear": 2025,
+    "pointerBranch": 5,
+    "boundaryInWindow": false,
+    "tet": "2025-01-29"
+   },
+   "expected": {
+    "predicate": "NO_MATCH",
+    "status": "DOES_NOT_APPLY",
+    "decisiveConventions": [],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-N05",
+   "class": "NEGATIVE",
+   "title": "View inside lunar leap month 2 of 2023: leap flag does not move the pointer",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2023,
+      "month": 4,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2023,
+    "pointerBranch": 3,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0,
+     "PERIOD_POINTER_BRANCH": 3
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 3,
+     "NATAL_MENH_BRANCH": 0
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2023,
+    "pointerBranch": 3,
+    "boundaryInWindow": false,
+    "tet": "2023-01-22"
+   },
+   "expected": {
+    "predicate": "NO_MATCH",
+    "status": "DOES_NOT_APPLY",
+    "decisiveConventions": [],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-N06",
+   "class": "NEGATIVE",
+   "title": "Natal born on Tết day 2024 (lunar 1/1, Mệnh Thân) viewed in Đinh Mùi 2027",
+   "natal": {
+    "year": 2024,
+    "month": 2,
+    "day": 10,
+    "hour": 12,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2027,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 8,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2027,
+    "pointerBranch": 7,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 8,
+     "PERIOD_POINTER_BRANCH": 7
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 7,
+     "NATAL_MENH_BRANCH": 8
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 8,
+    "alternativeMenh": {},
+    "viewLunarYear": 2027,
+    "pointerBranch": 7,
+    "boundaryInWindow": false,
+    "tet": "2027-02-06"
+   },
+   "expected": {
+    "predicate": "NO_MATCH",
+    "status": "DOES_NOT_APPLY",
+    "decisiveConventions": [],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-N07",
+   "class": "NEGATIVE",
+   "title": "Leap-month natal: engine Mệnh Sửu, Dần viewing year matches only the alternative",
+   "natal": {
+    "year": 2020,
+    "month": 6,
+    "day": 1,
+    "hour": 8,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2034,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 1,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2034,
+    "pointerBranch": 2,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 1,
+     "PERIOD_POINTER_BRANCH": 2
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 2,
+     "NATAL_MENH_BRANCH": 1
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "NATAL_LEAP_MONTH_CONVENTION",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 1,
+    "alternativeMenh": {
+     "NATAL_LEAP_MONTH_CONVENTION": 2
+    },
+    "viewLunarYear": 2034,
+    "pointerBranch": 2,
+    "boundaryInWindow": false,
+    "tet": "2034-02-19"
+   },
+   "expected": {
+    "predicate": "NO_MATCH",
+    "status": "DOES_NOT_APPLY",
+    "decisiveConventions": [
+     "NATAL_LEAP_MONTH_CONVENTION"
+    ],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-N08",
+   "class": "NEGATIVE",
+   "title": "23:xx Tết-eve natal: Dần viewing year matches only the rollover alternative",
+   "natal": {
+    "year": 2024,
+    "month": 2,
+    "day": 9,
+    "hour": 23,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2034,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 1,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2034,
+    "pointerBranch": 2,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 1,
+     "PERIOD_POINTER_BRANCH": 2
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 2,
+     "NATAL_MENH_BRANCH": 1
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "NATAL_YEAR_TY_ROLLOVER_CONVENTION",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 1,
+    "alternativeMenh": {
+     "NATAL_YEAR_TY_ROLLOVER_CONVENTION": 2
+    },
+    "viewLunarYear": 2034,
+    "pointerBranch": 2,
+    "boundaryInWindow": false,
+    "tet": "2034-02-19"
+   },
+   "expected": {
+    "predicate": "NO_MATCH",
+    "status": "DOES_NOT_APPLY",
+    "decisiveConventions": [
+     "NATAL_YEAR_TY_ROLLOVER_CONVENTION"
+    ],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-N09",
+   "class": "NEGATIVE",
+   "title": "Last supported civil day 2199-12-31",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2199,
+      "month": 12,
+      "day": 31
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2199,
+    "pointerBranch": 11,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0,
+     "PERIOD_POINTER_BRANCH": 11
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 11,
+     "NATAL_MENH_BRANCH": 0
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2199,
+    "pointerBranch": 11,
+    "boundaryInWindow": false,
+    "tet": "2199-01-26"
+   },
+   "expected": {
+    "predicate": "NO_MATCH",
+    "status": "DOES_NOT_APPLY",
+    "decisiveConventions": [],
+    "reasonCodes": [],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-U01",
+   "class": "UNKNOWN",
+   "title": "Uncertain natal 1967-07-20: nominal Mệnh would match, but the operand is uncertain",
+   "natal": {
+    "year": 1967,
+    "month": 7,
+    "day": 20,
+    "hour": 12,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2033,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "BOUNDARY_UNCERTAIN",
+    "natalMenhBranch": 1,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2033,
+    "pointerBranch": 1,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {},
+    "readinessReasons": [
+     "NATAL_CALENDAR_BOUNDARY_UNCERTAIN",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION",
+     "NATAL_CALENDAR_BOUNDARY_UNCERTAIN"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "BOUNDARY_UNCERTAIN",
+    "menhBranch": 1,
+    "alternativeMenh": {},
+    "viewLunarYear": 2033,
+    "pointerBranch": 1,
+    "boundaryInWindow": false,
+    "tet": "2033-01-31"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "NOT_EVALUABLE",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "NATAL_CALENDAR_BOUNDARY_UNCERTAIN"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-U02",
+   "class": "UNKNOWN",
+   "title": "Uncertain natal 2031-05-01 (leap 3)",
+   "natal": {
+    "year": 2031,
+    "month": 5,
+    "day": 1,
+    "hour": 12,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2060,
+      "month": 7,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "BOUNDARY_UNCERTAIN",
+    "natalMenhBranch": 10,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2060,
+    "pointerBranch": 4,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {},
+    "readinessReasons": [
+     "NATAL_CALENDAR_BOUNDARY_UNCERTAIN",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "NATAL_LEAP_MONTH_CONVENTION",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION",
+     "NATAL_CALENDAR_BOUNDARY_UNCERTAIN"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "BOUNDARY_UNCERTAIN",
+    "menhBranch": 10,
+    "alternativeMenh": {
+     "NATAL_LEAP_MONTH_CONVENTION": 11
+    },
+    "viewLunarYear": 2060,
+    "pointerBranch": 4,
+    "boundaryInWindow": false,
+    "tet": "2060-02-02"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "NOT_EVALUABLE",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "NATAL_CALENDAR_BOUNDARY_UNCERTAIN"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-U03",
+   "class": "UNKNOWN",
+   "title": "Uncertain natal 2054-05-20",
+   "natal": {
+    "year": 2054,
+    "month": 5,
+    "day": 20,
+    "hour": 12,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2060,
+      "month": 7,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "BOUNDARY_UNCERTAIN",
+    "natalMenhBranch": 11,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2060,
+    "pointerBranch": 4,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {},
+    "readinessReasons": [
+     "NATAL_CALENDAR_BOUNDARY_UNCERTAIN",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION",
+     "NATAL_CALENDAR_BOUNDARY_UNCERTAIN"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "BOUNDARY_UNCERTAIN",
+    "menhBranch": 11,
+    "alternativeMenh": {},
+    "viewLunarYear": 2060,
+    "pointerBranch": 4,
+    "boundaryInWindow": false,
+    "tet": "2060-02-02"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "NOT_EVALUABLE",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "NATAL_CALENDAR_BOUNDARY_UNCERTAIN"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-U04",
+   "class": "UNKNOWN",
+   "title": "View date whose lunar year is boundary-uncertain (2117-02-01)",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2117,
+      "month": 2,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "UNRESOLVED",
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0
+    },
+    "readinessReasons": [
+     "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2116,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2117-02-02"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "NOT_EVALUABLE",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-U05",
+   "class": "UNKNOWN",
+   "title": "Bare civil year",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "year": 2032
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "INSUFFICIENT_INPUT",
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0
+    },
+    "readinessReasons": [
+     "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "CIVIL_YEAR_NOT_ACCEPTED"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "boundaryInWindow": null,
+    "tet": null
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "NOT_EVALUABLE",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "CIVIL_YEAR_NOT_ACCEPTED"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-U06",
+   "class": "UNKNOWN",
+   "title": "Caller-supplied yearBranch without a lunar-year identity (readiness/binding disagree today)",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "yearBranch": "Tí"
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": null,
+    "pointerBranch": 0,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0,
+     "PERIOD_POINTER_BRANCH": 0
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "boundaryInWindow": null,
+    "tet": null
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "NOT_EVALUABLE",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "MISSING_VIEW_LUNAR_YEAR_IDENTITY"
+    ],
+    "proposedOnly": [
+     "MISSING_VIEW_LUNAR_YEAR_IDENTITY"
+    ],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-U07",
+   "class": "UNKNOWN",
+   "title": "Dated view without timezone",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "UNSUPPORTED_CONVENTION",
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0
+    },
+    "readinessReasons": [
+     "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "TIMEZONE_UNSPECIFIED"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "NOT_EVALUABLE",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "TIMEZONE_UNSPECIFIED"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-U08",
+   "class": "UNKNOWN",
+   "title": "Dated view with another timezone",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Shanghai",
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "UNSUPPORTED_CONVENTION",
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0
+    },
+    "readinessReasons": [
+     "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "UNSUPPORTED_TIMEZONE"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "NOT_EVALUABLE",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "UNSUPPORTED_TIMEZONE"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-U09",
+   "class": "UNKNOWN",
+   "title": "Dated view without a year boundary",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "UNSUPPORTED_CONVENTION",
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0
+    },
+    "readinessReasons": [
+     "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "YEAR_BOUNDARY_UNSPECIFIED"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "NOT_EVALUABLE",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "YEAR_BOUNDARY_UNSPECIFIED"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-U10",
+   "class": "UNKNOWN",
+   "title": "Lập Xuân boundary requested (named, not admitted)",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lap_xuan",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "UNSUPPORTED_CONVENTION",
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0
+    },
+    "readinessReasons": [
+     "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "UNSUPPORTED_YEAR_BOUNDARY"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "NOT_EVALUABLE",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "UNSUPPORTED_YEAR_BOUNDARY"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R01",
+   "class": "REJECT",
+   "title": "Stale/foreign chart digest",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "mutation": "STALE_CHART_DIGEST",
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": "STALE_OR_MISMATCHED_NATAL_CHART",
+    "contextRejection": null,
+    "contextCalculationStatus": null,
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": null,
+    "readinessOperands": {},
+    "readinessReasons": [],
+    "bindingAvailability": null,
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": []
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_BINDING",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "STALE_OR_MISMATCHED_NATAL_CHART"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R02",
+   "class": "REJECT",
+   "title": "Research family id used as technical sourceProfileId",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "QUANSHU_MING_QING",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "UNSUPPORTED_PROFILE",
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0
+    },
+    "readinessReasons": [
+     "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": null,
+    "bindingOperands": {},
+    "bindingRejection": "UNSUPPORTED_TEMPORAL_CANONICAL_BINDING",
+    "reasonCodes": [
+     "UNSUPPORTED_SOURCE_CALCULATION_PERIOD_BINDING"
+    ]
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_BINDING",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "UNSUPPORTED_TEMPORAL_CANONICAL_BINDING"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R03",
+   "class": "REJECT",
+   "title": "Domain spelling LUU_THAI_TUE used as technical periodKind",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "LUU_THAI_TUE",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": "INVALID_TEMPORAL_REQUEST",
+    "contextCalculationStatus": null,
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": null,
+    "readinessOperands": {},
+    "readinessReasons": [],
+    "bindingAvailability": null,
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": []
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_BINDING",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "INVALID_TEMPORAL_REQUEST"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R04",
+   "class": "REJECT",
+   "title": "Tiểu hạn tuple substituted for the T01 tuple",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "tieu_han",
+    "calculationProfileId": "iztro-pinned-age1-sex-triad",
+    "sourceProfileId": "P7-C-MINOR-IZTRO",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "INSUFFICIENT_INPUT",
+    "viewLunarYear": 2032,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0
+    },
+    "readinessReasons": [
+     "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": null,
+    "bindingOperands": {},
+    "bindingRejection": "UNSUPPORTED_TEMPORAL_CANONICAL_BINDING",
+    "reasonCodes": [
+     "MISSING_NOMINAL_AGE",
+     "NO_EXPLICIT_PERIOD"
+    ]
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_BINDING",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "UNSUPPORTED_TEMPORAL_CANONICAL_BINDING"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R05",
+   "class": "REJECT",
+   "title": "Explicit yearBranch conflicts with the dated view",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "yearBranch": "Sửu",
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "INVALID_INPUT",
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0
+    },
+    "readinessReasons": [
+     "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "CONFLICTING_VIEW_CAN_CHI"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_REQUEST",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "CONFLICTING_VIEW_CAN_CHI"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R06",
+   "class": "REJECT",
+   "title": "View before the natal lunar year",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 1989,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "INVALID_INPUT",
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0
+    },
+    "readinessReasons": [
+     "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "VIEW_YEAR_BEFORE_NATAL_YEAR"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 1989,
+    "pointerBranch": 5,
+    "boundaryInWindow": false,
+    "tet": "1989-02-06"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_REQUEST",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "VIEW_YEAR_BEFORE_NATAL_YEAR"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R07",
+   "class": "REJECT",
+   "title": "View date outside the request schema (2200)",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2200,
+      "month": 1,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": "INVALID_TEMPORAL_REQUEST",
+    "contextCalculationStatus": null,
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": null,
+    "readinessOperands": {},
+    "readinessReasons": [],
+    "bindingAvailability": null,
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": []
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "boundaryInWindow": null,
+    "tet": null
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_BINDING",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "INVALID_TEMPORAL_REQUEST"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R08",
+   "class": "REJECT",
+   "title": "Natal date outside the B3 calendar range (1959)",
+   "natal": {
+    "year": 1959,
+    "month": 6,
+    "day": 1,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": null,
+    "natalMenhBranch": null,
+    "natalRejection": "INVALID_BIRTH_INPUT",
+    "contextRejection": null,
+    "contextCalculationStatus": null,
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": null,
+    "readinessOperands": {},
+    "readinessReasons": [],
+    "bindingAvailability": null,
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": []
+   },
+   "independent": {
+    "natalCertainty": null,
+    "menhBranch": null,
+    "alternativeMenh": {},
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "boundaryInWindow": null,
+    "tet": null
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_BINDING",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "INVALID_BIRTH_INPUT"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R09",
+   "class": "REJECT",
+   "title": "Binding built for 2032 presented for a 2025 request (foreign period)",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2025,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "mutation": "FOREIGN_BINDING",
+   "foreignRequest": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2025,
+    "pointerBranch": 5,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0,
+     "PERIOD_POINTER_BRANCH": 5
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 5,
+     "NATAL_MENH_BRANCH": 0
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    },
+    "mutationAccepted": false
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2025,
+    "pointerBranch": 5,
+    "boundaryInWindow": false,
+    "tet": "2025-01-29"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_BINDING",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "BINDING_REDERIVATION_MISMATCH"
+    ],
+    "proposedOnly": [
+     "BINDING_REDERIVATION_MISMATCH"
+    ],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R10",
+   "class": "REJECT",
+   "title": "Uncertain-natal binding forged to AVAILABLE",
+   "natal": {
+    "year": 1967,
+    "month": 7,
+    "day": 20,
+    "hour": 12,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2033,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "mutation": "FORGED_AVAILABILITY",
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "BOUNDARY_UNCERTAIN",
+    "natalMenhBranch": 1,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2033,
+    "pointerBranch": 1,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {},
+    "readinessReasons": [
+     "NATAL_CALENDAR_BOUNDARY_UNCERTAIN",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION",
+     "NATAL_CALENDAR_BOUNDARY_UNCERTAIN"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    },
+    "mutationAccepted": false
+   },
+   "independent": {
+    "natalCertainty": "BOUNDARY_UNCERTAIN",
+    "menhBranch": 1,
+    "alternativeMenh": {},
+    "viewLunarYear": 2033,
+    "pointerBranch": 1,
+    "boundaryInWindow": false,
+    "tet": "2033-01-31"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_BINDING",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "BINDING_REDERIVATION_MISMATCH"
+    ],
+    "proposedOnly": [
+     "BINDING_REDERIVATION_MISMATCH"
+    ],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R11",
+   "class": "REJECT",
+   "title": "Natal Mệnh operand value forged",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2025,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "mutation": "FORGED_OPERAND",
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2025,
+    "pointerBranch": 5,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0,
+     "PERIOD_POINTER_BRANCH": 5
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 5,
+     "NATAL_MENH_BRANCH": 0
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    },
+    "mutationAccepted": false
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2025,
+    "pointerBranch": 5,
+    "boundaryInWindow": false,
+    "tet": "2025-01-29"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_BINDING",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "BINDING_REDERIVATION_MISMATCH"
+    ],
+    "proposedOnly": [
+     "BINDING_REDERIVATION_MISMATCH"
+    ],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R12",
+   "class": "REJECT",
+   "title": "Unregistered convention values on a T01 request (accepted silently today)",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "unregistered_value",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "unregistered_value"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "SUPPORTED",
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "readinessCalculationReadiness": "READY",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0,
+     "PERIOD_POINTER_BRANCH": 0
+    },
+    "readinessReasons": [
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "AVAILABLE",
+    "bindingOperands": {
+     "PERIOD_POINTER_BRANCH": 0,
+     "NATAL_MENH_BRANCH": 0
+    },
+    "bindingRejection": null,
+    "reasonCodes": [
+     "B3_VIETNAMESE_UTC7_V1",
+     "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+     "YEAR_BOUNDARY_TET_VN_CONVENTION"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_REQUEST",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "UNSUPPORTED_CONVENTION_VALUE"
+    ],
+    "proposedOnly": [
+     "UNSUPPORTED_CONVENTION_VALUE"
+    ],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R13",
+   "class": "REJECT",
+   "title": "Impossible view date 2032-02-30 (passes the request schema)",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 2,
+      "day": 30
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "INVALID_INPUT",
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0
+    },
+    "readinessReasons": [
+     "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "INVALID_VIEW_DATE"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "boundaryInWindow": null,
+    "tet": null
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_REQUEST",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "INVALID_VIEW_DATE"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R14",
+   "class": "REJECT",
+   "title": "Derived-age convention without a dated view",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "yearBranch": "Tí"
+    },
+    "conventions": {
+     "ageConvention": "lunar_year_difference_plus_one",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "ENGINE",
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "INVALID_INPUT",
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0
+    },
+    "readinessReasons": [
+     "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "DERIVED_AGE_REQUIRES_VIEW_DATE"
+    ],
+    "governance": {
+     "executionAuthorization": "NONE",
+     "interpretation": null,
+     "publication": "WITHHELD",
+     "method": "NONE"
+    }
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "boundaryInWindow": null,
+    "tet": null
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_REQUEST",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "DERIVED_AGE_REQUIRES_VIEW_DATE"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  },
+  {
+   "id": "S-R15",
+   "class": "REJECT",
+   "title": "Profile evidence pin mismatch (pins cannot be broken read-only)",
+   "natal": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "hour": 10,
+    "gender": 1
+   },
+   "request": {
+    "schemaVersion": "b3.temporal-context-request/1",
+    "periodKind": "luu_thai_tue",
+    "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+    "sourceProfileId": "P7-C-TAISUI",
+    "view": {
+     "timezone": "Asia/Ho_Chi_Minh",
+     "date": {
+      "year": 2032,
+      "month": 6,
+      "day": 1
+     }
+    },
+    "conventions": {
+     "ageConvention": "caller_supplied_nominal_age",
+     "yearBoundary": "lunar_new_year",
+     "leapMonth": "not_applied"
+    }
+   },
+   "observationKind": "CODE_INSPECTION",
+   "codeEvidence": {
+    "path": "backend/src/knowledge/semantics/interpretationV3/temporalContext.js",
+    "lines": "55-60, 111, 127-135 (and temporalCanonicalProposal.js:71-72)",
+    "mustContain": [
+     "!verified ? 'BLOCKED_SOURCE'",
+     "['SOURCE_EVIDENCE_PIN_MISMATCH']",
+     "evidenceStatus = !binding || !verified ? 'BLOCKED'"
+    ],
+    "note": "With a profile pin mismatch the context is BLOCKED_SOURCE and the canonical binding is NOT_EVALUABLE (AVAILABLE requires SUPPORTED and sourceEvidenceVerified); no pointer operand. Recorded from code inspection, not engine-observed."
+   },
+   "observed": {
+    "natalCertainty": "COMPUTED",
+    "natalMenhBranch": 0,
+    "natalRejection": null,
+    "contextRejection": null,
+    "contextCalculationStatus": "BLOCKED_SOURCE",
+    "viewLunarYear": null,
+    "pointerBranch": null,
+    "readinessCalculationReadiness": "BLOCKED",
+    "readinessOperands": {
+     "NATAL_MENH_BRANCH": 0
+    },
+    "readinessReasons": [
+     "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+     "D7_OPEN",
+     "CONTRACT_NOT_ADOPTED"
+    ],
+    "bindingAvailability": "NOT_EVALUABLE",
+    "bindingOperands": {},
+    "bindingRejection": null,
+    "reasonCodes": [
+     "SOURCE_EVIDENCE_PIN_MISMATCH"
+    ]
+   },
+   "independent": {
+    "natalCertainty": "COMPUTED",
+    "menhBranch": 0,
+    "alternativeMenh": {},
+    "viewLunarYear": 2032,
+    "pointerBranch": 0,
+    "boundaryInWindow": false,
+    "tet": "2032-02-11"
+   },
+   "expected": {
+    "predicate": "NOT_EVALUATED",
+    "status": "REJECTED_BINDING",
+    "decisiveConventions": [],
+    "reasonCodes": [
+     "SOURCE_EVIDENCE_PIN_MISMATCH"
+    ],
+    "proposedOnly": [],
+    "publication": "WITHHELD"
+   }
+  }
+ ]
+}
