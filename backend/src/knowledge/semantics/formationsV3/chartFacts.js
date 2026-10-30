@@ -1,0 +1,95 @@
+// Prepared, immutable chart facts for formation V3. The handle is an opaque key; the data lives in a module WeakMap.
+import { DIA_CHI } from '../../../engine/constants.js';
+import { normalizeChi } from '../../../engine/starNames.js';
+import { listCatalogStars } from '../../../engine/starCatalog.js';
+
+const records = new WeakMap();
+const mainStarIds = listCatalogStars().filter(star => star.category === 'chinh_tinh').map(star => star.starId);
+const fault = (path, code) => ({ path, code });
+const freeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
+
+/** Re-implementation of every invariant of combinationMatch.js validFormationChart (not exported), plus unique functionId. */
+function factConflicts(chart) {
+    const errors = [];
+    const bad = path => errors.push(fault(path, 'FACT_CONFLICT'));
+    if (!chart || chart.ok !== true || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) return [fault('$', 'FACT_CONFLICT')];
+    if (!chart.byStarId || typeof chart.byStarId !== 'object' || Array.isArray(chart.byStarId)) return [fault('$.byStarId', 'FACT_CONFLICT')];
+    const menh = Number(chart.menhPalaceId);
+    if (!Number.isInteger(menh) || menh < 1 || menh > 12) bad('$.menhPalaceId');
+    const branches = new Set(), functions = new Set(), stars = new Map();
+    let menhLabels = 0;
+    chart.palaces.forEach((palace, index) => {
+        const at = `$.palaces[${index}]`;
+        const branch = Number(palace?.branchId);
+        if (!Number.isInteger(branch) || branch < 1 || branch > 12 || palace.id !== String(branch)
+            || normalizeChi(palace.branchName) !== normalizeChi(DIA_CHI[branch]) || branches.has(branch) || !Array.isArray(palace.stars)) {
+            bad(at); return;
+        }
+        branches.add(branch);
+        if (palace.functionId != null) {
+            if (functions.has(palace.functionId)) bad(`${at}.functionId`);
+            functions.add(palace.functionId);
+        }
+        if (palace.functionId === 'menh' && (branch !== menh || ++menhLabels > 1)) bad(`${at}.functionId`);
+        palace.stars.forEach((star, i) => {
+            if (!star || String(star.palaceId) !== palace.id) { bad(`${at}.stars[${i}]`); return; }
+            if (!star.starId) return;
+            if (stars.has(star.starId)) bad(`${at}.stars[${i}]`);
+            stars.set(star.starId, star);
+        });
+    });
+    if (menhLabels !== 1) bad('$.palaces.menh');
+    if (Object.keys(chart.byStarId).length !== stars.size) bad('$.byStarId');
+    for (const [id, star] of stars) {
+        const hits = chart.byStarId[id];
+        const hit = Array.isArray(hits) && hits.length === 1 ? hits[0] : null;
+        if (!hit || hit.instanceId !== star.instanceId || String(hit.palaceId) !== star.palaceId
+            || hit.brightness !== star.brightness || hit.list !== star.list) bad(`$.byStarId.${id}`);
+    }
+    return errors;
+}
+
+function clone(chart) {
+    try { return structuredClone(chart); } catch { return null; }
+}
+
+export function prepareFormationChart({ chart, provenance } = {}) {
+    const key = Object.freeze({ kind: 'formation-chart-v3' });
+    const fail = errors => { records.set(key, Object.freeze({ valid: false, errors: Object.freeze(errors), chart: null, provenance: null, known: () => false })); return Object.freeze({ valid: false, errors: Object.freeze(errors), handle: key }); };
+    const kind = provenance?.kind;
+    if (kind !== 'ENGINE_CAST' && kind !== 'SYNTHETIC_PARTIAL') return fail([fault('$.provenance', 'UNPREPARED_CHART')]);
+    if (kind === 'SYNTHETIC_PARTIAL' && !(Array.isArray(provenance.castStarIds) && provenance.castStarIds.every(id => typeof id === 'string'))) {
+        return fail([fault('$.provenance.castStarIds', 'UNPREPARED_CHART')]);
+    }
+    let conflicts;
+    try { conflicts = factConflicts(chart); } catch { conflicts = [fault('$', 'FACT_CONFLICT')]; }
+    if (conflicts.length) return fail(conflicts);
+    const copy = clone(chart);
+    if (!copy) return fail([fault('$', 'FACT_CONFLICT')]);
+    if (kind === 'ENGINE_CAST') {
+        const incomplete = [];
+        if ((copy.unknownStars?.length ?? 0) > 0) incomplete.push(fault('$.unknownStars', 'INCOMPLETE_ENGINE_CAST'));
+        mainStarIds.filter(id => !copy.byStarId[id]).forEach(id => incomplete.push(fault(`$.byStarId.${id}`, 'INCOMPLETE_ENGINE_CAST')));
+        copy.palaces.forEach((palace, index) => { if (palace.functionId == null) incomplete.push(fault(`$.palaces[${index}].functionId`, 'INCOMPLETE_ENGINE_CAST')); });
+        if (incomplete.length) return fail(incomplete);
+    }
+    const cast = new Set(kind === 'SYNTHETIC_PARTIAL' ? provenance.castStarIds : []);
+    // An engine-cast star that is missing is a placement fact only when known; a complete engine cast knows every star it placed.
+    const known = kind === 'ENGINE_CAST'
+        ? id => Boolean(copy.byStarId[id])
+        : id => Boolean(copy.byStarId[id]) || cast.has(id);
+    const frozen = freeze(copy);
+    const frozenProvenance = freeze(structuredClone(provenance));
+    records.set(key, Object.freeze({ valid: true, errors: Object.freeze([]), chart: frozen, provenance: frozenProvenance, known }));
+    return Object.freeze({ valid: true, errors: Object.freeze([]), handle: key });
+}
+
+export function inspectFormationChart(handle) {
+    const record = handle && typeof handle === 'object' ? records.get(handle) : null;
+    return record?.valid ? Object.freeze({ chart: record.chart, provenance: record.provenance }) : null;
+}
+
+/** Internal state for evaluate.js and leaves.js: {valid, errors, chart, provenance, known} or null if the handle is not ours. */
+export function formationChartRecord(handle) {
+    return handle && typeof handle === 'object' ? records.get(handle) ?? null : null;
+}

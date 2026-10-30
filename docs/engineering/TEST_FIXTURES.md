@@ -73,6 +73,10 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 
 ## Regression fixture
 
+- `formationsV3Sources.test.mjs`: M5 evidence binding. Digests are recomputed independently over the trimmed, CRLF-normalised span and compared with the in-code pins; tampering is applied to a temporary copy of the pinned files, including a tampered span whose digests were updated everywhere. Forged, borrowed and swapped evidence stays untrusted, and the evidence table is read-only. Engineering evidence checks, not source authentication.
+
+- `formationsV3Definitions.test.mjs`: M5 formation definitions on engine-cast charts, with the star placement re-asserted on raw `tuviInfo.boxes` and a literal expected status per case, plus synthetic contradiction, convention, breaking-condition and validation cases. Structural applicability only; no interpretation is released.
+
 - `privateCalendarHelpers.integration.test.mjs`: canonical B3 conversion integration at leap split, Tết, range and uncertainty boundaries.
 
 - `calendarSafety.test.mjs`: actual engine-cast uncertain natal dates and certain near-Tết controls test T01 operand withholding, unchanged viewing-year capability, all modern major/minor profile closures and preserved certain placements. Existing B3 table is the engineering expectation; no new astronomical/source verification or expert golden.
@@ -136,6 +140,8 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 - `httpApi.test.mjs`
 
 ## Synthetic test case
+
+- `formationsV3Peers.test.mjs`: M5 Rule E over synthetic definitions and relations (a 6 x 6 x 3 literal matrix copied from the V3 oracle, same-anchor and cross-palace relations, unknown and silenced anchors) plus the one real-chart FREL-01 case. Synthetic relations are test seams, not source relations.
 
 - `interpretationV3Contract.test.mjs`: manually authored V3 units/facts/syntheses and explicit synthetic registries, independent literal LF hash expectations, strict shape/identity/origin/evidence/status/reference failures, safe-object bounds and deterministic errors; a selected fourteen-deletion mutation sample. No real migration, adjudication, expert attestation, release grant, applicability evaluation or prediction ([foundation](INTERPRETATION_V3_P1_FOUNDATION.md)).
 
@@ -256,6 +262,10 @@ Dữ liệu dựng trong test, database tạm, hoặc lỗi giả. Không dùng 
 - `contextualRoutes.integration.test.mjs` (integration list): `POST /api/contextual-interpretations` over HTTP with the committed artifact (constant `none_released`) and an isolated in-memory fixture runtime (every candidate fixture-approved): status matrix (400 for invalid birth input, 404 for other methods and paths), `no-store` JSON, exact item keys equal to the runtime's output for a server-cast chart, leak scan of every response and log line (no ids, sources, reviewers, rights, digests or birth data), and request-channel isolation (query, headers, body flags and a client-supplied chart change nothing).
 
 ## Property/invariant test
+
+- `formationsV3Status.test.mjs`: Kleene truth tables, the classification order, and the convention, reading and source-cap merge rules written out literally.
+
+- `formationsV3Boundary.test.mjs`: fact-conflict and incomplete-cast rejection, a 1,152-chart cohort invariant (a positive status requires complete evidence and no missing or blocked operand), a result key scan for interpretive fields, and purity and import-boundary checks.
 
 - `referenceChart001.test.mjs`: seven reachable inputs (four civil dates), an existing independently assembled DE441 UTC+7 calendar comparator, literal palace/major-star identities and reciprocal geometry, configured Quý Tứ Hóa targets, Ngọ hour boundaries, determinism and display isolation. Exact placements remain BASELINE/self-consistency evidence; no expert chart or historical authentication. See [evidence limits](quality/REFERENCE_CHART_001_BASELINE.md).
 
@@ -394,3 +404,15 @@ AA1 also runs the existing V3 alternatives, applicability and peer contract regr
 Existing `palaceRelation`, `formulaV1`, `formationConsistency`, `formationIntegration`, and `interpretationV3P3Runtime` suites retain the relation table, formation cases, two encoded grade/breaking rules, catalog lineage, and unresolved source/owner guards. The existing provenance reconciliation distinguishes 24 originally located records from 33 passage-bearing supplement records and six without a direct passage; it does not establish 57 approved definitions. The 25 P3 interactions remain references to P2 results; all eight source-scoped formation records retain their holds. D-2, incomplete source conditions, unapproved brightness/Tứ Hóa dependencies, and publication permission are not resolved by these tests.
 
 `backend/test/temporalReadinessObservations.test.mjs` re-observes the frozen M7 scenario inputs against the successor engineering packet. Independent arithmetic facts and historical proposed outcomes remain distinct; the test asserts no applicability. Stale, malformed, profile-boundary and forged-operand cases are engineering controls; the observations do not authenticate sources or authorize execution or publication.
+
+## M5 formationsV3
+
+The five formationsV3 test files, each classified once above, test the private, source-scoped formation engine in `backend/src/knowledge/semantics/formationsV3/`. The engine emits structural applicability plus evidence only: no meaning, polarity, grade or score field exists, `interpretationAllowed` is always `false`, and the initial data holds zero approved conventions. These tests establish engineering behaviour; they do not adopt D-2, approve a convention, or release an interpretation.
+
+Fixtures live in `backend/test/fixtures/formationsV3Charts.mjs`. `engineChart(year, month, hour, gender, day = 15)` reuses the `formationConsistency` recipe. `syntheticChart` builds structural witnesses with the full `CUNG_CHUC` labels (Quan Lộc is Mệnh + 4), explicit `castStarIds` for the unknown-versus-absent distinction, and optional blanked function labels. Synthetic definitions, conventions and relations carry `usage: 'synthetic_test_fixture'`; the evaluator refuses any other override, so a test seam cannot become an approval path.
+
+Oracles are independent of the evaluator. Every real-chart case re-asserts the star placement on raw `tuviInfo.boxes` by string parsing, then compares against a literal expected status written from the cited source text (the span files under `docs/knowledge/passages/` and `docs/knowledge/reviews/nguyet-lang-thien-mon/`, `docs/knowledge/combination-research.json`, `docs/knowledge/decisions/*.json` and `docs/knowledge/interpretation-decisions/*.json`), so engine drift fails loudly. Evidence digests are recomputed in the test over the trimmed, CRLF-normalised span. The Rule E matrix (6 × 6 × 3) copies the oracle formula from the existing V3 Rule E peer test. The cohort property (1984–1995 × 12 months × hours {0, 6, 12, 18} × both genders, 1,152 charts) asserts invariants only: a positive status requires complete evidence and no missing or blocked operand, and FD-01, FD-03, FD-04, FD-05 and FD-P58 are never positive, so only FD-02 and FD-06 can reach APPLIES. FD-03 gates on the `bright` condition both reviewers accepted in `decisions/ta-huu-dong-cung.json`; because no brightness table or source-bound star set exists, a Tả/Hữu geometry match is UNRESOLVED (engine fixtures D13 and D14), and in the cohort it never even matches.
+
+Trust and seams: only `loadFormationSources` over pinned repository files produces trusted evidence, and it is a read-only table (get / has / keys). `bindEvidence` is a pure helper whose output the evaluator ignores, so the Sources tests tamper with a temporary copy of the pinned files (`makeRoot`) instead of injecting evidence. Evidence must also match the definition it is attached to, and an unsourced peer can never be positive whatever evidence it is given. Every condition of the accepted decision file must be encoded or explicitly non-gating with a justification (`decisionConditions`), otherwise the evidence is INCOMPLETE. Synthetic definitions need a `synthetic_` identity, may reference only synthetic conventions, and a convention override can never reuse a V1 convention id. Non-V1 definitions are revalidated on every call.
+
+Anchor handling extends V3: `evaluateV3Batch` fails a whole batch with `RELATION_ANCHOR_MISMATCH` when peers sit on different function palaces, whereas M5 keeps a same-anchor peer on a different palace silent (DISJOINT) only when both sides are fully decided. Every unresolved leaf counts as a possible anchor even when its parent decided, and anything not fully decided is UNKNOWN, which is live. This relaxation is an M5 extension beyond V3, covered by tests P4, P5 and P5b.
