@@ -48,6 +48,17 @@ test('synthetic exceptions and invalid V3 requests expose neither inputs nor pri
 
 test('standalone smoke CLI passes healthy service and detects leaks and command failures safely', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'smoke-sentinel-')), log = join(dir, 'service.log');
+    const shellQuote = value => {
+        if (process.platform === 'win32') {
+            if (/[\"%!\r\n]/.test(value)) throw new Error('unsupported fixture command path');
+            return `\"${value}\"`;
+        }
+        return `'${value.replaceAll("'", "'\\''")}'`;
+    };
+    const commandFor = path => `${shellQuote(process.execPath)} ${shellQuote(path)}`;
+    const stderrScript = join(dir, 'stderr-leak.cjs'), failedScript = join(dir, 'stderr-failure.cjs');
+    writeFileSync(stderrScript, "process.stdout.write('POST /api/charts/generate\\n'); process.stderr.write('Smoke Sentinel Qzxw');\n");
+    writeFileSync(failedScript, "process.stderr.write('Smoke Sentinel Qzxw'); process.exitCode = 1;\n");
     const oldDb = process.env.SQLITE_PATH;
     process.env.SQLITE_PATH = join(dir, 'test.sqlite');
     initDatabase();
@@ -71,7 +82,11 @@ test('standalone smoke CLI passes healthy service and detects leaks and command 
         assert.equal(result.code, 1); assert.equal(/FAIL  service logs contain no sentinel birth inputs/.test(result.output), true, 'leak was reported');
         assert.equal(/first line 2, category IDs [0-9,]+/.test(result.output), true, 'redacted leak location was reported');
         assert.equal(forbidden.test(result.output), false, 'CLI output privacy');
-        const failedCommand = await run({ SMOKE_LOG_FILE: '', SMOKE_LOG_COMMAND: 'printf "Smoke Sentinel Qzxw" >&2; exit 1' });
+        const stderrLeak = await run({ SMOKE_LOG_FILE: '', SMOKE_LOG_COMMAND: commandFor(stderrScript) });
+        assert.equal(stderrLeak.code, 1);
+        assert.equal(/FAIL  service logs contain no sentinel birth inputs/.test(stderrLeak.output), true, 'successful command stderr leak was reported');
+        assert.equal(forbidden.test(stderrLeak.output), false, 'successful command stderr privacy');
+        const failedCommand = await run({ SMOKE_LOG_FILE: '', SMOKE_LOG_COMMAND: commandFor(failedScript) });
         assert.equal(failedCommand.code, 1); assert.equal(/FAIL  read service logs/.test(failedCommand.output), true, 'log command failure was reported');
         assert.equal(forbidden.test(failedCommand.output), false, 'command stderr privacy');
     } finally {

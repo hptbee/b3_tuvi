@@ -16,7 +16,7 @@
 //
 // Exit 0 when every check passes; 1 with a list of failures otherwise. It sends fixed sentinel birth
 // inputs (SENTINEL below) so log scans can prove they were not logged. It never prints response bodies.
-import { execSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -101,9 +101,15 @@ async function check(name, fn) {
 
 function readLogs() {
     if (process.env.SMOKE_LOG_COMMAND) {
-        return execSync(process.env.SMOKE_LOG_COMMAND, {
-            encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 30000, maxBuffer: 64 * 1024 * 1024
+        const limit = 64 * 1024 * 1024;
+        const result = spawnSync(process.env.SMOKE_LOG_COMMAND, {
+            shell: true, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 30000, maxBuffer: limit
         });
+        if (result.error || result.status !== 0 || result.signal ||
+            Buffer.byteLength(result.stdout || '') + Buffer.byteLength(result.stderr || '') > limit) {
+            throw new Error('log command failed');
+        }
+        return `${result.stdout}\n${result.stderr}`;
     }
     if (process.env.SMOKE_LOG_FILE) {
         return process.env.SMOKE_LOG_FILE.split(',').map(file => readFileSync(file.trim(), 'utf8')).join('\n');
