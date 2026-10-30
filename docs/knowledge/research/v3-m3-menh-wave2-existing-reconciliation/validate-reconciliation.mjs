@@ -134,7 +134,7 @@ export function validate(d) {
             if (sha(text) !== r.lineSha256) P.push(`${r.clauseId}: line hash`);
             const clause = r.segments.map(([a, b]) => text.slice(a, b)).join('，');
             if (clause !== r.clause || sha(clause) !== r.clauseSha256) P.push(`${r.clauseId}: clause text or hash`);
-            if (!['ENCODED', 'ENCODED_WITH_CONDITION_GAP', 'PARTIAL_NEW_UNIT', 'GAP_NEW_UNIT', 'STAR_IDENTITY', 'OUT_OF_CELL_ROUTED'].includes(r.coverage)) P.push(`${r.clauseId}: coverage ${r.coverage}`);
+            if (!['ENCODED', 'ENCODED_WITH_CONDITION_GAP', 'PARTIAL_NEW_UNIT', 'GAP_NEW_UNIT', 'STAR_IDENTITY', 'STAR_IDENTITY_PARTIAL_GAP', 'OUT_OF_CELL_ROUTED'].includes(r.coverage)) P.push(`${r.clauseId}: coverage ${r.coverage}`);
             if (['GAP_NEW_UNIT', 'PARTIAL_NEW_UNIT'].includes(r.coverage) !== (r.gapUnits.length > 0)) P.push(`${r.clauseId}: coverage and gap units disagree`);
         }
         const onRow = new Set(c.clauses.flatMap((r) => r.candidates));
@@ -230,6 +230,36 @@ export function validate(d) {
     if (d.verification.summary.failures !== 0) P.push('witness-verification.json reports failures');
     const nW = d.gapUnits.units.reduce((s, u) => s + u.witnesses.length, 0);
     if (d.verification.summary.witnesses !== nW) P.push('witness-verification.json witness count');
+    // 26. a fix that introduces a PROJECT_CONVENTION the unit's original node origins did not carry needs a decision gate,
+    //     mirrored on the candidate record
+    for (const f of inv.fixes) {
+        const orig = d.docs.nodeOrigins.units.find((u) => u.unit === f.candidate);
+        const before = new Set(orig.nodes.flatMap((n) => n.conventions || []));
+        const rep = f.nodeOriginsPatch.find((o) => o.op === 'replace' && /\/nodes$/.test(o.path));
+        const added = rep ? [...new Set(rep.value.filter((n) => n.origin === 'PROJECT_CONVENTION').flatMap((n) => n.conventions))].filter((c) => !before.has(c)) : [];
+        const k = inv.cells.flatMap((c) => c.candidates).find((c) => c.id === f.candidate);
+        if (added.length && !(f.requiresDecision || []).length) P.push(`${f.id}: introduces unruled convention(s) ${added.join(', ')} without requiresDecision`);
+        if ((f.requiresDecision || []).length && !(k?.requiresDecision || []).length) P.push(`${f.id}: requiresDecision not mirrored on ${f.candidate}`);
+    }
+    // 27. DSP-58 Rule C: a candidate whose primary line is in a 男命/女命 verse block must carry that native_sex gate
+    //     (after its fix, if it has one)
+    {
+        let patched = specs;
+        for (const f of inv.fixes) { try { patched = applyPatch(patched, f.specsPatch.filter((o) => !o.path.includes('/nodeLocators/'))); } catch { /* reported above */ } }
+        for (const c of inv.cells) {
+            const pc = d.docs.plan.cells.find((x) => x.cellId === c.cellId);
+            for (const k of c.candidates) {
+                const s = patched.candidates.find((x) => x.id === k.id);
+                const p = s.evidence.find((e) => e.role === 'primary' && e.source === 'J2');
+                if (!p) continue;
+                const blk = pc.j2Layout.natal.find((b) => p.startLine >= b.startLine && p.startLine <= b.endLine && /^VERSE_/.test(b.layer));
+                if (!blk) continue;
+                const sex = blk.layer === 'VERSE_MALE' ? 'male' : 'female';
+                const gate = (s.condition.items || []).some((n) => n.op === 'native_sex' && n.sex === sex);
+                if (!gate) P.push(`${k.id}: primary ${p.id} is in a ${blk.layer} block but the condition has no top-level native_sex ${sex} gate (DSP-58 Rule C)`);
+            }
+        }
+    }
     // 22. markdown rights rule
     for (const [f, text] of Object.entries(d.markdown)) {
         const m = text.replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '').match(/[㐀-鿿，]{7,}/g);
@@ -237,7 +267,7 @@ export function validate(d) {
     }
     // 23-25. authored / derived split (builder)
     const A = d.authored;
-    const DERIVED_CLAUSE = ['plan', 'line', 'lineSha256', 'layer', 'segments', 'clause', 'clauseSha256', 'encodability', 'planDependencies', 'pointer'];
+    const DERIVED_CLAUSE = ['plan', 'line', 'lineSha256', 'layer', 'segments', 'clause', 'clauseSha256', 'encodability', 'planDependencies', 'pointer', 'conditionFixes'];
     const DERIVED_CAND = ['cellId', 'starId', 'sourceEntry', 'pairStars', 'classification', 'encodingStatus', 'origin', 'pointers', 'ref001Unit', 'evidence', 'planClauseIds', 'currentMigration', 'register', 'disputes', 'reasons', 'dataNotes'];
     for (const c of A.cells) {
         for (const r of c.clauses) for (const k of DERIVED_CLAUSE) if (k in r) P.push(`inventory.authored.json: ${r.clauseId} carries derived field ${k}`);

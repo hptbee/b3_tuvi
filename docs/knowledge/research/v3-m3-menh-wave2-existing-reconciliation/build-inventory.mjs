@@ -23,7 +23,7 @@ const PACKET_REL = 'docs/knowledge/research/v3-m3-menh-wave2-existing-reconcilia
 const sha = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const readLF = (p) => readFileSync(join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
-const DISPOSITION_NOTE_AS_IS = 'Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields.';
+const DISPOSITION_NOTE_AS_IS = 'The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.';
 const REF001_NOTE = 'Same identity: star-specs.json carries the SPECS candidate as a Ref001 unit (source SPECS). Not a second encoding.';
 const LOGICAL = new Set(['and', 'or']);
 
@@ -114,6 +114,7 @@ export function build(authored, inputs) {
                 gapUnits: a.gapUnits.map((u) => { const r = gapRow(u); return { unitId: u, ...ptr(r.path, r.pointer, r.assert) }; }),
                 starIdentity: a.starIdentity.map((s) => starIdentity(s, lib, libIdx, P.starLibrary)),
                 route: a.route, note: a.note,
+                conditionFixes: authored.fixes.filter((f) => a.candidates.includes(f.candidate)).map((f) => f.id),
             };
         });
         return { ac, planIdx, ledIdx, ledDIdx, clauses };
@@ -147,8 +148,10 @@ export function build(authored, inputs) {
                 else { assert(rr.disposition === 'MIGRATED_UNRESOLVED', `${a.id}: reconciliation disposition ${rr.disposition}`); disposition = fix ? 'MIGRATE_WITH_CONDITION_FIX' : 'MIGRATE_AS_IS'; }
             }
             const reasons = [];
+            assert(typeof a.comparison === 'string' && a.comparison.startsWith(`Compared ${spec.evidence.find((e) => e.role === 'primary').id}`), `${a.id}: authored comparison missing or not about its primary locator`);
             if (disposition === 'BLOCKED') reasons.push(`The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus "${rg.researchStatus}"). Migrating it now would only re-stage a blocked record.`);
             else if (disposition === 'MIGRATE_AS_IS') reasons.push(DISPOSITION_NOTE_AS_IS);
+            reasons.push(a.comparison);
             if (fix) reasons.push(`${fix.id}: ${fix.missing}`);
             const dataNotes = [];
             const ms = spec.statement?.meaningSummary;

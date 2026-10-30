@@ -385,70 +385,6 @@
      "id": "positive",
      "role": "POSITIVE",
      "cast": {
-      "day": 6,
-      "month": 7,
-      "year": 1987,
-      "hour": 1,
-      "gender": 1
-     },
-     "calendarCertainty": "COMPUTED",
-     "requiredFacts": {
-      "palaces": [
-       {
-        "palace": "menh",
-        "branch": "Ngọ",
-        "main": [
-         "tu_vi"
-        ],
-        "has": [],
-        "lacks": []
-       }
-      ],
-      "birthStem": "Đinh",
-      "sex": "male"
-     },
-     "observed": {
-      "birthStem": "Đinh",
-      "yearBranch": "Mão",
-      "sex": "male",
-      "menhBranch": "Ngọ",
-      "menhMain": [
-       "tu_vi"
-      ],
-      "menhOther": [
-       "an_quang",
-       "bac_si",
-       "loc_ton",
-       "thien_dieu",
-       "thien_hy",
-       "thien_y",
-       "thieu_am"
-      ],
-      "thanPalace": "phuc_duc",
-      "thanBranch": "Thân",
-      "menhZone": [
-       "menh@Ngọ:an_quang+bac_si+loc_ton+thien_dieu+thien_hy+thien_y+thieu_am+tu_vi",
-       "quan_loc@Tuất:benh_phu+dia_khong+dia_vong+liem_trinh+long_duc+thien_phu",
-       "tai_bach@Dần:quoc_an+thien_hinh+thien_quan+thien_tuong+truc_phu+tuong_quan+vu_khuc",
-       "thien_di@Tí:dao_hoa+dia_giai+dia_kiep+hong_loan+phi_liem+phuc_duc+tham_lang+thien_duc"
-      ]
-     },
-     "expected": "UNRESOLVED",
-     "decisive": [],
-     "alternativeResults": {
-      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
-      "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
-     },
-     "readingAlternativeResults": {
-      "RU.READING_OPEN/MENH_OR_THAN": "APPLIES"
-     },
-     "why": "Male chart, Tử Vi alone in Mệnh, Thân elsewhere. The body_palace placeholder (命身相遇) is open: UNRESOLVED. Under the MENH_OR_THAN reading it would APPLY."
-    },
-    {
-     "kind": "ENGINE_CAST",
-     "id": "positive_menh_than_same",
-     "role": "UNRESOLVED",
-     "cast": {
       "day": 24,
       "month": 6,
       "year": 2006,
@@ -508,7 +444,71 @@
      "livePeers": [
       "menh:tu_vi@J2:129"
      ],
-     "why": "Male chart, Tử Vi alone in Mệnh and Thân in the same palace (命身同宮). The evaluator has no body_palace predicate, so it stays UNRESOLVED (PREDICATE_UNSUPPORTED); recorded so the predicate implementation has a known chart."
+     "why": "Male chart, Tử Vi alone in Mệnh and Thân in the same palace (命身同宮): the chart the clause describes under both readings. The evaluator has no body_palace predicate, so it is UNRESOLVED (PREDICATE_UNSUPPORTED) today; once body_palace lands it APPLIES."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "unresolved_than_elsewhere",
+     "role": "UNRESOLVED",
+     "cast": {
+      "day": 6,
+      "month": 7,
+      "year": 1987,
+      "hour": 1,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Ngọ",
+        "main": [
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Đinh",
+      "sex": "male"
+     },
+     "observed": {
+      "birthStem": "Đinh",
+      "yearBranch": "Mão",
+      "sex": "male",
+      "menhBranch": "Ngọ",
+      "menhMain": [
+       "tu_vi"
+      ],
+      "menhOther": [
+       "an_quang",
+       "bac_si",
+       "loc_ton",
+       "thien_dieu",
+       "thien_hy",
+       "thien_y",
+       "thieu_am"
+      ],
+      "thanPalace": "phuc_duc",
+      "thanBranch": "Thân",
+      "menhZone": [
+       "menh@Ngọ:an_quang+bac_si+loc_ton+thien_dieu+thien_hy+thien_y+thieu_am+tu_vi",
+       "quan_loc@Tuất:benh_phu+dia_khong+dia_vong+liem_trinh+long_duc+thien_phu",
+       "tai_bach@Dần:quoc_an+thien_hinh+thien_quan+thien_tuong+truc_phu+tuong_quan+vu_khuc",
+       "thien_di@Tí:dao_hoa+dia_giai+dia_kiep+hong_loan+phi_liem+phuc_duc+tham_lang+thien_duc"
+      ]
+     },
+     "expected": "UNRESOLVED",
+     "decisive": [],
+     "alternativeResults": {
+      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
+      "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
+     },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_OR_THAN": "APPLIES"
+     },
+     "why": "Male chart, Tử Vi alone in Mệnh, Thân elsewhere: UNRESOLVED today; under the encoded reading (Thân must hold Tử Vi too) it becomes DOES_NOT_APPLY once body_palace lands, and under MENH_OR_THAN it APPLIES. Not a positive."
     },
     {
      "kind": "ENGINE_CAST",
@@ -792,6 +792,46 @@
      }
     },
     {
+     "reading": "RU.READING_OPEN/XIANG_ZUOYOU_ANY",
+     "semantics": "相佐 = 天相 or the assistants 左右 (Tả Phù or Hữu Bật), any one in Mệnh (宮中).",
+     "side": "condition",
+     "path": "$.items[2]",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "native_sex",
+        "sex": "male"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "tu_vi"
+       },
+       {
+        "op": "or",
+        "items": [
+         {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "thien_tuong"
+         },
+         {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "ta_phu"
+         },
+         {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "huu_bat"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
      "reading": "RU.READING_OPEN/XIANG_ZUO_BOTH",
      "semantics": "相佐 = 天相 and 左輔 (Tả Phù), both in Mệnh (宮中).",
      "side": "condition",
@@ -1016,6 +1056,7 @@
      "alternativeResults": {},
      "readingAlternativeResults": {
       "RU.READING_OPEN/XIANG_ZUO_ANY": "APPLIES",
+      "RU.READING_OPEN/XIANG_ZUOYOU_ANY": "APPLIES",
       "RU.READING_OPEN/XIANG_ZUO_BOTH": "DOES_NOT_APPLY"
      },
      "livePeers": [
@@ -1083,6 +1124,7 @@
      "alternativeResults": {},
      "readingAlternativeResults": {
       "RU.READING_OPEN/XIANG_ZUO_ANY": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/XIANG_ZUOYOU_ANY": "DOES_NOT_APPLY",
       "RU.READING_OPEN/XIANG_ZUO_BOTH": "DOES_NOT_APPLY"
      },
      "livePeers": [
@@ -1148,6 +1190,7 @@
      "alternativeResults": {},
      "readingAlternativeResults": {
       "RU.READING_OPEN/XIANG_ZUO_ANY": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/XIANG_ZUOYOU_ANY": "DOES_NOT_APPLY",
       "RU.READING_OPEN/XIANG_ZUO_BOTH": "DOES_NOT_APPLY"
      },
      "livePeers": [
@@ -1211,6 +1254,7 @@
      "alternativeResults": {},
      "readingAlternativeResults": {
       "RU.READING_OPEN/XIANG_ZUO_ANY": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/XIANG_ZUOYOU_ANY": "DOES_NOT_APPLY",
       "RU.READING_OPEN/XIANG_ZUO_BOTH": "DOES_NOT_APPLY"
      },
      "why": "Male chart, Mệnh holds Phá Quân only: host absent. DOES_NOT_APPLY."
@@ -2633,7 +2677,8 @@
    "readingAlternatives": [],
    "notComputable": [
     "body_palace predicate (H-P2-1)",
-    "RU.UNDEFINED_SET (吉星)"
+    "RU.UNDEFINED_SET (吉星)",
+    "M3W2D-SHEN-HOST/THAN_PALACE_TARGET (target the Thân palace itself; needs body_palace)"
    ],
    "inadmissible": [],
    "disputes": [
@@ -2644,6 +2689,7 @@
    "blockers": [
     "H-P2-1 body_palace",
     "RU.UNDEFINED_SET (吉星同主照)",
+    "D-8 (M3W2D-SHEN-HOST: a 身宮 clause hosted in the Mệnh cell)",
     "DSP-58 (女命 heading; ruled sex gate, open dispute)"
    ],
    "exclusionRule": {
@@ -2659,7 +2705,13 @@
    "notes": "Tử Vi and Thiên Phủ share a palace only at Dần/Thân, so no branch leaf is needed. The clause is a Thân-palace statement; it belongs to this cell only on 命身同宮 charts, which the body_palace placeholder keeps open.",
    "timing": "NATAL",
    "nature": "TRADITIONAL_SYMBOLIC",
-   "conventions": [],
+   "conventions": [
+    {
+     "id": "M3W2D-SHEN-HOST",
+     "side": "condition",
+     "path": "$.items[1]"
+    }
+   ],
    "nodes": [
     {
      "side": "condition",
@@ -2680,8 +2732,11 @@
      "side": "condition",
      "path": "$.items[1]",
      "op": "same_palace",
-     "origin": "SOURCE_STATED",
-     "conventions": []
+     "origin": "PROJECT_CONVENTION",
+     "conventions": [
+      "M3W2D-SHEN-HOST"
+     ],
+     "rule": "The text says 身宮 (Thân palace), not Mệnh: the same_palace node targets Mệnh only because the clause is hosted in the Mệnh cell (applies when Mệnh and Thân coincide)"
     },
     {
      "side": "condition",
@@ -2778,69 +2833,6 @@
      "id": "positive",
      "role": "POSITIVE",
      "cast": {
-      "day": 13,
-      "month": 3,
-      "year": 2013,
-      "hour": 2,
-      "gender": -1
-     },
-     "calendarCertainty": "COMPUTED",
-     "requiredFacts": {
-      "palaces": [
-       {
-        "palace": "menh",
-        "branch": "Dần",
-        "main": [
-         "thien_phu",
-         "tu_vi"
-        ],
-        "has": [],
-        "lacks": []
-       }
-      ],
-      "birthStem": "Quý",
-      "sex": "female"
-     },
-     "observed": {
-      "birthStem": "Quý",
-      "yearBranch": "Tị",
-      "sex": "female",
-      "menhBranch": "Dần",
-      "menhMain": [
-       "thien_phu",
-       "tu_vi"
-      ],
-      "menhOther": [
-       "kiep_sat",
-       "luu_ha",
-       "phuc_duc",
-       "thanh_long",
-       "thien_dieu",
-       "thien_duc",
-       "thien_y"
-      ],
-      "thanPalace": "phuc_duc",
-      "thanBranch": "Thìn",
-      "menhZone": [
-       "menh@Dần:kiep_sat+luu_ha+phuc_duc+thanh_long+thien_dieu+thien_duc+thien_phu+thien_y+tu_vi",
-       "quan_loc@Ngọ:dao_hoa+liem_trinh+phi_liem+tam_thai+thien_khong+thien_quan+thien_tuong+thieu_duong",
-       "tai_bach@Tuất:dia_khong+dia_vong+hong_loan+nguyet_duc+phuc_binh+thien_hinh+thien_tru+tu_phu+vu_khuc",
-       "thien_di@Thân:bat_toa+benh_phu+co_than+dia_giai+quoc_an+that_sat+thieu_am"
-      ]
-     },
-     "expected": "UNRESOLVED",
-     "decisive": [],
-     "alternativeResults": {},
-     "livePeers": [
-      "menh:tu_vi@J2:127"
-     ],
-     "why": "Female chart, Tử Vi with Thiên Phủ in Mệnh (Dần/Thân). body_palace (守身宮) and 吉星 are open: UNRESOLVED."
-    },
-    {
-     "kind": "ENGINE_CAST",
-     "id": "positive_menh_than_same",
-     "role": "UNRESOLVED",
-     "cast": {
       "day": 10,
       "month": 8,
       "year": 2003,
@@ -2897,7 +2889,70 @@
      "livePeers": [
       "menh:tu_vi@J2:127"
      ],
-     "why": "Female chart, Tử Phủ in Mệnh and Thân in the same palace: still UNRESOLVED (no body_palace predicate; 吉星 undefined)."
+     "why": "Female chart, Tử Phủ in Mệnh and Thân in the same palace (命身同宮): the only case in which this 身宮 clause belongs to the Mệnh cell. UNRESOLVED today (no body_palace predicate; 吉星 undefined)."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "unresolved_than_elsewhere",
+     "role": "UNRESOLVED",
+     "cast": {
+      "day": 13,
+      "month": 3,
+      "year": 2013,
+      "hour": 2,
+      "gender": -1
+     },
+     "calendarCertainty": "COMPUTED",
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Dần",
+        "main": [
+         "thien_phu",
+         "tu_vi"
+        ],
+        "has": [],
+        "lacks": []
+       }
+      ],
+      "birthStem": "Quý",
+      "sex": "female"
+     },
+     "observed": {
+      "birthStem": "Quý",
+      "yearBranch": "Tị",
+      "sex": "female",
+      "menhBranch": "Dần",
+      "menhMain": [
+       "thien_phu",
+       "tu_vi"
+      ],
+      "menhOther": [
+       "kiep_sat",
+       "luu_ha",
+       "phuc_duc",
+       "thanh_long",
+       "thien_dieu",
+       "thien_duc",
+       "thien_y"
+      ],
+      "thanPalace": "phuc_duc",
+      "thanBranch": "Thìn",
+      "menhZone": [
+       "menh@Dần:kiep_sat+luu_ha+phuc_duc+thanh_long+thien_dieu+thien_duc+thien_phu+thien_y+tu_vi",
+       "quan_loc@Ngọ:dao_hoa+liem_trinh+phi_liem+tam_thai+thien_khong+thien_quan+thien_tuong+thieu_duong",
+       "tai_bach@Tuất:dia_khong+dia_vong+hong_loan+nguyet_duc+phuc_binh+thien_hinh+thien_tru+tu_phu+vu_khuc",
+       "thien_di@Thân:bat_toa+benh_phu+co_than+dia_giai+quoc_an+that_sat+thieu_am"
+      ]
+     },
+     "expected": "UNRESOLVED",
+     "decisive": [],
+     "alternativeResults": {},
+     "livePeers": [
+      "menh:tu_vi@J2:127"
+     ],
+     "why": "Female chart, Tử Phủ in Mệnh, Thân elsewhere: UNRESOLVED today; it becomes DOES_NOT_APPLY once body_palace lands (Tử Vi is not in the Thân palace). Not a positive."
     },
     {
      "kind": "ENGINE_CAST",
@@ -3111,7 +3166,39 @@
      }
     }
    ],
-   "readingAlternatives": [],
+   "readingAlternatives": [
+    {
+     "reading": "RU.READING_OPEN/MENH_AND_THAN",
+     "semantics": "命身宮 read as \"Thiên Phủ in both Mệnh and Thân\" (命身同宮), the reading 17a encodes for 命身相遇: adds the body_palace placeholder.",
+     "side": "condition",
+     "path": "$",
+     "condition": {
+      "op": "and",
+      "items": [
+       {
+        "op": "native_sex",
+        "sex": "female"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "thien_phu"
+       },
+       {
+        "op": "tam_hop",
+        "target": "menh",
+        "starIds": [
+         "tu_vi"
+        ]
+       },
+       {
+        "op": "unresolved",
+        "operand": "formation"
+       }
+      ]
+     }
+    }
+   ],
    "notComputable": [
     "ZHAO-ZONE/TAM_PHUONG (照 also from the opposite palace): not admissible here, 三合 states the zone"
    ],
@@ -3295,6 +3382,9 @@
      "alternativeResults": {
       "M3W2D-SANHE-OWN/TRINE_PARTNERS_ONLY@condition:$.items[2]": "APPLIES"
      },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_AND_THAN": "UNRESOLVED"
+     },
      "why": "Female chart, Thiên Phủ in Mệnh with its co-host (Vũ Khúc at Tí/Ngọ or Liêm Trinh at Thìn/Tuất), Tử Vi in a tam hợp partner palace (三合照). APPLIES; M3W2D-SANHE-OWN is not decisive (Tử Vi is not in Mệnh itself). A solo Thiên Phủ never has Tử Vi in its tam hợp (pool sweep)."
     },
     {
@@ -3358,6 +3448,9 @@
      ],
      "alternativeResults": {
       "M3W2D-SANHE-OWN/TRINE_PARTNERS_ONLY@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_AND_THAN": "UNRESOLVED"
      },
      "why": "Female chart, Tử Phủ in Mệnh (Dần/Thân): Tử Vi is in the tam hợp only through Mệnh itself. APPLIES_UNDER_CONVENTION {M3W2D-SANHE-OWN}: TRINE_PARTNERS_ONLY gives DOES_NOT_APPLY."
     },
@@ -3429,6 +3522,9 @@
      "alternativeResults": {
       "M3W2D-SANHE-OWN/TRINE_PARTNERS_ONLY@condition:$.items[2]": "DOES_NOT_APPLY"
      },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_AND_THAN": "DOES_NOT_APPLY"
+     },
      "why": "Male chart, same geometry: 女命 gate fails. DOES_NOT_APPLY."
     },
     {
@@ -3485,6 +3581,9 @@
      "decisive": [],
      "alternativeResults": {
       "M3W2D-SANHE-OWN/TRINE_PARTNERS_ONLY@condition:$.items[2]": "DOES_NOT_APPLY"
+     },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_AND_THAN": "DOES_NOT_APPLY"
      },
      "why": "Female chart, Thiên Phủ in Mệnh, Tử Vi outside Mệnh's tam hợp. DOES_NOT_APPLY."
     },
@@ -3556,6 +3655,9 @@
      "decisive": [],
      "alternativeResults": {
       "M3W2D-SANHE-OWN/TRINE_PARTNERS_ONLY@condition:$.items[2]": "CONTESTED"
+     },
+     "readingAlternativeResults": {
+      "RU.READING_OPEN/MENH_AND_THAN": "UNRESOLVED"
      },
      "livePeers": [
       "menh:thien_phu@J2:237"

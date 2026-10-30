@@ -77,7 +77,7 @@
   },
   "gapUnits": {
    "path": "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/gap-units.json",
-   "fileLfSha256": "82d1408826183ea25110322f685186b165ce53e5974b8496c51e0fc8c773e234"
+   "fileLfSha256": "76fe346785b5d3eb7da209ff058cc8e1c0187bb91655dc53fdb2fc281f22e864"
   }
  },
  "vocabulary": {
@@ -93,7 +93,8 @@
    "PARTIAL_NEW_UNIT": "Part encoded; the rest is a new gap unit.",
    "GAP_NEW_UNIT": "No existing encoding in any role: new gap unit(s).",
    "STAR_IDENTITY": "Encoded (or routed) as STAR_IDENTITY in star-library-v2, not a Mệnh placement (contract §3.2, M-D6).",
-   "OUT_OF_CELL_ROUTED": "The clause's operand is another palace; routed, not authored here."
+   "OUT_OF_CELL_ROUTED": "The clause's operand is another palace; routed, not authored here.",
+   "STAR_IDENTITY_PARTIAL_GAP": "Part of the row is a STAR_IDENTITY theme in star-library-v2; the rest (a physical description) is in no star-library field: an identity gap, routed to the STAR_IDENTITY record and not authored here (OQ-1)."
   },
   "encodeStatus": "Gap units use the Wave 1 vocabulary: READY, READY_PENDING_DECISION, ENCODABLE_PENDING_RESEARCH, NEEDS_PREDICATE, MIGRATION_PENDING (wave1a).",
   "pointer": "{path, pointer (RFC 6901), assert}: the value at pointer must carry every assert field with an equal value.",
@@ -108,14 +109,14 @@
    "MIGRATE_WITH_CONDITION_FIX": 1
   },
   "gapUnits": 5,
-  "fixesRecorded": 4
+  "fixesRecorded": 5
  },
  "fixes": [
   {
    "id": "F1",
    "candidate": "CSI-v1-tu_vi-menh-13",
    "kind": "CONDITION_FIX",
-   "missing": "The named eight-star list and the stated 三合 zone (the candidate's own classificationReason already rules the DSP-59 quorum in, but the tree kept a bare placeholder).",
+   "missing": "The eight named stars and the stated 三合 zone have no node (the candidate's own classificationReason already rules the DSP-59 quorum in, but the tree kept a bare placeholder). The fix introduces two unruled choices, the DSP-59 quorum and M3W2D-SANHE-OWN (tam_hop with Mệnh included), so it needs D-8 before it is applied.",
    "literal": "若與府相左右日月昌曲三合嘉會極急，食祿千鍾巨富大貴",
    "specsPatch": [
     {
@@ -957,11 +958,12 @@
        "side": "condition",
        "path": "$.items[1]",
        "op": "or",
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
        "origin": "PROJECT_CONVENTION",
        "conventions": [
-        "DSP-59"
+        "DSP-59",
+        "M3W2D-SANHE-OWN"
        ],
        "evidence": [
         "J2:127"
@@ -971,14 +973,15 @@
        "side": "condition",
        "path": "$.items[1].items[0]",
        "op": "or",
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
        "origin": "PROJECT_CONVENTION",
        "conventions": [
         "DSP-59"
        ],
        "withinConventions": [
-        "DSP-59"
+        "DSP-59",
+        "M3W2D-SANHE-OWN"
        ],
        "evidence": [
         "J2:127"
@@ -988,7 +991,7 @@
        "side": "condition",
        "path": "$.items[1].items[0].items[0]",
        "op": "or",
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
        "origin": "PROJECT_CONVENTION",
        "conventions": [
@@ -996,7 +999,7 @@
        ],
        "withinConventions": [
         "DSP-59",
-        "DSP-59"
+        "M3W2D-SANHE-OWN"
        ],
        "evidence": [
         "J2:127"
@@ -1013,10 +1016,12 @@
          "thien_tuong"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1035,10 +1040,12 @@
          "ta_phu"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1057,10 +1064,12 @@
          "huu_bat"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1079,10 +1088,12 @@
          "thai_duong"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1101,10 +1112,12 @@
          "thai_am"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1123,10 +1136,12 @@
          "van_xuong"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1145,10 +1160,12 @@
          "van_khuc"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1167,10 +1184,12 @@
          "ta_phu"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1182,7 +1201,7 @@
        "side": "condition",
        "path": "$.items[1].items[0].items[1]",
        "op": "or",
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
        "origin": "PROJECT_CONVENTION",
        "conventions": [
@@ -1190,7 +1209,7 @@
        ],
        "withinConventions": [
         "DSP-59",
-        "DSP-59"
+        "M3W2D-SANHE-OWN"
        ],
        "evidence": [
         "J2:127"
@@ -1207,10 +1226,12 @@
          "huu_bat"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1229,10 +1250,12 @@
          "thai_duong"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1251,10 +1274,12 @@
          "thai_am"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1273,10 +1298,12 @@
          "van_xuong"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1295,10 +1322,12 @@
          "van_khuc"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1317,10 +1346,12 @@
          "huu_bat"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1339,10 +1370,12 @@
          "thai_duong"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1361,10 +1394,12 @@
          "thai_am"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1376,7 +1411,7 @@
        "side": "condition",
        "path": "$.items[1].items[0].items[2]",
        "op": "or",
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
        "origin": "PROJECT_CONVENTION",
        "conventions": [
@@ -1384,7 +1419,7 @@
        ],
        "withinConventions": [
         "DSP-59",
-        "DSP-59"
+        "M3W2D-SANHE-OWN"
        ],
        "evidence": [
         "J2:127"
@@ -1401,10 +1436,12 @@
          "van_xuong"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1423,10 +1460,12 @@
          "van_khuc"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1445,10 +1484,12 @@
          "thai_duong"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1467,10 +1508,12 @@
          "thai_am"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1489,10 +1532,12 @@
          "van_xuong"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1511,10 +1556,12 @@
          "van_khuc"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1533,10 +1580,12 @@
          "thai_am"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1555,10 +1604,12 @@
          "van_xuong"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1570,7 +1621,7 @@
        "side": "condition",
        "path": "$.items[1].items[0].items[3]",
        "op": "or",
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
        "origin": "PROJECT_CONVENTION",
        "conventions": [
@@ -1578,7 +1629,7 @@
        ],
        "withinConventions": [
         "DSP-59",
-        "DSP-59"
+        "M3W2D-SANHE-OWN"
        ],
        "evidence": [
         "J2:127"
@@ -1595,10 +1646,12 @@
          "van_khuc"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1617,10 +1670,12 @@
          "van_xuong"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1639,10 +1694,12 @@
          "van_khuc"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1661,10 +1718,12 @@
          "van_khuc"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1676,14 +1735,15 @@
        "side": "condition",
        "path": "$.items[1].items[1]",
        "op": "and",
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
        "origin": "PROJECT_CONVENTION",
        "conventions": [
         "DSP-59"
        ],
        "withinConventions": [
-        "DSP-59"
+        "DSP-59",
+        "M3W2D-SANHE-OWN"
        ],
        "evidence": [
         "J2:127"
@@ -1693,7 +1753,7 @@
        "side": "condition",
        "path": "$.items[1].items[1].items[0]",
        "op": "or",
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
        "origin": "PROJECT_CONVENTION",
        "conventions": [
@@ -1701,7 +1761,7 @@
        ],
        "withinConventions": [
         "DSP-59",
-        "DSP-59"
+        "M3W2D-SANHE-OWN"
        ],
        "evidence": [
         "J2:127"
@@ -1717,10 +1777,12 @@
          "thien_phu"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1738,10 +1800,12 @@
          "thien_tuong"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1759,10 +1823,12 @@
          "ta_phu"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1780,10 +1846,12 @@
          "huu_bat"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1801,10 +1869,12 @@
          "thai_duong"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1822,10 +1892,12 @@
          "thai_am"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1843,10 +1915,12 @@
          "van_xuong"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1864,10 +1938,12 @@
          "van_khuc"
         ]
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
-       "origin": "SOURCE_STATED",
-       "conventions": [],
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "M3W2D-SANHE-OWN"
+       ],
        "withinConventions": [
         "DSP-59"
        ],
@@ -1882,7 +1958,7 @@
        "params": {
         "operand": "formation"
        },
-       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars of 三合嘉會 in the 三合 zone; tam_hop includes Mệnh itself (M3W2D-SANHE-OWN, D-8); 極急 stays open",
        "classId": "C04",
        "origin": "PROJECT_CONVENTION",
        "conventions": [
@@ -1890,7 +1966,7 @@
        ],
        "withinConventions": [
         "DSP-59",
-        "DSP-59"
+        "M3W2D-SANHE-OWN"
        ],
        "evidence": [
         "J2:127"
@@ -1929,6 +2005,7 @@
      "path": "/rows/12/conventions",
      "value": [
       "DSP-59",
+      "M3W2D-SANHE-OWN",
       "RU.READING_OPEN"
      ]
     },
@@ -1946,6 +2023,9 @@
     }
    ],
    "effect": "Charts with none of the eight in the tam hợp move from UNRESOLVED to DOES_NOT_APPLY; with one or more the result stays UNRESOLVED (極急). The candidate stays SPEC_ONLY (BLOCKED) either way. RD-05: Thái Dương and Thái Âm never enter Tử Vi's tam hợp (members kept: they are literal).",
+   "requiresDecision": [
+    "D-8 (DSP-59 quorum for 三合嘉會 and M3W2D-SANHE-OWN: whether 三合 includes Mệnh itself)"
+   ],
    "stillBlocked": [
     "SPEC_ONLY_NOT_EVALUABLE",
     "RU.READING_OPEN (極急)"
@@ -2726,6 +2806,279 @@
     "nodeOrigins": "docs/knowledge/research/v3-domain-rulings-p1/node-origins.json",
     "register": "docs/knowledge/research/v3-domain-rulings-p1/migration-register.json"
    }
+  },
+  {
+   "id": "F5",
+   "candidate": "CSI-v1-tu_vi-menh-17",
+   "kind": "CONDITION_FIX",
+   "missing": "J2:137 sits under the 男命 heading J2:135, and its sibling CSI-v1-tu_vi-menh-16 (same line) carries the native_sex male gate (DSP-58 ruling, policy Rule C), but this candidate has no sex node: as encoded it is live on female charts too.",
+   "literal": "二殺逢之壽不長",
+   "specsPatch": [
+    {
+     "op": "test",
+     "path": "/candidates/16/condition",
+     "value": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "tu_vi"
+       },
+       {
+        "op": "unresolved",
+        "operand": "formation"
+       }
+      ]
+     }
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/16/condition",
+     "value": {
+      "op": "and",
+      "items": [
+       {
+        "op": "native_sex",
+        "sex": "male"
+       },
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "tu_vi"
+       },
+       {
+        "op": "unresolved",
+        "operand": "formation"
+       }
+      ]
+     }
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/16/nodeLocators/condition",
+     "value": [
+      {
+       "path": "$",
+       "op": "and",
+       "evidence": [
+        "J2:137",
+        "J2:135"
+       ],
+       "rule": "AND"
+      },
+      {
+       "path": "$.items[0]",
+       "op": "native_sex",
+       "evidence": [
+        "J2:135"
+       ],
+       "rule": "男命 verse header J2:135 (native_sex male; DSP-58 ruling)"
+      },
+      {
+       "path": "$.items[1]",
+       "op": "star_present",
+       "evidence": [
+        "J2:137"
+       ],
+       "rule": "STAR_PRESENT"
+      },
+      {
+       "path": "$.items[2]",
+       "op": "unresolved",
+       "evidence": [
+        "J2:137"
+       ],
+       "rule": "two sát (二殺) identity open"
+      }
+     ]
+    },
+    {
+     "op": "test",
+     "path": "/candidates/16/disputes",
+     "value": [
+      "DSP-10"
+     ]
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/16/disputes",
+     "value": [
+      "DSP-10",
+      "DSP-58"
+     ]
+    }
+   ],
+   "nodeOriginsPatch": [
+    {
+     "op": "test",
+     "path": "/units/16/nodes",
+     "value": [
+      {
+       "side": "condition",
+       "path": "$",
+       "op": "and",
+       "rule": "AND",
+       "classId": "C33",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "evidence": [
+        "J2:137"
+       ]
+      },
+      {
+       "side": "condition",
+       "path": "$.items[0]",
+       "op": "star_present",
+       "params": {
+        "target": "menh",
+        "starId": "tu_vi"
+       },
+       "rule": "STAR_PRESENT",
+       "classId": "C33",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "evidence": [
+        "J2:137"
+       ]
+      },
+      {
+       "side": "condition",
+       "path": "$.items[1]",
+       "op": "unresolved",
+       "params": {
+        "operand": "formation"
+       },
+       "rule": "two sát (二殺) identity open",
+       "classId": "C20",
+       "origin": "RESEARCH_UNRESOLVED",
+       "conventions": [
+        "RU.ERSHA"
+       ],
+       "evidence": [
+        "J2:137"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "replace",
+     "path": "/units/16/nodes",
+     "value": [
+      {
+       "side": "condition",
+       "path": "$",
+       "op": "and",
+       "rule": "AND",
+       "classId": "C33",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "evidence": [
+        "J2:137",
+        "J2:135"
+       ]
+      },
+      {
+       "side": "condition",
+       "path": "$.items[0]",
+       "op": "native_sex",
+       "params": {
+        "sex": "male"
+       },
+       "rule": "男命 verse header J2:135 (native_sex male; DSP-58 ruling)",
+       "classId": "C14",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "evidence": [
+        "J2:135"
+       ]
+      },
+      {
+       "side": "condition",
+       "path": "$.items[1]",
+       "op": "star_present",
+       "params": {
+        "target": "menh",
+        "starId": "tu_vi"
+       },
+       "rule": "STAR_PRESENT",
+       "classId": "C33",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "evidence": [
+        "J2:137"
+       ]
+      },
+      {
+       "side": "condition",
+       "path": "$.items[2]",
+       "op": "unresolved",
+       "params": {
+        "operand": "formation"
+       },
+       "rule": "two sát (二殺) identity open",
+       "classId": "C20",
+       "origin": "RESEARCH_UNRESOLVED",
+       "conventions": [
+        "RU.ERSHA"
+       ],
+       "evidence": [
+        "J2:137"
+       ]
+      }
+     ]
+    }
+   ],
+   "registerPatch": [
+    {
+     "op": "test",
+     "path": "/rows/16/disputes",
+     "value": [
+      "DSP-10"
+     ]
+    },
+    {
+     "op": "replace",
+     "path": "/rows/16/disputes",
+     "value": [
+      "DSP-10",
+      "DSP-58"
+     ]
+    }
+   ],
+   "effect": "Female Tử Vi-in-Mệnh charts move from UNRESOLVED to DOES_NOT_APPLY; male charts stay UNRESOLVED (二殺 open). The candidate stays SPEC_ONLY (BLOCKED). The fix applies the already-ruled DSP-58 gate, so it needs no new decision.",
+   "stillBlocked": [
+    "SPEC_ONLY_NOT_EVALUABLE",
+    "RU.ERSHA (二殺)"
+   ],
+   "evidence": {
+    "poolTransitions": {
+     "DOES_NOT_APPLY->DOES_NOT_APPLY": 5625,
+     "UNRESOLVED->DOES_NOT_APPLY": 1729,
+     "UNRESOLVED->UNRESOLVED": 1621
+    },
+    "witness": {
+     "kind": "ENGINE_CAST",
+     "cast": {
+      "day": 19,
+      "month": 1,
+      "year": 1970,
+      "hour": 19,
+      "gender": -1
+     },
+     "calendarCertainty": "COMPUTED",
+     "menh": "Mão:tham_lang+tu_vi / dai_hao,hoa_quyen,ta_phu,thien_hu,tue_pha",
+     "sex": "female",
+     "birthStem": "Kỷ",
+     "currentCore": "UNRESOLVED",
+     "fixedCore": "DOES_NOT_APPLY"
+    }
+   },
+   "targets": {
+    "specs": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
+    "nodeOrigins": "docs/knowledge/research/v3-domain-rulings-p1/node-origins.json",
+    "register": "docs/knowledge/research/v3-domain-rulings-p1/migration-register.json"
+   }
   }
  ],
  "cells": [
@@ -2771,14 +3124,15 @@
     },
     "gapUnits": 4,
     "byCoverage": {
-     "STAR_IDENTITY": 2,
+     "STAR_IDENTITY": 1,
+     "STAR_IDENTITY_PARTIAL_GAP": 1,
      "ENCODED_WITH_CONDITION_GAP": 2,
      "ENCODED": 14,
      "GAP_NEW_UNIT": 2,
      "PARTIAL_NEW_UNIT": 1,
      "OUT_OF_CELL_ROUTED": 1
     },
-    "withFixRecorded": 3
+    "withFixRecorded": 4
    },
    "clauses": [
     {
@@ -2842,7 +3196,8 @@
       }
      ],
      "route": null,
-     "note": "Element, dipper, 化帝座, 為官祿主: star identity; \"governs is not occupies\" (contract §3.2). Not a Mệnh unit."
+     "note": "Element, dipper, 化帝座, 為官祿主: star identity; \"governs is not occupies\" (contract §3.2). Not a Mệnh unit.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-02",
@@ -2873,7 +3228,7 @@
       "DSP-64",
       "SCOPE-1"
      ],
-     "coverage": "STAR_IDENTITY",
+     "coverage": "STAR_IDENTITY_PARTIAL_GAP",
      "candidates": [],
      "gapUnits": [],
      "starIdentity": [
@@ -2897,7 +3252,8 @@
       }
      ],
      "route": null,
-     "note": "Character (忠厚老成，謙恭耿直) and 其威製七殺降火鈴 are STAR_IDENTITY themes of star-library-v2.tu_vi (M-D6). The physical description 面紫色或白青，腰背肥滿 is in no theme: an identity-text gap routed to the STAR_IDENTITY record, not a Mệnh placement unit (see README, \"Identity clauses\"). Not authored here, so no second unit exists for the themed claims."
+     "note": "Character (忠厚老成，謙恭耿直) and 其威製七殺降火鈴 are STAR_IDENTITY themes of star-library-v2.tu_vi (M-D6). The physical description (anchor 面紫色或白) is in no star-library field: an identity GAP, routed to the STAR_IDENTITY record; not authored as a Mệnh unit here (OQ-1).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-03",
@@ -2935,7 +3291,10 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "The tree has a bare formation placeholder; the named eight-star list and the stated 三合 zone are missing (fix F1)."
+     "note": "The tree has a bare formation placeholder; the named eight-star list and the stated 三合 zone are missing (fix F1).",
+     "conditionFixes": [
+      "F1"
+     ]
     },
     {
      "clauseId": "M3B1-tu_vi-04",
@@ -2971,7 +3330,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "與祿存同奇特 (-10); 不入廟無左右為孤君，亦清閑僧道 (-12, brightness D-1). -12 also overlaps the STAR_IDENTITY theme isolated_without_support (dual scope, not merged)."
+     "note": "與祿存同奇特 (-10); 不入廟無左右為孤君，亦清閑僧道 (-12, brightness D-1). -12 also overlaps the STAR_IDENTITY theme isolated_without_support (dual scope, not merged).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-05",
@@ -3003,7 +3363,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-06",
@@ -3041,7 +3402,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "常庶人吉 is a social-status scope, never a condition node."
+     "note": "常庶人吉 is a social-status scope, never a condition node.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-07",
@@ -3078,7 +3440,10 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "會吉 is stated but the tree has no node for it (fix F2)."
+     "note": "會吉 is stated but the tree has no node for it (fix F2).",
+     "conditionFixes": [
+      "F2"
+     ]
     },
     {
      "clauseId": "M3B1-tu_vi-08",
@@ -3110,7 +3475,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-09",
@@ -3146,7 +3512,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-10",
@@ -3181,7 +3548,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-11",
@@ -3220,7 +3588,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-12",
@@ -3256,7 +3625,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "DSP-22 pair with J2:274 (CSI-v1-tu_vi-menh-21): different lines, both kept."
+     "note": "DSP-22 pair with J2:274 (CSI-v1-tu_vi-menh-21): different lines, both kept.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-13",
@@ -3295,7 +3665,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "DSP-22 pair with J2:240 (CSI-v1-thien_phu-menh-06)."
+     "note": "DSP-22 pair with J2:240 (CSI-v1-thien_phu-menh-06).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-14",
@@ -3334,7 +3705,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "DSP-22 pair with J2:355 (CSI-v1-tu_vi-menh-24)."
+     "note": "DSP-22 pair with J2:355 (CSI-v1-tu_vi-menh-24).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-15",
@@ -3373,7 +3745,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "DSP-22 pair with J2:316 (CSI-v1-tu_vi-menh-23)."
+     "note": "DSP-22 pair with J2:316 (CSI-v1-tu_vi-menh-23).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-16",
@@ -3412,7 +3785,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "DSP-22 pair with J2:372 (CSI-v1-tu_vi-menh-25); DSP-61 against J2:367."
+     "note": "DSP-22 pair with J2:372 (CSI-v1-tu_vi-menh-25); DSP-61 against J2:367.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-17",
@@ -3465,7 +3839,8 @@
      ],
      "starIdentity": [],
      "route": null,
-     "note": "No candidate cites J2:136 in any role. 紫微天中第一星 is an identity phrase without a verdict (not a unit)."
+     "note": "No candidate cites J2:136 in any role. 紫微天中第一星 is an identity phrase without a verdict (not a unit).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-18",
@@ -3514,7 +3889,10 @@
      ],
      "starIdentity": [],
      "route": null,
-     "note": "-16 (只好空門) and -17 (壽不長) encode the two counter-clauses; the opening verdict 紫微守命最為良 had no unit."
+     "note": "-16 (只好空門) and -17 (壽不長) encode the two counter-clauses; the opening verdict 紫微守命最為 had no unit (18a). Condition gap: -17 lacks the 男命 gate that -16 has (fix F5).",
+     "conditionFixes": [
+      "F5"
+     ]
     },
     {
      "clauseId": "M3B1-tu_vi-19",
@@ -3552,7 +3930,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-20",
@@ -3590,7 +3969,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "若是空門為吉利 is kept inside -20 as a stated vocational exception (its publicationRestriction note); not split, so it is not encoded twice. Wave 1b split the parallel J2:323 若在空門享福 (thien_tuong:15b): an inconsistency recorded for the owner, not resolved here."
+     "note": "若是空門為吉利 is kept inside -20 as a stated vocational exception (its publicationRestriction note); not split, so it is not encoded twice. Wave 1b split the parallel J2:323 若在空門享福 (thien_tuong:15b): an inconsistency recorded for the owner, not resolved here.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-21",
@@ -3634,7 +4014,8 @@
      ],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-tu_vi-22",
@@ -3673,7 +4054,8 @@
       "cellId": "phu_the:tu_vi",
       "reason": "守夫宮: Tử Vi in the spouse palace (Phu Thê), stated inside the Mệnh entry. No SPECS candidate cites J2:142; the Phu Thê cell must author or reference it (never as a Mệnh unit, M-D6)."
      },
-     "note": null
+     "note": null,
+     "conditionFixes": []
     }
    ],
    "candidates": [
@@ -3812,7 +4194,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:128 (貴格) against M3B1-tu_vi-08 \"子宮喜丁己庚生人貴格\". Condition: star_present tu_vi; branch [Tí]; birth_stem [Đinh, Kỷ, Canh]. Exclusion: native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 2 open placeholder(s) (from J2:137, J2:139, J2:127, J2:135). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -3905,7 +4288,8 @@
      "disputes": [],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:128 (不耐久) against M3B1-tu_vi-09 \"子宮喜丁己庚生人貴格，壬癸生人不耐久\". Condition: star_present tu_vi; branch [Tí]; birth_stem [Nhâm, Quý]. No exclusion. Every condition the clause states is a node and no node adds an unstated condition."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -4048,7 +4432,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:129 (財官格) against M3B1-tu_vi-10 \"午宮入廟喜甲丁己生人財官格\". Condition: star_present tu_vi; branch [Ngọ]; birth_stem [Giáp, Đinh, Kỷ]. Exclusion: native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 2 open placeholder(s) (from J2:137, J2:139, J2:127, J2:135). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -4142,7 +4527,8 @@
      "disputes": [],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:129 (帶疾) against M3B1-tu_vi-11 \"午宮入廟喜甲丁己生人財官格，丙戊生人成敗帶疾\". Condition: star_present tu_vi; branch [Ngọ]; birth_stem [Bính, Mậu]. No exclusion. Every condition the clause states is a node and no node adds an unstated condition."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -4301,7 +4687,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:130 (貴不耐久) against M3B1-tu_vi-12 \"卯酉宮貪狼同度，乙辛甲庚生人貴不耐久\". Condition: same_palace [tu_vi, tham_lang]; branch [Mão, Dậu]; birth_stem [Ất, Tân, Giáp, Canh]. Exclusion: native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 2 open placeholder(s) (from J2:137, J2:139, J2:127, J2:135). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-22, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -4485,7 +4872,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:131 (財官格) against M3B1-tu_vi-13 \"寅申宮旺地與天府同度，甲庚丁己生人財官格\". Condition: same_palace [tu_vi, thien_phu]; branch [Dần, Thân]; birth_stem [Giáp, Canh, Đinh, Kỷ]. Exclusion: star_present dia_khong, dia_kiep; native_sex male; native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 3 open placeholder(s) (from J2:137, J2:139, J2:127, J2:246, J2:237, J2:135, J2:244). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-22, DSP-26, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -4650,7 +5038,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:132 (財官格) against M3B1-tu_vi-14 \"巳亥宮旺地與七殺同度，乙戊生人財官格\". Condition: same_palace [tu_vi, that_sat]; branch [Tị, Hợi]; birth_stem [Ất, Mậu]. Exclusion: native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 2 open placeholder(s) (from J2:137, J2:139, J2:127, J2:135). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-22, DSP-10, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -4807,7 +5196,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:133 (財官格) against M3B1-tu_vi-15 \"辰戌宮得地與天相同度，乙己甲庚癸生人財官格\". Condition: same_palace [tu_vi, thien_tuong]; branch [Thìn, Tuất]; birth_stem [Ất, Kỷ, Giáp, Canh, Quý]. Exclusion: native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 2 open placeholder(s) (from J2:137, J2:139, J2:127, J2:135). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-22, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -4972,7 +5362,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:134 (財官格) against M3B1-tu_vi-16 \"丑未宮入廟與破軍同度，乙己甲庚丁壬生人財官格\". Condition: same_palace [tu_vi, pha_quan]; branch [Sửu, Mùi]; birth_stem [Ất, Kỷ, Giáp, Canh, Đinh, Nhâm]. Exclusion: native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 2 open placeholder(s) (from J2:137, J2:139, J2:127, J2:135). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-22, DSP-58, DSP-64, DSP-61)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -5116,7 +5507,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:127 (奇特) against M3B1-tu_vi-04 \"與祿存同奇特，不入廟無左右為孤君，亦清閑僧道\". Condition: star_present tu_vi, loc_ton. Exclusion: native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 2 open placeholder(s) (from J2:137, J2:139, J2:135). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-31, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -5229,7 +5621,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:127 (胥吏) against M3B1-tu_vi-05 \"與破軍同為胥吏\". Condition: same_palace [tu_vi, pha_quan]; branch [Sửu, Mùi]. No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-07)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -5346,7 +5739,8 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:127 (孤君) against M3B1-tu_vi-04 \"與祿存同奇特，不入廟無左右為孤君，亦清閑僧道\". Condition: star_present tu_vi; brightness tu_vi [V, Đ, B, H]. No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-08, DSP-29)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -5498,10 +5892,13 @@
      "disposition": "BLOCKED",
      "reasons": [
       "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (text insufficient)\"). Migrating it now would only re-stage a blocked record.",
-      "F1: The named eight-star list and the stated 三合 zone (the candidate's own classificationReason already rules the DSP-59 quorum in, but the tree kept a bare placeholder)."
+      "Compared J2:127 (三合嘉會) against M3B1-tu_vi-03 \"若與府相左右日月昌曲三合嘉會極急，食祿千鍾巨富大貴\". Condition: star_present tu_vi; 1 open placeholder(s). No exclusion. Mismatch: see fix F1.",
+      "F1: The eight named stars and the stated 三合 zone have no node (the candidate's own classificationReason already rules the DSP-59 quorum in, but the tree kept a bare placeholder). The fix introduces two unruled choices, the DSP-59 quorum and M3W2D-SANHE-OWN (tam_hop with Mệnh included), so it needs D-8 before it is applied."
      ],
      "fix": "F1",
-     "requiresDecision": [],
+     "requiresDecision": [
+      "D-8"
+     ],
      "d1": null,
      "d3": null,
      "dataNotes": []
@@ -5611,7 +6008,8 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:127 (吉多) against M3B1-tu_vi-06 \"與羊陀火鈴沖合吉多亦發財，常庶人吉\". Condition: star_present tu_vi, kinh_duong, da_la, hoa_tinh, linh_tinh; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s). No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-32)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -5716,6 +6114,7 @@
      "disposition": "BLOCKED",
      "reasons": [
       "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:127 (旺夫益子) against M3B1-tu_vi-07 \"女命會吉清秀旺夫益子\". Condition: star_present tu_vi; native_sex female. No exclusion. Mismatch: see fix F2.",
       "F2: 會吉 (meets auspicious stars) is stated, and the candidate's summary and classificationReason name it, but the tree has no node for it: as encoded it MATCHes every female chart with Tử Vi in Mệnh."
      ],
      "fix": "F2",
@@ -5848,7 +6247,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:137 (空門) against M3B1-tu_vi-18 \"紫微守命最為良，二殺逢之壽不長，羊陀火鈴來相會，只好空門禮梵王。\". Condition: star_present tu_vi; native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s). No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-59, DSP-11)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -5957,9 +6357,11 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (text insufficient)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (text insufficient)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:137 (壽不長) against M3B1-tu_vi-18 \"紫微守命最為良，二殺逢之壽不長，羊陀火鈴來相會，只好空門禮梵王。\". Condition: star_present tu_vi; 1 open placeholder(s). No exclusion. Mismatch: see fix F5.",
+      "F5: J2:137 sits under the 男命 heading J2:135, and its sibling CSI-v1-tu_vi-menh-16 (same line) carries the native_sex male gate (DSP-58 ruling, policy Rule C), but this candidate has no sex node: as encoded it is live on female charts too."
      ],
-     "fix": null,
+     "fix": "F5",
      "requiresDecision": [],
      "d1": null,
      "d3": null,
@@ -6100,7 +6502,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:138 (富而不貴) against M3B1-tu_vi-19 \"紫微辰戌遇破軍，富而不貴有虛名，若逢貪狼在卯酉，為臣失義不相應。\". Condition: star_present tu_vi; branch [Thìn, Tuất]; native_sex male; opposite{pha_quan}. Exclusion: tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 2 open placeholder(s) (from J2:137, J2:139, J2:127). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -6215,7 +6618,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:138 (為臣失義) against M3B1-tu_vi-19 \"紫微辰戌遇破軍，富而不貴有虛名，若逢貪狼在卯酉，為臣失義不相應。\". Condition: same_palace [tu_vi, tham_lang]; branch [Mão, Dậu]; native_sex male. No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -6347,7 +6751,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:139 (更刑傷) against M3B1-tu_vi-20 \"火鈴羊陀來相會，七殺同宮多不貴，欺人孤獨更刑傷，若是空門為吉利。\". Condition: same_palace [tu_vi, that_sat]; branch [Tị, Hợi]; native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s). No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-59)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -6513,7 +6918,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:274 (財官格) against off-plan M3B1-tham_lang-08. Condition: same_palace [tu_vi, tham_lang]; branch [Mão, Dậu]; birth_stem [Ất, Tân, Kỷ]. Exclusion: star_present hoa_tinh; native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 2 open placeholder(s) (from J2:137, J2:139, J2:127, J2:135). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-22, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -6679,7 +7085,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:274 (見火星貴) against off-plan M3B1-tham_lang-08. Condition: star_present hoa_tinh; same_palace [tu_vi, tham_lang]; branch [Mão, Dậu]. Exclusion: native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, linh_tinh, dia_khong, dia_kiep}; 2 open placeholder(s) (from J2:135, J2:137, J2:139, J2:127). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-64, DSP-11)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -6852,7 +7259,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:316 (財官格) against off-plan M3B1-thien_tuong-09. Condition: same_palace [tu_vi, thien_tuong]; branch [Thìn, Tuất]. Exclusion: native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 2 open placeholder(s) (from J2:137, J2:139, J2:127, J2:135). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-22, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -7015,7 +7423,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:355 (財官格) against off-plan M3B1-that_sat-15. Condition: same_palace [tu_vi, that_sat]; branch [Tị, Hợi]; birth_stem [Bính, Mậu, Nhâm]. Exclusion: native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 2 open placeholder(s) (from J2:137, J2:139, J2:127, J2:135). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-22, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -7201,7 +7610,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:372 (財官格) against off-plan M3B1-pha_quan-16. Condition: same_palace [tu_vi, pha_quan]; branch [Sửu, Mùi]; birth_stem [Bính, Mậu, Ất]. Exclusion: native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 2 open placeholder(s) (from J2:137, J2:139, J2:127, J2:135). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-22, DSP-58, DSP-64, DSP-61)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -7328,7 +7738,8 @@
      "disputes": [],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:406 (大富貴格) against off-plan SUPPORTING_STAR_CELL. Condition: star_present tu_vi, van_khuc; branch [Tị, Dậu, Sửu]; birth_stem [Tân]. Exclusion: star_present kinh_duong, da_la, hoa_tinh, linh_tinh; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 1 open placeholder(s) (from J2:137, J2:139, J2:127). Every condition the clause states is a node and no node adds an unstated condition."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -7457,6 +7868,7 @@
      ],
      "disposition": "MIGRATE_WITH_CONDITION_FIX",
      "reasons": [
+      "Compared J2:367 (一生貧士) against off-plan M3B1-pha_quan-04. Condition: star_present van_khuc; same_palace [tu_vi, pha_quan]; branch [Sửu, Mùi]. No exclusion. Mismatch: see fix F4.",
       "F4: The literal J2:367 clause 與文曲同度一生貧士 is said of Phá Quân and names no seat and no Tử Vi. The encoded tree adds same_palace[tu_vi, pha_quan] (marked SOURCE_STATED) and an SI-1 branch leaf, and hosts the clause on Tử Vi. Phá Quân with Văn Khúc at a seat without Tử Vi is therefore missed (232 of 8,975 pool charts)."
      ],
      "fix": "F4",
@@ -7576,7 +7988,8 @@
       }
      ],
      "route": null,
-     "note": "天同水，南鬥化福，為福德主: identity."
+     "note": "天同水，南鬥化福，為福德主: identity.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-02",
@@ -7621,7 +8034,8 @@
       }
      ],
      "route": null,
-     "note": "Dual scope: the brightness-conditioned placement (-01, D-1) and the unconditioned STAR_IDENTITY theme kind_upright cite the same sentence. Not merged; never shown as two independent witnesses."
+     "note": "Dual scope: the brightness-conditioned placement (-01, D-1) and the STAR_IDENTITY theme kind_upright cite the same sentence (not merged; never shown as two independent witnesses). The physical half 肥滿清明 is in no star-library field, as for Tử Vi and Thiên Phủ; here SPECS already encodes it inside the placement -01 (conditioned on 入廟), so no unit is missing. The asymmetry with the Tử Vi and Thiên Phủ rows is part of OQ-1.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-03",
@@ -7661,7 +8075,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "DSP-41: whether 午宮陷，丁生人宜之 stays under the 嘉會 clause (-04 reads it standalone)."
+     "note": "DSP-41: whether 午宮陷，丁生人宜之 stays under the 嘉會 clause (-04 reads it standalone).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-04",
@@ -7700,7 +8115,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "B19D19: J2:201 Hợi against QA5 Dậu (STILL_UNRESOLVED). -06 reads 忌 as Thiên Đồng's own Hóa Kỵ (D-3 per profile below)."
+     "note": "B19D19: J2:201 Hợi against QA5 Dậu (STILL_UNRESOLVED). -06 reads 忌 as Thiên Đồng's own Hóa Kỵ (D-3 per profile below).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-05",
@@ -7737,7 +8153,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "DSP-66: 若居巳亥 read standalone (-08)."
+     "note": "DSP-66: 若居巳亥 read standalone (-08).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-06",
@@ -7777,7 +8194,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "DSP-40 intersection: the stem grade is read for Tí only; 午宮陷 carries no verdict. SCOPE-1: Thái Âm always shares the seat but is not named."
+     "note": "DSP-40 intersection: the stem grade is read for Tí only; 午宮陷 carries no verdict. SCOPE-1: Thái Âm always shares the seat but is not named.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-07",
@@ -7816,7 +8234,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-08",
@@ -7860,7 +8279,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "DSP-22 pattern with J2:338 (CSI-v2-thien_dong-menh-24, Thiên Lương entry): not listed in DSP-22."
+     "note": "DSP-22 pattern with J2:338 (CSI-v2-thien_dong-menh-24, Thiên Lương entry): not listed in DSP-22.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-09",
@@ -7899,7 +8319,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-10",
@@ -7938,7 +8359,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "DSP-43 against J3:305 (CSI-v2-thien_dong-menh-28/-29)."
+     "note": "DSP-43 against J3:305 (CSI-v2-thien_dong-menh-28/-29).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-11",
@@ -7977,7 +8399,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-12",
@@ -8020,7 +8443,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-13",
@@ -8058,7 +8482,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "-16 and -17 have identical condition trees (male, host present): one J2:209 phrase split by domain (性溫良/福祿悠悠 vs 壽更長), not a duplicate."
+     "note": "-16 and -17 have identical condition trees (male, host present): one J2:209 phrase split by domain (性溫良/福祿悠悠 vs 壽更長), not a duplicate.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-14",
@@ -8093,7 +8518,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "The female half 女人樂守繡房中 sits inside the 男命 verse; SPECS rules it is not a separate reading (classificationReason). Not split here."
+     "note": "The female half 女人樂守繡房中 sits inside the 男命 verse; SPECS rules it is not a separate reading (classificationReason). Not split here.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-15",
@@ -8134,7 +8560,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "閑宮 is encoded as brightness 平/陷 (B, H); DSP-52: no J2 seat carries 閑, so the seat-label alternative is not computable. DSP-53: any-one versus all-three for 天機梁月."
+     "note": "閑宮 is encoded as brightness 平/陷 (B, H); DSP-52: no J2 seat carries 閑, so the seat-label alternative is not computable. DSP-53: any-one versus all-three for 天機梁月.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-16",
@@ -8174,7 +8601,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_dong-17",
@@ -8208,7 +8636,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     }
    ],
    "candidates": [
@@ -8304,7 +8733,8 @@
      "disputes": [],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:201 (仁慈耿直) against M3B1-thien_dong-02 \"天同入廟肥滿清明，仁慈耿直\". Condition: star_present thien_dong; brightness thien_dong [M]. No exclusion. Every condition the clause states is a node and no node adds an unstated condition."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -8499,7 +8929,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:201 (財官雙美) against M3B1-thien_dong-03 \"與天梁左右嘉會丙生人於巳亥酉宮安命，財官雙美，福非小可，未宮次之，午宮陷，丁生人宜之\". Condition: star_present thien_dong; branch [Tị, Hợi, Dậu]; birth_stem [Bính]; tam_phuong_tu_chinh{thien_luong, ta_phu, huu_bat}; 1 open placeholder(s). Exclusion: star_present kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep; native_sex male; native_sex male; brightness thien_dong [B, H]; brightness thien_dong [B, H]; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 1 open placeholder(s) (from J2:208, J2:211). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-66, DSP-52, DSP-53, DSP-59)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -8659,7 +9090,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:201 (未宮次之) against M3B1-thien_dong-03 \"與天梁左右嘉會丙生人於巳亥酉宮安命，財官雙美，福非小可，未宮次之，午宮陷，丁生人宜之\". Condition: star_present thien_dong; branch [Mùi]; birth_stem [Bính]; tam_phuong_tu_chinh{thien_luong, ta_phu, huu_bat}; 1 open placeholder(s). Exclusion: star_present kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep; native_sex male; native_sex male; brightness thien_dong [B, H]; brightness thien_dong [B, H]; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 1 open placeholder(s) (from J2:208, J2:211). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-41, DSP-58, DSP-59, DSP-52, DSP-53)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -8815,7 +9247,8 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:201 (丁生人宜) against M3B1-thien_dong-03 \"與天梁左右嘉會丙生人於巳亥酉宮安命，財官雙美，福非小可，未宮次之，午宮陷，丁生人宜之\". Condition: star_present thien_dong; branch [Ngọ]; birth_stem [Đinh]. Exclusion: star_present kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep; same_palace [thien_dong, thai_am]; native_sex male; native_sex male; native_sex female; brightness thien_dong [B, H]; brightness thien_dong [B, H]; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 1 open placeholder(s) (from J2:208, J2:211, J2:212, J2:214). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-52, DSP-53)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -8915,7 +9348,8 @@
      "disputes": [],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:201 (下局) against M3B1-thien_dong-04 \"若在亥地庚生人下局，更遇羊陀火鈴忌沖合，則孤單破相目疾\". Condition: star_present thien_dong; branch [Hợi]; birth_stem [Canh]. No exclusion. Every condition the clause states is a node and no node adds an unstated condition."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -9035,7 +9469,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:201 (破相目疾) against M3B1-thien_dong-04 \"若在亥地庚生人下局，更遇羊陀火鈴忌沖合，則孤單破相目疾\". Condition: star_present thien_dong; branch [Hợi]; birth_stem [Canh]; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; tu_hoa [thien_dong:hoa_ky]; 1 open placeholder(s). No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-02, DSP-59)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -9159,7 +9594,8 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:201 (旺夫益子) against M3B1-thien_dong-05 \"女命會吉星作命婦，旺夫益子極賢能，若居巳亥雖美而淫\". Condition: star_present thien_dong; native_sex female; 1 open placeholder(s). No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -9275,7 +9711,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:201 (雖美而淫) against M3B1-thien_dong-05 \"女命會吉星作命婦，旺夫益子極賢能，若居巳亥雖美而淫\". Condition: star_present thien_dong; branch [Tị, Hợi]; native_sex female. No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-66)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -9439,11 +9876,35 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:202 (財官格) against M3B1-thien_dong-06 \"子宮旺地午宮陷，丁己癸辛生人財官格\". Condition: star_present thien_dong; branch [Tí]; birth_stem [Đinh, Kỷ, Quý, Tân]. Exclusion: star_present kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep; same_palace [thien_dong, thai_am]; native_sex male; native_sex male; native_sex female; brightness thien_dong [B, H]; brightness thien_dong [B, H]; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 1 open placeholder(s) (from J2:208, J2:211, J2:212, J2:214). The seat set is narrowed to the favourably graded seat (DSP-40 intersection); that is a grade reading, recorded as the D-1 alternative (both named seats). Otherwise every stated condition is a node."
      ],
      "fix": null,
      "requiresDecision": [],
-     "d1": null,
+     "d1": {
+      "leafGrades": null,
+      "reading": "No brightness leaf: J2:202 names Tí 旺地 and Ngọ 陷; DSP-40 (intersection) keeps only Tí, marked SOURCE_STATED although it is a reading of the grade words.",
+      "encodedSeats": [
+       "Tí"
+      ],
+      "seatLabelSeats": [
+       "Tí",
+       "Ngọ"
+      ],
+      "evidence": {
+       "path": "docs/knowledge/research/v3-d1-d6-brightness-authority/brightness-authority.json",
+       "pointer": "/cells/48",
+       "assert": {
+        "starId": "thien_dong"
+       }
+      },
+      "alternative": {
+       "convention": "SCH.BRIGHTNESS",
+       "alternative": "DSP-40_UNION (both named seats)",
+       "rewrite": "branch{menh, [1, 7]}",
+       "status": "RECORDED_NOT_ADOPTED (D-1, DSP-40)"
+      }
+     },
      "d3": null,
      "dataNotes": []
     },
@@ -9581,7 +10042,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:203 (財官格) against M3B1-thien_dong-07 \"卯酉宮和平，乙丙辛生人財官格\". Condition: star_present thien_dong; branch [Mão, Dậu]; birth_stem [Ất, Bính, Tân]. Exclusion: star_present kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep; native_sex male; native_sex male; brightness thien_dong [B, H]; brightness thien_dong [B, H]; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 1 open placeholder(s) (from J2:208, J2:211). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-52, DSP-53)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -9729,7 +10191,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:204 (福厚) against M3B1-thien_dong-08 \"寅宮利申宮旺，與天梁同度，乙甲丁生人福厚\". Condition: same_palace [thien_dong, thien_luong]; branch [Dần, Thân]; birth_stem [Ất, Giáp, Đinh]. Exclusion: star_present kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep; native_sex male; native_sex male; brightness thien_dong [B, H]; brightness thien_dong [B, H]; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 1 open placeholder(s) (from J2:208, J2:211). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-52, DSP-53)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -9885,7 +10348,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:205 (財官格) against M3B1-thien_dong-09 \"巳亥宮入廟，壬丙戊生人財官格\". Condition: star_present thien_dong; branch [Tị, Hợi]; birth_stem [Nhâm, Bính, Mậu]. Exclusion: star_present kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep; native_sex male; native_sex male; brightness thien_dong [B, H]; brightness thien_dong [B, H]; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 1 open placeholder(s) (from J2:208, J2:211). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-66, DSP-52, DSP-53)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -10035,7 +10499,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:206 (利達) against M3B1-thien_dong-10 \"辰戌宮和平，丙丁生人利達\". Condition: star_present thien_dong; branch [Thìn, Tuất]; birth_stem [Bính, Đinh]. Exclusion: star_present kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep; native_sex male; native_sex male; brightness thien_dong [B, H]; brightness thien_dong [B, H]; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 1 open placeholder(s) (from J2:208, J2:211). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-43, DSP-58, DSP-52, DSP-53)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -10129,7 +10594,8 @@
      "disputes": [],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:206 (不耐久) against M3B1-thien_dong-11 \"辰戌宮和平，庚癸生人福不耐久\". Condition: star_present thien_dong; branch [Thìn, Tuất]; birth_stem [Canh, Quý]. No exclusion. Every condition the clause states is a node and no node adds an unstated condition."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -10277,7 +10743,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:207 (財官格) against M3B1-thien_dong-12 \"丑未宮不得地，與巨門同度，乙壬甲辛庚生人財官格\". Condition: same_palace [thien_dong, cu_mon]; branch [Sửu, Mùi]; birth_stem [Ất, Nhâm, Giáp, Tân, Canh]. Exclusion: star_present kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep; native_sex male; native_sex male; brightness thien_dong [B, H]; brightness thien_dong [B, H]; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 1 open placeholder(s) (from J2:208, J2:211). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-52, DSP-53)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -10411,7 +10878,8 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:209 (性溫良) against M3B1-thien_dong-13 \"天同坐命性溫良，福祿悠悠壽更長，若是福人居廟旺，定教食祿譽傳揚。\". Condition: star_present thien_dong; native_sex male. No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-52, DSP-53)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -10544,7 +11012,8 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:209 (壽更長) against M3B1-thien_dong-13 \"天同坐命性溫良，福祿悠悠壽更長，若是福人居廟旺，定教食祿譽傳揚。\". Condition: star_present thien_dong; native_sex male. No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-52, DSP-53)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -10660,7 +11129,8 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:209 (居廟旺) against M3B1-thien_dong-13 \"天同坐命性溫良，福祿悠悠壽更長，若是福人居廟旺，定教食祿譽傳揚。\". Condition: star_present thien_dong; native_sex male; brightness thien_dong [M, V]. No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -10814,7 +11284,8 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:210 (吉星逢) against M3B1-thien_dong-14 \"天同若與吉星逢，性格聰明百事通，男子定然食天祿，女人樂守繡房中。\". Condition: star_present thien_dong; native_sex male; 1 open placeholder(s). No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -10942,7 +11413,8 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:211 (更為兇) against M3B1-thien_dong-15 \"天同守命落閑宮，火鈴殺湊更為兇，天機梁月來相會，只好空門度歲終。\". Condition: star_present thien_dong, kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep; native_sex male; brightness thien_dong [B, H]; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 1 open placeholder(s). No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-53)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -11098,7 +11570,8 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:211 (只好空門) against M3B1-thien_dong-15 \"天同守命落閑宮，火鈴殺湊更為兇，天機梁月來相會，只好空門度歲終。\". Condition: star_present thien_dong; native_sex male; brightness thien_dong [B, H]; tam_phuong_tu_chinh{thien_co, thien_luong, thai_am}. No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-53)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -11257,7 +11730,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:213 (聰明伶俐) against M3B1-thien_dong-16 \"天同守命婦人身，性格聰明伶俐人，昌曲更來相會處，悠悠財祿自天伸。\". Condition: star_present thien_dong; native_sex female. No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-63, DSP-66)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -11378,7 +11852,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:214 (淫巧容) against M3B1-thien_dong-17 \"天同若與太陰同，女命逢之淫巧容，衣祿雖豐終不美，偏房侍妾與人通。\". Condition: same_palace [thien_dong, thai_am]; branch [Tí, Ngọ]; native_sex female. No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -11540,11 +12015,35 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:338 (財官格) against off-plan M3B1-thien_luong-13. Condition: same_palace [thien_dong, thien_luong]; branch [Dần]; birth_stem [Đinh, Kỷ, Giáp, Canh]. Exclusion: star_present kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep; native_sex male; native_sex male; brightness thien_dong [B, H]; brightness thien_dong [B, H]; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 1 open placeholder(s) (from J2:208, J2:211). The seat set is narrowed to the favourably graded seat (DSP-40 intersection); that is a grade reading, recorded as the D-1 alternative (both named seats). Otherwise every stated condition is a node."
      ],
      "fix": null,
      "requiresDecision": [],
-     "d1": null,
+     "d1": {
+      "leafGrades": null,
+      "reading": "No brightness leaf: the seat set itself encodes a grade reading. J2:338 names Dần 入廟 and Thân 陷地; DSP-40 (intersection) keeps only Dần, which the tree marks SOURCE_STATED although it is a reading of the grade words.",
+      "encodedSeats": [
+       "Dần"
+      ],
+      "seatLabelSeats": [
+       "Dần",
+       "Thân"
+      ],
+      "evidence": {
+       "path": "docs/knowledge/research/v3-d1-d6-brightness-authority/brightness-authority.json",
+       "pointer": "/cells/48",
+       "assert": {
+        "starId": "thien_dong"
+       }
+      },
+      "alternative": {
+       "convention": "SCH.BRIGHTNESS",
+       "alternative": "DSP-40_UNION (both named seats; the grade labels the seat, not the verdict)",
+       "rewrite": "branch{menh, [3, 9]} (as CSI-v2-thien_dong-menh-11 does for J2:204)",
+       "status": "RECORDED_NOT_ADOPTED (D-1, DSP-40)"
+      }
+     },
      "d3": null,
      "dataNotes": []
     },
@@ -11642,7 +12141,8 @@
      "disputes": [],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J3:302 (壽元長) against off-plan J3_OUTSIDE_PLAN. Condition: star_present thien_dong; 1 open placeholder(s). No exclusion. Every condition the clause states is a node and no node adds an unstated condition."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -11756,7 +12256,8 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (text insufficient)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (text insufficient)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J3:303 (馬頭帶箭) against off-plan J3_OUTSIDE_PLAN. Condition: star_present thien_dong, kinh_duong; branch [Ngọ]; birth_stem [Bính, Mậu]. No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-44)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -11869,7 +12370,8 @@
      "disputes": [],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J3:304 (技藝羸黃) against off-plan J3_OUTSIDE_PLAN. Condition: star_present kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep; same_palace [thien_dong, thai_am]; branch [Tí, Ngọ]; brightness thien_dong [H]. No exclusion. Every condition the clause states is a node and no node adds an unstated condition."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -12021,7 +12523,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J3:305 (反背) against off-plan J3_OUTSIDE_PLAN. Condition: star_present thien_dong; branch [Tuất]. Exclusion: birth_stem [Đinh] (from ). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-43)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -12148,7 +12651,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J3:305 (反為佳) against off-plan J3_OUTSIDE_PLAN. Condition: star_present thien_dong; branch [Tuất]; birth_stem [Đinh]. No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-43, DSP-57)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -12256,7 +12760,8 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (text insufficient)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (text insufficient)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J3:306 (必是賢) against off-plan J3_OUTSIDE_PLAN. Condition: star_present thien_dong; native_sex female. No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -12364,7 +12869,8 @@
      "disputes": [],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J3:313 (作吏人) against off-plan J3_OUTSIDE_PLAN. Condition: same_palace [thien_dong, thien_luong]; branch [Dần, Thân]. No exclusion. Every condition the clause states is a node and no node adds an unstated condition."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -12479,7 +12985,8 @@
      "disputes": [],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J3:313 (下格) against off-plan J3_OUTSIDE_PLAN. Condition: star_present kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep; same_palace [thien_dong, thien_luong]; branch [Dần, Thân]; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; tu_hoa [thien_dong:hoa_ky, van_xuong:hoa_ky, van_khuc:hoa_ky, thien_co:hoa_ky, thai_am:hoa_ky]; 1 open placeholder(s). Exclusion: tam_phuong_tu_chinh{ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton}; 1 open placeholder(s) (from ). Every condition the clause states is a node and no node adds an unstated condition."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -12638,7 +13145,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:213 (昌曲更來) against M3B1-thien_dong-16 \"天同守命婦人身，性格聰明伶俐人，昌曲更來相會處，悠悠財祿自天伸。\". Condition: star_present thien_dong; native_sex female; tam_phuong_tu_chinh{van_xuong, van_khuc}; 1 open placeholder(s). Exclusion: same_palace [thien_dong, thai_am]; native_sex female (from J2:214). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-59, DSP-63, DSP-66)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -12689,7 +13197,8 @@
     },
     "gapUnits": 1,
     "byCoverage": {
-     "STAR_IDENTITY": 2,
+     "STAR_IDENTITY": 1,
+     "STAR_IDENTITY_PARTIAL_GAP": 1,
      "ENCODED": 14,
      "PARTIAL_NEW_UNIT": 1
     },
@@ -12741,7 +13250,8 @@
       }
      ],
      "route": null,
-     "note": "天府土，南鬥化令星，為財帛主: identity; DSP-04 (governs Tài Bạch and Điền Trạch, or Tài Bạch only)."
+     "note": "天府土，南鬥化令星，為財帛主: identity; DSP-04 (governs Tài Bạch and Điền Trạch, or Tài Bạch only).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-02",
@@ -12768,7 +13278,7 @@
      "planDependencies": [
       "SCOPE-1"
      ],
-     "coverage": "STAR_IDENTITY",
+     "coverage": "STAR_IDENTITY_PARTIAL_GAP",
      "candidates": [],
      "gapUnits": [],
      "starIdentity": [
@@ -12792,7 +13302,8 @@
       }
      ],
      "route": null,
-     "note": "Character and 能解一切災厄 are STAR_IDENTITY themes; the physical description 面方圓，容紅齒白 is an identity-text gap routed to the STAR_IDENTITY record (not a Mệnh unit)."
+     "note": "Character and 能解一切災厄 are STAR_IDENTITY themes (gentle_learned_adaptable, resolves_calamity). The physical description (anchor 面方圓，容紅) is in no star-library field: an identity GAP, routed to the STAR_IDENTITY record; not authored as a Mệnh unit here (OQ-1).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-03",
@@ -12833,7 +13344,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "喜 list kept as a DSP-59/DSP-12 placeholder (whether the liked stars condition 必中高第 is open); 居廟旺 is brightness (D-1). 權祿: DSP-65 / D-3."
+     "note": "喜 list kept as a DSP-59/DSP-12 placeholder (whether the liked stars condition 必中高第 is open); 居廟旺 is brightness (D-1). 權祿: DSP-65 / D-3.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-04",
@@ -12881,7 +13393,8 @@
       }
      ],
      "route": null,
-     "note": "Dual scope with the STAR_IDENTITY theme cunning_when_afflicted (not merged)."
+     "note": "Dual scope with the STAR_IDENTITY theme cunning_when_afflicted (not merged).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-05",
@@ -12913,7 +13426,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-06",
@@ -12946,7 +13460,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "MX-05: -03 (Thìn, Giáp/Canh, 不貴) runs against -08 (J2:242 Thìn/Tuất 財官格)."
+     "note": "MX-05: -03 (Thìn, Giáp/Canh, 不貴) runs against -08 (J2:242 Thìn/Tuất 財官格).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-07",
@@ -12984,7 +13499,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "CSI-v1-thien_phu-menh-16 also lists J2:237 as a primary locator: a duplicate primary, retired by fix F3."
+     "note": "CSI-v1-thien_phu-menh-16 also lists J2:237 as a primary locator: a duplicate primary, retired by fix F3.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-08",
@@ -13020,7 +13536,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "DSP-22 pair with J2:184 (CSI-v1-thien_phu-menh-10)."
+     "note": "DSP-22 pair with J2:184 (CSI-v1-thien_phu-menh-10).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-09",
@@ -13064,7 +13581,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-10",
@@ -13112,7 +13630,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "DSP-22 pair with J2:131 (CSI-v1-tu_vi-menh-06); DSP-26 cross-edition."
+     "note": "DSP-22 pair with J2:131 (CSI-v1-tu_vi-menh-06); DSP-26 cross-edition.",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-11",
@@ -13151,7 +13670,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-12",
@@ -13194,7 +13714,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "DSP-22 pair with J2:224 (CSI-v1-thien_phu-menh-11)."
+     "note": "DSP-22 pair with J2:224 (CSI-v1-thien_phu-menh-11).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-13",
@@ -13229,7 +13750,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-14",
@@ -13270,7 +13792,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": null
+     "note": null,
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-15",
@@ -13309,7 +13832,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "只宜空門享福人 is part of -13's verdict (not split)."
+     "note": "只宜空門享福人 is part of -13's verdict (not split).",
+     "conditionFixes": []
     },
     {
      "clauseId": "M3B1-thien_phu-16",
@@ -13356,7 +13880,10 @@
      ],
      "starIdentity": [],
      "route": null,
-     "note": "-16 keeps 女人天府命身宮，性格聰明花樣容 (narrowed by F3); 更得紫微三合照，金冠霞佩受皇封 had no condition node anywhere and becomes 16b (split, -22/-33 precedent)."
+     "note": "-16 keeps 女人天府命身宮，性格聰明花樣容 (narrowed by F3); 更得紫微三合照，金冠霞佩受皇封 had no condition node anywhere and becomes 16b (split, -22/-33 precedent).",
+     "conditionFixes": [
+      "F3"
+     ]
     },
     {
      "clauseId": "M3B1-thien_phu-17",
@@ -13395,7 +13922,8 @@
      "gapUnits": [],
      "starIdentity": [],
      "route": null,
-     "note": "CSI-v1-thien_phu-menh-16 also lists J2:249 as a primary: retired by F3."
+     "note": "CSI-v1-thien_phu-menh-16 also lists J2:249 as a primary: retired by F3.",
+     "conditionFixes": []
     }
    ],
    "candidates": [
@@ -13533,7 +14061,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:237 (六己) against M3B1-thien_phu-05 \"命坐寅午戌亥卯未，六己生人貴格\". Condition: star_present thien_phu; branch [Dần, Ngọ, Tuất, Hợi, Mão, Mùi]; birth_stem [Kỷ]. Exclusion: star_present dia_khong, dia_kiep; native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s) (from J2:246, J2:244). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -13677,7 +14206,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:237 (財官格) against M3B1-thien_phu-06 \"若居巳酉丑宮，乙丙戊辛生人，文武財官格，如亥卯未辰酉宮安命者，甲庚生人不貴，先大後小，有始無終\". Condition: star_present thien_phu; branch [Tị, Dậu, Sửu]; birth_stem [Ất, Bính, Mậu, Tân]. Exclusion: star_present dia_khong, dia_kiep; native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s) (from J2:246, J2:244). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -13783,7 +14313,8 @@
      "disputes": [],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:237 (有始無終) against M3B1-thien_phu-06 \"若居巳酉丑宮，乙丙戊辛生人，文武財官格，如亥卯未辰酉宮安命者，甲庚生人不貴，先大後小，有始無終\". Condition: star_present thien_phu; branch [Hợi, Mão, Mùi, Thìn, Dậu]; birth_stem [Giáp, Canh]. No exclusion. Every condition the clause states is a node and no node adds an unstated condition."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -13947,7 +14478,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:238 (為福) against M3B1-thien_phu-08 \"子午宮與武曲同度，丁己癸生人為福\". Condition: same_palace [thien_phu, vu_khuc]; branch [Tí, Ngọ]; birth_stem [Đinh, Kỷ, Quý]. Exclusion: star_present dia_khong, dia_kiep; native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s) (from J2:246, J2:237, J2:244). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-22, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -14097,7 +14629,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:239 (財官格) against M3B1-thien_phu-09 \"卯宮入廟，酉宮旺地，乙丙辛生人財官格\". Condition: star_present thien_phu; branch [Mão, Dậu]; birth_stem [Ất, Bính, Tân]. Exclusion: star_present dia_khong, dia_kiep; native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s) (from J2:246, J2:237, J2:244). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -14294,7 +14827,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:240 (財官格) against M3B1-thien_phu-10 \"寅宮入廟，申宮得地，與紫微同度，丁己生人財官格\". Condition: same_palace [thien_phu, tu_vi]; branch [Dần, Thân]; birth_stem [Đinh, Kỷ]. Exclusion: star_present dia_khong, dia_kiep; native_sex male; native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 3 open placeholder(s) (from J2:137, J2:139, J2:127, J2:246, J2:237, J2:135, J2:244). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-22, DSP-26, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -14444,7 +14978,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:241 (財官格) against M3B1-thien_phu-11 \"巳亥宮得地，乙丙戊辛生人財官格\". Condition: star_present thien_phu; branch [Tị, Hợi]; birth_stem [Ất, Bính, Mậu, Tân]. Exclusion: star_present dia_khong, dia_kiep; native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s) (from J2:246, J2:237, J2:244). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -14616,7 +15151,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:242 (財官格) against M3B1-thien_phu-12 \"辰戌宮入廟，與廉貞同度，甲庚壬生人財官格\". Condition: same_palace [thien_phu, liem_trinh]; branch [Thìn, Tuất]; birth_stem [Giáp, Canh, Nhâm]. Exclusion: star_present dia_khong, dia_kiep; native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s) (from J2:246, J2:237, J2:244). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-22, DSP-01, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -14745,7 +15281,8 @@
      "disputes": [],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:243 (加吉星) against M3B1-thien_phu-13 \"丑未宮入廟加吉星財官格\". Condition: star_present thien_phu; branch [Sửu, Mùi]; 1 open placeholder(s). Exclusion: star_present dia_khong, dia_kiep; tam_hop{kinh_duong, da_la, hoa_tinh, linh_tinh}; opposite{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s) (from J2:246, J2:237). Every condition the clause states is a node and no node adds an unstated condition."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -14923,7 +15460,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:184 (財官格) against off-plan M3B1-vu_khuc-08. Condition: same_palace [thien_phu, vu_khuc]; branch [Tí, Ngọ]; birth_stem [Đinh, Kỷ, Canh]. Exclusion: star_present dia_khong, dia_kiep; native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s) (from J2:246, J2:237, J2:244). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-22, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -15093,7 +15631,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:224 (財官格) against off-plan M3B1-liem_trinh-22. Condition: same_palace [thien_phu, liem_trinh]; branch [Thìn, Tuất]; birth_stem [Giáp, Canh]. Exclusion: star_present dia_khong, dia_kiep; native_sex male; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s) (from J2:246, J2:237, J2:244). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-22, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -15249,7 +15788,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:246 (奸詐) against M3B1-thien_phu-15 \"火鈴羊陀三方會，為人奸詐多勞碌，空劫同垣不為佳，只宜空門享福人。\". Condition: star_present thien_phu; native_sex male; tam_hop{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s). No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-01, DSP-58, DSP-59)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -15397,7 +15937,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:246 (空劫同垣) against M3B1-thien_phu-15 \"火鈴羊陀三方會，為人奸詐多勞碌，空劫同垣不為佳，只宜空門享福人。\". Condition: star_present thien_phu, dia_khong, dia_kiep; native_sex male. No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-01, DSP-58)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -15515,7 +16056,8 @@
      "disputes": [],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:237 (必中高第) against M3B1-thien_phu-03 \"喜紫微昌曲左右祿存魁鉞權祿，居廟旺必中高第\". Condition: star_present thien_phu; brightness thien_phu [M, V]; 1 open placeholder(s). No exclusion. Every condition the clause states is a node and no node adds an unstated condition."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -15712,7 +16254,8 @@
      ],
      "disposition": "BLOCKED",
      "reasons": [
-      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (text insufficient)\"). Migrating it now would only re-stage a blocked record."
+      "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (text insufficient)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:245 (附鳳攀龍) against M3B1-thien_phu-14 \"天府之星守命宮，加之權祿喜相逢，魁昌左右來相會，附鳳攀龍上九重。\". Condition: star_present thien_phu; native_sex male; tam_phuong_tu_chinh{loc_ton, thien_khoi, van_xuong, ta_phu, huu_bat}; tu_hoa [tu_vi:hoa_quyen, vu_khuc:hoa_quyen, liem_trinh:hoa_loc, vu_khuc:hoa_loc]; 2 open placeholder(s). No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-58, DSP-59, DSP-65)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -15846,6 +16389,7 @@
      "disposition": "BLOCKED",
      "reasons": [
       "The existing migration adapter blocks it: SPEC_ONLY_NOT_EVALUABLE (register researchStatus \"SPEC_ONLY (operand unevaluable on every positive)\"). Migrating it now would only re-stage a blocked record.",
+      "Compared J2:237 (六親相背) + J2:248 + J2:249 against M3B1-thien_phu-16 \"女人天府命身宮，性格聰明花樣容，更得紫微三合照，金冠霞佩受皇封。\". Condition: star_present thien_phu; native_sex female. No exclusion. Mismatch: see fix F3.",
       "F3: Duplicate primary locators: J2:237 (anchor 六親相背, which is not in J2:237 at all) and J2:249 are the primaries of the split candidates CSI-v2-thien_phu-menh-02/-03 and -04. The summary also claims the 紫微三合照 verdict, which no node encodes."
      ],
      "fix": "F3",
@@ -15984,7 +16528,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:237 (會合好詐) against M3B1-thien_phu-04 \"羊陀火鈴會合好詐\". Condition: star_present thien_phu; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s). No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-01, DSP-59)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -16141,7 +16686,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:237 (旺夫益子) against M3B1-thien_phu-07 \"女命清白機巧，旺夫益子，遇紫微左右同垣極美，作命婦論\". Condition: star_present thien_phu; native_sex female. Exclusion: tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s) (from J2:246). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-01, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -16315,7 +16861,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:237 (作命婦論) against M3B1-thien_phu-07 \"女命清白機巧，旺夫益子，遇紫微左右同垣極美，作命婦論\". Condition: star_present ta_phu, huu_bat; same_palace [thien_phu, tu_vi]; branch [Dần, Thân]; native_sex female. Exclusion: tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep}; 2 open placeholder(s) (from J2:127, J2:137, J2:246). Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-01, DSP-12, DSP-58, DSP-64)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -16472,7 +17019,8 @@
      ],
      "disposition": "MIGRATE_AS_IS",
      "reasons": [
-      "Tree checked against the literal clause: every stated operand is a node and no node adds an unstated condition (convention nodes carry their registry ids). The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields."
+      "The existing H-P1-3 staging migration already compiles it (MIGRATED_UNRESOLVED); disputes and conventions stay unresolved fields. What was compared against the literal clause is the next reason.",
+      "Compared J2:249 (為尼計) against M3B1-thien_phu-17 \"火鈴羊陀來沖會，性格庸常多蹇昧，六親相背子難招，只好空門為尼計。\". Condition: star_present thien_phu; native_sex female; tam_phuong_tu_chinh{kinh_duong, da_la, hoa_tinh, linh_tinh}; 1 open placeholder(s). No exclusion. Every condition the clause states is a node and no node adds an unstated condition; the readings that are not literal are carried as disputes/conventions (DSP-01, DSP-59, DSP-58)."
      ],
      "fix": null,
      "requiresDecision": [],
@@ -17524,12 +18072,12 @@
   {
    "clause": "紫微面紫色或白青，腰背肥滿",
    "line": 127,
-   "reason": "Physical identity description; route to the STAR_IDENTITY record star-library-v2.tu_vi (no theme carries it). Wave 1 authored comparable openings as Mệnh units (pha_quan:02, thien_tuong:02); this packet does not, because the character half is already a STAR_IDENTITY theme and a Mệnh unit would be a second active encoding of it (M-D6). Owner question OQ-1."
+   "reason": "Physical identity description, in no star-library field (identity gap, coverage STAR_IDENTITY_PARTIAL_GAP): routed to the STAR_IDENTITY record star-library-v2.tu_vi. Wave 1 authored comparable openings as Mệnh units (pha_quan:02, thien_tuong:02); this packet does not, because the character half of the sentence is already a STAR_IDENTITY theme (M-D6). Owner question OQ-1."
   },
   {
    "clause": "為人面方圓，容紅齒白",
    "line": 237,
-   "reason": "Same as above for star-library-v2.thien_phu (themes gentle_learned_adaptable, resolves_calamity cover the rest of the sentence)."
+   "reason": "Same as above for star-library-v2.thien_phu (themes gentle_learned_adaptable, resolves_calamity cover the rest of the sentence; the physical half is an identity gap)."
   },
   {
    "clause": "紫微天中第一星",
@@ -17551,7 +18099,7 @@
   {
    "id": "OQ-1",
    "topic": "Identity openings as Mệnh units",
-   "question": "Should host-only identity sentences (appearance, character) be Mệnh placement units (Wave 1: pha_quan:02, thien_tuong:02, cu_mon:02a) or stay STAR_IDENTITY only (M-D6; star-library-v2 themes)? This packet follows M-D6 for tu_vi and thien_phu and flags the Wave 1 difference.",
+   "question": "Should host-only identity sentences (appearance, character) be Mệnh placement units (Wave 1: pha_quan:02, thien_tuong:02, cu_mon:02a) or stay STAR_IDENTITY only (M-D6; star-library-v2 themes)? This packet follows M-D6 for tu_vi and thien_phu and flags the Wave 1 difference. Note the asymmetry: Thiên Đồng's physical description (肥滿清明) is already inside the SPECS placement CSI-v2-thien_dong-menh-01, while those of Tử Vi and Thiên Phủ are in no record.",
    "decision": "D-8a / M-D6"
   },
   {
@@ -17570,6 +18118,12 @@
    "id": "OQ-4",
    "topic": "Cross-entry exclusion form",
    "question": "For a co-host row in another star's entry (J2:184, 224, 274, 316, 338, 355, 372), which entry's counter-verses form the exclusion? SPECS uses the host entry; Wave 1 the row's own entry (EX-4/WHICH_ENTRY).",
+   "decision": "D-8"
+  },
+  {
+   "id": "OQ-5",
+   "topic": "命身 readings",
+   "question": "Rule used in this packet: 命身宮 (a location, \"in Mệnh or Thân\") is encoded on the Mệnh-suffices reading (CSI-v1-thien_phu-menh-16 after F3, 16b), and 命身相遇 (a meeting) on the both-palaces reading (17a, with the body_palace placeholder). Each unit records the other reading as RU.READING_OPEN alternative (17a MENH_OR_THAN, 16b MENH_AND_THAN). Confirm or replace with one reading for both.",
    "decision": "D-8"
   }
  ]

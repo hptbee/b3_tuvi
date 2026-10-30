@@ -66,3 +66,24 @@ test('builder refuses a fix attached to the wrong candidate', () => { const d = 
 test('builder refuses a patch whose pinned record id is unknown', () => { const d = copy(); d.authored.fixes[3].registerPatch[0].path = '/rows/@CSI-v9-none/anchors'; fails(d, /build-inventory.mjs failed/); });
 test('builder refuses a star-identity theme that does not exist', () => { const d = copy(); d.authored.cells[0].clauses[0].starIdentity[3].field = 'themes.no_such_theme'; fails(d, /build-inventory.mjs failed/); });
 test('builder refuses a gap unit that gap-units.json does not have', () => { const d = copy(); d.authored.cells[0].clauses.find((c) => c.gapUnits.length).gapUnits[0] = 'M3W2:menh:tu_vi:99'; fails(d, /build-inventory.mjs failed/); });
+
+// ---- review round (M1-M4)
+const dropFix = (d, fid) => {
+    d.inventory.fixes = d.inventory.fixes.filter((f) => f.id !== fid);
+    for (const c of d.inventory.cells) for (const k of c.candidates) if (k.fix === fid) k.fix = null;
+};
+test('F5 removed: the 男命 verse candidate -17 has no male gate (DSP-58 Rule C)', () => { const d = copy(); dropFix(d, 'F5'); fails(d, /CSI-v1-tu_vi-menh-17: primary J2:137 is in a VERSE_MALE block/); });
+test('F5 patched tree without the sex gate', () => {
+    const d = copy(); const f = d.inventory.fixes.find((x) => x.id === 'F5');
+    const rep = f.specsPatch.find((o) => o.op === 'replace' && o.path.endsWith('/condition')); rep.value = { ...rep.value, items: rep.value.items.slice(1) };
+    fails(d, /no top-level native_sex male gate/);
+});
+test('F1 without its D-8 gate', () => { const d = copy(); d.inventory.fixes.find((x) => x.id === 'F1').requiresDecision = []; fails(d, /F1: introduces unruled convention\(s\) .*M3W2D-SANHE-OWN.* without requiresDecision/); });
+test('F1 decision gate not mirrored on the candidate', () => { const d = copy(); cand(d, 'CSI-v1-tu_vi-menh-13').requiresDecision = []; fails(d, /F1: requiresDecision not mirrored/); });
+test('F4 decision gate not mirrored on the candidate', () => { const d = copy(); cand(d, 'CSI-v2-tu_vi-menh-01').requiresDecision = []; fails(d, /F4: requiresDecision not mirrored/); });
+test('authored comparison removed from a record', () => { const d = copy(); delete acand(d, 'CSI-v2-thien_dong-menh-24').comparison; fails(d, /build-inventory.mjs failed.*comparison/); });
+test('gap unit 21: the positive is the 命身同宮 chart and the co-host node is a hosting convention', () => {
+    const u = unit(base, 'M3W2:menh:tu_vi:21'); const p = u.witnesses.find((w) => w.role === 'POSITIVE');
+    assert.equal(p.observed.thanPalace, 'menh');
+    assert.deepEqual(u.nodes.find((n) => n.path === '$.items[1]').conventions, ['M3W2D-SHEN-HOST']);
+});

@@ -12,7 +12,7 @@
    "CONTESTED": 1
   },
   "failures": 0,
-  "unitsSha256": "82d1408826183ea25110322f685186b165ce53e5974b8496c51e0fc8c773e234"
+  "unitsSha256": "76fe346785b5d3eb7da209ff058cc8e1c0187bb91655dc53fdb2fc281f22e864"
  },
  "rows": [
   {
@@ -25,7 +25,9 @@
      "expectedDecisive": [],
      "observed": "UNRESOLVED",
      "decisive": [],
-     "livePeers": [],
+     "livePeers": [
+      "menh:tu_vi@J2:129"
+     ],
      "alternativeResults": {
       "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
       "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
@@ -35,15 +37,13 @@
      "ok": true
     },
     {
-     "id": "positive_menh_than_same",
+     "id": "unresolved_than_elsewhere",
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [],
      "observed": "UNRESOLVED",
      "decisive": [],
-     "livePeers": [
-      "menh:tu_vi@J2:129"
-     ],
+     "livePeers": [],
      "alternativeResults": {
       "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
       "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
@@ -350,7 +350,7 @@
      "ok": true
     },
     {
-     "id": "positive_menh_than_same",
+     "id": "unresolved_than_elsewhere",
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [],

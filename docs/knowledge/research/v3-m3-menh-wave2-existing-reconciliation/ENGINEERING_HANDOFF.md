@@ -48,12 +48,13 @@ The id stays `CSI-v2-tu_vi-menh-01` (ids are immutable). Never edit the committe
 
 They stay blocked by the existing adapter (`SPEC_ONLY_NOT_EVALUABLE`). Do not compile them into executable units.
 
-Three of them carry fixes that must be stored with them now, so that unblocking never resurrects the defective tree:
+Four of them carry fixes. Store all four with the record now, so that unblocking never resurrects the defective tree. **F1 is gated like F4:** it introduces two unruled choices (the DSP-59 quorum and M3W2D-SANHE-OWN, tam_hop with Mệnh included), so it is stored as a pending overlay and applied only after D-8 approves it (`requiresDecision`). F2, F3 and F5 apply only stated text or a ruled gate and need no new decision.
 
 | Fix | Candidate | Patch targets | Parity test (real cast) |
 | --- | --- | --- | --- |
-| F1 | CSI-v1-tu_vi-menh-13 | SPECS condition + nodeLocators; node-origins nodes; register conventions and ownerDecisions | current UNRESOLVED → patched DOES_NOT_APPLY (`fixes[F1].evidence.witness`) |
+| F1 (gated, D-8) | CSI-v1-tu_vi-menh-13 | SPECS condition + nodeLocators; node-origins nodes (tam_hop leaves carry M3W2D-SANHE-OWN); register conventions and ownerDecisions | current UNRESOLVED → patched DOES_NOT_APPLY (`fixes[F1].evidence.witness`) |
 | F2 | CSI-v1-tu_vi-menh-15 | SPECS condition + nodeLocators; node-origins nodes; register conventions | current MATCH → patched UNRESOLVED |
+| F5 | CSI-v1-tu_vi-menh-17 | SPECS condition, nodeLocators and disputes (+DSP-58); node-origins nodes; register disputes | current UNRESOLVED → patched DOES_NOT_APPLY on a female chart (`fixes[F5].evidence.witness`) |
 | F3 | CSI-v1-thien_phu-menh-16 | SPECS evidence (drop J2:237 and J2:249 primaries; J2:248 anchor), meaningSummary, nodeLocators; node-origins evidence | none (condition unchanged); assert the retired locators are owned by v2-02/-03 and v2-04 |
 
 F1's tree uses nested `or` groups of at most 8 children (the evaluator's tree limit). Keep that shape.
@@ -68,12 +69,13 @@ Encode them the way the wave 1a/1b units are encoded (source-bound handles throu
 
 1. Load the convention registries in this order: `v3-domain-rulings-p1/conventions.json`, `v3-p2-ref001-star-specs/p2-conventions.json`, this packet's `conventions.local.json`. Refuse a convention id found in none of them.
 2. Per unit, take `condition`, `exclusion`, `nodes` (an origin for every node), `alternatives` (convention alternatives, full rewritten trees), `notComputable`, `disputes`, `relations` and `locator` (line and `lfLineSha256`) as written. `readingAlternatives` are research readings (RU.READING_OPEN), **not** conventions. Record them; never count them as decisive conventions.
-3. `encodeStatus` mapping:
+3. `tu_vi:21`'s co-host node carries the packet convention `M3W2D-SHEN-HOST` (a Thân-palace clause hosted in the Mệnh cell). Keep it a convention node; never treat Mệnh as the Thân palace.
+4. `encodeStatus` mapping:
    - `READY_PENDING_DECISION` (`tu_vi:18a`, `thien_phu:16b`): encodable; results depend on the listed decisions.
    - `ENCODABLE_PENDING_RESEARCH` (`tu_vi:17b`): keep the `RU.READING_OPEN` placeholder.
    - `NEEDS_PREDICATE` (`tu_vi:17a`, `tu_vi:21`): keep the placeholder with `predicateNeed: body_palace` and `unresolvedReason: PREDICATE_UNSUPPORTED` until H-P2-1 lands. Do not invent the predicate.
-4. Relations: 11 LIVE_PEER relations target existing SPECS candidate ids (`relations[].external.candidateId`) and are fail-closed (`relationStatus: UNRESOLVED`). The peer's literal condition is copied in `external.condition`; validate it equals the SPECS candidate's condition. The 16b ↔ CSI-v1-thien_phu-menh-16 relation is `SPLIT_FROM` (shown together).
-5. Add all 24 witnesses to `backend/scripts/verifyP2Integration.mjs` declarations: ENGINE_CAST class, literal expected status from `expected`, decisive set from `decisive`, premises from `requiredFacts`, source locator and hash from the unit. Keep coverage PARTIAL where an axis is missing (for example, CONTESTED is unreachable for 18a; see README).
+5. Relations: 11 LIVE_PEER relations target existing SPECS candidate ids (`relations[].external.candidateId`) and are fail-closed (`relationStatus: UNRESOLVED`). The peer's literal condition is copied in `external.condition`; validate it equals the SPECS candidate's condition. The 16b ↔ CSI-v1-thien_phu-menh-16 relation is `SPLIT_FROM` (shown together).
+6. Add all 24 witnesses to `backend/scripts/verifyP2Integration.mjs` declarations: ENGINE_CAST class, literal expected status from `expected`, decisive set from `decisive`, premises from `requiredFacts`, source locator and hash from the unit. Keep coverage PARTIAL where an axis is missing (for example, CONTESTED is unreachable for 18a; see README).
 
 ## 7. Cross-cell guards
 
@@ -98,6 +100,6 @@ Encode them the way the wave 1a/1b units are encoded (source-bound handles throu
 
 ## 9. Done means
 
-- 54 candidates staged MIGRATED_UNRESOLVED with unchanged unresolved fields. 25 still BLOCKED, with F1–F3 overlays stored. F4 pending D-8, or applied with its parity test.
+- 54 candidates staged MIGRATED_UNRESOLVED with unchanged unresolved fields. 25 still BLOCKED, with the F1, F2, F3 and F5 overlays stored (F1 pending D-8). F4 pending D-8, or applied with its parity test.
 - 5 gap units encoded with all 24 witnesses passing in `verifyP2Integration`.
 - Cross-cell guards in the build. No two active units share a primary locator and clause hash (the 16b split is the only same-line pair, and it is declared).
