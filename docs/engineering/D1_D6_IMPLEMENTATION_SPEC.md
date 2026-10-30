@@ -69,7 +69,7 @@ export const PROPOSED_CLAUSE_BINDINGS = Object.freeze([
 
 - `adopted: false` is mandatory. Setting it to `true` is the owner-gated step; a test pins it to `false` (T18).
 - No entry exists for T1, WQC, W1C or any other source. Those are `PROFILE_NOT_BOUND`.
-- `clauseSource` is compared with `unit.locator.source` exactly (case-sensitive, no trimming).
+- `clauseSource` is compared with the binding key exactly (case-sensitive, no trimming). `J2` is the key used by the frozen packet records; a compiled unit does not carry it (see §9 for how the wiring derives it from `binding.sources`).
 
 ## 4. `sourceBrightness.js`: constants
 
@@ -110,7 +110,7 @@ export const OVERLAY_CANDIDATE_WORDS = Object.freeze(['陷', '閑']); // plus th
 | `INVALID_BRANCH` | input | `branch` is not an integer 1..12 (no string coercion) |
 | `WORD_PENDING_QBR01A` | word | The condition names 閑 |
 | `WORD_NOT_IN_PROFILE_VOCABULARY` | word | A word is not in the profile's word space (§6.2) |
-| `WORD_HAS_NO_SEAT_IN_OWN_TABLE` | word | No graded seat of the star's row carries any condition word |
+| `WORD_HAS_NO_SEAT_IN_OWN_TABLE` | word | A condition word has no graded seat in the star's row. The word is unknown, never false (§6.4 step 7). |
 | `CELL_UNKNOWN` | cell | Cell ungraded. Always followed by the gap reason, e.g. `['CELL_UNKNOWN', 'UNMARKED_IN_SOURCE']`. |
 | `CELL_CONTESTED` | cell | Cell gap reason `MULTI_LABEL` |
 | `LABEL_EQUIVALENCE_PENDING` | cell | §6.4 step 10 |
@@ -261,18 +261,19 @@ Read the query fields as own data properties only, through a `structuredClone` o
 5. Words. If any raw word is `閑` → `WORD_PENDING_QBR01A`. Otherwise normalise every word (§6.2); on failure, `WORD_NOT_IN_PROFILE_VOCABULARY`. Let `S` be the set of normalised words.
 6. Defence-in-depth lookup. Call `lookupBrightness({ profileId, starId, branch, version: binding.profileVersion, expected: { sourceId, editionId } }, { profiles })`.
    - If `lookup.status === 'UNRESOLVED'` and `lookup.reasons[0] !== 'CELL_UNRESOLVED'`, return `UNRESOLVED` with `lookup.reasons`. This should be unreachable after step 2; test T20 checks that the two layers agree.
-7. Referent. Let `row` be the 12 cells of the star. Let `gradedWords` be `cell.foldedGrade ?? cell.grade` for each cell whose status is `DOCUMENTED` or `INFERRED`. If no element of `gradedWords` is in `S` → `WORD_HAS_NO_SEAT_IN_OWN_TABLE`. The rule applies to negated conditions too: a 不入廟 for a star with no 廟 seat is unresolved.
-8. Cell gap.
-   - Cell `UNRESOLVED` with reason `MULTI_LABEL` → `CONTESTED`, `['CELL_CONTESTED']`.
-   - Any other `UNRESOLVED` cell → `UNRESOLVED`, `['CELL_UNKNOWN', cell.reason]`.
-9. Inference. If the cell is `INFERRED` and any of its `inferenceIds` is missing from `approval.covers` → `INFERENCE_NOT_APPROVED`.
-10. Label equivalence. Let `g = cell.foldedGrade ?? cell.grade`. If some group `G` in `PENDING_LABEL_GROUPS` has `g ∈ G`, `S ∩ G ≠ ∅` and `g ∉ S` → `LABEL_EQUIVALENCE_PENDING`.
-11. Overlay. If `cell.overlay` includes `閑`:
-    - let `hit(x) = S.has(x) !== negated`;
-    - evaluate `hit` for each candidate in `[g, '陷', '閑']`;
-    - if the values are not all equal → `OVERLAY_PENDING_QBR01A`;
-    - otherwise return `hit(g) ? 'MATCH' : 'NO_MATCH'`.
-12. Result. `hit(g) ? 'MATCH' : 'NO_MATCH'`.
+7. Per-word three-valued evaluation (Kleene). Let `row` be the 12 cells of the star, `seats` the set of `cell.foldedGrade ?? cell.grade` over cells whose status is `DOCUMENTED` or `INFERRED`, `raw` the cell at `branch` and `g = raw.foldedGrade ?? raw.grade`. Each normalised word `w` of `S` is evaluated on its own:
+   - **Unknown** with these reasons, checked in this order (the first that applies):
+     1. `w` is not in `seats` → `WORD_HAS_NO_SEAT_IN_OWN_TABLE`, except that `w === '陷'` with some cell of the row carrying the overlay `閑` → `OVERLAY_PENDING_QBR01A` (a 閑 seat could supply the 陷 referent under Q-BR-01 reading A3, for example 七殺 辰/亥 and 武曲 申). This applies to negated conditions too.
+     2. `raw` is `UNRESOLVED`: reason `MULTI_LABEL` → result `CONTESTED` with `['CELL_CONTESTED']`; any other gap → `UNRESOLVED` with `['CELL_UNKNOWN', raw.reason]`.
+     3. `raw` is `INFERRED` and an id of `raw.inferenceIds` is missing from `approval.covers` → `INFERENCE_NOT_APPROVED`.
+     4. Label equivalence: some group `G` in `PENDING_LABEL_GROUPS` has `g ∈ G`, `w ∈ G` and `w ≠ g` → `LABEL_EQUIVALENCE_PENDING`.
+   - **Otherwise known.** Its truth at a candidate value `x` is `w === x`. The candidates are `[g]`, or `[g, '陷', '閑']` when `raw.overlay` includes `閑` (Q-BR-01 readings A1–A4).
+8. Combine. For each candidate, the condition is the OR of its words (a known word equal to the candidate is TRUE and decides the OR; otherwise any unknown word leaves the OR unknown; otherwise FALSE). Negation flips TRUE and FALSE and keeps unknown.
+9. If any candidate is unknown → `UNRESOLVED` (or `CONTESTED`) with the reasons of one unknown word. The pick is deterministic whatever the word order: a contested word first, then the smallest comma-joined reason list. A seatless word therefore never silently counts as false: 武曲 子 `[廟, 陷]` is `UNRESOLVED`, and so is its negation.
+10. Otherwise, if the candidates do not all give the same value → `OVERLAY_PENDING_QBR01A`.
+11. Otherwise `MATCH` when the value is TRUE and `NO_MATCH` when it is FALSE.
+
+For a single word this is exactly: seatless → unknown; cell gap; inference; label equivalence; then the overlay set rule `hit(x) = S.has(x) !== negated` over the candidates; then `hit(g)`.
 
 `UNRESOLVED` and `CONTESTED` are never converted to `NO_MATCH` anywhere in this module.
 
@@ -312,14 +313,14 @@ Approval does not change the content hash, so the binding pin stays `f5bfb1c5…
 | T03 | **Full 14 × 12 matrix.** For all 168 W2 cells, `describeSourceCell` equals the oracle in `outcome`, `printedLabel`, `grade`, `folded`, `overlay` and `gapReason`. Totals: 159 `DOCUMENTED`, 9 `UNKNOWN` (`UNMARKED_IN_SOURCE` 7, `OVERLAY_ONLY` 1, `NOT_LISTED` 1), 0 `CONTESTED`, 15 cells with overlay `['閑']`, 111 folded. The 9 unknown cells are exactly 紫微 子卯酉, 天府 子午, 天梁 巳亥, 破軍 巳亥. |
 | T04 | With the defaults, every 168 cells × words `廟 旺 得地 平和 陷` (840 calls) with `clauseSource: 'J2'` gives `UNRESOLVED` with `['BINDING_NOT_ADOPTED']`. |
 | T05 | Synthetic adopted binding plus the real, unapproved profile: all 840 give `['PROFILE_NOT_APPROVED']`. |
-| T06 | Synthetic approval covering `INF-W2-FOLD-01`, plus the adopted binding. For all 840 cell × word pairs, and for the negated `廟`, the module result equals the test's **own** rule copy of §6.4 steps 7–12 applied to the oracle cells. |
-| T07 | **Literal Wave 1 rows** (hand-typed from research handoff §4; branch 1 = Tí), under the T06 set-up. Every listed branch is checked: <br>• 破軍 `[H]`: MATCH 4, 10; NO_MATCH 1, 2, 3, 5, 7, 8, 11; `['CELL_UNKNOWN','UNMARKED_IN_SOURCE']` at 6, 12; `OVERLAY_PENDING_QBR01A` at 9. <br>• 破軍 `[M]`: MATCH 1, 7; NO_MATCH 2, 3, 4, 5, 8, 9, 10, 11; CELL_UNKNOWN 6, 12. <br>• 武曲 `[M]`: MATCH 2, 5, 8, 11; NO_MATCH the other 8, including 9 (得地;閑). <br>• 武曲 `[H]`: all 12 `WORD_HAS_NO_SEAT_IN_OWN_TABLE`. <br>• 巨門 `[M]`: MATCH 3, 4, 9, 10; NO_MATCH the other 8. <br>• 巨門 `[V,Đ,B,H]`: MATCH 1, 2, 5, 6, 7, 8, 11, 12; NO_MATCH 3, 4, 9, 10. <br>• 巨門 `[V]`: MATCH 1, 6, 7, 12; NO_MATCH the other 8. <br>• 巨門 `[H]`: all 12 `WORD_HAS_NO_SEAT_IN_OWN_TABLE`. <br>• 天相 `[M]`: MATCH 1, 2, 3, 7, 9; NO_MATCH 4, 5, 6, 8, 10, 11, 12. <br>All use `form: 'WAVE1_LETTERS'`. |
+| T06 | Synthetic approval covering `INF-W2-FOLD-01`, plus the adopted binding. For all 840 cell × word pairs, and for the negated `廟`, the module result equals the test's **own** rule copy of the single-word case of §6.4 steps 7–11 applied to the oracle cells. That copy cannot catch a shared spec error, so T07, T10, T21–T24 hold hand-typed expectations. |
+| T07 | **Literal Wave 1 rows** (hand-typed from research handoff §4; branch 1 = Tí), under the T06 set-up. Every listed branch is checked: <br>• 破軍 `[H]`: MATCH 4, 10; NO_MATCH 1, 2, 3, 5, 7, 8, 11; `['CELL_UNKNOWN','UNMARKED_IN_SOURCE']` at 6, 12; `OVERLAY_PENDING_QBR01A` at 9. <br>• 破軍 `[M]`: MATCH 1, 7; NO_MATCH 2, 3, 4, 5, 8, 9, 10, 11; CELL_UNKNOWN 6, 12. <br>• 武曲 `[M]`: MATCH 2, 5, 8, 11; NO_MATCH the other 8, including 9 (得地;閑). <br>• 武曲 `[H]`: all 12 `OVERLAY_PENDING_QBR01A` (武曲 has no 陷 seat but a 閑 seat at 申). <br>• 巨門 `[M]`: MATCH 3, 4, 9, 10; NO_MATCH the other 8. <br>• 巨門 `[V,Đ,B,H]`: MATCH 1, 2, 5, 6, 7, 8, 11, 12; NO_MATCH 3, 4, 9, 10. <br>• 巨門 `[V]`: MATCH 1, 6, 7, 12; NO_MATCH the other 8. <br>• 巨門 `[H]`: all 12 `WORD_HAS_NO_SEAT_IN_OWN_TABLE`. <br>• 天相 `[M]`: MATCH 1, 2, 3, 7, 9; NO_MATCH 4, 5, 6, 8, 10, 11, 12. <br>All use `form: 'WAVE1_LETTERS'`. |
 | T08 | `decodeWave1Letters`: <br>• `[M]`→廟, `[V]`→旺, `[Đ]`→得地, `[B]`→平和, `[H]`→陷; <br>• `[H,B,Đ,V]` → `{words:['廟'], negated:true}`; <br>• `[]`, `[M,V]`, `[Đ,B,H]`, `[H,H]`, `[M,V,Đ,B,H]`, `['X']`, `'H'` → `UNSUPPORTED_LEAF_ENCODING`. |
 | T09 | Words under the T06 set-up: <br>• `閑` → `WORD_PENDING_QBR01A`; <br>• `落陷`, `H` and `hãm` → `WORD_NOT_IN_PROFILE_VOCABULARY`; <br>• `陷宮` behaves exactly like `陷`, and `入廟` like `廟`, on all 12 branches of 破軍. |
-| T10 | Overlay set rule under T06: <br>• 七殺 5 (入廟;閑): `廟` → OVERLAY_PENDING; negated `廟` → OVERLAY_PENDING; `旺` → NO_MATCH; `陷` → OVERLAY_PENDING. <br>• 破軍 9 (得地;閑): `陷` → OVERLAY_PENDING; `廟` → NO_MATCH; `得地` → OVERLAY_PENDING. <br>• 天相 5 (得地;閑): `廟` → NO_MATCH. <br>• 天梁 6 (overlay only): `['CELL_UNKNOWN','OVERLAY_ONLY']`. |
-| T11 | CONTESTED: a synthetic clone with 巨門 1 set to `{grade:null,status:'UNRESOLVED',reason:'MULTI_LABEL'}`, re-hashed, re-approved and re-pinned. Words `旺` and `陷` and negated `廟` at branch 1 → `CONTESTED` / `['CELL_CONTESTED']`. Never `NO_MATCH`. |
+| T10 | Overlay set rule under T06: <br>• 七殺 5 (入廟;閑): `廟` → OVERLAY_PENDING; negated `廟` → OVERLAY_PENDING; `旺` → NO_MATCH; `陷` → OVERLAY_PENDING (no own 陷 seat, but 七殺 has 閑 seats; also at 七殺 1); 武曲 9 `陷` → OVERLAY_PENDING. <br>• 破軍 9 (得地;閑): `陷` → OVERLAY_PENDING; `廟` → NO_MATCH; `得地` → OVERLAY_PENDING. <br>• 天相 5 (得地;閑): `廟` → NO_MATCH. <br>• 天梁 6 (overlay only): `['CELL_UNKNOWN','OVERLAY_ONLY']`. |
+| T11 | CONTESTED: a synthetic clone with 巨門 1 set to `{grade:null,status:'UNRESOLVED',reason:'MULTI_LABEL'}`, re-hashed, re-approved and re-pinned. Words `旺` and negated `廟` at branch 1 → `CONTESTED` / `['CELL_CONTESTED']`. `陷` at branch 1 → `UNRESOLVED` / `['WORD_HAS_NO_SEAT_IN_OWN_TABLE']`, because 巨門 has no 陷 seat and no 閑 seat (the seatless word is answered first). Never `NO_MATCH`. A contested cell is not a graded seat: if it held the row's only seat of a word (天同 午 for 陷), the word is `WORD_HAS_NO_SEAT_IN_OWN_TABLE`, not `CONTESTED` (T23). |
 | T12 | 利/利益 under T06: <br>• 天同 `利益` → `WORD_HAS_NO_SEAT_IN_OWN_TABLE` (the row has no 利益); <br>• on a synthetic clone with 天同 1 set to `{grade:'利益',status:'DOCUMENTED',rawLabel:'利益'}` (re-hashed and so on): `利益` at 3 → `LABEL_EQUIVALENCE_PENDING`, at 1 → MATCH; `利` at 1 → `LABEL_EQUIVALENCE_PENDING`. |
-| T13 | Identity: <br>• a binding with `profileVersion: 2` → `PROFILE_VERSION_MISMATCH`; <br>• another hash → `PROFILE_HASH_MISMATCH`; <br>• another `editionId` → `PROFILE_MISMATCH`; <br>• bound to `rt-engine-convention` with the default map → `PROFILE_NOT_FOUND`; <br>• the same with a map that injects the rt profile → `PROFILE_NOT_SOURCE_TABLE`; <br>• bound to `wqc-qing-ws2` (correct pins, synthetic approval) → `['EDITION_NOT_REGISTERED']`; <br>• W2 approved, then a cell edited and re-hashed, with the binding re-pinned to the new hash → `['APPROVAL_STALE']`. |
+| T13 | Identity: <br>• a binding with `profileVersion: 2` → `PROFILE_VERSION_MISMATCH`; <br>• another hash → `PROFILE_HASH_MISMATCH`; <br>• another `editionId` → `PROFILE_MISMATCH`; <br>• bound to `rt-engine-convention` with the default map → `PROFILE_NOT_FOUND`; <br>• the same with a map that injects the rt profile → `PROFILE_NOT_SOURCE_TABLE`; <br>• bound to a SYNTHETIC `wqc-qing-ws2` clone (the real profile has `source.sourceId` and `source.editionId` set to `null`, which a binding cannot pin, so the clone gets the placeholder ids `synthetic-wqc-source` and `synthetic-wqc-edition`, is re-hashed, approved with all its inference ids, and keeps `registered:false`) → `['EDITION_NOT_REGISTERED']`; <br>• W2 approved, then a cell edited and re-hashed, with the binding re-pinned to the new hash → `['APPROVAL_STALE']`. |
 | T14 | Synthetic approval with `covers: []` → `['FOLD_NOT_APPROVED']` on all 168 cells, including the 48 unfolded ones. |
 | T15 | `clauseSource` `'T1'`, `'WQC'`, `'W1C'` and `'j2'` → `['PROFILE_NOT_BOUND']`. `''`, `undefined` and `7` → `['INVALID_CONDITION']`. |
 | T16 | Under T06: <br>• `branch` `null` or `undefined` → `BRANCH_UNKNOWN`; <br>• `0`, `13`, `1.5`, `'3'` and `NaN` → `INVALID_BRANCH`; <br>• `starId` `'van_xuong'`, `'Tử Vi'` and `''` → `STAR_NOT_IN_PROFILE`, or `INVALID_CONDITION` for `''`. |
@@ -327,6 +328,10 @@ Approval does not change the content hash, so the binding pin stays `f5bfb1c5…
 | T18 | `PROPOSED_CLAUSE_BINDINGS` has exactly one entry, `clauseSource: 'J2'`, `adopted: false`. Its `profileContentSha256` equals `loadSourceProfiles()['w2-iztro-juan2'].contentSha256`. A bindings list with a duplicate `clauseSource`, an extra key, or `adopted: 'yes'` → `['BINDING_INVALID']`. |
 | T19 | Fail-closed: under T06, for every case where the oracle (T06) yields `UNRESOLVED` or `CONTESTED`, the module never yields `MATCH` or `NO_MATCH`, and vice versa. |
 | T20 | Layer agreement: for each approval mutation in T13 and T14, `resolveClauseBinding(...).reasons` equals the `reasons` of `lookupBrightness` on the same profile at 破軍 4, wherever both report an approval-stage blocker. |
+| T21 | Multi-word conditions, hand-typed. 武曲 子 `[廟,陷]` and its negation → `OVERLAY_PENDING_QBR01A`; 武曲 丑 `[廟,陷]` → MATCH, negated → NO_MATCH; 武曲 子 `[利,廟]` → `WORD_HAS_NO_SEAT_IN_OWN_TABLE`; 七殺 寅 `[旺,陷]` → `OVERLAY_PENDING_QBR01A`; 七殺 子 `[旺,陷]` → MATCH; 巨門 子 `[廟,陷]` (and negated) → `WORD_HAS_NO_SEAT_IN_OWN_TABLE`; 巨門 寅 `[廟,陷]` → MATCH, negated → NO_MATCH; the answer does not depend on word order. |
+| T22 | Multi-word on an overlay cell, 破軍 申 (得地;閑): `[得地,旺]` → OVERLAY_PENDING; `[廟,旺]` → NO_MATCH, negated → MATCH; `[廟,陷]` and its negation → OVERLAY_PENDING. |
+| T23 | Multi-word on a contested cell (巨門 子 `MULTI_LABEL`): `[旺,廟]`, negated, and `[旺,陷]` / `[陷,旺]` → `CONTESTED`; the contested cell holding a word's only seat → `WORD_HAS_NO_SEAT_IN_OWN_TABLE`. |
+| T24 | A synthetic INFERRED cell (武曲 子, inference `INF-TEST-01`) not covered by the approval → `INFERENCE_NOT_APPROVED` for any word at that cell; covered → MATCH / NO_MATCH. |
 
 ### 7.2 `backend/test/brightnessSourceProfileIsolation.test.mjs`
 
@@ -364,12 +369,16 @@ Approval does not change the content hash, so the binding pin stays `f5bfb1c5…
 **After adoption.** Three separate PRs, in order:
 1. **Binding.** The owner records the OD-D1-D6 adoption. One PR sets `adopted: true` in `bindings.js` and updates T04 and T18.
 2. **Approval.** One PR edits `w2-iztro-juan2.v1.json` `approval` only. The content hash is unchanged. It needs the two reviewers the owner names, `decisionRef: 'Q-BR-04'`, `ref` set to the adoption record, `covers: ['INF-W2-FOLD-01']`, `version: 1` and `contentSha256: f5bfb1c5…99555`.
-3. **Wiring** (P2 runtime owner). It sits inside the V3 applicability evaluator and makes exactly one file import `../sourceBrightness/sourceBrightness.js`. I1 is updated to that one importer.
+3. **Wiring** (P2 runtime owner). It replaces the two places where brightness is a hard unknown today and makes exactly one file import `sourceBrightness/sourceBrightness.js`. I1 is updated to that one importer. The insertion points are:
+   - `backend/src/knowledge/semantics/interpretationV3/p3Runtime.js` line 82, `case 'brightness_unapproved'`, which yields `unknown('BRIGHTNESS_UNAPPROVED:D-1')`;
+   - `backend/src/knowledge/semantics/contextualLeaves.js` line 252, the `brightness` leaf, which returns `UNRESOLVED` / `BRIGHTNESS_UNAPPROVED`.
+   - `applicability.js` only holds the `chartRef.brightnessProfile !== null` guard (I4); it is not where brightness is evaluated.
 
 For each frozen leaf `{ op: 'brightness', target, star, grades }` of a unit:
 - **Star presence.** If `star` is not in palace `target`, apply the existing star-presence semantics and do not call the evaluator.
 - **Branch.** Use the branch of `target`. Pass `null` when the chart cannot compute it.
-- **Call.** `evaluateSourceBoundCondition({ clauseSource: unit.locator.source, starId: star, branch, condition: { form: 'WAVE1_LETTERS', letters: grades } })`.
+- **Clause source.** A compiled unit carries `binding.sources[].sourceId` and `editionId`; `locator.source` exists only on raw P2 records (`p2Encoding.js`, around line 39), not on compiled units. Derive the key from `binding.sources`: collect the distinct `{sourceId, editionId}` pairs; if there is exactly one and it equals a binding's `sourceId` and `editionId`, use that binding's `clauseSource` (`J2` today); otherwise the leaf is `UNRESOLVED` with `PROFILE_NOT_BOUND`.
+- **Call.** `evaluateSourceBoundCondition({ clauseSource, starId: star, branch, condition: { form: 'WAVE1_LETTERS', letters: grades } })`.
 - **Mapping.**
   - `MATCH` → true; `NO_MATCH` → false.
   - `UNRESOLVED` → Kleene unknown, carrying `reasons`.

@@ -350,40 +350,46 @@ export function evaluateSourceBoundCondition(query, { profiles = defaultProfiles
     }, { profiles });
     if (lookup.status === 'UNRESOLVED' && lookup.reasons[0] !== 'CELL_UNRESOLVED') return unresolved(...lookup.reasons);
 
-    // 7. referent
+    // 7-11. Per-word three-valued evaluation (Kleene). Each word is TRUE, FALSE or UNKNOWN at this cell; the condition is the OR
+    // of its words, negation flips TRUE and FALSE and keeps UNKNOWN. A TRUE word decides an OR; otherwise any UNKNOWN word makes the
+    // whole condition unresolved with that word's reason. A word with no seat in the star's own table is UNKNOWN, never FALSE.
     const row = profile.cells[q.starId];
-    const graded = [];
-    for (const c of Object.values(row)) if (c.status === 'DOCUMENTED' || c.status === 'INFERRED') graded.push(c.foldedGrade ?? c.grade);
-    if (!graded.some((g) => S.has(g))) return unresolved('WORD_HAS_NO_SEAT_IN_OWN_TABLE');
-
-    // 8. cell gap
+    const seats = new Set();
+    for (const c of Object.values(row)) if (c.status === 'DOCUMENTED' || c.status === 'INFERRED') seats.add(c.foldedGrade ?? c.grade);
+    // A 閑 seat could supply a 陷 referent under Q-BR-01 reading A3, so a seatless 陷 is pending on that question.
+    const hasOverlaySeat = Object.values(row).some((c) => Array.isArray(c.overlay) && c.overlay.includes('閑'));
     const raw = row[String(q.branch)];
-    if (raw.status === 'UNRESOLVED') {
-        if (raw.reason === 'MULTI_LABEL') return out('CONTESTED', ['CELL_CONTESTED']);
-        return unresolved('CELL_UNKNOWN', raw.reason);
+    const served = raw.status === 'DOCUMENTED' || raw.status === 'INFERRED';
+    const g = served ? (raw.foldedGrade ?? raw.grade) : null;
+    const overlaid = served && Array.isArray(raw.overlay) && raw.overlay.includes('閑');
+    const candidates = overlaid ? [g, ...OVERLAY_CANDIDATE_WORDS] : [g];
+    const covered = new Set(profile.approval.covers);
+    const unknownOf = (w) => {
+        if (!seats.has(w)) return { result: 'UNRESOLVED', reasons: [w === '陷' && hasOverlaySeat ? 'OVERLAY_PENDING_QBR01A' : 'WORD_HAS_NO_SEAT_IN_OWN_TABLE'] };
+        if (raw.status === 'UNRESOLVED') return raw.reason === 'MULTI_LABEL' ? { result: 'CONTESTED', reasons: ['CELL_CONTESTED'] } : { result: 'UNRESOLVED', reasons: ['CELL_UNKNOWN', raw.reason] };
+        if (!served) return { result: 'UNRESOLVED', reasons: ['CELL_UNKNOWN', 'NOT_A_SOURCE_CELL'] };
+        if (raw.status === 'INFERRED' && !raw.inferenceIds.every((id) => covered.has(id))) return { result: 'UNRESOLVED', reasons: ['INFERENCE_NOT_APPROVED'] };
+        for (const G of PENDING_LABEL_GROUPS) if (G.includes(g) && G.includes(w) && w !== g) return { result: 'UNRESOLVED', reasons: ['LABEL_EQUIVALENCE_PENDING'] };
+        return null;
+    };
+    const words = [...S];
+    const unknowns = [];
+    const known = [];
+    for (const w of words) {
+        const u = unknownOf(w);
+        if (u) unknowns.push(u); else known.push(w);
     }
-    if (raw.status !== 'DOCUMENTED' && raw.status !== 'INFERRED') return unresolved('CELL_UNKNOWN', 'NOT_A_SOURCE_CELL');
-
-    // 9. inference
-    if (raw.status === 'INFERRED') {
-        const covered = new Set(profile.approval.covers);
-        if (!raw.inferenceIds.every((id) => covered.has(id))) return unresolved('INFERENCE_NOT_APPROVED');
+    const values = candidates.map((cand) => {
+        if (known.some((w) => w === cand)) return !negated;
+        if (unknowns.length) return null;
+        return negated;
+    });
+    if (values.includes(null)) {
+        // Deterministic whatever the word order: a contested word first, then the smallest reason list.
+        const rank = (u) => (u.result === 'CONTESTED' ? '0' : '1') + u.reasons.join(',');
+        const first = [...unknowns].sort((a, b) => (rank(a) < rank(b) ? -1 : rank(a) > rank(b) ? 1 : 0))[0];
+        return out(first.result, first.reasons);
     }
-
-    // 10. label equivalence
-    const g = raw.foldedGrade ?? raw.grade;
-    for (const G of PENDING_LABEL_GROUPS) {
-        if (G.includes(g) && G.some((x) => S.has(x)) && !S.has(g)) return unresolved('LABEL_EQUIVALENCE_PENDING');
-    }
-
-    // 11. overlay
-    const hit = (x) => S.has(x) !== negated;
-    if (Array.isArray(raw.overlay) && raw.overlay.includes('閑')) {
-        const vals = [g, ...OVERLAY_CANDIDATE_WORDS].map(hit);
-        if (!vals.every((v) => v === vals[0])) return unresolved('OVERLAY_PENDING_QBR01A');
-        return out(vals[0] ? 'MATCH' : 'NO_MATCH', []);
-    }
-
-    // 12. result
-    return out(hit(g) ? 'MATCH' : 'NO_MATCH', []);
+    if (!values.every((v) => v === values[0])) return unresolved('OVERLAY_PENDING_QBR01A');
+    return out(values[0] ? 'MATCH' : 'NO_MATCH', []);
 }

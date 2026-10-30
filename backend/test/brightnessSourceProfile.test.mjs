@@ -100,7 +100,10 @@ const evalL = (opts, starId, branch, letters, clauseSource = 'J2') =>
 function expected(star, b, S, negated) {
     const row = ORACLE[star];
     const graded = BRANCHES.filter((x) => row[x].outcome === 'DOCUMENTED').map((x) => row[x].grade);
-    if (!graded.some((g) => S.has(g))) return { result: 'UNRESOLVED', reasons: ['WORD_HAS_NO_SEAT_IN_OWN_TABLE'] };
+    if (!graded.some((g) => S.has(g))) {
+        const pendingOverlay = S.has('陷') && BRANCHES.some((x) => row[x].overlay.includes('閑'));
+        return { result: 'UNRESOLVED', reasons: [pendingOverlay ? 'OVERLAY_PENDING_QBR01A' : 'WORD_HAS_NO_SEAT_IN_OWN_TABLE'] };
+    }
     const c = row[b];
     if (c.outcome === 'CONTESTED') return { result: 'CONTESTED', reasons: ['CELL_CONTESTED'] };
     if (c.outcome !== 'DOCUMENTED') return { result: 'UNRESOLVED', reasons: ['CELL_UNKNOWN', c.gapReason] };
@@ -197,11 +200,11 @@ const ROWS = [
     { star: 'pha_quan', letters: ['H'], match: [4, 10], no: [1, 2, 3, 5, 7, 8, 11], unk: [6, 12], pend: [9] },
     { star: 'pha_quan', letters: ['M'], match: [1, 7], no: [2, 3, 4, 5, 8, 9, 10, 11], unk: [6, 12] },
     { star: 'vu_khuc', letters: ['M'], match: [2, 5, 8, 11], no: [1, 3, 4, 6, 7, 9, 10, 12] },
-    { star: 'vu_khuc', letters: ['H'], noseat: true },
+    { star: 'vu_khuc', letters: ['H'], noseat: 'OVERLAY_PENDING_QBR01A' }, // 武曲 申 carries 閑: a 陷 referent is pending on Q-BR-01 A3
     { star: 'cu_mon', letters: ['M'], match: [3, 4, 9, 10], no: [1, 2, 5, 6, 7, 8, 11, 12] },
     { star: 'cu_mon', letters: ['V', 'Đ', 'B', 'H'], match: [1, 2, 5, 6, 7, 8, 11, 12], no: [3, 4, 9, 10] },
     { star: 'cu_mon', letters: ['V'], match: [1, 6, 7, 12], no: [2, 3, 4, 5, 8, 9, 10, 11] },
-    { star: 'cu_mon', letters: ['H'], noseat: true },
+    { star: 'cu_mon', letters: ['H'], noseat: 'WORD_HAS_NO_SEAT_IN_OWN_TABLE' },
     { star: 'thien_tuong', letters: ['M'], match: [1, 2, 3, 7, 9], no: [4, 5, 6, 8, 10, 11, 12] }
 ];
 test('T07 literal Wave 1 rows (hand-typed), every listed branch', () => {
@@ -213,7 +216,7 @@ test('T07 literal Wave 1 rows (hand-typed), every listed branch', () => {
             const r = evalL(base.opts, row.star, b, row.letters);
             assert.deepEqual(slim(r), want, `${row.star} ${row.letters.join(',')} @${b} ${label}`);
         });
-        if (row.noseat) check(BRANCHES, { result: 'UNRESOLVED', reasons: ['WORD_HAS_NO_SEAT_IN_OWN_TABLE'] }, 'noseat');
+        if (row.noseat) check(BRANCHES, { result: 'UNRESOLVED', reasons: [row.noseat] }, 'noseat');
         check(row.match, { result: 'MATCH', reasons: [] }, 'match');
         check(row.no, { result: 'NO_MATCH', reasons: [] }, 'no_match');
         check(row.unk, { result: 'UNRESOLVED', reasons: ['CELL_UNKNOWN', 'UNMARKED_IN_SOURCE'] }, 'unknown');
@@ -248,8 +251,10 @@ test('T10 overlay set rule', () => {
     assert.deepEqual(r('that_sat', 5, '廟'), pend);
     assert.deepEqual(r('that_sat', 5, '廟', true), pend);
     assert.deepEqual(r('that_sat', 5, '旺'), { result: 'NO_MATCH', reasons: [] });
-    // 七殺 has no 陷 seat in its own table, so the referent step (7) answers before the overlay step (spec deviation, see report).
-    assert.deepEqual(r('that_sat', 5, '陷'), { result: 'UNRESOLVED', reasons: ['WORD_HAS_NO_SEAT_IN_OWN_TABLE'] });
+    // 七殺 has no 陷 seat of its own, but its 閑 seats (辰, 亥) could supply one under Q-BR-01 A3: pending, not no-seat.
+    assert.deepEqual(r('that_sat', 5, '陷'), pend);
+    assert.deepEqual(r('that_sat', 1, '陷'), pend);
+    assert.deepEqual(r('vu_khuc', 9, '陷'), pend);
     assert.deepEqual(r('pha_quan', 9, '陷'), pend);
     assert.deepEqual(r('pha_quan', 9, '廟'), { result: 'NO_MATCH', reasons: [] });
     assert.deepEqual(r('pha_quan', 9, '得地'), pend);
@@ -424,4 +429,75 @@ test('T20 layer agreement: binding resolver and lookupBrightness report the same
         }
     }
     assert.ok(compared >= 5, `compared ${compared}`);
+});
+
+// ---- Hand-typed multi-word cases (no algorithm replication). Branch 1 = Tí; rows read off the frozen W2 column. ----------
+const U = (reason) => ({ result: 'UNRESOLVED', reasons: [reason] });
+const MATCH = { result: 'MATCH', reasons: [] };
+const NO = { result: 'NO_MATCH', reasons: [] };
+test('T21 multi-word conditions: a seatless word is unknown, never false', () => {
+    const w = (star, b, words, neg = false) => slim(evalW(base.opts, star, b, words, neg));
+    // 武曲: 子 旺地, 丑 入廟, 寅 得地; seats 旺 廟 得地 利益 平和; no 陷 seat but a 閑 seat (申); no 利 seat.
+    assert.deepEqual(w('vu_khuc', 1, ['廟', '陷']), U('OVERLAY_PENDING_QBR01A'));
+    assert.deepEqual(w('vu_khuc', 1, ['廟', '陷'], true), U('OVERLAY_PENDING_QBR01A'));
+    assert.deepEqual(w('vu_khuc', 2, ['廟', '陷']), MATCH);
+    assert.deepEqual(w('vu_khuc', 2, ['廟', '陷'], true), NO);
+    assert.deepEqual(w('vu_khuc', 1, ['利', '廟']), U('WORD_HAS_NO_SEAT_IN_OWN_TABLE'));
+    assert.deepEqual(w('vu_khuc', 2, ['利', '廟']), MATCH);
+    assert.deepEqual(w('vu_khuc', 1, ['旺', '廟']), MATCH);
+    assert.deepEqual(w('vu_khuc', 3, ['旺', '廟']), NO);
+    assert.deepEqual(w('vu_khuc', 3, ['旺', '廟'], true), MATCH);
+    // 七殺: 子 旺地, 寅 入廟; 閑 seats at 辰 and 亥; no 陷 seat.
+    assert.deepEqual(w('that_sat', 3, ['旺', '陷']), U('OVERLAY_PENDING_QBR01A'));
+    assert.deepEqual(w('that_sat', 1, ['旺', '陷']), MATCH);
+    // 巨門: no 閑 seat, no 陷 seat. 寅 入廟, 子 旺地.
+    assert.deepEqual(w('cu_mon', 1, ['廟', '陷']), U('WORD_HAS_NO_SEAT_IN_OWN_TABLE'));
+    assert.deepEqual(w('cu_mon', 1, ['廟', '陷'], true), U('WORD_HAS_NO_SEAT_IN_OWN_TABLE'));
+    assert.deepEqual(w('cu_mon', 3, ['廟', '陷']), MATCH);
+    assert.deepEqual(w('cu_mon', 3, ['廟', '陷'], true), NO);
+    // word order does not change the answer
+    assert.deepEqual(w('cu_mon', 1, ['陷', '廟']), w('cu_mon', 1, ['廟', '陷']));
+    assert.deepEqual(w('vu_khuc', 1, ['陷', '利', '廟']), w('vu_khuc', 1, ['廟', '利', '陷']));
+});
+
+test('T22 multi-word conditions on an overlay cell (破軍 申: 得地;閑)', () => {
+    const w = (words, neg = false) => slim(evalW(base.opts, 'pha_quan', 9, words, neg));
+    assert.deepEqual(w(['得地', '旺']), U('OVERLAY_PENDING_QBR01A'));
+    assert.deepEqual(w(['廟', '旺']), NO);
+    assert.deepEqual(w(['廟', '旺'], true), MATCH);
+    assert.deepEqual(w(['廟', '陷']), U('OVERLAY_PENDING_QBR01A'));
+    assert.deepEqual(w(['廟', '陷'], true), U('OVERLAY_PENDING_QBR01A'));
+    // a plain cell (破軍 寅: 得地) decides normally
+    assert.deepEqual(slim(evalW(base.opts, 'pha_quan', 3, ['得地', '旺'])), MATCH);
+    assert.deepEqual(slim(evalW(base.opts, 'pha_quan', 3, ['廟', '旺'])), NO);
+});
+
+test('T23 multi-word on a contested cell, and a contested cell that holds the only seat of a word', () => {
+    const f = fixture({ edit: (c) => { c.cells.cu_mon['1'] = { grade: null, status: 'UNRESOLVED', reason: 'MULTI_LABEL' }; } });
+    // 巨門 子 is contested; 旺 and 廟 both have other seats.
+    assert.deepEqual(slim(evalW(f.opts, 'cu_mon', 1, ['旺', '廟'])), { result: 'CONTESTED', reasons: ['CELL_CONTESTED'] });
+    assert.deepEqual(slim(evalW(f.opts, 'cu_mon', 1, ['旺', '廟'], true)), { result: 'CONTESTED', reasons: ['CELL_CONTESTED'] });
+    // 巨門 has no 陷 seat: that word is also unknown; the contested answer wins whatever the word order.
+    assert.deepEqual(slim(evalW(f.opts, 'cu_mon', 1, ['旺', '陷'])), { result: 'CONTESTED', reasons: ['CELL_CONTESTED'] });
+    assert.deepEqual(slim(evalW(f.opts, 'cu_mon', 1, ['陷', '旺'])), { result: 'CONTESTED', reasons: ['CELL_CONTESTED'] });
+    // 天同's only 陷 seat is 午; contest it: the word then has no seat (a contested cell is not a graded seat).
+    const g = fixture({ edit: (c) => { c.cells.thien_dong['7'] = { grade: null, status: 'UNRESOLVED', reason: 'MULTI_LABEL' }; } });
+    assert.deepEqual(slim(evalW(g.opts, 'thien_dong', 7, ['陷'])), U('WORD_HAS_NO_SEAT_IN_OWN_TABLE'));
+    assert.deepEqual(slim(evalW(g.opts, 'thien_dong', 1, ['陷'])), U('WORD_HAS_NO_SEAT_IN_OWN_TABLE'));
+});
+
+test('T24 an INFERRED cell needs its inference approved (INFERENCE_NOT_APPROVED)', () => {
+    const edit = (c) => {
+        c.inferences.push({ id: 'INF-TEST-01', kind: 'SYNTHETIC', statement: 'synthetic test inference' });
+        c.cells.vu_khuc['1'] = { grade: '旺', status: 'INFERRED', inferenceIds: ['INF-TEST-01'] };
+    };
+    const unapproved = fixture({ edit });
+    assert.equal(describeSourceCell({ profileId: 'w2-iztro-juan2', starId: 'vu_khuc', branch: 1 }, unapproved.opts).outcome, 'INFERRED');
+    assert.deepEqual(slim(evalW(unapproved.opts, 'vu_khuc', 1, ['旺'])), U('INFERENCE_NOT_APPROVED'));
+    assert.deepEqual(slim(evalW(unapproved.opts, 'vu_khuc', 1, ['廟'])), U('INFERENCE_NOT_APPROVED'));
+    // other cells of the same row are unaffected
+    assert.deepEqual(slim(evalW(unapproved.opts, 'vu_khuc', 2, ['廟'])), MATCH);
+    const approved = fixture({ edit, covers: [FOLD, 'INF-TEST-01'] });
+    assert.deepEqual(slim(evalW(approved.opts, 'vu_khuc', 1, ['旺'])), MATCH);
+    assert.deepEqual(slim(evalW(approved.opts, 'vu_khuc', 1, ['廟'])), NO);
 });
