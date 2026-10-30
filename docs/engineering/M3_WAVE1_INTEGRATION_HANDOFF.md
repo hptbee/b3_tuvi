@@ -116,11 +116,11 @@ Every observation preserves sourceExpected. The separate runtime expected status
 uses the declared authority contract: five archived units -> NOT_EVALUABLE;
 non-READY positive/contested projections -> UNRESOLVED; all other source outcomes
 unchanged. There are 57 explicit policy differences from research projections.
-This is not a claim that386 unmodified research-applicability projections became
+This is not a claim that 386 unmodified research-applicability projections became
 executable interpretations. Actual outcomes: 208 DOES_NOT_APPLY, 126 UNRESOLVED,
 20 NOT_EVALUABLE, 13 EXCLUDED, 13 APPLIES, 3 APPLIES_UNDER_CONVENTION, 3 CONTESTED.
 
-All386 contract checks pass. The 51 READY witness observations also check their
+All 386 contract checks pass. The 51 READY witness observations also check their
 literal decisive sets; 32 admissible READY alternative checks match the authored
 projections, using the author's literal livePeers to account for Rule E. Unadopted
 school projections and pending-unit decisive sets are explicitly unchecked, not
@@ -132,18 +132,18 @@ authenticity, school adoption, expert goldens or editorial release.
 An early witness run found three differences caused by an adapter bug: absence guards
 were initially attached only to the relation's right side. Keying guards by peer
 ID fixed it. The original source expectations were not changed and no Rule E
-check was weakened. The final unit suite passes9/9, including386 witnesses.
+check was weakened. The final unit suite includes all 386 witnesses.
 
 ## Privacy, compatibility and bounds
 
 No route, frontend import, hidden endpoint, public record or release grant is
 added. Loading the private library cannot activate a public interpretation.
-Existing P3/P4 preview consumers retain their original119 membership; this source
+Existing P3/P4 preview consumers retain their original 119 membership; this source
 loader does not replace their corpus. P4 synthesis and M6/M7 are out of scope.
 The optional source archives extend the #286 registry without allowing caller
 JSON or fake archive markers to register themselves.
 
-The private programmatic evidence ceiling grows from4MiB to8MiB for 223 records
+The private programmatic evidence ceiling grows from 4 MiB to 8 MiB for 223 records
 (measured example 4,740,072 UTF-8 bytes). Node 262144/depth 48/string 24000/key 1024,
 unique-batch 512, proxy/getter rejection and incremental exact byte counting remain.
 The public/preview wire limits are unchanged. Oversized output is rejected, never
@@ -157,13 +157,15 @@ Linux/Node 24.19.0; base 8c267ea; dependencies reused from the existing locked i
 through an ignored node_modules symlink. Exact final commands, counts and tested
 commit are recorded in the PR and completion update.
 
-- Wave1 units: 9/9 pass plus the focused selector/guard suite: 2/2 pass, including386 witness checks. PR286 registry regression: 9/9 pass.
+- Wave1 units include 386 witness checks. The focused selector/guard suite passed 2/2; PR286 registry regression passed 9/9.
 - Backend test classifications pass; registration regeneration passes.
 - Frozen research check: zero additions or changes. V3 builder: four WITHHELD.
 - Independent read-only compiler/security review and fresh final review found no
   confirmed HIGH/MEDIUM issue after the guard fix. The final reviewer checked
   registry, migration and absence-guard cases; full 386 execution is parent-run.
-  No human/expert/editorial approval is claimed.
+  A separate final delta review independently passed unchanged public import
+  isolation (1/1) and migration/absence-guard/cell selection controls (3/3), with no
+  confirmed HIGH/MEDIUM findings. No human/expert/editorial approval is claimed.
 - One HTTP test attempt was interrupted before completion. The first full CI run
   caught an import-isolation violation: the intrinsic compiler reached the research
   loader. The fix keeps only immutable hash registration metadata in the existing
