@@ -52,7 +52,7 @@ function testParity() {
 function testSamePalaceIsNotAZone() {
     const boxes = {};
     for (let i = 1; i <= 12; i += 1) {
-        boxes[i] = { chiName: 'Dần', cungName: i === 3 ? 'MỆNH' : 'PHÚC ĐỨC', majorStars: [], goodStars: [], badStars: [] };
+        boxes[i] = { chiName: ['', 'Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'][i], cungName: i === 3 ? 'MỆNH' : 'PHÚC ĐỨC', majorStars: [], goodStars: [], badStars: [] };
     }
     boxes[3].chiName = 'Dần';
     boxes[3].majorStars = ['Tử Vi (M)'];
@@ -60,6 +60,7 @@ function testSamePalaceIsNotAZone() {
     const ctx = { boxes, menhIndex: 3, menhChi: 'Dần' };
     assert.ok(!names(matchCombinations(ctx, catalog)).includes('Tử Phủ Đồng Cung'));
     boxes[3].majorStars = ['Tử Vi (M)', 'Thiên Phủ (M)'];
+    boxes[9].majorStars = [];
     const hit = matchCombinations(ctx, catalog).find((item) => item.name === 'Tử Phủ Đồng Cung');
     assert.ok(hit);
     assert.strictEqual(hit.evidence.ruleId, 'tu_phu_dong_cung');

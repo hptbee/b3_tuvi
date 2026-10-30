@@ -177,6 +177,7 @@ export const unitTests = [
     'test/sprint9Adjudication.test.mjs',
     'test/formulaV1.test.mjs',
     'test/formationConsistency.test.mjs',
+    'test/formationBoundary.test.mjs',
     'test/formationIntegration.test.mjs',
     'test/sprint9Closure.test.mjs',
     'test/conditionEval.test.mjs',
