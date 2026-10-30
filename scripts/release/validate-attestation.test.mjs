@@ -402,8 +402,10 @@ test('T46 purity: frozen inputs do not throw and two calls agree', () => {
 });
 
 // ---- CLI
-function makeRoot(t, sc, { attestation = sc.attestation } = {}) {
+const git = (cwd, ...args) => spawnSync('git', ['-c', 'user.name=TEST FIXTURE', '-c', 'user.email=fixture@example.invalid', '-c', 'commit.gpgsign=false', ...args], { cwd, encoding: 'utf8' });
+function makeRoot(t, sc, { attestation = sc.attestation, withGit = false } = {}) {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-attest-root-'));
+    if (withGit) { git(root, 'init', '-q'); git(root, 'commit', '-q', '--allow-empty', '-m', 'TEST FIXTURE base'); }
     const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-attest-outside-'));
     t.after(() => { fs.rmSync(root, { recursive: true, force: true }); fs.rmSync(outside, { recursive: true, force: true }); });
     const put = (rel, content) => { fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true }); fs.writeFileSync(path.join(root, rel), content); };
@@ -416,12 +418,15 @@ function makeRoot(t, sc, { attestation = sc.attestation } = {}) {
     put(sc.path, attestationText(attestation));
     const transcript = path.join(outside, 'TEST_FIXTURE_TRANSCRIPT.jsonl');
     fs.writeFileSync(transcript, sc.buf);
-    return { root, outside, put, attestation: path.join(root, sc.path), report: path.join(root, sc.attestation.reportPath), transcript };
+    return { root, outside, put, git: (...args) => git(root, ...args), head: () => git(root, 'rev-parse', 'HEAD').stdout.trim(), attestation: path.join(root, sc.path), report: path.join(root, sc.attestation.reportPath), transcript };
 }
-function runCli(args, { root, cwd = ROOT } = {}) {
-    const env = { ...process.env };
+function runCli(args, { root, cwd = ROOT, env: extraEnv = {} } = {}) {
+    const env = { ...process.env, ...extraEnv };
     delete env.STAR_RELEASE_ROOT;
+    if (!('RESEARCH_CI_BASE' in extraEnv)) delete env.RESEARCH_CI_BASE;
     if (root) env.STAR_RELEASE_ROOT = root;
+    // Recorded-mode runs against a temporary root skip the base comparison unless the test supplies one.
+    if (root && !args.includes('--mode') && !args.includes('--base') && !args.includes('--no-base') && !('RESEARCH_CI_BASE' in extraEnv)) args = [...args, '--no-base'];
     const r = spawnSync(process.execPath, [CLI, ...args], { cwd, env, encoding: 'utf8' });
     return { status: r.status, stdout: r.stdout, stderr: r.stderr, lines: r.stdout.split('\n').filter(Boolean) };
 }
@@ -441,15 +446,16 @@ function snapshot(dir) {
 
 test('T47 CLI: a valid recorded attestation exits 0 with the VALID line last', (t) => {
     const sc = scene();
-    const env = makeRoot(t, sc);
+    const env = makeRoot(t, sc, { withGit: true });
     const before = snapshot(env.root);
-    const r = runCli(['--attestation', env.attestation, '--transcript', env.transcript], { root: env.root });
+    const r = runCli(['--attestation', env.attestation, '--transcript', env.transcript, '--base', env.head()], { root: env.root });
     assert.equal(r.status, 0, r.stdout + r.stderr);
     assert.equal(r.lines.at(-1), VALID_LINE);
     assert.equal(r.lines[0], `attestation ${sc.path}`);
     assert.deepEqual(snapshot(env.root), before);
-    const noTranscript = runCli(['--attestation', env.attestation, '--no-transcript'], { root: env.root });
+    const noTranscript = runCli(['--attestation', env.attestation, '--no-transcript', '--base', env.head()], { root: env.root });
     assert.equal(noTranscript.status, 0);
+    assert.match(noTranscript.lines.at(-1), /^attestation VALID \(transcript not verified; host-recorded/);
     assert(noTranscript.lines.includes(`WARN ${W.ATTEST_TRANSCRIPT_NOT_VERIFIED} no transcript supplied`));
     assert(!r.stdout.includes('providerConfirmed: true'));
 });
@@ -580,4 +586,118 @@ test('T50b CLI refuses an attestation reached through a directory link with INPU
     assert.equal(r.status, 2, r.stdout);
     assert(r.stderr.startsWith('INPUT'), r.stderr);
     return undefined;
+});
+
+// ---- review follow-up: base comparison, strictness and wording
+test('T54 CLI: recorded mode with a base returns ATTEST_RETROACTIVE for a decision already on the base', (t) => {
+    const sc = scene();
+    const env = makeRoot(t, sc, { withGit: true });
+    env.git('add', 'docs/knowledge/releases/star-library-v2/ai-release-ledger.json', sc.attestation.reportPath);
+    env.git('commit', '-q', '-m', 'TEST FIXTURE decision already on base');
+    const r = runCli(['--attestation', env.attestation, '--transcript', env.transcript, '--base', env.head()], { root: env.root });
+    assert.equal(r.status, 1, r.stdout);
+    assert(r.lines.some((line) => line.startsWith(`FAIL ${R.ATTEST_RETROACTIVE} `)), r.stdout);
+    assert.match(r.lines.at(-1), /^attestation INVALID/);
+});
+
+test('T55 CLI: recorded mode with a base returns ATTEST_IMMUTABLE_MODIFIED and ATTEST_IMMUTABLE_REMOVED', (t) => {
+    const sc = scene();
+    const other = scene({ report: fixtureReport({ starId: 'fixture_star_b' }), tx: { agentId: 'a0000000000000003', requestIds: fixtureRequestIds(2, 10) } });
+    const env = makeRoot(t, sc, { withGit: true });
+    env.put(other.path, attestationText(other.attestation));
+    env.put(sc.path, attestationText({ ...sc.attestation, disclosures: ['TEST FIXTURE: earlier committed wording.'] }));
+    env.git('add', other.path, sc.path);
+    env.git('commit', '-q', '-m', 'TEST FIXTURE attestations on base');
+    const base = env.head();
+    fs.rmSync(path.join(env.root, other.path));
+    fs.writeFileSync(env.attestation, attestationText(sc.attestation));
+    const r = runCli(['--attestation', env.attestation, '--transcript', env.transcript, '--base', base], { root: env.root });
+    assert.equal(r.status, 1, r.stdout);
+    assert(r.lines.some((line) => line.startsWith(`FAIL ${R.ATTEST_IMMUTABLE_MODIFIED} ${sc.path}`)), r.stdout);
+    assert(r.lines.some((line) => line.startsWith(`FAIL ${R.ATTEST_IMMUTABLE_REMOVED} ${other.path}`)), r.stdout);
+});
+
+test('T56 CLI: recorded mode fails closed without a base; --no-base and RESEARCH_CI_BASE are explicit', (t) => {
+    const sc = scene();
+    const env = makeRoot(t, sc, { withGit: true });
+    const common = ['--attestation', env.attestation, '--transcript', env.transcript];
+    const noBase = runCli(common, { root: env.root, env: { RESEARCH_CI_BASE: '' } });
+    assert.equal(noBase.status, 2);
+    assert(noBase.stderr.startsWith('USAGE'), noBase.stderr);
+    const optOut = runCli([...common, '--no-base'], { root: env.root });
+    assert.equal(optOut.status, 0, optOut.stdout);
+    assert(optOut.lines.some((line) => line.startsWith(`WARN ${W.ATTEST_BASE_NOT_CHECKED} `)));
+    assert.match(optOut.lines.at(-1), /^attestation VALID \(base checks not performed; host-recorded/);
+    const viaEnv = runCli(common, { root: env.root, env: { RESEARCH_CI_BASE: env.head() } });
+    assert.equal(viaEnv.status, 0, viaEnv.stdout);
+    assert.equal(viaEnv.lines.at(-1), VALID_LINE);
+    const badSha = runCli([...common, '--base', 'abc'], { root: env.root });
+    assert.equal(badSha.status, 2);
+    const unknown = runCli([...common, '--base', 'c'.repeat(40)], { root: env.root });
+    assert.equal(unknown.status, 2);
+    assert(unknown.stderr.startsWith('INPUT'), unknown.stderr);
+    const both = runCli([...common, '--base', env.head(), '--no-base'], { root: env.root });
+    assert.equal(both.status, 2);
+});
+
+test('T57 CLI: pre-record also runs the set checks against the committed attestations', (t) => {
+    const sc = scene();
+    const env = makeRoot(t, sc);
+    const candidate = scene({ report: fixtureReport({ starId: 'fixture_star_b' }), tx: { agentId: 'a0000000000000003', requestIds: fixtureRequestIds(2, 1) } });
+    const tmp = path.join(env.outside, 'candidate');
+    fs.mkdirSync(tmp);
+    fs.writeFileSync(path.join(tmp, 'att.json'), attestationText(candidate.attestation));
+    fs.writeFileSync(path.join(tmp, 'rep.json'), candidate.rtext);
+    const r = runCli(['--attestation', path.join(tmp, 'att.json'), '--no-transcript', '--mode', 'pre-record', '--report', path.join(tmp, 'rep.json')], { root: env.root });
+    assert.equal(r.status, 1, r.stdout);
+    assert(r.lines.some((line) => line.startsWith(`FAIL ${R.ATTEST_REQUEST_ID_REUSED} ${candidate.path}`)), r.stdout);
+    assert(!r.stdout.includes('req_'));
+});
+
+test('T58 CLI: an entry under attestations/ that is not a regular *.attestation.json file is an INPUT error', (t) => {
+    const sc = scene();
+    const env = makeRoot(t, sc);
+    const dir = path.dirname(env.attestation);
+    for (const make of [() => fs.writeFileSync(path.join(dir, 'notes.txt'), 'TEST FIXTURE'), () => fs.writeFileSync(path.join(dir, 'x.json'), 'TEST FIXTURE'), () => fs.mkdirSync(path.join(dir, 'sub'))]) {
+        make();
+        const r = runCli(['--attestation', env.attestation, '--transcript', env.transcript], { root: env.root });
+        assert.equal(r.status, 2, r.stdout);
+        assert(r.stderr.startsWith('INPUT'), r.stderr);
+        fs.rmSync(path.join(dir, 'notes.txt'), { force: true });
+        fs.rmSync(path.join(dir, 'x.json'), { force: true });
+        fs.rmSync(path.join(dir, 'sub'), { recursive: true, force: true });
+    }
+});
+
+test('T59 host.cliVersion not in the transcript is ATTEST_TRANSCRIPT_MISMATCH', () => {
+    assert(has(check(scene(), { mutate: (a) => { a.host.cliVersion = '9.9.9'; } }), R.ATTEST_TRANSCRIPT_MISMATCH, 'host.cliVersion'));
+});
+
+test('T60 digest and reviewedAt only in the user prompt are ATTEST_TRANSCRIPT_UNBOUND', () => {
+    const report = fixtureReport();
+    const stranger = fixtureReport({ reviewedDigest: OTHER_DIGEST, reviewedAt: '2026-09-01T00:06:00Z' });
+    const buf = fixtureTranscript({ report: stranger, emit: null, userText: `TEST FIXTURE: ${report.reviewedDigest} ${report.reviewedAt}` });
+    const summary = summaryOf(buf, report);
+    assert.equal(summary.containsDigest, false);
+    assert.equal(summary.containsReviewedAt, false);
+    const r = check(scene(), { ctx: { transcript: summary } });
+    assert(has(r, R.ATTEST_TRANSCRIPT_UNBOUND, 'reviewedDigest, reviewedAt'));
+});
+
+test('T61 a transcript line with a duplicate key is ATTEST_TRANSCRIPT_MALFORMED', () => {
+    const buf = fixtureTranscript({ extra: ['{"type":"user","agentId":"a0000000000000001","agentId":"a0000000000000002"}'] });
+    const summary = summaryOf(buf);
+    assert.equal(summary.problem, R.ATTEST_TRANSCRIPT_MALFORMED);
+    assert(has(check(scene(), { ctx: { transcript: summary } }), R.ATTEST_TRANSCRIPT_MALFORMED));
+});
+
+test('T62 an upper-case agent reference is malformed', () => {
+    assert.deepEqual(codes(check(scene(), { mutate: (a) => { a.reviewer.agentRef = FIXTURE_AGENT.toUpperCase(); } })), [R.ATTEST_MALFORMED]);
+});
+
+test('T63 more placeholder spellings in disclosures', () => {
+    for (const value of ['xxx', 'XXXX', 'REPLACE_ME', '...', '\u2026', 'n/a', 'N/A', 'FIXME', 'TBD']) {
+        assert(has(check(scene(), { mutate: (a) => { a.disclosures = [value]; } }), R.ATTEST_PLACEHOLDER), value);
+    }
+    assert.equal(check(scene(), { mutate: (a) => { a.disclosures = ['TEST FIXTURE: a sentence about extra review.']; } }).ok, true);
 });

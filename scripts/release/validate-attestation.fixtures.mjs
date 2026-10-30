@@ -59,7 +59,7 @@ export const writeBlock = (report) => ({ type: 'tool_use', id: 'toolu_TESTFIXTUR
  * line before `extra`) may be non-monotonic. Default times spread 00:00:00..00:10:00 on 2026-09-01.
  */
 export function fixtureTranscript({ agentId = FIXTURE_AGENT, sessionId = FIXTURE_SESSION, version = '2.1.308', model = 'claude-opus-5-5',
-    requestIds = fixtureRequestIds(2), times, report = fixtureReport(), emit = report, extra = [] } = {}) {
+    requestIds = fixtureRequestIds(2), times, report = fixtureReport(), emit = report, extra = [], userText = 'TEST FIXTURE: synthetic reviewer prompt.' } = {}) {
     const ctx = { agentId, sessionId, version, model };
     const bodies = [];
     for (const id of requestIds) {
@@ -69,7 +69,7 @@ export function fixtureTranscript({ agentId = FIXTURE_AGENT, sessionId = FIXTURE
     const count = bodies.length + 1;
     const start = Date.parse('2026-09-01T00:00:00Z');
     const stamps = times ?? Array.from({ length: count }, (_, i) => iso(start + (count === 1 ? 0 : Math.floor((600000 * i) / (count - 1)))));
-    const lines = [{ type: 'user', agentId, sessionId, version, timestamp: stamps[0], message: { role: 'user', content: 'TEST FIXTURE: synthetic reviewer prompt.' } }];
+    const lines = [{ type: 'user', agentId, sessionId, version, timestamp: stamps[0], message: { role: 'user', content: userText } }];
     bodies.forEach(([id, block], i) => lines.push(blockLine(ctx, id, stamps[i + 1], block)));
     const all = [...lines.map((line) => JSON.stringify(line)), ...extra.map((line) => (typeof line === 'string' ? line : JSON.stringify(line)))];
     return Buffer.from(`${all.join('\n')}\n`, 'utf8');

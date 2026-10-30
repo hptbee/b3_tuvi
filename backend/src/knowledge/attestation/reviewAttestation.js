@@ -37,7 +37,7 @@ export const ATTEST_REASONS = reasons(['ATTEST_MALFORMED', 'ATTEST_SCHEMA_UNKNOW
     'ATTEST_TRANSCRIPT_MISMATCH', 'ATTEST_TRANSCRIPT_MULTI_AGENT', 'ATTEST_TRANSCRIPT_UNBOUND', 'ATTEST_REPORT_NOT_EMITTED',
     'ATTEST_REPORT_EDITED_AFTER_REVIEW', 'ATTEST_DUPLICATE_FOR_REPORT', 'ATTEST_REQUEST_ID_REUSED', 'ATTEST_TRANSCRIPT_REUSED',
     'ATTEST_AGENT_REUSED', 'ATTEST_IMMUTABLE_MODIFIED', 'ATTEST_IMMUTABLE_REMOVED']);
-export const ATTEST_WARNINGS = reasons(['ATTEST_TRANSCRIPT_NOT_VERIFIED', 'ATTEST_LATE_CAPTURE']);
+export const ATTEST_WARNINGS = reasons(['ATTEST_TRANSCRIPT_NOT_VERIFIED', 'ATTEST_LATE_CAPTURE', 'ATTEST_BASE_NOT_CHECKED']);
 const R = ATTEST_REASONS;
 
 export const FORMATS = Object.freeze({
@@ -47,7 +47,7 @@ export const FORMATS = Object.freeze({
     profileId: /^[a-z0-9][a-z0-9._-]{2,63}$/,
     model: /^[A-Za-z0-9][\w.:/@+-]{0,119}$/,
     sessionRef: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,
-    agentRef: /^[A-Za-z0-9][A-Za-z0-9_-]{7,63}$/,
+    agentRef: /^[a-z0-9][a-z0-9_-]{7,63}$/,
     cliVersion: /^\d{1,4}\.\d{1,4}\.\d{1,6}$/,
     requestId: /^req_[A-Za-z0-9]{16,64}$/,
     capturerAgent: /^[a-z0-9][a-z0-9-]{2,63}$/,
@@ -125,7 +125,7 @@ export function readAttestation(text) {
     return problem ? bad(problem) : { value: a };
 }
 
-const PLACEHOLDER_WORDS = /\b(?:TODO|TBD|FIXME|PLACEHOLDER|LEAD_TO_FILL\w*)\b/i;
+const PLACEHOLDER_WORDS = /\b(?:TODO|TBD|FIXME|PLACEHOLDER|REPLACE_ME|xxx+|LEAD_TO_FILL\w*)\b|(?:^|\s)n\/a(?:\s|$)|\.{3}|…/i;
 function placeholderPaths(value, at, out) {
     if (typeof value === 'string') {
         if (value.trim().startsWith('<') || PLACEHOLDER_WORDS.test(value)) out.push(at);

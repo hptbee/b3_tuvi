@@ -68,7 +68,7 @@ export function summarizeTranscript(bytes, binding) {
         if (line.endsWith('\r')) line = line.slice(0, -1);
         if (line.length === 0) continue;
         let entry;
-        try { entry = JSON.parse(line); } catch { return malformed(sha256, `line ${n + 1}`); }
+        try { entry = parseStrictJson(line); } catch { return malformed(sha256, `line ${n + 1}`); }
         if (!isObject(entry)) return malformed(sha256, `line ${n + 1}`);
         for (const [key, set] of [['agentId', agentIds], ['sessionId', sessionIds], ['version', cliVersions]]) {
             if (entry[key] === undefined) continue;

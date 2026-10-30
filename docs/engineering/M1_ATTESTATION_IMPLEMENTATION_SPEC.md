@@ -81,7 +81,7 @@ export const MAX_DISCLOSURES = 20;
 | `reviewer.profileId` | `^[a-z0-9][a-z0-9._-]{2,63}$` |
 | `reviewer.model`, `capturedBy.model`, each `assistantModels[i]` | `^[A-Za-z0-9][\w.:/@+-]{0,119}$` |
 | `reviewer.sessionRef` | `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$` |
-| `reviewer.agentRef`, `capturedBy.agentRef` | `^[A-Za-z0-9][A-Za-z0-9_-]{7,63}$` |
+| `reviewer.agentRef`, `capturedBy.agentRef` | `^[a-z0-9][a-z0-9_-]{7,63}$` (lower case only, so equality is case-sensitive without ambiguity) |
 | `host.cliVersion` | `^\d{1,4}\.\d{1,4}\.\d{1,6}$` |
 | request id | `^req_[A-Za-z0-9]{16,64}$` |
 | `capturedBy.agent` | `^[a-z0-9][a-z0-9-]{2,63}$` |
@@ -268,7 +268,7 @@ These rules follow host facts V8 and V9 of the decision record.
 2. **Lines.**
    - Decode as UTF-8 and split on `\n`.
    - Strip one trailing `\r` per line, and skip empty lines.
-   - Every remaining line must `JSON.parse` to an object. Otherwise the problem is `ATTEST_TRANSCRIPT_MALFORMED`, with detail `line <n>`. A truncated last line from a still-running agent fails here, which is intended.
+   - Every remaining line must parse with `parseStrictJson` (duplicate keys refused) to an object. Otherwise the problem is `ATTEST_TRANSCRIPT_MALFORMED`, with detail `line <n>`. A truncated last line from a still-running agent fails here, which is intended.
 3. **Identity sets.** Collect the distinct string values of `agentId`, `sessionId` and `version`, each sorted. A present value of the wrong type → malformed.
 4. **Timestamps.**
    - Every present `timestamp` must satisfy `isIsoTimestamp`; otherwise malformed.
@@ -293,7 +293,7 @@ These rules follow host facts V8 and V9 of the decision record.
 
 ```text
 node scripts/release/validate-attestation.mjs --attestation <file> (--transcript <file> | --no-transcript)
-    [--mode recorded|pre-record] [--report <file>]
+    [--mode recorded|pre-record] [--report <file>] [--base <sha> | --no-base]
 ```
 
 - **Root.** The repository root is `process.env.STAR_RELEASE_ROOT` if set; otherwise `path.resolve(<this file's dir>, '../..')`. This is the same convention as `record-ai-review.mjs`.
@@ -309,7 +309,7 @@ node scripts/release/validate-attestation.mjs --attestation <file> (--transcript
 - **Ledger.** The CLI reads `<root>/docs/knowledge/releases/<libraryId>/ai-release-ledger.json` with `parseStrictJson`. A missing or unparseable ledger is a usage error, exit 2.
   - `ledgerDecision` is the decision in the entry with `starId` whose `reportPath` matches; otherwise `null`.
   - `contentDigest` is that entry's `contentDigest`, or `null`.
-- **Set checks.** In `recorded` mode, the CLI also runs `attestationSetProblems`. Its `head` is every `*.json` file directly under `attestationsDir(id)` for each id in `ATTESTATION_LIBRARY_IDS`; a directory that does not exist is skipped. `headDecisionReportPaths` is every `reportPath` in those libraries' ledgers. `base` and `baseDecisionReportPaths` are not available without git, so they are empty; base comparison belongs to the Phase 1 checker.
+- **Set checks.** In `recorded` mode, the CLI also runs `attestationSetProblems`. Its `head` is every `*.json` file directly under `attestationsDir(id)` for each id in `ATTESTATION_LIBRARY_IDS`; a directory that does not exist is skipped. `headDecisionReportPaths` is every `reportPath` in those libraries' ledgers. `base` and `baseDecisionReportPaths` come from a read-only merge-base comparison (`git ls-tree` and `git show <base>:<path>`): the base is `--base <40-hex sha>`, else `RESEARCH_CI_BASE`. Recorded mode with neither fails closed (exit 2, `USAGE`); `--no-base` skips the comparison, prints `WARN ATTEST_BASE_NOT_CHECKED` and the final line says `base checks not performed`. A missing or unknown base commit is an `INPUT` error. In `pre-record` mode `--base` and `--no-base` are usage errors; set checks run with the candidate added at its expected path and the head ledgers are not used for orphan checks. Any entry under an `attestations/` directory that is not a regular `*.attestation.json` file is an `INPUT` error. With `--no-transcript` the final line starts `attestation VALID (transcript not verified; …`.
 - **Inputs.** Every input file must be a regular file and not a symlink. Use `fs.lstatSync`, and check each path component as `checkInside` does in `record-ai-review.mjs`; copy that logic, do not import it. A violation is a usage error, exit 2.
 - **Transcript.** Read the transcript as a Buffer, then call `summarizeTranscript(buf, { reviewedDigest, reviewedAt })` with the attestation's digest and the report's `reviewedAt`. If the report is unreadable, use `''`.
 - **Output.** Write to stdout, deterministic, one item per line:

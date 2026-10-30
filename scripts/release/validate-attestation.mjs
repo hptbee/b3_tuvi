@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 // Read-only validator for one b3.ai-review-attestation/1 file (docs/engineering/M1_ATTESTATION_IMPLEMENTATION_SPEC.md section 6).
 //   node scripts/release/validate-attestation.mjs --attestation <file> (--transcript <file> | --no-transcript)
-//       [--mode recorded|pre-record] [--report <file>]
+//       [--mode recorded|pre-record] [--report <file>] [--base <40-hex sha> | --no-base]
+// Recorded mode compares the attestations and ledgers of the working tree with the merge-base (read-only `git show`/`git ls-tree`)
+// and so can return ATTEST_RETROACTIVE and ATTEST_IMMUTABLE_*. The base is --base, else RESEARCH_CI_BASE (same variable as
+// check-star-ledger.mjs); with neither, recorded mode fails closed (exit 2). --no-base opts out with WARN ATTEST_BASE_NOT_CHECKED.
 // INERT: no builder, checker or policy reads its result. It only reads files and prints; it never writes, renames, deletes
 // or creates anything, never runs record-ai-review, and never prints a request id, session reference, agent reference or
 // full transcript hash. Exit 0 = valid, 1 = invalid, 2 = usage or input error (stderr starts USAGE or INPUT).
 // A valid result means "host-recorded, not provider-confirmed"; validation publishes nothing.
 // STAR_RELEASE_ROOT points it at another checkout (tests), the same convention as record-ai-review.mjs.
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ATTESTATION_LIBRARY_IDS, attestationPath, attestationSetProblems, attestationsDir, readAttestation, validateAttestation } from '../../backend/src/knowledge/attestation/reviewAttestation.js';
@@ -16,7 +20,7 @@ import { aiLedgerPath, aiReportPath, lf, readReport } from '../../backend/src/kn
 import { parseStrictJson } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const USAGE = 'USAGE: validate-attestation.mjs --attestation <file> (--transcript <file> | --no-transcript) [--mode recorded|pre-record] [--report <file>]';
+const USAGE = 'USAGE: validate-attestation.mjs --attestation <file> (--transcript <file> | --no-transcript) [--mode recorded|pre-record] [--report <file>] [--base <sha> | --no-base]';
 
 class CliError extends Error {
     constructor(kind, message) { super(`${kind} ${message}`); this.kind = kind; }
@@ -49,19 +53,21 @@ function readRegular(file, label, { root = null, optional = false } = {}) {
 }
 
 function parseArgs(argv) {
-    const out = { attestation: null, transcript: null, noTranscript: false, mode: 'recorded', report: null };
+    const out = { attestation: null, transcript: null, noTranscript: false, mode: 'recorded', report: null, base: null, noBase: false };
     const seen = new Set();
     const once = (flag) => { if (seen.has(flag)) throw usage(`repeated ${flag}`); seen.add(flag); };
     for (let i = 0; i < argv.length; i += 1) {
         const flag = argv[i];
         if (flag === '--no-transcript') { once(flag); out.noTranscript = true; continue; }
-        if (!['--attestation', '--transcript', '--mode', '--report'].includes(flag)) throw usage('unknown argument');
+        if (flag === '--no-base') { once(flag); out.noBase = true; continue; }
+        if (!['--attestation', '--transcript', '--mode', '--report', '--base'].includes(flag)) throw usage('unknown argument');
         once(flag);
         if (i + 1 >= argv.length || argv[i + 1].startsWith('--')) throw usage(`${flag} needs a value`);
         const value = argv[++i];
         if (flag === '--attestation') out.attestation = value;
         else if (flag === '--transcript') out.transcript = value;
         else if (flag === '--mode') out.mode = value;
+        else if (flag === '--base') out.base = value;
         else out.report = value;
     }
     if (out.attestation === null) throw usage('--attestation is required');
@@ -70,7 +76,21 @@ function parseArgs(argv) {
     if (!['recorded', 'pre-record'].includes(out.mode)) throw usage('--mode must be recorded or pre-record');
     if (out.mode === 'recorded' && out.report !== null) throw usage('--report is only for --mode pre-record');
     if (out.mode === 'pre-record' && out.report === null) throw usage('--mode pre-record requires --report');
+    if (out.base !== null && out.noBase) throw usage('--base and --no-base are exclusive');
+    if (out.mode === 'pre-record' && (out.base !== null || out.noBase)) throw usage('--base and --no-base are only for --mode recorded');
+    if (out.base !== null && !/^[a-f0-9]{40}$/.test(out.base)) throw usage('--base must be a full 40-hex sha');
     return out;
+}
+
+/** Read-only git access at a base commit (git show / ls-tree / cat-file only). */
+function makeBaseGit(root, sha) {
+    const run = (gitArgs) => spawnSync('git', ['-C', root, ...gitArgs], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const probe = run(['cat-file', '-e', `${sha}^{commit}`]);
+    if (probe.status !== 0) throw input('the base commit is not available in this repository');
+    return {
+        list: (prefix) => { const r = run(['ls-tree', '-r', '--name-only', sha, '--', prefix]); if (r.status !== 0) throw input('git ls-tree failed at the base'); return r.stdout.split('\n').filter(Boolean); },
+        show: (p) => { const r = run(['show', `${sha}:${p}`]); return r.status === 0 ? lf(r.stdout) : null; }
+    };
 }
 
 function readLedger(root, libraryId) {
@@ -88,6 +108,10 @@ function run(argv) {
     const root = path.resolve(process.env.STAR_RELEASE_ROOT ?? path.resolve(HERE, '../..'));
     const attFile = path.resolve(args.attestation);
     const recorded = args.mode === 'recorded';
+    const baseSha = recorded && !args.noBase ? (args.base ?? process.env.RESEARCH_CI_BASE ?? null) : null;
+    if (recorded && !args.noBase && baseSha === null) throw usage('recorded mode needs --base <sha> (or RESEARCH_CI_BASE), or --no-base to skip base checks');
+    if (baseSha !== null && !/^[a-f0-9]{40}$/.test(baseSha)) throw usage('the base must be a full 40-hex sha');
+    const baseGit = baseSha === null ? null : makeBaseGit(root, baseSha);
     const attBytes = readRegular(attFile, 'attestation', { root: recorded ? root : null });
     const attText = attBytes.toString('utf8');
     const rel = path.relative(root, attFile).split(path.sep).join('/');
@@ -125,31 +149,52 @@ function run(argv) {
     const out = [recorded ? `attestation ${rel}` : `attestation expected path ${expected ?? 'unknown'}`];
     const problems = result.problems.map((p) => ({ code: p.code, detail: p.detail }));
 
-    if (recorded) {
-        const head = {};
-        const decisionPaths = new Set();
-        for (const libraryId of ATTESTATION_LIBRARY_IDS) {
-            const dir = path.join(root, attestationsDir(libraryId));
-            checkInside(root, dir);
-            const stat = statIfPresent(dir);
-            if (!stat) continue;
+    const warnings = result.warnings.map((w) => ({ code: w.code, detail: w.detail }));
+    const head = {};
+    const decisionPaths = new Set();
+    const baseTexts = {};
+    const baseDecisionPaths = new Set();
+    for (const libraryId of ATTESTATION_LIBRARY_IDS) {
+        const dir = path.join(root, attestationsDir(libraryId));
+        checkInside(root, dir);
+        const stat = statIfPresent(dir);
+        if (stat) {
             if (!stat.isDirectory()) throw input(`${attestationsDir(libraryId)} is not a directory`);
             for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((x, y) => (x.name < y.name ? -1 : x.name > y.name ? 1 : 0))) {
-                if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
+                if (!entry.isFile() || !entry.name.endsWith('.attestation.json')) throw input(`${attestationsDir(libraryId)} holds an entry that is not a regular *.attestation.json file`);
                 head[`${attestationsDir(libraryId)}/${entry.name}`] = lf(fs.readFileSync(path.join(dir, entry.name), 'utf8'));
             }
-            for (const entry of readLedger(root, libraryId).entries) {
-                for (const d of Array.isArray(entry?.aiVerification) ? entry.aiVerification : []) if (typeof d?.reportPath === 'string') decisionPaths.add(d.reportPath);
+            if (recorded) {
+                for (const entry of readLedger(root, libraryId).entries) {
+                    for (const d of Array.isArray(entry?.aiVerification) ? entry.aiVerification : []) if (typeof d?.reportPath === 'string') decisionPaths.add(d.reportPath);
+                }
             }
         }
-        for (const p of attestationSetProblems({ head, base: {}, baseDecisionReportPaths: new Set(), headDecisionReportPaths: decisionPaths })) {
-            problems.push({ code: p.code, detail: `${p.path}: ${p.detail}` });
+        if (baseGit) {
+            for (const p of baseGit.list(`${attestationsDir(libraryId)}/`)) { const t = baseGit.show(p); if (t !== null) baseTexts[p] = t; }
+            const ledgerText = baseGit.show(aiLedgerPath(libraryId));
+            if (ledgerText !== null) {
+                try {
+                    for (const entry of parseStrictJson(ledgerText).entries ?? []) {
+                        for (const d of Array.isArray(entry?.aiVerification) ? entry.aiVerification : []) if (typeof d?.reportPath === 'string') baseDecisionPaths.add(d.reportPath);
+                    }
+                } catch { throw input(`the base ledger of ${libraryId} is not valid JSON`); }
+            }
         }
     }
+    // Pre-record: the candidate is checked as a member of the committed set at its expected path (reuse of committed ids must fail).
+    if (!recorded && expected) head[expected] = lf(attText);
+    for (const p of attestationSetProblems({ head, base: baseTexts, baseDecisionReportPaths: baseDecisionPaths, headDecisionReportPaths: recorded ? decisionPaths : null })) {
+        problems.push({ code: p.code, detail: `${p.path}: ${p.detail}` });
+    }
+    if (recorded && baseGit === null) warnings.push({ code: 'ATTEST_BASE_NOT_CHECKED', detail: 'base comparison skipped (--no-base): retroactive and immutability checks were not performed' });
     for (const p of problems) out.push(`FAIL ${p.code} ${p.detail}`);
-    for (const w of result.warnings) out.push(`WARN ${w.code} ${w.detail}`);
+    for (const w of warnings) out.push(`WARN ${w.code} ${w.detail}`);
+    const notes = [];
+    if (transcript === null) notes.push('transcript not verified');
+    if (recorded && baseGit === null) notes.push('base checks not performed');
     out.push(problems.length === 0
-        ? 'attestation VALID (host-recorded, not provider-confirmed; validation publishes nothing)'
+        ? `attestation VALID (${notes.length ? `${notes.join('; ')}; ` : ''}host-recorded, not provider-confirmed; validation publishes nothing)`
         : `attestation INVALID (${problems.length} problem(s))`);
     process.stdout.write(`${out.join('\n')}\n`);
     return problems.length === 0 ? 0 : 1;
