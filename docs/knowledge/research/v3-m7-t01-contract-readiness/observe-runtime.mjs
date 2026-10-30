@@ -1,14 +1,11 @@
 // Read-only engine observation of one scenario through the CURRENT private T01 path. Imported by the node:test file.
 // It calls only existing exported preparation functions; it compares nothing against meaning and grants nothing.
 // Requires backend dependencies (ajv); callers must check `runtimeAvailable()` first.
-import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROOT } from './validate-t01-contract-readiness.mjs';
+import { ROOT, runtimeAvailable } from './validate-t01-contract-readiness.mjs';
 
-export function runtimeAvailable() {
-    try { createRequire(resolve(ROOT, 'backend/package.json')).resolve('ajv'); return true; } catch { return false; }
-}
+export { runtimeAvailable };
 
 const load = p => import(pathToFileURL(resolve(ROOT, p)).href);
 

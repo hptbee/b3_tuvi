@@ -11,6 +11,7 @@
 // with an explicit UNKNOWN reason when they are absent. Nothing here evaluates, adopts or publishes T01.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -87,12 +88,43 @@ export function independentOf(s) {
 }
 
 // ---------- PROPOSED reference outcome (CONTRACT_READINESS.md §6); a specification check, not an evaluator ----------
-export const STATUSES = Object.freeze(['REJECTED_BINDING', 'REJECTED_REQUEST', 'NOT_EVALUABLE', 'DOES_NOT_APPLY', 'APPLIES', 'APPLIES_UNDER_CONVENTION']);
+// UNRESOLVED (D-T01-2 option C) and CONTESTED (a future declared peer) are in the vocabulary; no current scenario reaches them.
+export const STATUSES = Object.freeze(['REJECTED_BINDING', 'REJECTED_REQUEST', 'NOT_EVALUABLE', 'DOES_NOT_APPLY', 'UNRESOLVED', 'CONTESTED', 'APPLIES', 'APPLIES_UNDER_CONVENTION']);
+
+/** CONTRACT_READINESS.md §6: every reason code belongs to exactly one pre-applicability outcome. */
+export const REASON_CLASSES = Object.freeze({
+    REJECTED_BINDING: ['INVALID_BIRTH_INPUT', 'INVALID_CALENDAR_INPUT', 'INVALID_COMMITTED_CHART', 'STALE_OR_MISMATCHED_NATAL_CHART', 'CONFLICTING_NATAL_CALENDAR',
+        'INVALID_TEMPORAL_REQUEST', 'UNSUPPORTED_SOURCE_CALCULATION_PERIOD_BINDING', 'UNSUPPORTED_TEMPORAL_CANONICAL_BINDING', 'UNTRUSTED_TEMPORAL_NATAL', 'UNTRUSTED_TEMPORAL_CONTEXT',
+        'SOURCE_EVIDENCE_PIN_MISMATCH', 'TEMPORAL_SOURCE_PIN_MISMATCH', 'TEMPORAL_CANONICAL_SOURCE_PIN_MISMATCH', 'BINDING_REDERIVATION_MISMATCH'],
+    REJECTED_REQUEST: ['CONFLICTING_VIEW_CAN_CHI', 'CONFLICTING_VIEW_BRANCH', 'VIEW_YEAR_BEFORE_NATAL_YEAR', 'VIEW_DATE_BEFORE_NATAL_YEAR', 'INVALID_VIEW_DATE',
+        'VIEW_DATE_OUTSIDE_CALENDAR', 'DERIVED_AGE_REQUIRES_VIEW_DATE', 'CONFLICTING_EXPLICIT_AGES', 'INVALID_TEMPORAL_OPTIONS', 'UNSUPPORTED_CONVENTION_VALUE'],
+    NOT_EVALUABLE: ['NATAL_CALENDAR_BOUNDARY_UNCERTAIN', 'CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'OUTSIDE_PRODUCT_RANGE', 'CIVIL_YEAR_NOT_ACCEPTED', 'MISSING_VIEW_YEAR_IDENTITY',
+        'missing_view_year_branch', 'MISSING_VIEW_LUNAR_YEAR_IDENTITY', 'TIMEZONE_UNSPECIFIED', 'UNSUPPORTED_TIMEZONE', 'YEAR_BOUNDARY_UNSPECIFIED', 'UNSUPPORTED_YEAR_BOUNDARY'],
+});
+/** Codes introduced by the delta; current code does not emit them. */
+export const DELTA_REASON_CODES = Object.freeze(['BINDING_REDERIVATION_MISMATCH', 'UNSUPPORTED_CONVENTION_VALUE', 'MISSING_VIEW_LUNAR_YEAR_IDENTITY']);
+export const classOfReason = code => Object.keys(REASON_CLASSES).find(k => REASON_CLASSES[k].includes(code)) ?? null;
+
+/** Known convention names. lap_xuan is named but not admitted (NOT_EVALUABLE); any other value is unregistered (REJECTED_REQUEST). */
+export const CONVENTION_REGISTRY = Object.freeze({
+    ageConvention: ['caller_supplied_nominal_age', 'lunar_year_difference_plus_one'],
+    yearBoundary: ['lunar_new_year', 'lap_xuan'],
+    leapMonth: ['not_applied'],
+});
+export const unregisteredConventions = request => Object.entries(request?.conventions ?? {})
+    .filter(([k, v]) => !(CONVENTION_REGISTRY[k] ?? []).includes(v)).map(([k]) => k);
+
+/** True when backend dependencies needed by the engine re-observation resolve. */
+export function runtimeAvailable() {
+    try { createRequire(resolve(ROOT, 'backend/package.json')).resolve('ajv'); return true; } catch { return false; }
+}
+
 export function referenceOutcome(s, ind = independentOf(s)) {
     const o = s.observed;
     if (o.natalRejection || o.contextRejection || o.bindingRejection || o.mutationAccepted === false)
         return { predicate: 'NOT_EVALUATED', status: 'REJECTED_BINDING', decisiveConventions: [] };
-    if (o.contextCalculationStatus === 'INVALID_INPUT') return { predicate: 'NOT_EVALUATED', status: 'REJECTED_REQUEST', decisiveConventions: [] };
+    if (['BLOCKED_SOURCE', 'UNSUPPORTED_PROFILE'].includes(o.contextCalculationStatus)) return { predicate: 'NOT_EVALUATED', status: 'REJECTED_BINDING', decisiveConventions: [] };
+    if (unregisteredConventions(s.request).length || o.contextCalculationStatus === 'INVALID_INPUT') return { predicate: 'NOT_EVALUATED', status: 'REJECTED_REQUEST', decisiveConventions: [] };
     if (o.bindingAvailability !== 'AVAILABLE' || o.viewLunarYear === null || o.pointerBranch === null || o.natalMenhBranch === null)
         return { predicate: 'NOT_EVALUATED', status: 'NOT_EVALUABLE', decisiveConventions: [] };
     const truth = o.pointerBranch === o.natalMenhBranch;
@@ -158,7 +190,21 @@ export function scenarioProblems(doc = loadJson('scenarios.json')) {
         if (!STATUSES.includes(s.expected?.status)) p.push(`${s.id} expected status vocabulary`);
         if (JSON.stringify(ref) !== JSON.stringify({ predicate: s.expected?.predicate, status: s.expected?.status, decisiveConventions: s.expected?.decisiveConventions }))
             p.push(`${s.id} expected ${JSON.stringify(s.expected)} != reference ${JSON.stringify(ref)}`);
-        for (const r of s.expected?.requiredReasonCodes ?? []) if (!(o.reasonCodes ?? []).includes(r) && o.natalRejection !== r && o.contextRejection !== r && o.bindingRejection !== r) p.push(`${s.id} lacks reason ${r}`);
+        // Reason codes: every non-applicability outcome names at least one code, every code belongs to that outcome's
+        // class (one input, one outcome), codes not marked proposedOnly are emitted by current code, proposedOnly codes are delta codes.
+        const codes = s.expected?.reasonCodes ?? [], proposed = s.expected?.proposedOnly ?? [];
+        const emitted = [...(o.reasonCodes ?? []), o.natalRejection, o.contextRejection, o.bindingRejection].filter(Boolean);
+        if (['REJECTED_BINDING', 'REJECTED_REQUEST', 'NOT_EVALUABLE'].includes(s.expected?.status) && !codes.length) p.push(`${s.id} ${s.expected.status} without a reason code`);
+        for (const r of codes) {
+            if (['REJECTED_BINDING', 'REJECTED_REQUEST', 'NOT_EVALUABLE'].includes(s.expected?.status) && classOfReason(r) !== s.expected.status) p.push(`${s.id} reason ${r} belongs to ${classOfReason(r)}, not ${s.expected.status}`);
+            if (proposed.includes(r)) { if (!DELTA_REASON_CODES.includes(r)) p.push(`${s.id} proposedOnly ${r} is not a delta code`); if (emitted.includes(r)) p.push(`${s.id} ${r} is already emitted; not proposedOnly`); }
+            else if (!emitted.includes(r)) p.push(`${s.id} lacks reason ${r}`);
+        }
+        for (const r of proposed) if (!codes.includes(r)) p.push(`${s.id} proposedOnly ${r} not in reasonCodes`);
+        if (s.observationKind === 'CODE_INSPECTION') {
+            const src = lf(readRepo(s.codeEvidence.path));
+            for (const must of s.codeEvidence.mustContain) if (!src.includes(must)) p.push(`${s.id} code evidence lacks ${must}`);
+        } else if (s.observationKind !== 'ENGINE') p.push(`${s.id} observationKind`);
         if (['APPLIES', 'APPLIES_UNDER_CONVENTION'].includes(s.expected?.status) && s.expected.publication !== 'WITHHELD') p.push(`${s.id} a positive status must keep publication WITHHELD`);
     }
     if (classes.POSITIVE < 5 || classes.NEGATIVE < 5 || classes.UNKNOWN < 5 || classes.REJECT < 5) p.push(`class floor ${JSON.stringify(classes)}`);
@@ -172,13 +218,22 @@ export function tetWindowProblems(doc = loadJson('scenarios.json')) {
     return doc.tetWindow?.earliest === min && doc.tetWindow?.latest === max ? [] : [`Tết window recorded ${JSON.stringify(doc.tetWindow)} scanned ${min}..${max}`];
 }
 
+/** D-T01-1 must pin the exact delta it would adopt: DECISIONS.md quotes the LF SHA-256 of CONTRACT_READINESS.md. */
+export function adoptionPinProblems(read = name => readFileSync(resolve(HERE, name))) {
+    const delta = sha(lf(read('CONTRACT_READINESS.md')));
+    return lf(read('DECISIONS.md')).includes(delta) ? [] : [`DECISIONS.md does not pin CONTRACT_READINESS.md LF sha256 ${delta}`];
+}
+
 export function validate() {
-    return [...sourceProblems(), ...scenarioProblems(), ...tetWindowProblems()];
+    return [...sourceProblems(), ...scenarioProblems(), ...tetWindowProblems(), ...adoptionPinProblems()];
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     const problems = validate();
     if (problems.length) { for (const x of problems) console.error(`FAIL ${x}`); process.exit(1); }
     const d = loadJson('scenarios.json');
-    console.log(`v3-m7-t01-contract-readiness: sources, upstream pins and ${d.scenarios.length} scenarios valid (calendar-only oracle). Engine re-observation runs in the node:test file.`);
+    console.log(`PASS (static): sources, upstream pins, adoption pin and ${d.scenarios.length} scenarios against the calendar-only oracle.`);
+    console.log(runtimeAvailable()
+        ? 'Engine re-observation: dependencies present; it runs in validate-t01-contract-readiness.test.mjs (this script does not run it).'
+        : 'UNKNOWN / INCOMPLETE: engine re-observation not run (backend dependencies absent; run `npm ci --prefix backend`, then the node:test file).');
 }

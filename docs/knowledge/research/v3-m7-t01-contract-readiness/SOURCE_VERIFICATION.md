@@ -26,9 +26,12 @@ The witnesses differ only outside the predicate:
 | Example tail | 逢吉則吉**逢兇則兇** | 逢吉則吉**遇凶則凶** |
 
 **New finding: the phrase 禍福尤緊 is not unique in W1.**
-- W1 L145, in the 二限太歲 section (W1-ERXIAN, L142–146), reads 小限逢太歲吉凶何如**禍福尤緊**.
-- The Qing parallel at L141–143 reads 禍福所定 at that point.
-- So in W1 the phrase also attaches to 小限 meeting 太歲, not to Mệnh.
+- W1 L144–145, in the 二限太歲 section (W1-ERXIAN, L142–146), lists three comparisons and then closes them with **禍福尤緊**:
+  1. 大限與小限相逢;
+  2. 大限逢太歲 (W1 writes 太限 for 大限, a variant or transcription slip);
+  3. 小限逢太歲.
+- The phrase closes the whole list. It does not attach to the last comparison only, and none of the three is 太歲 in Mệnh.
+- The Qing parallel (L141–143) closes the same list with 禍福所定.
 - W1 also ends that section 然後可斷**壽夭**, where the Qing reads 吉兇.
 
 A T01 identity must therefore bind the exact span: path, lines, LF hash and the full clause. A phrase match is not enough. The validator pins the phrase counts: Q 1, W1 2.
@@ -40,8 +43,10 @@ A T01 identity must therefore bind the exact span: path, lines, LF hash and the 
 - **Preceding instruction.** 凡太歲看三方對照星辰吉兇何如以定禍福. The fortune sign comes from the stars in 太歲's 三方對照. T01 does not encode that algorithm, and it must not become a hidden auspicious-star gate.
 - **Following text.** 如命在子宮太歲到子，又癸生人逢吉則吉逢兇則兇.
   - 如 introduces a worked example: Mệnh at Tý, Thái Tuế reaching Tý.
-  - The 又癸生人 sentence speaks about the *sign* (逢吉則吉, 逢兇則兇), not about the emphasis condition.
-  - Its attachment and the reason for 癸 remain **UNRESOLVED**. This packet does not settle them. See [DECISIONS.md D-T01-2](DECISIONS.md#d-t01-2-attachment-of-the-子癸-example).
+  - The attachment of the 又癸生人 sentence and the reason for 癸 remain **UNRESOLVED**. There are two readings, and this packet does not choose between them:
+    - **Reading A:** 又癸生人逢吉則吉逢兇則兇 is a separate remark about the fortune *sign*, which T01 does not encode.
+    - **Reading B:** 癸 qualifies the 子 example (for instance 癸祿在子, Lộc of the Quý stem at Tý), and 逢吉則吉逢兇則兇 closes the whole example.
+  - Under both readings the general emphasis clause is not restricted to 癸 births. Neither reading supports a 癸-only predicate. See [DECISIONS.md D-T01-2](DECISIONS.md#d-t01-2-attachment-of-the-子癸-example).
 - **Exclusion.** None stated. The exclusion stays the explicit `none_stated` node (evaluates NO_MATCH). It is not an unknown.
 - **Applicability.** The source names no restriction by sex, age, Cục, brightness, Hóa or stem. None may be invented.
 
@@ -67,7 +72,7 @@ The pointer is a separate cycle from 小限 (Q-SEPARATE-POINTER / W1-ERXIAN; rul
 | Source | **Silent.** No retained witness states 立春, 歲首 or 正月初一 for the 太歲 year ([THAI_TUE_VALIDATION_V3 §6](../../../engineering/THAI_TUE_VALIDATION_V3.md)). WS2 L59 counts 正月 from the 流年太岁 palace, which does not decide the boundary. |
 | Ruling / profile | E-A9-03: Tết is the Vietnamese **product convention** (a methodological justification, not a witness). 立春 is a named, valid, non-default profile. Calendar is `b3-vietnamese-utc7/v1` (OD-CAL-01/02/04). |
 | Engine | Requires `view.date` + `timezone: Asia/Ho_Chi_Minh` + `yearBoundary: lunar_new_year`. Any other boundary gives `UNSUPPORTED_YEAR_BOUNDARY`. A bare civil year gives `CIVIL_YEAR_NOT_ACCEPTED`. The pointer evidence is always `SUPPORTED_WITH_CONVENTION` with `YEAR_BOUNDARY_TET_VN_CONVENTION`. |
-| Decisiveness | Outside the window between Tết and Lập Xuân, both boundaries give the same lunar-year branch. Inside it, they differ by one branch. The scanned B3 Tết range for 1960–2199 is **01-21 to 02-20**. Lập Xuân on 3–5 February is **AI recall** (no repository witness; B3 computes no solar terms). Example: 2032-02-06 and 2032-02-10 are Tân Hợi under Tết; a Lập Xuân reading would be Nhâm Tý (S-N02, S-N03). |
+| Decisiveness | A Lập Xuân boundary yields a **solar-term (節氣) year branch**, not a lunar year. Outside the window between Tết and Lập Xuân, the lunar-year branch and the solar-term year branch agree. Inside it, they differ by one branch. The scanned B3 Tết range for 1960–2199 is **01-21 to 02-20**. Lập Xuân on 3–5 February is **AI recall** (no repository witness; B3 computes no solar terms). Example: 2032-02-06 and 2032-02-10 are in the lunar year Tân Hợi under Tết, while the solar-term year branch would already be Tý (S-N02, S-N03). |
 
 **Natal side.** The physical natal Mệnh depends on the lunar month and the hour branch, not on the year pillar. A Tết-versus-Lập Xuân year boundary therefore does not move natal Mệnh under B3's lunar-month frame.
 - Example: S-P04 and S-N06 are born one civil day apart across Tết 2024. Their Mệnh differ (Mùi, Thân) because the lunar *month* changes (12 to 1).
