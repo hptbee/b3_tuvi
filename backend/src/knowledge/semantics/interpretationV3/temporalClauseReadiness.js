@@ -12,7 +12,8 @@ export function buildTemporalClauseReadiness(handle, request, candidateId, selec
     const natalReady = facts.calendarCertainty === 'COMPUTED';
     const pointer = context.sourceProfileId === 'P7-C-TAISUI' && context.calculationProfileId === 'quanshu-ming-qing-year-branch-palace-v1'
         && context.periodKind === 'luu_thai_tue' && context.originLayer === 'LUU_THAI_TUE_POINTER'
-        && context.calculationStatus === 'SUPPORTED' && context.provenance.sourceEvidenceVerified && context.physicalBranch !== null;
+        && context.calculationStatus === 'SUPPORTED' && context.provenance.sourceEvidenceVerified && context.physicalBranch !== null
+        && Number.isInteger(context.periodIdentity.viewingLunarYear);
     const identity = { contextId: context.contextId, natalRevision: context.natal.revision, periodId: context.periodIdentity.id,
         sourceProfileId: context.sourceProfileId, calculationProfileId: context.calculationProfileId,
         profileEvidenceDigest: context.profileEvidenceDigest, evidenceRevision: definition.evidenceRevision, selectedBranch };

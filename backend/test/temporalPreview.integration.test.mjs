@@ -40,6 +40,11 @@ test('readiness diagnostics require local authorization and never return clause 
   const response=await send(body); assert.equal(response.status,200); const result=await response.json();
   assert.equal(result.calculationReadiness,'READY'); assert.equal(result.executionReadiness,'DENIED'); assert.equal(result.interpretation,null);
   assert.ok(!JSON.stringify(result).includes('1993')); assert.ok(!JSON.stringify(result).includes('operands'));
+  body.selection.period.view={timezone:'Asia/Ho_Chi_Minh',yearBranch:'Tí'};
+  const missing=await send(body); assert.equal(missing.status,200); const blocked=await missing.json();
+  assert.equal(blocked.calculationReadiness,'BLOCKED'); assert.equal(blocked.executionReadiness,'DENIED');
+  assert.equal(blocked.interpretation,null); assert.equal(blocked.publicRelease,'WITHHELD'); assert.equal(blocked.method,'NONE');
+  body.selection.period.view={timezone:'Asia/Ho_Chi_Minh',date:{year:2024,month:7,day:1}};
   body.selection.candidateId='P7-T05'; const annual=await (await send(body)).json(); assert.equal(annual.calculationReadiness,'BLOCKED');
   assert.equal((await send(body,{authorization:'Bearer wrong'})).status,403);
   assert.equal((await send(body,{origin:'http://127.0.0.1'})).status,403);

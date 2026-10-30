@@ -69,7 +69,7 @@ export function buildTemporalCanonicalBinding(handle, request) {
     if (!tuple) throw Error('UNSUPPORTED_TEMPORAL_CANONICAL_BINDING');
     const natalReady = facts.calendarCertainty === 'COMPUTED';
     const available = natalReady && context.calculationStatus === 'SUPPORTED' && context.provenance.sourceEvidenceVerified &&
-        context.physicalBranch !== null && Number.isInteger(context.physicalBranch.index) && context.physicalBranch.index >= 0 && context.physicalBranch.index <= 11 && Number.isInteger(facts.menhBranch) && facts.menhBranch >= 0 && facts.menhBranch <= 11 && context.periodIdentity.viewingLunarYear !== null && context.periodIdentity.yearBranch !== null;
+        context.physicalBranch !== null && Number.isInteger(context.physicalBranch.index) && context.physicalBranch.index >= 0 && context.physicalBranch.index <= 11 && Number.isInteger(facts.menhBranch) && facts.menhBranch >= 0 && facts.menhBranch <= 11 && Number.isInteger(context.periodIdentity.viewingLunarYear) && context.periodIdentity.yearBranch !== null;
     const identity = { natal: context.natal, contextId: context.contextId, period: context.periodIdentity,
         boundaries: context.boundaries, researchProfileId: context.sourceProfileId, sourceProfileId: 'QUANSHU_MING_QING',
         calculationProfileId: context.calculationProfileId, periodKind: 'LUU_THAI_TUE',
@@ -78,7 +78,7 @@ export function buildTemporalCanonicalBinding(handle, request) {
     const operand = (kind, layer, value) => ({ kind, layer, contextId: context.contextId, periodId: context.periodIdentity.id, value });
     return freeze({ schemaVersion: 'b3.temporal-canonical-binding/1', unitId: proposal.unitId, identity,
         availability: available ? 'AVAILABLE' : 'NOT_EVALUABLE', calculationStatus: context.calculationStatus,
-        reasonCodes: [...context.reasonCodes, ...(!natalReady ? ['NATAL_CALENDAR_BOUNDARY_UNCERTAIN'] : [])], operands: available ? [operand('PERIOD_POINTER_BRANCH', 'LUU_THAI_TUE_POINTER', context.physicalBranch.index),
+        reasonCodes: [...context.reasonCodes, ...(!natalReady ? ['NATAL_CALENDAR_BOUNDARY_UNCERTAIN'] : []), ...(!Number.isInteger(context.periodIdentity.viewingLunarYear) ? ['MISSING_VIEW_LUNAR_YEAR_IDENTITY'] : [])], operands: available ? [operand('PERIOD_POINTER_BRANCH', 'LUU_THAI_TUE_POINTER', context.physicalBranch.index),
             operand('NATAL_MENH_BRANCH', 'NATAL', facts.menhBranch)] : [],
         physicalBranch: context.physicalBranch, natalFunctionMapping: context.natalFunctionMapping,
         sourceEvidenceVerified: context.provenance.sourceEvidenceVerified, executionAuthorization: 'NONE', interpretation: null, publication: 'WITHHELD', method: 'NONE' });

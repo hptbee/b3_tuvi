@@ -1,0 +1,1512 @@
+{
+  "historicalPacket": "docs/knowledge/research/v3-m7-t01-contract-readiness/",
+  "pins": {
+    "docs/knowledge/research/v3-m7-t01-contract-readiness/scenarios.json": "3e8a732d9f4cd0b26c3f06cf54611d9b3924855378dbd4192945f344990559b7",
+    "docs/knowledge/research/v3-m7-t01-contract-readiness/observe-runtime.mjs": "bd6443892bae87283b14f1fd606bfda9e259736e770cad7d2465fc8209afd91a",
+    "docs/knowledge/research/v3-m7-t01-contract-readiness/source-pins.json": "4c8cc24589c0a6732996cc842afb530c193df29401f5380a75552d82132f1b4c",
+    "docs/planning/OD_P7_T01_SCOPE_DECISION.md": "c9b203efe450a1c6f3af962dc0df6b7277ba2327e409fdbb611f6fb56e9db1fe",
+    "docs/knowledge/research/v3-p7-t01-editorial-candidate/source-binding.authored.json": "5e5c312a98c77d9691dc2fd86359723dbe27d708e341f46ba2ec509fac878ab1",
+    "docs/knowledge/research/v3-p7-t01-editorial-candidate/editorial.authored.json": "c0cab804e1ad9d006fb72df6abdd6ce8290edf1e1a3987eb0aca15db8b16d767",
+    "docs/knowledge/research/v3-p7-t01-editorial-candidate/semantic-attestation.authored.json": "f902945c961e2b3f5798631c6da53a2bb5185eb29ceec1c66c75a61d0adfede3",
+    "docs/knowledge/research/v3-p7-temporal-domain/sources.authored.json": "af9763f5f0e2c032aeb55b82c0895ad969eb4c5d3f5ecd2f213f003ed2a06627",
+    "docs/knowledge/research/v3-p7-contract-and-source-hardening/source-refs.json": "e52868f7ca3b12268d13f1e4d75a2da717b4dd6331d35d1ce3c18075a38a3d93",
+    "docs/knowledge/research/v3-p7-contract-and-source-hardening/research-evidence.json": "efe5f08a630cddda6bfffce65922142914f708fbf737770550ef76daadc5c152",
+    "docs/knowledge/research/v3-p7-contract-and-source-hardening/status-contract.authored.json": "5309251a113db6a8fd5170a8f4858cc11dc5a50bd32df6a7ffe1137adfad9990",
+    "docs/knowledge/research/v3-p7-d7-annual-ma-readiness/t01.authored.json": "f58011cb5581260eeb1631e75eb8ae7113b22ec38fd7890b040bae3c3e2d7111",
+    "backend/src/knowledge/semantics/interpretationV3/temporalCanonicalProposal.js": "546f2e7d19bd76af2124faf11929096b8050efdcadfe60bbedb43cc91c1506f5",
+    "backend/src/knowledge/semantics/interpretationV3/temporalClauseReadiness.js": "15a65b7d86750981fa49f487a203dc4ac54916fb8f7ad7cdc9abf428fb86a254",
+    "backend/src/knowledge/semantics/interpretationV3/temporalClauseContract.js": "566bda814136b8c41280256a5020fdf148fe9274eb0956ef279d42d3b646d8b1",
+    "backend/src/knowledge/semantics/interpretationV3/temporalContext.js": "22789fc8ecbe797fe4b0873b931f2741351b4d197a4afee892e2c6c3e5f89e28",
+    "backend/src/knowledge/semantics/interpretationV3/temporal-evidence-pins.v1.json": "1563e67389debc1eacda45a12b04cf7fcf2e06cd2ca8e51fca9e1096d6b8a3e4",
+    "backend/src/time/temporalStructure.js": "bb24485825326c248d0ffca3736bba5d0c54a7049651adb6f6804cdf9a75867e",
+    "backend/src/time/timeContext.js": "b353ce323d874874fec9ad77474678d1fd4a2ff2b27b60587a06cf62a0835047",
+    "backend/src/time/calendarEvidence.js": "fc0a0442fd5bb1a8a2587ad41363e8af79e0753016166448272fd45a46a2856e",
+    "backend/src/calendar/b3Calendar.js": "6840c7c9a3031af860d05362d6e8131c0940dd7ce0b1aff14ea41eec344b43ee",
+    "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json": "ea72c43fcc971adb481af207012ab966d725d342f406b2ffc3873add84961a16",
+    "backend/test/fixtures/calendarSafetyFixtures.mjs": "9d568d3b5c1947aaade7cb1f2bf7d0f1f9e77f360dbdf15320667355c7c4c9a5"
+  },
+  "observations": [
+    {
+      "id": "S-P01",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2032,
+        "pointerBranch": 0,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0,
+          "PERIOD_POINTER_BRANCH": 0
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 0,
+          "NATAL_MENH_BRANCH": 0
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-P02",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2032,
+        "pointerBranch": 0,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0,
+          "PERIOD_POINTER_BRANCH": 0
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 0,
+          "NATAL_MENH_BRANCH": 0
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-P03",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 6,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2026,
+        "pointerBranch": 6,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 6,
+          "PERIOD_POINTER_BRANCH": 6
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 6,
+          "NATAL_MENH_BRANCH": 6
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-P04",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 7,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2027,
+        "pointerBranch": 7,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 7,
+          "PERIOD_POINTER_BRANCH": 7
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 7,
+          "NATAL_MENH_BRANCH": 7
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-P05",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 8,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2028,
+        "pointerBranch": 8,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 8,
+          "PERIOD_POINTER_BRANCH": 8
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 8,
+          "NATAL_MENH_BRANCH": 8
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-P06",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 1,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2033,
+        "pointerBranch": 1,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 1,
+          "PERIOD_POINTER_BRANCH": 1
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 1,
+          "NATAL_MENH_BRANCH": 1
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "NATAL_LEAP_MONTH_CONVENTION",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-P07",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 1,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2033,
+        "pointerBranch": 1,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 1,
+          "PERIOD_POINTER_BRANCH": 1
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 1,
+          "NATAL_MENH_BRANCH": 1
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "NATAL_YEAR_TY_ROLLOVER_CONVENTION",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-P08",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 6,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 1990,
+        "pointerBranch": 6,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 6,
+          "PERIOD_POINTER_BRANCH": 6
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 6,
+          "NATAL_MENH_BRANCH": 6
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "VIEW_PRECEDES_BIRTH_IN_NATAL_YEAR",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-P09",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2032,
+        "pointerBranch": 0,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0,
+          "PERIOD_POINTER_BRANCH": 0
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 0,
+          "NATAL_MENH_BRANCH": 0
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-P10",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2032,
+        "pointerBranch": 0,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0,
+          "PERIOD_POINTER_BRANCH": 0
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 0,
+          "NATAL_MENH_BRANCH": 0
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-N01",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2025,
+        "pointerBranch": 5,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0,
+          "PERIOD_POINTER_BRANCH": 5
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 5,
+          "NATAL_MENH_BRANCH": 0
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-N02",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2031,
+        "pointerBranch": 11,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0,
+          "PERIOD_POINTER_BRANCH": 11
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 11,
+          "NATAL_MENH_BRANCH": 0
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-N03",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2031,
+        "pointerBranch": 11,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0,
+          "PERIOD_POINTER_BRANCH": 11
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 11,
+          "NATAL_MENH_BRANCH": 0
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-N04",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 6,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2025,
+        "pointerBranch": 5,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 6,
+          "PERIOD_POINTER_BRANCH": 5
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 5,
+          "NATAL_MENH_BRANCH": 6
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-N05",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2023,
+        "pointerBranch": 3,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0,
+          "PERIOD_POINTER_BRANCH": 3
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 3,
+          "NATAL_MENH_BRANCH": 0
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-N06",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 8,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2027,
+        "pointerBranch": 7,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 8,
+          "PERIOD_POINTER_BRANCH": 7
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 7,
+          "NATAL_MENH_BRANCH": 8
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-N07",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 1,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2034,
+        "pointerBranch": 2,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 1,
+          "PERIOD_POINTER_BRANCH": 2
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 2,
+          "NATAL_MENH_BRANCH": 1
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "NATAL_LEAP_MONTH_CONVENTION",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-N08",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 1,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2034,
+        "pointerBranch": 2,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 1,
+          "PERIOD_POINTER_BRANCH": 2
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 2,
+          "NATAL_MENH_BRANCH": 1
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "NATAL_YEAR_TY_ROLLOVER_CONVENTION",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-N09",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2199,
+        "pointerBranch": 11,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0,
+          "PERIOD_POINTER_BRANCH": 11
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 11,
+          "NATAL_MENH_BRANCH": 0
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-U01",
+      "observed": {
+        "natalCertainty": "BOUNDARY_UNCERTAIN",
+        "natalMenhBranch": 1,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2033,
+        "pointerBranch": 1,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {},
+        "readinessReasons": [
+          "NATAL_CALENDAR_BOUNDARY_UNCERTAIN",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION",
+          "NATAL_CALENDAR_BOUNDARY_UNCERTAIN"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-U02",
+      "observed": {
+        "natalCertainty": "BOUNDARY_UNCERTAIN",
+        "natalMenhBranch": 10,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2060,
+        "pointerBranch": 4,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {},
+        "readinessReasons": [
+          "NATAL_CALENDAR_BOUNDARY_UNCERTAIN",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "NATAL_LEAP_MONTH_CONVENTION",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION",
+          "NATAL_CALENDAR_BOUNDARY_UNCERTAIN"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-U03",
+      "observed": {
+        "natalCertainty": "BOUNDARY_UNCERTAIN",
+        "natalMenhBranch": 11,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2060,
+        "pointerBranch": 4,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {},
+        "readinessReasons": [
+          "NATAL_CALENDAR_BOUNDARY_UNCERTAIN",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION",
+          "NATAL_CALENDAR_BOUNDARY_UNCERTAIN"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-U04",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "UNRESOLVED",
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0
+        },
+        "readinessReasons": [
+          "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION",
+          "MISSING_VIEW_LUNAR_YEAR_IDENTITY"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-U05",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "INSUFFICIENT_INPUT",
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0
+        },
+        "readinessReasons": [
+          "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "CIVIL_YEAR_NOT_ACCEPTED",
+          "MISSING_VIEW_LUNAR_YEAR_IDENTITY"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-U06",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": null,
+        "pointerBranch": 0,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0
+        },
+        "readinessReasons": [
+          "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "MISSING_VIEW_LUNAR_YEAR_IDENTITY"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-U07",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "UNSUPPORTED_CONVENTION",
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0
+        },
+        "readinessReasons": [
+          "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "TIMEZONE_UNSPECIFIED",
+          "MISSING_VIEW_LUNAR_YEAR_IDENTITY"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-U08",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "UNSUPPORTED_CONVENTION",
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0
+        },
+        "readinessReasons": [
+          "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "UNSUPPORTED_TIMEZONE",
+          "MISSING_VIEW_LUNAR_YEAR_IDENTITY"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-U09",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "UNSUPPORTED_CONVENTION",
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0
+        },
+        "readinessReasons": [
+          "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "YEAR_BOUNDARY_UNSPECIFIED",
+          "MISSING_VIEW_LUNAR_YEAR_IDENTITY"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-U10",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "UNSUPPORTED_CONVENTION",
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0
+        },
+        "readinessReasons": [
+          "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "UNSUPPORTED_YEAR_BOUNDARY",
+          "MISSING_VIEW_LUNAR_YEAR_IDENTITY"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-R01",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": "STALE_OR_MISMATCHED_NATAL_CHART",
+        "contextRejection": null,
+        "contextCalculationStatus": null,
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": null,
+        "readinessOperands": {},
+        "readinessReasons": [],
+        "bindingAvailability": null,
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": []
+      }
+    },
+    {
+      "id": "S-R02",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "UNSUPPORTED_PROFILE",
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0
+        },
+        "readinessReasons": [
+          "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": null,
+        "bindingOperands": {},
+        "bindingRejection": "UNSUPPORTED_TEMPORAL_CANONICAL_BINDING",
+        "reasonCodes": [
+          "UNSUPPORTED_SOURCE_CALCULATION_PERIOD_BINDING"
+        ]
+      }
+    },
+    {
+      "id": "S-R03",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": "INVALID_TEMPORAL_REQUEST",
+        "contextCalculationStatus": null,
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": null,
+        "readinessOperands": {},
+        "readinessReasons": [],
+        "bindingAvailability": null,
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": []
+      }
+    },
+    {
+      "id": "S-R04",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "INSUFFICIENT_INPUT",
+        "viewLunarYear": 2032,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0
+        },
+        "readinessReasons": [
+          "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": null,
+        "bindingOperands": {},
+        "bindingRejection": "UNSUPPORTED_TEMPORAL_CANONICAL_BINDING",
+        "reasonCodes": [
+          "MISSING_NOMINAL_AGE",
+          "NO_EXPLICIT_PERIOD"
+        ]
+      }
+    },
+    {
+      "id": "S-R05",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "INVALID_INPUT",
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0
+        },
+        "readinessReasons": [
+          "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "CONFLICTING_VIEW_CAN_CHI",
+          "MISSING_VIEW_LUNAR_YEAR_IDENTITY"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-R06",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "INVALID_INPUT",
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0
+        },
+        "readinessReasons": [
+          "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "VIEW_YEAR_BEFORE_NATAL_YEAR",
+          "MISSING_VIEW_LUNAR_YEAR_IDENTITY"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-R07",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": "INVALID_TEMPORAL_REQUEST",
+        "contextCalculationStatus": null,
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": null,
+        "readinessOperands": {},
+        "readinessReasons": [],
+        "bindingAvailability": null,
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": []
+      }
+    },
+    {
+      "id": "S-R08",
+      "observed": {
+        "natalCertainty": null,
+        "natalMenhBranch": null,
+        "natalRejection": "INVALID_BIRTH_INPUT",
+        "contextRejection": null,
+        "contextCalculationStatus": null,
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": null,
+        "readinessOperands": {},
+        "readinessReasons": [],
+        "bindingAvailability": null,
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": []
+      }
+    },
+    {
+      "id": "S-R09",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2025,
+        "pointerBranch": 5,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0,
+          "PERIOD_POINTER_BRANCH": 5
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 5,
+          "NATAL_MENH_BRANCH": 0
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        },
+        "mutationAccepted": false
+      }
+    },
+    {
+      "id": "S-R10",
+      "observed": {
+        "natalCertainty": "BOUNDARY_UNCERTAIN",
+        "natalMenhBranch": 1,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2033,
+        "pointerBranch": 1,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {},
+        "readinessReasons": [
+          "NATAL_CALENDAR_BOUNDARY_UNCERTAIN",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION",
+          "NATAL_CALENDAR_BOUNDARY_UNCERTAIN"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        },
+        "mutationAccepted": false
+      }
+    },
+    {
+      "id": "S-R11",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2025,
+        "pointerBranch": 5,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0,
+          "PERIOD_POINTER_BRANCH": 5
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 5,
+          "NATAL_MENH_BRANCH": 0
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        },
+        "mutationAccepted": false
+      }
+    },
+    {
+      "id": "S-R12",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "SUPPORTED",
+        "viewLunarYear": 2032,
+        "pointerBranch": 0,
+        "readinessCalculationReadiness": "READY",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0,
+          "PERIOD_POINTER_BRANCH": 0
+        },
+        "readinessReasons": [
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "AVAILABLE",
+        "bindingOperands": {
+          "PERIOD_POINTER_BRANCH": 0,
+          "NATAL_MENH_BRANCH": 0
+        },
+        "bindingRejection": null,
+        "reasonCodes": [
+          "B3_VIETNAMESE_UTC7_V1",
+          "CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED",
+          "YEAR_BOUNDARY_TET_VN_CONVENTION"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-R13",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "INVALID_INPUT",
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0
+        },
+        "readinessReasons": [
+          "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "INVALID_VIEW_DATE",
+          "MISSING_VIEW_LUNAR_YEAR_IDENTITY"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    },
+    {
+      "id": "S-R14",
+      "observed": {
+        "natalCertainty": "COMPUTED",
+        "natalMenhBranch": 0,
+        "natalRejection": null,
+        "contextRejection": null,
+        "contextCalculationStatus": "INVALID_INPUT",
+        "viewLunarYear": null,
+        "pointerBranch": null,
+        "readinessCalculationReadiness": "BLOCKED",
+        "readinessOperands": {
+          "NATAL_MENH_BRANCH": 0
+        },
+        "readinessReasons": [
+          "MISSING_OR_UNSUPPORTED_YEAR_POINTER",
+          "D7_OPEN",
+          "CONTRACT_NOT_ADOPTED"
+        ],
+        "bindingAvailability": "NOT_EVALUABLE",
+        "bindingOperands": {},
+        "bindingRejection": null,
+        "reasonCodes": [
+          "DERIVED_AGE_REQUIRES_VIEW_DATE",
+          "MISSING_VIEW_LUNAR_YEAR_IDENTITY"
+        ],
+        "governance": {
+          "executionAuthorization": "NONE",
+          "interpretation": null,
+          "publication": "WITHHELD",
+          "method": "NONE"
+        }
+      }
+    }
+  ]
+}
