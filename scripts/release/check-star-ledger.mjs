@@ -385,15 +385,9 @@ export function checkStarLedger({
     const v3=readV3Inputs(V3_LIBRARY,process.cwd(),{read:p=>lf(read(p)),reports,revisions:v3Revisions});
     head.v3Packet=v3.packet;
     if(head.v3AiLedger!==null&&v3.revisionProblem)revisionProblems.push(`V3 effective packet: ${v3.revisionProblem}`);
-    const v3Superseded = new Map();
-    // Only a fully verified chain can authorize old rejection digests. Keep each
-    // digest under its revision's record identity, never a library-wide union.
-    if (!v3.revisionProblem) for (const text of Object.values(v3Revisions)) {
-        for (const rev of parseStrictJson(text).revisions) {
-            if (!v3Superseded.has(rev.starId)) v3Superseded.set(rev.starId, new Set());
-            v3Superseded.get(rev.starId).add(rev.baseDigest);
-        }
-    }
+    // Only a fully verified chain can authorize old rejection digests. Keep each digest under its revision's record identity,
+    // never a library-wide union (the shared V3 function derives it).
+    const v3Superseded = v3.revisionProblem ? new Map() : v3.supersededByRecord;
     supersededByLedger.set('v3AiLedger', v3Superseded);
     const registries = headRegistries(head, now);
     const baseRegistries = headRegistries({ reviewers: atBase(REVIEWERS_PATH), aiReviewers: atBase(AI_REVIEWERS_PATH) }, now);
