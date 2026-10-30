@@ -58,3 +58,7 @@ No other J2 line of the two cells is a primary locator in SPECS or star-specs.
 ## 7. Predicates
 
 None is needed by a condition (no NEEDS_PREDICATE unit). Open readings are RU placeholders: 遇之 (03b), 沖合財帛 (06; OTHER_PALACE Tài Bạch), 吉星 (16a), 守照 (16b), 同行 beyond the palace (thien_luong:03), 耗殺 (06a), 殺 (07c), 機日文昌左右同 (15), 破軍卯酉 (17b), 得此 (17c). A future `star_at_branch` predicate would let 17b drop FDEF; it changes no result.
+
+## 8. Note on CONTESTED seat cells
+
+OD-D1-D6 (line 73) proposes that a `CONTESTED` profile cell gives a `CONTESTED` leaf. This packet's tree evaluator is three-valued, so it emits `UNRESOLVED` for the CONTESTED Thiên Lương Thân cell. Neither form ever collapses to `NO_MATCH`. If D-1 is adopted with that rule, Codex must apply the OD outcome (`CONTESTED`) when encoding. No packet result changes.
