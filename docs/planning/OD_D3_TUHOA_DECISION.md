@@ -23,7 +23,7 @@ The engine assigns Hóa Lộc, Quyền, Khoa and Kỵ from one 10 × 4 table key
 
 | Cell | Runtime | Ming W1 (AI) | Qing WS2 | T1 §8.23 | iztro | Reading |
 | --- | --- | --- | --- | --- | --- | --- |
-| 庚 Canh Khoa | Thái Âm | **Thiên Đồng** | Thái Âm | Thái Âm | Thái Âm | Ming verse contradicts its own 卷五 戌 list |
+| 庚 Canh Khoa | Thái Âm | **Thiên Đồng** | Thái Âm | Thái Âm | Thái Âm | As read by the AI transcription, the Ming verse differs from that edition's own 卷五 戌 list. The list constrains only 庚 Kỵ directly; 庚 Khoa is affected only indirectly. Neither reading is human-verified |
 | 庚 Canh Kỵ | Thiên Đồng | **Thiên Tướng** | Thiên Đồng | Thiên Đồng | Thiên Đồng | same |
 | 辛 Tân Quyền | Thái Dương | Thái Dương | Thái Dương | **Thiên Lương** | Thái Dương | T1 only (page image prints it) |
 | 壬 Nhâm Khoa | Tả Phù | **Thiên Phủ** | **Thiên Phủ** | Tả Phụ | Tả Phù (左) | 全書 family vs T1 + modern |
@@ -43,7 +43,7 @@ The other 36 cells agree in every witness. Seven stems (Giáp, Ất, Bính, Đin
 | --- | --- | --- |
 | **A. Keep the documented default** | `RUNTIME_ENGINE` keeps casting every chart. Its provenance is disclosed truthfully as "equal to the iztro 南派 table; no declared classical source". | Safe, and no chart changes. It is not a 全書 table at 壬 Khoa, and it is not the Ming verse at 庚. Interpretation of 全書 clauses on Canh/Nhâm charts can therefore depend on the table. |
 | **B. Source-specific complete profiles** | A registry of complete 10 × 4 profiles, each copied from one source: `quanshu-ming-w1-ai`, `quanshu-qing-ws2`, `t1-tan-bien-8-23`, `iztro-nanpai-2f00e2ab`, plus `RUNTIME_ENGINE`. Selection is by exact id. No per-cell override, no fallback. | Represents the evidence faithfully. Lets Hóa-keyed predicates report profile dependence. Changes no chart while the default stays A. |
-| **C. Versioned default change** | Replace the chart-casting table. C1: Qing 全書 (changes 壬 Khoa). C2: Ming W1 (changes 庚 Khoa, 庚 Kỵ, 壬 Khoa). C3: T1 (changes 辛 Quyền). | Changes charts (§5). C2 rests on an AI-only reading that its own edition contradicts. C3 rests on one unauthenticated digital file. C1 is the only option with a two-edition basis, but those editions are one family. |
+| **C. Versioned default change** | Replace the chart-casting table. C1: Qing 全書 (changes 壬 Khoa). C2: Ming W1 (changes 庚 Khoa, 庚 Kỵ, 壬 Khoa). C3: T1 (changes 辛 Quyền). | Changes charts (§5). C2 rests on an AI-only reading that, as transcribed, its own edition's 卷五 list appears to contradict (unverified by a human). C3 rests on one unauthenticated digital file. C1 is the only option with a two-edition basis, but those editions are one family. |
 | C4. Hybrid (e.g. Qing for 壬 plus runtime for the rest) | Cells from different tables mixed in one calculation. | **Rejected.** No source authorizes mixing tables. It would create a table that no witness attests. |
 
 ## 4. Conclusions and labels

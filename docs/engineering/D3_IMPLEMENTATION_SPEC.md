@@ -123,7 +123,7 @@ export function verifyRuntimeEngineProfile();             // -> { ok, mismatches
 Push a distinct, stable error string for each violation. Use the codes in brackets as message prefixes, e.g. `'PROFILE_KEYS quanshu-qing-ws2'`.
 
 1. **[TOP_KEYS]** `data` is a plain object whose keys equal exactly the 8 keys of §1, in any order. Extra or missing keys fail.
-2. **[SCHEMA]** `schema === 'b3/tu-hoa-profiles/v1'`. **[STATUS]** `status === 'INFRASTRUCTURE_ONLY_NOT_WIRED'`.
+2. **[AUTHORITY]**, **[DEFAULT_ID]**, **[EVIDENCE_PACKET]** `authority` equals the pinned statement; `defaultChartCastingProfileId` equals `DEFAULT_CHART_CASTING_PROFILE_ID`; `evidencePacket` is exactly `{path, lfSha256}` with the packet path and a 64-hex hash. **[PINNED_HASH]** Each profile's `contentSha256` equals the `{profileId -> contentSha256}` map pinned in the module (values equal the packet's `profiles[]`); a self-consistent recomputed hash is not enough, so hybrids and edited profiles are rejected. **[WITNESS]**, **[SOURCE_CLASS]** Values come from the packet's enums. **[RUNTIME_PARITY]** The `RUNTIME_ENGINE` rows equal `tuHoaMap.json` through the catalog (the module imports the table for this). Carriers are limited to the 14 majors plus Tả Phù, Hữu Bật, Văn Xương, Văn Khúc. Ids are unique case-insensitively. Every `trace` carries `lfSha256`, and trace paths are normalized `docs/` paths without `..`. **[SCHEMA]** `schema === 'b3/tu-hoa-profiles/v1'`. **[STATUS]** `status === 'INFRASTRUCTURE_ONLY_NOT_WIRED'`.
 3. **[STEMS]** `stems` deep-equals the 10 names. **[SLOTS]** `slots` deep-equals the 4 ids.
 4. **[PROFILE_COUNT]** `profiles` is an array of length ≥ 1. **[PROFILE_ID]** Each `profileId` matches `/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/`. **[DUPLICATE_ID]** Ids are unique.
 5. **[PROFILE_KEYS]** Each profile has exactly the keys of §1. **[VERSION]** `version` is a positive safe integer.
@@ -231,8 +231,8 @@ Use `node:test` and `node:assert/strict`. Read docs files with `fs.readFileSync(
 5. **Agreement structure.** Exactly the 4 cells above differ among the 5 profiles; the other 36 cells are equal in all 5. Exactly 7 stems are fully invariant: Giáp, Ất, Bính, Đinh, Mậu, Kỷ, Quý.
 6. **No cross-profile contamination.**
    - For each research profile, every one of its 40 cells equals its own witness column.
-   - Build every hybrid that swaps one disputed cell in from another profile, e.g. Ming rows with Nhâm Khoa = `ta_phu`. Its content hash must equal no registered `contentSha256`.
-   - `validateTuHoaProfileSet` must reject that hybrid set if its stored hash is left unchanged.
+   - Build every hybrid that swaps one disputed cell in from another profile, e.g. Ming rows with Nhâm Khoa = `ta_phu`. Its recomputed hash may equal a registered profile only when the rows are cell-for-cell that whole profile (for example Qing with Nhâm Khoa = `ta_phu` is the iztro table); that is a complete profile, not a hybrid.
+   - `validateTuHoaProfileSet` must reject that hybrid set with `CONTENT_HASH` if its stored hash is left unchanged, and with `PINNED_HASH` if the hash is recomputed. The guarantee is the pinned packet hash per profile id, not self-consistency.
 
 ### 4.3 `backend/test/tuHoaProfileRuntimeParity.test.mjs`: the existing default is unchanged
 
@@ -246,7 +246,7 @@ Use `node:test` and `node:assert/strict`. Read docs files with `fs.readFileSync(
    - Call `placeTuHoa('RUNTIME_ENGINE', stem, palaceStars)`.
    - For each slot, the engine's `Hóa Lộc` / `Hóa Quyền` / `Hóa Khoa` / `Hóa Kỵ` palace index must equal `palaceKey`.
 3. **Source table unchanged.** The LF sha256 of `backend/src/data/tuHoaMap.json` equals the `RUNTIME_ENGINE.trace.lfSha256`, which is the packet's `inputs[key=runtime].sha256`.
-4. **Research profiles really differ on charts.** On these fixture charts (`calculateTuVi(stem, branch, day, month, hour, 1)`), `placeTuHoa` under the named profile puts the slot in a different palace than `RUNTIME_ENGINE`. These are engine observations recorded by the packet's build; assert them through the module:
+4. **Research profiles really differ on charts.** On these fixture charts (`calculateTuVi(stem, branch, day, month, hour, 1)`), `placeTuHoa` under the named profile is compared with `RUNTIME_ENGINE`. Four fixtures put the slot in a different palace; the three marked **same palace** coincide. These are engine observations recorded by the packet's build; assert them through the module:
 
    | Fixture | Args | Profile / slot | Runtime carrier palace | Profile carrier palace |
    | --- | --- | --- | --- | --- |

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import shipped from '../src/knowledge/tuHoa/profiles.v1.json' with { type: 'json' };
 import * as mod from '../src/knowledge/tuHoa/tuHoaProfiles.js';
@@ -155,4 +156,54 @@ test('T-12 module is not wired into src or scripts', () => {
     };
     roots.forEach(walk);
     assert.deepEqual(offenders, []);
+});
+
+const rehash = (rows) => createHash('sha256').update(JSON.stringify(shipped.stems.map((st) => [st, rows[st]]))).digest('hex');
+const errorsOf = (mutate) => { const d = structuredClone(shipped); mutate(d); const r = validateTuHoaProfileSet(d); assert.equal(r.ok, false); return r.errors; };
+const hasCode = (errors, code) => assert.ok(errors.some((e) => e.startsWith(code)), `${code} missing in ${JSON.stringify(errors)}`);
+
+test('T-13 hybrid or edited rows with a recomputed hash are rejected by the pinned packet hash', () => {
+    // Ming rows with the Qing/T1-style Nhâm Khoa swapped in, hash recomputed to match: self-consistent but not a packet profile.
+    let e = errorsOf((d) => {
+        const p = d.profiles[0];
+        p.rows['Nhâm'][2] = 'ta_phu';
+        p.contentSha256 = rehash(p.rows);
+    });
+    hasCode(e, 'PINNED_HASH');
+    assert.ok(!e.some((x) => x.startsWith('CONTENT_HASH')), 'recomputed hash is self-consistent');
+    // RUNTIME_ENGINE edited with a recomputed hash: pinned hash and engine parity both reject it.
+    e = errorsOf((d) => {
+        const p = d.profiles[4];
+        p.rows['Canh'][3] = 'thien_tuong';
+        p.contentSha256 = rehash(p.rows);
+    });
+    hasCode(e, 'PINNED_HASH');
+    hasCode(e, 'RUNTIME_PARITY');
+    // A research profile edited to equal the default is still not its own pinned profile.
+    hasCode(errorsOf((d) => { d.profiles[1].rows = structuredClone(d.profiles[4].rows); d.profiles[1].contentSha256 = d.profiles[4].contentSha256; }), 'PINNED_HASH');
+});
+
+test('T-14 identity, enum, shape and path rules', () => {
+    hasCode(errorsOf((d) => { d.profiles[1].profileId = 'QUANSHU-MING-W1-AI'; }), 'DUPLICATE_ID');
+    hasCode(errorsOf((d) => { d.defaultChartCastingProfileId = 'iztro-nanpai-2f00e2ab'; d.profiles[3].status = 'DEFAULT_CHART_CASTING_UNCHANGED'; d.profiles[4].status = 'RESEARCH_PROFILE_NOT_ADOPTED'; }), 'DEFAULT_ID');
+    hasCode(errorsOf((d) => { d.profiles[1].witness = 'MADE_UP'; }), 'WITNESS');
+    hasCode(errorsOf((d) => { d.profiles[1].sourceClass = 'PEER_REVIEWED'; }), 'SOURCE_CLASS');
+    hasCode(errorsOf((d) => { d.authority = 'adopted'; }), 'AUTHORITY');
+    hasCode(errorsOf((d) => { d.evidencePacket.path = 'docs/other.json'; }), 'EVIDENCE_PACKET');
+    hasCode(errorsOf((d) => { d.evidencePacket.lfSha256 = 'abc'; }), 'EVIDENCE_PACKET');
+    hasCode(errorsOf((d) => { delete d.profiles[1].trace.lfSha256; }), 'TRACE');
+    hasCode(errorsOf((d) => { delete d.profiles[4].trace.lfSha256; }), 'TRACE');
+    for (const bad of ['docs/../backend/x.txt', 'docs//x.txt', 'docs/./x.txt', 'docs\\x.txt', 'backend/x.txt']) {
+        hasCode(errorsOf((d) => { d.profiles[1].trace.rowLines['Giáp'].path = bad; }), 'TRACE');
+    }
+    for (const bad of ['loc_ton', 'thien_khoi', 'thien_ma']) {
+        hasCode(errorsOf((d) => { d.profiles[1].rows['Giáp'][3] = bad; }), 'CARRIER');
+    }
+});
+
+test('T-15 placeTuHoa never returns a __proto__ palace key', () => {
+    const fromJson = JSON.parse('{"__proto__":["thai_duong"],"A":["liem_trinh"]}');
+    assert.throws(() => placeTuHoa('RUNTIME_ENGINE', 0, fromJson), RangeError);
+    assert.throws(() => placeTuHoa('RUNTIME_ENGINE', 0, new Map([['__proto__', ['thai_duong']]])), RangeError);
+    assert.equal(placeTuHoa('RUNTIME_ENGINE', 0, { constructor: ['thai_duong'] }).find((x) => x.slot === 'hoa_ky').palaceKey, 'constructor');
 });

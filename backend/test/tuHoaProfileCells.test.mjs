@@ -36,11 +36,45 @@ test('every witness line hash is recomputed from the docs bytes', () => {
             assert.ok(lineOf(src.path, src.line).includes(src.raw), `${cell.cellId} ${witness} line contains raw ${src.raw}`);
         }
     }
+    // Token position: within the stem's own row segment the four raw tokens appear in slot order.
+    const HAN = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+    for (const cell of packet.cells) {
+        for (const [witness, src] of Object.entries(cell.sources)) {
+            const line = lineOf(src.path, src.line);
+            const marker = witness === 'T1_TANBIEN' ? (cell.stemVi === 'Quý' ? 'Qúy' : cell.stemVi) : cell.stemHan; // the T1 file prints Qúy
+            const others = witness === 'T1_TANBIEN' ? TU_HOA_STEMS.map((x) => (x === 'Quý' ? 'Qúy' : x)).filter((x) => x !== marker) : HAN.filter((x) => x !== cell.stemHan);
+            let start = line.indexOf(marker);
+            let end = line.length;
+            if (start >= 0) {
+                for (const o of others) {
+                    const j = line.indexOf(o, start + marker.length);
+                    if (j >= 0 && j < end) end = j;
+                }
+            } else {
+                assert.equal(witness, 'IZTRO_CODE', `${cell.cellId} ${witness} stem marker missing in line`);
+                start = 0;
+            }
+            const segment = line.slice(start, end);
+            const raws = TU_HOA_SLOTS.map((slot) => packet.cells.find((c) => c.stemVi === cell.stemVi && c.slot === slot).sources[witness].raw);
+            let at = 0;
+            for (const [k, raw] of raws.entries()) {
+                const j = segment.indexOf(raw, at);
+                assert.ok(j >= 0, `${cell.cellId} ${witness} slot ${TU_HOA_SLOTS[k]} token ${raw} not in order within row segment "${segment}"`);
+                at = j + raw.length;
+            }
+        }
+    }
     for (const p of shipped.profiles.filter((q) => q.profileId !== 'RUNTIME_ENGINE')) {
         for (const st of TU_HOA_STEMS) {
             const t = p.trace.rowLines[st];
             assert.equal(lineHash(t.path, t.line), t.lineSha256, `${p.profileId} ${st} trace line hash`);
         }
+    }
+});
+
+test('every trace pins the packet and the engine table', () => {
+    for (const p of shipped.profiles) {
+        assert.equal(p.trace.lfSha256, p.profileId === 'RUNTIME_ENGINE' ? packet.inputs.find((i) => i.key === 'runtime').sha256 : shipped.evidencePacket.lfSha256, p.profileId);
     }
 });
 
@@ -86,7 +120,7 @@ test('agreement structure: exactly 4 differing cells, 7 invariant stems', () => 
     assert.deepEqual(invariant, ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Quý']);
 });
 
-test('no cross-profile contamination: every hybrid has a new hash and is rejected', () => {
+test('no cross-profile contamination: every single-cell hybrid is rejected (stored hash unchanged, and hash recomputed)', () => {
     const registered = new Set(shipped.profiles.map((p) => p.contentSha256));
     for (const id of RESEARCH) {
         const base = shipped.profiles.find((p) => p.profileId === id);
@@ -110,6 +144,12 @@ test('no cross-profile contamination: every hybrid has a new hash and is rejecte
                 const r = validateTuHoaProfileSet(data);
                 assert.equal(r.ok, false, `hybrid ${id} + ${other} ${st}:${slot} accepted`);
                 assert.ok(r.errors.some((e) => e.startsWith('CONTENT_HASH')), `hybrid ${id} + ${other} ${st}:${slot} not rejected by hash`);
+                // Recomputed hash: self-consistent, so only the pinned packet hash can reject it.
+                const data2 = structuredClone(data);
+                data2.profiles.find((p) => p.profileId === id).contentSha256 = h;
+                const r2 = validateTuHoaProfileSet(data2);
+                assert.equal(r2.ok, false, `hybrid ${id} + ${other} ${st}:${slot} with recomputed hash accepted`);
+                assert.ok(r2.errors.some((e) => e.startsWith('PINNED_HASH')), `hybrid ${id} + ${other} ${st}:${slot} not rejected by pinned hash`);
             }
         }));
     }
