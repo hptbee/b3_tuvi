@@ -9,7 +9,15 @@
 
 ## Status of this packet
 
-This commit holds the **authored research**. The mechanical build (builder, generated `wave2b-units.json`, validator, engine re-verification and tamper tests) is specified for a Sonnet agent in [SONNET_BUILD_SPEC.md](SONNET_BUILD_SPEC.md). The figures below were produced by a reference build of that spec run read-only outside the repository; the committed build must reproduce them exactly (the spec lists them as acceptance values).
+The authored research and its mechanical build are both committed: builder (`build-units.mjs`), generated `wave2b-units.json`, validator and tamper tests, and the engine re-verification (`witness-verification.json`, including the per-D-3-profile results). The build is specified in [SONNET_BUILD_SPEC.md](SONNET_BUILD_SPEC.md) and reproduces its acceptance values exactly (62 units, 281 witnesses, 447 alternatives, 15 `tuHoaDependent` units, 0 witness failures, 0 per-profile mismatches). From this directory:
+
+```text
+node build-units.mjs            # write wave2b-units.json
+node build-units.mjs --check    # exit 1 if the committed file is stale
+node tools/verify-witnesses.mjs # re-cast the 281 witnesses on the engine (read-only), write witness-verification.json
+node validate-wave2b.mjs        # static research CI
+node --test validate-wave2b.test.mjs
+```
 
 ## Files
 
@@ -21,6 +29,12 @@ This commit holds the **authored research**. The mechanical build (builder, gene
 | [SOURCE_EVIDENCE.md](SOURCE_EVIDENCE.md) | evidence | Pin and line hashes, the full clause inventory with classifications, geometry, existing encodings, disputes, findings, mentions outside the entries |
 | [ENGINEERING_HANDOFF.md](ENGINEERING_HANDOFF.md) | handoff | For Codex P: fields, conventions, predicates, migrations, Rule E, fixtures |
 | [SONNET_BUILD_SPEC.md](SONNET_BUILD_SPEC.md) | build spec | Exact tasks for the builder, generated JSON, validator, hash and witness verification, tamper tests |
+| [build-units.mjs](build-units.mjs) | tool | Deterministic builder (`--check`): checks the pinned J2 hash, plan rows, clauses, origins, conventions, the SEAT_LABELS equality with brightness profile w2-iztro-juan2 v1, relations and witness shape; writes `wave2b-units.json` |
+| [wave2b-units.json](wave2b-units.json) | generated | The 62 units with trees, alternatives (incl. generated source-bound D-1 alternatives), witnesses, relations, identity rows |
+| [tools/eval-lib.mjs](tools/eval-lib.mjs) | tool | Engine evidence library (read-only): contract §7.1/§7.2 evaluation, relations, alternatives and the per-D-3-profile evaluator |
+| [tools/verify-witnesses.mjs](tools/verify-witnesses.mjs) | tool | Re-casts every ENGINE_CAST witness on the production engine and writes `witness-verification.json` |
+| [witness-verification.json](witness-verification.json) | generated | Engine verification result: 281 witnesses, 0 failures, 0 per-profile mismatches |
+| [validate-wave2b.mjs](validate-wave2b.mjs), [validate-wave2b.test.mjs](validate-wave2b.test.mjs) | validator and tests | Static research CI and the node:test suite (hash re-computation, plan coverage, migration, D-1, D-3, witness floor, tamper tests) |
 
 ## Method
 
