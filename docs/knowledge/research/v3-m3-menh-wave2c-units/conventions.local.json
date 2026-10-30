@@ -1,0 +1,102 @@
+{
+  "schema": "b3.v3-m3-wave2c-conventions/1",
+  "about": "Packet-local convention registry (authored, Claude claude-opus-5-5; AI domain research, not an owner decision). Same fields as ../v3-domain-rulings-p1/conventions.json, ../v3-p2-ref001-star-specs/p2-conventions.json and the wave 1a/1b packet registries. This packet also uses, unchanged, ATT-CONT and W1A-YEAR-PILLAR (../v3-m3-menh-wave1a-units/m3w1a-conventions.json) and M3W1B-EX-DOMAIN, M3W1B-ATT-SCOPE, M3W1B-ROW-SEAT (../v3-m3-menh-wave1b-units/conventions.local.json). The builder refuses an id found in none of the five registries. Every convention here is unruled: owner decision D-8.",
+  "conventions": [
+    {
+      "id": "DSP-40",
+      "origin": "PROJECT_CONVENTION",
+      "title": "Two-seat Mệnh table rows with grades of different polarity: the favourable stem verdict covers the favourably graded seat only (SPECS DSP-40, OPEN)",
+      "chosen": "Registered here so the packet can tag nodes with the SPECS dispute's chosen form, unchanged: 'Intersection: the grade is read for the seat the line grades favourably only.' Applied mechanically to J2:165 (Ngọ), J2:170 (Mùi) and J2:257 (Mùi, Thân). Explicit premise of every pick (review M3): which grade is the 'favourable' one is not glossed by any source (OD-D1-D6 R3); 陷 is taken as the unfavourable side against 旺, 得地 and 利益 for the seat choice only, and nothing more is claimed about 得地 or 利益 (R15). SPECS DSP-40 cites J2:257 for its ALTERNATIVE (both seats; at Ngọ the Thái Âm table supports Đinh), not for the chosen form, so that citation gives the J2:257 pick no support (review M4).",
+      "alternatives": [
+        {
+          "id": "BOTH_SEATS",
+          "rewrite": "SEAT_UNION",
+          "semantics": "The DSP-40 alternative: the verdict covers both (all) seats of the row.",
+          "recordedIn": "units.src.mjs (thai_duong:09, thai_duong:18, thai_am:09)"
+        },
+        {
+          "id": "B10D18_QA_VARIANT",
+          "rewrite": "SEAT_NARROW",
+          "semantics": "J2:257 only: the QA layer grades 未 陷 (B10D18 SOURCE_VARIANT), so the favourable seat is Thân alone.",
+          "recordedIn": "units.src.mjs (thai_am:09)"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-40",
+          "B10D18"
+        ],
+        "docs": [
+          "docs/knowledge/research/contextual-stars-v2/SPECS.json (/disputes/35)",
+          "docs/knowledge/research/evidence-integration/dispositions.json (B10D18)"
+        ]
+      },
+      "decisiveness": "Decisive at the excluded seat with the row's stems (DOES_NOT_APPLY vs the row's result).",
+      "verdict": "SPECS lead ruling (OPEN dispute), reused unchanged; not a new ruling.",
+      "limitations": "The SPECS ruling was written for Thiên Đồng J2:202 and Thiên Lương J2:338; its application here is mechanical and rests on the unglossed polarity premise above.",
+      "codex": "Branch leaf tagged DSP-40; alternatives replace the seat set.",
+      "ownerDecision": "D-8"
+    },
+    {
+      "id": "M3W2C-SEAT-SPLIT",
+      "origin": "PROJECT_CONVENTION",
+      "title": "An adverse stem verdict on a two-seat Mệnh row whose seats carry grades of different polarity",
+      "chosen": "J2:165 子宮陷午宮旺，…壬丙戊生人悔吝: the adverse verdict is read on both seats, as written. DSP-40 (SPECS, OPEN) rules only favourable verdicts (the favourable verdict at the favourably graded seat); it says nothing about adverse ones.",
+      "alternatives": [
+        {
+          "id": "FAVOURABLY_GRADED_SEAT_ONLY",
+          "rewrite": "SEAT_NARROW",
+          "semantics": "The DSP-40 intersection applied mechanically: only the seat graded favourably (Ngọ).",
+          "recordedIn": "units.src.mjs (thai_duong:10)"
+        },
+        {
+          "id": "UNFAVOURABLY_GRADED_SEAT_ONLY",
+          "rewrite": "SEAT_NARROW",
+          "semantics": "The mirror reading: the adverse verdict at the seat graded adversely (Tí).",
+          "recordedIn": "units.src.mjs (thai_duong:10)"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-40"
+        ],
+        "docs": [
+          "docs/knowledge/research/contextual-stars-v2/SPECS.json (DSP-40)"
+        ]
+      },
+      "decisiveness": "Decisive on a Nhâm/Bính/Mậu chart at either seat (each alternative drops one seat).",
+      "verdict": "PROJECT_CONVENTION, AI ruling, unruled; escalated under D-8 with DSP-40.",
+      "limitations": "One witness family; the row's punctuation does not decide the attachment.",
+      "codex": "Branch leaf tagged M3W2C-SEAT-SPLIT; each alternative replaces it with one seat.",
+      "ownerDecision": "D-8"
+    },
+    {
+      "id": "M3W2C-SEAT-PAIR",
+      "origin": "PROJECT_CONVENTION",
+      "title": "A two-seat Mệnh row whose seats carry two different grades of which none is 陷 (polarity unglossed)",
+      "chosen": "J2:166 卯宮廟酉宮和平 and J2:167 寅宮旺申宮得地: both seats are kept for the stem verdicts (as wave 1b thien_tuong:10 for 入廟 / 得地). No source in the repository glosses 和平 or 得地 (OD-D1-D6 R3, R15), so whether the two grades differ in polarity (DSP-40's premise) is not established. Rows with a 陷 seat use DSP-40 (favourable verdict) or M3W2C-SEAT-SPLIT (adverse verdict).",
+      "alternatives": [
+        {
+          "id": "STRONGER_GRADED_SEAT_ONLY",
+          "rewrite": "SEAT_NARROW",
+          "semantics": "Only the seat with the stronger-looking grade (Mão 廟 at J2:166; Dần 旺 at J2:167): DSP-40 applied as if the weaker grade were unfavourable.",
+          "recordedIn": "units.src.mjs (thai_duong:11, thai_duong:12, thai_duong:13)"
+        }
+      ],
+      "evidence": {
+        "disputes": [
+          "DSP-40",
+          "DSP-29"
+        ],
+        "docs": [
+          "docs/planning/OD_D1_D6_BRIGHTNESS_DECISION.md (R15)"
+        ]
+      },
+      "decisiveness": "Decisive on a Dậu chart (J2:166) or a Thân chart (J2:167) with the row's stems.",
+      "verdict": "PROJECT_CONVENTION, AI ruling, unruled; escalated under D-8.",
+      "limitations": "Whether 和平 is favourable, neutral or unfavourable is not decided by any source in the repository.",
+      "codex": "Branch leaf tagged M3W2C-SEAT-PAIR; the alternative replaces it with the stronger seat.",
+      "ownerDecision": "D-8"
+    }
+  ]
+}
