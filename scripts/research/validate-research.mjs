@@ -158,7 +158,7 @@ export function checkHistoricalExtensions({base, git, researchRoot, changedPaths
     const relative=file.slice(prefix.length);
     if (relative.includes('/') && !groups.has(relative.split('/')[0])) continue;
     const exception=overrides[file];
-    if (file.endsWith('.md') && exception?.reason?.length>10 && exception?.authorizedBy?.length>2 &&
+    if (file.endsWith('.md') && exception?.reason?.length>10 && authorizationStated(exception?.authorizedBy) &&
         hashesOf(file).includes(exception.sha256)) continue;
     problems.push(`Historical research scope cannot be extended in place: ${file}. Use a separate versioned addendum with its own validator/tests; documentation corrections require an exact reviewed override.`);
   }
@@ -195,24 +195,35 @@ export function resolvePolicy(baseCfg, headCfg) {
       if (key in baseCfg) policy[key] = baseCfg[key]; else delete policy[key];
     }
   }
-  const declared = new Map((headCfg.policyChanges ?? []).map((c) => [c.key, c]));
+  // Only a declaration NEW in this change can authorise a loosening in this change. A declaration already on the
+  // base described an earlier, already-reviewed change; reusing it would let any later change loosen the same key
+  // without a declaration of its own.
+  const baseDeclarations = Array.isArray(baseCfg.policyChanges) ? baseCfg.policyChanges : [];
+  const fresh = (headCfg.policyChanges ?? []).filter((c) => !baseDeclarations.some((b) => isDeepStrictEqual(b, c)));
+  const declared = new Map(fresh.map((c) => [c.key, c]));
   for (const [key, loosens] of Object.entries(LOOSENING)) {
     const b = baseCfg[key] ?? (key === 'frozenOverrides' ? {} : undefined), h = headCfg[key] ?? (key === 'frozenOverrides' ? {} : undefined);
     if (isDeepStrictEqual(b, h)) continue;
     const loose = h === undefined || b === undefined || loosens(b, h);
     const d = declared.get(key);
-    const ok = !loose || (d && d.reason?.length > 10 && d.authorizedBy?.length > 2);
+    const ok = !loose || (d && d.reason?.length > 10 && authorizationStated(d.authorizedBy));
     changes.push({ key, kind: loose ? 'loosening' : 'tightening', declared: Boolean(d), accepted: ok });
     if (!ok) { problems.push(`Undeclared loosening of research CI policy: ${key}`); policy[key] = b; }
   }
   return { policy, problems, changes };
 }
 
+// An authorization statement: at least three characters and not an unfilled marker. A prepared-but-unadopted
+// change carries PENDING_OWNER_AUTHORIZATION, and templates use <OWNER>; neither may ever pass as authorization.
+// This is still a free-text declaration, not authenticated approval.
+export const PENDING_AUTHORIZATION = /PENDING_OWNER_AUTHORI[SZ]ATION|^\s*<[^>]*>\s*$/i;
+export const authorizationStated = (v) => typeof v === 'string' && v.length > 2 && !PENDING_AUTHORIZATION.test(v);
+
 export function checkOverrides(overrides) {
   const problems = [];
   for (const [file, o] of Object.entries(overrides ?? {})) {
     if (!/^[a-f0-9]{64}$/.test(o?.sha256 ?? '')) problems.push(`Frozen override for ${file} lacks a sha256`);
-    if (!(o?.reason?.length > 10) || !(o?.authorizedBy?.length > 2)) problems.push(`Frozen override for ${file} lacks a reason or authorization`);
+    if (!(o?.reason?.length > 10) || !authorizationStated(o?.authorizedBy)) problems.push(`Frozen override for ${file} lacks a reason or authorization`);
   }
   return problems;
 }
