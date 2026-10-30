@@ -1,8 +1,8 @@
 // Owner adoption record b3.policy-adoption/1 for decision OD-M1-ATTEST-01 (revision 3.1: host attestation).
 // Decision record: docs/planning/OD_M1_ATTESTATION_DECISION.md. Spec: docs/engineering/M1_ATTESTATION_IMPLEMENTATION_SPEC.md (section 11).
 //
-// "CODEOWNERS-covered" applies to the record directory (docs/knowledge/releases/policy-adoptions/) only. This module and the
-// enforcer are NOT yet CODEOWNERS-covered: the owner adds that line before adoption.
+// CODEOWNERS covers the record directory (docs/knowledge/releases/) and the enforcer (scripts/release/). This module
+// directory (backend/src/knowledge/attestation/) is NOT yet covered: the owner adds that line before adoption.
 //
 // INERT. Nothing outside scripts/release/validate-attestation*.mjs imports this module. Pure: texts in, problems out; no fs,
 // no environment, no clock (the caller passes `now`). This module only READS an adoption record; the record itself is

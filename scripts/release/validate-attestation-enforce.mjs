@@ -277,25 +277,40 @@ const revParse = (ref) => {
     try { return execFileSync('git', ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], { encoding: 'utf8', stdio: 'pipe' }).trim() || null; } catch { return null; }
 };
 /** The ref of the target branch tip, resolved like the base: RESEARCH_CI_BASE, the GitHub event, or origin/main for a local run. */
-function tipRef(env) {
-    if (env.RESEARCH_CI_BASE) return env.RESEARCH_CI_BASE;
+const BRANCH = /^[\w./-]+$/;
+/**
+ * Every ref that must be checked as a target tip; null when the event cannot be read. A stale pull_request payload is
+ * covered by also checking the LIVE target branch (refs/remotes/origin/<GITHUB_BASE_REF>), and in CI RESEARCH_CI_BASE
+ * never replaces the default branch tip.
+ */
+export function tipRefs(env, ci, readEvent = (p) => JSON.parse(fs.readFileSync(p, 'utf8'))) {
+    if (env.RESEARCH_CI_BASE) return ci ? [env.RESEARCH_CI_BASE, 'refs/remotes/origin/main'] : [env.RESEARCH_CI_BASE];
     const name = env.GITHUB_EVENT_NAME;
     let event = {};
-    try { if (env.GITHUB_EVENT_PATH) event = JSON.parse(fs.readFileSync(env.GITHUB_EVENT_PATH, 'utf8')); } catch { return null; }
-    if (name === 'pull_request') return event.pull_request?.base?.sha ?? null;
-    if (name === 'push') {
-        if (typeof event.before === 'string' && !ZERO_SHA.test(event.before)) return event.before;
-        const branch = event.repository?.default_branch;
-        return typeof branch === 'string' && /^[\w./-]+$/.test(branch) ? `refs/remotes/origin/${branch}` : null;
+    try { if (env.GITHUB_EVENT_PATH) event = readEvent(env.GITHUB_EVENT_PATH); } catch { return null; }
+    if (name === 'pull_request') {
+        const live = typeof env.GITHUB_BASE_REF === 'string' && BRANCH.test(env.GITHUB_BASE_REF) ? `refs/remotes/origin/${env.GITHUB_BASE_REF}` : null;
+        return [event.pull_request?.base?.sha ?? null, live];
     }
-    return 'refs/remotes/origin/main';
+    if (name === 'push') {
+        const branch = event.repository?.default_branch;
+        const main = typeof branch === 'string' && BRANCH.test(branch) ? `refs/remotes/origin/${branch}` : null;
+        const before = typeof event.before === 'string' && !ZERO_SHA.test(event.before) ? event.before : null;
+        // A push to a feature branch: its own previous tip is not the target; the default branch tip is checked too.
+        return [before ?? main, main];
+    }
+    return ['refs/remotes/origin/main'];
 }
-function tipSnapshot({ env, git, strict }) {
-    const ref = tipRef(env);
-    const commit = typeof ref === 'string' ? revParse(ref) : null;
-    if (!commit) return { unavailable: strict ? 'fail' : 'note' };
-    const buf = git.show(commit, ADOPTION_PATH);
-    return { commit, adoptionText: buf === null || buf === undefined ? null : lf(buf.toString('utf8')) };
+function tipSnapshot({ env, git, strict, ci }) {
+    const refs = tipRefs(env, ci);
+    const commits = Array.isArray(refs) ? refs.map((ref) => (typeof ref === 'string' ? revParse(ref) : null)) : [null];
+    if (commits.some((c) => !c)) return { unavailable: strict ? 'fail' : 'note' };
+    // Any tip holding a record decides: the guard compares it with the merge-base record.
+    for (const commit of commits) {
+        const buf = git.show(commit, ADOPTION_PATH);
+        if (buf !== null && buf !== undefined) return { commit, adoptionText: lf(buf.toString('utf8')) };
+    }
+    return { commit: commits[0], adoptionText: null };
 }
 
 const redact = (s) => String(s).replace(/req_[A-Za-z0-9]+/g, 'req_[redacted]').replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '[redacted-id]');
@@ -309,7 +324,7 @@ export function runEnforcement({ env = process.env, git = makeGit(), now = Date.
     }
     const base = range.base ? baseSnapshot(git, range.base) : { commit: null };
     const head = headSnapshot([]);
-    const tip = range.base ? tipSnapshot({ env, git, strict: ci || env.STAR_LEDGER_LOCAL_UNTRUSTED !== '1' }) : undefined;
+    const tip = range.base ? tipSnapshot({ env, git, ci, strict: ci || env.STAR_LEDGER_LOCAL_UNTRUSTED !== '1' }) : undefined;
     const result = enforcementResult({ base, head, now, tip, changedPaths: range.base ? range.paths : undefined });
     const lines = result.problems.map((p) => redact(`FAIL ${p.code} ${p.path} ${p.detail}`));
     for (const n of result.notes) lines.push(redact(`NOTE ${n}`));

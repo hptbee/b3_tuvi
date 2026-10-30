@@ -24,7 +24,16 @@ Labels are those of the decision record: `SOURCE_FACT`, `ENGINEERING_DECISION`, 
 
 ### 1.1 How the enforcer stays inert and cannot self-activate
 
-The enforcer decides activation **only from trusted commits, never from the change under review**. It resolves the merge-base exactly as `check-star-ledger.mjs` does (`RESEARCH_CI_BASE`, the GitHub event, or the merge-base with `origin/main`). It also reads the **target tip**: `pull_request.base.sha`, the push `before`, or the local `origin/main`. If the tip holds an adoption record that the merge-base lacks, the change fails with `ADOPTION_BRANCH_PREDATES` and must be rebased. So a branch cut before adoption cannot avoid enforcement. If the tip cannot be resolved, CI fails closed. A local run with a stale `origin/main` checks against that stale tip, so the owner must `git fetch` first.
+The enforcer decides activation **only from trusted commits, never from the change under review**. It resolves the merge-base exactly as `check-star-ledger.mjs` does (`RESEARCH_CI_BASE`, the GitHub event, or the merge-base with `origin/main`). It also reads the **target tips**, and fails with `ADOPTION_BRANCH_PREDATES` (the branch must be rebased) when any of them holds an adoption record that the merge-base lacks:
+
+| Run | Target tips read |
+| --- | --- |
+| Pull request | `pull_request.base.sha`, and the live `origin/<GITHUB_BASE_REF>` |
+| Push | the push's `before` and `origin/<default branch>` |
+| CI run with `RESEARCH_CI_BASE` set | that sha and `origin/main` |
+| Local run | `origin/main` |
+
+If a tip cannot be resolved, CI fails closed with `TARGET_TIP_UNAVAILABLE`. A re-run on a stale pull-request payload still checks the live target branch, but only as fresh as the runner's fetch. G6 should therefore also turn on the "require branches to be up to date before merging" ruleset. A local run with a stale `origin/main` checks against that stale tip, so the owner must `git fetch` first.
 
 | Base state | Head change | Result |
 | --- | --- | --- |

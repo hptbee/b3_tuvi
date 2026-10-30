@@ -14,7 +14,7 @@ import { attestationPath } from '../../backend/src/knowledge/attestation/reviewA
 import {
     ADOPTION_PATH, ADOPTION_REASONS as A, ADOPTION_SCHEMA, GOVERNANCE_PATH, PRE_AMENDMENT_GOVERNANCE_SHA256, REVISION_3_1_MARKER, adoptionProblems, readAdoption
 } from '../../backend/src/knowledge/attestation/policyAdoption.js';
-import { ENFORCE_CODES as E, adoptionPathAllowed, enforcementResult } from './validate-attestation-enforce.mjs';
+import { ENFORCE_CODES as E, adoptionPathAllowed, enforcementResult, tipRefs } from './validate-attestation-enforce.mjs';
 import {
     FIXTURE_AGENT, FIXTURE_DIGEST, FIXTURE_LIBRARY, FIXTURE_SESSION, FIXTURE_STAR, NOW, attestationText, fixtureAttestation, fixtureReport, fixtureTranscript,
     ledgerDecisionFor, reportText
@@ -242,7 +242,7 @@ test('E09 no environment variable or option can activate enforcement', (t) => {
     // Source scan: only the environment keys that trusted-base and target-tip resolution and the CI test use.
     const source = fs.readFileSync(CLI, 'utf8');
     const keys = new Set([...source.matchAll(/\benv\.([A-Za-z_][A-Za-z0-9_]*)/g)].map((m) => m[1]));
-    assert.deepEqual([...keys].sort(), ['CI', 'GITHUB_ACTIONS', 'GITHUB_EVENT_NAME', 'GITHUB_EVENT_PATH', 'RESEARCH_CI_BASE', 'STAR_LEDGER_LOCAL_UNTRUSTED']);
+    assert.deepEqual([...keys].sort(), ['CI', 'GITHUB_ACTIONS', 'GITHUB_BASE_REF', 'GITHUB_EVENT_NAME', 'GITHUB_EVENT_PATH', 'RESEARCH_CI_BASE', 'STAR_LEDGER_LOCAL_UNTRUSTED']);
     assert(!/\benv\s*\[/.test(source) && !/process\.env\s*\[/.test(source));
     assert.deepEqual([...source.matchAll(/process\.env\b/g)].length, 1, 'process.env only as the default env of runEnforcement');
     assert(!/process\.|\benv\b/.test(fs.readFileSync(MODULE, 'utf8').replace(/\/\/.*$/gm, '')), 'the policy module touches no process or environment');
@@ -329,25 +329,30 @@ test('E15b CLI: a branch cut before adoption fails after the target adopted; a b
     git(dir, 'checkout', '-q', '-b', 'adopted');
     put(BASE_FILES);
     const b = commit('B: adoption record');
+    git(dir, 'update-ref', 'refs/remotes/origin/main', b); // the live target branch has adopted
     git(dir, 'checkout', '-q', '-b', 'stale', a);
     put({ [ledgerFile]: ledger([decision]), [decision.reportPath]: rText });
     const staleTip = commit('stale branch appends a decision');
     git(dir, 'checkout', '-q', '-b', 'fresh', b);
     put({ [ledgerFile]: ledger([decision]), [decision.reportPath]: rText });
     const freshTip = commit('fresh branch appends a decision');
-    const event = (head) => {
-        const file = path.join(os.tmpdir(), `b3-attest-event-${process.pid}-${head.slice(0, 8)}.json`);
-        fs.writeFileSync(file, JSON.stringify({ pull_request: { base: { sha: b }, head: { sha: head } } }));
+    const event = (head, baseSha = b) => {
+        const file = path.join(os.tmpdir(), `b3-attest-event-${process.pid}-${head.slice(0, 8)}-${baseSha.slice(0, 8)}.json`);
+        fs.writeFileSync(file, JSON.stringify({ pull_request: { base: { sha: baseSha }, head: { sha: head } } }));
         t.after(() => fs.rmSync(file, { force: true }));
         return file;
     };
     git(dir, 'checkout', '-q', 'stale');
-    const s = cli(dir, { env: { GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: event(staleTip) } });
+    const s = cli(dir, { env: { GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'main', GITHUB_EVENT_PATH: event(staleTip) } });
     assert.equal(s.status, 1, s.all);
     assert(s.stdout.includes('FAIL ADOPTION_BRANCH_PREDATES'), s.stdout);
     assert(s.stdout.includes('attestation enforcement INVALID'));
+    // A stale payload (base.sha fixed before adoption) is still caught through the live target branch.
+    const sp = cli(dir, { env: { GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'main', GITHUB_EVENT_PATH: event(staleTip, a) } });
+    assert.equal(sp.status, 1, sp.all);
+    assert(sp.stdout.includes('FAIL ADOPTION_BRANCH_PREDATES'), sp.stdout);
     git(dir, 'checkout', '-q', 'fresh');
-    const f = cli(dir, { env: { GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: event(freshTip) } });
+    const f = cli(dir, { env: { GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'main', GITHUB_EVENT_PATH: event(freshTip) } });
     assert.equal(f.status, 1, f.all);
     assert(f.stdout.includes(`FAIL ATTESTATION_MISSING ${aPath}`), f.stdout);
     assert(f.stdout.includes('attestation enforcement ACTIVE'));
@@ -423,4 +428,19 @@ test('E14 adoption reader: exact keys, strict JSON, pre-amendment pin', () => {
     assert.deepEqual(adoptionProblems(adoptionText({ adoptedBy: { kind: 'owner', login: 'HPTBEE' } }), { governanceText: GOV_AMENDED, now: NOW }), []);
     for (const p of adoptionProblems(adoptionText({ adoptedBy: { kind: 'owner', login: 'TODO' } }), { governanceText: GOV_AMENDED, now: NOW })) assert(!/TODO/.test(p.detail));
     assert.deepEqual(adoptionProblems(adoptionText(), { governanceText: GOV_AMENDED, now: undefined }).map((p) => p.code), [A.ADOPTION_TIMESTAMP_IN_FUTURE]);
+});
+
+test('E17 target tips: a stale pull_request payload, a feature-branch push and RESEARCH_CI_BASE in CI still check the live default branch', () => {
+    const ev = (obj) => () => obj;
+    const A = 'a'.repeat(40);
+    assert.deepEqual(tipRefs({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: 'x', GITHUB_BASE_REF: 'main' }, true, ev({ pull_request: { base: { sha: A } } })),
+        [A, 'refs/remotes/origin/main'], 'stale payload base.sha plus the live target ref');
+    assert.deepEqual(tipRefs({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: 'x' }, true, ev({ pull_request: { base: { sha: A } } })),
+        [A, null], 'missing GITHUB_BASE_REF leaves an unresolvable tip (fails closed in CI)');
+    assert.deepEqual(tipRefs({ GITHUB_EVENT_NAME: 'push', GITHUB_EVENT_PATH: 'x' }, true, ev({ before: A, repository: { default_branch: 'main' } })),
+        [A, 'refs/remotes/origin/main'], 'a push also checks the default branch tip');
+    assert.deepEqual(tipRefs({ RESEARCH_CI_BASE: A }, true), [A, 'refs/remotes/origin/main'], 'in CI RESEARCH_CI_BASE never replaces the default branch tip');
+    assert.deepEqual(tipRefs({ RESEARCH_CI_BASE: A }, false), [A]);
+    assert.deepEqual(tipRefs({}, false), ['refs/remotes/origin/main']);
+    assert.equal(tipRefs({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: 'x' }, true, () => { throw new Error('unreadable'); }), null, 'unreadable event: unresolvable');
 });
