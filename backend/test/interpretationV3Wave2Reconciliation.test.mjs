@@ -85,7 +85,7 @@ test('F1-F5 patches apply strictly (every test op passes) with the handoff parit
     assert.deepEqual(fix('F4').patchedCondition, { op: 'and', items: [{ op: 'star_present', target: 'menh', starId: 'pha_quan' }, { op: 'same_palace', target: 'menh', starIds: ['pha_quan', 'van_khuc'] }] });
     assert.equal(fix('F4').satisfiesWave1, 'P2M3:pha_quan:menh:04c');
     // Patched units cannot validate through the existing digest-pinned adapter: a new pin version is a (separate, gated) runtime change.
-    for (const id of ['F1', 'F2', 'F3', 'F4']) { assert.equal(fix(id).compile.current, 'VALID'); assert.equal(fix(id).compile.patched, 'PIN_MISMATCH_ONLY'); }
+    for (const id of ['F1', 'F2', 'F3', 'F4']) { assert.equal(fix(id).compile.current, 'VALID'); assert.equal(fix(id).compile.patched, 'PIN_MISMATCH_ONLY_STRUCTURAL_CHECKS_NOT_RUN'); assert.equal(fix(id).patchedPacketValidation, 'UNKNOWN_INCOMPLETE'); }
 });
 
 test('F3 retired locators are owned by the identities named in the handoff', () => {
@@ -101,7 +101,7 @@ test('KNOWN DISCREPANCY: F5 overlay cites unbound evidence J2:135, so the compil
     // Its tests pass and the parity (on the SPECS candidate tree) is the handoff statement; only the compile step is blocked.
     assert.equal(fix('F5').patchesApply, true); assert.equal(fix('F5').parity.ok, true);
     // Not a pass: F5 is reported as a blocked research item, its candidate stays blocked, no other check fails.
-    assert.equal(report.status, 'PASS_WITH_BLOCKED_ITEMS');
+    assert.equal(report.status, 'UNKNOWN_INCOMPLETE');
     assert.equal(fix('F5').gate, 'BLOCKED_RESEARCH_OVERLAY_EVIDENCE_GAP'); assert.equal(fix('F5').stillBlocked, true);
     assert.deepEqual(report.failures, []);
     assert.deepEqual(report.blockedItems, [{ code: 'FIX_OVERLAY_EVIDENCE_GAP', detail: { fixId: 'F5', candidateId: 'CSI-v1-tu_vi-menh-17', problems: [KNOWN_F5_DISCREPANCY] } }]);

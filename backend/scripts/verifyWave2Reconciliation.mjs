@@ -7,7 +7,9 @@ try {
     const report = buildWave2Reconciliation(root);
     console.log(JSON.stringify(report, null, 2));
     for (const b of report.blockedItems) console.error(`BLOCKED ${b.code} ${JSON.stringify(b.detail)}`);
-    if (!['PASS', 'PASS_WITH_BLOCKED_ITEMS'].includes(report.status)) {
+    // UNKNOWN_INCOMPLETE (blocked research items, nothing failed) exits 2; any failed check exits 1.
+    if (report.status === 'UNKNOWN_INCOMPLETE') process.exit(2);
+    if (report.status !== 'PASS') {
         console.error(`FAIL ${report.status}: ${report.failures.length} failed check(s)`);
         for (const f of report.failures) console.error(`  ${f.code}${f.detail ? ` ${JSON.stringify(f.detail)}` : ''}`);
         process.exit(1);

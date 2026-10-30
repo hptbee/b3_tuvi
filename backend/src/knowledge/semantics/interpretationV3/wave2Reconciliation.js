@@ -266,7 +266,7 @@ export function buildWave2Reconciliation(root, options = {}) {
         try {
             const result = compileMigrationUnit(structuredClone(row), structuredClone(source), docs), errors = result.validation?.errors ?? [];
             const validation = result.validation?.valid === true ? 'VALID'
-                : errors.length && errors.every(e => e.path === '/reviewedPacket' && PIN_CODES.has(e.code)) ? 'PIN_MISMATCH_ONLY' : 'INVALID';
+                : errors.length && errors.every(e => e.path === '/reviewedPacket' && PIN_CODES.has(e.code)) ? 'PIN_MISMATCH_ONLY_STRUCTURAL_CHECKS_NOT_RUN' : 'INVALID';
             return { ok: true, result, validation, errorCodes: errors.map(e => e.code), blockers: [...result.blockers], row, source };
         } catch (e) { return { ok: false, error: e.code ?? e.message, row, source }; }
     };
@@ -291,7 +291,10 @@ export function buildWave2Reconciliation(root, options = {}) {
             const current = attemptCompile(corpus.inputs, fix.candidate), fixed = attemptCompile(patchedInputs, fix.candidate);
             record.compile = { current: current.ok ? current.validation : `THROWS:${current.error}`, patched: fixed.ok ? fixed.validation : `THROWS:${fixed.error}`,
                 patchedErrorCodes: fixed.ok ? fixed.errorCodes : [] };
-            record.pinnedOverlayRequired = fixed.ok && fixed.validation === 'PIN_MISMATCH_ONLY';
+            record.pinnedOverlayRequired = fixed.ok && fixed.validation === 'PIN_MISMATCH_ONLY_STRUCTURAL_CHECKS_NOT_RUN';
+            // validateReviewedPacket stops at the first pin mismatch, so packet-level structural checks of the
+            // patched overlay were not executed. This is not a validation of the overlay.
+            record.patchedPacketValidation = fixed.ok ? 'UNKNOWN_INCOMPLETE' : 'NOT_COMPILED';
             if (!current.ok || current.validation !== 'VALID') problems.push('CURRENT_COMPILE_NOT_VALID');
             if (!fixed.ok) problems.push(`PATCHED_COMPILE_FAILED:${fixed.error}`);
             else if (fixed.validation === 'INVALID') problems.push(`PATCHED_UNIT_INVALID:${fixed.errorCodes.join(',')}`);
@@ -411,7 +414,7 @@ export function buildWave2Reconciliation(root, options = {}) {
     const identity = { activeUnits: activeIds.length, duplicateActiveUnitIds: [...new Set(duplicateActive)], candidateIdsReusedByPackets: candidateIdsAsUnits };
 
     const driftOnly = failures.some(f => f.code === 'INPUT_HASH_MISMATCH');
-    const status = failures.length ? (driftOnly ? 'BLOCKED_INPUT_DRIFT' : 'FAIL') : blockedItems.length ? 'PASS_WITH_BLOCKED_ITEMS' : 'PASS';
+    const status = failures.length ? (driftOnly ? 'BLOCKED_INPUT_DRIFT' : 'FAIL') : blockedItems.length ? 'UNKNOWN_INCOMPLETE' : 'PASS';
     const fixesByGate = {};
     for (const f of fixes) fixesByGate[f.gate] = (fixesByGate[f.gate] ?? 0) + 1;
     const anchorCounts = { crossCellAnchors: anchors.length, reservedForWave2: reservedRows.length, wave1MigrationPending: wave1Rows.length, inScopePairs: inScopePairs.length,
