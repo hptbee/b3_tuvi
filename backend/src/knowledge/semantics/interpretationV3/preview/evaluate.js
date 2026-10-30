@@ -1,33 +1,19 @@
 // Only the explicit local preview worker imports this module. Never mount on the public app.
 import { createHash } from 'node:crypto';
+import {castLocalChart, LOCAL_PROFILE} from '../natalCast.js';
+export {castLocalChart, LOCAL_PROFILE} from '../natalCast.js';
 import { isDeepStrictEqual } from 'node:util';
 import { snapshotData } from '../../plainSnapshot.js';
-import { convertB3 } from '../../../../calendar/b3Calendar.js';
-import { calculateTuVi } from '../../../../engine/tuviRules.mjs';
-import { normalizeChart } from '../../../../engine/normalizeChart.js';
-import { validateChartInput } from '../../../../engine/chartInput.js';
-import { DEFAULT_SCHOOL } from '../../../../engine/schoolProfile.js';
 import { hourBranchIndex } from '../../../../engine/hourBranch.js';
 import { loadWholeChartRuntime, buildWholeChartDossier } from '../wholeChartDossier.js';
 import { createChartPreview } from './chartDto.js';
 import { loadPalaceDossierRuntime, buildPalaceDossiers, validatePalaceDossiers, selectPalaceDossier } from '../palaceDossiers.js';
 import { loadP2ExecutionCorpus } from '../p2Corpus.js';
 import { prepareV3Chart, evaluateV3Batch } from '../applicability.js';
-export const LOCAL_PROFILE = Object.freeze({ engineVersion: 'b3-normalized-natal-v1', schoolId: DEFAULT_SCHOOL.id,
-    calendarConvention: 'b3-vietnamese-utc7/v1', brightnessProfile: null, tuHoaTable: 'RUNTIME_ENGINE', chuMenhBy: 'yearChi' });
 const canonical = value => value && typeof value === 'object' ? Array.isArray(value) ? value.map(canonical)
     : Object.fromEntries(Object.keys(value).sort().map(k => [k, canonical(value[k])])) : value;
 export function chartDigest(chart) {
     return createHash('sha256').update(JSON.stringify(canonical({ ...chart, input: { ...chart.input, name: '' } }))).digest('hex');
-}
-export function castLocalChart(input) {
-    const parsed = validateChartInput(input); if (!parsed.ok) throw Error('INVALID_BIRTH_INPUT');
-    const { day, month, year, hour, gender } = parsed.value, conversion = convertB3({day,month,year});
-    if (!conversion.ok) throw Error('INVALID_CALENDAR_INPUT');
-    const l = conversion.lunar;
-    const tuviInfo = calculateTuVi(l.canIndex,l.chiIndex,l.lunarDay,l.lunarMonth,hourBranchIndex(hour),gender,l.isLeapMonth);
-    return { lunarInfo:l, calendar:conversion.calendar, tuviInfo,
-        normalizedChart: normalizeChart({tuviInfo,lunarInfo:l,input:{name:'',day,month,year,hour,gender}}) };
 }
 const metadata = new Set(['origin','originRef','ruleCode','evidence','conventions','withinConventions']);
 const plain = node => node === null ? null : Object.fromEntries(Object.entries(node).filter(([k])=>!metadata.has(k)).map(([k,v]) =>

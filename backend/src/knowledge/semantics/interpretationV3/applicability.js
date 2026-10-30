@@ -224,6 +224,17 @@ export function inspectV3Chart(handle) {
     return data ? freeze({ chart: data.normalized, natal: data.natal, contextId: data.contextId, chartRef: data.chartRef, requiredInputMissing: data.missing }) : null;
 }
 
+/** Private read-only metadata of a source-validated placement capability, not a registration grant. */
+export function inspectPreparedP2Unit(handle) {
+    const data = units.get(handle) ?? preparedP2Data(handle);
+    // /2 is natal-only and predates the explicit /3 calculationLayer field.
+    if (!data || data.unit.scope !== 'STAR_PLACEMENT'
+        || !(data.unit.schemaVersion === 'b3.interpretation-v3/2'
+            || data.unit.schemaVersion === 'b3.interpretation-v3/3' && data.unit.calculationLayer === 'NATAL')) return null;
+    return freeze({unit: data.unit, relations: data.relations, disputes: data.disputes,
+        executionBlockers: [...(data.executionBlockers ?? data.unit.provenance.migration.blockers)]});
+}
+
 function intrinsic(unit, chart, trees = unit, overrides = new Map(), constants = false, schoolGuard = false) {
     const natalUnit=unit.scope==='NATAL_RELATION'?unit:null;
     const condition = runTree(trees.condition, 'condition', chart, { overrides, constants, schoolGuard, unitId: unit.unitId, natalUnit });
