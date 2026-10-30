@@ -1,0 +1,4174 @@
+{
+ "schema": "b3.v3-m3-menh-wave2-existing-reconciliation-authored/1",
+ "about": "Authored fields of migration-inventory.json. Everything not listed here (hashes, pointers, segments, clause text, SPECS/register/node-origin copies, default dispositions, patch test values, indexes, totals, counts) is derived by build-inventory.mjs. Research only; no release.",
+ "header": {
+  "schema": "b3.v3-m3-menh-wave2-existing-reconciliation/1",
+  "about": "Governed migration inventory for menh:tu_vi (MIGRATE_EXISTING), menh:thien_dong (MIGRATE_EXISTING) and menh:thien_phu (GAP_FILL_EXISTING). Every located Mệnh clause is mapped to the existing encodings; every existing SPECS candidate gets one disposition. New units are authored only for genuine gaps (gap-units.json). Research only.",
+  "author": "Claude (claude-opus-5-5), AI domain research; not a human, expert or owner decision; not a release",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "scope": "RESEARCH_ONLY",
+  "baselineCommit": "85df3901"
+ },
+ "inputPaths": {
+  "j2": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+  "j2single": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+  "j3": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+  "specs": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
+  "ref001": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+  "register": "docs/knowledge/research/v3-domain-rulings-p1/migration-register.json",
+  "nodeOrigins": "docs/knowledge/research/v3-domain-rulings-p1/node-origins.json",
+  "reconciliation": "docs/engineering/quality/V3_MIGRATION_RECONCILIATION.json",
+  "plan": "docs/knowledge/research/v3-m3-menh-batch-1/menh-batch.authored.json",
+  "ledger": "docs/knowledge/research/v3-p2-cell-coverage-ledger/cell-ledger.generated.json",
+  "ledgerDisputes": "docs/knowledge/research/v3-p2-cell-coverage-ledger-disputes/cell-disputes.generated.json",
+  "wave1a": "docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json",
+  "wave1b": "docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json",
+  "starLibrary": "docs/knowledge/research/star-library-v2/STAR_LIBRARY.json",
+  "brightness": "docs/knowledge/research/v3-d1-d6-brightness-authority/brightness-authority.json",
+  "tuhoa": "docs/knowledge/research/v3-d3-tuhoa-authority/tuhoa-authority.json",
+  "conventions": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "gapUnits": "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/gap-units.json"
+ },
+ "vocabulary": {
+  "disposition": {
+   "MIGRATE_AS_IS": "Compile through the existing H-P1-3 adapter unchanged (it already stages it MIGRATED_UNRESOLVED).",
+   "MIGRATE_WITH_CONDITION_FIX": "Apply the recorded fix (JSON Patch overlays with test ops) before compiling; the identity and id are kept.",
+   "RETIRE_AS_DUPLICATE": "The whole record duplicates another identity; keep it only as provenance (M-D15).",
+   "BLOCKED": "The existing adapter blocks it (SPEC_ONLY_NOT_EVALUABLE here); any recorded fix must be applied before it is ever unblocked."
+  },
+  "coverage": {
+   "ENCODED": "Every verdict part of the plan row has a candidate whose tree states its conditions.",
+   "ENCODED_WITH_CONDITION_GAP": "A candidate exists, but its tree lacks a stated condition (fix recorded).",
+   "PARTIAL_NEW_UNIT": "Part encoded; the rest is a new gap unit.",
+   "GAP_NEW_UNIT": "No existing encoding in any role: new gap unit(s).",
+   "STAR_IDENTITY": "Encoded (or routed) as STAR_IDENTITY in star-library-v2, not a Mệnh placement (contract §3.2, M-D6).",
+   "OUT_OF_CELL_ROUTED": "The clause's operand is another palace; routed, not authored here."
+  },
+  "encodeStatus": "Gap units use the Wave 1 vocabulary: READY, READY_PENDING_DECISION, ENCODABLE_PENDING_RESEARCH, NEEDS_PREDICATE, MIGRATION_PENDING (wave1a).",
+  "pointer": "{path, pointer (RFC 6901), assert}: the value at pointer must carry every assert field with an equal value.",
+  "patch": "RFC 6902 JSON Patch against the named input document. Every replace of a tree is preceded by a test op pinning the current value, so a patch never applies to a changed input."
+ },
+ "fixes": [
+  {
+   "id": "F1",
+   "candidate": "CSI-v1-tu_vi-menh-13",
+   "kind": "CONDITION_FIX",
+   "missing": "The named eight-star list and the stated 三合 zone (the candidate's own classificationReason already rules the DSP-59 quorum in, but the tree kept a bare placeholder).",
+   "literal": "若與府相左右日月昌曲三合嘉會極急，食祿千鍾巨富大貴",
+   "specsPatch": [
+    {
+     "op": "test",
+     "path": "/candidates/@CSI-v1-tu_vi-menh-13/condition"
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/@CSI-v1-tu_vi-menh-13/condition",
+     "value": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "tu_vi"
+       },
+       {
+        "op": "or",
+        "items": [
+         {
+          "op": "or",
+          "items": [
+           {
+            "op": "or",
+            "items": [
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_phu",
+               "thien_tuong"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_phu",
+               "ta_phu"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_phu",
+               "huu_bat"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_phu",
+               "thai_duong"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_phu",
+               "thai_am"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_phu",
+               "van_xuong"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_phu",
+               "van_khuc"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_tuong",
+               "ta_phu"
+              ]
+             }
+            ]
+           },
+           {
+            "op": "or",
+            "items": [
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_tuong",
+               "huu_bat"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_tuong",
+               "thai_duong"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_tuong",
+               "thai_am"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_tuong",
+               "van_xuong"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_tuong",
+               "van_khuc"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "ta_phu",
+               "huu_bat"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "ta_phu",
+               "thai_duong"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "ta_phu",
+               "thai_am"
+              ]
+             }
+            ]
+           },
+           {
+            "op": "or",
+            "items": [
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "ta_phu",
+               "van_xuong"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "ta_phu",
+               "van_khuc"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "huu_bat",
+               "thai_duong"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "huu_bat",
+               "thai_am"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "huu_bat",
+               "van_xuong"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "huu_bat",
+               "van_khuc"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thai_duong",
+               "thai_am"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thai_duong",
+               "van_xuong"
+              ]
+             }
+            ]
+           },
+           {
+            "op": "or",
+            "items": [
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thai_duong",
+               "van_khuc"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thai_am",
+               "van_xuong"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thai_am",
+               "van_khuc"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "van_xuong",
+               "van_khuc"
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "and",
+          "items": [
+           {
+            "op": "or",
+            "items": [
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_phu"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thien_tuong"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "ta_phu"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "huu_bat"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thai_duong"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "thai_am"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "van_xuong"
+              ]
+             },
+             {
+              "op": "tam_hop",
+              "target": "menh",
+              "starIds": [
+               "van_khuc"
+              ]
+             }
+            ]
+           },
+           {
+            "op": "unresolved",
+            "operand": "formation"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "unresolved",
+        "operand": "formation"
+       }
+      ]
+     }
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/@CSI-v1-tu_vi-menh-13/nodeLocators/condition",
+     "value": [
+      {
+       "path": "$",
+       "op": "and",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "AND"
+      },
+      {
+       "path": "$.items[0]",
+       "op": "star_present",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "CONDITION"
+      },
+      {
+       "path": "$.items[1]",
+       "op": "or",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0]",
+       "op": "or",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[0]",
+       "op": "or",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[0]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[1]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[2]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[3]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[4]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[5]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[6]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[7]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[1]",
+       "op": "or",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[0]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[1]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[2]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[3]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[4]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[5]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[6]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[7]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[2]",
+       "op": "or",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[0]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[1]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[2]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[3]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[4]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[5]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[6]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[7]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[3]",
+       "op": "or",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[3].items[0]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[3].items[1]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[3].items[2]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[0].items[3].items[3]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[1]",
+       "op": "and",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[1].items[0]",
+       "op": "or",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[0]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[1]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[2]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[3]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[4]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[5]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[6]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[7]",
+       "op": "tam_hop",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[1].items[1].items[1]",
+       "op": "unresolved",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open"
+      },
+      {
+       "path": "$.items[2]",
+       "op": "unresolved",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "極急: whether the clause is a grade at all (classificationReason UNRESOLVED_READING)"
+      }
+     ]
+    }
+   ],
+   "nodeOriginsPatch": [
+    {
+     "op": "test",
+     "path": "/units/@CSI-v1-tu_vi-menh-13/nodes"
+    },
+    {
+     "op": "replace",
+     "path": "/units/@CSI-v1-tu_vi-menh-13/nodes",
+     "nodesFromCondition": [
+      {
+       "path": "$",
+       "rule": "AND",
+       "classId": "C33",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[0]",
+       "rule": "CONDITION",
+       "classId": "C33",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "DSP-59"
+       ],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[0]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "DSP-59"
+       ],
+       "withinConventions": [
+        "DSP-59",
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[0]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[1]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[2]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[3]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[4]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[5]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[6]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[0].items[7]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[1]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "DSP-59"
+       ],
+       "withinConventions": [
+        "DSP-59",
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[0]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[1]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[2]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[3]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[4]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[5]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[6]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[1].items[7]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[2]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "DSP-59"
+       ],
+       "withinConventions": [
+        "DSP-59",
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[0]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[1]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[2]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[3]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[4]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[5]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[6]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[2].items[7]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[3]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "DSP-59"
+       ],
+       "withinConventions": [
+        "DSP-59",
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[3].items[0]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[3].items[1]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[3].items[2]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[0].items[3].items[3]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[1]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "DSP-59"
+       ],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[1].items[0]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "DSP-59"
+       ],
+       "withinConventions": [
+        "DSP-59",
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[0]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[1]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[2]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[3]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[4]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[5]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[6]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[1].items[0].items[7]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "withinConventions": [
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1].items[1].items[1]",
+       "rule": "ML-1 meeting quorum (DSP-59) over the eight named stars 府相左右日月昌曲 in the stated 三合 zone (tam_hop, Mệnh included); 極急 stays open",
+       "classId": "C04",
+       "origin": "PROJECT_CONVENTION",
+       "conventions": [
+        "DSP-59"
+       ],
+       "withinConventions": [
+        "DSP-59",
+        "DSP-59"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[2]",
+       "rule": "極急: whether the clause is a grade at all (classificationReason UNRESOLVED_READING)",
+       "classId": "C21",
+       "origin": "RESEARCH_UNRESOLVED",
+       "conventions": [
+        "RU.READING_OPEN"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      }
+     ]
+    }
+   ],
+   "registerPatch": [
+    {
+     "op": "test",
+     "path": "/rows/@CSI-v1-tu_vi-menh-13/conventions"
+    },
+    {
+     "op": "replace",
+     "path": "/rows/@CSI-v1-tu_vi-menh-13/conventions",
+     "value": [
+      "DSP-59",
+      "RU.READING_OPEN"
+     ]
+    },
+    {
+     "op": "test",
+     "path": "/rows/@CSI-v1-tu_vi-menh-13/ownerDecisions"
+    },
+    {
+     "op": "replace",
+     "path": "/rows/@CSI-v1-tu_vi-menh-13/ownerDecisions",
+     "value": [
+      "D-8"
+     ]
+    }
+   ],
+   "effect": "Charts with none of the eight in the tam hợp move from UNRESOLVED to DOES_NOT_APPLY; with one or more the result stays UNRESOLVED (極急). The candidate stays SPEC_ONLY (BLOCKED) either way. RD-05: Thái Dương and Thái Âm never enter Tử Vi's tam hợp (members kept: they are literal).",
+   "stillBlocked": [
+    "SPEC_ONLY_NOT_EVALUABLE",
+    "RU.READING_OPEN (極急)"
+   ],
+   "evidence": {
+    "poolTransitions": {
+     "DOES_NOT_APPLY->DOES_NOT_APPLY": 5625,
+     "UNRESOLVED->UNRESOLVED": 2488,
+     "UNRESOLVED->DOES_NOT_APPLY": 862
+    },
+    "witness": {
+     "kind": "ENGINE_CAST",
+     "cast": {
+      "day": 14,
+      "month": 5,
+      "year": 1994,
+      "hour": 0,
+      "gender": 1
+     },
+     "calendarCertainty": "COMPUTED",
+     "menh": "Tị:that_sat+tu_vi / hong_loan,long_duc,thien_tru,tieu_hao,van_tinh",
+     "sex": "male",
+     "birthStem": "Giáp",
+     "currentCore": "UNRESOLVED",
+     "fixedCore": "DOES_NOT_APPLY"
+    }
+   }
+  },
+  {
+   "id": "F2",
+   "candidate": "CSI-v1-tu_vi-menh-15",
+   "kind": "CONDITION_FIX",
+   "missing": "會吉 (meets auspicious stars) is stated, and the candidate's summary and classificationReason name it, but the tree has no node for it: as encoded it MATCHes every female chart with Tử Vi in Mệnh.",
+   "literal": "女命會吉清秀旺夫益子",
+   "specsPatch": [
+    {
+     "op": "test",
+     "path": "/candidates/@CSI-v1-tu_vi-menh-15/condition"
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/@CSI-v1-tu_vi-menh-15/condition",
+     "value": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "tu_vi"
+       },
+       {
+        "op": "native_sex",
+        "sex": "female"
+       },
+       {
+        "op": "unresolved",
+        "operand": "formation"
+       }
+      ]
+     }
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/@CSI-v1-tu_vi-menh-15/nodeLocators/condition",
+     "value": [
+      {
+       "path": "$",
+       "op": "and",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "AND"
+      },
+      {
+       "path": "$.items[0]",
+       "op": "star_present",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "CONDITION"
+      },
+      {
+       "path": "$.items[1]",
+       "op": "native_sex",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "女命 clause (native_sex female)"
+      },
+      {
+       "path": "$.items[2]",
+       "op": "unresolved",
+       "evidence": [
+        "J2:127"
+       ],
+       "rule": "會吉: the auspicious set (吉) is undefined (classificationReason OPERAND_UNDEFINED_SET)"
+      }
+     ]
+    }
+   ],
+   "nodeOriginsPatch": [
+    {
+     "op": "test",
+     "path": "/units/@CSI-v1-tu_vi-menh-15/nodes"
+    },
+    {
+     "op": "replace",
+     "path": "/units/@CSI-v1-tu_vi-menh-15/nodes",
+     "nodesFromCondition": [
+      {
+       "path": "$",
+       "rule": "AND",
+       "classId": "C33",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[0]",
+       "rule": "CONDITION",
+       "classId": "C33",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[1]",
+       "rule": "女命 clause (native_sex female)",
+       "classId": "C14",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "evidence": [
+        "J2:127"
+       ]
+      },
+      {
+       "path": "$.items[2]",
+       "rule": "會吉: the auspicious set (吉) is undefined (classificationReason OPERAND_UNDEFINED_SET)",
+       "classId": "C19",
+       "origin": "RESEARCH_UNRESOLVED",
+       "conventions": [
+        "RU.UNDEFINED_SET"
+       ],
+       "evidence": [
+        "J2:127"
+       ]
+      }
+     ]
+    }
+   ],
+   "registerPatch": [
+    {
+     "op": "test",
+     "path": "/rows/@CSI-v1-tu_vi-menh-15/conventions"
+    },
+    {
+     "op": "replace",
+     "path": "/rows/@CSI-v1-tu_vi-menh-15/conventions",
+     "value": [
+      "RU.UNDEFINED_SET"
+     ]
+    }
+   ],
+   "effect": "Every female Tử Vi-in-Mệnh chart moves from a MATCHing condition to UNRESOLVED (fail closed). The candidate stays SPEC_ONLY (BLOCKED).",
+   "stillBlocked": [
+    "SPEC_ONLY_NOT_EVALUABLE",
+    "RU.UNDEFINED_SET (會吉)"
+   ],
+   "evidence": {
+    "poolTransitions": {
+     "DOES_NOT_APPLY->DOES_NOT_APPLY": 7246,
+     "MATCH->UNRESOLVED": 1729
+    },
+    "witness": {
+     "kind": "ENGINE_CAST",
+     "cast": {
+      "day": 19,
+      "month": 1,
+      "year": 1970,
+      "hour": 19,
+      "gender": -1
+     },
+     "calendarCertainty": "COMPUTED",
+     "menh": "Mão:tham_lang+tu_vi / dai_hao,hoa_quyen,ta_phu,thien_hu,tue_pha",
+     "sex": "female",
+     "birthStem": "Kỷ",
+     "currentCore": "MATCH",
+     "fixedCore": "UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "F3",
+   "candidate": "CSI-v1-thien_phu-menh-16",
+   "kind": "EVIDENCE_AND_STATEMENT_FIX",
+   "missing": "Duplicate primary locators: J2:237 (anchor 六親相背, which is not in J2:237 at all) and J2:249 are the primaries of the split candidates CSI-v2-thien_phu-menh-02/-03 and -04. The summary also claims the 紫微三合照 verdict, which no node encodes.",
+   "literal": "女人天府命身宮，性格聰明花樣容",
+   "specsPatch": [
+    {
+     "op": "test",
+     "path": "/candidates/@CSI-v1-thien_phu-menh-16/evidence"
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/@CSI-v1-thien_phu-menh-16/evidence",
+     "value": [
+      {
+       "id": "J2:248",
+       "source": "J2",
+       "startLine": 248,
+       "endLine": 248,
+       "lfSha256": "24a1a5bc3f265a4a9635578d52f0b2db4c5edd9fdc7135f2adc9f526f2d851b1",
+       "role": "primary",
+       "anchor": "花樣容"
+      }
+     ]
+    },
+    {
+     "op": "test",
+     "path": "/candidates/@CSI-v1-thien_phu-menh-16/statement/meaningSummary"
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/@CSI-v1-thien_phu-menh-16/statement/meaningSummary",
+     "value": "Thiên Phủ 女命 verse (L248, first half): a woman with Thiên Phủ in Mệnh (or Thân) is clever with a flower-like face (性格聰明花樣容). The second half (更得紫微三合照，金冠霞佩受皇封) is M3W2:menh:thien_phu:16b; the L237 prose is CSI-v2-thien_phu-menh-02/-03 and the L249 verse CSI-v2-thien_phu-menh-04."
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/@CSI-v1-thien_phu-menh-16/nodeLocators/condition",
+     "value": [
+      {
+       "path": "$",
+       "op": "and",
+       "evidence": [
+        "J2:248"
+       ],
+       "rule": "AND"
+      },
+      {
+       "path": "$.items[0]",
+       "op": "star_present",
+       "evidence": [
+        "J2:248"
+       ],
+       "rule": "CONDITION"
+      },
+      {
+       "path": "$.items[1]",
+       "op": "native_sex",
+       "evidence": [
+        "J2:248"
+       ],
+       "rule": "女命 clause (native_sex female)"
+      }
+     ]
+    }
+   ],
+   "nodeOriginsPatch": [
+    {
+     "op": "test",
+     "path": "/units/@CSI-v1-thien_phu-menh-16/evidence"
+    },
+    {
+     "op": "remove",
+     "path": "/units/@CSI-v1-thien_phu-menh-16/evidence/J2:237"
+    },
+    {
+     "op": "remove",
+     "path": "/units/@CSI-v1-thien_phu-menh-16/evidence/J2:249"
+    },
+    {
+     "op": "replace",
+     "path": "/units/@CSI-v1-thien_phu-menh-16/nodes/0/evidence",
+     "value": [
+      "J2:248"
+     ]
+    },
+    {
+     "op": "replace",
+     "path": "/units/@CSI-v1-thien_phu-menh-16/nodes/1/evidence",
+     "value": [
+      "J2:248"
+     ]
+    },
+    {
+     "op": "replace",
+     "path": "/units/@CSI-v1-thien_phu-menh-16/nodes/2/evidence",
+     "value": [
+      "J2:248"
+     ]
+    }
+   ],
+   "registerPatch": [],
+   "retiredLocators": [
+    {
+     "locator": "J2:237",
+     "ownedBy": [
+      "CSI-v2-thien_phu-menh-02",
+      "CSI-v2-thien_phu-menh-03"
+     ]
+    },
+    {
+     "locator": "J2:249",
+     "ownedBy": [
+      "CSI-v2-thien_phu-menh-04"
+     ]
+    }
+   ],
+   "splitTo": "M3W2:menh:thien_phu:16b",
+   "effect": "No result changes (the condition is unchanged: female, Thiên Phủ in Mệnh). Each J2 line now has one owner; the imperial-title verdict is encoded once (16b).",
+   "stillBlocked": [
+    "SPEC_ONLY_NOT_EVALUABLE",
+    "H-P2-1 body_palace (Thân half of 命身宮; outside the Mệnh cell)"
+   ],
+   "evidence": {
+    "poolTransitions": "not applicable (condition unchanged)"
+   }
+  },
+  {
+   "id": "F4",
+   "candidate": "CSI-v2-tu_vi-menh-01",
+   "kind": "CONDITION_AND_ANCHOR_FIX",
+   "missing": "The literal J2:367 clause 與文曲同度一生貧士 is said of Phá Quân and names no seat and no Tử Vi. The encoded tree adds same_palace[tu_vi, pha_quan] (marked SOURCE_STATED) and an SI-1 branch leaf, and hosts the clause on Tử Vi. Phá Quân with Văn Khúc at a seat without Tử Vi is therefore missed (232 of 8,975 pool charts).",
+   "literal": "與文曲同度一生貧士",
+   "specsPatch": [
+    {
+     "op": "test",
+     "path": "/candidates/@CSI-v2-tu_vi-menh-01/condition"
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/@CSI-v2-tu_vi-menh-01/condition",
+     "value": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "menh",
+        "starId": "pha_quan"
+       },
+       {
+        "op": "same_palace",
+        "target": "menh",
+        "starIds": [
+         "pha_quan",
+         "van_khuc"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/@CSI-v2-tu_vi-menh-01/nodeLocators/condition",
+     "value": [
+      {
+       "path": "$",
+       "op": "and",
+       "evidence": [
+        "J2:367"
+       ],
+       "rule": "AND"
+      },
+      {
+       "path": "$.items[0]",
+       "op": "star_present",
+       "evidence": [
+        "J2:367"
+       ],
+       "rule": "CONDITION"
+      },
+      {
+       "path": "$.items[1]",
+       "op": "same_palace",
+       "evidence": [
+        "J2:367"
+       ],
+       "rule": "與文曲同度 (same palace; subject Phá Quân)"
+      }
+     ]
+    },
+    {
+     "op": "test",
+     "path": "/candidates/@CSI-v2-tu_vi-menh-01/starId"
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/@CSI-v2-tu_vi-menh-01/starId",
+     "value": "pha_quan"
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/@CSI-v2-tu_vi-menh-01/pairStars",
+     "value": null
+    },
+    {
+     "op": "replace",
+     "path": "/candidates/@CSI-v2-tu_vi-menh-01/scope/summary",
+     "value": "Phá Quân in Mệnh with Văn Khúc in the same palace (any seat); at Sửu/Mùi Tử Vi is also there"
+    }
+   ],
+   "nodeOriginsPatch": [
+    {
+     "op": "test",
+     "path": "/units/@CSI-v2-tu_vi-menh-01/nodes"
+    },
+    {
+     "op": "replace",
+     "path": "/units/@CSI-v2-tu_vi-menh-01/nodes",
+     "nodesFromCondition": [
+      {
+       "path": "$",
+       "rule": "AND",
+       "classId": "C33",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "evidence": [
+        "J2:367"
+       ]
+      },
+      {
+       "path": "$.items[0]",
+       "rule": "CONDITION",
+       "classId": "C33",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "evidence": [
+        "J2:367"
+       ]
+      },
+      {
+       "path": "$.items[1]",
+       "rule": "與文曲同度 (same palace; subject Phá Quân)",
+       "classId": "C33",
+       "origin": "SOURCE_STATED",
+       "conventions": [],
+       "evidence": [
+        "J2:367"
+       ]
+      }
+     ]
+    }
+   ],
+   "registerPatch": [
+    {
+     "op": "test",
+     "path": "/rows/@CSI-v2-tu_vi-menh-01/anchors"
+    },
+    {
+     "op": "replace",
+     "path": "/rows/@CSI-v2-tu_vi-menh-01/anchors",
+     "value": {
+      "functionPalaceId": "menh",
+      "host": "pha_quan",
+      "coHosts": []
+     }
+    },
+    {
+     "op": "test",
+     "path": "/rows/@CSI-v2-tu_vi-menh-01/conventions"
+    },
+    {
+     "op": "replace",
+     "path": "/rows/@CSI-v2-tu_vi-menh-01/conventions",
+     "value": []
+    }
+   ],
+   "secondaryCellAnchor": {
+    "cellId": "menh:tu_vi",
+    "when": "Tử Vi shares the palace (Sửu/Mùi): the same identity, listed in both cells, never a second unit"
+   },
+   "effect": "Every chart the current tree matches still matches (Sửu/Mùi Tử Phá with Văn Khúc); Phá Quân with Văn Khúc at other seats now matches too. The identity stays CSI-v2-tu_vi-menh-01 (ids are immutable). The wave1a MIGRATION_PENDING unit P2M3:pha_quan:menh:04c is this identity.",
+   "requiresDecision": [
+    "D-8 (which entry governs the pair; re-hosting from tu_vi to pha_quan changes the migration register anchor)"
+   ],
+   "stillBlocked": [],
+   "evidence": {
+    "poolTransitions": {
+     "DOES_NOT_APPLY->DOES_NOT_APPLY": 8705,
+     "DOES_NOT_APPLY->MATCH": 232,
+     "MATCH->MATCH": 38
+    },
+    "witness": {
+     "kind": "ENGINE_CAST",
+     "cast": {
+      "day": 24,
+      "month": 6,
+      "year": 1993,
+      "hour": 14,
+      "gender": -1
+     },
+     "calendarCertainty": "COMPUTED",
+     "menh": "Hợi:pha_quan+vu_khuc / co_than,da_la,dia_giai,hoa_loc,quan_phu_1ee7,tang_mon,thien_ma,van_khuc",
+     "sex": "female",
+     "birthStem": "Quý",
+     "currentCore": "DOES_NOT_APPLY",
+     "fixedCore": "MATCH"
+    }
+   }
+  }
+ ],
+ "cells": [
+  {
+   "cellId": "menh:tu_vi",
+   "lane": "MIGRATE_EXISTING",
+   "ledgerAdvisories": {
+    "specsAffectsState": "CONFIRMED_BY_OVERLAP",
+    "affectsOnlyIds": [],
+    "dispositionIds": [],
+    "note": null
+   },
+   "clauses": [
+    {
+     "clauseId": "M3B1-tu_vi-01",
+     "coverage": "STAR_IDENTITY",
+     "candidates": [],
+     "gapUnits": [],
+     "starIdentity": [
+      {
+       "record": "star-library-v2.tu_vi",
+       "field": "attributes.element"
+      },
+      {
+       "record": "star-library-v2.tu_vi",
+       "field": "attributes.dipper"
+      },
+      {
+       "record": "star-library-v2.tu_vi",
+       "field": "attributes.governs"
+      },
+      {
+       "record": "star-library-v2.tu_vi",
+       "field": "themes.sovereign_dignity"
+      }
+     ],
+     "route": null,
+     "note": "Element, dipper, 化帝座, 為官祿主: star identity; \"governs is not occupies\" (contract §3.2). Not a Mệnh unit."
+    },
+    {
+     "clauseId": "M3B1-tu_vi-02",
+     "coverage": "STAR_IDENTITY",
+     "candidates": [],
+     "gapUnits": [],
+     "starIdentity": [
+      {
+       "record": "star-library-v2.tu_vi",
+       "field": "themes.loyal_mature_upright"
+      },
+      {
+       "record": "star-library-v2.tu_vi",
+       "field": "themes.bestows_blessing_dispels_harm"
+      }
+     ],
+     "route": null,
+     "note": "Character (忠厚老成，謙恭耿直) and 其威製七殺降火鈴 are STAR_IDENTITY themes of star-library-v2.tu_vi (M-D6). The physical description 面紫色或白青，腰背肥滿 is in no theme: an identity-text gap routed to the STAR_IDENTITY record, not a Mệnh placement unit (see README, \"Identity clauses\"). Not authored here, so no second unit exists for the themed claims."
+    },
+    {
+     "clauseId": "M3B1-tu_vi-03",
+     "coverage": "ENCODED_WITH_CONDITION_GAP",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-13"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "The tree has a bare formation placeholder; the named eight-star list and the stated 三合 zone are missing (fix F1)."
+    },
+    {
+     "clauseId": "M3B1-tu_vi-04",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-10",
+      "CSI-v1-tu_vi-menh-12"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "與祿存同奇特 (-10); 不入廟無左右為孤君，亦清閑僧道 (-12, brightness D-1). -12 also overlaps the STAR_IDENTITY theme isolated_without_support (dual scope, not merged)."
+    },
+    {
+     "clauseId": "M3B1-tu_vi-05",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-11"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-tu_vi-06",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-14"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "常庶人吉 is a social-status scope, never a condition node."
+    },
+    {
+     "clauseId": "M3B1-tu_vi-07",
+     "coverage": "ENCODED_WITH_CONDITION_GAP",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-15"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "會吉 is stated but the tree has no node for it (fix F2)."
+    },
+    {
+     "clauseId": "M3B1-tu_vi-08",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-01"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-tu_vi-09",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-02"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-tu_vi-10",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-03"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-tu_vi-11",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-04"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-tu_vi-12",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-05"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "DSP-22 pair with J2:274 (CSI-v1-tu_vi-menh-21): different lines, both kept."
+    },
+    {
+     "clauseId": "M3B1-tu_vi-13",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-06"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "DSP-22 pair with J2:240 (CSI-v1-thien_phu-menh-06)."
+    },
+    {
+     "clauseId": "M3B1-tu_vi-14",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-07"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "DSP-22 pair with J2:355 (CSI-v1-tu_vi-menh-24)."
+    },
+    {
+     "clauseId": "M3B1-tu_vi-15",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-08"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "DSP-22 pair with J2:316 (CSI-v1-tu_vi-menh-23)."
+    },
+    {
+     "clauseId": "M3B1-tu_vi-16",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-09"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "DSP-22 pair with J2:372 (CSI-v1-tu_vi-menh-25); DSP-61 against J2:367."
+    },
+    {
+     "clauseId": "M3B1-tu_vi-17",
+     "coverage": "GAP_NEW_UNIT",
+     "candidates": [],
+     "gapUnits": [
+      "M3W2:menh:tu_vi:17a",
+      "M3W2:menh:tu_vi:17b"
+     ],
+     "starIdentity": [],
+     "route": null,
+     "note": "No candidate cites J2:136 in any role. 紫微天中第一星 is an identity phrase without a verdict (not a unit)."
+    },
+    {
+     "clauseId": "M3B1-tu_vi-18",
+     "coverage": "PARTIAL_NEW_UNIT",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-16",
+      "CSI-v1-tu_vi-menh-17"
+     ],
+     "gapUnits": [
+      "M3W2:menh:tu_vi:18a"
+     ],
+     "starIdentity": [],
+     "route": null,
+     "note": "-16 (只好空門) and -17 (壽不長) encode the two counter-clauses; the opening verdict 紫微守命最為良 had no unit."
+    },
+    {
+     "clauseId": "M3B1-tu_vi-19",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-18",
+      "CSI-v1-tu_vi-menh-19"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-tu_vi-20",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-tu_vi-menh-20"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "若是空門為吉利 is kept inside -20 as a stated vocational exception (its publicationRestriction note); not split, so it is not encoded twice. Wave 1b split the parallel J2:323 若在空門享福 (thien_tuong:15b): an inconsistency recorded for the owner, not resolved here."
+    },
+    {
+     "clauseId": "M3B1-tu_vi-21",
+     "coverage": "GAP_NEW_UNIT",
+     "candidates": [],
+     "gapUnits": [
+      "M3W2:menh:tu_vi:21"
+     ],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-tu_vi-22",
+     "coverage": "OUT_OF_CELL_ROUTED",
+     "candidates": [],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": {
+      "cellId": "phu_the:tu_vi",
+      "reason": "守夫宮: Tử Vi in the spouse palace (Phu Thê), stated inside the Mệnh entry. No SPECS candidate cites J2:142; the Phu Thê cell must author or reference it (never as a Mệnh unit, M-D6)."
+     },
+     "note": null
+    }
+   ],
+   "candidates": [
+    {
+     "id": "CSI-v1-tu_vi-menh-01",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-02",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-03",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-04",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-05",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-06",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-07",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-08",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-09",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-10",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-11",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-12",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": {
+      "leafGrades": [
+       "V",
+       "Đ",
+       "B",
+       "H"
+      ],
+      "reading": "not a 入廟 seat of the J2:128-134 table",
+      "seatLabelSeats": [
+       "Tí",
+       "Dần",
+       "Mão",
+       "Thìn",
+       "Tị",
+       "Thân",
+       "Dậu",
+       "Tuất",
+       "Hợi"
+      ],
+      "runtimeSeats": [
+       "Tí",
+       "Sửu",
+       "Mão",
+       "Thìn",
+       "Mùi",
+       "Dậu",
+       "Tuất",
+       "Hợi"
+      ],
+      "differ": {
+       "onlyRuntime": [
+        "Sửu",
+        "Mùi"
+       ],
+       "onlySeatLabel": [
+        "Dần",
+        "Tị",
+        "Thân"
+       ]
+      },
+      "alternative": {
+       "convention": "SCH.BRIGHTNESS",
+       "alternative": "SEAT_LABEL_OWN_TABLE",
+       "rewrite": "replace the host brightness leaf by branch{menh, seats}",
+       "status": "RECORDED_NOT_ADOPTED (D-1)"
+      }
+     },
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-13",
+     "fix": "F1",
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-14",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-15",
+     "fix": "F2",
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-16",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-17",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-18",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-19",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-20",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-21",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "tham_lang",
+      "planRow": {
+       "cellId": "menh:tham_lang",
+       "clauseId": "M3B1-tham_lang-08"
+      },
+      "state": "RESERVE_FOR_WAVE2",
+      "note": "J2:274 Tham Lang table (財官格, 乙辛己).",
+      "wave1": null
+     },
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-22",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "tham_lang",
+      "planRow": {
+       "cellId": "menh:tham_lang",
+       "clauseId": "M3B1-tham_lang-08"
+      },
+      "state": "RESERVE_FOR_WAVE2",
+      "note": "J2:274 見火星貴.",
+      "wave1": null
+     },
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-23",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "thien_tuong",
+      "planRow": {
+       "cellId": "menh:thien_tuong",
+       "clauseId": "M3B1-thien_tuong-09"
+      },
+      "wave1": {
+       "unitId": "M3:menh:thien_tuong:09",
+       "path": "docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json",
+       "pointer": "/units/40",
+       "assert": {
+        "unitId": "M3:menh:thien_tuong:09",
+        "encodeStatus": "MIGRATION_PENDING"
+       }
+      },
+      "state": "WAVE1_MIGRATION_PENDING"
+     },
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-24",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "that_sat",
+      "planRow": {
+       "cellId": "menh:that_sat",
+       "clauseId": "M3B1-that_sat-15"
+      },
+      "state": "RESERVE_FOR_WAVE2",
+      "wave1": null
+     },
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-25",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "pha_quan",
+      "planRow": {
+       "cellId": "menh:pha_quan",
+       "clauseId": "M3B1-pha_quan-16"
+      },
+      "wave1": {
+       "unitId": "P2M3:pha_quan:menh:16",
+       "path": "docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json",
+       "pointer": "/units/18",
+       "assert": {
+        "unitId": "P2M3:pha_quan:menh:16",
+        "encodeStatus": "MIGRATION_PENDING"
+       }
+      },
+      "state": "WAVE1_MIGRATION_PENDING",
+      "note": "Its non-primary J2:367 \"restating\" locator is the primary of the wave1a unit P2M3:pha_quan:menh:07 (READY, 丙戊生人…與紫微同垣或對居，富貴不小): shared locator, two distinct clauses; never counted as corroboration."
+     },
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v1-tu_vi-menh-26",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "van_khuc",
+      "planRow": null,
+      "state": "SUPPORTING_STAR_CELL",
+      "note": "J2:406 Văn Khúc table; menh:van_khuc is a supporting-star cell outside the 14-cell M3 plan. starId tu_vi with sourceEntry van_khuc is the same mis-hosting pattern as CSI-v2-tu_vi-menh-01, but its condition names both stars, so only the host anchor is at stake (D-8).",
+      "wave1": null
+     },
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-tu_vi-menh-01",
+     "fix": "F4",
+     "requiresDecision": [
+      "D-8"
+     ],
+     "offPlan": {
+      "entry": "pha_quan",
+      "planRow": {
+       "cellId": "menh:pha_quan",
+       "clauseId": "M3B1-pha_quan-04"
+      },
+      "wave1": {
+       "unitId": "P2M3:pha_quan:menh:04c",
+       "path": "docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json",
+       "pointer": "/units/4",
+       "assert": {
+        "unitId": "P2M3:pha_quan:menh:04c",
+        "encodeStatus": "MIGRATION_PENDING"
+       }
+      },
+      "state": "WAVE1_MIGRATION_PENDING"
+     },
+     "d1": null,
+     "d3": null
+    }
+   ]
+  },
+  {
+   "cellId": "menh:thien_dong",
+   "lane": "MIGRATE_EXISTING",
+   "ledgerAdvisories": {
+    "specsAffectsState": "AFFECTS_LINK_ONLY",
+    "affectsOnlyIds": [
+     "DSP-02",
+     "DSP-44",
+     "DSP-59"
+    ],
+    "dispositionIds": [
+     "B19D19"
+    ],
+    "note": "AFFECTS_LINK_ONLY ids touch candidates of the cell but cite no line of its own passage: DSP-02 (Canh Tứ Hóa: CSI-v2-thien_dong-menh-06, -32), DSP-44 (J3:303: -26), DSP-59 (meeting quorum: -02, -03, -06, -20, -33). They are carried as candidate disputes or conventions; they are not passage disputes and add no clause."
+   },
+   "clauses": [
+    {
+     "clauseId": "M3B1-thien_dong-01",
+     "coverage": "STAR_IDENTITY",
+     "candidates": [],
+     "gapUnits": [],
+     "starIdentity": [
+      {
+       "record": "star-library-v2.thien_dong",
+       "field": "attributes.element"
+      },
+      {
+       "record": "star-library-v2.thien_dong",
+       "field": "attributes.governs"
+      },
+      {
+       "record": "star-library-v2.thien_dong",
+       "field": "themes.blessing_good_fortune"
+      }
+     ],
+     "route": null,
+     "note": "天同水，南鬥化福，為福德主: identity."
+    },
+    {
+     "clauseId": "M3B1-thien_dong-02",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-01"
+     ],
+     "gapUnits": [],
+     "starIdentity": [
+      {
+       "record": "star-library-v2.thien_dong",
+       "field": "themes.kind_upright"
+      }
+     ],
+     "route": null,
+     "note": "Dual scope: the brightness-conditioned placement (-01, D-1) and the unconditioned STAR_IDENTITY theme kind_upright cite the same sentence. Not merged; never shown as two independent witnesses."
+    },
+    {
+     "clauseId": "M3B1-thien_dong-03",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-02",
+      "CSI-v2-thien_dong-menh-03",
+      "CSI-v2-thien_dong-menh-04"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "DSP-41: whether 午宮陷，丁生人宜之 stays under the 嘉會 clause (-04 reads it standalone)."
+    },
+    {
+     "clauseId": "M3B1-thien_dong-04",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-05",
+      "CSI-v2-thien_dong-menh-06"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "B19D19: J2:201 Hợi against QA5 Dậu (STILL_UNRESOLVED). -06 reads 忌 as Thiên Đồng's own Hóa Kỵ (D-3 per profile below)."
+    },
+    {
+     "clauseId": "M3B1-thien_dong-05",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-07",
+      "CSI-v2-thien_dong-menh-08"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "DSP-66: 若居巳亥 read standalone (-08)."
+    },
+    {
+     "clauseId": "M3B1-thien_dong-06",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-09"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "DSP-40 intersection: the stem grade is read for Tí only; 午宮陷 carries no verdict. SCOPE-1: Thái Âm always shares the seat but is not named."
+    },
+    {
+     "clauseId": "M3B1-thien_dong-07",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-10"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-thien_dong-08",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-11"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "DSP-22 pattern with J2:338 (CSI-v2-thien_dong-menh-24, Thiên Lương entry): not listed in DSP-22."
+    },
+    {
+     "clauseId": "M3B1-thien_dong-09",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-12"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-thien_dong-10",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-13"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "DSP-43 against J3:305 (CSI-v2-thien_dong-menh-28/-29)."
+    },
+    {
+     "clauseId": "M3B1-thien_dong-11",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-14"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-thien_dong-12",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-15"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-thien_dong-13",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-16",
+      "CSI-v2-thien_dong-menh-17",
+      "CSI-v2-thien_dong-menh-18"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "-16 and -17 have identical condition trees (male, host present): one J2:209 phrase split by domain (性溫良/福祿悠悠 vs 壽更長), not a duplicate."
+    },
+    {
+     "clauseId": "M3B1-thien_dong-14",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-19"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "The female half 女人樂守繡房中 sits inside the 男命 verse; SPECS rules it is not a separate reading (classificationReason). Not split here."
+    },
+    {
+     "clauseId": "M3B1-thien_dong-15",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-20",
+      "CSI-v2-thien_dong-menh-21"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "閑宮 is encoded as brightness 平/陷 (B, H); DSP-52: no J2 seat carries 閑, so the seat-label alternative is not computable. DSP-53: any-one versus all-three for 天機梁月."
+    },
+    {
+     "clauseId": "M3B1-thien_dong-16",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-22",
+      "CSI-v2-thien_dong-menh-33"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-thien_dong-17",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_dong-menh-23"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    }
+   ],
+   "candidates": [
+    {
+     "id": "CSI-v2-thien_dong-menh-01",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": {
+      "leafGrades": [
+       "M"
+      ],
+      "reading": "a 入廟 seat of the J2:202-207 table",
+      "seatLabelSeats": [
+       "Tị",
+       "Hợi"
+      ],
+      "runtimeSeats": [
+       "Dần",
+       "Thân"
+      ],
+      "differ": {
+       "onlyRuntime": [
+        "Dần",
+        "Thân"
+       ],
+       "onlySeatLabel": [
+        "Tị",
+        "Hợi"
+       ]
+      },
+      "alternative": {
+       "convention": "SCH.BRIGHTNESS",
+       "alternative": "SEAT_LABEL_OWN_TABLE",
+       "rewrite": "replace the host brightness leaf by branch{menh, seats}",
+       "status": "RECORDED_NOT_ADOPTED (D-1)"
+      }
+     },
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-02",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-03",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-04",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-05",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-06",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "leaf": "tu_hoa{menh, thien_dong, hoa_ky} inside the 羊陀火鈴忌 quorum; stem Canh is in the condition",
+      "perProfile": {
+       "quanshu-qing-ws2": "Canh Kỵ = Thiên Đồng: the 忌 member is present on every chart the condition admits (host in Mệnh), so one sát in the zone completes the quorum",
+       "t1-tan-bien-8-23": "same as quanshu-qing-ws2",
+       "iztro-nanpai-2f00e2ab": "same as quanshu-qing-ws2",
+       "RUNTIME_ENGINE": "same as quanshu-qing-ws2",
+       "quanshu-ming-w1-ai": "Canh Kỵ = Thiên Tướng, Khoa = Thiên Đồng: the encoded leaf can never match; the literal 忌 (any Hóa Kỵ meeting) is then Thiên Tướng's, which the tree does not encode"
+      },
+      "note": "Not a condition fix: the reading of 忌 as the host's own Hóa Kỵ is SPECS's, and D-3 is open. Record both; never resolve by migration (M-D5)."
+     }
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-07",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-08",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-09",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-10",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-11",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-12",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-13",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-14",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-15",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-16",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-17",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-18",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": {
+      "leafGrades": [
+       "M",
+       "V"
+      ],
+      "reading": "a 入廟 or 旺 seat",
+      "seatLabelSeats": [
+       "Tị",
+       "Hợi",
+       "Tí",
+       "Thân"
+      ],
+      "runtimeSeats": [
+       "Tí",
+       "Dần",
+       "Thân"
+      ],
+      "differ": {
+       "onlyRuntime": [
+        "Dần"
+       ],
+       "onlySeatLabel": [
+        "Tị",
+        "Hợi"
+       ]
+      },
+      "alternative": {
+       "convention": "SCH.BRIGHTNESS",
+       "alternative": "SEAT_LABEL_OWN_TABLE",
+       "rewrite": "replace the host brightness leaf by branch{menh, seats}",
+       "status": "RECORDED_NOT_ADOPTED (D-1)"
+      }
+     },
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-19",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-20",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": {
+      "leafGrades": [
+       "B",
+       "H"
+      ],
+      "reading": "NOT_COMPUTABLE: no J2 seat carries 閑 (DSP-52)",
+      "seatLabelSeats": null,
+      "runtimeSeats": [
+       "Sửu",
+       "Thìn",
+       "Ngọ",
+       "Mùi",
+       "Dậu",
+       "Tuất"
+      ],
+      "differ": null,
+      "alternative": {
+       "convention": "SCH.BRIGHTNESS",
+       "alternative": "SEAT_LABEL_OWN_TABLE",
+       "status": "NOT_COMPUTABLE"
+      }
+     },
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-21",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": {
+      "leafGrades": [
+       "B",
+       "H"
+      ],
+      "reading": "NOT_COMPUTABLE: no J2 seat carries 閑 (DSP-52)",
+      "seatLabelSeats": null,
+      "runtimeSeats": [
+       "Sửu",
+       "Thìn",
+       "Ngọ",
+       "Mùi",
+       "Dậu",
+       "Tuất"
+      ],
+      "differ": null,
+      "alternative": {
+       "convention": "SCH.BRIGHTNESS",
+       "alternative": "SEAT_LABEL_OWN_TABLE",
+       "status": "NOT_COMPUTABLE"
+      }
+     },
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-22",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-23",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-24",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "thien_luong",
+      "planRow": {
+       "cellId": "menh:thien_luong",
+       "clauseId": "M3B1-thien_luong-13"
+      },
+      "state": "RESERVE_FOR_WAVE2",
+      "wave1": null
+     },
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-25",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "thien_dong (J3 fu verse)",
+      "planRow": null,
+      "state": "J3_OUTSIDE_PLAN",
+      "note": "J3:302; unregistered J3 edition (limitation unregistered_edition_juan3).",
+      "wave1": null
+     },
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-26",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "thien_dong (J3 fu verse)",
+      "planRow": null,
+      "state": "J3_OUTSIDE_PLAN",
+      "note": "J3:303 names 貪 (Tham Lang) too; DSP-44 text problem: Thiên Đồng and Tham Lang never share a palace.",
+      "wave1": null
+     },
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-27",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "thien_dong (J3 fu verse)",
+      "planRow": null,
+      "state": "J3_OUTSIDE_PLAN",
+      "wave1": null
+     },
+     "d1": {
+      "leafGrades": [
+       "H"
+      ],
+      "reading": "the J2/J3 陷 seat",
+      "seatLabelSeats": [
+       "Ngọ"
+      ],
+      "runtimeSeats": [
+       "Sửu",
+       "Thìn",
+       "Ngọ",
+       "Mùi",
+       "Dậu",
+       "Tuất"
+      ],
+      "differ": {
+       "onlyRuntime": [
+        "Sửu",
+        "Thìn",
+        "Mùi",
+        "Dậu",
+        "Tuất"
+       ],
+       "onlySeatLabel": []
+      },
+      "alternative": {
+       "convention": "SCH.BRIGHTNESS",
+       "alternative": "SEAT_LABEL_OWN_TABLE",
+       "rewrite": "replace the host brightness leaf by branch{menh, seats}",
+       "status": "RECORDED_NOT_ADOPTED (D-1)"
+      }
+     },
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-28",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "thien_dong (J3 fu verse)",
+      "planRow": null,
+      "state": "J3_OUTSIDE_PLAN",
+      "note": "DSP-43 against J2:206.",
+      "wave1": null
+     },
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-29",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "thien_dong (J3 fu verse)",
+      "planRow": null,
+      "state": "J3_OUTSIDE_PLAN",
+      "note": "DSP-43, DSP-57.",
+      "wave1": null
+     },
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-30",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "thien_dong (J3 fu verse)",
+      "planRow": null,
+      "state": "J3_OUTSIDE_PLAN",
+      "wave1": null
+     },
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-31",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "thien_co (J3 fu verse)",
+      "planRow": null,
+      "state": "J3_OUTSIDE_PLAN",
+      "note": "J3:313 機月同梁 (Thiên Cơ section); formation-like; co-anchors menh:thien_luong (pair) and the Cơ Nguyệt Đồng Lương stars.",
+      "wave1": null
+     },
+     "d1": null,
+     "d3": null
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-32",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "thien_co (J3 fu gloss)",
+      "planRow": null,
+      "state": "J3_OUTSIDE_PLAN",
+      "note": "J3:313 gloss 兇殺空劫化忌為下格.",
+      "wave1": null
+     },
+     "d1": null,
+     "d3": {
+      "leaf": "Hóa Kỵ of Thiên Đồng / Văn Xương / Văn Khúc in Mệnh, and of Thiên Cơ, Thái Âm, Xương, Khúc in the three directions",
+      "perProfile": {
+       "quanshu-ming-w1-ai": "Canh: Kỵ on Thiên Tướng (no listed star)",
+       "others": "Canh: Kỵ on Thiên Đồng (listed)"
+      },
+      "note": "Only the Canh row differs among the stems that reach these stars (DSP-02)."
+     }
+    },
+    {
+     "id": "CSI-v2-thien_dong-menh-33",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": null
+    }
+   ]
+  },
+  {
+   "cellId": "menh:thien_phu",
+   "lane": "GAP_FILL_EXISTING",
+   "ledgerAdvisories": {
+    "specsAffectsState": "CONFIRMED_BY_OVERLAP",
+    "affectsOnlyIds": [],
+    "dispositionIds": [],
+    "note": null
+   },
+   "clauses": [
+    {
+     "clauseId": "M3B1-thien_phu-01",
+     "coverage": "STAR_IDENTITY",
+     "candidates": [],
+     "gapUnits": [],
+     "starIdentity": [
+      {
+       "record": "star-library-v2.thien_phu",
+       "field": "attributes.element"
+      },
+      {
+       "record": "star-library-v2.thien_phu",
+       "field": "attributes.governs"
+      }
+     ],
+     "route": null,
+     "note": "天府土，南鬥化令星，為財帛主: identity; DSP-04 (governs Tài Bạch and Điền Trạch, or Tài Bạch only)."
+    },
+    {
+     "clauseId": "M3B1-thien_phu-02",
+     "coverage": "STAR_IDENTITY",
+     "candidates": [],
+     "gapUnits": [],
+     "starIdentity": [
+      {
+       "record": "star-library-v2.thien_phu",
+       "field": "themes.gentle_learned_adaptable"
+      },
+      {
+       "record": "star-library-v2.thien_phu",
+       "field": "themes.resolves_calamity"
+      }
+     ],
+     "route": null,
+     "note": "Character and 能解一切災厄 are STAR_IDENTITY themes; the physical description 面方圓，容紅齒白 is an identity-text gap routed to the STAR_IDENTITY record (not a Mệnh unit)."
+    },
+    {
+     "clauseId": "M3B1-thien_phu-03",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-thien_phu-menh-14"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "喜 list kept as a DSP-59/DSP-12 placeholder (whether the liked stars condition 必中高第 is open); 居廟旺 is brightness (D-1). 權祿: DSP-65 / D-3."
+    },
+    {
+     "clauseId": "M3B1-thien_phu-04",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_phu-menh-01"
+     ],
+     "gapUnits": [],
+     "starIdentity": [
+      {
+       "record": "star-library-v2.thien_phu",
+       "field": "themes.cunning_when_afflicted"
+      }
+     ],
+     "route": null,
+     "note": "Dual scope with the STAR_IDENTITY theme cunning_when_afflicted (not merged)."
+    },
+    {
+     "clauseId": "M3B1-thien_phu-05",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-thien_phu-menh-01"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-thien_phu-06",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-thien_phu-menh-02",
+      "CSI-v1-thien_phu-menh-03"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "MX-05: -03 (Thìn, Giáp/Canh, 不貴) runs against -08 (J2:242 Thìn/Tuất 財官格)."
+    },
+    {
+     "clauseId": "M3B1-thien_phu-07",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_phu-menh-02",
+      "CSI-v2-thien_phu-menh-03"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "CSI-v1-thien_phu-menh-16 also lists J2:237 as a primary locator: a duplicate primary, retired by fix F3."
+    },
+    {
+     "clauseId": "M3B1-thien_phu-08",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-thien_phu-menh-04"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "DSP-22 pair with J2:184 (CSI-v1-thien_phu-menh-10)."
+    },
+    {
+     "clauseId": "M3B1-thien_phu-09",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-thien_phu-menh-05"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-thien_phu-10",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-thien_phu-menh-06"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "DSP-22 pair with J2:131 (CSI-v1-tu_vi-menh-06); DSP-26 cross-edition."
+    },
+    {
+     "clauseId": "M3B1-thien_phu-11",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-thien_phu-menh-07"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-thien_phu-12",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-thien_phu-menh-08"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "DSP-22 pair with J2:224 (CSI-v1-thien_phu-menh-11)."
+    },
+    {
+     "clauseId": "M3B1-thien_phu-13",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-thien_phu-menh-09"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-thien_phu-14",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-thien_phu-menh-15"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": null
+    },
+    {
+     "clauseId": "M3B1-thien_phu-15",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v1-thien_phu-menh-12",
+      "CSI-v1-thien_phu-menh-13"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "只宜空門享福人 is part of -13's verdict (not split)."
+    },
+    {
+     "clauseId": "M3B1-thien_phu-16",
+     "coverage": "PARTIAL_NEW_UNIT",
+     "candidates": [
+      "CSI-v1-thien_phu-menh-16"
+     ],
+     "gapUnits": [
+      "M3W2:menh:thien_phu:16b"
+     ],
+     "starIdentity": [],
+     "route": null,
+     "note": "-16 keeps 女人天府命身宮，性格聰明花樣容 (narrowed by F3); 更得紫微三合照，金冠霞佩受皇封 had no condition node anywhere and becomes 16b (split, -22/-33 precedent)."
+    },
+    {
+     "clauseId": "M3B1-thien_phu-17",
+     "coverage": "ENCODED",
+     "candidates": [
+      "CSI-v2-thien_phu-menh-04"
+     ],
+     "gapUnits": [],
+     "starIdentity": [],
+     "route": null,
+     "note": "CSI-v1-thien_phu-menh-16 also lists J2:249 as a primary: retired by F3."
+    }
+   ],
+   "candidates": [
+    {
+     "id": "CSI-v1-thien_phu-menh-01",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-02",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-03",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-04",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-05",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-06",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-07",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-08",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-09",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-10",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "vu_khuc",
+      "planRow": {
+       "cellId": "menh:vu_khuc",
+       "clauseId": "M3B1-vu_khuc-08"
+      },
+      "wave1": {
+       "unitId": "P2M3:vu_khuc:menh:08",
+       "path": "docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json",
+       "pointer": "/units/42",
+       "assert": {
+        "unitId": "P2M3:vu_khuc:menh:08",
+        "encodeStatus": "MIGRATION_PENDING"
+       }
+      },
+      "state": "WAVE1_MIGRATION_PENDING"
+     },
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-11",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": {
+      "entry": "liem_trinh",
+      "planRow": {
+       "cellId": "menh:liem_trinh",
+       "clauseId": "M3B1-liem_trinh-22"
+      },
+      "state": "RESERVE_FOR_WAVE2",
+      "wave1": null
+     },
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-12",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-13",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-14",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": {
+      "leafGrades": [
+       "M",
+       "V"
+      ],
+      "reading": "a 入廟 or 旺地 seat of the J2:238-243 table",
+      "seatLabelSeats": [
+       "Dần",
+       "Mão",
+       "Thìn",
+       "Tuất",
+       "Sửu",
+       "Mùi",
+       "Dậu"
+      ],
+      "runtimeSeats": [
+       "Tí",
+       "Dần",
+       "Thìn",
+       "Ngọ",
+       "Thân",
+       "Tuất"
+      ],
+      "differ": {
+       "onlyRuntime": [
+        "Tí",
+        "Ngọ",
+        "Thân"
+       ],
+       "onlySeatLabel": [
+        "Mão",
+        "Sửu",
+        "Mùi",
+        "Dậu"
+       ]
+      },
+      "alternative": {
+       "convention": "SCH.BRIGHTNESS",
+       "alternative": "SEAT_LABEL_OWN_TABLE",
+       "rewrite": "replace the host brightness leaf by branch{menh, seats}",
+       "status": "RECORDED_NOT_ADOPTED (D-1)"
+      }
+     },
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-15",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "leaf": "Hóa Quyền of Tử Vi / Vũ Khúc and Hóa Lộc of Liêm Trinh / Vũ Khúc (DSP-65 權祿)",
+      "perProfile": {
+       "all": "the Giáp/Ất/Canh/Kỷ/Nhâm rows that reach these stars agree in all five profiles"
+      },
+      "note": "SPEC_ONLY; the reading of 權祿 (DSP-65) is the open question, not the table."
+     }
+    },
+    {
+     "id": "CSI-v1-thien_phu-menh-16",
+     "fix": "F3",
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v2-thien_phu-menh-01",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v2-thien_phu-menh-02",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v2-thien_phu-menh-03",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    },
+    {
+     "id": "CSI-v2-thien_phu-menh-04",
+     "fix": null,
+     "requiresDecision": [],
+     "offPlan": null,
+     "d1": null,
+     "d3": {
+      "ref": "CSI-v1-thien_phu-menh-*"
+     }
+    }
+   ]
+  }
+ ],
+ "crossCellAnchors": [
+  {
+   "candidateId": "CSI-v1-tu_vi-menh-21",
+   "line": "J2:274",
+   "hostCell": "menh:tu_vi",
+   "otherCell": "menh:tham_lang",
+   "otherPlanRow": "M3B1-tham_lang-08",
+   "wave1Unit": null,
+   "state": "RESERVE_FOR_WAVE2",
+   "rule": "The wave 2 author of the other cell must mark the row MIGRATION_PENDING against this identity (never a second unit)."
+  },
+  {
+   "candidateId": "CSI-v1-tu_vi-menh-22",
+   "line": "J2:274",
+   "hostCell": "menh:tu_vi",
+   "otherCell": "menh:tham_lang",
+   "otherPlanRow": "M3B1-tham_lang-08",
+   "wave1Unit": null,
+   "state": "RESERVE_FOR_WAVE2",
+   "rule": "The wave 2 author of the other cell must mark the row MIGRATION_PENDING against this identity (never a second unit)."
+  },
+  {
+   "candidateId": "CSI-v1-tu_vi-menh-23",
+   "line": "J2:316",
+   "hostCell": "menh:tu_vi",
+   "otherCell": "menh:thien_tuong",
+   "otherPlanRow": "M3B1-thien_tuong-09",
+   "wave1Unit": "M3:menh:thien_tuong:09",
+   "state": "WAVE1_MIGRATION_PENDING",
+   "rule": "Wave 1 already marked the row MIGRATION_PENDING: migrate this identity once and list it in both cells."
+  },
+  {
+   "candidateId": "CSI-v1-tu_vi-menh-24",
+   "line": "J2:355",
+   "hostCell": "menh:tu_vi",
+   "otherCell": "menh:that_sat",
+   "otherPlanRow": "M3B1-that_sat-15",
+   "wave1Unit": null,
+   "state": "RESERVE_FOR_WAVE2",
+   "rule": "The wave 2 author of the other cell must mark the row MIGRATION_PENDING against this identity (never a second unit)."
+  },
+  {
+   "candidateId": "CSI-v1-tu_vi-menh-25",
+   "line": "J2:372",
+   "hostCell": "menh:tu_vi",
+   "otherCell": "menh:pha_quan",
+   "otherPlanRow": "M3B1-pha_quan-16",
+   "wave1Unit": "P2M3:pha_quan:menh:16",
+   "state": "WAVE1_MIGRATION_PENDING",
+   "rule": "Wave 1 already marked the row MIGRATION_PENDING: migrate this identity once and list it in both cells."
+  },
+  {
+   "candidateId": "CSI-v2-tu_vi-menh-01",
+   "line": "J2:367",
+   "hostCell": "menh:tu_vi",
+   "otherCell": "menh:pha_quan",
+   "otherPlanRow": "M3B1-pha_quan-04",
+   "wave1Unit": "P2M3:pha_quan:menh:04c",
+   "state": "WAVE1_MIGRATION_PENDING",
+   "rule": "Wave 1 already marked the row MIGRATION_PENDING: migrate this identity once and list it in both cells."
+  },
+  {
+   "candidateId": "CSI-v1-thien_phu-menh-10",
+   "line": "J2:184",
+   "hostCell": "menh:thien_phu",
+   "otherCell": "menh:vu_khuc",
+   "otherPlanRow": "M3B1-vu_khuc-08",
+   "wave1Unit": "P2M3:vu_khuc:menh:08",
+   "state": "WAVE1_MIGRATION_PENDING",
+   "rule": "Wave 1 already marked the row MIGRATION_PENDING: migrate this identity once and list it in both cells."
+  },
+  {
+   "candidateId": "CSI-v1-thien_phu-menh-11",
+   "line": "J2:224",
+   "hostCell": "menh:thien_phu",
+   "otherCell": "menh:liem_trinh",
+   "otherPlanRow": "M3B1-liem_trinh-22",
+   "wave1Unit": null,
+   "state": "RESERVE_FOR_WAVE2",
+   "rule": "The wave 2 author of the other cell must mark the row MIGRATION_PENDING against this identity (never a second unit)."
+  },
+  {
+   "candidateId": "CSI-v2-thien_dong-menh-24",
+   "line": "J2:338",
+   "hostCell": "menh:thien_dong",
+   "otherCell": "menh:thien_luong",
+   "otherPlanRow": "M3B1-thien_luong-13",
+   "wave1Unit": null,
+   "state": "RESERVE_FOR_WAVE2",
+   "rule": "The wave 2 author of the other cell must mark the row MIGRATION_PENDING against this identity (never a second unit)."
+  },
+  {
+   "candidateId": "CSI-v1-tu_vi-menh-06",
+   "line": "J2:131",
+   "hostCell": "menh:tu_vi",
+   "otherCell": "menh:thien_phu",
+   "state": "IN_SCOPE_PAIR",
+   "rule": "Tử Phủ pair: one identity, anchored in both cells of this packet."
+  },
+  {
+   "candidateId": "CSI-v1-thien_phu-menh-06",
+   "line": "J2:240",
+   "hostCell": "menh:thien_phu",
+   "otherCell": "menh:tu_vi",
+   "state": "IN_SCOPE_PAIR",
+   "rule": "Tử Phủ pair: one identity, anchored in both cells."
+  },
+  {
+   "candidateId": "CSI-v2-thien_phu-menh-03",
+   "line": "J2:237",
+   "hostCell": "menh:thien_phu",
+   "otherCell": "menh:tu_vi",
+   "state": "IN_SCOPE_PAIR",
+   "rule": "Female Tử Phủ prose: anchored in both cells."
+  }
+ ],
+ "inboundWave1Anchors": [
+  {
+   "wave1Unit": {
+    "unitId": "P2M3:vu_khuc:menh:16a",
+    "file": "wave1a"
+   },
+   "cell": "menh:thien_phu",
+   "line": "J2:194",
+   "clause": "女人武曲命中逢，天府加之誌氣雄",
+   "rule": "A Vũ Khúc-entry clause that names Thiên Phủ in Mệnh. No SPECS candidate; the menh:thien_phu cell lists it as a co-host anchor and authors nothing for it."
+  },
+  {
+   "wave1Unit": {
+    "unitId": "P2M3:pha_quan:menh:07",
+    "file": "wave1a"
+   },
+   "cell": "menh:tu_vi",
+   "line": "J2:367",
+   "clause": "丙戊生人，命坐辰戌丑未，與紫微同垣或對居，富貴不小",
+   "rule": "Names Tử Vi in the same palace or opposite. Anchored in menh:tu_vi; shares J2:367 with CSI-v1-tu_vi-menh-25 (restating role) and CSI-v2-tu_vi-menh-01."
+  },
+  {
+   "wave1Unit": {
+    "unitId": "P2M3:pha_quan:menh:04a",
+    "file": "wave1a"
+   },
+   "cell": "menh:tu_vi",
+   "line": "J2:367",
+   "clause": "喜紫微有威權",
+   "rule": "Tử Vi in Phá Quân's zone, not a co-host clause: no anchor needed in menh:tu_vi (recorded so no Tử Vi unit is authored for it)."
+  }
+ ],
+ "duplicates": [
+  {
+   "id": "DUP-1",
+   "kind": "DUPLICATE_PRIMARY_LOCATOR",
+   "candidates": [
+    "CSI-v1-thien_phu-menh-16",
+    "CSI-v2-thien_phu-menh-02",
+    "CSI-v2-thien_phu-menh-03",
+    "CSI-v2-thien_phu-menh-04"
+   ],
+   "lines": [
+    "J2:237",
+    "J2:249"
+   ],
+   "resolution": "F3 retires the two locators from -16 (its own classificationReason says the split was done; the evidence list was not updated). Its anchor 六親相背 is in J2:249, not J2:237."
+  },
+  {
+   "id": "DUP-2",
+   "kind": "CLAIM_WITHOUT_NODE (split)",
+   "candidates": [
+    "CSI-v1-thien_phu-menh-16"
+   ],
+   "lines": [
+    "J2:248"
+   ],
+   "resolution": "-16's summary claims the 紫微三合照 imperial-title verdict without a node; F3 narrows it and M3W2:menh:thien_phu:16b encodes that verdict once."
+  },
+  {
+   "id": "DUP-3",
+   "kind": "CO_HOST_CLAUSE_FILED_UNDER_ANOTHER_STAR",
+   "candidates": [
+    "CSI-v1-tu_vi-menh-21",
+    "CSI-v1-tu_vi-menh-22",
+    "CSI-v1-tu_vi-menh-23",
+    "CSI-v1-tu_vi-menh-24",
+    "CSI-v1-tu_vi-menh-25",
+    "CSI-v1-tu_vi-menh-26",
+    "CSI-v2-tu_vi-menh-01",
+    "CSI-v1-thien_phu-menh-10",
+    "CSI-v1-thien_phu-menh-11",
+    "CSI-v2-thien_dong-menh-24"
+   ],
+   "resolution": "One identity each; listed in both cells (crossCellAnchors). Four are already MIGRATION_PENDING in Wave 1 (CSI-v1-tu_vi-menh-23, -25, CSI-v2-tu_vi-menh-01, CSI-v1-thien_phu-menh-10); five are reserved for wave 2 cells (tham_lang ×2, that_sat, liem_trinh, thien_luong); one is a supporting-star cell (J2:406)."
+  },
+  {
+   "id": "DUP-4",
+   "kind": "SHARED_LOCATOR_DIFFERENT_CLAUSES",
+   "candidates": [
+    "CSI-v1-tu_vi-menh-25",
+    "CSI-v2-tu_vi-menh-01"
+   ],
+   "wave1Units": [
+    "P2M3:pha_quan:menh:07",
+    "P2M3:pha_quan:menh:04c"
+   ],
+   "lines": [
+    "J2:367"
+   ],
+   "resolution": "J2:367 is -25's \"restating\" locator and the primary of pha_quan:07 (a different clause, READY). Not a duplicate unit; the restating role must never count as independent corroboration (same line, same family). Register an AGREEMENT relation between -25 and pha_quan:07 (Sửu/Mùi Bính/Mậu: both favourable)."
+  },
+  {
+   "id": "DUP-5",
+   "kind": "DUAL_SCOPE_IDENTITY_AND_PLACEMENT",
+   "candidates": [
+    "CSI-v1-tu_vi-menh-12",
+    "CSI-v2-thien_dong-menh-01",
+    "CSI-v2-thien_phu-menh-01"
+   ],
+   "identity": [
+    "star-library-v2.tu_vi themes.isolated_without_support",
+    "star-library-v2.thien_dong themes.kind_upright",
+    "star-library-v2.thien_phu themes.cunning_when_afflicted"
+   ],
+   "resolution": "Same sentence, two scopes (STAR_IDENTITY, non-personalised; STAR_PLACEMENT, conditioned). Kept apart (M-D6, M-D7); never presented as two witnesses."
+  },
+  {
+   "id": "DUP-6",
+   "kind": "SAME_PAIR_DIFFERENT_LINES (DSP-22)",
+   "pairs": [
+    [
+     "CSI-v1-tu_vi-menh-05",
+     "CSI-v1-tu_vi-menh-21"
+    ],
+    [
+     "CSI-v1-tu_vi-menh-06",
+     "CSI-v1-thien_phu-menh-06"
+    ],
+    [
+     "CSI-v1-tu_vi-menh-07",
+     "CSI-v1-tu_vi-menh-24"
+    ],
+    [
+     "CSI-v1-tu_vi-menh-08",
+     "CSI-v1-tu_vi-menh-23"
+    ],
+    [
+     "CSI-v1-tu_vi-menh-09",
+     "CSI-v1-tu_vi-menh-25"
+    ],
+    [
+     "CSI-v1-thien_phu-menh-04",
+     "CSI-v1-thien_phu-menh-10"
+    ],
+    [
+     "CSI-v1-thien_phu-menh-08",
+     "CSI-v1-thien_phu-menh-11"
+    ],
+    [
+     "CSI-v2-thien_dong-menh-11",
+     "CSI-v2-thien_dong-menh-24"
+    ]
+   ],
+   "resolution": "Not duplicates: each line is its own candidate (DSP-22 ruling: no union, no intersection). The last pair (J2:204/J2:338, Đồng-Lương) is the DSP-22 pattern but is not in the DSP-22 list (finding)."
+  },
+  {
+   "id": "DUP-7",
+   "kind": "IDENTICAL_TREE_DIFFERENT_CLAUSE",
+   "candidates": [
+    "CSI-v2-thien_dong-menh-16",
+    "CSI-v2-thien_dong-menh-17"
+   ],
+   "lines": [
+    "J2:209"
+   ],
+   "resolution": "Same condition (male, host present), different verdict phrases and domains. Kept; both are SPEC_ONLY (BLOCKED)."
+  }
+ ],
+ "d3PerProfile": {
+  "entries": {
+   "CSI-v2-thien_dong-menh-06": {
+    "leaf": "tu_hoa{menh, thien_dong, hoa_ky} inside the 羊陀火鈴忌 quorum; stem Canh is in the condition",
+    "perProfile": {
+     "quanshu-qing-ws2": "Canh Kỵ = Thiên Đồng: the 忌 member is present on every chart the condition admits (host in Mệnh), so one sát in the zone completes the quorum",
+     "t1-tan-bien-8-23": "same as quanshu-qing-ws2",
+     "iztro-nanpai-2f00e2ab": "same as quanshu-qing-ws2",
+     "RUNTIME_ENGINE": "same as quanshu-qing-ws2",
+     "quanshu-ming-w1-ai": "Canh Kỵ = Thiên Tướng, Khoa = Thiên Đồng: the encoded leaf can never match; the literal 忌 (any Hóa Kỵ meeting) is then Thiên Tướng's, which the tree does not encode"
+    },
+    "note": "Not a condition fix: the reading of 忌 as the host's own Hóa Kỵ is SPECS's, and D-3 is open. Record both; never resolve by migration (M-D5)."
+   },
+   "CSI-v2-thien_dong-menh-32": {
+    "leaf": "Hóa Kỵ of Thiên Đồng / Văn Xương / Văn Khúc in Mệnh, and of Thiên Cơ, Thái Âm, Xương, Khúc in the three directions",
+    "perProfile": {
+     "quanshu-ming-w1-ai": "Canh: Kỵ on Thiên Tướng (no listed star)",
+     "others": "Canh: Kỵ on Thiên Đồng (listed)"
+    },
+    "note": "Only the Canh row differs among the stems that reach these stars (DSP-02)."
+   },
+   "CSI-v1-thien_phu-menh-15": {
+    "leaf": "Hóa Quyền of Tử Vi / Vũ Khúc and Hóa Lộc of Liêm Trinh / Vũ Khúc (DSP-65 權祿)",
+    "perProfile": {
+     "all": "the Giáp/Ất/Canh/Kỷ/Nhâm rows that reach these stars agree in all five profiles"
+    },
+    "note": "SPEC_ONLY; the reading of 權祿 (DSP-65) is the open question, not the table."
+   },
+   "CSI-v1-thien_phu-menh-*": {
+    "leaf": "none encoded",
+    "perProfile": {
+     "quanshu-ming-w1-ai": "Nhâm Khoa = Thiên Phủ",
+     "quanshu-qing-ws2": "Nhâm Khoa = Thiên Phủ",
+     "others": "Nhâm Khoa = Tả Phù"
+    },
+    "note": "DSP-01 context: Nhâm-born Thiên Phủ rows (J2:242 甲庚壬) carry Hóa Khoa only under the 全書 profiles; no leaf reads it."
+   }
+  },
+  "rule": "Per-profile notes only. No Tứ Hóa variant is resolved by migration (M-D5); gap units carry no Tứ Hóa leaf."
+ },
+ "notAuthored": [
+  {
+   "clause": "紫微面紫色或白青，腰背肥滿",
+   "line": 127,
+   "reason": "Physical identity description; route to the STAR_IDENTITY record star-library-v2.tu_vi (no theme carries it). Wave 1 authored comparable openings as Mệnh units (pha_quan:02, thien_tuong:02); this packet does not, because the character half is already a STAR_IDENTITY theme and a Mệnh unit would be a second active encoding of it (M-D6). Owner question OQ-1."
+  },
+  {
+   "clause": "為人面方圓，容紅齒白",
+   "line": 237,
+   "reason": "Same as above for star-library-v2.thien_phu (themes gentle_learned_adaptable, resolves_calamity cover the rest of the sentence)."
+  },
+  {
+   "clause": "紫微天中第一星",
+   "line": 136,
+   "reason": "Identity phrase with no verdict."
+  },
+  {
+   "clause": "紫微女命守夫宮，三方吉拱便為榮，若逢殺破來沖破，衣祿盈余淫巧容",
+   "line": 142,
+   "reason": "Phu Thê operand (守夫宮): routed to phu_the:tu_vi."
+  },
+  {
+   "clause": "若是空門為吉利 (J2:139), 只宜空門享福人 (J2:246)",
+   "line": null,
+   "reason": "Vocational exceptions kept inside CSI-v1-tu_vi-menh-20 and CSI-v1-thien_phu-menh-13 as SPECS encodes them; splitting them would duplicate those candidates' verdicts. Wave 1b split J2:323 (thien_tuong:15b): inconsistency recorded (OQ-2)."
+  }
+ ],
+ "ownerQuestions": [
+  {
+   "id": "OQ-1",
+   "topic": "Identity openings as Mệnh units",
+   "question": "Should host-only identity sentences (appearance, character) be Mệnh placement units (Wave 1: pha_quan:02, thien_tuong:02, cu_mon:02a) or stay STAR_IDENTITY only (M-D6; star-library-v2 themes)? This packet follows M-D6 for tu_vi and thien_phu and flags the Wave 1 difference.",
+   "decision": "D-8a / M-D6"
+  },
+  {
+   "id": "OQ-2",
+   "topic": "Vocational exceptions",
+   "question": "Split 若是空門為吉利 / 只宜空門享福人 into their own units (wave 1b practice) or keep them inside the adverse candidate (SPECS practice)?",
+   "decision": "D-8"
+  },
+  {
+   "id": "OQ-3",
+   "topic": "Re-hosting CSI-v2-tu_vi-menh-01",
+   "question": "Approve F4 (Phá Quân host, literal 與文曲同度 at any seat; Tử Vi cell anchor when co-hosted).",
+   "decision": "D-8"
+  },
+  {
+   "id": "OQ-4",
+   "topic": "Cross-entry exclusion form",
+   "question": "For a co-host row in another star's entry (J2:184, 224, 274, 316, 338, 355, 372), which entry's counter-verses form the exclusion? SPECS uses the host entry; Wave 1 the row's own entry (EX-4/WHICH_ENTRY).",
+   "decision": "D-8"
+  }
+ ]
+}

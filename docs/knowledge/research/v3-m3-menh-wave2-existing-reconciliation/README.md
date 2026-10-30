@@ -22,11 +22,13 @@ These three cells were already encoded: 80 contextual SPECS candidates (27 + 33 
 | [validate-reconciliation.mjs](validate-reconciliation.mjs), [validate-reconciliation.test.mjs](validate-reconciliation.test.mjs) | research CI | Static validator (no engine): input and line hashes, every pointer and assert, candidate sets per cell, plan-row coverage, dispositions against the H-P1-3 report, fixes applied to in-memory copies (test ops, tree limits, node-origin coverage), gap-unit literal clauses, origins, conventions, witness rules, duplicate guard, verification binding, the Markdown anchor rule. 19 tamper tests (wrong data must fail) |
 | [SONNET_BUILD_SPEC.md](SONNET_BUILD_SPEC.md) | build spec | Remaining mechanical tasks: the authored/derived split and a builder, the engine witness tool, more tamper tests |
 
-The two JSON data files were produced by read-only scratch scripts outside the repository: engine casts, pointer resolution and hashes are recomputed from the committed inputs, never typed. A committed builder and witness tool are specified in [SONNET_BUILD_SPEC.md](SONNET_BUILD_SPEC.md).
+The two JSON data files were produced by read-only scratch scripts outside the repository: engine casts, pointer resolution and hashes are recomputed from the committed inputs, never typed. The committed builder and witness tool are specified in [SONNET_BUILD_SPEC.md](SONNET_BUILD_SPEC.md).
 
-Reproduce from the repository root:
+Reproduce from the repository root (`inventory.authored.json` holds the authored decisions; `build-inventory.mjs` derives the rest of `migration-inventory.json`; `tools/verify-witnesses.mjs` re-casts the witnesses with the production engine and needs the backend dependencies, `npm ci` in `backend/`):
 
 ```text
+node docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/build-inventory.mjs --check
+node docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/tools/verify-witnesses.mjs
 node docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/validate-reconciliation.mjs
 node --test docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/validate-reconciliation.test.mjs
 ```

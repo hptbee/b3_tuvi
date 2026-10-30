@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { load, validate, applyPatch, ROOT } from './validate-reconciliation.mjs';
+import { execFileSync } from 'node:child_process';
+import { load, validate, applyPatch, ROOT, PACKET } from './validate-reconciliation.mjs';
 
 const base = load();
 const copy = () => { const d = structuredClone(base); return d; };
@@ -43,3 +44,25 @@ test('LIVE_PEER external condition edited', () => { const d = copy(); const r = 
 test('gap-units.json changed without regenerating the verification', () => { const d = copy(); d.gapText += ' '; fails(d, /not bound to the current gap-units.json/); });
 test('7-character CJK run in README', () => { const d = copy(); d.markdown['README.md'] += '\n紫微守命最為良\n'; fails(d, /CJK run longer than six/); });
 test('applyPatch refuses a missing remove target', () => assert.throws(() => applyPatch({ a: 1 }, [{ op: 'remove', path: '/b' }]), /remove target missing/));
+
+// ---- builder (authored / derived split)
+const acand = (d, id) => d.authored.cells.flatMap((c) => c.candidates).find((c) => c.id === id);
+test('build-inventory --check reproduces the committed file byte for byte', () => {
+    const out = execFileSync(process.execPath, [join(PACKET, 'build-inventory.mjs'), '--check'], { encoding: 'utf8' });
+    assert.match(out, /PASS/);
+});
+test('derived inventory field edited without the authored file', () => { const d = copy(); d.inventory.totals.clauses += 1; fails(d, /not reproduced by build-inventory/); });
+test('authored coverage edited without regenerating the inventory', () => { const d = copy(); d.authored.cells[0].clauses[0].coverage = 'ENCODED'; fails(d, /not reproduced by build-inventory/); });
+test('authored clause carries a derived hash', () => { const d = copy(); d.authored.cells[0].clauses[0].clauseSha256 = 'a'.repeat(64); fails(d, /carries derived field clauseSha256/); });
+test('authored candidate carries derived pointers', () => { const d = copy(); acand(d, 'CSI-v1-tu_vi-menh-05').pointers = {}; fails(d, /carries derived field pointers/); });
+test('authored test op pins a value itself', () => { const d = copy(); d.authored.fixes[1].specsPatch[0].value = {}; fails(d, /test op must not carry a value/); });
+test('authored file gains a derived top-level section', () => { const d = copy(); d.authored.totals = {}; fails(d, /derived top-level section/); });
+test('builder refuses an unknown candidate on a plan row', () => { const d = copy(); d.authored.cells[2].clauses[5].candidates.push('CSI-v9-thien_phu-menh-99'); fails(d, /build-inventory.mjs failed/); });
+test('builder refuses a clause id that is not a plan row', () => { const d = copy(); d.authored.cells[0].clauses[0].clauseId = 'M3B1-tu_vi-99'; fails(d, /build-inventory.mjs failed/); });
+test('builder refuses node-origin rules that do not match the patched tree', () => {
+    const d = copy(); const op = d.authored.fixes.find((f) => f.id === 'F4').nodeOriginsPatch.find((o) => o.nodesFromCondition); op.nodesFromCondition.pop(); fails(d, /build-inventory.mjs failed.*node-origin rules/);
+});
+test('builder refuses a fix attached to the wrong candidate', () => { const d = copy(); acand(d, 'CSI-v1-tu_vi-menh-05').fix = 'F2'; fails(d, /build-inventory.mjs failed.*belongs to/); });
+test('builder refuses a patch whose pinned record id is unknown', () => { const d = copy(); d.authored.fixes[3].registerPatch[0].path = '/rows/@CSI-v9-none/anchors'; fails(d, /build-inventory.mjs failed/); });
+test('builder refuses a star-identity theme that does not exist', () => { const d = copy(); d.authored.cells[0].clauses[0].starIdentity[3].field = 'themes.no_such_theme'; fails(d, /build-inventory.mjs failed/); });
+test('builder refuses a gap unit that gap-units.json does not have', () => { const d = copy(); d.authored.cells[0].clauses.find((c) => c.gapUnits.length).gapUnits[0] = 'M3W2:menh:tu_vi:99'; fails(d, /build-inventory.mjs failed/); });

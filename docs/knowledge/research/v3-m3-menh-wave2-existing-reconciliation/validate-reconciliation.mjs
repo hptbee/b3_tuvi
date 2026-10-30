@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { build } from './build-inventory.mjs';
 
 export const PACKET = dirname(fileURLToPath(import.meta.url));
 export const ROOT = resolve(PACKET, '..', '..', '..', '..');
@@ -25,6 +26,7 @@ export function load() {
     }
     return {
         inventory, gapUnits: JSON.parse(gapText), gapText, texts, docs,
+        authored: JSON.parse(readFileSync(join(PACKET, 'inventory.authored.json'), 'utf8')),
         verification: JSON.parse(readFileSync(join(PACKET, 'witness-verification.json'), 'utf8')),
         localConventions: JSON.parse(readFileSync(join(PACKET, 'conventions.local.json'), 'utf8')),
         p2Conventions: JSON.parse(readLF('docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json')),
@@ -233,6 +235,26 @@ export function validate(d) {
         const m = text.replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '').match(/[㐀-鿿，]{7,}/g);
         if (m) P.push(`${f}: CJK run longer than six characters: ${m[0]}`);
     }
+    // 23-25. authored / derived split (builder)
+    const A = d.authored;
+    const DERIVED_CLAUSE = ['plan', 'line', 'lineSha256', 'layer', 'segments', 'clause', 'clauseSha256', 'encodability', 'planDependencies', 'pointer'];
+    const DERIVED_CAND = ['cellId', 'starId', 'sourceEntry', 'pairStars', 'classification', 'encodingStatus', 'origin', 'pointers', 'ref001Unit', 'evidence', 'planClauseIds', 'currentMigration', 'register', 'disputes', 'reasons', 'dataNotes'];
+    for (const c of A.cells) {
+        for (const r of c.clauses) for (const k of DERIVED_CLAUSE) if (k in r) P.push(`inventory.authored.json: ${r.clauseId} carries derived field ${k}`);
+        for (const r of c.candidates) {
+            for (const k of DERIVED_CAND) if (k in r) P.push(`inventory.authored.json: ${r.id} carries derived field ${k}`);
+            if (r.d1 && 'evidence' in r.d1) P.push(`inventory.authored.json: ${r.id} d1 carries derived field evidence`);
+        }
+    }
+    for (const f of A.fixes) {
+        for (const k of ['specsPatch', 'nodeOriginsPatch', 'registerPatch']) for (const o of f[k]) if (o.op === 'test' && 'value' in o) P.push(`inventory.authored.json: ${f.id} ${k}: a test op must not carry a value (derived)`);
+        if ('targets' in f) P.push(`inventory.authored.json: ${f.id} carries derived field targets`);
+    }
+    if ('totals' in A || 'inputs' in A || 'blockers' in A || 'disputes' in A || 'gapUnits' in A) P.push('inventory.authored.json: carries a derived top-level section');
+    try {
+        const rebuilt = build(A, { texts: d.texts, docs: d.docs });
+        if (!isDeepStrictEqual(rebuilt, inv)) P.push('migration-inventory.json is not reproduced by build-inventory.mjs from inventory.authored.json (run node build-inventory.mjs --check)');
+    } catch (e) { P.push(`build-inventory.mjs failed on inventory.authored.json: ${e.message}`); }
     return P;
 }
 
