@@ -232,6 +232,7 @@ export function inspectPreparedP2Unit(handle) {
         || !(data.unit.schemaVersion === 'b3.interpretation-v3/2'
             || data.unit.schemaVersion === 'b3.interpretation-v3/3' && data.unit.calculationLayer === 'NATAL')) return null;
     return freeze({unit: data.unit, relations: data.relations, disputes: data.disputes,
+        ...(data.archive?{archive:data.archive}:{}),
         executionBlockers: [...(data.executionBlockers ?? data.unit.provenance.migration.blockers)]});
 }
 
@@ -298,6 +299,9 @@ export function evaluateV3Applicability(unitHandle, chartHandle) {
     base.conventions = [...decisive].sort();
     base.nonDecisiveConventions = [...nonDecisive].filter(id => !decisive.has(id) && !unknown.has(id)).sort();
     if (base.result === 'APPLIES' && decisive.size) base.result = 'APPLIES_UNDER_CONVENTION';
+    if(data.interpretationAllowed===false && ['APPLIES','APPLIES_UNDER_CONVENTION'].includes(base.result)){
+        base.result='UNRESOLVED';base.errors.push(fault('/provenance/encodeStatus',`WAVE1_AUTHORITY_PENDING:${unit.provenance.encodeStatus}`));
+    }
     return freeze(base);
 }
 
@@ -335,12 +339,23 @@ export function evaluateV3Batch(handles, chartHandle) {
             const peerId = relation.left === data.unit.unitId ? relation.right : relation.left;
             const other = byId.get(peerId), palace = data.unit.anchors.palace.functionPalaceId;
             if (relation.anchors.functionPalace !== palace || other && other.data.unit.anchors.palace.functionPalaceId !== palace) return fail('RELATION_ANCHOR_MISMATCH');
-            const result = other?.intrinsic.result ?? 'UNRESOLVED';
+            let result = other?.intrinsic.result ?? 'UNRESOLVED';
+            // A pinned source condition may prove that a missing migration/external
+            // peer is absent. MATCH never grants a new interpretation: it stays
+            // UNKNOWN until that peer's canonical unit has adoption authority.
+            let absenceProof=null;
+            const absenceGuard=relation.absenceGuards?.[peerId];
+            if(!other&&absenceGuard){
+                const guard=runTree(absenceGuard.condition,'condition',charts.get(chartHandle),{schoolGuard:true,unitId:peerId});
+                absenceProof={source:absenceGuard.source,status:guard.status,trace:guard.trace};
+                if(!guard.invalid&&!guard.requiredInputMissing&&guard.status===N)result='DOES_NOT_APPLY';
+            }
             peers.push({ relationId: relation.id, unitId: peerId, result,
                 availability: other ? 'EVALUATED' : 'MISSING_ENCODING_OR_BATCH_MEMBER',
                 live: relation.peerEffect === 'LIVE_PEER' && ['APPLIES', 'APPLIES_UNDER_CONVENTION', 'UNRESOLVED'].includes(result),
                 peerEffect: relation.peerEffect, relationStatus: relation.status, relationType: relation.type,
                 relation, // Complete pinned evidence, scope, rulings and unresolved packet references.
+                ...(absenceProof?{absenceProof}:{}),
             });
         }
         results.push({ ...intrinsic, intrinsicResult: intrinsic.result, result: resolveRuleE(intrinsic.result, peers),

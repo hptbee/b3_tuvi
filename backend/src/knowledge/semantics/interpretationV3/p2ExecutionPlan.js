@@ -1,6 +1,7 @@
 // Private /3 execution bindings derived only after p2Encoding's registry/source validation.
 // Full replacement experiments are applied once, never replayed at each same-convention node.
 import { getStarById } from '../../../engine/starCatalog.js';
+import {wave1Family} from './p2Encoding.js';
 
 export function transformedDependency(node, identity) {
     const ids = [node.starId, node.star, ...(node.starIds ?? []), ...(node.stars ?? [])].filter(Boolean);
@@ -38,7 +39,9 @@ export function p2AlternativePlan(unit, raw, context) {
             Object.hasOwn(alternative, side) ? annotation(alternative[side], side) : unit[side]]));
         return { id: convention.id, origin: convention.origin, alternative: alternative.alternative, alternativeOrdinal: ordinal,
             scopes: scopes ?? [], side: sides.length === 2 ? 'joint' : sides[0], path: scopes?.length === 1 ? scopes[0].path : null,
-            alternativeMissing: false, generated: scopes ? { status: 'ADMISSIBLE', variants: [trees], reason: null }
+            alternativeMissing: false, generated: wave1Family(unit.unitId)&&convention.id==='SCH.BRIGHTNESS'
+                ? {status:'UNCOMPUTABLE',variants:[],reason:'WAVE1_BRIGHTNESS_PROFILE_NOT_ADOPTED'}
+                : scopes ? { status: 'ADMISSIBLE', variants: [trees], reason: null }
                 : { status: 'UNCOMPUTABLE', variants: [], reason: 'AMBIGUOUS_P2_ALTERNATIVE_BINDING' } };
     });
     // Missing experiments are disclosures, not executable alternatives or a decisive-set oracle.

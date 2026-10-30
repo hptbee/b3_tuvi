@@ -161,6 +161,9 @@
               "enum": [
                 "SIBLINGS",
                 "SPOUSE_KIN",
+                "SPOUSE",
+                "SPOUSE_AND_CHILDREN",
+                "KIN_GENERAL",
                 "KIN",
                 "CHILDREN",
                 "PARENTS"
@@ -238,6 +241,7 @@
         "encodeStatus": {
           "enum": [
             "READY",
+            "NEEDS_PREDICATE",
             "READY_PENDING_DECISION",
             "ENCODABLE_PENDING_RESEARCH"
           ]

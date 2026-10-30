@@ -1,5 +1,9 @@
 # Phân loại test backend
 
+`interpretationV3Wave1.test.mjs`: 386 frozen source-comparative ENGINE_CAST witnesses over 124 canonical charts; literal research expectations are retained alongside independently specified private-authority gate expectations. Thirteen READY units have APPLIES/convention-positive and negative coverage, two have contested-only positive evidence. Source/hash/AST/convention/archive/proxy/duplicate/migration/unknown-sex mutations are synthetic. No independent natal-formula certification, expert golden or editorial approval.
+
+`interpretationV3Wave1.integration.test.mjs`: source-comparative real positive/negative casts plus synthetic request/URL injections against the actual public gateway; research remains private and existing V3 candidates withheld. No release authorization.
+
 `interpretationV3P2Integration.test.mjs`: source-comparative ENGINE_CAST checks reuse six frozen P2 cast witnesses plus two explicit J2:691 cohost controls. Eight casts cover six units, not independently certified natal formulas; uncovered units and status axes remain UNVERIFIED/PARTIAL. Registry, AST, source, identity, missing-input, peer and size mutations are synthetic engineering controls, not new interpretation evidence.
 
 `interpretationV3P2Integration.integration.test.mjs`: synthetic public request/URL injection controls against the real withheld release gateway; no editorial review, publication grant or source authentication.
