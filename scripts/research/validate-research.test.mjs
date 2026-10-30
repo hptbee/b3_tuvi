@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
@@ -12,6 +13,7 @@ import {
   checkHistoricalExtensions, checkOverrides, applyOverrides, checkIndex, checkRefreshPin, checkRecords, checkComparisonEndpoints, checkClaims,
   packetsToValidate, discoverNewPackets, partitionPacketChecks, packetCommands, runPacketCommands, fileHashes, bufferHashes,
 } from './validate-research.mjs';
+import { storedBytes, proposeAdditions, pinBlobMismatches } from './freeze-research.mjs';
 import { buildIndex } from '../../docs/knowledge/research/knowledge-first-batch-35/refresh-index.mjs';
 import { checkEmbeddedSpans } from '../../docs/knowledge/research/knowledge-first-batch-18/validate.mjs';
 import { validateStatuses } from '../../docs/knowledge/research/knowledge-first-batch-7/validate.mjs';
@@ -405,4 +407,106 @@ test('real base-anchored CLI rejects manifest-blessed in-place evidence that bas
     fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,1)+'\n');
     const invalid=run();assert.equal(invalid.status,1);assert.match(invalid.stderr,/Packet check failed/);
   } finally {fs.rmSync(fixture,{recursive:true,force:true});}
+});
+
+// --- freeze tool pins the bytes Git stores, and --check verifies pins against the committed (index) blob ---
+const sha256Hex = (b) => crypto.createHash('sha256').update(b).digest('hex');
+function freezeFixture(attributes, files) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'freeze-stored-'));
+  const git = (...args) => execFileSync('git', ['-c', 'core.autocrlf=false', ...args], { cwd: root, stdio: 'pipe' });
+  git('init', '-q');
+  fs.writeFileSync(path.join(root, '.gitattributes'), attributes);
+  fs.mkdirSync(path.join(root, 'r'));
+  for (const [f, content] of Object.entries(files)) fs.writeFileSync(path.join(root, f), content);
+  return { root, git };
+}
+const inDir = (root, fn) => { const prev = process.cwd(); process.chdir(root); try { return fn(); } finally { process.chdir(prev); } };
+
+test('freeze pins the LF bytes Git will store for a CRLF-written text file, never the CRLF hash', () => {
+  const { root } = freezeFixture('* text=auto eol=lf\n', { 'r/a.md': 'one\r\ntwo\r\n' });
+  try {
+    inDir(root, () => {
+      const stored = storedBytes('r/a.md');
+      assert.equal(stored.toString(), 'one\ntwo\n');
+      const pin = sha256Hex(stored);
+      assert.equal(pin, sha256Hex(Buffer.from('one\ntwo\n')));
+      assert.notEqual(pin, sha256Hex(Buffer.from('one\r\ntwo\r\n')));
+      const cfg = { frozenManifest: 'm.json', frozenScope: ['r'], mutablePaths: [], researchRoot: 'r' };
+      fs.writeFileSync('m.json', JSON.stringify({ files: {} }));
+      assert.equal(proposeAdditions(cfg).additions['r/a.md'], pin);
+    });
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test('freeze pins raw CRLF bytes for a -text file and raw bytes for a binary file', () => {
+  const bin = Buffer.concat([Buffer.from('a\r\nb\0'), Buffer.from('c\r\nd\r\n')]);
+  const { root } = freezeFixture('* text=auto eol=lf\n*.dat -text\n', { 'r/keep.dat': 'x\r\ny\r\n', 'r/blob.bin': bin });
+  try {
+    inDir(root, () => {
+      assert.equal(sha256Hex(storedBytes('r/keep.dat')), sha256Hex(Buffer.from('x\r\ny\r\n')));
+      assert.equal(sha256Hex(storedBytes('r/blob.bin')), sha256Hex(bin));
+    });
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test('freeze refuses to pin when the Git blob id matches neither raw nor LF content, and writes nothing', () => {
+  const { root } = freezeFixture('* text=auto eol=lf\n', { 'r/a.md': 'plain\n' });
+  try {
+    inDir(root, () => {
+      const unrelated = () => 'a'.repeat(40);
+      assert.throws(() => storedBytes('r/a.md', { hashObject: unrelated }), /r\/a\.md.*refusing to pin/);
+      const cfg = { frozenManifest: 'm.json', frozenScope: ['r'], mutablePaths: [], researchRoot: 'r' };
+      fs.writeFileSync('m.json', JSON.stringify({ files: {} }));
+      assert.throws(() => proposeAdditions(cfg, { hashObject: unrelated }), /refusing to pin/);
+      assert.deepEqual(JSON.parse(fs.readFileSync('m.json', 'utf8')).files, {});
+    });
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test('freeze --check compares pins with the committed index blob (CRLF pin of an LF blob is a pinBlobMismatch)', () => {
+  const crlf = Buffer.from('one\r\ntwo\r\n'), lf = Buffer.from('one\ntwo\n');
+  const { root, git } = freezeFixture('* text=auto eol=lf\n', { 'r/a.md': crlf });
+  try {
+    git('add', '.gitattributes', 'r/a.md');
+    assert.equal(execFileSync('git', ['cat-file', '-p', ':r/a.md'], { cwd: root }).toString(), 'one\ntwo\n', 'blob is LF while the working copy stays CRLF');
+    const cfg = { frozenManifest: 'm.json', frozenScope: ['r'], mutablePaths: [], researchRoot: 'r' };
+    fs.mkdirSync(path.join(root, 'scripts/research'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'scripts/research/research-ci.config.json'), JSON.stringify(cfg));
+    const run = (pin) => {
+      fs.writeFileSync(path.join(root, 'm.json'), JSON.stringify({ files: { 'r/a.md': pin } }));
+      return spawnSync(process.execPath, [path.resolve('scripts/research/freeze-research.mjs'), '--check'], { cwd: root, encoding: 'utf8' });
+    };
+    const bad = run(sha256Hex(crlf));
+    assert.equal(bad.status, 1, bad.stderr);
+    assert.match(bad.stderr, /Frozen pin does not match committed \(index\) blob: r\/a\.md/);
+    assert.equal(JSON.parse(bad.stdout).pinBlobMismatch, 1);
+    const good = run(sha256Hex(lf));
+    assert.equal(good.status, 0, good.stderr);
+    assert.equal(JSON.parse(good.stdout).pinBlobMismatch, 0);
+    assert.deepEqual(inDir(root, () => pinBlobMismatches({ 'r/a.md': sha256Hex(crlf), 'r/untracked.md': 'x' }, cfg)), ['r/a.md']);
+    // A frozenOverrides hash of the committed blob is accepted, exactly as the validator's applyOverrides accepts it.
+    const withOverride = { ...cfg, frozenOverrides: { 'r/a.md': { sha256: sha256Hex(lf) } } };
+    assert.deepEqual(inDir(root, () => pinBlobMismatches({ 'r/a.md': sha256Hex(crlf) }, withOverride)), []);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test('freeze write mode exits 1 and leaves the manifest bytes unchanged when a new pin would not match the index blob', () => {
+  const { root, git } = freezeFixture('* text=auto eol=lf\n', { 'r/a.md': 'staged\n' });
+  try {
+    git('add', '.gitattributes', 'r/a.md');
+    fs.writeFileSync(path.join(root, 'r/a.md'), 'edited after staging\n');
+    const cfg = { frozenManifest: 'm.json', frozenScope: ['r'], mutablePaths: [], researchRoot: 'r' };
+    fs.mkdirSync(path.join(root, 'scripts/research'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'scripts/research/research-ci.config.json'), JSON.stringify(cfg));
+    const before = Buffer.from(JSON.stringify({ files: {} }));
+    fs.writeFileSync(path.join(root, 'm.json'), before);
+    const r = spawnSync(process.execPath, [path.resolve('scripts/research/freeze-research.mjs')], { cwd: root, encoding: 'utf8' });
+    assert.equal(r.status, 1, r.stderr);
+    assert.match(r.stderr, /Frozen pin does not match committed \(index\) blob: r\/a\.md/);
+    assert.ok(fs.readFileSync(path.join(root, 'm.json')).equals(before), 'manifest must not be written');
+    git('add', 'r/a.md');
+    const ok = spawnSync(process.execPath, [path.resolve('scripts/research/freeze-research.mjs')], { cwd: root, encoding: 'utf8' });
+    assert.equal(ok.status, 0, ok.stderr);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'm.json'), 'utf8')).files['r/a.md'], sha256Hex(Buffer.from('edited after staging\n')));
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
