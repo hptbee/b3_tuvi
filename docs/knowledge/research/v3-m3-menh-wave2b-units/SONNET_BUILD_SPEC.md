@@ -19,6 +19,8 @@ Then update README.md only in its "Status of this packet" section (say the build
 
 ## 2. Acceptance values (the reference build produced exactly these)
 
+> **Superseded after the review fixes (2026-10-30):** the committed build now gives 4 READY, 37 READY_PENDING_DECISION, 16 ENCODABLE_PENDING_RESEARCH, 3 NEEDS_PREDICATE, 2 MIGRATION_PENDING; 283 witnesses (71 POSITIVE, 169 NEGATIVE, 36 UNRESOLVED, 4 CONTESTED, 3 EXCLUDED); 471 alternatives; DECISION also maps M3W2B-SEAT-VARIANT to D-8; the seat-label alternative carries `sourceBoundReasons`. The values below are the original build.
+
 `node build-units.mjs` must print counts equal to:
 
 ```json

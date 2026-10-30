@@ -15,9 +15,9 @@
  },
  "counts": {
   "units": 62,
-  "witnesses": 281,
+  "witnesses": 283,
   "byRole": {
-   "POSITIVE": 69,
+   "POSITIVE": 71,
    "NEGATIVE": 169,
    "UNRESOLVED": 36,
    "CONTESTED": 4,
@@ -58,6 +58,7 @@
   "M3:menh:liem_trinh:22: DSP-11",
   "M3:menh:liem_trinh:22: B3-ADJ-v1-016",
   "M3:menh:liem_trinh:22: DSP-12",
+  "M3:menh:liem_trinh:23: M3W2B-IDLE-DEF",
   "M3:menh:liem_trinh:23: DSP-11",
   "M3:menh:liem_trinh:23: M3W2B-ABBREV-QU",
   "M3:menh:liem_trinh:23: B3-ADJ-v1-016",
@@ -94,6 +95,7 @@
   "M3:menh:that_sat:11: SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND (never changes the result in the pool)",
   "M3:menh:that_sat:11: SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND (never changes the result in the pool)",
   "M3:menh:that_sat:12: EX-4",
+  "M3:menh:that_sat:12: M3W2B-EX-DOMAIN",
   "M3:menh:that_sat:12: DSP-59",
   "M3:menh:that_sat:12: DSP-64",
   "M3:menh:that_sat:12: EX-2",
@@ -101,6 +103,7 @@
   "M3:menh:that_sat:12: SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND (never changes the result in the pool)",
   "M3:menh:that_sat:12: SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND (never changes the result in the pool)",
   "M3:menh:that_sat:13: EX-4",
+  "M3:menh:that_sat:13: M3W2B-EX-DOMAIN",
   "M3:menh:that_sat:13: DSP-59",
   "M3:menh:that_sat:13: DSP-64",
   "M3:menh:that_sat:13: EX-2",
@@ -3625,7 +3628,8 @@
     ],
     "alternativeResults": {
      "DSP-12/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
-     "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "UNRESOLVED"
+     "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "UNRESOLVED",
+     "RU.READING_OPEN/HOST_KY_NOT_COUNTED@condition:$.items[2]": "APPLIES"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "MATCH",
@@ -3699,7 +3703,8 @@
     "decisive": [],
     "alternativeResults": {
      "DSP-12/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
-     "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY"
+     "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/HOST_KY_NOT_COUNTED@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -3773,7 +3778,8 @@
     "decisive": [],
     "alternativeResults": {
      "DSP-12/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
-     "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY"
+     "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/HOST_KY_NOT_COUNTED@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -3845,7 +3851,8 @@
     "decisive": [],
     "alternativeResults": {
      "DSP-12/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
-     "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY"
+     "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/HOST_KY_NOT_COUNTED@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -3921,11 +3928,13 @@
     },
     "expected": "UNRESOLVED",
     "decisive": [
-     "DSP-12"
+     "DSP-12",
+     "RU.READING_OPEN"
     ],
     "alternativeResults": {
      "DSP-12/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
-     "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY"
+     "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY",
+     "RU.READING_OPEN/HOST_KY_NOT_COUNTED@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "MATCH",
@@ -6413,6 +6422,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
     },
     "tuHoaProfileResults": {
@@ -6508,6 +6518,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -6608,6 +6619,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -6702,6 +6714,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -6776,7 +6789,8 @@
     },
     "expected": "UNRESOLVED",
     "decisive": [
-     "EX-4"
+     "EX-4",
+     "M3W2B-IDLE-DEF"
     ],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[1].items[1].items[1]": "UNRESOLVED",
@@ -6799,6 +6813,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
@@ -6900,6 +6915,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "EXCLUDED",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "EXCLUDED"
     },
     "tuHoaProfileResults": {
@@ -7000,6 +7016,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
@@ -7095,6 +7112,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
     },
     "tuHoaProfileResults": {
@@ -7172,6 +7190,7 @@
     "alternativeResults": {
      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[1]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "APPLIES"
     },
@@ -7240,6 +7259,7 @@
     "alternativeResults": {
      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -7315,6 +7335,7 @@
     "alternativeResults": {
      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -7384,6 +7405,7 @@
     "alternativeResults": {
      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -7448,11 +7470,13 @@
     },
     "expected": "UNRESOLVED",
     "decisive": [
-     "EX-4"
+     "EX-4",
+     "M3W2B-IDLE-DEF"
     ],
     "alternativeResults": {
      "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[1]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
     },
@@ -7538,6 +7562,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
     },
     "tuHoaProfileResults": {
@@ -7630,6 +7655,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -7728,6 +7754,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -7827,6 +7854,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -7897,7 +7925,8 @@
     },
     "expected": "UNRESOLVED",
     "decisive": [
-     "EX-4"
+     "EX-4",
+     "M3W2B-IDLE-DEF"
     ],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[1].items[1].items[1]": "UNRESOLVED",
@@ -7920,6 +7949,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
@@ -8014,6 +8044,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
     },
     "tuHoaProfileResults": {
@@ -8112,6 +8143,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
     },
     "tuHoaProfileResults": {
@@ -8201,6 +8233,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -8295,6 +8328,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -8388,6 +8422,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -8457,7 +8492,8 @@
     },
     "expected": "UNRESOLVED",
     "decisive": [
-     "EX-4"
+     "EX-4",
+     "M3W2B-IDLE-DEF"
     ],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[1].items[1].items[1]": "UNRESOLVED",
@@ -8480,6 +8516,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
@@ -8579,6 +8616,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
@@ -8675,6 +8713,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
     },
     "tuHoaProfileResults": {
@@ -8770,6 +8809,8 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "APPLIES",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
     },
     "tuHoaProfileResults": {
@@ -8782,7 +8823,7 @@
     "tuHoaAgreement": "ALL_PROFILES_AGREE",
     "leafStatus": {
      "star_present@$.items[0]": "MATCH",
-     "branch@$.items[1]": "MATCH",
+     "branch@$.items[1].items[0]": "MATCH",
      "birth_stem@$.items[2]": "MATCH"
     },
     "why": "Every stated determinate operand holds (star_present, branch, birth_stem); result from the encoded tree: APPLIES_UNDER_CONVENTION."
@@ -8864,6 +8905,8 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -8876,7 +8919,7 @@
     "tuHoaAgreement": "ALL_PROFILES_AGREE",
     "leafStatus": {
      "star_present@$.items[0]": "MATCH",
-     "branch@$.items[1]": "MATCH",
+     "branch@$.items[1].items[0]": "MATCH",
      "birth_stem@$.items[2]": "NO_MATCH"
     },
     "why": "Host in Mệnh; only the birth_stem operand fails: DOES_NOT_APPLY."
@@ -8935,7 +8978,9 @@
      ]
     },
     "expected": "DOES_NOT_APPLY",
-    "decisive": [],
+    "decisive": [
+     "M3W2B-ATT-CONT"
+    ],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[1].items[1].items[1]": "DOES_NOT_APPLY",
      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1].items[1]": "DOES_NOT_APPLY",
@@ -8957,6 +9002,8 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -8969,7 +9016,7 @@
     "tuHoaAgreement": "ALL_PROFILES_AGREE",
     "leafStatus": {
      "star_present@$.items[0]": "MATCH",
-     "branch@$.items[1]": "NO_MATCH",
+     "branch@$.items[1].items[0]": "NO_MATCH",
      "birth_stem@$.items[2]": "MATCH"
     },
     "why": "Host in Mệnh; only the branch operand fails: DOES_NOT_APPLY."
@@ -9050,6 +9097,8 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -9062,7 +9111,7 @@
     "tuHoaAgreement": "ALL_PROFILES_AGREE",
     "leafStatus": {
      "star_present@$.items[0]": "NO_MATCH",
-     "branch@$.items[1]": "NO_MATCH",
+     "branch@$.items[1].items[0]": "NO_MATCH",
      "birth_stem@$.items[2]": "NO_MATCH"
     },
     "why": "The host is in the Mệnh zone but not in Mệnh: the anchor fails, DOES_NOT_APPLY."
@@ -9123,7 +9172,8 @@
     },
     "expected": "UNRESOLVED",
     "decisive": [
-     "EX-4"
+     "EX-4",
+     "M3W2B-IDLE-DEF"
     ],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[1].items[1].items[1]": "UNRESOLVED",
@@ -9146,6 +9196,8 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "UNRESOLVED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
@@ -9158,7 +9210,7 @@
     "tuHoaAgreement": "ALL_PROFILES_AGREE",
     "leafStatus": {
      "star_present@$.items[0]": "MATCH",
-     "branch@$.items[1]": "MATCH",
+     "branch@$.items[1].items[0]": "MATCH",
      "birth_stem@$.items[2]": "MATCH"
     },
     "why": "A chart where the unit evaluates UNRESOLVED."
@@ -9504,6 +9556,7 @@
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "EX-4/WHICH_ENTRY_THIEN_PHU@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
     },
     "tuHoaProfileResults": {
@@ -9596,6 +9649,7 @@
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "EX-4/WHICH_ENTRY_THIEN_PHU@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -9691,6 +9745,7 @@
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "EX-4/WHICH_ENTRY_THIEN_PHU@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -9786,6 +9841,7 @@
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "EX-4/WHICH_ENTRY_THIEN_PHU@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -9859,7 +9915,8 @@
     },
     "expected": "UNRESOLVED",
     "decisive": [
-     "EX-4"
+     "EX-4",
+     "M3W2B-IDLE-DEF"
     ],
     "alternativeResults": {
      "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[1].items[1].items[1]": "UNRESOLVED",
@@ -9883,6 +9940,7 @@
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "EX-4/WHICH_ENTRY_THIEN_PHU@exclusion:$": "APPLIES",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
@@ -9983,6 +10041,7 @@
      "EX-4/NOT_EXCLUSION@exclusion:$": "CONTESTED",
      "EX-4/WHICH_ENTRY_THIEN_PHU@exclusion:$": "UNRESOLVED",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "CONTESTED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "CONTESTED",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "CONTESTED"
     },
     "livePeers": [
@@ -10091,6 +10150,7 @@
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "EX-4/WHICH_ENTRY_THIEN_PHU@exclusion:$": "EXCLUDED",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
     },
     "tuHoaProfileResults": {
@@ -10186,6 +10246,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
@@ -10281,6 +10342,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -10374,6 +10436,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
@@ -10470,6 +10533,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "EXCLUDED",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "EXCLUDED"
     },
     "tuHoaProfileResults": {
@@ -10564,6 +10628,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
      "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
     },
     "tuHoaProfileResults": {
@@ -10637,7 +10702,8 @@
     },
     "expected": "UNRESOLVED",
     "decisive": [
-     "EX-1"
+     "EX-1",
+     "M3W2B-IDLE-DEF"
     ],
     "alternativeResults": {
      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[0].items[1].items[1]": "UNRESOLVED",
@@ -10648,6 +10714,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "EX-1/NO_TAIL@exclusion:$": "CONTESTED",
      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "UNRESOLVED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[0]": "CONTESTED",
      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
      "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
     },
@@ -10729,6 +10796,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[0]": "DOES_NOT_APPLY",
      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
     },
@@ -10815,6 +10883,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[0]": "DOES_NOT_APPLY",
      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
     },
@@ -10897,6 +10966,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
      "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[0]": "DOES_NOT_APPLY",
      "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
     },
@@ -10979,6 +11049,7 @@
      "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
      "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED",
      "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "UNRESOLVED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[0]": "UNRESOLVED",
      "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
      "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
     },
@@ -11054,14 +11125,17 @@
      ]
     },
     "expected": "UNRESOLVED",
-    "decisive": [],
+    "decisive": [
+     "M3W2B-IDLE-DEF"
+    ],
     "alternativeResults": {
      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "UNRESOLVED",
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "UNRESOLVED",
      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "UNRESOLVED",
      "DSP-59/HOST_ANY@condition:$.items[3]": "UNRESOLVED",
      "DSP-64/ZONE_HOST@condition:$.items[3]": "UNRESOLVED",
-     "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "UNRESOLVED"
+     "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "UNRESOLVED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -11135,7 +11209,8 @@
      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "DOES_NOT_APPLY",
      "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
-     "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY"
+     "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -11214,7 +11289,8 @@
      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "DOES_NOT_APPLY",
      "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
-     "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY"
+     "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -11292,7 +11368,8 @@
      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "DOES_NOT_APPLY",
      "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
      "DSP-64/ZONE_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
-     "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY"
+     "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
@@ -11362,14 +11439,17 @@
      ]
     },
     "expected": "UNRESOLVED",
-    "decisive": [],
+    "decisive": [
+     "M3W2B-IDLE-DEF"
+    ],
     "alternativeResults": {
      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "UNRESOLVED",
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "UNRESOLVED",
      "DSP-59/ALL_MEMBERS@condition:$.items[3]": "UNRESOLVED",
      "DSP-59/HOST_ANY@condition:$.items[3]": "UNRESOLVED",
      "DSP-64/ZONE_HOST@condition:$.items[3]": "UNRESOLVED",
-     "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "UNRESOLVED"
+     "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "UNRESOLVED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "tuHoaProfileResults": {
      "quanshu-ming-w1-ai": "UNRESOLVED",
@@ -11440,8 +11520,11 @@
      ]
     },
     "expected": "UNRESOLVED",
-    "decisive": [],
+    "decisive": [
+     "M3W2B-IDLE-DEF"
+    ],
     "alternativeResults": {
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[3]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
     },
     "leafStatus": {
@@ -11507,6 +11590,7 @@
     "expected": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[3]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
     "leafStatus": {
@@ -11573,6 +11657,7 @@
     "expected": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[3]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
     "leafStatus": {
@@ -11638,6 +11723,7 @@
     "expected": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[3]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
     "leafStatus": {
@@ -11701,9 +11787,12 @@
      ]
     },
     "expected": "UNRESOLVED",
-    "decisive": [],
+    "decisive": [
+     "M3W2B-IDLE-DEF"
+    ],
     "alternativeResults": {
      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
     },
     "leafStatus": {
@@ -11770,6 +11859,7 @@
     "decisive": [],
     "alternativeResults": {
      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
     "leafStatus": {
@@ -11837,6 +11927,7 @@
     "decisive": [],
     "alternativeResults": {
      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
     "leafStatus": {
@@ -11903,6 +11994,7 @@
     "decisive": [],
     "alternativeResults": {
      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
+     "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
     "leafStatus": {
@@ -14693,7 +14785,9 @@
     },
     "expected": "APPLIES",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1]": "APPLIES"
+    },
     "leafStatus": {
      "star_present@$.items[0]": "MATCH",
      "branch@$.items[1]": "MATCH",
@@ -14753,7 +14847,9 @@
     },
     "expected": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1]": "DOES_NOT_APPLY"
+    },
     "leafStatus": {
      "star_present@$.items[0]": "MATCH",
      "branch@$.items[1]": "MATCH",
@@ -14815,7 +14911,9 @@
     },
     "expected": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1]": "DOES_NOT_APPLY"
+    },
     "leafStatus": {
      "star_present@$.items[0]": "MATCH",
      "branch@$.items[1]": "NO_MATCH",
@@ -14876,13 +14974,79 @@
     },
     "expected": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1]": "DOES_NOT_APPLY"
+    },
     "leafStatus": {
      "star_present@$.items[0]": "NO_MATCH",
      "branch@$.items[1]": "MATCH",
      "birth_stem@$.items[2]": "NO_MATCH"
     },
     "why": "The host is in the Mệnh zone but not in Mệnh: the anchor fails, DOES_NOT_APPLY."
+   },
+   {
+    "id": "applies_under_convention",
+    "role": "POSITIVE",
+    "cast": {
+     "year": 1999,
+     "month": 8,
+     "day": 23,
+     "hour": 18,
+     "gender": 1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Hợi",
+       "main": [
+        "that_sat",
+        "tu_vi"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Kỷ",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Kỷ",
+     "yearBranch": "Mão",
+     "sex": "male",
+     "menhBranch": "Hợi",
+     "menhMain": [
+      "that_sat",
+      "tu_vi"
+     ],
+     "menhOther": [
+      "bach_ho",
+      "duong_phu",
+      "hi_than",
+      "phong_cao"
+     ],
+     "thanPalace": "thien_di",
+     "thanBranch": "Tị",
+     "menhZone": [
+      "menh@Hợi:bach_ho+duong_phu+hi_than+phong_cao+that_sat+tu_vi",
+      "quan_loc@Mão:liem_trinh+pha_quan+thai_phu+thai_tue+thien_hinh+thien_khoc+tieu_hao",
+      "tai_bach@Mùi:giai_than+hoa_cai+hoa_loc+hoa_quyen+kinh_duong+linh_tinh+long_tri+phuong_cac+quan_phu_1ee7+quan_phu_f9+tham_lang+thien_dieu+thien_y+vu_khuc",
+      "thien_di@Tị:co_than+da_la+luc_si+pha_toai+tang_mon+thien_ma+thien_phu"
+     ]
+    },
+    "expected": "APPLIES_UNDER_CONVENTION",
+    "decisive": [
+     "M3W2B-SEAT-VARIANT"
+    ],
+    "alternativeResults": {
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1]": "DOES_NOT_APPLY"
+    },
+    "leafStatus": {
+     "star_present@$.items[0]": "MATCH",
+     "branch@$.items[1]": "MATCH",
+     "birth_stem@$.items[2]": "MATCH"
+    },
+    "why": "A chart where the unit evaluates APPLIES_UNDER_CONVENTION."
    }
   ],
   "M3:menh:that_sat:07b": [
@@ -14940,11 +15104,13 @@
      "M3W2B-STEM-BRANCH-LIST"
     ],
     "alternativeResults": {
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "APPLIES",
      "M3W2B-STEM-BRANCH-LIST/YEAR_PILLAR@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "leafStatus": {
      "star_present@$.items[0]": "MATCH",
-     "branch@$.items[1]": "MATCH"
+     "branch@$.items[1].items[0]": "MATCH"
     },
     "why": "Every stated determinate operand holds (star_present, branch); result from the encoded tree: APPLIES_UNDER_CONVENTION."
    },
@@ -15001,13 +15167,18 @@
      ]
     },
     "expected": "DOES_NOT_APPLY",
-    "decisive": [],
+    "decisive": [
+     "M3W2B-ATT-CONT",
+     "M3W2B-SEAT-VARIANT"
+    ],
     "alternativeResults": {
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "UNRESOLVED",
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "UNRESOLVED",
      "M3W2B-STEM-BRANCH-LIST/YEAR_PILLAR@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "leafStatus": {
      "star_present@$.items[0]": "MATCH",
-     "branch@$.items[1]": "NO_MATCH"
+     "branch@$.items[1].items[0]": "NO_MATCH"
     },
     "why": "Host in Mệnh; only the branch operand fails: DOES_NOT_APPLY."
    },
@@ -15065,11 +15236,13 @@
     "expected": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "DOES_NOT_APPLY",
      "M3W2B-STEM-BRANCH-LIST/YEAR_PILLAR@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "leafStatus": {
      "star_present@$.items[0]": "NO_MATCH",
-     "branch@$.items[1]": "MATCH"
+     "branch@$.items[1].items[0]": "MATCH"
     },
     "why": "The host is in the Mệnh zone but not in Mệnh: the anchor fails, DOES_NOT_APPLY."
    },
@@ -15128,11 +15301,13 @@
     "expected": "DOES_NOT_APPLY",
     "decisive": [],
     "alternativeResults": {
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "DOES_NOT_APPLY",
      "M3W2B-STEM-BRANCH-LIST/YEAR_PILLAR@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "leafStatus": {
      "star_present@$.items[0]": "NO_MATCH",
-     "branch@$.items[1]": "NO_MATCH"
+     "branch@$.items[1].items[0]": "NO_MATCH"
     },
     "why": "The host is not in Mệnh: DOES_NOT_APPLY."
    },
@@ -15191,11 +15366,13 @@
      "M3W2B-STEM-BRANCH-LIST"
     ],
     "alternativeResults": {
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "UNRESOLVED",
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "UNRESOLVED",
      "M3W2B-STEM-BRANCH-LIST/YEAR_PILLAR@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "leafStatus": {
      "star_present@$.items[0]": "MATCH",
-     "branch@$.items[1]": "MATCH"
+     "branch@$.items[1].items[0]": "MATCH"
     },
     "why": "A chart where the unit evaluates UNRESOLVED."
    },
@@ -15256,9 +15433,12 @@
     },
     "expected": "CONTESTED",
     "decisive": [
+     "M3W2B-SEAT-VARIANT",
      "M3W2B-STEM-BRANCH-LIST"
     ],
     "alternativeResults": {
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "CONTESTED",
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "DOES_NOT_APPLY",
      "M3W2B-STEM-BRANCH-LIST/YEAR_PILLAR@condition:$.items[2]": "UNRESOLVED"
     },
     "livePeers": [
@@ -15266,7 +15446,7 @@
     ],
     "leafStatus": {
      "star_present@$.items[0]": "MATCH",
-     "branch@$.items[1]": "MATCH"
+     "branch@$.items[1].items[0]": "MATCH"
     },
     "why": "A chart where the unit evaluates CONTESTED."
    }
@@ -15324,10 +15504,13 @@
     },
     "expected": "APPLIES",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "APPLIES"
+    },
     "leafStatus": {
      "star_present@$.items[0]": "MATCH",
-     "branch@$.items[1]": "MATCH",
+     "branch@$.items[1].items[0]": "MATCH",
      "birth_stem@$.items[2]": "MATCH"
     },
     "why": "Every stated determinate operand holds (star_present, branch, birth_stem); result from the encoded tree: APPLIES."
@@ -15387,10 +15570,13 @@
     },
     "expected": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "DOES_NOT_APPLY"
+    },
     "leafStatus": {
      "star_present@$.items[0]": "MATCH",
-     "branch@$.items[1]": "MATCH",
+     "branch@$.items[1].items[0]": "MATCH",
      "birth_stem@$.items[2]": "NO_MATCH"
     },
     "why": "Host in Mệnh; only the birth_stem operand fails: DOES_NOT_APPLY."
@@ -15449,11 +15635,16 @@
      ]
     },
     "expected": "DOES_NOT_APPLY",
-    "decisive": [],
-    "alternativeResults": {},
+    "decisive": [
+     "M3W2B-ATT-CONT"
+    ],
+    "alternativeResults": {
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "DOES_NOT_APPLY"
+    },
     "leafStatus": {
      "star_present@$.items[0]": "MATCH",
-     "branch@$.items[1]": "NO_MATCH",
+     "branch@$.items[1].items[0]": "NO_MATCH",
      "birth_stem@$.items[2]": "MATCH"
     },
     "why": "Host in Mệnh; only the branch operand fails: DOES_NOT_APPLY."
@@ -15511,13 +15702,82 @@
     },
     "expected": "DOES_NOT_APPLY",
     "decisive": [],
-    "alternativeResults": {},
+    "alternativeResults": {
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "DOES_NOT_APPLY"
+    },
     "leafStatus": {
      "star_present@$.items[0]": "NO_MATCH",
-     "branch@$.items[1]": "MATCH",
+     "branch@$.items[1].items[0]": "MATCH",
      "birth_stem@$.items[2]": "NO_MATCH"
     },
     "why": "The host is in the Mệnh zone but not in Mệnh: the anchor fails, DOES_NOT_APPLY."
+   },
+   {
+    "id": "applies_under_convention",
+    "role": "POSITIVE",
+    "cast": {
+     "year": 1998,
+     "month": 8,
+     "day": 11,
+     "hour": 16,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Hợi",
+       "main": [
+        "that_sat",
+        "tu_vi"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Mậu",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Mậu",
+     "yearBranch": "Dần",
+     "sex": "female",
+     "menhBranch": "Hợi",
+     "menhMain": [
+      "that_sat",
+      "tu_vi"
+     ],
+     "menhOther": [
+      "kiep_sat",
+      "linh_tinh",
+      "phi_liem",
+      "phuc_duc",
+      "thien_duc"
+     ],
+     "thanPalace": "quan_loc",
+     "thanBranch": "Mão",
+     "menhZone": [
+      "menh@Hợi:kiep_sat+linh_tinh+phi_liem+phuc_duc+that_sat+thien_duc+tu_vi",
+      "quan_loc@Mão:dao_hoa+dia_khong+liem_trinh+pha_quan+thanh_long+thien_khong+thien_phuc+thien_quan+thieu_duong",
+      "tai_bach@Mùi:dia_kiep+hoa_loc+nguyet_duc+phuc_binh+tham_lang+thien_hy+thien_viet+tu_phu+vu_khuc",
+      "thien_di@Tị:bac_si+co_than+dau_quan+hoa_khoa+hoa_tinh+huu_bat+loc_ton+luu_ha+thien_phu+thien_tho+thieu_am"
+     ]
+    },
+    "expected": "APPLIES_UNDER_CONVENTION",
+    "decisive": [
+     "M3W2B-SEAT-VARIANT"
+    ],
+    "alternativeResults": {
+     "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+     "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "DOES_NOT_APPLY"
+    },
+    "leafStatus": {
+     "star_present@$.items[0]": "MATCH",
+     "branch@$.items[1].items[0]": "MATCH",
+     "birth_stem@$.items[2]": "MATCH"
+    },
+    "why": "A chart where the unit evaluates APPLIES_UNDER_CONVENTION."
    }
   ],
   "M3:menh:that_sat:08a": [
@@ -16704,17 +16964,17 @@
     "id": "positive",
     "role": "POSITIVE",
     "cast": {
-     "year": 1997,
-     "month": 3,
-     "day": 7,
-     "hour": 4,
-     "gender": -1
+     "year": 2009,
+     "month": 5,
+     "day": 13,
+     "hour": 21,
+     "gender": 1
     },
     "requiredFacts": {
      "palaces": [
       {
        "palace": "menh",
-       "branch": "Tí",
+       "branch": "Ngọ",
        "main": [
         "that_sat"
        ],
@@ -16722,33 +16982,38 @@
        "lacks": []
       }
      ],
-     "birthStem": "Đinh",
-     "sex": "female"
+     "birthStem": "Kỷ",
+     "sex": "male"
     },
     "observed": {
-     "birthStem": "Đinh",
+     "birthStem": "Kỷ",
      "yearBranch": "Sửu",
-     "sex": "female",
-     "menhBranch": "Tí",
+     "sex": "male",
+     "menhBranch": "Ngọ",
      "menhMain": [
       "that_sat"
      ],
      "menhOther": [
-      "phi_liem",
-      "truc_phu"
+      "bac_si",
+      "dao_hoa",
+      "loc_ton",
+      "luu_ha",
+      "nguyet_duc",
+      "tu_phu"
      ],
-     "thanPalace": "quan_loc",
+     "thanPalace": "phu_the",
      "thanBranch": "Thìn",
      "menhZone": [
-      "menh@Tí:phi_liem+that_sat+truc_phu",
-      "quan_loc@Thìn:luu_ha+pha_quan+phong_cao+phuc_binh+ta_phu+thien_la+thieu_am",
-      "tai_bach@Thân:linh_tinh+long_duc+tam_thai+thai_phu+tham_lang+thanh_long+thien_giai+thien_hy+van_xuong",
-      "thien_di@Ngọ:bac_si+bat_toa+dao_hoa+loc_ton+nguyet_duc+thien_phu+tu_phu+van_khuc+vu_khuc"
+      "menh@Ngọ:bac_si+dao_hoa+loc_ton+luu_ha+nguyet_duc+that_sat+tu_phu",
+      "quan_loc@Tuất:benh_phu+dia_giai+dia_kiep+dia_vong+pha_quan+phuc_duc+qua_tu+thien_duc+thien_quy",
+      "tai_bach@Dần:co_than+hoa_quyen+hong_loan+kiep_sat+quoc_an+tham_lang+thien_khong+thien_phuc+thieu_duong+tuong_quan",
+      "thien_di@Tí:dia_khong+hoa_loc+phi_liem+thien_hinh+thien_khoi+thien_phu+truc_phu+vu_khuc"
      ]
     },
     "expected": "UNRESOLVED",
     "decisive": [
-     "EX-4"
+     "EX-4",
+     "M3W2B-EX-DOMAIN"
     ],
     "alternativeResults": {
      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[1].items[0].items[1]": "UNRESOLVED",
@@ -16778,6 +17043,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "CONTESTED",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "CONTESTED",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
     },
@@ -16873,6 +17139,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -16969,6 +17236,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -17064,6 +17332,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -17080,17 +17349,17 @@
     "id": "positive",
     "role": "POSITIVE",
     "cast": {
-     "year": 2021,
-     "month": 5,
-     "day": 6,
-     "hour": 13,
+     "year": 1996,
+     "month": 1,
+     "day": 8,
+     "hour": 17,
      "gender": -1
     },
     "requiredFacts": {
      "palaces": [
       {
        "palace": "menh",
-       "branch": "Dậu",
+       "branch": "Mão",
        "main": [
         "that_sat",
         "vu_khuc"
@@ -17099,40 +17368,38 @@
        "lacks": []
       }
      ],
-     "birthStem": "Tân",
+     "birthStem": "Ất",
      "sex": "female"
     },
     "observed": {
-     "birthStem": "Tân",
-     "yearBranch": "Sửu",
+     "birthStem": "Ất",
+     "yearBranch": "Hợi",
      "sex": "female",
-     "menhBranch": "Dậu",
+     "menhBranch": "Mão",
      "menhMain": [
       "that_sat",
       "vu_khuc"
      ],
      "menhOther": [
       "bac_si",
-      "bach_ho",
-      "dia_giai",
-      "giai_than",
       "loc_ton",
-      "phong_cao",
-      "phuong_cac",
-      "thien_quan"
+      "long_tri",
+      "quan_phu_f9",
+      "thai_phu"
      ],
-     "thanPalace": "phuc_duc",
-     "thanBranch": "Hợi",
+     "thanPalace": "thien_di",
+     "thanBranch": "Dậu",
      "menhZone": [
-      "menh@Dậu:bac_si+bach_ho+dia_giai+giai_than+loc_ton+phong_cao+phuong_cac+that_sat+thien_quan+vu_khuc",
-      "quan_loc@Sửu:hoa_cai+pha_quan+pha_toai+thai_phu+thai_tue+tu_vi+tuong_quan",
-      "tai_bach@Tị:benh_phu+liem_trinh+long_tri+quan_phu_f9+quoc_an+tham_lang+thien_khoc+thien_phuc",
-      "thien_di@Mão:hoa_ky+linh_tinh+luu_ha+phi_liem+tang_mon+thien_dieu+thien_phu+thien_y+van_xuong"
+      "menh@Mão:bac_si+loc_ton+long_tri+quan_phu_f9+thai_phu+that_sat+vu_khuc",
+      "quan_loc@Mùi:bach_ho+bat_toa+hoa_cai+hoa_khoa+pha_quan+tam_thai+thien_hinh+thien_khoc+tu_vi+tuong_quan",
+      "tai_bach@Hợi:benh_phu+giai_than+liem_trinh+phong_cao+phuong_cac+quoc_an+thai_tue+tham_lang+thien_dieu+thien_y",
+      "thien_di@Dậu:dieu_khach+pha_toai+phi_liem+thien_phu+thien_quy"
      ]
     },
     "expected": "UNRESOLVED",
     "decisive": [
-     "EX-4"
+     "EX-4",
+     "M3W2B-EX-DOMAIN"
     ],
     "alternativeResults": {
      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[1].items[0].items[1]": "UNRESOLVED",
@@ -17163,6 +17430,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
      "EX-2/ANY_SINGLE@exclusion:$.items[4].items[1].items[1]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "CONTESTED",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "CONTESTED",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
     },
@@ -17261,6 +17529,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[4].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -17361,6 +17630,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[4].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -17459,6 +17729,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[4].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -17553,6 +17824,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "UNRESOLVED",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
     },
@@ -17644,6 +17916,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -17738,6 +18011,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -17830,6 +18104,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -17923,6 +18198,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "UNRESOLVED",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
     },
@@ -18016,6 +18292,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "UNRESOLVED",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
     },
@@ -18107,6 +18384,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -18200,6 +18478,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -18292,6 +18571,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "UNRESOLVED",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
     },
@@ -18308,11 +18588,11 @@
     "id": "positive",
     "role": "POSITIVE",
     "cast": {
-     "year": 1974,
-     "month": 11,
-     "day": 20,
-     "hour": 5,
-     "gender": 1
+     "year": 1990,
+     "month": 12,
+     "day": 13,
+     "hour": 6,
+     "gender": -1
     },
     "requiredFacts": {
      "palaces": [
@@ -18326,39 +18606,41 @@
        "lacks": []
       }
      ],
-     "birthStem": "Giáp",
-     "sex": "male"
+     "birthStem": "Canh",
+     "sex": "female"
     },
     "observed": {
-     "birthStem": "Giáp",
-     "yearBranch": "Dần",
-     "sex": "male",
+     "birthStem": "Canh",
+     "yearBranch": "Ngọ",
+     "sex": "female",
      "menhBranch": "Thân",
      "menhMain": [
       "that_sat"
      ],
      "menhOther": [
-      "dau_quan",
+      "an_quang",
+      "bac_si",
+      "co_than",
       "dia_khong",
-      "giai_than",
-      "phi_liem",
-      "phuong_cac",
-      "thien_hu",
+      "loc_ton",
+      "luu_ha",
+      "tang_mon",
       "thien_ma",
-      "tue_pha"
+      "thien_tho"
      ],
      "thanPalace": "thien_di",
      "thanBranch": "Dần",
      "menhZone": [
-      "menh@Thân:dau_quan+dia_khong+giai_than+phi_liem+phuong_cac+that_sat+thien_hu+thien_ma+tue_pha",
-      "quan_loc@Tí:an_quang+dieu_khach+hoa_quyen+linh_tinh+pha_quan+phuc_binh",
-      "tai_bach@Thìn:dia_giai+hoa_tinh+tang_mon+tham_lang+thanh_long+thien_khoc+thien_la+thien_tho",
-      "thien_di@Dần:bac_si+dia_kiep+loc_ton+thai_tue+thien_phu+thien_quy+tu_vi"
+      "menh@Thân:an_quang+bac_si+co_than+dia_khong+loc_ton+luu_ha+tang_mon+that_sat+thien_ma+thien_tho",
+      "quan_loc@Tí:benh_phu+dau_quan+pha_quan+thien_hu+thien_khoc+tue_pha",
+      "tai_bach@Thìn:dia_giai+dieu_khach+giai_than+phuong_cac+qua_tu+quoc_an+tham_lang+thien_la+tuong_quan",
+      "thien_di@Dần:bach_ho+dia_kiep+phi_liem+thien_phu+thien_tai+thien_tru+tu_vi"
      ]
     },
     "expected": "UNRESOLVED",
     "decisive": [
-     "EX-4"
+     "EX-4",
+     "M3W2B-EX-DOMAIN"
     ],
     "alternativeResults": {
      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[1].items[0].items[1]": "UNRESOLVED",
@@ -18388,6 +18670,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
     },
@@ -18478,6 +18761,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -18573,6 +18857,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -18664,6 +18949,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -18730,7 +19016,8 @@
     },
     "expected": "UNRESOLVED",
     "decisive": [
-     "EX-4"
+     "EX-4",
+     "M3W2B-EX-DOMAIN"
     ],
     "alternativeResults": {
      "DSP-11/RULED_ZONE_COUNTS@exclusion:$.items[1].items[0].items[1]": "UNRESOLVED",
@@ -18761,6 +19048,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
      "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "APPLIES",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "APPLIES",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
     },
@@ -18855,6 +19143,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -18951,6 +19240,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -19045,6 +19335,7 @@
      "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
      "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
      "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "DOES_NOT_APPLY",
+     "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
      "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
     },
@@ -20336,20 +20627,19 @@
     "id": "negative_vary_branch",
     "role": "NEGATIVE",
     "cast": {
-     "year": 1984,
-     "month": 4,
-     "day": 4,
-     "hour": 22,
+     "year": 1974,
+     "month": 11,
+     "day": 20,
+     "hour": 5,
      "gender": 1
     },
     "requiredFacts": {
      "palaces": [
       {
        "palace": "menh",
-       "branch": "Tị",
+       "branch": "Thân",
        "main": [
-        "that_sat",
-        "tu_vi"
+        "that_sat"
        ],
        "has": [],
        "lacks": []
@@ -20360,43 +20650,38 @@
     },
     "observed": {
      "birthStem": "Giáp",
-     "yearBranch": "Tí",
+     "yearBranch": "Dần",
      "sex": "male",
-     "menhBranch": "Tị",
+     "menhBranch": "Thân",
      "menhMain": [
-      "that_sat",
-      "tu_vi"
+      "that_sat"
      ],
      "menhOther": [
-      "bat_toa",
-      "kiep_sat",
-      "nguyet_duc",
-      "pha_toai",
-      "thai_phu",
-      "thien_tai",
-      "thien_tru",
-      "tieu_hao",
-      "tu_phu",
-      "van_tinh"
+      "dau_quan",
+      "dia_khong",
+      "giai_than",
+      "phi_liem",
+      "phuong_cac",
+      "thien_hu",
+      "thien_ma",
+      "tue_pha"
      ],
-     "thanPalace": "phu_the",
-     "thanBranch": "Mão",
+     "thanPalace": "thien_di",
+     "thanBranch": "Dần",
      "menhZone": [
-      "menh@Tị:bat_toa+kiep_sat+nguyet_duc+pha_toai+thai_phu+that_sat+thien_tai+thien_tru+tieu_hao+tu_phu+tu_vi+van_tinh",
-      "quan_loc@Dậu:dao_hoa+dau_quan+dia_giai+hi_than+hoa_loc+hoa_quyen+liem_trinh+luu_ha+pha_quan+phuc_duc+tam_thai+thien_duc+thien_hy+thien_phuc",
-      "tai_bach@Sửu:an_quang+da_la+hoa_khoa+hoa_tinh+phong_cao+quan_phu_1ee7+tham_lang+thien_khoi+thien_khong+thien_quy+thieu_duong+vu_khuc",
-      "thien_di@Hợi:dai_hao+linh_tinh+thien_hinh+thien_phu+truc_phu+van_xuong"
+      "menh@Thân:dau_quan+dia_khong+giai_than+phi_liem+phuong_cac+that_sat+thien_hu+thien_ma+tue_pha",
+      "quan_loc@Tí:an_quang+dieu_khach+hoa_quyen+linh_tinh+pha_quan+phuc_binh",
+      "tai_bach@Thìn:dia_giai+hoa_tinh+tang_mon+tham_lang+thanh_long+thien_khoc+thien_la+thien_tho",
+      "thien_di@Dần:bac_si+dia_kiep+loc_ton+thai_tue+thien_phu+thien_quy+tu_vi"
      ]
     },
     "expected": "DOES_NOT_APPLY",
-    "decisive": [
-     "M3W2B-IDLE-DEF"
-    ],
+    "decisive": [],
     "alternativeResults": {
      "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
      "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
      "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
-     "M3W2B-IDLE-DEF/OPEN_READING@condition:$.items[2]": "UNRESOLVED"
+     "M3W2B-IDLE-DEF/OPEN_READING@condition:$.items[2]": "DOES_NOT_APPLY"
     },
     "leafStatus": {
      "native_sex@$.items[0]": "MATCH",
@@ -20552,17 +20837,17 @@
     "id": "positive",
     "role": "POSITIVE",
     "cast": {
-     "year": 1990,
+     "year": 1978,
      "month": 12,
-     "day": 13,
-     "hour": 6,
+     "day": 28,
+     "hour": 16,
      "gender": -1
     },
     "requiredFacts": {
      "palaces": [
       {
        "palace": "menh",
-       "branch": "Thân",
+       "branch": "Thìn",
        "main": [
         "that_sat"
        ],
@@ -20570,35 +20855,34 @@
        "lacks": []
       }
      ],
-     "birthStem": "Canh",
+     "birthStem": "Mậu",
      "sex": "female"
     },
     "observed": {
-     "birthStem": "Canh",
+     "birthStem": "Mậu",
      "yearBranch": "Ngọ",
      "sex": "female",
-     "menhBranch": "Thân",
+     "menhBranch": "Thìn",
      "menhMain": [
       "that_sat"
      ],
      "menhOther": [
-      "an_quang",
-      "bac_si",
-      "co_than",
-      "dia_khong",
-      "loc_ton",
-      "luu_ha",
-      "tang_mon",
-      "thien_ma",
-      "thien_tho"
+      "da_la",
+      "dau_quan",
+      "dieu_khach",
+      "giai_than",
+      "luc_si",
+      "phuong_cac",
+      "qua_tu",
+      "thien_la"
      ],
-     "thanPalace": "thien_di",
-     "thanBranch": "Dần",
+     "thanPalace": "quan_loc",
+     "thanBranch": "Thân",
      "menhZone": [
-      "menh@Thân:an_quang+bac_si+co_than+dia_khong+loc_ton+luu_ha+tang_mon+that_sat+thien_ma+thien_tho",
-      "quan_loc@Tí:benh_phu+dau_quan+pha_quan+thien_hu+thien_khoc+tue_pha",
-      "tai_bach@Thìn:dia_giai+dieu_khach+giai_than+phuong_cac+qua_tu+quoc_an+tham_lang+thien_la+tuong_quan",
-      "thien_di@Dần:bach_ho+dia_kiep+phi_liem+thien_phu+thien_tai+thien_tru+tu_vi"
+      "menh@Thìn:da_la+dau_quan+dieu_khach+giai_than+luc_si+phuong_cac+qua_tu+that_sat+thien_la",
+      "quan_loc@Thân:bat_toa+co_than+dai_hao+pha_quan+tang_mon+thien_ma+van_tinh",
+      "tai_bach@Tí:hoa_khoa+hoa_loc+huu_bat+tau_thu+tham_lang+thien_hu+thien_khoc+tue_pha+van_khuc",
+      "thien_di@Tuất:dia_vong+duong_phu+hi_than+hoa_cai+liem_trinh+long_tri+phong_cao+quan_phu_f9+thien_phu+thien_tai"
      ]
     },
     "expected": "APPLIES",

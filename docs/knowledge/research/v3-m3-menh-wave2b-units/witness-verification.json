@@ -3,9 +3,9 @@
  "about": "Engine verification of the ENGINE_CAST witnesses of wave2b-units.json (incl. per-D-3-profile results). Evidence for the research packet; not normative, not a release, not an independent golden (placements are production-engine output, F-01 open).",
  "summary": {
   "units": 62,
-  "witnesses": 281,
+  "witnesses": 283,
   "witnessesByRole": {
-   "POSITIVE": 69,
+   "POSITIVE": 71,
    "NEGATIVE": 169,
    "UNRESOLVED": 36,
    "CONTESTED": 4,
@@ -13,7 +13,7 @@
   },
   "failures": 0,
   "tuHoaMismatches": 0,
-  "unitsSha256": "7a64275f357d71f9bc131239ba9da2f9696495d6be5a3d58f46efbf8eee9bb05",
+  "unitsSha256": "93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230",
   "evaluatedWith": "evaluateContextualEntry per tree + D-3 transformed-operand guard + contract §7.1 (incl. row 3) + anchor invariant + packet relations (LIVE_PEER) + every recorded alternative (§7.2) + per-profile D-3 Tứ Hóa results (tuHoaProfileResults, every registered profile)"
  },
  "rows": [
@@ -1049,7 +1049,8 @@
      "livePeers": [],
      "alternativeResults": {
       "DSP-12/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
-      "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "UNRESOLVED"
+      "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "UNRESOLVED",
+      "RU.READING_OPEN/HOST_KY_NOT_COUNTED@condition:$.items[2]": "APPLIES"
      },
      "alternativeResultsMatch": true,
      "tuHoaProfileResults": {
@@ -1073,7 +1074,8 @@
      "livePeers": [],
      "alternativeResults": {
       "DSP-12/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
-      "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY"
+      "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/HOST_KY_NOT_COUNTED@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "tuHoaProfileResults": {
@@ -1097,7 +1099,8 @@
      "livePeers": [],
      "alternativeResults": {
       "DSP-12/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
-      "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY"
+      "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/HOST_KY_NOT_COUNTED@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "tuHoaProfileResults": {
@@ -1121,7 +1124,8 @@
      "livePeers": [],
      "alternativeResults": {
       "DSP-12/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
-      "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY"
+      "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/HOST_KY_NOT_COUNTED@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "tuHoaProfileResults": {
@@ -1140,16 +1144,19 @@
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "DSP-12"
+      "DSP-12",
+      "RU.READING_OPEN"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "DSP-12"
+      "DSP-12",
+      "RU.READING_OPEN"
      ],
      "livePeers": [],
      "alternativeResults": {
       "DSP-12/ALL_MEMBERS@condition:$.items[2]": "DOES_NOT_APPLY",
-      "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY"
+      "DSP-12/PAIR_THEN_KY@condition:$.items[2]": "DOES_NOT_APPLY",
+      "RU.READING_OPEN/HOST_KY_NOT_COUNTED@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "tuHoaProfileResults": {
@@ -1937,6 +1944,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
      },
      "alternativeResultsMatch": true,
@@ -1980,6 +1988,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -2023,6 +2032,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -2066,6 +2076,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -2085,11 +2096,13 @@
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-IDLE-DEF"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-IDLE-DEF"
      ],
      "livePeers": [],
      "alternativeResults": {
@@ -2113,6 +2126,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
@@ -2168,6 +2182,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "EXCLUDED",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "EXCLUDED"
      },
      "alternativeResultsMatch": true,
@@ -2225,6 +2240,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
@@ -2274,6 +2290,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
      },
      "alternativeResultsMatch": true,
@@ -2309,6 +2326,7 @@
      "alternativeResults": {
       "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[1]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "APPLIES"
      },
@@ -2327,6 +2345,7 @@
      "alternativeResults": {
       "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -2345,6 +2364,7 @@
      "alternativeResults": {
       "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -2363,6 +2383,7 @@
      "alternativeResults": {
       "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -2375,16 +2396,19 @@
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-IDLE-DEF"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-IDLE-DEF"
      ],
      "livePeers": [],
      "alternativeResults": {
       "DSP-58/ALL_CHARTS@exclusion:$.items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[1]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
      },
@@ -2431,6 +2455,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
      },
      "alternativeResultsMatch": true,
@@ -2474,6 +2499,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -2517,6 +2543,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -2560,6 +2587,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -2579,11 +2607,13 @@
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-IDLE-DEF"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-IDLE-DEF"
      ],
      "livePeers": [],
      "alternativeResults": {
@@ -2607,6 +2637,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
@@ -2656,6 +2687,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
      },
      "alternativeResultsMatch": true,
@@ -2709,6 +2741,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
      },
      "alternativeResultsMatch": true,
@@ -2752,6 +2785,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -2795,6 +2829,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -2838,6 +2873,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -2857,11 +2893,13 @@
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-IDLE-DEF"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-IDLE-DEF"
      ],
      "livePeers": [],
      "alternativeResults": {
@@ -2885,6 +2923,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
@@ -2942,6 +2981,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
@@ -2991,6 +3031,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
      },
      "alternativeResultsMatch": true,
@@ -3044,6 +3085,8 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "APPLIES",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
      },
      "alternativeResultsMatch": true,
@@ -3087,6 +3130,8 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -3105,9 +3150,13 @@
      "id": "negative_vary_branch",
      "role": "NEGATIVE",
      "expected": "DOES_NOT_APPLY",
-     "expectedDecisive": [],
+     "expectedDecisive": [
+      "M3W2B-ATT-CONT"
+     ],
      "observed": "DOES_NOT_APPLY",
-     "decisive": [],
+     "decisive": [
+      "M3W2B-ATT-CONT"
+     ],
      "livePeers": [],
      "alternativeResults": {
       "B3-ADJ-v1-016/HOST_PLUS_OPPOSITE@exclusion:$.items[1].items[1].items[1]": "DOES_NOT_APPLY",
@@ -3130,6 +3179,8 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -3173,6 +3224,8 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -3192,11 +3245,13 @@
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-IDLE-DEF"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-IDLE-DEF"
      ],
      "livePeers": [],
      "alternativeResults": {
@@ -3220,6 +3275,8 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "UNRESOLVED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
@@ -3340,6 +3397,7 @@
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "EX-4/WHICH_ENTRY_THIEN_PHU@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "APPLIES",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
      },
      "alternativeResultsMatch": true,
@@ -3384,6 +3442,7 @@
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "EX-4/WHICH_ENTRY_THIEN_PHU@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -3428,6 +3487,7 @@
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "EX-4/WHICH_ENTRY_THIEN_PHU@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -3472,6 +3532,7 @@
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "EX-4/WHICH_ENTRY_THIEN_PHU@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -3491,11 +3552,13 @@
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-IDLE-DEF"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-IDLE-DEF"
      ],
      "livePeers": [],
      "alternativeResults": {
@@ -3520,6 +3583,7 @@
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "EX-4/WHICH_ENTRY_THIEN_PHU@exclusion:$": "APPLIES",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
@@ -3572,6 +3636,7 @@
       "EX-4/NOT_EXCLUSION@exclusion:$": "CONTESTED",
       "EX-4/WHICH_ENTRY_THIEN_PHU@exclusion:$": "UNRESOLVED",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "CONTESTED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "CONTESTED",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "CONTESTED"
      },
      "alternativeResultsMatch": true,
@@ -3624,6 +3689,7 @@
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "EX-4/WHICH_ENTRY_THIEN_PHU@exclusion:$": "EXCLUDED",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "APPLIES"
      },
      "alternativeResultsMatch": true,
@@ -3673,6 +3739,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
@@ -3716,6 +3783,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -3759,6 +3827,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -3814,6 +3883,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "EXCLUDED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "EXCLUDED",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "EXCLUDED"
      },
      "alternativeResultsMatch": true,
@@ -3861,6 +3931,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[1].items[1].items[0].items[0]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
       "M3W2B-ABBREV-QU/VU_KHUC@exclusion:$.items[1].items[1].items[0]": "UNRESOLVED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[1].items[0]": "UNRESOLVED",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
@@ -3886,11 +3957,13 @@
      "role": "POSITIVE",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "EX-1"
+      "EX-1",
+      "M3W2B-IDLE-DEF"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "EX-1"
+      "EX-1",
+      "M3W2B-IDLE-DEF"
      ],
      "livePeers": [
       "M3:menh:liem_trinh:02"
@@ -3904,6 +3977,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "EX-1/NO_TAIL@exclusion:$": "CONTESTED",
       "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[0]": "CONTESTED",
       "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
       "SCOPE-1/REPLACE@condition:$.items[2]": "UNRESOLVED"
      },
@@ -3938,6 +4012,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
       "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[0]": "DOES_NOT_APPLY",
       "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
       "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
      },
@@ -3970,6 +4045,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
       "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[0]": "DOES_NOT_APPLY",
       "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
       "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
      },
@@ -4002,6 +4078,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
       "EX-1/NO_TAIL@exclusion:$": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[0]": "DOES_NOT_APPLY",
       "SCOPE-1/ADD@condition:$.items[2]": "DOES_NOT_APPLY",
       "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
      },
@@ -4040,6 +4117,7 @@
       "DSP-64/ZONE_TAM_HOP@exclusion:$.items[0].items[1]": "UNRESOLVED",
       "EX-1/NO_TAIL@exclusion:$": "UNRESOLVED",
       "EX-2/ANY_SINGLE@exclusion:$.items[0].items[1]": "UNRESOLVED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@exclusion:$.items[0].items[0]": "UNRESOLVED",
       "SCOPE-1/ADD@condition:$.items[2]": "UNRESOLVED",
       "SCOPE-1/REPLACE@condition:$.items[2]": "DOES_NOT_APPLY"
      },
@@ -4065,9 +4143,13 @@
      "id": "positive",
      "role": "POSITIVE",
      "expected": "UNRESOLVED",
-     "expectedDecisive": [],
+     "expectedDecisive": [
+      "M3W2B-IDLE-DEF"
+     ],
      "observed": "UNRESOLVED",
-     "decisive": [],
+     "decisive": [
+      "M3W2B-IDLE-DEF"
+     ],
      "livePeers": [],
      "alternativeResults": {
       "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "UNRESOLVED",
@@ -4075,7 +4157,8 @@
       "DSP-59/ALL_MEMBERS@condition:$.items[3]": "UNRESOLVED",
       "DSP-59/HOST_ANY@condition:$.items[3]": "UNRESOLVED",
       "DSP-64/ZONE_HOST@condition:$.items[3]": "UNRESOLVED",
-      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "UNRESOLVED"
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "UNRESOLVED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "tuHoaProfileResults": {
@@ -4103,7 +4186,8 @@
       "DSP-59/ALL_MEMBERS@condition:$.items[3]": "DOES_NOT_APPLY",
       "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
-      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY"
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "tuHoaProfileResults": {
@@ -4131,7 +4215,8 @@
       "DSP-59/ALL_MEMBERS@condition:$.items[3]": "DOES_NOT_APPLY",
       "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
-      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY"
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "tuHoaProfileResults": {
@@ -4159,7 +4244,8 @@
       "DSP-59/ALL_MEMBERS@condition:$.items[3]": "DOES_NOT_APPLY",
       "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
       "DSP-64/ZONE_HOST@condition:$.items[3]": "DOES_NOT_APPLY",
-      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY"
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "tuHoaProfileResults": {
@@ -4177,9 +4263,13 @@
      "id": "d3_profiles_differ",
      "role": "UNRESOLVED",
      "expected": "UNRESOLVED",
-     "expectedDecisive": [],
+     "expectedDecisive": [
+      "M3W2B-IDLE-DEF"
+     ],
      "observed": "UNRESOLVED",
-     "decisive": [],
+     "decisive": [
+      "M3W2B-IDLE-DEF"
+     ],
      "livePeers": [],
      "alternativeResults": {
       "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "UNRESOLVED",
@@ -4187,7 +4277,8 @@
       "DSP-59/ALL_MEMBERS@condition:$.items[3]": "UNRESOLVED",
       "DSP-59/HOST_ANY@condition:$.items[3]": "UNRESOLVED",
       "DSP-64/ZONE_HOST@condition:$.items[3]": "UNRESOLVED",
-      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "UNRESOLVED"
+      "DSP-64/ZONE_TAM_HOP@condition:$.items[3]": "UNRESOLVED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "tuHoaProfileResults": {
@@ -4211,11 +4302,16 @@
      "id": "positive",
      "role": "POSITIVE",
      "expected": "UNRESOLVED",
-     "expectedDecisive": [],
+     "expectedDecisive": [
+      "M3W2B-IDLE-DEF"
+     ],
      "observed": "UNRESOLVED",
-     "decisive": [],
+     "decisive": [
+      "M3W2B-IDLE-DEF"
+     ],
      "livePeers": [],
      "alternativeResults": {
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[3]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
@@ -4231,6 +4327,7 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[3]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -4246,6 +4343,7 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[3]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -4261,6 +4359,7 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[3]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -4277,12 +4376,17 @@
      "id": "positive",
      "role": "POSITIVE",
      "expected": "UNRESOLVED",
-     "expectedDecisive": [],
+     "expectedDecisive": [
+      "M3W2B-IDLE-DEF"
+     ],
      "observed": "UNRESOLVED",
-     "decisive": [],
+     "decisive": [
+      "M3W2B-IDLE-DEF"
+     ],
      "livePeers": [],
      "alternativeResults": {
       "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[2]": "UNRESOLVED",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
@@ -4299,6 +4403,7 @@
      "livePeers": [],
      "alternativeResults": {
       "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -4315,6 +4420,7 @@
      "livePeers": [],
      "alternativeResults": {
       "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -4331,6 +4437,7 @@
      "livePeers": [],
      "alternativeResults": {
       "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[2]": "DOES_NOT_APPLY",
+      "M3W2B-IDLE-DEF/LIST_EXHAUSTIVE@condition:$.items[2].items[0].items[1]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -5251,7 +5358,9 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1]": "APPLIES"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -5264,7 +5373,9 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -5277,7 +5388,9 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -5290,7 +5403,28 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "applies_under_convention",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "M3W2B-SEAT-VARIANT"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "M3W2B-SEAT-VARIANT"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1]": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -5314,6 +5448,8 @@
      ],
      "livePeers": [],
      "alternativeResults": {
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "APPLIES",
       "M3W2B-STEM-BRANCH-LIST/YEAR_PILLAR@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -5324,11 +5460,19 @@
      "id": "negative_vary_branch",
      "role": "NEGATIVE",
      "expected": "DOES_NOT_APPLY",
-     "expectedDecisive": [],
+     "expectedDecisive": [
+      "M3W2B-ATT-CONT",
+      "M3W2B-SEAT-VARIANT"
+     ],
      "observed": "DOES_NOT_APPLY",
-     "decisive": [],
+     "decisive": [
+      "M3W2B-ATT-CONT",
+      "M3W2B-SEAT-VARIANT"
+     ],
      "livePeers": [],
      "alternativeResults": {
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "UNRESOLVED",
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "UNRESOLVED",
       "M3W2B-STEM-BRANCH-LIST/YEAR_PILLAR@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -5344,6 +5488,8 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "DOES_NOT_APPLY",
       "M3W2B-STEM-BRANCH-LIST/YEAR_PILLAR@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -5359,6 +5505,8 @@
      "decisive": [],
      "livePeers": [],
      "alternativeResults": {
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "DOES_NOT_APPLY",
       "M3W2B-STEM-BRANCH-LIST/YEAR_PILLAR@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -5378,6 +5526,8 @@
      ],
      "livePeers": [],
      "alternativeResults": {
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "UNRESOLVED",
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "UNRESOLVED",
       "M3W2B-STEM-BRANCH-LIST/YEAR_PILLAR@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
@@ -5389,16 +5539,20 @@
      "role": "CONTESTED",
      "expected": "CONTESTED",
      "expectedDecisive": [
+      "M3W2B-SEAT-VARIANT",
       "M3W2B-STEM-BRANCH-LIST"
      ],
      "observed": "CONTESTED",
      "decisive": [
+      "M3W2B-SEAT-VARIANT",
       "M3W2B-STEM-BRANCH-LIST"
      ],
      "livePeers": [
       "M3:menh:that_sat:15"
      ],
      "alternativeResults": {
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "CONTESTED",
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "DOES_NOT_APPLY",
       "M3W2B-STEM-BRANCH-LIST/YEAR_PILLAR@condition:$.items[2]": "UNRESOLVED"
      },
      "alternativeResultsMatch": true,
@@ -5419,7 +5573,10 @@
      "observed": "APPLIES",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "APPLIES"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -5432,7 +5589,10 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -5441,11 +5601,18 @@
      "id": "negative_vary_branch",
      "role": "NEGATIVE",
      "expected": "DOES_NOT_APPLY",
-     "expectedDecisive": [],
+     "expectedDecisive": [
+      "M3W2B-ATT-CONT"
+     ],
      "observed": "DOES_NOT_APPLY",
-     "decisive": [],
+     "decisive": [
+      "M3W2B-ATT-CONT"
+     ],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -5458,7 +5625,30 @@
      "observed": "DOES_NOT_APPLY",
      "decisive": [],
      "livePeers": [],
-     "alternativeResults": {},
+     "alternativeResults": {
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "DOES_NOT_APPLY",
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "DOES_NOT_APPLY"
+     },
+     "alternativeResultsMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "applies_under_convention",
+     "role": "POSITIVE",
+     "expected": "APPLIES_UNDER_CONVENTION",
+     "expectedDecisive": [
+      "M3W2B-SEAT-VARIANT"
+     ],
+     "observed": "APPLIES_UNDER_CONVENTION",
+     "decisive": [
+      "M3W2B-SEAT-VARIANT"
+     ],
+     "livePeers": [],
+     "alternativeResults": {
+      "M3W2B-ATT-CONT/INDEPENDENT@condition:$.items[1]": "APPLIES",
+      "M3W2B-SEAT-VARIANT/THAN_FOR_HOI@condition:$.items[1].items[0]": "DOES_NOT_APPLY"
+     },
      "alternativeResultsMatch": true,
      "factProblems": [],
      "ok": true
@@ -5857,11 +6047,13 @@
      "role": "POSITIVE",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-EX-DOMAIN"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-EX-DOMAIN"
      ],
      "livePeers": [
       "M3:menh:that_sat:07b"
@@ -5894,6 +6086,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "CONTESTED",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "CONTESTED",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
      },
@@ -5939,6 +6132,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -5982,6 +6176,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6025,6 +6220,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6043,11 +6239,13 @@
      "role": "POSITIVE",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-EX-DOMAIN"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-EX-DOMAIN"
      ],
      "livePeers": [
       "menh:vu_khuc@J2:183"
@@ -6081,6 +6279,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
       "EX-2/ANY_SINGLE@exclusion:$.items[4].items[1].items[1]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "CONTESTED",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "CONTESTED",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
      },
@@ -6127,6 +6326,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[4].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6173,6 +6373,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[4].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6217,6 +6418,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[4].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6266,6 +6468,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "UNRESOLVED",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
      },
@@ -6309,6 +6512,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6352,6 +6556,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6395,6 +6600,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6442,6 +6648,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "UNRESOLVED",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
      },
@@ -6491,6 +6698,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "UNRESOLVED",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
      },
@@ -6534,6 +6742,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6577,6 +6786,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6624,6 +6834,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "UNRESOLVED",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "UNRESOLVED",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
      },
@@ -6642,11 +6853,13 @@
      "role": "POSITIVE",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-EX-DOMAIN"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-EX-DOMAIN"
      ],
      "livePeers": [],
      "alternativeResults": {
@@ -6677,6 +6890,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "UNRESOLVED",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
      },
@@ -6722,6 +6936,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6765,6 +6980,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6808,6 +7024,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[2].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6826,11 +7043,13 @@
      "role": "POSITIVE",
      "expected": "UNRESOLVED",
      "expectedDecisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-EX-DOMAIN"
      ],
      "observed": "UNRESOLVED",
      "decisive": [
-      "EX-4"
+      "EX-4",
+      "M3W2B-EX-DOMAIN"
      ],
      "livePeers": [],
      "alternativeResults": {
@@ -6862,6 +7081,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "UNRESOLVED",
       "EX-4/NOT_EXCLUSION@exclusion:$": "APPLIES",
       "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "APPLIES",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "APPLIES",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "UNRESOLVED",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "UNRESOLVED"
      },
@@ -6908,6 +7128,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6952,6 +7173,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -6996,6 +7218,7 @@
       "EX-2/ANY_SINGLE@exclusion:$.items[3].items[1].items[1]": "DOES_NOT_APPLY",
       "EX-4/NOT_EXCLUSION@exclusion:$": "DOES_NOT_APPLY",
       "EX-4/WHICH_ENTRY_TU_VI@exclusion:$": "DOES_NOT_APPLY",
+      "M3W2B-EX-DOMAIN/PLACEHOLDER_ARM_SHOWN_TOGETHER@exclusion:$.items[0]": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/GRADE_AS_CONDITION_SOURCE_BOUND@condition:$": "DOES_NOT_APPLY",
       "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
      },
@@ -7385,19 +7608,15 @@
      "id": "negative_vary_branch",
      "role": "NEGATIVE",
      "expected": "DOES_NOT_APPLY",
-     "expectedDecisive": [
-      "M3W2B-IDLE-DEF"
-     ],
+     "expectedDecisive": [],
      "observed": "DOES_NOT_APPLY",
-     "decisive": [
-      "M3W2B-IDLE-DEF"
-     ],
+     "decisive": [],
      "livePeers": [],
      "alternativeResults": {
       "DSP-11/RULED_ZONE_COUNTS@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
       "DSP-11/RULED_ZONE_EXCLUDES@condition:$.items[3].items[1]": "DOES_NOT_APPLY",
       "DSP-59/HOST_ANY@condition:$.items[3]": "DOES_NOT_APPLY",
-      "M3W2B-IDLE-DEF/OPEN_READING@condition:$.items[2]": "UNRESOLVED"
+      "M3W2B-IDLE-DEF/OPEN_READING@condition:$.items[2]": "DOES_NOT_APPLY"
      },
      "alternativeResultsMatch": true,
      "factProblems": [],

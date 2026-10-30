@@ -136,7 +136,7 @@ test('witness floor: every unit has >= 1 POSITIVE and >= 2 NEGATIVE witnesses an
         assert.ok(u.witnesses.filter((w) => w.role === 'NEGATIVE').length >= 2, u.unitId);
     }
     const v = json('witness-verification.json');
-    assert.equal(v.summary.witnesses, 281);
+    assert.equal(v.summary.witnesses, 283);
     for (const r of v.rows) for (const w of r.witnesses) assert.ok(!w.factProblems.some((x) => /calendar certainty/.test(x)), `${r.unitId} ${w.id}`);
 });
 
@@ -224,4 +224,41 @@ test('D-1: SEAT_LABEL_SOURCE_BOUND on every brightness unit, GRADE_AS_CONDITION_
     const bad = clone(doc);
     docUnit(bad, 'that_sat:08b').alternatives = docUnit(bad, 'that_sat:08b').alternatives.filter((a) => !a.alternative.startsWith('SEAT_LABEL_SOURCE_BOUND'));
     assert.match(joined(checkDoc(bad)), /that_sat:08b: SEAT_LABEL_SOURCE_BOUND must be present exactly on units with a brightness node/);
+});
+
+test('review H-1: prose sentences with an adverse tail carry a sentence catalog (EX-1) and are never READY', () => {
+    const doc = json('wave2b-units.json');
+    const u = (id) => doc.units.find((x) => x.unitId === `M3:menh:${id}`);
+    for (const [id, cat, arm] of [['that_sat:08a', 'TS_SENT_08', 'that_sat:08b'], ['that_sat:07a', 'TS_SENT_07', 'that_sat:07b'], ['that_sat:09a', 'TS_SENT_09', 'that_sat:09b'], ['liem_trinh:10a', 'LT_SENT_10', 'liem_trinh:10b']]) {
+        const x = u(id);
+        assert.equal(x.exclusionRule?.catalog, cat, id);
+        assert.ok([...x.exclusionRule.included, ...x.exclusionRule.notIncluded].some((a) => a.ref === `M3:menh:${arm}`), `${id} lists ${arm}`);
+        assert.notEqual(x.encodeStatus, 'READY', id);
+        assert.ok(x.blockers.includes('D-8 (M3W2B-EX-DOMAIN arm selection)'), id);
+    }
+    assert.equal(u('that_sat:08a').encodeStatus, 'READY_PENDING_DECISION');
+    const s = srcWith((src) => { unit(src, 'that_sat:08a').encodeStatus = 'READY'; });
+    assert.match(joined(validate({ src: s })), /that_sat:08a: READY but depends on an owner decision/);
+});
+
+test('review M-1: the J2:349 / J2:357 seat variant is recorded on 07a/07b/07c and none of them is READY', () => {
+    const doc = json('wave2b-units.json');
+    for (const id of ['that_sat:07a', 'that_sat:07b', 'that_sat:07c']) {
+        const x = doc.units.find((y) => y.unitId === `M3:menh:${id}`);
+        assert.ok(x.alternatives.some((a) => a.convention === 'M3W2B-SEAT-VARIANT' && a.alternative === 'THAN_FOR_HOI'), id);
+        assert.notEqual(x.encodeStatus, 'READY', id);
+        assert.ok(x.blockers.includes('D-8 (M3W2B-SEAT-VARIANT)'), id);
+    }
+    const s = srcWith((src) => { unit(src, 'that_sat:07c').encodeStatus = 'READY'; });
+    assert.match(joined(validate({ src: s })), /that_sat:07c: READY but depends on an owner decision/);
+});
+
+test('review M-2 / M-3 / L-3: ATT-CONT on 丙生人次之 and the 07b/07c verdicts; arm and list alternatives are generated', () => {
+    const doc = json('wave2b-units.json');
+    const u = (id) => doc.units.find((x) => x.unitId === `M3:menh:${id}`);
+    for (const id of ['liem_trinh:20', 'that_sat:07b', 'that_sat:07c']) assert.ok(u(id).alternatives.some((a) => a.convention === 'M3W2B-ATT-CONT'), id);
+    for (const id of ['that_sat:10', 'that_sat:11', 'that_sat:14', 'that_sat:15']) assert.ok(u(id).alternatives.some((a) => a.alternative === 'PLACEHOLDER_ARM_SHOWN_TOGETHER'), id);
+    for (const id of ['liem_trinh:16', 'liem_trinh:18', 'liem_trinh:24', 'liem_trinh:25', 'liem_trinh:26a']) assert.ok(u(id).alternatives.some((a) => a.convention === 'M3W2B-IDLE-DEF' && a.alternative === 'LIST_EXHAUSTIVE'), id);
+    assert.ok(u('liem_trinh:11a').alternatives.some((a) => a.alternative === 'HOST_KY_NOT_COUNTED'));
+    assert.ok(u('that_sat:08b').alternatives.find((a) => a.alternative.startsWith('SEAT_LABEL_SOURCE_BOUND')).sourceBoundReasons.includes('陷地: OVERLAY_PENDING_QBR01A'));
 });

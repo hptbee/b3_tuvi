@@ -25,7 +25,7 @@ Fields added in this wave (`compile()` ignores them):
 
 ## 2. What `compile()` needs before these units can be staged
 
-1. **Registries.** Load `conventions.local.json` next to the P1 `conventions.json` and P2 `p2-conventions.json`: five packet-local conventions, all D-8 (M3W2B-EX-DOMAIN, M3W2B-ATT-CONT, M3W2B-IDLE-DEF, M3W2B-ABBREV-QU, M3W2B-STEM-BRANCH-LIST). Without it `compile()` fails with `UNKNOWN_CONVENTION`. No unit that depends on D-1, D-3, D-8 or D-8a is READY.
+1. **Registries.** Load `conventions.local.json` next to the P1 `conventions.json` and P2 `p2-conventions.json`: six packet-local conventions, all D-8 (M3W2B-EX-DOMAIN, M3W2B-ATT-CONT, M3W2B-IDLE-DEF, M3W2B-ABBREV-QU, M3W2B-STEM-BRANCH-LIST, M3W2B-SEAT-VARIANT). Without it `compile()` fails with `UNKNOWN_CONVENTION`. No unit that depends on D-1, D-3, D-8 or D-8a is READY.
 2. **Pins.** As wave 1b: the per-cell corpus needs its own pin set and packetRef (M3 task 3); the J2 source descriptor is unchanged.
 3. **Placeholder operands.** Tree placeholders use `operand: formation` (`nodes[].unresolvedReason`: PREDICATE_UNSUPPORTED, CONVENTION_OPEN, READING_OPEN, FORMATION_UNDEFINED; RU.MARKER maps to FORMATION_UNDEFINED). The generated D-1 alternatives use `operand: brightness` for an open grade cell; the evaluator accepts it (the reference build evaluated every alternative without an INVALID_LEAF).
 4. **Tree limits.** Every tree and alternative is within 64 nodes, depth 8, 8 children (checked by the builder).
@@ -67,11 +67,12 @@ Fixtures for the predicates: liem_trinh:12 POSITIVE is a Kỷ Mùi-year chart wi
 
 ## 7. Conventions and alternatives
 
-447 alternatives. Uses: DSP-11 104, DSP-64 95, DSP-59 85, SCH.BRIGHTNESS 34 (generated), EX-2 32, DSP-58 26, EX-4 15 (two WHICH_ENTRY), DSP-12 13, SCOPE-1 12, B3-ADJ-v1-016 8, M3W2B-ABBREV-QU 8, M3W2B-ATT-CONT 7, RU.READING_OPEN 3, EX-1 2, DSP-65 1, M3W2B-IDLE-DEF 1, M3W2B-STEM-BRANCH-LIST 1. NEUTRALIZE is side-aware (wave 1b). `notComputable`: SCH.BRIGHTNESS (profile not approved), SCH.BRIGHTNESS/GRADE_AS_CONDITION for other profiles (T1), SCH.TU_HOA, SCOPE-1/DIRECTIONAL, EX-1/PAIR_LEVEL and ENTRY_LEVEL, M3W2B-EX-DOMAIN/LITERAL_EX4, RU.READING_OPEN/IDLE_LIST_EXHAUSTIVE.
+471 alternatives. Uses: DSP-11 104, DSP-64 95, DSP-59 85, SCH.BRIGHTNESS 34 (generated; each carries `sourceBoundReasons` for the seat-label form), EX-2 32, DSP-58 26, EX-4 15 (two WHICH_ENTRY), DSP-12 13, SCOPE-1 12, M3W2B-IDLE-DEF 12, M3W2B-ATT-CONT 10, B3-ADJ-v1-016 8, M3W2B-ABBREV-QU 8, M3W2B-EX-DOMAIN 6 (PLACEHOLDER_ARM_SHOWN_TOGETHER), RU.READING_OPEN 4, M3W2B-SEAT-VARIANT 3, EX-1 2, DSP-65 1, M3W2B-STEM-BRANCH-LIST 1. NEUTRALIZE is side-aware (wave 1b). `notComputable`: SCH.BRIGHTNESS (profile not approved), SCH.BRIGHTNESS/GRADE_AS_CONDITION for other profiles (T1), SCH.TU_HOA, SCOPE-1/DIRECTIONAL, EX-1/PAIR_LEVEL and ENTRY_LEVEL, M3W2B-EX-DOMAIN/LITERAL_EX4. (The exhaustive reading of the J2:56-60 list is now generated as M3W2B-IDLE-DEF/LIST_EXHAUSTIVE.)
 
 Exclusion arms (M3W2B-EX-DOMAIN; per-unit `exclusionRule`):
 - Liêm Trinh table rows 16, 18, 19, 20, 22, 23: J2:228 (male, 落閑宮 + 貪破羊火忌 quorum) and J2:232 (female, 貪破曲 quorum + 陀火). Row 17 (FORTUNE): J2:229 26a (male). Verse 24: EX-1 J2:228. Verse 27: EX-1 J2:232.
-- Thất Sát table rows 10-15: J2:349 落空亡 (RU.MARKER), 08b (羊陀火鈴 + 陷地), 09b (female, 陷地 + 羊火), J2:362 (female); row 11 also J2:358 17a (male). Verses 16a/16b: no arm (J2:358/359 share no domain).
+- Prose sentence catalogs (EX-1): liem_trinh:10a (10b), that_sat:07a (07b), 08a (08b), 09a (09b); each arm is recorded and not included (domain or stem), but the units depend on the ruling (D-8).
+- Thất Sát table rows 10-15: J2:349 落空亡 (RU.MARKER; PLACEHOLDER_ARM_SHOWN_TOGETHER recorded), 08b (羊陀火鈴 + 陷地), 09b (female, 陷地 + 羊火), J2:362 (female); row 11 also J2:358 17a (male). Verses 16a/16b: no arm (J2:358/359 share no domain).
 
 ## 8. Rule E relations
 
@@ -82,7 +83,7 @@ Exclusion arms (M3W2B-EX-DOMAIN; per-unit `exclusionRule`):
 
 ## 9. Witness fixtures (ENGINE_CAST)
 
-281 witnesses: 69 POSITIVE, 169 NEGATIVE, 36 UNRESOLVED, 4 CONTESTED, 3 EXCLUDED. Every unit has ≥1 POSITIVE (every stated determinate operand holds) and ≥2 NEGATIVE (a varied operand with the host in Mệnh where the unit has one; the host in the Mệnh zone but not in Mệnh; the host absent). Calendar certainty is COMPUTED for every one. Each records `cast {day, month, year, hour, gender}` (1 male, -1 female), `requiredFacts`, `observed`, `expected`, `decisive`, `alternativeResults`, `leafStatus` and, for Hóa units, `tuHoaProfileResults`. They are **not independent goldens** (F-01).
+283 witnesses: 71 POSITIVE, 169 NEGATIVE, 36 UNRESOLVED, 4 CONTESTED, 3 EXCLUDED. Every unit has ≥1 POSITIVE (every stated determinate operand holds) and ≥2 NEGATIVE (a varied operand with the host in Mệnh where the unit has one; the host in the Mệnh zone but not in Mệnh; the host absent). Calendar certainty is COMPUTED for every one. Each records `cast {day, month, year, hour, gender}` (1 male, -1 female), `requiredFacts`, `observed`, `expected`, `decisive`, `alternativeResults`, `leafStatus` and, for Hóa units, `tuHoaProfileResults`. They are **not independent goldens** (F-01).
 
 POSITIVE, CONTESTED and EXCLUDED fixtures (selection; the full set is in the JSON):
 
@@ -109,4 +110,4 @@ POSITIVE, CONTESTED and EXCLUDED fixtures (selection; the full set is in the JSO
 ## 10. Not done here
 
 - No backend, script, frontend or CI change; no predicate implementation; no release, reviewer registration, approval or authorisation record.
-- The mechanical build and the committed engine verification are pending (SONNET_BUILD_SPEC.md).
+- The mechanical build is committed (build-units.mjs, wave2b-units.json, tools/, witness-verification.json, validator and tests); after the review fixes it reports 0 failures and 0 D-3 per-profile mismatches.

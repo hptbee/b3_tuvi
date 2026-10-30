@@ -29,7 +29,7 @@ export const VALENCES = ['FAVOURABLE', 'UNFAVOURABLE', 'MIXED', 'NEUTRAL'];
 export const ENCODE_STATUSES = ['READY', 'READY_PENDING_DECISION', 'ENCODABLE_PENDING_RESEARCH', 'NEEDS_PREDICATE', 'MIGRATION_PENDING'];
 const STATUS_RANK = ['READY', 'READY_PENDING_DECISION', 'ENCODABLE_PENDING_RESEARCH', 'NEEDS_PREDICATE'];
 // Owner decisions behind conventions (review MEDIUM-3): a unit that depends on one is never READY.
-const DECISION = { 'SCH.BRIGHTNESS': 'D-1', 'SCH.TU_HOA': 'D-3', 'SCOPE-1': 'D-8a', 'M3W2B-EX-DOMAIN': 'D-8', 'M3W2B-ATT-CONT': 'D-8', 'M3W2B-IDLE-DEF': 'D-8', 'M3W2B-ABBREV-QU': 'D-8', 'M3W2B-STEM-BRANCH-LIST': 'D-8' };
+const DECISION = { 'SCH.BRIGHTNESS': 'D-1', 'SCH.TU_HOA': 'D-3', 'SCOPE-1': 'D-8a', 'M3W2B-EX-DOMAIN': 'D-8', 'M3W2B-ATT-CONT': 'D-8', 'M3W2B-IDLE-DEF': 'D-8', 'M3W2B-ABBREV-QU': 'D-8', 'M3W2B-STEM-BRANCH-LIST': 'D-8', 'M3W2B-SEAT-VARIANT': 'D-8' };
 const BRS = ['Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
 const BRIGHTNESS_PROFILE_PATH = 'backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json';
 const BRIGHTNESS_PROFILE_SHA = 'f5bfb1c5202d5c0e2de2a4195cdb29b7aa799f3d2b51a3ca4aaab8fe45399555';
@@ -40,7 +40,8 @@ export function sbLeaf(table, word) {
     const spec = SRC.WORD_LABELS[word];
     if (!spec) return { tree: PH_B, why: 'WORD_NOT_IN_PROFILE_VOCABULARY' };
     const m = (lab) => (Array.isArray(spec) ? spec.includes(lab) : !spec.not.includes(lab));
-    if (!BRS.some((b) => table.seats[b] && m(table.seats[b].label))) return { tree: PH_B, why: 'WORD_HAS_NO_SEAT_IN_OWN_TABLE' };
+    // OD-D1-D6 R13: a seatless word is unknown; for a host whose table carries 閑 seats the pending 閑 reading applies.
+    if (!BRS.some((b) => table.seats[b] && m(table.seats[b].label))) return { tree: PH_B, why: BRS.some((b) => (table.seats[b]?.overlay || []).includes('閑')) ? 'OVERLAY_PENDING_QBR01A' : 'WORD_HAS_NO_SEAT_IN_OWN_TABLE' };
     const hit = [], open = [];
     for (const b of BRS) {
         const c = table.seats[b];
@@ -248,6 +249,7 @@ export function build({ src = SRC, witnessInputs } = {}) {
         if (!table) err('no SEAT_LABELS table for host');
         if (table && nodes.some((n) => n.op === 'brightness')) {
             const alt = { convention: 'SCH.BRIGHTNESS', alternative: 'SEAT_LABEL_SOURCE_BOUND (D-1 alternative, generated; school rule, not a decisive convention)', rewrite: 'SOURCE_TABLE (the host entry\'s own J2 Mệnh table, word by word; 閑 set rule; no-referent and out-of-vocabulary words UNRESOLVED)', side: 'both', path: '$', condition: clean(sbRelabel(a.condition, table, a.host)), exclusion: a.exclusion ? clean(sbRelabel(a.exclusion, table, a.host)) : null };
+            alt.sourceBoundReasons = [...new Set(nodes.filter((x) => x.op === 'brightness' && x.sourceWord).map((x) => `${x.sourceWord}: ${sbLeaf(table, x.sourceWord).why || 'DECIDED'}`))].sort();
             const lim = limitProblem(alt.condition) || limitProblem(alt.exclusion);
             if (lim) err(`seat-label alternative: ${lim}`); else alternatives.push(alt);
         }

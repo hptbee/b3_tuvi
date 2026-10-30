@@ -130,7 +130,9 @@ const EX1 = (...arms) => PC(['EX-1'], or(...arms), [{ conv: 'EX-1', id: 'NO_TAIL
 const IDLE_TS = () => PC(['M3W2B-IDLE-DEF'], br('Thìn', 'Hợi'), [
     { conv: 'M3W2B-IDLE-DEF', id: 'OPEN_READING', rewrite: 'PLACEHOLDER (落閑宮 not bound to J2:58)', replace: unres('formation') },
 ]);
-const IDLE_LT = () => RUN('RU.READING_OPEN', '落閑宮 for 廉貞: J2:56-60 (定十二宮星辰落閑) lists no 閑宮 for 廉貞; whether the list is exhaustive is open');
+const IDLE_LT = () => ({ ...RU(['RU.READING_OPEN', 'M3W2B-IDLE-DEF'], unres('formation'), [
+    { conv: 'M3W2B-IDLE-DEF', id: 'LIST_EXHAUSTIVE', rewrite: 'REPLACE (J2:56-60 read as exhaustive: 廉貞 has no 閑宮, so the leaf is false)', replace: S({ op: 'not', item: S(sp('liem_trinh')) }) },
+]), _pf: '落閑宮 for 廉貞: J2:56-60 (定十二宮星辰落閑) lists no 閑宮 for 廉貞; whether the list is exhaustive is open' });
 // 四墓. J2 never defines the term; its 四墓 verses (Tham Lang J2:280-284) sit next to that entry's 辰戌 / 丑未 rows
 // (J2:277-278), and J2:454/468 write 辰戌丑未 in full. Kept a placeholder; the usual reading is a recorded alternative.
 const SIMU = () => RUA('RU.READING_OPEN', '四墓宮 (which four seats; J2 gives no definition)', [
@@ -146,6 +148,12 @@ const QU_QUORUM = (ex) => PC(['M3W2B-ABBREV-QU'], and(quorum(['tham_lang', 'pha_
 // Ngọ or Tuất year branch). Recorded alternative YEAR_PILLAR: 壬午 / 壬戌 only (癸 cannot pair with 午 or 戌).
 const YEARLIST = () => PC(['M3W2B-STEM-BRANCH-LIST'], or(STEM('Nhâm', 'Quý'), NEED('birth_year_branch', '午戌生人 (year branch Ngọ or Tuất)')), [
     { conv: 'M3W2B-STEM-BRANCH-LIST', id: 'YEAR_PILLAR', rewrite: 'REPLACE (壬午 / 壬戌 year pillars)', replace: S(and(STEM('Nhâm'), NEED('birth_year_branch', '午戌 year branch with stem 壬'))) },
+]);
+// J2:349 安命寅亥子午宮 against J2:357 七殺寅申子午宮 (SOURCE_VARIANT within the entry). M3W2B-SEAT-VARIANT (D-8): kept
+// as written; the recorded alternative THAN_FOR_HOI reads the J2:357 seats (in-source support: J2:354 丁己 at 寅申,
+// J2:355 壬 at 亥).
+const SEATS_07 = () => PC(['M3W2B-SEAT-VARIANT'], br('Dần', 'Hợi', 'Tí', 'Ngọ'), [
+    { conv: 'M3W2B-SEAT-VARIANT', id: 'THAN_FOR_HOI', rewrite: 'REPLACE (寅申子午, as J2:357)', replace: S(br('Dần', 'Thân', 'Tí', 'Ngọ')) },
 ]);
 // J2:362 貪宿逢: Tham Lang is always in Thất Sát's tam hợp and never in its palace (geometry).
 const THAM_UNREACHABLE = { ZONE_HOST: 'Tham Lang never shares Thất Sát\'s palace' };
@@ -197,9 +205,9 @@ const CATALOG = {
     LT_FEMALE: { kind: 'EX-1', arms: [{ ref: 'liem_trinh:28', line: 232, domains: ['MORALITY', 'MARRIAGE', 'CHILDREN', 'STATUS'], sex: 'female', tree: () => LT_28(true) }] },
     TS_TABLE: { kind: 'EX-4', arms: [
         { ref: 'that_sat:02', line: 349, domains: ['CHARACTER'] },
-        { ref: 'that_sat:05', line: 349, domains: ['STATUS', 'CHARACTER'], tree: TS_05 },
+        { ref: 'that_sat:05', line: 349, domains: ['STATUS', 'CHARACTER'], tree: TS_05, placeholderArm: true },
         { ref: 'that_sat:06b', line: 349, domains: ['KIN', 'HEALTH'] },
-        { ref: 'that_sat:07b', line: 349, domains: ['FORTUNE'], seats: ['Dần', 'Hợi', 'Tí', 'Ngọ'] },
+        { ref: 'that_sat:07b', line: 349, domains: ['FORTUNE'], seats: ['Dần', 'Hợi', 'Tí', 'Ngọ'], stems: ['Nhâm', 'Quý', 'Giáp', 'Bính', 'Mậu', 'Canh'] },
         { ref: 'that_sat:08b', line: 349, domains: ['HEALTH', 'STATUS', 'WEALTH'], tree: () => TS_08B(true) },
         { ref: 'that_sat:09b', line: 349, domains: ['KIN', 'STATUS', 'MORALITY'], sex: 'female', tree: () => TS_09B(true) },
         { ref: 'that_sat:17a', line: 358, domains: ['FORTUNE', 'WELLBEING'], sex: 'male', tree: TS_17A },
@@ -208,6 +216,11 @@ const CATALOG = {
         { ref: 'that_sat:19', line: 361, domains: ['CHARACTER', 'CHILDREN', 'MARRIAGE', 'WELLBEING'], sex: 'female' },
         { ref: 'that_sat:20', line: 362, domains: ['STATUS', 'MORALITY', 'MARRIAGE'], sex: 'female', tree: () => TS_20(true) },
     ] },
+    // Sentence catalogs (EX-1 within one prose sentence; wave 1b CM_SENTENCE_07 practice).
+    LT_SENT_10: { kind: 'EX-1', arms: [{ ref: 'liem_trinh:10b', line: 219, domains: ['FORTUNE', 'WELLBEING'], stems: ['Bính', 'Mậu'] }] },
+    TS_SENT_07: { kind: 'EX-1', arms: [{ ref: 'that_sat:07b', line: 349, domains: ['FORTUNE'], stems: ['Nhâm', 'Quý', 'Giáp', 'Bính', 'Mậu', 'Canh'] }] },
+    TS_SENT_08: { kind: 'EX-1', arms: [{ ref: 'that_sat:08b', line: 349, domains: ['HEALTH', 'STATUS', 'WEALTH'], tree: () => TS_08B(true) }] },
+    TS_SENT_09: { kind: 'EX-1', arms: [{ ref: 'that_sat:09b', line: 349, domains: ['KIN', 'STATUS', 'MORALITY'], sex: 'female', tree: () => TS_09B(true) }] },
     TS_MALE: { kind: 'EX-1', arms: [
         { ref: 'that_sat:17a', line: 358, domains: ['FORTUNE', 'WELLBEING'], sex: 'male', tree: TS_17A },
         { ref: 'that_sat:17b', line: 358, domains: ['LONGEVITY', 'DEATH'], sex: 'male' },
@@ -218,7 +231,7 @@ const BRANCH_NAMES = Object.fromEntries(Object.entries(BRANCH).map(([k, v]) => [
 function applyExclusionRule(u) {
     if (!u.ex) return u;
     const cat = CATALOG[u.ex];
-    const items = u.condition.items;
+    const items = u.condition.items.flatMap((i) => (i.op === 'and' && i.items.length === 1 ? [i.items[0]] : [i]));
     const seats = items.filter((i) => i.op === 'branch').flatMap((i) => i.branchIds.map((b) => BRANCH_NAMES[b]));
     const stems = items.filter((i) => i.op === 'birth_stem').flatMap((i) => i.stems);
     const sex = items.find((i) => i.op === 'native_sex')?.sex ?? null;
@@ -233,7 +246,10 @@ function applyExclusionRule(u) {
         if (why.length) { notIncluded.push({ ref: `M3:menh:${a.ref}`, line: a.line, reason: why.join('; ') }); continue; }
         if (!a.tree) throw new Error(`${u.id}: arm ${a.ref} selected but has no encodable trigger`);
         included.push({ ref: `M3:menh:${a.ref}`, line: a.line, domains: a.domains });
-        arms.push(a.sex && !sex ? SEXARM(a.sex, a.tree()) : a.tree());
+        let trig = a.tree();
+        // M-3a: a pure-placeholder arm (no determinate operand) carries an alternative that shows it together instead.
+        if (a.placeholderArm) trig = PC(['M3W2B-EX-DOMAIN'], and(trig), [{ conv: 'M3W2B-EX-DOMAIN', id: 'PLACEHOLDER_ARM_SHOWN_TOGETHER', rewrite: 'NEUTRALIZE (a pure-placeholder arm is shown together, not used as an exclusion)', replace: NEUTRAL }]);
+        arms.push(a.sex && !sex ? SEXARM(a.sex, trig) : trig);
     }
     const exclusion = arms.length ? (cat.kind === 'EX-4' ? EX4(...arms) : EX1(...arms)) : null;
     return { ...u, exclusion, exclusionRule: { convention: 'M3W2B-EX-DOMAIN', kind: cat.kind, catalog: u.ex, included, notIncluded } };
@@ -367,7 +383,7 @@ const RAW_UNITS = [
         clause: '六甲生人命坐四墓宮，財官格',
         gloss: 'Giáp births with Mệnh in a four-tomb seat: a wealth-and-office pattern.', glossVi: 'Người sinh năm Giáp, Mệnh tọa tứ mộ: cách tài quan.',
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_WORDING (財官格)', domains: ['STATUS', 'WEALTH'],
-        condition: S(and(HOST('liem_trinh'), SIMU(), STEM('Giáp'))), exclusion: null,
+        condition: S(and(HOST('liem_trinh'), SIMU(), STEM('Giáp'))), ex: 'LT_SENT_10',
         encodeStatus: 'ENCODABLE_PENDING_RESEARCH', blockers: ['RU.READING_OPEN (四墓)'],
         notes: '四墓 has no definition in J2 (plan predicateNeeds four_tombs_definition): a placeholder, never filled from general knowledge. The usual reading 辰戌丑未 is a recorded alternative and decisive. Under it the clause agrees with J2:224 (Thìn/Tuất, Giáp 財官格).',
     },
@@ -387,6 +403,7 @@ const RAW_UNITS = [
         valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_WORDING (有禍)', domains: ['FORTUNE'],
         condition: S(and(HOST('liem_trinh'), BR('Tị', 'Hợi'), SAME_ANY(['van_xuong', 'van_khuc', 'hoa_ky'], [
             { conv: 'DSP-12', id: 'PAIR_THEN_KY', rewrite: 'LIST_REGROUP ((昌 or 曲) and 忌)', replace: S(and(S(or(HOST('van_xuong'), HOST('van_khuc'))), hostLeaf('hoa_ky'))) },
+            { conv: 'RU.READING_OPEN', id: 'HOST_KY_NOT_COUNTED', rewrite: 'LIST_REPLACE (the host\'s own Hóa Kỵ is not 與忌星同在; for Bính births no other Kỵ can be in Mệnh, so only 昌 / 曲 remain)', replace: S(or(HOST('van_xuong'), HOST('van_khuc'))) },
         ]), STEM('Bính'))), exclusion: null,
         encodeStatus: 'READY_PENDING_DECISION', blockers: ['DSP-12', 'D-3'],
         notes: 'Structural fact, every registered D-3 profile: for Bính births Liêm Trinh itself carries Hóa Kỵ, so the 忌 member is always in Mệnh; whether the host\'s own transformation counts as 與忌星同在 is a reading question (recorded, not decided). Under the guard the Kỵ leaf is UNRESOLVED; per-profile results are on every witness. Tham Lang always co-hosts at Tị/Hợi.',
@@ -508,9 +525,9 @@ const RAW_UNITS = [
         clause: '丙生人次之',
         gloss: 'Thân: Bính births come next.', glossVi: 'Cung Thân: người sinh năm Bính kém hơn một bậc.',
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_WORDING (次之: second to 貴格)', domains: ['STATUS'],
-        condition: S(and(HOST('liem_trinh'), BR('Thân'), STEM('Bính'))), ex: 'LT_TABLE',
+        condition: S(and(HOST('liem_trinh'), ATTC(BR('Thân'), 'the 丙 verdict read at any seat'), STEM('Bính'))), ex: 'LT_TABLE',
         encodeStatus: 'READY_PENDING_DECISION', blockers: ['D-1 (seat label)'], disputes: TABLE_DISPUTES,
-        notes: `${SEAT_LABEL_NOTE} The verdict follows a comma in the same 申宮 sentence (seat stated). The plan row joins it with the 甲庚戊 verdict (row 19); this unit is that row's 丙 part only (split a; seatText).`,
+        notes: `${SEAT_LABEL_NOTE} The verdict names no seat; it carries the 申宮 seat of the same sentence (M3W2B-ATT-CONT; INDEPENDENT recorded). The plan row joins it with the 甲庚戊 verdict (row 19); this unit is that row's 丙 part only (split a; seatText).`,
     },
     {
         id: 'liem_trinh:21', host: 'liem_trinh', line: 223, plan: 'M3B1-liem_trinh-21', layer: 'BRANCH_TABLE', kind: 'TABLE_ROW', seatLabel: '陷地', seatWord: '陷地',
@@ -561,8 +578,7 @@ const RAW_UNITS = [
         valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_WORDING (也不美, 何以得從容)', domains: ['WEALTH', 'STATUS', 'WELLBEING'],
         condition: S(and(SEX('male'), HOST('liem_trinh'), IDLE_LT(), quorum(['tham_lang', 'pha_quan', 'kinh_duong', 'hoa_tinh', 'hoa_ky']))), exclusion: null,
         encodeStatus: 'ENCODABLE_PENDING_RESEARCH', blockers: ['RU.READING_OPEN (落閑宮)', 'DSP-59', 'DSP-64', 'D-3'],
-        notComputableExtra: ['RU.READING_OPEN/IDLE_LIST_EXHAUSTIVE (J2:56-60 read as an exhaustive list: Liêm Trinh never 落閑 and the clause is unreachable; not generated)'],
-        notes: 'Plan predicateNeeds idle_palace_definition is answered in part by J2:56-60 (定十二宮星辰落閑), which the plan did not cite: it lists 閑宮 for eight stars and none for 廉貞. So 落閑宮 has no source seat for Liêm Trinh: a placeholder (never NO_MATCH). 相逢 + list: DSP-59 quorum. Geometry: at Tị/Hợi Tham Lang shares the palace and Phá Quân is in tam hợp, so the quorum always MATCHes there.',
+        notes: 'Plan predicateNeeds idle_palace_definition is answered in part by J2:56-60 (定十二宮星辰落閑), which the plan did not cite: it lists 閑宮 for eight stars and none for 廉貞. So 落閑宮 has no source seat for Liêm Trinh: a placeholder (never NO_MATCH); the exhaustive-list reading is the recorded alternative M3W2B-IDLE-DEF/LIST_EXHAUSTIVE (the clause then never applies). 相逢 + list: DSP-59 quorum. Geometry: at Tị/Hợi Tham Lang shares the palace and Phá Quân is in tam hợp, so the quorum always MATCHes there.',
     },
     {
         id: 'liem_trinh:26a', host: 'liem_trinh', line: 229, plan: 'M3B1-liem_trinh-26', split: 'a', layer: 'VERSE_MALE', kind: 'VERSE',
@@ -572,7 +588,6 @@ const RAW_UNITS = [
         valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_WORDING (也有兇, 腰足災殘)', domains: ['HEALTH', 'FORTUNE'],
         condition: S(and(SEX('male'), HOST('liem_trinh'), BRIGHT('liem_trinh', ['H'], '落陷'), IDLE_LT())), exclusion: null,
         encodeStatus: 'ENCODABLE_PENDING_RESEARCH', blockers: ['D-1', 'RU.READING_OPEN (落閑宮)'],
-        notComputableExtra: ['RU.READING_OPEN/IDLE_LIST_EXHAUSTIVE (as liem_trinh:25; not generated)'],
         notes: '落陷 is J2\'s word here; J2\'s Liêm Trinh table writes 陷地 (Tị/Hợi). The two are never equated (OD-D1-D6 R15): 落陷 is outside the w2-iztro-juan2 vocabulary, so the source-bound alternative keeps the leaf UNRESOLVED. 吉曜相逢 is concessive (not a condition). Rule G.',
     },
     {
@@ -677,36 +692,36 @@ const RAW_UNITS = [
         clause: '安命寅亥子午宮，丁己生人合局',
         gloss: 'Mệnh at Dần, Hợi, Tí or Ngọ: Đinh and Kỷ births fit the pattern.', glossVi: 'An Mệnh tại Dần, Hợi, Tý, Ngọ: người sinh năm Đinh, Kỷ hợp cục.',
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_WORDING (合局)', domains: ['FORTUNE'],
-        condition: S(and(HOST('that_sat'), BR('Dần', 'Hợi', 'Tí', 'Ngọ'), STEM('Đinh', 'Kỷ'))), exclusion: null,
-        encodeStatus: 'READY', blockers: [],
-        notes: 'Kept as written: 寅亥子午. The male verse J2:357 writes 寅申子午 (SOURCE_VARIANT within the entry; no emendation). Tử Vi always co-hosts at Hợi, named by the seat. Agrees with the rows J2:350 (Đinh, Kỷ at Tí/Ngọ) and J2:354 (Đinh, Kỷ at Dần).',
+        condition: S(and(HOST('that_sat'), SEATS_07(), STEM('Đinh', 'Kỷ'))), ex: 'TS_SENT_07',
+        encodeStatus: 'READY_PENDING_DECISION', blockers: [],
+        notes: 'Kept as written: 寅亥子午. The male verse J2:357 writes 寅申子午 (SOURCE_VARIANT within the entry; no emendation): M3W2B-SEAT-VARIANT records THAN_FOR_HOI. Sentence catalog: 不喜壬癸午戌生人 shares FORTUNE but cannot hold with Đinh/Kỷ (exclusionRule.notIncluded). Tử Vi always co-hosts at Hợi, named by the seat. Agrees with the rows J2:350 (Đinh, Kỷ at Tí/Ngọ) and J2:354 (Đinh, Kỷ at Dần).',
     },
     {
         id: 'that_sat:07b', host: 'that_sat', line: 349, plan: 'M3B1-that_sat-07', split: 'b', layer: 'PROSE', kind: 'YEAR_SEAT',
         clause: '不喜壬癸午戌生人',
         gloss: '(At the same seats) not favoured: births of Nhâm or Quý years, or of Ngọ or Tuất years.', glossVi: '(Cùng vị trí) không ưa: người sinh năm Nhâm, Quý, hoặc năm Ngọ, Tuất.',
         valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_WORDING (不喜)', domains: ['FORTUNE'],
-        condition: S(and(HOST('that_sat'), BR('Dần', 'Hợi', 'Tí', 'Ngọ'), YEARLIST())), exclusion: null,
+        condition: S(and(HOST('that_sat'), ATTC(SEATS_07(), 'the verdict read at any seat'), YEARLIST())), exclusion: null,
         encodeStatus: 'NEEDS_PREDICATE', blockers: ['H-P2-1 birth_year_branch', 'D-8 (M3W2B-STEM-BRANCH-LIST)'],
-        notes: 'Same sentence as 07a (seats SOURCE_STATED). 午戌 are year branches (birth_year_branch: PREDICATE_UNSUPPORTED). Ngọ and Tuất are yang branches, so the branch arm can only hold for yang stems. Rule E finding: at Hợi it runs against the row J2:355 (丙戊壬生人財官格): Nhâm is named by both, and Bính/Mậu with a Ngọ/Tuất year are named by both under the chosen reading: live peer (stem-pattern verdicts; unruled).',
+        notes: 'The verdict names no seat and carries the sentence\'s 安命寅亥子午宮 (M3W2B-ATT-CONT; seat variant M3W2B-SEAT-VARIANT). 午戌 are year branches (birth_year_branch: PREDICATE_UNSUPPORTED). Ngọ and Tuất are yang branches, so the branch arm can only hold for yang stems. Rule E finding: at Hợi it runs against the row J2:355 (丙戊壬生人財官格): Nhâm is named by both, and Bính/Mậu with a Ngọ/Tuất year are named by both under the chosen reading: live peer (stem-pattern verdicts; unruled).',
     },
     {
         id: 'that_sat:07c', host: 'that_sat', line: 349, plan: 'M3B1-that_sat-07', split: 'c', layer: 'PROSE', kind: 'STEM_SEAT',
         clause: '六丙六戊生人中平',
         gloss: '(At the same seats) Bính and Mậu births: middling.', glossVi: '(Cùng vị trí) người sinh năm Bính, Mậu: trung bình.',
         valence: 'NEUTRAL', valenceBasis: 'SOURCE_WORDING (中平)', domains: ['FORTUNE'],
-        condition: S(and(HOST('that_sat'), BR('Dần', 'Hợi', 'Tí', 'Ngọ'), STEM('Bính', 'Mậu'))), exclusion: null,
-        encodeStatus: 'READY', blockers: [],
-        notes: 'Same sentence (seats SOURCE_STATED). A degree disagreement with J2:355 (Bính, Mậu 財官格 at Hợi): not opposite polarity, shown together (finding).',
+        condition: S(and(HOST('that_sat'), ATTC(SEATS_07(), 'the verdict read at any seat'), STEM('Bính', 'Mậu'))), exclusion: null,
+        encodeStatus: 'READY_PENDING_DECISION', blockers: [],
+        notes: 'Carries the sentence\'s seats (M3W2B-ATT-CONT; seat variant M3W2B-SEAT-VARIANT). A degree disagreement with J2:355 (Bính, Mậu 財官格 at Hợi): not opposite polarity, shown together (finding).',
     },
     {
         id: 'that_sat:08a', host: 'that_sat', line: 349, plan: 'M3B1-that_sat-08', split: 'a', layer: 'PROSE', kind: 'STEM_SEAT',
         clause: '辰宮安命六庚生人吉利',
         gloss: 'Mệnh at Thìn, Canh births: fortunate and favourable.', glossVi: 'An Mệnh tại Thìn, người sinh năm Canh: cát lợi.',
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_WORDING (吉利)', domains: ['FORTUNE'],
-        condition: S(and(HOST('that_sat'), BR('Thìn'), STEM('Canh'))), exclusion: null,
-        encodeStatus: 'READY', blockers: [],
-        notes: 'Thìn is a solo seat. It is also a 閑宮 of Thất Sát (J2:58) and graded 入廟 (J2:352); the clause names no grade, so neither matters here.',
+        condition: S(and(HOST('that_sat'), BR('Thìn'), STEM('Canh'))), ex: 'TS_SENT_08',
+        encodeStatus: 'READY_PENDING_DECISION', blockers: [],
+        notes: 'Thìn is a solo seat. It is also a 閑宮 of Thất Sát (J2:58) and graded 入廟 (J2:352); the clause names no grade. Sentence catalog (EX-1): the same sentence\'s 羊陀火鈴沖會，又在陷地… (08b) shares no domain with 吉利 (FORTUNE), so it is not an arm (exclusionRule.notIncluded); under LITERAL_EX4 it would be, and Thìn is a 閑 seat where 陷地 stays open (Q-BR-01 A). Hence D-8, not READY.',
     },
     {
         id: 'that_sat:08b', host: 'that_sat', line: 349, plan: 'M3B1-that_sat-08', split: 'b', layer: 'PROSE', kind: 'GRADE_MEETING',
@@ -723,7 +738,7 @@ const RAW_UNITS = [
         clause: '女人入廟加權祿，旺夫益子',
         gloss: 'A woman, in a temple seat, with Quyền and Lộc added: prospers husband and children.', glossVi: 'Đàn bà nhập miếu, gia Quyền Lộc: vượng phu ích tử.',
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_WORDING (旺夫益子)', domains: ['MARRIAGE', 'CHILDREN'], kinRole: 'SPOUSE_AND_CHILDREN',
-        condition: S(and(SEX('female'), HOST('that_sat'), BRIGHT('that_sat', ['M'], '入廟'), QUANLOC())), exclusion: null,
+        condition: S(and(SEX('female'), HOST('that_sat'), BRIGHT('that_sat', ['M'], '入廟'), QUANLOC())), ex: 'TS_SENT_09',
         encodeStatus: 'READY_PENDING_DECISION', blockers: ['D-1', 'D-3', 'DSP-65', 'B3-ADJ-v1-016'],
         notes: '女人 is written (SOURCE_STATED sex gate). 權祿 follows DSP-65 (Quyền carrier and a 祿 star; 祿 Hóa Lộc or Lộc Tồn; intersection); DISJUNCTIVE recorded. Bare 加: host presence.',
     },

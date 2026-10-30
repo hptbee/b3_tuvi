@@ -184,7 +184,7 @@ New tensions found (not in SPECS; recorded as Rule E live peers, `UNRESOLVED`):
 1. `SOURCE_FACT` J2:349 不喜壬癸午戌生人 (seats 寅亥子午) against J2:355 丙戊壬生人財官格 at Hợi; and J2:349 六丙六戊生人中平 against the same row (a degree disagreement, shown together).
 2. `SOURCE_FACT` J2:219 雖惡殺沖破不為下局 (female) against J2:232 陀火交加極賤庸 (female).
 3. `SOURCE_FACT` Thiên Phủ J2:237 如亥卯未辰酉宮安命者，甲庚生人不貴 against J2:224 (Thìn, Giáp/Canh 財官格). SPECS records it as MX-05 against J2:242; it applies equally to J2:224.
-4. `SOURCE_VARIANT` J2:349 安命寅亥子午宮 against the male verse J2:357 七殺寅申子午宮: kept as written (no emendation).
+4. `SOURCE_VARIANT` J2:349 安命寅亥子午宮 against the male verse J2:357 七殺寅申子午宮: kept as written (no emendation); M3W2B-SEAT-VARIANT records the THAN_FOR_HOI reading on that_sat:07a/07b/07c (J2:354 丁己 at 寅申 and J2:355 壬 at 亥 bear on it).
 
 ## 5. Findings the plan missed
 
