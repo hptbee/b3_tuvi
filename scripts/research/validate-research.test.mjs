@@ -1,6 +1,7 @@
 // Regression tests for the research CI. Real research files are only read. Every corruption is applied to an
 // in-memory copy, a stub, an injected fake git, or a temporary file outside the repository.
 import './validate-van-xuong-compat.test.mjs';
+import './freeze-eol-correction.test.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
