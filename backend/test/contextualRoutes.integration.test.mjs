@@ -58,7 +58,7 @@ function chartOf({ name, day, month, year, hour, gender }) {
 // Internal tokens that must never appear in a response body or a log line.
 const LEAKS = [/CSI-v\d/, /CLM-/, /DE-P\d/, /MX-\w/, /trace/i, /locator/i, /ziwei-quanshu|iztro-juan2|quanshu-iztro|derived-juan2|juan2\/|docs\/knowledge/, /attribution|conflictNote|boardVerdict|classification|publicationRestriction|precedence/,
     /rights|CLEARED|UNRESOLVED|WITHHELD|eligib/i, /fixture-ai-reviewer|fixture-model|claude-opus|claude-fable|profileId|rubric/i, new RegExp(SENTINEL), /contentDigest|entrySha256|editorialSha256|[a-f0-9]{64}/, /semantic|shadow|provisional|diagnostic/i];
-const scan = (label, text) => { for (const re of LEAKS) assert.doesNotMatch(text, re, `${label}: ${re}`); };
+const scan = (label, text) => { for (const re of LEAKS) assert.equal(re.test(text), false, `${label}: forbidden marker`); };
 
 test('default app: canonical current interpretations for valid input; no-store JSON', async () => {
     for (const birth of BIRTHS) {
@@ -75,7 +75,7 @@ test('input: the chart-input validator decides; invalid input is a 400 that echo
     for (const body of [{}, { ...BIRTHS[0], day: 32 }, { ...BIRTHS[0], gender: 2 }, { ...BIRTHS[0], hour: 24 }, [], 'null', '{"day":']) {
         for (const origin of [base, releasedBase]) {
             const r = await call(ROUTE, { origin, body });
-            assert.equal(r.status, 400, JSON.stringify(body));
+            assert.equal(r.status, 400);
             scan('invalid', r.text);
         }
     }
@@ -124,8 +124,8 @@ test('request channels: query, headers, extra body keys and a client-supplied ch
 test('logs: no birth data, chart content or internal token reaches a log line', () => {
     assert.ok(logs.length > 0, 'requests were logged');
     for (const line of logs) {
-        assert.ok(!line.includes(SENTINEL), line);
-        for (const re of [/CSI-v\d/, /CLM-/, /1975|1988|1962|1994/, /canIndex|lunar/]) assert.doesNotMatch(line, re, line);
+        assert.ok(!line.includes(SENTINEL), 'birth sentinel absent');
+        for (const re of [/CSI-v\d/, /CLM-/, /1975|1988|1962|1994/, /canIndex|lunar/]) assert.equal(re.test(line), false, 'private log marker absent');
     }
     assert.equal(FIXTURE_PROFILE.profileId, 'fixture-ai-reviewer');
 });

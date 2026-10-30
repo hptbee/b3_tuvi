@@ -146,6 +146,7 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 ## Synthetic test case
 
 - `formationsV3Peers.test.mjs`: M5 Rule E over synthetic definitions and relations (a 6 x 6 x 3 literal matrix copied from the V3 oracle, same-anchor and cross-palace relations, unknown and silenced anchors) plus the one real-chart FREL-01 case. Synthetic relations are test seams, not source relations.
+- `httpSecuritySmoke.integration.test.mjs`: synthetic birth and exception sentinels, standalone smoke CLI, and loopback socket rate-limit boundaries; engineering security coverage, not release authorization.
 
 - `interpretationV3Contract.test.mjs`: manually authored V3 units/facts/syntheses and explicit synthetic registries, independent literal LF hash expectations, strict shape/identity/origin/evidence/status/reference failures, safe-object bounds and deterministic errors; a selected fourteen-deletion mutation sample. No real migration, adjudication, expert attestation, release grant, applicability evaluation or prediction ([foundation](INTERPRETATION_V3_P1_FOUNDATION.md)).
 

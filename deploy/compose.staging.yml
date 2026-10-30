@@ -70,7 +70,7 @@ services:
       # Loopback only. A real ingress (TLS, shared rate limit) is out of scope for this template.
       - "127.0.0.1:${TUVI_HTTP_PORT:-8080}:8080"
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      test: ["CMD", "wget", "-Y", "off", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
       interval: 10s
       timeout: 5s
       start_period: 10s
