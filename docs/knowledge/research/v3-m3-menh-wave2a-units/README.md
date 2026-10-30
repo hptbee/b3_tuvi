@@ -9,7 +9,7 @@
 
 ## State of this packet
 
-This packet carries the **authored domain content** and the **witness fixtures**. The builder, the generated units JSON, the validator, the witness-verification tool and the tamper tests are specified for a mechanical implementation in [SONNET_BUILD_SPEC.md](SONNET_BUILD_SPEC.md); until they exist the packet is `UNKNOWN / INCOMPLETE` for CI. The authored files were nevertheless checked end to end with a scratch copy of the wave 1b builder and evaluator (outside the repository; see Method 7): 44 units build with 0 errors, and 194 of 194 witnesses re-cast and verify (result, decisive set, every alternative result), 0 failures.
+This packet carries the **authored domain content**, the **witness fixtures** and the mechanical layer specified in [SONNET_BUILD_SPEC.md](SONNET_BUILD_SPEC.md): the deterministic builder, the generated `wave2a-units.json`, the strict validator, the witness-verification tool and the tamper tests. Results of the committed run: `node build-units.mjs --check` current (44 units; byCell 21/23; encodeStatus READY 2, READY_PENDING_DECISION 29, ENCODABLE_PENDING_RESEARCH 12, MIGRATION_PENDING 1; positives APPLIES 14, APPLIES_UNDER_CONVENTION 10, CONTESTED 2, UNRESOLVED 18; 194 witnesses; 39 relations; 7 live peers); `node tools/verify-witnesses.mjs` 194 of 194 witnesses ok, 0 failures (incl. per-profile Tứ Hóa carrier recomputation and `hoaStatementOk`); `node validate-wave2a.mjs` valid; `node --test validate-wave2a.test.mjs` all tests pass, 0 skipped (the 16 tamper tests, two of them on the engine). The engine evidence is production-engine output, not an independent golden (F-01 open).
 
 ## Files
 
@@ -22,6 +22,11 @@ This packet carries the **authored domain content** and the **witness fixtures**
 | [SOURCE_EVIDENCE.md](SOURCE_EVIDENCE.md) | evidence | J2 pin and line hashes, clause inventory, disputes, brightness and Tứ Hóa evidence, geometry, existing encodings |
 | [ENGINEERING_HANDOFF.md](ENGINEERING_HANDOFF.md) | handoff | For Codex B: encodings, conventions, predicates, migrations, limits |
 | [SONNET_BUILD_SPEC.md](SONNET_BUILD_SPEC.md) | spec | Exact mechanical tasks: builder, generated JSON, validator, hash and witness verification, tamper tests |
+| [build-units.mjs](build-units.mjs) | tool | Deterministic builder: `node build-units.mjs` writes, `--check` fails if `wave2a-units.json` is stale |
+| [wave2a-units.json](wave2a-units.json) | generated | The 44 units in the wave 1b field layout, relations, identity clauses, excluded spans, counts |
+| [tools/eval-lib.mjs](tools/eval-lib.mjs), [tools/verify-witnesses.mjs](tools/verify-witnesses.mjs) | tool | Read-only engine re-cast of every witness (result, decisive set, alternative results, `tuHoaProfiles` carriers, `hoaStatement`) |
+| [witness-verification.json](witness-verification.json) | generated | Output of `tools/verify-witnesses.mjs` (194 / 194 ok, units SHA-256) |
+| [validate-wave2a.mjs](validate-wave2a.mjs), [validate-wave2a.test.mjs](validate-wave2a.test.mjs) | tool | Static validator (CI) and the node:test suite with the 16 tamper tests |
 
 ## Method
 
