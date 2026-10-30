@@ -7,6 +7,7 @@
 // flag or option that activates enforcement or skips the adoption check. Read-only: this file and the policy module use no
 // write API. NOT imported by check-star-ledger.mjs, any builder or any runtime (owner gate G6).
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { makeGit, resolveRange } from '../research/validate-research.mjs';
@@ -20,9 +21,14 @@ import {
 } from '../../backend/src/knowledge/attestation/policyAdoption.js';
 
 export const AI_REVIEWERS_FILE = 'docs/knowledge/releases/ai-reviewers.json';
-export const ENFORCE_CODES = Object.freeze(Object.fromEntries(['ATTESTATION_MISSING', 'ATTESTATION_BEFORE_ADOPTION', 'ATTESTATION_ENTRY_INVALID', 'LEDGER_MALFORMED', 'SNAPSHOT_UNSAFE_PATH']
+export const ENFORCE_CODES = Object.freeze(Object.fromEntries(['ATTESTATION_MISSING', 'ATTESTATION_BEFORE_ADOPTION', 'ATTESTATION_ENTRY_INVALID', 'LEDGER_MALFORMED', 'SNAPSHOT_UNSAFE_PATH', 'TARGET_TIP_UNAVAILABLE']
     .map((c) => [c, c])));
 const E = ENFORCE_CODES;
+
+/** Paths a change that ADDS the adoption record may touch (everything else breaks isolation). */
+const ADOPTION_ALLOWED_PATHS = new Set([ADOPTION_PATH, GOVERNANCE_PATH, '.github/CODEOWNERS', 'docs/engineering/meta/DOCUMENTATION_INVENTORY.json']);
+const ADOPTION_ALLOWED_PATTERNS = [/^docs\/planning\/[^/]+\.md$/, /^docs\/knowledge\/research\/[^/]+\/(?:evidence\/)?(?:input-pins|source-pins)\.json$/];
+export const adoptionPathAllowed = (p) => typeof p === 'string' && (ADOPTION_ALLOWED_PATHS.has(p) || ADOPTION_ALLOWED_PATTERNS.some((re) => re.test(p)));
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
@@ -65,8 +71,10 @@ function addsProfile(baseText, headText) {
 /**
  * Pure enforcement decision. base/head: { commit, adoptionText, governanceText, ledgers, reports, attestations, otherAttestationEntries,
  * aiReviewersText, unsafePaths? }. Returns { state, problems: [{code, path, detail}], notes }.
+ * tip: { adoptionText } of the TARGET branch tip, or { unavailable: 'fail'|'note' } (the CLI always supplies it; absent = not checked).
+ * changedPaths: paths changed by this change (absent = unknown; fails closed only when an adoption record is added).
  */
-export function enforcementResult({ base, head, now } = {}) {
+export function enforcementResult({ base, head, now, tip, changedPaths } = {}) {
     const problems = [];
     const notes = [];
     const seen = new Set();
@@ -74,8 +82,9 @@ export function enforcementResult({ base, head, now } = {}) {
         const key = `${code}\u0000${p}\u0000${detail}`;
         if (!seen.has(key)) { seen.add(key); problems.push({ code, path: p, detail }); }
     };
+    let predates = false;
     const finish = (state) => ({
-        state,
+        state: predates && state !== 'LOCAL_NON_AUTHORITATIVE' ? 'INVALID' : state,
         problems: problems.sort((a, b) => cmp(a.code, b.code) || cmp(a.path, b.path) || cmp(a.detail, b.detail)),
         notes: [...new Set(notes)].sort(cmp)
     });
@@ -87,6 +96,16 @@ export function enforcementResult({ base, head, now } = {}) {
     const baseAttestations = isObject(b.attestations) ? b.attestations : {};
     const headOthers = Array.isArray(h.otherAttestationEntries) ? h.otherAttestationEntries : [];
     for (const p of Array.isArray(h.unsafePaths) ? h.unsafePaths : []) add(E.SNAPSHOT_UNSAFE_PATH, p, 'symbolic link or unreadable entry refused');
+
+    // 0. Stale branch: the target tip adopted revision 3.1 but this change's merge-base predates it (or holds a different record).
+    if (!nonAuthoritative && isObject(tip)) {
+        if (tip.unavailable === 'fail') add(E.TARGET_TIP_UNAVAILABLE, 'target branch tip', 'the target branch tip could not be resolved; activation cannot be confirmed');
+        else if (tip.unavailable === 'note') notes.push('target branch tip not resolved (STAR_LEDGER_LOCAL_UNTRUSTED=1): a stale local branch was not checked');
+        else if (isText(tip.adoptionText) && !(isText(b.adoptionText) && lf(b.adoptionText) === lf(tip.adoptionText))) {
+            predates = true;
+            add(A.ADOPTION_BRANCH_PREDATES, ADOPTION_PATH, 'the target branch has adopted revision 3.1 but this change\'s merge-base predates it; rebase onto the adopted base');
+        }
+    }
 
     // 1. Activation, from the BASE snapshot only.
     let state = 'INERT';
@@ -162,6 +181,11 @@ export function enforcementResult({ base, head, now } = {}) {
             || Object.keys(baseAttestations).some((p) => !isText(headAttestations[p]) || lf(headAttestations[p]) !== lf(baseAttestations[p]));
         if (appended.length) add(A.ADOPTION_NOT_ISOLATED, ADOPTION_PATH, `this change also appends ${appended.length} AI decision(s)`);
         if (attestationChanged) add(A.ADOPTION_NOT_ISOLATED, ADOPTION_PATH, 'this change also adds or modifies attestations');
+        if (!Array.isArray(changedPaths)) add(A.ADOPTION_NOT_ISOLATED, ADOPTION_PATH, 'the changed paths are unknown');
+        else {
+            const outside = changedPaths.filter((p) => !adoptionPathAllowed(p)).length;
+            if (outside) add(A.ADOPTION_NOT_ISOLATED, ADOPTION_PATH, `${outside} changed path(s) outside the adoption allowlist`);
+        }
         if (addsProfile(b.aiReviewersText, h.aiReviewersText)) add(A.ADOPTION_NOT_ISOLATED, ADOPTION_PATH, 'this change also adds an AI reviewer profile');
         notes.push('adoption record added in this change; enforcement activates only once it is on the trusted base');
     }
@@ -245,6 +269,35 @@ function baseSnapshot(git, base) {
     };
 }
 
+// ---------- target branch tip (stale-branch guard) ----------
+
+const ZERO_SHA = /^0{40}$/;
+/** Read-only rev-parse: the commit sha of a ref or sha, or null. */
+const revParse = (ref) => {
+    try { return execFileSync('git', ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], { encoding: 'utf8', stdio: 'pipe' }).trim() || null; } catch { return null; }
+};
+/** The ref of the target branch tip, resolved like the base: RESEARCH_CI_BASE, the GitHub event, or origin/main for a local run. */
+function tipRef(env) {
+    if (env.RESEARCH_CI_BASE) return env.RESEARCH_CI_BASE;
+    const name = env.GITHUB_EVENT_NAME;
+    let event = {};
+    try { if (env.GITHUB_EVENT_PATH) event = JSON.parse(fs.readFileSync(env.GITHUB_EVENT_PATH, 'utf8')); } catch { return null; }
+    if (name === 'pull_request') return event.pull_request?.base?.sha ?? null;
+    if (name === 'push') {
+        if (typeof event.before === 'string' && !ZERO_SHA.test(event.before)) return event.before;
+        const branch = event.repository?.default_branch;
+        return typeof branch === 'string' && /^[\w./-]+$/.test(branch) ? `refs/remotes/origin/${branch}` : null;
+    }
+    return 'refs/remotes/origin/main';
+}
+function tipSnapshot({ env, git, strict }) {
+    const ref = tipRef(env);
+    const commit = typeof ref === 'string' ? revParse(ref) : null;
+    if (!commit) return { unavailable: strict ? 'fail' : 'note' };
+    const buf = git.show(commit, ADOPTION_PATH);
+    return { commit, adoptionText: buf === null || buf === undefined ? null : lf(buf.toString('utf8')) };
+}
+
 const redact = (s) => String(s).replace(/req_[A-Za-z0-9]+/g, 'req_[redacted]').replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '[redacted-id]');
 
 /** Runs the whole check against the working tree and the trusted base. Returns { exitCode, lines }. */
@@ -256,11 +309,14 @@ export function runEnforcement({ env = process.env, git = makeGit(), now = Date.
     }
     const base = range.base ? baseSnapshot(git, range.base) : { commit: null };
     const head = headSnapshot([]);
-    const result = enforcementResult({ base, head, now });
+    const tip = range.base ? tipSnapshot({ env, git, strict: ci || env.STAR_LEDGER_LOCAL_UNTRUSTED !== '1' }) : undefined;
+    const result = enforcementResult({ base, head, now, tip, changedPaths: range.base ? range.paths : undefined });
     const lines = result.problems.map((p) => redact(`FAIL ${p.code} ${p.path} ${p.detail}`));
     for (const n of result.notes) lines.push(redact(`NOTE ${n}`));
     const failed = result.problems.length > 0;
-    const adoption = result.state === 'ACTIVE' ? 'adopted at base' : result.state === 'INVALID' ? 'adoption record at base invalid' : 'not adopted';
+    const predates = result.problems.some((p) => p.code === A.ADOPTION_BRANCH_PREDATES);
+    const adoption = predates ? 'adopted on the target tip, not at this base' : result.state === 'ACTIVE' ? 'adopted at base'
+        : result.state === 'INVALID' ? 'adoption record at base invalid' : 'not adopted';
     lines.push(`attestation enforcement ${result.state} (base ${range.base ?? 'none'}): ${failed ? 'FAILED' : 'PASSED'} (${result.problems.length} problem(s)); revision 3.1 ${adoption}; validation publishes nothing`);
     return { exitCode: failed ? 1 : 0, lines };
 }

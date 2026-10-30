@@ -24,29 +24,39 @@ Labels are those of the decision record: `SOURCE_FACT`, `ENGINEERING_DECISION`, 
 
 ### 1.1 How the enforcer stays inert and cannot self-activate
 
-The enforcer decides activation **only from the trusted base**. It resolves that base exactly as `check-star-ledger.mjs` does (`RESEARCH_CI_BASE`, the GitHub event, or the merge-base with `origin/main`). It never decides from the change under review.
+The enforcer decides activation **only from trusted commits, never from the change under review**. It resolves the merge-base exactly as `check-star-ledger.mjs` does (`RESEARCH_CI_BASE`, the GitHub event, or the merge-base with `origin/main`). It also reads the **target tip**: `pull_request.base.sha`, the push `before`, or the local `origin/main`. If the tip holds an adoption record that the merge-base lacks, the change fails with `ADOPTION_BRANCH_PREDATES` and must be rebased. So a branch cut before adoption cannot avoid enforcement. If the tip cannot be resolved, CI fails closed. A local run with a stale `origin/main` checks against that stale tip, so the owner must `git fetch` first.
 
 | Base state | Head change | Result |
 | --- | --- | --- |
-| No adoption record | anything without attestations | `INERT`, pass. Today's behaviour is unchanged. |
+| No adoption record | anything without attestations or unsafe paths (a symlink, or a non-file at a governed path) | `INERT`, pass. Today's behaviour is unchanged. |
+| No adoption record, but the target tip has one | anything | **FAIL** `ADOPTION_BRANCH_PREDATES` |
 | No adoption record | adds an attestation file or directory entry | **FAIL** `ATTESTATION_BEFORE_ADOPTION` |
-| No adoption record | adds the adoption record | Still `INERT` for this change. The record must be valid against the head governance text, which must hold the `Revision 3.1: host attestation` marker, must not hash to the pre-amendment value, and must equal `governance.sha256`. The change must also be **isolated**: no appended AI decision, no attestation, no new AI profile. Otherwise **FAIL** `ADOPTION_NOT_ISOLATED`. |
+| No adoption record | adds the adoption record | Still `INERT` for this change. The record must be valid against the head governance text, which must hold the `Revision 3.1: host attestation` marker, must not hash to the pre-amendment value, and must equal `governance.sha256`. The change must also be **isolated**. It may touch only the record, the governance file, research pin files, `.github/CODEOWNERS`, the docs inventory and `docs/planning/*.md`, and it may not append an AI decision, add an attestation or add an AI profile. Otherwise **FAIL** `ADOPTION_NOT_ISOLATED`. Only `input-pins.json` or `source-pins.json` files sitting directly in a research packet directory, or in its `evidence/` subdirectory, count as pin files. Any other file that pins the governance hash is updated in a separate PR. |
 | Valid adoption record | appends an AI decision | `ACTIVE`. The change needs exactly one valid recorded-mode attestation at `attestationPath(...)`, plus all set and immutability checks. The transcript is verified locally by the owner with `validate-attestation.mjs`. |
 | Valid adoption record | modifies or removes the record | **FAIL** `ADOPTION_IMMUTABLE_MODIFIED` or `ADOPTION_IMMUTABLE_REMOVED`. A PR cannot switch enforcement off. |
 | Invalid adoption record (malformed, not the owner, placeholder, future time, governance marker missing) | anything | **FAIL** `ADOPTION_INVALID_AT_BASE` (state `INVALID`). It is never treated as inert. |
 | No trusted base | anything | CI fails closed. A local run needs `STAR_LEDGER_LOCAL_UNTRUSTED=1` and reports `LOCAL_NON_AUTHORITATIVE`. |
 
-**Residual risk (stated, not hidden).** Authenticity rests on the trust root that every release control already uses: the record reaches the base only through a merge to `main` by the owner, reviewed under CODEOWNERS. The checker cannot verify GitHub authorship. A principal that can push to `main` directly can forge any record, and that is equally true of ledgers and reports today. While Actions is disabled (ADMIN-1), the owner's local run of the enforcer is the only control.
+**Residual risk (stated, not hidden).** Authenticity rests on the trust root that every release control already uses: the record reaches the base only through a merge to `main` by the owner, reviewed under CODEOWNERS. The checker cannot verify GitHub authorship. A principal that can push to `main` directly can forge any record, and that is equally true of ledgers and reports today. While Actions is disabled (ADMIN-1), the owner's local run of the enforcer is the only control. `backend/src/knowledge/attestation/` is **not yet covered by CODEOWNERS**, so a PR could weaken the validity rules without owner review. Step 2 below adds that line before adoption.
+
+### 1.2 Deviation from the Phase 0 spec (owner review needed)
+
+[M1_ATTESTATION_IMPLEMENTATION_SPEC.md](../engineering/M1_ATTESTATION_IMPLEMENTATION_SPEC.md) §11 lists Phase 1 as "not in scope; needs gates G1 and G6". It places enforcement inside `check-star-ledger.mjs`. This package departs from it in two ways:
+
+- **What is built.** It builds the enforcer now, as a separate command that nothing calls or imports, and that is inert without a base adoption record. Activating it still needs G1 (the record) and G6 (CI wiring).
+- **Where enforcement lives.** It is a separate command wired by `ci.yml`, not code inside the checker. That keeps C01's "the checker does not reach the attestation module" true until G6, and the checker's behaviour byte-identical.
+
+This is an `ENGINEERING_DECISION` that the owner accepts or rejects in ordinary PR review. If the owner rejects it, the enforcer files can be deleted without affecting anything else.
 
 ## 2. R5: prepared policy text for the adoption mechanism (`OWNER_ADOPTION_REQUIRED`)
 
 This text goes with R1–R4 into revision 3.1. It is added to §9.2 after R4.
 
-> - **`policy-adoptions/OD-M1-ATTEST-01.adoption.json`** `b3.policy-adoption/1`, exactly `schema`, `decisionId`, `policy`, `revision` (`"3.1"`), `adoptedBy` (`kind: "owner"`, `login` = the bootstrap owner), `adoptedAt`, `ownerStatement` (`kind`, `url` of the owner's statement on GitHub), `governance` (`path`, LF `sha256` of this document with revision 3.1), `gates` (`G1: "ADOPTED"`, `G6: "AUTHORIZED"`) and `enforcement`. The bootstrap owner adds it in a change that adds no AI decision, attestation or AI profile. Revision 3.1 is enforced on every AI decision appended in a change whose merge-base holds this record. The record is immutable, and a change that modifies or removes it is refused.
+> - **`policy-adoptions/OD-M1-ATTEST-01.adoption.json`** `b3.policy-adoption/1`, exactly `schema`, `decisionId`, `policy`, `revision` (`"3.1"`), `adoptedBy` (`kind: "owner"`, `login` = the bootstrap owner), `adoptedAt`, `ownerStatement` (`kind`, `url` of the owner's statement on GitHub), `governance` (`path`, LF `sha256` of this document with revision 3.1), `gates` (`G1: "ADOPTED"`, `G6: "AUTHORIZED"`) and `enforcement`. The bootstrap owner adds it in a change that adds no AI decision, attestation or AI profile. Revision 3.1 is enforced on every AI decision appended once this record is on `main`. A change whose merge-base predates the record, while `main` holds it, is refused until it is rebased. The record is immutable, and a change that modifies or removes it is refused.
 
 **Tiếng Việt (bản dịch tương đương; bản tiếng Anh được thông qua là bản gốc).**
 
-> - **`policy-adoptions/OD-M1-ATTEST-01.adoption.json`** `b3.policy-adoption/1`, có đúng các khóa `schema`, `decisionId`, `policy`, `revision` (`"3.1"`), `adoptedBy` (`kind: "owner"`, `login` là chủ sở hữu khởi tạo), `adoptedAt`, `ownerStatement` (`kind`, `url` dẫn đến tuyên bố của chủ sở hữu trên GitHub), `governance` (`path`, `sha256` LF của tài liệu này khi đã có bản sửa đổi 3.1), `gates` (`G1: "ADOPTED"`, `G6: "AUTHORIZED"`) và `enforcement`. Chủ sở hữu khởi tạo thêm bản ghi này trong một thay đổi không thêm quyết định AI, attestation hay hồ sơ AI nào. Bản sửa đổi 3.1 được thực thi với mọi quyết định AI được thêm vào trong một thay đổi mà merge-base của nó đã chứa bản ghi này. Bản ghi là bất biến; mọi thay đổi sửa hoặc xóa nó đều bị từ chối.
+> - **`policy-adoptions/OD-M1-ATTEST-01.adoption.json`** `b3.policy-adoption/1`, có đúng các khóa `schema`, `decisionId`, `policy`, `revision` (`"3.1"`), `adoptedBy` (`kind: "owner"`, `login` là chủ sở hữu khởi tạo), `adoptedAt`, `ownerStatement` (`kind`, `url` dẫn đến tuyên bố của chủ sở hữu trên GitHub), `governance` (`path`, `sha256` LF của tài liệu này khi đã có bản sửa đổi 3.1), `gates` (`G1: "ADOPTED"`, `G6: "AUTHORIZED"`) và `enforcement`. Chủ sở hữu khởi tạo thêm bản ghi này trong một thay đổi không thêm quyết định AI, attestation hay hồ sơ AI nào. Bản sửa đổi 3.1 được thực thi với mọi quyết định AI được thêm vào kể từ khi bản ghi này có trên `main`. Thay đổi nào có merge-base cũ hơn bản ghi, trong khi `main` đã có nó, đều bị từ chối cho đến khi được rebase. Bản ghi là bất biến; mọi thay đổi sửa hoặc xóa nó đều bị từ chối.
 
 ## 3. Exact owner adoption steps
 
@@ -56,12 +66,12 @@ Each step is a separate PR. None of them may be performed by an AI agent on the 
 2. **Decision record (G1, G2/OD-1b, G3/OD-1c, G4/OD-2, G6).** From the owner's account, post a statement on the PR that adopts R1–R5 as written, or with named edits. Each of the other gates is answered explicitly. The PR:
    - applies R1–R5 (EN and VI) to `RELEASE_GOVERNANCE_V2.md`;
    - updates the research input pins that hash that file. Pinned packets fail on purpose, so each pin update is reviewed;
-   - adds `docs/knowledge/releases/policy-adoptions/OD-M1-ATTEST-01.adoption.json`, with `governance.sha256` equal to the new LF hash and `ownerStatement.url` pointing at the owner's statement.
+   - adds `docs/knowledge/releases/policy-adoptions/OD-M1-ATTEST-01.adoption.json`, with `governance.sha256` equal to the new LF hash and `ownerStatement.url` pointing at the owner's statement;
+   - adds `/backend/src/knowledge/attestation/ @hptbee` to `.github/CODEOWNERS`. Better still, add it in an earlier PR of its own.
 
    It contains nothing else. `node scripts/release/validate-attestation-enforce.mjs` must print `INERT … PASSED` with the note that the adoption was added in this change.
 3. **G6 wiring PR, after step 2 is merged.** It:
    - adds `node --test scripts/release/validate-attestation*.test.mjs` and `node scripts/release/validate-attestation-enforce.mjs` to `ci.yml`, next to `check-star-ledger`;
-   - adds `/backend/src/knowledge/attestation/ @hptbee` to CODEOWNERS;
    - retires tripwire C03, and narrows C01 to "reachable only through `validate-attestation-enforce.mjs`".
 
    On this PR the enforcer prints `ACTIVE … PASSED`, because no decision is appended.

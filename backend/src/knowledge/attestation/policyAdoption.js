@@ -1,6 +1,9 @@
 // Owner adoption record b3.policy-adoption/1 for decision OD-M1-ATTEST-01 (revision 3.1: host attestation).
 // Decision record: docs/planning/OD_M1_ATTESTATION_DECISION.md. Spec: docs/engineering/M1_ATTESTATION_IMPLEMENTATION_SPEC.md (section 11).
 //
+// "CODEOWNERS-covered" applies to the record directory (docs/knowledge/releases/policy-adoptions/) only. This module and the
+// enforcer are NOT yet CODEOWNERS-covered: the owner adds that line before adoption.
+//
 // INERT. Nothing outside scripts/release/validate-attestation*.mjs imports this module. Pure: texts in, problems out; no fs,
 // no environment, no clock (the caller passes `now`). This module only READS an adoption record; the record itself is
 // created by the owner in a separate, earlier change under the CODEOWNERS-covered policy-adoptions directory. A record
@@ -22,7 +25,7 @@ export const ADOPTION_KEYS = Object.freeze(['schema', 'decisionId', 'policy', 'r
 const reasons = (names) => Object.freeze(Object.fromEntries(names.map((name) => [name, name])));
 export const ADOPTION_REASONS = reasons(['ADOPTION_MALFORMED', 'ADOPTION_SCHEMA_UNKNOWN', 'ADOPTION_PLACEHOLDER', 'ADOPTION_NOT_OWNER', 'ADOPTION_STATEMENT_INVALID',
     'ADOPTION_TIMESTAMP_IN_FUTURE', 'ADOPTION_GOVERNANCE_MISSING', 'ADOPTION_GOVERNANCE_UNAMENDED', 'ADOPTION_GOVERNANCE_HASH_MISMATCH',
-    'ADOPTION_IMMUTABLE_MODIFIED', 'ADOPTION_IMMUTABLE_REMOVED', 'ADOPTION_NOT_ISOLATED', 'ADOPTION_INVALID_AT_BASE']);
+    'ADOPTION_IMMUTABLE_MODIFIED', 'ADOPTION_IMMUTABLE_REMOVED', 'ADOPTION_NOT_ISOLATED', 'ADOPTION_INVALID_AT_BASE', 'ADOPTION_BRANCH_PREDATES']);
 const A = ADOPTION_REASONS;
 
 const STATEMENT_URL = /^https:\/\/github\.com\/hptbee\/b3_tuvi\/(pull|issues)\/[1-9]\d{0,9}(?:#[A-Za-z0-9_-]{1,100})?$/;

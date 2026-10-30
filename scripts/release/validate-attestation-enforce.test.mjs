@@ -14,7 +14,7 @@ import { attestationPath } from '../../backend/src/knowledge/attestation/reviewA
 import {
     ADOPTION_PATH, ADOPTION_REASONS as A, ADOPTION_SCHEMA, GOVERNANCE_PATH, PRE_AMENDMENT_GOVERNANCE_SHA256, REVISION_3_1_MARKER, adoptionProblems, readAdoption
 } from '../../backend/src/knowledge/attestation/policyAdoption.js';
-import { AI_REVIEWERS_FILE, ENFORCE_CODES as E, enforcementResult } from './validate-attestation-enforce.mjs';
+import { ENFORCE_CODES as E, adoptionPathAllowed, enforcementResult } from './validate-attestation-enforce.mjs';
 import {
     FIXTURE_AGENT, FIXTURE_DIGEST, FIXTURE_LIBRARY, FIXTURE_SESSION, FIXTURE_STAR, NOW, attestationText, fixtureAttestation, fixtureReport, fixtureTranscript,
     ledgerDecisionFor, reportText
@@ -53,7 +53,8 @@ const baseInert = () => snap({ commit: BASE_SHA, ledgers: { [FIXTURE_LIBRARY]: l
 const baseActive = (o = {}) => snap({ commit: BASE_SHA, adoptionText: adoptionText(), governanceText: GOV_AMENDED, ledgers: { [FIXTURE_LIBRARY]: ledger([]) }, ...o });
 const headAppended = (o = {}) => snap({ ledgers: { [FIXTURE_LIBRARY]: ledger([decision]) }, reports: { [decision.reportPath]: rText }, ...o });
 const headActive = (o = {}) => headAppended({ adoptionText: adoptionText(), governanceText: GOV_AMENDED, attestations: { [aPath]: aText }, ...o });
-const run = (base, head) => enforcementResult({ base, head, now: NOW });
+// By default a change touches only the adoption record and the governance text (inside the adoption allowlist).
+const run = (base, head, extra = {}) => enforcementResult({ base, head, now: NOW, changedPaths: [ADOPTION_PATH, GOVERNANCE_PATH], ...extra });
 const codes = (result) => result.problems.map((p) => p.code);
 
 test('E01 no adoption at base: an appended decision needs no attestation (today\'s behaviour)', () => {
@@ -236,10 +237,12 @@ test('E09 no environment variable or option can activate enforcement', (t) => {
         assert.equal(r.status, 2, args.join(' '));
         assert(r.stderr.includes('FAIL USAGE'));
     }
-    // Source scan: only the environment keys that trusted-base resolution and the CI test use.
+    // RESEARCH_CI_BASE only SELECTS the base (and the target tip); it never activates by itself. Activation still requires a valid
+    // owner adoption record on that commit, so pointing it at a commit without a record is INERT (asserted above).
+    // Source scan: only the environment keys that trusted-base and target-tip resolution and the CI test use.
     const source = fs.readFileSync(CLI, 'utf8');
     const keys = new Set([...source.matchAll(/\benv\.([A-Za-z_][A-Za-z0-9_]*)/g)].map((m) => m[1]));
-    assert.deepEqual([...keys].sort(), ['CI', 'GITHUB_ACTIONS', 'GITHUB_EVENT_NAME', 'STAR_LEDGER_LOCAL_UNTRUSTED']);
+    assert.deepEqual([...keys].sort(), ['CI', 'GITHUB_ACTIONS', 'GITHUB_EVENT_NAME', 'GITHUB_EVENT_PATH', 'RESEARCH_CI_BASE', 'STAR_LEDGER_LOCAL_UNTRUSTED']);
     assert(!/\benv\s*\[/.test(source) && !/process\.env\s*\[/.test(source));
     assert.deepEqual([...source.matchAll(/process\.env\b/g)].length, 1, 'process.env only as the default env of runEnforcement');
     assert(!/process\.|\benv\b/.test(fs.readFileSync(MODULE, 'utf8').replace(/\/\/.*$/gm, '')), 'the policy module touches no process or environment');
@@ -284,11 +287,87 @@ test('E10 CLI: ACTIVE scenarios fail without leaking identifiers; INERT passes; 
     const s = cli(self.dir, { env: { RESEARCH_CI_BASE: self.base } });
     assert.equal(s.status, 1, s.all);
     assert(s.stdout.includes('ADOPTION_NOT_ISOLATED') && s.stdout.includes('attestation enforcement INERT'));
-    // Symlinked attestation entries are refused (skipped where the platform cannot create symlinks).
-    const link = tempRepo(t, INERT_FILES, {});
-    try { fs.mkdirSync(path.join(link.dir, path.dirname(aPath)), { recursive: true }); fs.symlinkSync(link.dir, path.join(link.dir, path.dirname(aPath), 'x.attestation.json'), 'dir'); } catch { return; }
+});
+
+test('E10b CLI: a symlinked attestation entry is refused against an ACTIVE base', (t) => {
+    const link = tempRepo(t, BASE_FILES, {});
+    try {
+        fs.mkdirSync(path.join(link.dir, path.dirname(aPath)), { recursive: true });
+        fs.symlinkSync(link.dir, path.join(link.dir, path.dirname(aPath), 'x.attestation.json'), 'dir');
+    } catch { t.skip('symlinks are not permitted here'); return; }
     const l = cli(link.dir, { env: { RESEARCH_CI_BASE: link.base } });
     assert.equal(l.status, 1, l.all);
+    assert(/ATTESTATION_ENTRY_INVALID|SNAPSHOT_UNSAFE_PATH/.test(l.stdout), l.stdout);
+    assert(l.stdout.includes('attestation enforcement ACTIVE'));
+});
+
+test('E15 stale branch: a target tip that adopted 3.1 beats a merge-base that predates it', () => {
+    const tipText = adoptionText();
+    const tip = { adoptionText: tipText };
+    const stale = run(baseInert(), headAppended(), { tip });
+    assert.equal(stale.state, 'INVALID');
+    assert.deepEqual(codes(stale), [A.ADOPTION_BRANCH_PREDATES]);
+    // A different record on the tip is also a stale base; an identical one (CRLF aside) is not.
+    assert(codes(run(baseActive(), headActive(), { tip: { adoptionText: adoptionText({ adoptedAt: '2026-09-29T00:00:00Z' }) } })).includes(A.ADOPTION_BRANCH_PREDATES));
+    assert.deepEqual(run(baseActive(), headActive(), { tip: { adoptionText: tipText.replace(/\n/g, '\r\n') } }).problems, []);
+    assert.deepEqual(run(baseInert(), headAppended(), { tip: { adoptionText: null } }).problems, []);
+    // Unresolvable tip: fail closed unless the local-untrusted mode was chosen explicitly (then only a note).
+    assert.deepEqual(codes(run(baseInert(), headAppended(), { tip: { unavailable: 'fail' } })), [E.TARGET_TIP_UNAVAILABLE]);
+    const note = run(baseInert(), headAppended(), { tip: { unavailable: 'note' } });
+    assert.deepEqual(note.problems, []);
+    assert.equal(note.notes.length, 1);
+});
+
+test('E15b CLI: a branch cut before adoption fails after the target adopted; a branch cut after adoption needs the attestation', (t) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-attest-enforce-'));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    const put = (files) => { for (const [rel, text] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), text); } };
+    const commit = (msg) => { git(dir, 'add', '-A'); git(dir, 'commit', '-q', '--allow-empty', '-m', msg); return git(dir, 'rev-parse', 'HEAD'); };
+    git(dir, 'init', '-q', '-b', 'main');
+    put(INERT_FILES);
+    const a = commit('A: no record');
+    git(dir, 'checkout', '-q', '-b', 'adopted');
+    put(BASE_FILES);
+    const b = commit('B: adoption record');
+    git(dir, 'checkout', '-q', '-b', 'stale', a);
+    put({ [ledgerFile]: ledger([decision]), [decision.reportPath]: rText });
+    const staleTip = commit('stale branch appends a decision');
+    git(dir, 'checkout', '-q', '-b', 'fresh', b);
+    put({ [ledgerFile]: ledger([decision]), [decision.reportPath]: rText });
+    const freshTip = commit('fresh branch appends a decision');
+    const event = (head) => {
+        const file = path.join(os.tmpdir(), `b3-attest-event-${process.pid}-${head.slice(0, 8)}.json`);
+        fs.writeFileSync(file, JSON.stringify({ pull_request: { base: { sha: b }, head: { sha: head } } }));
+        t.after(() => fs.rmSync(file, { force: true }));
+        return file;
+    };
+    git(dir, 'checkout', '-q', 'stale');
+    const s = cli(dir, { env: { GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: event(staleTip) } });
+    assert.equal(s.status, 1, s.all);
+    assert(s.stdout.includes('FAIL ADOPTION_BRANCH_PREDATES'), s.stdout);
+    assert(s.stdout.includes('attestation enforcement INVALID'));
+    git(dir, 'checkout', '-q', 'fresh');
+    const f = cli(dir, { env: { GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: event(freshTip) } });
+    assert.equal(f.status, 1, f.all);
+    assert(f.stdout.includes(`FAIL ATTESTATION_MISSING ${aPath}`), f.stdout);
+    assert(f.stdout.includes('attestation enforcement ACTIVE'));
+    assert(!f.stdout.includes('ADOPTION_BRANCH_PREDATES'));
+});
+
+test('E16 adding the adoption record is isolated by path allowlist', () => {
+    const alone = snap({ adoptionText: adoptionText(), governanceText: GOV_AMENDED, ledgers: { [FIXTURE_LIBRARY]: ledger([]) } });
+    const allowed = [ADOPTION_PATH, GOVERNANCE_PATH, '.github/CODEOWNERS', 'docs/engineering/meta/DOCUMENTATION_INVENTORY.json', 'docs/planning/OD_M1_ATTESTATION_DECISION.md',
+        'docs/knowledge/research/star-library-v2/input-pins.json', 'docs/knowledge/research/star-library-v2/evidence/source-pins.json'];
+    assert(allowed.every(adoptionPathAllowed));
+    assert.deepEqual(run(baseInert(), alone, { changedPaths: allowed }).problems, []);
+    for (const bad of ['backend/src/x.js', 'docs/planning/sub/x.md', 'docs/planning/x.json', 'docs/knowledge/research/a/b/input-pins.json', 'docs/knowledge/research/a/other.json', 'docs/knowledge/releases/ai-reviewers.json']) {
+        assert.equal(adoptionPathAllowed(bad), false, bad);
+        const r = run(baseInert(), alone, { changedPaths: [ADOPTION_PATH, bad] });
+        assert.deepEqual(r.problems.map((p) => [p.code, p.detail]), [[A.ADOPTION_NOT_ISOLATED, '1 changed path(s) outside the adoption allowlist']], bad);
+    }
+    // Unknown changed paths fail closed only when a record is added.
+    assert.deepEqual(run(baseInert(), alone, { changedPaths: undefined }).problems.map((p) => p.detail), ['the changed paths are unknown']);
+    assert.deepEqual(run(baseInert(), headAppended(), { changedPaths: undefined }).problems, []);
 });
 
 test('E11 real repository: INERT today, and the run writes nothing', (t) => {
@@ -308,8 +387,16 @@ test('E12 the CLI and the policy module use no write API', () => {
     for (const file of [CLI, MODULE]) {
         const text = fs.readFileSync(file, 'utf8').replace(/\/\/.*$/gm, '');
         assert.equal(writes.test(text), false, path.basename(file));
-        assert(!/from 'node:(?:child_process|net|http|https)'/.test(text), `${path.basename(file)} imports no process or network module`);
+        assert(!/from 'node:(?:net|http|https)'/.test(text), `${path.basename(file)} imports no network module`);
+        if (file === MODULE) assert(!/child_process/.test(text), 'the policy module spawns nothing');
     }
+    // The CLI spawns only a read-only git rev-parse.
+    const cliText = fs.readFileSync(CLI, 'utf8').replace(/\/\/.*$/gm, '');
+    assert.deepEqual([...cliText.matchAll(/from 'node:child_process'/g)].length, 1);
+    assert(/import \{ execFileSync \} from 'node:child_process'/.test(cliText));
+    const spawns = [...cliText.matchAll(/execFileSync\(([^)]*)\)/g)].map((m) => m[1]);
+    assert.equal(spawns.length, 1);
+    assert(spawns[0].startsWith("'git', ['rev-parse', '--verify', '--quiet'"));
     assert(!fs.readFileSync(MODULE, 'utf8').includes("from 'node:"), 'the policy module imports no node module');
 });
 
