@@ -18,6 +18,7 @@ export const unitTests = [
     'test/interpretationV3NatalDossier.test.mjs',
     'test/interpretationV3NatalRelations.test.mjs',
     'test/v3Publication.test.mjs',
+    'test/v3RevisionsSuperseded.test.mjs',
     'test/m2VuKhucFixtures.test.mjs',
     'test/v3RuntimeSelection.test.mjs',
     'test/interpretationV3WholeChart.test.mjs',

@@ -1,0 +1,281 @@
+#!/usr/bin/env node
+// Phase 1 attestation enforcement (docs/engineering/M1_ATTESTATION_IMPLEMENTATION_SPEC.md section 11), INERT until an authentic
+// owner adoption record (b3.policy-adoption/1) is on the TRUSTED BASE.
+//   node scripts/release/validate-attestation-enforce.mjs        (no flags, no options)
+// Activation is decided only from the base snapshot (resolved like check-star-ledger.mjs: RESEARCH_CI_BASE, the GitHub event,
+// or origin/main). A change cannot activate, deactivate or modify enforcement for itself. There is no environment variable,
+// flag or option that activates enforcement or skips the adoption check. Read-only: this file and the policy module use no
+// write API. NOT imported by check-star-ledger.mjs, any builder or any runtime (owner gate G6).
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { makeGit, resolveRange } from '../research/validate-research.mjs';
+import { aiLedgerPath, aiReviewsDir, lf } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
+import { parseStrictJson } from '../../backend/src/knowledge/stars/starReleaseGates.js';
+import {
+    ATTESTATION_LIBRARY_IDS, ATTEST_WARNINGS, attestationPath, attestationSetProblems, attestationsDir, validateAttestation
+} from '../../backend/src/knowledge/attestation/reviewAttestation.js';
+import {
+    ADOPTION_PATH, ADOPTION_REASONS as A, GOVERNANCE_PATH, adoptionChangeProblems, adoptionProblems
+} from '../../backend/src/knowledge/attestation/policyAdoption.js';
+
+export const AI_REVIEWERS_FILE = 'docs/knowledge/releases/ai-reviewers.json';
+export const ENFORCE_CODES = Object.freeze(Object.fromEntries(['ATTESTATION_MISSING', 'ATTESTATION_BEFORE_ADOPTION', 'ATTESTATION_ENTRY_INVALID', 'LEDGER_MALFORMED', 'SNAPSHOT_UNSAFE_PATH']
+    .map((c) => [c, c])));
+const E = ENFORCE_CODES;
+
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+const isText = (v) => typeof v === 'string';
+
+/** Decisions of one ledger text: { decisions: Array<{ starId, d }> } | { malformed: true }. null/undefined text = no ledger = no decisions. */
+function ledgerDecisions(text) {
+    if (text === null || text === undefined) return { decisions: [] };
+    if (!isText(text)) return { malformed: true };
+    let ledger;
+    try { ledger = parseStrictJson(lf(text)); } catch { return { malformed: true }; }
+    if (!isObject(ledger) || !Array.isArray(ledger.entries)) return { malformed: true };
+    const decisions = [];
+    for (const entry of ledger.entries) {
+        if (!isObject(entry) || !isText(entry.starId) || !Array.isArray(entry.aiVerification)) return { malformed: true };
+        for (const d of entry.aiVerification) {
+            if (!isObject(d) || !isText(d.reportPath)) return { malformed: true };
+            decisions.push({ starId: entry.starId, d });
+        }
+    }
+    return { decisions };
+}
+
+function profileIds(text) {
+    try { const v = parseStrictJson(lf(text)); return Array.isArray(v?.profiles) ? v.profiles.map((p) => p?.profileId) : null; } catch { return null; }
+}
+
+/** True when the head AI reviewer registry adds a profile (or cannot be compared: fail closed). */
+function addsProfile(baseText, headText) {
+    if (!isText(headText)) return false;
+    if (isText(baseText) && lf(baseText) === lf(headText)) return false;
+    const head = profileIds(headText);
+    if (head === null) return true;
+    const base = isText(baseText) ? profileIds(baseText) : [];
+    if (base === null) return true;
+    const known = new Set(base);
+    return head.some((id) => !known.has(id));
+}
+
+/**
+ * Pure enforcement decision. base/head: { commit, adoptionText, governanceText, ledgers, reports, attestations, otherAttestationEntries,
+ * aiReviewersText, unsafePaths? }. Returns { state, problems: [{code, path, detail}], notes }.
+ */
+export function enforcementResult({ base, head, now } = {}) {
+    const problems = [];
+    const notes = [];
+    const seen = new Set();
+    const add = (code, p, detail) => {
+        const key = `${code}\u0000${p}\u0000${detail}`;
+        if (!seen.has(key)) { seen.add(key); problems.push({ code, path: p, detail }); }
+    };
+    const finish = (state) => ({
+        state,
+        problems: problems.sort((a, b) => cmp(a.code, b.code) || cmp(a.path, b.path) || cmp(a.detail, b.detail)),
+        notes: [...new Set(notes)].sort(cmp)
+    });
+    const nonAuthoritative = !base || base.commit === null || base.commit === undefined;
+    // Without a trusted base the base snapshot is treated as empty: activation is unknown and the INERT rules apply.
+    const b = nonAuthoritative ? { adoptionText: null, governanceText: null, ledgers: {}, attestations: {}, otherAttestationEntries: [], aiReviewersText: null } : base;
+    const h = head ?? {};
+    const headAttestations = isObject(h.attestations) ? h.attestations : {};
+    const baseAttestations = isObject(b.attestations) ? b.attestations : {};
+    const headOthers = Array.isArray(h.otherAttestationEntries) ? h.otherAttestationEntries : [];
+    for (const p of Array.isArray(h.unsafePaths) ? h.unsafePaths : []) add(E.SNAPSHOT_UNSAFE_PATH, p, 'symbolic link or unreadable entry refused');
+
+    // 1. Activation, from the BASE snapshot only.
+    let state = 'INERT';
+    let baseAdopted = false;
+    if (b.adoptionText !== null && b.adoptionText !== undefined) {
+        baseAdopted = true;
+        const inner = isText(b.adoptionText)
+            ? adoptionProblems(b.adoptionText, { governanceText: b.governanceText ?? null, now, checkGovernanceHash: false })
+            : [{ code: A.ADOPTION_MALFORMED, detail: 'adoption text' }];
+        if (inner.length) {
+            state = 'INVALID';
+            add(A.ADOPTION_INVALID_AT_BASE, ADOPTION_PATH, 'the adoption record on the trusted base is not valid');
+            for (const p of inner) add(p.code, ADOPTION_PATH, p.detail);
+        } else state = 'ACTIVE';
+        // 2. Immutability: a change cannot modify or remove the record that governs it.
+        for (const p of adoptionChangeProblems(b.adoptionText, h.adoptionText ?? null)) add(p.code, ADOPTION_PATH, p.detail);
+    }
+
+    const baseDecisionSets = {};
+    const headDecisionSets = {};
+    const appended = [];
+    let ledgerMalformed = false;
+    const needDecisions = state === 'ACTIVE' || (!baseAdopted && isText(h.adoptionText));
+    if (needDecisions) {
+        for (const id of ATTESTATION_LIBRARY_IDS) {
+            const ledgerPath = aiLedgerPath(id);
+            const baseL = ledgerDecisions(b.ledgers?.[id]);
+            const headL = ledgerDecisions(h.ledgers?.[id]);
+            if (baseL.malformed) { add(E.LEDGER_MALFORMED, ledgerPath, 'ledger at base'); ledgerMalformed = true; }
+            if (headL.malformed) { add(E.LEDGER_MALFORMED, ledgerPath, 'ledger at head'); ledgerMalformed = true; }
+            if (baseL.malformed || headL.malformed) continue;
+            const baseSet = new Set(baseL.decisions.map((x) => x.d.reportPath));
+            baseDecisionSets[id] = baseSet;
+            headDecisionSets[id] = new Set(headL.decisions.map((x) => x.d.reportPath));
+            for (const x of headL.decisions) if (!baseSet.has(x.d.reportPath)) appended.push({ libraryId: id, ...x });
+        }
+    }
+
+    if (state === 'ACTIVE') {
+        // 5. Every appended decision needs a valid attestation.
+        for (const { libraryId, starId, d } of appended) {
+            const p = attestationPath(libraryId, starId, d.reviewedDigest);
+            const text = headAttestations[p];
+            if (!isText(text)) { add(E.ATTESTATION_MISSING, p, 'appended decision has no attestation'); continue; }
+            const result = validateAttestation(text, {
+                path: p, reportText: isObject(h.reports) && isText(h.reports[d.reportPath]) ? h.reports[d.reportPath] : null, mode: 'recorded',
+                ledgerDecision: d, contentDigest: null, transcript: null, now
+            });
+            for (const pr of result.problems) add(pr.code, p, pr.detail);
+            for (const w of result.warnings) {
+                notes.push(w.code === ATTEST_WARNINGS.ATTEST_TRANSCRIPT_NOT_VERIFIED
+                    ? `${p}: ${w.code}: owner must verify the transcript locally with validate-attestation.mjs`
+                    : `${p}: ${w.code}: ${w.detail}`);
+            }
+        }
+        if (!ledgerMalformed) {
+            const union = (sets) => new Set(Object.values(sets).flatMap((s) => [...s]));
+            for (const pr of attestationSetProblems({
+                head: headAttestations, base: baseAttestations, baseDecisionReportPaths: union(baseDecisionSets), headDecisionReportPaths: union(headDecisionSets)
+            })) add(pr.code, pr.path, pr.detail);
+        }
+        for (const entry of headOthers) add(E.ATTESTATION_ENTRY_INVALID, entry, 'not a regular *.attestation.json file');
+        return finish('ACTIVE');
+    }
+    if (state === 'INVALID') return finish('INVALID');
+
+    // INERT (or local non-authoritative).
+    const headAdded = isText(h.adoptionText);
+    if (headAdded) {
+        // 3. Adoption added in this change: its own validity, and isolation from everything it would govern.
+        for (const p of adoptionProblems(h.adoptionText, { governanceText: h.governanceText ?? null, now, checkGovernanceHash: true })) add(p.code, ADOPTION_PATH, p.detail);
+        const attestationChanged = Object.keys(headAttestations).length > 0 || headOthers.length > 0
+            || Object.keys(baseAttestations).some((p) => !isText(headAttestations[p]) || lf(headAttestations[p]) !== lf(baseAttestations[p]));
+        if (appended.length) add(A.ADOPTION_NOT_ISOLATED, ADOPTION_PATH, `this change also appends ${appended.length} AI decision(s)`);
+        if (attestationChanged) add(A.ADOPTION_NOT_ISOLATED, ADOPTION_PATH, 'this change also adds or modifies attestations');
+        if (addsProfile(b.aiReviewersText, h.aiReviewersText)) add(A.ADOPTION_NOT_ISOLATED, ADOPTION_PATH, 'this change also adds an AI reviewer profile');
+        notes.push('adoption record added in this change; enforcement activates only once it is on the trusted base');
+    }
+    // 4. Nothing may be attested before adoption.
+    for (const p of Object.keys(headAttestations)) add(E.ATTESTATION_BEFORE_ADOPTION, p, 'attestation present while revision 3.1 is not adopted at base');
+    for (const p of headOthers) add(E.ATTESTATION_BEFORE_ADOPTION, p, 'attestation directory entry present while revision 3.1 is not adopted at base');
+    if (nonAuthoritative) notes.push('no trusted base: activation unknown, treated as not adopted (LOCAL_NON_AUTHORITATIVE)');
+    return finish(nonAuthoritative ? 'LOCAL_NON_AUTHORITATIVE' : 'INERT');
+}
+
+// ---------- snapshots (read-only) ----------
+
+const fileExistsKind = (rel) => {
+    try { return fs.lstatSync(rel); } catch { return null; }
+};
+/** Refuse a path whose any existing component below the working directory is a symbolic link. */
+function symlinkedPath(rel) {
+    const parts = rel.split('/');
+    let cur = '';
+    for (const part of parts) {
+        cur = cur ? `${cur}/${part}` : part;
+        const st = fileExistsKind(cur);
+        if (st === null) return false;
+        if (st.isSymbolicLink()) return true;
+    }
+    return false;
+}
+
+function headSnapshot(unsafe) {
+    const read = (rel) => {
+        if (symlinkedPath(rel)) { unsafe.push(rel); return null; }
+        const st = fileExistsKind(rel);
+        if (st === null) return null;
+        if (!st.isFile()) { unsafe.push(rel); return null; }
+        return lf(fs.readFileSync(rel, 'utf8'));
+    };
+    const ledgers = {};
+    const reports = {};
+    const attestations = {};
+    const others = [];
+    for (const id of ATTESTATION_LIBRARY_IDS) {
+        ledgers[id] = read(aiLedgerPath(id));
+        const rdir = aiReviewsDir(id);
+        if (symlinkedPath(rdir)) unsafe.push(rdir);
+        else {
+            let entries = [];
+            try { entries = fs.readdirSync(rdir, { withFileTypes: true }); } catch { /* absent */ }
+            for (const e of entries) if (e.name.endsWith('.json')) { const t = read(`${rdir}/${e.name}`); if (t !== null) reports[`${rdir}/${e.name}`] = t; }
+        }
+        const adir = attestationsDir(id);
+        if (symlinkedPath(adir)) { unsafe.push(adir); others.push(adir); continue; }
+        let entries = [];
+        try { entries = fs.readdirSync(adir, { withFileTypes: true }); } catch { /* absent */ }
+        for (const e of entries) {
+            const rel = `${adir}/${e.name}`;
+            if (e.isFile() && e.name.endsWith('.attestation.json')) { const t = read(rel); if (t !== null) attestations[rel] = t; else others.push(rel); } else others.push(rel);
+        }
+    }
+    return {
+        commit: null, adoptionText: read(ADOPTION_PATH), governanceText: read(GOVERNANCE_PATH), ledgers, reports, attestations,
+        otherAttestationEntries: others.sort(cmp), aiReviewersText: read(AI_REVIEWERS_FILE), unsafePaths: [...new Set(unsafe)].sort(cmp)
+    };
+}
+
+function baseSnapshot(git, base) {
+    const show = (p) => { const buf = git.show(base, p); return buf === null || buf === undefined ? null : lf(buf.toString('utf8')); };
+    const ledgers = {};
+    const attestations = {};
+    const others = [];
+    for (const id of ATTESTATION_LIBRARY_IDS) {
+        ledgers[id] = show(aiLedgerPath(id));
+        const adir = attestationsDir(id);
+        for (const p of git.lsTree(base, [`${adir}/`])) {
+            const name = p.slice(adir.length + 1);
+            if (!name.includes('/') && name.endsWith('.attestation.json')) attestations[p] = show(p) ?? ''; else others.push(p);
+        }
+    }
+    return {
+        commit: base, adoptionText: show(ADOPTION_PATH), governanceText: show(GOVERNANCE_PATH), ledgers, reports: {}, attestations,
+        otherAttestationEntries: others.sort(cmp), aiReviewersText: show(AI_REVIEWERS_FILE)
+    };
+}
+
+const redact = (s) => String(s).replace(/req_[A-Za-z0-9]+/g, 'req_[redacted]').replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '[redacted-id]');
+
+/** Runs the whole check against the working tree and the trusted base. Returns { exitCode, lines }. */
+export function runEnforcement({ env = process.env, git = makeGit(), now = Date.now() } = {}) {
+    const range = resolveRange(env, git);
+    const ci = Boolean(env.CI) || env.GITHUB_ACTIONS === 'true' || Boolean(env.GITHUB_EVENT_NAME);
+    if (!range.base && (ci || env.STAR_LEDGER_LOCAL_UNTRUSTED !== '1')) {
+        throw new Error('Trusted base unavailable; CI fails closed. Local non-authoritative mode requires STAR_LEDGER_LOCAL_UNTRUSTED=1.');
+    }
+    const base = range.base ? baseSnapshot(git, range.base) : { commit: null };
+    const head = headSnapshot([]);
+    const result = enforcementResult({ base, head, now });
+    const lines = result.problems.map((p) => redact(`FAIL ${p.code} ${p.path} ${p.detail}`));
+    for (const n of result.notes) lines.push(redact(`NOTE ${n}`));
+    const failed = result.problems.length > 0;
+    const adoption = result.state === 'ACTIVE' ? 'adopted at base' : result.state === 'INVALID' ? 'adoption record at base invalid' : 'not adopted';
+    lines.push(`attestation enforcement ${result.state} (base ${range.base ?? 'none'}): ${failed ? 'FAILED' : 'PASSED'} (${result.problems.length} problem(s)); revision 3.1 ${adoption}; validation publishes nothing`);
+    return { exitCode: failed ? 1 : 0, lines };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+    if (process.argv.length > 2) {
+        console.error('FAIL USAGE node scripts/release/validate-attestation-enforce.mjs (no arguments, flags or options)');
+        process.exit(2);
+    }
+    try {
+        const { exitCode, lines } = runEnforcement();
+        for (const line of lines) console.log(line);
+        process.exit(exitCode);
+    } catch (error) {
+        console.error(redact(`FAIL ${error.message}`));
+        process.exit(1);
+    }
+}
