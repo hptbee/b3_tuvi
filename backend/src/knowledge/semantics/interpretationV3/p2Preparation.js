@@ -1,12 +1,23 @@
 // Internal capability boundary: staging data alone is never an execution handle.
 import { readFileSync } from 'node:fs';
-import { compileP2Placement, validateP2EncodedUnit, snapshotP2Data } from './p2Encoding.js';
+import { compileP2Placement, validateP2EncodedUnit, snapshotP2Data, validateP2SourceRecord, wave1Blocked, wave1RelationDigest } from './p2Encoding.js';
 import { reviewedDigest } from './reviewedPacket.js';
 import { p2AlternativePlan } from './p2ExecutionPlan.js';
 const pins = JSON.parse(readFileSync(new URL('./reviewed-registry-pins.v1.json', import.meta.url), 'utf8'));
 const prepared = new WeakMap();
+const archives = new WeakMap();
 const freeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
 export function preparedP2Data(handle) { return prepared.get(handle); }
+export function preparedP2Archive(handle){return archives.get(handle)??null;}
+const archive=raw=>Object.fromEntries(Object.entries(raw).filter(([key])=>!['expected','witnesses','coverage'].includes(key)));
+export function prepareP2Archive(context){
+    const checked=validateP2SourceRecord(context);
+    if(!checked.valid||!checked.wave1||!wave1Blocked(checked.raw))throw Error('P2_ARCHIVE_NOT_AUTHORIZED');
+    const raw=checked.raw,handle=Object.freeze({kind:'p2-source-archive'});
+    archives.set(handle,freeze({unitId:raw.unitId,starId:raw.starId,palaceId:raw.palace,definition:null,
+        archive:archive(raw),executionBlockers:[raw.encodeStatus,...raw.blockers],kind:'SOURCE_BLOCKED'}));
+    return handle;
+}
 export function prepareV3P2Unit(input, context, relationRegistry) {
     const invalid = errors => freeze({ valid: false, errors, handle: null });
     const validation = validateP2EncodedUnit(input, context);
@@ -15,7 +26,7 @@ export function prepareV3P2Unit(input, context, relationRegistry) {
     let relationsSnapshot, contextSnapshot;
     try { relationsSnapshot = snapshotP2Data(relationRegistry); contextSnapshot = snapshotP2Data(context); }
     catch (e) { return invalid([{ path: '/relations', code: e.message }]); }
-    if (reviewedDigest(relationsSnapshot) !== pins.relations) return invalid([{ path: '/relations', code: 'RELATION_REGISTRY_MISMATCH' }]);
+    if (reviewedDigest(relationsSnapshot) !== (compiled.wave1?wave1RelationDigest():pins.relations)) return invalid([{ path: '/relations', code: 'RELATION_REGISTRY_MISMATCH' }]);
     let plan;
     try { plan = p2AlternativePlan(compiled.unit, compiled.sourceArchive, contextSnapshot); }
     catch (e) { return invalid([{ path: '/alternatives', code: e.message }]); }
@@ -24,6 +35,7 @@ export function prepareV3P2Unit(input, context, relationRegistry) {
         ? [{ ...r, id: r.id ?? `REL-${String(index + 1).padStart(4, '0')}` }] : []);
     const handle = Object.freeze({ unitId: unit.unitId });
     prepared.set(handle, freeze({ unit, plan, relations, disputes: relationsSnapshot.cellDisputes.filter(d => d.cells.includes(cell)),
-        executionBlockers: [], schoolGuard: true, sourceArchive: compiled.sourceArchive, dependencies: compiled.dependencies }));
+        executionBlockers: [], schoolGuard: true, sourceArchive: compiled.sourceArchive, dependencies: compiled.dependencies,
+        ...(compiled.wave1?{interpretationAllowed:compiled.interpretationAllowed,archive:archive(compiled.sourceArchive)}:{}) }));
     return freeze({ valid: true, errors: [], handle });
 }

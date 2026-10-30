@@ -1,5 +1,7 @@
 # M3 P2 integration and engine-cast verification
 
+This document records the PR #286 seed-library stage. The [Wave 1 successor](M3_WAVE1_INTEGRATION_HANDOFF.md) extends source registration and the private aggregate envelope to223 records/8MiB; public and preview wire limits are unchanged.
+
 Implementation began at `b1786c50252f67e05606fd018fae9c9f72864094` (#273/#277),
 then rebased onto `65aa241` (merged through #282/#281).
 This engineering change adopts no new source meaning, predicate convention,

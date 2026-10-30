@@ -6,6 +6,8 @@ import {reviewedDigest} from './reviewedPacket.js';
 import {snapshotP2Data} from './p2Encoding.js';
 import {snapshotData} from '../plainSnapshot.js';
 import {PALACE_FUNCTION_ORDER} from '../../../engine/palaceCatalog.js';
+import {preparedP2Archive} from './p2Preparation.js';
+import {getStarById} from '../../../engine/starCatalog.js';
 
 const registries = new WeakMap();
 const freeze = value => {if (value && typeof value === 'object' && !Object.isFrozen(value)) {Object.values(value).forEach(freeze); Object.freeze(value);} return value;};
@@ -22,7 +24,9 @@ function snapshotEvidence(value) {
     // Count exact JSON bytes incrementally. Serializing the entire hostile input
     // before checking this cap could allocate gigabytes of repeated text.
     let bytes=0;
-    const add=n=>{bytes+=n;if(bytes>(4<<20))fail('P2_EVIDENCE_LIMIT');};
+    // The223-record Wave1 library carries full source metadata and alternatives.
+    // This private programmatic envelope is not the preview/public wire DTO.
+    const add=n=>{bytes+=n;if(bytes>(8<<20))fail('P2_EVIDENCE_LIMIT');};
     const visit=x=>{
         if (x===null || typeof x!=='object') {add(Buffer.byteLength(JSON.stringify(x),'utf8'));return;}
         const values=Object.entries(x);add(2+Math.max(0,values.length-1));
@@ -36,14 +40,14 @@ function snapshotEvidence(value) {
 }
 
 // Copy only dense own data properties; cloning a handle would destroy its authority.
-function handles(input) {
+function handles(input, inspect=inspectPreparedP2Unit) {
     if (types.isProxy(input) || !Array.isArray(input) || Object.getPrototypeOf(input) !== Array.prototype) fail('P2_INVALID_HANDLE_LIST');
     const length = Object.getOwnPropertyDescriptor(input, 'length').value;
     if (length > 512 || Reflect.ownKeys(input).length !== length + 1) fail('P2_INVALID_HANDLE_LIST');
     const out = [];
     for (let i = 0; i < length; i++) {
         const d = Object.getOwnPropertyDescriptor(input, String(i));
-        if (!d?.enumerable || !Object.hasOwn(d, 'value') || !inspectPreparedP2Unit(d.value)) fail('P2_UNPREPARED_UNIT');
+        if (!d?.enumerable || !Object.hasOwn(d, 'value') || !inspect(d.value)) fail('P2_UNPREPARED_UNIT');
         out.push(d.value);
     }
     return out;
@@ -53,7 +57,7 @@ function record(handle) {
     const unit = data.unit;
     const hosts = unit.anchors.stars.filter(s => s.role === 'host'), palaceId = unit.anchors.palace.functionPalaceId;
     if (hosts.length !== 1 || !PALACE_FUNCTION_ORDER.includes(palaceId)) fail('P2_INVALID_ANCHOR');
-    return {unitId: unit.unitId, starId: hosts[0].starId, palaceId, definition: unit, archive: null,
+    return {unitId: unit.unitId, starId: hosts[0].starId, palaceId, definition: unit, archive: data.archive??null,
         executionBlockers: data.executionBlockers, kind: 'PREPARED', handle};
 }
 function register(primary, context) {
@@ -90,7 +94,7 @@ export function createP2Integration(primaryHandles, contextHandles = []) {
 }
 
 /** Existing pinned corpus adapter preserves source-blocked records instead of dropping them. */
-export function createP2IntegrationFromCorpus(corpus, additionalHandles = []) {
+export function createP2IntegrationFromCorpus(corpus, additionalHandles = [], additionalArchives = []) {
     const sourceUnits = registeredP2Units(corpus); // Authority check precedes every corpus property read.
     const entries = new Map(corpus.entries.map(e => [e.id,e]));
     const primary = sourceUnits.map(raw => {
@@ -108,7 +112,7 @@ export function createP2IntegrationFromCorpus(corpus, additionalHandles = []) {
             archive:snapshotP2Data(Object.fromEntries(Object.entries(raw).filter(([key])=>!['expected','witnesses','coverage'].includes(key)))),
             executionBlockers:blocked.errors.map(e=>e.code), kind:'SOURCE_BLOCKED', handle:null};
     });
-    return register([...primary,...handles(additionalHandles).map(record)], handles(corpus.entries.map(e=>e.handle)));
+    return register([...primary,...handles(additionalHandles).map(record),...handles(additionalArchives,preparedP2Archive).map(h=>({...preparedP2Archive(h),handle:null}))], handles(corpus.entries.map(e=>e.handle)));
 }
 export function p2IntegrationUnits(handle) {
     const registry = registries.get(handle); if (!registry) fail('P2_UNREGISTERED_INTEGRATION');
@@ -139,4 +143,14 @@ export function buildP2PalaceEvidence(handle, chartHandle) {
 export function validateP2PalaceEvidence(input, handle, chartHandle) {
     try {return freeze({valid:isDeepStrictEqual(snapshotEvidence(input),buildP2PalaceEvidence(handle,chartHandle))});}
     catch {return freeze({valid:false});}
+}
+
+/** Identity-based private selection; evaluates the full peer context, never a per-chart unit list. */
+export function evaluateP2IntegrationCell(handle, chartHandle, palaceId, starId) {
+    if(!PALACE_FUNCTION_ORDER.includes(palaceId)||(starId!==null&&(typeof starId!=='string'||!getStarById(starId))))fail('P2_INVALID_CELL');
+    const evidence=buildP2PalaceEvidence(handle,chartHandle);
+    return freeze({schemaVersion:'b3.p2-cell-evidence/1',registryId:evidence.registryId,
+        calculationRevision:evidence.calculationRevision,chartRef:evidence.chartRef,palaceId,starId,
+        units:Object.values(evidence.units).filter(r=>r.palaceId===palaceId&&r.starId===starId),
+        method:'NONE',publication:'WITHHELD'});
 }

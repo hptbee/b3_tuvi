@@ -8,11 +8,18 @@ import { snapshotData } from '../plainSnapshot.js';
 import { reviewedDigest, REVIEWED_TREE_LIMITS } from './reviewedPacket.js';
 import { getStarById } from '../../../engine/starCatalog.js';
 const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', import.meta.url), 'utf8'));
+// Intrinsic compiler metadata only. The public gateway must never import the
+// private Wave1 filesystem loader or research packets, even without calling it.
+const wave1Pins = JSON.parse(readFileSync(new URL('./wave1-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(wave1Pins);
+export function wave1Family(unitId){return wave1Pins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
+export function wave1Blocked(raw){return ['MIGRATION_PENDING','BLOCKED_RESEARCH'].includes(raw.encodeStatus);}
+export function wave1RelationDigest(){return wave1Pins.relations;}
 const ajv = new Ajv({ strict: true, allErrors: true, ownProperties: true });
 for (const file of ['common.v2', 'interpretation-unit.v3']) ajv.addSchema(JSON.parse(readFileSync(new URL(`./schemas/${file}.schema.json`, import.meta.url), 'utf8')));
 const schema = ajv.getSchema('urn:b3:interpretation-v3:interpretation-unit:3');
 const packetRef = 'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json';
-const freeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
+function freeze(x) { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; }
 export const snapshotP2Data = x => {
     const s = snapshotData(x, { nodes: 65536, depth: 48, keys: 1024, string: 1 << 20 });
     if (!s.ok) throw Error('INVALID_DATA');
@@ -31,16 +38,23 @@ const hash = text => createHash('sha256').update(text).digest('hex');
 const fail = code => { throw Error(code); };
 function checkedContext(input) {
     const c = snap(input), { raw, source } = c;
-    if (!raw || reviewedDigest(raw) !== pins.units[raw.unitId] || reviewedDigest(source) !== pins.source
-        || reviewedDigest(c.p1Conventions) !== pins.p1Conventions || reviewedDigest(c.p2Conventions) !== pins.p2Conventions) fail('P2_REGISTRY_MISMATCH');
+    const family=raw&&wave1Family(raw.unitId), registration=family??{...pins,packetRef};
+    if (!raw || reviewedDigest(raw) !== registration.units[raw.unitId] || reviewedDigest(source) !== registration.source
+        || reviewedDigest(c.p1Conventions) !== registration.p1Conventions || reviewedDigest(c.p2Conventions) !== registration.p2Conventions) fail('P2_REGISTRY_MISMATCH');
     const text = typeof c.sourceText === 'string' ? c.sourceText.replace(/\r\n/g, '\n') : null;
     if (text === null || hash(text) !== source.fileLfSha256) fail('SOURCE_INTEGRITY_FAILURE');
     const line = text.split('\n')[raw.locator.line - 1];
     if (!line || source.path !== raw.locator.path || raw.locator.source !== 'J2' || hash(line) !== raw.locator.lfLineSha256 || !line.includes(raw.clause)) fail('SOURCE_INTEGRITY_FAILURE');
-    return c;
+    if(family && (raw.palace!=='menh' || !['pha_quan','vu_khuc','cu_mon','thien_tuong'].includes(raw.starId)))fail('WAVE1_INVALID_ANCHOR');
+    return {...c,registration,wave1:!!family};
+}
+export function validateP2SourceRecord(input){
+    try{const c=checkedContext(input);return freeze({valid:true,raw:c.raw,wave1:c.wave1,errors:[]});}
+    catch(e){return freeze({valid:false,raw:null,wave1:false,errors:[{path:'/',code:e.message}]});}
 }
 function compile(c) {
-    const { raw: r, source } = c;
+    const { raw: r, source, registration } = c;
+    if(c.wave1 && wave1Blocked(r))fail(r.encodeStatus);
     if (!r.starId || r.encodeStatus === 'BLOCKED_RESEARCH') fail(!r.starId ? 'SECTION_ANCHOR_NOT_DEFINED' : 'RB607_RESEARCH_BLOCKED');
     if (!getStarById(r.starId)) fail('INVALID_STAR_IDENTITY');
     const locator = { file: source.path, startLine: r.locator.line, endLine: r.locator.line, hash: r.locator.lfLineSha256, hashMethod: 'LF_SPAN_SHA256' };
@@ -53,13 +67,19 @@ function compile(c) {
         if (matches.length !== 1 || matches[0].op !== node.op) fail('INVALID_NODE_MAPPING');
         const record = matches[0]; visited.add(`${side}:${path}`);
         if ([...record.conventions, ...(record.withinConventions ?? [])].some(id => !known.has(id))) fail('UNKNOWN_CONVENTION');
+        const exclusionLines=c.wave1&&side==='exclusion'?(r.exclusionSourceLines??r.exclusionRule?.included??[]):[];
+        const evidence=exclusionLines.length?exclusionLines.map(ref=>{
+            const line=c.sourceText.replaceAll('\r\n','\n').split('\n')[ref.line-1];
+            const digest=hash(line);if(ref.lfLineSha256&&digest!==ref.lfLineSha256)fail('SOURCE_INTEGRITY_FAILURE');
+            return {...locator,startLine:ref.line,endLine:ref.line,hash:digest};
+        }):[locator];
         const out = { ...node, origin: record.origin, originRef: { unit: r.unitId, side, path }, ruleCode: `P2-ENCODING:${side}:${path}`,
-            evidence: [locator], conventions: record.conventions, withinConventions: record.withinConventions ?? [] };
+            evidence, conventions: record.conventions, withinConventions: record.withinConventions ?? [] };
         if (node.items) out.items = node.items.map((child, i) => annotate(child, side, `${path}.items[${i}]`, depth + 1, state));
         if (node.item) out.item = annotate(node.item, side, `${path}.item`, depth + 1, state);
         if (node.op === 'unresolved') out.operand = { operand: node.operand,
-            reasonCode: record.origin === 'PROJECT_CONVENTION' ? 'CONVENTION_OPEN' : record.conventions.includes('RU.READING_OPEN') ? 'READING_OPEN' : 'FORMATION_UNDEFINED',
-            blocker: 'P2_RESEARCH_GAP', additionalReasons: [] };
+            reasonCode: c.wave1&&record.unresolvedReason ? record.unresolvedReason : record.origin === 'PROJECT_CONVENTION' ? 'CONVENTION_OPEN' : record.conventions.includes('RU.READING_OPEN') ? 'READING_OPEN' : 'FORMATION_UNDEFINED',
+            blocker: c.wave1&&(record.predicateNeed||record.placeholderFor)?`WAVE1_${record.predicateNeed??record.placeholderFor}`.replace(/[^A-Za-z0-9._:-]/g,'_').slice(0,128):'P2_RESEARCH_GAP', additionalReasons: [] };
         return out;
     }
     const condition = annotate(r.condition, 'condition'), exclusion = annotate(r.exclusion, 'exclusion');
@@ -82,11 +102,11 @@ function compile(c) {
     const unit = { schemaVersion: 'b3.interpretation-v3/3', unitId: r.unitId, scope: 'STAR_PLACEMENT', executionStatus: 'STAGED_NOT_EXECUTABLE', calculationLayer: 'NATAL',
         anchors: { stars: [{ starId: r.starId, role: 'host' }], palace: { functionPalaceId: r.palace } },
         binding: { school: null, schoolBindingStatus: 'UNSPECIFIED_IN_PACKET', sources: [{ sourceId: source.sourceId, editionId: source.editionId, locator, role: 'primary', witnessFamily: source.sourceId }], witnessIndependence: 'UNKNOWN' },
-        statement: { clause: r.clause, gloss: r.gloss, valence: r.valence, domains: r.domains, kinRole: r.kinRole ?? null,
+        statement: { clause: r.clause, gloss: c.wave1?(r.glossVi??r.gloss):r.gloss, valence: r.valence, domains: r.domains, kinRole: r.kinRole ?? null,
             sourceStrength: { wording: null, gloss: null }, timing: r.timing === 'NATAL' ? 'UNSPECIFIED' : r.timing,
-            nature: 'TRADITIONAL_SYMBOLIC', editorialRefs: ['v3-p2-ref001-star-specs'], notes: r.notes }, condition, exclusion,
+            nature: 'TRADITIONAL_SYMBOLIC', editorialRefs: [c.wave1?registration.packetRef.split('/').at(-2):'v3-p2-ref001-star-specs'], notes: r.notes }, condition, exclusion,
         status: { sourceFidelity: 'NOT_REVIEWED', editorialRelease: { state: 'WITHHELD' }, traditionalValidation: 'NONE', sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
-        provenance: { packetRef, unitDigest: pins.units[r.unitId], packetDigest: pins.packet, sourceArchiveId: `archive:${r.unitId}`,
+        provenance: { packetRef:registration.packetRef, unitDigest: registration.units[r.unitId], packetDigest: registration.packet, sourceArchiveId: `archive:${r.unitId}`,
             encodeStatus: r.encodeStatus, blockers: r.blockers, unresolvedFields: ['binding.school', 'statement.sourceStrength', 'alternativePlan'],
             alternativePlanStatus: 'NOT_IMPLEMENTED', dependencyDigest: reviewedDigest(dependencies) } };
     return { unit, dependencies };
@@ -103,7 +123,8 @@ export function compileP2Placement(context) {
     try {
         const c = checkedContext(context), output = compile(c);
         if (!schema(output.unit)) fail(`SCHEMA_VIOLATION:${JSON.stringify(schema.errors)}`);
-        return freeze({ valid: true, errors: [], ...output, sourceArchive: c.raw });
+        return freeze({ valid: true, errors: [], ...output, sourceArchive: c.raw,
+            ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}) });
     } catch (e) { return freeze({ valid: false, errors: [{ path: '/', code: e.message }], unit: null, dependencies: [], sourceArchive: null }); }
 }
 export function loadP2EncodingInputs(root) {
