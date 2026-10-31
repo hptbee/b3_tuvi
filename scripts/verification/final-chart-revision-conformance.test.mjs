@@ -1,6 +1,6 @@
 // Engineering regression: a real current-engine cast cannot claim a different engine revision.
 // The changed chartRef below is synthetic provenance metadata, not a second chart or domain oracle.
-// This standalone conformance probe currently fails and is not part of the backend suite until the production fix lands.
+// This standalone conformance probe passes now that the production fix has landed; it stays standalone and is not part of the backend suite.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { prepareV3Chart } from '../../backend/src/knowledge/semantics/interpretationV3/applicability.js';

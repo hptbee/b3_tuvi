@@ -57,6 +57,7 @@ export const unitTests = [
     'test/interpretationV3Alternatives.test.mjs',
     'test/interpretationV3ApplicabilityParity.test.mjs',
     'test/interpretationV3ApplicabilityMutation.test.mjs',
+    'test/interpretationV3EngineRevision.test.mjs',
     'test/interpretationV3ReviewedPacket.test.mjs',
     'test/interpretationV3ReviewedContract.test.mjs',
     'test/interpretationV3Migration.test.mjs',
