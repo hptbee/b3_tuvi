@@ -2,6 +2,10 @@
 
 **Status:** canonical execution roadmap.
 
+> **Owner workflow update (2026-11-01):** Mandatory Owner signing, SSH keys, fingerprints, allowed-signers, and OA-1 evidence have been removed by explicit Owner instruction. The OA-0/OA-1 prerequisites shown in dated milestone descriptions below are **superseded** by [AGENTS.md](../../AGENTS.md#owner-decisions--simplified-workflow-effective-2026-11-01). Governance still requires explicit decision records, exact pins, trusted-base checks and independent tests. Existing signature-dependent runtime code must be migrated fail-closed; this note does not activate domain decisions or change publication status. See the historical SHA baseline below.
+
+
+
 - **Rebaselined:** 2026-10-31 at `main` `351d146acf614fba0ffb4a1d1d5e8e48bbd330b0` (after #334). Evidence: [STATUS_REBASELINE_2026-11](../engineering/audits/STATUS_REBASELINE_2026-11.md).
 - **Previous baseline:** 2026-10-29 at `26a84933`, with review corrections at `3f9f01a4` ([cleanup report §6](../engineering/audits/DOCUMENTATION_CLEANUP_REPORT.md#6-independent-review-and-reconciliation)). The milestone task text below is kept from that baseline. The state table in §3 and each milestone's **State** line are what is current.
 - Numerology is excluded.
