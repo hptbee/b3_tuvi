@@ -197,23 +197,40 @@ test('planner: conflicting, asymmetric, foreign and replacing relations and conf
 
 test('conflict precedence and missing-peer guards: a peer can only demote, and an absent peer never produces a positive',()=>{
     const positive=new Set(['APPLIES','APPLIES_UNDER_CONVENTION']);
-    let demoted=0,compared=0;
-    for(const cast of sortedCasts.filter((_,i)=>i%25===3)){
-        const chart=chartFor(cast),full=evaluateP2CrossWave(registries,chart);
+    // A live LIVE_PEER that is either evaluated or unknown (UNRESOLVED / missing) contests a positive: Rule E treats an absent peer as unknown, never as absent.
+    const contesting=p=>p.live&&p.peerEffect==='LIVE_PEER'&&(p.availability==='EVALUATED'||p.result==='UNRESOLVED'||p.availability==='MISSING_ENCODING_OR_BATCH_MEMBER');
+    const checkCast=(cast,seen)=>{
+        const full=evaluateP2CrossWave(registries,chartFor(cast));
         for(const [id,u] of Object.entries(full.units)){
-            // Rule E only demotes: a non-positive intrinsic never becomes positive, and a changed outcome is CONTESTED with a live peer behind it.
+            // Rule E only demotes: a non-positive intrinsic never becomes positive, and a changed outcome is CONTESTED with a contesting live peer behind it.
             if(!positive.has(u.intrinsicResult)&&u.intrinsicResult!=='CONTESTED')assert.equal(positive.has(u.result),false,id);
             if(u.result!==u.intrinsicResult){
-                demoted++;assert.equal(u.result,'CONTESTED',id);assert.ok(positive.has(u.intrinsicResult),id);
-                assert.ok(u.peers.some(p=>p.live&&p.availability==='EVALUATED'),`${id} needs an evaluated live peer`);
+                seen.demoted++;assert.equal(u.result,'CONTESTED',id);assert.ok(positive.has(u.intrinsicResult),id);
+                assert.ok(u.peers.some(contesting),`${id} needs a live LIVE_PEER that is evaluated or unknown`);
+                if(u.peers.every(p=>!(p.live&&p.availability==='EVALUATED')))seen.missingOnly++;
             }
         }
-        // Dropping Wave 2 removes real peers of Wave 1 units; the per-unit outcome is then never MORE positive than with the full closure.
-        const partial=evaluateP2CrossWave([wave1.registry],chart);
-        for(const [id,u] of Object.entries(partial.units)){
-            compared++;
-            if(positive.has(u.result))assert.equal(full.units[id].result,u.result,`${id}: a positive without its peers must equal the full-closure outcome`);
-        }
-    }
-    assert.ok(demoted>0&&compared>0);
+        return full;
+    };
+    const seen={demoted:0,missingOnly:0};
+    for(const cast of sortedCasts.filter((_,i)=>i%25===3))checkCast(cast,seen);
+    assert.ok(seen.demoted>0);
+    // Fixed control (the sample above skips it): cast 110 demotes CSI-v1-tu_vi-tai_bach-01 only because its LIVE_PEER CSI-v1-tu_vi-tai_bach-10 is missing from both registries.
+    const control=checkCast(sortedCasts[110],seen),row=control.units['CSI-v1-tu_vi-tai_bach-01'];
+    assert.equal(row.result,'CONTESTED');assert.ok(positive.has(row.intrinsicResult));
+    const missing=row.peers.find(p=>p.unitId==='CSI-v1-tu_vi-tai_bach-10');
+    assert.ok(missing&&missing.live&&missing.peerEffect==='LIVE_PEER'&&missing.availability==='MISSING_ENCODING_OR_BATCH_MEMBER');
+    assert.ok(seen.missingOnly>0);
+    // Dropping Wave 2 from the registry list: with 0 relations joining the two waves today this equality holds by construction, so it is a regression
+    // guard for a future cross-registry edge, not evidence of one. The non-vacuous variant is the synthetic split below.
+    const chart=chartFor(sortedCasts[3]),fullAll=evaluateP2CrossWave(registries,chart),partial=evaluateP2CrossWave([wave1.registry],chart);
+    assert.equal(fullAll.plan.stats.crossRegistryEdges,0);
+    for(const [id,u] of Object.entries(partial.units))assert.equal(u.result,fullAll.units[id].result,id);
+    // Non-vacuous: a real pinned LIVE_PEER pair split across two registries. Removing the peer's registry may only make the outcome more conservative.
+    const [a,b]=['CSI-v1-tu_vi-menh-16','CSI-v1-tu_vi-menh-22'],pairCast={day:17,month:7,year:1979,hour:12,gender:1},pairChart=chartFor(pairCast);
+    const apart=[createP2Integration([legacyHandle(a)]),createP2Integration([legacyHandle(b)])];
+    const together=evaluateP2CrossWave(apart,pairChart),onlyA=evaluateP2CrossWave([apart[0]],pairChart);
+    assert.equal(together.plan.stats.crossRegistryEdges,1);
+    assert.equal(positive.has(together.units[a].result),true);
+    assert.equal(onlyA.units[a].result,'CONTESTED');assert.equal(onlyA.units[a].peers.find(p=>p.unitId===b).availability,'MISSING_ENCODING_OR_BATCH_MEMBER');
 });

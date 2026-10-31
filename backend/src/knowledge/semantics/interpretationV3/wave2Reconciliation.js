@@ -10,7 +10,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { loadMigrationInputs } from './migration.js';
 import { compileMigrationUnit, migrationPacket } from './contextualMigration.js';
 import { reviewedUnitChecks } from './reviewedV2.js';
-import { validateReviewedPacket, reviewedDigest } from './reviewedPacket.js';
+import { validateReviewedPacket, reviewedDigest, OFFLINE_NO_PINS } from './reviewedPacket.js';
 import { loadApplicabilityCorpus } from './applicabilityReport.js';
 import { loadP2Wave2 } from './p2Wave2.js';
 import { wave1Blocked } from './p2Encoding.js';
@@ -55,6 +55,8 @@ function step(container, token, { forAdd = false } = {}) {
         if (index > container.length || (!forAdd && index === container.length)) throw patchError('PATCH_PATH_MISSING', token);
         return index;
     }
+    // A path segment can never address the prototype chain: assigning parent['__proto__'] would swap the clone's prototype instead of creating a key.
+    if (token === '__proto__' || token === 'constructor' || token === 'prototype') throw patchError('PATCH_FORBIDDEN_SEGMENT', token);
     if (container && typeof container === 'object') return token;
     throw patchError('PATCH_PATH_MISSING', token);
 }
@@ -157,11 +159,14 @@ export function applyJsonPatchVerified(document, operations) {
         if (!operation || typeof operation !== 'object' || typeof operation.path !== 'string') throw patchError('PATCH_MALFORMED_OP', at);
         const { op, path } = operation;
         const parentBefore = path === '' ? null : getAtPointer(doc, parentPointer(path)), from = typeof operation.from === 'string' ? getAtPointer(doc, operation.from) : null;
+        const fromParentBefore = typeof operation.from === 'string' && operation.from !== '' ? getAtPointer(doc, parentPointer(operation.from)) : null;
+        const fromLengthBefore = fromParentBefore?.ok && Array.isArray(fromParentBefore.value) ? fromParentBefore.value.length : null;
         const preImage = digestOf(doc, path), arrayLength = parentBefore?.ok && Array.isArray(parentBefore.value) ? parentBefore.value.length : null;
         const guards = [path, ...(op === 'add' && path !== '' ? [parentPointer(path)] : [])];
         const guarded = op === 'test' ? true : tested.some(t => guards.some(g => isAncestorOrSelf(t, g)));
         doc = applyOperation(doc, operation, index);
         const post = getAtPointer(doc, path), parentAfter = path === '' ? null : getAtPointer(doc, parentPointer(path));
+        const landed = path !== '' && tokens(path).at(-1) === '-' && parentAfter?.ok && Array.isArray(parentAfter.value) ? { ok: parentAfter.value.length > 0, value: parentAfter.value.at(-1) } : post;
         let ok;
         if (op === 'test') { ok = true; tested.push(path); }
         else if (op === 'add') ok = path === '' ? same(doc, operation.value)
@@ -169,8 +174,15 @@ export function applyJsonPatchVerified(document, operations) {
                 : post.ok && same(post.value, operation.value) && (arrayLength === null || parentAfter.value.length === arrayLength + 1);
         else if (op === 'replace') ok = path === '' ? same(doc, operation.value) : post.ok && same(post.value, operation.value) && (arrayLength === null || parentAfter.value.length === arrayLength);
         else if (op === 'remove') ok = preImage !== null && (arrayLength !== null ? parentAfter.value.length === arrayLength - 1 : !post.ok);
-        else if (op === 'copy') ok = !!from?.ok && post.ok && same(post.value, from.value);
-        else if (op === 'move') ok = !!from?.ok && post.ok && same(post.value, from.value);
+        else if (op === 'copy') ok = !!from?.ok && landed.ok && same(landed.value, from.value);
+        else if (op === 'move') {
+            // The destination holds the moved value AND the source is gone: an object member is absent; an array source shrinks by one when it is a different array.
+            const fromParent = typeof operation.from === 'string' && operation.from !== '' ? getAtPointer(doc, parentPointer(operation.from)) : null;
+            const sourceGone = operation.from === path ? true : !fromParent?.ok ? false
+                : Array.isArray(fromParent.value) ? (parentPointer(operation.from) === parentPointer(path) ? fromParent.value.length === fromLengthBefore : fromParent.value.length === fromLengthBefore - 1)
+                    : !getAtPointer(doc, operation.from).ok;
+            ok = !!from?.ok && landed.ok && same(landed.value, from.value) && sourceGone;
+        }
         else ok = false;
         if (!ok) throw patchError('PATCH_POSTCONDITION_FAILED', `${at} ${op} ${path}`);
         steps.push({ index, op, path, ...(typeof operation.from === 'string' ? { from: operation.from } : {}), guarded, preImageDigest: preImage, postImageDigest: op === 'remove' ? null : digestOf(doc, path), verified: true });
@@ -256,7 +268,7 @@ export function loadSuccessors(fail, supplied = null) {
     }
     return doc.successors;
 }
-function evaluateSuccessor(successor, fix, { runFix, documents, specs, root }) {
+function evaluateSuccessor(successor, fix, { runFix, documents, specs, root, inputPaths = {} }) {
     if (!successor) return null;
     const problems = [];
     const base = canonicalDigest({ fixId: fix.id, candidate: fix.candidate, specsPatch: fix.specsPatch, nodeOriginsPatch: fix.nodeOriginsPatch, registerPatch: fix.registerPatch });
@@ -272,6 +284,9 @@ function evaluateSuccessor(successor, fix, { runFix, documents, specs, root }) {
         const doc = documents[copy.document], source = doc ? getAtPointer(doc, copy.copyOf.pointer) : { ok: false };
         const found = !source.ok ? undefined : Array.isArray(source.value) ? source.value.find(e => e.id === copy.copyOf.evidenceId) : source.value;
         const added = appended[copy.document]?.find(o => o.op === 'add' && o.path === copy.target)?.value;
+        // The declared copyOf.path must be the file this document was actually read from.
+        const pathMatches = typeof copy.copyOf.path === 'string' && copy.copyOf.path === inputPaths[copy.document];
+        if (!pathMatches) problems.push(`SUCCESSOR_COPY_PATH_MISMATCH:${copy.document}`);
         const identical = found !== undefined && added !== undefined && same(found, added) && found.lfSha256 === span.lfSha256 && (found.startLine ?? span.startLine) === span.startLine;
         if (!identical) problems.push(`SUCCESSOR_COPY_NOT_IDENTICAL:${copy.document}`);
         return { document: copy.document, record: copy.record, copyOf: copy.copyOf, identical };
@@ -336,7 +351,7 @@ export function buildWave2Reconciliation(root, options = {}) {
     });
     if (inventory.cells.length !== 3 || !same(inventory.cells.map(c => c.cellId).sort(), Object.keys(EXPECTED_CELLS).sort())) fail('CELL_LIST_MISMATCH');
     // The unpatched documents must pass the SAME structural validator that patched overlays are later held to (pins skipped, nothing else).
-    const baselineStructure = validateReviewedPacket(packetOf(documents), { pins: false }), baselinePins = validateReviewedPacket(packetOf(documents));
+    const baselineStructure = validateReviewedPacket(packetOf(documents), { pins: OFFLINE_NO_PINS }), baselinePins = validateReviewedPacket(packetOf(documents));
     if (!baselineStructure.valid) fail('BASELINE_STRUCTURE_INVALID', baselineStructure.errors.map(e => e.code));
     if (!baselinePins.valid) fail('BASELINE_PINS_INVALID', baselinePins.errors.map(e => e.code));
     const uniqueIds = (list, idOf) => new Set(list.map(idOf)).size === list.length;
@@ -432,9 +447,9 @@ export function buildWave2Reconciliation(root, options = {}) {
             // The committed pin version cannot match a patched overlay, so the pin comparison is the only check skipped. Every other
             // reviewed-packet check runs on the WHOLE patched packet and on the compiled unit, so the overlay IS structurally validated.
             const patchedDocs = patchedInputs.documents, patchedRow = patchedDocs.register.rows.find(r => r.unit === fix.candidate), patchedOrigin = patchedDocs.nodeOrigins.units.find(u => u.unit === fix.candidate);
-            const packetCheck = validateReviewedPacket(packetOf(patchedDocs), { pins: false }), unitErrors = [];
+            const packetCheck = validateReviewedPacket(packetOf(patchedDocs), { pins: OFFLINE_NO_PINS }), unitErrors = [];
             if (fixed.ok && fixed.result.unit) {
-                try { reviewedUnitChecks(fixed.result.unit, migrationPacket(patchedDocs, patchedOrigin, patchedRow), unitErrors, { pins: false }); }
+                try { reviewedUnitChecks(fixed.result.unit, migrationPacket(patchedDocs, patchedOrigin, patchedRow), unitErrors, { pins: OFFLINE_NO_PINS }); }
                 catch (e) { unitErrors.push({ code: e.code ?? 'REVIEWED_UNIT_CHECK_THREW' }); }
             }
             record.structuralValidation = { packet: packetCheck.valid ? 'VALID' : 'INVALID', packetErrors: packetCheck.errors.map(e => e.code),
@@ -499,7 +514,7 @@ export function buildWave2Reconciliation(root, options = {}) {
             record.gate = 'BLOCKED_RESEARCH_OVERLAY_EVIDENCE_GAP';
             // Corrective path: a reviewed SUCCESSOR appends evidence records copied from existing frozen records. It is verified here
             // exactly like a fix, but a successor that is not reviewed is never effective: the gap stays an open research blocker.
-            const successor = evaluateSuccessor(successors.find(x => x.supersedes === fix.id), fix, { runFix, documents, specs, root, fail });
+            const successor = evaluateSuccessor(successors.find(x => x.supersedes === fix.id), fix, { runFix, documents, specs, root, fail, inputPaths: Object.fromEntries(Object.entries(inventory.inputs).map(([name, input]) => [name, input.path])) });
             if (successor) record.successor = successor;
             blockedItems.push({ code: 'FIX_OVERLAY_EVIDENCE_GAP', detail: { fixId: fix.id, candidateId: fix.candidate, problems, ...(successor ? { successor: { id: successor.id, state: successor.state, structurallyValid: successor.structurallyValid, effective: successor.effective } } : {}) } });
         } else if (!record.ok) fail('FIX_VERIFICATION_FAILED', { fixId: fix.id, problems });

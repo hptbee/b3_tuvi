@@ -82,7 +82,7 @@ for (const n of [...new Set(plan)]) {
         coldFirstChartMs: ms(first.evalMs[0]),
         compactEvidenceBytes: {mean: Math.round(sum(first.bytes) / n), max: Math.max(...first.bytes), totalNotRetained: sum(first.bytes)},
         batchesPerChart: [...first.batches], largestComponent: first.componentsMax, peerEvaluations: first.peerEvaluations, peerEvaluationsPerChart: Math.round(first.peerEvaluations / n * 10) / 10,
-        liveCrossWaveRelationsEvaluated: first.liveEdges, resultCounts: first.results,
+        livePeerEdges: first.liveEdges, resultCounts: first.results,
         cohortDigest: first.digest, repeatDigest: second.digest, repeatable: first.digest === second.digest && JSON.stringify(first.results) === JSON.stringify(second.results),
         gcDuringRun: {count: gcStats.count - gcBefore.count, totalMs: ms(gcStats.totalMs - gcBefore.totalMs)},
         heapBeforeMb: heapBefore, heapPeakSampledMb: first.heapPeak, heapAfterGcMb: heapAfter, heapGrowthAfterGcMb: ms(heapAfter - heapBefore), peakRssMb: peakRssMb()});

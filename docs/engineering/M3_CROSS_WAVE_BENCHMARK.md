@@ -13,6 +13,10 @@ Reproduce: `node --expose-gc backend/scripts/benchCrossWave.mjs --charts=1,10,10
 
 Real data: 610 units, 532 relations, 338 components, largest component 42, 2 batches per chart, 0 pinned relations that join two registries. A relation that did join two registries is covered by a real LIVE_PEER witness (`CSI-v1-tu_vi-menh-16` and `-22`): evaluated apart it is `CONTESTED` on a missing peer, evaluated through the planner it equals the single-registry result.
 
+Peers outside both registries: 113 relations point at a unit that is in neither registry. 66 carry an external identity (45 of them with a literal absence guard) and 47 are unencoded peers (26 with an absence guard). 24 of the 113 are LIVE_PEER (23 guarded, 1 unguarded); all are handled conservatively (an unproven absent peer is UNRESOLVED and contests a positive; it never creates one).
+
+"Live peer edges" in the table (`livePeerEdges` in the script) counts every live peer evaluated for a chart across all 610 units, whichever registry it sits in. It is not a count of cross-wave relations; that count is 0.
+
 ## Results
 
 All figures are per chart evaluation of all 610 units unless stated.

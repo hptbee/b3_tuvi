@@ -96,12 +96,16 @@ export function validateReviewedTree(unit, side, tree, packet) {
     catch (e) { return { valid: false, errors: [{ path: `/${side}`, code: e.code ?? 'INVALID_REGISTRY', message: e.message }] }; }
 }
 
-export function validateReviewedPacket(input, { pins: checkPins = true } = {}) {
+/** Capability token for the offline structure-only mode. Only wave2Reconciliation.js and tests may reference it (enforced by a test); production paths always pin. */
+export const OFFLINE_NO_PINS = Symbol('b3.offline-no-pins');
+export function validateReviewedPacket(input, { pins: pinMode = true } = {}) {
+    if (pinMode !== true && pinMode !== OFFLINE_NO_PINS) return { valid: false, errors: [{ path: '/', code: 'PINS_BYPASS_NOT_PERMITTED', message: 'Only the offline capability token may skip pin comparison.' }] };
+    const checkPins = pinMode === true;
     try {
         const p = plain(input), keys = new Set();
         // These are reviewed research pins, not source authentication or a human decision.
         // A new domain packet requires an explicit compatibility review and a new pin version.
-        // `pins: false` is offline-only (patched overlays that cannot match the committed pins by construction): every
+        // the OFFLINE_NO_PINS token is offline-only (patched overlays that cannot match the committed pins by construction): every
         // structural check below still runs, only the digest comparison against the committed pin version is skipped.
         if (checkPins) {
             if (reviewedDigest(p.conventions) !== pins.conventions || reviewedDigest(p.relations) !== pins.relations

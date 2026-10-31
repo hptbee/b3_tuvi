@@ -8,7 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { buildWave2Reconciliation, applyJsonPatch, applyJsonPatchVerified, verifyPatchAnchors, loadSuccessors, canonicalDigest, INVENTORY_PATH } from '../src/knowledge/semantics/interpretationV3/wave2Reconciliation.js';
-import { validateReviewedPacket } from '../src/knowledge/semantics/interpretationV3/reviewedPacket.js';
+import { validateReviewedPacket, OFFLINE_NO_PINS } from '../src/knowledge/semantics/interpretationV3/reviewedPacket.js';
 import { loadApplicabilityCorpus } from '../src/knowledge/semantics/interpretationV3/applicabilityReport.js';
 import { loadP2Wave2 } from '../src/knowledge/semantics/interpretationV3/p2Wave2.js';
 import { loadP2Wave1 } from '../src/knowledge/semantics/interpretationV3/p2Wave1.js';
@@ -270,7 +270,7 @@ test('patch anchors: an operation on another entry, a collateral edit, a length 
 });
 
 test('patched overlays pass the complete structural validator; only the pin comparison is skipped and the default still pins', () => {
-    assert.equal(validateReviewedPacket(packetOf(docs)).valid, true); assert.equal(validateReviewedPacket(packetOf(docs), { pins: false }).valid, true);
+    assert.equal(validateReviewedPacket(packetOf(docs)).valid, true); assert.equal(validateReviewedPacket(packetOf(docs), { pins: OFFLINE_NO_PINS }).valid, true);
     assert.equal(report.preconditions.baselineStructure, 'VALID'); assert.equal(report.preconditions.baselinePins, 'VALID');
     for (const id of ['F1', 'F2', 'F3', 'F4']) {
         const f = fix(id);
@@ -279,18 +279,18 @@ test('patched overlays pass the complete structural validator; only the pin comp
     }
     // Mutants: a changed reviewed record fails the pinned check but passes the unpinned one only if it is structurally sound.
     const sound = structuredClone(packetOf(docs)); sound.nodeOrigins.units[0].extraReviewNote = 'x';
-    assert.equal(validateReviewedPacket(sound).valid, false); assert.equal(validateReviewedPacket(sound, { pins: false }).valid, true);
+    assert.equal(validateReviewedPacket(sound).valid, false); assert.equal(validateReviewedPacket(sound, { pins: OFFLINE_NO_PINS }).valid, true);
     const broken = structuredClone(packetOf(docs)); broken.nodeOrigins.units[0].nodes[0].evidence = ['J2:99999'];
     assert.equal(validateReviewedPacket(broken).valid, false);
-    assert.equal(validateReviewedPacket(broken, { pins: false }).errors[0].code, 'MISSING_NODE_EVIDENCE');
+    assert.equal(validateReviewedPacket(broken, { pins: OFFLINE_NO_PINS }).errors[0].code, 'MISSING_NODE_EVIDENCE');
     const badPath = structuredClone(packetOf(docs)); badPath.nodeOrigins.units[0].nodes[0].path = '$.bad';
-    assert.equal(validateReviewedPacket(badPath, { pins: false }).errors[0].code, 'INVALID_NODE_PATH');
+    assert.equal(validateReviewedPacket(badPath, { pins: OFFLINE_NO_PINS }).errors[0].code, 'INVALID_NODE_PATH');
     const unknownConvention = structuredClone(packetOf(docs)); unknownConvention.nodeOrigins.units[0].nodes[0].conventions = ['NO-SUCH'];
-    assert.equal(validateReviewedPacket(unknownConvention, { pins: false }).errors[0].code, 'UNKNOWN_CONVENTION');
+    assert.equal(validateReviewedPacket(unknownConvention, { pins: OFFLINE_NO_PINS }).errors[0].code, 'UNKNOWN_CONVENTION');
     const dupNode = structuredClone(packetOf(docs)); dupNode.nodeOrigins.units[0].nodes.push(structuredClone(dupNode.nodeOrigins.units[0].nodes[0]));
-    assert.equal(validateReviewedPacket(dupNode, { pins: false }).errors[0].code, 'AMBIGUOUS_NODE_MAPPING');
+    assert.equal(validateReviewedPacket(dupNode, { pins: OFFLINE_NO_PINS }).errors[0].code, 'AMBIGUOUS_NODE_MAPPING');
     const badRelation = structuredClone(packetOf(docs)); badRelation.relations.relations[0].left = badRelation.relations.relations[0].right;
-    assert.equal(validateReviewedPacket(badRelation, { pins: false }).errors[0].code, 'INVALID_RELATION_REFERENCE');
+    assert.equal(validateReviewedPacket(badRelation, { pins: OFFLINE_NO_PINS }).errors[0].code, 'INVALID_RELATION_REFERENCE');
 });
 
 test('F5: the frozen overlay stays invalid; its reviewed-successor mechanism is verified, tamper-evident and never effective', () => {
@@ -374,4 +374,42 @@ test('identity: a second active claim on a historical candidate is refused; hist
         assert.equal(entry.unit.provenance.migration.disposition, report.candidates.find(c => c.id === id).legacy.disposition, id);
         assert.ok(!wave2.inventory.some(r => r.compiled && r.migration?.candidateId === id) && !wave1.inventory.some(r => r.compiled && r.migration?.candidateId === id));
     }
+});
+
+
+test('L-4: pin comparison cannot be skipped by a boolean; only the offline capability token, which stays inside reconciliation and tests', () => {
+    const docs = corpus.inputs.documents, packet = { nodeOrigins: docs.nodeOrigins, conventions: docs.conventions, relations: docs.relations, specs: { sources: docs.specs.sources }, migrationRegister: docs.register };
+    for (const bad of [false, 0, null, 'no', {}]) assert.equal(validateReviewedPacket(packet, { pins: bad }).errors[0].code, 'PINS_BYPASS_NOT_PERMITTED');
+    assert.equal(validateReviewedPacket(packet).valid, true);
+    const users = [];
+    const walk = dir => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name); if (e.isDirectory()) { if (e.name !== 'node_modules') walk(p); } else if (/\.(m?js|cjs|ts)$/.test(e.name) && /OFFLINE_NO_PINS/.test(fs.readFileSync(p, 'utf8'))) users.push(path.relative(root, p).replaceAll('\\', '/')); } };
+    walk(path.join(root, 'backend/src')); walk(path.join(root, 'backend/scripts')); walk(path.join(root, 'backend/test'));
+    assert.deepEqual(users.sort(), ['backend/src/knowledge/semantics/interpretationV3/reviewedPacket.js', 'backend/src/knowledge/semantics/interpretationV3/wave2Reconciliation.js', 'backend/test/interpretationV3Wave2Reconciliation.test.mjs']);
+});
+
+test('L-5: a compiled Wave 2 unit that reuses a legacy candidate id is DUPLICATE_ACTIVE_UNIT', () => {
+    const row = wave2.inventory.find(r => r.compiled), legacyId = corpus.entries[0].id;
+    const mutated = buildWave2Reconciliation(root, { corpus, wave2: { ...wave2, inventory: [...wave2.inventory, { ...row, unitId: legacyId }] } });
+    assert.equal(mutated.status, 'FAIL');
+    const f = mutated.failures.find(x => x.code === 'DUPLICATE_ACTIVE_UNIT');
+    assert.ok(f && JSON.stringify(f.detail).includes(legacyId));
+});
+
+test('L-6: patch engine refuses prototype segments, verifies move sources are gone and binds successor copy paths', () => {
+    for (const p of ['/__proto__/x', '/constructor/prototype', '/a/__proto__', '/prototype']) {
+        assert.throws(() => applyJsonPatch({ a: {} }, [{ op: 'add', path: p, value: 1 }]), /PATCH_FORBIDDEN_SEGMENT|PATCH_PATH_MISSING/, p);
+        assert.throws(() => applyJsonPatch({ a: {} }, [{ op: 'replace', path: p, value: 1 }]), /PATCH_FORBIDDEN_SEGMENT|PATCH_PATH_MISSING/, p);
+    }
+    assert.equal(({}).polluted, undefined);
+    const doc = { a: { x: 1, y: 2 }, l: [1, 2, 3], m: [9] };
+    const moved = applyJsonPatchVerified(doc, [{ op: 'move', from: '/a/x', path: '/b' }, { op: 'move', from: '/l/0', path: '/m/-' }, { op: 'move', from: '/l/0', path: '/l/1' }]);
+    assert.deepEqual(moved.document, { a: { y: 2 }, b: 1, l: [3, 2], m: [9, 1] });
+    assert.ok(moved.steps.every(s => s.verified));
+    // Successor copy metadata: a resealed successor whose copyOf.path names another file is refused.
+    const file = JSON.parse(fs.readFileSync(path.join(root, 'backend/src/knowledge/semantics/interpretationV3/wave2-overlay-successors.v1.json'), 'utf8'));
+    const { successorDigest, ...body } = file.successors[0];
+    const forged = structuredClone(body); forged.evidenceCopies[0].copyOf.path = 'docs/knowledge/research/v3-domain-rulings-p1/node-origins.json';
+    const r = buildWave2Reconciliation(root, { corpus, wave2, successors: { ...file, successors: [{ ...forged, successorDigest: canonicalDigest(forged) }] } });
+    const s = r.fixes.find(f => f.fixId === 'F5').successor;
+    assert.deepEqual([s.state, s.structurallyValid, s.effective], ['INVALID', false, false]);
 });
