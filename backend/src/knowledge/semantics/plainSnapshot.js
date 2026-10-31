@@ -29,32 +29,48 @@ export function snapshotData(value, limits = {}) {
     const { nodes, depth, keys: maxKeys, string: maxString, allowUndefined, truncate } = { ...SNAPSHOT_DEFAULTS, ...limits };
     let count = 0;
     let truncated = false;
-    const path = new Set();
+    // Cycle tracking is only needed to report a cycle as `truncated`. Without `truncate` a cycle can never succeed anyway: it is
+    // walked until `depth` (or `nodes`) is exceeded, which fails the copy exactly as the cycle check did.
+    const path = truncate ? new Set() : null;
     const copy = (v, level) => {
         if (++count > nodes) throw new Error('limit');
         if (level > depth) { if (truncate) { truncated = true; return null; } throw new Error('limit'); }
-        if (v === null || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))) return v;
-        if (typeof v === 'string') { if (v.length > maxString) throw new Error('limit'); return v; }
+        if (v === null) return v;
+        const type = typeof v;
+        if (type === 'boolean' || (type === 'number' && Number.isFinite(v))) return v;
+        if (type === 'string') { if (v.length > maxString) throw new Error('limit'); return v; }
         if (v === undefined && allowUndefined) return v;
-        if (typeof v !== 'object' || types.isProxy(v)) throw new Error('invalid');
-        if (path.has(v)) { if (truncate) { truncated = true; return null; } throw new Error('invalid'); }
+        if (type !== 'object' || types.isProxy(v)) throw new Error('invalid');
+        if (path !== null && path.has(v)) { truncated = true; return null; }
         const isArr = Array.isArray(v);
         if (isArr ? Object.getPrototypeOf(v) !== Array.prototype : !isPlainRecord(v)) throw new Error('invalid');
         if (isArr && v.length > maxKeys) throw new Error('limit');
         const own = Reflect.ownKeys(v);
-        if (own.length > maxKeys + 1) throw new Error('limit');
-        if (own.some((k) => typeof k !== 'string')) throw new Error('symbol');
-        path.add(v);
-        const descriptors = Object.getOwnPropertyDescriptors(v);
-        const names = Object.keys(descriptors).filter((k) => !(isArr && k === 'length'));
-        if (isArr && (names.length !== v.length || names.some((k, i) => k !== String(i)))) throw new Error('sparse');
-        const out = isArr ? [] : {};
-        for (const key of names) {
-            const d = descriptors[key];
-            if (!d.enumerable || !Object.hasOwn(d, 'value') || FORBIDDEN_KEYS.has(key)) throw new Error('property');
-            out[key] = copy(d.value, level + 1);
+        const n = own.length;
+        if (n > maxKeys + 1) throw new Error('limit');
+        for (let i = 0; i < n; i++) if (typeof own[i] !== 'string') throw new Error('symbol');
+        if (path !== null) path.add(v);
+        let out;
+        if (isArr) {
+            // A dense array's own keys are exactly '0'..'len-1' followed by 'length'; anything else (holes, extra properties) is sparse.
+            const len = v.length;
+            if (n !== len + 1 || own[len] !== 'length') throw new Error('sparse');
+            out = [];
+            for (let i = 0; i < len; i++) {
+                const d = Object.getOwnPropertyDescriptor(v, own[i]);
+                if (!d.enumerable || !Object.hasOwn(d, 'value')) throw new Error('property');
+                out[i] = copy(d.value, level + 1);
+            }
+        } else {
+            out = {};
+            for (let i = 0; i < n; i++) {
+                const key = own[i];
+                const d = Object.getOwnPropertyDescriptor(v, key);
+                if (!d.enumerable || !Object.hasOwn(d, 'value') || FORBIDDEN_KEYS.has(key)) throw new Error('property');
+                out[key] = copy(d.value, level + 1);
+            }
         }
-        path.delete(v);
+        if (path !== null) path.delete(v);
         return out;
     };
     try { const out = copy(value, 0); return { ok: true, value: out, truncated }; } catch { return { ok: false, value: undefined, truncated: false }; }

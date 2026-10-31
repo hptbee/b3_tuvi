@@ -6,7 +6,17 @@ import { snapshotData } from '../plainSnapshot.js';
 
 const pins = JSON.parse(readFileSync(new URL('./reviewed-registry-pins.v1.json', import.meta.url), 'utf8'));
 export function reviewedDigest(value) {
-    const ordered = x => Array.isArray(x) ? x.map(ordered) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, ordered(x[k])])) : x;
+    // Same canonical shape as the former Object.fromEntries(Object.keys(x).sort().map(...)) form, without the intermediate entry arrays.
+    // Arrays keep `map` (species-aware, exactly as before). Assignment and CreateDataProperty differ only for a key that already exists on a
+    // fresh object (`__proto__`, `constructor`, `toString`, anything inherited or polluted); such objects keep the original construction.
+    const ordered = x => {
+        if (Array.isArray(x)) return x.map(ordered);
+        if (!x || typeof x !== 'object') return x;
+        const keys = Object.keys(x).sort(), out = {};
+        if (keys.some(k => k in out)) return Object.fromEntries(keys.map(k => [k, ordered(x[k])])); // decided up front: children are visited once
+        for (let i = 0; i < keys.length; i++) out[keys[i]] = ordered(x[keys[i]]);
+        return out;
+    };
     return createHash('sha256').update(JSON.stringify(ordered(value))).digest('hex');
 }
 
