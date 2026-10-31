@@ -72,11 +72,14 @@ It must contain:
 - the words `pending`, `placeholder`, `simulation`, `not adopted`, `owner here`, `fixme`, `awaiting`, `draft` (this also rejects "drafted"), `todo`, `tbd`, `tba`, `xxx`, `n/a`;
 - any `<…>`, `{{…}}`, `${…}` or `[…owner…]`.
 
-The same value goes in all four places.
+Replace the **entire** instruction string. A value that keeps the instruction text after the owner reference still passes the validator (OD_M1_FINAL_DECISIONS.md F5), so this is the owner's own check. The same value goes in all four places.
+
+The pending patch's `apply[0]` still says "URL or number reference". #319 requires a URL, so this section supersedes it.
 
 ## 5. Commands (owner's shell, signing key configured)
 
 ```sh
+# 0. In the GitHub web UI, open an issue stating the adoption of OD-RESEARCH-FREEZE-EOL-01; its URL goes into authorizedBy
 git fetch origin
 git switch -c owner/od-research-freeze-eol-01 origin/main
 # edit scripts/research/research-ci.config.json exactly as in section 3, writing the authorizedBy value yourself
@@ -88,7 +91,7 @@ git commit -S -m "research(ci): adopt OD-RESEARCH-FREEZE-EOL-01 frozen-pin EOL c
 git verify-commit HEAD
 git push -u origin owner/od-research-freeze-eol-01
 gh pr create --base main --title "Adopt OD-RESEARCH-FREEZE-EOL-01" --body "<owner statement>"
-# merge with "Create a merge commit" (never squash or rebase), then verify per OD_M1_FINAL_DECISIONS.md section 4
+# merge with "Create a merge commit" (never squash or rebase), then run the full-range checks (a)-(c) of OD_M1_FINAL_DECISIONS.md section 4
 ```
 
 ## 6. Expected validator output
@@ -107,6 +110,6 @@ A PASS shows only that the text is well formed. Whether the owner made the chang
 
 ## 7. Batch37 authorization (separate, optional)
 
-The 2026-10-18 Batch37 `authorizedBy` ("User request: fix conflict with main; …") was written in agent commit `0b228428` on branch `codex/knowledge-final-three-batch-37`. PR #84 has no comment, review or statement that carries it. Its classification is `AGENT_PARAPHRASE_UNREFERENCED`. It cannot be edited: `policyChanges` is add-only, and an edited override would need a new authorization.
+The 2026-10-18 Batch37 `authorizedBy` ("User request: fix conflict with main; …") was written in agent commit `0b228428` on branch `codex/knowledge-final-three-batch-37`. Commit `f7eabd6c` later changed one override hash under the same text, before PR #84 merged. PR #84 has no comment, review or statement that carries it. Its classification is `AGENT_PARAPHRASE_UNREFERENCED`. It cannot be edited: `policyChanges` is add-only, and an edited override would need a new authorization.
 
-If the owner wants to ratify it, that is done in a **separate signed commit after R-1**, never inside the R-1 commit. `resolvePolicy` evaluates only the last fresh declaration per key ([OD_M1_FINAL_DECISIONS.md](OD_M1_FINAL_DECISIONS.md) F4). The owner's statement in that PR's description is the ratification; no config change is needed. If the owner does not ratify it, the classification stays recorded and nothing changes.
+To ratify it, the owner makes a **separate owner-signed commit after R-1**, never inside the R-1 commit. The commit adds a ratification record file, for example `docs/planning/OD_BATCH37_AUTHORIZATION_RATIFICATION.md`, that names the two overrides, the two `policyChanges` entries and commit `f7eabd6c`. The research config does not change. That keeps one fresh `frozenOverrides` declaration per change ([OD_M1_FINAL_DECISIONS.md](OD_M1_FINAL_DECISIONS.md) F4). A PR description is not a ratification, because any token holder can edit it. If the owner does not ratify it, the classification stays recorded and nothing changes.
