@@ -78,7 +78,7 @@ Never add these together.
 | --- | --- | --- | --- |
 | Research passages located | 167 | 168 major cells | Ledger README:60-82 |
 | Authored V3 units | 119 Ref001 + 313 Mệnh waves (104 + 209) | n/a | Wave handoffs :12-16 / :22-26 |
-| Cells with authored units | 27 distinct: the 14 Ref001 cells across 8 palaces (ledger), plus the 14 `menh:*` wave cells, minus 1 overlap (`menh:thien_phu`). 141 cells have no units. The ledger is not regenerated. | 168 | Ledger README:45; `cell-ledger.generated.json` |
+| Cells with authored units | 27 distinct: the 14 Ref001 cells across 10 palaces (ledger), plus the 14 `menh:*` wave cells, minus 1 overlap (`menh:thien_phu`). 141 cells have no units. The ledger is not regenerated. | 168 | Ledger README:45; `cell-ledger.generated.json` |
 | Compiled M3 units (private) | 303 compiled (313 registered; 5 archived per wave) | 313 | `M3_DOMAIN_CONTRACT_RUNTIME.md:145-148` |
 | Engine-cast witness observations | 1,437 on 496 distinct charts (previous doc: 0) | n/a | `M3_DOMAIN_CONTRACT_RUNTIME.md:139-141` |
 | Verified applicability, gate closed (positive and negative engine-cast witness) | 17 verified, 3 partial, 20 positive-eligible | 303 compiled | `M3_DOMAIN_CONTRACT_RUNTIME.md:145` |

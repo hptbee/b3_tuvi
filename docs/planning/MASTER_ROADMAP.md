@@ -176,7 +176,7 @@ A milestone with several lanes can run them in parallel only where §4 shows no 
    - Do not change the view-year public capability at `timeContext.js:338`; that would be a separate contract change.
    - Fixtures: 1967-07-20, 2031-05-01, 2054-05-20 and near-Tết dates.
 3. **DOM: check the page image for annual Nguyệt Đức** (`backend/src/time/thienDuc.js:47`; transcription `月德星從子上起子`). It currently equals Thái Tuế, while natal Nguyệt Đức starts from Tị. Treat it as a hypothesis until checked; no silent formula change. **Done 2026-10-29:** the Ming print (内閣文庫 子060-0001, 卷三, frame 79) reads 子, so the code is faithful: `VERIFIED_CORRECT`. A 巳 start appears in one modern web text with an ambiguous year operand and is recorded as an unverified possible variant. No formula change; serving another school would need an owner decision. See `docs/knowledge/research/m4-annual-nguyet-duc-verification/VERIFICATION.json`.
-4. **ENG: independent assertions** for the roughly 15 supporting stars that have no test (see [CURRENT_STATUS F-05](CURRENT_STATUS.md)).
+4. **(Done: #282, 17 stars.)** **ENG: independent assertions** for the roughly 15 supporting stars that have no test (see [CURRENT_STATUS F-05](CURRENT_STATUS.md)).
 5. **ENG: V3 gateway calendar-uncertainty gate.** Fail closed (`not_evaluable`) for boundary-uncertain birth dates. **(Done: #270, `v3Runtime.js:43`.)** This is required before M2.
 - **Done when:** fixtures prove that every uncertain date is disclosed or closed, and the new star assertions come from an oracle that is not the engine's own tables.
 

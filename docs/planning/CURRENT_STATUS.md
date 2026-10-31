@@ -154,7 +154,7 @@ These documents keep their wording; this file wins.
 | Measure | Denominator | Current |
 |---|---|---|
 | Research passages located | 168 major cells | 167 (missing: Thất Sát × Tài Bạch) |
-| Cells with authored units (ledger) | 168 | Ledger: 14 Ref001 cells across 8 palaces (it predates the waves). The Mệnh waves cover the 14 `menh:*` cells; the overlap is 1 (`menh:thien_phu`). That makes **27** distinct cells with authored units and 141 without (ledger not regenerated). |
+| Cells with authored units (ledger) | 168 | Ledger: 14 Ref001 cells across 10 palaces (it predates the waves). The Mệnh waves cover the 14 `menh:*` cells; the overlap is 1 (`menh:thien_phu`). That makes **27** distinct cells with authored units and 141 without (ledger not regenerated). |
 | Authored V3 units | — | 119 Ref001 + 313 Mệnh waves (104 + 209) |
 | Compiled M3 wave units (private) | 313 registered | 303 |
 | Engine-cast witness observations | — | **1,437** on 496 charts (was 0) |
