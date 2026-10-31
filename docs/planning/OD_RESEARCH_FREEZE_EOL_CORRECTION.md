@@ -59,7 +59,7 @@ Then append this entry to `policyChanges`:
 
 **Values to substitute:**
 - `<R>` (suggested): "OD-RESEARCH-FREEZE-EOL-01: the manifest pin is the sha256 of the CRLF working copy; the committed blob is the textually identical LF form (eol=lf). No packet byte, research claim, source or approval changes."
-- `<OWNER>`: the owner's own adoption reference, written only by the owner or by an agent on the owner's explicit chat instruction.
+- `<OWNER>`: the owner's own adoption reference, written only by the owner. No AI agent may write or transcribe an `authorizedBy` value, even on an explicit chat instruction; an agent may only prepare the diff (OD_M1_GOVERNANCE_DECISION_MATRIX.md). The reference must be a URL of this repository's pull request, issue or comment, plus the owner's GitHub login. The existing Batch37 `authorizedBy` in research-ci.config.json is an agent-written paraphrase; the owner should confirm or re-reference it.
 
 A placeholder string must never be committed, because any value of three or more characters passes the validator's length check.
 

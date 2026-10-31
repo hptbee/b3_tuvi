@@ -3,27 +3,27 @@
  "proposal": "OD-RESEARCH-FREEZE-EOL-01/proposal-v1",
  "status": "PENDING_OWNER_AUTHORIZATION",
  "target": "scripts/research/research-ci.config.json",
- "note": "Prepared, NOT applied, NOT authorised. authorizedBy is deliberately absent. Only the owner (or an agent on the owner's explicit chat instruction) adds authorizedBy when applying this patch. The validator rejects the marker PENDING_OWNER_AUTHORIZATION as an authorization.",
+ "note": "Prepared, NOT applied, NOT authorised. authorizedBy is deliberately absent. Only the owner adds authorizedBy when applying this patch; no AI agent may write or transcribe it, even on a chat instruction. The validator rejects the marker PENDING_OWNER_AUTHORIZATION as an authorization.",
  "reason": "OD-RESEARCH-FREEZE-EOL-01: the manifest pin is the sha256 of the CRLF working copy; the committed blob is the textually identical LF form (eol=lf). No packet byte, research claim, source or approval changes.",
  "frozenOverrides": {
   "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/SONNET_BUILD_SPEC.md": {
    "sha256": "8fed5e3993dbf5e39cf0e36c5e6b5f2f5a5c8bed7084a59c96ddde35c0d2c981",
-   "manifestPin": "7fcf82a9ec187609bd2286fab7860e10c12862dd0aa8fbcca742e934f5e40db3",
+   "supersedesPin": "7fcf82a9ec187609bd2286fab7860e10c12862dd0aa8fbcca742e934f5e40db3",
    "gitBlob": "a529df441b0d16a5d1770abb1fb6c621368a838f"
   },
   "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/tools/verify-witnesses.mjs": {
    "sha256": "ef8cc0a4f504a317bbfa2de04a8a753abf2391e047e0e8d0c9395a19eadb33f1",
-   "manifestPin": "01f1379f9480094f9a23252ae06cb82e745d045f5437c92dc273d35c2acb5890",
+   "supersedesPin": "01f1379f9480094f9a23252ae06cb82e745d045f5437c92dc273d35c2acb5890",
    "gitBlob": "163ce1176c41bfb5d5b1efc0272b8eb0d13201c8"
   },
   "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/validate-reconciliation.test.mjs": {
    "sha256": "3b6f877b2a6bd6c65de82e9b8ddf14db90aa060767fe7e42534a19606fabe202",
-   "manifestPin": "7a3344016b9e7f128967371ee0ddea669e91b1dbab91019d5de90e618f89949c",
+   "supersedesPin": "7a3344016b9e7f128967371ee0ddea669e91b1dbab91019d5de90e618f89949c",
    "gitBlob": "df6c2f5f152e0fb764b970e0ec2121d43e2aef66"
   }
  },
  "apply": [
-  "For each path above, add frozenOverrides[path] = { \"sha256\": <sha256>, \"reason\": <reason>, \"authorizedBy\": <owner adoption reference> } to the target. manifestPin and gitBlob are evidence only and are not copied.",
+  "For each path above, add frozenOverrides[path] = { \"sha256\": <sha256>, \"reason\": <reason>, \"authorizedBy\": <owner adoption reference> } to the target. supersedesPin and gitBlob are copied unchanged as audit evidence of the superseded pin (the validator ignores unknown fields). authorizedBy must name the owner GitHub login and a URL or number reference to the owner-authored pull request, issue or comment; a placeholder, pending or simulation value is rejected.",
   "Append to policyChanges: { \"key\": \"frozenOverrides\", \"reason\": <reason>, \"authorizedBy\": <owner adoption reference> }. It must be a NEW entry: the validator no longer accepts a declaration already on the base.",
   "Do not change the frozen manifest, the packet bytes or the validator."
  ]
