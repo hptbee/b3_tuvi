@@ -83,7 +83,7 @@ This contract does not re-encode any of them.
 | D-1 + D-8a | 51 | 46 |
 | D-1 + D-3 + D-8 + D-8a | 165 | 152 |
 
-Each of these holds on solo-host charts only for the SCOPE-1 units. With D-8 as recommended in [MDC-D8](M3_DECISION_CONTRACT_D8.md) (registry only), D-1 (A2) + D-3 + D8-REG + D-8a is 71.
+Each of these holds on solo-host charts only for the SCOPE-1 units. With D-8 as recommended in [MDC-D8](M3_DECISION_CONTRACT_D8.md) (registry only), D-1 (A2) + D-3 + D8-REG + D-8a is 71 (70 if PVE is not adopted).
 
 **All 46 D-8a-tagged units:**
 - **W1A (6):** pha_quan 02, 03, 21a, 24a; vu_khuc 02, 17.

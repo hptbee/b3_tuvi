@@ -19,7 +19,7 @@ The package lists options. These contracts evaluate them independently. Each con
 
 | Decision | Contract | Recommendation | Units tagged (claimed → recounted) | Tag-level unlock on this decision alone (claimed → under this contract) |
 | --- | --- | --- | --- | --- |
-| D-8 | [MDC-D8/1](M3_DECISION_CONTRACT_D8.md) | D8-A for the **12** p1 registry `PROJECT_CONVENTION` entries that M3 unit trees use (DSP-59, -64, -11, -12, -58, -65, B3-ADJ-v1-016, EX-1, EX-2, EX-4, RD-10, PVE), with a per-entry alternatives and computability table; PVE only with an owner note that its effect cannot be audited. CO-1 and R-GRADE go to D-8a, FDEF to D-2, DSP-60 to OQ-4, TREE-LIMIT to engineering; five unused entries are deferred. Packet-local rulings are **not** adopted; they are evaluated by the all-combinations-of-recorded-alternatives-agree rule (D8-L-AGREE). OQ-3, OQ-4, F1, F4, YEAR-PILLAR and OQ-5 are withheld. | 199 → 199 | 28 → **14** by tag (13 if PVE is not adopted). D8-L-AGREE unlocks **no** exclusion-domain unit on any chart today, because LITERAL_EX4 / LITERAL_BLOCK is not computable; per-chart determinacy for the 9 non-EX D8-LOCAL units was not counted. |
+| D-8 | [MDC-D8/1](M3_DECISION_CONTRACT_D8.md) | D8-A for the **12** p1 registry `PROJECT_CONVENTION` entries that M3 unit trees use (DSP-59, -64, -11, -12, -58, -65, B3-ADJ-v1-016, EX-1, EX-2, EX-4, RD-10, PVE), with a per-entry alternatives and computability table recounted from every unit's `notComputable` list; PVE only with an owner note that its effect cannot be audited. CO-1 and R-GRADE go to D-8a, FDEF to D-2, DSP-60 to OQ-4, TREE-LIMIT to engineering; five unused entries are deferred. Packet-local rulings are **not** adopted; they are evaluated by the all-combinations-of-recorded-alternatives-agree rule (D8-L-AGREE). OQ-3, OQ-4, F1, F4, YEAR-PILLAR and OQ-5 are withheld. | 199 → 199 | 28 → **14** by tag (13 if PVE is not adopted). thien_tuong:03 stays an unlock but carries `ALTERNATIVE_NOT_COMPUTABLE:DSP-12/PAIR_CONJUNCTIVE`. D8-L-AGREE unlocks **no** exclusion-domain unit on any chart today, because LITERAL_EX4 / LITERAL_BLOCK is not computable; per-chart determinacy for the 9 non-EX D8-LOCAL units was not counted. |
 | D-1/D-6 | [MDC-D1-D6/1](M3_DECISION_CONTRACT_D1_D6.md) | OD-D1-D6 §6 with **A1** (天梁 申 `CONTESTED`: J2:338 against an open reading of J2:341) and **A2** (Thái Dương grade leaves wait for DN-GRADE COMBINED, now defined at leaf level and listed as a B3 convention). D6-B for display, with an attribution rule: a reading names the grade and source it used. | 165 → 165 | 20 → **19** (thai_duong:17 waits for DN-GRADE) |
 | D-3 | [MDC-D3/1](M3_DECISION_CONTRACT_D3.md) | L-10 over all five registered profiles. The source-bound 全書 alternative stays visible; it is determinate in more places than L-10 (辛 Quyền, 壬 Khoa). | 67 → 67 | 2 → **2**. 10 units are structurally insensitive; up to 57 are sensitive on Canh, Tân or Nhâm charts only. |
 | D-8a | [MDC-D8A/1](M3_DECISION_CONTRACT_D8A.md) | D8a-0 with solo agreement: determinate on solo-host charts, `UNRESOLVED` when co-hosted. No reading is chosen. | 46 → 46 | 0 by the package's D8a-0 → **15, on solo-host charts only** |
@@ -37,9 +37,9 @@ The recommended set is D-1 with A1 and A2, D-3 L-10, D8-REG (12 entries) and D8a
 
 | Resolved together | Units |
 | --- | ---: |
-| D-1 (A2) + D8-REG | 35 |
-| D-1 (A2) + D-3 + D8-REG | 44 |
-| … + D-8a (solo-host charts only for SCOPE-1 units) | 71 |
+| D-1 (A2) + D8-REG | 35 (34 if PVE is not adopted) |
+| D-1 (A2) + D-3 + D8-REG | 44 (43 if PVE is not adopted) |
+| … + D-8a (solo-host charts only for SCOPE-1 units) | 71 (70 if PVE is not adopted) |
 | Package maximum: D-1 + D-3 + D-8 (extended) + D-8a | 152 (165 without A2) |
 
 These counts are lower than the package's because no AI packet-local ruling is adopted. The recommendation was not chosen to raise the unlock count: in each contract the higher-unlock option was examined and rejected on the evidence.
@@ -71,12 +71,12 @@ These counts are lower than the package's because no AI packet-local ruling is a
 
 ## Independent review (A4)
 
-An independent AI domain reviewer, working in a separate context that did not author these contracts, reviewed all five files at `509e6196`. The review is not an owner decision, approval or adoption, and it names no human reviewer. It reproduced every count and id claimed, and found **0 CRITICAL, 4 HIGH, 5 MEDIUM and 8 LOW** findings. All HIGH, MEDIUM and LOW findings were applied here. No LOW finding was deferred: each was textual and safe to apply. One question underneath L8 (at which hours DN-E is analytically fixed) is left to the day/night decision, as noted in its row.
+An independent AI domain reviewer, working in a separate context that did not author these contracts, reviewed all five files at `509e6196`. The review is not an owner decision, approval or adoption, and it names no human reviewer. It reproduced every count and id claimed, and found **0 CRITICAL, 4 HIGH, 5 MEDIUM and 8 LOW** findings. Its re-verification of `77580da0` found 16 of 17 resolved, H2 partial, and two new findings (N1 MEDIUM, N2 LOW), which were then applied. All HIGH, MEDIUM and LOW findings were applied here. No LOW finding was deferred: each was textual and safe to apply. One question underneath L8 (at which hours DN-E is analytically fixed) is left to the day/night decision, as noted in its row.
 
 | Finding | Status | How |
 | --- | --- | --- |
 | H1: the 22-entry scope rested on a false usage claim | Resolved | D8-REG names the 12 used entries; §11 now gives per-id usage; the 9 unused entries are routed or deferred ([MDC-D8](M3_DECISION_CONTRACT_D8.md) §1, §3.1a, §3.1b, §11) |
-| H2: "every registry entry records its alternatives" was false | Resolved | Sentence struck; per-entry alternatives and computability table; `ALTERNATIVE_NOT_COMPUTABLE:<id>` flag; PVE adoptable only with an owner note (MDC-D8 §3.1, §3.1a, §4) |
+| H2: "every registry entry records its alternatives" was false | Resolved (after re-verification N1) | Sentence struck; per-entry alternatives and computability table; `ALTERNATIVE_NOT_COMPUTABLE:<id>` flag; PVE adoptable only with an owner note (MDC-D8 §3.1, §3.1a, §4) |
 | H3: adopting all 22 would settle SCOPE-1, D-2 and OQ-4 | Resolved | CO-1 and R-GRADE to D-8a (SPECS encodings unratified), FDEF to D-2, DSP-60 to OQ-4, TREE-LIMIT to engineering; explicit "does not decide" sentence (MDC-D8 §1, §3.1b; [MDC-D8A](M3_DECISION_CONTRACT_D8A.md) §6) |
 | H4: the D8-L-AGREE effect on exclusion units was misstated | Resolved | All 99 exclusion-domain units are `UNRESOLVED` on every chart until LITERAL_EX4 / LITERAL_BLOCK is generated (needs A-45 first); §5, §9 test 2 and §11 rewritten (MDC-D8 §3.5, §5, §9, §11) |
 | M1: COMBINED underspecified and not listed as a convention | Resolved | Leaf-level definition with grade agreement and leaf agreement, 廟旺 as a set, leaf-specific tests, listed as a B3 convention ([MDC-D1-D6](M3_DECISION_CONTRACT_D1_D6.md) §1.1, §2, §8) |
@@ -91,6 +91,8 @@ An independent AI domain reviewer, working in a separate context that did not au
 | L5: no guard for clauses presupposing an unassigned Hóa cell | Resolved | Guard, test and residual risk added (MDC-D3 §4, §8, §10) |
 | L6: DIRECTIONAL solo agreement rests on analysis | Resolved | Stated as an analytic exception limited to SCOPE-1, with a test (MDC-D8A §3, §8) |
 | L7: "inheriting the natal table in the decadal overlay" undefined | Resolved | Decadal-layer Hóa leaves out of scope and `UNRESOLVED`, with a test (MDC-D3 §4, §8) |
+| N1 (re-verification, MEDIUM): the computability table misstated DSP-12, DSP-65 and EX-1/PAIR_LEVEL | Resolved | Table recounted from every unit's `notComputable` list: DSP-12 partly (cu_mon:21b, thien_tuong:03), DSP-65/DISJUNCTIVE not computable on 3 units, EX-1 PAIR_LEVEL and ENTRY_LEVEL both not computable on 23 of 24. The flag is now derived per unit from that list. thien_tuong:03 re-checked: it stays an unlock under D8-REG, flagged; no unlock figure changed (MDC-D8 §3.1, §3.1a, §4, §5, §9) |
+| N2 (re-verification, LOW): PVE caveat missing from joint figures | Resolved | Joint figures show the without-PVE value: 34 / 43 / 70 with A2 (MDC-D8 §5, joint table above) |
 | L8: two statements needed qualifying | Resolved | The 341-tag statement and cross-cutting finding 4 are qualified. The DN-E question itself (which hours DN-E is analytically fixed for) is deferred to the day/night decision (package §3.10), because it is a boundary rule this contract set does not own; COMBINED returns `UNRESOLVED` until it is settled. |
 
 Items the reviewer could not verify (per-chart determinacy, solo-host seats for the 15 D-8a-only stars, the `host_stars exact` predicate code, the witness bytes behind the Tứ Hóa cells, a full J2 scan for other verse-against-table conflicts) remain open; see [What could not be verified](#what-could-not-be-verified). No contract was adopted as a result of the review. Every contract stays `RECOMMENDED_PENDING_OWNER_ADOPTION`.

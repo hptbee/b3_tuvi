@@ -139,7 +139,7 @@ thai_duong 02a, 06a, 06b, 06c, 07a, 07b, 07c, 07d, 08a, 08b, 08c, 08d, 09, 10, 1
 | D-1 + D-3 + D-8 + D-8a | 165 | 152 |
 | … + day/night (DN-GRADE COMBINED + `day_night_birth`) | 170 | 170 |
 
-If D-8 covers the registry only ([MDC-D8](M3_DECISION_CONTRACT_D8.md)), D-1 + D-8 gives 35 and D-1 + D-3 + D-8 gives 44.
+If D-8 covers the registry only ([MDC-D8](M3_DECISION_CONTRACT_D8.md)), D-1 + D-8 gives 35 and D-1 + D-3 + D-8 gives 44 (34 and 43 if PVE is not adopted).
 
 **All 165 D-1-tagged units:**
 - **W1A (23):** pha_quan 08, 09, 10b, 11, 13, 15, 16, 17, 18, 19, 21c, 24b; vu_khuc 03b, 06a, 06b, 07a, 07b, 08, 09, 10, 11, 12, 13.
