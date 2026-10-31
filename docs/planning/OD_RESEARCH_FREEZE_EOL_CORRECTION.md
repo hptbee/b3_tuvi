@@ -94,3 +94,50 @@ The backend projection trust path (`researchInputs.js` `assertFrozen`, which ign
 | A. Adopt §4 | Research CI passes again. The three files are protected by their LF hashes, and the CRLF pins stay as history. |
 | B. Decline | `main` keeps failing the research checks, and PR #298 and any other PR based on main stay blocked. |
 | C. Other mechanism | Requires a versioned policy change to the manifest contract, which is out of scope here. |
+
+## 8. Independent re-verification and hardening at `3ea8ec01` (Workstream C)
+
+**Status unchanged: `PROPOSED`, not adopted.** This section records engineering evidence only.
+
+### 8.1 Re-verification
+
+Each value was recomputed independently with these methods:
+- `git show HEAD:<path>`;
+- `git hash-object <path>` and `git rev-parse HEAD:<path>`;
+- `git ls-files --eol`;
+- Node sha256 of the blob, of the CRLF→LF working copy, and of the LF→CRLF form.
+
+| File | Recorded pin | sha256 of LF form = blob | sha256 of CRLF form | Git blob (hash-object = committed) | `ls-files --eol` | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| `SONNET_BUILD_SPEC.md` | `7fcf82a9…0db3` | `8fed5e39…c981` | `7fcf82a9…0db3` (= pin) | `a529df44…838f` | `i/lf w/lf eol=lf` | EOL registration error |
+| `tools/verify-witnesses.mjs` | `01f1379f…5890` | `ef8cc0a4…33f1` | `01f1379f…5890` (= pin) | `163ce117…01c8` | `i/lf w/lf eol=lf` | EOL registration error |
+| `validate-reconciliation.test.mjs` | `7a334401…949c` | `3b6f877b…e202` | `7a334401…949c` (= pin) | `df6c2f5f…ef66` | `i/lf w/lf eol=lf` | EOL registration error |
+
+For each file:
+- the blob holds no CR;
+- the UTF-8 round trip is exact;
+- the working copy equals the blob.
+
+The pins were added by `5a9f6e9b` (`git log -S`). The files last changed in `32ffdc88`. Full hashes are in the prepared patch.
+
+### 8.2 Engineering added (independent of adoption; it only strengthens checks)
+
+**`freeze-research.mjs --check` diagnosis.** It now labels each pin/blob mismatch as `EOL_REGISTRATION_CRLF_OF_LF_BLOB`, `CONTENT_MISMATCH` or `BLOB_UNREADABLE`, and adds `eolEquivalentPin` to its summary. The diagnosis is reporting only, and the exit code is unchanged. Output at `3ea8ec01` plus this branch: `{"wouldAdd":0,"changedExisting":3,"pinBlobMismatch":3,"eolEquivalentPin":3}`, exit 1.
+
+**Stale-declaration gap closed in `validate-research.mjs`.** Before this change, `policyChanges` already held a `frozenOverrides` declaration from Batch37. That declaration silently authorised *any later* override: adding a new override with `authorizedBy: "PENDING_OWNER_AUTHORIZATION"` and no new declaration produced zero problems (verified against the `main` code). Now:
+- a loosening is accepted only with a declaration that is new relative to the base;
+- `PENDING_OWNER_AUTHORIZATION` and `<template>` markers never count as authorization.
+
+So the `policyChanges` entry in §4 is now *required*, not redundant.
+
+**Prepared patch.** [OD_RESEARCH_FREEZE_EOL_CORRECTION.pending-config-patch.json](OD_RESEARCH_FREEZE_EOL_CORRECTION.pending-config-patch.json) has status `PENDING_OWNER_AUTHORIZATION` and no `authorizedBy` field. Tests in [freeze-eol-correction.test.mjs](../../scripts/research/freeze-eol-correction.test.mjs) bind it to the committed blobs and to the unchanged manifest pins.
+
+### 8.3 Results: current versus simulated
+
+| Run | `validate-research.mjs` | `freeze-research.mjs --check` |
+| --- | --- | --- |
+| **Current (real)** | exit 1, `problems:3`, three `Frozen research file modified` | exit 1, `{"wouldAdd":0,"changedExisting":3,"pinBlobMismatch":3,"eolEquivalentPin":3}` |
+| **Simulated post-adoption** (patch applied to the working tree with `authorizedBy: "SIMULATION-ONLY-NOT-ADOPTED"` and a new declaration; reverted with `git checkout`; never committed) | exit 0, `problems:0`, `policyChanges:[{"key":"frozenOverrides","kind":"loosening","declared":true,"accepted":true}]`, `Research integrity checks PASSED` | exit 0, `{"wouldAdd":0,"changedExisting":0,"pinBlobMismatch":0,"eolEquivalentPin":0}` |
+| **Simulated without the new declaration** (overrides only) | exit 1, `Undeclared loosening of research CI policy: frozenOverrides`, plus the three original problems | not run |
+
+The simulated rows are **not** a PASS of `main`. `main` keeps failing until the owner adopts.
