@@ -150,6 +150,8 @@ test('T-12 module is not wired into src or scripts', () => {
             if (e.isDirectory()) { if (e.name !== 'node_modules') walk(p); continue; }
             if (!/\.(?:js|mjs)$/.test(e.name)) continue;
             if (p.replaceAll('\\', '/').includes('/backend/src/knowledge/tuHoa/')) continue;
+            // The authority-gated M3 domain-contract runtime is the one reviewed consumer of the profiles (MDC-D3/1 L-10).
+            if (p.replaceAll('\\', '/').includes('/backend/src/knowledge/semantics/domainContracts/')) continue;
             const t = fs.readFileSync(p, 'utf8');
             if (t.includes('knowledge/tuHoa/') || t.includes('tuHoaProfiles')) offenders.push(p);
         }

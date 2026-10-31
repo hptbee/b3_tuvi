@@ -1,0 +1,281 @@
+// Private, authority-gated batch evaluation under the M3 domain decisions (M3-DFR/1: M3-DFR-D8/1, M3-DFR-D1D6/1, M3-DFR-D3/1,
+// M3-DFR-D8A/1). No route, publication grant, chart calculation or persisted birth data.
+//
+// GATE CLOSED (no active decision in the capability) returns EXACTLY what evaluateV3Batch returns. Nothing in this file reads an
+// environment variable or flag; the only way to open the gate is an authentic owner adoption record pinned in
+// domainContracts/authority.js (TRUSTED_ADOPTION_RECORD_SHA256, empty today) or, in tests and scripts only, domainContracts/simulation.js.
+//
+// Gate open, per unit (only the 313 M3 units; every other unit gets the unchanged evaluateV3Batch result):
+//   * allowlisted READY units keep their result; only D8-REG not-computable flags are added;
+//   * a pending unit is evaluated with the leaf hooks of the ACTIVE decisions. Its positive is lifted to APPLIES_UNDER_CONVENTION
+//     only when every blocker group is covered by an active decision and every per-chart condition passes; otherwise the
+//     downgrade stays (UNRESOLVED) with the specific reason. UNRESOLVED / CONTESTED never become NO_MATCH / DOES_NOT_APPLY.
+//   * a DOES_NOT_APPLY result stays so (D8-AM5) unless a condition-side input is uncomputable / disagrees or a not-adopted convention
+//     is among its determining nodes;
+//   * an EXCLUDED result is a determinate claim: a not-adopted convention on an exclusion node it depends on, a disagreeing / uncomputable /
+//     jointly uncomposable D8-L-AGREE/2 input, or an uncovered blocker group makes it UNRESOLVED (meta.details.exclusionPolicy);
+//   * a SIMULATED capability is refused by evaluateV3BatchUnderDomainContracts (SIMULATED_CAPABILITY_REQUIRES_TEST_ENTRY); tests and scripts
+//     use evaluateV3BatchUnderDomainContractsForSimulation;
+//   * Rule E (resolveRuleE, relations, absence guards) is the unchanged batch machinery and sees the adjusted intrinsic results.
+import { evaluateV3Batch, evaluateV3Applicability, inspectPreparedP2Unit, inspectV3Chart, __registerDomainContractChannel } from './applicability.js';
+import { inspectAuthority, activeDecisions, authorityMode, simulationExtras } from '../domainContracts/authority.js';
+import { DK, AUTHORITY_MODES, D3_PROFILE_ORDER, DECISION_SPEC, DECISION_INFO } from '../domainContracts/contracts.js';
+import { loadM3Units } from '../domainContracts/m3Units.js';
+import { unitBlockerCoverage } from '../domainContracts/blockerGroups.js';
+import { evaluateConventionPolicy, negativeConventionPolicy, exclusionConventionPolicy, nodeAt, notComputableFlags, activeRegistryIds, classifyUnitConventions, resultClass } from '../domainContracts/d8Conventions.js';
+import { createD1Hook, createProfileNotBoundHook, evaluateSeatLabel, d1Disputes, D1_CONTRACT } from '../domainContracts/d1Brightness.js';
+import { createD3Hook, hoaSlotsUsed, hoaGuardReasons, profileCells, profilePinsProblem, profileSetIdentity, lexicalGuardKinds, D3_CONTRACT } from '../domainContracts/d3TuHoa.js';
+import { evaluateScope1 } from '../domainContracts/d8aScope.js';
+
+// The ONLY holder of the capability-checked applicability primitives (one-shot registration; a second registration throws, so no other
+// module can obtain them). Every primitive also verifies the capability.
+let channel = null;
+__registerDomainContractChannel((c) => { channel = c; });
+
+const POSITIVE = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION']);
+const freeze = (x) => { if (x && typeof x === 'object' && !Object.isFrozen(x)) { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
+const fault = (path, code) => ({ path, code });
+const failBatch = (code) => freeze({ valid: false, errors: [fault('/batch', code)], results: [] });
+
+const hasOp = (tree, op) => !!tree && (tree.op === op || (tree.items ?? []).some((n) => hasOp(n, op)) || (tree.item ? hasOp(tree.item, op) : false));
+// Composition of leaf hooks; the subtree-override hooks (beginTree / forceNode) of any member are forwarded.
+const compose = (...hooks) => {
+    const list = hooks.filter(Boolean);
+    if (!list.length) return null;
+    const composed = (node, side, path, env) => { for (const h of list) { const r = h(node, side, path, env); if (r) return r; } return undefined; };
+    const begin = list.filter((h) => h.beginTree), force = list.filter((h) => h.forceNode);
+    if (begin.length) composed.beginTree = (tree, side) => begin.forEach((h) => h.beginTree(tree, side));
+    if (force.length) composed.forceNode = (side, path) => { for (const h of force) { const r = h.forceNode(side, path); if (r) return r; } return null; };
+    return composed;
+};
+
+/** Contract details (hook answers) found on trace rows of an evaluation. */
+function contractRows(result) {
+    return [...(result.determiningNodes ?? []), ...(result.unresolved ?? []), ...(result.maskedUnresolved ?? [])].filter((r) => r.contract);
+}
+const leafReasons = (result) => [...new Set(contractRows(result).filter((r) => r.status === 'UNRESOLVED').flatMap((r) => r.contract.reasons ?? []))].sort();
+
+function metaOf(ctx, extra = {}) {
+    return {
+        authorityMode: ctx.mode, adopted: ctx.mode === AUTHORITY_MODES.OWNER, simulated: ctx.mode === AUTHORITY_MODES.SIMULATED,
+        decisionSpec: DECISION_SPEC.id, decisionIds: [],
+        lifted: false, contracts: [], decisions: [], flags: [], reasons: [], groups: [], attribution: null, disputes: [], details: {}, ...extra,
+    };
+}
+const strip = ({ domainOverlay, ...rest }) => rest; // eslint-disable-line no-unused-vars
+const finishDecisions = (meta, used) => {
+    meta.decisions = [...used].sort();
+    meta.contracts = [...new Set(meta.decisions.map((d) => DECISION_INFO[d].contractId))].sort();
+    meta.decisionIds = [...new Set(meta.decisions.map((d) => DECISION_INFO[d].specDecisionId))].sort();
+};
+
+/** Whole-tree evaluation once per registered Tu Hoa profile; determinate only when all tri-state classes agree. */
+function mergeProfiles(runs, stem, slots) {
+    const cls = (r) => resultClass(r.result);
+    const byProfile = Object.fromEntries(runs.map((r, i) => [D3_PROFILE_ORDER[i], r.result]));
+    if (new Set(runs.map(cls)).size === 1) {
+        const first = runs[0];
+        if (cls(first) !== 'POSITIVE') return { agree: true, merged: first, byProfile };
+        const conventions = [...new Set(runs.flatMap((r) => r.conventions))].sort();
+        const result = runs.some((r) => r.result === 'APPLIES_UNDER_CONVENTION') ? 'APPLIES_UNDER_CONVENTION' : 'APPLIES';
+        return { agree: true, merged: { ...first, result, conventions }, byProfile };
+    }
+    return { agree: false, merged: { ...runs[0], result: 'UNRESOLVED' }, byProfile, cells: profileCells(stem, slots) };
+}
+
+function m3Intrinsic(handle, view, info, ctx) {
+    const { chartHandle, capability, active } = ctx;
+    const unit = info.unit;
+    const classes = classifyUnitConventions(view, ctx.m3.registry, active);
+    // Recorded reading alternatives with a full replacement tree that the engine plan may not bind are also evaluated directly (D8-L-AGREE/2).
+    const extraVariants = classes.inputs.filter((i) => i.tree && !i.dropsRelations && i.side !== 'relation' && (i.side === 'condition' || i.side === 'exclusion'))
+        .map((i) => ({ key: String(i.idx), tree: i.tree }));
+    const overlay = (leafHook) => channel.evaluateWithOverlay(handle, chartHandle, { leafHook, deferAuthority: true, extraVariants: extraVariants.length ? extraVariants : null }, capability);
+    // 1. Baseline (no hooks). Allowlisted READY units, early returns and non-pending results stop here with the unchanged result.
+    const run0 = overlay(null);
+    if (run0.domainOverlay?.interpretationAllowed !== false) {
+        const meta = metaOf(ctx);
+        if (active.has(DK.D8_REG)) {
+            meta.flags = notComputableFlags(view, { decisiveIds: new Set(run0.conventions), registryIds: activeRegistryIds(active), registry: ctx.m3.registry });
+            if (meta.flags.length) finishDecisions(meta, [DK.D8_REG]);
+        }
+        return { ...strip(run0), domainContracts: meta };
+    }
+    // 2. Pending unit: evaluate with the hooks of the active decisions only.
+    const slots = hoaSlotsUsed(unit.condition, unit.exclusion);
+    const brightness = hasOp(unit.condition, 'brightness') || hasOp(unit.exclusion, 'brightness');
+    const d1 = active.has(DK.D1) && brightness ? (view.locatorSource === 'J2' ? ctx.d1Hook : createProfileNotBoundHook()) : null;
+    const pinProblem = slots.length ? profilePinsProblem() : null;
+    const l10 = active.has(DK.L10) && slots.length > 0 && !pinProblem;
+    const used = new Set(); // decisions that shaped this unit's evaluation
+    if (d1) used.add(DK.D1);
+    if (d1 && view.starId === 'thai_duong' && active.has(DK.DN_COMBINED) && view.locatorSource === 'J2') used.add(DK.DN_COMBINED);
+    let hoaGuards = null;
+    let base = run0, merge = null, cores = [run0], hookList = [null];
+    const natalLayer = unit.calculationLayer === 'NATAL' && (view.timing === null || view.timing === 'NATAL');
+    if (l10) {
+        const lexical = lexicalGuardKinds(view.clause);
+        const guards = { huaX: classes.huaX, generic: lexical.generic, temporal: lexical.temporal, temporalSlots: lexical.temporalSlots };
+        hoaGuards = hoaGuardReasons(unit, guards);
+        hookList = D3_PROFILE_ORDER.map((p) => compose(createD3Hook(p, { layer: natalLayer ? 'NATAL' : 'DECADAL', guards }), d1));
+        const runs = hookList.map((h) => overlay(h));
+        merge = mergeProfiles(runs, ctx.natalStem, slots);
+        base = merge.merged; cores = runs; used.add(DK.L10);
+    } else if (d1) { base = overlay(d1); cores = [base]; hookList = [d1]; }
+    const meta = metaOf(ctx, { reasons: base.domainOverlay ? leafReasons(base) : [] });
+    if (active.has(DK.D1)) meta.disputes = d1Disputes({ unitId: view.unitId, hostStar: view.starId, hostBranch: ctx.menhBranch });
+    if (!base.domainOverlay) return { ...strip(base), domainContracts: meta };
+    if (merge && !merge.agree) {
+        meta.reasons = [...new Set([...meta.reasons, 'TU_HOA_PROFILE_DEPENDENT'])];
+        meta.details.tuHoa = { byProfile: merge.byProfile, cells: merge.cells };
+    }
+    if (pinProblem) meta.reasons.push(pinProblem);
+    if (l10) meta.profileSet = profileSetIdentity();
+    finishDecisions(meta, used);
+
+    // A not-adopted convention (CONVENTION-NOT-ADOPTED/1) or an uncomputable alternative disturbs a determinate negative / exclusion only
+    // when the result DEPENDS on that node: re-evaluate with the node forced UNRESOLVED; if the unit keeps `expected`, no reading of the
+    // node can change it. A node path that does not exist in the compiled tree cannot be forced, so nothing proves independence
+    // (FORCE_PATH_MISSING, fail closed).
+    const dependsOn = (nodes, reasonOf, expected) => {
+        if (!nodes.length) return [];
+        const missing = nodes.some((f) => nodeAt(unit[f.side], f.path) === undefined) ? ['FORCE_PATH_MISSING'] : [];
+        const present = nodes.filter((f) => nodeAt(unit[f.side], f.path) !== undefined);
+        if (!present.length) return missing;
+        const at = new Map(present.map((f) => [`${f.side}|${f.path}`, f]));
+        const force = () => undefined;
+        force.forceNode = (side, path) => { const f = at.get(`${side}|${path}`); return f ? { detail: { contract: 'M3-DFR-D8/1', decision: reasonOf(f), state: 'UNRESOLVED', reasons: [reasonOf(f)] } } : null; };
+        const depends = hookList.some((h) => overlay(compose(force, h)).result !== expected) ? [...new Set(present.map(reasonOf))] : [];
+        return [...missing, ...depends];
+    };
+
+    // 2b. A condition-side NO_MATCH stays DOES_NOT_APPLY (D8-AM5) unless an input or a not-adopted convention disturbs it.
+    if (base.result === 'DOES_NOT_APPLY') {
+        const policies = cores.map((core) => negativeConventionPolicy({ view, core, active, registry: ctx.m3.registry }));
+        const reasons = [...new Set(policies.flatMap((p) => p.reasons))];
+        if (!reasons.length) reasons.push(...dependsOn(policies[0]?.forceNodes ?? [], (f) => `CONVENTION_NOT_ADOPTED:${f.id}`, 'DOES_NOT_APPLY'));
+        if (!reasons.length) reasons.push(...dependsOn(policies.flatMap((p) => p.softNodes ?? []), () => 'CONVENTION_ALTERNATIVE_UNCOMPUTABLE', 'DOES_NOT_APPLY'));
+        if (!reasons.length) return { ...strip(base), domainContracts: meta };
+        meta.reasons = [...new Set([...meta.reasons, ...reasons])];
+        return { ...strip(base), result: 'UNRESOLVED', errors: [...base.errors, ...reasons.map((f) => fault('/domainContracts', f))], domainContracts: meta };
+    }
+
+    // 2c. A determinate EXCLUDED is a claim like a positive (D-8 exclusion-side policy): a not-adopted convention on an exclusion node it
+    // depends on, a D8-L-AGREE/2 input that disagrees / cannot be computed / cannot be composed jointly, or an uncovered blocker group
+    // makes it UNRESOLVED. The record of the check is meta.details.exclusionPolicy.
+    if (base.result === 'EXCLUDED') {
+        const policies = cores.map((core) => exclusionConventionPolicy({ view, core, active, registry: ctx.m3.registry }));
+        const reasons = [...new Set(policies.flatMap((p) => p.reasons))];
+        const coverage = unitBlockerCoverage(view.blockers, active, { starId: view.starId });
+        meta.groups = coverage.rows.map(({ blocker, group, covered, by, reason }) => ({ blocker, group, covered, by, reason }));
+        for (const g of coverage.uncovered) reasons.push(`DOMAIN_CONTRACT_GROUP_NOT_COVERED:${g}`);
+        for (const r of coverage.rows) if (r.covered && r.by) used.add(r.by);
+        if (!reasons.length) reasons.push(...dependsOn(policies[0]?.forceNodes ?? [], (f) => `CONVENTION_NOT_ADOPTED:${f.id}`, 'EXCLUDED'));
+        const failures = [...new Set(reasons)];
+        meta.details.exclusionPolicy = { checked: true, reasons: failures };
+        finishDecisions(meta, used);
+        if (!failures.length) return { ...strip(base), domainContracts: meta };
+        meta.reasons = [...new Set([...meta.reasons, ...failures])];
+        return { ...strip(base), result: 'UNRESOLVED', errors: [...base.errors, ...failures.map((f) => fault('/domainContracts', f))], domainContracts: meta };
+    }
+    if (!POSITIVE.has(base.result)) return { ...strip(base), domainContracts: meta };
+
+    // 3. Pending positive: lift only when every blocker group is covered and every per-chart condition passes.
+    const failures = [];
+    const coverage = unitBlockerCoverage(view.blockers, active, { starId: view.starId });
+    meta.groups = coverage.rows.map(({ blocker, group, covered, by, reason }) => ({ blocker, group, covered, by, reason }));
+    if (!view.blockers.length) failures.push('REVIEW_WITHHELD_NOT_LIFTABLE'); // READY positives withheld by integration review: never lifted
+    for (const g of coverage.uncovered) failures.push(`DOMAIN_CONTRACT_GROUP_NOT_COVERED:${g}`);
+    if (pinProblem) failures.push(pinProblem);
+    // D3-AM2 / D3-AM3: a unit whose Hoa reading is guarded (lexical 化吉 / 化...祿, or the 化X reading MARKER_IN_HOST / HOST_CARRIER) is withheld.
+    // The guarded subtree is UNRESOLVED; a positive that only survives through a sibling arm outside it is still refused (fail closed).
+    for (const g of hoaGuards ?? []) failures.push(g);
+    if (!natalLayer && slots.length) failures.push('TU_HOA_DECADAL_OUT_OF_SCOPE');
+    if (merge && !merge.agree) failures.push('TU_HOA_PROFILE_DEPENDENT');
+    const hasD8a = coverage.rows.some((r) => r.group === 'D8A') || view.conventions.some((c) => c.id === 'SCOPE-1');
+    for (const r of coverage.rows) if (r.covered && r.by) used.add(r.by);
+    {
+        // Conventions (D8-REG registry entries, D8-L-AGREE/2 inputs, CONVENTION-NOT-ADOPTED/1, registry hash), evaluated for every profile run.
+        const policies = cores.filter((core) => POSITIVE.has(core.result)).map((core) => evaluateConventionPolicy({ view, core, active, registry: ctx.m3.registry }));
+        const policy = policies[0] ?? evaluateConventionPolicy({ view, core: base, active, registry: ctx.m3.registry });
+        failures.push(...policies.flatMap((p) => p.reasons));
+        meta.flags = policy.flags; meta.details.conventions = policy.details;
+        const regIds = activeRegistryIds(active);
+        if (view.usedIds.some((id) => regIds.has(id))) used.add(DK.D8_REG);
+        if (policy.details.localIds.length || policy.details.agreement?.inputs?.length) { if (active.has(DK.D8_L_AGREE)) used.add(DK.D8_L_AGREE); }
+        if (policy.huaAgree && active.has(DK.D3_HUA_AGREE)) used.add(DK.D3_HUA_AGREE);
+        // SCOPE-1 (D8a-0 with solo agreement, HOST-STARS-EXACT/2).
+        if (hasD8a) {
+            const scope = evaluateScope1({ view, unit, host: view.starId, normalized: ctx.chart, evalLeaf: (leaf) => channel.evaluateLeafForDomainContracts(chartHandle, leaf, capability) });
+            meta.details.scope1 = scope.scope1 ?? scope.reasons[0];
+            if (!scope.covered) failures.push(...scope.reasons);
+            else if (scope.scope1 !== 'SOLO_HOST_NON_DECISIVE' || base.conventions.includes('SCOPE-1')) failures.push(...(scope.reasons.length ? scope.reasons : ['CONVENTION_OPEN']));
+            if (active.has(DK.D8A)) used.add(DK.D8A);
+        }
+        // Seat-label units (D-1): the label must be supported by the bound W2 cell(s).
+        if (view.seatLabel !== null && active.has(DK.D1)) {
+            const seat = evaluateSeatLabel({ view, normalized: ctx.chart, profiles: ctx.extras?.d1Profiles ?? null, dnCombined: active.has(DK.DN_COMBINED), hourBranch: ctx.hourBranch, inputMissing: ctx.inputMissing });
+            meta.details.seatLabel = { supported: seat.supported, state: seat.state, reasons: seat.reasons, branches: seat.branches, cells: seat.cells ?? null, contest: seat.contest ?? null };
+            if (!seat.supported) failures.push(...seat.reasons.map((r) => `SEAT_LABEL:${seat.state}:${r}`));
+            else meta.attribution = { ...(meta.attribution ?? {}), seatLabel: seat.attribution };
+            used.add(DK.D1);
+            if (view.starId === 'thai_duong' && active.has(DK.DN_COMBINED)) used.add(DK.DN_COMBINED);
+        }
+    }
+    // Leaf-level contract answers that decided the positive (attribution of the grade actually used).
+    const d1Rows = contractRows(base).filter((r) => r.contract.contract === D1_CONTRACT && r.contract.attribution);
+    if (d1Rows.length) meta.attribution = { ...(meta.attribution ?? {}), leaves: d1Rows.map((r) => ({ side: r.side, path: r.path, state: r.contract.state, ...r.contract.attribution })) };
+    if (merge?.agree) meta.attribution = { ...(meta.attribution ?? {}), tuHoa: { profiles: D3_PROFILE_ORDER, rule: D3_CONTRACT, ...profileSetIdentity() } };
+    finishDecisions(meta, used);
+
+    const out = strip(base);
+    if (failures.length) {
+        meta.reasons = [...new Set([...meta.reasons, ...failures])];
+        return { ...out, result: 'UNRESOLVED', errors: [...base.errors, base.domainOverlay.authorityError, ...[...new Set(failures)].map((f) => fault('/domainContracts', f))], domainContracts: meta };
+    }
+    meta.lifted = true; meta.liftedFrom = base.domainOverlay.authorityError.code;
+    return { ...out, result: 'APPLIES_UNDER_CONVENTION', domainContracts: meta };
+}
+
+/**
+ * Relationship-resolved internal corpus evaluation under the M3 domain decisions. Never a publication permission.
+ * `capability` must be minted by domainContracts/authority.js (owner adoption) or simulation.js (tests/scripts); a forged object
+ * fails the batch with CONTRACT_AUTHORITY_INVALID. With no active decision the result is exactly evaluateV3Batch's.
+ */
+export function evaluateV3BatchUnderDomainContracts(handles, chartHandle, capability) {
+    if (!inspectAuthority(capability)) return failBatch('CONTRACT_AUTHORITY_INVALID');
+    // A SIMULATED_ADOPTION_TEST_ONLY capability is refused here: production code can only ever act on an owner adoption.
+    if (authorityMode(capability) === AUTHORITY_MODES.SIMULATED) return failBatch('SIMULATED_CAPABILITY_REQUIRES_TEST_ENTRY');
+    return evaluateUnderCapability(handles, chartHandle, capability);
+}
+
+/**
+ * TEST / REPORT ONLY. The sole entry that accepts a SIMULATED_ADOPTION_TEST_ONLY capability (and also an owner capability). Tests and
+ * backend/scripts/*.mjs use it; a static test pins that no module under backend/src (other than this file) references it.
+ */
+export function evaluateV3BatchUnderDomainContractsForSimulation(handles, chartHandle, capability) {
+    if (!inspectAuthority(capability)) return failBatch('CONTRACT_AUTHORITY_INVALID');
+    return evaluateUnderCapability(handles, chartHandle, capability);
+}
+
+function evaluateUnderCapability(handles, chartHandle, capability) {
+    const active = activeDecisions(capability);
+    if (!active.size) return evaluateV3Batch(handles, chartHandle);
+    const chartInfo = inspectV3Chart(chartHandle);
+    if (!chartInfo) return evaluateV3Batch(handles, chartHandle); // same UNPREPARED_CHART failure as the default path
+    let m3;
+    try { m3 = loadM3Units(); } catch (e) { return failBatch(`M3_SOURCE_INTEGRITY:${String(e?.message ?? e).split(':')[0]}`); }
+    const extras = simulationExtras(capability);
+    const ctx = {
+        chartHandle, capability, active, m3, extras, mode: authorityMode(capability), chart: chartInfo.chart, natalStem: chartInfo.natal.canIndex,
+        hourBranch: chartInfo.chartRef?.hourBranch ?? null, inputMissing: chartInfo.requiredInputMissing === true,
+        menhBranch: chartInfo.chart?.palaces?.find((p) => p.functionId === 'menh')?.branchId ?? null,
+        d1Hook: active.has(DK.D1) ? createD1Hook({ profiles: extras?.d1Profiles ?? null, dnCombined: active.has(DK.DN_COMBINED) }) : null,
+    };
+    return channel.evaluateBatchWithIntrinsic(handles, chartHandle, (handle) => {
+        const info = inspectPreparedP2Unit(handle);
+        const view = info ? m3.units.get(info.unit.unitId) : null;
+        if (!view) return evaluateV3Applicability(handle, chartHandle); // legacy P2 / Ref001 / P3 / P4 units: untouched
+        return m3Intrinsic(handle, view, info, ctx);
+    }, capability);
+}
