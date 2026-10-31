@@ -144,6 +144,50 @@ Deterministic complete-output SHA-256 values:
 | 100 | `a33f2bf806cd5c13f2b04651573b89cc96aaae50fea529a9320a40a2a2c01d53` |
 | 1,152 | `bd690e8536c255e6d6c0b695109ffa4c58c1b4d6b9d8f856a87e086af9992172` |
 
+## Independent reproduction
+
+The full benchmark was independently rerun on a second machine at commit
+`dadaae343977d4c362871296c212e33be6b25dfd` with a clean working tree
+(`workingTreeDirty: false`). `backend/src` and `backend/scripts/benchmarkM5P3.mjs`
+are byte-identical to the original benchmark commit `75f29698`. The script only
+writes to stdout, so its output was captured to a new file; the original Linux
+[benchmark.json](benchmark.json) is unchanged. Machine-readable data:
+[benchmark.windows-repro.json](benchmark.windows-repro.json), SHA-256
+`0d277803066c2673a24c408b8f7c37af2b421b5da9b18a823e62917968bd86e0`.
+
+Environment: Windows 11 Pro (win32 x64), Node v22.23.2, 12th Gen Intel(R) Core(TM)
+i7-12700K, 20 logical CPUs / 20 available parallelism, 34,107,621,376 bytes
+OS-visible memory, V8 heap limit 4,345,298,944 bytes. A developer desktop, not a
+dedicated benchmark host. From `backend/` (Git Bash):
+
+```sh
+node --expose-gc scripts/benchmarkM5P3.mjs --sizes=1,10,100,1152 --repeat=2 > ../docs/engineering/quality/m5-p3/benchmark.windows-repro.json
+```
+
+| Metric (1,152-chart run unless stated) | Original (Linux, Node 24) | Reproduction (Windows, Node 22) |
+| --- | ---: | ---: |
+| Cold M5 total first run | 370.43 ms | 250.61 ms |
+| Cold adapter total first run | 432.22 ms | 273.97 ms |
+| Warm process initialization | 395.40 ms | 258.39 ms |
+| Adapter total per chart, mean / p95 | 4.19 / 5.99 ms | 3.09 / 4.22 ms |
+| M5 baseline evaluation, mean / p95 | 0.71 / 1.08 ms | 0.49 / 0.82 ms |
+| Adapter projection, mean / p95 | 1.87 / 2.85 ms | 1.37 / 1.85 ms |
+| Validation (full rederivation), mean / p95 | 4.68 / 6.35 ms | 3.70 / 4.93 ms |
+| Wall time, 1,152 charts | 14,558.67 ms | 10,653.01 ms |
+| Lifetime max RSS | 233.01 MiB | 111.28 MiB |
+| Sampled peak heap used | 101.46 MiB | 44.57 MiB |
+| Heap growth after final forced GC | -624,952 bytes | -604,544 bytes |
+| Evidence bytes, mean / max | 42,705.18 / 43,782 | 42,705.18 / 43,782 |
+| Peer stress mean delta (100 charts) | 0.03 ms | -0.02 ms |
+| GC events observed | 235 | 870 |
+
+All four semantic output hashes (1, 10, 100 and 1,152 charts) and all four
+per-definition outcome histograms are identical to the original run, so the
+private outputs are byte-deterministic across platforms and Node major versions.
+The adapter-to-baseline cost ratio is similar on both machines. Timing, RSS and GC
+counts differ with hardware, OS, Node version and V8 GC heuristics; the faster
+desktop numbers are not an optimization claim, and neither run is an SLO.
+
 ## Security, review and remaining integration work
 
 New adapter+security tests: **14/14 PASS** (7 adapter, 7 security). Security covers
@@ -169,7 +213,8 @@ No cohort speedup or domain optimization is claimed.
 Independent PR2 code/security/performance review found no confirmed HIGH/MEDIUM.
 The reviewer independently passed security 7/7 and a one-chart benchmark smoke,
 including matching semantic hash. The full 1,152-chart report was inspected, not
-independently rerun. Review is not source authentication, D-2 adoption, editorial
+rerun by that reviewer; a later independent full rerun is recorded in
+[Independent reproduction](#independent-reproduction). Review is not source authentication, D-2 adoption, editorial
 approval or publication authority.
 
 Projection/hashing and cold module/source initialization are the principal added
