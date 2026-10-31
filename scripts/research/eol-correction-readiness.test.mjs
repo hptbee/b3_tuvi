@@ -6,14 +6,20 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { bufferHashes } from './validate-research.mjs';
-import { buildCandidate, isInsideRepo, checkScope, judge, simulations, CONFIG_REL, PATCH_REL, MARKER, SYNTHETIC_REF, SIMULATION_VERDICT } from './eol-correction-readiness.mjs';
+import { loadBaseConfig } from './eol-correction-state.mjs';
+import { readinessVerdict, buildCandidate, isInsideRepo, checkScope, judge, simulations, CONFIG_REL, PATCH_REL, MARKER, SYNTHETIC_REF, SIMULATION_VERDICT } from './eol-correction-readiness.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const SCRIPT = path.resolve('scripts/research/eol-correction-readiness.mjs');
 const LINE = 'EOL correction readiness: READY_FOR_OWNER (simulation only; not applied; authorizedBy absent)';
 const status = () => execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' });
+const APPLIED_LINE = 'EOL correction readiness: ALREADY_APPLIED (live config state APPLIED; well-formedness only, not proof of owner action: verify the applying commit\'s OA-1 signature)';
+// The pre-correction base (read from history once main has applied it), so these tests do not depend on the live state.
 const ctx = () => {
-  const live = read(CONFIG_REL), patch = read(PATCH_REL), manifest = read(live.frozenManifest);
+  const patch = read(PATCH_REL);
+  const live = loadBaseConfig({ patch, configPath: CONFIG_REL });
+  assert.ok(live, 'pre-correction base config is available');
+  const manifest = read(live.frozenManifest);
   return { live, patch, manifest, hashesOf: (f) => bufferHashes(fs.readFileSync(f)) };
 };
 
@@ -59,12 +65,13 @@ test('the CLI is read-only, reports READY_FOR_OWNER with exit 0, and every simul
   const r = spawnSync(process.execPath, [SCRIPT], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   const lines = r.stdout.trim().split('\n');
-  assert.equal(lines.at(-1), LINE);
   const rows = lines.slice(0, -1).map((l) => JSON.parse(l));
+  const state = rows.find((x) => x.liveConfigState).liveConfigState;
+  assert.ok(state === 'UNAPPLIED' || state === 'APPLIED', `unexpected live state ${state}`);
+  assert.equal(lines.at(-1), state === 'UNAPPLIED' ? LINE : APPLIED_LINE);
   for (const c of ['a', 'b', 'c', 'g']) assert.equal(rows.find((x) => x.check === c).status, 'PASS', c);
   assert.equal(rows.filter((x) => x.label?.startsWith('SIMULATION')).length, 7);
   assert.ok(rows.filter((x) => x.label?.startsWith('SIMULATION')).every((x) => /not a PASS/.test(x.note)));
-  assert.equal(rows.find((x) => x.liveConfigState).liveConfigState, 'UNAPPLIED');
   assert.equal(status(), before, 'git status --porcelain is unchanged');
 });
 
@@ -80,10 +87,18 @@ test('--emit-candidate refuses an in-repository path (exit 2) and writes only th
   try {
     const target = path.join(dir, 'candidate.json');
     const ok = spawnSync(process.execPath, [SCRIPT, '--emit-candidate', target], { encoding: 'utf8' });
-    assert.equal(ok.status, 0, ok.stdout + ok.stderr);
-    const c = read(target);
-    assert.equal(c.policyChanges.at(-1).authorizedBy, MARKER);
-    assert.ok(Object.values(c.frozenOverrides).slice(-3).every((o) => o.authorizedBy === MARKER));
+    const state = ok.stdout.split('\n').filter((l) => l.startsWith('{')).map((l) => JSON.parse(l)).find((x) => x.liveConfigState)?.liveConfigState;
+    if (state === 'UNAPPLIED') {
+      assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+      const c = read(target);
+      assert.equal(c.policyChanges.at(-1).authorizedBy, MARKER);
+      assert.ok(Object.values(c.frozenOverrides).slice(-3).every((o) => o.authorizedBy === MARKER));
+    } else {
+      assert.equal(state, 'APPLIED', ok.stdout + ok.stderr);
+      assert.equal(ok.status, 2, ok.stdout + ok.stderr);
+      assert.match(ok.stderr, /already applied/i);
+      assert.ok(!fs.existsSync(target), 'no candidate written when already applied');
+    }
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   assert.equal(status(), before);
 });
@@ -106,7 +121,7 @@ test('LOW the CLI main-guard runs when argv[1] reaches the script through a link
   try {
     const link = path.join(tmp, 'research-link'); fs.symlinkSync(path.dirname(SCRIPT), link, 'junction');
     const r = spawnSync(process.execPath, [path.join(link, path.basename(SCRIPT))], { encoding: 'utf8' });
-    assert.ok(r.stdout.includes(LINE), `guard did not run main: ${r.stdout}${r.stderr}`);
+    assert.ok(r.stdout.includes(LINE) || r.stdout.includes(APPLIED_LINE), `guard did not run main: ${r.stdout}${r.stderr}`);
     assert.equal(r.status, 0);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
@@ -120,4 +135,15 @@ test('LOW --emit-candidate refuses a target that already exists as a link (exit 
     assert.equal(r.status, 2, r.stdout + r.stderr);
     assert.match(r.stderr, /symlink|link/i);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test('readinessVerdict maps checks and live state to exactly three verdicts', () => {
+  const ok = { realOk: true, simOk: true };
+  assert.equal(readinessVerdict({ ...ok, alreadyApplied: false, liveState: 'UNAPPLIED' }), 'READY_FOR_OWNER');
+  assert.equal(readinessVerdict({ ...ok, alreadyApplied: true, liveState: 'APPLIED' }), 'ALREADY_APPLIED');
+  assert.equal(readinessVerdict({ ...ok, alreadyApplied: true, liveState: 'INCONSISTENT' }), 'NOT_READY');
+  assert.equal(readinessVerdict({ ...ok, alreadyApplied: false, liveState: 'INCONSISTENT' }), 'NOT_READY');
+  assert.equal(readinessVerdict({ ...ok, alreadyApplied: true, liveState: 'UNAPPLIED' }), 'NOT_READY');
+  assert.equal(readinessVerdict({ realOk: false, simOk: true, alreadyApplied: true, liveState: 'APPLIED' }), 'NOT_READY');
+  assert.equal(readinessVerdict({ realOk: true, simOk: false, alreadyApplied: false, liveState: 'UNAPPLIED' }), 'NOT_READY');
 });
