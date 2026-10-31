@@ -1,5 +1,7 @@
 # Phân loại test backend
 
+`m5P3Security.test.mjs`: synthetic adversarial inputs, coherent digest forgeries, source/peer/profile/qualification mutations, missing/duplicate/cross-chart contexts and static whole-source import isolation against a private capability-based adapter. Real chart inputs are engine casts, not independent natal goldens. No HTTP duplication or source-authority/release adoption.
+
 `m5P3Adapter.test.mjs`: private M5/P3 contract projection reuses registered formation definitions and literal source-comparative real-chart cases from the existing M5 tests; raw chart anchors are checked separately. Source span hashes use independently computed SHA-256. Seven-status mapping and identity tampering are synthetic controls; no unattainable natal fixtures or D-2 interpretation approvals are fabricated. Full registered peer context remains private; existing P3/P4 are not wired to the adapter.
 
 `t01ContractVerification.test.mjs`: source-comparative T01 ENGINE_CAST operand checks reuse frozen scenario facts and four alternative Mệnh values; 144 handwritten branch-ring pairs, status precedence hypotheses and adversarial identity/input mutations are synthetic. A test-only probe exercises proposed role, digest and convention fields, not an active `/2` binding. CURRENT_RUNTIME_OBSERVATION, PROPOSED_CONTRACT_EXPECTATION and OWNER_APPROVED_EXPECTATION remain distinct; the last covers scope/withholding only, never applicability adoption. No independent natal golden, source authentication or release permission.
