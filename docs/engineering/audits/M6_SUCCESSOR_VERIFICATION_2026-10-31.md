@@ -1,6 +1,6 @@
 # M6 successor engineering verification — 2026-10-31
 
-Baseline and fetched `origin/main`: `e30e09876124a6d9d4316237453deaacecfef857`. Branch: `codex/m6-evidence-successor`. Scope: additive private contract/adapters, attribution, security regressions and measured resource investigation. One independent read-only reviewer checked the implementation and fixes; the parent owns this report. No shared Rule E/P4/P5/M5 evaluator or research/decision/release artifact was changed.
+Baseline and fetched `origin/main`: `e30e09876124a6d9d4316237453deaacecfef857`. Implementation commit: `72e58d3d205d491b1aacc836975a29c663e7471c`. Branch: `codex/m6-evidence-successor`; [Draft PR #323](https://github.com/hptbee/b3_tuvi/pull/323). Scope: additive private contract/adapters, attribution, security regressions and measured resource investigation. One independent read-only reviewer checked the implementation and fixes; the parent owns this report. No shared Rule E/P4/P5/M5 evaluator or research/decision/release artifact was changed.
 
 ## Evidence and limits
 
@@ -10,7 +10,7 @@ Ref001 uses `{day:10,month:3,year:1993,hour:12,gender:1}`, with no name, existin
 
 Security controls cover opaque registration, capability clones/foreign handles, rehashed attribution/revision/authority tampering, missing current capabilities, stale chart/profile, wrong-chart resolution, getters/proxies, dense containers, prototype pollution, depth/string/aggregate byte bounds, immutable projections, input privacy and production import isolation. Synthetic identity variants test exact duplicate suppression and conflict retention without authorizing a synthetic provider. Missing unified peers and missing D-2/D-4/D-5 remain explicit closed dependencies.
 
-Independent review confirmed and fixed one MEDIUM defect: all M3 relations were originally placed under contradictions, including `supports` and `qualifies`. Only explicit `contradicts` relations now enter that field; complete original relations remain available. A suspected Wave2 convention omission was retracted after inspecting the shared packet-layout flag; it was not an upstream defect. Fresh read-only review found no remaining confirmed HIGH/MEDIUM defect. This review and the bounded mutation sample are not exhaustive correctness proofs.
+Independent review confirmed and fixed one MEDIUM defect in the initial successor implementation: all M3 relations were placed under contradictions, including `supports` and `qualifies`. Only explicit `contradicts` relations now enter that field; complete original relations remain available. A suspected Wave2 convention omission was retracted after inspecting the shared packet-layout flag; it was not an upstream defect. Fresh read-only review found no remaining confirmed HIGH/MEDIUM defect in the successor. This review and the bounded mutation sample are not exhaustive correctness proofs.
 
 ## Actual resource measurements
 
@@ -30,8 +30,36 @@ There is no production activation or service-level latency claim. Source prepara
 
 - Focused four-file run: **25/25 tests PASS**, no skips (101,082.21 ms). Includes the two new files and both existing private import/security guards.
 - Documentation checker self-tests and link checks: **PASS**, 1,320 Markdown files scanned. Staged diff whitespace check: **PASS**.
-- Full local backend CI (`TEST_JOBS=2 npm run test:ci --prefix backend`): **RUNNING**; final results and coverage remain pending.
+- Full local backend CI (`TEST_JOBS=4 npm run test:ci --prefix backend`, optional execution-report export unset): **FAIL, exit 1**. All 261 parallel files passed; the subsequent existing temporal-preview integration file failed both tests with `PREVIEW_STARTUP_TIMEOUT`. Two earlier isolated timing-sensitive files passed; four later isolated files were not reached by the fail-fast runner.
+- Coverage produced before that failure: lines/statements **95.49%**, functions **97.54%**, branches **91.40%**. A separate `node backend/scripts/checkCoverageFloor.mjs` returned **0** and confirmed the unchanged floor holds. This is coverage from an incomplete suite, not a full-CI PASS.
+- Separate uninstrumented temporal/remaining-preview/hardening checks: **16/16 PASS**, no skips, exit **0** (165,706.21 ms). This covers the temporal file and the four files not reached by the fail-fast runner. It does not replace the failed coverage gate.
 - Hosted CI is distinct from local execution; no hosted PASS is inferred. Browser/frontend tests are not selected because no frontend, browser transport or public runtime path changes.
+
+### Windows optional reporting limitation
+
+The first full-CI attempt used two jobs and `B3_TEST_EXECUTION_REPORT`. It stopped with exit 1 after 84 completed passing files when `backend/scripts/testExecutionEvidence.mjs:37` could not atomically rename its JSON report (`EPERM`). Concurrent PowerShell progress reads were active. That attempt is **INCOMPLETE**, not a full-suite PASS; no test assertion had failed before the reporting error.
+
+A separate bounded synthetic reproduction confirmed Windows reader sharing as a sufficient cause: create a temporary `{}` report, hold `[System.IO.File]::Open(path, Open, Read, ReadWrite)` without delete sharing, then call the actual `createExecutionEvidence({registry:['synthetic_test_fixture'],mode:'serial',reportPath:path})`. It fails with `{code:'EPERM',syscall:'rename'}`; dispose the reader afterward. No birth/chart data or domain fixture is involved.
+
+The final CI attempt leaves the optional export unset and monitors the append-only log. Four jobs are within the existing documented bounded runner setting; timing-sensitive files still run alone. No assertion, coverage floor, heap limit, runner implementation or runtime rule was weakened. Handling concurrent non-delete-sharing Windows readers remains an independent tooling handoff, outside this isolated M6 runtime change.
+
+### Confirmed baseline preview startup failure under coverage
+
+The full-CI attempt failed `temporalPreview.integration.test.mjs` at **30,102.34 ms** and **30,076.56 ms**. The failure is in existing `preview/transport.js:12`: a worker must report ready within 30 seconds. The worker has the existing 256 MiB old-generation bound and loads the legacy evaluator before reporting readiness. Neither transport, worker, evaluator nor this test differs from the baseline in this PR.
+
+Control reproduction used an isolated `git archive` of the exact baseline SHA, excluding all successor files, with a junction to the unchanged installed backend dependencies (package and lock files are unchanged). From that archive's backend directory, run:
+
+```sh
+node node_modules/c8/bin/c8.js node test/temporalPreview.integration.test.mjs
+```
+
+Both baseline tests reproduced `PREVIEW_STARTUP_TIMEOUT`, at **30,084.70 ms** and **30,132.10 ms** (`# tests 2`, `# fail 2`). This establishes a baseline coverage/startup incompatibility in this Windows environment. It does not establish the precise CPU/GC bottleneck or certify an unrelated platform. No timeout or worker memory allowance was raised. Claude owns optimization or architectural changes to this shared private-preview runtime; this PR remains a draft with its full-CI gate explicitly failing.
+
+The follow-up command below passed all 16 tests, including real authenticated chart, palace, star, temporal and readiness HTTP checks plus hardening. The same limits remain in effect; this isolates the observed failure to the tested instrumented configuration rather than granting the coverage run a waiver:
+
+```sh
+node --test --test-concurrency=1 backend/test/temporalPreview.integration.test.mjs backend/test/interpretationV3LocalPreview.test.mjs backend/test/interpretationV3PalacePreview.test.mjs backend/test/interpretationV3ChartPreview.test.mjs backend/test/backendHardening.test.mjs
+```
 
 ## Remaining handoff
 
