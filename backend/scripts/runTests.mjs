@@ -36,6 +36,7 @@ export const unitTests = [
     'test/finalUnifiedSecurity.test.mjs',
         'test/m6Successor.test.mjs',
     'test/m6SuccessorSecurity.test.mjs',
+    'test/performanceEquivalence.test.mjs',
     'test/interpretationV3P3Runtime.test.mjs',
     'test/interpretationV3PalaceDossiers.test.mjs',
     'test/interpretationV3P2Encoding.test.mjs',
@@ -240,6 +241,8 @@ export const serialTests = [
     'test/semanticHardening.test.mjs',
     'test/backendHardening.test.mjs',
     'test/perfSmoke.test.mjs',
+    // Asserts a 2 s budget for depth-200 reviewedDigest input; run alone to avoid sibling CPU contention.
+    'test/performanceEquivalence.test.mjs',
 ];
 
 export const integrationTests = [
