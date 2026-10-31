@@ -161,7 +161,19 @@ export const simulationExtras = (capability) => (capability !== null && typeof c
  * TEST / REPORT ONLY. Mints a capability labelled SIMULATED_ADOPTION_TEST_ONLY. It reads and writes no file and creates no record.
  * Only domainContracts/simulation.js may call it (a static test pins that no other module under backend/src does).
  */
-export function __mintSimulatedAuthorityForTestsOnly({ label, decisions, profileApproval = false, d1Profiles = null } = {}) {
+let simulationMinterClaimed = false;
+/**
+ * One-shot hand-off of the simulated minter to domainContracts/simulation.js (claimed at its import). The minter itself is not
+ * exported; a second claim throws, so no other module can obtain it once simulation.js is loaded. Production entry points refuse
+ * simulated capabilities regardless (SIMULATED_CAPABILITY_REQUIRES_TEST_ENTRY).
+ */
+export function __claimSimulationMinter() {
+    if (simulationMinterClaimed) throw new Error('SIMULATION_MINTER_ALREADY_CLAIMED');
+    simulationMinterClaimed = true;
+    return mintSimulatedAuthorityForTestsOnly;
+}
+
+function mintSimulatedAuthorityForTestsOnly({ label, decisions, profileApproval = false, d1Profiles = null } = {}) {
     if (label !== AUTHORITY_MODES.SIMULATED) throw new Error('SIMULATION_LABEL_REQUIRED');
     const all = new Set(CONTRACTS.flatMap((c) => c.decisions.map((d) => decisionKey(c.id, d.id))));
     if (!Array.isArray(decisions) || [...new Set(decisions)].some((d) => !all.has(d))) throw new Error('SIMULATION_UNKNOWN_DECISION');

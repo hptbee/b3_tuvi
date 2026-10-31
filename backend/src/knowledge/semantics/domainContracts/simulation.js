@@ -7,7 +7,8 @@
 //   false                   the real (unapproved) profile: every brightness leaf is PROFILE_NOT_APPROVED, exactly as production would be
 //   true                    approved, covering INF-W2-FOLD-01
 //   'WITHOUT_FOLD_COVERAGE' approved but not covering the fold (exercises FOLD_NOT_APPROVED)
-import { __mintSimulatedAuthorityForTestsOnly } from './authority.js';
+import { __claimSimulationMinter } from './authority.js';
+const mintSimulated = __claimSimulationMinter(); // one-shot: the minter is not exported by authority.js
 import { ALL_DECISION_KEYS, AUTHORITY_MODES, D1_PROFILE_PIN } from './contracts.js';
 import { loadSourceProfiles } from '../sourceBrightness/sourceBrightness.js';
 import { profileContentSha256 } from '../brightnessProfiles.js';
@@ -27,5 +28,5 @@ export function simulatedApprovedProfiles(covers) {
 /** decisions: array of decision keys ('MDC-D8/1#D8-REG', ...); default all active decisions of M3-DFR/1 (D8-REG, D8-L-AGREE/2, D1, DN-COMBINED, D6, L-10, D3-HUA-AGREE, D8A-SOLO). */
 export function createSimulatedAdoption({ decisions = ALL_DECISION_KEYS, profileApproval = false } = {}) {
     const d1Profiles = profileApproval === false ? null : simulatedApprovedProfiles(profileApproval === true);
-    return __mintSimulatedAuthorityForTestsOnly({ label: SIMULATED_LABEL, decisions: [...decisions], profileApproval, d1Profiles });
+    return mintSimulated({ label: SIMULATED_LABEL, decisions: [...decisions], profileApproval, d1Profiles });
 }

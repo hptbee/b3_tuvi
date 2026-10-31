@@ -472,6 +472,33 @@ test('D-8 (MEDIUM-1): the joint-composition refusal applies to negatives too (tw
     assert.equal(agreementOverInputs({ inputs: inputs.slice(0, 1), core: unc, negative: false, expected: 'EXCLUDED' }).reason, 'CONVENTION_ALTERNATIVE_UNCOMPUTABLE');
 });
 
+test('D-8 (cross-review MEDIUM): one computed input on node A + an uncomputable condition-side input on node B refuses a negative', () => {
+    // Counterexample (synthetic): condition OR(AND(A,B), AND(NOT A, D)); chosen A=N, D=N => NO_MATCH. A's alternative (A=M) with B=N
+    // agrees (NO_MATCH); B forced UNRESOLVED under the CHOSEN tree still gives NO_MATCH; but A's alternative with B=U gives UNRESOLVED.
+    // One-at-a-time evidence cannot prove the product, so the negative must not be kept.
+    const ev = (A, B, D) => { const and = (x, y) => x === 'N' || y === 'N' ? 'N' : x === 'U' || y === 'U' ? 'U' : 'M';
+        const or = (x, y) => x === 'M' || y === 'M' ? 'M' : x === 'U' || y === 'U' ? 'U' : 'N'; const not = (x) => x === 'M' ? 'N' : x === 'N' ? 'M' : 'U';
+        return or(and(A, B), and(not(A), D)); };
+    // literal truth-table oracle for the counterexample itself
+    assert.equal(ev('N', 'N', 'N'), 'N'); assert.equal(ev('M', 'N', 'N'), 'N'); assert.equal(ev('N', 'U', 'N'), 'N'); assert.equal(ev('M', 'U', 'N'), 'U');
+    const inputs = [
+        { convention: 'LOCAL-A', alternative: 'A_ALT', side: 'condition', path: '$.items[0].items[0]', source: 'ALTERNATIVE', idx: 0, kind: 'PACKET_LOCAL', name: 'A_ALT' },
+        { convention: 'LOCAL-B', alternative: 'B_ALT', side: 'condition', path: '$.items[0].items[1]', source: 'ALTERNATIVE', idx: 1, kind: 'PACKET_LOCAL', name: 'B_ALT' },
+    ];
+    const core = { alternativeChecks: [
+        { convention: 'LOCAL-A', alternative: 'A_ALT', side: 'condition', path: '$.items[0].items[0]', status: 'ADMISSIBLE', results: ['DOES_NOT_APPLY'] },
+        { convention: 'LOCAL-B', alternative: 'B_ALT', side: 'condition', path: '$.items[0].items[1]', status: 'UNCOMPUTABLE', results: [] },
+    ] };
+    const r = agreementOverInputs({ inputs, core, negative: true });
+    assert.equal(r.reason, 'CONVENTION_JOINT_NOT_COMPUTABLE');
+    assert.equal(r.softNodes, undefined, 'no soft-node pass-through');
+    // the uncomputable input on the SAME node as the single computed input is still covered by forced-UNRESOLVED re-evaluation
+    const sameNode = inputs.map((i) => ({ ...i, path: '$.items[0].items[0]' }));
+    const coreSame = { alternativeChecks: core.alternativeChecks.map((c) => ({ ...c, path: '$.items[0].items[0]' })) };
+    const s = agreementOverInputs({ inputs: sameNode, core: coreSame, negative: true });
+    assert.equal(s.reason, null); assert.equal(s.softNodes.length, 1);
+});
+
 test('D-8 (HIGH-1): exclusionConventionPolicy treats EXCLUDED like a determinate claim', () => {
     const mk = (over = {}) => ({ unitId: 'S', usedIds: ['M3W9-LOCAL'], treeIds: ['M3W9-LOCAL'], conventions: [{ id: 'M3W9-LOCAL', side: 'exclusion', path: '$.items[0]' }], blockers: [], readingAlternatives: [],
         alternatives: [{ convention: 'M3W9-LOCAL', alternative: 'ALT', side: 'exclusion', path: '$.items[0]', dropsRelations: false, tree: null }], notComputable: [], ...over });
@@ -920,16 +947,32 @@ function walk(dir, out = []) {
 const srcFiles = walk(srcRoot);
 const rel = (f) => relative(root, f).split(sep).join('/');
 
-test('static isolation: no module under backend/src imports simulation.js or the simulated minting function', () => {
+test('static isolation: no module under backend/src imports simulation.js or the simulated minting function', async () => {
     assert.ok(srcFiles.length > 100);
     const importRe = /(?:from\s*|import\s*\(\s*|import\s+|require\s*\(\s*)['"][^'"]*\/simulation(?:\.js)?['"]/;
     const offenders = [], mintUsers = [];
     for (const f of srcFiles) {
         const text = readFileSync(f, 'utf8');
         if (importRe.test(text)) offenders.push(rel(f));
-        if (text.includes('__mintSimulatedAuthorityForTestsOnly') || text.includes('createSimulatedAdoption') || text.includes('simulatedApprovedProfiles')) mintUsers.push(rel(f));
+        if (text.includes('__claimSimulationMinter') || text.includes('MintSimulatedAuthority') || text.includes('createSimulatedAdoption') || text.includes('simulatedApprovedProfiles')) mintUsers.push(rel(f));
     }
     assert.deepEqual(offenders, []);
+    // the simulated minter is not exported; only the one-shot claim is, and simulation.js has already claimed it
+    const authorityApi = await import('../src/knowledge/semantics/domainContracts/authority.js');
+    assert.equal(authorityApi.__mintSimulatedAuthorityForTestsOnly, undefined);
+    await import('../src/knowledge/semantics/domainContracts/simulation.js');
+    assert.throws(() => authorityApi.__claimSimulationMinter(), /SIMULATION_MINTER_ALREADY_CLAIMED/);
+    // the server entry and the frontend never reference simulation or the domain-contract runtime
+    const extra = [];
+    if (existsSync(join(root, 'backend', 'server.js'))) extra.push(join(root, 'backend', 'server.js'));
+    const fe = join(root, 'frontend', 'src');
+    const walkAny = (dir, out = []) => { for (const n of readdirSync(dir)) { const full = join(dir, n); if (statSync(full).isDirectory()) { if (n !== 'node_modules') walkAny(full, out); } else if (/\.(js|mjs|jsx|ts|tsx)$/.test(n)) out.push(full); } return out; };
+    if (existsSync(fe)) walkAny(fe, extra);
+    assert.ok(extra.length > 0);
+    for (const f of extra) {
+        const t = readFileSync(f, 'utf8');
+        assert.ok(!/domainContracts|domainContractBatch|simulation\.js|createSimulatedAdoption|__claimSimulationMinter|ForSimulation/.test(t), `${rel(f)} must not reference the domain-contract runtime or simulation`);
+    }
     // LOW-1: nothing under backend/src imports the simulation test entry or simulation.js, in any import form (static, dynamic, require, string-built)
     const BATCH = 'backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js';
     const entryUsers = srcFiles.filter((f) => readFileSync(f, 'utf8').includes('evaluateV3BatchUnderDomainContractsForSimulation')).map(rel);

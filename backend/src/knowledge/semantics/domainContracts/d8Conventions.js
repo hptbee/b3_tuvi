@@ -204,6 +204,10 @@ export function agreementOverInputs({ inputs, uncomputable = [], core, negative 
     if (disagree.length) return { reason: 'CONVENTION_ALTERNATIVES_DISAGREE', details: { ...details, combination: { [`${disagree[0].convention}`]: disagree[0].alternative }, results: disagree[0].results } };
     const blocking = negative ? bad.filter((b) => !EXCLUSION_SIDES.has(b.side)) : bad;
     if (negative && blocking.length && computedKeys.size > 1 && blocking.every((b) => b.side === 'condition' && typeof b.path === 'string')) return { reason: 'CONVENTION_JOINT_NOT_COMPUTABLE', details };
+    // A computed input on node A plus an uncomputable condition-side input on a DIFFERENT node B: forcing B UNRESOLVED under the
+    // chosen tree proves nothing under A's alternative (e.g. OR(AND(A,B), AND(NOT A,D))). Fail closed; only a blocking node that is
+    // itself the (single) computed node is covered by the forced-UNRESOLVED re-evaluation.
+    if (negative && blocking.length && computedKeys.size >= 1 && blocking.some((b) => !computedKeys.has(`${b.side}|${b.path}`))) return { reason: 'CONVENTION_JOINT_NOT_COMPUTABLE', details };
     if (negative && blocking.length && blocking.every((b) => b.side === 'condition' && typeof b.path === 'string')) {
         // D8-AM5 row 2: a condition-side node an uncomputable alternative rewrites cannot change a NO_MATCH that does not DEPEND on it.
         // The caller re-evaluates with these nodes UNRESOLVED; if the unit stays DOES_NOT_APPLY the negative is kept.
