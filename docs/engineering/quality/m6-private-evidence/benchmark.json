@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "b3.m6-engineering-benchmark/1",
+  "testedCommit": "07894358668163fd8562428790a08425eadea2bc",
+  "workingTreeDirty": false,
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "availableParallelism": 4
+  },
+  "methodology": {
+    "scope": "Three canonical casts; full12-palace evidence per chart; no public consumer or narrative",
+    "repeat": 5,
+    "coldMeasurement": "Module import excluded; source loader included; OS page cache not reset",
+    "aggregation": "Existing P5/P4/P3/P2 evaluation plus bounded snapshot and stable identity rebinding",
+    "projection": "Complete12-palace index,citations,schema,hash,snapshot; not just one-palace selection",
+    "retention": "One loop iteration at a time; aggregate statistics only; no chart/evidence cache",
+    "limitations": [
+      "Single process and machine,not production worker/concurrency validation",
+      "Only three charts,no full natal/source correctness claim",
+      "RSS sampled at phase boundaries; maxRSS is process lifetime",
+      "Post-GC heap delta is not proof against all leaks",
+      "No mutable/synthetic contested input: actual Ref001 conflicts and missing-source statuses retained"
+    ]
+  },
+  "sourceLoadMs": 13408.374658,
+  "reports": [
+    {
+      "caseId": "REF001",
+      "calendarCertainty": "COMPUTED",
+      "canonicalCastAndDigestMs": 3.2956689999991795,
+      "canonicalRecastPreparationMs": 5.809950000000754,
+      "firstAggregationMs": 171.60515400000077,
+      "firstTwelvePalaceProjectionMs": 91.85498999999982,
+      "warmAggregation": {
+        "count": 5,
+        "meanMs": 96.57335319999984,
+        "p95Ms": 101.66163899999992
+      },
+      "warmTwelvePalaceProjection": {
+        "count": 5,
+        "meanMs": 84.79426480000002,
+        "p95Ms": 94.71997999999985
+      },
+      "referenceValidationMs": 135.4887430000017,
+      "palaces": 12,
+      "units": 119,
+      "citations": 124,
+      "statusCounts": {
+        "APPLIES": 8,
+        "APPLIES_UNDER_CONVENTION": 6,
+        "CONTESTED": 2,
+        "UNRESOLVED": 19,
+        "NOT_EVALUABLE": 26,
+        "DOES_NOT_APPLY": 54,
+        "EXCLUDED": 4
+      },
+      "serializedBytes": 1351558,
+      "resultDigest": "b6958606a67b859613d87c4e0d38edd8accce88ae3571759593ac1f3aa1a7bad"
+    },
+    {
+      "caseId": "M5_ENGINE_CAST_REGRESSION",
+      "calendarCertainty": "COMPUTED",
+      "canonicalCastAndDigestMs": 1.5025640000003477,
+      "canonicalRecastPreparationMs": 3.0453570000008767,
+      "firstAggregationMs": 107.13361599999917,
+      "firstTwelvePalaceProjectionMs": 80.29163100000005,
+      "warmAggregation": {
+        "count": 5,
+        "meanMs": 91.81891839999989,
+        "p95Ms": 104.33402800000113
+      },
+      "warmTwelvePalaceProjection": {
+        "count": 5,
+        "meanMs": 80.1883856000004,
+        "p95Ms": 91.72876300000098
+      },
+      "referenceValidationMs": 132.22779300000002,
+      "palaces": 12,
+      "units": 119,
+      "citations": 124,
+      "statusCounts": {
+        "APPLIES": 0,
+        "APPLIES_UNDER_CONVENTION": 0,
+        "CONTESTED": 0,
+        "UNRESOLVED": 0,
+        "NOT_EVALUABLE": 26,
+        "DOES_NOT_APPLY": 93,
+        "EXCLUDED": 0
+      },
+      "serializedBytes": 1319618,
+      "resultDigest": "18482599eb5a6b29e5bde858d101e6fc7f60d4e094bdb442d899bc129fa8a340"
+    },
+    {
+      "caseId": "CALENDAR_UNCERTAIN",
+      "calendarCertainty": "BOUNDARY_UNCERTAIN",
+      "canonicalCastAndDigestMs": 1.1922120000017458,
+      "canonicalRecastPreparationMs": 2.810247999997955,
+      "firstAggregationMs": 99.732340999999,
+      "firstTwelvePalaceProjectionMs": 79.01755100000082,
+      "warmAggregation": {
+        "count": 5,
+        "meanMs": 88.39928680000011,
+        "p95Ms": 91.68986399999994
+      },
+      "warmTwelvePalaceProjection": {
+        "count": 5,
+        "meanMs": 80.22516679999899,
+        "p95Ms": 83.63173899999674
+      },
+      "referenceValidationMs": 144.06195300000036,
+      "palaces": 12,
+      "units": 119,
+      "citations": 124,
+      "statusCounts": {
+        "APPLIES": 1,
+        "APPLIES_UNDER_CONVENTION": 0,
+        "CONTESTED": 0,
+        "UNRESOLVED": 3,
+        "NOT_EVALUABLE": 26,
+        "DOES_NOT_APPLY": 89,
+        "EXCLUDED": 0
+      },
+      "serializedBytes": 1325365,
+      "resultDigest": "ee5b73eece9631f7a0969decdcfe140b7a261739a7ecefcf4f8272258542a451"
+    }
+  ],
+  "memory": {
+    "before": {
+      "rss": 333053952,
+      "heapUsed": 64299928
+    },
+    "after": {
+      "rss": 382279680,
+      "heapUsed": 73397016
+    },
+    "sampledPeak": {
+      "rss": 428072960,
+      "heapUsed": 213867568
+    },
+    "heapDeltaBytes": 9097088,
+    "maxRssBytes": 437391360
+  },
+  "gc": {
+    "count": 248,
+    "durationMs": 409.6762629877776,
+    "kindCounts": {
+      "1": 242,
+      "4": 4,
+      "8": 2
+    }
+  }
+}
