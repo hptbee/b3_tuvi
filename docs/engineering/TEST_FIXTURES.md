@@ -345,6 +345,7 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 - `interpretationV3Applicability.test.mjs`: literal contract7.1 ordering, Kleene masking, V3 tree/resource bounds, exact P1 decisive nodes, unknown operands, pinned-blocker and profile/hostile-input attacks; engine-derived charts, no expert/source authenticity claim.
 - `interpretationV3Alternatives.test.mjs`: independent literal side/list conditions and reviewed AST tuples, quorum guard retention and direct host/opposite semantics; synthetic star moves are predicate witnesses, never engine-reachable chart claims.
 - `interpretationV3ApplicabilityParity.test.mjs`: P1/P2 accounting, frozen verification/specs hash binding, all158evaluable units on1152fixedcivilinputs (182016decisions); legacy behavior comparison with explicitly justified7.1/anchor differences, not independent domain truth.
+- `interpretationV3EngineRevision.test.mjs`: engine-revision allowlist bound to the cast profile and normalized chart format version; relabelled, forged, prototype-key and stale-version chartRefs fail closed with PROFILE_MISMATCH; engine-derived charts, no expert/source authenticity claim.
 - `interpretationV3ApplicabilityMutation.test.mjs`: five selected in-memory source mutations (ordering, exclusion, node bound, required blocker, unapproved profile) with literal failing witnesses; no source file edited and no claim of exhaustive coverage.
 
 ## V3 Rule E
