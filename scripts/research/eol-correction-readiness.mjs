@@ -2,7 +2,9 @@
 // OD-RESEARCH-FREEZE-EOL-01 readiness evidence. READ-ONLY: it never writes inside the repository, never applies the
 // correction and never writes a real authorizedBy. Simulated rows are SIMULATION, not PASS.
 //   node scripts/research/eol-correction-readiness.mjs [--emit-candidate <path outside the repository>]
-// Exit 0 + "READY_FOR_OWNER" only when the real checks (a, b, c, g) hold and every simulation behaved as expected.
+// Verdicts: READY_FOR_OWNER (exit 0: real checks a,b,c,g hold, every simulation behaved, live state UNAPPLIED);
+//   ALREADY_APPLIED (exit 0: same checks hold and the live state is APPLIED; well-formedness only, not proof of owner action);
+//   NOT_READY (exit 1: anything else). With the correction already applied, --emit-candidate writes nothing and exits 2.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -97,6 +99,12 @@ export function simulations({ live, patch, manifest, hashesOf }) {
   return rows;
 }
 
+export function readinessVerdict({ realOk, simOk, alreadyApplied, liveState }) {
+  if (realOk && simOk && !alreadyApplied && liveState === 'UNAPPLIED') return 'READY_FOR_OWNER';
+  if (realOk && simOk && alreadyApplied && liveState === 'APPLIED') return 'ALREADY_APPLIED';
+  return 'NOT_READY';
+}
+
 // ---------- git (read-only) ----------
 const makeGit = (root) => ({
   raw: (...a) => execFileSync('git', a, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 }),
@@ -157,7 +165,7 @@ function runChecks(root) {
   const live_state = eolCorrectionState({ patch, config: live, baseConfig: basis, manifest, owners: OWNERS });
   const realOk = results.every((r) => r.status === 'PASS');
   const simOk = simRows.length === 7 && simRows.every((r) => r.ok);
-  return { results, simRows, liveState: live_state, ready: realOk && simOk && !alreadyApplied, alreadyApplied, candidate: base ? buildCandidate(base, patch, MARKER) : null };
+  return { results, simRows, liveState: live_state, verdict: readinessVerdict({ realOk, simOk, alreadyApplied, liveState: live_state.state }), alreadyApplied, candidate: base ? buildCandidate(base, patch, MARKER) : null };
 }
 
 function main(argv) {
@@ -178,12 +186,21 @@ function main(argv) {
   for (const r of out.results) console.log(JSON.stringify(r));
   for (const r of out.simRows) console.log(JSON.stringify({ ...r, note: 'SIMULATION in memory; never written; not a PASS' }));
   console.log(JSON.stringify({ liveConfigState: out.liveState.state, problems: out.liveState.problems }));
+  if (emit && out.alreadyApplied) {
+    console.error('The correction is already applied in the live config; no candidate is emitted and nothing was written.');
+    return 2;
+  }
   if (emit && out.candidate) {
     fs.writeFileSync(emit, `${JSON.stringify(out.candidate, null, 1)}\n`);
     console.log(JSON.stringify({ candidateWritten: emit, authorizedBy: MARKER, note: 'candidate carries the marker; the owner replaces it in all four places' }));
   }
-  console.log(out.ready ? 'EOL correction readiness: READY_FOR_OWNER (simulation only; not applied; authorizedBy absent)' : 'EOL correction readiness: NOT_READY');
-  return out.ready ? 0 : 1;
+  const lines = {
+    READY_FOR_OWNER: 'EOL correction readiness: READY_FOR_OWNER (simulation only; not applied; authorizedBy absent)',
+    ALREADY_APPLIED: 'EOL correction readiness: ALREADY_APPLIED (live config state APPLIED; well-formedness only, not proof of owner action: verify the applying commit\'s OA-1 signature)',
+    NOT_READY: 'EOL correction readiness: NOT_READY',
+  };
+  console.log(lines[out.verdict]);
+  return out.verdict === 'NOT_READY' ? 1 : 0;
 }
 
 const sameFile = (a, b) => { try { return fs.realpathSync.native(a) === fs.realpathSync.native(b); } catch { return false; } };
