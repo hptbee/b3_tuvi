@@ -106,4 +106,14 @@ This is product policy; it does not change the portable `{B3_HOME}/rules/`.
 
 ## Project testing policy
 
+## Owner decisions — simplified workflow (effective 2026-11-01)
+
+**Current owner instruction supersedes the OA-0/OA-1 signing requirements in older governance proposals, runbooks and QA checklists.** Do **not** require an Owner SSH/GPG signing key, signed commits, key fingerprints, `allowed-signers`, out-of-band public keys, or `verify-owner-range.mjs` to conduct owner-decision, domain-adoption or release-preparation work. Credential separation is recommended account hygiene, not a mandatory completion gate. Do not ask the owner to supply or generate cryptographic keys for B3 Tử Vi.
+
+**Lightweight decision procedure:** identify an exact decision/contract, evidence and digest; record an explicit owner instruction in a GitHub issue/PR (or an owner-supplied written decision); require a reviewable PR containing the decision record, affected pins and validation; independently check its base-branch ancestry, immutable history, exact bytes/hashes and tests. A GitHub account name or merge is an audit trail, **not proof** that a particular human acted when credentials are shared. Do not invent owner statements, review results or approvals. The existing release/editorial/source/rights gates remain in effect.
+
+**Runtime migration is required:** the old OA-1 adapter and domain authority hook still enforce signatures. Do not silently bypass them or mark a domain decision adopted until the no-signature implementation is reviewed and tested with fail-closed trusted-base/PR evidence. Report `LEGACY_SIGNATURE_GATE_PENDING_MIGRATION` as an engineering blocker, not as a request for an owner key. Historical signed EOL correction #334 stays unchanged.
+
+
+
 Follow [B3 Tử Vi testing policy](docs/engineering/quality/TEST_STRATEGY.md) when selecting tests: backend unit tests first, targeted integration next; browser E2E requires a specific browser-only risk. This project policy governs test selection alongside canonical B3 review/source gates.

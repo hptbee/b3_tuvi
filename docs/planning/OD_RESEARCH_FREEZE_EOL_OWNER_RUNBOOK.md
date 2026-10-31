@@ -1,5 +1,8 @@
 # Owner runbook: EOL frozen-pin correction (R-1)
 
+> **Historical runbook — already applied in PR #334.** The mandatory Owner signing, SSH key and allowed-signers procedures below describe the past correction, **not current or future requirements**. Per the 2026-11-01 Owner instruction, no further B3 Tử Vi action requires an Owner signing key or signed commit. For future decisions follow [AGENTS.md](../../AGENTS.md#owner-decisions--simplified-workflow-effective-2026-11-01). Preserve this signed EOL correction and its evidence without rewriting history.
+
+
 **Record identity:** `OD-RESEARCH-FREEZE-EOL-01/owner-runbook-v1`. **Status: `RECOMMENDED_PENDING_OWNER_ADOPTION`.**
 
 **Prepared by:** an AI governance agent (Lead B, Claude Opus 5.5, `claude-opus-5-5`) at baseline `e30e0987`.

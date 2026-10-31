@@ -1,5 +1,8 @@
 # Domain activation packages and post-EOL governance readiness (2026-11)
 
+> **Workflow override (2026-11-01):** Mandatory Owner signing, SSH fingerprints, `allowed-signers` and OA-0/OA-1 proof requirements described in the historical analysis below have been **retired** by Owner instruction. Use explicit GitHub issue/PR decision records, exact source/contract hashes, independent review, and trusted-base checks instead (see [AGENTS.md](../../AGENTS.md#owner-decisions--simplified-workflow-effective-2026-11-01)). This package has **not** adopted any domain decision. The legacy OA-1 runtime remains fail-closed until separately migrated and tested; do not ask for keys or bypass it.
+
+
 **Record identity:** `DAP-2026-11/v1`. **Status: `RECOMMENDED_PENDING_OWNER_ADOPTION`.** This record activates nothing.
 
 | Field | Value |

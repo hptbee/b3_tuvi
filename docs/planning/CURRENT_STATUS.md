@@ -1,6 +1,10 @@
 # Tử Vi current status
 
-**Status:** canonical current-status owner for Tử Vi. It replaces the status role of [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md), which is kept as a dated snapshot.
+**Status:** canonical current-status owner for Tử Vi.
+
+> **Policy change after this audit baseline (2026-11-01):** Mandatory Owner SSH/GPG signatures and owner-key/fingerprint verification are retired. References to OA-0/OA-1 blocking future work in this dated status are now historical, not current required actions. Follow [AGENTS.md](../../AGENTS.md#owner-decisions--simplified-workflow-effective-2026-11-01). This policy does **not** certify Owner identity from a GitHub username, adopt any M1/M3 decision, or make the existing signature-gated runtime active. Continue fail-closed until the authority code and tests are migrated. Signed EOL #334 and QA evidence remain unmodified.
+
+ It replaces the status role of [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md), which is kept as a dated snapshot.
 
 **Baseline:** `main` `351d146acf614fba0ffb4a1d1d5e8e48bbd330b0` (2026-10-31, after #334). There were no open PRs at the time.
 

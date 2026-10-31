@@ -1,6 +1,10 @@
 # M1 governance: recommended final decisions (not adopted)
 
-**Record identity:** `OD-M1-FINAL-01/v1`. **Status: `RECOMMENDED_PENDING_OWNER_ADOPTION`.**
+**Record identity:**
+
+> **CURRENT POLICY OVERRIDE — 2026-11-01:** The repository owner removed mandatory Owner signing and key handling from the B3 Tử Vi workflow. The OA-0/OA-1 requirements below, SSH/GPG signatures, fingerprints, allowed-signers files, signed-commit checks and the rule that each approval must be cryptographically signed are **RETIRED for future decisions**. These sections are retained as historical engineering recommendations, not instructions to ask the Owner for a key. Use the simplified procedure in [AGENTS.md](../../AGENTS.md#owner-decisions--simplified-workflow-effective-2026-11-01): explicit written decision with GitHub issue/PR trail, scoped hashes, independent review and trusted-base verification. GitHub identity alone is not independently authenticated. No existing domain/governance decision is adopted by this policy change; old OA-1 runtime gates remain fail-closed pending a dedicated migration and security tests.
+
+ `OD-M1-FINAL-01/v1`. **Status: `RECOMMENDED_PENDING_OWNER_ADOPTION`.**
 
 **Prepared by:** an AI governance agent (Lead B, Claude Opus 5.5, `claude-opus-5-5`) at baseline `origin/main` `e30e0987`. An orchestrating agent delegated the choice of a recommendation. That delegation is not an owner decision.
 
