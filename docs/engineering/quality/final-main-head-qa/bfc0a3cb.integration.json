@@ -2359,11 +2359,12 @@
     "backend/src/time/timeContext.js": "b353ce323d874874fec9ad77474678d1fd4a2ff2b27b60587a06cf62a0835047",
     "backend/src/time/timeEngine.js": "3b892a14841dbfce0910925f6395ad72df484cbc165eb3a2677a733bee5c3280"
   },
-  "finalStatus": "",
   "limitations": [
     "Local synthetic merge only; no PR merged, no owner adoption.",
     "272-file PASS does not cover later PR324 8d434283 or PR325 4716ae3c.",
     "Hosted CI NOT_RUN/PENDING_QUOTA; remote protection UNVERIFIED.",
     "Actual frozen research baseline remains blocked on three historical pins; post-correction NOT_RUN."
-  ]
+  ],
+  "worktreeStatusPorcelain": "",
+  "result": "PASS_FOR_EXACT_LOCAL_INTEGRATION_SHA"
 }

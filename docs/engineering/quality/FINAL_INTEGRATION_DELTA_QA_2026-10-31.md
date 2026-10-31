@@ -74,13 +74,15 @@ that coverage include. Its behavioral/isolation tests passed,but no private-modu
 line-coverage percentage is claimed. No threshold/configuration was changed.
 
 [Complete execution inventory,coverage,source/log hashes and release-check exits](final-main-head-qa/bfc0a3cb.integration.json), SHA-256:
-`1449e1c7693a47d0062192bc4e8ba9c3d46442260c84dad518c14f933a2e7869`.
+`265d7096292a025a49944bc83188984f8130787d7f0f285f4263612434616464`.
 The three release builders and ledger checker each exit0 on this same tree; artifacts
 remain unchanged,including all four V3 records WITHHELD.
 
 Both full cross-wave and closed-domain-gate engine cohorts ran in the canonical
-registry. Cross-wave covers all496 distinct casts with386 W1 +1051 W2 frozen
-witness assertions; existing registry has0 actual cross-registry relation edges.
+registry. Cross-wave compares the integrated and per-registry paths over all496
+distinct casts. Separately registered W1/W2 verifier tests assert386 +1051 frozen
+source expectations in the same full run; the existing registry has0 actual
+cross-registry relation edges.
 Synthetic partition controls remain synthetic. Domain gate byte-equivalence
 integration covers496 real casts; simulation invariants cover248 casts under two
 simulated capabilities (496 simulated runs),not actual owner adoption. Counts are
@@ -198,3 +200,9 @@ On clean #324 `8d434283`,both unified-evidence functional/isolation files pass
 This focused check does not relabel the old local full run as current-head PASS.
 [Late-head results and log hashes](final-main-head-qa/late-heads.delta.json), SHA-256:
 `b7d71b354fe390d497b75e482d59f55276a6a4a4847e7c3db8b39928ec494866`.
+
+Final isolated evidence review independently verified all272 unique PASS entries,
+1940 passing cases across142 Node summary blocks,17 log hashes and293 source
+hashes. No confirmed HIGH/MEDIUM factual issue was found. Two LOW clarity items
+were corrected: explicit result versus clean-worktree status,and separation of
+cross-wave equivalence from the frozen-source verifier assertions.
