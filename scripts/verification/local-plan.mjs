@@ -16,11 +16,11 @@ export function buildPlan(npmCli, jobs = 2) {
     const node = (id, group, area, args, extra = {}) => ({ id, group, areas: [area], command: process.execPath, args: args[0] === '--test' ? ['--test', `--test-concurrency=${jobs}`, ...args.slice(1)] : args, cwd: '.', ...extra });
     const npm = (id, group, area, dir, script, args = [], extra = {}) => node(id, group, area, [npmCli, '--prefix', dir, 'run', script, ...(args.length ? ['--', ...args] : [])], { requiresNpm: true, ...(dir === 'backend' ? { backend: true, dependencies: [...backendPackages, 'backend/node_modules/c8/package.json'] } : {}), ...extra });
     return [
-        node('tooling-tests', 'tooling', 'Tooling', ['--test', 'scripts/verification/local-gate.test.mjs', 'scripts/verification/eol-integrity.test.mjs', 'backend/scripts/testExecutionEvidence.test.mjs']),
+        node('tooling-tests', 'tooling', 'Tooling', ['--test', 'scripts/verification/local-gate.test.mjs', 'scripts/verification/eol-integrity.test.mjs', 'scripts/verification/security-contract-probe.test.mjs', 'backend/scripts/testExecutionEvidence.test.mjs']),
         node('eol-evidence', 'integrity', 'Research Integrity', ['scripts/verification/eol-audit.mjs'], { eolAudit: true }),
         node('research-validation', 'integrity', 'Research Integrity', ['scripts/research/validate-research.mjs'], { baselineKind: 'research', trustedBase: true }),
         node('freeze-check', 'integrity', 'Freeze Integrity', ['scripts/research/freeze-research.mjs', '--check'], { baselineKind: 'freeze', trustedBase: true }),
-        node('research-regressions', 'integrity', 'Research Integrity', ['--test', 'scripts/research/validate-research.test.mjs', 'scripts/research/audit-integrity.test.mjs', 'scripts/research/wave2-integrity.test.mjs']),
+        node('research-regressions', 'integrity', 'Research Integrity', ['--test', 'scripts/research/validate-research.test.mjs', 'scripts/research/audit-integrity.test.mjs', 'scripts/research/wave2-integrity.test.mjs', 'scripts/research/freeze-eol-correction.test.mjs']),
         node('citation-regressions', 'integrity', 'Research Integrity', ['--test', 'scripts/research/citation-remediation/planner.test.mjs', 'scripts/research/citation-remediation/plan.integration.test.mjs']),
         node('review-workbench-tests', 'integrity', 'Research Integrity', ['--test', 'scripts/review/generate-star-review.test.mjs']),
         node('docs-link-tests', 'integrity', 'Documentation', ['scripts/check-doc-links.test.mjs']),
@@ -34,7 +34,7 @@ export function buildPlan(npmCli, jobs = 2) {
         npm('frontend-build', 'frontend', 'Frontend', 'frontend', 'build', [], { dependencies: [...frontendPackages, 'frontend/node_modules/vite/package.json','frontend/node_modules/@vitejs/plugin-react/package.json'] }),
         node('ledger-tests', 'release', 'Release', ['--test', 'scripts/release/check-star-ledger.test.mjs', 'scripts/release/ai-review-tools.test.mjs']),
         node('ledger-check', 'release', 'Release', ['scripts/release/check-star-ledger.mjs'], { trustedBase: true }),
-        node('attestation-tests', 'release', 'M1', ['--test', 'scripts/release/validate-attestation.test.mjs', 'scripts/release/validate-attestation-enforce.test.mjs', 'scripts/release/validate-attestation-compat.test.mjs']),
+        node('attestation-tests', 'release', 'M1', ['--test', 'scripts/release/validate-attestation.test.mjs', 'scripts/release/validate-attestation-enforce.test.mjs', 'scripts/release/validate-attestation-compat.test.mjs', 'scripts/release/validate-attestation-governance.test.mjs']),
         node('attestation-enforcement', 'release', 'M1', ['scripts/release/validate-attestation-enforce.mjs'], { trustedBase: true }),
         node('star-release-check', 'release', 'Release', ['backend/scripts/buildStarRelease.mjs', '--check']),
         node('contextual-release-check', 'release', 'Release', ['backend/scripts/buildContextualRelease.mjs', '--check']),
