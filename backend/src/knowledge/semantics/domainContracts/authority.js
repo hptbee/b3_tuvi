@@ -1,26 +1,9 @@
-// The gate for the M3 domain decisions (M3-DFR/1). Pure: texts in, an opaque capability and a public report out. No fs, no environment,
-// no clock (the caller passes `now`), no flag. Style follows the owner policy-adoption gate (policyAdoption.js).
-//
-// A decision is ACTIVE only when ALL of these hold:
-//   1. an owner adoption record exists at docs/planning/adoption/<M3-D8|M3-D1-D6|M3-D3|M3-D8A>.adoption.json (a .proposed.json file or a
-//      record of schema b3.owner-adoption-proposal/1 / status PROPOSED_NOT_ADOPTED is never an adoption),
-//   2. it is strictly well formed (schema b3.owner-adoption/1), decision ADOPT, written by the bootstrap owner, names a real owner
-//      statement and is not dated in the future,
-//   3. the decision spec it names (docs/planning/m3-domain-decisions.v1.json) is present and byte-for-byte (LF) the pinned text,
-//      and the reviewed contract text is byte-for-byte the pinned text,
-//   4. the LF sha256 of the record itself is listed in TRUSTED_ADOPTION_RECORD_SHA256 below,
-//   5. TRUSTED BASE (QA #325 MEDIUM): a head-side record, pin or spec alone never activates. A caller-supplied trusted base revision must show
-//      the SAME record bytes, the pinned spec and contract texts, the SAME record pin in ITS copy of this file, and reviewedCommit as an
-//      ancestor; and an OA-1 verifier (interface OA1_VERIFIER_INTERFACE below, built by the attestation lead under scripts/trust/)
-//      must report the commits carrying the record and the pin as owner-signed. No trusted base or no verifier => closed.
-// RUNTIME TRUST ANCHOR: TRUSTED_ADOPTION_RECORD_SHA256 is a frozen code constant, required at head AND on the trusted base. The
-// runtime cannot verify signatures or GitHub identities itself; adding a pin must be an owner-signed commit under OA-1 (decision spec
-// M3-DFR/1, pinned sha 077a0803...). A pin added by anyone else, or by a change nobody reviewed, is an authority forgery. A valid-looking
-// record that is not pinned is NOT adopted. Today the list is empty and no record exists, so the gate is closed for every decision.
-// Residual risk (documented, review MEDIUM): `trustedBase` (revision, readText, isAncestor, oa1) is INJECTED and cannot be authenticated here.
-// The guarantee holds only when the evaluating code is itself base-revision code (OD_M1 E-2, base-side activation, not built): a caller in
-// the change under review could hand the head tree in as "base". Until E-2 exists no record can be shown to be authentic; today the head pin
-// list is empty, so nothing activates whatever a caller passes.
+// Domain decisions use explicit, pinned decision records accepted on a trusted Git base (Owner directive #340).
+// GitHub attribution is an audit trail, not independent human authentication. No signature/verifier grants authority.
+// Both head and base must contain the approved record pin and unchanged contract/spec bytes. The Git adapter
+// checks ancestry and immutable record / append-only pin history. Callers must supply a maintainer-selected base,
+// never a client-selected revision or reader. No base means closed; current canonical pins remain empty.
+import adoptionPins from './adoptionPins.json' with { type: 'json' };
 import { sha256Hex } from '../../stars/starContent.js';
 import { lf } from '../../stars/aiReleasePolicy.js';
 import { BOOTSTRAP_OWNER, isIsoTimestamp, parseStrictJson } from '../../stars/starReleaseGates.js';
@@ -30,37 +13,25 @@ export const ADOPTION_SCHEMA = 'b3.owner-adoption/1';
 export const PROPOSAL_SCHEMA = 'b3.owner-adoption-proposal/1';
 export const ADOPTION_KEYS = Object.freeze(['id', 'schema', 'status', 'decisionRef', 'decision', 'statementsAdopted', 'owner', 'adoptedAt', 'reviewedCommit', 'ownerStatement', 'answers']);
 export const DECISION_REF_KEYS = Object.freeze(['spec', 'specSha256', 'decisionId', 'reviewedContract']);
-export const STATEMENT_KINDS = Object.freeze(['github-pull-request', 'github-issue-comment', 'github-pull-request-review']);
-/** LF sha256 of owner adoption records that are authentic. EMPTY and frozen: no env var, flag or parameter can add to it. */
-export const TRUSTED_ADOPTION_RECORD_SHA256 = Object.freeze([]);
+export const STATEMENT_KINDS = Object.freeze(['github-pull-request', 'github-issue-comment', 'github-pull-request-review', 'github-issue', 'owner-written-decision']);
+/** LF sha256 of accepted decision records. This is repository acceptance, not human authentication. EMPTY and frozen: no env var, flag or parameter can add to it. */
+export const TRUSTED_ADOPTION_RECORD_SHA256 = Object.freeze(parseAdoptionPins(JSON.stringify(adoptionPins)) ?? []);
 
 export const ADOPTION_PROBLEM = Object.freeze(Object.fromEntries(['ADOPTION_RECORD_ABSENT', 'ADOPTION_PROPOSAL_NOT_RECORD', 'ADOPTION_MALFORMED', 'ADOPTION_SCHEMA_UNKNOWN',
     'ADOPTION_PLACEHOLDER', 'ADOPTION_NOT_OWNER', 'ADOPTION_STATEMENT_INVALID', 'ADOPTION_TIMESTAMP_IN_FUTURE', 'CONTRACT_TEXT_CHANGED', 'DECISION_SPEC_MISSING',
     'DECISION_SPEC_CHANGED', 'ADOPTION_NOT_PLAIN_ADOPT', 'ADOPTION_STATEMENTS_INVALID', 'ADOPTION_RECORD_NOT_TRUSTED',
     // trusted-base problems (only reported for a record that exists in the evaluated tree)
     'TRUSTED_BASE_UNAVAILABLE', 'ADOPTION_NOT_ON_TRUSTED_BASE', 'ADOPTION_BASE_HEAD_DIFFER', 'TRUSTED_BASE_SPEC_CHANGED', 'TRUSTED_BASE_CONTRACT_CHANGED',
-    'TRUSTED_BASE_PIN_UNPARSEABLE', 'ADOPTION_PIN_NOT_ON_TRUSTED_BASE', 'REVIEWED_COMMIT_NOT_ON_TRUSTED_BASE', 'OA1_VERIFIER_ABSENT', 'OA1_NOT_VERIFIED'].map((c) => [c, c])));
+    'TRUSTED_BASE_PIN_UNPARSEABLE', 'ADOPTION_PIN_NOT_ON_TRUSTED_BASE', 'REVIEWED_COMMIT_NOT_ON_TRUSTED_BASE', 'REVIEWED_CONTENT_CHANGED', 'ADOPTION_HISTORY_INVALID'].map((c) => [c, c])));
 const P = ADOPTION_PROBLEM;
 
-/** Repository path of this file; its copy at the trusted base revision must carry the same record pin. */
-export const AUTHORITY_SOURCE_PATH = 'backend/src/knowledge/semantics/domainContracts/authority.js';
-/**
- * OA-1 verifier hook (documented interface; no implementation lives in this directory). The caller passes
- *   trustedBase.oa1(evidence) with evidence = { schema: 'b3.oa1-evidence/1', contractId, trustedBaseRevision, recordPath, recordSha256,
- *   authorityPath }, and it must return exactly { schema: 'b3.oa1-verification/1', verified: true, trustedBaseRevision, recordSha256 }
- *   (same values). Anything else, a throw, or no verifier => OA1_NOT_VERIFIED / OA1_VERIFIER_ABSENT (closed).
- */
-export const OA1_VERIFIER_INTERFACE = Object.freeze({ evidence: 'b3.oa1-evidence/1', verification: 'b3.oa1-verification/1', home: 'scripts/trust/ (attestation lead)' });
-const PIN_LIST = /export const TRUSTED_ADOPTION_RECORD_SHA256 = Object\.freeze\(\[([^\]]*)\]\);/g;
-/** The record pins in a copy of this file's text: string[] or null when not exactly one parseable pin list exists (fail closed). */
-export function pinnedRecordShasInSource(text) {
-    if (typeof text !== 'string') return null;
-    const all = [...lf(text).matchAll(PIN_LIST)];
-    if (all.length !== 1) return null;
-    const body = all[0][1].replace(/\/\/[^\n]*/g, '');
-    const items = body.split(',').map((s) => s.trim()).filter((s) => s !== '');
-    const shas = items.map((s) => /^'([a-f0-9]{64})'$/.exec(s)?.[1] ?? null);
-    return shas.includes(null) ? null : shas;
+/** Strict data file, never a JavaScript-source search or executable pin expression. */
+export const ADOPTION_PINS_PATH = 'backend/src/knowledge/semantics/domainContracts/adoptionPins.json';
+export function parseAdoptionPins(text) {
+    let pins;
+    try { pins = parseStrictJson(text); } catch { return null; }
+    return Array.isArray(pins) && pins.every(p => typeof p === 'string' && /^[a-f0-9]{64}$/.test(p))
+        && new Set(pins).size === pins.length ? pins : null;
 }
 const COMMIT40 = /^[a-f0-9]{40}$/;
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -82,23 +53,27 @@ export function trustedBaseProblems(contract, headText, trustedBase) {
     const doc = read(contract.docPath);
     if (doc === null || sha256Hex(lf(doc)) !== contract.docSha256) add(P.TRUSTED_BASE_CONTRACT_CHANGED, contract.docPath);
     const recordSha256 = sha256Hex(lf(headText));
-    const basePins = pinnedRecordShasInSource(read(AUTHORITY_SOURCE_PATH));
-    if (basePins === null) add(P.TRUSTED_BASE_PIN_UNPARSEABLE, AUTHORITY_SOURCE_PATH);
-    else if (!basePins.includes(recordSha256)) add(P.ADOPTION_PIN_NOT_ON_TRUSTED_BASE, AUTHORITY_SOURCE_PATH);
+    const basePins = parseAdoptionPins(read(ADOPTION_PINS_PATH));
+    if (basePins === null) add(P.TRUSTED_BASE_PIN_UNPARSEABLE, ADOPTION_PINS_PATH);
+    else if (!basePins.includes(recordSha256)) add(P.ADOPTION_PIN_NOT_ON_TRUSTED_BASE, ADOPTION_PINS_PATH);
     let reviewed = null;
     try { reviewed = parseStrictJson(lf(headText))?.reviewedCommit ?? null; } catch { reviewed = null; }
     let ancestor = false;
     try { ancestor = typeof reviewed === 'string' && COMMIT40.test(reviewed) && typeof trustedBase.isAncestor === 'function' && trustedBase.isAncestor(reviewed) === true; } catch { ancestor = false; }
     if (!ancestor) add(P.REVIEWED_COMMIT_NOT_ON_TRUSTED_BASE, 'reviewedCommit');
-    if (typeof trustedBase.oa1 !== 'function') add(P.OA1_VERIFIER_ABSENT, OA1_VERIFIER_INTERFACE.home);
-    else {
-        const evidence = Object.freeze({ schema: OA1_VERIFIER_INTERFACE.evidence, contractId: contract.id, trustedBaseRevision: trustedBase.revision, recordPath, recordSha256, authorityPath: AUTHORITY_SOURCE_PATH });
-        let v = null;
-        try { v = trustedBase.oa1(evidence); } catch { v = null; }
-        const ok = isObj(v) && Object.keys(v).length === 4 && v.schema === OA1_VERIFIER_INTERFACE.verification && v.verified === true
-            && v.trustedBaseRevision === trustedBase.revision && v.recordSha256 === recordSha256;
-        if (!ok) add(P.OA1_NOT_VERIFIED, 'oa1');
-    }
+    // Being an ancestor is insufficient: the Owner must have reviewed these exact contract/spec bytes.
+    let reviewedDoc = null, reviewedSpec = null;
+    try {
+        if (ancestor && typeof trustedBase.readTextAt === 'function') {
+            reviewedDoc = trustedBase.readTextAt(reviewed, contract.docPath);
+            reviewedSpec = trustedBase.readTextAt(reviewed, DECISION_SPEC.path);
+        }
+    } catch { /* unavailable history closes the gate */ }
+    if (typeof reviewedDoc !== 'string' || sha256Hex(lf(reviewedDoc)) !== contract.docSha256
+        || typeof reviewedSpec !== 'string' || sha256Hex(lf(reviewedSpec)) !== DECISION_SPEC.sha256) add(P.REVIEWED_CONTENT_CHANGED, 'reviewed contract/spec');
+    let history = null;
+    try { history = trustedBase.recordHistoryProblems?.(recordPath, recordSha256); } catch { /* closed */ }
+    if (!Array.isArray(history) || history.length !== 0) add(P.ADOPTION_HISTORY_INVALID, 'immutable record / append-only pin history');
     return out;
 }
 
@@ -133,14 +108,22 @@ function shapeProblem(r, contract) {
     if (typeof r.owner.login !== 'string') return 'owner.login';
     if (!isIsoTimestamp(r.adoptedAt)) return 'adoptedAt';
     if (typeof r.reviewedCommit !== 'string' || !COMMIT.test(r.reviewedCommit)) return 'reviewedCommit';
-    if (!exactKeys(r.ownerStatement, ['kind', 'url'])) return 'ownerStatement keys';
+    if (!exactKeys(r.ownerStatement, r.ownerStatement?.kind === 'owner-written-decision' ? ['kind', 'text'] : ['kind', 'url'])) return 'ownerStatement keys';
     if (!STATEMENT_KINDS.includes(r.ownerStatement.kind)) return 'ownerStatement.kind';
-    if (typeof r.ownerStatement.url !== 'string') return 'ownerStatement.url';
+    if (r.ownerStatement.kind === 'owner-written-decision' ? typeof r.ownerStatement.text !== 'string' : typeof r.ownerStatement.url !== 'string') return 'ownerStatement evidence';
     if (!isObject(r.answers)) return 'answers';
     return null;
 }
 
-const statementOk = (s) => { const m = STATEMENT_URL.exec(s.url); return !!m && (s.kind === 'github-issue-comment' ? true : m[1] === 'pull'); };
+const statementOk = (s, record) => {
+    if (s.kind === 'owner-written-decision') return s.text === `ADOPT ${record.decisionRef.decisionId} at ${record.reviewedCommit}: ${[...record.statementsAdopted].sort().join(', ')}.`;
+    const m = STATEMENT_URL.exec(s.url);
+    if (!m) return false;
+    if (s.kind === 'github-issue') return m[1] === 'issues' && !s.url.includes('#');
+    if (s.kind === 'github-issue-comment') return /#issuecomment-[1-9]\d*$/.test(s.url);
+    if (s.kind === 'github-pull-request-review') return m[1] === 'pull' && /#pullrequestreview-[1-9]\d*$/.test(s.url);
+    return m[1] === 'pull' && !s.url.includes('#');
+};
 
 /** Decisions of one contract whose statements are ALL named by the record. */
 export const decisionsForStatements = (contract, statements) => contract.decisions.filter((d) => d.statements.every((s) => statements.includes(s))).map((d) => d.id);
@@ -166,7 +149,7 @@ export function adoptionRecordProblems(contract, text, ctx = {}) {
     for (const at of placeholderPaths(r, '', [])) add(P.ADOPTION_PLACEHOLDER, at);
     if (r.decision !== 'ADOPT') add(['ADOPT_WITH_CHANGES', 'DECLINE'].includes(r.decision) ? P.ADOPTION_NOT_PLAIN_ADOPT : P.ADOPTION_MALFORMED, 'decision');
     if (r.owner.login.toLowerCase() !== BOOTSTRAP_OWNER.toLowerCase()) add(P.ADOPTION_NOT_OWNER, 'owner.login');
-    if (!statementOk(r.ownerStatement)) add(P.ADOPTION_STATEMENT_INVALID, 'ownerStatement.url');
+    if (!statementOk(r.ownerStatement, r)) add(P.ADOPTION_STATEMENT_INVALID, 'ownerStatement.url');
     if (typeof now !== 'number' || !Number.isFinite(now) || Date.parse(r.adoptedAt) > now) add(P.ADOPTION_TIMESTAMP_IN_FUTURE, 'adoptedAt');
     const statements = r.statementsAdopted.filter((s) => STATEMENT_IDS.includes(s));
     if (statements.length !== r.statementsAdopted.length) add(P.ADOPTION_STATEMENTS_INVALID, 'statementsAdopted');

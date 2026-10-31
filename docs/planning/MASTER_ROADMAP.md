@@ -2,7 +2,7 @@
 
 **Status:** canonical execution roadmap.
 
-> **ACTIVE OWNER PRIORITY (2026-11-01; supersedes older milestone dependencies): M0 and M1 are DEFERRED / SKIPPED.** Do not schedule their tasks, demand Owner signing or OA-0/OA-1, require hosted Actions, or block M2/M3 on M0/M1. Follow [AGENTS.md](../../AGENTS.md#active-roadmap-priority--m0m1-skipped-owner-directive-2026-11-01). The old M0/M1 descriptions below are historical backlog, not current gates. Runtime still needs a scoped no-signature migration before activating any decision. Continue explicit owner written decisions, source/digest checks, relevant unit/integration tests, independent review, and release withholding until legitimate approval.
+> **ACTIVE OWNER PRIORITY (2026-11-01; supersedes older milestone dependencies): M0 and M1 are DEFERRED / SKIPPED.** Do not schedule their tasks, demand Owner signing or OA-0/OA-1, require hosted Actions, or block M2/M3 on M0/M1. Follow [AGENTS.md](../../AGENTS.md#active-roadmap-priority--m0m1-skipped-owner-directive-2026-11-01). The old M0/M1 descriptions below are historical backlog, not current gates. The scoped no-signature decision-record runtime supports future adoption; accepted pins and a maintainer-selected main base are still required before activating any decision. Continue explicit owner written decisions, source/digest checks, relevant unit/integration tests, independent review, and release withholding until legitimate approval.
 
 - **Rebaselined:** 2026-10-31 at `main` `351d146acf614fba0ffb4a1d1d5e8e48bbd330b0` (after #334). Evidence: [STATUS_REBASELINE_2026-11](../engineering/audits/STATUS_REBASELINE_2026-11.md).
 - **Previous baseline:** 2026-10-29 at `26a84933`, with review corrections at `3f9f01a4` ([cleanup report §6](../engineering/audits/DOCUMENTATION_CLEANUP_REPORT.md#6-independent-review-and-reconciliation)). The milestone task text below is kept from that baseline. The state table in §3 and each milestone's **State** line are what is current.
@@ -31,7 +31,7 @@
 | Public V3 interpretation engine | **Reference Chart 001 only**: 119 units touching 14 of the 168 star × palace cells |
 | Private M3 Mệnh registries | 313 units (303 compiled) with 1,437 engine-cast witnesses. Positive authority is closed; no route uses them. |
 | Private M5 and M6 stacks | `formationsV3`, the P3 adapter, M6 evidence `/1` and `/2`, unified evidence `/1` and `/2`. All unwired, `method: NONE`, `WITHHELD`. |
-| Owner decisions adopted since 2026-10-29 | R-1 (research CI EOL) only; owner identity is unverifiable until OA-0/OA-1. **0** domain decisions. Earlier standing decisions (OD-IR-01, OD-REL, OD-P2, T01 scope) are unchanged. |
+| Owner decisions adopted since 2026-10-29 | R-1 (research CI EOL) only; GitHub attribution is an audit trail, not independent human authentication. **0** domain decisions. Earlier standing decisions (OD-IR-01, OD-REL, OD-P2, T01 scope) are unchanged. |
 
 **Hosted CI is not running.** GitHub Actions is disabled for the repository. Details are in [CURRENT_STATUS §1](CURRENT_STATUS.md#1-headline-facts).
 
