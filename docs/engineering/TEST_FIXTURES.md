@@ -1,5 +1,7 @@
 # Phân loại test backend
 
+`finalUnifiedSecurity.test.mjs`: synthetic adversarial mutations of a real engine-cast private unified DTO. Coherently rehashed source, passage, identity, peer and publication forgeries must still fail capability-bound validation; hostile getters, proxies, cycles, pollution keys and aggregate oversized inputs fail closed. Literal boundary expectations are independent of applicability results. Not a source-authentication, natal golden, owner-adoption or publication test.
+
 `m5P3Security.test.mjs`: synthetic adversarial inputs, coherent digest forgeries, source/peer/profile/qualification mutations, missing/duplicate/cross-chart contexts and static whole-source import isolation against a private capability-based adapter. Real chart inputs are engine casts, not independent natal goldens. No HTTP duplication or source-authority/release adoption.
 
 `m5P3RealWitnesses.test.mjs`: source-comparative ENGINE_CAST witnesses for the private M5/P3 adapter. Charts are selected by raw `tuviInfo.boxes` placement and branch arithmetic against each definition's literal source condition; expected statuses are literals from the source text plus raw facts, never from the evaluator. 13 pinned witnesses (FD-01..FD-06) and a chart-by-chart raw-oracle comparison over the fixed 1,152-chart cohort for all seven registered definitions. Definition-data checks record why EXCLUDED/CONTESTED/APPLIES_UNDER_CONVENTION are unreachable; partial-chart, missing-star and missing-palace refusals are synthetic mutations. Not certified natal goldens.

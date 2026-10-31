@@ -6,7 +6,11 @@ export function backendAreas(file) {
     const areas = ['Backend'];
     if (/Wave1/.test(file)) areas.push('M3 Wave 1');
     if (/Wave2/.test(file)) areas.push('M3 Wave 2');
-    if (/formationsV3|m5P3Adapter|m5P3Security|independentCrossModuleTrust/.test(file)) areas.push('M5');
+    if (/crossWave|CrossWave/.test(file)) areas.push('M3 cross-wave');
+    if (/domainContract|DomainBoundary/.test(file)) areas.push('M3 domain runtime');
+    if (/formationsV3|m5P3|independentCrossModuleTrust/.test(file)) areas.push('M5');
+    if (/m6Evidence|m6Successor/i.test(file)) areas.push('M6');
+    if (/unifiedEvidence|finalUnified/i.test(file)) areas.push('Unified Evidence');
     if (/t01ContractVerification|temporal/.test(file)) areas.push('M7');
     return areas;
 }
