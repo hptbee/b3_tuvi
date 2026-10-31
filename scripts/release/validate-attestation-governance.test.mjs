@@ -1,7 +1,6 @@
 // Phase 1 governance tests G01-G05 (docs/engineering/M1_PHASE1_ENFORCER_SECURITY_REVIEW.md). Decision-independent: they change no
 // activation behaviour, adopt nothing and add no attestation. They fail closed when the enforcer's trust boundary drifts.
-// `todo` tests record a CONFIRMED gap as the desired fail-closed behaviour; a todo failure is the evidence of the gap and does not fail
-// the run. Everything is SYNTHETIC (fake owner statement https://github.com/hptbee/b3_tuvi/pull/999999); no real record is read or written.
+// Everything is SYNTHETIC (fake owner statement https://github.com/hptbee/b3_tuvi/pull/999999); no real record is read or written.
 // Run: node --test scripts/release/validate-attestation-governance.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -62,18 +61,11 @@ function enforcerClosure() {
     return [...seen].map(rel).sort();
 }
 
-// The modules the enforcer trusts that CODEOWNERS does NOT yet cover (OD_M1_REVISION_3_1_ADOPTION_PACKAGE.md section 1.1 residual risk).
-// Their LF sha256 is pinned HERE, in a CODEOWNERS-covered file, so a change to them also changes an owner-reviewed file. Update a pin
-// only in a change the owner reviews. Remove this list once `/backend/src/knowledge/attestation/ @hptbee` is in CODEOWNERS.
-const UNCOVERED_PINS = Object.freeze({
-    'backend/src/knowledge/attestation/hostTranscript.js': '4e781a8db256e785c10a459c2c142bf6057c48b775c334242e76d37afe12534b',
-    'backend/src/knowledge/attestation/policyAdoption.js': '22127064864f929ea44c33f04fe4f6fa3c65dc198d7e8d6b6f7ec236a26f7a00',
-    'backend/src/knowledge/attestation/reviewAttestation.js': 'a06c07677e2b43a9b7e34a443a3374ace2a374fd91b5338f7c5436b66f9fc0b3'
-});
-
-// GAP-P1-03: release-gate helpers the enforcer (and aiReleasePolicy.js, the AI release evaluator) load that CODEOWNERS does not cover.
-// Listed (ratchet), not byte-pinned: they are shared product code. Any module in the closure runs inside the enforcer process.
-const UNCOVERED_SHARED = Object.freeze(['backend/src/engine/palaceCatalog.js', 'backend/src/knowledge/semantics/personalPrediction.js']);
+// Modules the enforcer trusts that CODEOWNERS does NOT cover. Empty once the attestation directory is owner-coded
+// (GAP-P1-01) and the shared release-gate helpers are owner-coded (GAP-P1-03). A module may be added here only together with a
+// LF sha256 pin, in this CODEOWNERS-covered file, and only in a change the owner reviews; the ratchet below keeps both lists exact.
+const UNCOVERED_PINS = Object.freeze({});
+const UNCOVERED_SHARED = Object.freeze([]);
 
 test('G01 every module the enforcer loads is CODEOWNERS-covered, except the listed known gaps (no new uncovered module)', () => {
     const rules = codeowners();
@@ -91,14 +83,19 @@ test('G01 every module the enforcer loads is CODEOWNERS-covered, except the list
     for (const f of Object.keys(UNCOVERED_PINS)) assert(!ownersOf(rules, f), `${f} is now covered: remove its pin`);
 });
 
-test('G01b TODO: CODEOWNERS covers backend/src/knowledge/attestation/ (pending owner step 2 of the adoption package)', { todo: 'GAP-P1-01: owner adds /backend/src/knowledge/attestation/ @hptbee' }, () => {
+test('G01b CODEOWNERS covers backend/src/knowledge/attestation/ and the governance source text (GAP-P1-01, L5)', () => {
     const rules = codeowners();
     assert.deepEqual(enforcerClosure().filter((f) => f.startsWith('backend/src/knowledge/attestation/') && !ownersOf(rules, f)), []);
+    assert(ownersOf(rules, GOVERNANCE_PATH)?.includes('@hptbee'), 'the governance source text decides REVISION_3_1_MARKER; it must be owner-reviewed');
+    assert(ownersOf(rules, 'backend/src/knowledge/attestation/policyAdoption.js')?.includes('@hptbee'));
 });
 
-test('G01c TODO: CODEOWNERS covers the shared release-gate helpers the enforcer and the AI release evaluator load', { todo: 'GAP-P1-03: owner decides coverage for engine/palaceCatalog.js and semantics/personalPrediction.js' }, () => {
+test('G01c CODEOWNERS covers the shared release-gate helpers the enforcer and the AI release evaluator load (GAP-P1-03)', () => {
     const rules = codeowners();
     assert.deepEqual(UNCOVERED_SHARED.filter((f) => !ownersOf(rules, f)), []);
+    for (const f of ['backend/src/engine/palaceCatalog.js', 'backend/src/knowledge/semantics/personalPrediction.js']) {
+        assert(ownersOf(rules, f)?.includes('@hptbee'), `${f} is loaded by the enforcer closure and must be owner-reviewed`);
+    }
 });
 
 test('G02 tripwire: the uncovered modules that decide activation are byte-pinned in an owner-reviewed file', () => {
@@ -120,7 +117,7 @@ test('G03 mitigation pin: hosted CI never resolves the enforcer base from an unt
     assert(!/RESEARCH_CI_BASE/.test(ci), 'ci.yml does not set RESEARCH_CI_BASE (an injected base would decide activation)');
 });
 
-// ---------- G04: the activation base must be the trusted default branch (confirmed gap, recorded as todo) ----------
+// ---------- G04: the activation base must be the trusted default branch (GAP-P1-02, fixed: ADOPTION_BASE_NOT_ON_DEFAULT_BRANCH) ----------
 const GOV = `# SYNTHETIC governance\n\n## ${REVISION_3_1_MARKER}\n\nSynthetic amended text.\n`;
 const GOV_OLD = '# SYNTHETIC governance\n\nSynthetic text without the amendment.\n';
 const ADOPTION = `${JSON.stringify({
@@ -180,8 +177,7 @@ test('G04a control: on the untrusted branch, adding the record is INERT (it does
     assert(c.stdout.includes('ADOPTION_NOT_ISOLATED') && c.stdout.includes('ATTESTATION_BEFORE_ADOPTION'), c.stdout);
 });
 
-test('G04b TODO: in CI, a base whose record the default-branch tip lacks never yields ACTIVE (push on a non-default branch)',
-    { todo: 'GAP-P1-02: tipSnapshot returns on the first tip holding a record; the default-branch tip lacking it is not compared' }, (t) => {
+test('G04b in CI, a base whose record the default-branch tip lacks never yields ACTIVE (push on a non-default branch)', (t) => {
         const { dir, b, c } = untrustedBranchRepo(t);
         const event = path.join(os.tmpdir(), `b3-attest-gov-push-${process.pid}.json`);
         fs.writeFileSync(event, JSON.stringify({ before: b, after: c, repository: { default_branch: 'main' } }));
@@ -189,14 +185,15 @@ test('G04b TODO: in CI, a base whose record the default-branch tip lacks never y
         const r = cli(dir, { CI: 'true', GITHUB_EVENT_NAME: 'push', GITHUB_EVENT_PATH: event });
         assert.equal(r.status, 1, `expected fail closed, got: ${r.all}`);
         assert(!r.stdout.includes('revision 3.1 adopted at base'), r.stdout);
+        assert(r.stdout.includes('ADOPTION_BASE_NOT_ON_DEFAULT_BRANCH'), r.stdout);
     });
 
-test('G04c TODO: in CI, RESEARCH_CI_BASE pointing at an unmerged record never yields ACTIVE',
-    { todo: 'GAP-P1-02: RESEARCH_CI_BASE is used as the base without proving it is on the default branch' }, (t) => {
+test('G04c in CI, RESEARCH_CI_BASE pointing at an unmerged record never yields ACTIVE', (t) => {
         const { dir, b } = untrustedBranchRepo(t);
         const r = cli(dir, { CI: 'true', RESEARCH_CI_BASE: b });
         assert.equal(r.status, 1, `expected fail closed, got: ${r.all}`);
         assert(!r.stdout.includes('revision 3.1 adopted at base'), r.stdout);
+        assert(r.stdout.includes('ADOPTION_BASE_NOT_ON_DEFAULT_BRANCH'), r.stdout);
     });
 
 test('G05 the pinned modules are exactly the uncovered attestation modules, and the pins are well-formed', () => {
@@ -204,5 +201,10 @@ test('G05 the pinned modules are exactly the uncovered attestation modules, and 
         assert.match(h, /^[a-f0-9]{64}$/);
         assert(f.startsWith('backend/src/knowledge/attestation/') && fs.existsSync(path.join(ROOT, f)), f);
     }
-    assert.deepEqual(Object.keys(UNCOVERED_PINS).sort(), fs.readdirSync(path.join(ROOT, 'backend/src/knowledge/attestation')).map((n) => `backend/src/knowledge/attestation/${n}`).sort());
+    // Every attestation module is owner-coded or byte-pinned above (no third state).
+    const rules = codeowners();
+    for (const n of fs.readdirSync(path.join(ROOT, 'backend/src/knowledge/attestation'))) {
+        const f = `backend/src/knowledge/attestation/${n}`;
+        assert(ownersOf(rules, f) || UNCOVERED_PINS[f], `${f} is neither owner-coded nor pinned`);
+    }
 });

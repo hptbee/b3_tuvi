@@ -24,6 +24,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { validateAuditData } from './audit-integrity.mjs';
 import { validateWave2Data } from './wave2-integrity.mjs';
+import { BOOTSTRAP_OWNER } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 
 export const CONFIG_PATH = 'scripts/research/research-ci.config.json';
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
@@ -158,7 +159,7 @@ export function checkHistoricalExtensions({base, git, researchRoot, changedPaths
     const relative=file.slice(prefix.length);
     if (relative.includes('/') && !groups.has(relative.split('/')[0])) continue;
     const exception=overrides[file];
-    if (file.endsWith('.md') && exception?.reason?.length>10 && authorizationStated(exception?.authorizedBy) &&
+    if (file.endsWith('.md') && exception?.reason?.length>10 && authorizationBasic(exception?.authorizedBy) &&
         hashesOf(file).includes(exception.sha256)) continue;
     problems.push(`Historical research scope cannot be extended in place: ${file}. Use a separate versioned addendum with its own validator/tests; documentation corrections require an exact reviewed override.`);
   }
@@ -197,9 +198,15 @@ export function resolvePolicy(baseCfg, headCfg) {
   }
   // Only a declaration NEW in this change can authorise a loosening in this change. A declaration already on the
   // base described an earlier, already-reviewed change; reusing it would let any later change loosen the same key
-  // without a declaration of its own.
+  // without a declaration of its own. "Already on the base" is judged on the NORMALISED text, so a copy that differs
+  // only by whitespace, case or invisible characters is not new. policyChanges is add-only (L2): every base entry must
+  // survive byte-for-byte, so a change cannot erase or rewrite the audit trail of an earlier authorization.
   const baseDeclarations = Array.isArray(baseCfg.policyChanges) ? baseCfg.policyChanges : [];
-  const fresh = (headCfg.policyChanges ?? []).filter((c) => !baseDeclarations.some((b) => isDeepStrictEqual(b, c)));
+  const headDeclarations = Array.isArray(headCfg.policyChanges) ? headCfg.policyChanges : [];
+  for (const b of baseDeclarations) {
+    if (!headDeclarations.some((c) => isDeepStrictEqual(b, c))) problems.push(`Policy change declaration removed or rewritten (policyChanges is add-only): ${String(b?.key)}`);
+  }
+  const fresh = headDeclarations.filter((c) => !baseDeclarations.some((b) => sameDeclaration(b, c)));
   const declared = new Map(fresh.map((c) => [c.key, c]));
   for (const [key, loosens] of Object.entries(LOOSENING)) {
     const b = baseCfg[key] ?? (key === 'frozenOverrides' ? {} : undefined), h = headCfg[key] ?? (key === 'frozenOverrides' ? {} : undefined);
@@ -213,19 +220,86 @@ export function resolvePolicy(baseCfg, headCfg) {
   return { policy, problems, changes };
 }
 
-// An authorization statement: at least three characters and not an unfilled marker. A prepared-but-unadopted
-// change carries PENDING_OWNER_AUTHORIZATION, and templates use <OWNER>; neither may ever pass as authorization.
-// This is still a free-text declaration, not authenticated approval.
+// ---------- authorization statements (M1) ----------
+// A declaration is free text, not authenticated approval; the real control is owner review of this file. These checks
+// only refuse text that cannot be an authorization. Every check runs on NORMALISED text: Unicode NFKC, invisible and
+// format characters (\p{Cf}, fillers) removed, whitespace collapsed. Marker detection additionally lower-cases, strips
+// diacritics and folds confusable Cyrillic and Greek letters to Latin, so spacing, hyphenation, zero-width characters
+// and look-alike letters cannot disguise a placeholder.
+const INVISIBLE = /[\p{Cf}ᅟᅠㅤﾠ⠀᠎]/gu;
+export const normalizeText = (v) => String(v).normalize('NFKC').replace(INVISIBLE, '').replace(/\s+/gu, ' ').trim();
+const CONFUSABLES = {
+  а: 'a', в: 'b', е: 'e', к: 'k', м: 'm', н: 'h', о: 'o', р: 'p', с: 'c', т: 't', у: 'y', х: 'x', і: 'i', ї: 'i', ј: 'j', ѕ: 's', ԁ: 'd', ѵ: 'v', ԛ: 'q', ԝ: 'w', һ: 'h', ӏ: 'l',
+  α: 'a', β: 'b', γ: 'y', δ: 'd', ε: 'e', η: 'n', ι: 'i', κ: 'k', μ: 'u', ν: 'v', ο: 'o', ρ: 'p', σ: 'o', ς: 's', τ: 't', υ: 'u', χ: 'x', ω: 'w', ϲ: 'c', ϳ: 'j',
+  ı: 'i', ł: 'l', ø: 'o', đ: 'd',
+};
+const markerForm = (v) => [...normalizeText(v).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')].map((c) => CONFUSABLES[c] ?? c).join('');
+const SQUASHED_MARKERS = /pending|placeholder|simulation|notadopted|ownerhere/;
+const TEXT_MARKERS = [
+  /(?:^|[^a-z0-9])(?:tbd|todo|to[-_]do)(?:[^a-z0-9]|$)/,
+  /(?:^|[^a-z0-9])t[^a-z0-9]?b[^a-z0-9]?d(?:[^a-z0-9]|$)/, // t b d, t-b-d
+  /(?:^|[^a-z0-9])t[^a-z0-9]o[^a-z0-9]d[^a-z0-9]o(?:[^a-z0-9]|$)/, // t o d o, t-o-d-o
+  /\{\{[\s\S]*?\}\}/, /<[^<>]*>/, /\$\{[^}]*\}/, /\[[^\]]*owner[^\]]*\]/,
+  /^[^a-z0-9]*n\/?a[^a-z0-9]*$/,
+];
+// True when the text carries any placeholder, template or simulation marker (after normalisation and folding).
+export const hasPlaceholderMarker = (v) => {
+  const m = markerForm(v);
+  return SQUASHED_MARKERS.test(m.replace(/[^a-z0-9]/g, '')) || TEXT_MARKERS.some((re) => re.test(m));
+};
+// Kept for callers that import it: matches the prepared-but-unadopted marker and bare templates.
 export const PENDING_AUTHORIZATION = /PENDING_OWNER_AUTHORI[SZ]ATION|^\s*<[^>]*>\s*$/i;
-export const authorizationStated = (v) => typeof v === 'string' && v.length > 2 && !PENDING_AUTHORIZATION.test(v);
 
-export function checkOverrides(overrides) {
+const GITHUB_REFERENCE = /https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(?:pull|issues)\/\d+(?:#[\w-]+)?/giu;
+const SHORT_REFERENCE = /(?:^|[^\w])#\d+(?:$|[^\w])/u;
+const REVIEWERS_FILE = 'docs/knowledge/releases/authorized-reviewers.json';
+// Owner logins: the bootstrap owner and the authorized human product owners of authorized-reviewers.json.
+export function authorizedOwnerLogins(read = () => fs.readFileSync(REVIEWERS_FILE, 'utf8')) {
+  const logins = [BOOTSTRAP_OWNER];
+  try {
+    for (const r of JSON.parse(read()).reviewers ?? []) {
+      if (r?.kind === 'human' && Array.isArray(r.roles) && r.roles.includes('product_owner') && typeof r.githubLogin === 'string') logins.push(r.githubLogin);
+    }
+  } catch { /* an unreadable list adds no owners: only the bootstrap owner remains */ }
+  return [...new Set(logins.map((l) => l.toLowerCase()))];
+}
+// Basic statement: a non-empty, non-placeholder string. This is the check older, already-reviewed declarations meet.
+export const authorizationBasic = (v) => typeof v === 'string' && normalizeText(v).length > 2 && !hasPlaceholderMarker(v);
+// Owner-referenced statement (required for every NEW declaration): the basic check, plus a GitHub login of the bootstrap
+// owner or an authorized product owner, plus a URL or number reference to a GitHub pull request, issue or comment.
+export function authorizationStated(v, { owners = authorizedOwnerLogins() } = {}) {
+  if (!authorizationBasic(v)) return false;
+  const text = normalizeText(v);
+  const withoutUrls = text.replace(GITHUB_REFERENCE, ' ');
+  const hasReference = withoutUrls !== text || SHORT_REFERENCE.test(text);
+  const lower = withoutUrls.toLowerCase();
+  const hasOwner = owners.some((o) => new RegExp(`(?:^|[^a-z0-9-])${o.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:$|[^a-z0-9-])`, 'u').test(lower));
+  return hasReference && hasOwner;
+}
+// Two declarations are the same when their normalised, case-folded fields are equal.
+const declarationKey = (c) => JSON.stringify(Object.entries(c ?? {}).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, typeof v === 'string' ? normalizeText(v).toLowerCase() : v]));
+export const sameDeclaration = (a, b) => declarationKey(a) === declarationKey(b);
+
+// Overrides need a hash, a reason and an authorization. `baseOverrides` (the trusted base config's frozenOverrides) lets an
+// unchanged, already-reviewed entry keep meeting the basic check; any new or changed entry needs the owner reference.
+// `baseOverrides === null` (no trusted base: explicit local non-authoritative mode only) applies the basic check to all.
+export function checkOverrides(overrides, baseOverrides = {}) {
   const problems = [];
   for (const [file, o] of Object.entries(overrides ?? {})) {
     if (!/^[a-f0-9]{64}$/.test(o?.sha256 ?? '')) problems.push(`Frozen override for ${file} lacks a sha256`);
-    if (!(o?.reason?.length > 10) || !authorizationStated(o?.authorizedBy)) problems.push(`Frozen override for ${file} lacks a reason or authorization`);
+    const unchanged = baseOverrides === null || (baseOverrides?.[file] && sameDeclaration(baseOverrides[file], o));
+    const stated = unchanged ? authorizationBasic(o?.authorizedBy) : authorizationStated(o?.authorizedBy);
+    if (!(o?.reason?.length > 10) || !stated) problems.push(`Frozen override for ${file} lacks a reason or authorization`);
   }
   return problems;
+}
+// Only the overrides that pass checkOverrides may widen what a frozen pin accepts; the rest are returned as rejected.
+export function splitOverrides(overrides, baseOverrides = {}) {
+  const accepted = {}, rejected = [];
+  for (const [file, o] of Object.entries(overrides ?? {})) {
+    if (checkOverrides({ [file]: o }, baseOverrides).length === 0) accepted[file] = o; else rejected.push(file);
+  }
+  return { accepted, rejected };
 }
 export function applyOverrides(entries, overrides) {
   for (const [file, o] of Object.entries(overrides ?? {})) if (entries.has(file) && o?.sha256) entries.get(file).add(o.sha256);
@@ -411,7 +485,7 @@ export async function validateResearch({ env = process.env, git = makeGit(), run
     trustInfo = trustFromWorkingTree({ researchRoot: research, manifestPath: policy.frozenManifest });
   }
   problems.push(...trustInfo.problems);
-  problems.push(...checkOverrides(policy.frozenOverrides));
+  problems.push(...checkOverrides(policy.frozenOverrides, baseCfg ? (baseCfg.frozenOverrides ?? {}) : null));
   applyOverrides(trustInfo.trust, policy.frozenOverrides);
   problems.push(...checkFrozen(trustInfo.trust, policy.mutablePaths, policy.frozenScope));
 

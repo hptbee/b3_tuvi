@@ -35,6 +35,15 @@
 /deploy/                                           @hptbee
 /.dockerignore                                     @hptbee
 
+# Attestation enforcement (M1): the modules that decide, from the trusted base, whether enforcement is active
+# (GAP-P1-01), the governance source text whose revision marker adoption binds (L5), and the shared release-gate helpers
+# the enforcer and the AI release evaluator load (GAP-P1-03). Takes effect only when the owner merges this change and
+# enables the Code Owners ruleset described above.
+/backend/src/knowledge/attestation/                @hptbee
+/docs/tuvi/RELEASE_GOVERNANCE_V2.md                @hptbee
+/backend/src/knowledge/semantics/personalPrediction.js  @hptbee
+/backend/src/engine/palaceCatalog.js               @hptbee
+
 # CI, workflows and this file.
 /.github/                                          @hptbee
 /.github/CODEOWNERS                                @hptbee

@@ -400,8 +400,11 @@ test('E12 the CLI and the policy module use no write API', () => {
     assert.deepEqual([...cliText.matchAll(/from 'node:child_process'/g)].length, 1);
     assert(/import \{ execFileSync \} from 'node:child_process'/.test(cliText));
     const spawns = [...cliText.matchAll(/execFileSync\(([^)]*)\)/g)].map((m) => m[1]);
-    assert.equal(spawns.length, 1);
-    assert(spawns[0].startsWith("'git', ['rev-parse', '--verify', '--quiet'"));
+    // Exactly two read-only git calls: rev-parse (resolve a ref) and merge-base --is-ancestor (prove the base is on the default branch).
+    assert.equal(spawns.length, 2);
+    assert(spawns.some((s) => s.startsWith("'git', ['rev-parse', '--verify', '--quiet'")));
+    assert(spawns.some((s) => s.startsWith("'git', ['merge-base', '--is-ancestor', ancestor, ref]")));
+    assert(spawns.every((s) => /^'git', \['(?:rev-parse|merge-base)'/.test(s)), 'no other git command');
     assert(!fs.readFileSync(MODULE, 'utf8').includes("from 'node:"), 'the policy module imports no node module');
 });
 
