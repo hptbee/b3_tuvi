@@ -44,7 +44,7 @@ Source revision: `unifiedSourceRevision = hash(version, successor sourceRevision
 - **Migrations:** each claim carries the successor's own migration state by reference (`migration.successor`). The V2 status is one of four values:
   - `MIGRATION_NOT_ACTIVATED`: a source-declared archive link (`existingEncoding.candidateId`, listed in `crossLayer.migrations` with target keys).
   - `RESOLVED_BY_VERIFIED_MAPPING`: a successor id collision whose pair V2 verified.
-  - `MIGRATION_UNRESOLVED`: any other successor id collision. It is also disclosed as an unknown-provenance code.
+  - `MIGRATION_UNRESOLVED`: any other non-`NONE` successor migration state. This is usually an unverified id collision; one archive has the successor state `ARCHIVE_ONLY`. It is also disclosed as an unknown-provenance code.
   - `NONE`: no migration state applies.
 
   Nothing is ever merged. REF001 counts:
@@ -171,4 +171,10 @@ Not measured: workers, production load, HTTP (no route exists), Linux, hosted CI
 
 ## Reviews
 
-See the PR description for reviewer verdicts. Models used: Claude Opus 5.5 as lead; Sonnet for implementation, tests and benchmark; Opus for the fresh review.
+**First fresh Opus review: FAIL.** It found one MEDIUM (M-1: the per-claim migration replaced the successor's `MIGRATION_UNRESOLVED` with `NONE`) and four LOW (L-1 to L-4). All five are fixed in `21bd3331`.
+
+**Fresh Opus re-review: PASS_WITH_LOW.** These LOW items are open:
+- `RESOLVED_BY_VERIFIED_MAPPING` could overclaim for a group spanning three namespaces. This is latent: 0 such groups exist in the fixed corpus.
+- The 9 linked archives show `MIGRATION_NOT_ACTIVATED` without the extra `MIGRATION_UNRESOLVED` code. They are still disclosed through `ARCHIVE_NOT_EVALUABLE` and `WAVE_MIGRATIONS_NOT_ACTIVATED`.
+- No test triggers `UNIFIED_V2_UNKNOWN_RELATION_CLASS`. The fixed sources cannot inject a bad class.
+- `migration.successor.status` is a free string in the schema. It is still bound by deep equality with a fresh projection. Models used: Claude Opus 5.5 as lead; Sonnet for implementation, tests and benchmark; Opus for the fresh review.
