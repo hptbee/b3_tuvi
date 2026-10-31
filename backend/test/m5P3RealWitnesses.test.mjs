@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { castLocalChart, LOCAL_PROFILE, chartDigest } from '../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
-import { FORMATION_DEFINITIONS_V1, FORMATION_RELATIONS_V1 } from '../src/knowledge/semantics/formationsV3/definitions.js';
+import { FORMATION_DEFINITIONS_V1, FORMATION_RELATIONS_V1, FORMATION_CONVENTIONS_V1 } from '../src/knowledge/semantics/formationsV3/definitions.js';
 import { loadM5P3Adapter, prepareM5P3Chart, evaluateM5ForP3, projectM5P3Evidence } from '../src/knowledge/semantics/m5P3Adapter/index.js';
 
 const adapter = loadM5P3Adapter();
@@ -137,6 +137,8 @@ test('EXCLUDED, CONTESTED and APPLIES_UNDER_CONVENTION are structurally unreacha
     assert.equal(FORMATION_DEFINITIONS_V1.find(d => d.definitionId === 'FD-01').readingRelation, 'UNRESOLVED_SOURCE_DISAGREEMENT');
     assert.equal(FORMATION_DEFINITIONS_V1.find(d => d.definitionId === 'FD-P58').usage, 'unsourced_peer');
     assert.ok(FORMATION_DEFINITIONS_V1.every(d => d.readingRelation !== 'GENUINE_CONTRADICTION'));
+    // APPLIES_UNDER_CONVENTION needs an APPROVED convention; both registered conventions are UNAPPROVED.
+    assert.deepEqual(FORMATION_CONVENTIONS_V1.map(c => [c.id, c.status]), [['CONV-HOI-HOP-ZONE', 'UNAPPROVED'], ['CONV-HOP-CHIEU-ZONE', 'UNAPPROVED']]);
 });
 
 test('1,152-chart cohort: adapter outcome equals the raw-fact oracle chart by chart for all seven definitions', () => {
