@@ -1,0 +1,2370 @@
+{
+  "schema": "b3.finalqa.reconciled-evidence/1",
+  "run": {
+    "schema": "b3.reconciled-qa-run/1",
+    "label": "SYNTHETIC_LOCAL_INTEGRATION_NOT_MAIN_NOT_ADOPTED",
+    "sha": "bfc0a3cb08aa8d393bb34a0bba273f4696fb57a9",
+    "tree": "998cab0fc73e607af1dba93343fa39816d867fb9",
+    "cleanBefore": true,
+    "inputs": {
+      "main": "a085cfe3c63dfbc9517a87724e69ce5f9c8a4bb7",
+      "pr324": "b99d44b060b1aee9986131daf96b27865dcbea59",
+      "pr325": "51642396a5a06f6e3e4b358d180160500daf39ec"
+    },
+    "resolution": "Both test/fixture registrations retained; generated documentation inventory retained from main. No runtime source conflict edits.",
+    "command": [
+      "npm",
+      "run",
+      "test:ci",
+      "--prefix",
+      "backend"
+    ],
+    "environment": {
+      "B3_CROSS_WAVE_FULL": "1",
+      "TEST_JOBS": "2"
+    },
+    "startedAtUtc": "2026-10-31T07:48:30.458065+00:00",
+    "exitCode": 0,
+    "elapsedMs": 1815355,
+    "finishedAtUtc": "2026-10-31T08:18:45.813246+00:00",
+    "finishedSha": "bfc0a3cb08aa8d393bb34a0bba273f4696fb57a9",
+    "cleanAfter": true
+  },
+  "execution": {
+    "schema": "b3.test-execution-evidence/1",
+    "mode": "concurrent",
+    "registry": [
+      {
+        "file": "test/independentCrossModuleTrust.test.mjs",
+        "occurrence": 0,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m5P3Adapter.test.mjs",
+        "occurrence": 1,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m5P3Security.test.mjs",
+        "occurrence": 2,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m5P3RealWitnesses.test.mjs",
+        "occurrence": 3,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/privateCalendarHelpers.test.mjs",
+        "occurrence": 4,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarSafety.test.mjs",
+        "occurrence": 5,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/annualMa.test.mjs",
+        "occurrence": 6,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalPreview.test.mjs",
+        "occurrence": 7,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalContext.test.mjs",
+        "occurrence": 8,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalClauseContract.test.mjs",
+        "occurrence": 9,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalCanonicalProposal.test.mjs",
+        "occurrence": 10,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalClauseReadiness.test.mjs",
+        "occurrence": 11,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalReadinessObservations.test.mjs",
+        "occurrence": 12,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/t01ContractVerification.test.mjs",
+        "occurrence": 13,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3NatalDossier.test.mjs",
+        "occurrence": 14,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3NatalRelations.test.mjs",
+        "occurrence": 15,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/v3Publication.test.mjs",
+        "occurrence": 16,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/v3RevisionsSuperseded.test.mjs",
+        "occurrence": 17,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m2VuKhucFixtures.test.mjs",
+        "occurrence": 18,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/v3RuntimeSelection.test.mjs",
+        "occurrence": 19,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3WholeChart.test.mjs",
+        "occurrence": 20,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m6Evidence.test.mjs",
+        "occurrence": 21,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m6EvidenceSecurity.test.mjs",
+        "occurrence": 22,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m6Successor.test.mjs",
+        "occurrence": 23,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m6SuccessorSecurity.test.mjs",
+        "occurrence": 24,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/unifiedEvidenceIsolation.test.mjs",
+        "occurrence": 25,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/unifiedEvidence.test.mjs",
+        "occurrence": 26,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3P3Runtime.test.mjs",
+        "occurrence": 27,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3PalaceDossiers.test.mjs",
+        "occurrence": 28,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3P2Encoding.test.mjs",
+        "occurrence": 29,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3P2Preparation.test.mjs",
+        "occurrence": 30,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3P2Execution.test.mjs",
+        "occurrence": 31,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3P2Cells.test.mjs",
+        "occurrence": 32,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3P2Integration.test.mjs",
+        "occurrence": 33,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Wave1.test.mjs",
+        "occurrence": 34,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Wave2.test.mjs",
+        "occurrence": 35,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Wave2Reconciliation.test.mjs",
+        "occurrence": 36,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3CrossWave.test.mjs",
+        "occurrence": 37,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/domainContractsUnit.test.mjs",
+        "occurrence": 38,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Peers.test.mjs",
+        "occurrence": 39,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Applicability.test.mjs",
+        "occurrence": 40,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3M3Predicates.test.mjs",
+        "occurrence": 41,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Alternatives.test.mjs",
+        "occurrence": 42,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3ApplicabilityParity.test.mjs",
+        "occurrence": 43,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3ApplicabilityMutation.test.mjs",
+        "occurrence": 44,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3ReviewedPacket.test.mjs",
+        "occurrence": 45,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3ReviewedContract.test.mjs",
+        "occurrence": 46,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Migration.test.mjs",
+        "occurrence": 47,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3MigrationTreeAudit.test.mjs",
+        "occurrence": 48,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3MigrationParity.test.mjs",
+        "occurrence": 49,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Contract.test.mjs",
+        "occurrence": 50,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3PlacementAudit.test.mjs",
+        "occurrence": 51,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/referenceChart001.test.mjs",
+        "occurrence": 52,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/luuHaProfile.test.mjs",
+        "occurrence": 53,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/tuHoaProfile.test.mjs",
+        "occurrence": 54,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/tuHoaProfileCells.test.mjs",
+        "occurrence": 55,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/tuHoaProfileRuntimeParity.test.mjs",
+        "occurrence": 56,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/publicRateConfig.test.mjs",
+        "occurrence": 57,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/runTestsPool.test.mjs",
+        "occurrence": 58,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/publicAnalysis.test.mjs",
+        "occurrence": 59,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyRateStorage.test.mjs",
+        "occurrence": 60,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/timeContext.test.mjs",
+        "occurrence": 61,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/derivedAge.test.mjs",
+        "occurrence": 62,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarConventions.test.mjs",
+        "occurrence": 63,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/conditionalFoundation.test.mjs",
+        "occurrence": 64,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/vnEditorialRecommendation.test.mjs",
+        "occurrence": 65,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/legacyMeaningContent.test.mjs",
+        "occurrence": 66,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/meaningV2.test.mjs",
+        "occurrence": 67,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjection.test.mjs",
+        "occurrence": 68,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectionTrust.test.mjs",
+        "occurrence": 69,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectionV2.test.mjs",
+        "occurrence": 70,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectionV2Supporting.test.mjs",
+        "occurrence": 71,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectionLive.test.mjs",
+        "occurrence": 72,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyCore.test.mjs",
+        "occurrence": 73,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyAdvanced.test.mjs",
+        "occurrence": 74,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyPinnacles.test.mjs",
+        "occurrence": 75,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyCharts.test.mjs",
+        "occurrence": 76,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyIndicators.test.mjs",
+        "occurrence": 77,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyContent.test.mjs",
+        "occurrence": 78,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/engine.test.mjs",
+        "occurrence": 79,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calculationAudit.test.mjs",
+        "occurrence": 80,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/independentProperties.test.mjs",
+        "occurrence": 81,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/independentEligibility.test.mjs",
+        "occurrence": 82,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/independentFormation.test.mjs",
+        "occurrence": 83,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarUtc7Oracle.test.mjs",
+        "occurrence": 84,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/publishedCalendarReferences.test.mjs",
+        "occurrence": 85,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/lunisolarOracle.test.mjs",
+        "occurrence": 86,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/publishedNewMoons.test.mjs",
+        "occurrence": 87,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarProfiles.test.mjs",
+        "occurrence": 88,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarProfilesSegments.test.mjs",
+        "occurrence": 89,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarProfilesVariants.test.mjs",
+        "occurrence": 90,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/b3Calendar.test.mjs",
+        "occurrence": 91,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/b3CalendarOracle.test.mjs",
+        "occurrence": 92,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarTableDecode.test.mjs",
+        "occurrence": 93,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticRegressionV2.test.mjs",
+        "occurrence": 94,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contradictionRegressionV2.test.mjs",
+        "occurrence": 95,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/conditionalBoundariesV2.test.mjs",
+        "occurrence": 96,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarBoundaryExtensionV1.test.mjs",
+        "occurrence": 97,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticScenarioV1.test.mjs",
+        "occurrence": 98,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticReliabilityV1.test.mjs",
+        "occurrence": 99,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticShadowDifferential.test.mjs",
+        "occurrence": 100,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticShadowAdversarial.test.mjs",
+        "occurrence": 101,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/adjudicationShadowOracle.test.mjs",
+        "occurrence": 102,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/adjudicationHardeningAudit.test.mjs",
+        "occurrence": 103,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/verificationMutationHarness.test.mjs",
+        "occurrence": 104,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/placement.tables.test.mjs",
+        "occurrence": 105,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/supportingPlacementOracle.test.mjs",
+        "occurrence": 106,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/combinationMatch.test.mjs",
+        "occurrence": 107,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/palaceRelation.test.mjs",
+        "occurrence": 108,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/normalizeChart.test.mjs",
+        "occurrence": 109,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/aliasParity.test.mjs",
+        "occurrence": 110,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/ruleEngine.test.mjs",
+        "occurrence": 111,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/provenance.test.mjs",
+        "occurrence": 112,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeValidate.test.mjs",
+        "occurrence": 113,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/safeErrorLog.test.mjs",
+        "occurrence": 114,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/apiErrors.test.mjs",
+        "occurrence": 115,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/evidenceV3.test.mjs",
+        "occurrence": 116,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationPipeline.test.mjs",
+        "occurrence": 117,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contradictionHandling.test.mjs",
+        "occurrence": 118,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/claimSemanticsContract.test.mjs",
+        "occurrence": 119,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticCondition.test.mjs",
+        "occurrence": 120,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticQualifiers.test.mjs",
+        "occurrence": 121,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/brightnessProfiles.test.mjs",
+        "occurrence": 122,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/brightnessSourceProfile.test.mjs",
+        "occurrence": 123,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/brightnessSourceProfileIsolation.test.mjs",
+        "occurrence": 124,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/claimTraceability.test.mjs",
+        "occurrence": 125,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/decisionQueue.test.mjs",
+        "occurrence": 126,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticContradiction.test.mjs",
+        "occurrence": 127,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticDiagnostics.test.mjs",
+        "occurrence": 128,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticHardening.test.mjs",
+        "occurrence": 129,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticHardeningV2.test.mjs",
+        "occurrence": 130,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/provisionalProfile.test.mjs",
+        "occurrence": 131,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/provisionalProfileAudit.test.mjs",
+        "occurrence": 132,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/candidateProfile.test.mjs",
+        "occurrence": 133,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualLeaves.test.mjs",
+        "occurrence": 134,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualResolver.test.mjs",
+        "occurrence": 135,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualPeerContract.test.mjs",
+        "occurrence": 136,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualQuality.test.mjs",
+        "occurrence": 137,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualGolden.test.mjs",
+        "occurrence": 138,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualEditorialFidelity.test.mjs",
+        "occurrence": 139,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/domainCandidateAgreement.test.mjs",
+        "occurrence": 140,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalStructure.test.mjs",
+        "occurrence": 141,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/timeContextV2.test.mjs",
+        "occurrence": 142,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/timeContextClassical.test.mjs",
+        "occurrence": 143,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalEvidence.test.mjs",
+        "occurrence": 144,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/thaiTueSources.test.mjs",
+        "occurrence": 145,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/domainCandidateOracle.test.mjs",
+        "occurrence": 146,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/shadowEvaluation.test.mjs",
+        "occurrence": 147,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/shadowRelations.test.mjs",
+        "occurrence": 148,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/shadowDifferential.test.mjs",
+        "occurrence": 149,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationBinding.test.mjs",
+        "occurrence": 150,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationApplicability.test.mjs",
+        "occurrence": 151,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/claimReleaseInvariant.test.mjs",
+        "occurrence": 152,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/evaluatorBoundary.test.mjs",
+        "occurrence": 153,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/conditionalOperators.test.mjs",
+        "occurrence": 154,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceBinding.test.mjs",
+        "occurrence": 155,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceInterpretation.test.mjs",
+        "occurrence": 156,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceQuan.test.mjs",
+        "occurrence": 157,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalacePhucCoCu.test.mjs",
+        "occurrence": 158,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceTaiTuViPha.test.mjs",
+        "occurrence": 159,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceQuanMao.test.mjs",
+        "occurrence": 160,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceFoundational.test.mjs",
+        "occurrence": 161,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceFamily.test.mjs",
+        "occurrence": 162,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sprint11bInterpretation.test.mjs",
+        "occurrence": 163,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sprint11c12Evidence.test.mjs",
+        "occurrence": 164,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeCoverage.test.mjs",
+        "occurrence": 165,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/wholeChart.test.mjs",
+        "occurrence": 166,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/timeEngine.test.mjs",
+        "occurrence": 167,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorBinding.test.mjs",
+        "occurrence": 168,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajor.test.mjs",
+        "occurrence": 169,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/classicalMajor.test.mjs",
+        "occurrence": 170,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/classicalDaiHanGolden.test.mjs",
+        "occurrence": 171,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorStemBinding.test.mjs",
+        "occurrence": 172,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorStem.test.mjs",
+        "occurrence": 173,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorMutagenBinding.test.mjs",
+        "occurrence": 174,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorMutagen.test.mjs",
+        "occurrence": 175,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMinorBinding.test.mjs",
+        "occurrence": 176,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMinor.test.mjs",
+        "occurrence": 177,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/thienDuc.test.mjs",
+        "occurrence": 178,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/nguyetDucSourceVerification.test.mjs",
+        "occurrence": 179,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/fixtureClasses.test.mjs",
+        "occurrence": 180,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeCatalog.test.mjs",
+        "occurrence": 181,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourceHygiene.test.mjs",
+        "occurrence": 182,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/crossReview.test.mjs",
+        "occurrence": 183,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/decisionRegistry.test.mjs",
+        "occurrence": 184,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/storedDecision.test.mjs",
+        "occurrence": 185,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/decisionIntegrity.test.mjs",
+        "occurrence": 186,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourceBinding.test.mjs",
+        "occurrence": 187,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/internalSlice.test.mjs",
+        "occurrence": 188,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/crossReviewNegatives.test.mjs",
+        "occurrence": 189,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/combinationBatch.test.mjs",
+        "occurrence": 190,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/combinationResearch.test.mjs",
+        "occurrence": 191,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sprint9cDiscovery.test.mjs",
+        "occurrence": 192,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sprint9Adjudication.test.mjs",
+        "occurrence": 193,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formulaV1.test.mjs",
+        "occurrence": 194,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationConsistency.test.mjs",
+        "occurrence": 195,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationBoundary.test.mjs",
+        "occurrence": 196,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationIntegration.test.mjs",
+        "occurrence": 197,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationsV3Status.test.mjs",
+        "occurrence": 198,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationsV3Sources.test.mjs",
+        "occurrence": 199,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationsV3Definitions.test.mjs",
+        "occurrence": 200,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationsV3Peers.test.mjs",
+        "occurrence": 201,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationsV3Boundary.test.mjs",
+        "occurrence": 202,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sprint9Closure.test.mjs",
+        "occurrence": 203,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/conditionEval.test.mjs",
+        "occurrence": 204,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/qualityEdges.test.mjs",
+        "occurrence": 205,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/perfSmoke.test.mjs",
+        "occurrence": 206,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/starLibrary.test.mjs",
+        "occurrence": 207,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/starLibraryV2.test.mjs",
+        "occurrence": 208,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/starReleaseGates.test.mjs",
+        "occurrence": 209,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/aiReleasePolicy.test.mjs",
+        "occurrence": 210,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/recordRevisions.test.mjs",
+        "occurrence": 211,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualRelease.test.mjs",
+        "occurrence": 212,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/starReleaseRuntime.test.mjs",
+        "occurrence": 213,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/starRuntimePackaging.test.mjs",
+        "occurrence": 214,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/supportingStarContent.test.mjs",
+        "occurrence": 215,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/supportingStarRelease.test.mjs",
+        "occurrence": 216,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/t01ContractVerification.integration.test.mjs",
+        "occurrence": 217,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/privateCalendarHelpers.integration.test.mjs",
+        "occurrence": 218,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarSafety.integration.test.mjs",
+        "occurrence": 219,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalPreview.integration.test.mjs",
+        "occurrence": 220,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/v3PublicGateway.test.mjs",
+        "occurrence": 221,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m2VuKhucPrerequisites.integration.test.mjs",
+        "occurrence": 222,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3P2Integration.integration.test.mjs",
+        "occurrence": 223,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Wave1.integration.test.mjs",
+        "occurrence": 224,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Wave2.integration.test.mjs",
+        "occurrence": 225,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/domainContracts.integration.test.mjs",
+        "occurrence": 226,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3LocalPreview.test.mjs",
+        "occurrence": 227,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3PalacePreview.test.mjs",
+        "occurrence": 228,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3ChartPreview.test.mjs",
+        "occurrence": 229,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/referenceChart001.integration.test.mjs",
+        "occurrence": 230,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticShadowIsolation.integration.test.mjs",
+        "occurrence": 231,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualRoutes.integration.test.mjs",
+        "occurrence": 232,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/publicApiSecurity.integration.test.mjs",
+        "occurrence": 233,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/httpSecuritySmoke.integration.test.mjs",
+        "occurrence": 234,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyRateCapacity.integration.test.mjs",
+        "occurrence": 235,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/apiPrivacy.integration.test.mjs",
+        "occurrence": 236,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/timeContext.integration.test.mjs",
+        "occurrence": 237,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/conditionalFoundation.integration.test.mjs",
+        "occurrence": 238,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceFoundationalApi.test.mjs",
+        "occurrence": 239,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceFamilyApi.test.mjs",
+        "occurrence": 240,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/structuredAnalysisContract.integration.test.mjs",
+        "occurrence": 241,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorApi.test.mjs",
+        "occurrence": 242,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorStemApi.test.mjs",
+        "occurrence": 243,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorMutagenApi.test.mjs",
+        "occurrence": 244,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMinorApi.test.mjs",
+        "occurrence": 245,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyApi.test.mjs",
+        "occurrence": 246,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyRateLimit.test.mjs",
+        "occurrence": 247,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/combinationRoute.integration.test.mjs",
+        "occurrence": 248,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sqlite.test.mjs",
+        "occurrence": 249,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/legacyMeaningSeed.test.mjs",
+        "occurrence": 250,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/meaningRouteCompat.integration.test.mjs",
+        "occurrence": 251,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/meaningV2.integration.test.mjs",
+        "occurrence": 252,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectCli.integration.test.mjs",
+        "occurrence": 253,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectOperations.integration.test.mjs",
+        "occurrence": 254,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectionV2.integration.test.mjs",
+        "occurrence": 255,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectionV2Supporting.integration.test.mjs",
+        "occurrence": 256,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgePrototype.test.mjs",
+        "occurrence": 257,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeQuery.test.mjs",
+        "occurrence": 258,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/narrator.test.mjs",
+        "occurrence": 259,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/chartGenerate.test.mjs",
+        "occurrence": 260,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/httpApi.test.mjs",
+        "occurrence": 261,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/publicApiContract.test.mjs",
+        "occurrence": 262,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/pcAcceptance.test.mjs",
+        "occurrence": 263,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/logPrivacy.integration.test.mjs",
+        "occurrence": 264,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/backendHardening.test.mjs",
+        "occurrence": 265,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/domainCandidateSynthetic.test.mjs",
+        "occurrence": 266,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/lunarOutputGuard.test.mjs",
+        "occurrence": 267,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/b3CalendarRoutes.integration.test.mjs",
+        "occurrence": 268,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/starRoutes.integration.test.mjs",
+        "occurrence": 269,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/starKnowledgeAdapterMatrix.integration.test.mjs",
+        "occurrence": 270,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/supportingStarRoutes.integration.test.mjs",
+        "occurrence": 271,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      }
+    ],
+    "complete": true,
+    "runnerExitCode": 0,
+    "startedAt": "2026-10-31T07:48:30.836Z",
+    "updatedAt": "2026-10-31T08:18:43.381Z",
+    "summary": {
+      "expected": 272,
+      "completed": 272,
+      "passed": 272,
+      "failed": 0,
+      "pending": 0,
+      "running": 0
+    }
+  },
+  "reportedNodeCases": {
+    "tests": 1940,
+    "pass": 1940,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "coverage": {
+    "lines": {
+      "total": 31383,
+      "covered": 30136,
+      "skipped": 0,
+      "pct": 96.02
+    },
+    "statements": {
+      "total": 31383,
+      "covered": 30136,
+      "skipped": 0,
+      "pct": 96.02
+    },
+    "functions": {
+      "total": 1990,
+      "covered": 1949,
+      "skipped": 0,
+      "pct": 97.93
+    },
+    "branches": {
+      "total": 20395,
+      "covered": 18560,
+      "skipped": 0,
+      "pct": 91
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "coverageFloors": {
+    "lines": 76.06,
+    "statements": 76.06,
+    "functions": 88.67,
+    "branches": 82.29
+  },
+  "coverageScope": {
+    "configuration": "backend/.c8rc.json",
+    "include": [
+      "src/**/*.js",
+      "src/**/*.mjs",
+      "server.js"
+    ],
+    "privateUnifiedModuleIncluded": false,
+    "note": "Private unifiedEvidence is behaviorally tested, but excluded from canonical c8 line coverage. No private-module coverage percentage is claimed."
+  },
+  "checks": [
+    {
+      "name": "star-release",
+      "command": [
+        "node",
+        "backend/scripts/buildStarRelease.mjs",
+        "--check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "contextual-release",
+      "command": [
+        "node",
+        "backend/scripts/buildContextualRelease.mjs",
+        "--check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "v3-release",
+      "command": [
+        "node",
+        "backend/scripts/buildV3Release.mjs",
+        "--check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "ledger",
+      "command": [
+        "node",
+        "scripts/release/check-star-ledger.mjs"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "logs": {
+    ".b3/verification/reconciled-bfc0a3cb/backend.stdout.log": "36ca79740bc2c1d1904278c193e4ec0f826ad93012fd255972631dd84d76e6ce",
+    ".b3/verification/reconciled-bfc0a3cb/star-release.stdout.log": "d04bf3a7cded63d9c3af5ab6cf581be083b8aaab026bafc68072894130e79379",
+    ".b3/verification/reconciled-bfc0a3cb/ledger.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".b3/verification/reconciled-bfc0a3cb/contextual-release.stdout.log": "a2ecc2f9886ac220d7ca79db0a4c810d79819adb1d3e26acc138679759bd2caa",
+    ".b3/verification/reconciled-bfc0a3cb/contextual-release.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".b3/verification/reconciled-bfc0a3cb/backend.execution.json": "a262b6e27befb0cadaf94d8bc3fcf00fd78c1c893c4e14bda5d9016b8f3023c6",
+    ".b3/verification/reconciled-bfc0a3cb/metadata.json": "5ab7c18426ec45807711cabe18ce53e7f038c65b4736a8254a9a7bfa8ffdddf2",
+    ".b3/verification/reconciled-bfc0a3cb/ledger.stdout.log": "66a8b453595987130949bc746e5cb7a98d04fe7480a6888a0a944176d772f00c",
+    ".b3/verification/reconciled-bfc0a3cb/v3-release.stdout.log": "b2157f228c1af95c5eb4608e7c6eb6058d276af444b8ea9221c9a405d7e1363a",
+    ".b3/verification/reconciled-bfc0a3cb/v3-release.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".b3/verification/reconciled-bfc0a3cb/star-release.stderr.log": "216d49858c65ed96e1075f3f52c941b87b89f46c477275812e3dd617fd9e03b1",
+    ".b3/verification/reconciled-bfc0a3cb/backend.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/coverage/coverage-summary.json": "3594003dedd266e72086166a7de3dd5e0c4d96db3f9201253a882cfd46f3dd3e",
+    "backend/.c8rc.json": "bd66c71fc288913e163e9d18428fbc39021c3c8a0d1fa9c90d311bab56873c88",
+    "docs/engineering/quality/coverage-baseline.json": "9aceedf16836ac6de4ffa5f08db692f4c540e383cc8a5323aebb88b82319333d",
+    "backend/package-lock.json": "2d2f1933d8e34c7c2eda94148992bbb6d3a9e1a6913fc711066af2c54aa49375",
+    "package-lock.json": "989e0c4caa90e992988c71f4a7393f019dcf26a6e4519f3e2fb7de45ef63757a"
+  },
+  "sourceSha256": {
+    "backend/private/unifiedEvidence/bounds.js": "b796f145e6c05fd263668446fac1ff61721de86d50d52d5b85e991fe5f7f7a31",
+    "backend/private/unifiedEvidence/contract.v1.schema.json": "0330c75a6ea26de220e86eb8ffa1b83e45b2f2ab8cb414f1ebf8b48394720507",
+    "backend/private/unifiedEvidence/index.js": "a5c046fa9ec6cfe2df5f3842a4c2802b39f708247a9629575d891acca0e270e5",
+    "backend/private/unifiedEvidence/peerContext.js": "9626df82b9cc7b13f26a652cfe94875b9d66b0a2479a367c5f1355e2762a5be6",
+    "backend/src/ai/narrator.js": "0cd9055f2d1419cd7f40a59ea9c9e043d757cdbdd2c214126b9639ba470044ac",
+    "backend/src/ai/questions.js": "aac009d5bdf702be7f395ac0f958fb67418d5558ea2a8c0d04709fdad2abc60d",
+    "backend/src/app.js": "ed6143f7a531cf00c3c1bff6d7084a69d6c8cfefafc37645053368b578b827ee",
+    "backend/src/calendar/b3Calendar.js": "6840c7c9a3031af860d05362d6e8131c0940dd7ce0b1aff14ea41eec344b43ee",
+    "backend/src/calendar/b3Range.js": "6ccf139614d0e5b26fe4ac5a09bcdbfe28acb1b07d430fa330b2a5c0ab2be01f",
+    "backend/src/calendar/b3TetDate.js": "2fbe6d55f1d5c81e96583a8bc2e933c17cd92f38006a8819fc8d49a168480f4d",
+    "backend/src/calendar/calendarProfiles.js": "14a715702413eb78a09ff601107b354a2f0c27ad8178584238bbf85e0c30297d",
+    "backend/src/calendar/legacyConverterEvidence.js": "e024e46a69151850ce14da6571293dc32d90b197cca290e2444262097f8a9541",
+    "backend/src/calendar/profiles/astro-hmer-v1.json": "b57412075d966ac41085b42803c707bedc8a6b91bbde313d9d94cfaed864a6c7",
+    "backend/src/calendar/profiles/astro-utc7-v1.json": "fce7dd4a0642ba9392a8bfa9fccea8d893a5572b550bb05a8898f1cd1f724f1b",
+    "backend/src/calendar/profiles/astro-utc8-v1.json": "1f8db5d91bc4e7d6fe8e8c8f64664e1bd68b37b4192f8b8f237abe3833b2503b",
+    "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json": "ea72c43fcc971adb481af207012ab966d725d342f406b2ffc3873add84961a16",
+    "backend/src/calendar/profiles/vn-historical-experimental-v1.json": "3349819ab3948395e96f4eaccab189db2e99b69d643731139bda6ed9d923a8f7",
+    "backend/src/calendar/profiles/vn-reference-v1.json": "01919d66a8428a532e6a5281ec31dad4e4ee81ba6d8a0c9159fff7a6a10a16d6",
+    "backend/src/config/db.js": "5c56534c05e1d755e5c2b730ce6b26aa710d20730afc09e7b5b1d1dc54ca24eb",
+    "backend/src/data/NAP_AM_MAP.json": "7b51e01db0da1d03e1c3050de3c3c82054669ddfc5d6b98eeec1ad71cae3f44a",
+    "backend/src/data/brightness-profiles/rt-engine-convention.v1.json": "b6d90e0574d777b243541abd3e83a60d5b8811540a494b65b1fbb69d3d40b63d",
+    "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json": "854d53a49313f471b3ef9f632b542fe24ec984d139f7474bec5eda094a3b1ef7",
+    "backend/src/data/brightness-profiles/wqc-qing-ws2.v1.json": "560e7e3dde1fa80c05792e220b347985a4e24e5bc1828d35eec456185b772bdb",
+    "backend/src/data/bsArray.json": "e6b34abbb232f315400d1cd3bfb8873b25c3dc6e4b2725279d0e202915ebcfd6",
+    "backend/src/data/combinations.json": "b4851dbd49ad7f51512277fa0580e2d3ccd58c32c92604a79d3489278477a96f",
+    "backend/src/data/formulaV1.mjs": "c90d37f3a002d1d318f3ab4e9d5324dd35211f7f04b2b69be912dfc373ddcdce",
+    "backend/src/data/khoiMap.json": "4f8aca679c2fb977a64dad35e64a348815a7f68918482a6ec0e14c0a6ead96e7",
+    "backend/src/data/locMap.json": "51428adc15f8664a955bda2fd78510e03037d5e565aeab3185bca38ed8f4b16f",
+    "backend/src/data/meanings/legacy-palaces.v1.json": "3044458073b06405fd7a08c8286c59a6a57ddce9ae35a9724338bc865379c981",
+    "backend/src/data/meanings/legacy-stars.v1.json": "2cdcd9f61d4bcfa9b3ac53bd817fa37f7e5a50796f181409a38c3f2798a651be",
+    "backend/src/data/phuRing.json": "1fe813a8af7b3173b10a912ad2a6ea4faf216c359cdfc01ab1d235d198cbc1ec",
+    "backend/src/data/placementReference.json": "b2f60cd2fd25fc42114e12650cdbffb8a428c21f1dc6b4f18685244e0f0c0576",
+    "backend/src/data/rulesV2.json": "d0fba077e3c00e1f7e114184a3de022985b0e460c31deab1ae351690905a4858",
+    "backend/src/data/starStatus.json": "2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f",
+    "backend/src/data/tsArray.json": "5c9e18c4d0a775bad68ada00bb89cedc563b7388f34306e91494660aee840d26",
+    "backend/src/data/tuHoaMap.json": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494",
+    "backend/src/data/tuviRing.json": "19e4f6f5c27de6d92aad3cc5323b8f3b13b7ec2ffa69de5e884fa567e9eb8fcb",
+    "backend/src/data/vietMap.json": "f8a2727d255a3a5bb7a481bf698001819cd5660553adeba6ee351e3e4d4f0b26",
+    "backend/src/db/knowledgePrototype.js": "1510295d54f165aa64caef652ed5f277ddd7cf2b07481d751e33dc223c024649",
+    "backend/src/db/legacyMeaningContent.js": "c69300d82f528ced554af2d79d14b41b35df8ecb0a496a84896088b7ffe8999c",
+    "backend/src/db/legacyMeaningSeed.js": "8fe197d99202db71200b2dadb1f6251abeb5fdb91465d6ab5dba91d320d224b7",
+    "backend/src/db/repositories.js": "4fe78700512ecd3ff2b884071f3fc5baab342ca3de9e7a9a7b34f04abbad14cb",
+    "backend/src/db/sqlite.js": "1da17e7281aacad4c6fba8ef820b2fd242db853d7667e70f88a7755c62cc2591",
+    "backend/src/engine/chartInput.js": "f8dd5bb4dfe0c556794fce189abbea9cf134e934beb5f4e6c17a5980ae25bf54",
+    "backend/src/engine/chartQuery.js": "5471e8ccf436aa6b2c2c4194934766d104edbcfb42b05e224df974df66db7b47",
+    "backend/src/engine/combinationMatch.js": "918b94e606d413faf8c2dda10cb4f1d9c649188723a7b9fadf82c9420c7eafff",
+    "backend/src/engine/combinationPublic.js": "c1231346511b80aee9b69f254c5875cbb02e45bed026b024f9656040a8339707",
+    "backend/src/engine/conditionEval.js": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4",
+    "backend/src/engine/constants.js": "849e69d15a2709e7350f09b673fe558774db9eb3d02116a1b5c23a0d38da18ef",
+    "backend/src/engine/contradiction.js": "2251e5b3366dc8cfa1c7d9ba3e82b0327ccd68f02adc4bec67ad0e9fca086e76",
+    "backend/src/engine/evaluationLayers.js": "891c0257d8d97c31cf3e9c4d99a2d718352486f930d423f267551c926f3bae28",
+    "backend/src/engine/evidenceV3.js": "cf487b664105b3049995676f45ea66dbcda1394d7eff69b6d57ef422dfc47941",
+    "backend/src/engine/formulaRelations.js": "14ff047e606b6af37c782d725524e97d568b0017b613fcf882699ff9389573f2",
+    "backend/src/engine/hourBranch.js": "c9e4c30c2939c64bdab3a98d378200f2be8ecbf801bb33446a74fc262827d625",
+    "backend/src/engine/lunar.js": "16324a19bc725173d0a498e2fd55d37b138986ff0f82c5ecf7eeba8ceb0d02ae",
+    "backend/src/engine/normalizeChart.js": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b",
+    "backend/src/engine/palaceCatalog.js": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+    "backend/src/engine/palaceRelation.js": "91ed9232b41866b74abbddb470e7bbfed48e9e5c509f5e3a7daaf229a5fe88d5",
+    "backend/src/engine/ruleEngine.js": "231aa3318d7a99061fc9b465af110a38ef4286c892cbfc29fbc9f6b8dc032dba",
+    "backend/src/engine/schoolProfile.js": "992e1498471c504602df59d0eda3ef3df5e8b0d17a7cfb195512128068531734",
+    "backend/src/engine/starCatalog.js": "5fc308599204b76e6a801a8ecbef1967b297f14514fde8d67c03be4f17188317",
+    "backend/src/engine/starNames.js": "e2e57372c9df9e4c5bce9c6082260421901bb8d9cbb09341d08e1a37b9586417",
+    "backend/src/engine/tuviRules.mjs": "38b34638d584f491fe7fc5fb24f1e32d2d85eb8cee2c6d48db88ed4621a597ec",
+    "backend/src/http/apiErrors.js": "94c13350f8219205d16c1a54a9ac59693ccefa62e92d30af6682a8353e0766de",
+    "backend/src/http/hardening.js": "8e94a8c31434c1978e3cc9aaf465233660406d1af3cceec3ce69fe4fd51341cb",
+    "backend/src/http/numerologyRateLimit.js": "5687ae5de06e96b30b61557322f914476d6fc046904980cf7f7d158ecd990616",
+    "backend/src/http/publicRateConfig.js": "c3ef825d771b4a94a41938d6e377eb6a4bcc2929b723434540082b62e82de143",
+    "backend/src/http/requestLog.js": "a21e5a5d58473abe641318ce74ebd69d06afed3a89c03bf094b8330a72afd1d2",
+    "backend/src/http/safeErrorLog.js": "844369b82a044855199837670c688b4e2cb9f73fa11af8ea614b06cd70339273",
+    "backend/src/interpretation/analyze.js": "a2b47e14cdf456bb4491f02e0552be8f764ce3f4a8f582b870ed305b6a7c197a",
+    "backend/src/interpretation/eligibility.js": "19c8f7733eed8b2715e566448fac59172dc57975e23cbb7d0e93d7dc831a6a99",
+    "backend/src/interpretation/internalSlice.js": "77a1689a704cd387a22366f7d25b981847da31a6e206d658e158f8ea4f0425db",
+    "backend/src/interpretation/pipeline.js": "3443d5007b5c3dd2c1377cf041c98ffef121cc7fc76dae3904d3c5610fa95023",
+    "backend/src/interpretation/publicAnalysis.js": "4d8feb45ffc17b7eb2277fe1b023d070afef4c94b7c5cdf0c3236aa9b600de1d",
+    "backend/src/interpretation/synthesis.js": "b26b4e9fc36317cde00a39f34ebff223d278542a6eb4b6f6c5c11095b2026fcb",
+    "backend/src/interpretation/tuPhuSlice.js": "044e681a37dddf3b40d821fcfc99076e3c84356668837606833d330399de5347",
+    "backend/src/interpretation/wholeChart.js": "73bcfeebffb1a9803dcba022ce78a83999ec0411954cdde8c0d71c990191fbe7",
+    "backend/src/knowledge/attestation/hostTranscript.js": "4e781a8db256e785c10a459c2c142bf6057c48b775c334242e76d37afe12534b",
+    "backend/src/knowledge/attestation/policyAdoption.js": "22127064864f929ea44c33f04fe4f6fa3c65dc198d7e8d6b6f7ec236a26f7a00",
+    "backend/src/knowledge/attestation/reviewAttestation.js": "a06c07677e2b43a9b7e34a443a3374ace2a374fd91b5338f7c5436b66f9fc0b3",
+    "backend/src/knowledge/classicalMajorBinding.js": "8012a7fdac68b54efbb632ad297f5db10263ec8fce052c8e7af3a5376b8ad26f",
+    "backend/src/knowledge/combinationBatch.js": "918ce2675fee96bd6b9fcb6d5deaef2614c9303c4f1709a96cce7e5e724281ef",
+    "backend/src/knowledge/conditional/chartFacts.js": "176577319bf7021f63e396904ddbb7deab88bb1091f22f1ad4b6ee8d02770240",
+    "backend/src/knowledge/conditional/contract.js": "0541193d9f7d47ab5026505558f2db6d4b89312d72af939a06c357c04da7fbe4",
+    "backend/src/knowledge/conditional/evaluate.js": "6484c808f3968c16306698e35f82d241f18e6696d4f02aaf2e2756b5d6de9c01",
+    "backend/src/knowledge/conditional/evidence.js": "27935fe4cfc2204673d48d8c189eaf9faf01f48ea314d4f24eed70511abb08e1",
+    "backend/src/knowledge/contextualRelease/contextual-release.v1.json": "da8e1f70593ede78d29b44dd593c61335163f4c995664fc596987e0c5b702c58",
+    "backend/src/knowledge/contextualRelease/contextualContent.js": "f4ac3c5d31f7ed1bbbaea6bca37ec6ea9f55b7d6e7f4b0376ea7b1489067fdeb",
+    "backend/src/knowledge/contextualRelease/contextualReleasePolicy.js": "b71288bcf7db51cd40cf6a3956b565487325f1fe210032349200d606545e5138",
+    "backend/src/knowledge/contextualRelease/contextualReleaseRuntime.js": "30f0903d62db8d1bfb90a88a3109f528f0b359445ec8922f6783c44b7f27bc6d",
+    "backend/src/knowledge/coverageReport.js": "0706381b55a755446b2f4d47ce25090b1daa04a8fddd249bc7f2af3e070228a2",
+    "backend/src/knowledge/crossReview.js": "1ad3c4a131cdbf46aa85c943c9b09d12abdc073aff3d609806894885851b4796",
+    "backend/src/knowledge/decisionIntegrity.js": "112cdd2c357d5ea805e2f7c22e8fb7817289bc02be1ed4aacfaa3b6e61336efd",
+    "backend/src/knowledge/decisionRegistry.js": "ce4cb9cddc97d9390afde7201ddacd0e421f618368815292967900827438d834",
+    "backend/src/knowledge/editorial/vnEditorialRecommendation.js": "144cc12b46aecf47eb3e645c50a0cc01cd88f8089c70fbd4f6222c4716e40dca",
+    "backend/src/knowledge/extractionBaseline.js": "f0e7d52737f1fdb17fb3f0b81a3a480785f5cc0b2ae3558ff04950e0d8c9594d",
+    "backend/src/knowledge/interpretationBinding.js": "e05f2f0aba0224e2dd47f3f0cddea4eecb55bacfcb39e4f88fc8930f1360d376",
+    "backend/src/knowledge/knowledgeQuery.js": "36e6a077c9a6f760a6d6c41e32406b4bf81d2a8964fb2ac7db19134756564e93",
+    "backend/src/knowledge/modernMajorBinding.js": "94b74229f026114dc7d955c2c276422f9a65064992d48a7777520b72d0fcf07f",
+    "backend/src/knowledge/modernMajorMutagenBinding.js": "b569002cc84306793b8bf667f2a526232596e415041059d51428f9cb69e9e044",
+    "backend/src/knowledge/modernMajorStemBinding.js": "86d1344de7d199e4dcab1a4c126ae88b88d2fc40d3af55be737f68a513bddaa0",
+    "backend/src/knowledge/modernMinorBinding.js": "e3509065270dfd2f17e3c37e9929109a3862cdf87050a7616459e344a806d58d",
+    "backend/src/knowledge/projection/adapters.js": "2f6d4746d0149afc4168ff7484e605872d8b2aa3b9d0e402f4350bb31fcaafd2",
+    "backend/src/knowledge/projection/buildProjection.js": "38e6989b4424cf270344c62cdb6dbf0258bca9e88eb0c785f61f654d37e3d9b1",
+    "backend/src/knowledge/projection/normalizeRecord.js": "1f3d12beaaa8689a3314c6371a937c249cc2f536d7f1edb52bab454c7551f2b8",
+    "backend/src/knowledge/projection/packetRegistry.js": "8023f05cdb2375a198da5d6cb24f00f25f7a6ccb128c8cc6f3d9a58ab28e6188",
+    "backend/src/knowledge/projection/projectionArtifact.js": "eefa7181a610dfa37a82246667cf3f5556b781554e33e28b16487c3529208faa",
+    "backend/src/knowledge/projection/releasePolicy.js": "18ead30e71f193e6d76b9802bbda2728c00bf92d65d5d2597965339498d0ac8a",
+    "backend/src/knowledge/projection/researchInputs.js": "39d242a927e3d4066a50f6076b8749e6ca0870e978346478a31ddef5dd9dcffb",
+    "backend/src/knowledge/projection/verifyProjection.js": "8d2114f5cdfa328cae650165601ef91b94f5efa4354218095279b4974708d5d9",
+    "backend/src/knowledge/projection/wave3Formation.js": "93e79383d190507c74885cea14d4f6eac0285abad78e2722b0a3949107201a92",
+    "backend/src/knowledge/projection/wave3Supporting.js": "b3d8b6e3d6287249c5b7f9a64a29a49e994ae3fa5421cef97df9284f10fb47b0",
+    "backend/src/knowledge/provenance.js": "ff83fbb822296423ecd28ba8e7ca90824f3068574832c25e3bc4cd257937816e",
+    "backend/src/knowledge/semantics/brightnessProfiles.js": "c11dbb1a4b1216f656e084005c39766e2177fa40942b163c2fe36089a2b40760",
+    "backend/src/knowledge/semantics/candidateProfile.js": "d4110ae24dcc5683455dfd388106a218faed9aeffe70e0edb8ea4311d7c86d49",
+    "backend/src/knowledge/semantics/claimConditionAdapter.js": "20dd05f4503d3300dc59b1854163fb373952da6d4beaddc73de96d99a0be2968",
+    "backend/src/knowledge/semantics/condition.js": "3761e7982a1b2ea5af31e438ada963fb96ed309f85ef9fa995e5c576f9459ede",
+    "backend/src/knowledge/semantics/contextualLeaves.js": "c25183956b3c9dbcec0f8204e2aa577b33f9d71adc2abfd45147921e883c4c25",
+    "backend/src/knowledge/semantics/contextualProfile.js": "01c26cbc7213ce4c3d4135e441973d4a656beb7ea1b05028dd3e811509b36d40",
+    "backend/src/knowledge/semantics/contextualQuality.js": "406baa9bd95da979ec34be9a69f9da48f5e4da711696e7d89a3f4d94287d8cca",
+    "backend/src/knowledge/semantics/contextualResolver.js": "273ea2bfe10c4b8809767ee60c8b262dfc2d1e8e92c864b9fd528a759e325bf0",
+    "backend/src/knowledge/semantics/contradictionDiagnostics.js": "1e8b7fe05e7b537351a28ea063da679a3f209e7be9e40e6e8c2fc8ef70ea3659",
+    "backend/src/knowledge/semantics/diagnostics.js": "0d674f36f0d3dc91c69ab1a5913e0952431f391a5afb3406af06477328acfa50",
+    "backend/src/knowledge/semantics/domainContracts/authority.js": "65f6eda5acb9a3d1c0cbc921cfbf4e81f8fab1bcc4da5f8d522d7c011fa874e5",
+    "backend/src/knowledge/semantics/domainContracts/blockerGroups.js": "77a3f3e00be70efd2d58e489d3efd9bc40158d8eeaeedef3efdb31fcace7ed23",
+    "backend/src/knowledge/semantics/domainContracts/contracts.js": "1227f50a1ace91591bc0f2b5eb03e94ee389077af0b010f6c3f06b869d77783e",
+    "backend/src/knowledge/semantics/domainContracts/d1Brightness.js": "7ac993c6c3716ad90ba8409f8218e4d19c5ece5216a4eb6ca2a884f8486d481b",
+    "backend/src/knowledge/semantics/domainContracts/d3TuHoa.js": "611c46bf57fdd781005235986a0cc8f01710e287a3662a79cebce671d512ee8d",
+    "backend/src/knowledge/semantics/domainContracts/d8Conventions.js": "348d011773f0254e8d249d051e471f4ee875daf6e9656c8515ec4cf30e22f50f",
+    "backend/src/knowledge/semantics/domainContracts/d8aScope.js": "edee18169fccb5c216221ad5b7aae3411cd12c6f907f3eb030c571055eae7bf0",
+    "backend/src/knowledge/semantics/domainContracts/index.js": "d600cf074ca2fe9379be5ae2676fabc85f5c1aa23422246318e860589594e81c",
+    "backend/src/knowledge/semantics/domainContracts/loadAuthority.js": "66734fecfbea8dff2a5503c7a6614d684b99df2fa6db34d2cc42714e71cd5445",
+    "backend/src/knowledge/semantics/domainContracts/m3Units.js": "457868e677236dfc674b7529bff7d544e3e3b5707826c9dcd03538a4f7ba6fb6",
+    "backend/src/knowledge/semantics/domainContracts/simulation.js": "25a8039eefc16fb6f4e63a93c80de248453a979dabeed891d5ff77e60290f5e8",
+    "backend/src/knowledge/semantics/formationsV3/chartFacts.js": "23bc9613c394d0e05070a9d8c1270fb843f5ff71446103ba85ee4f0d6fd5355f",
+    "backend/src/knowledge/semantics/formationsV3/definitions.js": "a73f9567cec058fa062ba14d5ef7232df7a0dd1c2379487726fb31b5d8873635",
+    "backend/src/knowledge/semantics/formationsV3/evaluate.js": "1c4781a82cef5cd2b219eeaea7507b930028fcde7e5a54e10057942c7f467ebc",
+    "backend/src/knowledge/semantics/formationsV3/index.js": "6be04a9fdc46570eba17a01fe0eab6536c9e69d5397b26225ea2f333a35d2049",
+    "backend/src/knowledge/semantics/formationsV3/leaves.js": "ffc647fe1b8c234fbf80c87516e49f121f3dcb5de9a7aa2d37602365a3407288",
+    "backend/src/knowledge/semantics/formationsV3/sources.js": "21d9d0812cfc95baf26c977b5387bc007ca772643cbcd96f2052486988f2faaa",
+    "backend/src/knowledge/semantics/formationsV3/status.js": "723d8165d3e1dc35a71fc74eb08e34290757d8334790982d2bd5d5acabd922f2",
+    "backend/src/knowledge/semantics/interpretationV3/alternatives.js": "fe843d90d764fda8f1cd30557432266e7c80ca62ed28d313e500754274271eb7",
+    "backend/src/knowledge/semantics/interpretationV3/annualMa.js": "039111cc665807c5d2284b49362cdfed99a13b3fdedb38c6c7dd052f0cfc4367",
+    "backend/src/knowledge/semantics/interpretationV3/applicability.js": "34753087a4a9f083c216525e34476c57c9e893335abee29c7769860d192b1cf1",
+    "backend/src/knowledge/semantics/interpretationV3/applicabilityReport.js": "340048d2eff9bb0dd18529889681f0ae1f8c6cc6b6c7195944a0e8f7e6104466",
+    "backend/src/knowledge/semantics/interpretationV3/contextualMigration.js": "ae1e8d576a2b932129f51f24be452a4b5f5244947e3888c820e40ac11f59eb10",
+    "backend/src/knowledge/semantics/interpretationV3/crossWave.js": "0d7c1644a309bc2c100b1be266eebee272ac11cc772d1ec39afdfdb296747ec1",
+    "backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js": "2d3708380b72e47a237c6cdf980707a68b7d61177c3a52511187a5b4a553d4bf",
+    "backend/src/knowledge/semantics/interpretationV3/migration.js": "b12b3cc4b09401adfac90876f6a0ace22cef4c06460559ddbcacbe0c68e7134b",
+    "backend/src/knowledge/semantics/interpretationV3/natal-relation-pins.v1.json": "d13b89a68d4a8a66c5bf440f76f8e4967b2462229778df9905253fd51194ab30",
+    "backend/src/knowledge/semantics/interpretationV3/natalCast.js": "5b3fa734fbadb672a173b3a53540d2c67a72b9cc1c4c3e136a3764db8bd1a20c",
+    "backend/src/knowledge/semantics/interpretationV3/natalRelationCorpus.js": "f733316fb558693bc10475528ed3a46fa6d3fe340cf31073e763f58f90f7511e",
+    "backend/src/knowledge/semantics/interpretationV3/natalRelationUnit.js": "b4f608fe0b7e3edb43b8bc2162690d1fa813f05665ce1c09cdf6764a1c870358",
+    "backend/src/knowledge/semantics/interpretationV3/p2-registry-pins.v1.json": "5c30f530609e28904ea2c75f43839c2e30c1fa4f2bb5e4f8d5dddf22021a2ff4",
+    "backend/src/knowledge/semantics/interpretationV3/p2Corpus.js": "2693eae8b7c9537909b224dcebdf8c212a8fe3705269257dcf944758de9263aa",
+    "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js": "d7f04ba29908b080dbd69ee6ced85863c59b8bb6c1a81cea0f0bb621db5d9d00",
+    "backend/src/knowledge/semantics/interpretationV3/p2ExecutionPlan.js": "2b950cc512e76abe2a977a3e1cef67a6e5f3e0a3def2f77058aaa366e53df537",
+    "backend/src/knowledge/semantics/interpretationV3/p2Integration.js": "71900c00a94007655b49c625f8e4bec8e440f6dcec62a577e5eab5f19c4f5211",
+    "backend/src/knowledge/semantics/interpretationV3/p2Preparation.js": "9636f2c55cac78f1be8167fde2def7fb453f6c9188e6b361274e60c598c0e02e",
+    "backend/src/knowledge/semantics/interpretationV3/p2Report.js": "e7b05a6a61cf77f6397c382607c858792807a41091b9c626a9695a6d38d08309",
+    "backend/src/knowledge/semantics/interpretationV3/p2Verification.js": "b619c37d8f5a72182cb156cba740212c6fa929a49d9aaa97e28224ed3644f214",
+    "backend/src/knowledge/semantics/interpretationV3/p2Wave1.js": "f038a3a7cb0135370b190c2656de70e543bab35fa5a19bb28ab157974f50b2c9",
+    "backend/src/knowledge/semantics/interpretationV3/p2Wave1Verification.js": "dbbc68219d82720e101599b916c7891210a4babd9bb54861614248de7201db9e",
+    "backend/src/knowledge/semantics/interpretationV3/p2Wave2.js": "61e2071878e78316cd618c103ce258f7ddbe9e5dea514854dca559d32013868d",
+    "backend/src/knowledge/semantics/interpretationV3/p2Wave2Verification.js": "c320b74f971ba725d06bdae9fd4de5774816603dca57a13d2403180f165ea36d",
+    "backend/src/knowledge/semantics/interpretationV3/p3-runtime-pins.v1.json": "feb34bbaf6f95886dc920ab890ec041d9cfc493dd59a0f0cf8af2316c4bd221d",
+    "backend/src/knowledge/semantics/interpretationV3/p3Runtime.js": "dbceca312170a69e6324f0446f10a0df5b2664de96c87440c715421b4d893282",
+    "backend/src/knowledge/semantics/interpretationV3/p4-runtime-pins.v1.json": "a5c3b144ce0a1b5c50d541d16fd12bd4c0074da5240388c36fbfb1f608276e5d",
+    "backend/src/knowledge/semantics/interpretationV3/p5-runtime-pins.v1.json": "2f3e2934cf6ad4921fa87241c30b15a2ba5fb625d1486bbe2c49c3a63e5928c5",
+    "backend/src/knowledge/semantics/interpretationV3/palaceDossiers.js": "31d68ce22c7dd9fededa928ea6063917f20b3b57da76489dd42592e673e58f79",
+    "backend/src/knowledge/semantics/interpretationV3/peerReport.js": "54d54ae08484e399ec6b00cae6698d3a6ab75ef7bc0933171d135c0beb3a7114",
+    "backend/src/knowledge/semantics/interpretationV3/peers.js": "9607922ed1878d6da33f543719a8620dcbaf9427c0bc19b80b8547131595dadd",
+    "backend/src/knowledge/semantics/interpretationV3/preview/chartDto.js": "c4d89209e9e0d2b915d29653c8a430da69137d668a056a48d04b8882d113b833",
+    "backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js": "25e7ad79c21e42a9fe228163f1da37fd99246d26115e90dec559ea6e13a248b5",
+    "backend/src/knowledge/semantics/interpretationV3/preview/temporal.js": "9466273bf6c6a57b065a1f5b26166ab67a5ec2d11fdd2270104cb3043c8e909e",
+    "backend/src/knowledge/semantics/interpretationV3/preview/temporalReadiness.js": "9bbacc5d2475f2d46af39808ddb369259fb33090f55a483ecbd83ee5ce56e551",
+    "backend/src/knowledge/semantics/interpretationV3/preview/transport.js": "51467588cb8899f727b3781f6cdb0d07f8fe18154238feefcbb4256dc50f6d33",
+    "backend/src/knowledge/semantics/interpretationV3/preview/worker.js": "f6f063412dc8ef9ddf0bb16181173e036dfdc1528f5bf3bba4be0ed7b50136b8",
+    "backend/src/knowledge/semantics/interpretationV3/reviewed-registry-pins.v1.json": "344060df856cf3a73b624e9706bfa48eea2baee8ae57b222796e28452b1b426d",
+    "backend/src/knowledge/semantics/interpretationV3/reviewedPacket.js": "1dc374e172924b860842e7dbc38373887b503ec89db08e7f03c8a7025d3b0152",
+    "backend/src/knowledge/semantics/interpretationV3/reviewedV2.js": "6e36b3db12375619e297f7af5b5ef0555cf700b083bea63eb5fdc3e3f3b78916",
+    "backend/src/knowledge/semantics/interpretationV3/schemas/common.v1.schema.json": "196d40b7da0e983484231e96aa75842da0418e727606c001945cbd33fd5d20cd",
+    "backend/src/knowledge/semantics/interpretationV3/schemas/common.v2.schema.json": "98c862d25e4b8746c2d011cb275c72c3a5f55a4b26089c1ca6de00334d395604",
+    "backend/src/knowledge/semantics/interpretationV3/schemas/interpretation-unit.v1.schema.json": "2e14dad790b081fcf06ba908707271f9cfca7eb179d63f3f5c49365027956048",
+    "backend/src/knowledge/semantics/interpretationV3/schemas/interpretation-unit.v2.schema.json": "1326bc7787fa18d05c5802f14895861cb8dc77b648ba5257b2cb1047ef67ab74",
+    "backend/src/knowledge/semantics/interpretationV3/schemas/interpretation-unit.v3.schema.json": "2e77560424185b6055d8d1235116617bf69245b5a0a12e95a968e8b8350e9c13",
+    "backend/src/knowledge/semantics/interpretationV3/schemas/interpretation-unit.v4.schema.json": "92c45bfd50ca48253fdc8171163453c250390f5fd423c3b9ea15071403276190",
+    "backend/src/knowledge/semantics/interpretationV3/schemas/natal-fact.v1.schema.json": "2e3372d4af817e5a0012283f7b3cd798a094ae1e406349fa5be24c198046be43",
+    "backend/src/knowledge/semantics/interpretationV3/schemas/synthesis.v1.schema.json": "a0fd39ec034e6b683939e65164e0262c3dc9c3c81240657530d4c02deb2cb34e",
+    "backend/src/knowledge/semantics/interpretationV3/temporal-context.v1.schema.json": "f4a4c10d94c8dae2ccca171bf12655f89cd33ed12222fe98d358556ab8384a29",
+    "backend/src/knowledge/semantics/interpretationV3/temporal-evidence-pins.v1.json": "1563e67389debc1eacda45a12b04cf7fcf2e06cd2ca8e51fca9e1096d6b8a3e4",
+    "backend/src/knowledge/semantics/interpretationV3/temporalCanonicalProposal.js": "546f2e7d19bd76af2124faf11929096b8050efdcadfe60bbedb43cc91c1506f5",
+    "backend/src/knowledge/semantics/interpretationV3/temporalClauseContract.js": "566bda814136b8c41280256a5020fdf148fe9274eb0956ef279d42d3b646d8b1",
+    "backend/src/knowledge/semantics/interpretationV3/temporalClauseReadiness.js": "15a65b7d86750981fa49f487a203dc4ac54916fb8f7ad7cdc9abf428fb86a254",
+    "backend/src/knowledge/semantics/interpretationV3/temporalContext.js": "22789fc8ecbe797fe4b0873b931f2741351b4d197a4afee892e2c6c3e5f89e28",
+    "backend/src/knowledge/semantics/interpretationV3/validate.js": "7ad98873af0c0ff212cc62a08885954b0473a088727adc237f33c481787dedb2",
+    "backend/src/knowledge/semantics/interpretationV3/wave1-registry-pins.v1.json": "c1eb1cf4e6a65e780aeb4e435a424b8b77483878cc1acf52e186b922c20072b3",
+    "backend/src/knowledge/semantics/interpretationV3/wave1Sources.js": "f14589dcad61f3ef5d20e2a760bda7794106de11c3076b93443bc1b038541abf",
+    "backend/src/knowledge/semantics/interpretationV3/wave2-overlay-successors.v1.json": "517a660b6d02a6c58709b756a7b48de41504e8c9d35125329012a6936546cefa",
+    "backend/src/knowledge/semantics/interpretationV3/wave2-registry-pins.v1.json": "0b4269af0ecc2927e05bd8332b78300cd08c0992cfed746bb3e3a9023a4b6236",
+    "backend/src/knowledge/semantics/interpretationV3/wave2Reconciliation.js": "9121113808eff78574ea4cc87d3e3bcd2491c10c26cfb820584611d4cc484add",
+    "backend/src/knowledge/semantics/interpretationV3/wave2Sources.js": "748e2e89c3980df89f699386de28dff423574c2c74dee8d65fec01072fb15a91",
+    "backend/src/knowledge/semantics/interpretationV3/wholeChartDossier.js": "b7a59457c9b82caec03be9040b21cf6f9889132a8c3b67995bc003c9479601c7",
+    "backend/src/knowledge/semantics/m5P3Adapter/contract.v1.schema.json": "733121f02ae3377b6102c8f318427b592fe85b2a7ba161feeb646d52f4832908",
+    "backend/src/knowledge/semantics/m5P3Adapter/index.js": "a665fae804b2b68140459e8a8035ac61951e482c3059653bfd5e3673500d1f80",
+    "backend/src/knowledge/semantics/m6Evidence/bounds.js": "d4328826db6f2937d57d8400dfd8f48f290dc49aea8f07487f0b8976c12562b9",
+    "backend/src/knowledge/semantics/m6Evidence/contract.v1.schema.json": "1f072f153888416313fb5251f6dfa2eef034fdefc73628a1ae4345b5a6526d03",
+    "backend/src/knowledge/semantics/m6Evidence/fingerprint.js": "9a444a8e42e506255a7ea1fe675797843a495e94d69c06e6735e7a574c456b16",
+    "backend/src/knowledge/semantics/m6Evidence/index.js": "f6980d647c66074210195415351caef8f0f3376a3a9f5a123d7e69b49ad9b18c",
+    "backend/src/knowledge/semantics/m6Successor/attribution.js": "bcddfd6d1d84fc32409ed82fc67016665e8884491ab1e4a94769a9082ad1750e",
+    "backend/src/knowledge/semantics/m6Successor/contract.v2.schema.json": "097864fe1b0d466a6f74dd540d84bb12b9e424a677a953782b7150f99430525e",
+    "backend/src/knowledge/semantics/m6Successor/index.js": "5031d6a74efe8504898ab6609f5e9f5a433526caebf9d68c7b381818453f16a5",
+    "backend/src/knowledge/semantics/personalPrediction.js": "526b98ce666a3fcdaeab167da803ad95ec60b057b39ee6f690541d2fd398f496",
+    "backend/src/knowledge/semantics/plainSnapshot.js": "96709e35183db7e01839a22fff985c1e800ae8158ee54bb5c3914a043ef2765d",
+    "backend/src/knowledge/semantics/profiles/b3-contextual-stars.v2.json": "1b690f0386e59a9a7d182be124ae3e238c95e20628be21fad524bbb8dad3a204",
+    "backend/src/knowledge/semantics/profiles/b3-domain-candidates.v1.json": "4d82b4b08630b37aa218b340cb04ed545399f1bb88e64eca5515bce789e99acf",
+    "backend/src/knowledge/semantics/profiles/b3-provisional-editorial.v1.json": "d6bba147dc042fa929833bcc8809c1e99279389651ffa4b22c8baf2c3a091ca8",
+    "backend/src/knowledge/semantics/profiles/tu-hoa-school-tables.v1.json": "fe8be5ed8109c1b35a4c6a261c256588dfd2fd214296f14ccb3d837b1b3c7aac",
+    "backend/src/knowledge/semantics/provisionalProfile.js": "6aad6047225c8b5581b6b0b5971762a1ad80e4f6377a7e3fa61df97b809ce8be",
+    "backend/src/knowledge/semantics/qualifiers.js": "a30d7117a860bf75836e59080501825d4955d4e96b2e764c9097203939961bf3",
+    "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json": "a4d41ccb523ff75980fcfd975d0f4ed5b4ff251f15e47ddaaef3912a97661024",
+    "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json": "cd723977875866fe0e9cc7689dc6a03df68fb8e51f57f97619e3d58751c37f0f",
+    "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json": "17d9c26fe93c43ab7cf7e7c09496df7e4ee50cb872b62f226a0848a430cf46da",
+    "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json": "f89f406c472db13d3e6aa42f9294cc4d1df5b3396502b11919842d765ebb5787",
+    "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json": "e2557267223e067ab9fea3b17219db30ba29a32ed21570d9bb9a4a695bd2e8f2",
+    "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json": "fbbaac1afa684fab9adc4eb87d70484ce76c5be88cb2339985ebb79403410b8f",
+    "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json": "548bdbbe6f8f630aa315d49312786d739c7d81b10de46b28e44477756aa2ddb7",
+    "backend/src/knowledge/semantics/shadow.js": "5d9de2b33c26a707a3fa9a9df73878c4c9f9db6961c381704e352b69a7243782",
+    "backend/src/knowledge/semantics/shadowRelations.js": "1bd40a9a745844b845e438d4f62d26d40ff225b69d9eb50f812e2dafa2abbf12",
+    "backend/src/knowledge/semantics/sourceBrightness/bindings.js": "c10e2a57a073be9682ff3a0ee24cf0599022e734a3db2787d39f65a7ed0bd940",
+    "backend/src/knowledge/semantics/sourceBrightness/sourceBrightness.js": "77b82194b43fff164983465b9e9c68aede25fa8e33535524e0af09130881200a",
+    "backend/src/knowledge/sourceBinding.js": "517b38dd4e8490c2fc9b2f57329d8406d83967050702b5b595ac3f035a0f825b",
+    "backend/src/knowledge/sourcePalaceBinding.js": "34dc7d54996918227ba8ab1bb88ac4904be3fa9f3e4b104e563b0a685e343e31",
+    "backend/src/knowledge/sprint9cBaseline.js": "9c3ae11256b397194b1756c2507777e3c3e1db511e6da9ad5184d0e7104b417b",
+    "backend/src/knowledge/stars/aiReleasePolicy.js": "17eb879f4e6855baa0533d51d1b4548e3e0228600effb880ef4404d8ab99a848",
+    "backend/src/knowledge/stars/recordRevisions.js": "3c3539d247f71083ade210ccee94a57ecfbd8351dd3165ba9e230b5630965000",
+    "backend/src/knowledge/stars/star-release.v2.json": "b598ecef2a8bdbce2df32e247b9356fa82df9d8f7966480bfa0f10edcacd461c",
+    "backend/src/knowledge/stars/starContent.js": "d9f34fd4be041f1e9d7f589398f086ed23cae25e33a191ebd1504559e06e0a1d",
+    "backend/src/knowledge/stars/starLibrary.js": "1367859601965fea4dceb949d0202590a87cc5753cf838468fecfc7412191288",
+    "backend/src/knowledge/stars/starReleaseGates.js": "274f1eff2281f257f69846673e4ee8850b7496e88c41f05fb9406171adcd7332",
+    "backend/src/knowledge/stars/starReleaseV2.js": "f545078a046a8adcb75fc2b5dac9811181a4af15cc10881a16993d85e303f16f",
+    "backend/src/knowledge/stars/supporting-star-release.v1.json": "d5a4091058c4115175874648ca637a980fe1306fffdf62b1e95bfe816006967a",
+    "backend/src/knowledge/stars/supportingStarContent.js": "e07b163c761bc9e6de7839431b17a5afb6db23b78fcb740f86551a40d5519173",
+    "backend/src/knowledge/stars/supportingStarRelease.js": "2d57adf301bf0c6f1e73907be72aee53eab3e052b3c852e21d9eb86d85016474",
+    "backend/src/knowledge/tuHoa/profiles.v1.json": "b6688669eaa12d6bef8a4f0b3f50ee6194302bf1c2913300a9693f7c6da75ac8",
+    "backend/src/knowledge/tuHoa/tuHoaProfiles.js": "f0c7f8e0c3c03b512842c2da10caab45fd7011d6d82b3522f21450b5d9fcdac2",
+    "backend/src/knowledge/v3Release/v3-release.v1.json": "ee2835848643ede54ca363b402440d0d4e9b9eb1f2d3f610286eda40d75335a0",
+    "backend/src/knowledge/v3Release/v3Content.js": "a903a3394106f78059f76a803705d8584d33f58c79cd29626d780aa836036a42",
+    "backend/src/knowledge/v3Release/v3Execution.js": "df04bb4ac9652afc7efb3ab68b0d3c77353d0acb5dc28d3f71fb9892ff5fa10a",
+    "backend/src/knowledge/v3Release/v3Inputs.js": "8bd3da1cda85f41195967f5913007219d30105d587b36f7e9a6bf26120a86c85",
+    "backend/src/knowledge/v3Release/v3Policy.js": "759179f01b83d7b0cc93c50d8400972d9df520026c7577a9c2f0bb93ead19530",
+    "backend/src/knowledge/v3Release/v3Revisions.js": "a77d5f8fb3a576ebbb0ca75a600eef12ffab81d228f67e29fafb717cc17e8ebe",
+    "backend/src/knowledge/v3Release/v3Runtime.js": "c6f1b359b11ceac4b3bc59dbbea58d51bc2f10be0880636df4dbbf4499b1546f",
+    "backend/src/knowledge/validateKnowledge.js": "a4d749cf8d32dee8190dc7048c93af1f7d39c12d8a13dca2de47ccbee98e207c",
+    "backend/src/numerology/birthGrid.js": "c35d0f67b90b29f8a2fe07230f064cdfb3cb62141e9961c4876078702050908d",
+    "backend/src/numerology/calculate.js": "7fdde525d793a7fb2050f4c781d612744e3213ce978646727803af047566e511",
+    "backend/src/numerology/charts.js": "4016be71c573f010869239429bb480562245c4488c595f548804a20b33843999",
+    "backend/src/numerology/content.js": "f09fe4621eb85873f97e86754d6f8160c76ce878b1d6ea42d59c389491193eb4",
+    "backend/src/numerology/cycles.js": "65c8895f0d5a422e0416819adb854f6c4e8512e703b03fb4ca00a4bb52b03c28",
+    "backend/src/numerology/data/catalog.vi.json": "bf4324e8cd798fd876259f9514bd6d54c5731cb3444b9fa2aec973b33605e2e3",
+    "backend/src/numerology/data/sources.json": "45fc0fe1852866b0211132d2d8f182f040f515f2b41048bfbec69f8994bc0104",
+    "backend/src/numerology/data/stageCopy.vi.json": "cf2797d4fd914372b4e0d507b04ca2d302e89dcfbcbd706b8f1f6346dd827056",
+    "backend/src/numerology/indicators.js": "e135130ff698f23fd4b3b1650c5dd128fe5d924dc1e995991ef6d69985ad43c6",
+    "backend/src/numerology/input.js": "fa8a53eff53f4b22a297eca7a08dd336311e7655d162c9a09530096ee9cdff28",
+    "backend/src/numerology/pinnacles.js": "315f773f9c41d713d42de036b769830a63e150c0c5740bd76b94053d06388d8b",
+    "backend/src/numerology/profile.js": "6b5a59e840efc8c497d0a20e0370da54e64920e4c19e8ce528c210e428408060",
+    "backend/src/numerology/reduction.js": "e015fce2d446a40de8e1c55cfcf61d284a5b7fda1fda84f6aa80dc34122950a2",
+    "backend/src/routes/chartRoutes.js": "33b0a5f335b1c5a3fb4cf52bd020ff80885969ca2ef87df47a5b18254f98a9bb",
+    "backend/src/routes/combinationRoutes.js": "797fdf1bd2c7bb51f8ba8001b47b0fc356d823c4ac157e5a9c96fc21f6d260a9",
+    "backend/src/routes/contextualRoutes.js": "5e6649f1351ba2d733f721e733f0ac8720624223d20dc0e09b286a826657e1dd",
+    "backend/src/routes/interpretationRoutes.js": "eb2c9253debb57930fcf2ea7244429c93b8e5b2694c3474e44dfb7efdbbf8e16",
+    "backend/src/routes/meaningLookup.js": "fa39e7acffb5c21a41913d12252daf0efc3947e0447aabaeffcb6bf68401aee9",
+    "backend/src/routes/meaningRoutes.js": "2d3a4df615bc42ea36a1a0c777cbe5db6746d1e73b339427a2879727768118cd",
+    "backend/src/routes/meaningV2.js": "f5a077b8ab4f046945188658dcc77822bb22e99775ec3de29178a105d30c94a3",
+    "backend/src/routes/numerologyRoutes.js": "0694a285f459c998c7cf35836e21ee200877b1a73c3e4f061078dc70f7df7c39",
+    "backend/src/routes/starRoutes.js": "9b12637baac64fd485054771d1ada17b07e205544b8972f21507e2eac7e9a257",
+    "backend/src/routes/v3ReleaseRoutes.js": "56eb79fa3b5f3db435c5781521b0d153ea408ce836d85901297d6930f51a8ada",
+    "backend/src/scripts/buildCombinationsCatalog.mjs": "0c548b66fefb522c6a66d73c9184ba8eb2b14ff4c4f4857088b68339acdf8688",
+    "backend/src/scripts/checkCounts.js": "de62ae7a6b2716a04e28f87bcc163afaf3c2b287aca66d84bb0442eddd01442d",
+    "backend/src/scripts/cleanup.js": "3536493d20a961877121080dda038c4e78abcfc33b1e8d40414bde3464628ddd",
+    "backend/src/scripts/listCollections.js": "17a2a5dae8fcd8b7f240057e956bfe1487b9701011c6b48270490c13566e0076",
+    "backend/src/scripts/migrate.js": "faee0350eb7dc6d04f16dac4454443f0d8680f00f2e12e7729b08fd27b98bfce",
+    "backend/src/scripts/seedCombinations.js": "ab782ca70aa08fd8ee42d817982a4510c7794e1246104d1f67455fb30f9b1ab3",
+    "backend/src/time/alternativeNatalMenh.js": "0a37595406d17868599acd0c272bae308386a5b877cc27863a5a8e236f6c185e",
+    "backend/src/time/calendarEvidence.js": "fc0a0442fd5bb1a8a2587ad41363e8af79e0753016166448272fd45a46a2856e",
+    "backend/src/time/classicalMajor.js": "164d0eb6a52f58822b0449951ca17d68523df04cc0c62c63acb06f6b2312e115",
+    "backend/src/time/derivedAge.js": "1e8dfc6033349ea6b4aa16d14a8bb14aa922a7d7020d2e7bb28bf80fb3a7abaf",
+    "backend/src/time/modernMajor.js": "fcfd74dc0dd5fe2285023caf015cdc861cd139a34f8818d10cb915c6275e762b",
+    "backend/src/time/modernMinor.js": "ef589e056d43f3f474c140052f6c1432eb19ea0019fc99194c566d8fc28a45ab",
+    "backend/src/time/temporalStructure.js": "bb24485825326c248d0ffca3736bba5d0c54a7049651adb6f6804cdf9a75867e",
+    "backend/src/time/thienDuc.js": "a0d7f73d565c23a46f7e18c438052c32180ada024198a3126f3bbbfbefd6a9b9",
+    "backend/src/time/timeContext.js": "b353ce323d874874fec9ad77474678d1fd4a2ff2b27b60587a06cf62a0835047",
+    "backend/src/time/timeEngine.js": "3b892a14841dbfce0910925f6395ad72df484cbc165eb3a2677a733bee5c3280"
+  },
+  "limitations": [
+    "Local synthetic merge only; no PR merged, no owner adoption.",
+    "272-file PASS does not cover later PR324 8d434283 or PR325 4716ae3c.",
+    "Hosted CI NOT_RUN/PENDING_QUOTA; remote protection UNVERIFIED.",
+    "Actual frozen research baseline remains blocked on three historical pins; post-correction NOT_RUN."
+  ],
+  "worktreeStatusPorcelain": "",
+  "result": "PASS_FOR_EXACT_LOCAL_INTEGRATION_SHA"
+}

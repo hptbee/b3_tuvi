@@ -1,0 +1,52 @@
+{
+  "schema": "b3.finalqa.late-head-delta/1",
+  "mainCutoff": "a085cfe3c63dfbc9517a87724e69ce5f9c8a4bb7",
+  "runs": [
+    {
+      "sha": "8d434283762f7b0538adb6013a5683648a9be57b",
+      "scope": "Targeted delta, NOT full canonical suite",
+      "command": "node --test backend/test/unifiedEvidence.test.mjs backend/test/unifiedEvidenceIsolation.test.mjs",
+      "exitCode": 0,
+      "counts": {
+        "tests": 36,
+        "pass": 36,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cleanAfter": true,
+      "log": "/tmp/finalqa-pr324-8d43-tests.log",
+      "logSha256": "02340481ae9b834b56f7a1ebc5abb784f224672059070c4f8a5e18b749780331"
+    },
+    {
+      "sha": "4716ae3cdadf51f258905d0fa6e7a728df54fa5d",
+      "scope": "Targeted delta, NOT full canonical suite",
+      "command": "node --test backend/test/domainContractsUnit.test.mjs",
+      "exitCode": 0,
+      "counts": {
+        "tests": 38,
+        "pass": 38,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cleanAfter": true,
+      "log": "/tmp/finalqa-pr325-4716-unit-retry.log",
+      "logSha256": "7f82e0905649c28b10b055c89e1bf4cdcc7f6b9be6841dc333b23baf260b79e6"
+    }
+  ],
+  "qaTooling": {
+    "sha": "73c0aaf2",
+    "tests": 32,
+    "pass": 32,
+    "exitCode": 0,
+    "logSha256": "d270386c4d44b6864af6b7549d5328002a12b531acb276dd0ff2d97a9d4f5b76"
+  },
+  "failedSetupAttempts": [
+    "#325 first targeted run: ERR_MODULE_NOT_FOUND before tests; exit1.",
+    "#325 npm ci default cache: ENOENT /home/agent/.npm/_cacache; exit254. Explicit writable offline cache retry exit0."
+  ],
+  "hosted": "NOT_RUN/PENDING_QUOTA"
+}

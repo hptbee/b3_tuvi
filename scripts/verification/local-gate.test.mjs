@@ -223,3 +223,50 @@ test('LV003 trusted-base injection is scoped; synthetic repositories retain thei
         assert.equal(JSON.parse(result.stdoutTail), trustedBase ? 'trusted-base' : null);
     }
 });
+
+
+test('freeze diagnostic revisions classify only the exact historical three-pin baseline', () => {
+    const eol = { status: 'BASELINE_BLOCKED' };
+    const stderr = suffix => EOL_FILES.flatMap(file => [
+        `Existing frozen entry changed (not rewritten): ${file}`,
+        `Frozen pin does not match committed (index) blob: ${file}${suffix}`
+    ]).join('\n');
+    const raw = (json, suffix = '') => ({ ...blank(), exitCode: 1, stdoutTail: JSON.stringify(json), stderrTail: stderr(suffix) });
+    const legacy = { wouldAdd: 0, changedExisting: 3, pinBlobMismatch: 3 };
+    const current = { ...legacy, eolEquivalentPin: 3, overridesUnauthorised: 0 };
+    const suffix = ' [EOL_REGISTRATION_CRLF_OF_LF_BLOB]';
+    for (const input of [raw(legacy), raw(current, suffix)]) {
+        assert.equal(classify({ baselineKind: 'freeze' }, input, eol).status, 'BASELINE_BLOCKED');
+        assert.equal(classify({ baselineKind: 'freeze' }, input, null).status, 'FAIL');
+    }
+    for (const input of [
+        raw({ ...current, overridesUnauthorised: 1 }, suffix),
+        raw({ ...current, eolEquivalentPin: 2 }, suffix),
+        raw({ ...current, wouldAdd: 1 }, suffix),
+        raw({ ...current, changedExisting: 4 }, suffix),
+        raw({ ...current, pinBlobMismatch: 4 }, suffix),
+        raw({ ...current, eolEquivalentPin: 3, overridesUnauthorised: undefined }, suffix),
+        raw(current, ' [SOME_OTHER_FINDING]'), raw(current), raw(legacy, suffix),
+        { ...raw(current, suffix), stderrTail: stderr(suffix) + '\nUnrelated frozen error' },
+        { ...raw(current, suffix), stderrTail: stderr(suffix).replace(EOL_FILES[0], 'FOREIGN_PATH') }
+    ]) assert.equal(classify({ baselineKind: 'freeze' }, input, eol).status, 'FAIL');
+});
+
+test('Node spec summaries preserve failures, skipped, TODO and cancelled counts like TAP',()=>{
+    const observer=observeOutput();
+    for(const line of ['ℹ tests 6','ℹ pass 2','ℹ fail 1','ℹ skipped 1','ℹ todo 1','ℹ cancelled 1'])observer.line(line);
+    assert.deepEqual(observer.state.tap,{tests:6,pass:2,fail:1,skipped:1,todo:1,cancelled:1});
+    assert.equal(classify({}, {...blank(),counts:observer.state}).reason,'TEST_FAILURE_WITH_ZERO_EXIT');
+    const incomplete=observeOutput();
+    for(const line of ['ℹ tests 4','ℹ pass 1','ℹ skipped 1','ℹ todo 1','ℹ cancelled 1'])incomplete.line(line);
+    assert.equal(readinessFor(0,true,[{counts:incomplete.state}]).readiness,'INCOMPLETE');
+    const mixed=observeOutput();for(const line of ['# tests 2','# pass 2','ℹ tests 3','ℹ pass 3'])mixed.line(line);
+    assert.equal(mixed.state.tap.tests,5);assert.equal(mixed.state.tap.pass,5);
+});
+
+
+test('local catalog retains merged EOL and M1 governance security tripwires',()=>{
+    const plan=buildPlan(findNpmCli()??'npm-cli',2);
+    assert.ok(plan.find(s=>s.id==='research-regressions').args.includes('scripts/research/freeze-eol-correction.test.mjs'));
+    assert.ok(plan.find(s=>s.id==='attestation-tests').args.includes('scripts/release/validate-attestation-governance.test.mjs'));
+});

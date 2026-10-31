@@ -41,9 +41,9 @@ export function observeOutput() {
         const line = raw.replace(/\x1b\[[0-9;]*m/g, '');
         const file = /^--- (test\/\S+?)( FAILED)?$/.exec(line);
         if (file) { current = { file: file[1], failed: Boolean(file[2]) }; state.files.push(current); }
-        const tap = /^# (tests|pass|fail|skipped|todo|cancelled) (\d+)$/.exec(line);
+        const tap = /^(?:# |ℹ )(tests|pass|fail|skipped|todo|cancelled) (\d+)$/u.exec(line);
         if (tap) { state.tap[tap[1]] += Number(tap[2]); }
-        if (/^# duration_ms /.test(line)) current = null;
+        if (/^(?:# |ℹ )duration_ms /u.test(line)) current = null;
         const vitest = /^\s*Tests\s+(.+?)\((\d+)\)/.exec(line);
         if (vitest) state.vitest = { total: Number(vitest[2]), pass: Number(/(\d+) passed/.exec(vitest[1])?.[1] ?? 0), fail: Number(/(\d+) failed/.exec(vitest[1])?.[1] ?? 0), skipped: Number(/(\d+) skipped/.exec(vitest[1])?.[1] ?? 0) };
     } };
@@ -100,8 +100,13 @@ export function classify(step, raw, eol) {
         const json = lastJson(raw.stdoutTail), lines = raw.stderrTail.trim().split(/\r?\n/).filter(Boolean);
         if (step.baselineKind === 'research' && json?.problems === 3 && json.trustMode === 'base-anchored' && json.policyChanges?.length === 0
             && lines.length === 3 && EOL_FILES.every(file => lines.includes(`FAIL Frozen research file modified: ${file}`))) return { status: 'BASELINE_BLOCKED', reason: 'THREE_HISTORICAL_EOL_PINS' };
+        const legacyFreeze = json?.eolEquivalentPin === undefined && json?.overridesUnauthorised === undefined;
+        const currentFreeze = json?.eolEquivalentPin === 3 && json?.overridesUnauthorised === 0;
+        const suffix = currentFreeze ? ' [EOL_REGISTRATION_CRLF_OF_LF_BLOB]' : '';
         if (step.baselineKind === 'freeze' && json?.wouldAdd === 0 && json.changedExisting === 3 && json.pinBlobMismatch === 3
-            && lines.length === 6 && EOL_FILES.every(file => lines.includes(`Existing frozen entry changed (not rewritten): ${file}`) && lines.includes(`Frozen pin does not match committed (index) blob: ${file}`))) return { status: 'BASELINE_BLOCKED', reason: 'THREE_HISTORICAL_EOL_PINS' };
+            && (legacyFreeze || currentFreeze) && lines.length === 6
+            && EOL_FILES.every(file => lines.includes(`Existing frozen entry changed (not rewritten): ${file}`)
+                && lines.includes(`Frozen pin does not match committed (index) blob: ${file}${suffix}`))) return { status: 'BASELINE_BLOCKED', reason: 'THREE_HISTORICAL_EOL_PINS' };
     }
     if (step.reconciliation && raw.declaredStatus === 'UNKNOWN_INCOMPLETE') return raw.exitCode === 2
         ? { status: 'BLOCKED', reason: 'RECONCILIATION_RESEARCH_GAPS' } : { status: 'FAIL', reason: 'INCONSISTENT_RECONCILIATION_EXIT' };
