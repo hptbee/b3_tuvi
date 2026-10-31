@@ -144,6 +144,53 @@ supporting-star conditions. It was replaced with the existing D20 source-proven
 negative and a literal raw-host check (Tử Vi at branch 3, neither Mệnh 2 nor Quan
 Lộc 6). No evaluator expectation or source rule was changed to conceal the gap.
 
+### Real-chart witness follow-up
+
+`backend/test/m5P3RealWitnesses.test.mjs` adds real ENGINE_CAST coverage without
+changing any definition, evaluator or source rule. Candidates were selected only by
+raw `tuviInfo.boxes` placement and independent branch arithmetic against each
+definition's literal source condition; every expected status is a literal from the
+source text plus those raw facts. Each pinned chart re-checks its raw facts.
+
+- 13 pinned witnesses: FD-01 Thân branch, and Dần/Thân with Triệt on Mệnh
+  (UNRESOLVED, source disagreement, no marker operand); FD-02 empty Mệnh with Tuần
+  and with Tuần+Triệt (APPLIES, no invented marker exclusion) plus a major-star
+  negative; FD-03 Sửu branch (UNRESOLVED, undefined bright set); FD-04 Mệnh/Hợi and
+  Quan Lộc/Hợi with Tuần (UNRESOLVED, blocked marker qualifier); FD-05 three
+  near-misses with Tử Vi tọa thủ on an anchor (Phụ-Bật hợp chiếu present but six-star
+  set incomplete, at Mệnh and at Quan Lộc; six stars present under
+  tam_phuong_tu_chinh but no Phụ-Bật hợp chiếu) — all DOES_NOT_APPLY; FD-06 APPLIES.
+- A chart-by-chart raw-oracle comparison over the fixed 1,152-chart cohort agrees
+  with the adapter for all seven registered definitions (8,064 outcomes, literal
+  histogram pinned). No disagreement between the raw oracle and the evaluator was
+  found.
+- Adapter fail-closed coverage: caller-supplied partial charts, boxes inside the
+  input, missing input fields, and coherently rehashed charts with a star, the Quan
+  Lộc palace or the Mệnh identity removed are refused (`valid: false`, no handle)
+  instead of manufacturing facts.
+
+Outcomes that remain without a real witness, with search size:
+
+- FD-05 positive geometry (Tử Vi on Mệnh or Quan Lộc with Phụ-Bật hợp chiếu and the
+  full six-star set under at least one zone alternative, which would be UNRESOLVED
+  because "sáng sủa" has no source brightness table): **0 of 1,152** cohort charts,
+  **0 of 10,368** (1984–1995 × 12 months × days 1/5/10/15/20/25 × 12 even hours)
+  and **0 of 241,920** (1984–2043, a full 60-year cycle × 12 months × solar days
+  1–28 × 12 even hours, gender 1). Not established as reachable on real charts.
+- EXCLUDED and CONTESTED: structurally unreachable for the registered V1 data, not
+  merely unobserved. The only exclusion is FD-01's `undefined_set` "vô Sát" leaf
+  (never MATCH); the only relation joins FD-01 (two disagreeing readings, never
+  positive) and FD-P58 (unsourced peer, never positive). APPLIES_UNDER_CONVENTION
+  needs an approved convention; both conventions are UNAPPROVED. Observed counts on
+  the cohort: 0 each. These remain synthetic-only.
+- FD-03: **0 of 1,152** cohort matches; all 141 matches in the 10,368-chart scan
+  are at hour 20, outside the cohort, so its real witnesses are outside the cohort.
+- FD-04 without Tuần on the anchor: all 14 cohort matches carry Tuần; the
+  Tuần-free control remains the existing #308 witness outside the cohort.
+- FD-06 convention-split (tam_phuong_tu_chinh only) UNRESOLVED: 0 of 1,152.
+- Missing-star or missing-palace identity on a real chart: unreachable through the
+  adapter, which only accepts recast committed inputs; these stay synthetic.
+
 ## Resource bounds, isolation and delivery
 
 Input snapshots reject proxies, accessors, cycles, prototype-pollution keys,

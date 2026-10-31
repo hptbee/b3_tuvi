@@ -1,0 +1,664 @@
+{
+  "schemaVersion": "b3.m5-p3-benchmark/1",
+  "evidenceClass": "ENGINE_CAST_COMPARATIVE_AND_SYNTHETIC_STRESS",
+  "measuredAtUtc": "2026-10-31T02:34:16.523Z",
+  "testedCommit": "dadaae343977d4c362871296c212e33be6b25dfd",
+  "workingTreeDirty": false,
+  "environment": {
+    "node": "v22.23.2",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700K",
+    "logicalCpus": 20,
+    "availableParallelism": 20,
+    "totalMemoryBytes": 34107621376,
+    "heapLimitBytes": 4345298944
+  },
+  "options": {
+    "sizes": [
+      1,
+      10,
+      100,
+      1152
+    ],
+    "repeat": 2
+  },
+  "cohort": "1984..1995 x months1..12 x hours0/6/12/18 x gender1/-1; day15; prefixes for small runs; B3 canonical casts",
+  "coldStarts": {
+    "m5": {
+      "initializationMs": 237.26390000000004,
+      "castAndDigestMs": 2.95859999999999,
+      "preparationMs": 1.0172000000000025,
+      "evaluationMs": 4.869000000000028,
+      "projectionMs": null,
+      "totalFirstRunMs": 250.61060000000003,
+      "outputBytes": 13351,
+      "sampledMemory": {
+        "rss": 91222016,
+        "heapUsed": 25095320
+      },
+      "maxRssLifetimeBytes": 91234304
+    },
+    "adapter": {
+      "initializationMs": 257.16319999999996,
+      "castAndDigestMs": 2.922399999999982,
+      "preparationMs": 3.4024,
+      "evaluationMs": 5.4173999999999864,
+      "projectionMs": 4.746500000000026,
+      "totalFirstRunMs": 273.966,
+      "outputBytes": 42816,
+      "sampledMemory": {
+        "rss": 93732864,
+        "heapUsed": 37307208
+      },
+      "maxRssLifetimeBytes": 94302208
+    }
+  },
+  "warmProcessInitializationMs": 258.38829999999996,
+  "runs": [
+    {
+      "charts": 1,
+      "wallMs": 21.2038,
+      "timings": {
+        "castAndDigest": {
+          "count": 1,
+          "meanMs": 1.1064000000000078,
+          "p95Ms": 1.1064000000000078,
+          "minMs": 1.1064000000000078,
+          "maxMs": 1.1064000000000078
+        },
+        "m5Preparation": {
+          "count": 1,
+          "meanMs": 0.5316000000000258,
+          "p95Ms": 0.5316000000000258,
+          "minMs": 0.5316000000000258,
+          "maxMs": 0.5316000000000258
+        },
+        "m5Evaluation": {
+          "count": 1,
+          "meanMs": 1.9052000000000362,
+          "p95Ms": 1.9052000000000362,
+          "minMs": 1.9052000000000362,
+          "maxMs": 1.9052000000000362
+        },
+        "adapterPreparation": {
+          "count": 1,
+          "meanMs": 1.744899999999916,
+          "p95Ms": 1.744899999999916,
+          "minMs": 1.744899999999916,
+          "maxMs": 1.744899999999916
+        },
+        "adapterEvaluation": {
+          "count": 1,
+          "meanMs": 1.0207000000000335,
+          "p95Ms": 1.0207000000000335,
+          "minMs": 1.0207000000000335,
+          "maxMs": 1.0207000000000335
+        },
+        "projection": {
+          "count": 1,
+          "meanMs": 1.6198000000000548,
+          "p95Ms": 1.6198000000000548,
+          "minMs": 1.6198000000000548,
+          "maxMs": 1.6198000000000548
+        },
+        "adapterTotal": {
+          "count": 1,
+          "meanMs": 4.385400000000004,
+          "p95Ms": 4.385400000000004,
+          "minMs": 4.385400000000004,
+          "maxMs": 4.385400000000004
+        },
+        "repeatedEvaluation": {
+          "count": 2,
+          "meanMs": 0.9336500000000001,
+          "p95Ms": 0.9361000000000104,
+          "minMs": 0.9311999999999898,
+          "maxMs": 0.9361000000000104
+        },
+        "repeatedProjection": {
+          "count": 2,
+          "meanMs": 1.6310000000000286,
+          "p95Ms": 1.7349000000000387,
+          "minMs": 1.5271000000000186,
+          "maxMs": 1.7349000000000387
+        },
+        "validation": {
+          "count": 1,
+          "meanMs": 4.619699999999966,
+          "p95Ms": 4.619699999999966,
+          "minMs": 4.619699999999966,
+          "maxMs": 4.619699999999966
+        },
+        "peerBaseline": {
+          "count": 1,
+          "meanMs": 1.2823999999999387,
+          "p95Ms": 1.2823999999999387,
+          "minMs": 1.2823999999999387,
+          "maxMs": 1.2823999999999387
+        },
+        "peerStress": {
+          "count": 1,
+          "meanMs": 0.9446000000000367,
+          "p95Ms": 0.9446000000000367,
+          "minMs": 0.9446000000000367,
+          "maxMs": 0.9446000000000367
+        }
+      },
+      "evidence": {
+        "meanBytes": 42678,
+        "maxBytes": 42678,
+        "semanticSha256": "c3b5f27e5e6962d96d4d09c852ba6fe417d3cbf577514441ef8dcb3cf34cb085"
+      },
+      "outcomes": {
+        "FD-01:DOES_NOT_APPLY": 1,
+        "FD-02:DOES_NOT_APPLY": 1,
+        "FD-03:DOES_NOT_APPLY": 1,
+        "FD-04:DOES_NOT_APPLY": 1,
+        "FD-05:DOES_NOT_APPLY": 1,
+        "FD-06:DOES_NOT_APPLY": 1,
+        "FD-P58:DOES_NOT_APPLY": 1
+      },
+      "calendarCertainty": {
+        "COMPUTED": 1
+      },
+      "memory": {
+        "before": {
+          "rss": 93863936,
+          "heapUsed": 12664184
+        },
+        "sampledPeak": {
+          "rss": 94150656,
+          "heapUsed": 14853840
+        },
+        "beforeFinalGc": {
+          "rss": 94150656,
+          "heapUsed": 14878912
+        },
+        "afterGc": {
+          "rss": 94507008,
+          "heapUsed": 13294392
+        },
+        "heapGrowthAfterGcBytes": 630208,
+        "maxRssLifetimeBytes": 96063488
+      },
+      "gc": {
+        "observed": true,
+        "forcedAvailable": true,
+        "count": 2,
+        "durationMs": 3.258900001645088,
+        "forcedCount": 1,
+        "byKind": {
+          "1": 1,
+          "4": 1
+        }
+      },
+      "peerStress": {
+        "synthetic": true,
+        "canonicalRelations": 1,
+        "extraNonActivatingRelations": 32,
+        "samples": 1,
+        "meanDeltaMs": -0.33779999999990196,
+        "limitation": "Fixed canonical FREL cost cannot be disabled independently; this is extra synthetic NONE-edge stress, not source-authorized interoperability."
+      }
+    },
+    {
+      "charts": 10,
+      "wallMs": 129.13869999999997,
+      "timings": {
+        "castAndDigest": {
+          "count": 10,
+          "meanMs": 0.9193099999999618,
+          "p95Ms": 1.205699999999979,
+          "minMs": 0.7605999999998403,
+          "maxMs": 1.205699999999979
+        },
+        "m5Preparation": {
+          "count": 10,
+          "meanMs": 0.47988000000002556,
+          "p95Ms": 0.5080000000000382,
+          "minMs": 0.4270000000000209,
+          "maxMs": 0.5080000000000382
+        },
+        "m5Evaluation": {
+          "count": 10,
+          "meanMs": 0.8134199999999965,
+          "p95Ms": 1.4326000000000931,
+          "minMs": 0.5990000000001601,
+          "maxMs": 1.4326000000000931
+        },
+        "adapterPreparation": {
+          "count": 10,
+          "meanMs": 1.3528599999999642,
+          "p95Ms": 1.4970999999999322,
+          "minMs": 1.2576000000001386,
+          "maxMs": 1.4970999999999322
+        },
+        "adapterEvaluation": {
+          "count": 10,
+          "meanMs": 0.8301500000000146,
+          "p95Ms": 1.2617999999999938,
+          "minMs": 0.6096999999999753,
+          "maxMs": 1.2617999999999938
+        },
+        "projection": {
+          "count": 10,
+          "meanMs": 1.3956899999999905,
+          "p95Ms": 1.8763999999999896,
+          "minMs": 1.2773999999999432,
+          "maxMs": 1.8763999999999896
+        },
+        "adapterTotal": {
+          "count": 10,
+          "meanMs": 3.5786999999999694,
+          "p95Ms": 4.149999999999977,
+          "minMs": 3.1829999999997654,
+          "maxMs": 4.149999999999977
+        },
+        "repeatedEvaluation": {
+          "count": 20,
+          "meanMs": 0.7437799999999924,
+          "p95Ms": 1.0753000000001975,
+          "minMs": 0.5108000000000175,
+          "maxMs": 1.342300000000023
+        },
+        "repeatedProjection": {
+          "count": 20,
+          "meanMs": 1.4278399999999976,
+          "p95Ms": 1.9095000000002074,
+          "minMs": 1.2265999999999622,
+          "maxMs": 2.010400000000118
+        },
+        "validation": {
+          "count": 1,
+          "meanMs": 4.348800000000097,
+          "p95Ms": 4.348800000000097,
+          "minMs": 4.348800000000097,
+          "maxMs": 4.348800000000097
+        },
+        "peerBaseline": {
+          "count": 10,
+          "meanMs": 0.7677599999999757,
+          "p95Ms": 1.4008000000000038,
+          "minMs": 0.5119999999999436,
+          "maxMs": 1.4008000000000038
+        },
+        "peerStress": {
+          "count": 10,
+          "meanMs": 0.717579999999964,
+          "p95Ms": 1.1394999999999982,
+          "minMs": 0.5092000000001917,
+          "maxMs": 1.1394999999999982
+        }
+      },
+      "evidence": {
+        "meanBytes": 42603.6,
+        "maxBytes": 43261,
+        "semanticSha256": "d34670b5f9166073a61f661765a997a4ffa76032cc9a94badab00b38522f2e4b"
+      },
+      "outcomes": {
+        "FD-01:DOES_NOT_APPLY": 10,
+        "FD-02:DOES_NOT_APPLY": 10,
+        "FD-03:DOES_NOT_APPLY": 10,
+        "FD-04:DOES_NOT_APPLY": 10,
+        "FD-05:DOES_NOT_APPLY": 10,
+        "FD-06:DOES_NOT_APPLY": 8,
+        "FD-P58:DOES_NOT_APPLY": 8,
+        "FD-06:APPLIES": 2,
+        "FD-P58:UNRESOLVED": 2
+      },
+      "calendarCertainty": {
+        "COMPUTED": 10
+      },
+      "memory": {
+        "before": {
+          "rss": 94515200,
+          "heapUsed": 13312168
+        },
+        "sampledPeak": {
+          "rss": 97652736,
+          "heapUsed": 30507056
+        },
+        "beforeFinalGc": {
+          "rss": 97992704,
+          "heapUsed": 25748240
+        },
+        "afterGc": {
+          "rss": 97017856,
+          "heapUsed": 13543936
+        },
+        "heapGrowthAfterGcBytes": 231768,
+        "maxRssLifetimeBytes": 99971072
+      },
+      "gc": {
+        "observed": true,
+        "forcedAvailable": true,
+        "count": 9,
+        "durationMs": 8.585199996829033,
+        "forcedCount": 1,
+        "byKind": {
+          "1": 8,
+          "4": 1
+        }
+      },
+      "peerStress": {
+        "synthetic": true,
+        "canonicalRelations": 1,
+        "extraNonActivatingRelations": 32,
+        "samples": 10,
+        "meanDeltaMs": -0.05018000000001166,
+        "limitation": "Fixed canonical FREL cost cannot be disabled independently; this is extra synthetic NONE-edge stress, not source-authorized interoperability."
+      }
+    },
+    {
+      "charts": 100,
+      "wallMs": 1050.4377000000002,
+      "timings": {
+        "castAndDigest": {
+          "count": 100,
+          "meanMs": 0.7677690000000098,
+          "p95Ms": 1.1090999999998985,
+          "minMs": 0.656800000000203,
+          "maxMs": 1.163000000000011
+        },
+        "m5Preparation": {
+          "count": 100,
+          "meanMs": 0.47018300000000407,
+          "p95Ms": 0.5726000000004206,
+          "minMs": 0.3891000000000986,
+          "maxMs": 0.7017000000000735
+        },
+        "m5Evaluation": {
+          "count": 100,
+          "meanMs": 0.5354380000000014,
+          "p95Ms": 0.9183000000000447,
+          "minMs": 0.38429999999993925,
+          "maxMs": 1.9205000000001746
+        },
+        "adapterPreparation": {
+          "count": 100,
+          "meanMs": 1.2470349999999848,
+          "p95Ms": 1.6172999999998865,
+          "minMs": 1.1112000000002809,
+          "maxMs": 1.8740999999999985
+        },
+        "adapterEvaluation": {
+          "count": 100,
+          "meanMs": 0.5268129999999883,
+          "p95Ms": 0.7708000000000084,
+          "minMs": 0.4018999999998414,
+          "maxMs": 1.634999999999991
+        },
+        "projection": {
+          "count": 100,
+          "meanMs": 1.396368999999995,
+          "p95Ms": 1.8252999999999702,
+          "minMs": 1.209100000000035,
+          "maxMs": 2.1673000000000684
+        },
+        "adapterTotal": {
+          "count": 100,
+          "meanMs": 3.170216999999968,
+          "p95Ms": 4.141500000000178,
+          "minMs": 2.7518999999997504,
+          "maxMs": 4.4990999999999985
+        },
+        "repeatedEvaluation": {
+          "count": 200,
+          "meanMs": 0.4952904999999987,
+          "p95Ms": 0.6836000000000695,
+          "minMs": 0.39810000000011314,
+          "maxMs": 0.9613999999999123
+        },
+        "repeatedProjection": {
+          "count": 200,
+          "meanMs": 1.376057499999996,
+          "p95Ms": 1.817199999999957,
+          "minMs": 1.1829999999999927,
+          "maxMs": 2.313800000000356
+        },
+        "validation": {
+          "count": 4,
+          "meanMs": 4.030874999999924,
+          "p95Ms": 4.498399999999947,
+          "minMs": 3.8099999999999454,
+          "maxMs": 4.498399999999947
+        },
+        "peerBaseline": {
+          "count": 100,
+          "meanMs": 0.4914260000000104,
+          "p95Ms": 0.6458999999999833,
+          "minMs": 0.39200000000005275,
+          "maxMs": 1.022000000000162
+        },
+        "peerStress": {
+          "count": 100,
+          "meanMs": 0.4919630000000143,
+          "p95Ms": 0.7382999999999811,
+          "minMs": 0.3726999999998952,
+          "maxMs": 1.1338000000000648
+        }
+      },
+      "evidence": {
+        "meanBytes": 42667.16,
+        "maxBytes": 43261,
+        "semanticSha256": "a33f2bf806cd5c13f2b04651573b89cc96aaae50fea529a9320a40a2a2c01d53"
+      },
+      "outcomes": {
+        "FD-01:DOES_NOT_APPLY": 100,
+        "FD-02:DOES_NOT_APPLY": 76,
+        "FD-03:DOES_NOT_APPLY": 100,
+        "FD-04:DOES_NOT_APPLY": 100,
+        "FD-05:DOES_NOT_APPLY": 100,
+        "FD-06:DOES_NOT_APPLY": 92,
+        "FD-P58:DOES_NOT_APPLY": 92,
+        "FD-06:APPLIES": 8,
+        "FD-P58:UNRESOLVED": 8,
+        "FD-02:APPLIES": 24
+      },
+      "calendarCertainty": {
+        "COMPUTED": 100
+      },
+      "memory": {
+        "before": {
+          "rss": 95055872,
+          "heapUsed": 13633728
+        },
+        "sampledPeak": {
+          "rss": 99639296,
+          "heapUsed": 39319632
+        },
+        "beforeFinalGc": {
+          "rss": 99151872,
+          "heapUsed": 27814008
+        },
+        "afterGc": {
+          "rss": 99266560,
+          "heapUsed": 14061256
+        },
+        "heapGrowthAfterGcBytes": 427528,
+        "maxRssLifetimeBytes": 102711296
+      },
+      "gc": {
+        "observed": true,
+        "forcedAvailable": true,
+        "count": 85,
+        "durationMs": 41.73089998587966,
+        "forcedCount": 1,
+        "byKind": {
+          "1": 80,
+          "4": 3,
+          "8": 2
+        }
+      },
+      "peerStress": {
+        "synthetic": true,
+        "canonicalRelations": 1,
+        "extraNonActivatingRelations": 32,
+        "samples": 100,
+        "meanDeltaMs": 0.0005370000000038955,
+        "limitation": "Fixed canonical FREL cost cannot be disabled independently; this is extra synthetic NONE-edge stress, not source-authorized interoperability."
+      }
+    },
+    {
+      "charts": 1152,
+      "wallMs": 10653.0082,
+      "timings": {
+        "castAndDigest": {
+          "count": 1152,
+          "meanMs": 0.7353967881944321,
+          "p95Ms": 1.1292999999996027,
+          "minMs": 0.6077000000004773,
+          "maxMs": 2.6520000000000437
+        },
+        "m5Preparation": {
+          "count": 1152,
+          "meanMs": 0.4585240451388716,
+          "p95Ms": 0.5586000000002969,
+          "minMs": 0.35500000000047294,
+          "maxMs": 0.9720999999990454
+        },
+        "m5Evaluation": {
+          "count": 1152,
+          "meanMs": 0.48507274305556713,
+          "p95Ms": 0.8197000000000116,
+          "minMs": 0.3572999999996682,
+          "maxMs": 1.970299999999952
+        },
+        "adapterPreparation": {
+          "count": 1152,
+          "meanMs": 1.2337734375000133,
+          "p95Ms": 1.720100000000457,
+          "minMs": 1.0509999999994761,
+          "maxMs": 2.5875999999998385
+        },
+        "adapterEvaluation": {
+          "count": 1152,
+          "meanMs": 0.4801661458333213,
+          "p95Ms": 0.8055000000003929,
+          "minMs": 0.36409999999978027,
+          "maxMs": 1.3749000000002525
+        },
+        "projection": {
+          "count": 1152,
+          "meanMs": 1.3719606770833046,
+          "p95Ms": 1.8506999999990512,
+          "minMs": 1.1655999999984488,
+          "maxMs": 3.6085000000002765
+        },
+        "adapterTotal": {
+          "count": 1152,
+          "meanMs": 3.085900260416639,
+          "p95Ms": 4.220600000001468,
+          "minMs": 2.5957999999973254,
+          "maxMs": 6.170100000000275
+        },
+        "repeatedEvaluation": {
+          "count": 2304,
+          "meanMs": 0.4673580295138987,
+          "p95Ms": 0.7317000000002736,
+          "minMs": 0.345499999999447,
+          "maxMs": 1.8159999999998035
+        },
+        "repeatedProjection": {
+          "count": 2304,
+          "meanMs": 1.35035859375001,
+          "p95Ms": 1.8176000000003114,
+          "minMs": 1.1509000000005472,
+          "maxMs": 3.6895000000004075
+        },
+        "validation": {
+          "count": 36,
+          "meanMs": 3.699730555555549,
+          "p95Ms": 4.933599999998478,
+          "minMs": 3.0572000000001935,
+          "maxMs": 5.0988000000015745
+        },
+        "peerBaseline": {
+          "count": 100,
+          "meanMs": 0.46843299999998633,
+          "p95Ms": 0.6131000000000313,
+          "minMs": 0.36970000000019354,
+          "maxMs": 0.9895000000001346
+        },
+        "peerStress": {
+          "count": 100,
+          "meanMs": 0.45264800000002653,
+          "p95Ms": 0.7435999999997875,
+          "minMs": 0.35410000000001673,
+          "maxMs": 1.0590000000001965
+        }
+      },
+      "evidence": {
+        "meanBytes": 42705.17534722222,
+        "maxBytes": 43782,
+        "semanticSha256": "bd690e8536c255e6d6c0b695109ffa4c58c1b4d6b9d8f856a87e086af9992172"
+      },
+      "outcomes": {
+        "FD-01:DOES_NOT_APPLY": 1138,
+        "FD-02:DOES_NOT_APPLY": 970,
+        "FD-03:DOES_NOT_APPLY": 1152,
+        "FD-04:DOES_NOT_APPLY": 1138,
+        "FD-05:DOES_NOT_APPLY": 1152,
+        "FD-06:DOES_NOT_APPLY": 998,
+        "FD-P58:DOES_NOT_APPLY": 1062,
+        "FD-06:APPLIES": 154,
+        "FD-P58:UNRESOLVED": 90,
+        "FD-02:APPLIES": 182,
+        "FD-04:UNRESOLVED": 14,
+        "FD-01:UNRESOLVED": 14
+      },
+      "calendarCertainty": {
+        "COMPUTED": 1152
+      },
+      "memory": {
+        "before": {
+          "rss": 99266560,
+          "heapUsed": 14064568
+        },
+        "sampledPeak": {
+          "rss": 114839552,
+          "heapUsed": 46730088
+        },
+        "beforeFinalGc": {
+          "rss": 107732992,
+          "heapUsed": 31006872
+        },
+        "afterGc": {
+          "rss": 107261952,
+          "heapUsed": 13460024
+        },
+        "heapGrowthAfterGcBytes": -604544,
+        "maxRssLifetimeBytes": 116686848
+      },
+      "gc": {
+        "observed": true,
+        "forcedAvailable": true,
+        "count": 870,
+        "durationMs": 442.126099973917,
+        "forcedCount": 1,
+        "byKind": {
+          "1": 821,
+          "4": 25,
+          "8": 24
+        }
+      },
+      "peerStress": {
+        "synthetic": true,
+        "canonicalRelations": 1,
+        "extraNonActivatingRelations": 32,
+        "samples": 100,
+        "meanDeltaMs": -0.015784999999959803,
+        "limitation": "Fixed canonical FREL cost cannot be disabled independently; this is extra synthetic NONE-edge stress, not source-authorized interoperability."
+      }
+    }
+  ],
+  "limitations": [
+    "No independently certified natal goldens or source/adoption authority.",
+    "Warm process includes both baseline and adapter modules; maxRSS is lifetime, sampled heap/RSS can miss transient peaks.",
+    "Adapter total includes its backend recast; baseline cast/preparation/evaluation are reported separately.",
+    "Per-run GC deltas exclude initial forced collection and include final forced collection; timings vary with JIT, scheduler and hardware.",
+    "Cold workers are fresh Node processes; OS caches are not reset and single cold observations are not an optimization comparison.",
+    "All evidence is streamed, not retained; repeated calls assert byte determinism, not an optimization or cache."
+  ]
+}
