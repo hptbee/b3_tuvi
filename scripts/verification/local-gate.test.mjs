@@ -4,10 +4,24 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { Writable } from 'node:stream';
-import { parseArgs, observeOutput, classify, runCommand, selectedExit, findNpmCli, commandEnvironment } from './local-gate.mjs';
+import { parseArgs, observeOutput, classify, runCommand, selectedExit, findNpmCli, commandEnvironment, validateCoverage, dirtyBackendBlocked, readinessFor } from './local-gate.mjs';
 import { buildPlan, BACKEND_REGISTRY, backendAreas } from './local-plan.mjs';
 import { unitTests, integrationTests, serialTests } from '../../backend/scripts/runTests.mjs';
 import { EOL_FILES } from './eol-audit.mjs';
+import { aggregate } from './local-gate.mjs';
+
+test('serial failure area summaries use occurrence telemetry rather than absent stdout headers',()=>{
+    const registry=BACKEND_REGISTRY.map((file,occurrence)=>({file,occurrence,state:'PENDING',exitCode:null,signal:null}));
+    const first=registry.find(row=>row.file==='test/formationsV3Status.test.mjs');
+    const second=registry.find(row=>row.file==='test/formationsV3Sources.test.mjs');
+    Object.assign(first,{state:'PASS',exitCode:0});Object.assign(second,{state:'FAIL',exitCode:7});
+    const areas=aggregate([{id:'backend-ci',backend:true,status:'FAIL',areas:['Backend'],executionEvidence:{registry},counts:{files:[],tap:{tests:0}}}]);
+    assert.equal(areas.M5.PASS,1);assert.equal(areas.M5.FAIL,1);
+    assert.ok(areas.M5.NOT_RUN>0);
+    const pending=areas.M5.details.find(row=>row.id.endsWith('test/formationsV3Definitions.test.mjs'));
+    assert.equal(pending.status,'NOT_RUN');
+});
+import { EXECUTION_EVIDENCE_SCHEMA, createExecutionEvidence, validateExecutionEvidence } from '../../backend/scripts/testExecutionEvidence.mjs';
 const sink = () => new Writable({ write(_chunk, _encoding, done) { done(); } });
 const blank = () => ({ workerJobs: 2, exitCode: 0, signal: null, timedOut: false, spawnError: null, stdoutTail: '', stderrTail: '', counts: observeOutput().state });
 
@@ -31,10 +45,10 @@ test('CLI selects only known groups with bounded parallelism and no ambiguous op
     for (const args of [['--jobs','16'],['--jobs','auto'],['--groups','x'],['--groups','backend,backend'],['--output'],['--run','--plan'],['--run','--run'],['--write']]) assert.throws(() => parseArgs(args));
 });
 
-test('TAP and Vitest observation distinguishes script executions, cases and skipped cases', () => {
+test('TAP and Vitest observation distinguishes script executions, skipped, todo and cancelled cases', () => {
     const o = observeOutput();
-    for (const line of ['--- test/first.test.mjs','TAP version 13','# tests 4','# pass 3','# fail 0','# skipped 1','# duration_ms 5', '# tests 2','# pass 2','# fail 0', '\u001b[32m Tests  12 passed | 2 skipped (14)\u001b[39m']) o.line(line);
-    assert.deepEqual(o.state.tap, { tests: 6, pass: 5, fail: 0, skipped: 1 });
+    for (const line of ['--- test/first.test.mjs','TAP version 13','# tests 4','# pass 3','# fail 0','# skipped 1','# todo 2','# cancelled 1','# duration_ms 5', '# tests 2','# pass 2','# fail 0', '\u001b[32m Tests  12 passed | 2 skipped (14)\u001b[39m']) o.line(line);
+    assert.deepEqual(o.state.tap, { tests: 6, pass: 5, fail: 0, skipped: 1, todo: 2, cancelled: 1 });
     assert.deepEqual(o.state.files, [{ file: 'test/first.test.mjs', failed: false }]);
     assert.deepEqual(o.state.vitest, { total: 14, pass: 12, fail: 0, skipped: 2 });
 });
@@ -71,8 +85,49 @@ test('zero backend exit requires every canonical concurrent execution header, in
     const raw = blank();
     assert.equal(classify({ backend: true }, raw).status, 'FAIL');
     raw.counts.files = BACKEND_REGISTRY.filter(f => !serialTests.includes(f)).map(file => ({ file, failed: false, tapTests: null }));
+    assert.equal(classify({ backend: true }, raw).status, 'FAIL', 'stdout inventory alone cannot prove per-file completion');
+    raw.executionEvidence = { schema: EXECUTION_EVIDENCE_SCHEMA, mode: 'concurrent', complete: true, runnerExitCode: 0,
+        registry: BACKEND_REGISTRY.map((file, occurrence) => ({ file, occurrence, state: 'PASS', exitCode: 0, signal: null })) };
     assert.equal(classify({ backend: true }, raw).status, 'PASS');
-    raw.counts.files.pop(); assert.equal(classify({ backend: true }, raw).status, 'FAIL');
+    raw.executionEvidence.registry.pop(); assert.equal(classify({ backend: true }, raw).reason, 'EXECUTION_INVENTORY_MISMATCH');
+});
+
+test('serial and concurrent backend modes both require exact registered per-file telemetry', () => {
+    for (const [workerJobs, mode] of [[1, 'serial'], [2, 'concurrent']]) {
+        const raw = blank(); raw.workerJobs = workerJobs;
+        raw.executionEvidence = { schema: EXECUTION_EVIDENCE_SCHEMA, mode, complete: true, runnerExitCode: 0,
+            registry: BACKEND_REGISTRY.map((file, occurrence) => ({ file, occurrence, state: 'PASS', exitCode: 0, signal: null })) };
+        assert.equal(classify({ backend: true }, raw).status, 'PASS', mode);
+        raw.executionEvidence.registry[0] = { ...raw.executionEvidence.registry[0], state: 'FAIL', exitCode: 1 };
+        assert.equal(classify({ backend: true }, raw).reason, 'EXECUTION_INCOMPLETE', mode);
+        raw.executionEvidence.registry[0] = { ...raw.executionEvidence.registry[0], state: 'PASS', exitCode: 0 };
+        raw.executionEvidence.mode = mode === 'serial' ? 'concurrent' : 'serial';
+        assert.equal(classify({ backend: true }, raw).reason, 'EXECUTION_MODE_MISMATCH', mode);
+    }
+});
+
+test('TAP todo and cancelled declarations make readiness incomplete despite successful exits', () => {
+    const raw = blank(); raw.counts.tap = { tests: 4, pass: 4, fail: 0, skipped: 0, todo: 1, cancelled: 0 };
+    assert.equal(classify({ args: ['--test'] }, raw).status, 'PASS');
+    assert.deepEqual(readinessFor(0, true, [raw]), { readiness: 'INCOMPLETE', skipped: 0, todo: 1, cancelled: 0 });
+    raw.counts.tap.todo = 0; raw.counts.tap.cancelled = 1;
+    assert.equal(readinessFor(0, true, [raw]).readiness, 'INCOMPLETE');
+    assert.equal(readinessFor(0, true, [{ counts: observeOutput().state }]).readiness, 'PASS');
+});
+
+test('dirty repository blocks only canonical backend execution and leaves focused groups runnable', () => {
+    assert.equal(dirtyBackendBlocked({ backend: true }, true), true);
+    assert.equal(dirtyBackendBlocked({ backend: true }, false), false);
+    assert.equal(dirtyBackendBlocked({ backend: false }, true), false);
+});
+
+test('coverage evidence requires fresh, well-formed standard metrics with bounded values', () => {
+    const total = Object.fromEntries(['lines', 'statements', 'functions', 'branches'].map(metric => [metric, { total: 10, covered: 9, skipped: 0, pct: 90 }]));
+    assert.deepEqual(validateCoverage({ total }, { modifiedAt: 1001, startedAt: 1000 }), { valid: true, total });
+    assert.equal(validateCoverage({}, { modifiedAt: 1001, startedAt: 1000 }).valid, false);
+    assert.equal(validateCoverage({ total: { ...total, branches: undefined } }, { modifiedAt: 1001, startedAt: 1000 }).valid, false);
+    assert.equal(validateCoverage({ total: { ...total, lines: { ...total.lines, pct: 101 } } }, { modifiedAt: 1001, startedAt: 1000 }).valid, false);
+    assert.equal(validateCoverage({ total }, { modifiedAt: 999, startedAt: 1000 }).reason, 'STALE_COVERAGE_EVIDENCE');
 });
 
 test('actual subprocess preserves stderr, exact exit7, UTF8 and arguments containing spaces/metacharacters', async t => {
@@ -122,12 +177,15 @@ test('real orchestrator writes truthful failure evidence, continues independent 
 });
 
 
-test('LV001 serial backend mode uses canonical exit/TAP/coverage evidence; concurrent inventory stays strict', () => {
+test('serial backend mode requires per-file evidence; frontend and ordinary node gates stay strict', () => {
     const raw = { ...blank(), workerJobs: 1 };
     assert.equal(classify({ backend: true }, raw).status, 'FAIL');
     raw.counts.tap = { tests: 12, pass: 12, fail: 0, skipped: 0 };
+    assert.equal(classify({ backend: true }, raw).status, 'FAIL', 'aggregate TAP counts do not prove serial file completion');
+    raw.executionEvidence = { schema: EXECUTION_EVIDENCE_SCHEMA, mode: 'serial', complete: true, runnerExitCode: 0,
+        registry: BACKEND_REGISTRY.map((file, occurrence) => ({ file, occurrence, state: 'PASS', exitCode: 0, signal: null })) };
     const result = classify({ backend: true }, raw);
-    assert.equal(result.status, 'PASS'); assert.match(result.completionEvidence, /NOT_PER_FILE/);
+    assert.equal(result.status, 'PASS'); assert.match(result.completionEvidence, /PER_FILE/);
     assert.equal(classify({ backend: true }, { ...raw, workerJobs: 2 }).status, 'FAIL');
     assert.equal(classify({ args: ['--test'] }, blank()).status, 'FAIL');
     const allSkipped = blank(); allSkipped.counts.vitest = { total: 5, pass: 0, fail: 0, skipped: 5 };
@@ -153,6 +211,8 @@ test('LV003 trusted-base injection is scoped; synthetic repositories retain thei
         assert.equal(env.TEST_JOBS, '2'); assert.equal(env.SENTINEL, 'retained');
     }
     assert.deepEqual(parent, { Path: 'SYNTHETIC_PATH', SENTINEL: 'retained' });
+    assert.equal(commandEnvironment(plan.find(s => s.backend), { parent, base: 'trusted-base', jobs: 2, evidencePath: 'fresh-run.json' }).B3_TEST_EXECUTION_REPORT, 'fresh-run.json');
+    assert.equal(commandEnvironment(plan.find(s => s.id === 'tooling-tests'), { parent, jobs: 2, evidencePath: 'must-not-leak.json' }).B3_TEST_EXECUTION_REPORT, undefined);
     assert.equal(commandEnvironment({}, { parent: { RESEARCH_CI_BASE: 'caller-owned' }, base: 'injected', jobs: 1 }).RESEARCH_CI_BASE, 'caller-owned');
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-env-scope-'));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
