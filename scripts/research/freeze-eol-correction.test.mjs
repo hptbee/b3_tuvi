@@ -270,7 +270,9 @@ test('L4: the pending EOL correction keeps the superseded pin and stays unauthor
 const SYNTHETIC_OWNER_REF = 'hptbee https://github.com/hptbee/b3_tuvi/issues/999999';
 const oldL4Holds = (cfg, patch) => Object.keys(patch.frozenOverrides).every((file) => cfg.frozenOverrides?.[file] === undefined);
 function appliedFixture(authorizedBy = SYNTHETIC_OWNER_REF) {
-  const patch = read(PATCH), baseConfig = read(CONFIG), manifest = read(baseConfig.frozenManifest);
+  // The base is the pre-correction config from Git (HEAD, or the parent of the commit that introduced the
+  // correction), never the live working file: after a correct owner application the live file already holds it.
+  const patch = read(PATCH), baseConfig = loadBaseConfig({ patch, configPath: CONFIG }), manifest = read(baseConfig.frozenManifest);
   const config = structuredClone(baseConfig);
   for (const [file, o] of Object.entries(patch.frozenOverrides)) config.frozenOverrides[file] = { sha256: o.sha256, reason: patch.reason, authorizedBy, supersedesPin: o.supersedesPin, gitBlob: o.gitBlob };
   config.policyChanges.push({ key: 'frozenOverrides', reason: patch.reason, authorizedBy });
