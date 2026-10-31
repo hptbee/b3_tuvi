@@ -53,14 +53,14 @@ Labels: `SOURCE_FACT` (checked here, with the method), `ENGINEERING_DECISION`, `
 | **R-1** EOL frozen-pin correction | `main` research CI fails (V11) | **Adopt the prepared patch** ([runbook](OD_RESEARCH_FREEZE_EOL_OWNER_RUNBOOK.md)). The original CRLF pins stay as history. | Patch prepared; #319 now requires an owner login plus a repository URL, and a new declaration. | The owner authors and signs the config commit (OA-1). |
 | **Batch37** existing authorization | Agent paraphrase with no reference (V13). It is grandfathered: `checkOverrides` holds an unchanged base entry only to the basic check. | **Retain, classify as `AGENT_PARAPHRASE_UNREFERENCED`, and optionally ratify.** The text cannot be rewritten, because `policyChanges` is add-only and an edited override would need a new authorization. It is not precedent. | None | Optional: a separate owner-signed commit adding a ratification record file (runbook §7). Without it, the classification stays recorded and nothing changes. |
 | **E-1 / GAP-P1-02** Base record must be on the default branch | Implemented in #319 (`ADOPTION_BASE_NOT_ON_DEFAULT_BRANCH`; tests G04b and G04c pass) | **Accept.** | Done | None |
-| **E-2 / GAP-P1-04** Where the enforcement code comes from | Not done. The enforcer is not wired into `ci.yml`. The research validators and `check-star-ledger.mjs` already run **head** code, so a PR can change the code that judges it. | **Base-revision code for every gate that judges governed paths:** CI runs the enforcer, `validate-research.mjs` and `check-star-ledger.mjs` from a checkout of the merge-base (`git worktree add <tmp> <base>`), against the head tree. A PR that changes those scripts is then judged by the old scripts, and the new scripts take effect only after merge. **Limit:** `pull_request` runs take `ci.yml` and `.github/scripts/` from the PR's merge ref, so a PR can still edit the workflow to skip or replace the step. E-2 therefore holds only together with owner control of `/.github/`, through CO-1 or its alternative. This record moves E-2 ahead of G1 (the matrix placed it with G6). Earlier is stricter, and E-2 does not depend on G6. | Engineering PR under `scripts/release/` and `.github/`, owner-reviewed | Owner review of that PR (CO-1 or its alternative) |
+| **E-2 / GAP-P1-04** Where the enforcement code comes from | Not done. The enforcer is not wired into `ci.yml`. The research validators and `check-star-ledger.mjs` already run **head** code, so a PR can change the code that judges it. | **Base-revision code for every gate that judges governed paths:** CI runs the enforcer, `validate-research.mjs` and `check-star-ledger.mjs` from a checkout of the merge-base (`git worktree add <tmp> <base>`), against the head tree. A PR that changes those scripts is then judged by the old scripts, and the new scripts take effect only after merge. **Limit:** `pull_request` runs take `ci.yml` and `.github/scripts/` from the PR's merge ref, so a PR can still edit the workflow to skip or replace the step. E-2 therefore holds only together with owner control of `/.github/`, through CO-1 or its alternative. This record moves E-2 ahead of G1 (the matrix placed it with G6). Earlier is stricter, and E-2 does not depend on G6. | **Partly built (2026-10-31):** `scripts/trust/run-at-base.mjs` materialises the base revision's `scripts/`, `backend/src/`, `backend/scripts/`, `package.json` and `backend/package.json` and runs a validator from there against the head tree, failing closed (base must be an ancestor of HEAD and of `origin/main`; no symlinks or gitlinks). Not wired into `ci.yml` (owner-controlled); see §7. `validate-research.mjs` refuses, before any dynamic import, a `policy.reuse.*` module or any file in its static relative-import closure whose bytes differ from the base, whose path passes through a symbolic link or junction, or that uses an unsupported loader construct (`require`, `createRequire`, `import.meta.resolve`, `module.register`, `eval`, `new Function`) (`reuseClosureProblems`); that refusal protects only once it is itself on the base. | Owner review and the `ci.yml` change of §7 (CO-1 or its alternative) |
 | **Attestation on trusted base** | Activation is read only from the merge-base and the target tips (V9) | **Keep base-anchored activation as built.** Activation needs a record that is both on the base and on every target tip. | Done (#290, #319) | None |
 | **G1** Revision 3.1, R1–R5 | Not adopted | **Adopt R1–R5 as written, in English and Vietnamese,** once OA-0 and OA-1 are in place. One named addition to R5: "Every commit of the adopting pull request is signed by the bootstrap owner's OA-1 out-of-band-pinned, owner-held signing key; `ownerStatement.url` names that pull request." A commit cannot contain its own sha, and `policyAdoption.js` accepts only pull-request or issue URLs, so the URL names the PR. The enforcer does not check the signature. Signature checking is an owner verification step (§4), stated as a residual risk. | Enforcer built, `INERT` | A signed adoption commit with the governance diff, pin updates and the adoption record |
 | **G2** First-time attestation for a never-committed report | Not decided | **Allow.** Retroactive attestation stays refused (`ATTEST_RETROACTIVE`). | Validator ready | Answered in the G1 statement |
 | **G3** Request ids in clear or hashed | Not decided | **Clear in `/1`.** A hashed form would be a new schema version. | Ready | Answered in the G1 statement |
 | **G4** Historical `tu_vi` provenance | Released, shortfall known but not yet disclosed | **T1.** `RETAINED_PRE_AMENDMENT_PROVENANCE_SHORTFALL_DISCLOSED`, using the §4.4 disclosure text. No post-hoc attestation. Re-review only at the next substantive revision. Rejected: T3 withdrawal (no content defect is recorded, and no withdrawal mechanism exists); T1+ (back-fill). | Disclosure text prepared | A signed G4 answer, then a signed disclosure PR |
 | **G5** K0 vs K1a | K0 (withheld, unrecorded) | **K0 now. Adopt K1a with I1–I6 and S2–S5, effective only after G6.** K1a is the only path that corrects the Thiên Tướng / Quan Lộc text without a manufactured rejection or a re-review of the flawed digest. Rejected: K2–K4 (closure brief §3.4). | Spec ready; code not built | A signed G5 answer; S2 and S3 are separate owner-reviewed PRs |
-| **Source/reviewer evidence independence** | Partly mechanical (decision record Q10) | **Adopt three rules:** (a) a review never certifies a source: source status (`authenticated`, `originalEditionAuthenticated`, `expertVerified`) changes only through its own evidence; (b) the reviewer is never the agent that located, transcribed or authored the passage or the unit, and is checked by agent id in the attestation; (c) whether the reviewer relied on material outside the bundle stays `BLOCKED` and disclosed, never claimed. | Checks (b) exist after G1 | Included in the G1 statement |
+| **Source/reviewer evidence independence** | Partly mechanical (decision record Q10) | **Adopt three rules:** (a) a review never certifies a source: source status (`authenticated`, `originalEditionAuthenticated`, `expertVerified`) changes only through its own evidence; (b) the reviewer is never the agent that located, transcribed or authored the passage or the unit, and is checked by agent id in the attestation **only once a schema carries source-author identity** (see the next column); (c) whether the reviewer relied on material outside the bundle stays `BLOCKED` and disclosed, never claimed. | **Correction (2026-10-31):** the attestation schema `b3.review-attestation/1` has no source-author, transcriber or unit-author field. The code checks only capturer vs reviewer (`ATTEST_CAPTURER_INVALID`, `ATTEST_SELF_ATTESTED`) and reviewer `agentRef` reuse (`ATTEST_AGENT_REUSED`); `INDEPENDENCE_CHECKS` in `reviewAttestation.js` enumerates exactly what is and is not checked (test G10). Rule (b) is therefore **not** mechanically enforced; it needs a new schema version with an author-identity field. | Included in the G1 statement; rule (b) stays a disclosed manual requirement until a schema change is adopted |
 | **G6** Phase 1 wiring | Not done | **Wire after G1, with E-2.** Retire C03, narrow C01, add the enforcer and its tests to `ci.yml`. | Ready | Owner review of the wiring PR |
 
 ## 3. Activation sequence (each step fail-closed)
@@ -113,6 +113,79 @@ git log --first-parent --format='%H %G? %GF %ce %an' $KNOWN_GOOD..origin/main --
 gh api users/hptbee/ssh_signing_keys --jq '.[] | {id, created_at, key}'   # compare with the out-of-band pinned key and its registration date
 ```
 
+The complete audit pathspec is generated from scripts/trust/trust-roots.json read at the trusted base (`git show $KNOWN_GOOD:scripts/trust/trust-roots.mjs > trust-roots.mjs; git show $KNOWN_GOOD:scripts/trust/trust-roots.json > roots.json; node trust-roots.mjs --pathspec --manifest roots.json`). The test `scripts/trust/trust-roots.test.mjs` fails if this block drifts from the manifest, if a CODEOWNERS path is missing from it, or if a non-test module that imports an authority or adoption loader is outside it. The local verifier `scripts/trust/verify-owner-range.mjs` (§7) automates checks (a)–(c). This list supersedes the shorter pathspec above.
+
+<!-- trust-roots:pathspec:begin -->
+```text
+.github
+scripts/release
+scripts/research
+scripts/trust
+scripts/verification
+scripts/review
+backend/src/knowledge/attestation
+backend/src/knowledge/semantics/domainContracts
+docs/planning/adoption
+docs/knowledge/releases
+docs/tuvi/RELEASE_GOVERNANCE_V2.md
+docs/planning/m3-domain-decisions.v1.json
+docs/planning/M3_DECISION_CONTRACT_D1_D6.md
+docs/planning/M3_DECISION_CONTRACT_D3.md
+docs/planning/M3_DECISION_CONTRACT_D8.md
+docs/planning/M3_DECISION_CONTRACT_D8A.md
+docs/planning/M3_DOMAIN_BLOCKER_DECISION_PACKAGE.md
+docs/planning/OD_M1_ATTESTATION_DECISION.md
+docs/planning/OD_M1_FINAL_DECISIONS.md
+package.json
+backend/package.json
+.gitattributes
+docs/planning/OD_RESEARCH_FREEZE_EOL_CORRECTION.pending-config-patch.json
+docs/planning/OD_RESEARCH_FREEZE_EOL_OWNER_RUNBOOK.md
+docs/planning/OD_RESEARCH_FREEZE_EOL_CORRECTION.md
+docs/knowledge/research/v3-domain-rulings-p1/conventions.json
+docs/knowledge/research/star-library-v2
+docs/knowledge/research/supporting-stars-v1
+docs/knowledge/research/contextual-stars-v2/inputs/editorial-vi.json
+docs/knowledge/research/knowledge-first-batch-5
+docs/knowledge/research/knowledge-first-batch-6
+docs/knowledge/research/knowledge-first-batch-7
+docs/knowledge/research/knowledge-first-batch-9
+docs/knowledge/research/knowledge-first-batch-10
+docs/knowledge/research/knowledge-first-batch-11
+docs/knowledge/research/knowledge-first-batch-12
+docs/knowledge/research/knowledge-first-batch-13
+docs/knowledge/research/knowledge-first-batch-18
+docs/knowledge/research/knowledge-first-batch-22
+docs/knowledge/research/knowledge-first-batch-25
+docs/knowledge/research/knowledge-first-batch-31
+docs/knowledge/research/knowledge-first-batch-35
+docs/knowledge/research/knowledge-first-batch-37
+docs/knowledge/sources.json
+docs/knowledge/provenance-contract.json
+docs/knowledge/interpretation-claims.json
+docs/knowledge/interpretation-decisions
+backend/src/knowledge/stars
+backend/src/knowledge/contextualRelease
+backend/src/knowledge/v3Release
+backend/src/knowledge/semantics/profiles
+backend/src/knowledge/semantics/personalPrediction.js
+backend/src/engine/palaceCatalog.js
+backend/scripts/buildStarRelease.mjs
+backend/scripts/buildContextualRelease.mjs
+backend/scripts/buildV3Release.mjs
+backend/scripts/runTests.mjs
+backend/src/knowledge/semantics/interpretationV3/applicability.js
+backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js
+backend/scripts/m3DomainContractMetrics.mjs
+backend/src/routes/starRoutes.js
+backend/src/routes/contextualRoutes.js
+backend/src/routes/v3ReleaseRoutes.js
+backend/src/app.js
+deploy
+.dockerignore
+```
+<!-- trust-roots:pathspec:end -->
+
 | Signal | Proves the owner acted? |
 | --- | --- |
 | PR, issue, comment, review or merge by `hptbee` | **No**, while agents hold the `hptbee` token (V5) |
@@ -136,3 +209,34 @@ No #319 defect makes a protection weaker than #319 claims. F1 and F2 are the tru
 ## 6. Status
 
 Nothing here is adopted. Every recommended decision stays `RECOMMENDED_PENDING_OWNER_ADOPTION` until the owner performs the matching signed action of §4. Hosted CI: `NOT_RUN` (Actions disabled).
+
+## 7. Engineering closure (2026-10-31, Lead A, Claude Opus 5.5)
+
+Engineering only. Nothing here is an owner action, adoption, key or signature. Agents still act with the `hptbee` token (V5), so no GitHub event produced by this work proves owner action.
+
+| Gate | Current | After engineering | Owner action | Remaining risk |
+| --- | --- | --- | --- | --- |
+| OA-0 credential separation | Agents hold the owner token | Unchanged (account administration) | Remove owner credentials from the agent host; create a write-only agent account | Until done, nothing on GitHub distinguishes owner from agent |
+| OA-1 owner signatures | No owner key registered (V7) | `scripts/trust/verify-owner-range.mjs`: every commit in BASE..HEAD must carry exactly one SSH `gpgsig` that `ssh-keygen -Y verify -n git` accepts against a private copy of an allowed-signers file located outside the repository (git's `%G?`, `gpg.program` and repository config are not trusted; replace refs, grafts and shallow clones are refused); base is an ancestor of `origin/main`; merge structure (`^2`, `merge-tree --write-tree`, web-flow committer, PR diff unchanged); `KNOWN_GOOD` ancestry; trust-root manifest read from the **base**; immutable record paths may only be added. No allowed-signers file gives `OWNER_IDENTITY_UNVERIFIED`, exit 1. The web-flow merge signature is `UNVERIFIED` locally, so a merge check ends `INCOMPLETE` until confirmed with `gh api` from an owner-only shell | Register an owner-held key, pin it out of band in an allowed-signers file, sign decision commits | The verifier proves signatures by the supplied keys, not who holds them |
+| E-2 base-revision judgement | Validators run head code | `scripts/trust/run-at-base.mjs` (built and tested, not wired): allowlisted targets only, canonical temp path, scrubbed environment, no replace refs or grafts, exit 0 with no output fails. `validate-research.mjs` now refuses, before any dynamic import, a `policy.reuse.*` module or any file in its static relative-import closure whose bytes differ from the base or whose path passes through a symbolic link or junction; bare imports, non-literal dynamic imports and unsupported loader constructs in that closure are refused | Merge the `ci.yml` change below | `ci.yml` itself comes from the PR merge ref until CO-1; the closure refusal protects only once it is on the base; non-JS files are hash-checked but not parsed; validators of NEW packets still run as head-authored child processes (they cannot change the parent verdict) |
+| D1 target-tip records | Only the first non-null target-tip record was compared | Every non-null tip record must equal the base record (test E18) | None | None known |
+| D6 non-default target branch | A PR into a non-default branch holding a record could activate enforcement | The default branch tip is always a target tip; a base record must be an ancestor of it (test E19) | None | Relies on `refs/remotes/origin/<default>` being fetched in CI |
+| D5 `policyChanges` history | Membership-preserving | Base entries must stay an exact prefix (test P1) | None | None known |
+| D4 independence | Docs overclaimed source-author checks | Claim corrected; `INDEPENDENCE_CHECKS` and test G10 | Decide whether to adopt a schema with author identity | Source-author/reviewer independence is not mechanically checked |
+| R-1 EOL correction | Unapplied; the L4 tripwire contradicted the runbook | L4 is state-aware (UNAPPLIED / APPLIED / INCONSISTENT; tests L4, L4b, L4c); `scripts/research/eol-correction-readiness.mjs` reports `READY_FOR_OWNER` with simulations labelled SIMULATION | Write `authorizedBy`, sign and merge the one-file change ([runbook](OD_RESEARCH_FREEZE_EOL_OWNER_RUNBOOK.md)) | `authorizedBy` is still a syntax check (F1): an agent holding the owner token can produce a well-formed APPLIED state, so APPLIED proves no owner action; only an OA-1 signature on the applying commit does. Post-correction verification belongs to Codex B |
+| Trust-root audit | The pathspec omitted domainContracts siblings, importers and validators | `scripts/trust/trust-roots.json`, the generated pathspec in §4 and an import audit test | Run the §4 audit with the base copy of the manifest | Direct importers only; transitive importers of `applicability.js` are not enumerated |
+| OA-1 interface for domain contracts (PR #329) | `authority.js` on #329 defines `trustedBase.oa1(evidence)` but no implementation | `scripts/trust/oa1-adapter.mjs` `makeTrustedBase({ repoRoot, revision, trustedRef, allowedSignersPath })` returns `{ revision, readText, isAncestor, oa1 }` read from the base revision only; `oa1` returns exactly `{ schema: 'b3.oa1-verification/1', verified: true, trustedBaseRevision, recordSha256 }` only when the record was added in exactly one owner-signed commit, its LF sha256 matches, the record path matches the contract id as PR #329 maps it, the sha is in the active pin list of `authority.js` at the revision, and every commit touching `authority.js` from the first one whose active pin list contains the sha up to the revision is owner-signed and not web-flow (a record or pin introduced through a web-flow merge never verifies); anything else returns `verified: false` with a reason. Not wired | Inject the adapter, loaded from base-revision code, into the domain-contract loader in an owner-reviewed change | Same key-custody limit as OA-1; Lead B's loader cannot authenticate an injected `trustedBase` |
+| CO-1 ruleset | Unavailable on Free | Unchanged | Upgrade, or record the Free-plan alternative | Direct pushes to `main` remain possible |
+
+**Proposed `ci.yml` change (not applied; `.github/` is owner-controlled).** For each judging step, extract the runner from the base and run the base copy of the validator:
+
+```sh
+BASE=$(git merge-base "$BASE_SHA" HEAD)
+git show "$BASE:scripts/trust/run-at-base.mjs" > "$RUNNER_TEMP/run-at-base.mjs" || { echo "FAIL runner missing at base"; exit 1; }
+node "$RUNNER_TEMP/run-at-base.mjs" --base "$BASE" -- scripts/research/validate-research.mjs
+node "$RUNNER_TEMP/run-at-base.mjs" --base "$BASE" -- scripts/research/freeze-research.mjs --check
+node "$RUNNER_TEMP/run-at-base.mjs" --base "$BASE" -- scripts/release/check-star-ledger.mjs
+node "$RUNNER_TEMP/run-at-base.mjs" --base "$BASE" -- scripts/release/validate-attestation-enforce.mjs
+```
+
+The PR that adds the runner cannot be judged by it, because the runner is absent at its base. That PR is an owner-reviewed bootstrap. The research job should also run `node --test scripts/trust/*.test.mjs scripts/research/eol-correction-readiness.test.mjs`.

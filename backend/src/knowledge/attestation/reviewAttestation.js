@@ -40,6 +40,20 @@ export const ATTEST_REASONS = reasons(['ATTEST_MALFORMED', 'ATTEST_SCHEMA_UNKNOW
 export const ATTEST_WARNINGS = reasons(['ATTEST_TRANSCRIPT_NOT_VERIFIED', 'ATTEST_LATE_CAPTURE', 'ATTEST_BASE_NOT_CHECKED']);
 const R = ATTEST_REASONS;
 
+/**
+ * Truthful inventory of the reviewer-independence checks this module performs. The attestation schema has NO source-author,
+ * transcriber or unit-author identity field, so independence from those roles is NOT checked here (and must not be claimed as
+ * checked); it rests on process and owner review. Additive and informational: nothing in validation reads this object.
+ */
+export const INDEPENDENCE_CHECKS = Object.freeze({
+    checked: Object.freeze([
+        Object.freeze({ id: 'capturer-not-reviewer-profile', code: 'ATTEST_CAPTURER_INVALID' }),
+        Object.freeze({ id: 'capturer-not-reviewer-agentRef', code: 'ATTEST_SELF_ATTESTED' }),
+        Object.freeze({ id: 'reviewer-agentRef-unique', code: 'ATTEST_AGENT_REUSED' })
+    ]),
+    notChecked: Object.freeze(['source-author-not-reviewer', 'transcriber-not-reviewer', 'unit-author-not-reviewer', 'reviewer-outside-bundle-reliance'])
+});
+
 export const FORMATS = Object.freeze({
     starId: /^[A-Za-z0-9][A-Za-z0-9_-]{1,199}$/,
     digest: /^[a-f0-9]{64}$/,

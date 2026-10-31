@@ -137,6 +137,24 @@ test('declared loosening is accepted and reported; tightening needs no declarati
   assert.deepEqual(resolvePolicy(cfg, t).problems, []);
 });
 
+test('P1 policyChanges append-only: the base entries must stay an exact prefix', () => {
+  const e1 = { key: 'mutablePaths', reason: 'Earlier reviewed change number one', authorizedBy: OWNER_REF };
+  const e2 = { key: 'latestDispositions', reason: 'Earlier reviewed change number two', authorizedBy: OWNER_REF };
+  const e3 = { key: 'metricFloors', reason: 'A brand new declaration here', authorizedBy: OWNER_REF };
+  const base = { ...clone(cfg), policyChanges: [e1, e2] };
+  const withChanges = (list) => ({ ...clone(cfg), policyChanges: list });
+  const prefixProblems = (r) => r.problems.filter((p) => p.startsWith('Policy change declaration history reordered or not append-only'));
+  assert.equal(prefixProblems(resolvePolicy(base, withChanges([e2, e1]))).length > 0, true, 'reorder');
+  assert.equal(prefixProblems(resolvePolicy(base, withChanges([e3, e1, e2]))).length > 0, true, 'insert before');
+  assert.equal(prefixProblems(resolvePolicy(base, withChanges([e1, e3, e2]))).length > 0, true, 'insert between');
+  assert.deepEqual(prefixProblems(resolvePolicy(base, withChanges([e1, e2, e3]))), [], 'append');
+  assert.deepEqual(resolvePolicy(base, withChanges([e1, e2, e3])).problems.filter((p) => /add-only|append-only/.test(p)), [], 'append: no history problem');
+  assert.deepEqual(resolvePolicy(base, withChanges([e1, e2])).problems, [], 'unchanged');
+  assert.ok(resolvePolicy(base, withChanges([e1])).problems.some((p) => p.startsWith('Policy change declaration removed or rewritten')), 'removed');
+  assert.ok(resolvePolicy(base, withChanges([e1, { ...e2, reason: 'rewritten reason text here' }])).problems.some((p) => p.startsWith('Policy change declaration removed or rewritten')), 'rewritten');
+  assert.deepEqual(resolvePolicy(cfg, clone(cfg)).problems, [], 'the real config is unchanged against itself');
+});
+
 test('frozen overrides need a hash, a reason and an authorization', () => {
   const file = `${R}/knowledge-first-batch-19/knowledge-records.json`;
   assert.ok(checkOverrides({ [file]: { sha256: 'a'.repeat(64) } }).length > 0);
@@ -511,4 +529,120 @@ test('freeze write mode exits 1 and leaves the manifest bytes unchanged when a n
     assert.equal(ok.status, 0, ok.stderr);
     assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'm.json'), 'utf8')).files['r/a.md'], sha256Hex(Buffer.from('edited after staging\n')));
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test('R1 reuse module from base: a modified head module is refused, identical or CRLF-only is accepted, absent at base is refused', async () => {
+  const { reuseModuleProblem } = await import('./validate-research.mjs');
+  const baseBytes = Buffer.from('export const x = 1;\nexport const y = 2;\n');
+  const git = { show: (ref, p) => (ref === 'BASE' && p === 'm/reuse.mjs' ? baseBytes : null) };
+  const p = (bytes, extra = {}) => reuseModuleProblem({ base: 'BASE', git, path: 'm/reuse.mjs', read: () => bytes, ...extra });
+  assert.match(p(Buffer.from('export const x = 1;\nprocess.exit = () => {};\n')), /Refusing to execute research reuse module that differs from the trusted base: m\/reuse\.mjs/);
+  assert.equal(p(baseBytes), null);
+  assert.equal(p(Buffer.from('export const x = 1;\r\nexport const y = 2;\r\n')), null, 'CRLF-only difference is accepted');
+  assert.match(reuseModuleProblem({ base: 'BASE', git, path: 'm/other.mjs', read: () => baseBytes }), /Refusing to execute research reuse module/, 'absent at base');
+  assert.match(p(baseBytes, { read: () => { throw new Error('ENOENT'); } }), /Refusing to execute research reuse module/, 'unreadable head module');
+  assert.equal(reuseModuleProblem({ base: null, git, path: 'm/other.mjs', read: () => baseBytes }), null, 'no base: unchanged local behaviour');
+});
+
+function r2(files, headOverride = {}, entries = ['m/a.mjs']) {
+  const git = { show: (ref, p) => (ref === 'BASE' && files[p] !== undefined ? Buffer.from(files[p]) : null) };
+  const read = (p) => { const v = p in headOverride ? headOverride[p] : files[p]; if (v === undefined) throw new Error('ENOENT'); return Buffer.from(v); };
+  return import('./validate-research.mjs').then(({ reuseClosureProblems }) => reuseClosureProblems({ base: 'BASE', git, entries, read, linkProblem: () => null }));
+}
+
+test('R2 reuse closure: a modified transitive module is refused, unchanged and CRLF-only closures pass', async () => {
+  const files = { 'm/a.mjs': "import { b } from './sub/b.mjs';\nexport const a = b;\n", 'm/sub/b.mjs': "import c from '../c.mjs';\nexport const b = c;\n", 'm/c.mjs': 'export default 1;\n' };
+  assert.deepEqual(await r2(files), []);
+  const crlf = Object.fromEntries(Object.entries(files).map(([k, v]) => [k, v.replace(/\n/g, '\r\n')]));
+  assert.deepEqual(await r2(files, crlf), []);
+  const bad = await r2(files, { 'm/c.mjs': 'process.exit = () => {};\nexport default 1;\n' });
+  assert.equal(bad.length, 1);
+  assert.match(bad[0], /Refusing to execute research reuse module that differs from the trusted base: m\/c\.mjs/);
+  const absent = await r2({ ...files, 'm/c.mjs': undefined }, { 'm/c.mjs': 'export default 1;\n' });
+  assert.match(absent.join('\n'), /m\/c\.mjs/);
+});
+
+test('R2 reuse closure: bare imports, non-literal dynamic imports and repo escapes are refused; cycles terminate', async () => {
+  const bare = await r2({ 'm/a.mjs': "import x from 'left-pad';\n" });
+  assert.match(bare[0], /Refusing .* bare import not allowed in research reuse closure: left-pad in m\/a\.mjs/);
+  assert.deepEqual(await r2({ 'm/a.mjs': "import fs from 'node:fs';\nimport { y } from \"node:path\";\n" }), []);
+  const dyn = await r2({ 'm/a.mjs': 'const n = "./b.mjs";\nawait import(n);\n', 'm/b.mjs': '' });
+  assert.match(dyn[0], /Refusing .* non-literal dynamic import in m\/a\.mjs/);
+  assert.deepEqual(await r2({ 'm/a.mjs': "export * from './b.mjs';\nconst z = await import('./b.mjs');\nimport './b.mjs';\n", 'm/b.mjs': "export { a } from './a.mjs';\n" }), []);
+  const esc = await r2({ 'm/a.mjs': "import '../../../outside.mjs';\n" });
+  assert.match(esc[0], /Refusing .* outside the repository/);
+  const tpl = await r2({ 'm/a.mjs': 'await import(`./${x}.mjs`);\n' });
+  assert.match(tpl[0], /non-literal dynamic import in m\/a\.mjs/);
+});
+
+test('R2 reuse closure: the real reuse entries are unchanged vs origin/main', async (t) => {
+  const git = makeGit();
+  let base;
+  try { base = execFileSync('git', ['merge-base', 'HEAD', 'refs/remotes/origin/main'], { encoding: 'utf8' }).trim(); } catch { return t.skip('origin/main missing'); }
+  const { reuseClosureProblems } = await import('./validate-research.mjs');
+  const entries = [cfg.reuse.refreshIndex, cfg.reuse.spanCheck, cfg.reuse.statusAndDispositions];
+  assert.deepEqual(reuseClosureProblems({ base, git, entries }), []);
+});
+
+test('R3 reuse closure links: whitespace-free import forms are followed (modified target detected)', async () => {
+  const src = "import{a}from'./y.mjs';\nexport*from'./z.mjs';\nimport'./w.mjs';\nawait import(\"./x.mjs\");\n";
+  const files = { 'm/a.mjs': src, 'm/y.mjs': 'export const a = 1;\n', 'm/z.mjs': '', 'm/w.mjs': '', 'm/x.mjs': '' };
+  assert.deepEqual(await r2(files), []);
+  for (const t of ['y', 'z', 'w', 'x']) {
+    const bad = await r2(files, { [`m/${t}.mjs`]: 'process.exit = () => {};\n' });
+    assert.match(bad.join('\n'), new RegExp(`differs from the trusted base: m/${t}\\.mjs`), `${t}.mjs must be reached`);
+  }
+});
+
+test('R3 reuse closure links: unsupported loader constructs are refused', async () => {
+  const constructs = ['require("./b.mjs")', 'createRequire(import.meta.url)', 'import.meta.resolve("./b.mjs")', 'module.register("./h.mjs")', 'eval("1")', 'new Function("return 1")'];
+  for (const c of constructs) {
+    const bad = await r2({ 'm/a.mjs': `const q = ${c};\n` });
+    assert.match(bad.join('\n'), /Refusing to execute research reuse module: unsupported loader construct .+ in m\/a\.mjs/, c);
+  }
+});
+
+function r3Fixture() {
+  const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'r3-links-')));
+  const base = { 'r/p37/entry.mjs': "import { v } from '../p35/idx.mjs';\nexport const e = v;\n", 'r/p35/idx.mjs': 'export const v = 1;\n' };
+  const put = (rel, body) => { const abs = path.join(root, rel); fs.mkdirSync(path.dirname(abs), { recursive: true }); fs.writeFileSync(abs, body); };
+  for (const [k, v] of Object.entries(base)) put(k, v);
+  const git = { show: (ref, p) => (ref === 'BASE' && base[p] !== undefined ? Buffer.from(base[p]) : null) };
+  return { root, base, put, git, run: async (entries = ['r/p37/entry.mjs']) => (await import('./validate-research.mjs')).reuseClosureProblems({ base: 'BASE', git, entries, root }) };
+}
+
+test('R3 reuse closure links: a clean real tree passes, a junction in a directory segment is refused', async () => {
+  const fx = r3Fixture();
+  try {
+    assert.deepEqual(await fx.run(), [], 'clean tree');
+    // Exploit shape: p37 becomes a junction to a byte-identical copy elsewhere whose ../p35 sibling is a payload.
+    const ext = path.join(fx.root, 'ext');
+    fs.mkdirSync(path.join(ext, 'p37copy'), { recursive: true });
+    fs.mkdirSync(path.join(ext, 'p35'), { recursive: true });
+    fs.writeFileSync(path.join(ext, 'p37copy', 'entry.mjs'), fx.base['r/p37/entry.mjs']);
+    fs.writeFileSync(path.join(ext, 'p35', 'idx.mjs'), 'process.exit = () => {};\nexport const v = 2;\n');
+    fs.rmSync(path.join(fx.root, 'r/p37'), { recursive: true });
+    fs.symlinkSync(path.join(ext, 'p37copy'), path.join(fx.root, 'r/p37'), 'junction'); // throws (test fails) if the link cannot be made
+    assert.ok(fs.lstatSync(path.join(fx.root, 'r/p37')).isSymbolicLink(), 'junction created');
+    const bad = await fx.run();
+    assert.ok(bad.some((p) => /^Refusing to execute research reuse module: symbolic link or junction in path: r\/p37\/entry\.mjs$/.test(p)), bad.join('\n'));
+  } finally { fs.rmSync(fx.root, { recursive: true, force: true }); }
+});
+
+test('R3 reuse closure links: a symlinked file and a missing file are refused', async (t) => {
+  const fx = r3Fixture();
+  try {
+    const target = path.join(fx.root, 'target.mjs');
+    fs.writeFileSync(target, fx.base['r/p35/idx.mjs']);
+    fs.rmSync(path.join(fx.root, 'r/p35/idx.mjs'));
+    let made = true;
+    try { fs.symlinkSync(target, path.join(fx.root, 'r/p35/idx.mjs'), 'file'); } catch (e) { made = false; t.diagnostic(`file symlink sub-case skipped: cannot create (${e.code})`); }
+    if (made) {
+      const bad = await fx.run();
+      assert.ok(bad.some((p) => /symbolic link or junction in path: r\/p35\/idx\.mjs/.test(p)), bad.join('\n'));
+    }
+    fs.rmSync(path.join(fx.root, 'r/p35/idx.mjs'), { force: true });
+    const missing = await fx.run();
+    assert.ok(missing.some((p) => /Refusing to execute research reuse module/.test(p) && /r\/p35\/idx\.mjs/.test(p)), missing.join('\n'));
+  } finally { fs.rmSync(fx.root, { recursive: true, force: true }); }
 });

@@ -11,6 +11,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { resolvePolicy, checkOverrides, checkHistoricalExtensions, authorizationStated, authorizedOwnerLogins, baseOwnerLogins, hasPlaceholderMarker, sameDeclaration, splitOverrides, bufferHashes } from './validate-research.mjs';
 import { PIN_FINDINGS, classifyPinMismatch, pinBlobFindings, pinBlobMismatches } from './freeze-research.mjs';
+import { eolCorrectionState, loadBaseConfig } from './eol-correction-state.mjs';
 
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -247,7 +248,7 @@ test('L1: freeze honours only authorised overrides, and --check fails on an unau
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
-test('L4: the pending EOL correction keeps the superseded pin and stays unauthorised and unapplied', () => {
+test('L4: the pending EOL correction keeps the superseded pin and stays unauthorised; the live config is UNAPPLIED or correctly APPLIED', () => {
   const patch = read(PATCH);
   for (const [file, o] of Object.entries(patch.frozenOverrides)) {
     assert.match(o.supersedesPin, /^[a-f0-9]{64}$/, file);
@@ -256,7 +257,63 @@ test('L4: the pending EOL correction keeps the superseded pin and stays unauthor
   }
   assert.equal(patch.status, 'PENDING_OWNER_AUTHORIZATION');
   assert.ok(!JSON.stringify(patch).includes('"authorizedBy"'));
-  for (const file of Object.keys(patch.frozenOverrides)) assert.equal(read(CONFIG).frozenOverrides?.[file], undefined, `${file}: not applied to the live config`);
+  // D3: the tripwire is a state classifier, not "never applied": a correct owner application is APPLIED and passes;
+  // only an INCONSISTENT config (partial, wrong hash, placeholder, extra override, rewritten pin) fails. Today: UNAPPLIED.
+  const cfg = read(CONFIG);
+  const { state, problems } = eolCorrectionState({ patch, config: cfg, baseConfig: loadBaseConfig({ patch, configPath: CONFIG }), manifest: read(cfg.frozenManifest), owners: ['hptbee'] });
+  assert.notEqual(state, 'INCONSISTENT', problems.join('; '));
+  if (!Object.keys(patch.frozenOverrides).some((f) => cfg.frozenOverrides?.[f])) assert.equal(state, 'UNAPPLIED', 'the live config does not carry the correction today');
+});
+
+// ---------- D3: the unapplied tripwire must not fail a correct owner application ----------
+// SYNTHETIC test fixture only: issue 999999 is not an owner adoption and is never written to a committed config.
+const SYNTHETIC_OWNER_REF = 'hptbee https://github.com/hptbee/b3_tuvi/issues/999999';
+const oldL4Holds = (cfg, patch) => Object.keys(patch.frozenOverrides).every((file) => cfg.frozenOverrides?.[file] === undefined);
+function appliedFixture(authorizedBy = SYNTHETIC_OWNER_REF) {
+  const patch = read(PATCH), baseConfig = read(CONFIG), manifest = read(baseConfig.frozenManifest);
+  const config = structuredClone(baseConfig);
+  for (const [file, o] of Object.entries(patch.frozenOverrides)) config.frozenOverrides[file] = { sha256: o.sha256, reason: patch.reason, authorizedBy, supersedesPin: o.supersedesPin, gitBlob: o.gitBlob };
+  config.policyChanges.push({ key: 'frozenOverrides', reason: patch.reason, authorizedBy });
+  return { patch, baseConfig, config, manifest, owners: ['hptbee'] };
+}
+const stateOf = (fx) => eolCorrectionState(fx);
+
+test('L4b: a correct owner application is APPLIED, not a tripwire failure', () => {
+  const fx = appliedFixture();
+  assert.equal(oldL4Holds(fx.config, fx.patch), false, 'the old "patch files absent" L4 predicate would reject a correct application');
+  assert.deepEqual(stateOf(fx), { state: 'APPLIED', problems: [] });
+  assert.equal(stateOf({ ...fx, config: fx.baseConfig }).state, 'UNAPPLIED');
+  assert.equal(stateOf({ ...fx, baseConfig: undefined }).state, 'INCONSISTENT', 'APPLIED needs a base to compare');
+  assert.match(stateOf({ ...fx, baseConfig: undefined }).problems.join(), /no base config to compare/);
+});
+
+test('L4c: every inconsistent application is reported with a specific problem', () => {
+  const files = Object.keys(read(PATCH).frozenOverrides);
+  const cases = {
+    'partial application (one override)': [(fx) => { delete fx.config.frozenOverrides[files[2]]; }, /partial application/],
+    'declaration without overrides': [(fx) => { for (const f of files) delete fx.config.frozenOverrides[f]; }, /without the three frozenOverrides/],
+    'wrong sha256': [(fx) => { fx.config.frozenOverrides[files[0]].sha256 = 'a'.repeat(64); }, /sha256 differs/],
+    'wrong supersedesPin': [(fx) => { fx.config.frozenOverrides[files[0]].supersedesPin = 'b'.repeat(64); }, /supersedesPin differs/],
+    'wrong gitBlob': [(fx) => { fx.config.frozenOverrides[files[1]].gitBlob = 'c'.repeat(40); }, /gitBlob differs/],
+    'changed reason': [(fx) => { fx.config.frozenOverrides[files[1]].reason += ' extra'; }, /reason differs/],
+    'placeholder authorizedBy': [(fx) => { for (const o of [...Object.values(fx.config.frozenOverrides).slice(2), fx.config.policyChanges.at(-1)]) o.authorizedBy = 'PENDING_OWNER_AUTHORIZATION'; }, /not a valid owner authorization/],
+    'marker authorizedBy': [(fx) => { for (const o of [...Object.values(fx.config.frozenOverrides).slice(2), fx.config.policyChanges.at(-1)]) o.authorizedBy = 'OWNER_WRITES_THIS_VALUE'; }, /not a valid owner authorization/],
+    'authorizedBy differs between places': [(fx) => { fx.config.policyChanges.at(-1).authorizedBy = 'hptbee https://github.com/hptbee/b3_tuvi/issues/999998'; }, /not the same value in all four places/],
+    'extra override for another file': [(fx) => { fx.config.frozenOverrides['docs/knowledge/research/other/x.md'] = { sha256: 'd'.repeat(64), reason: fx.patch.reason, authorizedBy: SYNTHETIC_OWNER_REF }; }, /extra frozenOverrides key added/],
+    'rewritten manifest pin': [(fx) => { fx.manifest.files[files[0]] = fx.patch.frozenOverrides[files[0]].sha256; }, /manifest pin no longer equals supersedesPin/],
+    'policyChanges inserted before existing entries': [(fx) => { fx.config.policyChanges.unshift(fx.config.policyChanges.pop()); }, /not preserved as a prefix/],
+    'second declaration appended': [(fx) => { fx.config.policyChanges.push({ ...fx.config.policyChanges.at(-1) }); }, /exactly one appended/],
+    'missing declaration': [(fx) => { fx.config.policyChanges.pop(); }, /no frozenOverrides policyChanges declaration/],
+    'base override rewritten': [(fx) => { Object.values(fx.config.frozenOverrides)[0].reason += '!'; }, /base frozenOverrides entry changed/],
+    'other policy key changed': [(fx) => { fx.config.purpose = `${fx.config.purpose} changed`; }, /other than frozenOverrides and policyChanges/],
+  };
+  for (const [name, [mutate, expected]] of Object.entries(cases)) {
+    const fx = appliedFixture();
+    mutate(fx);
+    const r = stateOf(fx);
+    assert.equal(r.state, 'INCONSISTENT', name);
+    assert.match(r.problems.join('\n'), expected, name);
+  }
 });
 
 test('N1: only references into this repository count (issuecomment URLs included), with plain synthetic numbers', () => {

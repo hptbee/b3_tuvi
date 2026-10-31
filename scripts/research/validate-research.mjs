@@ -206,6 +206,12 @@ export function resolvePolicy(baseCfg, headCfg, { owners } = {}) {
   for (const b of baseDeclarations) {
     if (!headDeclarations.some((c) => isDeepStrictEqual(b, c))) problems.push(`Policy change declaration removed or rewritten (policyChanges is add-only): ${String(b?.key)}`);
   }
+  // Strictly append-only: the base array must be an exact element-wise prefix of the head array, so existing entries cannot be
+  // reordered and a new entry cannot be inserted before or between them. Membership alone (above) is not enough.
+  if (baseDeclarations.some((b, i) => i >= headDeclarations.length || !isDeepStrictEqual(b, headDeclarations[i]))
+    && baseDeclarations.every((b) => headDeclarations.some((c) => isDeepStrictEqual(b, c)))) {
+    problems.push('Policy change declaration history reordered or not append-only (policyChanges must keep the base entries as a prefix)');
+  }
   const fresh = headDeclarations.filter((c) => !baseDeclarations.some((b) => sameDeclaration(b, c)));
   const declared = new Map(fresh.map((c) => [c.key, c]));
   for (const [key, loosens] of Object.entries(LOOSENING)) {
@@ -462,13 +468,94 @@ export function runPacketCommands(commands, exec = (c, a) => execFileSync(c, a, 
   return { problems, ran };
 }
 
+/**
+ * A reuse module (refresh index, span check, status/disposition validators) is executed in-process, so its top-level code could
+ * override process.exit or console.error. With a trusted base it is imported only when its working-tree bytes equal the base blob
+ * (raw or LF-normalised). Returns a problem string, or null when safe (or when there is no base: local non-authoritative run).
+ */
+export function reuseModuleProblem({ base, git, path: modulePath, read = (p) => fs.readFileSync(p) }) {
+  if (!base) return null;
+  const refuse = `Refusing to execute research reuse module that differs from the trusted base: ${modulePath}`;
+  let atBase;
+  let head;
+  try { atBase = git.show(base, modulePath); head = read(modulePath); } catch { return refuse; }
+  if (!atBase || !head) return refuse;
+  const allowed = new Set(bufferHashes(Buffer.from(atBase)));
+  return bufferHashes(Buffer.from(head)).some((h) => allowed.has(h)) ? null : refuse;
+}
+
+const LOADER_CONSTRUCTS = [
+  ['require(', /\brequire\s*\(/], ['createRequire', /\bcreateRequire\b/], ['import.meta.resolve', /\bimport\s*\.\s*meta\s*\.\s*resolve\b/],
+  ['module.register', /\bmodule\s*\.\s*register\b/], ['eval(', /\beval\s*\(/], ['new Function', /\bnew\s+Function\b/],
+];
+
+/**
+ * Node ESM resolves a module's relative imports against its REALPATH, while the closure walk resolves them logically. A symlink or
+ * junction anywhere in the path therefore lets byte-identical entry bytes import different siblings. Every segment from the
+ * root down to the file must be a real entry (lstat, not a link) and realpath must equal the lexical path. Fails closed.
+ */
+export function linkPathProblem(root, file) {
+  const refuse = (why) => `Refusing to execute research reuse module: symbolic link or junction in path: ${file}${why ? ` (${why})` : ''}`;
+  try {
+    const abs = path.resolve(root, file);
+    let cur = path.resolve(root);
+    for (const seg of path.relative(cur, abs).split(path.sep)) {
+      cur = path.join(cur, seg);
+      if (fs.lstatSync(cur).isSymbolicLink()) return refuse();
+    }
+    const real = fs.realpathSync.native(abs);
+    const norm = (s) => (process.platform === 'win32' ? s.toLowerCase() : s);
+    return norm(real) === norm(abs) ? null : refuse('realpath differs');
+  } catch (e) { return refuse(e.code ?? 'unreadable'); }
+}
+
+/**
+ * The base-equality check above covers one file, but a reuse module imports other working-tree files, which run in-process too.
+ * This statically walks the relative-import closure of each entry and requires every file in it to equal its base blob.
+ * Bare package imports, non-literal dynamic imports and paths leaving the repository are refused (conservative: no silent allow).
+ */
+export function reuseClosureProblems({ base, git, entries, root = process.cwd(), read = (p) => fs.readFileSync(path.resolve(root, p)), linkProblem = (f) => linkPathProblem(root, f) }) {
+  if (!base) return [];
+  const problems = [];
+  const seen = new Set();
+  const queue = entries.map((e) => path.posix.normalize(e.replace(/\\/g, '/')));
+  const refuse = (m) => `Refusing to execute research reuse module: ${m}`;
+  while (queue.length) {
+    const file = queue.shift();
+    if (seen.has(file)) continue;
+    seen.add(file);
+    const lp = linkProblem(file);
+    if (lp) { problems.push(lp); continue; }
+    const p = reuseModuleProblem({ base, git, path: file, read });
+    if (p) { problems.push(p); continue; }
+    if (!/\.(?:mjs|js|cjs)$/.test(file)) continue;
+    const src = Buffer.from(read(file)).toString('utf8');
+    const unsupported = LOADER_CONSTRUCTS.filter(([, re]) => re.test(src)).map(([name]) => name);
+    if (unsupported.length) { for (const c of unsupported) problems.push(refuse(`unsupported loader construct ${c} in ${file}`)); continue; }
+    const specs = [];
+    for (const m of src.matchAll(/\b(?:import|export)\s*(?:[^'";]*?\s*from\s*)?(['"])([^'"\r\n]+)\1/g)) specs.push(m[2]);
+    for (const m of src.matchAll(/\bimport\s*\(\s*/g)) {
+      const lit = /^(['"])([^'"\r\n]*)\1\s*,?\s*\)/.exec(src.slice(m.index + m[0].length));
+      if (lit) specs.push(lit[2]); else problems.push(refuse(`non-literal dynamic import in ${file}`));
+    }
+    for (const spec of specs) {
+      if (spec.startsWith('node:')) continue;
+      if (!spec.startsWith('./') && !spec.startsWith('../')) { problems.push(refuse(`bare import not allowed in research reuse closure: ${spec} in ${file}`)); continue; }
+      const target = path.posix.normalize(path.posix.join(path.posix.dirname(file), spec.split(/[?#]/)[0]));
+      if (target === '..' || target.startsWith('../')) { problems.push(refuse(`import resolves outside the repository: ${spec} in ${file}`)); continue; }
+      queue.push(target);
+    }
+  }
+  return problems;
+}
+
 // ---------- orchestration ----------
 export async function validateResearch({ env = process.env, git = makeGit(), runPackets = true, log = console.log } = {}) {
   const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
   const problems = [];
   const headCfg = readJson(CONFIG_PATH);
-  problems.push(...validateAuditData().problems);
-  problems.push(...validateWave2Data().problems);
+  problems.push(...validateAuditData({ root: process.cwd() }).problems);
+  problems.push(...validateWave2Data({ root: process.cwd() }).problems);
   const range = resolveRange(env, git);
   const base = range.base;
   const ci = env.CI === 'true' || env.GITHUB_ACTIONS === 'true' || Boolean(env.GITHUB_EVENT_NAME);
@@ -512,14 +599,22 @@ export async function validateResearch({ env = process.env, git = makeGit(), run
   const indexPath = `${research}/KNOWLEDGE_RECORD_INDEX.json`;
   const current = readJson(indexPath);
   problems.push(...checkRefreshPin(current, policy));
-  const { buildIndex } = await import(pathToFileURL(path.resolve(policy.reuse.refreshIndex)).href);
+  const closureProblems = reuseClosureProblems({ base, git, entries: [policy.reuse.refreshIndex, policy.reuse.spanCheck, policy.reuse.statusAndDispositions] });
+  if (closureProblems.length) throw new Error(closureProblems.join('; '));
+  // Import via the realpath, re-checking the entry's links immediately before each import.
+  const importReuse = (rel) => {
+    const lp = base ? linkPathProblem(process.cwd(), rel) : null;
+    if (lp) throw new Error(lp);
+    return import(pathToFileURL(fs.realpathSync.native(path.resolve(rel))).href);
+  };
+  const { buildIndex } = await importReuse(policy.reuse.refreshIndex);
   const loaded = current.recordFiles.flatMap((file) => readJson(file).records.map((record) => ({ file, record })));
   const nonEmpty = fs.readdirSync(research).map((d) => `${research}/${d}/knowledge-records.json`)
     .filter((f) => fs.existsSync(f) && (readJson(f).records ?? []).length > 0);
   problems.push(...checkIndex(current, buildIndex(loaded, current), nonEmpty, policy.metricFloors));
 
-  const { checkEmbeddedSpans } = await import(pathToFileURL(path.resolve(policy.reuse.spanCheck)).href);
-  const { validateStatuses, validateDispositions } = await import(pathToFileURL(path.resolve(policy.reuse.statusAndDispositions)).href);
+  const { checkEmbeddedSpans } = await importReuse(policy.reuse.spanCheck);
+  const { validateStatuses, validateDispositions } = await importReuse(policy.reuse.statusAndDispositions);
   const sources = readJson(policy.sourceRegistry);
   problems.push(...checkRecords(loaded, sources, { spanCheck: checkEmbeddedSpans, statusCheck: validateStatuses, statusFromBatch: policy.statusContractFromBatch }));
   const comparisons = current.recordFiles.flatMap((f) => { const p = f.replace('knowledge-records.json', 'comparisons.json'); return fs.existsSync(p) ? readJson(p).comparisons : []; });
@@ -558,7 +653,9 @@ export async function validateResearch({ env = process.env, git = makeGit(), run
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { problems, summary } = await validateResearch();
+  let outcome;
+  try { outcome = await validateResearch(); } catch (e) { console.error(`FAIL ${e.message}`); process.exit(1); }
+  const { problems, summary } = outcome;
   if (problems.length) { for (const p of problems) console.error(`FAIL ${p}`); process.exit(1); }
   console.log(summary.trustMode === 'base-anchored' ? 'Research integrity checks PASSED' : 'Local research checks PASSED (NON-AUTHORITATIVE working-tree trust)');
 }

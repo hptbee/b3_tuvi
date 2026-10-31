@@ -1,0 +1,190 @@
+#!/usr/bin/env node
+// OD-RESEARCH-FREEZE-EOL-01 readiness evidence. READ-ONLY: it never writes inside the repository, never applies the
+// correction and never writes a real authorizedBy. Simulated rows are SIMULATION, not PASS.
+//   node scripts/research/eol-correction-readiness.mjs [--emit-candidate <path outside the repository>]
+// Exit 0 + "READY_FOR_OWNER" only when the real checks (a, b, c, g) hold and every simulation behaved as expected.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { resolvePolicy, checkOverrides, bufferHashes } from './validate-research.mjs';
+import { classifyPinMismatch, PIN_FINDINGS } from './freeze-research.mjs';
+import { eolCorrectionState, loadBaseConfig } from './eol-correction-state.mjs';
+
+export const CONFIG_REL = 'scripts/research/research-ci.config.json';
+export const PATCH_REL = 'docs/planning/OD_RESEARCH_FREEZE_EOL_CORRECTION.pending-config-patch.json';
+export const SCOPE_PREFIX = 'docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/';
+export const MARKER = 'OWNER_WRITES_THIS_VALUE';
+// Syntactically valid but synthetic: no such issue is an adoption. Used only in memory, never written.
+export const SYNTHETIC_REF = 'hptbee https://github.com/hptbee/b3_tuvi/issues/999999999';
+export const SIMULATION_VERDICT = 'SIMULATION_ONLY_NOT_A_PASS';
+const OWNERS = ['hptbee'];
+const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
+
+// ---------- pure helpers ----------
+export function buildCandidate(live, patch, authorizedBy) {
+  const candidate = structuredClone(live);
+  candidate.frozenOverrides = { ...(candidate.frozenOverrides ?? {}) };
+  for (const [file, o] of Object.entries(patch.frozenOverrides)) {
+    candidate.frozenOverrides[file] = { sha256: o.sha256, reason: patch.reason, authorizedBy, supersedesPin: o.supersedesPin, gitBlob: o.gitBlob };
+  }
+  candidate.policyChanges = [...(candidate.policyChanges ?? []), { key: 'frozenOverrides', reason: patch.reason, authorizedBy }];
+  return candidate;
+}
+
+const realOrSelf = (p) => { try { return fs.realpathSync.native(p); } catch { return p; } };
+export function isInsideRepo(root, target) {
+  const abs = path.resolve(target);
+  const rel = path.relative(realOrSelf(path.resolve(root)), path.join(realOrSelf(path.dirname(abs)), path.basename(abs)));
+  return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+}
+
+export function checkScope(patch, live, candidate, prefix = SCOPE_PREFIX) {
+  const patchFiles = Object.keys(patch.frozenOverrides);
+  const added = Object.keys(candidate.frozenOverrides).filter((k) => !(k in (live.frozenOverrides ?? {})));
+  const ok = patchFiles.length === 3 && added.length === 3 && added.every((f) => patchFiles.includes(f)) && patchFiles.every((f) => f.startsWith(prefix));
+  return { ok, patchFiles: patchFiles.length, added: added.length, prefix };
+}
+
+// A candidate is rejected when the validator reports a problem, the state is not APPLIED, or an override hash would
+// leave the working copy of its frozen file modified.
+export function judge({ live, candidate, patch, manifest, hashesOf }) {
+  const policy = resolvePolicy(live, candidate, { owners: OWNERS }).problems;
+  const overrides = checkOverrides(candidate.frozenOverrides, live.frozenOverrides ?? {}, { owners: OWNERS });
+  const state = eolCorrectionState({ patch, config: candidate, baseConfig: live, manifest, owners: OWNERS });
+  const stillModified = Object.entries(candidate.frozenOverrides).filter(([file, o]) => {
+    const pin = manifest.files?.[file];
+    if (!pin) return false;
+    const accepted = new Set([pin, o?.sha256]);
+    return !hashesOf(file).some((h) => accepted.has(h));
+  }).map(([file]) => file);
+  return { policy, overrides, state: state.state, stateProblems: state.problems, stillModified,
+    rejected: policy.length > 0 || overrides.length > 0 || state.state !== 'APPLIED' || stillModified.length > 0 };
+}
+
+export function simulations({ live, patch, manifest, hashesOf }) {
+  const j = (candidate) => judge({ live, candidate, patch, manifest, hashesOf });
+  const files = Object.keys(patch.frozenOverrides);
+  const rows = [];
+  const add = (name, label, expectRejected, candidate) => {
+    const r = j(candidate);
+    rows.push({ name, label, expected: expectRejected ? 'REJECTED' : 'ACCEPTED', observed: r.rejected ? 'REJECTED' : 'ACCEPTED', ok: r.rejected === expectRejected,
+      state: r.state, problems: [...r.policy, ...r.overrides, ...r.stateProblems, ...r.stillModified.map((f) => `still frozen-modified: ${f}`)],
+      ...(label === 'SIMULATION_POSITIVE' ? { verdict: SIMULATION_VERDICT } : {}) });
+  };
+  add('marker authorizedBy', 'SIMULATION_NEGATIVE', true, buildCandidate(live, patch, MARKER));
+  add('synthetic owner reference', 'SIMULATION_POSITIVE', false, buildCandidate(live, patch, SYNTHETIC_REF));
+  add('placeholder authorizedBy', 'SIMULATION_NEGATIVE', true, buildCandidate(live, patch, 'PENDING_OWNER_AUTHORIZATION'));
+
+  const reused = buildCandidate(live, patch, SYNTHETIC_REF);
+  const baseDecl = [...(live.policyChanges ?? [])].reverse().find((c) => c.key === 'frozenOverrides');
+  if (baseDecl) reused.policyChanges[reused.policyChanges.length - 1] = structuredClone(baseDecl);
+  add('reused base declaration', 'SIMULATION_NEGATIVE', true, reused);
+
+  const fourth = buildCandidate(live, patch, SYNTHETIC_REF);
+  const other = Object.keys(manifest.files ?? {}).find((f) => !files.includes(f));
+  fourth.frozenOverrides[other] = { sha256: 'e'.repeat(64), reason: patch.reason, authorizedBy: SYNTHETIC_REF };
+  add('4th override for another frozen file', 'SIMULATION_NEGATIVE', true, fourth);
+
+  const wrongSha = buildCandidate(live, patch, SYNTHETIC_REF);
+  wrongSha.frozenOverrides[files[0]].sha256 = 'a'.repeat(64);
+  add('wrong sha256', 'SIMULATION_NEGATIVE', true, wrongSha);
+
+  const inserted = buildCandidate(live, patch, SYNTHETIC_REF);
+  inserted.policyChanges.unshift(inserted.policyChanges.pop());
+  add('policyChanges entry inserted before existing ones', 'SIMULATION_NEGATIVE', true, inserted);
+  return rows;
+}
+
+// ---------- git (read-only) ----------
+const makeGit = (root) => ({
+  raw: (...a) => execFileSync('git', a, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 }),
+  text(...a) { return this.raw(...a).toString('utf8').trim(); },
+});
+
+function runChecks(root) {
+  const git = makeGit(root);
+  const read = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
+  const live = read(CONFIG_REL), patch = read(PATCH_REL), manifest = read(live.frozenManifest);
+  const files = Object.keys(patch.frozenOverrides);
+  const results = [];
+  const ref = 'refs/remotes/origin/main';
+  let refExists = true;
+  try { git.text('rev-parse', '--verify', '--quiet', ref); } catch { refExists = false; }
+
+  // (a) original manifest pins unchanged
+  const pinsOk = files.every((f) => manifest.files[f] === patch.frozenOverrides[f].supersedesPin);
+  let manifestVs = 'NOT_RUN';
+  if (refExists) {
+    try { manifestVs = git.raw('show', `HEAD:${live.frozenManifest}`).equals(git.raw('show', `${ref}:${live.frozenManifest}`)) ? 'EQUAL' : 'DIFFERENT'; } catch { manifestVs = 'NOT_RUN'; }
+  }
+  results.push({ check: 'a', name: 'original manifest pins unchanged', status: pinsOk && manifestVs === 'EQUAL' ? 'PASS' : manifestVs === 'NOT_RUN' ? 'NOT_RUN' : 'FAIL', pinsMatchSupersedes: pinsOk, manifestHeadVsOriginMain: manifestVs });
+
+  // (b) LF blobs match the proposed pins
+  const blobRows = files.map((f) => {
+    const o = patch.frozenOverrides[f];
+    try {
+      const blob = git.raw('cat-file', 'blob', `HEAD:${f}`);
+      const gitBlob = git.text('rev-parse', `HEAD:${f}`);
+      const finding = classifyPinMismatch(o.supersedesPin, blob);
+      return { file: f, sha256Match: sha256(blob) === o.sha256, gitBlobMatch: gitBlob === o.gitBlob, finding, ok: sha256(blob) === o.sha256 && gitBlob === o.gitBlob && finding === PIN_FINDINGS.EOL };
+    } catch (e) { return { file: f, ok: false, error: String(e.message).split('\n')[0] }; }
+  });
+  results.push({ check: 'b', name: 'LF blobs match proposed pins', status: blobRows.every((r) => r.ok) ? 'PASS' : 'FAIL', files: blobRows });
+
+  // (c) scope
+  const basis = loadBaseConfig({ patch, configPath: CONFIG_REL, cwd: root });
+  const alreadyApplied = files.some((f) => live.frozenOverrides?.[f]);
+  const base = alreadyApplied ? basis : live;
+  const scope = base ? checkScope(patch, base, buildCandidate(base, patch, MARKER)) : { ok: false, error: 'no base config' };
+  results.push({ check: 'c', name: 'overrides scoped to exactly 3 files under the reconciliation packet', status: scope.ok ? 'PASS' : 'FAIL', ...scope });
+
+  // (d)-(f) simulations
+  const sims = [];
+  if (base) {
+    const hashesOf = (f) => bufferHashes(fs.readFileSync(path.join(root, f)));
+    sims.push(...simulations({ live: base, patch, manifest, hashesOf }));
+  }
+  const simRows = sims.map((s, i) => ({ check: s.label === 'SIMULATION_POSITIVE' ? 'e' : i === 0 ? 'd' : 'f', ...s }));
+
+  // (g) no frozen packet rewritten
+  if (!refExists) results.push({ check: 'g', name: 'no frozen packet rewritten', status: 'NOT_RUN', reason: `${ref} missing` });
+  else {
+    const changed = git.text('diff', '--name-only', ref, '--', 'docs/knowledge').split('\n').filter(Boolean);
+    results.push({ check: 'g', name: 'no frozen packet rewritten', status: changed.length === 0 ? 'PASS' : 'FAIL', changed });
+  }
+  const live_state = eolCorrectionState({ patch, config: live, baseConfig: basis, manifest, owners: OWNERS });
+  const realOk = results.every((r) => r.status === 'PASS');
+  const simOk = simRows.length === 7 && simRows.every((r) => r.ok);
+  return { results, simRows, liveState: live_state, ready: realOk && simOk && !alreadyApplied, alreadyApplied, candidate: base ? buildCandidate(base, patch, MARKER) : null };
+}
+
+function main(argv) {
+  const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: path.dirname(fileURLToPath(import.meta.url)), encoding: 'utf8' }).trim();
+  const i = argv.indexOf('--emit-candidate');
+  let emit = null;
+  if (i >= 0) {
+    if (!argv[i + 1]) { console.error('--emit-candidate needs a path'); return 2; }
+    emit = path.resolve(argv[i + 1]);
+    let real = emit;
+    try { real = path.join(fs.realpathSync(path.dirname(emit)), path.basename(emit)); } catch { /* parent missing: checked lexically */ }
+    let isLink = false;
+    try { isLink = fs.lstatSync(emit).isSymbolicLink(); } catch { /* absent: fine */ }
+    if (isLink) { console.error(`Refusing to write the candidate through an existing symlink: ${emit}`); return 2; }
+    if (isInsideRepo(root, emit) || isInsideRepo(root, real)) { console.error(`Refusing to write the candidate inside the repository: ${emit}`); return 2; }
+  }
+  const out = runChecks(root);
+  for (const r of out.results) console.log(JSON.stringify(r));
+  for (const r of out.simRows) console.log(JSON.stringify({ ...r, note: 'SIMULATION in memory; never written; not a PASS' }));
+  console.log(JSON.stringify({ liveConfigState: out.liveState.state, problems: out.liveState.problems }));
+  if (emit && out.candidate) {
+    fs.writeFileSync(emit, `${JSON.stringify(out.candidate, null, 1)}\n`);
+    console.log(JSON.stringify({ candidateWritten: emit, authorizedBy: MARKER, note: 'candidate carries the marker; the owner replaces it in all four places' }));
+  }
+  console.log(out.ready ? 'EOL correction readiness: READY_FOR_OWNER (simulation only; not applied; authorizedBy absent)' : 'EOL correction readiness: NOT_READY');
+  return out.ready ? 0 : 1;
+}
+
+const sameFile = (a, b) => { try { return fs.realpathSync.native(a) === fs.realpathSync.native(b); } catch { return false; } };
+if (process.argv[1] && sameFile(process.argv[1], fileURLToPath(import.meta.url))) process.exitCode = main(process.argv.slice(2));
