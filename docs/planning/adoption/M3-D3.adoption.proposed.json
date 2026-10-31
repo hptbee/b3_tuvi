@@ -1,0 +1,68 @@
+{
+  "id": "M3-D3.adoption.proposed",
+  "schema": "b3.owner-adoption-proposal/1",
+  "status": "PROPOSED_NOT_ADOPTED",
+  "preparedBy": "Lead A (AI, Claude Opus 5.5, claude-opus-5-5). This file is a proposal prepared for the owner. It is not an adoption, approval, review, signature or authorization, and an agent must never complete it.",
+  "decisionRef": {
+    "spec": "docs/planning/m3-domain-decisions.v1.json",
+    "specSha256AtPreparation": "9cb05b328af9779ac714ae24a0bed8906885ad8bea581cb227dc5838da0f33c5",
+    "decisionId": "M3-DFR-D3/1",
+    "reviewedContract": "docs/planning/M3_DECISION_CONTRACT_D3.md",
+    "narrative": "docs/planning/M3_DOMAIN_FINAL_REVIEW.md"
+  },
+  "ownerSection": {
+    "completedBy": "OWNER_ONLY",
+    "fieldsTheOwnerAdds": [
+      "decision (ADOPT | ADOPT_WITH_CHANGES | DECLINE)",
+      "owner identity",
+      "date",
+      "the commit and spec SHA-256 actually reviewed",
+      "answers to ownerQuestions"
+    ],
+    "note": "No owner value is present in this proposal. The owner records the adoption in a record that names itself as the adoption."
+  },
+  "ownerMustAuthenticate": [
+    {
+      "item": "Tứ Hóa profile set",
+      "path": "backend/src/knowledge/tuHoa/profiles.v1.json",
+      "sha256": "921fe061ca6960c7238c96820cc89ddaa158769bf178898cbbe9a0e12e2034fa",
+      "profiles": [
+        {
+          "profileId": "quanshu-ming-w1-ai",
+          "contentSha256": "2cc2ac722e342f0656645d33d9af8ede58cdcbc3dfdfbf82d6f57d67d4e0e085",
+          "sourceClass": "AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED"
+        },
+        {
+          "profileId": "quanshu-qing-ws2",
+          "contentSha256": "0158f95fc7f632a623ba866c0d0efbe611033eaa7a7de855bfdfbfb2cf58028b",
+          "sourceClass": "UNAUTHENTICATED_TRANSCRIPTION"
+        },
+        {
+          "profileId": "t1-tan-bien-8-23",
+          "contentSha256": "cbf8f23a15193169bece7bf6483a24b885a6d2d0445a017956c5c3e603612b77",
+          "sourceClass": "DIGITAL_WORKING_EDITION_NOT_AUTHENTICATED_ORIGINAL"
+        },
+        {
+          "profileId": "iztro-nanpai-2f00e2ab",
+          "contentSha256": "0ee546cdad86a5cae0db845f86a4210497efab7befc83e260af464a33a3f668b",
+          "sourceClass": "MODERN_SOFTWARE_DOCUMENTATION"
+        },
+        {
+          "profileId": "RUNTIME_ENGINE",
+          "contentSha256": "0ee546cdad86a5cae0db845f86a4210497efab7befc83e260af464a33a3f668b",
+          "sourceClass": "ENGINE_TABLE_NO_DECLARED_SOURCE",
+          "note": "same content as iztro-nanpai-2f00e2ab: one witness content under two ids"
+        }
+      ]
+    }
+  ],
+  "statements": [
+    "S1: OD-D3 §6 second question: L-10. Every Hóa-keyed predicate is evaluated under all five registered profiles; determinate only on unanimity; otherwise UNRESOLVED (TU_HOA_PROFILE_DEPENDENT) with the cells named.",
+    "S2: The lexical/temporal guard (化吉, 化…祿) and the 化X lexical reading (MARKER_IN_HOST / HOST_CARRIER) stay UNRESOLVED (D3-AM2, D3-AM3 first part).",
+    "S3 (separate tick): Units recording HUA_AUSPICIOUS_ONLY or HOST_KY_NOT_COUNTED are determinate where profiles × alternatives all agree (D3-AM3 second part).",
+    "S4: The chart-casting table (OD-D3 §6 first question) is unchanged; RUNTIME_ENGINE stays the default."
+  ],
+  "ownerQuestions": [
+    "Tick S1, S2, S4? Tick S3 separately?"
+  ]
+}
